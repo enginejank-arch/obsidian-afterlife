@@ -113,3 +113,8 @@ Added [[API Contracts/MapManifestCompiler and Catalog Registry - API Contract]] 
 ### P1 client protocol progress — 26 December 2026
 
 Added [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] and updated the Match Client and Remote Protocol contract. The design now distinguishes client RequestId from server-generated OperationId, defines Accepted/Succeeded/AlreadyApplied/Rejected/Conflict/Pending/Unavailable, binds snapshots to MatchId/MapVersion/domain revisions and defines same-ID recovery. Existing Research/95 17-screen set remains canonical. No client/shared source or remotes were created.
+
+
+### Research continuation — competitor update/creator evidence refresh
+
+Added [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh]] and indexed it in Deep Research Navigation. The refresh uses current Roblox experience-page snapshots for five direct comparators and one official verified studio devlog. Existing Research/83/94/96 baselines were checked first; the new note adds a delta rather than duplicating the Top 50 or creator sample. Remaining creator and shop/catalog gaps are preserved.
