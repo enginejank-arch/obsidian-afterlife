@@ -46,8 +46,8 @@ The source repository has a separate prototype library. Prototype code is not in
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
 - Four API contract files now have normalized canonical filenames; their former double-period paths remain compatibility stubs. Five `Untitled` paths are also retained compatibility stubs with active backlinks. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]].
-- Semantic authority: Waves 1–3 findings are recorded; the full 315-document semantic audit remains in progress. See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
-- External URL/asset reachability and factual freshness remain open; structural path/link integrity is validated across the current 315-document corpus.
+- Semantic authority: Waves 1–4 findings are recorded; the full 315-document semantic audit remains in progress. Current Git-tracked inventory is 353 files / 315 Markdown / 38 SVG. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
+- External URL/asset reachability, factual freshness, complete per-document semantic review and live Obsidian inventory/sync remain open; structural path/link integrity is validated across the current 315-document corpus.
 
 ## 5. Project 001 development order
 
