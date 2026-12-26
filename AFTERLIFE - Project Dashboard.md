@@ -527,3 +527,10 @@ Five high-relevance titles now have dated official-page, update, shop and creato
 Added source [[74 - AFTERLIFE Horror Competitor Title Audit Batch 2 Natural Disaster Survival Piggy Evade The Mimic and Survive the Killer]] and appended a second dated title-level audit to the vault database.
 
 Five more titles covered: Natural Disaster Survival, Piggy, Evade, The Mimic and Survive the Killer. Total dated title-level coverage is now 10/50; 40 remain. Evidence gaps for The Mimic and Survive the Killer creator samples are explicitly recorded.
+
+
+## 38. Competitor Top 50 audit — batch 3 (curated ranks 11–15)
+
+Added source [[75 - AFTERLIFE Horror Competitor Title Audit Batch 3 Jailbreak Royale High Tower of Hell BedWars and Piggy]] and appended the third dated batch to the vault Top 50 database.
+
+Ranks 11–15 are now accounted for: Jailbreak, Royale High, Tower of Hell, BedWars and Piggy. Piggy reuses its prior Research/74 audit; four new title-level audits were added. Total unique title coverage is 14/50, with 36 remaining. New design findings include one-action objective clarity, seasonal world dressing, cosmetic expression, short retry loops and the fairness risk of paid combat kits.
