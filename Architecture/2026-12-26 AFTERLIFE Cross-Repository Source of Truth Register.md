@@ -1,0 +1,211 @@
+# AFTERLIFE — Cross-Repository Source of Truth Register
+
+**Date:** 26 December 2026  
+**Vault:** `enginejank-arch/obsidian-afterlife` · `main`  
+**Game source:** `enginejank-arch/Afterlife` · `main`  
+**Mode:** Static cross-repository inventory and contract authority mapping  
+**Execution boundary:** Vault-only documentation/design. Game source is read-only evidence. No tests, Studio execution, implementation, publishing, deployment or playtesting.
+
+## 1. Purpose and authority order
+
+This register answers four separate questions for each system:
+1. Where is the current committed source truth?
+2. Which Vault contract/design is the intended interface or policy authority?
+3. What is the implementation state?
+4. What conflict or owner decision blocks promotion?
+
+Authority order:
+1. Explicit owner-approved decisions.
+2. Current approved project governance and architecture.
+3. Current service-level API contract for intended interface.
+4. Current committed source for what is actually authored.
+5. Static audit/research for observed gaps and risks.
+6. Candidate designs and future ideas.
+
+No document can make a missing module exist. A contract cannot overrule what committed source currently does. A source module is not proof of runtime behavior. A static audit is not a test result.
+
+## 2. Repository baseline
+
+### Obsidian Vault
+- Repository: `enginejank-arch/obsidian-afterlife`
+- Branch: `main`
+- Role: project governance, design, research, API contracts, architecture, asset specifications, registers and future ideas.
+- This is the only repository to modify under the current directive.
+
+### Roblox game source
+- Repository: `enginejank-arch/Afterlife`
+- Branch: `main`
+- Role: committed Luau and Rojo project mappings.
+- Read-only evidence for this design-only phase.
+
+### Evidence captured in this review
+- Source README fetched at blob `d3799ea3753b225307d7fd02a27fb076a4610197`.
+- Source MatchBackend fetched at blob `d4d8e581b1ebe3cde596a06b159c9cc747c73732`.
+- Source MatchArrivalService fetched at blob `d1b75d94b0f9542351466e307cba886d647515c4`.
+- Source MatchCoordinator fetched at blob `f920868092cd3fde3b323773463f258792b4d814`.
+- Source MatchRuntimeService fetched at blob `f5f758f3478aa0b71145fe420d28b94d79080246`.
+- Source MatchPlaceBootstrap fetched at blob `8aee581b83a69bb0595d82bdfaa2f8f2ffb87f15`.
+- Source Research/83 static audit fetched at blob `28096f319619ad2339b185fd0d84e7fcebf26c3d`.
+- Source Research/85 transfer recovery design fetched at blob `49f857fdebdae9f3545d1b7eb2d948e0c43ea896`.
+
+These blob IDs identify the exact fetched file versions, not runtime builds.
+
+## 3. System-of-record matrix
+
+| System/domain | Current source of truth | Vault contract/design authority | Actual source status | Conflict / next action |
+|---|---|---|---|---|
+| Lobby rules and limits | `src/server/Services/MultiplayerConfig.lua`, `LobbyPolicy.lua` | LobbyPolicy, MultiplayerConfig contracts; Project Dashboard | Committed server modules | ReadinessPolicy, timing and rate limits are provisional; owner approval required. |
+| Lobby state/membership | `src/server/Services/LobbyService.lua` | LobbyService API Contract | Committed server module | Keep lobby state in LobbyService; never move lobby ownership into MatchBackend/repository. |
+| Map voting | `src/server/Services/MapVoteService.lua` | Map voting design/architecture | Committed server module | Final public/private voting and party continuity policy remain unresolved. |
+| Match start coordination | `src/server/Services/MatchCoordinator.lua` | MatchCoordinator API Contract v1.1 | Committed server module | Reconcile caller signatures and uncertainty status with MatchBackend facade. |
+| Match preparation/transfer facade | `src/server/Services/MatchBackend.lua` | MatchBackend API Contract v1.1; source Research/85 | Committed, but directly owns DataStore today | Contract expects injected MatchRecordRepository; source still opens store and performs direct reads/UpdateAsync. Extract behind repository without dual writers. |
+| Durable match/transfer records | Currently MatchBackend's `AFTERLIFE_MatchTransfers_v1`, key `L_<LobbyId>` | MatchRecordRepository API Contract v1.0; source Research/85 | No MatchRecordRepository source module | Critical source/contract mismatch. Repository is proposed sole writer; preserve current key/schema for Phase A extraction. |
+| Destination admission | `src/server/Services/MatchArrivalService.lua` | MatchArrivalService API Contract v1.0; MatchPlace composition design | Committed server module | Vault contract declares repository dependency, while Research/85 recommends preserving MatchBackend as public facade for arrival writes. Resolve one path; never allow two writers. |
+| Transfer orchestration | `src/server/Services/MatchCoordinator.lua` + MatchBackend | MatchCoordinator API Contract v1.1; source Research/85 | Committed | Need durable attempt correlation and safe launch uncertainty; do not automatically replay ambiguous full-group launch. |
+| Role history/assignment | `RoleHistoryStore.lua`, `RoleService.lua` | RoleService contract | Committed server modules | Role policy and disconnect/rejoin semantics need final approval; MatchPlace does not currently compose them. |
+| Match lifecycle | `MatchService.lua`, `MatchRuntimeService.lua` | MatchService, MatchRuntimeService, Match Gameplay Integration contracts | Committed server modules | Not composed/started by current MatchPlaceBootstrap. RewardPolicy and DisconnectPolicy are absent. |
+| Map loading | `MapLoader.lua` | MapLoader contract; Map Manifest and Objective Graph Design | Committed loader only | Requires authored templates and marker folders; no map templates/assets are present. |
+| Objectives | `ObjectiveService.lua` | ObjectiveService API Contract; trusted interaction/map graph designs | Committed service | No trusted world-interaction adapter; individual escape is not represented by the current team-level final-escape boolean. |
+| Persistent profiles | `PlayerDataService.lua`, `PlayerProfileSessionService.lua` | PlayerDataService API Contract; profile lease/ordered persistence designs | Committed server modules | Lease fencing, per-user queue, reward fingerprint/outbox and shutdown ownership require reconciliation; profile sessions exist in both place bootstraps. |
+| Match rewards | `RewardService.lua` | RewardService API Contract; immutable result/outbox design | Committed orchestrator | Requires missing RewardPolicy; durable grant obligations and disconnected-player recovery not complete. |
+| Developer products/game passes | `MonetizationService.lua`, `MonetizationCatalog.lua` | Economy/ReceiptHandler and monetization contracts; P1 monetization reconciliation | Committed primitives; catalog intentionally empty | No real ProductIds/PassIds/prices/approved grants. Not monetized. |
+| Inventory | No source module | InventoryService API Contract + atomic transaction addendum | Missing | Must use one all-or-nothing transaction and stable operation ID; no sequential remove/add workaround. |
+| Resources | No source module | ResourceService API Contract; gameplay transaction design | Missing | Node claim and inventory grant must reconcile under one operation identity. |
+| Crafting | No source module | CraftingService API Contract | Missing | Recipe definitions, atomic inputs/outputs and pending recovery remain design-only. |
+| Shelters | No source module | ShelterService API Contract | Missing | Placement/repair handoff, compensation and structure protection remain design-only. |
+| Threat abilities | No source module | ThreatService API Contract; ability catalog/counterplay designs | Missing | Server-owned ability/effect lifecycle, telegraph, counterplay and cleanup remain design-only. |
+| Combat/character state | No source module | CombatService and SurvivorStateService API Contract | Missing | Health/effect/down/revive/elimination ownership not implemented. |
+| Individual escape | No source module | EscapeCoordinator/SurvivorStateService handoffs; map manifest design | Missing | Objective extraction readiness must be separate from each participant's Escaped transition. |
+| Immutable results | No source module | MatchResults and ReturnToHub API Contract | Missing | Immutable result fingerprint and canonical outcome record not implemented. |
+| Reward outbox | No source module | Disconnected Reward Outbox and Profile Reconciliation Design | Missing | Durable per-player reward obligation and profile-side acknowledgement are not implemented. |
+| Return-to-hub | No source module | MatchResults and ReturnToHub API Contract | Missing | Per-player return attempt/arrival ledger and partial-return recovery are not implemented. |
+| Trusted objective interaction | No source module | Trusted Objective Interaction Adapter design | Missing | Client intent must be validated against actual server-owned map objects, phase, role, range and line of sight. |
+| Client/shared runtime | No `src/client` or `src/shared` | Client Experience, remote protocol, HUD and accessibility designs | Missing | No ClientBootstrap, client Rojo mapping, HUD, input, camera, animation or audio runtime. |
+| Map content/assets | No authored map templates/assets | Map Manifest and Objective Graph Design; Research/91/98 | Missing | MapLoader expects templates, spawn/objective/resource/shelter markers and server-owned map content. |
+| Production place configuration | `MultiplayerConfig.lua` | Bootstrap/MultiplayerConfig contracts; owner configuration | Zero PlaceId sentinels | Must remain blocked until real published LobbyPlaceId and MatchPlaceId are supplied. Never invent IDs. |
+| Analytics/operations | No complete operational source system | Research/93 and P1 analytics/operations design | Design-only/incomplete | Event dictionary, privacy, kill switches, incident runbook and support are not operational. |
+| Persistent personal housing | No source module | Design Reconciliation and Owner Decisions | Unresolved scope | Separate from match-local ShelterService; V1 inclusion requires owner decision. |
+
+## 4. Exact source inventory recorded by source Research/83
+
+### 19 server service modules
+1. MultiplayerConfig
+2. LobbyPolicy
+3. LobbyService
+4. MapVoteService
+5. MatchBackend
+6. MatchCoordinator
+7. WaitingRoomServer
+8. MatchArrivalService
+9. RoleHistoryStore
+10. RoleService
+11. MapLoader
+12. MatchService
+13. MatchRuntimeService
+14. ObjectiveService
+15. PlayerDataService
+16. PlayerProfileSessionService
+17. RewardService
+18. MonetizationService
+19. MonetizationCatalog
+
+### Two server bootstraps
+- `src/server/WaitingRoomBootstrap.server.lua`
+- `src/match/MatchPlaceBootstrap.server.lua`
+
+### Two Rojo mappings
+- `default.project.json`
+- `match.project.json`
+
+Source Research/83 records 123 tracked entries at its audit point. Source README and the current fetched MatchPlace files corroborate the module boundary. Do not silently reuse an older tracked-file count as a current tree count.
+
+## 5. High-priority cross-contract conflicts
+
+### C1 — MatchBackend vs MatchRecordRepository ownership
+- Source: MatchBackend directly constructs `AFTERLIFE_MatchTransfers_v1`, builds `L_<LobbyId>` and owns GetAsync/UpdateAsync.
+- Vault: MatchBackend v1.1 requires MatchRecordRepository; repository v1.0 declares itself the sole durable writer.
+- Decision proposal: preserve MatchBackend facade; repository privately owns store/key/schema/transform/revision/queue/retry/archive. Phase A preserves current key and record shape.
+- Owner approval: pending.
+
+### C2 — MatchArrivalService repository access vs facade-only boundary
+- MatchArrivalService contract lists MatchRecordRepository dependency.
+- Source Research/85 says MatchArrivalService continues to call MatchBackend; no caller accesses repository directly.
+- Decision proposal: one public facade path for all durable reads/writes, with MatchBackend delegating to repository. Alternatively, explicitly approve a narrow read/arrival repository dependency while ensuring MatchBackend never writes that same state. Do not implement both paths.
+- Owner approval: pending.
+
+### C3 — Transfer attempt identity and monotonic arrival
+- Current source correlates TeleportInitFailed by UserId/process-local map, omits exact attempt identifiers in TeleportData, and can race aggregate NotLaunched against late arrival.
+- Research/85 proposes LaunchAttemptId and PlayerTransferAttemptId correlation, monotonic arrivals and LaunchUnknown.
+- Contract must define exact payload, TeleportOptions event handling and per-player retry semantics before source changes.
+- Owner approval: pending.
+
+### C4 — Lobby key reuse and attempt history
+- Current source stores one mutable record per LobbyId; a later start can replace a terminal prior attempt.
+- Research/85 proposes Phase A compatibility extraction, then a separately approved Phase B immutable MatchId attempt records plus LobbyId pointer, or bounded embedded history.
+- Key migration, archive, compaction and retention remain unresolved.
+- Owner approval: pending.
+
+### C5 — PlaceId and catalog sentinels
+- Source README and Research/83 identify zero place sentinels and intentionally empty monetization catalogs.
+- Production configuration cannot be completed by inventing values.
+- Actual IDs and product/grant data must be supplied from the published Creator Hub experience and owner approval.
+- Owner input required.
+
+### C6 — Contract/source version skew
+- Vault MatchBackend v1.1 requires repository injection; current source does not.
+- Vault MatchRecordRepository v1.0 has no matching source implementation.
+- MatchArrivalService contract dependency and Research/85 facade boundary need reconciliation.
+- Record exact contract revisions and a compatibility migration before any future implementation.
+
+## 6. Truth/status labels
+
+Use these labels in every register and dashboard:
+- **Owner-approved:** explicit human approval with date/scope.
+- **Documented decision:** contract/architecture text, not automatically owner-approved.
+- **Proposed:** design awaiting review/approval.
+- **Committed:** present in the source repository.
+- **Statically reviewed:** source inspected; no execution implied.
+- **Runtime-verified:** only with recorded evidence from the intended Roblox runtime.
+- **Missing:** no source module/asset found in the reviewed tree.
+- **Unknown/unresolved:** evidence or owner decision absent.
+
+## 7. Next ordered task — MatchBackend/MatchRecordRepository
+
+Proceed to Order 2 in the current continuation checkpoint:
+1. Preserve the existing MatchBackend public facade.
+2. Define Phase A extraction of the current store/key/schema into a sole-writer MatchRecordRepository.
+3. Reconcile MatchArrivalService's repository dependency with the facade-only alternative.
+4. Define exact operation/result tuples and record revision rules.
+5. Define per-key FIFO and retry/unknown-write semantics.
+6. Define LaunchAttemptId/PlayerTransferAttemptId and TeleportInitFailed correlation.
+7. Define monotonic per-player arrival and safe aggregate failure barrier.
+8. Preserve LaunchUnknown and never auto-relaunch an uncertain group.
+9. Keep Phase B key migration, attempt-history storage, archive and retention as separate owner decisions.
+
+Source Research/85 is the primary technical reconciliation baseline; source Research/66 and Vault MatchBackend/MatchRecordRepository contracts are supporting material. Do not duplicate Research/85 or create a second migration proposal without identifying a concrete unresolved conflict.
+
+## 8. Future ideas register
+
+- Contract/source matrix generator from service public methods and API contract headings.
+- Version drift detector for contract version versus source module API.
+- Transfer incident timeline: LobbyId → StartAttemptId → MatchId → TransferId → launch attempt → per-player attempt → arrival → result → return.
+- Read-only operator view for Pending/LaunchUnknown/Partial without secret tokens.
+- Schema migration manifest with compatibility window and rollback ownership.
+- Cross-repository link checker for canonical vault notes and source files.
+- Missing-module dependency graph from MatchPlaceBootstrap and service constructors.
+
+## 9. Status
+
+- [x] Vault and source repository roles distinguished.
+- [x] Source inventory and fetched blob evidence recorded.
+- [x] Existing source modules separated from missing modules.
+- [x] Contract authorities linked by system.
+- [x] MatchBackend/MatchRecordRepository and MatchArrivalService conflicts identified.
+- [x] Zero PlaceId and empty monetization truth preserved.
+- [x] Next P0 task selected in dependency order.
+- [ ] Owner approval of repository/facade boundary.
+- [ ] MatchBackend/MatchRecordRepository exact contract reconciliation complete.
+- [ ] Any source implementation separately authorized.
+- [ ] Any verification separately authorized.
+
+**No game source files were modified. No tests, playtests, Studio/runtime execution, publishing or deployment occurred.**
