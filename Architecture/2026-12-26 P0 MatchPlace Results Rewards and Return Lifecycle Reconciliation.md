@@ -24,8 +24,8 @@ The current source still does not compose/start the full MatchPlace graph. Match
 | Match phase and winner | MatchService | Sole state-machine/outcome authority |
 | Immutable result | MatchResultsService (proposed) | Freezes canonical result; cannot choose winner independently |
 | Reward calculation | RewardService + versioned RewardPolicy | Derives only from immutable result |
-| Durable reward obligations | RewardOutboxRepository (proposed) | Stores participant-complete grant envelopes |
-| Grant delivery | RewardOutboxDispatcher (proposed) | Applies under valid PlayerDataService lease |
+| Durable result/reward/return aggregate | MatchResultsRepository (proposed sole writer) | Stores immutable Result + RewardPlan + GrantDeliveryLedger + ReturnLedger |
+| Grant delivery | RewardService | Claims aggregate grant ledger and applies under valid PlayerDataService lease |
 | Return orchestration | ReturnToHubCoordinator (proposed) | Uses MatchBackend/public transfer APIs; no direct TeleportService or private repository writes |
 | Purchase receipts | MonetizationService / sole ReceiptHandler | PurchaseId namespace, separate from match rewards |
 
@@ -48,7 +48,7 @@ Construct one shared instance of each owner. Reconcile exact constructors agains
 
 Required subscription order:
 1. Start PlayerProfileSessionService so it subscribes to MatchArrivalService.PlayerAdmitted.
-2. Start RewardOutboxDispatcher's ProfileLoaded consumer.
+2. Start RewardService's ProfileLoaded grant dispatcher.
 3. Start MatchRuntimeService's RosterCompleted, ProfileLoaded and departure consumers.
 4. Start MonetizationService after shared profile/session ownership is available.
 5. Start MatchArrivalService last; it produces PlayerAdmitted and RosterCompleted.
