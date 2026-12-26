@@ -60,7 +60,14 @@ Each collection's own README/index is excluded from its substantive document cou
 - **Result:** zero unresolved local relative destinations.
 - External URL reachability, remote image availability, Roblox asset availability, and semantic correctness of destinations were not tested.
 
-## 6. Canonicalization outcomes recorded in earlier passes
+## 6. Idea-bank and exact-duplicate check
+
+- Six separate visual/audio libraries were confirmed to contain 1,000 numbered entries each: Roblox-oriented prompt banks, AFTERLIFE-specific generated concepts and production-oriented distinct concept libraries.
+- Exact normalized title comparison found zero exact title overlaps across the three visual-library pairings and zero across the three audio-library pairings.
+- A repository blob-SHA comparison at `6b2130d8658911ab5b108bc2411fc32ebb8a1369` found zero exact duplicate Markdown-content groups across the 300 Markdown documents.
+- These checks establish no exact duplicates, not an absence of semantic similarity. The libraries remain separate; do not delete or merge ideas without item-level review and explicit preservation of unique treatments.
+
+## 7. Canonicalization outcomes recorded in earlier passes
 
 - PR #5 established the portfolio → shared systems → games → Project 001 hierarchy.
 - PR #6 moved five early Project 001 documents into a named Legacy area, preserved their original content and compatibility stubs, and removed 61 duplicate Lua/Luau files from the vault.
@@ -71,7 +78,7 @@ Each collection's own README/index is excluded from its substantive document cou
 
 All substantive historical research, idea-bank and generated-asset brief documents were retained.
 
-## 7. Important truth boundaries
+## 8. Important truth boundaries
 
 - The four 1,000-entry idea/concept banks remain separate collections; similar themes do not establish item-level duplication.
 - Ranked audits are heuristic editorial triage, not measured preference, retention lift or revenue forecasts.
@@ -80,7 +87,7 @@ All substantive historical research, idea-bank and generated-asset brief documen
 - Static source reconciliation does not prove Studio execution, playtesting, runtime behavior or release readiness.
 - Project 001-specific contracts are not portfolio-wide shared systems.
 
-## 8. Remaining work
+## 9. Remaining work
 
 1. Validate external URL reachability, remote images and Roblox asset IDs where current production decisions depend on them. Local Markdown paths and Obsidian wiki-link resolution across all Markdown documents are complete.
 2. Review every document for scope, lifecycle status, canonical subject, authority, date/version and next action.
