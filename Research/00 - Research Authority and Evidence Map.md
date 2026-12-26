@@ -72,3 +72,7 @@ Historical documents retain their unique observations and provenance. Do not del
 - The future-game opportunity bank is portfolio exploration, not Project 001 scope.
 
 Related: [[Research/00 - Research Library Index]] · [[Research/00 - Deep Research Navigation]] · [[Research/Sources and Research Method]] · [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]]
+
+## Wave 5 organization record
+
+The six distinct 1,000-entry visual/audio source and concept banks are enumerated above. The four-versus-six navigation contradiction is corrected in [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] and recorded as SA-028 in the semantic audit. This is a file-count reconciliation, not an item-level uniqueness certification.
