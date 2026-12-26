@@ -102,7 +102,7 @@ All edits preserve the original source observations and historical material.
 | Portfolio/root governance | 10 root Markdown files | Core authority, dashboard, map, charter and indexes reviewed | Review all remaining root records, rule conflicts and cross-links |
 | Architecture | 52 | Canonical authority, source register, owner register and P0-A–P0-K high-priority reconciliations sampled/reviewed | Review every remaining handoff/reconciliation for stale proposed authority, repeated decisions and source-ref drift |
 | API Contracts | 46 | Core transfer, profile, gameplay, result/reward, map, role, client and shutdown contracts reviewed | Complete contract-by-contract tuple/version/dependency and owner-status crosswalk |
-| Research | 94 | Wave 1 authority/method/retention/product synthesis; Wave 2 dated-record review; Wave 5 document-level disposition of all 94 current Research Markdown files; six 1,000-entry banks inventoried | Verify remaining dated claims, source freshness, denominators, item-level uniqueness and evidence links |
+| Research | 95 | Wave 1 authority/method/retention/product synthesis; Wave 2 dated-record review; Wave 5 document-level disposition of all 94 current Research Markdown files; six 1,000-entry banks inventoried | Verify remaining dated claims, source freshness, denominators, item-level uniqueness and evidence links |
 | Products | 63 | Product authority, portfolio, specifications, cosmetic shortlist, addenda, Wave 2 briefs and pack index reviewed | Review every product/asset-pack record for count, provenance, lifecycle, overlap and approval status |
 | Design | 13 | Client authority route plus six HUD/client design records sampled | Full screen-state, HUD, accessibility and prototype-vs-runtime consistency pass |
 | Games and legacy | 11 | Project home, specification/decision indexes and legacy player-count boundary reviewed | Complete per-document scope/status and supersession review |
@@ -137,7 +137,7 @@ All edits preserve the original source observations and historical material.
 6. Obtain a complete live-vault inventory and verify synchronization (SA-023/024).
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Waves 1–10 findings and the 94-document Research disposition ledger are recorded. The last verified merged GitHub tree snapshot at commit 58e7aa8fa5c8cbffdc15dfc3900807525f91889e (subsequent commits changed document contents only) contains 724 paths / 648 Markdown / 76 SVG: canonical root 367 files (329 Markdown/38 SVG, including nine underscore aliases) and nested mirror 357 files (319 Markdown/38 SVG). The canonical pre-sync parent was 357/319/38. Full semantic audit, root-path authority, all-file mirror equivalence, live Obsidian completeness and untracked/native content remain unverified. No unique document count is inferred.
+**Current status:** Waves 1–10 findings and the 95-document Research disposition ledger are recorded. The last verified merged GitHub tree snapshot at commit 58e7aa8fa5c8cbffdc15dfc3900807525f91889e (subsequent commits changed document contents only) contains 725 paths / 649 Markdown / 76 SVG: canonical root 368 files (330 Markdown/38 SVG, including nine underscore aliases) and nested mirror 357 files (319 Markdown/38 SVG). The canonical pre-sync parent was 357/319/38. Full semantic audit, root-path authority, all-file mirror equivalence, live Obsidian completeness and untracked/native content remain unverified. No unique document count is inferred.
 
 
 ## 10. Wave 5 — Research and Products organization
@@ -158,7 +158,7 @@ All 54 unique Generated Asset Packs note links were individually fetched for a h
 
 ### Wave 5 Research corpus disposition coverage
 
-All 94 current Research Markdown documents were individually fetched and assigned a document-level class/disposition in [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]]. Merged main contains 94 Research Markdown files after adding the Wave 5 review note and this ledger. This is not a claim that every external claim, URL, individual prompt, competitor datapoint, or asset has been independently verified.
+All 94 current Research Markdown documents were individually fetched and assigned a document-level class/disposition in [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]]. Merged main contains 95 Research Markdown files after adding the Wave 5 review note, this ledger and the Wave 11 source-verification note. This is not a claim that every external claim, URL, individual prompt, competitor datapoint, or asset has been independently verified.
 
 **Bank-count interpretation:** the six-file inventory consists of four principal canonical/AFTERLIFE-specific visual/audio banks plus two separately indexed research-generated distinct-concept collections. References in some syntheses to the four principal libraries describe that subset; they are not a replacement for the six-file authority/index inventory. SA-028 specifically concerns the navigation page's statement that four was the complete distinct-library count despite linking/being indexed to six. No bank is to be removed or merged.
 
