@@ -473,3 +473,19 @@ PlayerProfileSessionService has its own [[PlayerProfileSessionService - API Cont
 Current MatchPlaceBootstrap constructs only MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService. It starts ProfileSessionService before MatchArrivalService, correctly allowing the profile service to subscribe to PlayerAdmitted. However, it does not subscribe any consumer to MatchArrivalService.RosterCompleted and does not construct/start MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService, RewardService, results repository, return transfer or threat/survivor/escape gameplay services. Thus current MatchPlace source records arrivals but has no event handoff that composes a gameplay match. Cleanup covers only the five constructed services.
 
 Target dependency order: subscribe the complete-roster lifecycle consumer and all other event consumers before MatchArrivalService:Start; wait for verified complete roster and all profile leases; hold players in non-interactive staging; initialize the complete runtime graph with lifecycle-generation fencing and rollback; activate gameplay only after readiness commits. This is a target, not implemented source. No tests or source changes.
+
+
+## Source reconciliation addendum — 2026-12-26 (P0-J)
+
+MatchPlaceBootstrap remains incomplete: it constructs backend, player data, arrival, profile-session and monetization services only. It does not construct MatchRuntimeService or the gameplay dependency graph. Startup order currently starts ProfileSessionService before MatchArrivalService (required for PlayerAdmitted), but there is no RosterCompleted consumer because MatchRuntimeService is not composed.
+
+The target composition order must subscribe both consumers before arrival starts:
+1. Construct durable backend and profile persistence owner.
+2. Construct arrival service.
+3. Construct ProfileSessionService and start its PlayerAdmitted subscription.
+4. Construct full gameplay graph and MatchRuntimeService; subscribe RosterCompleted/ProfileLoaded/PlayerRemoving before arrival Start.
+5. Construct durable result/reward/return and lifecycle coordinator dependencies; register shutdown ownership.
+6. Start MatchArrivalService only after all consumers and failure handlers are ready.
+7. Keep arrivals non-interactive until roster/profile/map/service readiness commits for the same MatchId and context revision.
+
+This is a target design, not an implementation claim. The current source still has no complete gameplay graph or production client/shared layer. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
