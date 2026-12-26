@@ -47,3 +47,5 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 - [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — refreshed with June/October 2026 Roblox discovery changes, 28-day signal horizon, measurement-break warning, event taxonomy and diagnosis matrix.
 
 - [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — curated 8 visual and 4 audio cosmetic product candidates, asset briefs, ranking, catalog schema and approval gates.
+
+- [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — 12 research-selected visual/audio product candidates with outcomes, priorities, acceptance checks and approval gates; not paid products or approved implementation.
