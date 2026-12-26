@@ -1,9 +1,9 @@
 # AFTERLIFE — Semantic Authority and Contradiction Audit
 
 **Audit date:** 26 December 2026  
-**Vault baseline:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13`  
-**Baseline inventory:** 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents.  
-**Status:** Wave 1 governance/API, Wave 2 research evidence/scope, and Wave 3 production/design review; full corpus audit remains in progress. This is not a completed semantic certification of all 314 baseline documents.  
+**Original Wave 1 inventory snapshot:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13` — 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents.  
+**Latest dashboard inventory:** 353 tracked files / 315 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents (as recorded in `AFTERLIFE - Project Dashboard.md`; not a fresh recursive tree enumeration in this wave).  
+**Status:** Waves 1–4 are recorded; the full 315-document semantic audit remains in progress. This is not a completed semantic certification of all 315 current documents.  
 **Execution boundary:** Vault-only documentation. The Project 001 source repository remains read-only. No source edits, tests, Studio execution, playtests, publishing or deployment.
 
 ## 1. Mission and review standard
@@ -55,6 +55,26 @@ This is a prioritized semantic pass, not a claim that every line of every docume
 | SA-016 | P2 — corrected in this wave | Project 001 design section mislabeled as portfolio-wide architecture | `Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive.md` scoped itself to Project 001 but titled its player-information design proposal “Portfolio-wide architecture.” Shared Systems SH-006 remains a candidate and has not been promoted. | Retitled the section as a Project 001 proposal and explicitly stated that it is not a portfolio-wide standard or SH-006 promotion. |
 | SA-017 | Verified boundary | Written asset briefs versus actual assets | Ten consecutive Generated Asset Pack records (003–012) consistently describe design-only specifications and explicitly avoid claims of finished assets, imports, tests or release. The index separately requires provenance/license and binary-output evidence before asset-existence claims. | No correction needed. Keep each of the 54 pack documents in the written-brief lifecycle state until actual asset records exist. |
 | SA-018 | Verified boundary | Client/HUD concepts versus production client runtime | The client authority map, HUD systems and screen expansions consistently label their contents as proposals and state that the production `src/client`/`src/shared` tree and integrated HUD are absent. The “owner approved” phrase in HUD expansion is a quality-gate prerequisite, not a claim of approval. | No correction needed. Do not promote screen concepts or prototype UI into runtime status without approved implementation and verification. |
+| SA-019 | P1 — corrected in this wave | Reward calculation versus delivery ownership drift | The RewardService contract's opening purpose, calculation section, API proposal and MatchPlaceBootstrap integration addendum still assigned calculation to RewardService/EconomyService, while later revisions 1.3–1.7, MatchResultsRepository and P0-K assign pure versioned calculation to RewardPolicy during immutable result finalization and delivery-only work to RewardService. | Corrected the top-level RewardService dependency, purpose, calculation boundary, API proposal and Bootstrap ownership wording. Preserve old source behavior as explicitly legacy; no implementation authorized. |
+| SA-020 | P2 — open | PlayerDataService revision chronology is ambiguous | `PlayerDataService - API Contract.md` contains a proposed revision 1.3 section followed by a “Source lease, ordered queue and grant fingerprint reconciliation” section labelled proposed revision 1.1, then revision 1.2. The labels do not provide a monotonic or unambiguous precedence sequence, although the later P0-J addendum points to P0-K as current design authority. | Do not renumber historical addenda without a versioning decision. Establish a dated amendment index or explicit supersession chain in a future safe pass; retain P0-K as the canonical lifecycle reconciliation pointer. |
+| SA-021 | P1 — corrected in this wave | MatchPlaceBootstrap stale result/reward/return ownership wording | The contract's original ownership paragraph grouped outcomes/results/lifecycle under MatchService and an integration addendum assigned reward calculation to RewardService. Later source-aligned P0-D/P0-K and API revisions split immutable result finalization, aggregate durability, pure reward calculation and delivery into separate owners. | Corrected the top-level ownership paragraph and bootstrap integration addendum to match the current proposed architecture. No source implementation or owner policy was changed. |
+
+## 3A. Wave 4 — API ownership and lifecycle reconciliation
+
+**Coverage:** targeted contract-by-contract review of the API index, MatchPlaceBootstrap, MatchRuntimeService, MatchArrivalService, MatchResultsRepository, RewardService, ReturnTransferBackend, ReturnArrivalService, PlayerDataService, ObjectiveService, EscapeCoordinator, MatchResults/ReturnToHub, and architecture reconciliations P0-D and P0-K. This is a targeted high-risk crosswalk, not completion of all 46 API contracts or all 52 Architecture documents.
+
+**Verified alignment:**
+- MatchArrivalService records per-player arrival; MatchBackend derives match-level transfer state; it does not independently complete the roster.
+- Profile sessions must subscribe before arrival events are produced; MatchRuntime/roster admission consumers must be connected before MatchArrivalService starts.
+- MatchResultsRepository is the proposed single durable owner of immutable Result, RewardPlan, GrantDeliveryLedger and ReturnLedger for each MatchId.
+- PlayerDataService remains the sole profile writer; profile grant tombstones and aggregate ledger acknowledgement form a two-ledger idempotency protocol.
+- ReturnTransferBackend transports one participant; ReturnArrivalService validates destination admission; LobbyService restores membership only after durable confirmation.
+- EscapeCoordinator validates an individual extraction; SurvivorStateService owns per-player Escaped state; ObjectiveService owns extraction readiness; MatchService applies the approved match-level victory policy.
+- MatchRuntimeService's current pre-start departure handling, retry behavior and async generation fencing remain source gaps, not runtime capabilities.
+
+**Corrections made:** RewardService and MatchPlaceBootstrap top-level wording was reconciled to the current proposed split: RewardPolicy calculates during immutable result finalization; RewardService delivers persisted grant obligations. MatchService no longer claims immutable result persistence as an undifferentiated responsibility.
+
+**Remaining high-risk items:** PlayerDataService amendment numbering/supersession is ambiguous (SA-020); owner approval remains pending for lease timing, retry/retention, pre-start roster abort policy, disconnected participant eligibility, result/reward policy and return fallback. No owner decision was approved.
 
 ## 4. Critical authority and lifecycle conclusions
 
@@ -81,8 +101,8 @@ All edits preserve the original source observations and historical material.
 | Workstream | Corpus | Wave 1 coverage | Next pass |
 |---|---:|---|---|
 | Portfolio/root governance | 10 root Markdown files | Core authority, dashboard, map, charter and indexes reviewed | Review all remaining root records, rule conflicts and cross-links |
-| Architecture | 52 | Canonical authority, source register, owner register and P0-A–P0-K high-priority reconciliations sampled/reviewed | Review every remaining handoff/reconciliation for stale proposed authority, repeated decisions and source-ref drift |
-| API Contracts | 46 | Core transfer, profile, gameplay, result/reward, map, role, client and shutdown contracts reviewed | Complete contract-by-contract tuple/version/dependency and owner-status crosswalk |
+| Architecture | 52 | Canonical authority, source register, owner register and P0-A–P0-K high-priority reconciliations sampled/reviewed; Wave 4 revisited P0-D/P0-K | Review every remaining handoff/reconciliation for stale proposed authority, repeated decisions and source-ref drift |
+| API Contracts | 46 | Core transfer, profile, gameplay, result/reward, map, role, client and shutdown contracts reviewed; Wave 4 targeted 12 high-risk contracts and two architecture reconciliations | Complete remaining contract-by-contract tuple/version/dependency and owner-status crosswalk |
 | Research | 92 | Wave 1 authority/method/retention/product synthesis plus Wave 2 review of 20 dated trend/competitor/retention records; six 1,000-entry banks counted per file | Review remaining dated deltas, source claims, duplicate concepts, freshness, denominators and evidence links |
 | Products | 63 | Product authority, portfolio, specifications, cosmetic shortlist, addenda, Wave 2 briefs and pack index reviewed | Review every product/asset-pack record for count, provenance, lifecycle, overlap and approval status |
 | Design | 13 | Client authority route plus six HUD/client design records sampled | Full screen-state, HUD, accessibility and prototype-vs-runtime consistency pass |
@@ -114,7 +134,8 @@ All edits preserve the original source observations and historical material.
 3. Review the Research corpus in bounded domain batches; verify claims against their cited sources only where evidence is available.
 4. Review Products and all 54 written asset packs for taxonomy, provenance, duplicate authority and lifecycle accuracy.
 5. Complete Design, Art, Audio, Code, Games/Legacy and Templates passes.
+6. Reconcile PlayerDataService amendment numbering and add explicit supersession metadata without rewriting historical design decisions.
 6. Build the metadata conformance ledger and semantic-overlap matrix.
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Waves 1–3 findings are recorded; the full 315-document semantic audit remains in progress. No owner policy, product, monetization or V1 scope decision has been approved by this audit.
+**Current status:** Waves 1–4 findings are recorded; the full 315-document semantic audit remains in progress. No owner policy, product, monetization or V1 scope decision has been approved by this audit.
