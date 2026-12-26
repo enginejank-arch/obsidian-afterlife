@@ -527,3 +527,58 @@ MatchService must consume SurvivorStateService.GetOutcomeSnapshot as the canonic
 SurvivorVictoryPolicy.Evaluate(snapshot, policyVersion) and DisconnectPolicy.Evaluate(snapshot, disconnectEvent, policyVersion) are explicit versioned dependencies. Pending disconnect/infrastructure recovery blocks result finalization. Exact AtLeastOneEscaped/threshold/forfeit semantics remain owner decisions.
 
 See [[../Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]].
+
+
+---
+
+## Source reconciliation addendum — 2026-12-26 (static review)
+
+This addendum records the current `enginejank-arch/Afterlife` source behavior. It does not mark the module implemented to the complete target contract, tested, or production-ready.
+
+### Exact constructor dependencies
+
+Current source requires:
+- Players
+- Config
+- RoleService
+- MapLoader
+- ObjectiveService
+- RewardService
+- DisconnectPolicy (required function; no approved implementation is tracked)
+- optional Clock
+
+The constructor subscribes to ObjectiveService.ObjectiveChanged and validates Config before returning.
+
+### Exact initialization contract
+
+`InitializeMatch(matchRecord)` currently requires State=`Completed`, MatchId, MapId, RosterUserIds and Roster. Each roster entry requires unique UserId and positive integer JoinedAt. Every player must already be present in Players. The method loads the map, initializes objectives, assigns roles, sets the objective roster and validates exactly one threat before storing the runtime match in phase `Lobby`.
+
+Map loading is performed before the in-memory phase graph begins; there is no source `LoadingMap` phase. The MapLoader call is currently `LoadMap(MapId, MatchId)` without MapVersion.
+
+### Exact phase graph
+
+`Lobby → Preparation → Active → Escalation → FinalObjective → Results → Returning → Closed`, with direct Results transitions allowed from Lobby, Preparation, Active, Escalation and FinalObjective. Timers use a generation counter to ignore stale callbacks.
+
+### Result and reward ownership boundary
+
+Current source calls `RewardService:AwardMatchRewards(MatchId, Outcome, mutableSnapshot)` before setting Outcome and entering Results. It retries using Config.RewardRecovery and emits RewardRecoveryExhausted after the configured attempts, leaving the match unresolved. This is legacy source behavior, not the target V1 durability design.
+
+Target V1 contract: commit one immutable result and versioned reward plan through MatchResultsRepository before asynchronous per-player grant delivery. MatchService must not own durable grant retries or use a mutable snapshot as the durable reward authority. GrantDeliveryLedger and ReturnLedger remain owned by the canonical result aggregate.
+
+### Disconnect and cleanup behavior
+
+- Threat PlayerRemoving invokes the required DisconnectPolicy with MatchId, UserId and current Phase; missing/throwing/invalid policy returns ThreatDisconnectPolicyFailed.
+- Survivor PlayerRemoving immediately decrements ActiveSurvivorCount and reevaluates outcome; this module has no reconnect restoration path.
+- Normal Closed cleanup clears objectives, clears assignments, finalizes role history and destroys the map.
+- Destroy during an active match clears objectives/assignments and destroys the map but deliberately does not finalize role history. Interrupted-match classification and fairness-history policy remain owner-pending.
+- Returning is a timed phase only; per-player return transport and lobby-side arrival verification belong to ReturnTransferBackend and ReturnArrivalService.
+
+### Owner-pending policies
+
+Threat disconnect outcome, survivor disconnect/reconnect grace, AI fallback, interrupted-match classification, participant reward eligibility, result retention and return retry policy remain Pending. This contract does not choose those values or policies.
+
+### Required dependency order
+
+MatchPlaceBootstrap must construct and subscribe the profile-session, reward-dispatch and runtime lifecycle consumers before MatchArrivalService starts. MatchService may initialize only after verified roster admission, profile readiness and a validated immutable map/content context. Result persistence and return transport are separate dependencies, not responsibilities inferred from this module's current timer phases.
+
+**Status:** Source behavior documented; target V1 integration and owner approvals remain pending. No source code or tests changed.
