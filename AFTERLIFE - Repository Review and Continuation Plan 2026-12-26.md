@@ -774,3 +774,12 @@ Updated InventoryService, ResourceService, CraftingService and ShelterService co
 Added [[AFTERLIFE Resource Crafting Shelter Transaction Handoff]] and source [Research/57](https://github.com/enginejank-arch/Afterlife/blob/main/Research/57%20-%20AFTERLIFE%20Resource%20Crafting%20Shelter%20Atomic%20Transaction%20Integration%20Design.md). All numeric catalogs, reservation TTLs and final public tuples remain design gates.
 
 **Boundary:** no Lua source modules were authored or modified; no tests, Studio/runtime execution, publishing, deployment or human playtesting.
+
+
+---
+
+## 2026-12-26 — Threat ability catalog and counterplay continuation
+
+Updated [[ThreatService - API Contract]] with candidate stable ability IDs for DisasterController and Warden, bounded threat resource policy, telegraph/recovery grammar, counterplay, spawn/objective/extraction exclusions, accessibility parity and no-pay-to-win constraints. Added [[AFTERLIFE Threat Ability Catalog and Counterplay Handoff]] and source [Research/58](https://github.com/enginejank-arch/Afterlife/blob/main/Research/58%20-%20AFTERLIFE%20Threat%20Ability%20Catalog%20and%20Counterplay%20Design.md).
+
+**Boundary:** ability content is proposed only; no ThreatService Lua implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting occurred.
