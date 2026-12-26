@@ -1172,3 +1172,10 @@ Added Research/96 and updated the vault Top 50 database. Continue toward a true 
 ## 2026-12-26 — Roblox safety and content maturity design
 
 Added Research/97 and Design/Client/CommunicationAndSafety.md. Next queue: continue creator/store evidence, finalize content maturity questionnaire after assets, and keep player communication on TextChatService. No custom chat or moderation implementation/testing.
+
+
+---
+
+## 2026-12-26 — V1 map encounter beat sheets
+
+Added Research/98 and Design/Maps encounter-flow drafts for Forgotten Valley and Hollow Forest. Next: reconcile map story/graph with owner decisions, then continue creator/store evidence and finalize remaining operational readiness decisions. No map assets or implementation.
