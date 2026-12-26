@@ -590,3 +590,19 @@ The game repository now includes MapId in safe lobby snapshots, trusted SetMapSe
 LeaveLobby currently permits a member to leave while lobby State is Transferring, while the durable MatchBackend roster remains frozen. PlayerRemoving during transfer similarly removes only the in-memory lobby membership. Define the owner-approved commitment boundary: post-commit voluntary leave, disconnect, roster withdrawal, cancellation, rejoin, and any refund/support behavior. Do not silently mutate the backend roster from LobbyService. See `04 - Research/23 - Transfer Recovery and Lobby Commitment Static Review.md` (LOBBY-006).
 
 No implementation or tests were performed; behavior remains unchanged pending owner policy.
+
+
+## Lifecycle, retention, and shutdown reconciliation — design review 2026-12-26
+
+Reviewed current main source blob `7a26d1dbfe7de81c324168119a7e824b07d2c2d9` and created [[Lobby Lifecycle Retention and Shutdown Notification Design]].
+
+Source-backed alignment:
+- Empty Open lobbies close when the final member leaves; the Closed record remains in the in-memory lobby table.
+- Empty Transferring lobbies remain Transferring with no host until trusted completion.
+- Closed records have process-lifetime in-memory retention; there is no TTL or durable lobby archive.
+- `_publish` defers notification delivery, while `Destroy` marks the service destroyed and immediately destroys the BindableEvent. Queued callbacks may therefore be suppressed; there is no drain guarantee or delivery accounting.
+- BindableEvent firing and the optional callback share a deferred closure, so channel isolation is not explicit.
+
+Owner approval remains required for (1) last-member empty-lobby policy, (2) closed-record retention, and (3) shutdown notification drain/drop policy. Recommendations in Research/44 are design proposals only. Do not infer approval from current source behavior.
+
+No source code was changed. No implementation, testing, Studio execution, runtime simulation, publishing, deployment, or playtesting occurred.
