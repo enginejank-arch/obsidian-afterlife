@@ -565,3 +565,12 @@ Reviewed README `e78af69e82a8ab760246ffa5a4b4bc7d7cc80345`, default.project.json
 New findings CLIENT-001–CLIENT-005 cover absent client project/UI source, server-local-only remote schema, missing request correlation/snapshot ordering contract, no match gameplay client protocol, and missing end-to-end player journey. The design defines client controllers, strict versioned request/response/notification envelopes, authoritative projections, accessibility requirements, and use of platform-integrated chat.
 
 No client code, UI, remotes, or project mappings were added. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 38 — Production operations, observability, recovery, and support
+
+Reviewed current service inventory, logger injection points, transfer/reward/profile recovery designs, and both bootstrap cleanup paths. Created `04 - Research/55 - V1 Production Operations, Observability, Recovery, and Support Architecture Review.md` and `API Contracts/AFTERLIFE Production Operations and Recovery Contract.md`.
+
+New findings OPS-001–OPS-007 cover fragmented recovery ownership, missing common correlation envelopes, absent alert/age policy, untrustworthy aggregate shutdown status, missing restricted operator recovery model, missing player support/purchase dispute workflows, and incomplete release/rollback ownership. The design specifies event taxonomy, privacy-safe metrics, durable recovery work items, operator audit, support operations, and release gates.
+
+No game source, telemetry, admin tools, dashboards, recovery queues, support systems, or release automation were implemented. No tests, Studio, runtime execution, publishing, deployment, or playtesting occurred. V1 remains incomplete and not monetized.
