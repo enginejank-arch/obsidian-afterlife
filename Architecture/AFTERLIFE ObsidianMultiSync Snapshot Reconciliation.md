@@ -94,3 +94,10 @@ Across those targeted checks: **1,052 wiki links, zero broken or ambiguous targe
 ## 7. Execution boundary
 
 No files were deleted, renamed, moved or merged as part of this reconciliation. The two recovered master-rule lines were added verbatim to the canonical master file. No local Obsidian app, plugin settings, `.obsidian/` directory, untracked attachments, Studio runtime, Roblox source, tests, playtests or deployment were accessed or changed.
+
+
+## 8. Post-merge link ambiguity sample
+
+A targeted check of the nine Wave 10 reconciliation documents found 191 wiki links and 11 Markdown links. Fourteen wiki-link targets were ambiguous by basename because both the canonical root and nested `obsidian-afterlife/` mirror contain the same note names. The sample included links to the dashboard, vault home, master rules, unified map, canonicalization register, vault-index audit and three P0 records. No missing target was confirmed in this nine-document sample. This is an ambiguity caused by the merged duplicate path space; do not rewrite links globally until the owner decides whether the nested mirror is part of the active vault.
+
+The 1,052 targeted wiki-link checks from Waves 4–9 predate this sync merge and do not certify the merged tree.
