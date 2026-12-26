@@ -452,3 +452,8 @@ Forgotten Valley/Hollow Forest final objective nodes represent extraction readin
 Research/95 and source Design/Client/ScreenSpecifications.md + AssetRequirements.md define 17 screen flows, authoritative state dependencies, pending/recovery behavior, and visual/audio/animation/localization requirements. No client source or assets exist. Current source tree still has 21 Luau files and no src/client/src/shared folder.
 
 Research/84–95 are now indexed in the source Research Master Index and linked from the project dashboard/continuation plan. Research/94 begins the deeper 90-day competitor update/creator sample; top-20 creator samples and full purchase-prompt capture remain open.
+
+
+## Competitor creator discovery batch 2 — 2026-12-26
+
+Research/96 adds dated YouTube creator/video examples across ten direct horror competitors. Stronger samples now exist for 99 Nights, DOORS, Forsaken, Dandy's World, Piggy and Evade; Pressure, The Mimic and Survive the Killer remain low-confidence. A Nov 27 Thinknoodles Chapter 3 walkthrough supports Rainbow Friends Chapter 3 being playable despite a stale version tracker. This is still not a top-20-per-title census; TikTok and repeat 7/30/90-day sampling remain open.
