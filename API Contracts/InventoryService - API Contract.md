@@ -473,3 +473,12 @@ GetTransactionStatus(player, operationId) returns status, safeInventorySnapshotO
 Status values: Succeeded, AlreadyApplied, Rejected, Conflict, Pending and Unavailable. Pending/Unavailable are not definitive failure. The semantic payload fingerprint includes source service, transaction schema, canonical inputs/outputs and related entity identity; ExpectedRevision is only a concurrency precondition. A committed operation is looked up before stale revision rejection.
 
 Two-player transfers remain disabled unless InventoryService can atomically validate and commit both inventories in one service-owned critical section. No sequence of independent removals/additions is permitted.
+
+
+---
+
+## Consolidated exact transaction and cross-domain operation envelope — proposed revision 1.4 — 2026-12-26
+
+Source Research/89 consolidates all gameplay mutation tuples and the trusted interaction boundary. Shared statuses: Succeeded, AlreadyApplied, Rejected, Conflict, Pending, Unavailable. Operation fingerprint includes MatchId, UserId, OperationType/SourceService, schema version, canonical inputs/outputs and bounded related entity IDs; ExpectedRevision is only a concurrency precondition.
+
+No multi-item flow may be assembled from separate AddItem/RemoveItem calls. Resource collection, craft commit, BuildableKit placement and repair must use the shared transaction API and stable operation IDs. Pending/Unavailable retains claim/reservation and reconciles the same ID; no duplicate grant/charge/compensation.
