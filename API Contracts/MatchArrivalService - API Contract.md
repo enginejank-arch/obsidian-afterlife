@@ -369,3 +369,23 @@ MatchArrivalService depends on the public MatchBackend facade, not directly on M
 - Repository result states are translated by MatchBackend into the stable admission statuses Accepted, Rejected and Pending; internal keys, raw DataStore errors and secret tokens are never exposed.
 
 This addendum supersedes the original direct repository dependency line and any interpretation that MatchArrivalService writes the repository directly. No source changes or verification are implied.
+
+
+---
+
+## Arrival envelope and readiness milestone addendum — proposed 1.2
+
+**Status:** Proposed; owner approval pending.
+
+A durable arrival is an immutable per-player fact scoped to MatchId + TransferId + UserId + ArrivalAttemptId. Its envelope records the actual destination reserved-server identity, destination PlaceId, approved source PlaceId, arrival timestamp and durable RecordRevision. Duplicate identical arrival returns the original Accepted result; a conflicting identity is rejected. ArrivalVerified cannot be removed by a later failure event.
+
+Keep milestones distinct:
+- RosterCompleted: every roster member has a durable Accepted arrival under the approved roster policy.
+- PlayerAdmitted: this Player instance has passed destination admission.
+- ProfileLoaded: this Player's matching profile lease/session is ready.
+- MatchRuntimeReady: all required services and profiles are ready for the current MatchId/context revision.
+- Active: MatchService commits match start.
+
+The current source fires RosterCompleted before PlayerAdmitted for the final player. Consumers must subscribe before MatchArrivalService starts, and roster completion must be replayable/queryable so late subscribers cannot miss it. RosterCompleted does not mean profiles are loaded or gameplay is ready.
+
+See [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]].
