@@ -1,0 +1,401 @@
+AFTERLIFE — MatchService API Contract
+
+Module: MatchService.lua
+System: Multiplayer Foundation
+Version: 1.0
+Status: Proposed contract — implementation pending
+Depends on: MultiplayerConfig.lua, RoleService.lua
+
+---
+
+1. Purpose
+
+"MatchService" manages the authoritative lifecycle of an AFTERLIFE match.
+
+It controls:
+
+- Match initialization.
+- Match phases.
+- Preparation countdown.
+- Active survival phase.
+- Escalation.
+- Final objectives.
+- Match timers.
+- Win/loss evaluation.
+- Results.
+- Match cleanup.
+
+The server is the sole authority over match state and outcomes.
+
+---
+
+2. Match Phases
+
+The initial match lifecycle is:
+
+"Lobby → Preparation → Active → Escalation → FinalObjective → Results → Returning"
+
+Lobby
+
+- Players arrive in the reserved match server.
+- Incoming transfers are validated.
+- The authoritative roster is assembled.
+
+Preparation
+
+- Initial match setup occurs.
+- Players receive time to prepare.
+- Initial duration: 60–90 seconds.
+
+Active
+
+- Survivors gather resources.
+- Players explore and complete objectives.
+- The threat uses its abilities.
+- Day/night and environmental systems operate.
+
+Escalation
+
+- Danger increases.
+- Threat pressure increases.
+- Environmental hazards may intensify.
+- Players receive stronger survival challenges.
+
+FinalObjective
+
+- Survivors attempt the final escape objective.
+- The threat attempts to prevent completion.
+
+Results
+
+- Determine and record the match outcome.
+- Calculate eligible rewards.
+- Display results.
+
+Returning
+
+- Coordinate players returning to the Waiting Room.
+- Clean up temporary match state.
+
+---
+
+3. Match Duration
+
+Initial balancing targets:
+
+Setting| Initial target
+Preparation| 60–90 seconds
+Main match| 15–22 minutes
+
+Exact phase transitions and timer values must be configurable.
+
+Timers must use server-authoritative time.
+
+Client countdown displays are informational only.
+
+Clients must never determine when a phase ends.
+
+---
+
+4. Match Ownership
+
+MatchService owns:
+
+- Match state.
+- Match phases.
+- Match timers.
+- Match transitions.
+- Match outcome evaluation.
+- Match lifecycle coordination.
+
+Other services own their respective gameplay systems.
+
+RoleService owns role assignments.
+
+InventoryService owns inventory.
+
+ResourceService owns resource collection.
+
+ObjectiveService owns objectives.
+
+RewardService owns reward calculations and delivery.
+
+ThreatService coordinates threat-specific gameplay.
+
+MatchService must not duplicate those systems' responsibilities.
+
+---
+
+5. Constructor
+
+"MatchService.new(dependencies)"
+
+Required dependencies:
+
+- "Players"
+- "Config"
+- "RoleService"
+
+Additional gameplay services may be injected as implementation progresses.
+
+Requirements:
+
+- Validate dependencies.
+- Validate configuration.
+- Use server-authoritative time.
+- Prevent duplicate match initialization.
+- Avoid global state through "_G".
+
+---
+
+6. Match Initialization
+
+"InitializeMatch(matchData)"
+
+Initializes a match after incoming players and transfer information have been validated.
+
+Required information:
+
+- MatchId.
+- MapId.
+- Authoritative roster.
+- Prepared match information.
+- Valid role assignments.
+
+Requirements:
+
+1. Validate match data.
+2. Validate roster size.
+3. Validate unique UserIds.
+4. Validate map identifier.
+5. Confirm exactly one threat.
+6. Confirm all remaining players are survivors.
+7. Initialize match state.
+8. Initialize timers.
+9. Enter the Lobby phase.
+
+The match must not begin with an incomplete or invalid roster.
+
+---
+
+7. Phase Transitions
+
+"SetPhase(nextPhase)"
+
+Changes the authoritative match phase.
+
+Requirements:
+
+- Validate the current phase.
+- Validate the requested next phase.
+- Reject invalid transitions.
+- Prevent duplicate transition effects.
+- Record transition time.
+- Notify subscribed server systems.
+
+The phase sequence must not be controlled by client requests.
+
+---
+
+8. Match Start
+
+"StartMatch()"
+
+Begins the Preparation phase.
+
+Requirements:
+
+- Match initialization must have succeeded.
+- Required players must be present.
+- Role assignments must be finalized.
+- Required map systems must be ready.
+- Match timers must be initialized.
+
+Preparation must transition to Active when its server timer expires.
+
+---
+
+9. Match Timers
+
+The service must support:
+
+- Preparation timer.
+- Active survival timer.
+- Escalation timer.
+- Final objective timer.
+
+Requirements:
+
+- Server-authoritative timing.
+- No client-controlled timer changes.
+- Safe handling of delayed callbacks.
+- No duplicate phase transitions.
+- Timer cleanup on match termination.
+
+Exact phase durations remain configurable and subject to playtesting.
+
+---
+
+10. Win and Loss Conditions
+
+Survivor Victory
+
+Survivors win by completing the map's final escape objective.
+
+Examples:
+
+- Forgotten Valley: Complete evacuation.
+- Hollow Forest: Complete the forest escape objective.
+
+Threat Victory
+
+The threat wins by preventing successful escape before the match ends or when all survivors become incapacitated.
+
+Eliminating every survivor is not required if the objective or timer has already established a threat victory.
+
+Draw or Invalid Match
+
+A separate outcome may be required for server failure, invalid match initialization, or other exceptional conditions.
+
+These cases must not be misreported as normal survivor or threat victories.
+
+---
+
+11. Outcome Evaluation
+
+"EvaluateMatchOutcome()"
+
+Determines whether a match has reached a terminal condition.
+
+Requirements:
+
+- Use authoritative server state.
+- Verify objective completion.
+- Verify remaining survivor eligibility.
+- Verify timer expiration.
+- Prevent contradictory outcomes.
+- Prevent duplicate results.
+
+Only one terminal outcome may be committed.
+
+---
+
+12. Results
+
+"ResolveMatch(outcome)"
+
+Finalizes the match.
+
+Requirements:
+
+- Validate the outcome.
+- Stop active timers.
+- Prevent further normal gameplay actions.
+- Notify RewardService.
+- Record match results.
+- Enter Results phase.
+- Begin return coordination when appropriate.
+
+Reward calculation must not be duplicated by MatchService.
+
+---
+
+13. Disconnect Handling
+
+MatchService must account for:
+
+- Threat disconnection.
+- Survivor disconnection.
+- Multiple survivor disconnections.
+- Temporary network interruption.
+- Match server shutdown.
+
+The exact replacement, AI fallback, or match termination policy must be separately finalized.
+
+The initial design prioritizes player-controlled threats. AI threat fallback remains an optional future feature pending a final design decision.
+
+A disconnected player must not remain eligible for an outcome calculation unless the match rules explicitly allow it.
+
+---
+
+14. Public API
+
+Required functions:
+
+- "InitializeMatch(matchData)"
+- "StartMatch()"
+- "SetPhase(nextPhase)"
+- "GetPhase()"
+- "GetMatchSnapshot()"
+- "EvaluateMatchOutcome()"
+- "ResolveMatch(outcome)"
+- "HandlePlayerRemoving(player)"
+- "Destroy()"
+
+Returned snapshots must be safe copies.
+
+Internal match state must not be exposed for external mutation.
+
+---
+
+15. Security Requirements
+
+- Server owns all match state.
+- Server owns all timers.
+- Server determines phase transitions.
+- Server determines outcomes.
+- Clients cannot declare victory.
+- Clients cannot alter match duration.
+- Clients cannot change roles.
+- Clients cannot complete objectives through unvalidated requests.
+- Duplicate result submission must be rejected.
+
+---
+
+16. Testing Requirements
+
+Test at minimum:
+
+- Valid match initialization.
+- Invalid roster rejection.
+- Invalid map rejection.
+- Missing threat rejection.
+- Multiple threat rejection.
+- Preparation start.
+- Preparation timer expiration.
+- Active phase transition.
+- Escalation transition.
+- Final objective transition.
+- Survivor victory.
+- Threat victory.
+- Timer expiration.
+- All survivors incapacitated.
+- Duplicate outcome prevention.
+- Threat disconnect.
+- Survivor disconnect.
+- Match cleanup.
+- Safe match snapshots.
+- Timer cleanup.
+- Invalid phase transition rejection.
+
+---
+
+17. Implementation Status
+
+- [x] API contract documented.
+- [ ] MatchService module authored.
+- [ ] Match state machine implemented.
+- [ ] Phase timers implemented.
+- [ ] ObjectiveService integration completed.
+- [ ] RoleService integration completed.
+- [ ] Disconnect policy finalized.
+- [ ] Victory conditions implemented.
+- [ ] Results integration completed.
+- [ ] Multiplayer tests completed.
+- [ ] Approved for production.
+
+Important: This is a proposed API contract. It does not claim that MatchService.lua exists or has been implemented or tested.
+
+---
+
+AFTERLIFE — Multiplayer Foundation

@@ -1,0 +1,344 @@
+AFTERLIFE — RoleService API Contract
+
+Module: RoleService.lua
+System: Multiplayer Foundation
+Version: 1.0
+Status: Proposed contract — implementation pending
+Depends on: MultiplayerConfig.lua, MatchService.lua, PlayerDataService.lua
+
+---
+
+1. Purpose
+
+"RoleService" manages authoritative player role assignments for AFTERLIFE matches.
+
+It is responsible for:
+
+- Assigning one player-controlled threat.
+- Assigning all remaining players as survivors.
+- Fair threat selection.
+- Preventing duplicate assignments.
+- Tracking recent threat assignments.
+- Maintaining session assignment history.
+- Supporting persistent assignment history.
+- Handling player disconnections during assignment.
+
+The server is the sole authority for role selection.
+
+Clients must never select or modify their own roles.
+
+---
+
+2. Supported Roles
+
+The initial version supports:
+
+Threat
+
+Exactly one player per match.
+
+The threat role is map-dependent:
+
+- The Forgotten Valley: Disaster Controller.
+- The Hollow Forest: Warden.
+
+Survivor
+
+All remaining eligible players.
+
+Expected match composition:
+
+Match size| Threats| Survivors
+8| 1| 7
+9| 1| 8
+10| 1| 9
+11| 1| 10
+12| 1| 11
+
+The service must reject invalid match sizes.
+
+---
+
+3. Ownership Boundaries
+
+RoleService owns:
+
+- Role selection.
+- Assignment history.
+- Assignment validation.
+- Role assignment state.
+- Assignment finalization.
+
+MatchService owns:
+
+- Match lifecycle.
+- Match phases.
+- Match completion.
+
+PlayerDataService owns:
+
+- Persistent player data.
+- Long-term assignment history storage.
+
+MatchCoordinator owns:
+
+- Lobby-to-match transfer coordination.
+
+RoleService must not:
+
+- Create or destroy lobbies.
+- Reserve match servers.
+- Teleport players.
+- Determine lobby membership.
+- Trust client role requests.
+- Award rewards.
+
+---
+
+4. Constructor
+
+"RoleService.new(dependencies)"
+
+Required dependencies:
+
+- "Players"
+- "Config"
+
+Optional dependencies:
+
+- "PlayerDataService"
+- "Clock"
+- "Random"
+- Logging callback.
+
+Requirements:
+
+- Validate dependencies.
+- Use the approved shared multiplayer configuration.
+- Validate the random-number generator dependency if supplied.
+- Avoid creating duplicate assignment managers.
+- Do not use "_G" for shared state.
+
+---
+
+5. Role Assignment
+
+"AssignRoles(players, mapId, matchId)"
+
+Assigns roles for a new match.
+
+Requirements:
+
+1. Validate the player collection.
+2. Validate unique UserIds.
+3. Validate that every player is eligible and connected.
+4. Validate the match size is between 8 and 12.
+5. Validate the map identifier.
+6. Select exactly one threat.
+7. Assign every remaining player as a survivor.
+8. Validate the final assignments.
+9. Commit the assignments atomically.
+10. Record the assignment history.
+
+The service must not partially finalize an invalid assignment.
+
+Returns:
+
+- Success with the authoritative role assignments.
+- Failure with a documented reason.
+
+---
+
+6. Fair Threat Selection
+
+Threat selection must use fair random rotation.
+
+Selection priority:
+
+1. Players who have never been assigned the threat role.
+2. Players who have gone the longest without receiving the role.
+3. Players with the longest waiting time.
+
+The selection algorithm must avoid repeatedly selecting the same player when other eligible players have waited longer.
+
+Random selection may be used to resolve equivalent priority candidates.
+
+The algorithm must be deterministic under controlled test inputs.
+
+---
+
+7. Assignment History
+
+The service must track:
+
+- UserId.
+- Number of threat assignments.
+- Last threat assignment time.
+- Last threat assignment match.
+- Recent assignment history.
+
+Session history must survive between matches within the same server session.
+
+Long-term history must eventually integrate with PlayerDataService.
+
+Persistent history must not be required for the first working multiplayer prototype if persistence is not yet implemented.
+
+---
+
+8. Map-Specific Threat Assignment
+
+The assigned threat role must correspond to the selected map.
+
+Forgotten Valley
+
+Threat role:
+
+"DisasterController"
+
+Hollow Forest
+
+Threat role:
+
+"Warden"
+
+The service must reject unsupported map identifiers.
+
+Map-specific abilities belong to their respective gameplay services, not RoleService.
+
+---
+
+9. Assignment Finalization
+
+Assignments must be finalized only after the authoritative roster is validated.
+
+Once finalized:
+
+- Each player has exactly one role.
+- Exactly one player is the threat.
+- Every other player is a survivor.
+- Duplicate role assignments are rejected.
+- Client requests cannot change assignments.
+
+If a player disconnects before finalization, the service must remove that player from eligibility and revalidate the roster.
+
+If a player disconnects after finalization, MatchService handles the match lifecycle decision.
+
+---
+
+10. Public API
+
+Required functions:
+
+"AssignRoles(players, mapId, matchId)"
+
+Creates the complete role assignment.
+
+"GetPlayerRole(player)"
+
+Returns the player's current role or nil.
+
+"GetAssignments(matchId)"
+
+Returns a safe copy of finalized assignments.
+
+"IsThreat(player)"
+
+Returns whether the player has the threat role.
+
+"IsSurvivor(player)"
+
+Returns whether the player has the survivor role.
+
+"ClearAssignments(matchId)"
+
+Clears temporary assignments after the match is safely resolved.
+
+"GetAssignmentHistory(userId)"
+
+Returns a safe copy of the available assignment history.
+
+All returned tables must be protected against external mutation.
+
+---
+
+11. Security Requirements
+
+- Role assignment is server-authoritative.
+- Clients cannot choose their role.
+- Clients cannot modify assignment history.
+- Clients cannot promote themselves to threat.
+- Clients cannot change another player's role.
+- Match roster membership is validated.
+- UserIds are validated.
+- Duplicate assignments are rejected.
+- Server-only assignment state is never trusted from client payloads.
+
+---
+
+12. Error Handling
+
+Suggested internal reasons:
+
+- "InvalidPlayers"
+- "InvalidPlayer"
+- "DuplicateUserId"
+- "InvalidMatchSize"
+- "InvalidMap"
+- "InvalidMatchId"
+- "PlayerNotEligible"
+- "AssignmentAlreadyExists"
+- "AssignmentConflict"
+- "InvalidConfiguration"
+- "InternalError"
+
+Internal errors must not be exposed directly to clients.
+
+---
+
+13. Testing Requirements
+
+Test at minimum:
+
+- Eight-player assignment.
+- Ten-player assignment.
+- Twelve-player assignment.
+- Seven-player rejection.
+- Thirteen-player rejection.
+- Exactly one threat.
+- Correct survivor count.
+- Duplicate UserId rejection.
+- Disconnected player rejection.
+- Invalid map rejection.
+- Forgotten Valley role selection.
+- Hollow Forest role selection.
+- Never-assigned priority.
+- Longest-waiting priority.
+- Fair random tie-breaking.
+- Duplicate assignment prevention.
+- Assignment finalization.
+- Session history tracking.
+- Persistent history integration.
+- Safe assignment snapshots.
+- Client role manipulation rejection.
+- Cleanup after match resolution.
+
+---
+
+14. Implementation Status
+
+- [x] API contract documented.
+- [ ] RoleService module authored.
+- [ ] Assignment algorithm implemented.
+- [ ] Fairness rules tested.
+- [ ] Session history implemented.
+- [ ] Persistent history integrated.
+- [ ] MatchService integration completed.
+- [ ] Map-specific roles tested.
+- [ ] Multiplayer assignment tests completed.
+- [ ] Approved for production.
+
+Important: This document defines the intended API. It does not claim that RoleService.lua exists, works, or has passed Roblox Studio testing.
+
+---
+
+AFTERLIFE — Multiplayer Foundation
