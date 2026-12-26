@@ -18,7 +18,7 @@ This contract closes a gap between MatchService's Results/Returning phases, Rewa
 
 - MatchService alone transitions match phases and determines the authoritative terminal outcome from validated gameplay service state.
 - MatchResultsService constructs, validates, freezes and exposes the canonical immutable result. It cannot choose a winner or change match phase.
-- RewardService calculates and grants match rewards from the finalized result; it owns reward idempotency.
+- RewardPolicy calculates the immutable RewardPlan during MatchResultsService finalization; RewardService delivers persisted GrantDeliveryLedger obligations through PlayerDataService and does not recalculate from mutable match state.
 - PlayerDataService owns persistent profile mutation.
 - MatchRecordRepository owns initial LobbyPlace-to-MatchPlace transfer records and recovery state only. MatchResultsRepository owns immutable result, reward-delivery and return obligations.
 - ReturnToHubCoordinator coordinates the post-result return using the approved transfer backend and source/destination contracts; it does not call TeleportService directly or write MatchRecordRepository internals.
@@ -89,7 +89,7 @@ Required sequence:
 2. MatchResultsService receives immutable snapshots from required domain services.
 3. Validate roster and all required result fields.
 4. Finalize one canonical result ID and persist/recover it through the designated durable record owner.
-5. RewardService receives that immutable result and grants each eligible participant using its stable MatchId/UserId/reward-version idempotency key.
+5. RewardPolicy calculates the versioned RewardPlan from the immutable result; MatchResultsRepository persists the plan and per-player grant obligations; RewardService dispatches those obligations through PlayerDataService.
 6. Record reward outcomes as Succeeded, Pending or Rejected; never treat Pending as granted.
 7. ReturnToHubCoordinator begins only after result state is durably recorded or explicitly recoverable and reward state has a durable reconciliation reference.
 8. Source and destination transfer owners reconcile each player's return outcome.
