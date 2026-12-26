@@ -3,7 +3,7 @@
 **Audit date:** 26 December 2026  
 **Vault baseline:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13`  
 **Baseline inventory:** 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents.  
-**Status:** Waves 1–6 completed as bounded review passes; the full 318-document semantic audit remains in progress. Wave 5 assigned document-level dispositions to all 94 current Research Markdown documents (92 baseline plus two Wave 5 artifacts). This is not a completed claim-by-claim semantic certification of every document in the current corpus.  
+**Status:** Waves 1–7 completed as bounded review passes; the full 318-document semantic audit remains in progress. Wave 5 assigned document-level dispositions to all 94 current Research Markdown documents (92 baseline plus two Wave 5 artifacts). This is not a completed claim-by-claim semantic certification of every document in the current corpus.  
 **Execution boundary:** Vault-only documentation. The Project 001 source repository remains read-only. No source edits, tests, Studio execution, playtests, publishing or deployment.
 
 **Current repository snapshot:** `main` @ `3d33a8ff91e28baceb4ddfc77f1df4076661d9fd` contained 353 tracked files at Wave 4 start; this wave adds one Markdown workboard, bringing the branch snapshot to 354 tracked files: 316 Markdown documents and 38 SVG files. This is a Git-tracked inventory, not proof that the connected/local Obsidian vault has synchronized or that untracked settings, attachments or plugin state are represented. See SA-024.
@@ -137,7 +137,7 @@ All edits preserve the original source observations and historical material.
 6. Obtain a complete live-vault inventory and verify synchronization (SA-023/024).
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Waves 1–6 findings (including residual RewardPolicy/RewardService ownership corrections) and the 94-document Research disposition ledger are recorded; the full 318-document semantic audit remains in progress. Merged main @ be6c47a4e3968d2530d9c366eb3d0edcc2374dfd is 356 files / 318 Markdown / 38 SVG / 94 Research Markdown. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
+**Current status:** Waves 1–7 findings (including residual RewardPolicy/RewardService ownership corrections) and the 94-document Research disposition ledger are recorded; the full 318-document semantic audit remains in progress. Merged main @ be6c47a4e3968d2530d9c366eb3d0edcc2374dfd is 356 files / 318 Markdown / 38 SVG / 94 Research Markdown. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
 
 
 ## 10. Wave 5 — Research and Products organization
@@ -176,3 +176,12 @@ The 15 files changed by PR #47 were fetched from the merged branch and their Obs
 | SA-030 | P1 — corrected in Wave 6 | Inventory/Progression ownership table still assigned match reward calculation to RewardService | The table grouped calculation and idempotency under RewardService and referenced EconomyService for reward policy, while current MatchResultsRepository and RewardService contracts make RewardPolicy the calculator and RewardService delivery-only. | Split calculation and delivery into separate owner rows. RewardPolicy creates the immutable plan during result finalization; RewardService claims persisted delivery obligations through PlayerDataService. No numeric reward policy or owner-pending decision changed. |
 
 These are residual documentation references, not a change to the canonical API design. Preserve the historical source-reconciliation material; the current API contracts and P0-D/P0-E/P0-K remain the controlling proposed design.
+
+
+## 12. Wave 7 — API contract index and dependency metadata
+
+| ID | Severity | Finding | Evidence and assessment | Disposition |
+|---|---|---|---|---|
+| SA-031 | P2 — corrected in Wave 7 | Bootstrap dependency headers lagged the later source/constructor reconciliations | WaitingRoomBootstrap's top dependency list omitted MultiplayerConfig, MapVoteService, PlayerDataService, PlayerProfileSessionService and MonetizationService despite the later source reconciliation describing those constructed dependencies. WaitingRoomServer's top dependency list omitted MapVoteService and PlayerProfileSessionService despite its current constructor requiring them. | Reconciled both dependency headers to the later source records and added local revision notes. This is a documentation correction only; the MatchPlace composition remains incomplete and no runtime readiness is implied. |
+
+Wave 7 also verified that the API Contracts index contains 41 unique canonical links with zero missing or unindexed canonical documents. Four double-period filenames are explicit moved compatibility stubs, not duplicate active contracts. See [[API Contracts/AFTERLIFE API Contract Inventory and Reconciliation Ledger]]. Exact cross-contract tuple/caller/source verification remains open.
