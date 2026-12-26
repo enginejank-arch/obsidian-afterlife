@@ -277,3 +277,30 @@ No tests or playtests were performed during this design-only session.
 ---
 
 AFTERLIFE — Map Loading and Lifecycle
+
+
+---
+
+## 13. Readiness protocol alignment addendum
+
+**Addendum version:** 1.1 proposal  
+**Related document:** [[Match Gameplay Integration and Readiness Contract]]
+
+MapLoader readiness is scoped to the exact MatchId and map context revision.
+
+The service must expose a readiness snapshot with:
+- MatchId
+- MapId
+- MapVersion
+- ContextRevision
+- Status: Pending, Ready or Failed
+- Stable reason code
+- Required manifest component summary
+
+Ready requires successful template validation, clone ownership registration, required descendant/marker validation, approved container placement and complete map context construction. A clone existing in Workspace is not sufficient.
+
+MapLoader must reject a readiness query for an unknown MatchId and must never return Ready for a stale context revision. LoadMap remains idempotent for the same MatchId and canonical MapVersion. A conflicting map version for an already initialized MatchId is a stable conflict, not a second clone.
+
+MatchService may enter Preparation only after MapLoader is Ready and every required gameplay service reports Ready for the same context revision. MapLoader readiness does not imply ObjectiveService, ResourceService, ShelterService or ThreatService readiness.
+
+No implementation or verification was performed.
