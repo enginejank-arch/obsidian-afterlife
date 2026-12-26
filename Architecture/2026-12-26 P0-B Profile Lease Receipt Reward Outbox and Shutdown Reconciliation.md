@@ -283,3 +283,8 @@ The initial P0-B synthesis described a separate RewardOutboxRepository. Source R
 ## Result aggregate ownership follow-on
 
 The profile-side grant handshake now targets [[../API Contracts/MatchResultsRepository - API Contract]] as the authoritative MatchId aggregate. RewardOutboxRepository is retained as a non-authoritative future materialization option. The durable profile delta + GrantId/fingerprint tombstone remains atomic within PlayerDataService; MatchResultsRepository acknowledges Applied only after that profile-side confirmation.
+
+
+## Dedicated role-fairness store boundary correction — 26 December 2026
+
+Current source RoleService uses a separate RoleHistoryStore backed by AFTERLIFE_RoleHistory_v1; it does not store role fairness history in PlayerDataService. See [[2026-12-26 P0-B Role History Persistence Ownership Reconciliation]] and [[../API Contracts/RoleHistoryStore - API Contract]]. The PlayerDataService per-UserId profile FIFO/lease protocol does not automatically apply to RoleHistoryStore. RoleHistoryStore remains a separate single-writer fairness domain with its own per-user version and per-match claim/commit protocol. Its M_<MatchId> tombstone retention is an owner decision.
