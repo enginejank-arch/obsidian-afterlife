@@ -85,3 +85,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[33 - V1 Release Gate Traceability and Evidence Ledger]] — maps every V1 gate to source/design evidence, current status, missing integration/configuration/operations evidence, and the closed human-playtest gate.
 
 - [[34 - Cross-Platform Creator Enablement and Content Safety Design]] — maps YouTube, TikTok, and Roblox content roles to Afterlife; documents creator prerequisites, privacy/rights/moderation, and a deferred attribution model.
+
+- [[35 - 2027 Experiment Readiness and Measurement Contract Design Only]] — translates Research/16's 12 experiment ideas into blocked prerequisites, metric definitions, guardrails, and explicit no-testing status.
