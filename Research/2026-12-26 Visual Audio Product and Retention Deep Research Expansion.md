@@ -148,7 +148,7 @@ These are high-priority prototype candidates, not measured winners:
 
 ## 5. Productization: what can safely move into Products
 
-The separate Products proposal note is [[AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]]. It contains eight visual-forward and four audio-forward proposals with production briefs, risks, validation and approval gates.
+The separate Products proposal note is [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]. It contains eight visual-forward and four audio-forward proposals with production briefs, risks, validation and approval gates.
 
 **Hard boundary:** paid products must not provide threat abilities, cooldown reduction, stronger shelters, extra lives, inventory capacity, objective shortcuts, resource multipliers, faster crafting, better visibility, quieter movement or clearer threat information. No cosmetic can alter hitbox readability or communicate false gameplay state. Earnable equivalents and gameplay-critical clarity must remain available without payment.
 
@@ -294,5 +294,5 @@ No test should begin before the complete, operational build and the project's ow
 - [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
 - [[Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]]
 - [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]
-- [[Products/AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]]
+- [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]
 - [[AFTERLIFE - Unified Knowledge Map]]
