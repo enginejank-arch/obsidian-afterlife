@@ -63,3 +63,16 @@ Snapshot envelope adds ProtocolVersion, SnapshotType, MatchId, MapId/MapVersion,
 MatchStatusRequest is restricted to the invoking Player's own RequestId/OperationId or approved safe domain snapshots. It cannot query arbitrary UserIds or hidden participant state. Reconnect obtains fresh snapshots and re-queries outstanding operations; it never creates replacement IDs because of timeout.
 
 See [[../Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]].
+
+
+---
+
+## Ping and item-use route readiness clarification — proposed revision 1.2
+
+**Status:** Proposed; owner approval pending.
+
+Ping routes to [[PingService - API Contract]] only when the PingService is constructed, ready and enabled by the pinned map/role policy. PingService is communication-only and never advances objectives or reveals hidden positions.
+
+ItemUse routes to a named UseItemCoordinator only when an item definition has an explicit approved effect owner, operation tuple and accessibility/fairness contract. Until then, generic ItemUse is disabled/rejected; no client-supplied item effect is executed.
+
+TrustedInteractionAdapter is the only server-side route from a client world-interaction intent to ObjectiveService/ResourceService/CraftingService/ShelterService. ThreatAbility and AttemptEscape use their dedicated owning services.
