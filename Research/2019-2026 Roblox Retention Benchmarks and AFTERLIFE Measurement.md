@@ -245,3 +245,17 @@ Current primary documentation:
 - Retention cohorts: https://create.roblox.com/docs/production/analytics/retention
 - Discovery signals and source attribution: https://create.roblox.com/docs/discovery
 - Roblox June 2026 discovery update: https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
+
+
+## 12. Year-end 2026 retention and discovery update
+
+Roblox's June 2026 announcement expanded Recommended for You measurement from a seven-day view to a 28-day view, including D1, D2–7 and D8–28 signals. Its Q3 2026 filing says recommendations were further refined with personalization and age-cohort signals; about 40% of weekly RFY top-100 games by impressions were created in the previous three months.
+
+GameAnalytics' 2026 Roblox report covers 500+ games with at least 1M MAU over Aug 2025–July 2026. It reports median game-level D1 10.3%, D7 1.6%, D30 0.5%; D1 P25 8.4%, P90 15.9%, P99 22.2%; D7 P25 1.0%, P99 9.1%; D30 P25 0.3%, P99 4.7%; median session length 9.8 minutes, P90 14.7 and P99 21.1. Unreported percentiles are intentionally omitted. This is an established-game sample, not a new-game or asymmetric-horror-specific cohort.
+
+Roblox's December 2026 Replay reports 130M+ DAU, 90B+ hours engaged, 476M daily avatar updates and average monthly activity across roughly 18 newly tried experiences and 26 total experiences. Roblox's Q3 2026 SEC filing separately reports 138M DAU for the quarter. Keep the Replay headline and SEC quarterly average distinct because they are different reporting constructs.
+
+**Additional sources:**
+- Roblox 2026 Replay: https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
+- Roblox Q3 2026 8-K: https://s27.q4cdn.com/984876518/files/doc_downloads/2026/11/RBLX-Q3-2026-8-K.pdf
+- GameAnalytics 2026 Roblox Benchmark: https://www.gameanalytics.com/reports/2026-roblox-report
