@@ -640,3 +640,10 @@ Current MatchArrivalService does not support same-MatchPlace reconnect; a dedica
 Added source [[88 - AFTERLIFE Immutable Match Result Reward Outbox and Per-Player Return Ledger Source-Aligned Data Model]]. Current source confirms ResolveMatch grants before committing Outcome/Results, RewardService returns only a batch boolean after possibly partial grants, profile tombstones lack payload fingerprints, and no ReturnToHubCoordinator exists.
 
 The design proposes one MatchResultsRepository aggregate per MatchId containing immutable Result + RewardPlan, per-player GrantDeliveryLedger and ReturnLedger. Result/plan are committed before Results; profile grants are applied under the current lease; return is per-player and confirmed by lobby arrival. No implementation/tests occurred.
+
+
+## Visual/audio product portfolio and current evidence — 2026-12-26
+
+Primary feature destination: [[Products/AFTERLIFE Visual and Audio Product Portfolio]] (8 visual + 4 audio feature packages with P0/P1 priorities and acceptance checks). These are proposed experience features, not automatically paid items or approved implementation.
+
+Latest source refresh: [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]]. Public Roblox platform metrics are context only; actual AFTERLIFE D1/D7/D30 remains unmeasured. The separate cosmetic monetization proposal remains subject to explicit owner approval. The existing design-only execution boundary remains unchanged.
