@@ -79,3 +79,21 @@ All item IDs, metadata, quantities and costs are server-defined. Clients cannot 
 - [ ] Production approval.
 
 No code was authored and no tests were run.
+
+
+---
+
+## Revision 1.1 reconciliation and consumer result rules
+
+The main InventoryService contract now includes the atomic transaction API and its exact outcome tuple. This addendum is the detailed mutation rule set; if wording conflicts, the stricter all-or-nothing and same-operation replay rule applies.
+
+Additional constraints:
+- The operation ledger stores a canonical payload fingerprint and original result, not only an OperationId marker.
+- The ledger key includes MatchId and UserId. OperationId must be namespaced by source domain and generated server-side.
+- A duplicate retry with an identical payload returns AlreadyApplied and the original result. Reusing an operation key with a changed expected payload returns Conflict.
+- A retry with a stale expected revision is checked for an existing operation before returning revision Conflict, so a committed transaction is never misreported as uncommitted.
+- The final inventory candidate is validated as a whole. No intermediate partial-removal state is externally observable.
+- A two-player transfer is one service-owned in-memory commit boundary. It is not implemented as two queued independent inventory transactions.
+- Pending operation records survive normal per-match cleanup until a recovery owner has explicitly resolved or preserved the obligation.
+
+**Exact status tuple remains proposed:** `status, safeSnapshotOrNil, operationResultOrReason`. No implementation, tests or production approval are implied.
