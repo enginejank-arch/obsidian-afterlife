@@ -231,7 +231,7 @@ Research/87 defines the policy/result boundary:
 - Infrastructure uncertainty remains Pending/RecoveryPending, not player forfeit.
 - AtLeastOneEscaped determines the team outcome, but each participant's individual outcome remains distinct.
 - Threat forfeit after approved disconnect grace can determine SurvivorVictory without falsely marking every survivor Escaped.
-- RewardPolicy calculates from the immutable finalized result; RewardService queues all eligible participant grants durably before return coordination.
+- RewardPolicy calculates the immutable RewardPlan during MatchResultsService finalization; MatchResultsRepository durably records every participant GrantDeliveryLedger obligation before return coordination. RewardService delivers those persisted obligations.
 - QueuedDurably is not Applied.
 
 
