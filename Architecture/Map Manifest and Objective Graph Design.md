@@ -342,3 +342,10 @@ Source Research/91 and three source-side YAML design drafts were added:
 - Design/Maps/SharedCatalog.manifest.yaml
 
 Both map drafts pin candidate objective IDs/dependencies, regions, resources, shelter zones, interactions, extraction markers and threat catalog IDs. SharedCatalog lists candidate item/buildable/recipe IDs. Every unresolved numeric or asset value remains explicit TBD. All files are marked design-only/runtimeReady=false and are not consumed by MapLoader.
+
+
+---
+
+## Final objective vs individual escape semantics — 2026-12-26
+
+Research/91 manifests now explicitly mark the final objective as extraction readiness only. The legacy MapLoader/ObjectiveService IsFinalEscape attribute is a compatibility projection, not proof that any player escaped. Individual escape must be committed per UserId by EscapeCoordinator -> SurvivorStateService. The current source still exposes one FinalEscapeComplete/SurvivorEscapeComplete boolean; this is a known source/contract mismatch and both map YAML drafts remain runtimeReady=false until the source contract is reconciled.
