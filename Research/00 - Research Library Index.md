@@ -32,6 +32,7 @@ This index groups the research corpus by the question it answers. For current re
 - [[Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update]]
 - [[Research/AFTERLIFE Product Validation Swarm Workboard]]
 - [[Research/AFTERLIFE Visual Audio Product Experiment Plan]]
+- [[Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan]] — earlier validation framework retained for historical continuity.
 - [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
 - [[Products/AFTERLIFE Visual and Audio Product Portfolio]]
 - [[Products/AFTERLIFE Visual and Audio Product Specifications]]
