@@ -64,3 +64,5 @@ Prioritize concepts with: (a) an understandable 5-second hook, (b) a satisfying 
 
 
 - [[2026-12-26 Deep Research Addendum - Roblox YouTube TikTok and Retention]] (eight-year cross-platform quantitative dataset, late-2026 Roblox chart/playtime leaders, TikTok gaming signals, YouTube Gaming/Shorts evidence and Top 50 audit queue)
+
+- [[2026-12-26 Top 10 Competitor Audit - Evidence Batch 01]] (partial evidence records for 2026 annual top-ten experiences: dated updates, catalog prices, creator samples and public activity proxies)
