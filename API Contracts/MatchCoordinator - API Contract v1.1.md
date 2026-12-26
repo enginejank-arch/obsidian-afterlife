@@ -89,3 +89,10 @@ src/server/Services/MatchCoordinator.lua
 src/server/Services/MatchBackend.lua
 
 The coordinator is constructed by WaitingRoomBootstrap with the shared Config object. Both published PlaceIds remain zero sentinels, so startup intentionally fails closed until real values are supplied.
+
+
+## Recovery ownership addendum — static review 2026-12-26
+
+The current start/transfer watchers are process-local bounded loops. They stop after configured reconciliation windows or process destruction, and no startup enumeration/recovery queue is present in the inspected source. Define durable discovery of unresolved transfer records across Waiting Room server restarts, operator visibility, lease ownership, retry disposition, and terminal closure. A local watcher is an execution mechanism, not durable recovery ownership. Coordinate with TRANSFER-003 and existing TRANSFER-001 / LOBBY-005. See `04 - Research/23 - Transfer Recovery and Lobby Commitment Static Review.md`.
+
+No source edits or tests were performed.
