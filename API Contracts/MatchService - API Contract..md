@@ -514,3 +514,16 @@ Current source ResolveMatch calls legacy AwardMatchRewards before committing Out
 Whether Finalizing is a public MatchService phase or an internal substate requires owner approval. MatchService remains the only phase/winner authority.
 
 See [[../Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]].
+
+
+---
+
+## Canonical participant outcome and policy input — proposed revision 1.8
+
+**Status:** Proposed; owner approval pending.
+
+MatchService must consume SurvivorStateService.GetOutcomeSnapshot as the canonical roster participant state. It must not maintain a duplicate ActiveSurvivorCount or infer all survivor escapes from ObjectiveService.FinalEscapeComplete.
+
+SurvivorVictoryPolicy.Evaluate(snapshot, policyVersion) and DisconnectPolicy.Evaluate(snapshot, disconnectEvent, policyVersion) are explicit versioned dependencies. Pending disconnect/infrastructure recovery blocks result finalization. Exact AtLeastOneEscaped/threshold/forfeit semantics remain owner decisions.
+
+See [[../Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]].
