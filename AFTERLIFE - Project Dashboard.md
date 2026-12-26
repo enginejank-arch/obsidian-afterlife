@@ -771,3 +771,8 @@ Added source [[97 - AFTERLIFE Roblox Content Maturity Horror Safety Chat Complia
 ## 63. V1 map encounter beat sheets — 2026-12-26
 
 Added source [[98 - AFTERLIFE V1 Map Encounter Beat Sheets Objective Pacing and Threat Counterplay]] and two source map encounter-flow drafts. Both maps now have phase-by-phase gameplay beats, required/optional objective separation, threat ability counterplay and resource/shelter region placement. Extraction readiness remains separate from each survivor's individual escape. Numeric tuning and assets remain TBD.
+
+
+## 64. V1 readiness master gate register — 2026-12-26
+
+Added source [[99 - AFTERLIFE Ordered V1 Readiness Gates Dependency Register and Human Playtest Entry Criteria]] and Design/Operations/V1ReadinessGate.md. G0 repository/source baseline is complete; G1 design/owner approval is in progress; G2–G7 are not complete; G8 is design-only; G9 human playtest is blocked. Human playtest entry requires a fully functional, operational and monetized V1 plus explicit owner authorization. No testing or implementation occurred.
