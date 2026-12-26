@@ -315,3 +315,10 @@ Added [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Rec
 ## Research continuation — competitor update and creator evidence refresh (2026-12-26)
 
 Added [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh]]. It supplements the existing completed 50-rank/44-distinct competitor baseline and Research/94/96 creator samples with fresh first-party Roblox page snapshots and one official verified studio devlog. Public visits/current players/video views remain public activity signals, not private retention or revenue.
+
+
+## Research continuation — competitor shop and monetization patterns (2026-12-26)
+
+Added [[Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern Audit Batch 2]]. This batch compares publicly observable shop structures across 99 Nights in the Forest, DOORS, Pressure and Forsaken. First-party experience-page evidence is separated from secondary shop/pass trackers; current prices and availability are not treated as authoritative. AFTERLIFE proposals prioritize cosmetics and lobby-only purchasing while explicitly flagging paid revives, escape continuation, threat power, resource multipliers and other competitive advantages as high-risk. Product categories, IDs, prices, grants and policies remain owner-pending.
+
+**Next ordered work:** (1) continue first-party catalog verification where accessible; (2) complete remaining competitor shop audit; (3) continue static source/API drift audit for service contracts not yet reconciled; (4) maintain asset brief/cue registry deduplication; (5) keep private metrics and owner decisions marked Unknown/Pending. No source changes, tests or runtime activity.
