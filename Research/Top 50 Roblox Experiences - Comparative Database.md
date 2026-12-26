@@ -518,3 +518,29 @@ See source Research/81 for per-title sources, update dates, shop examples, creat
 - Speed Run 4's paid flight/coils/levelpacks may undermine intended skill progression.
 - Restaurant Tycoon 2's save-recovery improvements are a useful reliability pattern for AFTERLIFE.
 - Public activity and creator views are snapshots, not private retention or revenue.
+
+
+---
+
+# Dated title-level audit batch 10 — curated ranks 46–50 — 2026-12-26
+
+Survive the Killer (rank 50) was previously audited in Research/74 and is cross-referenced; four new title audits are added. This completes all 50 ranked positions in the curated list. Six titles repeat across ranks, leaving 44 distinct experiences.
+
+| Rank | Title | Official page/update snapshot | Shop evidence | Creator evidence | Caveat |
+|---:|---|---|---|---|---|
+| 46 | Theme Park Tycoon 2 | Official page updated Dec 24; 1.6B visits, ~2.7K active; Winter Update Dec 23–30 dynamic snow/guests/new rides | Secondary Dec 26: 5 passes, 898 Robux total; build/plot options; 15 products | Kosii Dec 23: 10.7K views | Products secondary |
+| 47 | Build A Boat For Treasure | Official page updated Dec 5; 5.2B visits, ~10K–11.7K active | Secondary: 4 passes, 1,250 Robux total; gold multiplier and character skins; group perks separate | No current sample | Sparse update/event evidence |
+| 48 | Mad City: Chapter 2 | Official page current description; 2.62B visits, ~86–215 active; Dec 5 update snapshot | Secondary: weapons, SWAT, Double XP, VIP cash capacity | Official channel sample is 3–4 years old | Low current activity and sparse creator evidence |
+| 49 | Epic Minigames | Official metadata 2.3B visits, ~1K–2K active, Dec 22–24 update; 141 minigames, 12 daily letters | Secondary Dec 20: 10 passes, 99–899 Robux; 75 products; coins/controller chance/rewards | Insightspeep Dec 23: 2.1K | Roblox page endpoint returned unavailable on one retrieval |
+| 50 | Survive the Killer | Official page Dec 26 snapshot; asymmetric survivor/killer rescue loop | Secondary Dec 13: 4 passes, 31 products | See Research/74 | Reused from Research/74 |
+
+See source Research/82 for per-title URLs, event dates, pass details, creator evidence and AFTERLIFE implications.
+
+## Batch 10 maintenance notes
+
+- Theme Park Tycoon 2's passes expand build capability/plots; this is creative convenience rather than combat power.
+- Build A Boat group perks (health/TNT/gold) are separate from paid passes; do not conflate them.
+- Mad City has low current activity and sparse recent creator content; don't infer why.
+- Epic Minigames' Christmas badge says purchased letters do not count, a positive earned-participation pattern.
+- Survive the Killer is reused from Research/74.
+- The curated Top 50 list contains 50 ranked positions but six repeated titles, so the completed audit covers 44 distinct experiences.
