@@ -88,3 +88,14 @@ Roblox Creator Docs include economy, funnel, journey, and custom events. AFTERLI
 
 Source:
 - https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/analytics/event-types.md
+
+## Discovery, analytics, and creator acquisition
+
+The official Creator Docs Discovery page describes Recommended for You as retrieval followed by personalized ranking. Social and external sharing can help consideration during retrieval, but ranking measures behavior from users organically acquired through Recommended for You. Exact signal weights and formulas are not published.
+
+The current documented signal families include play-through, first-play bounce, play days, playtime, intentional co-play, qualified sessions, spend days, and Robux spent. Build a truthful first-session experience and social rematch loop before scaling external acquisition.
+
+Sources:
+- https://github.com/Roblox/creator-docs/blob/main/content/en-us/discovery.md
+- https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/analytics/index.md
+- See [[11 - Roblox Discovery and TikTok Growth Strategy]] for TikTok channel design and attribution.
