@@ -111,3 +111,8 @@ These checks validate the cited source publications, definitions and denominator
 ## Wave 11 follow-up — claim-level source verification
 
 The document-level disposition gate remains complete for all 94 current Research Markdown records. Wave 11 verified seven high-impact Roblox/retention/benchmark sources against their published pages and corrected the Roblox Replay time-window wording. The remaining Research work is broader claim-by-claim provenance, denominator, freshness and definition validation across the corpus; see [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]].
+
+
+## Post-Wave 11 disposition-ledger count
+
+The Research corpus now contains 95 Markdown documents: 92 baseline documents, the two Wave 5 artifacts (review note and disposition ledger), and the Wave 11 source-verification delta. The ledger now includes R-095 for the Wave 11 note. The 95/95 status is document-level classification only; claim-level source verification across the corpus remains in progress.
