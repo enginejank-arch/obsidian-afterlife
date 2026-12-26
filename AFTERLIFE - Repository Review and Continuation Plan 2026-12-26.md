@@ -464,7 +464,7 @@ The earlier continuation queue described ResourceService, ThreatService, RewardS
 - ResourceService's claim/grant/commit sequence needs to be reconciled with the same inventory transaction/idempotency model.
 - ShelterService's placement reservation and craft/inventory handoff still needs a single agreed commit/compensation protocol.
 - RewardService's durable grant protocol depends on PlayerDataService/EconomyService APIs that still require reconciliation.
-- Match Gameplay Integration and Readiness Contract still lists the match result/return-to-hub contract, map manifests/objective graphs and owner decisions as open.
+- Match Gameplay Integration and Readiness Contract is present. A separate MatchResults and ReturnToHub contract is also present; both require integration reconciliation with MatchRecordRepository, MatchBackend and LobbyService. Map manifests/objective graphs and owner decisions remain open.
 - The approved project dashboard and individual contracts must continue to distinguish proposed, authored, reviewed, tested and production-approved states. Under the current directive, testing and production approval remain out of scope.
 
 ### 13.5 Future ideas — preserve as proposals, not requirements
@@ -477,8 +477,10 @@ The earlier continuation queue described ResourceService, ThreatService, RewardS
 
 These ideas are additions for later evaluation only. Existing ideas and unresolved decisions must not be removed.
 
-### 13.6 Immediate next artifact
+### 13.6 Immediate next artifact — authored
 
-The next design artifact should be an **Inventory, Progression and Economy Ownership Reconciliation** document. It should compare the existing PlayerDataService, InventoryService, EconomyService, ReceiptHandler, RewardService, CraftingService, ResourceService and ShelterService contracts; identify conflicting or underspecified APIs; propose one-way ownership and transaction boundaries; and list owner decisions separately. Do not author Lua runtime modules, run tests, open Studio or deploy under the current no-implementation directive.
+[[Inventory, Progression and Economy Ownership Reconciliation]] has now been authored. It compares the existing PlayerDataService, InventoryService, EconomyService, ReceiptHandler, RewardService, CraftingService, ResourceService and ShelterService contracts; identifies the missing atomic InventoryService transaction/idempotency surface, the PlayerDataService/EconomyService envelope mapping gap, the ReceiptHandler bootstrap lifecycle gap, and the already-existing MatchResults/ReturnToHub contract's integration work. It records proposed boundaries and owner decisions without approving them.
+
+The next design pass should reconcile InventoryService's atomic transaction API against its three match-local consumers, then map EconomyService's typed mutations to PlayerDataService's durable transaction envelope. Do not author Lua runtime modules, run tests, open Studio or deploy under the current no-implementation directive.
 
 **Review outcome:** The project has moved beyond the initial five gameplay service contracts. The next bottleneck is cross-service transaction and persistence coherence, followed by content manifests and terminal match recovery. No runtime code was implemented or tested in this review.
