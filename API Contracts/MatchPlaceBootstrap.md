@@ -444,3 +444,18 @@ MatchRecordRepository remains separate and owns initial lobby-to-match transfer 
 The complete MatchPlace graph must construct one MatchResultsRepository shared by MatchResultsService, RewardService and ReturnToHubCoordinator. It must also construct one ReturnTransferBackend transport adapter. LobbyPlace requires a separate ReturnArrivalService that validates return admission through the same MatchResultsRepository aggregate before LobbyService restores membership.
 
 MatchRecordRepository remains the initial lobby-to-match transfer owner only. MatchResultsRepository owns result/reward/return facts. No dual-writer or separate authoritative RewardOutboxRepository is allowed in the proposed V1 graph.
+
+
+---
+
+## Environmental, interaction and communication service graph — proposed revision 1.8
+
+**Status:** Proposed; owner approval pending.
+
+The complete MatchPlace graph must include:
+- MapHazardService as the sole environmental state owner;
+- TrustedInteractionAdapter as the validated client/world interaction boundary;
+- PingService if voice-independent pings are enabled in the approved manifest;
+- ThreatService routes environmental effects to MapHazardService, character effects to CombatService and structure damage to ShelterService.
+
+These modules are absent from current source. A generic UseItemCoordinator is not required until approved item-use definitions exist; no arbitrary item-use remote is enabled by default.
