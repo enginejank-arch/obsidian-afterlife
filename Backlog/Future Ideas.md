@@ -195,3 +195,14 @@ These are design/backlog items only. They do not authorize new gameplay implemen
 - **Map preflight manifest:** One server-side preflight report combining marker structure, objective schema/graph, roster feasibility, required map assets, and map content version.
 
 These are design ideas only. They do not authorize new gameplay behavior or implementation.
+
+
+## Match outcome recovery and contract hygiene — deferred design queue
+
+- **Disconnect consequence state machine:** Per-user Observed/Resolving/Applied/FailedRetryable state; ensure a retry never decrements survivor count twice and policy failures remain recoverable.
+- **Durable cleanup ledger:** Track objective cleanup, role assignment cleanup, role-history finalization, map destruction, and other teardown steps independently; surface unresolved durable work to recovery operations.
+- **Role selection reconciler:** Discover and reconcile stale Pending/Committed match-selection records after process restart, with explicit lease/ownership and operator disposition rules.
+- **Canonical contract registry:** Identify one current contract per module; label historical drafts superseded and link them to the current source-reconciled contract. Preserve archive history rather than deleting it.
+- **No-testing archive annotation:** Historical test checklists remain preserved as historical text but are never treated as an active workflow or authorization.
+
+These are design backlog items only; no behavior or implementation is authorized.
