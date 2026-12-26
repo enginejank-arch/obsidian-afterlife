@@ -162,3 +162,18 @@ PlayerDataService profile tombstone stores GrantId + fingerprint + applied profi
 QueueMatchRewards must preserve every eligible locked-roster participant, including departed users. It returns QueuedDurably only when every participant obligation is durably recorded or the partial queue result is explicitly Pending and recoverable. It may not report batch success after silently skipping one participant.
 
 The current AwardMatchRewards method is a legacy source path and must not be treated as the future immutable-result/outbox API. No source implementation is authorized here.
+
+
+---
+
+## Exact RewardPolicy and durable queue tuples — proposed revision 1.2 — 2026-12-26
+
+Source Research/87 and API Contracts/Match Outcome Policies define:
+- RewardPolicy.Calculate(finalizedResult, rewardDefinitionVersion) -> status, grantEnvelopesOrNil, reason.
+- RewardService.QueueMatchRewards(finalizedResult) -> QueuedDurably | AlreadyQueued | Pending | Conflict | Unavailable, batchSnapshotOrNil, reason.
+- GetGrantStatus(matchId, userId, rewardDefinitionVersion) -> status, grantSnapshotOrNil, reason.
+- ReconcilePendingGrants() -> status, summaryOrNil, reason.
+
+Only immutable finalized results and locked roster snapshots may be used. Ordinary rewards require Active start. Components are base participation plus validated role-specific contribution and individual outcome; no raw damage/AFK farming. Disconnected eligible participants remain in the same grant calculation. Pre-start abort gets no normal win/loss/reward; consolation is owner decision.
+
+QueuedDurably means every eligible grant is durably recoverable, not that all profile balances are updated. Partial outbox persistence returns Pending and preserves stable GrantIds. Numeric values/weights/caps remain owner decisions.
