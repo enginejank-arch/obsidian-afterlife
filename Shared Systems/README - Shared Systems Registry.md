@@ -1,6 +1,6 @@
 # Shared Systems — Registry and Adoption Catalog
 
-This is the portfolio-wide entry point for reusable systems, standards and contracts. The catalog is intentionally conservative: a topic is not a shared system merely because more than one game might eventually need it.
+This is the portfolio-wide entry point for reusable systems, standards and contracts within the **Development Intelligence Vault**. The current game project is **Ruin Season** (formerly Afterlife). The catalog is intentionally conservative: a topic is not a shared system merely because more than one game might eventually need it.
 
 ## Registry
 
@@ -13,6 +13,10 @@ This is the portfolio-wide entry point for reusable systems, standards and contr
 | SH-005 | Cross-game identity/profile and persistence | Not yet promoted; Project 001 contracts remain game-scoped | Candidate | None |
 | SH-006 | Cross-game UI/input/accessibility foundations | Not yet promoted; Project 001 design remains game-scoped | Candidate | None |
 | SH-007 | Cross-game asset, audio and animation pipelines | Not yet promoted; Project 001 production specs remain game-scoped | Candidate | None |
+
+## Development Intelligence Vault
+
+[[Development Intelligence/Official Project Rename and Development Intelligence Policy]] governs extraction of reusable code, systems, mechanics, research, production workflows and lessons from Ruin Season and future projects. Preserve project provenance and classify each item as directly reusable, adaptable pattern, project-specific case study, or not transferable without redesign.
 
 ## What qualifies as shared
 
