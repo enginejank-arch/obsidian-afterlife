@@ -140,3 +140,8 @@ The API Contracts folder contains 41 canonical contract/addendum documents, four
 ## Wave 8 inventory transaction reconciliation
 
 SA-032 corrected the stale five-argument inventory transaction sketch to the canonical seven-argument envelope and added ShelterService's exact BuildableKit consumption call. ResourceService and CraftingService consumer tuples were cross-checked. This is contract/documentation alignment only; runtime call-site verification and the full API crosswalk remain open.
+
+
+## Wave 9 profile and shutdown ownership
+
+SA-033 clarifies that PlayerProfileSessionService.BeginShutdown is a participant-local hook, while ShutdownCoordinator owns global shutdown order and PlayerDataService performs exact lease-token release after queue drain. The ProfileSessionService constructor alias and source call sites still require verification; no source changes or operational claims were made.
