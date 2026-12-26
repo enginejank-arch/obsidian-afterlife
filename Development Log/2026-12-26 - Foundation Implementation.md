@@ -496,3 +496,16 @@ Added `04 - Research/22 - Source to Runtime Integration and Content Dependency M
 - GAMEPLAY-001: shared survivor systems, both threat kits, and client UI are absent from the tracked source tree.
 
 Updated dashboard, research index, and Future Ideas. This is a source-to-runtime design inventory; no source files were changed and no tests, Studio, runtime execution, playtesting, deployment, or publishing occurred.
+
+
+## Transfer recovery and lobby commitment static review — 2026-12-26
+
+Reviewed MatchBackend, MatchCoordinator, MatchArrivalService, LobbyService, MapVoteService, WaitingRoomServer, LobbyPolicy, and MultiplayerConfig.
+
+Added `04 - Research/23 - Transfer Recovery and Lobby Commitment Static Review.md`:
+- TRANSFER-002: player retry leases lack unique cross-process owner fencing while TeleportAsync can yield.
+- TRANSFER-003: LaunchRequested is ambiguous after a crash and lacks a durable safe-recovery/operator disposition.
+- TRANSFER-004: TeleportInitFailed is mapped through process-local UserId state without an event-correlated attempt identity.
+- LOBBY-006: voluntary leave/disconnect during Transferring changes in-memory membership while durable transfer roster stays frozen.
+
+Updated MatchBackend, LobbyService, MatchCoordinator contract addenda, dashboard, research index, and Future Ideas. No game source code changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete and unverified.
