@@ -1012,3 +1012,8 @@ Added [[Architecture/2026-12-26 P0-F Lobby Configuration Map Vote and MapLoader 
 ## 2026-12-26 — P0-G MatchService source drift audit
 
 Added [[Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect Source Drift Audit]]. This records exact MatchService constructor, phase, reward, disconnect and shutdown behavior and the remaining contract alignment. The canonical result aggregate and individual escape ownership remain design targets. Source remains unmodified; no tests, Studio execution or playtests.
+
+
+## 2026-12-26 — MatchService API contract reconciled
+
+Updated [[API Contracts/MatchService - API Contract..]] with exact source constructor, initialization, phase, reward, disconnect and cleanup behavior plus target V1 result/reward/return ownership boundaries. The addendum does not claim production readiness. Owner policies remain pending; source repository remains read-only.
