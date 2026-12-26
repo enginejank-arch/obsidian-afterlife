@@ -52,3 +52,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[18 - Match Runtime Reward and Monetization Static Review]] — MatchPlace bootstrap gap, startup cancellation, immutable reward idempotency, settlement visibility, empty monetization catalog, objective adapter/content dependencies, and process-restart transfer recovery.
 
 - [[19 - Admission Profile and Objective Graph Static Review]] — admission worker teardown race, reconnect-safe profile load ownership, objective roster feasibility, failed prerequisite propagation, and final-escape validation.
+
+- [[20 - Match Outcome and Cleanup Integrity Static Review]] — disconnect retry suppression, cleanup completion masking, durable role-history finalization, and legacy contract drift.
