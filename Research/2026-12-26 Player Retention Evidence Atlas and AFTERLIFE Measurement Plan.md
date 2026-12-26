@@ -293,3 +293,26 @@ Attach context fields where appropriate: experience version, platform/device cla
 ### Evidence boundary
 
 This note contains public platform documentation and a proposed AFTERLIFE measurement plan. It does not contain AFTERLIFE's private analytics, observed retention rates, causal experiment results or guaranteed discovery weights. Those require actual game telemetry and mature cohorts.
+
+
+## Current Creator Hub discovery interpretation — refreshed 26 December 2026
+
+The current Roblox Discovery documentation distinguishes recommendation acquisition from other acquisition sources:
+
+- Recommended for You ranking is based on behavior from players who organically joined through the Home Recommended for You surface.
+- Engagement from ads, curation, friends, search, social media and other sources can help a game enter consideration, but those cohorts are not counted in the RFY ranking stage described by the documentation.
+- The currently published signal list includes play-through rate, first-play bounce rate, play days per user (D1, D2–7 and D8–28 periods), playtime per user, intentional co-play days, qualified play sessions, spend days and Robux spent per user.
+- Roblox says the signals work together and can change; the documentation does not publish a permanent fixed weighting formula.
+- Similar-experience benchmark games are for comparison only and do not themselves affect RFY ranking.
+
+### AFTERLIFE analytics implementation consequence
+
+Every acquisition/retention report should preserve source attribution. Never combine all new users into one RFY cohort and then attribute the result to recommendation ranking. For every cohort, record first-play date, source, platform, experience version, first-session completion, return days, session quality, intentional co-play and progression milestones. Keep product conversion and spend metrics in a separate panel from the core retention panel.
+
+### Product-to-retention evidence caution
+
+A cosmetic buyer may already be more engaged before purchasing. A higher D7/D30 return rate among buyers is not proof that the cosmetic caused retention. Analyze purchasers and non-purchasers as separate observational segments, and use randomized exposure or a suitable controlled design when estimating causal effect. Never make essential play or competitive fairness conditional on purchase.
+
+### Additional current official source
+- Roblox Creator Hub, Discovery (current page): https://create.roblox.com/docs/discovery
+- Roblox Creator Hub, Retention (current page): https://create.roblox.com/docs/production/analytics/retention
