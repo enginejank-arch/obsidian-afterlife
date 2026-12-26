@@ -250,3 +250,12 @@ See `04 - Research/19 - Admission Profile and Objective Graph Static Review.md`.
 - [ ] CONTRACT-001: legacy unversioned MatchService and RoleService contracts conflict with canonical v1.1 source-reconciled contracts and need explicit archive/superseded labels.
 
 See `04 - Research/20 - Match Outcome and Cleanup Integrity Static Review.md`. No game source changes, tests, runtime execution, or playtesting occurred.
+
+
+### Profile lease and transaction idempotency review — 2026-12-26
+- [ ] DATA-002: JobId-only SessionLock does not fence an already-yielding old heartbeat from a newer reconnect/release generation; design a unique durable lease token.
+- [ ] DATA-003: Reward transaction replay checks only transaction Type, not immutable grant payload; changed payload can be reported as duplicate success.
+- [ ] MON-003: Purchase receipt replay checks ProductId, not immutable grant/catalog version; changed benefit can be hidden by duplicate success.
+- [ ] DATA-004: profile dynamic maps are shallow-cloned without schema/cardinality/size validation and idempotency ledgers have no bounded storage/retention design.
+
+See `04 - Research/21 - Profile Lease and Transaction Idempotency Static Review.md`. Source unchanged; no tests or runtime execution.
