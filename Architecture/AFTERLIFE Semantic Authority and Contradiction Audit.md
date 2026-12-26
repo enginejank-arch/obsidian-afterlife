@@ -110,7 +110,7 @@ All edits preserve the original source observations and historical material.
 | Templates | 5 | Knowledge template and filing standards reviewed | Check template consistency, mandatory/optional fields and examples |
 | Cross-cutting | All 316 | Authority and lifecycle spot-checks | Complete semantic overlap/contradiction matrix and metadata conformance ledger |
 
-**Completion gate:** do not mark the 315-document semantic audit complete until every Markdown document has a recorded review disposition (reviewed/no issue, finding ID, historical, index/template, or explicitly out of scope), all findings have an owner/status, and a final cross-document reconciliation has been performed.
+**Completion gate:** do not mark the 316-document semantic audit complete until every Markdown document has a recorded review disposition (reviewed/no issue, finding ID, historical, index/template, or explicitly out of scope), all findings have an owner/status, and a final cross-document reconciliation has been performed.
 
 
 ## 8. Canonical navigation and evidence links
