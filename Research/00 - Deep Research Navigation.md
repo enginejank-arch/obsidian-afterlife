@@ -140,3 +140,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## HUD tactical readability and team flow concept pack — 26 December 2026
 - [[Design/Client/AFTERLIFE HUD Concepts - Tactical Readability and Team Flow]] — eight additional concepts covering threat telegraphs, objective ownership/handoff, contextual interactions, team separation awareness, objective dependencies, phase transitions, shared-resource commitment and alert prioritization. Proposal only; conditional on approved mechanics, authoritative state and fairness/accessibility review.
+
+
+## HUD spatial awareness and decision support concept pack — 26 December 2026
+- [[Design/Client/AFTERLIFE HUD Concepts - Spatial Awareness and Decision Support]] — HUD-31–HUD-38: sound-direction confidence, line-of-sight state, route memory, personal noise footprint, objective trade-offs, team visibility freshness, attention budgeting and action outcome receipts. Design proposals only; dependent on approved gameplay, privacy and authoritative state contracts.
