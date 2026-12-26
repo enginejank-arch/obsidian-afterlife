@@ -26,7 +26,7 @@ For AFTERLIFE, the strongest synthesis is **social asymmetric horror with a clea
 | 2023 | Roleplay, anime, battlegrounds, survival and creator-native experiences remained important. | YouTube reported more than 110M views for gaming videos with “cozy” in the title during 2023. Cozy and horror show that gaming audiences seek different emotional modes. | TikTok's first dedicated gaming trend report formalized gaming as entertainment, identity and community. It highlighted edits, creator participation, humor, challenges and gaming as a lifestyle. | Give players both tension and decompression: safe planning, social downtime, then escalating danger. |
 | 2024 | Social competition, fashion/identity, horror and collection remained visible. Roblox experiences increasingly served as cultural spaces as well as games. | YouTube reported over 500M views for analog-horror-related videos Jan–Aug 2024. Roblox's Dress to Impress-related video coverage and Minecraft's 1.5T all-time YouTube views showed the power of expressive systems and adaptable play. | Trend cycles rewarded fast-to-understand, remixable formats, nostalgia and creator participation. | Make roles, threat silhouettes, objective states and map landmarks readable in a vertical crop and on a phone. |
 | 2025 | Roblox reported 88.7B hours engaged, 50M+ daily searches and 274M daily avatar updates. Grow a Garden and Steal a Brainrot reached record concurrent peaks; 99 Nights in the Forest showed demand for co-op survival. | Roblox-related videos crossed 1T all-time views on YouTube. YouTube reported 13B+ FNAF-related views from Jan 1–Sep 25, 2025, and documented long-form lore, Let's Plays and animations. | Roblox appeared in one of every five game-related TikToks globally in July/August 2025, per Roblox Replay. | Creator reach is a real channel, but the game must convert the first visit into a satisfying match and return reason. |
-| 2026 | Roblox Replay reported 130M+ DAU, 90B+ hours, Brookhaven leading total hours, and action/shooter/RPG growth. Players explored about 18 new experiences and played about 26 monthly; avatar appearance updates reached 476M/day. | Horror gaming remained year-round culture; creator formats include Let's Plays, lore analysis, original animation and group reactions. | Gaming video and Live culture continued to scale; treat third-party TikTok Live estimates as external estimates, not official platform facts. | Players rotate between many games. Reduce queue friction, teach through play, and deliver the advertised fantasy immediately. |
+| 2026 | Roblox Replay reported 130M+ DAU, 90B+ hours, Brookhaven leading total hours, and action/shooter/RPG growth. Players explored about 18 new experiences and played about 26 monthly; avatar appearance updates reached 476M/day. | Horror gaming remained year-round culture; YouTube's 2025 report documented 13B+ FNAF-related views Jan–Sep 2025 and creator formats including Let's Plays, lore analysis, original animation and group reactions. | Hatchet/GameSquare estimated 2.5B TikTok Live gaming hours watched in H1 2026 (+96% YoY), 5T short-form gaming views and 613M Roblox Live gaming hours. These are third-party estimates, not TikTok first-party statistics. | Players rotate between many games. Reduce queue friction, teach through play, and deliver the advertised fantasy immediately. |
 
 ## Hard numbers: what is actually comparable?
 
@@ -48,6 +48,9 @@ For AFTERLIFE, the strongest synthesis is **social asymmetric horror with a clea
 | Roblox 2026 DAU | 130M+ | Platform-wide Replay figure | Verified by Roblox |
 | Roblox 2026 engaged hours | 90B+ | Platform-wide Replay figure | Verified by Roblox |
 | Roblox avatar updates, 2026 | 476M/day | Appearance updates, not unique players | Verified by Roblox |
+| TikTok Live gaming, H1 2026 | 2.5B hours watched | Hatchet/GameSquare third-party measurement; +96% YoY | Third-party estimate |
+| TikTok short-form gaming, H1 2026 | 5.0T views | Hatchet/GameSquare third-party estimate | Third-party estimate |
+| Roblox on TikTok Live, H1 2026 | 613M hours watched | Hatchet/GameSquare game-category estimate | Third-party estimate |
 
 **Do not compare** views, hours watched, visits, CCU and unique players as though they were the same unit. Platform definitions and geography/time windows matter. A video view is not a game session; a visit is not a unique user; peak CCU is not retention.
 
@@ -115,6 +118,8 @@ For AFTERLIFE, the strongest synthesis is **social asymmetric horror with a clea
 - What's Next 2021 (North America PDF): https://sf16-sg.tiktokcdn.com/obj/eden-sg/tpslsslojpt/WhatsNext_NA.pdf
 - Play everywhere: mobile gamers on TikTok, 4 May 2022: https://ads.tiktok.com/business/en-US/blog/play-everywhere-mobile-gamers-tiktok
 - What's Next: Gaming Trend Report, 12 July 2023: https://newsroom.tiktok.com/whats-next-gaming-2023?lang=en
+- TikTok Mobile Gaming Whitepaper 2024: https://ads.tiktok.com/business/library/TikTok_Mobile_Gaming_Whitepaper_2024.pdf
+- Hatchet / GameSquare TikTok Live for Gaming H1 2026 (third-party estimates): https://www.nasdaq.com/press-release/gamesquares-hatchet-publishes-tiktok-live-gaming-h1-2026-report-2026-11-13
 - What's Next trend reports: https://www.tiktok.com/business/en/whats-next
 
 ## Method and caveats
