@@ -291,3 +291,10 @@ AFTERLIFE implications:
 - Dandy's World official 1.0 cinematic trailer: https://www.youtube.com/watch?v=MDhGjithpig
 
 **Audit limitation:** This is a spot audit, not the full 50-title catalog/shop/update/creator sample. Current in-game shop contents and exact prices were not captured. Repeat snapshots and exact source records remain required before pricing or cadence decisions.
+
+
+## 10. Product proposal layer
+
+The curated [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] promotes eight visual-forward and four audio-forward candidates into a reviewable proposal layer. These are not approved live products; ProductIds/PassIds, prices, grant payloads and release dates remain unassigned. The proposal preserves the EconomyService contract's cosmetic-only boundary, with no paid combat power, required-objective access or paid random rewards.
+
+The catalog's analytics plan separates product funnel metrics from D1/D7/D30 retention and explicitly warns against interpreting purchaser/non-purchaser differences as causal retention lift.
