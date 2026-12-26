@@ -3,11 +3,11 @@
 **Version:** 1.0  
 **Status:** Proposed contract — implementation pending  
 **System:** Match Results / Progression  
-**Dependencies:** MatchService finalized result, PlayerDataService, EconomyService (proposed), Config
+**Dependencies:** MatchResultsRepository finalized Result/RewardPlan/GrantDeliveryLedger, PlayerDataService, Config/clock/logger as required
 
 ## 1. Purpose and ownership
 
-RewardService calculates and requests match-earned progression grants from a finalized immutable MatchService result. It does not own purchase receipts, shop catalog, paid entitlements or match outcome calculation.
+RewardService owns durable delivery of grants from the immutable RewardPlan and GrantDeliveryLedger. MatchResultsService finalizes the immutable Result; the pure, versioned RewardPolicy calculates the RewardPlan during finalization. RewardService does not recalculate from mutable MatchService snapshots. It does not own purchase receipts, shop catalog, paid entitlements or match outcome calculation.
 
 EconomyService owns currency policy and durable currency mutations. PlayerDataService owns durable profile persistence. ReceiptHandler owns paid purchase receipt processing. RewardService must not register MarketplaceService.ProcessReceipt or reuse PurchaseId for match rewards.
 
@@ -26,9 +26,11 @@ RewardService accepts only a server-authored immutable result containing MatchId
 
 It must reject client-submitted result payloads and mutable MatchService tables.
 
-## 4. Reward calculation
+## 4. RewardPolicy calculation boundary
 
-Proposed categories:
+The pure, versioned RewardPolicy is invoked by MatchResultsService during immutable result finalization. It calculates the RewardPlan from the finalized participant snapshot and approved RewardDefinitionVersion. RewardService receives that persisted plan for delivery; it does not calculate, recalculate or mutate reward semantics.
+
+Proposed categories (subject to owner-approved policy):
 - Participation baseline.
 - Match completion.
 - Role-specific contribution.
@@ -37,7 +39,7 @@ Proposed categories:
 - Survivor escape or threat objective outcome.
 - First-time progression milestones where separately configured.
 
-Calculation is versioned by RewardDefinitionVersion. A result can be recalculated only under an explicit migration/recovery policy; it cannot silently change after grants are committed.
+A result's RewardPlan cannot silently change after grants are committed. Any migration/recovery recalculation requires an explicit versioned policy and owner approval.
 
 ## 5. Idempotent grant protocol
 
@@ -58,14 +60,15 @@ A player leaving before grant completion does not cancel the durable grant. A se
 ## 6. API proposal
 
 - RewardService.new(dependencies)
-- CalculateRewards(finalizedResult)
-- GrantMatchRewards(finalizedResult)
+- QueueMatchRewards(finalizedResult) -> QueuedDurably | AlreadyQueued | Pending | Conflict | Unavailable
+- DispatchPendingGrants()
+- GetGrantStatus(matchId, userId, rewardDefinitionVersion)
 - GetGrantStatus(matchId, userId, rewardDefinitionVersion)
 - ReconcilePendingGrants()
 - GetRewardSummary(matchId)
 - Destroy()
 
-The calculation API may be pure, but grant APIs must be durable and idempotent. Exact tuple shapes and profile transaction semantics require PlayerDataService reconciliation.
+RewardPolicy.Calculate(finalizedResult, rewardDefinitionVersion) is a separate pure API owned by the result-finalization path. RewardService APIs are delivery-only, durable and idempotent. Exact tuple shapes and profile transaction semantics are defined by the PlayerDataService and MatchResultsRepository contracts.
 
 ## 7. Abuse and economy safety
 
