@@ -131,3 +131,8 @@ Static source inspection of MatchRuntimeService.lua confirms:
 The target contract requires lifecycle generation/cancellation, pre-start roster-loss handling, a durable abort/result + return path, post-yield roster/profile revalidation, and cleanup of partial initialization. MatchResultsRepository is the proposed durable owner of Result + RewardPlan + GrantDeliveryLedger + ReturnLedger; a separate RewardOutboxRepository is not the V1 authority.
 
 The hard-coded five-second retry and Kick-only failure path are current source behavior, not approved production policy.
+
+
+## Source reconciliation addendum — 2026-12-26
+
+P0-I confirms MatchPlaceBootstrap currently does not construct MatchRuntimeService or subscribe to MatchArrivalService.RosterCompleted. The runtime service therefore has no current bootstrap caller through the roster-completion path. A target RosterAdmissionCoordinator (or equivalent explicit lifecycle owner) must subscribe before arrival Start, validate one-time complete-roster context, wait for all profile sessions, hold players in non-interactive staging, then initialize the map/objective/role/runtime dependency graph with generation fencing and partial cleanup. Do not treat the existing MatchRuntimeService contract or module as operationally integrated merely because its source exists.
