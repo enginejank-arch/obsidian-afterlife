@@ -316,3 +316,15 @@ Deferred design ideas only; no implementation or testing authorized.
 - **Evidence-backed release gates:** Require each V1 gate to link to a concrete artifact or observation; do not infer operational readiness from source-authored code or static review.
 
 Deferred design ideas only; no implementation or testing authorized.
+
+
+## New ideas — purchase integrity and profile data safety
+
+- **One canonical grant schema:** Version DeveloperProduct grant definitions and use the same strict validator for catalog startup and durable fulfillment. Unknown fields fail closed; unsupported fields cannot be silently ignored.
+- **Receipt grant fingerprint:** Persist PurchaseId, ProductId, catalog revision, canonical grant fingerprint, and fulfillment state together. Duplicate success requires exact identity; a changed grant becomes a durable conflict requiring operator disposition.
+- **Profile ledger integrity envelope:** Validate every key/value and nested record before use, with per-map and whole-profile size budgets. Distinguish corrupt profile data from transient DataStore failures.
+- **Idempotency-preserving repair:** Quarantine malformed ledger entries and require audited recovery; never truncate or discard purchase/reward transaction evidence to fit a size limit.
+- **Receipt diagnostic correlation:** Distinguish callback exceptions from ordinary persistence rejections and record bounded, sanitized correlation details.
+- **Exact lease and worker fencing:** Durable lease token/generation plus exact Player instance mapping for profile renew/release/mutation; worker tokens for profile loading.
+
+Deferred design ideas only; no implementation or testing authorized.
