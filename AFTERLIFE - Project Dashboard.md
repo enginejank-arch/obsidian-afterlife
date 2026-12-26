@@ -520,3 +520,12 @@ New/refined findings DATA-009–DATA-015 and SHUTDOWN-002 cover same-JobId lease
 Source status correction: PlayerDataService is wired into both place bootstraps through PlayerProfileSessionService. The current implementation does perform JobId/expiry checks for economy mutations, but JobId is not a unique lease fence; RenewSession and ReleaseProfile remain weaker. This does not make MatchPlace gameplay runtime integrated.
 
 No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 33 — MatchBackend transfer monotonicity and attempt ownership
+
+Reviewed current game main blobs: MatchBackend `d4d8e581b1ebe3cde596a06b159c9cc747c73732`, MatchCoordinator `f920868092cd3fde3b323773463f258792b4d814`, MatchArrivalService `d1b75d94b0f9542351466e307cba886d647515c4`. Created `04 - Research/50 - MatchBackend Transfer Monotonicity, Attempt Ownership, and Restart Recovery Review.md` and `API Contracts/MatchBackend - Transfer Attempt Ownership and Monotonic Recovery Contract.md`.
+
+New/refined findings TRANSFER-008–TRANSFER-014: full-launch and retry exception handlers can downgrade Completed to Pending; TeleportInitFailed lacks exact attempt correlation; retry leases lack unique claim tokens/generations; backend/coordinator yielding workers can continue after Destroy; process-local watchers do not provide restart discovery; and ambiguous/retry-exhausted states lack a durable operator disposition. The design makes Completed absorbing, separates StartToken from per-attempt identity, defines dispatch ambiguity, and adds durable recovery indexing.
+
+No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
