@@ -989,3 +989,14 @@ Added source Research/77 and the vault Top 50 database appendix for curated rank
 AFTERLIFE implications: no paid weapons or combat kits, readable threat telegraphs/counterplay, visible voice-independent rescue, free seasonal participation without Robux-linked event pressure, accessible horror cues and accurate playable-content announcements. Rainbow Friends Chapter 3 source discrepancy is explicitly flagged.
 
 **Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — Competitor Top 50 title-level audit batch 6
+
+Added source Research/78 and the vault Top 50 database appendix for curated ranks 26–30. New audits: The Strongest Battlegrounds, Shindo Life, All Star Tower Defense [OG], Tower Defense Simulator and Pet Simulator 99. Unique title-level coverage is now 27/50, with 23 remaining.
+
+AFTERLIFE implications: no paid combat power or early access to competitive abilities; all required utility earnable; shared objectives credit solo and group contribution fairly; hazard telegraphs and recovery; deterministic cosmetic reward paths; no paid automation, resource multipliers or inventory capacity. Pet Simulator 99's solo-equal shared objective contribution is a useful social/co-op pattern.
+
+**Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
