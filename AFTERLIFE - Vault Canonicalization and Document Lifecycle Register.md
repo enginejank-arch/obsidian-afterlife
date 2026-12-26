@@ -2,7 +2,7 @@
 
 **Purpose:** maintain one navigable source of truth across the portfolio while preserving provenance, avoiding duplicate authorities and preventing proposals from masquerading as approved requirements.
 
-**Inventory baseline:** the 26 December 2026 canonicalization pass verified 363 tracked files, including 299 Markdown documents. Treat counts as dated snapshots, not permanent totals.
+**Original inventory baseline:** the initial 26 December 2026 canonicalization pass verified 363 tracked files, including 299 Markdown documents. This is historical. The latest verified refresh on 26 December 2026 records 344 tracked files and 306 Markdown documents; see [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for the exact ref and scan scope. Treat counts as dated snapshots, not permanent totals.
 
 ## Authority layers
 
@@ -73,6 +73,10 @@ A topic is shared only when it has a stable reusable responsibility, versioned c
 ## Latest structural audit
 
 See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for the dated repository inventory, complete index-coverage results for Research/Architecture/API Contracts/Generated Asset Packs, selected navigation checks, corrections and remaining whole-vault validation work.
+
+## Latest structural and link-integrity status
+
+The latest full recursive wiki-link scan covered all 306 Markdown documents: zero unresolved targets and zero ambiguous basename collisions. All five legacy `Untitled` paths are referenced compatibility stubs, not empty notes; preserve them unless a backlink-aware migration is approved. Four API contract filenames have a double-period naming inconsistency and are candidates for controlled cleanup. The three numbered top-level folders remain legacy navigation entry points. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for exact inventory, index coverage and limitations.
 
 ## Maintenance checklist
 
