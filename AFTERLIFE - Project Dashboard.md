@@ -964,3 +964,8 @@ Added [[Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Defin
 ## 2026-12-26 — P2 cross-modal asset dependency matrix
 
 Added [[Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production Matrix]] and indexed it in Creative Production & Code Index and Deep Research Navigation. It connects authoritative gameplay events to existing model, visual, animation, VFX, audio, HUD and accessibility assets without creating duplicate IDs or claiming binary assets exist.
+
+
+## 2026-12-26 — P0 lobby foundation and map voting reconciliation
+
+Added [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] and [[API Contracts/MapVoteService - API Contract]]. Updated LobbyPolicy, LobbyService, WaitingRoomServer, MultiplayerConfig and Bootstrap contract addenda. The review records the provisional AllReady policy, required MapId, no-vote behavior, stale vote timer risk, and the absence of public/between-match vote contexts. Source remains unchanged.
