@@ -162,3 +162,10 @@ ShutdownCoordinator must preserve the MatchResultsRepository aggregate (immutabl
 **Status:** Proposed; owner approval pending.
 
 ShutdownCoordinator preserves MatchResultsRepository's Result + RewardPlan + GrantDeliveryLedger + ReturnLedger aggregate and any in-flight ReturnTransferBackend attempt identities. ReturnArrivalService is a destination-side consumer and does not own durable state. MatchRecordRepository initial-transfer records remain separately preserved. Unknown return outcomes remain Pending/RecoveryRequired; shutdown never marks a return complete.
+
+
+## PlayerProfileSessionService participant registration — proposed revision 1.3
+
+Register the single PlayerProfileSessionService instance as one shutdown participant. Its `BeginShutdown(deadlineContext)` is a participant callback only; it does not own global BindToClose, the global deadline, participant order or lease release. ShutdownCoordinator owns those responsibilities and invokes the hook once under its idempotent BeginShutdown operation. PlayerDataService performs exact token-fenced profile writes/releases after the accepted per-user queue is drained. No second ProfileSessionService instance or competing release path may be created.
+
+The shorter `ProfileSessionService` dependency label in some consumer contracts must be cross-checked against constructor injection to prove it is the same PlayerProfileSessionService instance; this ledger records the name-alias check as open until source call sites are verified.
