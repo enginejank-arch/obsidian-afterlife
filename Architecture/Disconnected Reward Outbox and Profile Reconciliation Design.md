@@ -8,7 +8,7 @@
 
 ## Decision summary
 
-Recommend a durable per-participant reward outbox that survives departure from the MatchPlace server. RewardService records immutable grant obligations independently of the player's active profile session. A future dispatcher applies each grant through PlayerDataService only while that service owns the current profile lease, then acknowledges the outbox record.
+This note preserves a separate durable per-participant outbox as an alternative/future materialization option. The current V1 proposal keeps the canonical Result, RewardPlan, GrantDeliveryLedger and ReturnLedger in MatchResultsRepository. RewardService only dispatches those persisted obligations through PlayerDataService when the participant has a valid profile lease. A separate queue may materialize the canonical ledger for scale, but must not become a competing authority.
 
 This preserves a single profile writer, avoids writing into a profile owned by another server, and removes the unsafe dependency on PlayerRemoving listener order.
 
