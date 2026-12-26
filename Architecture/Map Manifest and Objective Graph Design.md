@@ -330,3 +330,15 @@ No map templates/assets are currently authored.
 ## Threat effect and environment ownership — 2026-12-26
 
 Research/90 adds MapHazardService as a missing domain owner for environmental state (weather, water, temporary route hazards, power/lighting and cleanup). ThreatService orchestrates abilities but cannot mutate character health, shelter health, objective graph or map geometry directly. Character effects route to CombatService, structure damage to ShelterService, environmental effects to MapHazardService. All effect envelopes bind MatchId, MapVersion, ability definition version, target domain/ID and canonical fingerprint.
+
+
+---
+
+## Versioned map manifest draft set — 2026-12-26
+
+Source Research/91 and three source-side YAML design drafts were added:
+- Design/Maps/ForgottenValley.manifest.yaml
+- Design/Maps/HollowForest.manifest.yaml
+- Design/Maps/SharedCatalog.manifest.yaml
+
+Both map drafts pin candidate objective IDs/dependencies, regions, resources, shelter zones, interactions, extraction markers and threat catalog IDs. SharedCatalog lists candidate item/buildable/recipe IDs. Every unresolved numeric or asset value remains explicit TBD. All files are marked design-only/runtimeReady=false and are not consumed by MapLoader.
