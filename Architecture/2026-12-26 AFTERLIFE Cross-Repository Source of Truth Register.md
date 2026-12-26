@@ -234,3 +234,8 @@ Added [[Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shu
 ## Order 5 progress — immutable result, reward and return authority
 
 Added [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] and [[../API Contracts/MatchResultsRepository - API Contract]]. Source Research/88 recommends one MatchResultsRepository aggregate per MatchId for immutable Result, immutable RewardPlan, mutable GrantDeliveryLedger and mutable ReturnLedger. This is the proposed V1 authority; the separate RewardOutboxRepository is now explicitly a future materialization alternative only. MatchRecordRepository remains the initial lobby-to-match transfer owner. A return transport adapter/facade and destination policy remain unresolved.
+
+
+## Order 5 progress — exact result and return tuples
+
+Added [[Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]], [[../API Contracts/ReturnTransferBackend - API Contract]] and [[../API Contracts/ReturnArrivalService - API Contract]]. Proposed contract addenda define MatchService's Finalized/AlreadyFinalized/Pending/Conflict result commit behavior, RewardPolicy as pure plan calculation, RewardService as grant delivery only, per-player ReturnLedger attempts, and destination-confirmed completion. Current source still lacks all result/return modules and does not implement this flow.
