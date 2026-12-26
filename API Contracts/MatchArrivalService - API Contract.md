@@ -186,7 +186,7 @@ Temporary/unresolved result:
 
 "Pending", nil, reason
 
-Admission snapshots must contain only the minimum data MatchRuntime needs. They must not expose StartToken, internal repository keys, credentials or unrelated player data.
+Admission snapshots must contain only the minimum data MatchService needs. They must not expose StartToken, internal repository keys, credentials or unrelated player data.
 
 ---
 
