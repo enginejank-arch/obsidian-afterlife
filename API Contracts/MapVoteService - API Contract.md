@@ -57,3 +57,26 @@ Implemented in src/server/Services/MapVoteService.lua. WaitingRoomServer exposes
 - Public matchmaking auto-starting a vote at the correct point in lobby fill.
 - Private group vote continuity between completed matches.
 - Anti-collusion policy for coordinated vote manipulation.
+
+
+## Static source reconciliation — 2026-12-26
+
+Status clarification: Source module exists on `main`; current behavior was statically reviewed. Runtime integration and operational behavior remain unverified.
+
+Exact source observations:
+- Constructor requires Players and LobbyService; Clock and Random are optional and default to os.clock and Random.new().
+- StartVote clears prior MapId before opening a new vote.
+- CastVote replaces the caller's previous vote.
+- GetVoteSnapshot exposes aggregate counts only, not per-user selections.
+- FinalizeVote filters votes against current lobby membership.
+- No-vote finalization sets Finalized=true and SelectedMapId=nil, returning NoVotes. The host can start a new vote because StartVote permits replacing a finalized vote.
+- CancelVote removes the in-memory state, but the reviewed WaitingRoomServer/LobbyService lifecycle does not invoke it on lobby closure.
+- Destroy clears all vote records.
+
+### Required lifecycle follow-up
+
+The service should receive an idempotent lobby-closed lifecycle notification and call CancelVote for that lobby. Cancellation must be serialized against FinalizeVote or use a generation token so a deferred finalizer cannot commit after cancellation. This is a missing lifecycle integration, not a missing CancelVote API.
+
+The source also stores vote state only in memory. A process restart discards active votes; no persistence requirement has been approved.
+
+No source code, tests, runtime behavior, Studio settings, or deployment were changed.
