@@ -4,7 +4,9 @@
 
 ## How to use this index
 
-- Use the batch title as a navigation label, not as proof that all proposed assets were generated.
+See [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] for the difference between a written brief, a generated preview, an owned/licensed source asset, an imported Roblox asset and a runtime-integrated asset.
+
+- Use the full batch title as a navigation label, not as proof that all proposed assets were generated. Batch numbers repeat across different categories and are not globally unique asset IDs.
 - Record individual stable asset IDs and provenance only when an actual asset exists.
 - Keep written prompts, generated previews, editable source, licensed deliverables and imported Roblox assets distinct.
 - Check [[Art/README - Art and Models]], [[Audio/README - Audio Design]] and [[Products/README - Products]] for production authority and lifecycle gates.

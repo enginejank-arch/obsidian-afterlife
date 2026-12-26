@@ -3,6 +3,8 @@
 **Scope:** AFTERLIFE characters, threats, props, equipment, landmarks, environments, materials, visual identity and asset build specifications. These are Project 001 production records, not portfolio-wide art standards.
 
 ## Canonical specifications
+- [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]]
+
 - [[Art/AFTERLIFE 3D Model Asset Catalog and Build Specifications]]
 - [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
 - [[Art/AFTERLIFE Wave A Individual Model Design Sheets]]

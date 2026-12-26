@@ -2,6 +2,9 @@
 
 **Scope:** AFTERLIFE product proposals, production planning, written asset briefs and validation. This is not a live store catalog and is not a portfolio-wide product standard.
 
+## Product authority and type separation
+- [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] — separates feature packages, cosmetic proposals, production briefs, written asset packs and actual integrated assets.
+
 ## Current product authority and candidate portfolio
 - [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — curated set of 8 visual and 4 audio candidate packages.
 - [[Products/AFTERLIFE Visual and Audio Product Specifications]] — current detailed specifications, dependencies, acceptance criteria, risks and telemetry.
@@ -11,9 +14,12 @@
 
 ## Historical / supporting specifications
 - [[Products/AFTERLIFE Visual and Audio Product Specification Pack]] — retained detailed supporting pack; not the current authority. Where wording or status differs, use the newer current specifications and owner decisions.
-- [[Products/AFTERLIFE Visual and Audio Product Specifications]] — current specification authority for the selected 12 candidate packages.
 - [[Research/AFTERLIFE Product Validation Swarm Workboard]] — validation workstream tracking.
 - [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — hypotheses, metrics and experiment design.
+
+## Feature packages versus monetization candidates
+
+The 8 visual + 4 audio packages in the Product Portfolio are experience-quality features, not automatically paid products. The proposed cosmetic catalog is a separate optional presentation-only proposal set. The Wave 2 file contains 11 selected production briefs drawn from that proposal pool; it is not an additional 11-item live catalog. No IDs, prices, entitlements, grants or monetization scope are approved.
 
 ## Generated asset briefs
 - [[Products/Generated Asset Packs/README - Generated Asset Packs]] — index of written asset-generation batches.
