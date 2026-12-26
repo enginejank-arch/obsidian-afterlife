@@ -1,0 +1,335 @@
+AFTERLIFE — MatchArrivalService API Contract
+
+Module: MatchArrivalService.lua
+System: MatchPlace admission and transfer validation
+Version: 1.0
+Status: Proposed contract — implementation pending
+Depends on: MatchRecordRepository.lua, Players, DataStoreService-backed durable match records
+
+---
+
+1. Purpose
+
+"MatchArrivalService" is the server-side admission authority for players arriving at a reserved AFTERLIFE match server.
+
+It is responsible for:
+
+- Reading server-provided join metadata.
+- Validating the source place and experience.
+- Validating the current reserved-server identity.
+- Resolving the authoritative match and transfer record.
+- Verifying roster membership.
+- Recording each accepted arrival idempotently.
+- Rejecting unauthorized, duplicate-conflict or mismatched arrivals.
+- Keeping unvalidated players out of active match gameplay.
+
+It does not own lobby membership, matchmaking, role assignment, map loading, player progression or rewards.
+
+---
+
+2. Ownership Boundaries
+
+MatchBackend owns:
+
+- Match preparation.
+- Transfer launch state.
+- Durable transfer records.
+- Roster-level transfer completion.
+- Reconciliation across source and destination servers.
+
+MatchRecordRepository owns:
+
+- Durable match record reads.
+- Concurrency-safe record transitions.
+- Per-player arrival writes.
+- Record schema and version handling.
+
+MatchArrivalService owns:
+
+- Destination-side join validation.
+- Admission decisions.
+- Arrival reporting.
+- Idempotent per-player admission state.
+
+MatchPlaceBootstrap owns:
+
+- Construction and lifecycle of destination-side services.
+- Initialization before match gameplay accepts players.
+- Registration of PlayerAdded and PlayerRemoving handlers.
+- Controlled startup failure behavior.
+
+MatchRuntime owns:
+
+- Match gameplay after admission.
+- Role assignment and match state.
+- Map and objective lifecycle.
+- Match completion and results.
+
+---
+
+3. Constructor
+
+"MatchArrivalService.new(dependencies)"
+
+Required dependencies:
+
+- "Players"
+- "MatchRecordRepository"
+- "Config"
+- "Clock"
+
+Optional dependencies:
+
+- "Logger"
+- "OnArrivalAccepted"
+- "OnArrivalRejected"
+
+Requirements:
+
+- Validate dependencies and configuration.
+- Require explicit LobbyPlaceId and MatchPlaceId configuration.
+- Require an allowlist of approved source PlaceIds.
+- Require a server-side clock.
+- Do not accept client-supplied Player identity.
+- Do not create another MatchBackend or MatchRecordRepository.
+- Do not start match gameplay before admission initialization succeeds.
+
+---
+
+4. Server-Side Join Data
+
+Use "Player:GetJoinData()" on the server to retrieve join metadata.
+
+The destination must validate:
+
+- "SourceGameId" matches the current experience GameId.
+- "SourcePlaceId" is an approved source place, initially the configured LobbyPlaceId.
+- "TeleportData" exists and has the expected schema.
+- "TeleportData.SchemaVersion" is supported.
+- "TeleportData.MatchId" is a valid identifier.
+- "TeleportData.TransferId" is a valid identifier.
+
+Roblox documents that GetJoinData provides source game/place information and teleport data for server-initiated teleports, but teleport data can still be abused by exploiters. Treat MatchId and TransferId only as lookup hints. They do not grant admission.
+
+Never read client-side GetLocalPlayerTeleportData as the admission authority.
+
+Never accept currency, inventory, role, entitlement, roster, or permission values from TeleportData.
+
+---
+
+5. Reserved Server Identity
+
+The destination must verify server-side:
+
+- "game.PrivateServerId" is not empty.
+- "game.PrivateServerOwnerId" equals 0, indicating a reserved server rather than a player-owned VIP server.
+- The durable match record's "ReservedServerId" exactly matches "game.PrivateServerId".
+- The durable record's "PlaceId" matches "game.PlaceId".
+
+Roblox documents that DataModel.PrivateServerId matches the ReservedServerId used to route to the reserved server and remains constant across server instances for that reserved server. DataModel.JobId identifies the running server instance and can change after a restart.
+
+Record JobId as operational diagnostic metadata only. Do not substitute JobId for ReservedServerId.
+
+---
+
+6. Match Record Lookup
+
+"MatchRecordRepository:GetMatchForArrival(matchId, transferId)"
+
+Returns a validated durable match record or a stable failure reason.
+
+The record must prove:
+
+- MatchId and TransferId match.
+- LobbyId and StartAttemptId are present.
+- PlaceId matches the current place.
+- ReservedServerId matches the current server.
+- Transfer state permits arrival.
+- Match state has not been cancelled or finalized in a way that rejects new arrivals.
+- The UserId belongs to the authoritative roster.
+- The record schema version is supported.
+
+A missing, malformed, mismatched, expired-by-approved-policy or definitively revoked record must not authorize admission.
+
+An unavailable repository is not proof that the player is unauthorized or that the transfer failed. Keep the player unadmitted in a safe staging state while the bounded recovery policy is applied. Do not spawn the player into active match gameplay while validation is unresolved.
+
+---
+
+7. Player Admission
+
+"ValidateAndRecordArrival(player)"
+
+Canonical sequence:
+
+1. Validate the Player instance and current connection.
+2. Read Player:GetJoinData() on the server.
+3. Validate SourceGameId and SourcePlaceId.
+4. Parse and validate the non-secret TeleportData correlation fields.
+5. Validate current server reserved identity.
+6. Retrieve the authoritative durable match record.
+7. Verify exact match, transfer, destination and roster membership.
+8. Atomically record arrival for this UserId.
+9. Return a sanitized admission result.
+10. Notify MatchRuntime only after the durable arrival write succeeds.
+
+Success result:
+
+"Accepted", admissionSnapshot, nil
+
+Definitive rejection:
+
+"Rejected", nil, reason
+
+Temporary/unresolved result:
+
+"Pending", nil, reason
+
+Admission snapshots must contain only the minimum data MatchRuntime needs. They must not expose StartToken, internal repository keys, credentials or unrelated player data.
+
+---
+
+8. Idempotency and Duplicate Arrivals
+
+Arrival writes must be idempotent for the exact tuple:
+
+"(MatchId, TransferId, UserId)"
+
+Requirements:
+
+- A repeated arrival for the same active transfer and UserId returns the existing accepted result.
+- A UserId already recorded for a different active MatchId must not be silently reassigned.
+- A conflicting TransferId must be rejected.
+- Duplicate PlayerAdded handling must not create duplicate roster entries.
+- A server restart must recover the existing arrival record.
+- Arrival state must be written through concurrency-safe repository operations.
+
+A successful arrival write must not itself grant match rewards or mark the entire roster transfer complete.
+
+---
+
+9. Arrival States
+
+Per-player arrival states:
+
+- "Unseen"
+- "Validating"
+- "PendingRepository"
+- "Accepted"
+- "Rejected"
+- "Departed"
+
+The durable record must preserve the accepted arrival and its timestamp. Transient in-process states may be reconstructed after a server restart.
+
+The match-level transfer status is derived by MatchBackend/MatchRecordRepository from per-player state and the approved roster policy. MatchArrivalService must not independently mark the entire transfer Completed.
+
+---
+
+10. Failure and Admission Policy
+
+- Invalid source place: reject.
+- Wrong experience: reject.
+- Missing or malformed correlation data: reject.
+- Wrong reserved server: reject.
+- Wrong destination place: reject.
+- Player not in roster: reject.
+- Transfer revoked or completed beyond its arrival window: reject according to the approved state policy.
+- Repository timeout or service outage: Pending; do not admit.
+- Unknown repository response: Pending; do not admit.
+- Duplicate valid arrival: return the prior Accepted result.
+- Conflicting duplicate arrival: reject and record a sanitized security event.
+
+No unresolved player may enter active gameplay.
+
+The exact staging UX, retry interval, final timeout, and player return destination require a separate product/operations decision. Do not invent a timeout or silently send a player to a public server.
+
+---
+
+11. Secure Place Configuration
+
+The experience's place access configuration must be reviewed before production.
+
+Roblox warns that players may be able to directly access subplaces within an experience unless secure place access is configured. Server-side kicking alone does not prevent content from replicating before admission logic executes.
+
+Design requirement:
+
+- Configure Creator Dashboard Access Control for Places to Secure for match subplaces where supported by the experience's intended flow.
+- Keep all match-only assets and authoritative scripts in server-only containers until needed.
+- Still validate every arrival server-side; secure place configuration does not replace roster authorization.
+- Maintain a documented allowlist of permitted source places.
+
+Actual place IDs and Creator Dashboard settings must be supplied and approved by the project owner.
+
+---
+
+12. Events and Observability
+
+Emit structured, privacy-safe events:
+
+- MatchArrivalValidationStarted
+- MatchArrivalAccepted
+- MatchArrivalRejected
+- MatchArrivalPending
+- MatchArrivalDuplicate
+- MatchArrivalRepositoryFailure
+- MatchArrivalServerMismatch
+
+Each event may include MatchId, TransferId, UserId, PlaceId, JobId, reason code, schema version and timestamp as operationally necessary.
+
+Never log StartToken, private credentials, full profile data or raw client payloads.
+
+---
+
+13. Public API
+
+- "MatchArrivalService.new(dependencies)"
+- "ValidateAndRecordArrival(player)"
+- "GetAdmissionState(player)"
+- "PlayerRemoving(player)"
+- "Destroy()"
+
+All return shapes and error codes must be stable and documented before implementation.
+
+---
+
+14. Required Future Verification
+
+Release requirements must eventually cover:
+
+- Approved source place validation.
+- Wrong experience rejection.
+- Missing/malformed TeleportData.
+- TeleportData spoofing resistance through durable lookup.
+- Wrong ReservedServerId rejection.
+- Wrong PlaceId rejection.
+- Non-roster player rejection.
+- Duplicate same-transfer arrival.
+- Conflicting duplicate arrival.
+- Repository outage and recovery.
+- Server restart and arrival recovery.
+- No active spawn before acceptance.
+- Secure place access configuration.
+- Player departure during admission.
+- No secret or profile data in logs.
+
+No tests or playtests were performed during this design session.
+
+---
+
+15. Implementation Status
+
+- [x] Destination admission API designed.
+- [x] GetJoinData source validation specified.
+- [x] Reserved-server identity validation specified.
+- [x] Durable roster lookup specified.
+- [x] Idempotent per-player arrival specified.
+- [x] Fail-closed pending admission specified.
+- [ ] MatchRecordRepository contract finalized.
+- [ ] MatchPlaceBootstrap contract finalized.
+- [ ] Lua module authored.
+- [ ] Roblox place access settings configured.
+- [ ] Verification completed.
+- [ ] Approved for production.
+
+---
+
+AFTERLIFE — MatchPlace Admission
