@@ -180,3 +180,32 @@ Public sources do not provide a consistent annual 2019–2026 series for Roblox-
 - TikTok Live gaming H1 2026 report coverage: https://www.nasdaq.com/press-release/gamesquares-hatchet-publishes-tiktok-live-gaming-h1-2026-report-2026-11-13
 - YouTube 2025 year-end trends: https://blog.youtube/culture-and-trends/end-of-year-summary-2025/
 - YouTube Gaming 2025 trends report coverage: https://investors.gamesquare.com/news/news-details/2026/GameSquares-Stream-Hatchet-Publishes-2025-YouTube-Gaming-Trends-Report/default.aspx
+
+
+## Additional eight-year historical anchors (source-backed)
+These are selected platform milestones, not a complete annual time series. Definitions differ across platforms and years, so do not interpolate missing years.
+
+| Year | Platform | Publicly reported indicator | What it signals |
+|---|---|---|---|
+| 2019 | YouTube | Roblox generated 29.6B views among the most-viewed games on YouTube (Google data, 2018–2019 comparison) | Roblox already had a large video-native discovery footprint before pandemic acceleration |
+| 2020 | YouTube Gaming | 100B gaming watch hours; 40M+ active gaming channels; Roblox 75B views | Gaming viewing and creator supply surged during the pandemic period |
+| 2021 | YouTube | 250M gaming videos uploaded; Dream SMP-title videos exceeded 2B views | Gaming content expanded into roleplay, serial storytelling, animation and challenge formats |
+| 2021 | TikTok | Gaming-related hashtags and cross-category gaming formats grew; #gaming video views reported +415% year-over-year in TikTok's 2022 What's Next report | Gaming became more remixable and crossed into memes, sports, cosplay and other communities |
+| 2022 | TikTok | 3T+ global views on gaming content during 2022 | TikTok had become a major gaming discovery and culture layer |
+| 2023 | TikTok | First dedicated What’s Next Gaming Trend Report | Platform formalized gaming community and culture research for marketers |
+| 2024 | YouTube | Dress to Impress-related gaming video title variants exceeded 4B views | A Roblox fashion experience became a large creator-content format, not just an in-game niche |
+| 2025 | Roblox / YouTube / TikTok | Roblox reported 1T cumulative YouTube views; one in five global game-related TikTok videos in July–Aug mentioned Roblox | Roblox became a broad cross-platform entertainment subject |
+| 2026 | Roblox | 130M+ DAU, 90B+ hours, 476M daily avatar updates; average player tries ~18 new experiences/month and plays ~26 total | Massive scale coexists with intense attention competition and multi-game switching |
+
+### Interpretation
+- The 2019–2021 shift is from a large video-game audience toward creator-native storytelling and participatory formats.
+- TikTok's gaming growth is not only gameplay clips: memes, reenactments, cosplay, sound reuse and creator challenges make games culturally portable.
+- 2024–2026 shows Roblox titles can become cross-platform entertainment properties. The game loop must create moments that are legible outside the game.
+- Platform-wide views and watch hours are not installs, unique players or retention. Never compare them as if they share a denominator.
+
+### Additional historical sources
+- Google / Think with Google, 2019 game views chart: https://www.thinkwithgoogle.com/_qs/documents/9497/Consumer_Shift_Report_Digital.pdf
+- YouTube Gaming 2020 year-end: https://blog.youtube/news-and-events/youtube-gaming-2020/
+- YouTube 2021 gaming lists: https://blog.youtube/culture-and-trends/five-things-to-know-about-youtubes-2021-top-10-lists/
+- TikTok What's Next 2023 Gaming Trend Report: https://newsroom.tiktok.com/whats-next-gaming-2023
+- TikTok What's Next 2021 report: https://sf16-sg.tiktokcdn.com/obj/eden-sg/tpslsslojpt/WhatsNext_NA.pdf
