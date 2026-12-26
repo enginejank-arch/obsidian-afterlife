@@ -315,3 +315,12 @@ RoleService API Contract v1.1 supersedes the old proposed contract and matches t
 - Added MatchPlace Bootstrap Integration Design with event ordering, dependency graph, shutdown order, and failure handling.
 - Added Roblox discovery and TikTok growth strategy with official GitHub sources and explicit SDK non-applicability to Roblox Lua.
 - Updated research index, V1 implementation sequence, static review findings, and project dashboard.
+
+
+## Moderation and communication research — 2026-12-26
+
+- Added official Roblox TextChatService and TextService filtering requirements.
+- Added voice-chat eligibility and accessibility requirements; voice must remain optional.
+- Added moderation design principles: server-side validation, prevent harm first, proportional/reversible action, and multi-signal detection.
+- Added UGC constraints for persistent homes, player-authored signs, and guestbook ideas.
+- Added 13 - Moderation and Player Communication and updated the research index.
