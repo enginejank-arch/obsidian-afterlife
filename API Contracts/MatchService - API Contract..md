@@ -412,3 +412,24 @@ Important: This is a proposed API contract. It does not claim that MatchService.
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+---
+
+## Readiness integration addendum — proposed contract 1.2
+
+MatchService is the sole owner of the match phase state machine and must consume the shared protocol in [[Match Gameplay Integration and Readiness Contract]].
+
+Before transitioning from LoadingMap to Preparation, MatchService must:
+1. Freeze the admitted roster revision and construct the immutable server-only match context.
+2. Require MapLoader Ready for the exact MatchId, MapId, MapVersion and context revision.
+3. Require RoleService finalization for the exact roster revision, with exactly one map-appropriate threat.
+4. Require each required domain service to acknowledge Ready for the same context revision.
+5. Reject stale, missing, malformed or conflicting readiness snapshots.
+6. Keep Pending initialization in LoadingMap; route definitive failure to the abort/recovery path.
+7. Record the readiness summary and stable failure reason in the match incident context.
+
+MatchService must not directly mutate service-owned tables to force readiness. A client response, successful map clone, or elapsed timeout is not a readiness acknowledgement.
+
+Results must be immutable once terminally committed. RewardService consumes the finalized result through its public API; MatchService does not directly grant persistent currency or paid entitlements.
+
+No source implementation or verification was performed.
