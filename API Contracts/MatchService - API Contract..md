@@ -465,3 +465,18 @@ Policy tuple:
 - DisconnectPolicy.Evaluate(snapshot, disconnectEvent, policyVersion) -> action, participantState, matchState, graceDeadlineOrNil, reason.
 
 Decision statuses: Continue, SurvivorVictory, ThreatVictory, Pending, AbortedNoContest. Pending disconnect or infrastructure recovery blocks finalization. AtLeastOneEscaped is provisional; first escape does not mark others escaped. Finalize only when remaining participants are terminal, deadline resolves or threat forfeit occurs.
+
+
+---
+
+## Immutable result finalization source alignment — proposed revision 1.5 — 2026-12-26
+
+Current ResolveMatch calls AwardMatchRewards before setting Outcome or transitioning to Results, using a mutable snapshot. Research/88 replaces this with:
+1. canonical participant snapshot and policy decision;
+2. MatchResultsService builds immutable Result + versioned RewardPlan;
+3. MatchResultsRepository atomically finalizes Result + RewardPlan;
+4. only Finalized/AlreadyFinalized allows MatchService to commit Outcome and enter Results;
+5. RewardService applies grants asynchronously from the durable ledger;
+6. ReturnToHubCoordinator creates per-player durable return obligations.
+
+MatchService must not wait for profile balance application before result durability, and must not enter Results while Result/RewardPlan is only Pending. It must not grant currency directly or recalculate a mutable snapshot on retries.
