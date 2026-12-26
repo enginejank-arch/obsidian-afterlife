@@ -50,3 +50,9 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 ## Product promotion and current evidence
 - [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — 8 visual and 4 audio feature packages promoted from the research banks/audits, with P0/P1 priorities and acceptance checks; not approved implementation.
 - [[2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]] — latest Roblox Replay and Creator Hub evidence, design implications, retention limitations and product-selection boundaries.
+
+
+## Visual/audio/product/retention deep research expansion — 2026-12-26
+- [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] — cross-checked visual craft, audio craft, Roblox discovery, 2026 avatar-expression data, creator culture, retention benchmarks, productization and evidence gaps.
+- [[Products/AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]] — 8 visual and 4 audio presentation-only product proposals, with production briefs, parity rules and approval gates.
+- Existing canonical 1,000-item visual/audio banks and generated concept banks remain the source inventory. Existing 1,000-entry audits remain heuristic rankings, not measured popularity or retention predictions.
