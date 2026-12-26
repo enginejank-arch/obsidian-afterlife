@@ -484,3 +484,42 @@ These ideas are additions for later evaluation only. Existing ideas and unresolv
 The next design pass should reconcile InventoryService's atomic transaction API against its three match-local consumers, then map EconomyService's typed mutations to PlayerDataService's durable transaction envelope. Do not author Lua runtime modules, run tests, open Studio or deploy under the current no-implementation directive.
 
 **Review outcome:** The project has moved beyond the initial five gameplay service contracts. The next bottleneck is cross-service transaction and persistence coherence, followed by content manifests and terminal match recovery. No runtime code was implemented or tested in this review.
+
+
+---
+
+## 15. Continuation update — inventory atomicity, map design and decision reconciliation (2026-12-26)
+
+New proposed artifacts:
+- [[InventoryService Atomic Transactions - Contract Addendum]] — idempotent all-or-nothing inventory transaction semantics and revision conflict handling.
+- [[Map Manifest and Objective Graph Design]] — first-pass Forgotten Valley and Hollow Forest objective chains, shared manifest schema, streaming/mobile content classification and unresolved content decisions.
+- [[Design Reconciliation and Owner Decisions]] — canonical architecture values, superseded older draft conflicts, owner-only policy list and persistent personal-housing gap.
+
+### Important reconciliation findings
+
+- The older Game Design Document's initial 5–9 player proposal and multiple-disaster-controller wording conflict with the later approved architecture. Carry forward the newer 8–12 player / exactly-one-threat design; preserve the old text until a deliberate revision is made.
+- Match-local ShelterService is not persistent personal housing. The GDD describes both temporary match shelters and persistent personal homes. If personal homes remain in V1, author a separate HousingService contract; otherwise explicitly defer the feature.
+- InventoryService needs a multi-input/multi-output atomic transaction API. Sequential RemoveItem/AddItem calls are not safe enough for crafting and shelter placement.
+- Map objective chains now have first-pass proposals, but exact graph edges, extraction fiction, markers, asset IDs, quantities and timers remain unapproved.
+
+### Updated next work queue
+
+**P0 — contract coherence**
+1. Reconcile InventoryService main API with the atomic transaction addendum; align ResourceService, CraftingService and ShelterService.
+2. Reconcile PlayerDataService, EconomyService, ReceiptHandler, RewardService and RoleService with LobbyPlace and MatchPlace bootstrap ownership.
+3. Reconcile MatchResults/ReturnToHub with MatchRecordRepository, MatchBackend and LobbyService, preserving per-player partial states.
+4. Produce owner decision briefs for partial initial transfer, partial return, private-party continuity, retention, notification shutdown and V1 product policy.
+
+**P1 — content definition**
+1. Convert both map objective proposals into reviewed, versioned graphs.
+2. Author exact map markers, required assets, resource nodes, shelter regions, recipes, item definitions and threat ability catalogs.
+3. Decide whether persistent personal homes and AI threat fallback are V1 requirements or deferred scope.
+4. Define analytics event dictionary, incident taxonomy, privacy classes and retention matrix.
+
+**P2 — experience and market intelligence**
+1. Complete first-session role onboarding, mobile UI/HUD, accessibility, visual/audio/animation state libraries and creator-safe recap design.
+2. Continue the dated Top 50 catalog/update/creator audit, beginning with the highest-priority current live titles; capture exact URLs, dates and evidence confidence.
+
+### Execution boundary
+
+No source code was authored, no tests or playtests were run, no Studio session was opened and nothing was deployed. The project remains in design and contract reconciliation. Human playtesting remains outside the current work phase and is not to be initiated until the owner's stated v1 readiness gate is met.
