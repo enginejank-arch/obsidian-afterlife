@@ -76,3 +76,11 @@ Future operator tooling should display MatchId, lobby ID (redacted where appropr
 ## No-testing / no-implementation boundary
 
 This is a design artifact only. No source code, runtime behavior, tests, Studio settings, or deployment were changed.
+
+## Static review delta — 2026-12-26 (research 23)
+
+The existing proposed state machine already anticipates durable claim ownership, TeleportCallEntered, RecoveryRequired, per-user retry lease owner JobId/generation, and startup reconciliation. The current MatchBackend source does not yet implement these design fields. Research 23 adds a concrete finding: current per-player retry leases contain only LeaseUntil and Attempt, so an in-flight yielding TeleportAsync is not fenced when the lease expires (TRANSFER-002). Current LaunchRequested has no claim lease/owner and ReconcileTransfer remains Pending, with no startup enumerator or operator disposition (TRANSFER-003). TeleportInitFailed attribution uses a process-local UserId mapping without operation correlation (TRANSFER-004).
+
+The design also needs a cross-service commitment rule: LobbyService permits LeaveLobby while Transferring, while the durable backend roster remains frozen (LOBBY-006). Add a separate owner-approved post-commit withdrawal policy; do not assume the transfer state machine alone defines the user's right to leave.
+
+Current status remains Proposed design / Source-authored service / Static-reviewed / Not integrated into a durable recovery operator. No source implementation or tests were performed.
