@@ -4,7 +4,7 @@ Module: WaitingRoomBootstrap.server.lua
 System: Multiplayer Foundation
 Version: 1.0
 Status: Proposed contract — implementation pending
-Depends on: LobbyPolicy.lua, LobbyService.lua, MatchCoordinator.lua, MatchBackend.lua, WaitingRoomServer.lua
+Depends on: MultiplayerConfig.lua, LobbyPolicy.lua, LobbyService.lua, MapVoteService.lua, PlayerDataService.lua, PlayerProfileSessionService.lua, MonetizationService.lua, MatchCoordinator.lua, MatchBackend.lua, WaitingRoomServer.lua
 
 ---
 
@@ -318,3 +318,8 @@ AFTERLIFE — Multiplayer Foundation
 Current WaitingRoomBootstrap constructs MapVoteService and PlayerProfileSessionService in addition to LobbyService, PlayerDataService, MonetizationService, MatchBackend, MatchCoordinator and WaitingRoomServer. It passes Config.ReadinessPolicy to LobbyService, starts PlayerProfileSessionService before MonetizationService and starts WaitingRoomServer last. The API contract's expected dependency list must include MapVoteService and the profile/economy ownership boundary.
 
 MapVoteService is an in-memory lobby-domain service and is bootstrap-owned; WaitingRoomServer does not destroy it. Map voting is currently one initial lobby vote only. Public queue and private between-match voting are not implemented by this source path.
+
+
+## Dependency header reconciliation — proposed revision 1.2
+
+The dependency header now reflects the later source reconciliation: the WaitingRoomBootstrap composition includes MultiplayerConfig, MapVoteService, PlayerDataService, PlayerProfileSessionService and MonetizationService in addition to the lobby, transfer and adapter services. This aligns the header with the current described constructor graph; it does not claim that the full V1 match gameplay graph is composed or operational.
