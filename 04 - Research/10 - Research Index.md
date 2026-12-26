@@ -15,9 +15,11 @@ Research policy: GitHub only.
 - [[07 - V1 Implementation Sequence]] — dependency-ordered V1 workstreams.
 - [[08 - Security Threat Model]] — assets, abuse cases, remote boundaries, secret handling.
 - [[09 - Performance and Device Coverage]] — 8–12 player risks, map-specific performance constraints.
+- [[11 - Roblox Discovery and TikTok Growth Strategy]] — official Roblox discovery signals, analytics funnel, TikTok channel design, attribution, and deferred marketing ideas.
+- [[12 - Current Static Review Findings]] — current code gaps, session-lease correction, objective ledger bounds, and MatchPlace integration blockers.
 
 ## Important distinction
-Research and design documentation are not implementation. The separate game source repository is empty at the initial audit. No Roblox runtime behavior, published experience, active monetization, or live operational status is claimed.
+The initial audit's statement that the game repository was empty describes the audit-time baseline only. The game repository now contains an initial server-side foundation. No Roblox runtime behavior, published experience, active monetization, or live operational status is claimed.
 
 ## Research coverage still needed
 - Roblox text/voice moderation and user-generated content constraints.
