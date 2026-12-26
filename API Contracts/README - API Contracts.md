@@ -89,3 +89,11 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 - [[RewardOutboxRepository and Dispatcher - API Contract]] — new proposed durable offline grant protocol.
 - [[ShutdownCoordinator - API Contract]] — new proposed single-owner drain and lease-release lifecycle.
 - [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]] — cross-source design synthesis.
+
+
+## P0-E immutable result, grant and return aggregate — 26 December 2026
+- [[MatchResultsRepository - API Contract]] — proposed single durable per-MatchId owner of immutable Result + RewardPlan + GrantDeliveryLedger + ReturnLedger.
+- [[MatchResults and ReturnToHub - API Contract]] — proposed 1.4 unified aggregate and ReturnTransferBackend boundary.
+- [[RewardService - API Contract]] — proposed 1.6 grants through MatchResultsRepository, not a second authoritative outbox.
+- [[RewardOutboxRepository and Dispatcher - API Contract]] — retained as a future materialization alternative, not V1 authority.
+- [[../Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] — source-aligned ownership and return transport reconciliation.
