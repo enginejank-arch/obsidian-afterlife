@@ -39,6 +39,10 @@ This folder is the lookup point for service-level interfaces, invariants, owners
 - [[API Contracts/RewardService - API Contract]]
 - [[API Contracts/MatchResults and ReturnToHub - API Contract]]
 
+## Client and remote protocol
+
+- [[API Contracts/Match Client and Remote Protocol - API Contract]]
+
 ## Trust and interaction boundaries
 
 - [[API Contracts/ThreatService - API Contract]]
