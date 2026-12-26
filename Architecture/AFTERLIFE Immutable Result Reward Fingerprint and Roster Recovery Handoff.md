@@ -1,0 +1,29 @@
+# AFTERLIFE — Immutable Result, Reward Fingerprint and Roster Recovery Handoff
+
+**Date:** 2026-12-26  
+**Mode:** Static source review and contract design only.
+
+## Updated vault contracts
+
+- `API Contracts/RewardService - API Contract.md`: versioned GrantId, payload fingerprint, participant-complete outbox.
+- `API Contracts/PlayerDataService - API Contract.md`: ApplyDurableRewardGrant under exact Player + lease + ordered queue.
+- `API Contracts/MatchPlaceBootstrap.md`: pre-start roster-loss state and safe fallback.
+- `API Contracts/MatchResults and ReturnToHub - API Contract.md`: locked-roster result completeness and durable reward ordering.
+
+Source companion: [Research/59 — Immutable Results, Reward Fingerprints and Pre-Start Roster Recovery](https://github.com/enginejank-arch/Afterlife/blob/main/Research/59%20-%20AFTERLIFE%20Immutable%20Results%20Reward%20Fingerprints%20and%20Pre-Start%20Roster%20Recovery.md).
+
+## Confirmed static source gaps
+
+- RewardService currently accepts mutable match snapshots and calls session-bound PlayerDataService grants.
+- Reward transaction tombstones store Type/AppliedAt only; no canonical payload fingerprint is compared.
+- Grant transaction identity is MatchId + UserId, not versioned by RewardDefinitionVersion.
+- MatchRuntimeService can wait indefinitely if a locked roster member leaves after RosterCompleted but before all profiles load; its PlayerRemoving handling begins only after match start.
+- MatchPlaceBootstrap still does not compose the full gameplay/result/reward/return graph.
+
+## Required architecture
+
+Terminal outcome → immutable result → participant-complete durable grant outbox → profile application under current fenced lease → per-player return reconciliation → cleanup.
+
+Pre-start roster loss freezes startup. Conservative proposed default is abort-to-return for the locked roster. A reduced roster requires a new durable roster revision; never silently drop the departed member.
+
+No Lua implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting occurred. V1 remains incomplete and not monetized.
