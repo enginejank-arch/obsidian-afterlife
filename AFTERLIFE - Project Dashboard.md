@@ -220,3 +220,16 @@ See 04 - Research/16 - Configuration and Product Decision Static Review.md and t
 - [ ] ROLE-004: durable role-history finalization must not be hidden by best-effort match cleanup.
 
 See 04 - Research/17 - Role Assignment and History Static Review.md. No source changes were made.
+
+### Match runtime, reward integrity, and monetization review — 2026-12-26
+- [ ] RUNTIME-001: MatchPlaceBootstrap starts transfer/profile/receipt services only; match gameplay dependency graph is not bootstrapped.
+- [ ] RUNTIME-002: MatchRuntimeService in-flight startup worker is not invalidated by Destroy; lifecycle generation and compensation design required.
+- [ ] REWARD-001: reward transaction key is not bound to immutable outcome/policy/grant fingerprint; conflicting retry payload can be mistaken for idempotent success.
+- [ ] REWARD-002: partial participant settlement has no durable per-player status/operator queue in RewardService.
+- [ ] MON-001: MonetizationCatalog is empty; receipt infrastructure is not active monetization.
+- [ ] MON-002: gamepass lookup exists, but no active entitlement catalog/application path is configured.
+- [ ] OBJ-001: ObjectiveService has no committed map definitions or trusted world interaction adapters.
+- [ ] DATA-001 reconfirmed: owned-session lease expiry comparison uses time captured before UpdateAsync transform invocation.
+- [ ] TRANSFER-001: process-local coordinator watchers and no restart enumeration remain recovery gaps.
+
+See `04 - Research/18 - Match Runtime Reward and Monetization Static Review.md`. No source code changes, tests, Studio, runtime execution, deployment, or playtesting were performed.
