@@ -2,10 +2,14 @@
 
 **Scope:** AFTERLIFE UI, HUD, interaction, navigation, input, accessibility and presentation behavior. These are game-specific designs, not shared UI standards for future games.
 
+## Canonical authority map
+- [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]] — scope and lifecycle of UI/HUD documents, remote contracts and implementation handoffs.
+
 ## Canonical specifications
 - [[Design/Client/AFTERLIFE UI Design System and Screen Concepts]] — UI grammar and screen concepts.
-- [[Design/Client/AFTERLIFE HUD Design System and Screen Concepts]] — core HUD system and first screen concepts.
-- [[Design/Client/AFTERLIFE HUD Screen Concepts Expansion]] — additional screen states and patterns.
+- [[Design/Client/AFTERLIFE HUD Design System and Screen Concepts]] — core in-match HUD system and six foundational HUD concepts.
+- [[Design/Client/AFTERLIFE HUD Screen Concepts Expansion]] — extends the HUD state set with lobby, loading, downed, spectator, settings and failure/recovery screens.
+
 - [[Design/Client/AFTERLIFE HUD Concepts - Field Intelligence and Moment-to-Moment Clarity]]
 - [[Design/Client/AFTERLIFE HUD Concepts - Tactical Readability and Team Flow]]
 - [[Design/Client/AFTERLIFE HUD Concepts - Spatial Awareness and Decision Support]]
@@ -16,6 +20,10 @@
 - [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]]
 - [[Code/Client/README - Client Code]] — executable source lives in the Project 001 source repository.
 - [[Design/Client/Implementation/AFTERLIFEClientUI/README]] — historical source-pack handoff and data-contract boundary.
+
+## Supporting / historical design
+- [[Design/HUD System Design]] — earlier broad HUD design proposal retained for provenance; the newer Client UI/HUD systems and their state map are the current design route.
+- The six focused HUD concept notes below are supporting detail, not separate competing HUD systems.
 
 ## Logical filing taxonomy
 
