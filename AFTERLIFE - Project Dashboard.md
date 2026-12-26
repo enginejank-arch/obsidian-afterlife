@@ -284,3 +284,11 @@ See `04 - Research/23 - Transfer Recovery and Lobby Commitment Static Review.md`
 - SESSION-002 remains tracked from research 19: profile loading boolean can be cleared by a stale worker. Research 24 deepens its worker-token design; it is not a duplicate new finding.
 
 See `04 - Research/24 - Match Initialization and Shutdown Fencing Static Review.md`. Static review only; no source changes.
+
+
+### Retry lease clock and ownership review — 2026-12-26
+- [ ] TRANSFER-005: MatchBackend captures retry lease time before UpdateAsync; transform retries can commit a lease with shortened or expired remaining lifetime. Compute time inside each transform invocation.
+- [ ] Add unique per-user retry claim token/generation and fence every post-yield result update; this extends TRANSFER-002.
+- [ ] Preserve verified arrival as authoritative against stale failure/retry callbacks.
+
+See `04 - Research/25 - Retry Lease Clock Semantics and Recovery Ownership Static Review.md`. Static review only; no source changes or tests.
