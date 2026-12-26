@@ -108,3 +108,63 @@ Important: LobbyService's completion idempotency is process-local. It is not a s
 7. Implement MatchService runtime lifecycle.
 8. Implement MapVoteService, MatchmakingService, and PartyService as separate systems.
 9. Specify receipt processing, economy ledger, progression migrations, and cosmetic monetization.
+
+
+## GitHub-only platform research — Roblox Creator Docs
+
+Reviewed official Roblox documentation in the GitHub repository Roblox/creator-docs (documentation commit c8bbcdb645a1c1530019f35c33c5dcc8d6668d81).
+
+### Reserved match server API correction
+
+The current MatchBackend contract describes legacy ReserveServerAsync / ReservedServerAccessCode fields. Official creator documentation says the legacy access-code flow remains for backward compatibility and is not recommended for new work. The documented modern pattern uses a generated ReservedServerId with TeleportOptions.ReservedServerId and TeleportService:TeleportAsync.
+
+Consequences for AFTERLIFE:
+- Update the prepared-match schema: distinguish ReservedServerId from legacy AccessCode; do not require an AccessCode for the modern path.
+- Store the stable ReservedServerId against the exact match/start idempotency key.
+- Use TeleportOptions.ReservedServerId for routing.
+- Treat TeleportAsync request completion as distinct from player arrival and transfer completion.
+- Handle TeleportInitFailed and partial group arrival.
+- MatchPlace should compare the reserved-server identity and authoritative backend record; do not treat client-readable TeleportData as authorization.
+- Keep actual MatchPlace PlaceId unset until supplied from the published experience.
+
+Official source: https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d6668d81/content/en-us/projects/teleport-private-servers.md
+
+### Persistence and cross-server consistency
+
+Official data-store guidance recommends UpdateAsync for values that depend on current state or may be written by multiple servers. Player data should generally be buffered in memory rather than writing on every gameplay action; periodic and critical checkpoints are needed. Retries must preserve per-key ordering and use bounded exponential backoff with jitter. Session locking is important when multiple servers could otherwise mutate one player's profile concurrently.
+
+Consequences for AFTERLIFE:
+- Build profile persistence around a small, versioned player record and explicit schema migrations.
+- Use atomic UpdateAsync transitions for durable transfer ledger records and currency/purchase grants.
+- Add session-lock ownership and lease/recovery semantics before persistent progression goes live.
+- Serialize writes per key; do not allow delayed retries to overwrite newer state.
+- Keep temporary matchmaking data in MemoryStore only when its expiry semantics are acceptable; it is not the durable source of truth for completed purchases or transfer history.
+
+Official sources:
+- https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d6668d81/content/en-us/cloud-services/data-stores/best-practices.md
+- https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d6668d81/content/en-us/cloud-services/data-stores/player-data-purchasing.md
+
+### Developer product receipt integrity
+
+Official Creator Docs and Roblox's current best-practice guidance state that MarketplaceService.ProcessReceipt should be assigned once in one server Script for all developer products. Granting must be idempotent by PurchaseId, and the purchase record and reward grant should be committed atomically with UpdateAsync. Return PurchaseGranted only after the grant is durably saved; otherwise return NotProcessedYet. PromptProductPurchaseFinished is not proof of a successful purchase and must not be used as the grant authority.
+
+Consequences for AFTERLIFE:
+- Create one central receipt processor, not one callback per product or UI.
+- Persist handled PurchaseIds alongside the entitlement/currency grant atomically.
+- Replayed receipts must not double-grant.
+- Do not acknowledge a receipt if the durable grant did not commit.
+- Define a receipt recovery path when the player is no longer in the server.
+- Monetization cannot be called operational until receipt processing and persistent grants are implemented.
+
+Official sources:
+- https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d6668d81/content/en-us/production/monetization/developer-products.md
+- https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d6668d81/content/en-us/cloud-services/data-stores/player-data-purchasing.md
+
+### New work items from platform research
+
+1. Revise MatchBackend prepared-match schema around ReservedServerId and TeleportOptions, not legacy access codes.
+2. Specify TeleportInitFailed handling and partial-arrival recovery.
+3. Design durable transfer ledger using atomic per-key UpdateAsync transitions.
+4. Design player profile session locking, ordered write queues, migrations, and safe recovery.
+5. Implement one ProcessReceipt owner with PurchaseId-idempotent atomic grants.
+6. Keep V1 monetization cosmetic-first and never make survival power or threat strength purchasable.
