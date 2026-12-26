@@ -463,3 +463,51 @@ For each candidate, record: owner decision; approved scope; build/version; imple
 - No Robux pricing, paid catalog, Game Pass, Developer Product, entitlement or monetization change.
 - No manipulative retention mechanics, artificial waiting, forced social behavior or grind inflation.
 - No change to combat balance, hitboxes, movement, role assignment, matchmaking, rewards or authoritative game rules.
+
+
+## Current Creator Hub requirements addendum — 26 December 2026
+
+Source: [[Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta]]. These requirements refine existing product specs and do not create new product IDs or authorize implementation.
+
+### V-04 — Survivor Objective and Interaction HUD
+Add the following acceptance requirements:
+- HUD content is contextual to role, match phase, current interaction and relevant team state; no permanent panel is allowed to grow without a documented player decision need.
+- Prompts reflect the active input method and remain navigable with touch, gamepad and keyboard/mouse.
+- Layout adapts to screen size/orientation, safe areas and content length; no clipped labels, obscured touch targets or focus traps.
+- Critical action, risk and objective state are identifiable through shape/icon/text and value hierarchy, not color alone.
+- Attention is scarce: do not animate multiple competing critical elements simultaneously.
+
+### V-03 — Threat Telegraph Visual Grammar
+Add the following acceptance requirements:
+- Warning, active danger, impact and recovery states use one consistent semantic grammar across threat abilities.
+- Only one highest-priority actionable warning dominates the visual attention layer at a time, unless the actual game state requires simultaneous threats.
+- Decorative atmosphere and post-impact particles cannot obscure telegraph onset, actor pose, hitbox-relevant motion or escape decisions.
+
+### V-01 / V-05 — Map Identity and Match Phase
+Add the following acceptance requirements:
+- Landmark identity has a low-detail/streaming-safe representation; secondary dressing may stream out without removing route comprehension.
+- Fog, weather, lighting and phase transitions preserve visibility of objectives, exits, actors and telegraphs at supported graphics levels.
+- Visual effects and asset reuse are budgeted for the actual low-end baseline device once the owner authorizes device validation.
+
+### A-01 — Threat Warning and Counterplay Sound Grammar
+Add the following acceptance requirements:
+- Every critical cue has a unique semantic event, priority class, allowed repetition rate, loudness ceiling and visual/text equivalent.
+- Critical warning cues receive temporary mix priority over non-critical ambience/music without causing abrupt or fatiguing mix collapse.
+- Cue meaning remains understandable in mono and on phone speakers; audio-off players retain equivalent gameplay information.
+- Every cue corresponds to an authoritative gameplay state and never implies false direction, range, invulnerability or hit confirmation.
+
+### A-02 — Map Sonic Identity
+Add the following acceptance requirements:
+- Each map soundscape defines a low-density continuous 2D ambient bed plus sparse localized 3D spot ambiences, with documented spatial placement and attenuation.
+- Shelter/exterior/chase/phase transitions modify the mix only when the underlying state changes and avoid abrupt cuts.
+- Ambient loops cannot mask threat, objective, dialogue or interaction cues; repeated sounds have controlled variation and fatigue review.
+- Audio implementation must be checked against current Roblox Audio Objects guidance; do not adopt SoundGroup patterns uncritically because current documentation discourages SoundGroup in favor of audio objects.
+
+### A-04 — Objective, UI and Match-Result Feedback Pack
+Add the following acceptance requirements:
+- Provide independent mix controls for ambience, music, effects and voice where supported.
+- Critical cue captions/text equivalents use the same semantic event ID as the audio cue.
+- Loudness ceilings, rate limits and reduced-intensity behavior are specified for repeated alarms, low-health warnings and stingers.
+
+### Shared validation and analytics note
+Roblox's current guidance supports funnel-step instrumentation and first meaningful action timing as FTUE leading indicators. These are not retention outcomes. D1/D7/D30 remain downstream cohort measures and must be reported only for mature first-play cohorts. All validation criteria remain dormant until the owner lifts the current design-only restriction.
