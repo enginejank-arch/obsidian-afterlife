@@ -400,3 +400,5 @@ New findings documented in `04 - Research/15 - Lobby and Matchmaking Static Revi
 The review also records unresolved owner decisions for last-member departure, closed-lobby retention, and shutdown notification handling. Current source behavior is not treated as owner approval.
 
 Vault index, dashboard, and Future Ideas were updated. No source implementation or tests were performed.
+
+- Added `API Contracts/MapVoteService - API Contract v1.md` from the exact current source API. Confirmed CancelVote exists; the missing piece is lifecycle invocation on lobby closure, not a missing disposal method.
