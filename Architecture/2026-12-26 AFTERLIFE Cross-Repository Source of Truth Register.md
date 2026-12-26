@@ -3,8 +3,7 @@
 **Date:** 26 December 2026  
 **Vault:** `enginejank-arch/obsidian-afterlife` · `main`  
 **Game source:** `enginejank-arch/Afterlife` · `main`  
-**Mode:** Static cross-repository inventory and contract authority mapping
-**Current source main commit verified:** `c3ead1ce57277879550c4d96e1f05c16aef8cee3`  
+**Mode:** Static cross-repository inventory and contract authority mapping  
 **Execution boundary:** Vault-only documentation/design. Game source is read-only evidence. No tests, Studio execution, implementation, publishing, deployment or playtesting.
 
 ## 1. Purpose and authority order
@@ -40,7 +39,7 @@ No document can make a missing module exist. A contract cannot overrule what com
 - Read-only evidence for this design-only phase.
 
 ### Evidence captured in this review
-- Source README fetched at blob `c8c3e82f6090956450b7b7f6ec471630cc099a1d`.
+- Source README fetched at blob `d3799ea3753b225307d7fd02a27fb076a4610197`.
 - Source MatchBackend fetched at blob `d4d8e581b1ebe3cde596a06b159c9cc747c73732`.
 - Source MatchArrivalService fetched at blob `d1b75d94b0f9542351466e307cba886d647515c4`.
 - Source MatchCoordinator fetched at blob `f920868092cd3fde3b323773463f258792b4d814`.
@@ -49,9 +48,7 @@ No document can make a missing module exist. A contract cannot overrule what com
 - Source Research/83 static audit fetched at blob `28096f319619ad2339b185fd0d84e7fcebf26c3d`.
 - Source Research/85 transfer recovery design fetched at blob `49f857fdebdae9f3545d1b7eb2d948e0c43ea896`.
 
-These blob IDs identify exact fetched file versions, not runtime builds. The current source main commit above adds the prototype library; the runtime service/bootstraps reviewed here retain the listed blob IDs. This is static repository evidence, not runtime verification.
-
-For canonical architecture proposals and supersession decisions, use [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]].
+These blob IDs identify the exact fetched file versions, not runtime builds.
 
 ## 3. System-of-record matrix
 

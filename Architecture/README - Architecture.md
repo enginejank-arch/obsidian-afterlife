@@ -4,10 +4,6 @@
 
 Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - Shared Systems Registry]]. Use [[API Contracts/README - API Contracts]] for service interfaces, [[AFTERLIFE - Unified Knowledge Map]] for authority/truth status and [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]] for the complete Project 001 specification route.
 
-## Canonical authority and conflict routing
-- [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — current proposed authority map, supersession register and cross-domain conflict resolutions.
-- [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — current source evidence and implementation-status matrix.
-
 ## Current design foundations
 - [[Architecture/Roblox Platform Services and Production Architecture]]
 - [[Architecture/MatchPlace Composition and Lifecycle Design]]
@@ -15,8 +11,8 @@ Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - 
 - [[Architecture/Map Manifest and Objective Graph Design]]
 - [[Architecture/Gameplay Transaction Ownership and Idempotency Design]]
 - [[Architecture/Inventory, Progression and Economy Ownership Reconciliation]]
-- [[Architecture/Disconnected Reward Outbox and Profile Reconciliation Design]] — future non-authoritative materialization/scaling alternative; not the V1 result/reward/return authority.
-- [[Architecture/Profile Lease Fencing Ordered Persistence and Shutdown Design]] — supporting lease/queue/shutdown analysis; use P0-K for the canonical profile lifecycle proposal.
+- [[Architecture/Disconnected Reward Outbox and Profile Reconciliation Design]]
+- [[Architecture/Profile Lease Fencing Ordered Persistence and Shutdown Design]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
 
 ## Source-of-truth and owner-decision records
@@ -69,8 +65,6 @@ Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - 
 - [[Architecture/AFTERLIFE Threat Ability Catalog and Counterplay Handoff]]
 
 ## How to interpret dated reconciliations
-
-For cross-document conflicts and explicit supersession, follow [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]]. It identifies the current proposed target per domain; it does not convert proposals into owner-approved decisions.
 
 Dated P0/P1/P2 records are immutable evidence snapshots or proposed resolutions. They may be highly specific, but they do not approve owner-only choices or prove runtime behavior. For a current decision:
 1. Check the relevant owner-approved decision and current architecture foundation.

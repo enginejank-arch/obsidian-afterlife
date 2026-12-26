@@ -1,6 +1,7 @@
 # AFTERLIFE — MatchBackend Persistence Ownership, Launch Recovery and Inventory Contract Handoff
 
 **Date:** 2026-12-26  
+**Lifecycle:** Historical handoff; use [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] and the P0-A exact transfer reconciliations for current authority.  
 **Repositories:** `enginejank-arch/obsidian-afterlife`, `enginejank-arch/Afterlife`  
 **Branch:** `main`  
 **Mode:** Static source/contract review and design reconciliation only.
@@ -24,7 +25,7 @@ Current source `src/server/Services/MatchBackend.lua` directly constructs `AFTER
 Recommended design remains:
 - MatchBackend is the stable public orchestration facade.
 - MatchRecordRepository is the sole private durable persistence owner.
-- MatchArrivalService uses a narrow repository interface.
+- MatchArrivalService uses MatchBackend's public facade; it must not call MatchRecordRepository directly.
 - Preserve current record schema/key compatibility during initial extraction.
 - No dual-write or concurrent incompatible writer.
 - Add indexes/staged commits only with recovery enumeration and explicit migration/rollback.
