@@ -661,3 +661,16 @@ The product proposal contains 8 visual and 4 audio candidates. Audio proposals a
 Added source Research/89 and new TrustedInteractionAdapter contract. The design consolidates exact Inventory/Resource/Crafting/Shelter tuples, operation fingerprints, pending/compensation semantics, domain event ingestion and MapLoader-compatible manifest compilation.
 
 Current ObjectiveService lacks trusted world interaction identity, distance/LOS, phase and map-version validation. Its 256/1,024 interaction ledger caps can block legitimate progress. No map assets or domain service modules exist in source. No implementation/tests occurred.
+
+
+## Visual/audio productization and validation — 26 December 2026
+
+The 12 existing visual/audio product candidates now have detailed specifications and a controlled validation plan:
+
+- [[Products/AFTERLIFE Visual and Audio Product Portfolio]]
+- [[Products/AFTERLIFE Visual and Audio Product Specification Pack]]
+- [[Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan]]
+- [[Research/AFTERLIFE Product Validation Swarm Workboard]]
+- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
+
+Status: 12 candidates specification-ready; 0 newly approved for implementation; 0 newly built; 0 newly validated; 0 live experiments. AFTERLIFE D1/D7/D30 remains unmeasured until real eligible cohorts are collected. Existing project phase and source-of-truth priorities are unchanged.
