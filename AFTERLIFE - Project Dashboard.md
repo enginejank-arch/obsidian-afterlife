@@ -979,3 +979,8 @@ Added [[API Contracts/PlayerProfileSessionService - API Contract]] and linked it
 ## 2026-12-26 — ObjectiveService trust and failure audit
 
 Updated [[API Contracts/ObjectiveService - API Contract..]] with exact source findings: legacy UpdateProgress is not a trusted world-interaction boundary, CompleteObjective has no interaction proof, FailObjective does not cascade dependency failure, RequiredPlayers counts lifetime distinct contributors and FinalEscapeComplete is only a team-level extraction-ready flag. MapVersion is not pinned in the current source.
+
+
+## 2026-12-26 — MatchRuntimeService source/contract drift audit
+
+Updated [[API Contracts/MatchRuntimeService - API Contract]] revision 1.2 with exact current source behavior: pre-start roster departure can leave readiness waiting indefinitely, retries are hard-coded, permanent failure is Kick-only, partial initialization lacks coordinated cleanup and async startup lacks a final lifecycle-generation revalidation. No source changes or tests were performed.
