@@ -435,3 +435,20 @@ The next work remains design-only: close the P0 persistence and result/reward/re
 ## 29. Combat state, individual escape and match outcome ownership
 
 [[Architecture/AFTERLIFE Combat State Individual Escape and Match Outcome Handoff]] and source [Research/64](https://github.com/enginejank-arch/Afterlife/blob/main/Research/64%20-%20AFTERLIFE%20Combat%20State%20Individual%20Escape%20and%20Match%20Outcome%20Ownership%20Audit.md) record the final-escape boolean versus individual escape gap, missing combat/participant-state services and duplicated survivor count ownership. Updated ObjectiveService and MatchService contracts; created the proposed CombatService/SurvivorStateService contract.
+
+
+## 30. P0 persistence and transfer ownership re-audit — 2026-12-26
+
+Fresh direct review of both GitHub repositories confirms:
+- Vault main: 2684b2639328f4aabe406c354c930a9177eed3aa.
+- Game source main: 0fbd0c26dd4c3246ad910303383e6b9cbdb519d0.
+- Game source has 21 tracked Lua files (19 service modules), no client/shared source tree, and no authored map assets.
+- PlayerDataService still has JobId-only lease ownership, no acquisition token, no per-user FIFO mutation queue, and reward tombstones without payload fingerprints.
+- MatchBackend still owns AFTERLIFE_MatchTransfers_v1 and L_<LobbyId> writes directly; MatchRecordRepository has no source module.
+- MatchPlaceBootstrap still does not compose the gameplay runtime; the current lifecycle/reward/individual escape blockers remain open.
+
+New source research:
+- [[65 - AFTERLIFE Profile Lease Fencing Ordered Persistence and Reward Replay Integrity Deep Design]]
+- [[66 - AFTERLIFE MatchBackend Single-Writer Persistence Ownership and Transfer Recovery Migration Design]]
+
+Current work remains design/research only. No testing, implementation, Studio/runtime execution, publishing, deployment or human playtesting. Do not describe the project as a functional, operational or monetized V1.
