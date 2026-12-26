@@ -1,0 +1,170 @@
+# AFTERLIFE — CraftingService API Contract
+
+**Module:** CraftingService.lua  
+**System:** Survivor Gameplay  
+**Version:** 1.0  
+**Status:** Proposed design contract — implementation pending  
+**Owner:** CraftingService owns recipe governance and match-local crafting transactions.  
+**Dependencies:** Immutable MatchContext, InventoryService, server-owned recipe catalog, server clock.
+
+---
+
+## 1. Purpose
+
+CraftingService turns server-authored recipes into validated, repeatable crafting transactions. It provides a shared crafting boundary for survivor tools, consumables, objective equipment and shelter components across both maps.
+
+CraftingService owns recipe eligibility and transaction orchestration. InventoryService owns item quantities and atomic inventory mutations. ShelterService owns structure placement and repair state. ObjectiveService owns objective requirements and completion. MatchService owns match phase.
+
+## 2. Non-responsibilities
+
+CraftingService does not:
+- Trust client-submitted recipes, item definitions, prices, quantities or outputs.
+- Mutate InventoryService's private tables.
+- Spawn or place a world structure.
+- Apply tool effects, healing, damage or objective completion.
+- Persist match inventory or recipes into permanent player profiles.
+- Grant Robux products, permanent cosmetics or match rewards.
+- Change match phase.
+
+## 3. Recipe definition schema
+
+Every recipe is server-authored and versioned:
+- RecipeId, RecipeVersion and CatalogVersion.
+- DisplayName, description and category.
+- Input requirements: ItemId, quantity, metadata constraints and optional alternative groups.
+- Output definitions: ItemId, quantity and server-owned metadata.
+- Required station/tag, region and interaction range.
+- Allowed match phases and eligible roles.
+- Craft duration and cancellation policy, if applicable.
+- Per-player, team, match and time-window limits.
+- Required objective flags or map-specific unlocks.
+- Recipe visibility/discovery policy.
+- Balance classification and source/reason codes.
+
+Recipes must not contain executable code, arbitrary asset references, client-defined formulas or unbounded nested data. Catalog loading rejects duplicate IDs, invalid quantities, cycles in recipe references and unsupported schema versions.
+
+## 4. Craft transaction model
+
+Each craft request uses a server-generated or validated opaque OperationId, scoped to MatchId and UserId. Idempotency key: MatchId + UserId + OperationId. The operation record tracks recipe/version, inventory revision observed, status, input reservation/consumption, output grant and timestamps.
+
+Proposed states:
+- Requested
+- Validating
+- Reserved
+- Crafting
+- Committing
+- Completed
+- Cancelled
+- Rejected
+- PendingReconciliation
+
+Terminal outcomes are immutable. A retry with the same key returns the existing result. A new key cannot be used to bypass a pending operation for the same underlying action where the server can establish equivalence.
+
+## 5. Atomicity boundary
+
+A recipe craft must never create output without consuming all required inputs, and must never permanently consume inputs without either granting output or recording a recoverable compensation obligation.
+
+Preferred InventoryService integration is a single atomic inventory transaction:
+- Validate the full input set against one inventory revision.
+- Consume all inputs together.
+- Grant all outputs together.
+- Increment the inventory revision once.
+- Return a durable-in-memory operation outcome and safe snapshot.
+
+If the existing InventoryService contract cannot support this, its API must be amended to expose a transaction boundary such as ApplyInventoryTransaction(player, operationId, expectedRevision, inputs, outputs). CraftingService must not simulate atomicity by calling RemoveItem several times followed by AddItem and hoping every call succeeds.
+
+If outputs include a world object or shelter placement, CraftingService returns a validated craft result/token; ShelterService owns placement. The two-service handoff must define reservation, commit and compensation semantics before implementation.
+
+## 6. Public API proposal
+
+- CraftingService.new(dependencies)
+- Initialize(matchContext, recipeCatalog)
+- GetRecipeSnapshot(recipeId, playerContext)
+- GetAvailableRecipeSnapshots(player)
+- CanCraft(player, recipeId, stationContext)
+- BeginCraft(player, recipeId, stationContext, requestId)
+- GetCraftStatus(matchId, userId, requestId)
+- CancelCraft(player, requestId, reason)
+- CommitCraft(player, requestId)
+- ReconcilePendingOperations()
+- GetReadiness(matchId)
+- DestroyMatch(matchId, reason)
+- Destroy()
+
+Exact return tuples must use stable status and reason codes. Snapshots are copied, filtered and safe for client display.
+
+## 7. Validation and fairness
+
+The server validates:
+- Admitted player, role, life/participation state and current phase.
+- Recipe exists and is unlocked for this map/version.
+- Station exists in the server-owned map context and is within server-measured range.
+- Required ingredients and metadata exist in the player's authoritative inventory.
+- Team and per-player caps, cooldowns and station capacity.
+- Craft duration and cancellation policy.
+- Request size, type, frequency and idempotency.
+
+No paid entitlement may unlock faster craft speed, better shelter integrity, combat damage, objective advantage or exclusive access to required survival tools. If convenience products are ever considered, they must not bypass scarce match resources or competitive constraints.
+
+## 8. Events and integration
+
+Immutable events:
+- CraftRequested, CraftStarted, CraftCompleted, CraftCancelled, CraftRejected, CraftPendingReconciliation.
+
+Each includes MatchId, UserId, RecipeId, RecipeVersion, OperationId, input/output identifiers and quantities, inventory revision, stable reason code and timestamp. Do not publish full inventory snapshots or sensitive profile fields.
+
+- ResourceService may unlock a recipe through ObjectiveService-approved state, but cannot edit recipe catalog.
+- ShelterService consumes approved craft output through its public placement protocol.
+- ObjectiveService may observe crafted-item events to update objective progress after its own validation.
+- RewardService receives only finalized match summary data.
+- MatchService gates craft availability by phase and consumes readiness/cleanup results.
+
+## 9. Failure and recovery
+
+- If input/output mutation returns Pending or Unavailable, preserve the same OperationId and reconcile.
+- Never retry with a new key after an uncertain outcome.
+- A player disconnect does not erase a committed craft operation.
+- Match shutdown marks unresolved operations recoverable; it must not silently assume success or failure.
+- Cancellation semantics must state whether inputs are unconsumed, refunded, or partially consumed. No partial-consumption rule is approved by default.
+- Cleanup is idempotent and scoped to the current MatchId.
+
+## 10. Performance and UX
+
+- Send recipe catalog deltas by version, not full catalogs on every interaction.
+- Cache read-only recipe definitions per match; never cache mutable inventory authority.
+- Bound recipe count, alternatives, output size and craft concurrency.
+- Mobile UX must clearly show ingredients, missing items, station requirement, time, cancellation and result.
+- Use clear icon/text cues for ingredient scarcity; do not rely on color alone.
+- Crafting must not trap players in long uninterruptible UI or animation states during threat escalation.
+
+## 11. Future verification requirements — not authorized now
+
+When separately authorized: duplicate requests, stale inventory revision, insufficient ingredients, alternative ingredient ambiguity, max stack overflow, disconnect mid-craft, output grant uncertainty, cancellation at each state, shelter handoff timeout, recipe migration, forged station references and concurrent team crafting.
+
+No tests or Studio execution are authorized or performed.
+
+## 12. Future ideas register
+
+- Recipe discovery through environmental notes and survivor knowledge.
+- Team recipes that require distinct player contributions without mandatory voice chat.
+- Map-specific recipes and shared universal recipes with explicit catalog versioning.
+- Cosmetic craft animations and bench themes without gameplay bonuses.
+- Recipe provenance for post-match “what the team built” summaries.
+- A crafting economy simulator for scarcity, recipe dependency depth and resource sink balance.
+- A mobile-first radial recipe shortlist with full accessible list fallback.
+- Optional accessibility assist for recipe filtering and ingredient highlighting.
+
+## 13. Status
+
+- [x] Ownership and dependency boundaries proposed.
+- [x] Recipe schema and transaction states proposed.
+- [x] Idempotency and atomic inventory requirements documented.
+- [x] Shelter and objective integration boundaries documented.
+- [ ] InventoryService atomic transaction API reconciled.
+- [ ] Initial recipe catalog authored.
+- [ ] Per-map recipe availability approved.
+- [ ] Numeric craft timings and balance approved.
+- [ ] Implementation and verification authorized.
+- [ ] Production approval.
+
+AFTERLIFE — Crafting is a committed transaction, not a sequence of hopeful item edits.
