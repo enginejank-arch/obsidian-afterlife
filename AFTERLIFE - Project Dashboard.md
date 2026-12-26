@@ -403,3 +403,12 @@ See `04 - Research/35 - 2027 Experiment Readiness and Measurement Contract Desig
 - [ ] Research/16's 12 ideas and Research/17's 15 ideas are separate future proposal lists; none were run.
 
 See `04 - Research/36 - Serial Story Content Architecture and Retained Audience Design.md`.
+
+
+### Cross-platform evidence quality register — 2026-12-26
+- [ ] Keep Roblox annual SEC metrics, Replay figures, Creator Hub retention, YouTube views/watch-time/returning viewers, TikTok views/ad reach/MAU, third-party estimates, surveys, and forecasts as distinct evidence classes.
+- [ ] Never treat TikTok ad reach as MAU, YouTube views as unique players, Roblox Replay scale as annual average, or a similar-game D1 example as a universal target.
+- [ ] Resolve source URLs, dates, geography, denominator, method, and metric definition before using any figure in public forecasts or product decisions.
+- [ ] No cross-platform D1/D7/D30 equivalence exists; use native platform analytics and a documented qualified-visit funnel.
+
+See `04 - Research/37 - Cross-Platform Evidence Quality and Forecast Confidence Register.md`.
