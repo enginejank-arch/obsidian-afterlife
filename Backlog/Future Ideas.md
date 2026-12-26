@@ -284,3 +284,14 @@ These remain design proposals pending authorization and platform-specific review
 - **Reward policy migration ledger:** Correct policy mistakes through explicit compensating entries with audit metadata rather than silently recalculating already-pending match rewards.
 
 Deferred design ideas only; no implementation or testing authorized.
+
+
+## New ideas — map capacity and settlement operations
+
+- **Versioned map content manifest:** Define required marker names, classes, cardinalities, content version, supported features, and validation results per map.
+- **Roster-capable spawn layout:** Require enough distinct survivor spawn positions for the approved maximum roster or an explicitly approved deterministic allocation scheme with overlap prevention.
+- **Resource/shelter content schema:** Validate actual marker contents and per-map minimums instead of treating empty folders as complete content.
+- **Per-user reward settlement view:** Expose Pending/Applied/Conflict states, immutable manifest fingerprint, policy revision, and secret-free failure reason for each participant.
+- **Survivor reconnect grace policy:** Decide whether a disconnected survivor is immediately eliminated or can rejoin during a bounded grace period; define objective quorum and outcome interactions before implementation.
+
+Deferred design ideas only; no implementation or testing authorized.
