@@ -18,6 +18,7 @@
 - [[Code/Audio/AcousticMaterialProfiles.luau]] — reusable acoustic material profiles.
 - [[Code/Audio/AudioEventBudget.luau]] — event density/rate-budget definitions.
 - [[Code/Audio/SoundscapeManifest.luau]] — soundscape manifest data.
+- [[Code/Audio/AuthoredSilenceDirector.luau]] — ambience-only, state-authored silence envelopes for threat shifts, power failure and extraction transitions; never attenuates critical/gameplay cues.
 
 ## Promotion blockers
 - Resolve the static review findings in [[Audio/AFTERLIFE Audio Controller Prototype Review]].
