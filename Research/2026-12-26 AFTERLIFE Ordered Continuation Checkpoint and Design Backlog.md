@@ -305,3 +305,8 @@ Added [[Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations
 ## Progress update — P2 asset production specification synthesis (2026-12-26)
 
 Added [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]] and indexed it in Deep Research Navigation, Architecture README and Creative Production & Code Index. It consolidates existing asset packs and registries into a gameplay-readability-first production order and records model, animation, audio, VFX, fairness and accessibility constraints. No binary assets, uploads or source changes were made.
+
+
+## Progress update — V1 release/playtest gate reconciliation (2026-12-26)
+
+Added [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] and indexed it in Deep Research Navigation and Architecture README. It aligns the current Vault design progress with source Research/99 G1–G9 readiness gates. Human playtesting remains blocked until V1 is fully functional, operational and monetized, prior gates are completed and the owner explicitly authorizes playtesting.
