@@ -227,3 +227,28 @@ The current Roblox Discovery documentation provides more detail than the older s
 - Roblox Creator Hub, Discovery, accessed 2026-12-26: https://create.roblox.com/docs/discovery
 - Roblox Creator Hub, Discovery FAQ, accessed 2026-12-26: https://create.roblox.com/docs/discovery-faq
 - Roblox Creator Hub, Retention, accessed 2026-12-26: https://create.roblox.com/docs/production/analytics/retention
+
+
+## 2026 discovery and lifecycle update
+Roblox's June 15, 2026 discovery update expanded Recommended For You from a 7-day view to a 28-day view. Roblox describes early signals for day 1, days 2–7 and days 8–28, alongside more granular play-through, session-quality and spending signals. This reinforces the need to optimize for long-term player value, not just an attractive thumbnail or launch spike.
+
+### Practical lifecycle map
+| Stage | Player need | Product intervention | Primary measurement |
+|---|---|---|---|
+| 0–10 sec | Understand the promise | Start in the playable loop; communicate controls | First-play bounce |
+| 10–60 sec | Experience the promise | Fast first action and clear payoff | Play-through; early bounce |
+| First session | Find a reason to continue | Short goal arc, visible progress, fair reward | Qualified sessions; session quality |
+| Day 1 | Remember and return | Meaningful continuation and social connection | D1 return |
+| Days 2–7 | Discover depth | Mastery, varied goals, friend play | D2–7 return; play days |
+| Days 8–28 | Form a habit | Sustainable updates, identity, community rituals | D8–28 return; playtime; co-play |
+| Re-entry | Trust the update | Honest patch notes and immediate new activity | Reactivation cohort |
+
+### 2026 signal interpretation
+- Roblox describes signals including play-through, first-play bounce, play days, playtime, intentional co-play, qualified sessions, spend days and Robux spent. Use Creator Analytics for your own experience.
+- Recommended For You ranking-stage signals are not a universal public leaderboard. Acquisition-source boundaries matter; do not assume traffic from ads, search, social shares or friends is measured identically to organic Recommended For You traffic.
+- The public 2026 Replay says players try about 18 new experiences and play around 26 total monthly. This indicates fierce attention competition and multi-game behavior, not a guaranteed churn rate for any individual experience.
+- GameAnalytics' 2026 report benchmark previously captured in this playbook reports median D1 10.3%, D7 1.6%, D30 0.5% among 500+ experiences with at least 1M MAU (Aug 2025–Jul 2026). This is an established-experience sample and must not be used as a launch target or universal Roblox benchmark.
+
+### New sources
+- Roblox discovery update: https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
+- Roblox 2026 Replay: https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
