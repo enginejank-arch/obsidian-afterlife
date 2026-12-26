@@ -153,3 +153,22 @@ The source also exposes an arrival/failure race to resolve: aggregate failure ha
 ### Status and boundary
 
 Both new notes are static audit/design only. No Lua source, tests, Studio/runtime, publishing, deployment or playtesting were changed or run. Owner-controlled values and partial-transfer policy remain open.
+
+
+---
+
+## Current-source protocol deepening — Research/84 — 2026-12-26
+
+Research/84 converts the existing token/queue proposal into an acquisition, mutation, renewal, release, outbox, receipt, migration and shutdown protocol. It explicitly addresses UpdateAsync callback retries, unknown write outcomes, cache-bypassing verification, per-key queue ordering, queue overflow, mixed-version writer safety and the 30-second BindToClose bound.
+
+Key requirements:
+- Candidate LeaseToken is generated outside UpdateAsync and reused across callback retries.
+- Durable transform checks exact JobId + LeaseToken + LeaseGeneration and computes current time inside the callback.
+- One per-UserId FIFO queue includes retries and cache publication, not only the network call.
+- Unknown outcome is Pending until verification or idempotent replay.
+- Reward/receipt deltas and fingerprint tombstones commit atomically in the profile key.
+- Reward outbox acknowledgement follows profile-side Applied/AlreadyApplied confirmation.
+- Legacy JobId-only servers must be drained before relying on token fencing.
+- One shutdown coordinator owns persistence drain; multiple BindToClose callbacks run in parallel.
+
+Exact lease/queue/retention/shutdown values remain owner decisions. No code was implemented or tested.
