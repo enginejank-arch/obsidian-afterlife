@@ -138,3 +138,8 @@ No source implementation, tests, playtests or deployment were performed.
 ## Creator gap closure follow-on — Batch 3
 
 See [[2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]] for dated creator samples and official page context for The Mimic, Pressure and Survive the Killer. The samples supplement Research/94/96; they are not a representative creator census.
+
+
+## Official page snapshot correction — 26 December 2026
+
+The refreshed official Roblox page for Survive the Killer! shows an update on 26 December 2026, 2.7B+ visits, 13-player server and 1-vs-All description; survivors save teammates and escape together. The Mimic official page now shows an update on 26 December 2026. See [[Creator Sample Gap Closure Batch 3]] for creator samples and caveats.
