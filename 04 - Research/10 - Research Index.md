@@ -89,3 +89,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[35 - 2027 Experiment Readiness and Measurement Contract Design Only]] — translates Research/16's 12 experiment ideas into blocked prerequisites, metric definitions, guardrails, and explicit no-testing status.
 
 - [[36 - Serial Story Content Architecture and Retained Audience Design]] — maps one real match into truthful, consented YouTube/TikTok story formats; defines canon, privacy, rights, content versioning, and retained-audience prerequisites.
+
+- [[37 - Cross-Platform Evidence Quality and Forecast Confidence Register]] — separates SEC/Creator Hub data, platform recaps, third-party estimates, survey/forecast claims, and project hypotheses; records source audit queue and use restrictions.
