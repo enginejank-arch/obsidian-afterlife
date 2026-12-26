@@ -52,3 +52,12 @@ Use InputContext/InputAction/InputBinding and PreferredInput for keyboard/mouse,
 Research/95 adds 17 screen specifications with server snapshot dependencies and failure states: Lobby, Match Loading, Role Reveal, Active HUD, Objective Board, Inventory, Crafting, Shelter Placement, Threat Ability Controls, Pings, Downed/Revive (conditional), Final Objective/Extraction, Results, Reward Delivery, Return, Recovery Overlay and Settings/Accessibility.
 
 The brief distinguishes extraction readiness from individual escape and PlanDurable from Applied. Every action has one server intent route and stable OperationId. Asset production includes visual state icons, critical audio cues with captions/visual equivalents, reduced-motion animation, camera alternatives and localization keys. No client source/assets created.
+
+
+---
+
+## Roblox chat, content maturity and player safety — Research/97 — 2026-12-26
+
+V1 recommendation: native TextChatService for all player-to-player chat; no custom radio text, DMs, editable signs or rapid back-and-forth communication. Fixed server-validated pings provide voice-independent cooperation. Preserve Roblox block/report/mute controls. Any future editable text must use TextService filtering and at least one-minute per-player rate limit, with no replies.
+
+Complete Content Ratings Questionnaire only after final assets/content exist. Horror remains atmospheric with no required strobing/headphones and accessible cue equivalents. See Design/Client/CommunicationAndSafety.md. No implementation exists.
