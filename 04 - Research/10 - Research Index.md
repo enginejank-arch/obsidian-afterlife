@@ -93,3 +93,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[37 - Cross-Platform Evidence Quality and Forecast Confidence Register]] — separates SEC/Creator Hub data, platform recaps, third-party estimates, survey/forecast claims, and project hypotheses; records source audit queue and use restrictions.
 
 - [[38 - MatchPlace Composition and Post-Yield Ownership Fencing Review]] — confirms current MatchPlace admission-only composition; details MATCH-005 stale reward-settlement continuation and DATA-007 same-JobId reconnect mutation race; specifies design-only fencing and composition sequence.
+
+- [[39 - Competitive Landscape and Product Differentiation Design]] — translates the new 50-experience competitor sample, 100 concepts, 100 monetization tactics, and retention manual into Afterlife-specific differentiation, concept-fit triage, ethical monetization boundaries, and V1 priorities.
