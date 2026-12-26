@@ -68,3 +68,7 @@ Prioritize concepts with: (a) an understandable 5-second hook, (b) a satisfying 
 - [[2026-12-26 Top 10 Competitor Audit - Evidence Batch 01]] (partial evidence records for 2026 annual top-ten experiences: dated updates, catalog prices, creator samples and public activity proxies)
 - [[Top 50 Competitive Intelligence Database - Schema and Operating Rules]] (normalized title/shop/update/creator/activity entities, evidence confidence, proxy definitions and completion criteria)
 - [[2026-12-26 Top 50 Competitor Audit - Evidence Batch 02]] (weekly CCU comparison, dated creator videos, partial shop price histories and update evidence for the 2026 annual top ten)
+
+- [[2019-2026 Trend Research - Evidence Addendum]] (eight-year Roblox/YouTube/TikTok timeline, quantitative evidence ledger, platform trend map and source register)
+- [[Visual and Audio Idea Libraries - Research Validation Addendum]] (research-backed taxonomy, scoring rubric, metadata fields and validation rules for the existing 1,000 visual + 1,000 audio idea banks)
+- [[Roblox Player Retention - 2026 Benchmark Addendum]] (GameAnalytics 2026 D1/D7/D30 benchmark, Roblox Creator Analytics definitions, public proxy limits and capture template)
