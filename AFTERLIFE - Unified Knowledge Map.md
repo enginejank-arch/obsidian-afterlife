@@ -289,3 +289,15 @@ The 19 service modules are: LobbyPolicy, LobbyService, MapLoader, MapVoteService
 - [Source README and module status](https://github.com/enginejank-arch/Afterlife/blob/main/README.md)
 - [Vault dashboard](https://github.com/enginejank-arch/obsidian-afterlife/blob/main/AFTERLIFE%20-%20Project%20Dashboard.md)
 - [Latest continuation plan](https://github.com/enginejank-arch/obsidian-afterlife/blob/main/AFTERLIFE%20-%20Repository%20Review%20and%20Continuation%20Plan%202026-12-26.md)
+
+
+## Latest research swarm refresh — 2026-12-26
+The research library already contains four large generated idea banks: 1,000 canonical visual prompts, 1,000 generated distinct visual concepts, 1,000 canonical audio prompts and 1,000 generated distinct audio concepts. Existing visual/audio audit notes rank 1,000 entries each using explicit heuristics. These rankings are editorial prioritization, not statistically measured popularity or retention lift.
+
+New consolidated research:
+- [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]] — eight-year timeline, platform metrics, visual/audio translation, creator formats, trend-to-test matrix and source register.
+- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — official D1/D7/D30 definitions, discovery signals, cohort/event taxonomy, dashboard and experiments. No private AFTERLIFE retention data was supplied.
+- [[Research/2026-12-26 Maximum Research Swarm Synthesis]] — cross-workstream summary, idea-bank audit, priority findings and open research gaps.
+- [[Research/00 - Deep Research Navigation]] — updated research index.
+
+**Evidence boundary:** 2018–2023 Roblox annual averages/totals and selected 2024–2026 snapshots are not one perfectly comparable time series. YouTube/TikTok reporting is intermittent; missing years must not be interpolated. Public visits, CCU, video views and session-time estimates are not D1/D7/D30. Use Roblox Creator Hub's live similar-game benchmarks when eligible, and measure AFTERLIFE only from its own mature cohorts.
