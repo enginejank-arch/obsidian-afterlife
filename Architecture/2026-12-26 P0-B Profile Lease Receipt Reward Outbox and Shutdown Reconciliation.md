@@ -273,3 +273,8 @@ Roblox documents that BindToClose callbacks run in parallel when multiple callba
 - [ ] Verification separately authorized.
 
 **No source files were changed. No tests, Studio/runtime execution, publishing, deployment or playtesting occurred.**
+
+
+## Durable reward authority correction — 26 December 2026
+
+The initial P0-B synthesis described a separate RewardOutboxRepository. Source Research/88 and [[../API Contracts/MatchResultsRepository - API Contract]] now provide the more cohesive V1 proposal: MatchResultsRepository is the sole per-MatchId durable owner of immutable Result + RewardPlan + GrantDeliveryLedger + ReturnLedger. Reward delivery remains a two-ledger protocol against PlayerDataService, but there is no second authoritative outbox store. The separate RewardOutboxRepository document is retained only as a future materialization/scaling alternative.
