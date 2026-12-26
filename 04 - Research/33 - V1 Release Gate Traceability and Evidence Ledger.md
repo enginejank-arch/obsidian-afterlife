@@ -90,3 +90,12 @@ The current game `main` tree at `26d25ae9ab95df2afa58d5583ca7926c89ec6d0a` conta
 ## Repository inventory correction — 2026-12-26 (43 files)
 
 The current game `main` tree at `d759c3cd0f2f83caf9a9fbe5eb24bd33a4d6c69b` contains **43 tracked files**: README, two Rojo mappings, two bootstraps, 19 server services, and 19 research documents (Research/00–18). Research/18 is a quantitative data appendix. The latest inspected commit changes only Research/11. No gameplay source changed. The evidence appendix does not alter V1 gate statuses; platform metrics are not evidence of Afterlife retention or readiness.
+
+
+## MatchPlace composition and ownership-fencing addendum — 2026-12-26
+
+The current MatchPlace bootstrap is admission/profile/receipt infrastructure only. It does not construct RoleHistoryStore, RoleService, MapLoader, ObjectiveService, RewardService, MatchService, or MatchRuntimeService. The full gameplay composition is not integrated; RewardPolicy and DisconnectPolicy remain owner-approved dependencies.
+
+Research/38 adds MATCH-005: ResolveMatch can resume after a yielding reward grant and write through `_match` after Destroy clears it. It also adds DATA-007: JobId-only durable ownership cannot distinguish a stale Player A operation from Player B after a same-server reconnect; the post-write local Player check is too late to prevent a committed mutation. Required design is exact match/session generation fencing and durable recovery visibility.
+
+No game source changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
