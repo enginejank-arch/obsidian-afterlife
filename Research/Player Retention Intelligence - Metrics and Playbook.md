@@ -252,3 +252,31 @@ Roblox's June 15, 2026 discovery update expanded Recommended For You from a 7-da
 ### New sources
 - Roblox discovery update: https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
 - Roblox 2026 Replay: https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
+
+
+## Roblox retention evidence: platform signals vs experience cohorts
+
+Roblox's current Recommended For You documentation names play-through rate, first-play bounce, play days per user and playtime per user among the most important signals. Intentional co-play days, qualified play sessions, spend days and Robux spent are also used. These are platform recommendation signals derived from users who organically joined from the RFY surface, not a public per-game leaderboard and not a substitute for the developer's complete analytics.
+
+### Official discovery interpretation
+- Roblox expanded RFY from a 7-day proxy view to a 28-day view in June 2026, covering day 1, days 2–7 and days 8–28.
+- Roblox explicitly says no single metric determines ranking. The signals work together.
+- A temporary drop in play-through can occur when impressions expand to new audiences; diagnose acquisition source and cohort mix before concluding the game regressed.
+- Creator Analytics is the correct place to inspect experience-specific retention and acquisition.
+
+### 2026 platform context
+Roblox's Dec 15, 2026 Replay reports more than 130M daily active users and 90B hours on-platform, 476M daily avatar updates, and average monthly exploration of about 18 new experiences and 26 total experiences per player. These figures underline the scale and attention competition, but do not imply a single experience should expect those user counts.
+
+### Retention measurement guardrails
+1. Report D1, D7 and D30 by first-play cohort and define timezone/day boundaries.
+2. Segment organic RFY, search, direct links, sponsored ads, friends and external creator traffic.
+3. Separate new, returning and reactivated users.
+4. Track device class, geography, party size and session length.
+5. Pair retention with first-session funnel metrics: first action, first reward, first social interaction, first failure and first return intent.
+6. Audit survivorship bias: a stable DAU can hide a shrinking new-player cohort or churn masked by acquisition.
+7. Do not optimize for time-on-platform through forced waits, AFK rewards or confusing friction. Measure qualified play and player satisfaction alongside minutes.
+
+### Official source links
+- Roblox discovery update: https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
+- Creator Hub Discovery FAQ: https://create.roblox.com/docs/discovery-faq
+- Roblox 2026 Replay: https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
