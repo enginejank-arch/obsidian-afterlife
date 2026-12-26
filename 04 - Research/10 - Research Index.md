@@ -66,3 +66,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[25 - Retry Lease Clock Semantics and Recovery Ownership Static Review]] — UpdateAsync retry-lease clock capture, per-user fencing token requirements, and transfer retry recovery semantics.
 
 - [[26 - Profile Worker and Role Selection Fencing Static Review]] — stale profile workers, JobId-only renew/release ownership, role-claim fencing, and two-key recovery reconciliation.
+
+- [[27 - Objective Graph Capacity and Reward Policy Replay Static Review]] — objective graph complexity budgets and immutable reward-manifest replay consistency.
