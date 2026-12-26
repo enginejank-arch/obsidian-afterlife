@@ -318,3 +318,16 @@ MatchRuntimeService must wait for every durable roster member to be present and 
 The MatchPlace shutdown design must explicitly address active reward/receipt operations before profile sessions are released. The current profile-session service releases on PlayerRemoving while MatchRuntimeService also routes PlayerRemoving to MatchService; this conflicts with RewardService granting every participant through session-bound PlayerDataService methods. See the lifecycle design for unresolved recovery options.
 
 No reward, disconnect, profile retention, timeout or partial-roster policy is selected here. No source implementation or verification was performed.
+
+
+---
+
+## Durable reward and pre-start roster lifecycle addendum — 2026-12-26
+
+The proposed composition graph now includes RewardOutboxRepository/Dispatcher, MatchResultsService and ReturnToHubCoordinator. Construction order and consumer-before-producer subscription order are recorded in [[Disconnected Reward Outbox and Profile Reconciliation Design]].
+
+Important correction to readiness coverage: MatchRuntimeService currently forwards PlayerRemoving only after `_started` is true. A roster member leaving after RosterCompleted but before every profile is loaded can leave the runtime waiting indefinitely. Add an explicit pre-start roster-loss state and owner-approved policy; do not silently reduce the roster or invent a timeout.
+
+Required startup: start PlayerProfileSessionService; start RewardOutboxDispatcher's ProfileLoaded consumer; start MatchRuntimeService's roster/profile/departure consumers; start MonetizationService after its dependencies; start MatchArrivalService last. The last arrival handler emits RosterCompleted before PlayerAdmitted for that player, so the later ProfileLoaded signal is expected to satisfy the final gate.
+
+Required shutdown: stop new actions/admission, preserve finalized result and durable grant obligations, drain receipts/returns, confirm outbox writes, then release profile leases and destroy dependencies in reverse order. Exact drain budget, startup fallback and roster-loss behavior remain owner decisions. No implementation or verification performed.
