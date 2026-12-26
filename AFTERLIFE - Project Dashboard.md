@@ -1017,3 +1017,8 @@ Added [[Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect S
 ## 2026-12-26 — MatchService API contract reconciled
 
 Updated [[API Contracts/MatchService - API Contract..]] with exact source constructor, initialization, phase, reward, disconnect and cleanup behavior plus target V1 result/reward/return ownership boundaries. The addendum does not claim production readiness. Owner policies remain pending; source repository remains read-only.
+
+
+## 2026-12-26 — P0-H lobby and transfer recovery audit
+
+Added [[Architecture/2026-12-26 P0-H Lobby Membership and Cross-Server Transfer Recovery Source Drift Audit]] and updated the canonical LobbyService, MatchBackend, MatchCoordinator and MatchArrivalService contracts. Critical source gap: LaunchRequested is persisted before TeleportAsync, but has no safe lease/generation-based recovery after a process crash; it can remain Pending indefinitely. Coordinator watcher exhaustion and RetryLimitReached can leave a lobby Transferring. Arrival staging and complete per-player terminal transfer states are also absent. This is design-only evidence; source repository unchanged, no tests or Studio execution.
