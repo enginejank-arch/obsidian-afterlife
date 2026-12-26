@@ -332,3 +332,8 @@ New static findings:
 Official Roblox Discovery evidence was refreshed: first-session play-through/bounce, D1/D2–7/D8–28 return behavior, per-user playtime, intentional co-play, qualified sessions and spend are relevant signals. Roblox Replay 2026 reports horror search up 24% year over year. These are product design inputs, not a success forecast.
 
 **Next P0:** reconcile MatchPlace bootstrap contracts, departed-player reward recovery, durable match-record ownership, MatchResults/ReturnToHub and shutdown/drain policy. No implementation or testing was performed.
+
+
+## 16. Gameplay transaction ownership design — 2026-12-26
+
+Added [[Gameplay Transaction Ownership and Idempotency Design]] to unify the ResourceService → InventoryService collection handoff, CraftingService atomic inputs/outputs, ShelterService placement/repair compensation, ObjectiveService event ingestion and persistent RewardService/PlayerDataService grant separation. The document defines stable operation namespaces, Pending/Unavailable semantics and a CompensationRequired state. All policies remain proposals; no source modules or runtime code were changed.
