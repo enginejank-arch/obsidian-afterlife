@@ -842,3 +842,8 @@ Added [[Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction 
 ## 2026-12-26 — P0 MatchPlace/results/rewards/return synthesis
 
 Added [[Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecycle Reconciliation]] and indexed it in [[Research/00 - Deep Research Navigation]] and [[Architecture/README - Architecture]]. This consolidates composition/event order, readiness gates, pre-start roster loss, immutable results, durable participant reward outbox, individual escape and per-player return state. Owner policies remain pending. No source code, tests, Studio execution or playtests were performed.
+
+
+## 2026-12-26 — P1 map and gameplay-state design synthesis
+
+Added [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation]] and indexed it in [[Research/00 - Deep Research Navigation]] and [[Architecture/README - Architecture]]. It reconciles the two map manifest drafts and encounter beat sheets with MapLoader, ObjectiveService, threat/combat ownership and individual escape. It does not create map assets, code or numeric balance values. All remain design proposals pending owner approval.
