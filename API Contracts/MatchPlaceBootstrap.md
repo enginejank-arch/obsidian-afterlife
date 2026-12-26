@@ -4,7 +4,7 @@ Module: MatchPlaceBootstrap.server.lua
 System: MatchPlace startup and admission lifecycle
 Version: 1.0
 Status: Proposed contract — implementation pending
-Depends on: MatchRecordRepository.lua, MatchArrivalService.lua, MatchRuntime.lua
+Depends on: MatchRecordRepository.lua, MatchArrivalService.lua, MatchService.lua, RoleService.lua
 
 ---
 
@@ -85,12 +85,14 @@ The intended startup sequence is:
 2. Validate MatchPlace configuration and current environment.
 3. Construct one MatchRecordRepository using the same durable record schema as LobbyPlace.
 4. Construct one MatchArrivalService using that repository.
-5. Construct one MatchRuntime in a non-active, admission-locked state.
-6. Connect Players.PlayerAdded and Players.PlayerRemoving handlers.
-7. Process players already present after handlers are connected.
-8. Begin per-player admission.
-9. Allow MatchRuntime to receive only accepted players.
-10. Keep the match inactive until the approved roster/partial-arrival policy permits match start.
+5. Construct one RoleService.
+6. Construct one MatchService using the shared RoleService in a non-active state.
+7. Connect Players.PlayerAdded and Players.PlayerRemoving handlers.
+8. Process players already present after handlers are connected.
+9. Begin per-player admission.
+10. Accumulate only durably accepted roster members in server memory.
+11. Initialize MatchService only after the authoritative transfer-completion policy is satisfied.
+12. Keep the match inactive until the approved roster/partial-arrival policy permits match start.
 
 The startup process must be idempotent and must not create duplicate event connections or service instances.
 
@@ -102,12 +104,12 @@ For each Player:
 
 1. Keep the player outside active gameplay.
 2. Call MatchArrivalService:ValidateAndRecordArrival(player).
-3. If Accepted, pass the sanitized admission snapshot to MatchRuntime:AddAdmittedPlayer(player, admissionSnapshot).
+3. If Accepted, add the player to the bootstrap's temporary admitted-player set. Do not start gameplay or assign a role yet.
 4. If Pending, keep the player unadmitted and follow the bounded repository recovery policy.
 5. If Rejected, do not add the player to the active roster and invoke the approved rejection/recovery route.
 6. Never trust client requests to bypass this flow.
 
-MatchRuntime must not accept a Player instance through any alternate path that bypasses MatchArrivalService.
+MatchService must not initialize from a roster that bypasses MatchArrivalService and the durable transfer-completion policy.
 
 ---
 
@@ -203,7 +205,7 @@ Release requirements must eventually cover:
 - Admission pending and rejection paths.
 - No gameplay activation before acceptance.
 - Repository outage behavior.
-- MatchRuntime handoff validation.
+- MatchService initialization with the finalized admitted roster.
 - PlayerRemoving during admission.
 - Server shutdown with pending arrivals.
 - Recovery after abrupt server termination.
@@ -219,6 +221,7 @@ No tests or playtests were performed during this design-only session.
 - [x] Reserved-server environment checks specified.
 - [x] Admission-locked startup specified.
 - [x] Repository and arrival service dependency specified.
+- [x] MatchService/RoleService ownership sequence specified.
 - [x] Player lifecycle and shutdown boundaries specified.
 - [ ] MatchRuntime API contract finalized.
 - [ ] MatchPlace configuration finalized.
