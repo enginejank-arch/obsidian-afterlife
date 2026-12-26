@@ -95,3 +95,7 @@ The initial audit's statement that the game repository was empty describes the a
 - [[38 - MatchPlace Composition and Post-Yield Ownership Fencing Review]] — confirms current MatchPlace admission-only composition; details MATCH-005 stale reward-settlement continuation and DATA-007 same-JobId reconnect mutation race; specifies design-only fencing and composition sequence.
 
 - [[39 - Competitive Landscape and Product Differentiation Design]] — translates the new 50-experience competitor sample, 100 concepts, 100 monetization tactics, and retention manual into Afterlife-specific differentiation, concept-fit triage, ethical monetization boundaries, and V1 priorities.
+
+
+- [[40 - Map Manifest Objective Graph Spawn Allocation and Trusted Interaction Contract]] — versioned map packages, roster-capable spawn allocation, bounded/reachable objective graphs, explicit failure/escape semantics, resource/shelter schemas, and server-trusted interaction adapters.
+- [[MapLoader - API Contract v1]] — proposed MapLoader manifest, content compatibility, capacity, error, and evidence contract.
