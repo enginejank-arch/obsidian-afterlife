@@ -304,3 +304,18 @@ MapLoader must reject a readiness query for an unknown MatchId and must never re
 MatchService may enter Preparation only after MapLoader is Ready and every required gameplay service reports Ready for the same context revision. MapLoader readiness does not imply ObjectiveService, ResourceService, ShelterService or ThreatService readiness.
 
 No implementation or verification was performed.
+
+
+## Source reconciliation addendum — 2026-12-26 (P0-J)
+
+Current MapLoader checks for a small set of template folders/parts and clones a named model. It does not consume the repository YAML manifests, validate marker child schemas, bind MapVersion/content hash, or verify that the selected runtime asset matches the prepared match record.
+
+Required contract alignment:
+- Manifest registry provides immutable MapId + MapVersion + canonical content hash.
+- Prepared match/transfer record pins MapId, MapVersion, manifest hash and required-service set before teleport.
+- MatchPlace loads only the exact pinned version and fails closed on absent/mismatched assets.
+- Validate marker identifiers, types, uniqueness, required attributes, bounds, spawn capacity, objective dependency references and resource/shelter cross-references before activation.
+- Keep server-only marker metadata immutable for the active match; map context exposes provenance and validation results.
+- Manifest YAML is a design source until a build/import pipeline explicitly turns it into validated runtime assets; it is not itself a runtime template.
+
+No runtime map template binaries or authored map assets are present in the reviewed source tree. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
