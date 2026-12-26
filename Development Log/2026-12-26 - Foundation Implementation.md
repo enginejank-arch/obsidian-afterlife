@@ -643,3 +643,14 @@ Reviewed Research/13 - 2026 Platform Signals and Competitive Opportunity Map.md.
 Updated Research/22's stale source count/baseline and Research/30's research-source register. This refresh does not change the source-to-runtime gap: no client UI, map assets/manifests, or missing core gameplay services appeared in the current tree. 38 files is not V1 completeness.
 
 No game source changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 16 — V1 release gate traceability and evidence ledger
+
+Created `04 - Research/33 - V1 Release Gate Traceability and Evidence Ledger.md` after reconciling the current V1 gate, source-to-runtime matrix, API contracts, and current game repository inventory.
+
+The ledger separates Waiting Room source composition from the admission-only MatchPlace bootstrap, and distinguishes source-authored modules from integrated gameplay, platform configuration, operational observation, and verified completion. It records the remaining blockers across map content, objectives, survivor/threat systems, UI/accessibility, reward/disconnect policy, transfer/profile recovery, monetization SKUs/entitlements, operations, and real PlaceIds.
+
+No overall completion percentage is asserted because the gates are dependent. Research/09 remains deferred and the human-playtest gate stays closed until fully functional, operational, monetized V1 and explicit authorization.
+
+No game source changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
