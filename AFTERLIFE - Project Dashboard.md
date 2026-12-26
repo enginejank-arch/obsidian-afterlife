@@ -529,3 +529,12 @@ Reviewed current game main blobs: MatchBackend `d4d8e581b1ebe3cde596a06b159c9cc7
 New/refined findings TRANSFER-008–TRANSFER-014: full-launch and retry exception handlers can downgrade Completed to Pending; TeleportInitFailed lacks exact attempt correlation; retry leases lack unique claim tokens/generations; backend/coordinator yielding workers can continue after Destroy; process-local watchers do not provide restart discovery; and ambiguous/retry-exhausted states lack a durable operator disposition. The design makes Completed absorbing, separates StartToken from per-attempt identity, defines dispatch ambiguity, and adds durable recovery indexing.
 
 No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 34 — Objective graph authority and map content manifests
+
+Reviewed current game main source: ObjectiveService `6cf58331294e03e98fd484dea1b0fa542c2a438e`, MapLoader `2fa886737fa2f2d3658de8d5389171ae3b9bcc10`, MatchService `81c9bb8f67cd159eed530d6d357f818d2c0f76f6`. Created `04 - Research/51 - Objective Graph Runtime Authority and Map Content Manifest Review.md` and `API Contracts/ObjectiveService and Map Content - Runtime Authority Contract.md`.
+
+New/refined findings OBJ-006–OBJ-008, MAP-004–MAP-006, and CONTENT-002 cover objective command authority/phase policy, failed dependency propagation, immutable content manifest identity, map clone cleanup false-completion, shallow map validation, lifecycle fencing, and absence of production map templates/manifests. The design defines versioned map manifests, objective command envelopes, graph failure policies, map lifecycle states, and content release gates.
+
+No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
