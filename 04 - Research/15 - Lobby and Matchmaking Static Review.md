@@ -141,3 +141,10 @@ The first two questions were previously raised but not answered. Current source 
 ## No-testing / no-implementation boundary
 
 This artifact records source observations and design requirements only. No source code was changed. No tests, runtime sessions, Studio operations, deployment, or publishing occurred.
+
+
+## API contract coverage gap
+
+The current source contains MapVoteService.CancelVote(lobbyId), which can dispose a lobby's vote record, but the reviewed WaitingRoomServer/LobbyService lifecycle does not call it when the lobby closes. This narrows the correction: the cleanup primitive exists; lifecycle ownership and invocation are missing. A generation/serialization rule is still required to avoid racing cancellation against FinalizeVote.
+
+A source-aligned MapVoteService API contract was added at `API Contracts/MapVoteService - API Contract v1.md`.
