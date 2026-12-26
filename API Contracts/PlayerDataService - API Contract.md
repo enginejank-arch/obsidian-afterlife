@@ -186,3 +186,23 @@ Before implementation, approve one strategy:
 Required semantics: stable MatchId + UserId + RewardDefinitionVersion identity; Pending is not success; retries reuse the same operation ID; no grant is lost if the participant disconnects; no stale server may mutate a newer profile session. Retention and recovery ownership require owner approval.
 
 No strategy is selected by this addendum. No source code was modified or executed.
+
+
+---
+
+## Durable reward outbox reconciliation addendum — 2026-12-26
+
+Proposed companion: [[Disconnected Reward Outbox and Profile Reconciliation Design]]. The profile remains single-writer and session-fenced. A match server must not directly mutate a departed participant's profile after its lease has been released or after another server may have acquired the profile.
+
+Required future API:
+- `ApplyDurableRewardGrant(player, envelope)` — applies an immutable grant only when this PlayerDataService instance owns the active profile lease for that Player.
+- Envelope includes SchemaVersion, GrantId, MatchId, ResultId, UserId, RewardDefinitionVersion, server-calculated deltas and canonical PayloadFingerprint.
+- Profile transaction ledger stores GrantId plus fingerprint and reward-definition version in the same UpdateAsync as the profile delta.
+- Return Applied, AlreadyApplied, Conflict, ProfileNotLoaded, SessionLost, Pending or Unavailable distinctly.
+- Same GrantId + same fingerprint is idempotent; same GrantId + different fingerprint is Conflict.
+
+A separate RewardOutboxRepository stores pending obligations independently of profile ownership. The dispatcher writes the profile transaction first, then acknowledges the outbox. If acknowledgement fails after profile persistence, replay sees the profile tombstone and acknowledges without double-awarding. No cross-key atomic transaction is assumed. Do not expose a userId-only write method that bypasses the profile lease.
+
+The current source duplicate check only distinguishes transaction Type and does not compare the original grant payload. This is a contract gap, not an implemented feature. Tombstone and outbox retention/compaction require owner-approved replay guarantees.
+
+Roblox's current player-data guidance also recommends ordered per-key request processing and jittered transient retries. Add an explicit per-user mutation queue and bounded shutdown drain to the future contract. No implementation or testing performed.
