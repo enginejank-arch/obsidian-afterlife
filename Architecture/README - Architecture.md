@@ -121,3 +121,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P1 threat/combat/survivor/escape exact tuples — 26 December 2026
 - [[Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] — normalizes ability/effect, participant, revive and individual escape tuples and policy ownership. Proposed only.
+
+
+## Consolidated owner decision register — 26 December 2026
+- [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] — 59 owner-only choices across persistence, transfers, gameplay, maps, client, monetization, analytics, operations and release. All remain pending; no decisions are made by this note.
