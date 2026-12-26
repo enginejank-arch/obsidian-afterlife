@@ -183,3 +183,16 @@ No tests, Studio execution or deployment are authorized or performed.
 - [ ] Production approval.
 
 AFTERLIFE — A match is not complete until its result is durable and every player's return state is accounted for.
+
+
+---
+
+## Source alignment and durable reward outbox addendum — 2026-12-26
+
+Current MatchService source passes a mutable match snapshot and outcome directly to RewardService. That is not the canonical boundary in this contract. Future integration must keep MatchService as phase/outcome authority, finalize one immutable result through MatchResultsService, and then have RewardService create durable participant grant obligations from that result.
+
+Recommended order: terminal outcome → immutable result finalized/persisted → all participant reward obligations durably queued → profile application under valid PlayerDataService leases → return orchestration → per-player return reconciliation → cleanup.
+
+QueuedDurably is not equivalent to Applied. A participant-facing summary must distinguish an owed/pending grant from a profile balance update. Return may proceed only when result and reward obligations are durably recoverable under the approved policy. A disconnected player is not dropped from the result roster or grant obligation. See [[Disconnected Reward Outbox and Profile Reconciliation Design]].
+
+MatchResultsService, ReturnToHubCoordinator and RewardOutboxRepository remain proposed modules; no source implementation or verification occurred. Owner approval remains required for partial return, fallback destination, retention and shutdown policies.
