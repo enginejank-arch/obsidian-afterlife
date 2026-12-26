@@ -134,3 +134,12 @@ Key additions:
 - Actual AFTERLIFE D1/D7/D30 remains Unknown / not measured until eligible live cohorts and approved instrumentation exist.
 
 The research swarm is a set of parallel workstreams and cross-checks documented in the vault, not a claim that external human researchers or autonomous agents were deployed.
+
+
+## Product destination clarification — 26 December 2026
+
+The primary product destination is [[Products/AFTERLIFE Visual and Audio Product Portfolio]]: 8 visual and 4 audio feature packages, each with an outcome, priority and acceptance checks. These are proposed experience features promoted from the research banks and audits.
+
+[[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] is a separate optional cosmetic/presentation monetization proposal. Do not conflate feature productization with paid catalog approval. Both remain proposed until the owner explicitly approves scope; critical gameplay and accessibility information remains universal and free.
+
+Current evidence delta: [[2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]].
