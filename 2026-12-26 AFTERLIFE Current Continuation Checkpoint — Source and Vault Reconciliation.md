@@ -108,3 +108,8 @@ Added [[Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transf
 ### P1 content catalog/compiler progress — 26 December 2026
 
 Added [[API Contracts/MapManifestCompiler and Catalog Registry - API Contract]] and [[Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]]. The three source Research/91 YAML drafts remain design-only/runtimeReady=false. The crosswalk records current runtime projection gaps, missing catalog fields, kit/buildable ID ambiguity and missing Hollow Forest item definitions. All quantities, weights, costs, yields, timings, coordinates and asset IDs remain TBD.
+
+
+### P1 client protocol progress — 26 December 2026
+
+Added [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] and updated the Match Client and Remote Protocol contract. The design now distinguishes client RequestId from server-generated OperationId, defines Accepted/Succeeded/AlreadyApplied/Rejected/Conflict/Pending/Unavailable, binds snapshots to MatchId/MapVersion/domain revisions and defines same-ID recovery. Existing Research/95 17-screen set remains canonical. No client/shared source or remotes were created.
