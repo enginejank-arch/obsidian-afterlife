@@ -26,3 +26,14 @@ Every metric must include source, publication date, observation window, geograph
 
 ## Scope boundary
 Research informs AFTERLIFE; it does not automatically authorize changes to approved game design, code, assets or monetization. Prototype and test before implementation.
+
+## Expanded generated libraries and audits
+- [[1,000 Distinct Visual Design Concepts - Research Generated]] — distinct concept set with implementation notes and validation checks.
+- [[1,000 Distinct Audio Design Concepts - Research Generated]] — distinct audio concepts with listening and gameplay validation checks.
+- [[AFTERLIFE Visual Design Audit - All 1000 Ranked]] — heuristic ranking of the canonical visual prompt bank.
+- [[AFTERLIFE Audio Design Audit - All 1000 Ranked]] — heuristic ranking of the canonical audio prompt bank.
+- [[2026-12-26 Deep Research Swarm - Eight-Year Trends Visual Audio and Retention]] — consolidated research synthesis, source caveats and workstream plan.
+- [[2026-12-26 Cross-Platform Trend Deep Research - 2019 to 2026]] — year-by-year cross-platform trends and design implications.
+- [[2026-12-26 Eight-Year Research Audit and Evidence Addendum]] — audit of idea-bank counts, evidence boundaries and retention limitations.
+- [[2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] — AFTERLIFE-specific design and retention translation.
+- [[2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]] — current discovery signals, retention definitions, events, cohorts and experiments.
