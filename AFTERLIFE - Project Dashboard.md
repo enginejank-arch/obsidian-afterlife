@@ -474,3 +474,18 @@ Added source [[69 - AFTERLIFE Inventory Resource Crafting and Shelter Exact Tran
 - ShelterService: placement reservation/commit, BuildableKit consumption, repair and linked compensation.
 
 All consumers share Succeeded/AlreadyApplied/Rejected/Conflict/Pending/Unavailable semantics. Numeric limits, item quantities, recipe balance and reservation TTL remain unapproved. No source modules or tests were added.
+
+
+## 33. Combat, threat, objective and map runtime design — 2026-12-26
+
+Added source [[70 - AFTERLIFE Combat Individual Escape Threat Effect and Map Runtime Contract Deep Reconciliation]] and vault [[EscapeCoordinator - API Contract]]. Updated CombatService/SurvivorStateService, ObjectiveService, ThreatService and Map Manifest contracts.
+
+Key refinements:
+- Canonical participant outcome ownership replaces MatchService's duplicate survivor counter.
+- Final objective completion means ExtractionReady; EscapeCoordinator records individual escapes.
+- Threat effects route through CombatService, ShelterService or map-owned hazard adapters.
+- Objective interaction validation belongs to a trusted server adapter; current source does not validate distance/LOS/phase.
+- Required objective dependencies fail explicitly when a prerequisite fails.
+- Map manifests must compile to the exact current MapLoader/ObjectiveService hierarchy and attributes.
+
+No source modules, map assets, tests, Studio/runtime execution, publishing or deployment were added.
