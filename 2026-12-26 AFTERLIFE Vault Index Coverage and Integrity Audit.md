@@ -154,7 +154,7 @@ The current root-level navigation set is limited to the Vault Home, portfolio ch
 
 A recursive Git tree and content scan was performed in 21 bounded batches across every Markdown document.
 
-- **306 / 306 Markdown documents scanned** for Obsidian `[[wiki links]]`.
+- **306 / 306 Markdown documents scanned** for Obsidian double-bracket wiki links.
 - **Zero unresolved internal wiki-link targets.**
 - **Zero ambiguous basename collisions** under the repository's current path/target rules.
 - All five legacy compatibility stubs were confirmed to point to their preserved, descriptively named documents.
