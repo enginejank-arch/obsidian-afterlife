@@ -458,3 +458,16 @@ Created Research/42 and MatchBackend Transfer Recovery API Contract v1 after rev
 ## Wave 26 — Shared Survivor and map-specific Threat architecture — 2026-12-26
 
 Created Research/43 and Shared Gameplay Domain API Contract v1 from the current game README and DisconnectPolicy contract. The design defines match-scoped PlayerCondition, Inventory, ResourceNodes, Crafting, Shelter, Environment, and map-specific ThreatController boundaries; establishes transaction/idempotency and objective integration rules; and separates ephemeral match state from persistent profiles and reward settlement. This is Designed only: all balance values and owner policies remain unresolved, and no source modules or assets were created. MatchPlace gameplay remains unintegrated. No tests, Studio, runtime, publishing, deployment, or playtesting. V1 remains incomplete and not monetized.
+
+
+## Wave 27 — Lobby lifecycle retention and shutdown notification design
+
+Reviewed LobbyService on game main at source blob `7a26d1dbfe7de81c324168119a7e824b07d2c2d9` and reconciled the existing API contract with source behavior. Created `04 - Research/44 - Lobby Lifecycle Retention and Shutdown Notification Design.md`.
+
+Findings:
+- Empty Open lobbies close but remain in the in-memory table; empty Transferring lobbies remain Transferring pending trusted completion.
+- Closed records have process-lifetime retention, with no TTL or durable lobby archive.
+- Deferred `LobbyChanged` notifications can be suppressed by Destroy; no queue drain guarantee or delivery accounting exists.
+- Event and callback channels share a deferred closure and are not independently accounted.
+
+The design separates live lobby state, terminal in-memory projections, and durable MatchBackend transfer records; defines notification lifecycle/accounting invariants; and records three unresolved owner decisions: empty-lobby policy, closed-record retention, and shutdown notification drain/drop policy. Recommendations are explicitly unapproved. No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, unverified, and not monetized.
