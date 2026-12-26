@@ -1,3 +1,5 @@
+> Vault navigation: [[00 - Vault Home]] · [[AFTERLIFE - Unified Knowledge Map]]
+
 AFTERLIFE — Project Dashboard
 
 ## Unified Knowledge Map
