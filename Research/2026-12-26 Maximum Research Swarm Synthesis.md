@@ -162,3 +162,16 @@ GameAnalytics' 2026 Roblox Benchmark Report (500+ titles at 1M+ MAU; Aug 2025–
 The retention atlas and data dictionary now include GameAnalytics' *2026 Roblox Benchmark Report*: 500+ titles with at least 1M MAU, observed 1 August 2025–31 July 2026, covering 4.76B sessions. Reported medians: D1 10.3%, D7 1.6%, D30 0.5%; D1 P75 12.9%, P90 15.9%, P99 22.2%; D7 P25 1.0% / P99 9.1%; D30 P25 0.3% / P99 4.7%.
 
 This is a selected sample of large established experiences, not a representative new-game baseline, official Roblox target or AFTERLIFE forecast. Percentiles are independent per metric. Actual AFTERLIFE D1/D7/D30 remains Unknown / not measured. Source: https://www.gameanalytics.com/reports/2026-roblox-report
+
+
+## Academic visual/audio evidence stream — 26 December 2026
+
+The deep research expansion now includes peer-reviewed and research-through-design evidence beyond Roblox/creator trend sources:
+- 3D preattentive feature detection: motion and color were detected more reliably than shape alone in the reported controlled task; use redundant visual channels.
+- Game HUD anticipation: interface information placed inside the visual anticipation corridor can interfere with visual scanning/performance.
+- 2026 systematic review/meta-analysis of game audio: positive affective experience favored game audio over silence in studied conditions, but engagement/retention effects remain unproven.
+- Environmental audio complexity research: inconsistent, simultaneous and poorly spatialized cues can increase cognitive load; small audio-first sample limits generalization.
+- Spatial audio attention research: wider spatialization may distribute visual attention and increase cognitive effort; test mono and device-specific mixes.
+- Horror orchestration research: sequencing and gradual audiovisual build-up can shape tension.
+
+Full methods, caveats, design implications and DOI/source links are recorded in [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]]. This evidence does not establish AFTERLIFE retention lift or justify a production change without validation.
