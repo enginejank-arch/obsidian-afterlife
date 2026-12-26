@@ -206,3 +206,8 @@ No reliance on PlayerRemoving listener order, one BindToClose callback completin
 ## Exact constructor and readiness follow-on
 
 See [[2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] for the exact source constructor matrix, missing module graph, startup subscription order, readiness gates and source/contract policy-shape mismatches. This supplements the lifecycle/result/reward/return model without changing owner policies.
+
+
+## Unified durable aggregate reconciliation — 26 December 2026
+
+See [[2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] and [[../API Contracts/MatchResultsRepository - API Contract]]. The proposed V1 durable owner is one MatchResultsRepository aggregate per MatchId. MatchRecordRepository remains limited to initial Lobby-to-Match transfer. The separate RewardOutboxRepository is an alternative/future materialization only, not a second authoritative writer. Return transport remains a separate adapter/facade and owner-policy decision.
