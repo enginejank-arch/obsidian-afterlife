@@ -1130,3 +1130,10 @@ Added Research/91 and source Design/Maps YAML drafts for Forgotten Valley, Hollo
 ## 2026-12-26 — Client UI, remote protocol and accessibility design
 
 Added source Research/92, Design/Client/ClientArchitecture.md, Design/Client/MatchRemoteProtocol.md and vault Match Client/Remote API contract. Next queue: continue client screen-by-screen specifications and asset requirements, then analytics/privacy/operations and deeper competitor evidence. No client code, Rojo mappings, tests or runtime work.
+
+
+---
+
+## 2026-12-26 — Analytics, privacy and operations design
+
+Added Research/93 plus Design/Operations/AnalyticsEventSchema.yaml, FeatureFlagRegistry.yaml and IncidentRunbook.md. Roblox custom-event constraints are recorded (server-only, published game, 100 names, 3 fields, rate limit 120 + 20×CCU/min, 90-day roll-off). Next queue: full competitor evidence normalization and 90-day update/creator sampling; then complete remaining map/client/monetization owner decisions. No analytics or ops implementation/testing.
