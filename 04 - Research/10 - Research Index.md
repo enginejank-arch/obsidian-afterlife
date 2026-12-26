@@ -163,3 +163,19 @@ The initial audit's statement that the game repository was empty describes the a
 ## Wave 54 — Lobby snapshot, map vote, and client projection
 - [[73 - Lobby Snapshot, Map Vote, and Client Projection Contract Review]] — exact lobby/member/vote snapshot shapes, revision and clock-domain gaps, vote event/resync behavior, no-vote path.
 - [[AFTERLIFE Lobby Snapshot and Map Vote Projection Contract]] — source-observed projection and future protocol invariants.
+
+
+## Wave 55 — Trend, visual/audio, and retention research
+- [[74 - Eight-Year Roblox, YouTube, and TikTok Trend Intelligence]] — 2018 baseline and 2019–2026 cross-platform trend evidence with source/confidence boundaries.
+- [[75 - Player Retention Intelligence, Metrics, and Playbook]] — D1/D7/D30 cohort definitions, discovery signals, ethical retention, and diagnostics.
+- [[76 - 1,000 Visual Design Ideas for Roblox Experiences]] — 1,000 uniquely numbered visual prompts with categories and scorecard; prompts, not proven winners.
+- [[77 - 1,000 Audio Design Ideas for Roblox Experiences]] — 1,000 uniquely numbered audio prompts with categories and scorecard; prompts, not proven winners.
+- [[78 - 2026 Visual, Audio, Creator, and Retention Signal Update]] — late-2026 platform/creator/retention signals and evaluation guardrails.
+- [[79 - Afterlife Trend-to-Design Prioritization and Retention Research]] — map/role-specific design priorities, idea ranking, event taxonomy proposals, and ethical guardrails.
+
+
+## Latest game-repository research cross-links
+- Game Research/39–42: trend timeline, Top 50 evidence ranks 41–45, retention signals, and visual/audio design quality.
+- Game Research/43–47: master competitive intelligence, cross-platform trend/retention matrices, normalized creator-funnel data, cohort playbook, and Top 50 ranks 46–50.
+- Game Research/44 has two distinct files sharing the numeric prefix; use the full title when linking.
+- Latest game main checkpoint in this index refresh: `f6b6bf20bd12b0ea32c74e10cffdda39d50eb6c6` (81 files, 57 Research docs, 19 services, no client/shared source).

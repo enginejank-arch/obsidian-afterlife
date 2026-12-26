@@ -151,3 +151,8 @@ Research/73 and the Lobby Snapshot and Map Vote Projection Contract record sourc
 ## Cross-repository idea-bank count correction
 
 The latest game Research/34 audit confirms 1,030 uniquely numbered visual prompts in Research/23 and 1,020 uniquely numbered audio prompts in Research/24. These are prompt banks, not validated or approved assets. The latest game main reviewed for this correction is `fae4bcc9d73f7430225e8618cb3d889e950fb9b0`; the source tree remains server-only for client/presentation purposes.
+
+
+## Wave 55 evidence addendum — design and retention research
+
+Research/74–79 adds source-labeled cross-platform trends, cohort retention definitions, ethical retention rules, visual/audio prompt banks, 2026 creator signals, and AFTERLIFE-specific prioritization. Game Research/39–47 adds complementary trend/retention/competitive evidence. The vault's 1,000/1,000 prompt banks and game repository's 1,030/1,020 banks are separate inventories; unique cross-repository concepts have not been deduplicated or empirically validated. Latest game main `f6b6bf20bd12b0ea32c74e10cffdda39d50eb6c6` has 81 files and 57 Research docs, with no client/shared source. No implementation, tests, Studio, runtime observation, publishing, deployment, or playtesting occurred.

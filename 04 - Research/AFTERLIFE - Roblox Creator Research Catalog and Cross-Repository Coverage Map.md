@@ -103,3 +103,12 @@ The live vault already contained the canonical Wave 53 numbered documents Resear
 ## Wave 54 — Lobby/vote projection research
 
 The live vault also contains Wave 54 Research/73, which records exact LobbyService and MapVoteService snapshot projections, source-observed LobbyRequest/Notification behavior, the missing VoteRevision/push event, mixed clock domains, and NoVotes finalization. See API Contracts/AFTERLIFE Lobby Snapshot and Map Vote Projection Contract. Research/73 is a numbered Wave 54 source review; the supplemental animation, UI/HUD, and gameplay references therefore use descriptive paths rather than colliding numbered filenames.
+
+
+## Wave 55 vault research and current game repository reconciliation
+
+Vault Research/74–79 now contains: eight-year trend intelligence; retention metrics/playbook; a 1,000-entry visual prompt bank; a separate 1,000-entry audio prompt bank; late-2026 visual/audio/creator/retention signals; and AFTERLIFE-specific trend-to-design prioritization.
+
+The game repository separately contains Research/39–47: trend timeline, Top 50 ranks 41–50, retention signals, visual/audio evidence quality, master competitive refresh, normalized creator funnel, and cohort measurement playbook. Research/44 has two distinct files sharing the same numeric prefix; link by full title.
+
+The two vault prompt banks (1,000 visual / 1,000 audio) are not assumed identical to game Research/23–24 (1,030 visual / 1,020 audio). Deduplicate before combining; all remain prompts/hypotheses, not validated winners. Latest game main checkpoint `f6b6bf20bd12b0ea32c74e10cffdda39d50eb6c6` has 81 files, 57 Research docs, 19 services, and no tracked client/shared source.

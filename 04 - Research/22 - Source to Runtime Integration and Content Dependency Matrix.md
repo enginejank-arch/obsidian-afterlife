@@ -210,3 +210,10 @@ Vault The descriptive-path Creator Research Catalog catalogs these cross-reposit
 Static review of LobbyService, MapVoteService, LobbyPolicy, MultiplayerConfig, and WaitingRoomServer identified exact source projections and client gaps. Lobby snapshot fields: Id, HostUserId, Privacy, Capacity, MapId, State, Revision, Members, CreatedAt, UpdatedAt. Member fields: UserId, JoinOrder, JoinedAt, Ready. Map vote snapshot fields: LobbyId, StartedAt, EndsAt, VoteCounts, Finalized, SelectedMapId. The winner-finalization response differs from GetVoteSnapshot; NoVotes is terminal with no selected map.
 
 New PROJ-001–PROJ-010 include: Lobby Revision increments for lobby mutations but CastVote does not increment it; LobbyNotification does not publish vote counts or vote lifecycle; StartMapVote's delayed finalization is not surfaced as a dedicated completion event; current adapter GetMapVote is the aggregate-count recovery query; timestamps use mixed clock domains (os.clock, os.time, server-local monotonic time); client countdown is advisory; rate defaults are active but provisional. No polling interval, timestamp migration, VoteRevision, or vote push protocol is approved. See Research/73 and the Map Vote Projection Contract.
+
+
+## Wave 55 — Trend/retention research and latest source inventory
+
+Vault Research/74–79 add cross-platform trend evidence, retention definitions and ethical measurement, separate visual/audio prompt libraries, 2026 signals, and AFTERLIFE design prioritization. Game Research/39–47 add cross-platform evidence, visual/audio quality, retention cohort playbook, and Top 50 competitive profiles through rank 50. The two Research/44 files in the game repository have distinct titles despite sharing the numeric prefix.
+
+Latest game main `f6b6bf20bd12b0ea32c74e10cffdda39d50eb6c6`: 81 tracked files (57 Research docs, 19 server services, 2 bootstraps, 2 Rojo mappings); no client/shared source. The vault's 1,000 visual + 1,000 audio prompt banks are separate from the game repository's 1,030 + 1,020 prompt banks. No count should be treated as validated design effectiveness.

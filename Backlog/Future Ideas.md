@@ -535,3 +535,17 @@ See Research/71–75, the descriptive-path Luau engineering reference, and the C
 - [ ] Approve query/mutation rate budgets and retention only after owner review.
 
 See Research/73 and API Contracts/AFTERLIFE Lobby Snapshot and Map Vote Projection Contract. Design only.
+
+
+## Wave 55 — Trend, design-bank, and retention ideas (deferred)
+
+- [ ] Deduplicate the vault's 1,000/1,000 visual/audio banks against the game repo's 1,030/1,020 banks before treating them as a unified catalog.
+- [ ] Tag every prompt by map, role, screen/world/audio context, accessibility, production effort, performance risk, and source rationale.
+- [ ] Select a small coherent visual style system for Forgotten Valley and Hollow Forest rather than mixing unrelated prompt styles.
+- [ ] Select audio motifs for Survivor, Warden, Disaster Controller, objectives, and UI; retain visual alternatives for critical cues.
+- [ ] Keep D1/D7/D30 cohort definitions separate from 28-day platform discovery signals and public competitor proxies.
+- [ ] Design first-play-to-return event taxonomy and segmentation proposals; do not instrument or run experiments without explicit authorization.
+- [ ] Use ethical retention: meaningful progression, social regrouping, readable rematch choice; no forced waits, AFK rewards, distress prompts, or manipulative near-miss.
+- [ ] Complete remaining Top 50 shop/update/creator evidence gaps only as research; do not infer private retention, conversion, or LTV.
+
+See vault Research/74–79 and game Research/39–47. Design only; no tests or experiments authorized.
