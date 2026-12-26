@@ -462,3 +462,8 @@ Research/96 adds dated YouTube creator/video examples across ten direct horror c
 ## Safety and content maturity research — 2026-12-26
 
 Research/97 and Design/Client/CommunicationAndSafety.md document Roblox chat/text filtering, content maturity, reporting/blocking and horror sensory guardrails. V1 communication recommendation is native TextChatService plus fixed voice-independent pings; no custom rapid chat or editable text. Final content rating remains pending actual assets.
+
+
+## Map encounter beat sheets — 2026-12-26
+
+Research/98 and Design/Maps encounter-flow drafts define phase-by-phase gameplay for Forgotten Valley and Hollow Forest, including required/optional objective sequencing, threat telegraph/counterplay and resource/shelter region placement. Final extraction readiness is separate from individual escape. Numeric values, coordinates and assets remain TBD.
