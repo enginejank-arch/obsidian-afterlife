@@ -77,3 +77,7 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 
 ## Ranking integrity and promotion re-audit — 26 December 2026
 - [[2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]] — audits heuristic P0 ranking quality, defines constraints-first candidate gates, separates core experience features from cosmetic proposals, and clarifies retention data truth.
+
+
+## Q3 2026 Roblox discovery and cross-device update
+- [[2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]] — Q3 recommendation personalization, August Home rollout, RFY organic acquisition boundary, GameAnalytics device/session context, adaptive design and hardware-test implications.
