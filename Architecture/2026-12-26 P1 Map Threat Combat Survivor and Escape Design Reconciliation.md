@@ -226,3 +226,8 @@ Future ideas:
 - [ ] Verification separately authorized.
 
 **No source code, maps or assets were modified or created. No tests or playtests were run.**
+
+
+## Manifest/catalog source alignment follow-on
+
+See [[2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] and [[../API Contracts/MapManifestCompiler and Catalog Registry - API Contract]] for the exact Research/91 YAML crosswalk, compiler/runtime projection boundary and ItemId/KitItemId/BuildableId/RecipeId separation. The current source does not consume the richer manifest or pin MapVersion.
