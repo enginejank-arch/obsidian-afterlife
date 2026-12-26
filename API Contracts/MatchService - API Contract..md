@@ -1,3 +1,5 @@
+<!-- ARCHIVED / SUPERSEDED: Historical MatchService v1.0 draft. Canonical current contract: `MatchService - API Contract v1.1.md`. Do not use this draft as the active source-of-truth. Its implementation-pending status, dependency list, phase flow, and testing checklist are historical and are not current authorization. See `04 - Research/20 - Match Outcome and Cleanup Integrity Static Review.md`. -->
+
 AFTERLIFE — MatchService API Contract
 
 Module: MatchService.lua
