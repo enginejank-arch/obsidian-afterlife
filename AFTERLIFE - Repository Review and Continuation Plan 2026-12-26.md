@@ -934,3 +934,14 @@ Added source Research/72 and updated EconomyService/ReceiptHandler and the monet
 Official Creator Hub research confirms concurrent receipt callbacks across servers, no time-based NotProcessedYet retry, BindReceiptHandler as an alternative routing system, and separate temporary trial Active versus permanent Owned pass semantics. The profile lease/queue/fingerprint design is a prerequisite to monetized V1.
 
 No product IDs/prices or products were created. No implementation, testing, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — Competitor Top 50 title-level audit batch 1
+
+Added source Research/73 and a dated appendix to the vault Top 50 Comparative Database. Five titles audited: 99 Nights in the Forest, DOORS, Pressure, Forsaken and Dandy's World. The appendix separates official game-page/update evidence from secondary shop trackers and third-party creator samples. It records current activity as snapshots only, not retention.
+
+The remaining 45 title-level shop/update/creator audits and repeat 7/30/90-day samples remain open. Private competitor D1/D7/D30, payer conversion and revenue are not inferred.
+
+**Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
