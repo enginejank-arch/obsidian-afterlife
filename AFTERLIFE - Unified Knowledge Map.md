@@ -481,3 +481,8 @@ Audio/AFTERLIFEAudioController.lua is a vault-only Luau prototype, not in the ga
 ## Latest continuation checkpoint — 2026-12-26
 
 - [[2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation]] — authoritative latest source/Vault static checkpoint and dependency-ordered continuation queue. Source code is read-only evidence during the current design-only phase. No runtime readiness is implied.
+
+
+## Cross-repository source-of-truth register — 26 December 2026
+
+[[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] is the current cross-repository system/contract matrix. It records committed source versus missing modules, contract authority, blob evidence, source/contract conflicts and the next ordered P0 task. Static review only; no runtime claims.
