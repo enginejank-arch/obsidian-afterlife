@@ -87,3 +87,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P0-D MatchPlace exact composition and readiness — 26 December 2026
 - [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] — exact existing constructor matrix, missing runtime graph, event subscription order, readiness gates, pre-start roster loss and shutdown ownership. Design only.
+
+
+## P0-B profile lease, reward outbox and shutdown — 26 December 2026
+- [[Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]] — exact source gaps, acquisition-token fencing, per-user FIFO queue, receipt/reward fingerprints, departed-participant outbox and single shutdown owner. Proposed only.
