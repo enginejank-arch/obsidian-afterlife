@@ -41,7 +41,7 @@ The source repository has a separate prototype library. Prototype code is not in
 
 ## 4. Vault organization and integrity
 
-- Current Vault inventory (main @ 58e7aa8fa5c8cbffdc15dfc3900807525f91889e): 724 tracked paths / 648 Markdown / 76 SVG in the merged GitHub tree, including a 367-file canonical root (329 Markdown/38 SVG; nine root-level underscore aliases/snapshots) and a 357-file nested `obsidian-afterlife/` mirror (319 Markdown/38 SVG); do not treat these as unique documents.
+- Last verified Vault inventory snapshot (commit 58e7aa8fa5c8cbffdc15dfc3900807525f91889e; subsequent commits changed document contents only): 724 tracked paths / 648 Markdown / 76 SVG in the merged GitHub tree, including a 367-file canonical root (329 Markdown/38 SVG; nine root-level underscore aliases/snapshots) and a 357-file nested `obsidian-afterlife/` mirror (319 Markdown/38 SVG); do not treat these as unique documents.
 - The 315-document pre-Wave-4 corpus has structural validation coverage through recursive 306-document baseline scans and targeted revalidation of later changes. Targeted changed-file checks: Wave 4 15 files/227 wiki links; Wave 5 15/437; Wave 6 4/45; Wave 7 7/146; Wave 8 7/105; Wave 9 6/92. Across these six waves, 1,052 wiki-link checks produced zero broken or ambiguous targets. The complete 319-document corpus has not yet received a fresh full recursive scan.
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
