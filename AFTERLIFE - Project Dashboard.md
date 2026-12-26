@@ -721,3 +721,14 @@ Added source [[93 - AFTERLIFE Analytics Event Dictionary Privacy Retention Featu
 
 ## Visual/audio ranking integrity re-audit — 26 December 2026
 Added [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]]. The audit found that the full-bank P0 scores are heuristic discovery filters, not validated winners; repeated generic templates and some semantically mismatched labels appear among the highest-ranked entries. Original banks and scores remain intact. The new constraints-first gates strengthen promotion quality and preserve the separation between 8 visual + 4 audio core feature packages and the separate cosmetic proposal set. Actual AFTERLIFE cohort retention remains not measured. No implementation, Studio, tests, playtests or deployment occurred.
+
+
+## Visual/audio/retention research refresh — 26 December 2026
+
+Added [[Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta]] with a fresh official Roblox Creator Hub evidence pass covering UI hierarchy, adaptive input/layout, onboarding funnels, performance, streaming, audio mix architecture and retention cohort interpretation.
+
+Product effect: existing 12 visual/audio product IDs remain the portfolio. Research refines V-04 contextual/adaptive HUD, V-03 attention and telegraph grammar, A-01 semantic warning cues/mix priority, A-02 layered map soundscapes, plus streaming/performance requirements for V-01/V-05. No duplicate product IDs were created.
+
+Retention evidence effect: daily and weekly cohort definitions, same-first-play D1/D7/D30 interpretation, maturity rules, DAU/MAU and acquisition-source separation were refreshed in the retention atlas. **Actual AFTERLIFE D1/D7/D30, cohort tables and role/device/party retention remain Unknown / not measured.** Public platform statistics and popularity proxies are not private game retention data.
+
+Execution boundary unchanged: design and documentation only. No tests, playtests, Roblox Studio execution, implementation, agent deployment or deployment to production occurred or is authorized by this update.
