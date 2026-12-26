@@ -133,3 +133,8 @@ Existing Research/94/96 samples identify update walkthroughs, challenge runs, ma
 - [ ] AFTERLIFE private retention/revenue measured only after V1 telemetry is operational.
 
 No source implementation, tests, playtests or deployment were performed.
+
+
+## Creator gap closure follow-on — Batch 3
+
+See [[2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]] for dated creator samples and official page context for The Mimic, Pressure and Survive the Killer. The samples supplement Research/94/96; they are not a representative creator census.
