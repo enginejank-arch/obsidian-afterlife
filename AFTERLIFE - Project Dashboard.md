@@ -104,10 +104,10 @@ Accent palette: ember orange, warm amber, muted red, and pale moonlight.
 - [x] Initial Rojo server project mapping created in the game repository.
 - [x] MultiplayerConfig, LobbyPolicy, LobbyService, and MapVoteService initial implementations committed.
 - [~] MatchBackend and MatchCoordinator committed; durable transfer path exists but partial-arrival retry and operations recovery remain incomplete.
-- [~] WaitingRoomServer strict remote adapter and WaitingRoomBootstrap committed; startup intentionally blocked until published MatchPlace PlaceId is configured.
-- [~] MatchArrivalService and MatchPlaceBootstrap committed; full match runtime is not yet wired.
-- [~] RoleService committed; required atomic cross-server RoleHistoryStore is not implemented.
-- [ ] MatchService state machine and MapLoader implemented.
+- [~] WaitingRoomServer strict remote adapter and WaitingRoomBootstrap committed; startup is blocked until both published PlaceIds are configured.
+- [~] MatchArrivalService and MatchPlaceBootstrap committed; source place, universe, roster, and reserved-server identity are validated.
+- [x] RoleService and RoleHistoryStore committed; per-user compare-and-commit and per-match idempotency are implemented but not wired into MatchPlace runtime.
+- [~] MatchService phase machine and MapLoader committed; ObjectiveService, RewardService, actual map assets, and runtime integration remain incomplete.
 - [ ] Threat gameplay, objectives, inventory, resources, shelters, persistence, rewards, and monetization implemented.
 - [ ] First playable multiplayer prototype completed.
 
@@ -117,11 +117,11 @@ Phase 1 — Multiplayer Foundation
 
 The immediate goal is to establish a reliable multiplayer foundation before building the complete maps or advanced gameplay systems.
 
-Next milestone: implement the atomic RoleHistoryStore, finish partial-transfer recovery, and build MatchService/MapLoader. Then complete both map gameplay loops, player persistence, economy, and idempotent monetization. MatchPlaceId remains a hard startup gate until supplied from the published experience.
+Next milestone: finish partial-arrival recovery and wire RoleHistoryStore, RoleService, MapLoader, and MatchService into MatchPlace. Then implement ObjectiveService, RewardService, both map gameplay loops, player profile persistence, economy, and idempotent monetization. Both published PlaceIds remain hard startup gates.
 
 ---
 
 Implementation repository: https://github.com/enginejank-arch/Afterlife
-Current code includes: MultiplayerConfig, LobbyPolicy, LobbyService, MapVoteService, MatchBackend, MatchCoordinator, WaitingRoomServer, MatchArrivalService, RoleService, WaitingRoomBootstrap, MatchPlaceBootstrap, and separate Rojo project mappings. See the implementation repository commit history for exact revisions.
+Current code also includes RoleHistoryStore, MapLoader, and MatchService. These source modules are committed but not all are wired into the runtime bootstrap. See the implementation repository commit history for exact revisions.
 
 AFTERLIFE — The danger is controlled by another player.
