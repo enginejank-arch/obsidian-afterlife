@@ -168,3 +168,14 @@ Keep MatchBackend as the stable orchestration facade used by lobby and arrival s
 - [ ] Production approval.
 
 **No source implementation, testing, Studio execution, playtesting, publishing or deployment occurred.**
+
+---
+## Profile lease fencing dependency — 2026-12-26
+
+The reward outbox protocol depends on a stronger PlayerDataService lease contract than the current source provides. Current SessionLock stores JobId + ExpiresAt; current owned-session writes and release do not compare a unique per-acquisition token. Before an outbox dispatcher is implemented, PlayerDataService must use a fresh LeaseToken/generation for every profile acquisition and compare it inside the profile-key UpdateAsync transform. Otherwise an old same-server operation may collide with a later acquisition for the same UserId.
+
+The dispatcher must enqueue through the same per-user serialized profile mutation queue as rewards, receipts, spends and cosmetic changes. Queue ownership includes transient retries and publication of the returned in-memory profile snapshot. Never apply an outbox grant by UserId alone.
+
+The profile-side GrantId/fingerprint tombstone and the outbox acknowledgement protocol also require a replay horizon. A tombstone cannot be compacted while any pending/archived result or outbox entry may replay its GrantId. Owner approval is required for replay cutoff, archival proof, dispute window and tombstone retention.
+
+See [[Profile Lease Fencing Ordered Persistence and Shutdown Design]]. No implementation or verification performed.
