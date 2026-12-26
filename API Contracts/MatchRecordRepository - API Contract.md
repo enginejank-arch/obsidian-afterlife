@@ -352,3 +352,18 @@ No tests were run during this design-only session.
 ---
 
 AFTERLIFE — Durable Match Records
+
+
+---
+
+## Source ownership reconciliation addendum — 2026-12-26
+
+The current game source repository does not contain a MatchRecordRepository module. MatchBackend currently constructs the `AFTERLIFE_MatchTransfers_v1` DataStore and owns record key construction, reads and UpdateAsync state transitions. This conflicts with the proposed contract above, which assigns durable storage ownership to MatchRecordRepository.
+
+Exactly one durable record writer must exist. Proposed options for owner review:
+- Keep MatchBackend as the current public orchestration API and introduce MatchRecordRepository as its private persistence dependency; or
+- Narrow this contract and formally keep storage ownership inside MatchBackend.
+
+Do not allow both modules to mutate the same keys or maintain separate schemas. If storage ownership is extracted, define schema/key migration, staged multi-key recovery and compatibility before source authoring. MatchResults and per-player return state must have an explicit relationship to transfer records without assuming cross-key DataStore transactions.
+
+**Status:** Ownership decision open. This addendum records a source/contract mismatch; it does not silently change the approved contract or authorize implementation.
