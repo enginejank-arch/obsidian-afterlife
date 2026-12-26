@@ -882,3 +882,8 @@ Added [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Tran
 ## 2026-12-26 — P0-A exact transfer tuple reconciliation
 
 Added [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] and proposed addenda to MatchBackend, MatchCoordinator, MatchArrivalService and MatchRecordRepository contracts. The reconciliation distinguishes Partial from LaunchUnknown, restricts retry to exact definitive per-player failure evidence, and separates RosterCompleted, PlayerAdmitted, ProfileLoaded, MatchRuntimeReady and Active. No source changes or tests.
+
+
+## 2026-12-26 — P0-D MatchPlace composition/readiness reconciliation
+
+Added [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] and proposed addenda to MatchPlaceBootstrap, MatchRuntimeService, MatchService and RewardService contracts. It records exact current constructors, missing service dependencies, consumer-before-producer order, readiness barriers, pre-start roster loss and shutdown ownership. Source remains unchanged; owner policy decisions remain open.
