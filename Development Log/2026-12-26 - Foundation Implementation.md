@@ -341,3 +341,37 @@ RoleService API Contract v1.1 supersedes the old proposed contract and matches t
 - ObjectiveInteractionAdapter design contract: `6765d047963a2a2685457dd46a4c446ed505bd3b`
 - MatchPlace bootstrap integration design: `7b1f9363bee662b0d3fd89d8b1faff54265afd9f`
 - Moderation and Player Communication research: `3bb6c6d0265286b7571a66780a526c13202044b3`
+
+## Fresh static review and platform research — 2026-12-26
+
+No implementation or tests were performed in this pass. Source files were read from the GitHub main branch; only vault documentation was updated.
+
+### New static findings
+- PlayerDataService _updateOwnedSession: expiry comparison uses a timestamp captured before UpdateAsync; future source correction should evaluate current time inside each transform callback.
+- MatchService HandlePlayerRemoving: Threat disconnect is marked handled before policy success; policy failure suppresses retry.
+- MatchRuntimeService _tryStart/Destroy: an in-flight startup task can continue after service destruction.
+- MatchService _cleanupMatch: durable role-history cleanup failure is swallowed after _cleaned is set.
+- MonetizationService receipt path is fail-closed, but catalog verification and deferred-receipt operations need explicit operator workflows.
+- ObjectiveService is only the objective state layer; world proof and all completion/failure calls must remain behind trusted server adapters.
+
+### Roblox research additions
+- Custom thumbnails are required for Home recommendation impressions.
+- Roblox Discovery separates retrieval from ranking; off-platform traffic is not itself an organic ranking signal.
+- Analytics recommends retention/engagement/monetization before scaling acquisition and supports share-link attribution.
+- Chat guidelines classify rapid player-to-player messaging broadly; platform-integrated chat becomes required starting May 2027.
+- Do not build gameplay that reads chat text; tactical coordination should use nonverbal pings and fixed phrases.
+- Developer Products receipt grants must be acknowledged only after successful durable delivery.
+- Subscriptions require clear recurring benefits and consistent platform delivery; they remain optional, not a V1 requirement by default.
+
+### TikTok research additions
+- Reviewed official iOS/Android OpenSDK repositories and official Business App Events SDK repositories.
+- These are native mobile app SDKs, not Roblox Luau integrations.
+- App Events documentation warns not to send sensitive data.
+- No official TikTok-owned GitHub Content Posting API spec was established in this pass; avoid unofficial posting bots.
+- V1 recommendation remains manual, human-reviewed posting and consent-aware footage.
+
+### Vault updates
+- Added 14 - Fresh Static Architecture Review.md.
+- Expanded Roblox Discovery/TikTok strategy.
+- Updated moderation and player communication research for May 2027 platform-integrated chat.
+- Updated research index, project dashboard, and Future Ideas vault.
