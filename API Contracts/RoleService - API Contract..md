@@ -4,7 +4,7 @@ Module: RoleService.lua
 System: Multiplayer Foundation
 Version: 1.0
 Status: Proposed contract — implementation pending
-Depends on: MultiplayerConfig.lua, PlayerDataService.lua
+Depends on: MultiplayerConfig.lua, RoleHistoryStore.lua
 
 ---
 
@@ -77,7 +77,7 @@ MatchService owns:
 
 RoleService and MatchService communicate only through documented public APIs. RoleService must not require MatchService, avoiding a circular module dependency.
 
-PlayerDataService owns:
+RoleHistoryStore owns:
 
 - Persistent player data.
 - Long-term assignment history storage.
@@ -108,7 +108,7 @@ Required dependencies:
 
 Optional dependencies:
 
-- "PlayerDataService"
+- "HistoryStore" (RoleHistoryStore instance)
 - "Clock"
 - "Random"
 - Logging callback.
@@ -181,7 +181,7 @@ The service must track:
 
 Session history must survive between matches within the same server session.
 
-Long-term history must eventually integrate with PlayerDataService.
+Long-term fairness history is persisted through RoleHistoryStore, separate from PlayerDataService profile data.
 
 Persistent history must not be required for the first working multiplayer prototype if persistence is not yet implemented.
 
@@ -344,3 +344,13 @@ Important: This document defines the intended API. It does not claim that RoleSe
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+---
+
+## Dedicated role-history store source reconciliation — proposed revision 1.1
+
+**Status:** Proposed; owner approval pending.
+
+Current source RoleService.new requires dependencies.HistoryStore and delegates fairness to the separate RoleHistoryStore. It does not use PlayerDataService for role history. RoleHistoryStore owns AFTERLIFE_RoleHistory_v1 with per-user U_<UserId> and per-match M_<MatchId> records.
+
+RoleService and RoleHistoryStore are separate from PlayerDataService's profile/receipt/reward ownership. Do not fold role fairness history into PlayerDataService unless an explicit schema migration and owner approval are recorded. See [[RoleHistoryStore - API Contract]] and [[../Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation]].
