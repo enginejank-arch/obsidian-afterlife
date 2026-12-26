@@ -301,3 +301,16 @@ Required adapter boundary:
 7. Publish sanitized snapshots only after the objective mutation commits.
 
 The adapter is a missing source system and remains design-only.
+
+
+---
+
+## Runtime manifest compiler and objective failure alignment — proposed revision 1.2
+
+The versioned manifest is the authoring source of truth, but it must compile to the current MapLoader/ObjectiveService runtime schema. Current MapLoader requires the exact ServerStorage/AfterlifeMaps/<MapId> hierarchy and direct spawn/objective/resource/shelter folders. ObjectiveService reads Folder/Configuration attributes and comma-separated AND dependencies.
+
+The manifest compiler must reject unknown required service IDs, missing runtime markers, duplicate IDs, invalid graph edges/cycles, unsupported objective types, unrepresentable dependency logic and numeric progress values that cannot be satisfied within the approved interaction budget.
+
+Required dependency failure is explicit: when a required prerequisite fails, its dependent required objectives fail with DependencyFailed. Optional objectives are excluded from the required chain. No dependent objective may remain permanently Locked because a prerequisite became Failed.
+
+Extraction readiness is distinct from individual escape. The final objective activates the extraction system; EscapeCoordinator and SurvivorStateService record individual escape outcomes.
