@@ -1,6 +1,6 @@
 # AFTERLIFE — ObjectiveService API Contract v1
 
-Status: Initial objective graph/progress module committed; map definitions and interaction adapters pending.
+Status: Initial objective graph/progress module committed; per-player bounded interaction ledger added 2026-12-26. Map definitions and interaction adapters pending.
 
 ## Ownership
 
@@ -39,7 +39,8 @@ Dependency graph must be valid and acyclic.
 - UpdateProgress is server-only; the caller must already have validated proximity, tool requirements, line of sight, and interaction state.
 - Only roster members can contribute.
 - Survivor objective types require the Survivor role; Threat objectives require the Threat role.
-- Interaction IDs are idempotent within an objective.
+- Interaction IDs are idempotent per player within an objective; one player's identifier cannot suppress another player's distinct action.
+- Idempotency storage is bounded to 256 interaction IDs per player per objective and 1,024 total per objective. A full ledger rejects new progress with InteractionLedgerFull rather than growing without bound.
 - Progress is finite, positive, and capped at RequiredProgress.
 - RequiredPlayers counts distinct contributors.
 - Clients cannot submit arbitrary progress amounts directly.
