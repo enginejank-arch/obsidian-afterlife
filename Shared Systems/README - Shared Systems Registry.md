@@ -34,6 +34,12 @@ Each promoted system must define: ID, purpose, non-goals, owner, maturity, versi
 
 Project 001's detailed architecture and API contracts are authoritative for Project 001. They are not automatically global contracts. Promote a system only after extracting genuinely common behavior and reviewing all known consumers.
 
+## Project adoption records
+
+- Project 001 — [[Games/Project 001 - AFTERLIFE/Adopted Shared Systems]] records inherited governance applicability and keeps SH-004–SH-007 as candidates.
+- Every future game maintains its own adoption register using [[Templates/Game Shared-System Adoption Register Template]].
+- Adoption registers record game-specific decisions; this portfolio registry remains authoritative for system IDs, maturity and canonical specifications.
+
 ## Future additions
 
 Add rows with stable IDs (SH-008 onward), create a canonical specification under this folder, and link each adopter's pinned version in its game-specific adoption register.
