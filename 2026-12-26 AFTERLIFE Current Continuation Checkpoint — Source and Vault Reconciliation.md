@@ -155,3 +155,8 @@ Added [[Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]]. New 
 ### Research continuation — Rainbow Friends evidence refresh
 
 Added [[Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh]]. The note records the first-party page update snapshot, partial secondary public activity history, small community-reported patch observations and a verified 2025 creator sample. No current 2026 creator sample was confirmed; left Unknown rather than inventing one.
+
+
+### P1 map catalog crosswalk progress
+
+Added [[Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions]]. It enumerates the full candidate catalog IDs and map node/zone/objective/interaction/extraction references, identifies missing item/buildable/recipe definitions and preserves all numeric values as TBD. No YAML or source files were changed.
