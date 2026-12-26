@@ -206,3 +206,24 @@ A separate RewardOutboxRepository stores pending obligations independently of pr
 The current source duplicate check only distinguishes transaction Type and does not compare the original grant payload. This is a contract gap, not an implemented feature. Tombstone and outbox retention/compaction require owner-approved replay guarantees.
 
 Roblox's current player-data guidance also recommends ordered per-key request processing and jittered transient retries. Add an explicit per-user mutation queue and bounded shutdown drain to the future contract. No implementation or testing performed.
+
+---
+## Acquisition-scoped lease fencing and ordered mutation addendum — 2026-12-26
+
+A deeper review of current source identified a static stale-session risk: SessionLock currently identifies an owner by JobId + ExpiresAt only. _updateOwnedSession does not compare a unique token for the exact profile acquisition; ReleaseProfile clears the lock when JobId matches. An old asynchronous operation/release can potentially be confused with a later same-server acquisition for the same UserId. A post-write Player identity check cannot undo an already persisted mutation.
+
+Required future contract:
+- Generate a fresh opaque LeaseToken and acquisition generation for every successful profile load, including same-server rejoin.
+- Persist JobId + LeaseToken + ExpiresAt in SessionLock and keep the matching token in the local active session record.
+- Every mutation, renewal and release compares Player instance identity, local token/generation, durable JobId, durable token and current expiry inside the non-yielding UpdateAsync transform.
+- Evaluate current time inside the transform, not before the yielding request.
+- A stale token returns SessionLost and cannot mutate or clear the current lease.
+- Never expose or accept the lease token from clients; UserId alone is not write authority.
+
+One per-user serialized queue must cover acquisition/migration, renewals, reward grants, receipt grants, spends, cosmetic changes, saves and release. Serialize the full retry lifecycle and publication of the returned profile into the in-memory cache. Bounded queue depth, retry budgets, exponential backoff with jitter, stable operation IDs and explicit Pending/QueueFull/Conflict/SessionLost/Unavailable statuses are required. No yielding inside UpdateAsync callbacks and no same-key re-entrant queue waits.
+
+The durable reward outbox requires profile-side GrantId + payload fingerprint tombstones. Do not compact tombstones while any outbox/result can replay the ID. Retention requires an explicit replay cutoff, archive guarantee and support/refund dispute window.
+
+Shutdown: one coordinator freezes new mutations, drains in-flight per-user queues, preserves unresolved receipt/result/outbox obligations and releases each profile only with its matching token. Roblox BindToClose has a 30-second hard wait; internal drain budget must leave headroom. See [[Profile Lease Fencing Ordered Persistence and Shutdown Design]].
+
+No source implementation, tests or race reproduction performed.
