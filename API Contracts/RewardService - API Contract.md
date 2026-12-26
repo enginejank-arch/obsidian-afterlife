@@ -201,3 +201,22 @@ Current source RewardService.new requires PlayerDataService and RewardPolicy and
 Later contract revisions require MatchResultsService to finalize an immutable result, RewardPolicy to create versioned grant envelopes, and RewardOutboxRepository/Dispatcher to preserve per-player obligations independently of live Player instances. The current source method does not satisfy this target contract.
 
 The future API must accept only a finalized immutable Result + RewardPlan and must not write the outbox or profile ledger through competing paths. PlayerDataService remains the sole profile writer. The exact migration interface and policy object shape require cross-contract approval before implementation.
+
+
+---
+
+## Durable reward outbox handoff — proposed revision 1.5
+
+**Status:** Proposed; owner approval pending.
+
+RewardService must create durable per-player grant obligations from the immutable finalized Result + RewardPlan. It must not rely on the live Player or profile session remaining present until grant completion.
+
+- CreateOrGet grant obligations in RewardOutboxRepository using stable GrantId and canonical PayloadFingerprint.
+- RewardOutboxDispatcher applies only through PlayerDataService under the current valid profile lease.
+- PlayerDataService commits profile delta + GrantId/fingerprint tombstone in one profile-key update.
+- Outbox marks Applied only after profile-side durable confirmation.
+- If profile commit succeeds but outbox acknowledgement is uncertain, replay the same GrantId/fingerprint; the profile returns AlreadyApplied.
+- Departed/offline participant obligations remain Pending until a future valid profile session.
+- Match-earned GrantId remains separate from purchase PurchaseId.
+
+The current source AwardMatchRewards mutable-snapshot method is legacy and does not implement this outbox protocol. See [[RewardOutboxRepository and Dispatcher - API Contract]] and [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]].
