@@ -674,3 +674,14 @@ The 12 existing visual/audio product candidates now have detailed specifications
 - [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
 
 Status: 12 candidates specification-ready; 0 newly approved for implementation; 0 newly built; 0 newly validated; 0 live experiments. AFTERLIFE D1/D7/D30 remains unmeasured until real eligible cohorts are collected. Existing project phase and source-of-truth priorities are unchanged.
+
+
+## 15. Visual, audio and retention research expansion — 2026-12-26
+
+Vault-only research additions:
+- [[Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]] — 25 prioritized visual and 25 prioritized audio directions.
+- [[Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — refinements to the existing proposed cosmetic catalog; not live products or approved monetization.
+- [[Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model]] — cohort metrics, public benchmark caveats, event contract, dashboard and data intake template. Actual AFTERLIFE retention remains unmeasured.
+- [[Research/2026-12-26 Maximum Research Swarm Review and Work Package Register]] — vault-only multi-lens synthesis and next research queue.
+
+The original 1,000-item visual/audio banks and heuristic audits remain intact. All new selections are proposals. The existing design-only boundary and owner-approval gates remain unchanged.
