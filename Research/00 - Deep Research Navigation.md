@@ -73,3 +73,7 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 
 - [[Products/AFTERLIFE Visual and Audio Product Specifications]] — detailed specifications for all 12 promoted visual/audio candidates, with scope, dependencies, acceptance criteria, risks and telemetry.
 - [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — E-01–E-12 experiment designs linking product hypotheses to primary metrics, guardrails and cohort analysis.
+
+
+## Ranking integrity and promotion re-audit — 26 December 2026
+- [[2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]] — audits heuristic P0 ranking quality, defines constraints-first candidate gates, separates core experience features from cosmetic proposals, and clarifies retention data truth.
