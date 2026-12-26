@@ -3,7 +3,7 @@ AFTERLIFE — Project Dashboard
 «Project: AFTERLIFE
 Platform: Roblox
 Genre: Asymmetric Multiplayer Survival Horror
-Project Status: Design approved — implementation pending
+Project Status: Foundation implementation started — V1 incomplete
 Current Phase: Multiplayer Foundation»
 
 ---
@@ -89,9 +89,9 @@ Accent palette: ember orange, warm amber, muted red, and pale moonlight.
 - Keep server authority over gameplay-critical state.
 - Validate every client request.
 - Track bugs and release blockers.
-- Test before declaring systems complete.
-- Clearly label reconstructed drafts.
-- Never treat untested code as production-ready.
+- Do not create or run testing workflows under the current owner directive.
+- Human playtesting is deferred until V1 is fully functional, operational, and monetized.
+- Clearly label implementation status and unresolved decisions; commits are not proof of runtime readiness.
 - Maintain backups before major changes.
 
 8. Current Implementation Status
@@ -101,8 +101,10 @@ Accent palette: ember orange, warm amber, muted red, and pale moonlight.
 - [x] Multiplayer architecture documented.
 - [x] Asymmetric threat specification documented.
 - [x] Art direction approved.
-- [ ] Roblox Studio project structure created.
-- [ ] Lobby and matchmaking implemented.
+- [x] Initial Rojo server project mapping created in the game repository.
+- [~] LobbyPolicy and LobbyService initial implementations committed; not runtime-verified.
+- [ ] Durable MatchBackend and MatchCoordinator implemented.
+- [ ] WaitingRoomServer adapter and bootstrap implemented.
 - [ ] Match state machine implemented.
 - [ ] Threat role selection implemented.
 - [ ] First playable multiplayer prototype completed.
@@ -113,8 +115,11 @@ Phase 1 — Multiplayer Foundation
 
 The immediate goal is to establish a reliable multiplayer foundation before building the complete maps or advanced gameplay systems.
 
-Next milestone: Create the Roblox Studio project structure and begin the first server-side foundation module.
+Next milestone: Complete the server foundation chain (configuration, durable backend, coordinator, adapter, bootstrap), then implement role assignment and the match lifecycle. Keep all unfinished runtime gates explicit.
 
 ---
+
+Implementation repository: https://github.com/enginejank-arch/Afterlife
+Current code commits: LobbyPolicy (c3b6bcc), LobbyService (05da013; follow-up hardening 51ce5c0), Rojo mapping (92648c8), repository README (990de7b).
 
 AFTERLIFE — The danger is controlled by another player.
