@@ -11,7 +11,7 @@
 | Client experience | [[Design/Client/README - Client Experience]] | UI, HUD, screen states, navigation, input and accessibility |
 | Animation | [[Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]] | Clip families, state transitions, rig/asset standards and QA |
 | Products and asset packs | [[Products/README - Products]] | Product candidates, generated-asset briefs and validation |
-| Code prototypes | [[Code/README - Code Vault]] | Vault-side executable experiments and handoff artifacts |
+| Code prototypes | [[Code/README - Code Vault]] | Source-repository prototypes and lifecycle records; vault contains specifications and review indexes |
 | Game source | Project-specific source repository | Actual implementation, build configuration and tests |
 
 ## 2. Production lifecycle
