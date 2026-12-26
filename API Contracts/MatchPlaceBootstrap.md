@@ -34,7 +34,7 @@ MatchRecordRepository owns durable match and arrival records.
 
 MatchArrivalService owns destination admission decisions and idempotent arrival writes.
 
-MatchRuntime owns admitted player state, match state, map lifecycle, role assignment and gameplay.
+MatchService owns match phases, timers, outcomes, results and lifecycle. RoleService owns role assignment; MapLoader and gameplay services own map and objective execution.
 
 MatchBackend in LobbyPlace owns source-side transfer orchestration and reconciliation.
 
@@ -53,7 +53,7 @@ The bootstrap must require explicit configuration:
 - Match record schema version.
 - Supported map identifiers.
 - Logging and privacy policy.
-- MatchRuntime configuration.
+- MatchService configuration.
 
 No production PlaceId, DataStore name, or credential may be invented.
 
@@ -115,7 +115,7 @@ MatchService must not initialize from a roster that bypasses MatchArrivalService
 
 7. Match Activation Gate
 
-MatchRuntime must remain in an admission-locked state until the authoritative transfer policy is satisfied.
+MatchService must remain uninitialized until the authoritative transfer policy is satisfied.
 
 Required conditions:
 
@@ -134,14 +134,14 @@ The project owner has not yet approved whether matches may begin with a reduced 
 
 When a player leaves during admission or an active match:
 
-- Notify MatchArrivalService/MatchRuntime through their documented public APIs.
+- Notify MatchArrivalService and MatchService through their documented public APIs.
 - Preserve the durable fact that the player arrived.
 - Record departure state separately from arrival state.
 - Do not delete the player's roster entry.
 - Do not mark the entire transfer completed or failed because one player left.
 - Ensure repeated PlayerRemoving handling is safe.
 
-MatchRuntime owns the gameplay consequence of an admitted player's departure.
+MatchService owns match-lifecycle consequences of an admitted player's departure; gameplay-specific behavior remains with the relevant gameplay service.
 
 ---
 
@@ -149,7 +149,7 @@ MatchRuntime owns the gameplay consequence of an admitted player's departure.
 
 If required modules, configuration, reserved-server identity, or repository access cannot be validated:
 
-- Do not activate MatchRuntime.
+- Do not initialize or start MatchService.
 - Do not admit players.
 - Do not load the active map for unvalidated players.
 - Preserve existing durable records.
@@ -168,7 +168,7 @@ The bootstrap must:
 
 - Stop new admission work.
 - Disconnect owned event connections.
-- Ask MatchRuntime to stop according to its lifecycle contract.
+- Ask MatchService to stop according to its lifecycle contract.
 - Preserve durable match and arrival records.
 - Destroy MatchArrivalService and MatchRecordRepository resources in dependency order.
 - Never delete unresolved transfer records.
@@ -223,7 +223,7 @@ No tests or playtests were performed during this design-only session.
 - [x] Repository and arrival service dependency specified.
 - [x] MatchService/RoleService ownership sequence specified.
 - [x] Player lifecycle and shutdown boundaries specified.
-- [ ] MatchRuntime API contract finalized.
+- [ ] MatchService integration finalized.
 - [ ] MatchPlace configuration finalized.
 - [ ] Lua bootstrap authored.
 - [ ] Place access settings configured.
