@@ -403,3 +403,39 @@ Official docs:
 - https://create.roblox.com/docs/projects/teleport-private-servers
 
 No implementation or testing performed.
+
+
+---
+
+## Contract reconciliation addendum — Phase A extraction and private API (proposed 1.1)
+
+**Status:** Proposed clarification; owner approval pending.
+
+MatchRecordRepository is a private persistence dependency of MatchBackend. It is not a public dependency of MatchCoordinator or MatchArrivalService.
+
+### Phase A
+
+- Preserve the existing `AFTERLIFE_MatchTransfers_v1` store, `L_<LobbyId>` key and legacy record shape.
+- Extract existing read/modify/write behavior behind repository methods before introducing a new record-key scheme.
+- Add a per-key FIFO queue and keep transient retries within the same queued operation.
+- Keep UpdateAsync transforms deterministic, side-effect-free and non-yielding.
+- Preserve unknown fields and legacy values on compatible updates.
+- Do not create an attempt-index key, MatchId key or lobby pointer in this phase.
+- Do not dual-write or migrate unresolved/partial records.
+
+### Facade and consumer boundary
+
+- MatchBackend is the only public facade for durable transfer operations.
+- MatchBackend delegates to MatchRecordRepository.
+- MatchArrivalService calls MatchBackend facade methods; it does not call the repository directly.
+- MatchRecordRepository methods such as GetMatchForArrival/RecordArrival are internal to the facade boundary.
+
+### Phase B
+
+The existing staged attempt-index/match-record protocol remains a future schema option only. It must be reconciled with source Research/85's MatchId immutable attempt record plus LobbyId pointer alternative. Select one migration shape only after owner approval, size/recovery analysis and rollback planning.
+
+### Record semantics
+
+A durable record mutation must use an expected revision and stable operation identity. Duplicate same-payload operations return the original outcome; same identity with a changed payload returns Conflict. ArrivalVerified is monotonic and cannot be erased by a failure callback. Unknown write outcomes remain Pending until verified.
+
+No source module, tests or runtime verification are implied.
