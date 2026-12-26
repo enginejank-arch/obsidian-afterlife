@@ -783,3 +783,14 @@ Added [[AFTERLIFE Resource Crafting Shelter Transaction Handoff]] and source [Re
 Updated [[ThreatService - API Contract]] with candidate stable ability IDs for DisasterController and Warden, bounded threat resource policy, telegraph/recovery grammar, counterplay, spawn/objective/extraction exclusions, accessibility parity and no-pay-to-win constraints. Added [[AFTERLIFE Threat Ability Catalog and Counterplay Handoff]] and source [Research/58](https://github.com/enginejank-arch/Afterlife/blob/main/Research/58%20-%20AFTERLIFE%20Threat%20Ability%20Catalog%20and%20Counterplay%20Design.md).
 
 **Boundary:** ability content is proposed only; no ThreatService Lua implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting occurred.
+
+
+---
+
+## 2026-12-26 — Immutable result, reward fingerprint and pre-start roster recovery
+
+Added [[AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handoff]] and source [Research/59](https://github.com/enginejank-arch/Afterlife/blob/main/Research/59%20-%20AFTERLIFE%20Immutable%20Results%20Reward%20Fingerprints%20and%20Pre-Start%20Roster%20Recovery.md). Updated RewardService, PlayerDataService, MatchPlaceBootstrap and MatchResults/ReturnToHub contracts.
+
+Static source review confirms RewardService currently grants from a mutable match snapshot; PlayerDataService reward tombstones do not compare grant payload fingerprints or RewardDefinitionVersion; departed participants can lose live-session access before grants apply; and MatchRuntimeService can wait indefinitely after a pre-start roster departure. The design now requires a versioned GrantId/fingerprint, durable participant outbox, lease-owned profile application and explicit pre-start roster-loss state.
+
+**Boundary:** no Lua source changes, tests, Studio/runtime execution, publishing, deployment or human playtesting.
