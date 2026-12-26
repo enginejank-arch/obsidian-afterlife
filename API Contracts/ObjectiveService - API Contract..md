@@ -526,3 +526,21 @@ IngestDomainEvent accepts only registered committed source events (for example R
 Final objective completion means extraction readiness only. Individual escape is owned by EscapeCoordinator/SurvivorStateService and cannot be set through ApplyTrustedProgress.
 
 See [[../Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]].
+
+
+---
+
+## Current source trust and graph failure audit — proposed revision 1.2
+
+**Status:** Proposed; owner approval pending.
+
+Static source review of ObjectiveService.lua confirms:
+- UpdateProgress(player, objectiveId, amount, interactionId, matchId) validates Player, roster, role, positive amount and duplicate interaction ID, but does not validate the actual world interaction, server-measured range/LOS, map version or current match phase. It must be treated as a legacy internal method, never exposed directly to a RemoteEvent/RemoteFunction.
+- The future ApplyTrustedProgress(player, actionEnvelope) entry point must accept only immutable server-authored data from TrustedInteractionAdapter. It derives progress amount and OperationId on the server.
+- CompleteObjective(matchId, objectiveId) has no Player/interaction proof; it is a server-internal state transition only and must be called by a trusted service after the exact prerequisites are satisfied.
+- FailObjective currently marks only the requested objective Failed and emits Failed. It does not cascade DependencyFailed to required descendants, so dependents may remain Locked indefinitely. The target contract must define deterministic recursive dependency failure propagation; optional descendants remain isolated.
+- RequiredPlayers currently counts distinct contributors accumulated over the objective lifetime, not simultaneous contributors. Preserve this meaning unless the owner approves a different cooperation rule.
+- FinalEscapeComplete is a team-level final objective completion boolean. It must be renamed/projected as ExtractionReady in the future API; it is not proof that any individual participant escaped.
+- Current per-player/per-objective interaction limits are 256 and per-objective limit is 1,024. These are source constants, not owner-approved content budgets; ledger capacity/retention must be reconciled with legitimate repeated interactions.
+
+The current InitializeObjectives(mapId, matchId) does not pin MapVersion/ObjectiveGraphVersion. The future API must bind all objective state to the immutable MapContext version.
