@@ -406,3 +406,8 @@ The next work remains design-only: close the P0 persistence and result/reward/re
 ## 23. Threat ability and counterplay design
 
 [[Architecture/AFTERLIFE Threat Ability Catalog and Counterplay Handoff]] and [[API Contracts/ThreatService - API Contract]] now include candidate DisasterController/Warden kits with readable telegraphs, counterplay, accessibility parity and anti-snowball rules. Source companion: [Research/58](https://github.com/enginejank-arch/Afterlife/blob/main/Research/58%20-%20AFTERLIFE%20Threat%20Ability%20Catalog%20and%20Counterplay%20Design.md). Numeric balance, effects and assets remain unapproved.
+
+
+## 24. Immutable result, reward and roster recovery
+
+[[Architecture/AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handoff]] and source [Research/59](https://github.com/enginejank-arch/Afterlife/blob/main/Research/59%20-%20AFTERLIFE%20Immutable%20Results%20Reward%20Fingerprints%20and%20Pre-Start%20Roster%20Recovery.md) document the reward tombstone payload mismatch, mutable result input, departed participant outbox requirement and pre-start roster-loss liveness gap. Updated RewardService, PlayerDataService, MatchPlaceBootstrap and MatchResults/ReturnToHub contracts.
