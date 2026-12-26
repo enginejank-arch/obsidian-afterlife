@@ -103,6 +103,8 @@ TeleportData is a lookup hint, not authorization. The backend record and actual 
 - If only some players failed, RetryFailedPlayers claims per-player retry leases and retries only those confirmed non-arrived players.
 - Retries target the same PlaceId and ReservedServerId.
 - Each player has a bounded MaxPlayerTransferRetries count and a lease that prevents concurrent retry calls.
+- A full roster launch is capped by MaxFullLaunchAttempts.
+- Current provisional settings: player retry limit 3, full launch limit 2, retry lease 90 seconds.
 - RecordArrival clears that player's failure and retry lease.
 - A partial group must never trigger an unguarded duplicate full-roster launch.
 - If a player disconnects from the source place or the retry budget is exhausted, the record remains unresolved for operator recovery.
