@@ -7,6 +7,7 @@
 > Scope note: this is a market research layer, not a change to AFTERLIFE's approved design. Keep concept recommendations separate from approved game requirements.
 
 ## Core research
+- [[2026-12-26 Deep Research Swarm - Eight-Year Trends Visual Audio and Retention]] — consolidated 2018–2026 timeline, verified platform evidence, visual/audio design principles, idea-bank quality audit, retention metrics and experiment protocol.
 - [[2026-12-26 Cross-Platform Trend Deep Research - 2019 to 2026]] — updated year-by-year Roblox, YouTube and TikTok evidence register, historical platform metrics, durable patterns and AFTERLIFE implications.
 - [[2026-12-26 Eight-Year Research Audit and Evidence Addendum]] — audited 1,000+1,000 idea-bank counts, rolling eight-year scope, refreshed 2025–2026 platform evidence, retention limits and AFTERLIFE measurement priorities.
 - [[2019-2026 Platform Trend History]]
