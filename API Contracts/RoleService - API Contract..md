@@ -1,3 +1,5 @@
+<!-- ARCHIVED / SUPERSEDED: Historical RoleService v1.0 draft. Canonical current contract: `RoleService - API Contract v1.1.md`, with persistence ownership in `RoleHistoryStore - API Contract.md`. Do not use this draft as the active source-of-truth. Its in-memory/session-only history assumptions and implementation-pending status are historical. Any test checklist is archival only and not an active workflow. See `17 - Role Assignment and History Static Review.md` and `20 - Match Outcome and Cleanup Integrity Static Review.md`. -->
+
 > **Superseded by RoleService API Contract v1.1.** The old proposal predates the persistent RoleHistoryStore and current map-specific ThreatRole assignment.
 
 AFTERLIFE — RoleService API Contract
