@@ -138,3 +138,12 @@ The game repository has advanced to `main` at `26d25ae9ab95df2afa58d5583ca7926c8
 ## Repository inventory refresh — 2026-12-26 (43-file tree)
 
 The game repository has advanced to `main` at `d759c3cd0f2f83caf9a9fbe5eb24bd33a4d6c69b`. Current recursive tree: **43 tracked files** — README, two Rojo mappings, two server bootstraps, 19 server service modules, and 19 research documents (Research/00–18). Research/18 adds a comparable-data appendix for Roblox scale, YouTube/TikTok gaming views, and platform-native retention. The latest inspected game commit changes only Research/11 with cross-platform comparability notes; no gameplay source files changed in that commit. The runtime/content integration gaps remain unchanged.
+
+
+## MatchPlace and post-yield ownership review — 2026-12-26
+
+At the current game source baseline `d759c3cd0f2f83caf9a9fbe5eb24bd33a4d6c69b`, the MatchPlace bootstrap constructs MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService, and MonetizationService only. It does not instantiate RoleHistoryStore, RoleService, MapLoader, ObjectiveService, RewardService, MatchService, or MatchRuntimeService. MatchService additionally requires an approved DisconnectPolicy; RewardService requires an approved RewardPolicy. This confirms that destination admission/profile loading is not a complete match runtime.
+
+New static-review refinements are MATCH-005 (reward settlement continuation can resume after MatchService Destroy and access cleared match state) and DATA-007 (same-JobId reconnect can let a delayed stale Player mutation pass the durable JobId-only lock check; a later local identity check cannot reverse the committed write). See Research/38 and the corresponding API contract addenda.
+
+Design-only integration ordering: construct all dependencies, connect profile and runtime listeners before starting arrival admission, and publish composition readiness only after all required services start. Shutdown must fence start/settlement workers and preserve unresolved durable work for reconciliation. No code source was changed and no execution occurred.
