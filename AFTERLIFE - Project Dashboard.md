@@ -997,3 +997,8 @@ Additional Vault-only work now includes:
 - Additional competitor/creator research for The Mimic, Pressure, Survive the Killer and Rainbow Friends.
 
 The source repository remains unmodified. All implementation, verification, monetization and playtest gates remain closed under the current directive.
+
+
+## 2026-12-26 — Competitor shop and monetization research continuation
+
+Added [[Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern Audit Batch 2]] to the research index. Four competitor shop patterns were compared with explicit evidence-quality labels. AFTERLIFE design translation remains cosmetics-first and lobby-only, with no paid competitive advantage proposed for V1. Catalog IDs, prices, grants, PlaceIds and commercial policies remain unresolved; no monetization source or product catalog was modified. The source repository remains read-only and no tests, Studio execution or playtests were performed.
