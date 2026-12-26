@@ -80,3 +80,18 @@ Do not delay Project 001 by inventing future games, and do not constrain future 
 ## 7. Governance
 
 Preserve [[Always follow this rule no matter what]]. Owner approval remains required for changes to master rules, scope, unresolved policy decisions and production promotion. Research and assistant-generated proposals are not approvals.
+
+
+## AFTERLIFE V1 implementation status — 26 December 2026
+
+**V1 is not functional, operational or monetized.** The latest read-only source audit confirms:
+- PlaceId sentinels remain zero and the monetization catalogs remain empty.
+- MatchPlaceBootstrap does not compose MatchRuntimeService or the full gameplay graph.
+- Profile leases lack unique token/generation fencing and per-user serialized mutation ordering.
+- RewardService has no immutable-result input or durable per-player grant-delivery ledger and depends on missing RewardPolicy.
+- ObjectiveService lacks a trusted interaction-proof envelope, deterministic dependency-failure propagation and per-player escape state.
+- MapLoader lacks MapVersion/manifest-hash provenance and deep marker validation.
+- Map voting lacks VoteId generation; stale delayed finalization can affect a newer vote and zero votes leave MapId unset.
+- Production src/client and src/shared layers, HUD, authored runtime map assets and complete gameplay domains remain missing. Existing prototype UI files do not satisfy those gates.
+
+Continue from [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] and [[2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]]. Source remains read-only; no tests, Studio execution, playtesting or deployment.
