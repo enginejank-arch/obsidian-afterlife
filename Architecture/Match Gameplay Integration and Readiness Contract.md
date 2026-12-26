@@ -30,14 +30,14 @@ The following contracts have since been authored as proposed design artifacts: R
 | CraftingService (missing) | CraftingService | Recipe validation and crafting orchestration | Inventory internals or node spawning |
 | ThreatService (missing) | ThreatService | Map-specific threat abilities, cooldowns and effects | Role selection or match winner |
 | RewardService (missing) | RewardService | Match reward calculation and idempotent grant requests | Purchase receipt handling |
-| MatchRecordRepository | MatchRecordRepository | Durable match/transfer records and recovery | Live combat or transient objective state |
+| MatchRecordRepository | MatchRecordRepository | Durable initial Lobby-to-Match transfer records and recovery, accessed only through MatchBackend | Results/reward/return aggregate, live combat or transient objective state |
 
 ## 4. Dependency direction
 
 Use constructor injection and one-way dependencies. Avoid circular require relationships.
 
 1. MatchPlaceBootstrap constructs shared infrastructure and domain services in dependency order.
-2. MatchArrivalService validates each player against MatchRecordRepository before gameplay admission.
+2. MatchArrivalService validates each player through the MatchBackend facade, which reads/writes MatchRecordRepository.
 3. MapLoader supplies the validated map context.
 4. RoleService finalizes roles from the admitted roster and selected map.
 5. InventoryService creates match inventories for admitted participants.
@@ -95,7 +95,7 @@ Optional systems must be explicitly marked optional in the map manifest. No fall
 MatchService remains the only state-machine owner.
 
 ### Lobby / Admission
-MatchArrivalService confirms arrivals; MatchRecordRepository confirms transfer and roster state. No active gameplay before admission finalization.
+MatchArrivalService confirms arrivals through MatchBackend; MatchBackend derives transfer and roster state from MatchRecordRepository. No active gameplay before admission finalization.
 
 ### LoadingMap
 MapLoader loads the exact approved MapId and MapVersion. Validate required assets, spawn markers, objectives, resource regions, shelter regions, hazards and extraction markers. Never silently substitute another map.
@@ -212,7 +212,7 @@ Research synthesis added:
 
 1. **Inventory atomic transaction API:** InventoryService currently exposes AddItem/RemoveItem-style operations. Crafting and shelter placement need a single idempotent multi-input/multi-output transaction or an explicitly designed compensation protocol. Sequential remove-then-add calls are not an acceptable atomicity guarantee.
 2. **Profile owner integration:** PlayerDataService, EconomyService, ReceiptHandler, RewardService, RoleService and Bootstrap need one consistent profile readiness, transaction, session release and receipt callback lifecycle.
-3. **Durable result/return records:** MatchResults/ReturnToHub must reconcile record ownership and keys with MatchRecordRepository and MatchBackend; no helper service may write the repository's private records directly.
+3. **Durable result/return records:** MatchResults/ReturnToHub use the separate MatchResultsRepository aggregate for immutable Result, RewardPlan, GrantDeliveryLedger and ReturnLedger. MatchRecordRepository remains limited to initial Lobby-to-Match transfer; no helper service may write either repository's private records directly.
 4. **Map content manifests:** Both maps still need exact versioned objective graphs, resource node definitions, shelter regions, recipes, threat ability catalogs, required assets, streaming classifications, audio/lighting profiles and mobile budgets.
 5. **Owner decisions:** partial initial arrival, partial return, private party continuity, closed lobby retention, notification shutdown, durable record retention, PlaceIds and V1 catalog/pricing remain open.
 
@@ -220,7 +220,7 @@ Research synthesis added:
 
 P0:
 - Reconcile LobbyService/MatchBackend/MatchRecordRepository identity and transfer recovery tuple semantics.
-- Reconcile MatchResults/ReturnToHub with durable record ownership and return API.
+- Reconcile MatchResults/ReturnToHub with MatchResultsRepository, ReturnTransferBackend, ReturnArrivalService and LobbyService.
 - Define owner decision brief for partial roster and return policies; do not decide on the owner's behalf.
 - Add InventoryService atomic transaction contract and reconcile it with CraftingService/ShelterService.
 - Reconcile PlayerDataService with Bootstrap, EconomyService, ReceiptHandler and RewardService.
@@ -252,7 +252,7 @@ Important new boundary:
 Updated dependency work:
 1. Reconcile InventoryService public API to the atomic transaction addendum and align ResourceService, CraftingService and ShelterService operation IDs.
 2. Reconcile PlayerDataService, EconomyService, ReceiptHandler, RewardService and RoleService with both place bootstraps.
-3. Reconcile MatchResults/ReturnToHub with MatchRecordRepository, MatchBackend and LobbyService.
+3. Reconcile MatchResults/ReturnToHub with MatchResultsRepository, ReturnTransferBackend, ReturnArrivalService and LobbyService.
 4. Author exact map asset/marker manifests and versioned objective graphs.
 5. Decide whether persistent personal housing and AI threat fallback are V1 requirements or later scope.
 
