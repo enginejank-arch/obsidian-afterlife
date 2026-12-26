@@ -4,7 +4,7 @@ Module: RoleService.lua
 System: Multiplayer Foundation
 Version: 1.0
 Status: Proposed contract — implementation pending
-Depends on: MultiplayerConfig.lua, MatchService.lua, PlayerDataService.lua
+Depends on: MultiplayerConfig.lua, PlayerDataService.lua
 
 ---
 
@@ -74,6 +74,8 @@ MatchService owns:
 - Match lifecycle.
 - Match phases.
 - Match completion.
+
+RoleService and MatchService communicate only through documented public APIs. RoleService must not require MatchService, avoiding a circular module dependency.
 
 PlayerDataService owns:
 
