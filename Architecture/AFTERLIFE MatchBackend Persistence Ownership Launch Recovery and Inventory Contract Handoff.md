@@ -60,3 +60,22 @@ Sources:
 No Lua source was changed. No tests, Studio/runtime execution, publishing, deployment or human playtesting occurred.
 
 Next P0: finish profile lease/queue/outbox contract, then formalize MatchBackend/MatchRecordRepository migration and result/return ownership. Next P1: align Resource/Crafting/Shelter contracts to InventoryService, author map manifests and trusted objective adapters, then threat/client designs. All mechanics and migration details remain proposals pending owner approval.
+
+
+---
+
+## Current-source transfer state and teleport event re-audit — 2026-12-26
+
+Research/85 adds a detailed transfer state machine and two-phase repository migration.
+
+New source findings:
+- TeleportInitFailed callback ignores the event's TeleportOptions argument and correlates by UserId only.
+- TeleportData includes MatchId/LobbyId but omits StartToken and launch/per-player attempt IDs.
+- Aggregate all-failed handling may write NotLaunched while RecordArrival only accepts LaunchRequested/Launched/Pending; a late valid arrival can be rejected.
+- Process restart after LaunchRequested can remain Pending indefinitely because retry code does not accept LaunchRequested.
+- One L_{LobbyId} record can overwrite prior terminal attempt history.
+- MatchBackend directly owns DataStore persistence despite the vault MatchRecordRepository contract.
+
+Official Roblox docs say TeleportInitFailed fires once per player for group failures and includes the TeleportOptions used for that failed attempt. Use that event data to correlate the exact player/launch attempt. Reuse the same ReservedServerId for retries to keep players in one match server, but give each retry a new per-player attempt ID. An arrival is monotonic and cannot be invalidated by an aggregate failure.
+
+Phase A: extract MatchRecordRepository as sole writer while preserving current key/schema. Phase B: optional MatchId attempt record + LobbyId pointer staged migration. No dual-write.
