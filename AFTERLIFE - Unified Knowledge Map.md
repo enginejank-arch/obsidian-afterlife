@@ -394,3 +394,12 @@ This is research and proposal work only. It does not change approved design, res
 
 ## Visual/audio ranking integrity and product promotion re-audit — 26 December 2026
 - [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]] — spot-checks the full-bank P0 rankings, records templated-score limitations, defines constraints-first promotion gates, reconciles the 8 visual + 4 audio feature portfolio with separate cosmetic proposals, and preserves the retention-data truth boundary.
+
+
+## Latest Creator Hub deep research — visual, audio and retention
+- [[Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta]] — fresh official Roblox guidance on contextual UI, adaptive design, onboarding, performance/streaming, audio mix architecture and cohort analytics.
+- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — updated cohort definitions, maturity rules and AFTERLIFE data-availability ledger.
+- [[Research/AFTERLIFE Product Validation Swarm Workboard]] — parallel documentation review lanes and hard authorization gates.
+- [[Products/AFTERLIFE Visual and Audio Product Specification Pack]] — appended Creator Hub acceptance refinements for V-04, V-03, V-01/V-05, A-01, A-02 and A-04.
+
+**Evidence boundary:** actual AFTERLIFE D1/D7/D30 and private cohort tables remain unknown/not measured. Public platform data is not a substitute. The current project design-only restriction remains authoritative.
