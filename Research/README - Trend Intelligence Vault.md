@@ -46,3 +46,6 @@
 
 ## Decision rule
 Prioritize concepts with: (a) an understandable 5-second hook, (b) a satisfying 1–3 minute loop, (c) a meaningful 10–20 minute session arc, (d) a social reason to invite or return, (e) an update system that can be sustained by a small team, and (f) monetization that does not damage trust.
+
+- [[2019-2026 Roblox YouTube TikTok Trend Intelligence]]
+- [[Live Competitor and Creator Tracking Template]]
