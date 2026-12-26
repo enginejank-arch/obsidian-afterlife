@@ -11,6 +11,7 @@
 - [[Top 50 Roblox Experiences - Comparative Database]]
 - [[100 Future Roblox Game and Growth Opportunities]]
 - [[Player Retention Intelligence - Metrics and Playbook]]
+- [[Top 50 Roblox Experiences - Comparative Database]] (2026 ranking and creator-coverage methodology update)
 - [[Sources and Research Method]]
 - [[1,000 Visual Design Ideas for Roblox Experiences]]
 - [[1,000 Audio Design Ideas for Roblox Experiences]]
