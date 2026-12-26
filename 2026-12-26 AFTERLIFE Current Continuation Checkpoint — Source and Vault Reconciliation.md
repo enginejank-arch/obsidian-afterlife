@@ -89,3 +89,10 @@ Created [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency a
 Created [[Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]], [[API Contracts/RewardOutboxRepository and Dispatcher - API Contract]] and [[API Contracts/ShutdownCoordinator - API Contract]]. Added proposed contract addenda to PlayerDataService, EconomyService/ReceiptHandler, RewardService and MatchPlaceBootstrap. The design covers token-fenced profile ownership, one FIFO queue per UserId, payload-fingerprinted reward/receipt ledgers, offline participant grant recovery and one bounded shutdown owner. No source code was changed and no tests were run.
 
 **Next:** Order 5 — reconcile immutable result/reward/return records against MatchBackend's single-writer ownership and per-player transfer ledger.
+
+
+### Order 5 progress — immutable result, reward and return aggregate
+
+Created [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] and [[API Contracts/MatchResultsRepository - API Contract]]. Reconciled source Research/88's unified per-MatchId aggregate model: immutable Result + RewardPlan + mutable GrantDeliveryLedger + mutable ReturnLedger under one RecordRevision. The separate RewardOutboxRepository is explicitly an alternative/future materialization, not a second V1 authority. MatchRecordRepository remains the initial transfer writer. Return transport requires a separate approved adapter/facade and destination policy.
+
+**Next:** reconcile the exact result finalization and return API tuples, including MatchService phase commit ordering and the ReturnTransferBackend/MatchBackend boundary. No source implementation or testing.
