@@ -1,0 +1,266 @@
+# AFTERLIFE — Ordered Continuation Checkpoint and Design Backlog
+
+**Date:** 26 December 2026  
+**Vault:** `enginejank-arch/obsidian-afterlife` · `main`  
+**Source reference:** `enginejank-arch/Afterlife` · `main`  
+**Status:** Static review and proposed design backlog; no owner decisions or runtime claims  
+**Execution boundary:** Vault documentation/design only. No source-repository edits, tests, playtests, Roblox Studio execution, publishing or deployment.
+
+## 1. Continuation authority and scope
+
+The Project Dashboard and Repository Review/Continuation Plan remain authoritative for project direction and execution boundaries. This note is a dated continuation checkpoint, not a replacement for those documents.
+
+AFTERLIFE remains a Roblox asymmetric multiplayer survival-horror project with two modes sharing one multiplayer foundation:
+- The Forgotten Valley — player-controlled environmental disaster.
+- The Hollow Forest — player-controlled monster.
+
+Documented design targets remain 8 minimum / 10 preferred / 12 maximum players, one threat and 7–11 survivors. These are design targets, not measured outcomes.
+
+**Important scope correction:** the current owner directive recorded in the Dashboard and the latest project governance is design/documentation only. The separate game source repository is inspected as evidence, but not modified in this phase. Do not infer authorization to implement from a request to continue the backlog.
+
+## 2. Evidence baseline
+
+Repositories reviewed:
+- Vault: `enginejank-arch/obsidian-afterlife`, branch `main`.
+- Game source: `enginejank-arch/Afterlife`, branch `main`.
+
+The Vault dashboard, Unified Knowledge Map, MatchPlace composition contract, match readiness contract, transaction ownership design, map manifest design, atomic inventory addendum and Deep Research Navigation were reviewed. The source README and source search results were used to cross-check the recorded integration state.
+
+### Confirmed from the existing repository record
+
+1. A committed server-side Luau foundation exists in the separate source repository. This does not establish runtime correctness.
+2. The source README and static review notes report that MatchPlaceBootstrap currently constructs the transfer/backend, profile, admission and monetization primitives, but does not compose/start the complete gameplay dependency graph or MatchRuntimeService.
+3. RewardPolicy and DisconnectPolicy are recorded as missing source dependencies.
+4. InventoryService, ResourceService, CraftingService, ShelterService, ThreatService and RewardService are contract/design targets without corresponding complete runtime implementations in the source state documented by the Vault.
+5. MapLoader/ObjectiveService require validated, authored map templates and server-owned objective/resource/shelter markers; the Vault records those map assets as absent.
+6. The reviewed source tree is recorded as lacking `src/client`, `src/shared`, a client HUD/input/camera/audio/animation implementation, and authored map assets.
+7. MonetizationCatalog is intentionally empty until actual Creator Hub product identifiers, approved grants and policy decisions exist. Production PlaceIds must come from the published experience configuration. Never invent either.
+8. Existing design material is extensive: API contracts, map graph drafts, transaction ownership, profile persistence/recovery designs, HUD/UI concept packs, animation/model/audio briefs, product proposals, research banks and V1 readiness gates already exist. Continue and reconcile these canonical artifacts instead of creating duplicate idea banks or duplicate IDs.
+
+### Evidence-status discipline
+
+- **Owner-approved** is reserved for explicit human approval.
+- **Documented decision** means recorded in a contract; it is not automatically owner-approved.
+- **Proposed** means awaiting approval/reconciliation.
+- **Committed** means present in Git, not proven to run.
+- **Statically reviewed** means source was read and compared; no runtime proof.
+- **Runtime-verified** requires actual execution evidence in the intended Roblox environment.
+- **Unknown / unresolved** must remain visible until evidence or owner input resolves it.
+
+No code was run and no tests were performed for this checkpoint.
+
+## 3. Ordered design continuation
+
+Work in this order. A downstream design must not conceal an unresolved upstream dependency.
+
+### P0-A — Single-writer persistence and transfer ownership
+Reconcile MatchBackend, MatchRecordRepository, MatchArrivalService and the LobbyService/MatchCoordinator contracts around one durable-record writer, stable transfer identity, reservation/attempt correlation, partial arrival, retry and recovery semantics.
+
+Required outputs:
+- One canonical ownership table for every durable record and key namespace.
+- Exact public operation/result tuples and error/status vocabulary.
+- A migration/compatibility note for existing records.
+- Explicit separation of durable facts from temporary coordination/lease data.
+
+Do not select record retention, lease duration, retry limits or partial-roster policy without owner approval.
+
+### P0-B — Profile lease, ordered writes and shutdown
+Reconcile PlayerDataService, PlayerProfileSessionService, EconomyService, MonetizationService/ReceiptHandler, RoleService and RewardService around one profile session owner and serialized per-player mutations.
+
+Required outputs:
+- Lease generation/token fencing and stale-session protection.
+- One ordered queue for profile reads/mutations, retries and publication.
+- Receipt and reward idempotency namespaces kept separate.
+- A shutdown coordinator design that freezes new writes, drains bounded work, preserves unresolved obligations and releases only the matching lease.
+- A clear policy for grants to departed participants.
+
+Do not invent timeouts, lease durations, retry counts, retention or compensation limits.
+
+### P0-C — Inventory transaction and gameplay service handoffs
+Use the existing InventoryService Atomic Transaction Addendum and Gameplay Transaction Ownership and Idempotency Design as canonical starting points. Reconcile the main InventoryService, ResourceService, CraftingService and ShelterService contracts to one exact transaction envelope.
+
+Required outputs:
+- Exact status/result tuples for Succeeded, AlreadyApplied, Rejected, Conflict, Pending, Unavailable and CompensationRequired.
+- Stable server-generated operation IDs and canonical payload fingerprints.
+- All-or-nothing inventory mutation; no sequential remove-then-add pseudo-atomicity.
+- Resource node claim/release behavior while inventory outcome is uncertain.
+- Craft reservation/commit/cancel lifecycle.
+- Shelter placement/repair compensation and reconciliation ownership.
+- Objective event ingestion that cannot be triggered authoritatively by client claims.
+
+Pending and Unavailable are not proof of failure. Retries must use the same operation ID and semantic payload.
+
+### P0-D — MatchPlace composition, admission and lifecycle
+Reconcile the MatchPlace composition design, MatchPlaceBootstrap contract and Match Gameplay Integration and Readiness Contract against the actual source constructors and event order.
+
+Required outputs:
+- A source-aligned dependency graph and construction sequence.
+- Consumer-before-producer event subscription order.
+- Admission lock until every durable roster member is present and profile-loaded.
+- Pre-start roster-loss behavior, active departure behavior and abort/recovery boundaries.
+- Required-service readiness acknowledgements bound to MatchId and context revision.
+- Shutdown ownership for gameplay, result/reward outbox, receipts and profile sessions.
+
+Do not write a bootstrap implementation in this design-only phase. Do not choose a reduced-roster start policy, timeout or return policy on the owner's behalf.
+
+### P0-E — Immutable results, reward outbox and return-to-hub
+Reconcile MatchResults/ReturnToHub, MatchResultsService, RewardService, RewardOutbox and MatchBackend/MatchRecordRepository ownership.
+
+Required outputs:
+- Immutable result envelope and deterministic result fingerprint.
+- One reward identity per MatchId + UserId + reward-definition version.
+- Durable per-player grant state and independent return state.
+- Partial return, retry and reconnect/recovery semantics.
+- Exact rule separating winner determination, individual escape, reward eligibility and return completion.
+
+Do not decide survivor-victory thresholds, disconnect consequences, reward amounts or retention policies without owner approval.
+
+### P1-A — Map manifests and gameplay content catalogs
+Extend the existing Map Manifest and Objective Graph Design rather than creating a second schema.
+
+Required outputs for each map:
+- Versioned manifest and required-service declarations.
+- Validated spawn, objective, resource, shelter and interaction marker identifiers.
+- Objective dependency graph, optional branches and failure propagation.
+- Resource node set, item definitions, buildable/shelter catalog and recipe catalog.
+- Threat ability catalog with telegraph, effect window, counterplay and recovery.
+- Streaming classifications, mobile performance tiers, audio/lighting profiles and accessibility cues.
+- Map-version binding to the prepared match record.
+
+Keep exact coordinates, asset IDs, quantities, damage, durations and balance values unresolved until supported by approved project data.
+
+### P1-B — Threat, combat, survivor state and individual escape
+Reconcile the existing combat/survivor/escape handoff and threat ability research with MatchService ownership.
+
+Required outputs:
+- One owner for each health/condition, downed, rescue, elimination, spectating and escape state.
+- Server-authoritative ability activation, cooldown/resource cost and telegraph lifecycle.
+- Survivor counterplay and readable warning channels.
+- Individual escape ledger and deterministic match outcome inputs.
+- Disconnect/reconnect policy explicitly marked owner-pending where unresolved.
+
+Do not add a health model, weapon/equipment effects or win condition that conflicts with existing approved design.
+
+### P1-C — Client/shared protocol and experience design
+Use the existing client architecture, HUD/UI system documents and screen concept packs.
+
+Required outputs:
+- Shared typed remote/request/response/event protocol and versioning.
+- Client state model based on server snapshots and stable event IDs.
+- Screen-by-screen flow for lobby, admission/loading, match, inventory/interactions, objectives, results, rewards and return/reconnect.
+- Keyboard, gamepad and touch input mapping with safe-area and target-size rules.
+- Accessibility settings, captions/visual equivalents, reduced motion/effects and color-independent state grammar.
+- UI behavior for Pending, Rejected, Conflict and reconnect/reconciliation states.
+
+HUD concepts must not expose hidden threat information or imply unapproved gameplay values.
+
+### P1-D — Monetization and progression governance
+Continue from the existing economy, receipt and product specification documents.
+
+Required outputs:
+- Cosmetics-first catalog governance and explicit gameplay parity boundaries.
+- Product/entitlement definitions only after owner approval.
+- Purchase receipt identity, idempotent grant and refund/revocation policy.
+- Pricing research with dated sources, geography, currency and uncertainty.
+- Progression/currency sinks and sources, exploit/abuse considerations and analytics.
+- Place-specific receipt callback ownership and profile-session readiness.
+
+Keep the catalog empty and product IDs unset until real Creator Hub IDs and approved grant definitions exist. No pay-to-win advantages.
+
+### P1-E — Analytics, privacy, operations and support
+Continue from Research/93 and the existing analytics/retention corpus.
+
+Required outputs:
+- Event dictionary with actor, match, map/content version, event ID, timestamp, properties and privacy classification.
+- Funnel and reliability measures for lobby, transfer, admission, match start, objective progress, individual escape, result, reward and return.
+- Explicit distinction between public activity proxies and private cohort retention.
+- Data minimization, access, retention/deletion and incident-response rules.
+- Feature flags/kill switches, safe rollback, support diagnostics and sanitized correlation IDs.
+
+No private retention, revenue or conversion values may be fabricated.
+
+### P2 — Art, animation, models, sound and production asset specifications
+Continue from the Creative Production & Code Index, canonical idea libraries, product specifications and generated asset packs.
+
+Required outputs:
+- Reuse existing IDs and canonical registries; no duplicate idea banks.
+- Convert highest-priority briefs into rig/mesh/material/texture/LOD budgets and map placement constraints.
+- Define animation state machines, interruption/priority rules, replication ownership and mobile cost.
+- Define semantic audio cue IDs, spatialization, priority/ducking, captions and visual equivalents.
+- Align VFX/audio cues with authoritative threat telegraphs and HUD state.
+- Keep every asset at its true lifecycle status: idea, research, candidate, specification, prototype, approved, integrated, verified or released.
+
+Do not claim that a written brief is a generated, integrated or tested asset.
+
+### P2 — Production/release readiness design
+Complete the existing V1 readiness gates and incident/release documentation:
+- Configuration and place-access checklist, without invented PlaceIds.
+- Content and manifest validation requirements.
+- Data migration/backup/restore and rollback plan.
+- Observability, support and incident escalation.
+- Localization, accessibility and platform compliance review.
+- Human playtest entry criteria only after the V1 is fully implemented, monetized, operational and separately authorized.
+
+The current phase does not include running those gates or playtesting.
+
+## 4. Owner decisions that must remain open
+
+Carry these into a concise owner-decision register. Do not resolve by assumption:
+- Partial initial roster arrival and pre-start departure.
+- Partial return-to-hub and party continuity.
+- Disconnect/reconnect consequences and survivor victory policy.
+- Match result/reward eligibility and grant timing.
+- Durable record, operation-ledger and notification retention.
+- Retry, timeout, lease and shutdown budgets.
+- Persistent personal housing scope versus match-local shelters.
+- AI threat fallback in V1 versus later.
+- Exact objective/extraction fiction and win thresholds.
+- Final PlaceIds, Creator Hub product IDs, prices and monetization grants.
+- Any balance values not already explicitly approved.
+
+## 5. Existing canonical notes to continue
+
+- [[AFTERLIFE - Project Dashboard]]
+- [[AFTERLIFE - Unified Knowledge Map]]
+- [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]]
+- [[MatchPlace Composition and Lifecycle Design]]
+- [[Match Gameplay Integration and Readiness Contract]]
+- [[Gameplay Transaction Ownership and Idempotency Design]]
+- [[InventoryService Atomic Transactions - Contract Addendum]]
+- [[Map Manifest and Objective Graph Design]]
+- [[Design Reconciliation and Owner Decisions]]
+- [[AFTERLIFE Combat State Individual Escape and Match Outcome Handoff]]
+- [[AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handoff]]
+- [[AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]]
+- [[AFTERLIFE MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff]]
+- [[Research/00 - Deep Research Navigation]]
+- [[Research/99 — Ordered V1 Readiness Gates and Human Playtest Entry Criteria]]
+
+## 6. Source references
+
+These links identify the separate source repository and are evidence references, not authorization to modify it:
+- [Source README](https://github.com/enginejank-arch/Afterlife/blob/main/README.md)
+- [MatchPlaceBootstrap](https://github.com/enginejank-arch/Afterlife/blob/main/src/match/MatchPlaceBootstrap.server.lua)
+- [V1 completion architecture and release gates](https://github.com/enginejank-arch/Afterlife/blob/main/Research/48%20-%20AFTERLIFE%20V1%20Completion%20Architecture%20Monetization%20and%20Release%20Gates.md)
+- [MatchPlace lifecycle and roster recovery design](https://github.com/enginejank-arch/Afterlife/blob/main/Research/86%20-%20AFTERLIFE%20MatchPlace%20Composition%20Admission%20Event%20Ordering%20Pre-Start%20Roster%20Loss%20and%20Return%20Recovery%20Design.md)
+- [Ordered V1 readiness gates](https://github.com/enginejank-arch/Afterlife/blob/main/Research/99%20-%20AFTERLIFE%20Ordered%20V1%20Readiness%20Gates%20Dependency%20Register%20and%20Human%20Playtest%20Entry%20Criteria.md)
+
+## 7. Checkpoint status
+
+- [x] Correct Vault repository located and reviewed.
+- [x] Separate game source repository identified and reviewed through static evidence.
+- [x] Existing design-only execution boundary confirmed.
+- [x] Existing canonical artifacts and ordered dependencies mapped.
+- [x] Owner-only decisions preserved as unresolved.
+- [x] Continuation backlog recorded in the Vault.
+- [ ] P0-A persistence/transfer ownership design reconciled.
+- [ ] P0-B profile lease and shutdown design reconciled.
+- [ ] P0-C gameplay transaction contracts fully reconciled.
+- [ ] P0-D MatchPlace lifecycle and composition design reconciled.
+- [ ] P0-E immutable results/reward/return design reconciled.
+- [ ] P1 map/content, threat/combat, client, economy and operations designs reconciled.
+- [ ] P2 asset production and release-readiness specifications reconciled.
+
+**No source implementation, tests, playtests, Studio execution, publishing or deployment were performed.**
+
+AFTERLIFE — Continue from the canonical record. One owner per state. One stable identity per operation. No invented decisions.
