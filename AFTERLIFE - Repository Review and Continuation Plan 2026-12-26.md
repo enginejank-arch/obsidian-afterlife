@@ -752,3 +752,14 @@ Added [[AFTERLIFE MatchBackend Persistence Ownership Launch Recovery and Invento
 TeleportAsync launch remains a distributed side effect that cannot be atomically committed with DataStore. Preserve Pending for uncertain invocation; do not claim exactly-once launch or relaunch on timeout alone.
 
 **Boundary:** no Lua source changes, tests, Studio/runtime execution, publishing, deployment or human playtesting.
+
+
+---
+
+## 2026-12-26 — Objective adapter and map graph continuation
+
+Updated [[Map Manifest and Objective Graph Design]] with stable candidate objective IDs and dependency graphs for Forgotten Valley and Hollow Forest, plus the current ObjectiveService runtime attribute projection. Updated [[ObjectiveService - API Contract]] to separate trusted world interaction authorization from objective state ownership.
+
+Added [[AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff]] and source [Research/56](https://github.com/enginejank-arch/Afterlife/blob/main/Research/56%20-%20AFTERLIFE%20ObjectiveService%20Source%20Alignment%20Trusted%20Interaction%20Adapter%20and%20Candidate%20Map%20Graphs.md). Static review found that current ObjectiveService exposes UpdateProgress but not the contract's InteractWithObjective, lacks phase/spatial/line-of-sight validation itself, and has fixed per-player/per-objective interaction-ledger ceilings. Candidate graphs remain unapproved content proposals; no map assets or Lua source were created.
+
+**Boundary:** design/research only. No tests, Studio/runtime execution, publishing, deployment or human playtesting.
