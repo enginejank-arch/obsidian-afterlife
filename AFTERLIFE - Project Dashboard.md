@@ -137,3 +137,20 @@ AFTERLIFE — The danger is controlled by another player.
 - Exact Forgotten Valley evacuation and Hollow Forest capture/elimination outcomes are not finalized.
 - Day/night, Blackout, and persistent personal homes remain gameplay scope requirements/proposals from the original design and are not implemented.
 - See `Research/Design Contradictions and V1 Decisions Required.md` for source-by-source conflicts and owner decisions.
+
+
+## Latest source review — 2026-12-26
+
+- [x] Added current-server profile lease enforcement to all economy mutation methods.
+- [x] Bounded ObjectiveService interaction idempotency per player and per objective.
+- [x] Updated PlayerDataService and ObjectiveService API contracts.
+- [x] Added Roblox discovery and TikTok growth strategy research.
+- [x] Added current static integration blocker inventory.
+- [ ] MatchPlace runtime dependency graph still not wired.
+- [ ] RewardPolicy and approved disconnect policy still missing.
+- [ ] Actual map assets, objective definitions, and world interaction adapters still missing.
+- [ ] Inventory, crafting, resources, shelter, persistent homes, and map-specific threat gameplay still missing.
+- [ ] Real place IDs and monetization catalog IDs still required.
+- [ ] No runtime verification performed; no tests were run or added.
+
+The current MatchPlace bootstrap starts transfer admission, profile sessions, and receipt processing only. It does not yet start the match gameplay runtime. See `04 - Research/12 - Current Static Review Findings.md`.
