@@ -383,3 +383,13 @@ See `04 - Research/33 - V1 Release Gate Traceability and Evidence Ledger.md`.
 - [ ] No campaigns, creator partnerships, replay/spectator features, capture systems, or affiliate programs are approved.
 
 See `04 - Research/34 - Cross-Platform Creator Enablement and Content Safety Design.md`. No implementation or testing authorized.
+
+
+### 2027 experiment readiness design — 2026-12-26
+- [ ] Research/16's 12 proposed experiments are all Blocked / Not authorized under the current V1 gate.
+- [ ] Define server-authoritative metric events before any future dashboard; lobby arrival, client button press, invite click, raw view, and purchase prompt are not qualified gameplay outcomes.
+- [ ] Preserve separate Roblox cohort windows (D1, D2–7, D8–28), platform view definitions, creator attribution, and monetization guardrails.
+- [ ] Resolve the MatchPlace composition, map/content, UI, survivor/threat, policy, platform configuration, monetization and operations blockers before considering experiments.
+- [ ] Human playtesting remains closed until fully functional, operational, monetized V1 and explicit owner authorization.
+
+See `04 - Research/35 - 2027 Experiment Readiness and Measurement Contract Design Only.md`.
