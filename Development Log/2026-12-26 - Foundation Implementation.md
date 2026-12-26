@@ -588,3 +588,16 @@ New finding TRANSFER-006: the asynchronous teleport-failure callback sets Failed
 Deepened existing findings: retry leases lack unique ownership token/generation and use a timestamp captured before UpdateAsync; coordinator reconciliation watchers are bounded and process-local, with exhaustion only logged; admission workers can resume from a yielding retry and publish after teardown without a second generation/player-instance check. These are refinements to TRANSFER-001/002/005, LOBBY-005, and ARRIVAL-002, not duplicate new findings.
 
 Vault updates are design/research documentation only. No game source changed. No tests, Studio, runtime simulation, playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 12 — Repository research library and verification gate alignment
+
+Reviewed the current game repository branch history and the contents of `Research/08 - Research Sources and Evidence.md` and `Research/09 - Testing Framework and KPI Benchmarks.md` through GitHub.
+
+The game branch tip advanced to `f502567193b3e3d0cc9b56a9847e3ddc0237cb17`; inspected intervening commits add/modify research documents only. The current tip is not the prior `5f756b9` baseline, so reports now distinguish repository HEAD from the reviewed gameplay source blobs. No gameplay source changes were made by this review.
+
+Created `04 - Research/30 - Repository Research Library and Verification Gate Alignment.md`.
+
+Research governance: a source URL inventory is not completed research; claims need retrieval/read/cross-check/application status and metric/population/date caveats. Research/09 is a deferred testing/playtest framework, not permission to test now. Defined separate statuses for Designed, Source-authored, Static-reviewed, Integrated, Platform-configured, Operationally observed, Playtest-authorized, Verified, and Unverified.
+
+This pass inspected the GitHub research documents but did not open their external URLs. No tests, Studio, runtime simulation, human playtesting, publishing, or deployment occurred. Game source unchanged by this pass. V1 remains incomplete, operationally unverified, and not monetized.
