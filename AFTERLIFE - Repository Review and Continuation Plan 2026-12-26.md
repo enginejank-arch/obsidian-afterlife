@@ -713,3 +713,16 @@ New P0 findings: pre-start roster departure can strand MatchRuntimeService befor
 Next: owner approval of the outbox/result/recovery model; finalize roster-loss/disconnect/partial-return policies; reconcile MatchPlace composition and shutdown; author map manifest/objective content; continue the Top 50 dated evidence audit. All recommendations remain design proposals.
 
 **Boundary:** no implementation, tests, playtests, Studio/runtime execution, publishing or deployment. No Lua source changed. V1 remains incomplete, non-operational and not monetized.
+
+---
+## 2026-12-26 — Profile lease fencing and ordered persistence checkpoint
+
+A new static source review identified a P0 profile-integrity concern: current SessionLock uses JobId + ExpiresAt only, _updateOwnedSession checks an expiry timestamp captured before a yielding UpdateAsync, and ReleaseProfile clears the lock by JobId. There is no unique token per profile acquisition. Delayed work from an old Player instance can potentially collide with a new same-server acquisition for the same UserId. This is a static risk inference, not an executed race.
+
+New design artifact: [[Profile Lease Fencing Ordered Persistence and Shutdown Design]]; source companion [Research/52](https://github.com/enginejank-arch/Afterlife/blob/main/Research/52%20-%20AFTERLIFE%20Profile%20Lease%20Fencing%20Ordered%20Persistence%20and%20Shutdown%20Design.md).
+
+Proposed corrections: fresh per-acquisition LeaseToken/generation, token and current-expiry checks inside every UpdateAsync transform, token-aware release, per-user serialized queue covering all mutations/retries/cache publication, outbox tombstone replay-horizon policy, and one shutdown coordinator with a bounded drain below Roblox's 30-second BindToClose wait.
+
+Current game source compare from previous checkpoint dd271be9c7de115bcbe3b589541a00ece764b47d to 3dfaa3271b89be554be8674400f97fa41dda239d contained one added research document only (Research/Build an AI Competitive Evidence Profile and December 2026 Update Audit.md); no Lua paths changed. This new file is cross-genre tycoon/progression research, not a direct horror competitor. Transfer only carefully bounded lessons about visible progression, event cadence, creator education and fair acceleration.
+
+**P0 sequence:** acquisition-scoped lease fence; ordered per-user mutation queue; reward outbox + tombstone replay horizon; shutdown drain; then MatchPlace composition and immutable result/reward/return lifecycle. No implementation, tests, playtests, Studio/runtime execution, publishing or deployment occurred.
