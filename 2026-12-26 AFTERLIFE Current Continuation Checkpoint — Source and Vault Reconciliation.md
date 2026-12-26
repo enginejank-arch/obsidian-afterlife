@@ -58,3 +58,10 @@ Proceed with **Order 1: source-of-truth register**, then Order 2: MatchBackend/M
 - Do not claim a multi-agent swarm; use a multi-lens review register if several review perspectives are valuable.
 - Every new concept is a proposal unless the owner explicitly approves it.
 - Maintain the user's required order; do not skip ahead around dependencies.
+
+
+### Order 1 complete — source-of-truth register
+
+Created [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] and indexed it in the Architecture README, Deep Research Navigation, Project Dashboard and Unified Knowledge Map. It maps the current 19-module source inventory, bootstraps/Rojo mappings, missing V1 systems, canonical Vault contract authority, source/contract conflicts and owner-decision state.
+
+**Next:** Order 2 — MatchBackend/MatchRecordRepository single-writer reconciliation, beginning with the current facade and compatibility-preserving Phase A extraction. Source remains read-only; no tests or implementation.
