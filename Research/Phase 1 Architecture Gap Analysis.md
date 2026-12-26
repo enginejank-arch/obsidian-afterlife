@@ -168,3 +168,53 @@ Official sources:
 4. Design player profile session locking, ordered write queues, migrations, and safe recovery.
 5. Implement one ProcessReceipt owner with PurchaseId-idempotent atomic grants.
 6. Keep V1 monetization cosmetic-first and never make survival power or threat strength purchasable.
+
+
+### Secure teleport source validation
+
+Official Roblox Player:GetJoinData documentation states that server-sent teleport data is associated with the player and includes SourcePlaceId and SourceGameId when a server initiates the teleport. It also warns that teleport data is transmitted by the client and sensitive values should not be placed there.
+
+Implementation consequence:
+- MatchArrivalService now checks SourcePlaceId against the configured LobbyPlaceId and SourceGameId against the current experience GameId.
+- TeleportData contains only non-secret MatchId and LobbyId.
+- The backend still validates MatchId, roster membership, and actual game.PrivateServerId against the durable ReservedServerId record.
+- StartToken and ReservedServerId are never sent to clients.
+
+Official source:
+https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d6668d81/content/en-us/reference/engine/classes/Player.yaml
+
+### Role history concurrency design
+
+The RoleHistoryStore now uses per-user DataStore version compare-and-commit plus a separate per-match selection record. This avoids relying on an in-memory match server history and prevents two concurrent matches from committing the same candidate from a stale per-user version. A match selection is idempotent by MatchId across process restarts.
+
+The selected lobby tenure is carried in the transfer record as JoinedAt and JoinOrder. MatchArrivalService copies only backend-verified tenure to server-side Player attributes. RoleService uses that timestamp as the final fairness tie-break.
+
+This is intentionally a DataStore-backed persistent record. MemoryStore is reserved for temporary, expiring coordination and queue state; official Roblox documentation explicitly warns not to use MemoryStore for persistent player records.
+
+Official sources:
+- https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d6668d81/content/en-us/cloud-services/memory-stores/hash-map.md
+- https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d6668d81/content/en-us/cloud-services/memory-stores/best-practices.md
+
+### Remote boundary review
+
+Official client-server security guidance requires context/permission validation, type/structure validation, value validation, and rate limiting. It specifically calls out NaN and infinity as valid number types that must be rejected.
+
+Implementation alignment:
+- WaitingRoomServer uses action-specific allowed-field schemas.
+- Caller identity is derived from the RemoteFunction Player parameter.
+- TargetUserId is resolved server-side to a connected Player.
+- LobbyId lengths, capacities, readiness values, revisions, vote durations, and map IDs are validated by the adapter or owning service.
+- Per-action token buckets are configured centrally.
+- Safe response reasons are allowlisted; internal exception text is not returned.
+
+Official source:
+https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d6668d81/content/en-us/scripting/security/client-server-boundary.md
+
+## Additional committed modules since previous log entry
+
+- RoleHistoryStore.lua: persistent role history with per-user compare-and-commit and per-match idempotency.
+- MapLoader.lua: server-side map template validation and cloning.
+- MatchService.lua: authoritative phase machine, server timers, outcome evaluation, and disconnect-policy injection.
+- MatchBackend now persists lobby JoinOrder and Unix JoinedAt, and returns verified tenure metadata at arrival.
+- MatchArrivalService now validates SourcePlaceId and SourceGameId in addition to reserved-server identity.
+- MultiplayerConfig now requires distinct LobbyPlaceId and MatchPlaceId; both default to invalid zero sentinels.
