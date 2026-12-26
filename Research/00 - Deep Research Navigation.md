@@ -302,3 +302,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0-G MatchService source drift audit — 26 December 2026
 - [[Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect Source Drift Audit]] — exact phase graph, constructor, initialization, reward retry, participant disconnect and shutdown behavior compared with the Vault contract.
+
+
+## P0-H lobby and cross-server transfer recovery source audit — 26 December 2026
+- [[Architecture/2026-12-26 P0-H Lobby Membership and Cross-Server Transfer Recovery Source Drift Audit]] — LobbyService, MatchBackend, MatchCoordinator and MatchArrivalService source reconciliation. Critical finding: durable LaunchRequested can remain ambiguous indefinitely; no safe claimant lease or restart reconciliation exists. RetryLimitReached can leave lobby Transferring; arrival staging and per-player transfer terminal states remain incomplete.
