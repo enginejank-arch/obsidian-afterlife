@@ -1196,3 +1196,63 @@ Added Research/100. The new HUD, asset, animation and product briefs are design-
 
 
 **Audio prototype review correction:** static findings live in Audio/AFTERLIFE Audio Controller Prototype Review.md; Audio/AFTERLIFEAudioController.lua remains source-only and vault-only. No review prose is embedded in the Luau file.
+
+
+---
+
+## Current continuation checkpoint — source/Vault reconciliation (2026-12-26)
+
+**Status:** Design/documentation only. **No source implementation, tests, playtests, Roblox Studio execution, deployment or production operations.** This checkpoint updates the continuation record after reading the connected Vault and source repositories. It does not promote proposed contracts to owner-approved decisions or production-ready state.
+
+### Repositories and evidence reviewed
+
+- Vault: `enginejank-arch/obsidian-afterlife`, branch `main`.
+- Game source: `enginejank-arch/Afterlife`, branch `main`.
+- Source baseline reviewed at commit `4902e9a5d43ac4eb25a889bb10dc56665f05e950`.
+- Vault source pointers and static reviews were used as evidence; no runtime behavior was inferred.
+
+### Confirmed source state
+
+1. **Multiplayer foundation:** committed server-side lobby, matchmaking, transfer and profile primitives exist. The two bootstrap boundaries and Rojo mappings are server-only.
+2. **MatchPlace composition:** `src/match/MatchPlaceBootstrap.server.lua` currently constructs MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService. It does not compose/start the complete gameplay graph or MatchRuntimeService.
+3. **Unwired existing services:** MatchRuntimeService, MatchService, MapLoader, ObjectiveService, RoleService, RoleHistoryStore and RewardService are present as source modules but not constructed as the complete MatchPlace graph in the current bootstrap.
+4. **Missing policy dependencies:** MatchService requires RewardService and a DisconnectPolicy; RewardService requires a RewardPolicy. The policy modules are not tracked in source. The exact policy recommendations in Research/68 and the outcome-policy contracts remain proposals until owner approval.
+5. **Missing gameplay source:** InventoryService, ResourceService, CraftingService, ShelterService, ThreatService, MatchResultsService, ReturnToHubCoordinator, MatchRecordRepository and trusted world-interaction adapters are not present as runtime source modules. Their Vault contracts/designs are not implementation.
+6. **Client/shared absence:** no `src/client` or `src/shared` runtime tree or client Rojo mapping is present. The existing client architecture, HUD, input, camera, animation and audio notes remain design material; the AudioController prototype review records its own static lifecycle/accessibility gaps.
+7. **Maps/content:** server-side MapLoader expects authored map templates and stable marker folders; both maps' production templates/assets and fully reconciled content catalogs are not present in source.
+8. **Configuration/monetization:** zero PlaceId sentinels are still described in the source README. The MonetizationCatalog's empty DeveloperProducts/GamePasses tables are intentional and must remain empty until real published Creator Hub identifiers and approved grant definitions exist.
+9. **Durability/integration risks:** MatchBackend and MatchRecordRepository ownership/tuple semantics require reconciliation; disconnected-player reward durability conflicts with profile-session release; the result/reward/return outbox and pre-start roster-loss policies require final cross-contract alignment.
+10. **No runtime claims:** this is a static, repository-based design checkpoint. Nothing in this note means the game has compiled, run, been tested, or is ready for players.
+
+### Ordered continuation queue
+
+The order below is dependency-driven. Each task is design/reconciliation only under the current directive.
+
+| Order | Priority | Work package | Required output / exit condition |
+|---:|---|---|---|
+| 1 | P0 | Establish one source-of-truth register | Record each system's owner, contract version, source status, evidence link, unresolved conflict and owner approval state. Preserve committed code as evidence; do not claim runtime behavior. |
+| 2 | P0 | Reconcile MatchBackend and MatchRecordRepository | One durable record writer/owner; canonical identity, transfer/reconciliation tuples, partial arrival, expiry and restart recovery. Preserve unknown/uncertain outcomes. |
+| 3 | P0 | Finalize MatchPlace dependency/readiness design | Constructor dependency matrix for every existing/missing service; consumer-before-producer event order; readiness gates; startup failure and reverse shutdown sequence; pre-start roster-loss state. |
+| 4 | P0 | Align profile ownership, rewards and receipts | PlayerDataService/profile lease fencing, reward outbox, disconnected-player grant recovery, receipt callback ownership and shutdown drain; no duplicate writers or speculative release. |
+| 5 | P0 | Reconcile match result and return records | Immutable result fingerprint/version, per-player reward grant, partial return ledger, idempotent replay and recovery using the canonical backend owner. |
+| 6 | P0 | Reconcile gameplay transaction contracts | Inventory atomic transaction envelope and exact result tuples aligned across resource collection, crafting, shelter placement/repair and objective event ingestion. Pending/Unavailable remain uncertain. |
+| 7 | P0 | Preserve and complete owner-decision brief | Explicit alternatives and consequences for disconnect/rejoin, partial roster/return, retention/expiry, shutdown budgets, survivor victory, reward values, private party continuation, PlaceIds and personal housing V1 scope. Do not select for the owner. |
+| 8 | P1 | Author versioned map/content manifests | Align both map manifests to MapLoader/ObjectiveService schema; objective graph, resource nodes, shelter regions, item/recipe/buildable catalog, threat abilities, stable interaction marker IDs and streaming classes. Exact balances/assets remain TBD until approved. |
+| 9 | P1 | Specify threat/combat/survivor/escape | Single owner per state/effect; threat ability telegraphs and counterplay; combat effect ledger; individual escape; survivor status transitions and disconnect/rejoin interaction. No numeric balance invented. |
+| 10 | P1 | Complete client/shared experience design | Client snapshot/intent protocol, remote schema, input action map, screen/HUD state matrix, accessibility, camera, audio/captions and animation-state contracts. Keep hidden threat/player data server-only. |
+| 11 | P1 | Complete fair monetization/economy design | Cosmetic-first catalog specification, entitlement and receipt ledger fields, refund/support flow, analytics, privacy, kill switches and pricing research. Do not add fake IDs or pay-to-win advantages. |
+| 12 | P1 | Complete operations/analytics design | Event dictionary, privacy/retention matrix, correlation IDs, incident taxonomy, recovery runbook, config/version governance and rollback plan. |
+| 13 | P2 | Expand evidence-backed content and production pipeline | Continue dated competitor/update/creator research only where the Vault has coverage gaps; translate strongest ideas into map-specific asset briefs and production dependencies without duplicating existing idea banks. |
+| 14 | Release gate | Record human-playtest entry criteria | Keep human playtesting blocked until a complete, operational, monetized V1 has been separately implemented and verified by authorized humans. This design-only checkpoint does not satisfy that gate. |
+
+### Current next actionable item
+
+Proceed with **Order 1: source-of-truth register**, then Order 2: MatchBackend/MatchRecordRepository single-writer reconciliation. Existing work in Research/66, 84–89 and the corresponding Vault architecture/contracts must be reconciled rather than duplicated. Record exact source paths and contract versions, identify conflicts line-by-line, and preserve every owner-only decision as unresolved.
+
+### Governance
+
+- Vault repository is the target for this phase. Game source repository is read-only evidence for this checkpoint.
+- No tests, test scripts, test execution, playtests, Studio execution, implementation or deployment.
+- Do not claim a multi-agent swarm; use a multi-lens review register if several review perspectives are valuable.
+- Every new concept is a proposal unless the owner explicitly approves it.
+- Maintain the user's required order; do not skip ahead around dependencies.
