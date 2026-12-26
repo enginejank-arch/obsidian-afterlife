@@ -119,3 +119,22 @@ Current RewardService iterates the full assignment set and calls PlayerDataServi
 This creates a P0 recovery gap for disconnected participants. RewardService must not mark a match complete after dropping a departed user's grant, and it must not rely on event listener order. The grant obligation needs a durable idempotency record that survives departure and can be reconciled by an authorized profile owner. See the PlayerDataService departed participant reward recovery addendum and [[MatchPlace Composition and Lifecycle Design]].
 
 **Status:** Contract gap recorded; owner recovery policy and exact transaction API remain unresolved. No implementation or verification performed.
+
+
+---
+
+## Durable grant outbox and immutable result addendum — 2026-12-26
+
+The current source calls RewardService with a mutable match snapshot/outcome and directly invokes session-bound PlayerDataService grants. This does not satisfy the MatchResults/ReturnToHub contract or the departed-participant recovery requirement.
+
+Proposed future API: `QueueMatchRewards(immutableResult)` calculates versioned grants from the finalized canonical result and writes one immutable grant envelope per participant to RewardOutboxRepository. Stable identity: `MatchId + UserId + RewardDefinitionVersion`. Each envelope carries ResultId, role/outcome references, server-calculated deltas and a canonical payload fingerprint. Duplicate identity with matching fingerprint is idempotent; a changed payload is Conflict.
+
+Distinguish:
+- QueuedDurably — every required participant obligation is durably recoverable; profile balances may not yet reflect it.
+- Applied — PlayerDataService has persisted the profile mutation under the current session lease.
+- Pending/Unavailable — persistence outcome is uncertain; retry the same GrantId.
+- Conflict — same identity with a different payload.
+
+The dispatcher applies the grant through PlayerDataService and acknowledges the outbox only after profile persistence. A crash between profile write and outbox acknowledgement is recovered by the profile-side GrantId/fingerprint tombstone. A disconnected participant remains owed the grant without the old MatchPlace server writing their profile.
+
+The immutable result must be finalized before grant calculation. MatchService owns outcome/phase authority; MatchResultsService owns immutable result finalization; RewardService owns reward policy calculation and durable grant obligations. No grant amounts or reward policy values are approved by this addendum.
