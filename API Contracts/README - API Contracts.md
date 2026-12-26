@@ -1,0 +1,55 @@
+# API Contracts — Index
+
+This folder is the lookup point for service-level interfaces, invariants, ownership boundaries, and failure behavior. Architecture explains how systems fit together; these notes define the individual contracts.
+
+## Foundation and multiplayer flow
+
+- [[API Contracts/Bootstrap]]
+- [[API Contracts/MultiplayerConfig - API Contract]]
+- [[API Contracts/LobbyPolicy - API Contract]]
+- [[API Contracts/LobbyService - API Contract]]
+- [[API Contracts/WaitingRoomServer - API Contract]]
+- [[API Contracts/MatchCoordinator - API Contract]]
+- [[API Contracts/MatchBackend - API Contract.]]
+- [[API Contracts/MatchService - API Contract.]]
+- [[API Contracts/MatchRuntimeService - API Contract]]
+- [[API Contracts/MatchArrivalService - API Contract]]
+- [[API Contracts/MatchPlaceBootstrap]]
+- [[API Contracts/MatchRecordRepository - API Contract]]
+
+## Gameplay, roles, and maps
+
+- [[API Contracts/RoleService - API Contract.]]
+- [[API Contracts/MapLoader - API Contract]]
+- [[API Contracts/MapHazardService - API Contract]]
+- [[API Contracts/ObjectiveService - API Contract..]]
+- [[API Contracts/EscapeCoordinator - API Contract]]
+- [[API Contracts/CombatService and SurvivorStateService - API Contract]]
+- [[API Contracts/Match Outcome Policies - API Contract]]
+
+## Player data, inventory, resources, and rewards
+
+- [[API Contracts/PlayerDataService - API Contract]]
+- [[API Contracts/InventoryService - API Contract]]
+- [[API Contracts/InventoryService Atomic Transactions - Contract Addendum]]
+- [[API Contracts/ResourceService - API Contract]]
+- [[API Contracts/CraftingService - API Contract]]
+- [[API Contracts/ShelterService - API Contract]]
+- [[API Contracts/EconomyService and ReceiptHandler - API Contract]]
+- [[API Contracts/RewardService - API Contract]]
+- [[API Contracts/MatchResults and ReturnToHub - API Contract]]
+
+## Trust and interaction boundaries
+
+- [[API Contracts/ThreatService - API Contract]]
+- [[API Contracts/TrustedInteractionAdapter - API Contract]]
+
+## How to use these contracts
+
+1. Check the matching architecture note before changing cross-service ownership.
+2. Treat contract behavior as intended behavior, not proof that source implements it.
+3. Record contract changes with rationale, compatibility impact, and linked owner decision.
+4. Keep one primary contract per service; use addenda for narrow amendments.
+5. When two contracts conflict, do not guess. Record the conflict in [[Architecture/Design Reconciliation and Owner Decisions]] and the [[AFTERLIFE - Unified Knowledge Map]].
+
+Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Knowledge Map]] · [[00 - Vault Home]]
