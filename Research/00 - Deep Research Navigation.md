@@ -144,3 +144,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## HUD spatial awareness and decision support concept pack — 26 December 2026
 - [[Design/Client/AFTERLIFE HUD Concepts - Spatial Awareness and Decision Support]] — HUD-31–HUD-38: sound-direction confidence, line-of-sight state, route memory, personal noise footprint, objective trade-offs, team visibility freshness, attention budgeting and action outcome receipts. Design proposals only; dependent on approved gameplay, privacy and authoritative state contracts.
+
+
+## HUD survival rhythm and environmental feedback concept pack — 26 December 2026
+- [[Design/Client/AFTERLIFE HUD Concepts - Survival Rhythm and Environmental Feedback]] — HUD-39–HUD-46: survival trend strip, environmental transitions, shelter explanation, recovery options, landmark recall, hazard aftermath, calm-state interface and survival debrief timeline. Design proposals only; dependent on approved gameplay rules and authoritative event/state contracts.
