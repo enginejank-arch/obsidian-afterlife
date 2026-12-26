@@ -409,3 +409,15 @@ All are proposed editorial/product designs. No campaign, feature, test, or imple
 - **Third-party methodology review:** Treat Activate/Tubular, Stream Hatchet, and compiled TikTok MAU figures as estimates until coverage, taxonomy, and methodology are documented.
 
 All are research governance designs. No experiments or implementation authorized.
+
+
+## New ideas — MatchPlace and ownership fencing (2026-12-26)
+
+- **Settlement worker generation:** bind every MatchService reward settlement to exact match reference, MatchId, and service generation; stale post-yield continuations must not publish state after Destroy.
+- **Durable settlement shutdown contract:** decide bounded shutdown wait versus pending durable settlement/reconciler; preserve immutable outcome and policy fingerprints with per-player status.
+- **Tokenized profile sessions:** persist LeaseToken + LeaseGeneration and require exact match in UpdateAsync mutations, renewal, and release; JobId alone is insufficient for same-server reconnects.
+- **Stale PlayerRemoving guard:** an old Player object's release must not clear a newer Player session for the same UserId.
+- **MatchPlace composition readiness:** explicit readiness only after MatchRuntimeService, all gameplay dependencies, approved policies, profile listeners, and arrival listeners are composed in correct order.
+- **Failure-aware teardown:** track per-subsystem cleanup state and expose failed cleanup/settlement work to durable operator recovery.
+
+All are design requirements only. No source implementation, tests, or playtesting authorized.
