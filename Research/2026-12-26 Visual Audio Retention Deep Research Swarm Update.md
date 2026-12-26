@@ -237,3 +237,36 @@ The safest first concept prototypes are profile frames/postcards, lobby/social e
 **Keep as product candidates:** low-risk profile identity, lobby/social expression, role-safe cosmetics and lobby-only audio.
 
 **Do not do:** bulk-implement idea banks, sell tactical advantages, hide critical cues in audio, infer retention from popularity, or call a heuristic score a proven top-1000 ranking.
+
+
+## Official documentation refresh — 26 December 2026
+
+### Visual design implementation checks
+Roblox UI/UX guidance treats interface design as communication as well as art: prioritize the information needed for the player's immediate decision and use consistent shape, color, size, spacing, proximity and restrained motion. Adaptive-design guidance calls for responsive layouts, dynamic sizing, input fluidity and legibility across screen sizes, orientations and input types. Roblox recommends mobile-first design and performance profiling on a low-end baseline device.
+
+AFTERLIFE acceptance checks: role and threat silhouettes remain readable at gameplay distance; cosmetics never obscure threat tells, hit reactions, objectives or interaction prompts; essential meaning is not conveyed by color alone; mobile layouts remain legible; high-density scenes retain a low-cost rendering path.
+
+### Audio design implementation checks
+Roblox's current audio documentation describes positional and non-positional audio as tools for immersion, feedback and directing attention. 3D audio changes with emitter/listener distance and orientation. The newer modular audio-object system provides producers, emitters, modifiers and routing; Roblox states that legacy Sound, SoundGroup and SoundEffect objects are discouraged in favor of newer audio objects.
+
+AFTERLIFE acceptance checks: mix critical gameplay cues above ambience/music without painful peaks; use EQ, compression and ducking carefully; test headphones, speakers, mono, low volume and muted play; provide visual equivalents for essential cues where feasible. Cosmetic audio may decorate emotes or lobby identity only. It must never replace, mask, alter or grant earlier access to combat, threat, objective, proximity, role or hazard information. Critical cues remain identical and free for all players.
+
+### Updated retention interpretation
+Roblox's current documentation confirms first-play cohort measurement for D1, D7 and D30, with daily cohorts followed across 10 days and weekly cohorts across 10 weeks. Recent D7/D30 cohorts remain incomplete until their windows mature. Diagnose D1 through onboarding/core-loop clarity and performance; D7 through progression/goals/content variety; D30 through endgame/social depth. Use similar-game benchmark ranges as context, not guaranteed targets or direct discovery ranking signals. Run controlled experiments with one primary metric, guardrails, audience, duration and stopping rule.
+
+### Current official sources
+- Retention: https://create.roblox.com/docs/production/analytics/retention
+- Analytics: https://create.roblox.com/docs/production/analytics
+- Analytics dashboard and benchmarks: https://create.roblox.com/docs/production/analytics/analytics-dashboard
+- Experiments: https://create.roblox.com/docs/production/experiments
+- UI/UX design: https://create.roblox.com/docs/production/game-design/ui-ux-design
+- Adaptive design: https://create.roblox.com/docs/production/publishing/adaptive-design
+- Design for performance: https://create.roblox.com/docs/performance-optimization/design
+- Audio overview: https://create.roblox.com/docs/audio
+- Audio objects: https://create.roblox.com/docs/audio/objects
+- Audio effects: https://create.roblox.com/docs/audio/effects
+- 3D audio: https://create.roblox.com/docs/tutorials/use-case-tutorials/audio/add-3D-audio
+- Accessibility: https://create.roblox.com/docs/production/publishing/accessibility
+- Design for Roblox: https://create.roblox.com/docs/production/game-design/design-for-roblox
+
+These are platform implementation recommendations, not evidence that any particular AFTERLIFE visual/audio concept has improved retention. The 1,000-item libraries and ranked audits remain creative inventories/editorial heuristics, not experimentally validated popularity rankings. No private AFTERLIFE analytics or playtest results were available.
