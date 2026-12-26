@@ -634,3 +634,43 @@ These are future design proposals, not approved requirements.
 No source code was modified. No tests, playtests, Studio sessions, builds, deployments or production operations were run. This checkpoint does not establish that any code is functional or that V1 is operational/monetized. Human playtesting remains gated until the owner-defined complete, operational and monetized V1 threshold is met.
 
 **Review outcome:** The current bottleneck is no longer initial lobby/transfer scaffolding. It is the complete MatchPlace composition and its trusted gameplay/content dependencies, followed by client presentation, authored maps, approved policies and end-to-end V1 readiness.
+
+
+---
+
+## 16. Continuation update — GitHub source/vault reconciliation (2026-12-26)
+
+**Repositories reviewed**
+- Obsidian vault: `enginejank-arch/obsidian-afterlife`, branch `main`.
+- Roblox source: `enginejank-arch/Afterlife`, branch `main`.
+- Source baseline at review: `d8a0e177bc54890bbeb5e92f9f7dc16f40626100`.
+
+**New artifacts authored in the vault**
+- [[2026-12-26 AFTERLIFE Static Source and Contract Reconciliation]] — source inventory, bootstrap/readiness gaps, reward idempotency mismatch, durable-record ownership mismatch and next design sequence.
+- [[2026-12-26 AFTERLIFE Discovery and Receipt Evidence Refresh]] — official Roblox discovery, analytics and receipt-processing evidence with AFTERLIFE design implications.
+
+**Fresh static findings**
+1. MatchPlaceBootstrap still does not construct/start MatchRuntimeService or the match gameplay dependency graph.
+2. MatchRuntimeService waits for roster completion and profile readiness, but the full required-service readiness protocol is not integrated.
+3. ObjectiveService progress mutation depends on a trusted server-side action adapter that is absent from the source tree.
+4. RewardService source currently uses `MatchId:UserId` as its transaction key, while the proposed design expects an immutable result identity plus reward definition version/category. RewardPolicy is also absent.
+5. Source MatchBackend currently owns the durable transfer DataStore implementation; the vault architecture describes a MatchRecordRepository owner, but no such source module exists. This needs one explicit ownership decision before further implementation.
+6. Source contains no client/shared tree, map templates, world adapters, inventory/resource/crafting/shelter/threat modules, RewardPolicy or DisconnectPolicy.
+7. MonetizationService is constructed in each place's separate server process. Preserve the rule as one receipt callback owner per process. Roblox documents concurrent same-PurchaseId callbacks across servers and no time-based retry for unresolved ProcessReceipt purchases.
+
+**Research update**
+- Roblox discovery guidance identifies play-through rate, first-play bounce, play days and playtime as leading Home recommendation signals, with co-play and spend signals also relevant.
+- Accurate metadata and a custom thumbnail are release packaging requirements; misleading or repetitive packaging can reduce exposure.
+- Acquisition source and retention cohorts must be separated. Public competitor activity remains a proxy, not private retention.
+- BindReceiptHandler is now documented as an alternative receipt routing API; evaluate it as an option, not an automatic rewrite.
+
+**Next exact design sequence**
+- Resolve MatchBackend/MatchRecordRepository durable ownership.
+- Complete MatchPlace composition-root and readiness contract.
+- Reconcile MatchResults, RewardService idempotency and per-player return recovery.
+- Specify trusted objective/action adapter and failure semantics.
+- Complete map manifests and versioned item/resource/buildable/recipe/threat catalogs.
+- Reconcile receipt concurrency, retry, support and catalog governance.
+- Complete client architecture and analytics/privacy/operations design.
+
+**Execution boundary:** No source code was modified. No tests, playtests, Studio execution, deployment or production operations were performed. All new work is documentation/research only.
