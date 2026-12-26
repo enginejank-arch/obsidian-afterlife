@@ -91,3 +91,22 @@ ReturnToHubCoordinator owns durable ReturnId per UserId/MatchId/ResultId. It per
 - [ ] Testing separately authorized.
 
 No implementation or testing occurred.
+
+
+---
+
+## Source constructor and readiness lifecycle reconciliation — proposed revision 1.1
+
+**Status:** Proposed; owner approval pending.
+
+Current source MatchRuntimeService.new requires only Players, MatchArrivalService, ProfileSessionService and MatchService. This is insufficient for the expanded lifecycle described in this contract. The future constructor/dependency graph must include the approved MatchResultsService, ReturnToHubCoordinator and ShutdownCoordinator interfaces, plus config/clock/logger as required. No source implementation is implied.
+
+Required event consumers must be connected before MatchArrivalService starts:
+- RosterCompleted;
+- ProfileLoaded;
+- PlayerRemoving for both pre-start and active phases;
+- result/return/outbox recovery events where required.
+
+Current source only forwards PlayerRemoving to MatchService after _started is true. The future runtime must record pre-start roster loss, invalidate the current lifecycle generation, and enter the approved abort/return path rather than waiting indefinitely or silently shrinking the roster.
+
+Every yielding initialization stage revalidates exact roster Player instances, profile lease readiness and MatchId/context revision. A stale async task cannot commit Active after abort/destroy. RosterCompleted remains separate from ProfileLoaded, MatchRuntimeReady and Active.
