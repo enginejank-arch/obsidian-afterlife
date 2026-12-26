@@ -3,7 +3,7 @@
 **Audit date:** 26 December 2026  
 **Vault baseline:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13`  
 **Baseline inventory:** 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents.  
-**Status:** Wave 1 governance/API review plus Wave 2 research evidence and scope review; full corpus audit remains in progress. This is not a completed semantic certification of all 314 baseline documents.  
+**Status:** Wave 1 governance/API, Wave 2 research evidence/scope, and Wave 3 production/design review; full corpus audit remains in progress. This is not a completed semantic certification of all 314 baseline documents.  
 **Execution boundary:** Vault-only documentation. The Project 001 source repository remains read-only. No source edits, tests, Studio execution, playtests, publishing or deployment.
 
 ## 1. Mission and review standard
@@ -29,6 +29,7 @@ The first wave prioritized documents with the greatest authority and downstream 
 - API contracts: MatchBackend, MatchRecordRepository, MatchArrivalService, MatchPlaceBootstrap, MatchService, MatchResults/Repository, Inventory, Resource, Crafting, Shelter, Objective, Threat, Combat/Survivor, Escape, MapLoader/Manifest/MapVote, Role/RoleHistory, PlayerData/ProfileSession, Reward, Economy/Receipt, Shutdown, Return transfer/arrival, MatchRuntime, MatchCoordinator, WaitingRoom, Client Remote Protocol and supporting bootstrap/config contracts.
 - Research/product authority: Research Authority and Evidence Map, Deep Research Navigation, Research Library Index, Sources and Research Method, Maximum Research Swarm Synthesis, Ranking Integrity Re-Audit, Retention Evidence Atlas, Evidence-to-Product System, Product Authority and Asset Lifecycle Map, Product indexes/portfolio/specifications, cosmetic shortlist, Wave 2 briefs, Generated Asset Packs index and Product Validation Workboard. Wave 2 additionally inspected 20 dated trend/competitor/retention synthesis records and counted all six canonical 1,000-entry visual/audio source/generated/derived banks.
 - Historical/source boundary: legacy Project 001 design/architecture records, old continuation plan and source-prototype indexes.
+- Wave 3 production/design sample: ten generated asset packs (003–012), six HUD/client design records, two art specifications, the audio-controller prototype review and the Code Vault boundary index.
 
 This is a prioritized semantic pass, not a claim that every line of every document has been independently reviewed. The remaining document-level queue is in section 6.
 
@@ -52,6 +53,8 @@ This is a prioritized semantic pass, not a claim that every line of every docume
 | SA-014 | P2 — open | External evidence and asset reachability | Structural path checks do not establish that external URLs, remote images, Creator Hub assets, licenses or source links remain reachable/current. Research method notes contain appropriate caveats, but no current comprehensive link-reachability ledger exists. | Separate later verification wave. Do not label a URL or asset “verified” without a dated check and recorded evidence. |
 | SA-015 | P2 — corrected in this wave | Unsupported expanded idea-bank totals | `Research/2026-12-26 Deep Trend Intelligence Addendum.md` claimed 1,030 visual and 1,020 audio prompts in expanded variants. Six canonical visual/audio source, generated and distinct-concept files were counted; each contains exactly 1,000 numbered entries. No separate file-level evidence for the 1,030/1,020 totals was identified. | Corrected the addendum to retain per-file counts and prohibit an aggregate unique-prompt total until overlap is measured. |
 | SA-016 | P2 — corrected in this wave | Project 001 design section mislabeled as portfolio-wide architecture | `Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive.md` scoped itself to Project 001 but titled its player-information design proposal “Portfolio-wide architecture.” Shared Systems SH-006 remains a candidate and has not been promoted. | Retitled the section as a Project 001 proposal and explicitly stated that it is not a portfolio-wide standard or SH-006 promotion. |
+| SA-017 | Verified boundary | Written asset briefs versus actual assets | Ten consecutive Generated Asset Pack records (003–012) consistently describe design-only specifications and explicitly avoid claims of finished assets, imports, tests or release. The index separately requires provenance/license and binary-output evidence before asset-existence claims. | No correction needed. Keep each of the 54 pack documents in the written-brief lifecycle state until actual asset records exist. |
+| SA-018 | Verified boundary | Client/HUD concepts versus production client runtime | The client authority map, HUD systems and screen expansions consistently label their contents as proposals and state that the production `src/client`/`src/shared` tree and integrated HUD are absent. The “owner approved” phrase in HUD expansion is a quality-gate prerequisite, not a claim of approval. | No correction needed. Do not promote screen concepts or prototype UI into runtime status without approved implementation and verification. |
 
 ## 4. Critical authority and lifecycle conclusions
 
@@ -82,9 +85,9 @@ All edits preserve the original source observations and historical material.
 | API Contracts | 46 | Core transfer, profile, gameplay, result/reward, map, role, client and shutdown contracts reviewed | Complete contract-by-contract tuple/version/dependency and owner-status crosswalk |
 | Research | 92 | Wave 1 authority/method/retention/product synthesis plus Wave 2 review of 20 dated trend/competitor/retention records; six 1,000-entry banks counted per file | Review remaining dated deltas, source claims, duplicate concepts, freshness, denominators and evidence links |
 | Products | 63 | Product authority, portfolio, specifications, cosmetic shortlist, addenda, Wave 2 briefs and pack index reviewed | Review every product/asset-pack record for count, provenance, lifecycle, overlap and approval status |
-| Design | 13 | Client authority route and product/design links sampled | Full screen-state, HUD, accessibility and prototype-vs-runtime consistency pass |
+| Design | 13 | Client authority route plus six HUD/client design records sampled | Full screen-state, HUD, accessibility and prototype-vs-runtime consistency pass |
 | Games and legacy | 11 | Project home, specification/decision indexes and legacy player-count boundary reviewed | Complete per-document scope/status and supersession review |
-| Art / Audio / Code | 13 | Domain entry points and prototype/source boundaries reviewed | Verify every production item’s provenance, rights, asset existence and runtime status |
+| Art / Audio / Code | 13 | Domain entry points plus two art specs, audio-controller prototype review and Code boundary reviewed | Verify every production item’s provenance, rights, asset existence and runtime status |
 | Templates | 5 | Knowledge template and filing standards reviewed | Check template consistency, mandatory/optional fields and examples |
 | Cross-cutting | All 314 | Authority and lifecycle spot-checks | Complete semantic overlap/contradiction matrix and metadata conformance ledger |
 
