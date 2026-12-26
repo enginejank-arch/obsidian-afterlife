@@ -297,3 +297,10 @@ The target protocol requires:
 Legacy JobId-only locks require a controlled old-writer drain/compatibility barrier; new token-aware code cannot fence old writers that ignore LeaseToken. Exact lease, queue, retry, retention and shutdown values remain owner decisions.
 
 See [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]].
+
+
+---
+
+## PlayerProfileSessionService coordination — proposed revision 1.2
+
+PlayerProfileSessionService is a lifecycle adapter only. It calls PlayerDataService public LoadProfile/ReleaseProfile methods and never writes profile keys. Departure release must be a per-UserId FIFO operation fenced by exact Player instance + LeaseToken + LeaseGeneration. ShutdownCoordinator owns global drain order. See [[PlayerProfileSessionService - API Contract]].
