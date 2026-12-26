@@ -459,3 +459,10 @@ The complete MatchPlace graph must include:
 - ThreatService routes environmental effects to MapHazardService, character effects to CombatService and structure damage to ShelterService.
 
 These modules are absent from current source. A generic UseItemCoordinator is not required until approved item-use definitions exist; no arbitrary item-use remote is enabled by default.
+
+
+---
+
+## PlayerProfileSessionService lifecycle contract reference — proposed revision 1.9
+
+PlayerProfileSessionService has its own [[PlayerProfileSessionService - API Contract]]. It owns only PlayerAdded/PlayerAdmitted subscription and profile load orchestration; PlayerDataService owns profile leases/data. MatchPlace must start it before MatchArrivalService, after RewardService and MatchRuntimeService have subscribed to ProfileLoaded. PlayerRemoving release must be coordinated through the per-user queue and exact LeaseToken/LeaseGeneration; no independent immediate release may race pending operations or shutdown.
