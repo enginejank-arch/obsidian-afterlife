@@ -250,12 +250,12 @@ MatchPlaceBootstrap construction must eventually account for:
 - MapLoader
 - RoleService
 - InventoryService
-- ResourceService (contract missing)
-- ShelterService (contract missing)
-- CraftingService (contract missing)
+- ResourceService (contract authored; implementation pending)
+- ShelterService (contract authored; implementation pending)
+- CraftingService (contract authored; implementation pending)
 - ObjectiveService
-- ThreatService (contract missing)
-- RewardService (contract missing)
+- ThreatService (contract authored; implementation pending)
+- RewardService (contract authored; implementation pending)
 - MatchService
 
 The exact order must follow finalized constructor dependencies. Do not instantiate a service whose contract is missing or guess constructor signatures. This addendum records the required future dependency graph, not permission to implement it.
@@ -265,3 +265,35 @@ ReceiptHandler and EconomyService belong to the durable player/economy ownership
 Bootstrap must not open active gameplay until MatchService confirms the shared readiness protocol. Shutdown must preserve pending durable match, receipt and reward operations for reconciliation.
 
 No implementation or verification was performed.
+
+
+---
+
+## Bootstrap integration addendum — proposed contract 1.2 (2026-12-26)
+
+The following proposed services and ownership boundaries now exist in the vault:
+- PlayerDataService owns persistent player profile sessions and profile-level durable mutations.
+- EconomyService owns currency/catalog semantics and delegates profile persistence to PlayerDataService.
+- ReceiptHandler is the sole ProcessReceipt callback owner for each running server; no other script or service may overwrite the callback.
+- RewardService calculates match rewards and delegates persistent grants through EconomyService/PlayerDataService; it does not write profile storage directly.
+- RoleService reads/writes role history through PlayerDataService's narrow public API.
+- MatchResultsService finalizes immutable match results; ReturnToHubCoordinator owns return orchestration but uses MatchBackend/MatchRecordRepository public APIs.
+
+### Proposed LobbyPlace bootstrap responsibilities
+
+The WaitingRoomBootstrap dependency graph must include exactly one shared PlayerDataService, EconomyService and ReceiptHandler lifecycle owner, alongside the existing LobbyPolicy, LobbyService, MatchBackend, MatchCoordinator and WaitingRoomServer instances. Role-history and player profile reads must use that shared profile owner. Receipt processing must not be registered by multiple independent modules.
+
+### Proposed MatchPlace bootstrap responsibilities
+
+MatchPlaceBootstrap must initialize only the profile/economy capabilities actually required in MatchPlace. If developer-product purchases can be initiated or receipts can be delivered in MatchPlace, the place still needs the same single ReceiptHandler ownership policy and PlayerDataService session discipline. If no purchase surface exists there, do not construct redundant purchase UI/logic; preserve one clear callback owner per server process.
+
+### Construction and shutdown constraints
+
+- Final constructor dependencies and initialization order must be reconciled before any implementation.
+- One service instance per server process; inject shared instances.
+- Do not create separate PlayerDataService sessions for EconomyService, RoleService and ReceiptHandler.
+- Do not release a profile session while a critical receipt/reward transaction is pending or uncertain.
+- Shutdown must stop new mutations, preserve pending durable operations and release profile ownership only under the approved fencing/recovery policy.
+- This addendum does not resolve retention, retry, session lease or shutdown timeout values.
+
+**Status:** Proposed integration design only. No code, tests, Studio execution or deployment were performed.
