@@ -1,0 +1,41 @@
+# Architecture — System Design Index
+
+This is the primary index for the current detailed architecture records. Use [[API Contracts/README - API Contracts]] for exact service-level interfaces, and [[AFTERLIFE - Unified Knowledge Map]] for authority and source status.
+
+## Core architecture
+
+- [[Architecture/Roblox Platform Services and Production Architecture]]
+- [[Architecture/MatchPlace Composition and Lifecycle Design]]
+- [[Architecture/Match Gameplay Integration and Readiness Contract]]
+- [[Architecture/Map Manifest and Objective Graph Design]]
+- [[Architecture/Gameplay Transaction Ownership and Idempotency Design]]
+- [[Architecture/Inventory, Progression and Economy Ownership Reconciliation]]
+- [[Architecture/Disconnected Reward Outbox and Profile Reconciliation Design]]
+- [[Architecture/Profile Lease Fencing Ordered Persistence and Shutdown Design]]
+- [[Architecture/Design Reconciliation and Owner Decisions]]
+
+## Source audits and cross-repository handoffs
+
+- [[Architecture/2026-12-26 AFTERLIFE Static Source and Contract Reconciliation]]
+- [[Architecture/AFTERLIFE Cross-Repository Current State and V1 Design Handoff]]
+- [[Architecture/AFTERLIFE December 26 Source Re-Audit and V1 Design Handoff]]
+
+## Focused system handoffs
+
+- [[Architecture/AFTERLIFE Client Experience Architecture and Accessibility Handoff]]
+- [[Architecture/AFTERLIFE Combat State Individual Escape and Match Outcome Handoff]]
+- [[Architecture/AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handoff]]
+- [[Architecture/AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]]
+- [[Architecture/AFTERLIFE MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff]]
+- [[Architecture/AFTERLIFE Monetization Analytics Privacy and Operations Handoff]]
+- [[Architecture/AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff]]
+- [[Architecture/AFTERLIFE Resource Crafting Shelter Transaction Handoff]]
+- [[Architecture/AFTERLIFE Threat Ability Catalog and Counterplay Handoff]]
+
+## How to resolve conflicts
+
+- Use [[Architecture/Design Reconciliation and Owner Decisions]] for unresolved design conflicts and decisions reserved for the project owner.
+- Use [[AFTERLIFE - Unified Knowledge Map]] to distinguish owner-approved, documented, proposed, committed, statically reviewed, runtime-verified, and unknown states.
+- A static audit does not establish runtime behavior. Do not mark anything runtime-verified without recorded execution evidence.
+
+Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contracts/README - API Contracts]]
