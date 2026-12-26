@@ -32,3 +32,7 @@ Research inventory → candidate curation → product portfolio → detailed spe
 P0/P1 means prototype priority, not proven player preference. Keep core gameplay readability, accessibility equivalents and fair telegraphs free of paid advantage. Do not create live product IDs, prices, entitlements or publish assets without explicit approval.
 
 Project 001 proposals remain game-scoped. Promote a reusable pipeline or standard to Shared Systems only through the formal registry and versioned adoption process.
+
+## Organization review record
+
+See [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] for the research/product authority cross-check, corrected six-bank count, and remaining per-document review work. The full Products corpus and all 54 written asset-pack records have not yet received individual dispositions.
