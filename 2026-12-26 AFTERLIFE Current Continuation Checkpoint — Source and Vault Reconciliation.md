@@ -175,3 +175,8 @@ Added [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source R
 ### P0-B role history persistence ownership correction
 
 Added [[Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation]] and [[API Contracts/RoleHistoryStore - API Contract]]. Corrected RoleService to depend on RoleHistoryStore rather than PlayerDataService. Dedicated fairness history uses per-user versioned records and per-match selection claims; its retention/cleanup is separate from profile lease/queue ownership.
+
+
+### P0-B PlayerProfileSessionService contract
+
+Added [[API Contracts/PlayerProfileSessionService - API Contract]] and updated MatchPlaceBootstrap/PlayerDataService contract references. It records current PlayerAdded/PlayerAdmitted load behavior, ProfileLoaded subscription ordering, PlayerRemoving release and duplicate cleanup. The proposed lifecycle routes release through the per-user queue and ShutdownCoordinator.
