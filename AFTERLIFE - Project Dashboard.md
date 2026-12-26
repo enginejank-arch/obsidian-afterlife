@@ -448,3 +448,8 @@ Created Research/40 and API Contracts/MapLoader - API Contract v1. Static-review
 ## Wave 24 — Role-history saga recovery and ownership — 2026-12-26
 
 Created Research/41 and API Contracts/RoleHistoryStore - API Contract v1 after static review of RoleHistoryStore and RoleService at game main `f35faf6f6b5dda50278cda1ff324f2f659c45b1b` (blobs `7115464b6ed993e3a9017a5c3a8e4db6b6771857` and `4066f18cebda284f7454a3d0e035ac3d2450052f`). Refined ROLE-005/006 and ROLE-001/002/004; added ROLE-008 (permissive malformed-record normalization) and ROLE-009 (post-yield continuation after Destroy). The design requires ClaimToken + ClaimGeneration fencing, independent Pending-claim discovery, terminal MatchId retention, schema quarantine/migration, and service-generation checks. No source code changed. Role services remain unintegrated into MatchPlace. No testing, Studio, runtime, publishing, deployment, or playtesting. V1 remains incomplete and not monetized.
+
+
+## Wave 25 — Transfer retry ownership and monotonic recovery — 2026-12-26
+
+Created Research/42 and MatchBackend Transfer Recovery API Contract v1 after reviewing MatchBackend, MatchCoordinator, and MatchArrivalService on game main `f35faf6f6b5dda50278cda1ff324f2f659c45b1b`. New TRANSFER-007: TeleportAsync exception handling can write State = Pending based only on StartToken without protecting terminal Completed. Refined TRANSFER-002/003/006 and ARRIVAL-002: require retry claim tokens/generations, per-attempt dispatch state, arrival precedence, durable recovery discovery, and post-yield lifecycle fencing. No source code changed. No tests, Studio, runtime, implementation, publishing, deployment, or playtesting. V1 remains incomplete and not monetized.
