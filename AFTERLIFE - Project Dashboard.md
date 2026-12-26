@@ -934,3 +934,8 @@ Indexed the existing [[API Contracts/TrustedInteractionAdapter - API Contract]] 
 ## 2026-12-26 — P0-C exact gameplay transaction tuple reconciliation
 
 Added [[Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] and proposed addenda to ResourceService, CraftingService, ShelterService, ObjectiveService and TrustedInteractionAdapter contracts. All mutations now share one status vocabulary; OperationIds are server-generated and included in snapshots; shelter placement consumes one BuildableKit in a distinct placement transaction. No source modules were added or changed.
+
+
+## 2026-12-26 — P1 threat/combat/survivor/escape contract reconciliation
+
+Added [[Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] and proposed exact tuple addenda to ThreatService, CombatService/SurvivorStateService, EscapeCoordinator and MatchService. This separates character, environmental and shelter effect ownership, makes participant state canonical and keeps extraction readiness separate from individual escape. Victory/disconnect/downed/revive policies remain owner decisions.
