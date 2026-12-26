@@ -823,3 +823,12 @@ Design implications: visible team contribution, voice-independent communication,
 Added [[AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]] and source [Research/63](https://github.com/enginejank-arch/Afterlife/blob/main/Research/63%20-%20AFTERLIFE%20Map%20Resource%20Item%20Recipe%20and%20Shelter%20Catalog%20Design.md). It defines candidate shared item IDs, map-specific resource regions, recipe IDs, BuildableKits, objective dependencies and rules against paid/unique-random required resources. Quantities, stack/weight limits, yields, respawn, buildable footprints, durability and numeric balance remain pending.
 
 **Boundary:** design only; no source modules, map assets, tests, Studio/runtime execution, publishing, deployment or human playtesting.
+
+
+---
+
+## 2026-12-26 — Combat state and individual escape ownership
+
+Added [[AFTERLIFE Combat State Individual Escape and Match Outcome Handoff]] and source [Research/64](https://github.com/enginejank-arch/Afterlife/blob/main/Research/64%20-%20AFTERLIFE%20Combat%20State%20Individual%20Escape%20and%20Match%20Outcome%20Ownership%20Audit.md). Updated ObjectiveService and MatchService contracts and created [[CombatService and SurvivorStateService - API Contract]]. Static review confirms ObjectiveService currently tracks final escape as a team boolean, MatchService resolves SurvivorVictory from that boolean and maintains its own ActiveSurvivorCount; no CombatService/SurvivorStateService/HealthService module was found. Individual escape, damage/downed/revive, elimination and disconnect/rejoin state now have explicit proposed owners.
+
+**Boundary:** design only; no source implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting.
