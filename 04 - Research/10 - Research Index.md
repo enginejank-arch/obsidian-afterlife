@@ -46,3 +46,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[MapVoteService - API Contract v1]] — current server-authoritative vote API, map selection, tie/no-vote behavior, and missing lobby-close cleanup hook.
 
 - [[16 - Configuration and Product Decision Static Review]] — provisional readiness, match timers, invite/rate limits, retry budgets, no-vote behavior, and place ID gates.
+
+- [[17 - Role Assignment and History Static Review]] — two-key role selection recovery, durable selection idempotency, pending-claim recovery, and finalization retention.
