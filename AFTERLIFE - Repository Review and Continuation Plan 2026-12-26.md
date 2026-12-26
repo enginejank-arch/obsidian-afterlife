@@ -259,3 +259,22 @@ MatchArrivalService depends on MatchRecordRepository, whose exact key/index stra
 MatchBackend's dependency contract now delegates durable match record ownership to MatchRecordRepository. It must not independently define DataStore keys or write records outside that API.
 
 The next P0 design task is to reconcile LobbyService's start-attempt identity with the repository's AttemptKey/StartAttemptId model, then specify MatchPlaceBootstrap and the partial-roster recovery policy.
+
+
+### MatchPlace, MatchService and map-loading alignment
+
+Further contract inspection found that the repository already had MatchService and RoleService contracts, so a separate MatchRuntime abstraction would duplicate ownership. The new MatchPlaceBootstrap and MatchArrivalService documents have been aligned to the existing MatchService.
+
+Additional corrections:
+- Removed the circular dependency where RoleService listed MatchService as a dependency even though MatchService already depends on RoleService. RoleService now receives validated match context through its public API.
+- Updated MatchService to require an admitted, durably finalized roster before initialization and to use the phase sequence Lobby → LoadingMap → Preparation → Active → Escalation → FinalObjective → Results → Returning.
+- Added [[MapLoader - API Contract]] for the shared Forgotten Valley/Hollow Forest map lifecycle, server-side manifests, match-owned clones, readiness and cleanup.
+- MatchPlaceBootstrap now constructs MatchRecordRepository, MatchArrivalService, RoleService, MapLoader and MatchService in dependency order, and holds players outside gameplay until transfer admission is finalized.
+
+### Remaining design dependencies
+
+- LobbyService must expose a stable start-attempt identity consistent with MatchRecordRepository's AttemptKey/StartAttemptId.
+- MatchRecordRepository's staged index design and MatchBackend/MatchArrivalService API integration need a final consistency pass.
+- Map manifests, exact map content hierarchy and MapLoader readiness acknowledgements remain to be authored.
+- MatchService's dependency and readiness interface to ObjectiveService, ResourceService, ThreatService, RewardService and return-to-hub coordination still needs reconciliation.
+- Partial-roster start/recovery policy remains an owner decision.
