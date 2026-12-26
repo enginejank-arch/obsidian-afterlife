@@ -289,3 +289,8 @@ RoleHistoryStore is a separate fairness persistence domain, not a PlayerDataServ
 ## Player profile session adapter contract follow-on
 
 See [[../API Contracts/PlayerProfileSessionService - API Contract]]. The adapter must start before MatchArrivalService, after MatchRuntimeService and RewardService have subscribed to ProfileLoaded. PlayerRemoving must mark departure and drain the exact per-user queue before lease release; no direct race with ShutdownCoordinator.
+
+
+## MatchRuntimeService source audit cross-reference
+
+See [[../API Contracts/MatchRuntimeService - API Contract]] revision 1.2 for exact current source gaps: pre-start PlayerRemoving is not handled, retries are hard-coded at five seconds, permanent failure is Kick-only, Destroy does not invalidate a lifecycle generation or clean partial initialization, and async startup does not revalidate before Active commit. These are static findings, not runtime-tested failures.
