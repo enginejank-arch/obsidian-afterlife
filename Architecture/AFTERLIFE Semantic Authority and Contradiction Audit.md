@@ -3,7 +3,7 @@
 **Audit date:** 26 December 2026  
 **Vault baseline:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13`  
 **Baseline inventory:** 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents.  
-**Status:** Waves 1–4 completed as prioritized review passes; the full 316-document semantic audit remains in progress. This is not a completed semantic certification of every document in the current corpus.  
+**Status:** Waves 1–5 completed as bounded review passes; the full 316-document semantic audit remains in progress. Wave 5 assigned document-level dispositions to all 92 pre-existing Research Markdown documents. This is not a completed claim-by-claim semantic certification of every document in the current corpus.  
 **Execution boundary:** Vault-only documentation. The Project 001 source repository remains read-only. No source edits, tests, Studio execution, playtests, publishing or deployment.
 
 **Current repository snapshot:** `main` @ `3d33a8ff91e28baceb4ddfc77f1df4076661d9fd` contained 353 tracked files at Wave 4 start; this wave adds one Markdown workboard, bringing the branch snapshot to 354 tracked files: 316 Markdown documents and 38 SVG files. This is a Git-tracked inventory, not proof that the connected/local Obsidian vault has synchronized or that untracked settings, attachments or plugin state are represented. See SA-024.
@@ -137,7 +137,7 @@ All edits preserve the original source observations and historical material.
 6. Obtain a complete live-vault inventory and verify synchronization (SA-023/024).
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Waves 1–4 findings are recorded; the full 316-document semantic audit remains in progress. The current Git-tracked inventory is 354 files / 316 Markdown / 38 SVG. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
+**Current status:** Waves 1–5 findings and the 92-document Research disposition ledger are recorded; the full 316-document semantic audit remains in progress. The base main snapshot is 354 files / 316 Markdown / 38 SVG; the Wave 5 branch is 356 files / 318 Markdown / 38 SVG. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
 
 
 ## 10. Wave 5 — Research and Products organization
@@ -154,3 +154,10 @@ The research/product organization work is recorded in [[Research/2026-12-26 AFTE
 ### Wave 5 pack-note coverage clarification
 
 All 54 unique Generated Asset Packs note links were individually fetched for a header/lifecycle sweep. This confirms the index's 54-note link count, not 54 finished assets. Thirteen Animation Prototype notes describe editable animated SVG concept studies saved in the vault; exact SVG-file existence, rights/provenance and Roblox import/runtime integration were not verified in this pass. The full per-asset lifecycle gate remains open. See [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]].
+
+
+### Wave 5 Research corpus disposition coverage
+
+All 92 pre-existing Research Markdown documents in the base snapshot were individually fetched and assigned a document-level class/disposition in [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]]. The Wave 5 branch contains 94 Research Markdown files after adding the Wave 5 review note and this ledger. This is not a claim that every external claim, URL, individual prompt, competitor datapoint, or asset has been independently verified.
+
+**Bank-count interpretation:** the six-file inventory consists of four principal canonical/AFTERLIFE-specific visual/audio banks plus two separately indexed research-generated distinct-concept collections. References in some syntheses to the four principal libraries describe that subset; they are not a replacement for the six-file authority/index inventory. SA-028 specifically concerns the navigation page's statement that four was the complete distinct-library count despite linking/being indexed to six. No bank is to be removed or merged.
