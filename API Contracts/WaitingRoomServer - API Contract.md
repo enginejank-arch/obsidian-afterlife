@@ -477,3 +477,15 @@ Important: This document defines the intended API and responsibilities. It does 
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+---
+
+## MapVoteService/ProfileSession source dependency reconciliation — proposed revision 1.2
+
+**Status:** Proposed; owner approval pending.
+
+Current WaitingRoomServer.new requires MapVoteService and ProfileSessionService in addition to Players, ReplicatedStorage, LobbyService and MatchCoordinator. The contract dependency list must include both.
+
+Current request actions include StartMapVote, CastMapVote and GetMapVote. StartMapVote checks HostUserId in the adapter; CastMapVote/GetMapVote require current lobby membership. MapVoteService remains server-owned and returns safe vote snapshots only.
+
+MapVoteService is a separate service and must have its own API contract. WaitingRoomServer delayed vote finalization must carry VoteId/VoteRevision to prevent stale timer finalizing a later vote. See [[MapVoteService - API Contract]] and [[../Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]].
