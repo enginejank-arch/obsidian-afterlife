@@ -316,3 +316,26 @@ A cosmetic buyer may already be more engaged before purchasing. A higher D7/D30 
 ### Additional current official source
 - Roblox Creator Hub, Discovery (current page): https://create.roblox.com/docs/discovery
 - Roblox Creator Hub, Retention (current page): https://create.roblox.com/docs/production/analytics/retention
+
+
+## Platform context addendum — Roblox Replay 2026 (15 December)
+
+Roblox's official 2026 Replay reports 130M+ daily active users, 90B+ hours on-platform, 3B+ hours per month spent playing with friends, 476M avatar appearance updates per day (+45% YoY), and horror search interest up 24% YoY. It also reports players trying about 18 new experiences and playing around 26 games per month on average.
+
+These are platform-wide activity and survey-context indicators, **not AFTERLIFE retention metrics**. They do not provide AFTERLIFE D1/D7/D30, competitor private retention, or causal evidence that a specific social, cosmetic or horror feature improves return behavior. Use them to inform hypotheses about discovery competition, co-play and identity expression only.
+
+Source: Roblox, *The 2026 Roblox Replay: What Players Searched, Wore, and Watched, and What Comes Next*, published 15 December 2026:
+https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
+
+## Current Creator Hub source cross-check — 26 December 2026
+
+The current Discovery page explicitly lists the primary Recommended for You signals as play-through rate, first-play bounce rate, play days per user and playtime per user. It lists intentional co-play days, qualified play sessions, spend days and Robux spent per user as additional important signals. Play days and playtime are shown for D1, D2–7 and D8–28 periods; the documented playtime signal has a 60-minute per-user/per-game/per-day cap.
+
+These RFY signals are based on players who organically joined through the Home Recommended for You surface. Keep them separate from users acquired through friends, search, ads, social media and other sources. Roblox says signals work together and may change; do not infer a permanent fixed formula.
+
+Source: Roblox Creator Hub, Discovery:
+https://create.roblox.com/docs/discovery
+
+**Measurement guardrail:** Do not confuse the D8–28 RFY signal window with D30 cohort retention. Preserve the official definitions and cohort maturity rules for D1/D7/D30. Record the October 2026 measurement-pipeline break already documented above when comparing historical discovery analytics.
+
+For the cross-disciplinary visual, audio, adaptive-design and product implications, see [[2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]].
