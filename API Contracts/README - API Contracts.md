@@ -22,7 +22,7 @@ This folder is the lookup point for service-level interfaces, invariants, owners
 - [[API Contracts/RoleService - API Contract.]]
 - [[API Contracts/MapLoader - API Contract]]
 - [[API Contracts/MapHazardService - API Contract]]
-- [[API Contracts/ObjectiveService - API Contract..]]
+- [[API Contracts/ObjectiveService - API Contract.]]
 - [[API Contracts/EscapeCoordinator - API Contract]]
 - [[API Contracts/CombatService and SurvivorStateService - API Contract]]
 - [[API Contracts/Match Outcome Policies - API Contract]]
