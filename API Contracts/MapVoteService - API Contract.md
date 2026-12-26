@@ -180,3 +180,18 @@ If additional contexts are approved, each must define:
 - [ ] Verification separately authorized.
 
 No implementation or tests were performed.
+
+
+## Source reconciliation addendum — 2026-12-26 (P0-J)
+
+The current source stores vote state by LobbyId only and has no VoteId/VoteRevision. WaitingRoomServer's delayed callback later calls FinalizeVote(LobbyId), so an old callback can finalize a replacement vote. Zero eligible votes finalizes with SelectedMapId=nil, leaving no guaranteed lobby MapId.
+
+Required contract alignment:
+- StartVote creates server-owned VoteId and VoteRevision; the delayed task carries both.
+- FinalizeVote(lobbyId, voteId, expectedVoteRevision) no-ops or returns Conflict if the active generation differs.
+- Finalization is idempotent for the same vote identity.
+- Capture LobbyRevision/eligible-roster revision at start and explicitly define roster-change semantics.
+- NoVotes is an explicit terminal vote outcome, but LobbyService must preserve a valid MapId invariant. The default-map or require-new-vote behavior is an owner decision; do not silently invent it.
+- Cancel/restart invalidates the previous generation, making stale delayed callbacks harmless.
+
+See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
