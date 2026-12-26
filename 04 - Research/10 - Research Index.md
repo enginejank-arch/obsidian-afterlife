@@ -74,3 +74,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[29 - Transfer Arrival Precedence and Recovery Exhaustion Static Review]] — stale failure callbacks versus verified arrival, retry lease ownership, bounded watcher exhaustion, and post-yield admission fencing.
 
 - [[30 - Repository Research Library and Verification Gate Alignment]] — reviewed the game's research source inventory and future KPI/playtest framework; separates deferred testing plans from current authorization and defines evidence-status governance.
+
+- [[31 - Receipt Grant Schema and Profile Ledger Integrity Static Review]] — strict product grant schema, receipt fingerprint/replay integrity, lost exception diagnostics, malformed dynamic profile ledger entries, and exact session/worker fencing.
