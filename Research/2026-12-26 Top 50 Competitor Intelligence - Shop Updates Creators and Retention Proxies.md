@@ -403,3 +403,20 @@ Every completed title gets a concise one-page brief plus linked raw evidence:
 ## Changelog
 
 - **2026-12-26:** Created live Top 50 baseline from NextCounts at 12:51:33 UTC; captured initial dated update samples for Blox Fruits, Steal An Egg, Evade and Pet Simulator 99; captured four real YouTube creator samples for Blox Fruits and 99 Nights in the Forest; documented catalog/API access boundaries and full collection schema. The 50-title catalog/update/creator audit remains in progress.
+
+
+---
+
+## 2026-12-26 — Public horror competitor snapshot refresh
+
+A small dated spot sample was captured from Roblox experience pages; these values are volatile and must not be interpreted as retention, revenue, conversion or recommendation ranking.
+
+| Experience | Page snapshot at capture | Product signal |
+|---|---|---|
+| 99 Nights in the Forest | About 264.7k active users; 31.1B+ visits; updated Dec 25, 2026. Public description: build a camp with friends. | Cooperative survival and shared camp-building remain relevant adjacent design territory for AFTERLIFE's shelter/preparation loop. Differentiate through a player-controlled threat and adversarial counterplay. |
+| Forsaken | About 76.0k active users; 6.0B+ visits; updated Dec 25, 2026. Public description explicitly distinguishes Survivors and Killers and labels the experience 1 vs All. | Direct asymmetric horror reference. AFTERLIFE needs instantly readable role fantasy, survivor coordination and distinct environmental-disaster/Warden threat identities. |
+| DOORS | About 14.1k active users; 8.1B+ visits; updated Nov 27, 2026. Public description positions the experience as horror/escape and encourages learning through runs. | Encounter readability, escalating anticipation and learnable replay loops are useful reference themes; do not copy its structure. |
+
+Snapshot URLs: [99 Nights in the Forest](https://www.roblox.com/games/79546208627805/99-Nights-in-the-Forest), [Forsaken](https://www.roblox.com/games/18687417158/Forsaken), [DOORS](https://www.roblox.com/games/6516141723/DOORS).
+
+Method caveat: Roblox public page active-user counts are point-in-time and can vary between page responses; update timestamps only establish that the experience was updated, not what changed. Public visits do not reveal retention or revenue. This is a small spot sample, not completion of the Top 50 audit.
