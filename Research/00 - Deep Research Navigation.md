@@ -61,3 +61,10 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 - [[2026-12-26 Visual Audio Retention Deep Research Swarm Update]] — expanded cross-workstream synthesis with current official Roblox UI, adaptive design, performance, audio-object and retention guidance.
 - [[2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]] — public platform data, D1/D7/D30 cohort definitions, measurement schema and experiment blueprint; AFTERLIFE private values remain unmeasured.
 - [[Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]] — selected visual/audio proposals with asset briefs and QA gates; proposals only, not published products.
+
+
+## Vault-only deep research cycle — 26 December 2026
+- [[2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]] — second-pass AFTERLIFE-specific selection of 25 visual and 25 audio directions, grounded in the approved Art Direction Bible and fairness/accessibility constraints.
+- [[2026-12-26 Player Retention Data Pack and Cohort Operating Model]] — consolidated metric definitions, existing public benchmark caveats, cohort dimensions, event contract, dashboard and first-data intake template. Actual AFTERLIFE retention remains unmeasured.
+- [[2026-12-26 Maximum Research Swarm Review and Work Package Register]] — multi-lens vault-only synthesis, inventory confirmation and 12 next work packages.
+- [[../Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — seven refined product sub-concepts mapped to the existing 8 visual + 4 audio proposal catalog; no new live products or IDs.
