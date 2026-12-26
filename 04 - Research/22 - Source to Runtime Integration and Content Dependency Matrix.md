@@ -187,3 +187,12 @@ TRANSFER-007: TeleportAsync exception paths can set the transfer State to Pendin
 ## Shared gameplay domain design addendum — Wave 26
 
 The current game README identifies inventory, resources, crafting, shelters, day/night, Disaster Controller/Warden abilities, and progression as missing V1 systems. Research/43 and Shared Gameplay Domain API Contract v1 define conceptual ownership and integration order only: PlayerCondition, Inventory, ResourceNodes, Crafting, Shelter, Environment, map-specific ThreatController, trusted objective adapters, and a strict match-vs-profile persistence boundary. These systems are not Source-authored or Integrated. Exact item catalogs, capacity, recipes, health/damage, construction limits, threat abilities, and phase policies remain owner decisions. No source implementation or assets were created.
+
+
+## Wave 53 — Client journey, remote protocol, and presentation coverage
+
+Game main checkpoint `123e35db1f0d48e800cedfc74372ddc35a58328b` contains 59 tracked files. Game Research/33 already covers broad Creator Hub engineering and presentation; Research/34 records the client gap. Both Rojo mappings and the tracked source tree remain server-only: no client/shared mapping, HUD, GUI, input controller, animation presentation, or camera/audio controller is present.
+
+Vault Research/71–75 add detailed design references for the boot-to-return journey, remote families/authorization, Luau/runtime/physics/performance, animation/camera/audio, responsive UI/HUD/input/accessibility, and Survivor/Threat match loops. New API contracts define client presentation ownership and UI/input invariants. These artifacts are Designed only, not Source-authored or Integrated.
+
+Captured platform requirements: RemoteEvent as default asynchronous transport, RemoteFunction only with explicit yielding semantics, UnreliableRemoteEvent only for disposable high-frequency presentation; server-authoritative outcomes; revisioned snapshots; streaming-safe client references; deliberate physics ownership; Animator-based animation loading; markers only for presentation; semantic input abstraction; mobile reserved/thumb zones; and accessibility/localization. The captured Input Action System docs include a BetaAlert, so it is not an unconditional dependency.

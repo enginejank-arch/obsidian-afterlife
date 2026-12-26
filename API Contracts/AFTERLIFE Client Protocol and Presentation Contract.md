@@ -66,3 +66,8 @@ Readable contrast, non-color status cues, scalable UI, safe-area layout, reduced
 ## 10. Current status
 
 The current Rojo mappings are server-only. Lobby remotes exist, but there is no tracked client UI/controller implementation, shared protocol package, match HUD, or full player journey. Design only; no client implementation or tests were performed.
+
+
+## Wave 53 presentation and HUD coverage addendum
+
+See Research/71 and Research/74 for the boot-to-return surface map, remote family registry, role-safe snapshots, mobile safe-area/thumb-zone requirements, semantic input contexts, screen state machine, accessibility/localization, and HUD hierarchy. See Research/73 and the Character Animation and Presentation Contract for the client-owned animation/camera/audio boundary. Client remains presentation-only; gameplay outcomes and authorization remain server-owned. No client code, GUI, remotes, or project mapping was implemented.

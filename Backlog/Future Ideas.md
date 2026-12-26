@@ -491,3 +491,23 @@ See Research/42 and MatchBackend Transfer Recovery API Contract v1. Deferred des
 - [ ] Keep all temporary match state separate from persistent profiles and frozen reward settlement.
 
 See Research/43 and Shared Gameplay Domain API Contract v1. No implementation or testing authorized.
+
+
+## Wave 53 — Roblox engineering and presentation ideas (deferred)
+
+- [ ] Create a remote catalog with schema, authority, rate policy, idempotency, revision, privacy, and error projection per action.
+- [ ] Define typed shared command/result/snapshot contracts without placing secrets or authority in replicated code.
+- [ ] Design a client snapshot store that deduplicates EventId, ignores stale revisions, and resyncs on gaps.
+- [ ] Define physics ownership per assembly class and server-side movement/hit plausibility.
+- [ ] Create an asset registry for map, rig, animation, audio, and UI assets with owner/permission/revision.
+- [ ] Define character animation state/priority/blending matrix and marker vocabulary.
+- [ ] Keep animation markers strictly presentational; server commits damage/resources/objectives/rescue/escape.
+- [ ] Decide camera mode, obstruction, motion sensitivity, role reveal, and spectator framing.
+- [ ] Design spatial/2D audio layers, critical cue priority, captions, and separate volume categories.
+- [ ] Create responsive UI tokens/components with safe-area, thumb-zone, focus, and localization rules.
+- [ ] Define semantic input actions and role/phase contexts independent of binding API.
+- [ ] Map every journey stage to screen/HUD, safe snapshot, failure state, and accessible alternative.
+- [ ] Define mechanic cards with affordance, authority, cost, telegraph, counterplay, failure, and recovery.
+- [ ] Keep Survivor and Threat loops distinct while sharing command lifecycle and presentation conventions.
+
+See Research/71–75 and the Character Animation and UI HUD/Input contracts. Design only; no implementation or testing authorized.

@@ -108,3 +108,42 @@ The initial audit's statement that the game repository was empty describes the a
 
 - [[43 - Shared Survivor Systems and Map-Specific Threat Capability Architecture]] — match-scoped PlayerCondition, Inventory, ResourceNodes, Crafting, Shelter, Environment, map-specific ThreatController, objective transaction integration, and persistent-profile boundaries.
 - [[Shared Gameplay Domain - API Contract v1]] — proposed shared domain ownership, invariants, and MatchPlace integration order.
+
+
+## Wave 27–50 — Runtime, security, gameplay, and release architecture
+- [[44 - Lobby Lifecycle Retention and Shutdown Notification Design]] — lobby lifecycle, retention, notification delivery, and shutdown.
+- [[45 - V1 Runtime Composition and Release Dependency Design]] — MatchPlace dependencies, readiness gates, and blockers.
+- [[46 - MatchService Lifecycle, Settlement, and Runtime Ownership Review]] — lifecycle, settlement, cleanup, and participant gaps.
+- [[47 - MatchPlace Bootstrap Composition and Shutdown Contract Design]] — constructor graph, startup order, teardown, and compensation.
+- [[48 - Reward Settlement Identity and Player Profile Ledger Contract Review]] — grant identity, receipt fingerprint, ledger schema, and settlement.
+- [[49 - PlayerDataService Lease Ownership, Profile Integrity, and Recovery Review]] — lease fencing, migration, cache ordering, and mutation ownership.
+- [[50 - MatchBackend Transfer Monotonicity, Attempt Ownership, and Restart Recovery Review]] — transfer attempts, retry ownership, and restart recovery.
+- [[51 - Objective Graph Runtime Authority and Map Content Manifest Review]] — objective authority and map manifest binding.
+- [[52 - Monetization Catalog, Receipt Integrity, and Entitlement Architecture Review]] — catalog revision, receipt recovery, entitlement lifecycle.
+- [[53 - Match Participant State, Disconnect Resolution, and Rejoin Architecture Review]] — participant state and rejoin.
+- [[54 - Client Experience, Remote Protocol, and Server-Authoritative UI Architecture Review]] — client architecture, remotes, snapshots, HUD, accessibility.
+- [[55 - V1 Production Operations, Observability, Recovery, and Support Architecture Review]] — operations, recovery, admin, support.
+- [[56 - V1 Readiness Dependency Graph, Critical Path, and Release Gate Register]] — critical path and release evidence.
+- [[57 - Map-Specific Threat Controller Architecture and Competitive Fairness Review]] — Threat roles, telegraphs, counterplay, fairness.
+- [[58 - Survivor Inventory, Resource, Crafting, and Shelter Domain Architecture]] — match-scoped Survivor systems.
+- [[59 - Progression, Reward Policy, and Cosmetic Economy Architecture Review]] — progression and cosmetic economy boundaries.
+- [[60 - Security, Exploit Prevention, and Trust Boundary Architecture Review]] — authorization, payload bounds, rate policy, abuse response.
+- [[61 - Lobby-to-Match Player Journey and Integration Architecture Review]] — journey stages and readiness barriers.
+- [[62 - Map-Specific Objective Graph, Escape, and Victory Architecture Review]] — escape evidence and map-specific outcomes.
+- [[63 - Progression, Achievement, Retention, and Long-Term Reward Architecture Review]] — event ownership and long-term progression.
+- [[64 - Production Recovery, Administration, Support, and Incident Workflow Architecture Review]] — incident/support/recovery workflows.
+- [[65 - V1 Integration Dependency Reconciliation and Critical Path Review]] — source-to-runtime dependencies and release sequence.
+- [[66 - MatchPlace Composition Blueprint and Lifecycle Ownership Review]] — constructor dependencies and lifecycle ownership.
+- [[67 - V1 Owner Decision Docket and Policy Dependency Register]] — 32 unresolved owner decisions.
+- [[68 - V1 Data Ownership and Persistence Topology Review]] — durable record ownership, fencing, retention, recovery.
+- [[69 - V1 Traceability, Coverage, and Evidence Matrix Review]] — source/contract/release gate coverage.
+- [[70 - V1 Requirement-to-Source Traceability Matrix]] — owner decision, module, contract, and evidence mapping.
+
+## Wave 53 — Roblox Creator engineering and presentation research
+- [[71 - V1 Client Journey, Remote Protocol, and HUD Surface Coverage Blueprint]] — boot-to-return journey, remote families, authorization, snapshots, HUD, mobile, accessibility.
+- [[72 - Roblox Luau Engineering, Runtime, Networking, Physics, and Performance Reference]] — Luau, remotes, physics ownership, streaming, Rojo boundaries, performance.
+- [[73 - Roblox Animation, Character Movement, Camera, and Audio Production Reference]] — Animator pipeline, blending, markers, IK, camera, spatial audio, assets.
+- [[74 - Roblox UI, HUD, Input, UX, and Accessibility Reference]] — responsive UI, safe/thumb zones, semantic input, HUD hierarchy, accessibility.
+- [[75 - AFTERLIFE Core Gameplay Mechanics, Game Feel, and Match Loop Design Reference]] — Survivor/Threat loops, interaction grammar, telegraphs, counterplay, onboarding.
+- [[AFTERLIFE Character Animation and Presentation Contract]] — client presentation authority, animation state, marker, camera/audio lifecycle.
+- [[AFTERLIFE UI HUD and Input Contract v1]] — semantic actions, screen states, safe snapshots, responsive UI, accessibility.
