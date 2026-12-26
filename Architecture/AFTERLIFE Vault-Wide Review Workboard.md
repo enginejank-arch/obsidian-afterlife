@@ -3,7 +3,7 @@
 **Status:** Active — full-vault review is not complete.  
 **Review date:** 2026-12-26  
 **Canonical vault repository snapshot:** enginejank-arch/obsidian-afterlife · main @ 3d33a8ff91e28baceb4ddfc77f1df4076661d9fd  
-**Tracked inventory:** 353 files / 315 Markdown documents / 38 SVG files.  
+**Wave 4 starting inventory:** 353 files / 315 Markdown documents / 38 SVG files at main commit 3d33a8ff91e28baceb4ddfc77f1df4076661d9fd. This workboard adds one Markdown file; the current Wave 4 branch inventory is 354 files / 316 Markdown documents / 38 SVG files.  
 **Execution mode:** multi-lens review register. This record does not claim that autonomous agents or independent human reviewers were launched.
 
 ## 1. Purpose
@@ -38,7 +38,7 @@ The complete live Obsidian vault remains the intended deliverable. Until a compl
 | W7 — Art, audio and code indexes | Art models/materials, audio design/controller, code indexes and source boundary | Domain indexes and selected art/audio/code records reviewed | In progress | Every production record checked for provenance, rights, artifact existence and implementation state |
 | W8 — Games and legacy | Game portfolio, Project 001 specs, decisions, legacy records and future-game boundaries | Project 001 authority route and player-count legacy conflict reviewed | In progress | Per-document scope/status/supersession and project isolation check |
 | W9 — Templates and metadata | All templates and substantive metadata conformance | Template standard inspected; corpus-wide metadata ledger not yet built | Not complete | Required/optional metadata matrix and per-file conformance ledger |
-| W10 — Structural and link integrity | Wiki links, Markdown links, SVG embeds, attachments, aliases, duplicate paths and backlinks | Existing 315-document structural baseline/delta checks are recorded; new full recrawl not executed in this wave | In progress | Fresh complete-corpus report with broken/ambiguous targets and verified fixes |
+| W10 — Structural and link integrity | Wiki links, Markdown links, SVG embeds, attachments, aliases, duplicate paths and backlinks | Existing 316-document structural baseline/delta checks are recorded; new full recrawl not executed in this wave | In progress | Fresh complete-corpus report with broken/ambiguous targets and verified fixes |
 | W11 — Live Obsidian completeness | Local vault inventory, .obsidian, plugins, canvases, attachments, ignored/untracked files and sync | Not accessible/verified through the current GitHub connection; repository tree shows only tracked Markdown/SVG content | Blocked | Direct live-vault inventory plus confirmed sync state and reconciliation against Git-tracked snapshot |
 
 ## 4. Wave record
@@ -65,7 +65,7 @@ A document may have secondary tags, but it must have one primary disposition. Do
 ## 6. Completion gates
 
 The full vault review is complete only when:
-1. All 315 currently tracked Markdown documents have a recorded primary disposition, and any newly added/removed documents are reconciled against a fresh tree.
+1. All 316 currently tracked Markdown documents have a recorded primary disposition, and any newly added/removed documents are reconciled against a fresh tree.
 2. All open findings have a clear status, owner/approval requirement and next action.
 3. Every canonical index and map has been checked against the files it claims to cover.
 4. Cross-document authority, contract dependencies and key numeric/count claims have been reconciled.
@@ -79,7 +79,7 @@ The full vault review is complete only when:
 ## 7. Current blockers and next actions
 
 1. Obtain direct access to the actual live Obsidian vault or a complete export that includes hidden/configuration and attachment content; reconcile it with the Git tree.
-2. Build the 315-document disposition ledger by reviewing documents individually, not by sampling.
+2. Build the 316-document disposition ledger by reviewing documents individually, not by sampling.
 3. Complete the API contract dependency/tuple crosswalk, including the open PlayerDataService amendment chronology finding SA-020.
 4. Continue the Research and Products review in bounded batches, preserving every unique idea and its provenance.
 5. Complete Design, Art, Audio, Code, Games/Legacy and Templates passes.
