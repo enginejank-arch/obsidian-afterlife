@@ -246,3 +246,36 @@ Do not conclude that a product improves retention because purchasers return more
 5. Who approves the final asset rights, catalog metadata, prices and publication?
 
 **Final boundary:** This file moves selected research into a product-shaped proposal layer. It does not create actual Roblox products or authorize implementation, testing, publication or monetization.
+
+
+## 11. Research selection and source traceability — refreshed 26 December 2026
+
+The 12 candidates in this catalog are a curated **product-fit shortlist**, not a literal copy of the numerically highest entries in either 1,000-item audit. The raw audits rank ideas for AFTERLIFE prototype priority; the product catalog applies a second filter: can the idea become a clear, optional, cosmetic/presentational entitlement without selling competitive information or power?
+
+### Research families translated into product proposals
+
+| Research family | Product-shaped translation | Catalog candidates |
+|---|---|---|
+| Role identity, silhouette and character presentation | Role-safe outfit and presentation | VIS-01, VIS-02, VIS-07 |
+| Social expression and creator-friendly moments | Emotes, group poses and profile presentation | VIS-05, VIS-06 |
+| Safe-space and map identity | Non-functional hub/shelter decoration | VIS-03, VIS-04, VIS-08 |
+| Original sonic identity and map ambience | Optional lobby/result presentation audio | AUD-01, AUD-02, AUD-04 |
+| Social audio expression | Optional emote accents outside competitive play | AUD-03 |
+
+### Deliberately excluded from paid productization
+
+The highest-ranked raw audio concepts include defeat, hover, press, menu, equip, inspect, purchase, movement and other feedback cues. These may be useful core UX/audio ideas, but they are not paid-product candidates. Essential interaction feedback, threat warnings, attack tells, objective state, hazard state, navigation and accessibility cues must remain free, consistent and available to every player.
+
+Likewise, visual treatments that change apparent hitbox, camouflage a threat, obscure a survivor, hide objectives, alter route readability or reduce mobile legibility are excluded regardless of their creative appeal.
+
+### Current research context
+
+The December 2026 Roblox Replay reports large platform-wide activity in avatar expression and friend co-play, while Roblox's current Creator Hub guidance emphasizes adaptive layouts, legibility, organic Recommended for You engagement and repeat play. These findings support testing optional identity and social presentation, but they do not prove demand or sales for any item in this catalog.
+
+- Roblox 2026 Replay: https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
+- Roblox Discovery: https://create.roblox.com/docs/discovery
+- Roblox Adaptive Design: https://create.roblox.com/docs/production/publishing/adaptive-design
+- Roblox Design for Performance: https://create.roblox.com/docs/performance-optimization/design
+- Full synthesis: [[2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]]
+
+**Status remains unchanged:** all 12 items are proposals only. No monetization, V1 inclusion, asset production, Roblox IDs, prices, implementation or publication is approved by this research update.
