@@ -208,3 +208,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0-A MatchBackend/MatchRecordRepository contract reconciliation — 26 December 2026
 - [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] — aligns the source facade path, repository sole-writer ownership, legacy key/schema Phase A, optional Phase B migration, exact teleport attempt correlation and launch uncertainty. Proposed only.
+
+
+## P0-A exact transfer tuple reconciliation — 26 December 2026
+- [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] — exact facade tuples, missing Partial status, LaunchUnknown, per-player attempt IDs, monotonic arrival and MatchPlace event-order semantics. Design only.
