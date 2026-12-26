@@ -111,3 +111,6 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 - [Research/95 — Screen-by-screen client UX and assets](https://github.com/enginejank-arch/Afterlife/blob/main/Research/95%20-%20AFTERLIFE%20Screen-by-Screen%20Client%20UX%20State%20Dependencies%20and%20Asset%20Requirements.md)
 
 All documents are design/research artifacts. No source implementation, tests or Studio/runtime work occurred.
+
+
+- [Research/96 — Direct horror creator discovery sample batch 2](https://github.com/enginejank-arch/Afterlife/blob/main/Research/96%20-%20AFTERLIFE%20Direct%20Horror%20Competitor%20Creator%20Discovery%20Sample%20Batch%202%2010%20Titles%20Dated%20Videos%20and%20Reach%20Caveats.md)
