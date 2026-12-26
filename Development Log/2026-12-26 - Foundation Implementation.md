@@ -75,3 +75,60 @@ Official Roblox Creator Docs are maintained in the GitHub repository Roblox/crea
 The official player data/purchasing guide emphasizes atomic, idempotent receipt grants, per-key write ordering, session locking, and durable persistence. One central ProcessReceipt owner must record PurchaseId with the grant before acknowledging the purchase. These are V1 operational requirements, not post-launch polish.
 
 See Research/Phase 1 Architecture Gap Analysis.md for the source links and implementation consequences.
+
+
+## Expanded foundation implementation — later 2026-12-26 commits
+
+The GitHub game repository now also contains:
+
+| Component | Commit | Current boundary |
+|---|---|---|
+| MultiplayerConfig rate limits | `3461494` and `d89710d` | Centralized provisional token-bucket values |
+| Lobby map selection APIs | `b850245`, `11d86cf` | MapId in safe snapshots; server-only set/clear |
+| Lobby start-token validation | `0ecc60a` | Coordinator validates exact locked attempt |
+| MapVoteService | `c03b0d7`, `2e2ede4` | Server-owned vote window, membership checks, random tie resolution, no-vote closure |
+| MatchBackend | `9dba134`, `4790ee8`, `3044273` | DataStore transfer record, ReservedServerId, TeleportAsync, per-player arrival/failure records, duplicate launch claim protection |
+| MatchCoordinator | `ed1750a`, `4dd2d8b`, `627c5dd` | Start authorization, local in-flight guard, authoritative snapshot transfer, completion reconciliation |
+| MatchArrivalService | `f4d70c4`, `d3b1a6a`, `b72c441`, `3f44c60` | MatchPlace admission, exact PlaceId/reserved-server checks, bounded persistence retries, pending admission hold |
+| WaitingRoomServer | `0d01628`, `fd86940` | Strict action schemas, per-player rate limits, safe snapshots, public/private lobby access checks |
+| RoleService | `a66411d` | Fair priority algorithm with required atomic HistoryStore interface |
+| WaitingRoomBootstrap | `9147806`, `14135b1` | One shared service graph, fail-closed config gate, reverse-order shutdown |
+| MatchPlaceBootstrap | `b6549a6` | Separate reserved MatchPlace admission bootstrap |
+| Rojo MatchPlace mapping | `bdd78ec` | Separate MatchPlace project mapping |
+| Repository README | `2047602` | Updated source map and remaining V1 scope |
+
+## Additional code-review corrections
+
+- Lobby notifications now fire from the intentionally unparented private BindableEvent.
+- PlayerRemoving no longer requires a departing Player to remain parented to Players.
+- Transfer completion checks its durable idempotency record before looking up the in-memory lobby.
+- MatchBackend claims the durable LaunchRequested state before calling TeleportAsync and refuses to relaunch an already claimed attempt.
+- MatchCoordinator uses the authoritative snapshot returned by LobbyService rather than trusting an adapter-supplied copy.
+- MatchPlace admission holds players in Pending during temporary DataStore failures instead of immediately treating the transfer as invalid.
+- A new map vote clears stale previous selection; no-vote windows close without choosing a map.
+
+## New incomplete production boundaries
+
+- MatchBackend's initial implementation can record per-player arrival and failure, but partial-arrival missing-player retry is not complete.
+- RoleService requires an atomic cross-server RoleHistoryStore; that store is not implemented and RoleService is not yet wired into MatchPlace bootstrap.
+- MatchService, MapLoader, actual map systems, objective/inventory/resource/shelter services, player profile persistence, rewards, and monetization remain unimplemented.
+- The actual MatchPlace PlaceId remains zero as an invalid sentinel. Both bootstraps fail closed until the published PlaceId is supplied.
+- Provisional settings include AllReady, invitation TTL, vote duration constraints, and rate limits. They are implementation defaults, not final design approvals.
+
+## Vault updates
+
+Added:
+- Research/Phase 1 Architecture Gap Analysis.md
+- Backlog/Future Ideas.md
+- API Contracts/MapVoteService - API Contract.md
+- API Contracts/MatchBackend - API Contract v1.1.md
+- API Contracts/MatchArrivalService - API Contract.md
+- API Contracts/RoleHistoryStore - API Contract.md
+- API Contracts/WaitingRoomServer - Remote Schema v1.md
+- Release Gates/V1 Operational and Monetization Gate.md
+
+The legacy MatchBackend v1.0 contract is explicitly marked superseded by v1.1, which uses ReservedServerId rather than requiring legacy access codes.
+
+## Workflow status
+
+No tests were run or created. All code remains unverified in Roblox Studio and must not be described as production-ready. Human playtesting remains gated behind a fully functional, operational, monetized V1.
