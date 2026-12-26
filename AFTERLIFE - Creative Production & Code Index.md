@@ -128,3 +128,7 @@ Use `Unknown` or `TBD` instead of guessing. Record rejected ideas with rationale
 - [[Products/README - Products]]
 - [[Research/00 - Deep Research Navigation]]
 - [[Architecture/README - Architecture]]
+
+
+## P2 production reconciliation — 26 December 2026
+- [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]] — cross-domain production order for gameplay readability, map identity, models, animation, audio and VFX; maintains strict idea/spec/prototype/integrated/verified status distinctions.
