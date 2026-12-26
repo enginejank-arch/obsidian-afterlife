@@ -293,3 +293,27 @@ These spot audits add concrete dated evidence for selected titles. They are exam
 - DOORS public Roblox listing: https://www.roblox.com/games/6516141723/DOORS
 
 **Spot-audit caution:** update dates and live counts are snapshots and can change. Third-party update logs are useful leads, not authoritative substitutes for official patch notes. Creator coverage remains a qualitative format map until the dated 20-result-per-platform samples are collected for every title.
+
+
+---
+
+# Dated title-level audit batch 1 — 2026-12-26
+
+This is the first five-title evidence pass. It supplements the high-level 50-title table; it does not complete the full Top 50 audit.
+
+| Title | Official page/update snapshot | Shop evidence snapshot | Creator evidence snapshot | Confidence caveat |
+|---|---|---|---|---|
+| 99 Nights in the Forest | Official page updated Dec 25; 31.1B+ visits, ~10.69M favorites; seasonal building event | Secondary Dec 14 tracker: 1 pass, 25 developer products including revives, currency, rerolls, single-life gear | Kat Dec 15: 245.9K views; Dec 24: 51.7K | Shop is secondary; event details partly community-sourced |
+| DOORS | Official page last updated Nov 27; 8.1B+ visits, ~8.48M favorites; community summary reports no 2026 Christmas event planned | Official description mentions group revive and UGC-to-Knobs/revive; secondary shop docs describe currency/consumables/skins | Third-party #robloxdoors index: 98 U.S. creators | Store detail and developer statement not fully available as official changelog |
+| Pressure | Official page updated Dec 20; ~499.7M visits; Dead-Drop shop/group discount | Secondary Dec 11 tracker: 6 passes, 14 products; cosmetics, revive, currency and boosts | TikTok 200-video sample; hashtags and example clips, no complete YouTube census | TikTok search is noisy; store tracker provisional |
+| Forsaken | Official page updated Dec 25; 6.0B+ visits; 1-vs-all survivor/killer loop | Secondary Dec 26 tracker: 14 passes, 1,686 Robux total; emotes, skins, VIP XP boost | BEGOBLOX Dec 24/25 update videos; TikTok event/skin samples | Shop and creator analytics are secondary samples |
+| Dandy's World | Official page updated Dec 24, v1.1.13; 8.3B+ visits; weekly quests and seasonal floors | Secondary Dec 13 tracker: 7 passes, 47 products; cosmetics, event currencies and consumables | Official Dec 11 devlog: 1.07M views; KGG WRLD and TikTok examples | Shop is a dated third-party snapshot; active count varies by retrieval |
+
+See source Research/73 for per-title URLs, dates, confidence labels and AFTERLIFE design implications. Public visits, favorites, active users and video views are not private retention or revenue.
+
+## Batch 1 maintenance notes
+
+- Official game page active-user counts vary between retrievals; preserve ranges/snapshot timestamps rather than treating them as stable.
+- The Roblox game-page Store tab is JavaScript-driven and not fully captured in the text-only page snapshot. Secondary store trackers are clearly marked.
+- Shop price snapshots are date- and region-sensitive; never copy competitor prices into AFTERLIFE without independent pricing research.
+- No private D1/D7/D30, payer conversion, ARPPU or revenue is inferred.
