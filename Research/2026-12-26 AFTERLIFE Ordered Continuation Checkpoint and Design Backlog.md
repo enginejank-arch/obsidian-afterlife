@@ -329,3 +329,10 @@ Added [[Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern A
 Added [[Architecture/2026-12-26 P0-F Lobby Configuration Map Vote and MapLoader Source Drift Audit]]. The audit records current source behavior and contract gaps: duplicated player-limit constants, provisional AllReady/recovery/timing/rate values, LobbyId-only vote generation, no-vote finalization with nil MapId, no pinned eligible roster/VoteId/revision, MapLoader constructor mismatch, map identifier normalization and missing MapVersion/content validation. It also confirms the monetization catalog remains empty and MatchService requires the absent DisconnectPolicy. Owner decisions remain Pending. No source changes or tests.
 
 **Next ordered work:** continue remaining service-by-service static source/API drift audit; then reconcile any contract drift, update ordered V1 gates, and continue dated first-party competitor shop verification. Keep all source implementation and runtime verification outside this design-only phase.
+
+
+## Progress update — P0-G MatchService source audit (2026-12-26)
+
+Added [[Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect Source Drift Audit]]. The full source review records the actual Lobby→Preparation→Active→Escalation→FinalObjective→Results→Returning→Closed graph, pre-phase map loading, required DisconnectPolicy dependency, reward-before-Results ordering, bounded reward retry exhaustion, immediate survivor disconnect decrement, threat disconnect policy failure, and different normal-close vs shutdown cleanup. It also defines the needed result-aggregate and participant-state separation. Owner policies remain pending; no source changes or tests.
+
+**Next ordered work:** reconcile the canonical MatchService contract with this source audit; align result/reward persistence and participant terminal-state ownership; then continue the remaining service-by-service source/API drift review and first-party competitor shop verification.
