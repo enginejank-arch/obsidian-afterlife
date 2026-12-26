@@ -356,3 +356,14 @@ New source-reconciled findings:
 **Next P0:** approve/revise the outbox and result/reward order; define pre-start roster-loss and disconnect policies; reconcile MatchPlace startup/readiness/shutdown; settle canonical match-record persistence ownership; align MatchService, immutable results, reward and return APIs.
 
 **Execution boundary unchanged:** no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment. No Lua source was modified. V1 is not operational or monetized.
+
+---
+## 18. Profile lease fencing and ordered persistence — 2026-12-26
+
+Added [[Profile Lease Fencing Ordered Persistence and Shutdown Design]] and source [Research/52](https://github.com/enginejank-arch/Afterlife/blob/main/Research/52%20-%20AFTERLIFE%20Profile%20Lease%20Fencing%20Ordered%20Persistence%20and%20Shutdown%20Design.md).
+
+New P0 static-source finding: PlayerDataService's durable SessionLock uses JobId + ExpiresAt only. _updateOwnedSession checks an expiry timestamp captured before the yielding UpdateAsync and has no unique token for the exact profile acquisition. ReleaseProfile clears a lock by JobId alone. A delayed mutation/release from an old Player instance can potentially collide with a new same-server acquisition for the same UserId. The post-write identity check cannot undo a stale DataStore mutation. This is a static concurrency risk, not an executed reproduction.
+
+Required design: unique per-acquisition LeaseToken/generation checked inside every transform; current expiry evaluated inside the non-yielding transform; token-aware release; per-user serialized queue covering all operations, retries and in-memory publication; one bounded shutdown coordinator. Roblox documents per-key ordered request processing and a 30-second BindToClose wait. Do not treat the sample implementation as drop-in code.
+
+**P0 order updated:** profile lease fencing + queue; durable reward outbox and tombstone replay horizon; shutdown drain; then MatchPlace composition/result/reward/return alignment. No Lua files changed. No testing or runtime work occurred.
