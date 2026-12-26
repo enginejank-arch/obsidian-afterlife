@@ -143,3 +143,15 @@ The primary product destination is [[Products/AFTERLIFE Visual and Audio Product
 [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] is a separate optional cosmetic/presentation monetization proposal. Do not conflate feature productization with paid catalog approval. Both remain proposed until the owner explicitly approves scope; critical gameplay and accessibility information remains universal and free.
 
 Current evidence delta: [[2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]].
+
+
+## Visual/audio/product/retention research expansion — 26 December 2026
+
+Added [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] and [[Products/AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]]. The new synthesis cross-checks Roblox's 15 December Replay, June discovery update, current Creator Hub Discovery/Retention/Audio/Accessibility/Performance/Streaming guidance, GameAnalytics' 2026 Roblox benchmark report, and YouTube's 2024 analog-horror and 2025 horror-gaming reporting.
+
+The product proposal promotes 8 visual and 4 audio presentation candidates. Critical gameplay audio, tactical visibility and competitive information are excluded from paid products. No price, product ID, asset ID, purchase grant or live listing was created.
+
+The four existing 1,000-item banks and both ranked audits remain intact. The next high-value work is concept-level deduplication, top-100 device/accessibility review, low-cost prototype selection and actual cohort measurement after the build is operational. A larger idea count is not evidence of better design.
+
+### Added benchmark context
+GameAnalytics' 2026 Roblox Benchmark Report (500+ titles at 1M+ MAU; Aug 2025–Jul 2026) reports median D1 10.3%, D7 1.6%, D30 0.5%, and median session length 9.8 minutes. This is established-game third-party context only, not an AFTERLIFE target or measurement. The retention atlas contains full scope and caveats.
