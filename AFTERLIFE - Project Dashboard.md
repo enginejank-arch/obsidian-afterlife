@@ -426,3 +426,10 @@ New/refined findings:
 - RUNTIME-003 reaffirmed: MatchPlaceBootstrap creates backend, profile data/session, arrival, and monetization only. It does not compose RoleHistoryStore, RoleService, MapLoader, ObjectiveService, RewardService, MatchService, or MatchRuntimeService. The match module set is not an integrated gameplay runtime.
 
 The review distinguishes new refinements from previously known RUNTIME-002, MATCH-001/002/003, DATA-002/005/006, SESSION-003, REWARD-002/003, ROLE-006, CONTENT-001, and RUNTIME-003 findings. No game source was edited. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Competitive landscape and V1 differentiation — 2026-12-26
+
+Game main advanced to `347d436050b5834de504fba2a28e08b5e93b1f77`; current tree contains 46 tracked files (README, two Rojo mappings, two bootstraps, 19 services, 22 research docs). Research/19–21 add a 50-experience competitive sample, 100 future concepts/100 monetization tactics, and a cross-platform retention manual. These are repository research inputs, not evidence of Afterlife demand or current competitor retention/revenue.
+
+Created `04 - Research/39 - Competitive Landscape and Product Differentiation Design.md`. The strategic recommendation is to differentiate through player-controlled asymmetric threat agency, interdependent survivor objectives/resources/shelter, map-specific threat identity, fair role continuity, and readable match stories. It triages the few adjacent concepts, defers high-operations features, and defines monetization fairness boundaries. No features or SKUs are approved. MatchPlace remains admission/profile/receipt only; the complete match runtime is not composed.
