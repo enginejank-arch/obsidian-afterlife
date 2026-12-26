@@ -15,6 +15,9 @@
 - [[2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]]
 
 ## Visual and audio design libraries
+- [[AFTERLIFE Visual Design Audit - All 1000 Ranked]] — individual heuristic triage of all 1,000 visual prompts, with score, tier, mobile/readability/build/shareability dimensions and evidence limitations.
+- [[AFTERLIFE Audio Design Audit - All 1000 Ranked]] — individual heuristic triage of all 1,000 audio prompts, with score, tier, mobile/mono clarity/build/shareability dimensions and evidence limitations.
+- [[2019-2026 Cross-Platform Trends - AFTERLIFE Decision Brief]] — concise platform timeline and decision-ready synthesis.
 - [[1,000 Visual Design Ideas for Roblox Experiences]] — 1,000 structured prompts across 25 categories.
 - [[2026-12-26 Visual Design Research and AFTERLIFE Priority Index]] — visual evidence, P0–P3 prioritization, scoring rubric, AFTERLIFE-specific concepts and QA checklist.
 - [[1,000 Audio Design Ideas for Roblox Experiences]] — 1,000 structured prompts across 25 categories.
@@ -23,6 +26,7 @@
 The two 1,000-entry banks are retained. They are creative prompt inventories, not statistically ranked platform-wide winners or independently validated retention interventions. The new priority indexes explain how to evaluate and translate them into AFTERLIFE work. Do not describe every item as a proven top performer.
 
 ## Retention and measurement
+- [[2019-2026 Roblox Retention Benchmarks and AFTERLIFE Measurement]] — 2025/2026 GameAnalytics benchmark tables, Roblox's 2026 discovery horizon and a measurement plan.
 - [[Player Retention Intelligence - Metrics and Playbook]] — ongoing retention definitions and design levers.
 - [[2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]] — current Roblox discovery signals, cohort definitions, public/private data boundary, benchmark caveats, AFTERLIFE hypotheses, event schema, dashboards and experiment protocol.
 
