@@ -122,3 +122,13 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 - [[TrustedInteractionAdapter - API Contract]] — sole server validation boundary for client/world interactions.
 - [[MapHazardService - API Contract]] — sole environmental state owner; ThreatService orchestrates and routes effects.
 - [[PingService - API Contract]] — proposed voice-independent preset pings with role/privacy/rate controls.
+
+
+## P0-C exact gameplay transaction tuple reconciliation — 26 December 2026
+- [[InventoryService - API Contract]] — atomic inventory transaction and operation fingerprint.
+- [[ResourceService - API Contract]] — proposed 1.4 canonical collection tuple; OperationId in snapshot.
+- [[CraftingService - API Contract]] — proposed 1.4 non-consuming BeginCraft and atomic CommitCraft.
+- [[ShelterService - API Contract]] — proposed 1.4 placement consumes one BuildableKit with a separate placement operation.
+- [[ObjectiveService - API Contract..]] — proposed 1.1 trusted progress and allowlisted domain event ingestion.
+- [[TrustedInteractionAdapter - API Contract]] — proposed 1.2 request-envelope signature; server resolves actual world instance.
+- [[../Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] — exact shared statuses, tuples and cross-domain sagas.
