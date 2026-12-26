@@ -102,3 +102,7 @@ Never:
 - [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
 - [[1,000 Distinct Visual Design Concepts - Research Generated]]
 - [[1,000 Distinct Audio Design Concepts - Research Generated]]
+
+
+## Retention benchmark triangulation addendum
+The retention atlas now includes a Roblox-native interpretation example (Creator Hub's illustrative D1 P50–P90 range of 12.11%–18.73%, explicitly not a universal target) and a separate GameAnalytics 2026 cross-platform mobile benchmark context (2025 data: median D1 ~22%, D7 just under 4%, D30 ~0.7–0.8%). These populations and definitions differ and must not be averaged or represented as Roblox-specific results. See [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]].
