@@ -244,3 +244,9 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## Threat readability asset continuation — 26 December 2026
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Core Threat Readability and Warden Silhouette Asset Pack Batch 017]] — six P0/P1 written specifications selected from the top-candidate visual curation: Warden three-value silhouette, threat-phase pose atlas, telegraph/impact punctuation, gameplay composition plates, reduced-effects parity and cosmetic silhouette compatibility. Design-only; no binary assets or implementation.
+
+
+## P1 trusted interaction, environmental hazard and ping ownership — 26 December 2026
+- [[API Contracts/TrustedInteractionAdapter - API Contract]] — validates real server-owned interactions before domain mutations.
+- [[API Contracts/MapHazardService - API Contract]] — sole environmental hazard/weather/water/lighting state owner.
+- [[API Contracts/PingService - API Contract]] — preset voice-independent team communication, not an objective/gameplay mutation.
