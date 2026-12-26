@@ -380,3 +380,32 @@ GameAnalytics also reports D1 P75 at 12.9% and P90 at 15.9%. Do not infer unpubl
 Source: https://www.gameanalytics.com/reports/2026-roblox-report
 
 **AFTERLIFE status:** actual D1/D7/D30 remains Unknown / not measured. The external benchmark informs context only; it does not populate the game's own dashboard.
+
+
+## Visual/audio product-to-retention experiment bridge — 26 December 2026
+
+The product portfolio now has 12 detailed specifications and 12 proposed experiments. See [[Products/AFTERLIFE Visual and Audio Product Specifications]] and [[Research/AFTERLIFE Visual Audio Product Experiment Plan]]. These are experiment designs, not results or authorization to run tests.
+
+| Product | Experiment | Primary outcome | Critical guardrails |
+|---|---|---|---|
+| V-01 Map identity/landmarks | E-01 | Navigation errors per defined route task | Objective completion, visibility, frame time, streaming |
+| V-02 Role silhouettes | E-02 | Correct role/state classification | Hidden-information leakage, color-vision parity |
+| V-03 Threat telegraphs | E-03 | Pre-resolution threat/counterplay comprehension | Win-rate balance, damage distribution, role quits |
+| V-04 Objective HUD | E-04 | First objective action latency | Match completion, touch errors, obstruction |
+| V-05 Phase transitions | E-05 | Correct phase identification | Visibility, discomfort, frame time |
+| V-06 Action feedback | E-06 | Correct action-outcome attribution | Obstruction, server/client mismatch, performance |
+| V-07 Lobby/queue clarity | E-07 | Queue abandonment | Wait time, fill quality, transfer reliability |
+| V-08 Result/reward presentation | E-08 | Rematch start among eligible finishers | Durable reward correctness, support incidents |
+| A-01 Threat sound grammar | E-03 / E-09 | Cue comprehension / detection | Audio-off parity, fairness, loudness, masking |
+| A-02 Map sonic identity | E-10 | Correct map identification | Critical cue detection, fatigue, audio disable rate |
+| A-03 Movement/material palette | E-11 | Material classification accuracy | Stealth fairness, cue masking, concurrency |
+| A-04 UI/objective/result cues | E-12 | Correct interaction-result attribution | Audio-off parity, cue confusion, loudness |
+
+### Interpretation rules
+
+- Comprehension tests are leading indicators, not retention outcomes.
+- D1/D7/D30 are downstream cohort outcomes and require mature first-play cohorts; do not promise that a product will lift them.
+- Use one pre-registered primary metric per experiment and report guardrails even when results are negative.
+- Calculate sample size from AFTERLIFE baseline rates and a pre-agreed smallest effect worth shipping. No sample size or success threshold is fabricated here.
+- For shared match state, randomize by match/server; for private UI, randomize by player; for parties, use party assignment when treatment consistency requires it.
+- The current project dashboard still prohibits testing, playtesting, Studio execution, implementation and deployment. These experiment definitions remain dormant until the owner explicitly authorizes a bounded test.
