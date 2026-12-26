@@ -93,3 +93,21 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 
 ## Decision-grade visual/audio/retention deep dive — 26 December 2026
 - [[2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]] — cross-modal event contract, product-by-product sequence and risk review, acceptance-test catalogue, testable retention hypotheses, cohort/event intake model, cosmetic proposal disposition and design-only work packages.
+
+
+## P0/P1 continuation research — 2026-12-26
+
+- [Research/84 — Profile lease and ordered persistence protocol](https://github.com/enginejank-arch/Afterlife/blob/main/Research/84%20-%20AFTERLIFE%20Profile%20Lease%20Protocol%20Ordered%20Persistence%20Queue%20Receipt%20Reward%20Idempotency%20and%20Shutdown%20Design.md)
+- [Research/85 — MatchBackend single-writer and teleport recovery](https://github.com/enginejank-arch/Afterlife/blob/main/Research/85%20-%20AFTERLIFE%20MatchBackend%20Single%20Writer%20Repository%20Teleport%20Attempt%20Correlation%20and%20Partial%20Arrival%20Recovery%20Design.md)
+- [Research/86 — MatchPlace lifecycle and roster recovery](https://github.com/enginejank-arch/Afterlife/blob/main/Research/86%20-%20AFTERLIFE%20MatchPlace%20Composition%20Admission%20Event%20Ordering%20Pre-Start%20Roster%20Loss%20and%20Return%20Recovery%20Design.md)
+- [Research/87 — Outcome policies and exact tuples](https://github.com/enginejank-arch/Afterlife/blob/main/Research/87%20-%20AFTERLIFE%20Versioned%20Reward%20Disconnect%20and%20Survivor%20Victory%20Policies%20Exact%20Tuples%20and%20V1%20Recommendations.md)
+- [Research/88 — Immutable results, rewards and return ledger](https://github.com/enginejank-arch/Afterlife/blob/main/Research/88%20-%20AFTERLIFE%20Immutable%20Match%20Result%20Reward%20Outbox%20and%20Per-Player%20Return%20Ledger%20Source-Aligned%20Data%20Model.md)
+- [Research/89 — Gameplay transactions and trusted interaction](https://github.com/enginejank-arch/Afterlife/blob/main/Research/89%20-%20AFTERLIFE%20Gameplay%20Transaction%20Tuple%20and%20Trusted%20Interaction%20Boundary%20Reconciliation.md)
+- [Research/90 — Threat, combat and individual escape](https://github.com/enginejank-arch/Afterlife/blob/main/Research/90%20-%20AFTERLIFE%20Threat%20Ability%20Combat%20Effect%20and%20Individual%20Escape%20Integration%20Contract.md)
+- [Research/91 — Versioned map manifest drafts](https://github.com/enginejank-arch/Afterlife/blob/main/Research/91%20-%20AFTERLIFE%20Forgotten%20Valley%20and%20Hollow%20Forest%20Versioned%20Map%20Manifest%20Drafts.md)
+- [Research/92 — Client remote protocol and accessibility](https://github.com/enginejank-arch/Afterlife/blob/main/Research/92%20-%20AFTERLIFE%20Client%20UI%20Match%20Remote%20Protocol%20Cross-Platform%20Input%20and%20Accessibility%20Design.md)
+- [Research/93 — Analytics, privacy and operations](https://github.com/enginejank-arch/Afterlife/blob/main/Research/93%20-%20AFTERLIFE%20Analytics%20Event%20Dictionary%20Privacy%20Retention%20Feature%20Kill%20Switches%20and%20Incident%20Runbook.md)
+- [Research/94 — 90-day competitor timeline and creator sample](https://github.com/enginejank-arch/Afterlife/blob/main/Research/94%20-%20AFTERLIFE%20Direct%20Horror%20Competitor%2090-Day%20Update%20Timelines%20and%20Creator%20Sample%2010-Title%20Deep%20Pass.md)
+- [Research/95 — Screen-by-screen client UX and assets](https://github.com/enginejank-arch/Afterlife/blob/main/Research/95%20-%20AFTERLIFE%20Screen-by-Screen%20Client%20UX%20State%20Dependencies%20and%20Asset%20Requirements.md)
+
+All documents are design/research artifacts. No source implementation, tests or Studio/runtime work occurred.
