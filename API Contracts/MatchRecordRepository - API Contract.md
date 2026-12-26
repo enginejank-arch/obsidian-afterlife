@@ -378,3 +378,28 @@ Recommended architecture for owner approval: keep MatchBackend as the stable pub
 This retains the existing caller-facing MatchBackend API while bringing durable record ownership into one repository boundary. MatchBackend may validate/coordinate/route, but it must not independently construct the DataStore, keys or UpdateAsync transitions once extraction is authorized. Do not dual-write, maintain parallel schemas or switch writers during an uncertain transfer. A migration must cover current record reads, staged-write recovery, revisions, restart recovery and compatibility.
 
 This is a recommendation, not an owner-approved implementation decision. No source was changed.
+
+
+---
+
+## Source-aligned ownership and teleport attempt correlation — proposed revision 1.3 (2026-12-26)
+
+Source Research/85 re-audits current MatchBackend and identifies:
+- MatchBackend directly owns AFTERLIFE_MatchTransfers_v1, key L_{LobbyId} and UpdateAsync transitions despite this contract assigning persistence to MatchRecordRepository.
+- MatchBackend has no per-key FIFO queue or ordered retry wrapper.
+- One record per LobbyId can replace a previous terminal attempt.
+- TeleportInitFailed connection ignores the documented TeleportOptions argument and correlates only through _activeByUserId[UserId].
+- TeleportData currently includes MatchId/LobbyId only, not StartToken/LaunchAttemptId/PlayerTransferAttemptId.
+- _recordTeleportFailure can set NotLaunched when all roster users appear failed; RecordArrival rejects NotLaunched, creating a late-arrival race.
+- A process crash after LaunchRequested can leave unresolved Pending/LaunchRequested; RetryFailedPlayers accepts only Launched/Pending.
+
+Recommendation remains: MatchBackend is the stable public facade; MatchRecordRepository is the sole private persistence writer. Phase A extracts existing L_ schema without behavior changes or dual-write. Phase B may migrate to MatchId attempt records plus LobbyId pointer through a staged protocol.
+
+Per-player arrival/failure facts must be monotonic and scoped to exact attempt IDs. LaunchUnknown must never trigger blind full-group replay. TeleportInitFailed's TeleportOptions argument is the correlation source for the exact failed destination attempt; retry only that player using the same ReservedServerId and a new PlayerTransferAttemptId.
+
+Official docs:
+- https://create.roblox.com/docs/reference/engine/classes/TeleportService
+- https://create.roblox.com/docs/projects/teleport
+- https://create.roblox.com/docs/projects/teleport-private-servers
+
+No implementation or testing performed.
