@@ -294,3 +294,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## Competitor shop and monetization pattern audit — 26 December 2026
 - [[Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern Audit Batch 2]] — four competitor cases (99 Nights in the Forest, DOORS, Pressure, Forsaken), evidence-quality labels, fairness constraints and cosmetics-first AFTERLIFE proposals. Secondary catalog observations are not authoritative prices; no products or IDs approved.
+
+
+## P0-F lobby/map source drift audit — 26 December 2026
+- [[Architecture/2026-12-26 P0-F Lobby Configuration Map Vote and MapLoader Source Drift Audit]] — static comparison of MultiplayerConfig, LobbyPolicy, MapVoteService, MapLoader, MatchService and monetization catalog; records vote-generation/no-vote gaps, map identity/version drift and provisional configuration.
