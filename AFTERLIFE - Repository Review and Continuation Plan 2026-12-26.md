@@ -1072,3 +1072,12 @@ Next queue:
 ## 2026-12-26 — P0 profile persistence protocol deepening
 
 Added source Research/84 and reconciled the PlayerDataService API contract and Profile Lease architecture. Next P0 work remains MatchBackend/MatchRecordRepository single-writer ownership and migration/recovery; then MatchPlace lifecycle/event ordering/pre-start roster loss; then immutable results/outbox and policy approval. No implementation/testing.
+
+
+---
+
+## 2026-12-26 — P0 MatchBackend ownership and transfer recovery deepening
+
+Added source Research/85 and updated MatchRecordRepository/MatchBackend contracts and architecture handoff. Next P0 after this is MatchPlace lifecycle: consumer/producer event ordering, pre-start roster loss, all-profile readiness, immutable results and return-to-hub. Then finalize RewardPolicy/DisconnectPolicy/SurvivorVictoryPolicy and exact gameplay API tuples.
+
+**Boundary:** design only; no implementation, testing, Studio/runtime, publishing or deployment.
