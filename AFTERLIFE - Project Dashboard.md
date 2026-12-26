@@ -559,3 +559,10 @@ Ranks 21–25 are accounted for. New audits: RIVALS, Blade Ball, Evade and Rainb
 Added source [[78 - AFTERLIFE Horror Competitor Title Audit Batch 6 The Strongest Battlegrounds Shindo Life All Star Tower Defense Tower Defense Simulator and Pet Simulator 99]] and appended the sixth dated batch to the vault database.
 
 Ranks 26–30 are accounted for. New audits: The Strongest Battlegrounds, Shindo Life, All Star Tower Defense [OG], Tower Defense Simulator and Pet Simulator 99. Unique title-level coverage is now 27/50; 23 remain. Key fairness findings: paid early access to WIP combat skills, paid progression/slot multipliers, paid tower access, paid hatch/drop odds and automation. Positive design reference: Pet Simulator 99's shared server Mega Present credits solo contribution equally.
+
+
+## 43. Competitor Top 50 audit — batch 7 (curated ranks 31–35)
+
+Added source [[79 - AFTERLIFE Horror Competitor Title Audit Batch 7 Anime Adventures Anime Defenders Blue Lock Rivals Bee Swarm Simulator and Dandys World]] and appended the seventh dated batch to the vault database.
+
+Ranks 31–35 are accounted for. New audits: Anime Adventures, Anime Defenders, Blue Lock: Rivals and Bee Swarm Simulator. Dandy's World reuses Research/73. Unique title-level coverage is now 31/50; 19 remain. Findings include paid summon odds/speed, currency/XP multipliers, cosmetic role readability and Beesmas-style quest chains. Fan-made/unofficial IP status is explicitly recorded for Anime Adventures and Blue Lock: Rivals.
