@@ -320,3 +320,10 @@ The game repository now contains a WaitingRoomBootstrap.server.lua and a separat
 The WaitingRoomBootstrap.server.lua source now exists at `src/server/WaitingRoomBootstrap.server.lua` and constructs LobbyService, MapVoteService, PlayerDataService, PlayerProfileSessionService, MonetizationService, MatchBackend, MatchCoordinator, and WaitingRoomServer. It registers BindToClose cleanup and performs reverse-order destruction of bootstrap-owned services. The original proposed/implementation-pending status above is historical and superseded by this source-backed status.
 
 Status distinctions: bootstrap source authored and statically reviewed; runtime/Studio behavior unverified; PlaceIds remain intentional zero sentinels and Config.Validate blocks startup until real distinct IDs are supplied; monetization catalog remains empty; no V1 operational claim. No testing is authorized or claimed. See `04 - Research/18 - Match Runtime Reward and Monetization Static Review.md` and `04 - Research/20 - Match Outcome and Cleanup Integrity Static Review.md`.
+
+
+## Shutdown lifecycle addendum — static review 2026-12-26 (research 24)
+
+Both place bootstraps perform synchronous BindToClose cleanup and pcall service Destroy calls, but cleanup errors are discarded. Profile-session and player-data Destroy paths can yield on DataStore UpdateAsync lease releases; PlayerDataService:Destroy ignores individual ReleaseProfile results. Define a shared shutdown deadline, stop-new-work and generation-invalidation ordering, explicit per-service cleanup outcomes, and operator-visible unresolved lease releases. Do not claim durable release when an UpdateAsync failed. A bounded shutdown policy must account for Roblox's finite shutdown window and owner-approved timeout behavior. See SHUTDOWN-001 in research 24.
+
+No runtime behavior or tests were changed.
