@@ -244,3 +244,18 @@ Roblox's GetJoinData documentation provides source-place and source-experience m
 ### Next missing contract dependency
 
 MatchArrivalService depends on MatchRecordRepository, whose exact key/index strategy, durable record transitions, schema migration and retention rules are not yet documented. This is now the next P0 design item, followed by MatchPlaceBootstrap and a decision on partial-roster recovery.
+
+
+### Durable repository contract added
+
+[[MatchRecordRepository - API Contract]] now defines the persistence boundary shared by MatchBackend and MatchArrivalService:
+- A durable match record schema and version.
+- A source-side attempt index and destination-side MatchId lookup.
+- A recoverable staged-commit protocol because DataStore does not provide a transaction across multiple keys.
+- Idempotent launch claims, per-player transfer state and arrival records.
+- Concurrency-safe record revisions and restart recovery enumeration.
+- Explicit retention/cleanup approval rather than invented TTLs.
+
+MatchBackend's dependency contract now delegates durable match record ownership to MatchRecordRepository. It must not independently define DataStore keys or write records outside that API.
+
+The next P0 design task is to reconcile LobbyService's start-attempt identity with the repository's AttemptKey/StartAttemptId model, then specify MatchPlaceBootstrap and the partial-roster recovery policy.
