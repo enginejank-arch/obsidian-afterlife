@@ -1,0 +1,69 @@
+# AFTERLIFE — EscapeCoordinator API Contract
+
+**Version:** 0.1  
+**Status:** Proposed design contract — implementation pending  
+**Owner:** EscapeCoordinator validates individual extraction interactions. ObjectiveService owns extraction readiness; SurvivorStateService owns individual participant outcomes; MatchService owns the final winner.
+
+## 1. Responsibilities
+
+EscapeCoordinator is the only public path from an in-world extraction interaction to an individual Escaped participant state. It does not own objective graph progress, combat health, participant state storage or match winner selection.
+
+## 2. Dependencies
+
+- Players
+- pinned MatchId/MapId/MapVersion context
+- server-owned extraction marker registry
+- ObjectiveService
+- SurvivorStateService
+- RoleService
+- MatchService phase/readiness provider
+- server clock and rate limiter
+
+## 3. API
+
+- EscapeCoordinator.new(dependencies)
+- Initialize(matchContext, mapContext, objectiveService, survivorStateService) -> success, readinessSnapshotOrNil, reason
+- AttemptEscape(player, extractionMarkerId, clientRequestId) -> status, escapeSnapshotOrNil, serverEscapeOperationIdOrReason
+- GetEscapeStatus(matchId, userId, escapeOperationId) -> status, escapeSnapshotOrNil, reason
+- GetReadiness(matchId) -> readinessSnapshotOrNil, reason
+- DestroyMatch(matchId, reason) -> success, reason
+- Destroy() -> success
+
+Mutation statuses: Succeeded, AlreadyApplied, Rejected, Conflict, Pending, Unavailable.
+
+## 4. Validation
+
+The server validates exact Player identity, roster membership, Survivor role, current phase, Active participant state, ExtractionReady, pinned marker identity, server-derived distance/region/line-of-sight, required conditions/items, cooldown and rate limit. Client position, UserId, distance, escape success and objective completion are never trusted.
+
+The server creates EscapeOperationId and canonical payload fingerprint. Same request/payload returns original result; same ID with changed marker or participant context returns Conflict.
+
+## 5. Commit
+
+After validation, call SurvivorStateService.MarkEscaped with the stable EscapeOperationId. Only the participant state owner commits Escaped. ObjectiveService remains at ExtractionReady; it does not mark all roster members escaped.
+
+MatchService reads the canonical participant snapshot and applies the approved SurvivorVictoryPolicy. A team victory does not rewrite other participants' individual outcomes.
+
+## 6. Failure and recovery
+
+- Pending/Unavailable does not trigger a second escape operation.
+- Duplicate requests return AlreadyApplied.
+- Escaped and Eliminated are terminal.
+- A disconnected/terminal participant cannot use a stale extraction request after rejoin.
+- Match shutdown preserves any unresolved operation identity until resolved or safely handed off.
+
+## 7. Future ideas
+
+- Extraction progress UI with voice-independent cooperative cues.
+- Individual escape recap and contribution summary.
+- Multiple map-specific extraction markers compiled from the manifest.
+- Accessible visual/audio equivalents for extraction-ready and escape-committed states.
+
+## 8. Owner decisions
+
+- Required items/conditions by map.
+- Extraction interaction duration and cancellation semantics.
+- Survivor victory threshold and match timeout.
+- Whether downed players may be carried/rescued to extraction.
+- Numeric interaction range and rate limits.
+
+No source implementation, tests, Studio/runtime execution, publishing or deployment occurred.
