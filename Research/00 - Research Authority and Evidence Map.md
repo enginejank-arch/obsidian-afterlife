@@ -76,3 +76,10 @@ Related: [[Research/00 - Research Library Index]] · [[Research/00 - Deep Resear
 ## Wave 5 organization record
 
 The six distinct 1,000-entry visual/audio source and concept banks are enumerated above. The four-versus-six navigation contradiction is corrected in [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] and recorded as SA-028 in the semantic audit. This is a file-count reconciliation, not an item-level uniqueness certification.
+
+
+## Research document disposition ledger
+
+Use [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] for the document-level disposition of all 92 pre-existing Research Markdown records. It distinguishes authority, source/concept banks, heuristic audits, market/competitor observations, retention specifications, design proposals and templates. The ledger does not replace claim-level source verification, item-level uniqueness checks or full-vault semantic review.
+
+**Bank-count note:** six files are separately indexed: four principal canonical/AFTERLIFE-specific libraries plus two additional research-generated distinct-concept collections. File-level separation is not item-level uniqueness evidence.
