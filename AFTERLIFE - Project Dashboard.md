@@ -847,3 +847,8 @@ Added [[Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecyc
 ## 2026-12-26 — P1 map and gameplay-state design synthesis
 
 Added [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation]] and indexed it in [[Research/00 - Deep Research Navigation]] and [[Architecture/README - Architecture]]. It reconciles the two map manifest drafts and encounter beat sheets with MapLoader, ObjectiveService, threat/combat ownership and individual escape. It does not create map assets, code or numeric balance values. All remain design proposals pending owner approval.
+
+
+## 2026-12-26 — P1 client/HUD/accessibility synthesis
+
+Added [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] and indexed it in [[Research/00 - Deep Research Navigation]] and [[Architecture/README - Architecture]]. It reconciles the existing screen-by-screen UX, HUD concepts, shared snapshot/intent protocol, mobile/gamepad/keyboard behavior, accessibility, privacy and audio/animation cue parity. No client/shared code or assets were created.
