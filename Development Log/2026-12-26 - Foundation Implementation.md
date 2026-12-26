@@ -379,3 +379,8 @@ No implementation or tests were performed in this pass. Source files were read f
 - MatchBackend LaunchRequested is ambiguous after a process crash: it cannot distinguish crash-before-TeleportAsync from uncertain call outcome. Existing in-memory bounded watcher does not survive process restart.
 - MatchService reward retry exhaustion fires RewardRecoveryExhausted but leaves pending outcome unresolved and stops phase progression; settlement needs a durable post-match recovery state.
 - Added STATIC-007 and STATIC-008 to the fresh static review; added dashboard blockers and deferred ideas.
+
+### Recovery design contracts added
+- Added Transfer Recovery State Machine design contract for durable launch claims, ambiguous teleport outcomes, partial arrivals, and safe process-restart recovery.
+- Added Reward Settlement Recovery design contract for immutable match outcomes, durable per-player settlement, retry queues, and operator review.
+- Indexed both contracts and updated the dashboard. No source code was changed in this review pass.
