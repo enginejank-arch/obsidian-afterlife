@@ -107,3 +107,15 @@ All 14 top-level domain entry points were reviewed for scope, canonical routing 
 5. Distinguish proposal, approval, implementation and runtime verification.
 6. Record discoveries and owner decisions; never fabricate missing approvals or evidence.
 7. Run a path/link integrity audit after structural changes.
+
+
+## ObsidianMultiSync snapshot reconciliation — 2026-12-26
+
+The ObsidianMultiSync merge introduced a nested `obsidian-afterlife/` folder containing 357 files with the same relative path set as the canonical repository root, plus nine root-level underscore-named Markdown documents. Do not treat these as 366 independent new project documents.
+
+- The nested copy's 357 paths match the canonical-root 357 paths. Five representative files normalized from CRLF to LF compare exactly with their canonical-root counterparts. Raw blob-hash differences are consistent with line-ending conversion, but a complete 357-file normalized comparison has not been certified.
+- Seven of the nine root-level underscore documents have exact blob matches to their canonical-root counterparts.
+- `AFTERLIFE_-_Project_Dashboard.md` is an older status snapshot; the canonical dashboard has later Wave 7–10 state.
+- `Always_follow_this_rule_no_matter_what.md` contains two additional truncated rule lines. They have been restored verbatim to the canonical master rules with provenance; no completion was inferred.
+
+Preserve all nine root-level files and the nested mirror. Do not delete, rename, move or merge them until the owner confirms the actual Obsidian vault root and whether the nested repository directory should be excluded from synchronization. See [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
