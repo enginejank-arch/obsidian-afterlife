@@ -140,3 +140,13 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 - [[EscapeCoordinator - API Contract]] — proposed 1.2 individual escape tuple and trusted validation.
 - [[MatchService - API Contract..]] — proposed 1.8 canonical participant outcome and policy input.
 - [[../Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] — full ownership and tuple matrix.
+
+
+## P0 lobby foundation and map voting reconciliation — 26 December 2026
+- [[MapVoteService - API Contract]] — new proposed VoteId/VoteRevision lifecycle, tie/no-vote/rejoin rules and stale timer protection.
+- [[LobbyPolicy - API Contract]] — proposed 1.1 CanStart(lobby, readinessPolicy) signature and provisional AllReady policy.
+- [[LobbyService - API Contract]] — proposed 1.1 readiness injection and required MapId before start.
+- [[WaitingRoomServer - API Contract]] — proposed 1.2 MapVoteService/ProfileSessionService dependencies and vote action validation.
+- [[MultiplayerConfig - API Contract]] — proposed 1.1 provisional value/PlaceId gate status.
+- [[Bootstrap]] — proposed 1.1 MapVoteService/profile/economy bootstrap dependencies.
+- [[../Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] — full source/contract drift matrix.
