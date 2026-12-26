@@ -647,3 +647,10 @@ The design proposes one MatchResultsRepository aggregate per MatchId containing 
 Primary feature destination: [[Products/AFTERLIFE Visual and Audio Product Portfolio]] (8 visual + 4 audio feature packages with P0/P1 priorities and acceptance checks). These are proposed experience features, not automatically paid items or approved implementation.
 
 Latest source refresh: [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]]. Public Roblox platform metrics are context only; actual AFTERLIFE D1/D7/D30 remains unmeasured. The separate cosmetic monetization proposal remains subject to explicit owner approval. The existing design-only execution boundary remains unchanged.
+
+
+## 53. Visual/audio/product/retention research expansion — 2026-12-26
+
+Added [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] and [[Products/AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]]. The research consolidates current Roblox discovery, Replay, audio, visual-performance, accessibility and creator-culture sources with the existing visual/audio banks and retention atlas.
+
+The product proposal contains 8 visual and 4 audio candidates. Audio proposals are restricted to lobby/UI/post-match contexts; critical gameplay cues are never monetized or replaceable. All candidates remain proposals. No product IDs, prices, uploaded assets, purchase grants or live catalog entries were created. Existing 1,000-item banks and ranked audits were retained without duplication.
