@@ -97,3 +97,12 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 - [[RewardService - API Contract]] — proposed 1.6 grants through MatchResultsRepository, not a second authoritative outbox.
 - [[RewardOutboxRepository and Dispatcher - API Contract]] — retained as a future materialization alternative, not V1 authority.
 - [[../Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] — source-aligned ownership and return transport reconciliation.
+
+
+## P0-E result finalization and return transfer contracts — 26 December 2026
+- [[MatchResultsRepository - API Contract]] — unified Result + RewardPlan + GrantDeliveryLedger + ReturnLedger authority.
+- [[ReturnTransferBackend - API Contract]] — server-only per-player return transport adapter.
+- [[ReturnArrivalService - API Contract]] — LobbyPlace destination-side return admission.
+- [[MatchResults and ReturnToHub - API Contract]] — proposed 1.5 exact finalization and return transport handoff.
+- [[MatchService - API Contract..]] — proposed 1.7 Finalizing/Results commit ordering.
+- [[../Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]] — exact tuples and current source gaps.
