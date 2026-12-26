@@ -93,6 +93,14 @@ This index groups the research corpus by the question it answers. For current re
 
 Dated research notes are preserved as evidence snapshots. Prefer the latest synthesis for current conclusions, but retain older snapshots when tracing how a conclusion changed. Do not delete or silently overwrite historical records.
 
+
+## 9. Dated evidence deltas and quality audits
+
+- [[Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta]]
+- [[Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]]
+- [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]]
+- [[Research/2026-12-26 Visual Audio Retention Evidence Addendum]]
+
 ## Document precedence
 
 - Research method/source notes govern how evidence is labeled.
