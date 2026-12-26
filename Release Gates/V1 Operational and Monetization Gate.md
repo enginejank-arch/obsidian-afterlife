@@ -15,7 +15,10 @@ The initial V1 includes both core experiences:
 - Waiting Room, public/private lobby flow, map voting, reserved match transfer, role assignment, match lifecycle, results, and return flow.
 - Survivor resource gathering, inventory, crafting, shelter protection, objectives, and escape.
 - Day/night and approved Blackout behavior.
+- Temporary match shelters and persistent personal homes, unless explicitly deferred by the product owner.
 - Player persistence, progression, and rewards.
+- Private-group continuity and between-match map voting, per Architecture v1.1.
+- AI threat fallback, pending explicit reconciliation with the older GDD requirement.
 - Mobile and PC interaction support.
 - Monetization and purchase fulfillment.
 
@@ -35,9 +38,12 @@ The initial V1 includes both core experiences:
 - Lobby and matchmaking support public and private groups.
 - Map voting is complete, server-authoritative, and has tie/no-vote rules.
 - Role rotation is cross-server fair and persistent.
-- Both threats are fully playable with defined abilities, limits, counters, and win conditions.
+- Both threats are fully playable with defined abilities, limits, counters, and map-specific win conditions.
+- AI threat fallback is implemented if confirmed as V1 scope.
 - Both maps have complete objectives, map loading, hazards, escape, and loss states.
 - Inventory, resource, crafting, construction, health, damage, and interaction systems are integrated.
+- Temporary shelters and persistent personal homes are implemented if retained in V1 scope.
+- Public/private voting and private-group continuation match the approved flow.
 - Match phases, timers, disconnect policy, outcome resolution, results, and return flow are complete.
 - Blackout, capture/incapacitation, rescue, and AI fallback scope decisions are finalized.
 
