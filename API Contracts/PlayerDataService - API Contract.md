@@ -291,7 +291,7 @@ The target protocol requires:
 - Retries remain inside the active queue item; cache publication is ordered.
 - Reward GrantId and PurchaseId use separate canonical payload fingerprints and definition/catalog versions.
 - Same ID/same fingerprint returns AlreadyApplied; same ID/different fingerprint returns Conflict.
-- Offline participant rewards are applied only through a future valid profile lease using RewardOutboxDispatcher; never by bare UserId after release.
+- Offline participant rewards are applied only through a future valid profile lease through RewardService's grant dispatcher; never by bare UserId after release.
 - PlayerProfileSessionService departure/shutdown release is coordinated through one ShutdownCoordinator.
 
 Legacy JobId-only locks require a controlled old-writer drain/compatibility barrier; new token-aware code cannot fence old writers that ignore LeaseToken. Exact lease, queue, retry, retention and shutdown values remain owner decisions.
