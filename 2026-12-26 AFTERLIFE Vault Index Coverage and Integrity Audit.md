@@ -2,7 +2,7 @@
 
 **Audit date:** 26 December 2026  
 **Scope:** repository tree inventory, canonical index coverage and selected navigation integrity.  
-**Status:** structural/index coverage is current; full recursive wiki-link and local-path scans cover the 300-document baseline; newer authority maps and changed key documents have targeted link checks. A fresh all-306-document link/path rescan, full semantic review and external URL reachability remain open.  
+**Status:** structural/index coverage is current. Recursive wiki-link and local-path scans cover the 306-document baseline, and targeted revalidation extends coverage to the 314-document pre-audit corpus plus the new semantic-audit register. Full semantic review and external URL/asset reachability remain open.  
 **Authority:** factual snapshot of the vault repository at the commit recorded below.
 
 ## 1. Snapshot
@@ -300,3 +300,8 @@ The complete current 314-document corpus has validation coverage through the com
 - All 14 top-level domain entry points were reviewed for scope and canonical routing; the disposition and remaining semantic/lifecycle work are recorded in [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]].
 
 **Current-corpus result:** zero unresolved Obsidian wiki-link targets, zero ambiguous wiki-link targets and zero unresolved local ordinary Markdown destinations across the 314-document corpus, using the baseline-plus-delta validation method. This is not a claim that all external URLs or semantic statements have been verified.
+
+
+## 19. Semantic-audit register addition — 26 December 2026
+
+The semantic authority audit added [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]] as one new Markdown document. The pre-audit baseline was 352 tracked files / 314 Markdown documents; after this addition the expected post-merge corpus is 353 tracked files / 315 Markdown documents. The new audit register's internal wiki-link targets were checked against the branch tree before merge; no unresolved targets were found. This targeted check extends the 314-document baseline-plus-delta structural coverage; it does not complete the semantic review of every document or external URL/asset reachability.
