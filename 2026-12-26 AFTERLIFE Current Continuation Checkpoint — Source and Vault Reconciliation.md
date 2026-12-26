@@ -213,3 +213,14 @@ Additional static/design work completed after the prior checkpoint refresh:
 5. Preserve all owner decisions and numeric values as Pending/TBD until explicit approval.
 
 The V1 remains non-functional, non-operational and non-monetized. No source implementation, tests, Studio execution, deployment or playtesting has occurred.
+
+## Latest repository pointer confirmation — 26 December 2026
+
+The source baseline recorded near the top of this checkpoint, `4902e9a5d43ac4eb25a889bb10dc56665f05e950`, is the initial review snapshot (15:31 UTC), not the current source head.
+
+The current read-only repository pointers were subsequently confirmed as:
+
+- **Project 001 source:** `enginejank-arch/Afterlife` · `main` @ `c3ead1ce57277879550c4d96e1f05c16aef8cee3` (20:35 UTC). This is the source ref recorded in the current Architecture Canonical Authority and Cross-Repository Source of Truth registers.
+- **Knowledge Vault:** `enginejank-arch/obsidian-afterlife` · `main` @ `5d153402d20158cc99991eefecec747e5b7c5c38` (22:23 UTC). Current inventory: 352 tracked files, 314 Markdown documents, 38 SVG files, zero Lua/Luau files, 14 top-level folders and 10 root-level Markdown documents.
+
+Use the Cross-Repository Source of Truth Register and Architecture Canonical Authority and Conflict Register for current source-to-contract detail. Preserve the original `4902e9a5` snapshot as historical evidence; do not present it as the current source head. The source repository remains read-only under this continuation boundary. No source edits, tests, Studio execution, playtests or deployment were performed.
