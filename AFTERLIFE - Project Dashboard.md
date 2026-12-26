@@ -633,3 +633,10 @@ Added source [[86 - AFTERLIFE MatchPlace Composition Admission Event Ordering Pr
 Added source [[87 - AFTERLIFE Versioned Reward Disconnect and Survivor Victory Policies Exact Tuples and V1 Recommendations]] and new Match Outcome Policies API contract. Research/68 recommendations are now reconciled to current source with exact function tuples, disconnected reward eligibility, threat/survivor grace behavior, reconnect prerequisites and the AtLeastOneEscaped finalization rule.
 
 Current MatchArrivalService does not support same-MatchPlace reconnect; a dedicated verified reconnect admission path is a prerequisite if grace is retained. Numeric reward weights, caps, timeouts and policy versions remain owner-approval gates. No implementation/tests occurred.
+
+
+## 52. P0 immutable result, reward outbox and return ledger — 2026-12-26
+
+Added source [[88 - AFTERLIFE Immutable Match Result Reward Outbox and Per-Player Return Ledger Source-Aligned Data Model]]. Current source confirms ResolveMatch grants before committing Outcome/Results, RewardService returns only a batch boolean after possibly partial grants, profile tombstones lack payload fingerprints, and no ReturnToHubCoordinator exists.
+
+The design proposes one MatchResultsRepository aggregate per MatchId containing immutable Result + RewardPlan, per-player GrantDeliveryLedger and ReturnLedger. Result/plan are committed before Results; profile grants are applied under the current lease; return is per-player and confirmed by lobby arrival. No implementation/tests occurred.
