@@ -20,7 +20,7 @@ Confirmed source gaps:
 - Receipt tombstones record ProductId/GrantedAt, not catalog/grant version or canonical payload fingerprint.
 - PlayerProfileSessionService releases a profile on PlayerRemoving.
 - RewardService currently attempts grants for all participants through the live profile session; a departed participant may already have had the profile released.
-- RewardOutboxRepository/Dispatcher and MatchResultsService are absent from source.
+- MatchResultsRepository/MatchResultsService and RewardService's durable grant-ledger dispatcher are absent from source; a separate RewardOutboxRepository is not the proposed V1 authority.
 - Cleanup is split between ProfileSessionService, PlayerDataService and bootstrap callbacks; no single shutdown drain coordinator exists.
 
 These are static source observations, not reproduced runtime failures.
@@ -183,9 +183,8 @@ Current PlayerRemoving flow releases the profile immediately, while MatchService
 
 Proposed protocol:
 1. MatchResultsService finalizes immutable result and participant outcomes.
-2. RewardService calculates versioned grant envelopes.
-3. RewardOutboxRepository persists one durable obligation per eligible participant.
-4. OutboxDispatcher attempts grants only for a participant with a current valid PlayerDataService lease.
+2. MatchResultsService invokes the pure RewardPolicy and commits immutable Result + RewardPlan + GrantDeliveryLedger in MatchResultsRepository.
+3. RewardService claims each grant and attempts it only for a participant with a current valid PlayerDataService lease.
 5. PlayerDataService applies GrantId/fingerprint under the per-user queue.
 6. Dispatcher marks the outbox obligation Applied only after profile-side durable confirmation.
 7. Departed/offline participants remain Pending; they are applied when a future valid profile session is acquired.
