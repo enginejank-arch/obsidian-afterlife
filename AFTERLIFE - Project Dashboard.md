@@ -267,3 +267,12 @@ See `04 - Research/21 - Profile Lease and Transaction Idempotency Static Review.
 - [ ] GAMEPLAY-001: inventory, resources, crafting, construction, shelter, health/damage, rescue, day/night, Blackout, threat abilities, player homes, and client UI are not represented by tracked implementation modules.
 
 See `04 - Research/22 - Source to Runtime Integration and Content Dependency Matrix.md` for the two-place module matrix, map manifest requirements, dependency order, and owner decisions. This is static design inventory only.
+
+
+### Transfer recovery and lobby commitment review — 2026-12-26
+- [ ] TRANSFER-002: retry lease has expiry but no unique cross-process owner token/fencing; a yielding teleport can outlive the lease.
+- [ ] TRANSFER-003: LaunchRequested is an ambiguous durable state with no claim lease, restart enumerator, or operator disposition.
+- [ ] TRANSFER-004: TeleportInitFailed is attributed through process-local UserId mapping without event-correlated operation identity.
+- [ ] LOBBY-006: LeaveLobby/PlayerRemoving can remove a member during Transferring while durable backend roster remains frozen; commitment policy unresolved.
+
+See `04 - Research/23 - Transfer Recovery and Lobby Commitment Static Review.md`. Static source review only; no behavior changed.
