@@ -188,3 +188,16 @@ Research/88 recommends MatchResultsRepository as the single durable owner of imm
 RewardService no longer calculates from mutable live MatchService snapshots at grant time. MatchResultsService freezes the canonical participant snapshot, RewardPolicy calculates versioned grant envelopes, and Result + RewardPlan are committed atomically. RewardService claims Pending grants, applies through PlayerDataService.ApplyDurableRewardGrant(player, envelope), then marks Applied in the result aggregate. If profile commit succeeds but ledger acknowledgement fails, the profile GrantId/fingerprint tombstone returns AlreadyApplied.
 
 A disconnected participant remains Pending until a future valid profile owner can apply the grant. QueuedDurably/PlanDurable is not Applied. Exact retry/claim lease/retention values remain owner decisions.
+
+
+---
+
+## Legacy source API versus immutable-result contract reconciliation — proposed revision 1.4
+
+**Status:** Proposed; owner approval pending.
+
+Current source RewardService.new requires PlayerDataService and RewardPolicy and exposes AwardMatchRewards(matchId, outcome, matchSnapshot). It calculates grants from a mutable live MatchService snapshot and writes profile grants through PlayerDataService.
+
+Later contract revisions require MatchResultsService to finalize an immutable result, RewardPolicy to create versioned grant envelopes, and RewardOutboxRepository/Dispatcher to preserve per-player obligations independently of live Player instances. The current source method does not satisfy this target contract.
+
+The future API must accept only a finalized immutable Result + RewardPlan and must not write the outbox or profile ledger through competing paths. PlayerDataService remains the sole profile writer. The exact migration interface and policy object shape require cross-contract approval before implementation.
