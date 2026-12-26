@@ -146,7 +146,7 @@ The queue must have bounded capacity and observable depth/oldest age. Use bounde
 
 ### 3.4 Durable reward outbox and receipt separation
 
-A match result creates an immutable per-player grant obligation. RewardOutboxRepository stores that obligation independently of the live Player session. RewardOutboxDispatcher applies it only through PlayerDataService while the correct profile lease is held, then acknowledges the outbox only after the profile-side mutation and idempotency tombstone are confirmed.
+A match result creates an immutable RewardPlan and per-player GrantDeliveryLedger entries inside MatchResultsRepository. RewardService claims each obligation and applies it only through PlayerDataService while the correct profile lease is held, then marks the aggregate ledger Applied only after the profile-side mutation and idempotency tombstone are confirmed. The separate RewardOutboxRepository document is an alternative/future materialization only, not a second V1 authority.
 
 Grant identity should include MatchId + UserId + RewardDefinitionVersion and a canonical payload fingerprint. Same identity/same fingerprint returns AlreadyApplied; same identity/different fingerprint returns Conflict. PurchaseId remains a separate receipt namespace. A receipt is not acknowledged as granted until its durable grant is confirmed.
 
