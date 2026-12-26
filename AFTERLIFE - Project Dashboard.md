@@ -199,7 +199,7 @@ These are design artifacts only; no source implementation or tests were performe
 
 See 04 - Research/15 - Lobby and Matchmaking Static Review.md. Source code was not changed in this review pass.
 
-- [x] Added source-aligned MapVoteService API contract; CancelVote exists but is not connected to lobby closure.
+- [x] Reconciled the existing MapVoteService API contract; CancelVote exists but is not connected to lobby closure.
 
 
 ### Additional product/configuration blockers
