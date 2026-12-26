@@ -758,7 +758,7 @@ TeleportAsync launch remains a distributed side effect that cannot be atomically
 
 ## 2026-12-26 — Objective adapter and map graph continuation
 
-Updated [[Map Manifest and Objective Graph Design]] with stable candidate objective IDs and dependency graphs for Forgotten Valley and Hollow Forest, plus the current ObjectiveService runtime attribute projection. Updated [[ObjectiveService - API Contract]] to separate trusted world interaction authorization from objective state ownership.
+Updated [[Map Manifest and Objective Graph Design]] with stable candidate objective IDs and dependency graphs for Forgotten Valley and Hollow Forest, plus the current ObjectiveService runtime attribute projection. Updated [[API Contracts/ObjectiveService - API Contract.]] to separate trusted world interaction authorization from objective state ownership.
 
 Added [[AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff]] and source [Research/56](https://github.com/enginejank-arch/Afterlife/blob/main/Research/56%20-%20AFTERLIFE%20ObjectiveService%20Source%20Alignment%20Trusted%20Interaction%20Adapter%20and%20Candidate%20Map%20Graphs.md). Static review found that current ObjectiveService exposes UpdateProgress but not the contract's InteractWithObjective, lacks phase/spatial/line-of-sight validation itself, and has fixed per-player/per-objective interaction-ledger ceilings. Candidate graphs remain unapproved content proposals; no map assets or Lua source were created.
 
@@ -1192,10 +1192,10 @@ Added Research/99 and Design/Operations/V1ReadinessGate.md. Use G0–G9 as the o
 
 ## 2026-12-26 — Latest vault additions and AudioController static review
 
-Added Research/100. The new HUD, asset, animation and product briefs are design-only. AudioController is a vault-only prototype and must not be copied into game source before Audio API modernization, privacy-safe threat bands, deterministic ducking, bus/volume routing, cleanup and caption/visual event contracts are resolved. No testing or implementation.
+Added Research/100. The new HUD, asset, animation and product briefs are design-only. At the time of this checkpoint, AudioController was a vault-only prototype; it has since been preserved in the source repository at `prototypes/audio/AFTERLIFEAudioController.lua` and remains excluded from runtime until Audio API modernization, privacy-safe threat bands, deterministic ducking, bus/volume routing, cleanup and caption/visual event contracts are resolved. No testing or implementation.
 
 
-**Audio prototype review correction:** static findings live in Audio/AFTERLIFE Audio Controller Prototype Review.md; Audio/AFTERLIFEAudioController.lua remains source-only and vault-only. No review prose is embedded in the Luau file.
+**Audio prototype review correction:** static findings live in [[Audio/AFTERLIFE Audio Controller Prototype Review]]. The old vault path is historical; the preserved prototype now lives at [prototypes/audio/AFTERLIFEAudioController.lua](https://github.com/enginejank-arch/Afterlife/blob/main/prototypes/audio/AFTERLIFEAudioController.lua), excluded from runtime. No review prose is embedded in the Luau file.
 
 
 ---

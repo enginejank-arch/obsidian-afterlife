@@ -38,10 +38,10 @@ This pack expands the existing objective-interaction state study into a transiti
 
 ## Source references
 
-- [[../../Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]]
-- [[../../Research/2026-12-26 AFTERLIFE Animation Clip-Family Variants and Blend Compatibility Guide]]
-- [[../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]
-- [[../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]]
+- [[../../../Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]]
+- [[../../../Research/2026-12-26 AFTERLIFE Animation Clip-Family Variants and Blend Compatibility Guide]]
+- [[../../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]
+- [[../../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]]
 
 ## Status
 

@@ -79,5 +79,5 @@ The owner must explicitly decide whether cosmetic-only monetization is in scope,
 - [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]
 - [[../Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]]
 - [[../Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model]]
-- [[../Research/Visual Design Research and AFTERLIFE Priority Index]]
+- [[../Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]]
 - [[../Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]

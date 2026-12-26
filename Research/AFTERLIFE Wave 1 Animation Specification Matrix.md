@@ -148,7 +148,7 @@ Related vault notes:
 - [[Architecture/AFTERLIFE Threat Ability Catalog and Counterplay Handoff]]
 - [[Architecture/AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff]]
 - [[API Contracts/ThreatService - API Contract]]
-- [[API Contracts/ObjectiveService - API Contract..]]
+- [[API Contracts/ObjectiveService - API Contract.]]
 
 ## 7. Device, accessibility, and performance acceptance
 

@@ -138,7 +138,7 @@ The highest-ranked raw ideas are not automatically products: many are core UI fe
 4. Roblox Creator Hub, Adaptive design guidelines: https://create.roblox.com/docs/production/publishing/adaptive-design
 5. Roblox Creator Hub, Design for performance: https://create.roblox.com/docs/performance-optimization/design
 6. Roblox Creator Hub, Analytics dashboard: https://create.roblox.com/docs/production/analytics/analytics-dashboard
-7. AFTERLIFE approved [[AFTERLIFE - Art Direction Bible]]
+7. AFTERLIFE approved [[Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0]]
 8. AFTERLIFE [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
 9. AFTERLIFE [[AFTERLIFE Visual Design Audit - All 1000 Ranked]] and [[AFTERLIFE Audio Design Audit - All 1000 Ranked]]
 

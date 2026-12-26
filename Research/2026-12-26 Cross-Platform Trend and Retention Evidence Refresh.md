@@ -144,7 +144,7 @@ Every future claim should record: claim; metric; numerator; denominator; geograp
 
 ## Vault navigation
 - [[README - Trend Intelligence Vault]]
-- [[2019-2026 Roblox, YouTube and TikTok Trend Intelligence]]
+- [[Research/2019-2026 Roblox YouTube TikTok Trend Intelligence]]
 - [[Player Retention Intelligence - Metrics and Playbook]]
 - [[1,000 Visual Design Ideas for Roblox Experiences]]
 - [[1,000 Audio Design Ideas for Roblox Experiences]]

@@ -85,7 +85,7 @@ Do **not** sell V04/V05/V06/V18 or A01–A20 when they convey gameplay-critical 
 
 ## Related vault authority
 - [[03 - Architecture/Untitled 1]] — approved Art Direction Bible.
-- [[Visual Design Research and AFTERLIFE Priority Index]].
+- [[Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]].
 - [[2026-12-26 Audio Design Research and AFTERLIFE Priority Index]].
 - [[AFTERLIFE Visual Design Audit - All 1000 Ranked]].
 - [[AFTERLIFE Audio Design Audit - All 1000 Ranked]].

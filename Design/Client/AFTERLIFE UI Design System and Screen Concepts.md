@@ -319,7 +319,7 @@ Open decisions are intentionally not guessed here: exact color values, type scal
 - [[AFTERLIFE Visual and Audio Product Specifications]]
 - [[AFTERLIFE Visual and Audio Product Specification Pack]]
 - [[AFTERLIFE Visual and Audio Product Portfolio]]
-- [[AFTERLIFE Art Direction Bible]]
+- [[Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0]]
 - [[2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]]
 - [[AFTERLIFE - Project Dashboard]]
 

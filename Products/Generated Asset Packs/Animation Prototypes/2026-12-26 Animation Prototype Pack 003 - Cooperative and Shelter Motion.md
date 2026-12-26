@@ -27,4 +27,4 @@ Traversal transitions: jump takeoff/landing, vault, short climb, drop and squeez
 
 ## Evidence and status
 
-Derived from [[../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]] and [[../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]. Priorities are editorial hypotheses, not measured retention results. No Roblox Studio actions, code edits, tests, playtests, publishing or deployment were performed.
+Derived from [[../../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]] and [[../../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]. Priorities are editorial hypotheses, not measured retention results. No Roblox Studio actions, code edits, tests, playtests, publishing or deployment were performed.
