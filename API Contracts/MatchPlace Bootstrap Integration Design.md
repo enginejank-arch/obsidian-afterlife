@@ -105,3 +105,14 @@ Shutdown policy must explicitly handle a pending reward settlement. Do not clear
 ## No-testing constraint
 
 This document is a design contract only. No runtime wiring, Studio execution, or test workflow is authorized by this artifact.
+
+## Asynchronous lifecycle ownership addendum — static review 2026-12-26
+
+The dependency graph must include cancellation ownership for all asynchronous workers, not only event-connection teardown:
+
+- MatchArrivalService admission workers: generation/token checks after backend yields; no event publication after Destroy.
+- PlayerProfileSessionService load workers: per-UserId generation/token bound to Player instance; old reconnect workers cannot clear or publish for a newer session.
+- MatchRuntimeService startup workers: generation/token checks after yielding initialization/start calls; define compensation for partial initialization.
+- MatchCoordinator watcher workers: invalidate and prevent post-Destroy completion side effects.
+
+Shutdown ordering must invalidate producers before destroying BindableEvents or dependent services. A worker that resumes after invalidation must exit without publishing state or starting downstream work. See `04 - Research/19 - Admission Profile and Objective Graph Static Review.md` plus findings in reviews 15 and 18. Design only; no source changes.
