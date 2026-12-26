@@ -367,3 +367,14 @@ Exactly one durable record writer must exist. Proposed options for owner review:
 Do not allow both modules to mutate the same keys or maintain separate schemas. If storage ownership is extracted, define schema/key migration, staged multi-key recovery and compatibility before source authoring. MatchResults and per-player return state must have an explicit relationship to transfer records without assuming cross-key DataStore transactions.
 
 **Status:** Ownership decision open. This addendum records a source/contract mismatch; it does not silently change the approved contract or authorize implementation.
+
+
+---
+
+## Persistence ownership recommendation — 2026-12-26
+
+Recommended architecture for owner approval: keep MatchBackend as the stable public orchestration facade used by MatchCoordinator and MatchArrivalService; make MatchRecordRepository its sole private persistence dependency and sole writer for the existing `AFTERLIFE_MatchTransfers_v1` records. Preserve the current schema/key contract until an explicit migration plan is approved.
+
+This retains the existing caller-facing MatchBackend API while bringing durable record ownership into one repository boundary. MatchBackend may validate/coordinate/route, but it must not independently construct the DataStore, keys or UpdateAsync transitions once extraction is authorized. Do not dual-write, maintain parallel schemas or switch writers during an uncertain transfer. A migration must cover current record reads, staged-write recovery, revisions, restart recovery and compatibility.
+
+This is a recommendation, not an owner-approved implementation decision. No source was changed.
