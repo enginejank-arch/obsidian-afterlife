@@ -128,3 +128,8 @@ Updated the existing TrustedInteractionAdapter and MapHazardService ownership re
 ### Order 6 progress — exact gameplay transaction tuple reconciliation
 
 Created [[Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] and added proposed contract revisions for ResourceService, CraftingService, ShelterService, ObjectiveService and TrustedInteractionAdapter. The design standardizes Succeeded/AlreadyApplied/Rejected/Conflict/Pending/Unavailable, keeps OperationId in snapshots, corrects the BuildableKit placement handoff and makes objective progress depend on trusted server interactions or committed domain events. No source implementation or tests.
+
+
+### P1 threat/combat/survivor/escape contract progress — 26 December 2026
+
+Added [[Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] and proposed contract addenda to ThreatService, CombatService/SurvivorStateService, EscapeCoordinator and MatchService. Ability/effect IDs and statuses are now normalized; canonical participant snapshots replace duplicate ActiveSurvivorCount; final objective remains ExtractionReady and individual Escaped is a separate state. Downed/revive, victory threshold and disconnect/rejoin policies remain owner-controlled.
