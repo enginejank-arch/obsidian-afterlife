@@ -200,3 +200,14 @@ These are design artifacts only; no source implementation or tests were performe
 See 04 - Research/15 - Lobby and Matchmaking Static Review.md. Source code was not changed in this review pass.
 
 - [x] Added source-aligned MapVoteService API contract; CancelVote exists but is not connected to lobby closure.
+
+
+### Additional product/configuration blockers
+- [ ] CONFIG-001: AllReady is marked provisional but enforced as the only accepted start policy.
+- [ ] CONFIG-002: 1,180-second aggregate phase schedule is provisional while map timings remain open.
+- [ ] CONFIG-003: 120-second invite TTL and action rate limits are active provisional values without operational telemetry.
+- [ ] CONFIG-004: retry budgets are active but terminal recovery disposition is incomplete.
+- [ ] CONFIG-005: no-vote finalizes without a map; match start remains blocked.
+- [ ] CONFIG-006: PlaceId zero sentinels intentionally block configured startup pending platform setup.
+
+See 04 - Research/16 - Configuration and Product Decision Static Review.md and the updated decision register.
