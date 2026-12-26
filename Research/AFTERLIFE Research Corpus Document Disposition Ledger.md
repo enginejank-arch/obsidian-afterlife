@@ -174,7 +174,7 @@ The following high-impact platform anchors were checked against current first-pa
 
 | Source | Verified detail | Boundary |
 |---|---|---|
-| Roblox 2026 Replay, published 15 Dec 2026 — https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next | 130M+ DAU, 90B+ hours on platform in 2026, 476M avatar updates/day | Platform-wide, not AFTERLIFE results; other metrics in the article need their own claim-specific verification. |
+| Roblox 2026 Replay, published 15 Dec 2026 — https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next | 130M+ DAU and 90B+ platform hours as of 30 Sep 2026; 476M avatar updates/day in 2026 (+45% YoY); search data Jan 1–Oct 31, 2026, with top-search analysis using a 1% random sample | Different metrics use different windows; 130M/90B are as of Sep 30, not full-year totals. Platform-wide, not AFTERLIFE results. |
 | Roblox Creator Hub Retention — https://create.roblox.com/docs/production/analytics/retention | D1/D7/D30 are first-play cohorts measured by return after the respective interval | Supports cohort definitions; does not supply private AFTERLIFE analytics. |
 | Roblox Optimizing Discovery, published 15 Jun 2026 — https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox | Recommended For You expanded from a 7-day view to 28-day view; D1, D2–7 and D8–28 signals described | Platform discovery context; not a guarantee of exposure or ranking outcome. |
 | Roblox Q3 2026 shareholder letter — https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf | Q3 average DAUs 138M; Q3 hours engaged 34B; letter describes further RFY personalization including age-cohort data | Quarter-specific platform reporting, not full-year totals or AFTERLIFE forecasts. |
@@ -183,3 +183,8 @@ The following high-impact platform anchors were checked against current first-pa
 | Roblox Improved Discovery Measurement in Creator Analytics, 12 Oct 2026 — https://devforum.roblox.com/t/improved-discovery-measurement-in-creator-analytics/4930122 | Home/Search/Charts impressions, clicks and plays moved to updated delivery pipeline; counts may rise, PTR may dip slightly, historical data remains unchanged, RFY ranking logic not changed. | Measurement discontinuity for before/after comparisons; not a gameplay-performance change. |
 
 This is a targeted source spot-check, not a full external-source audit. The W4 source/freshness/denominator work package remains open.
+
+
+### Wave 11 source verification delta
+
+Primary-source checks confirm the Replay footnote's 30 Sep 2026 cutoff for 130M+ DAU and 90B+ hours; the article's search analysis uses Jan 1–Oct 31, 2026 and a 1% random sample for top search results. The Q3 letter's 138M figure is average DAUs for Q3, not the same measure as Replay's as-of figure. The source comparison and caveats are recorded in [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]].

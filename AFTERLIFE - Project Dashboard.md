@@ -154,4 +154,9 @@ The current GitHub tree contains 724 paths (648 Markdown/76 SVG): a 367-file can
 SA-034 remains open pending human confirmation of the actual vault root and whether the nested repository folder should be excluded from synchronization. No files were deleted, renamed or merged. The full recursive scan was interrupted by the tree change and must be rerun after root/mirror classification. A sync commit exists, but local Obsidian app state and full sync completeness remain unverified. See [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
 
 
-**Post-merge link warning:** A targeted check of nine current root documents found 14 ambiguous basename links because the nested repository mirror contains notes with the same names as canonical-root notes. No missing target was confirmed in that nine-document sample. Do not mass-rewrite links until the owner confirms whether the nested mirror belongs inside the live vault or should be excluded from sync.
+**Post-merge link warning:** A targeted check of nine Wave 10 documents found 14 ambiguous basename links; a later eight-document Wave 11 sample found 15 ambiguous basename links across 342 wiki links and nine Markdown links, with zero missing targets. The nested repository mirror contains notes with the same names as canonical-root notes. Do not mass-rewrite links until the owner confirms whether the nested mirror belongs inside the live vault or should be excluded from sync.
+
+
+## Wave 11 Research source verification
+
+The 94-document Research disposition gate is complete at document level. Wave 11 checked seven high-impact Roblox/retention/benchmark sources and corrected the Replay 130M DAU / 90B hours time window to **as of 30 Sep 2026**, distinguishing it from Q3 average DAUs of 138M and Q3 hours of 34B. The separate Replay search-analysis window and GameAnalytics denominator boundaries are recorded in [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]]. Claim-level verification across the rest of the Research corpus remains open (SA-036).

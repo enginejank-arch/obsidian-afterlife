@@ -83,3 +83,8 @@ The six distinct 1,000-entry visual/audio source and concept banks are enumerate
 Use [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] for the document-level disposition of all 94 current Research Markdown records (92 baseline documents plus the two Wave 5 review artifacts, including the ledger itself). It distinguishes authority, source/concept banks, heuristic audits, market/competitor observations, retention specifications, design proposals and templates. The ledger does not replace claim-level source verification, item-level uniqueness checks or full-vault semantic review.
 
 **Bank-count note:** six files are separately indexed: four principal canonical/AFTERLIFE-specific libraries plus two additional research-generated distinct-concept collections. File-level separation is not item-level uniqueness evidence.
+
+
+## Wave 11 source verification
+
+The current primary-source time-window and denominator check is recorded in [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]]. In particular, keep Roblox Replay's 30 Sep point-in-time DAU/hour figures separate from Q3 average DAU/hour totals, and keep GameAnalytics' 1M+ MAU game sample separate from its 17,000+ integrated-game device-usage pool.

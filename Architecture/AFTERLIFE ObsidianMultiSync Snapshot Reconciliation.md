@@ -106,3 +106,8 @@ The 1,052 targeted wiki-link checks from Waves 4–9 predate this sync merge and
 ## Post-PR53 current tree count
 
 At the post-PR53 inventory snapshot (`58e7aa8fa5c8cbffdc15dfc3900807525f91889e`), the tree contained 724 paths / 648 Markdown / 76 SVG. The canonical root is 367 files (329 Markdown/38 SVG, including nine root-level underscore aliases); the nested mirror remains 357 files (319 Markdown/38 SVG). The c953a62 merge commit inventory above remains the correct count for that historical commit.
+
+
+## 9. Wave 11 post-merge link sample
+
+The eight Wave 11 Research/authority/workboard/audit/dashboard documents contained 342 wiki links and nine Markdown links. Fifteen basename targets were ambiguous because the nested mirror duplicates canonical-root note names; zero missing targets were found in this sample. This adds one more affected basename than the earlier nine-document Wave 10 sample (14 ambiguous). Do not mass-rewrite links before the owner confirms whether the nested mirror is inside the active vault.
