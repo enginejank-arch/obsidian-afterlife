@@ -11,6 +11,8 @@ This folder contains product proposals and production planning. A proposal, port
 - [[Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — refined sub-concepts mapped to the shortlist.
 - [[Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]] — second-wave concept briefs and QA criteria.
 
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Character Model Generation Batch 004]] — design-only Warden and survivor character model briefs; no meshes or Roblox imports created.
+
 ## Validation and evidence
 
 - [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]] — shared traceability contract linking evidence, player problem, product scope, metrics, guardrails and promotion gates.
