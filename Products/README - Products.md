@@ -11,12 +11,16 @@ This folder contains product proposals and production planning. A proposal, port
 - [[Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — refined sub-concepts mapped to the shortlist.
 - [[Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]] — second-wave concept briefs and QA criteria.
 
+## Generated asset and model specifications
+
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 003]] — first environment, VFX, UI, and audio asset briefs.
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 004]] — objective-state, character-readability, route-framing, impact, result, animation, and audio briefs.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Character Model Generation Batch 004]] — design-only Warden and survivor character model briefs; no meshes or Roblox imports created.
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environment Landmark Model Generation Batch 005]] — design-only Floodgate Control House and Hollow Forest Research Outpost model-family briefs; no meshes or Roblox imports created.
 
 ## Validation and evidence
 
 - [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]] — shared traceability contract linking evidence, player problem, product scope, metrics, guardrails and promotion gates.
-
 - [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — E-01–E-12 experiment designs linked to the promoted candidates.
 - [[Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]] — curation rationale and constraints.
 - [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — retention evidence, metric boundaries, and measurement requirements.
@@ -29,4 +33,4 @@ This folder contains product proposals and production planning. A proposal, port
 - Keep cosmetics/presentation proposals distinct from gameplay advantages.
 - Do not create live product IDs, publish assets, or implement proposals without explicit approval.
 
-Related: [[00 - Vault Home]] · [[AFTERLIFE - Unified Knowledge Map]] · [[AFTERLIFE - Project Dashboard]]
+Related: [[00 - Vault Home]] · [[AFTERLIFE - Unified Knowledge Map]]
