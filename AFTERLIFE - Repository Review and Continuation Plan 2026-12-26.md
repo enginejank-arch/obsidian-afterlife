@@ -543,3 +543,94 @@ The platform research note now includes a dated public-evidence spot audit of 99
 - Keep live Top 50 and cross-era strategic benchmark panels separate.
 - Do not infer private D1/D7/D30 retention, conversion or revenue from public metrics.
 - Convert only evidence-backed patterns into AFTERLIFE proposals and record trade-offs in the vault.
+
+
+
+---
+
+## 17. GitHub-connected source repository checkpoint — 2026-12-26
+
+**Vault repository:** `enginejank-arch/obsidian-afterlife`  
+**Vault branch:** `main`  
+**Source repository:** `enginejank-arch/Afterlife`  
+**Source branch:** `main`  
+**Latest source commit reviewed:** `d8a0e177bc54890bbeb5e92f9f7dc16f40626100` — `docs: complete service inventory and MatchPlace event-order design`  
+**Latest vault checkpoint observed:** `2f73bc731ad6c213b465d4d5b1d650cde0d40bc3` — `docs: add expanded source integration findings to dashboard`
+
+### 17.1 Connection and review scope
+
+The GitHub connection can read both private repositories. The Obsidian vault and Roblox source are separate repositories; the vault remains the project documentation home and `enginejank-arch/Afterlife` remains the source-code home.
+
+This checkpoint directly inspected the source README, master research index, current project audit, client architecture bible, code risk register, core source audit, MatchPlace bootstrap, MatchRuntimeService, MatchService, MapLoader, ObjectiveService and MultiplayerConfig. This was a read-only/static review, not a runtime verification.
+
+### 17.2 Current source inventory
+
+The source repository contains a server-side foundation with 19 service modules, two server bootstraps and two Rojo mappings. The tracked project still has no `src/client` or `src/shared` tree, no authored map templates and no automated test suite.
+
+Present source areas include lobby/matchmaking, voting, transfer and destination admission, role history/assignment, match phase and objective primitives, player profiles, reward orchestration and the monetization receipt primitive.
+
+The following remain absent or incomplete:
+- MatchPlace composition: MatchPlaceBootstrap constructs transfer admission, player profile sessions and monetization, but does not construct/start MatchRuntimeService or the gameplay service graph.
+- RewardPolicy and DisconnectPolicy: required injected policies are not yet authored/approved.
+- Inventory, resource, threat ability, shelter and crafting runtime modules: contracts/design only.
+- Client UI, input, camera, audio and animation presentation source.
+- Forgotten Valley and Hollow Forest map templates, objective content and authored world assets.
+- Production PlaceIds and approved readiness configuration.
+- Approved reward formulas, product catalog and monetization benefits.
+
+### 17.3 Critical integration ordering
+
+The next MatchPlace design must preserve event subscription order:
+1. Construct the shared backend and persistent profile owner.
+2. Construct MatchArrivalService.
+3. Construct and start PlayerProfileSessionService so it subscribes to PlayerAdmitted.
+4. Construct the complete gameplay dependency graph, including MatchService and MatchRuntimeService.
+5. Start MatchRuntimeService so it subscribes to RosterCompleted.
+6. Start MatchArrivalService only after all consumers are subscribed.
+
+The exact dependency graph, startup rollback, readiness gates and reverse-order cleanup must be specified before any implementation is authorized. Do not create competing service instances or move ownership of durable match/profile state.
+
+### 17.4 Additional source-level risks to preserve
+
+- MatchRuntimeService currently rejects/kicks the connected roster after a non-retryable initialization failure. The owner-approved recovery behavior is unresolved.
+- MapLoader's required template schema exists in code, but the referenced map assets are absent. Its server-storage template references and Workspace clone must remain distinct in the world-adapter design.
+- ObjectiveService is not a complete interaction system. A trusted server-owned map/action adapter must validate world state and derive progress; clients must never supply authoritative progress amounts.
+- Objective dependency failure propagation and the ActiveSurvivorCount outcome contract need reconciliation.
+- MultiplayerConfig marks AllReady as provisional while validation checks the value, not an approved status. Do not convert provisional policy to approved without owner authorization.
+- MultiplayerConfig and LobbyPolicy both encode the 8–12 player / one-threat assumptions; any future tuning must update both consistently.
+- MonetizationCatalog is intentionally empty. No product IDs, benefits or prices should be invented.
+- MatchRuntimeService and the MatchPlace bootstrap are source artifacts, not evidence of an operational match.
+
+### 17.5 Next design-only sequence
+
+**P0**
+1. Complete the MatchPlace dependency graph, event subscription timeline, readiness gates, startup rollback and reverse cleanup design.
+2. Reconcile MatchService phases, ObjectiveService outcomes and MatchResults/ReturnToHub ownership.
+3. Define the trusted objective/action adapter, server-owned action catalog and objective dependency-failure semantics.
+4. Define a strict, versioned map-template/manifest schema for both maps.
+5. Reconcile RewardPolicy, DisconnectPolicy, profile ownership and receipt/reward idempotency without inventing owner-controlled values.
+
+**P1**
+1. Author both map objective graphs and the required resource, shelter, recipe and threat-ability catalogs.
+2. Complete client/server remote contracts and the client source architecture before any client implementation.
+3. Define operations, privacy, incident recovery and release-manifest design.
+
+**P2**
+1. Continue evidence-led competitor shop/update/creator collection.
+2. Preserve accessibility, animation, audio, creator-safe recap and future map-modifier ideas as proposals.
+
+### 17.6 Future ideas — proposals only
+
+- A MatchPlace startup dependency graph with explicit event-subscription barriers and owner-specific failure recovery.
+- A versioned map-content schema validator specification that reports missing IDs, invalid dependencies and incompatible content versions before a match can be admitted.
+- A single operation trace model linking resource claims, inventory transactions, crafting, shelter placement, rewards and receipts without conflating their idempotency domains.
+- A player-safe match recovery state that distinguishes temporary initialization delay, reconnectable admission, return-to-lobby and terminal failure.
+- A release manifest binding source commit, Rojo mapping, map-content revision, PlaceIds, product-catalog revision and approved policy versions.
+
+These are future design proposals, not approved requirements.
+
+### 17.7 Execution boundary
+
+No source code was modified. No tests, playtests, Studio sessions, builds, deployments or production operations were run. This checkpoint does not establish that any code is functional or that V1 is operational/monetized. Human playtesting remains gated until the owner-defined complete, operational and monetized V1 threshold is met.
+
+**Review outcome:** The current bottleneck is no longer initial lobby/transfer scaffolding. It is the complete MatchPlace composition and its trusted gameplay/content dependencies, followed by client presentation, authored maps, approved policies and end-to-end V1 readiness.
