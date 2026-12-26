@@ -2,8 +2,8 @@ AFTERLIFE — WaitingRoomServer API Contract
 
 Module: WaitingRoomServer.lua
 System: Multiplayer Foundation
-Version: 1.0
-Status: Proposed contract — implementation pending
+Version: 1.1
+Status: Proposed contract — reconciled with MatchCoordinator 1.1; implementation pending
 Depends on: LobbyService.lua, MatchCoordinator.lua, LobbyPolicy.lua
 
 ---
@@ -125,7 +125,7 @@ Remote requests must:
 Clients must never receive:
 
 - StartToken.
-- Reserved server access credentials.
+- ReservedServerId or any reserved-server routing metadata.
 - Internal backend records.
 - Server-only Player references.
 - Private operational state.
@@ -216,10 +216,15 @@ On successful start authorization:
 
 1. Receive the authoritative snapshot and secret start token.
 2. Keep the token server-side.
-3. Call "MatchCoordinator:AcceptStart(...)".
-4. If accepted, immediately call "MatchCoordinator:BeginTransfer(...)".
-5. Do not defer the initial transfer attempt to an untracked asynchronous task.
-6. Return only sanitized, client-safe information.
+3. Call "MatchCoordinator:AcceptStart(player, snapshot, startToken)".
+4. Require the strict result tuple:
+   - "Accepted", preparedMatch, nil
+   - "Rejected", nil, reason
+   - "Pending", nil, reason
+5. On Accepted only, immediately call "MatchCoordinator:BeginTransfer(snapshot.Id, startToken, preparedMatch, snapshot)".
+6. Never call BeginTransfer without the validated preparedMatch.
+7. Do not defer the initial transfer attempt to an untracked asynchronous task.
+8. Return only sanitized, client-safe information.
 
 If the coordinator reports a definitive rejection, use revision-protected cancellation only when safe.
 
@@ -357,7 +362,7 @@ Unknown internal reasons map to:
 
 "InternalError"
 
-The allowlist must be finalized and tested before release.
+The allowlist must be finalized before implementation approval. No tests are authorized during the current design-only phase.
 
 ---
 
@@ -454,6 +459,7 @@ Test at minimum:
 14. Implementation Status
 
 - [x] API contract documented.
+- [x] AcceptStart result tuple and preparedMatch handoff aligned with MatchCoordinator 1.1.
 - [ ] Remote names finalized.
 - [ ] Remote payload schemas finalized.
 - [ ] Error allowlist finalized.
