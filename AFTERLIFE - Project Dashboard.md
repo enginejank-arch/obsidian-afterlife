@@ -717,3 +717,7 @@ Added source [[92 - AFTERLIFE Client UI Match Remote Protocol Cross-Platform Inp
 ## 57. Analytics, privacy, feature flags and incident operations — 2026-12-26
 
 Added source [[93 - AFTERLIFE Analytics Event Dictionary Privacy Retention Feature Kill Switches and Incident Runbook]] and three source-side design drafts under Design/Operations. Roblox custom events are server-only/published-game-only, limited to 100 event names and 3 custom fields, rate-limited at 120 + 20×CCU per minute, and roll off after 90 days. The new schema uses 13 low-cardinality events, separates analytics from transaction ledgers, and defines feature kill-switch invariants and a support/refund/incident runbook. No implementation occurred.
+
+
+## Visual/audio ranking integrity re-audit — 26 December 2026
+Added [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]]. The audit found that the full-bank P0 scores are heuristic discovery filters, not validated winners; repeated generic templates and some semantically mismatched labels appear among the highest-ranked entries. Original banks and scores remain intact. The new constraints-first gates strengthen promotion quality and preserve the separation between 8 visual + 4 audio core feature packages and the separate cosmetic proposal set. Actual AFTERLIFE cohort retention remains not measured. No implementation, Studio, tests, playtests or deployment occurred.
