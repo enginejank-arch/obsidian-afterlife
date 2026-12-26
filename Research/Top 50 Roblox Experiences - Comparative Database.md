@@ -166,3 +166,99 @@ Public platform search results are personalized, volatile and incomplete. Treat 
 - Treat third-party estimates as directional until independently cross-checked with Roblox public data or creator analytics.
 
 **Sources:** Rolican live Top 100, https://rolican.com/top-100 (snapshot observed 2026-12-26 11:47 UTC); Roblox 2026 Replay, https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next; Newzoo 2025 experience analysis, https://new.newzoo.com/articles/top-roblox-experiences-2025.
+
+
+## Individual title audit: evidence quality register (26 Dec 2026)
+
+This section is deliberately strict about what is and is not verified. The 50 title profiles above are a comparative synthesis of publicly observable game loops and commonly documented systems. They are **not** a live scrape of every game's current shop, changelog, creator ecosystem or private analytics. Use the register below to prevent the synthesis from being mistaken for a fully audited census.
+
+### Field confidence legend
+- **High / observable:** the core loop and social interactions can be inspected directly in the public experience.
+- **Medium / pattern-level:** broad live-ops or monetization categories are publicly visible or widely documented, but exact current offers and timing can change.
+- **Low / not audited:** exact current catalog, dated update interval, creator sample volume or title-specific cohort retention has not been captured in this research pass.
+- **Private:** D1/D7/D30, payer conversion, ARPPU, LTV and churn require owner analytics or a credible disclosed dataset.
+
+| # | Experience | Loop / social confidence | Update cadence confidence | Monetization confidence | Creator coverage confidence | Retention evidence available publicly |
+|---:|---|---|---|---|---|---|
+| 1 | Adopt Me! | High | Medium | Medium | Low | Events, collection, trading, roleplay; cohorts private |
+| 2 | Brookhaven RP | High | Medium | Medium | Low | Social sandbox, identity, homes; cohorts private |
+| 3 | Blox Fruits | High | Medium | Medium | Low | Long progression, mastery, trading; cohorts private |
+| 4 | Murder Mystery 2 | High | Medium | Medium | Low | Short rounds, social deduction, collection; cohorts private |
+| 5 | Grow a Garden | High | Medium | Medium | Low | Growth timers, collection, garden visits; cohorts private |
+| 6 | Steal a Brainrot | High | Medium | Medium | Low | Steal/defend loop, collection, rivalry; cohorts private |
+| 7 | 99 Nights in the Forest | High | Medium | Medium | Low | Cooperative survival, night escalation; cohorts private |
+| 8 | DOORS | High | Medium | Medium | Low | Random encounters, mastery, lore; cohorts private |
+| 9 | Dress to Impress | High | Medium | Medium | Low | Theme rotation, self-expression, voting; cohorts private |
+| 10 | Fisch | High | Medium | Medium | Low | Collection index, rare catches, gear; cohorts private |
+| 11 | Jailbreak | High | Medium | Medium | Low | Skill, collection, seasonal progression; cohorts private |
+| 12 | Royale High | High | Medium | Medium | Low | Fashion collection, events, identity; cohorts private |
+| 13 | Tower of Hell | High | Medium | Medium | Low | Mastery, short attempts, competition; cohorts private |
+| 14 | BedWars | High | Medium | Medium | Low | Ranked goals, team coordination; cohorts private |
+| 15 | Piggy | High | Medium | Medium | Low | Chapter completion, lore, secrets; cohorts private |
+| 16 | MeepCity | High | Low | Medium | Low | Social graph, home identity; cohorts private |
+| 17 | Welcome to Bloxburg | High | Medium | Medium | Low | Creative projects, skill progression; cohorts private |
+| 18 | Work at a Pizza Place | High | Low | Medium | Low | Job rotation, home progression; cohorts private |
+| 19 | Natural Disaster Survival | High | Low | Medium | Low | Random hazards, short repeat rounds; cohorts private |
+| 20 | Arsenal | High | Medium | Medium | Low | Skill mastery, maps, cosmetic collection; cohorts private |
+| 21 | RIVALS | High | Medium | Medium | Low | Ranked skill, party play; cohorts private |
+| 22 | Blade Ball | High | Medium | Medium | Low | Reaction skill, short rounds, abilities; cohorts private |
+| 23 | Evade | High | Medium | Medium | Low | Rescue, randomized threats, co-op; cohorts private |
+| 24 | Rainbow Friends | High | Low | Medium | Low | Chapter progression, group reactions; cohorts private |
+| 25 | The Mimic | High | Low | Medium | Low | Narrative chapters, secrets, co-op; cohorts private |
+| 26 | The Strongest Battlegrounds | High | Medium | Medium | Low | Combat mastery, rivalry, spectators; cohorts private |
+| 27 | Shindo Life | High | Medium | Medium | Low | Random collection, power growth, clans; cohorts private |
+| 28 | All Star Tower Defense | High | Medium | Medium | Low | Unit collection, optimization, event cycles; cohorts private |
+| 29 | Tower Defense Simulator | High | Medium | Medium | Low | Difficulty ladder, units, teamwork; cohorts private |
+| 30 | Pet Simulator 99 | High | Medium | Medium | Low | Collection completion, rarity, upgrades; cohorts private |
+| 31 | Anime Adventures | High | Medium | Medium | Low | Unit collection, team optimization; cohorts private |
+| 32 | Anime Defenders | High | Medium | Medium | Low | Summons, evolution, timed events; cohorts private |
+| 33 | Blue Lock: Rivals | High | Medium | Medium | Low | Competitive mastery, unlocks, teams; cohorts private |
+| 34 | Bee Swarm Simulator | High | Medium | Medium | Low | Quest chains, collection, compounding upgrades; cohorts private |
+| 35 | Dandy's World | High | Medium | Medium | Low | Run variety, character collection, team roles; cohorts private |
+| 36 | Forsaken | High | Medium | Medium | Low | Asymmetric rounds, mastery, collection; cohorts private |
+| 37 | The Forge | High | Medium | Medium | Low | Crafting goals, gear chase, resource loop; cohorts private |
+| 38 | Phantom Forces | High | Medium | Medium | Low | Skill mastery, arsenal unlocks; cohorts private |
+| 39 | Escape Tsunami for Brainrots! | High | Medium | Medium | Low | Hazard escalation, collection, repeat runs; cohorts private |
+| 40 | Steal An Egg | High | Medium | Medium | Low | Collection, risk, social rivalry, live events; cohorts private |
+| 41 | Mining Simulator 2 | High | Low | Medium | Low | Resource ladder, collection, zone unlocks; cohorts private |
+| 42 | Murderers VS Sheriffs | High | Low | Medium | Low | Role variation, fast rounds, social play; cohorts private |
+| 43 | Hypershot | High | Low | Medium | Low | Skill ceiling, ranked goals, short matches; cohorts private |
+| 44 | Speed Run 4 | High | Low | Medium | Low | Personal bests, route mastery; cohorts private |
+| 45 | Restaurant Tycoon 2 | High | Medium | Medium | Low | Business expansion, creative investment; cohorts private |
+| 46 | Theme Park Tycoon 2 | High | Low | Medium | Low | Long creative projects, park sharing; cohorts private |
+| 47 | Build A Boat For Treasure | High | Low | Medium | Low | Creative experimentation, shared builds; cohorts private |
+| 48 | Mad City | High | Low | Medium | Low | Role choice, vehicle collection, pursuits; cohorts private |
+| 49 | Epic Minigames | High | Medium | Medium | Low | Round variety, leaderboards, social competition; cohorts private |
+| 50 | Survive the Killer! | High | Medium | Medium | Low | Role variety, rescue, collection, round replay; cohorts private |
+
+**Important:** "Low creator coverage confidence" means a dated, comparable creator sample has not yet been collected. It does not mean a game has few creators. "Medium monetization confidence" means the broad monetization pattern is identified, not that every current offer or price was independently checked on 26 Dec 2026.
+
+### Repeatable creator-coverage sampling protocol
+For each title, capture a same-date sample and preserve the search terms, region, account state and result order:
+1. YouTube long-form: top 20 relevant videos published in the last 30 days; record channel, title, date, views, length, format and sponsorship disclosure.
+2. YouTube Shorts: top 20 relevant Shorts published in the last 30 days; keep separate from long-form.
+3. TikTok: top 20 relevant posts in the last 30 days; record creator, date, views, likes, comments, shares and format when visible.
+4. Persistence: repeat for 7-, 30- and 90-day windows; report medians and top-creator concentration rather than summing incomparable views.
+5. Creator concentration: estimate top-3 and top-10 share of sampled views. This measures sample concentration, not total platform market share.
+6. Content fit: tag each item as tutorial, challenge, reaction, update, roleplay/story, rare reveal, skill highlight, social experiment or livestream clip.
+
+### Repeatable update-cadence audit
+For each title, record the last 10 dated official update entries (not social posts), calculate median days between updates, identify major vs minor patches, and annotate event-only periods. Do not call a game "weekly updated" based on a single burst of event posts. If official changelogs are unavailable, mark the field unknown rather than guessing.
+
+### Monetization audit checklist
+Record current pass catalog, developer products, subscriptions, private-server price/access, paid access, cosmetic/avatar sales, paid convenience, randomized items, and any competitive power sold. Capture item name, price, purchase repeatability, gameplay effect and date checked. Roblox's current platform documentation distinguishes one-time passes from repeatable Developer Products and supports subscriptions and private servers; these platform options do not prove a specific title uses them.
+
+### Current Roblox monetization references
+- Monetization overview: https://create.roblox.com/docs/production/monetization
+- Passes: https://create.roblox.com/docs/production/monetization/passes
+- Developer Products: https://create.roblox.com/docs/production/monetization/developer-products
+- Subscriptions: https://create.roblox.com/docs/production/monetization/subscriptions
+- Private servers: https://create.roblox.com/docs/production/monetization/private-servers
+
+### Research status
+- Comparative loop/social/retention-mechanic synthesis: completed for 50 titles.
+- Live concurrent-player snapshot: captured 26 Dec 2026 in the section above.
+- Exact last-10-update cadence audit for all 50: not yet completed.
+- Current item-by-item monetization catalog and price audit for all 50: not yet completed.
+- Dated YouTube long-form/Shorts and TikTok top-20 samples for all 50: not yet completed.
+- Title-specific D1/D7/D30 retention: private unless a developer has disclosed it.
