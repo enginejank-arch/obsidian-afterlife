@@ -292,3 +292,12 @@ See `04 - Research/24 - Match Initialization and Shutdown Fencing Static Review.
 - [ ] Preserve verified arrival as authoritative against stale failure/retry callbacks.
 
 See `04 - Research/25 - Retry Lease Clock Semantics and Recovery Ownership Static Review.md`. Static review only; no source changes or tests.
+
+
+### Profile and role-selection fencing review — 2026-12-26
+- [ ] SESSION-003: profile loading marker is keyed only by UserId; stale workers can clear a reconnect's loading marker. Fence every post-yield action by worker token and exact Player instance.
+- [ ] DATA-005: profile renew/release compare JobId only; exact durable lease token/generation and Player-instance ownership are required.
+- [ ] ROLE-005: Retryable role-selection claims can be reclaimed without fencing an earlier pending worker; stale finalization/reset can mutate successor state.
+- [ ] ROLE-006: two-key role-history saga lacks an independent durable reconciliation owner for abandoned Pending records.
+
+See `04 - Research/26 - Profile Worker and Role Selection Fencing Static Review.md`. Static review only; no source changes or tests.
