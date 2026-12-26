@@ -48,3 +48,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[16 - Configuration and Product Decision Static Review]] — provisional readiness, match timers, invite/rate limits, retry budgets, no-vote behavior, and place ID gates.
 
 - [[17 - Role Assignment and History Static Review]] — two-key role selection recovery, durable selection idempotency, pending-claim recovery, and finalization retention.
+
+- [[18 - Match Runtime Reward and Monetization Static Review]] — MatchPlace bootstrap gap, startup cancellation, immutable reward idempotency, settlement visibility, empty monetization catalog, objective adapter/content dependencies, and process-restart transfer recovery.
