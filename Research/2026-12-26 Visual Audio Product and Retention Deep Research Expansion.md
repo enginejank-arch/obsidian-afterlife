@@ -332,3 +332,16 @@ These studies add academic evidence beyond platform trend reporting. They inform
 - *Environmental audio complexity and players' progression* (2026): https://uu.diva-portal.org/smash/get/diva2%3A2072341/FULLTEXT01.pdf
 - Mendonça & Korshunova (2020), *Surround Sound Spreads Visual Attention*: https://doi.org/10.1145/3411109.3411118
 - *Impact of Visual and Sound Orchestration on Physiological Arousal and Tension in a Horror Game* (2021): https://doi.org/10.1109/TG.2020.3006053
+
+
+## 10. Q3 2026 platform discovery and cross-device refresh
+
+A dated addendum is recorded in [[2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]]. It adds:
+- Roblox's August 2026 rollout emphasizing long-term retention and sustainable monetization together, plus Q3 2026 recommendation personalization using age-cohort data.
+- The organic RFY acquisition boundary from Roblox's Discovery FAQ.
+- GameAnalytics' cross-device player coverage (44% PC+mobile, 40.76% PC-only, 11.55% mobile-only in its broad 17,000+ integrated-game pool) and separate large-game session context (median 9.8 minutes; 1.56 sessions/player/day in 500+ 1M+ MAU games).
+- Roblox adaptive design and hardware test guidance, translated into input-switch, screen orientation, phone-speaker and headphone acceptance checks.
+
+**Design implication:** visual/audio products should be input-adaptive and hardware-tested, not merely labeled “mobile compatible.” Critical state and threat information must remain consistent through input/display changes and must never depend on stereo headphones or high-end rendering.
+
+**Retention implication:** add dated recommendation-measurement epochs and mutually exclusive RFY-organic versus non-RFY first-touch acquisition cohorts. Keep all platform-level data separate from AFTERLIFE telemetry. The game has no verified live retention outcomes in this research.
