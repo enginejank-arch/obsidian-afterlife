@@ -872,3 +872,8 @@ Added [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Rec
 ## 2026-12-26 — Source-of-truth register completed
 
 Added [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] and indexed it in Architecture and Deep Research Navigation. It maps committed modules, missing systems, canonical contract authority, source/contract conflicts and owner-only decisions. Next dependency-ordered task: reconcile MatchBackend/MatchRecordRepository while preserving the existing MatchBackend facade and current durable key/schema in the proposed Phase A. No game source changes or tests.
+
+
+## 2026-12-26 — P0-A transfer persistence reconciliation
+
+Added [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]]. Updated the MatchBackend, MatchRecordRepository and MatchArrivalService API contracts: MatchBackend remains the public facade, MatchRecordRepository is the sole private durable writer, and MatchArrivalService calls the facade rather than the repository directly. Phase A preserves the current store/key/schema; Phase B migration remains a separate owner decision. Source code remains unchanged.
