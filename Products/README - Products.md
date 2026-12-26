@@ -10,7 +10,7 @@
 - [[Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]] — production briefs and QA criteria.
 
 ## Historical / supporting specifications
-- [[Products/AFTERLIFE Visual and Audio Product Specification Pack]] — earlier/broader specification pack; consult the current specifications first.
+- [[Products/AFTERLIFE Visual and Audio Product Specification Pack]] — retained detailed supporting pack; not the current authority. Where wording or status differs, use the newer current specifications and owner decisions.
 - [[Products/AFTERLIFE Visual and Audio Product Specifications]] — current specification authority for the selected 12 candidate packages.
 - [[Research/AFTERLIFE Product Validation Swarm Workboard]] — validation workstream tracking.
 - [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — hypotheses, metrics and experiment design.
