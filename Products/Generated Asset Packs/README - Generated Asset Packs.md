@@ -18,6 +18,8 @@
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Weather Phase Visual Transition Asset Batch 022]] — eight proposed visual asset families for storm-cloud silhouettes, restrained rain, roof runoff, damp materials, low-density mist, wind accents, optional lightning presentation and accessibility fallbacks; written specs only.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Warm Shelter and Cold Exterior Lighting Asset Batch 023]] — seven proposed lighting-art asset families for warm shelter pools, cool exteriors, doorway transitions, practical fixtures, window spill, landmark restraint and accessibility review; written specs only.
 
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Shared Door Gate and Hatch Component Model Batch 022]] — proposed reusable door, gate and hatch model families with open/closed silhouette rules, shared anchors, material guidance and strict map/gameplay boundaries; written specifications only.
+
 ## 3D model families
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Character Model Generation Batch 004]]
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environment Landmark Model Generation Batch 005]]
