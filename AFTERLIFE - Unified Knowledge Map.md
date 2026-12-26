@@ -50,6 +50,8 @@ Current shared-system registry entries SH-001–SH-007 are governance foundation
 ### Project 001 — AFTERLIFE
 - Project home: [[Games/Project 001 - AFTERLIFE/README - Project 001]].
 - Specification index: [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]].
+- Shared-system adoption: [[Games/Project 001 - AFTERLIFE/Adopted Shared Systems]].
+- Decisions and risks: [[Games/Project 001 - AFTERLIFE/Decisions and Risks]].
 - Game design: [[02 - Game Design/README - Game Design]].
 - Technical architecture: [[Architecture/README - Architecture]].
 - API contracts: [[API Contracts/README - API Contracts]].
