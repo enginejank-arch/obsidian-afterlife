@@ -13,7 +13,7 @@ This contract closes the integration gap between MatchService, MapLoader, RoleSe
 
 The reviewed main-branch tree contains contracts for MatchService, MatchArrivalService, MatchPlaceBootstrap, MapLoader, RoleService, ObjectiveService, InventoryService and MatchRecordRepository.
 
-The following required contracts were absent from that tree and remain missing artifacts: ResourceService, ThreatService, RewardService, ShelterService, CraftingService, MatchResults/return-to-hub integration, EconomyService and ReceiptHandler. References to these names elsewhere do not prove that their contracts or modules exist.
+The following contracts have since been authored as proposed design artifacts: ResourceService, ThreatService, RewardService, ShelterService, CraftingService, MatchResults/ReturnToHub and EconomyService/ReceiptHandler. PlayerDataService is now also specified. None of these documents proves a source module exists or is operational.
 
 ## 3. Single-owner responsibility map
 
@@ -193,3 +193,45 @@ Proposals, not approved requirements:
 - [ ] Production approval.
 
 AFTERLIFE — One match state machine. Explicit service ownership. No hidden readiness assumptions.
+
+
+---
+
+## 14. Continuation update — new domain contracts and platform research (2026-12-26)
+
+New proposed contracts now present in the repository:
+- [[ShelterService - API Contract]] — placement reservation, structure lifecycle, damage, repair, protection snapshots and match cleanup.
+- [[CraftingService - API Contract]] — versioned recipe definitions, operation states, inventory atomicity and recovery.
+- [[PlayerDataService - API Contract]] — profile schema, single-session ownership, stale-session fencing, profile transactions, migration and shutdown.
+- [[MatchResults and ReturnToHub - API Contract]] — immutable result envelope, reward ordering and per-player partial-return reconciliation.
+
+Research synthesis added:
+- [[2026-12-26 AFTERLIFE Platform Product and Systems Research]] records official Roblox platform evidence and AFTERLIFE design implications for discovery, horror category interest, server authority, persistent player data, reserved-server routing, developer products, analytics and instance streaming.
+
+### Integration gaps exposed by authoring
+
+1. **Inventory atomic transaction API:** InventoryService currently exposes AddItem/RemoveItem-style operations. Crafting and shelter placement need a single idempotent multi-input/multi-output transaction or an explicitly designed compensation protocol. Sequential remove-then-add calls are not an acceptable atomicity guarantee.
+2. **Profile owner integration:** PlayerDataService, EconomyService, ReceiptHandler, RewardService, RoleService and Bootstrap need one consistent profile readiness, transaction, session release and receipt callback lifecycle.
+3. **Durable result/return records:** MatchResults/ReturnToHub must reconcile record ownership and keys with MatchRecordRepository and MatchBackend; no helper service may write the repository's private records directly.
+4. **Map content manifests:** Both maps still need exact versioned objective graphs, resource node definitions, shelter regions, recipes, threat ability catalogs, required assets, streaming classifications, audio/lighting profiles and mobile budgets.
+5. **Owner decisions:** partial initial arrival, partial return, private party continuity, closed lobby retention, notification shutdown, durable record retention, PlaceIds and V1 catalog/pricing remain open.
+
+### Updated next design sequence
+
+P0:
+- Reconcile LobbyService/MatchBackend/MatchRecordRepository identity and transfer recovery tuple semantics.
+- Reconcile MatchResults/ReturnToHub with durable record ownership and return API.
+- Define owner decision brief for partial roster and return policies; do not decide on the owner's behalf.
+- Add InventoryService atomic transaction contract and reconcile it with CraftingService/ShelterService.
+- Reconcile PlayerDataService with Bootstrap, EconomyService, ReceiptHandler and RewardService.
+
+P1:
+- Author exact map manifests and objective graphs for Forgotten Valley and Hollow Forest.
+- Author resource node, shelter/buildable, recipe, threat ability and item catalogs.
+- Define analytics event dictionary, operational incident taxonomy and privacy/retention matrix.
+
+P2:
+- Complete mobile-first UI/HUD, onboarding, accessibility, art/animation/audio state libraries and creator-safe post-match summary design.
+- Continue dated Top 50 shop/update/creator audit with exact URLs, dates and evidence confidence.
+
+**No source code was authored. No tests, playtests, Studio execution or deployment were performed.**
