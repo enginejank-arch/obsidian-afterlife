@@ -55,3 +55,5 @@ Prioritize concepts with: (a) an understandable 5-second hook, (b) a satisfying 
 - [[2019-2026 Roblox YouTube TikTok Trend Intelligence]] (additional historical anchors from 2019–2026)
 
 - [[2026-12-26 Current Market Signals and Top 50 Audit Sprint]] (dated Roblox/YouTube/TikTok evidence, current ranking caveats, creator sampling protocol and remaining audit queue)
+
+- [[2026-12-26 Platform Trend Deep Dive - Roblox Breakout Volatility and Creator Distribution]] (quantified 2025 breakout volatility, 2026 Roblox scale/genre signals, YouTube Roblox culture, TikTok reach and retention funnel)
