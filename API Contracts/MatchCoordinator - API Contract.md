@@ -555,3 +555,12 @@ MatchCoordinator must explicitly handle Completed, NotLaunched, Launched, Partia
 RetryFailedPlayers must be invoked only when the backend snapshot includes eligible per-player definitive failure identities. MatchCoordinator must not infer those identities from local state.
 
 The current source does not return Partial from ReconcileTransfer, despite the existing contract vocabulary. The exact proposal is in [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]].
+
+
+---
+
+## Source reconciliation addendum — 2026-12-26
+
+Current source runs bounded start and transfer watchers. On watcher exhaustion it logs and clears local watcher state; no durable escalation or startup recovery scan is implemented. RetryLimitReached is treated as resolved, potentially leaving LobbyService in Transferring without a terminal completion/abort. Coordinator Destroy clears local prepared/snapshot/watcher caches while preserving backend records. A replacement coordinator has no source-established pending-record enumeration/recovery path. A NotLaunched status without local prepared cache can stop the watcher rather than reconstructing the prepared match. Watcher cleanup uses operation keys but lacks per-watcher generation fencing.
+
+Target contract must define durable recovery ownership, server-restart enumeration, terminal partial-transfer policy, and operator escalation. Do not claim bounded watchers provide durable recovery.
