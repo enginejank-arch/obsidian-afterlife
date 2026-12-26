@@ -26,31 +26,38 @@
 9. **Durability/integration risks:** MatchBackend and MatchRecordRepository ownership/tuple semantics require reconciliation; disconnected-player reward durability conflicts with profile-session release; the result/reward/return outbox and pre-start roster-loss policies require final cross-contract alignment.
 10. **No runtime claims:** this is a static, repository-based design checkpoint. Nothing in this note means the game has compiled, run, been tested, or is ready for players.
 
-### Ordered continuation queue
+### Ordered continuation queue — refreshed after source/Vault reconciliation
 
-The order below is dependency-driven. Each task is design/reconciliation only under the current directive.
+All tasks below remain design/research only under the current directive. "Design complete" means the Vault artifact and contract reconciliation exist; it does not mean owner approval, source implementation or runtime readiness.
 
-| Order | Priority | Work package | Required output / exit condition |
-|---:|---|---|---|
-| 1 | P0 | Establish one source-of-truth register | Record each system's owner, contract version, source status, evidence link, unresolved conflict and owner approval state. Preserve committed code as evidence; do not claim runtime behavior. |
-| 2 | P0 | Reconcile MatchBackend and MatchRecordRepository | One durable record writer/owner; canonical identity, transfer/reconciliation tuples, partial arrival, expiry and restart recovery. Preserve unknown/uncertain outcomes. |
-| 3 | P0 | Finalize MatchPlace dependency/readiness design | Constructor dependency matrix for every existing/missing service; consumer-before-producer event order; readiness gates; startup failure and reverse shutdown sequence; pre-start roster-loss state. |
-| 4 | P0 | Align profile ownership, rewards and receipts | PlayerDataService/profile lease fencing, reward outbox, disconnected-player grant recovery, receipt callback ownership and shutdown drain; no duplicate writers or speculative release. |
-| 5 | P0 | Reconcile match result and return records | Immutable result fingerprint/version, per-player reward grant, partial return ledger, idempotent replay and recovery using the canonical backend owner. |
-| 6 | P0 | Reconcile gameplay transaction contracts | Inventory atomic transaction envelope and exact result tuples aligned across resource collection, crafting, shelter placement/repair and objective event ingestion. Pending/Unavailable remain uncertain. |
-| 7 | P0 | Preserve and complete owner-decision brief | Explicit alternatives and consequences for disconnect/rejoin, partial roster/return, retention/expiry, shutdown budgets, survivor victory, reward values, private party continuation, PlaceIds and personal housing V1 scope. Do not select for the owner. |
-| 8 | P1 | Author versioned map/content manifests | Align both map manifests to MapLoader/ObjectiveService schema; objective graph, resource nodes, shelter regions, item/recipe/buildable catalog, threat abilities, stable interaction marker IDs and streaming classes. Exact balances/assets remain TBD until approved. |
-| 9 | P1 | Specify threat/combat/survivor/escape | Single owner per state/effect; threat ability telegraphs and counterplay; combat effect ledger; individual escape; survivor status transitions and disconnect/rejoin interaction. No numeric balance invented. |
-| 10 | P1 | Complete client/shared experience design | Client snapshot/intent protocol, remote schema, input action map, screen/HUD state matrix, accessibility, camera, audio/captions and animation-state contracts. Keep hidden threat/player data server-only. |
-| 11 | P1 | Complete fair monetization/economy design | Cosmetic-first catalog specification, entitlement and receipt ledger fields, refund/support flow, analytics, privacy, kill switches and pricing research. Do not add fake IDs or pay-to-win advantages. |
-| 12 | P1 | Complete operations/analytics design | Event dictionary, privacy/retention matrix, correlation IDs, incident taxonomy, recovery runbook, config/version governance and rollback plan. |
-| 13 | P2 | Expand evidence-backed content and production pipeline | Continue dated competitor/update/creator research only where the Vault has coverage gaps; translate strongest ideas into map-specific asset briefs and production dependencies without duplicating existing idea banks. |
-| 14 | Release gate | Record human-playtest entry criteria | Keep human playtesting blocked until a complete, operational, monetized V1 has been separately implemented and verified by authorized humans. This design-only checkpoint does not satisfy that gate. |
+| Order | Priority | Work package | Current design/research status | Remaining blocker |
+|---:|---|---|---|---|
+| 1 | P0 | Source-of-truth register | Design complete; 19 committed server service modules, bootstraps, Rojo mappings, missing systems and contract authorities mapped | Owner approvals and future source implementation |
+| 2 | P0 | MatchBackend/MatchRecordRepository | Phase A single-writer/facade design and exact transfer tuples recorded; MatchArrivalService facade path reconciled | Owner approval of facade/migration/retention and future implementation |
+| 3 | P0 | MatchPlace dependency/readiness | Exact constructor matrix, event order, readiness gates, pre-start roster loss and shutdown design recorded | Owner policy approval and future implementation |
+| 4 | P0 | Profile ownership/rewards/receipts/shutdown | Lease token/generation, per-user FIFO, fingerprints, offline grant and single shutdown owner designed | Lease/queue/retry/retention budgets and owner approval |
+| 5 | P0 | Immutable result/reward/return | MatchResultsRepository aggregate, exact finalization tuple, ReturnTransferBackend and ReturnArrivalService contracts drafted | Destination/party/retry policy and owner approval |
+| 6 | P0 | Gameplay transaction contracts | Inventory/Resource/Crafting/Shelter/Objective/TrustedInteraction tuples and sagas normalized | Numeric/catalog policy and owner approval |
+| 7 | P0 | Owner-decision brief | Consolidated 59-decision register created | Human approval; no unilateral decisions |
+| 8 | P1 | Map/content manifests | Research/91 YAML source crosswalk, compiler/catalog contract and item/buildable ambiguity register created | Owner IDs, catalog values, assets and map authoring |
+| 9 | P1 | Threat/combat/survivor/escape | Exact ability/effect/participant/escape tuples and domain owners reconciled | Victory/disconnect/downed/revive policies and numeric balance |
+| 10 | P1 | Client/shared experience | RequestId/OperationId protocol, response/snapshot envelopes, 17 screens, HUD and accessibility reconciled | Owner protocol approval and future client/shared source |
+| 11 | P1 | Monetization/economy | Cosmetic-first fairness, receipt fingerprints, catalog governance and empty-catalog truth documented | Real Creator Hub IDs, product/grant/pricing approval |
+| 12 | P1 | Operations/analytics/privacy | Event dictionary, analytics limits, privacy, support, kill switches and incident design documented | Owner retention/access/budget approvals and operational implementation |
+| 13 | P2 | Evidence-backed content pipeline | Competitor update/creator evidence refreshed; existing Top 50 and 1,000-item idea banks preserved | Remaining creator/shop/catalog gaps and asset production approvals |
+| 14 | Release gate | Human playtest entry | G1–G9 readiness gates and hard playtest entry criteria documented | Complete operational/monetized V1, authorized verification and explicit owner gate opening |
 
-### Current next actionable item
+### Current next actionable work
 
-Proceed with **Order 1: source-of-truth register**, then Order 2: MatchBackend/MatchRecordRepository single-writer reconciliation. Existing work in Research/66, 84–89 and the corresponding Vault architecture/contracts must be reconciled rather than duplicated. Record exact source paths and contract versions, identify conflicts line-by-line, and preserve every owner-only decision as unresolved.
+Continue non-blocked research/design in dependency order:
+1. Close remaining creator and shop/catalog evidence gaps in Research/94/96 and the new competitor evidence refresh.
+2. Complete the crosswalk from approved item/recipe/buildable/ability catalogs to both map manifests without inventing values.
+3. Continue asset dependency/production briefs using existing registries and IDs.
+4. Audit source/contract drift for each remaining required service and keep the source-of-truth register current.
+5. Refresh release gates whenever a design dependency changes.
 
+Owner-only decisions remain pending. Do not stop to ask for them unless a concrete error or required human input blocks the next non-blocked task. Never promote a proposal to approved or implementation-ready without the owner.
+ 
 ### Governance
 
 - Vault repository is the target for this phase. Game source repository is read-only evidence for this checkpoint.
