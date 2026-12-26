@@ -227,3 +227,25 @@ The durable reward outbox requires profile-side GrantId + payload fingerprint to
 Shutdown: one coordinator freezes new mutations, drains in-flight per-user queues, preserves unresolved receipt/result/outbox obligations and releases each profile only with its matching token. Roblox BindToClose has a 30-second hard wait; internal drain budget must leave headroom. See [[Profile Lease Fencing Ordered Persistence and Shutdown Design]].
 
 No source implementation, tests or race reproduction performed.
+
+
+---
+
+## Durable reward grant API — proposed revision 1.1
+
+The outbox dispatcher must call a profile-owner API with the currently connected Player instance and immutable grant envelope:
+
+`ApplyDurableRewardGrant(player, grantEnvelope)`
+
+The service derives UserId from the Player instance and validates the active local session record. UserId alone is not write authority. The operation is serialized through the same per-user queue as receipt grants, spends, saves and lease renewal.
+
+The profile UpdateAsync transform must verify:
+- current local Player instance is still the exact active session;
+- local LeaseToken/acquisition generation matches;
+- durable SessionLock JobId and LeaseToken match;
+- current lease expiry has not elapsed;
+- GrantId and canonical payload fingerprint are valid.
+
+The grant delta and tombstone are committed in one profile-key update. A duplicate GrantId with matching fingerprint returns AlreadyApplied and original profile revision. A duplicate GrantId with a different fingerprint returns Conflict. If persistence is uncertain, return Pending/Unavailable; do not acknowledge the outbox.
+
+A departed participant is not granted by calling this API with a bare UserId. The durable outbox remains queued until a future authorized profile session can apply it.
