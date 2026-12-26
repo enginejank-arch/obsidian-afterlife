@@ -137,3 +137,6 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## HUD field intelligence concept pack — 26 December 2026
 - [[Design/Client/AFTERLIFE HUD Concepts - Field Intelligence and Moment-to-Moment Clarity]] — eight additional concepts covering environmental evidence, noise/exposure feedback, hazard forecasting, quick-use loadouts, nonverbal team pings, escape commitment, personal condition changes and reconnect reconciliation. Proposal only; conditional on approved gameplay rules and authoritative data contracts.
+
+## HUD tactical readability and team flow concept pack — 26 December 2026
+- [[Design/Client/AFTERLIFE HUD Concepts - Tactical Readability and Team Flow]] — eight additional concepts covering threat telegraphs, objective ownership/handoff, contextual interactions, team separation awareness, objective dependencies, phase transitions, shared-resource commitment and alert prioritization. Proposal only; conditional on approved mechanics, authoritative state and fairness/accessibility review.
