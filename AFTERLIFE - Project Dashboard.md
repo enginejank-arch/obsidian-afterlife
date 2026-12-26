@@ -107,8 +107,10 @@ Accent palette: ember orange, warm amber, muted red, and pale moonlight.
 - [~] WaitingRoomServer strict remote adapter and WaitingRoomBootstrap committed; startup is blocked until both published PlaceIds are configured.
 - [~] MatchArrivalService and MatchPlaceBootstrap committed; source place, universe, roster, and reserved-server identity are validated.
 - [x] RoleService and RoleHistoryStore committed; per-user compare-and-commit and per-match idempotency are implemented but not wired into MatchPlace runtime.
-- [~] MatchService phase machine and MapLoader committed; ObjectiveService, RewardService, actual map assets, and runtime integration remain incomplete.
-- [ ] Threat gameplay, objectives, inventory, resources, shelters, persistence, rewards, and monetization implemented.
+- [~] MatchService, MatchRuntimeService, MapLoader, and ObjectiveService committed; full runtime is not wired because reward policy, disconnect policy, and map assets are unresolved.
+- [x] PlayerDataService and PlayerProfileSessionService committed and wired into both place bootstraps.
+- [~] RewardService and MonetizationService committed; reward formulas and actual Creator Hub product/pass IDs are still missing. Monetization catalog is intentionally empty.
+- [ ] Threat gameplay, inventory, resources, crafting, shelters, full map objectives, and return-to-lobby flow implemented.
 - [ ] First playable multiplayer prototype completed.
 
 9. Current Development Phase
@@ -117,11 +119,11 @@ Phase 1 — Multiplayer Foundation
 
 The immediate goal is to establish a reliable multiplayer foundation before building the complete maps or advanced gameplay systems.
 
-Next milestone: finish partial-arrival recovery and wire RoleHistoryStore, RoleService, MapLoader, and MatchService into MatchPlace. Then implement ObjectiveService, RewardService, both map gameplay loops, player profile persistence, economy, and idempotent monetization. Both published PlaceIds remain hard startup gates.
+Next milestone: complete partial-arrival recovery, author both map assets, approve reward and disconnect policies, and wire MatchRuntimeService with the complete dependency graph. Then implement Warden/Disaster Controller gameplay, inventory/resources/crafting/shelters, progression, return flow, and populate the monetization catalog with verified published product IDs. Both published PlaceIds remain hard startup gates.
 
 ---
 
 Implementation repository: https://github.com/enginejank-arch/Afterlife
-Current code also includes RoleHistoryStore, MapLoader, and MatchService. These source modules are committed but not all are wired into the runtime bootstrap. See the implementation repository commit history for exact revisions.
+Current code also includes RoleHistoryStore, MapLoader, ObjectiveService, MatchService, MatchRuntimeService, PlayerDataService, PlayerProfileSessionService, RewardService, and MonetizationService. The profile and receipt services are wired into both bootstraps; the match gameplay dependency graph is not yet wired. See the implementation repository commit history for exact revisions.
 
 AFTERLIFE — The danger is controlled by another player.
