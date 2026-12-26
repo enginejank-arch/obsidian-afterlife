@@ -231,3 +231,14 @@ The current source AwardMatchRewards mutable-snapshot method is legacy and does 
 The V1 durable authority for result, reward plan, grant delivery and per-player return is MatchResultsRepository's per-MatchId aggregate. RewardService claims and updates GrantDeliveryLedger through MatchResultsRepository; it does not write a separate authoritative RewardOutboxRepository. The separately drafted RewardOutboxRepository contract is an alternative/future materialization only and must not become a competing source of truth.
 
 See [[../API Contracts/MatchResultsRepository - API Contract]] and [[../Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]].
+
+
+---
+
+## RewardPolicy calculation vs RewardService delivery boundary — proposed revision 1.7
+
+**Status:** Proposed; owner approval pending.
+
+RewardPolicy is a pure versioned calculator invoked during MatchResultsService result finalization to build the immutable RewardPlan. RewardService does not recalculate from mutable MatchService snapshots and does not own the immutable plan. RewardService owns delivery only: claim GrantDeliveryLedger entries from MatchResultsRepository, apply through PlayerDataService under a valid lease, then mark Applied after profile-side GrantId/fingerprint confirmation.
+
+This boundary follows source Research/88 and prevents a second calculation or mutable snapshot from changing the grant plan after result finalization.
