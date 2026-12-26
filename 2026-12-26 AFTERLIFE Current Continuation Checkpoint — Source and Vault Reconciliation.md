@@ -170,3 +170,8 @@ Added [[Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production M
 ### P0 lobby foundation/map voting reconciliation
 
 Added [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] and [[API Contracts/MapVoteService - API Contract]]. Updated lobby/config/bootstrap contract addenda. Static review confirms one initial lobby vote implementation, random tie-break, no-vote leaves MapId unset, and delayed finalize is not bound to VoteId/VoteRevision. ReadinessPolicy AllReady and timing/rate-limit/recovery values remain provisional. No source edits or tests.
+
+
+### P0-B role history persistence ownership correction
+
+Added [[Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation]] and [[API Contracts/RoleHistoryStore - API Contract]]. Corrected RoleService to depend on RoleHistoryStore rather than PlayerDataService. Dedicated fairness history uses per-user versioned records and per-match selection claims; its retention/cleanup is separate from profile lease/queue ownership.
