@@ -505,3 +505,14 @@ Important: This is a proposed API contract and design revision, not an operation
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+
+---
+
+## Current-source single-writer and transfer-attempt audit — 2026-12-26
+
+Source Research/85 is the source-aligned design reference. MatchBackend currently constructs AFTERLIFE_MatchTransfers_v1, uses L_{LobbyId}, performs direct UpdateAsync and owns all transfer state transitions. No MatchRecordRepository source module exists. This conflicts with the contract's sole-repository ownership requirement.
+
+Required first migration phase: keep MatchBackend public API stable, extract all DataStore/key/UpdateAsync/queue/retry logic into MatchRecordRepository as the sole writer, preserve existing L_ schema, and do not dual-write. Later MatchId-keyed immutable attempts and LobbyId pointer require staged multi-key recovery and owner approval.
+
+Also required: per-key ordered queue; stable RecordRevision; attempt-scoped TeleportInitFailed correlation using TeleportOptions; per-player arrival/failure monotonicity; LaunchUnknown state; partial-arrival recovery; no blind full relaunch.
