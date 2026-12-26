@@ -95,3 +95,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P0-E immutable result, reward and return aggregate — 26 December 2026
 - [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] — reconciles MatchService's mutable reward path with a single MatchResultsRepository aggregate and per-player return ledger. Proposed only.
+
+
+## P0-E exact result finalization and return transfer tuples — 26 December 2026
+- [[Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]] — MatchService phase commit, immutable result/reward plan, grant delivery and destination-confirmed per-player return APIs. Proposed only.
