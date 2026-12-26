@@ -274,3 +274,8 @@ The current bootstrap's cleanup callback does not provide this full lifecycle.
 ## Result/reward/return aggregate owner correction — 26 December 2026
 
 Use MatchResultsRepository as the single durable owner of Result + RewardPlan + GrantDeliveryLedger + ReturnLedger. Do not construct a separate authoritative RewardOutboxRepository in the V1 graph. The separate outbox document is a future alternative only. MatchRecordRepository remains the initial Lobby-to-Match transfer owner. Return transport remains a separate adapter/facade design decision; see [[2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]].
+
+
+## Additional required service owners — 26 December 2026
+
+The source-aligned graph also includes the existing proposed [[../API Contracts/MapHazardService - API Contract]] as the sole environmental state owner, [[../API Contracts/TrustedInteractionAdapter - API Contract]] as the client/world interaction trust boundary and [[../API Contracts/PingService - API Contract]] for voice-independent team pings if enabled by the map manifest. They remain missing source modules. A generic UseItemCoordinator is not authorized until item-use effects and their domain owners are approved; remote protocol ItemUse must fail closed without a registered definition.
