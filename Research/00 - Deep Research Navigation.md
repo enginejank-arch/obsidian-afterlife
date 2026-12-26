@@ -45,3 +45,5 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 - [[2026-12-26 Maximum Research Swarm Synthesis]] — workstream inventory, existing 1,000-item libraries, priority findings, research gaps and next swarm cycle.
 
 - [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — refreshed with June/October 2026 Roblox discovery changes, 28-day signal horizon, measurement-break warning, event taxonomy and diagnosis matrix.
+
+- [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — curated 8 visual and 4 audio cosmetic product candidates, asset briefs, ranking, catalog schema and approval gates.
