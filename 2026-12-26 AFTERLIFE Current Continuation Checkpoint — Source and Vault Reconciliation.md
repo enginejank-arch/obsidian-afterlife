@@ -82,3 +82,10 @@ Added [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Rec
 Created [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] and added proposed source-alignment addenda to MatchPlaceBootstrap, MatchRuntimeService, MatchService and RewardService contracts. It records the exact existing constructor matrix, target missing-service graph, consumer-before-producer event order, readiness barriers, pre-start roster-loss and shutdown requirements. The current source remains read-only; no tests or implementation.
 
 **Next:** Order 4 — profile ownership, receipt/reward interaction, durable reward outbox and shutdown drain contract reconciliation.
+
+
+### Order 4 progress — profile, receipt, reward outbox and shutdown reconciliation
+
+Created [[Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]], [[API Contracts/RewardOutboxRepository and Dispatcher - API Contract]] and [[API Contracts/ShutdownCoordinator - API Contract]]. Added proposed contract addenda to PlayerDataService, EconomyService/ReceiptHandler, RewardService and MatchPlaceBootstrap. The design covers token-fenced profile ownership, one FIFO queue per UserId, payload-fingerprinted reward/receipt ledgers, offline participant grant recovery and one bounded shutdown owner. No source code was changed and no tests were run.
+
+**Next:** Order 5 — reconcile immutable result/reward/return records against MatchBackend's single-writer ownership and per-player transfer ledger.
