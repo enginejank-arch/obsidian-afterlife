@@ -592,3 +592,12 @@ Created `04 - Research/57 - Map-Specific Threat Controller Architecture and Comp
 Expanded the two distinct player-controlled Threat fantasies: Forgotten Valley Disaster Controller and Hollow Forest Warden Controller. Defined shared authority/lifecycle interfaces, map-specific subsystem boundaries, command envelopes, phase policy, survivor counterplay, fairness invariants, telemetry, cleanup, and unresolved AI fallback/ability/balance decisions.
 
 No game source changed. No Threat modules, abilities, maps, assets, balance values, or UI controls were implemented. No tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete and not monetized.
+
+
+## Wave 41 — Survivor inventory, resources, crafting, and shelter architecture
+
+Created `04 - Research/58 - Survivor Inventory, Resource, Crafting, and Shelter Domain Architecture.md` and `API Contracts/Survivor Inventory, Resource, Crafting, and Shelter API Contract.md`.
+
+Expanded the Survivor gameplay economy into match-scoped InventoryService, ResourceNodeService, CraftingService, ShelterService, immutable item/recipe catalogs, SurvivorConditionService, and MatchTransactionCoordinator. Defined revisioned commands, atomic reservation/commit/rollback, objective/Threat integration, exploit prevention, cleanup, and unresolved owner balance policies.
+
+No game source modules, catalogs, recipes, resources, shelters, assets, or UI were implemented. No tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete and not monetized.
