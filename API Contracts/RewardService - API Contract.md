@@ -242,3 +242,18 @@ See [[../API Contracts/MatchResultsRepository - API Contract]] and [[../Architec
 RewardPolicy is a pure versioned calculator invoked during MatchResultsService result finalization to build the immutable RewardPlan. RewardService does not recalculate from mutable MatchService snapshots and does not own the immutable plan. RewardService owns delivery only: claim GrantDeliveryLedger entries from MatchResultsRepository, apply through PlayerDataService under a valid lease, then mark Applied after profile-side GrantId/fingerprint confirmation.
 
 This boundary follows source Research/88 and prevents a second calculation or mutable snapshot from changing the grant plan after result finalization.
+
+
+## Source reconciliation addendum — 2026-12-26 (P0-J)
+
+Current source RewardService is not aligned with this contract: it consumes a mutable matchSnapshot and outcome string, requires a missing RewardPolicy, creates MatchId:UserId transaction IDs without RewardDefinitionVersion or payload fingerprint, grants inline, and has no durable per-player delivery ledger. PlayerDataService requires an active local profile session, so disconnected participants cannot be durably queued for later grant.
+
+Canonical V1 handoff:
+1. Consume only a finalized immutable Result from MatchResultsRepository.
+2. Derive a versioned RewardPlan once and persist it with the result aggregate.
+3. Create one durable GrantDeliveryLedger entry per MatchId + UserId + RewardDefinitionVersion + RewardCategory.
+4. Fingerprint the immutable result and semantic grant payload. Same identity/same fingerprint is AlreadyApplied; same identity/different fingerprint is Conflict.
+5. Deliver through the profile mutation boundary when the participant profile is available; retain Pending obligations for reconnect/recovery.
+6. Grant delivery state never changes the immutable result and does not block independent return-ledger progress.
+
+RewardPolicy remains a required but missing source dependency. Reward amounts, eligibility thresholds, disconnected-player policy and retention remain owner-pending. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
