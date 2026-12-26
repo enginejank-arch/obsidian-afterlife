@@ -761,3 +761,8 @@ Added source [[95 - AFTERLIFE Screen-by-Screen Client UX State Dependencies and 
 ## 61. Direct horror creator discovery sample batch 2 — 2026-12-26
 
 Added source [[96 - AFTERLIFE Direct Horror Competitor Creator Discovery Sample Batch 2 10 Titles Dated Videos and Reach Caveats]] and a dated appendix to the Top 50 database. Additional video examples now cover all ten direct horror competitors, with strongest evidence for 99 Nights, Forsaken, Dandy's World, Piggy and DOORS. Pressure, The Mimic and Survive the Killer remain weak. Rainbow Friends Chapter 3 availability is supported by a Nov 27 Thinknoodles walkthrough, resolving the earlier tracker conflict. Full top-20 YouTube/Shorts/TikTok per-title sampling remains open.
+
+
+## 62. Roblox safety, content maturity and chat compliance — 2026-12-26
+
+Added source [[97 - AFTERLIFE Roblox Content Maturity Horror Safety Chat Compliance and Player Protection Design]] and Design/Client/CommunicationAndSafety.md. V1 recommendation is native TextChatService only, no custom rapid text/DM/radio or editable signs, fixed voice-independent pings, preserve platform block/report controls and complete content maturity questionnaire only after final assets. Horror remains atmospheric with accessible cues and no required flashing/headphones. No implementation occurred.
