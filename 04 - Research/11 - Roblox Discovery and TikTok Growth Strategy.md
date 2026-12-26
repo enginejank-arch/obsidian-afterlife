@@ -225,3 +225,58 @@ Suggested clip lengths are creative hypotheses, not platform ranking facts. Buil
 ## Research limitations
 
 This document is based on GitHub-accessible official repositories and their checked-in documentation. It does not claim access to the user's TikTok account, Creator Analytics, Ads Manager, or Roblox Creator Dashboard. TikTok posting eligibility, current API scopes, creator marketplace access, music licensing, age policies, and advertising rules must be rechecked against the official portal before any actual campaign or integration.
+
+
+## Fresh GitHub-only research update — 2026-12-26
+
+### Roblox Home recommendation creative gate
+
+The current official Creator Docs Discovery page explicitly says a custom thumbnail is required for Home recommendation impressions. It also warns against misleading metadata, irrelevant keywords, giveaway-led metadata, and non-unique/repetitive creative.
+
+Add these release dependencies:
+- Original game icon and custom thumbnail that accurately depict the shipped experience.
+- Distinct thumbnails for the two map fantasies without implying unavailable gameplay.
+- Metadata and screenshots reviewed against actual V1 features.
+- Creative asset/version log so each major update has traceable art and message changes.
+- Separate reporting for Home recommendation cohorts and external share-link cohorts.
+
+The recommendation documentation emphasizes play-through, first-play bounce, play days, playtime, intentional co-play, qualified sessions, spend days, and Robux spent. It does not publish signal weights. Do not set numerical ranking targets without actual Creator Analytics baselines.
+
+### Roblox Analytics acquisition measurement
+
+The official analytics documentation identifies share-link visits as an acquisition metric and recommends improving retention, engagement, and monetization before scaling acquisition. It also highlights D1/D7/D30 retention, average session time, payer conversion, ARPPU, and revenue.
+
+AFTERLIFE measurement design:
+- One official Roblox share link per channel/campaign/creator cohort where available.
+- Record link visits separately from actual Roblox joins and first matches.
+- Measure first-match completion and return behavior by cohort when platform analytics permit.
+- Do not infer conversion from TikTok views alone.
+- Do not use Roblox analytics benchmarks as recommendation algorithm signals; Roblox says benchmarks are comparison tools, not direct ranking inputs.
+
+### TikTok official SDK scope clarification
+
+Verified official TikTok GitHub repositories:
+- `tiktok/tiktok-opensdk-ios`: native iOS Login Kit and Share Kit.
+- `tiktok/tiktok-opensdk-android`: native Android login and share capabilities.
+- `tiktok/tiktok-business-ios-sdk` and `tiktok/tiktok-business-android-sdk`: App Events SDK for mobile app event reporting and app-campaign measurement/optimization.
+
+These are native mobile-app SDKs, not Roblox Luau integrations. App Events SDK documentation also explicitly says not to share sensitive data. Do not send Roblox player identifiers, chat, private match details, or personal data to TikTok.
+
+This GitHub-only research did not locate an official TikTok-owned GitHub Content Posting API specification. Keep V1 posting manual and human-reviewed. Do not adopt third-party upload bots or unofficial API wrappers.
+
+### New content production rules
+
+- Only publish footage from a real, approved build; label genuine work-in-progress honestly.
+- Obtain consent for identifiable player footage and creator collaborations.
+- Never show private chat, account identifiers, private server codes, moderation reports, or unreleased secrets.
+- Use a short hook, readable role/map context, one clear gameplay event, and a truthful close.
+- Avoid fake giveaways, Robux promises, misleading countdowns, or exaggerated feature claims.
+- Reuse source footage across TikTok and Roblox social channels only where platform rights and creator permissions allow.
+
+Official GitHub sources:
+- https://github.com/Roblox/creator-docs/blob/main/content/en-us/discovery.md
+- https://github.com/Roblox/creator-docs/blob/main/content/en-us/production/analytics/index.md
+- https://github.com/tiktok/tiktok-opensdk-ios
+- https://github.com/tiktok/tiktok-opensdk-android
+- https://github.com/tiktok/tiktok-business-ios-sdk
+- https://github.com/tiktok/tiktok-business-android-sdk
