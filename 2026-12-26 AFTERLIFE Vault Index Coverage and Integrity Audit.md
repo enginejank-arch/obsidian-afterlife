@@ -2,7 +2,7 @@
 
 **Audit date:** 26 December 2026  
 **Scope:** repository tree inventory, canonical index coverage and selected navigation integrity.  
-**Status:** structural/index, whole-vault Obsidian wiki-link and local Markdown-path audits completed; full semantic review and external URL reachability remain open.  
+**Status:** structural/index coverage is current; full recursive wiki-link and local-path scans cover the 300-document baseline; newer authority maps and changed key documents have targeted link checks. A fresh all-306-document link/path rescan, full semantic review and external URL reachability remain open.  
 **Authority:** factual snapshot of the vault repository at the commit recorded below.
 
 ## 1. Snapshot
@@ -22,8 +22,8 @@ A recursive Git tree inventory was compared against the Obsidian targets in each
 
 | Collection | Substantive documents | Indexed | Unindexed |
 |---|---:|---:|---:|
-| Research | 90 | 90 | 0 |
-| Architecture | 50 | 50 | 0 |
+| Research | 91 | 91 | 0 |
+| Architecture | 51 | 51 | 0 |
 | API Contracts | 41 | 41 | 0 |
 | Generated Asset Packs | 54 | 54 | 0 |
 
@@ -68,7 +68,7 @@ After the 300-document integrity scans, PR #19 added two new Markdown templates 
 
 - Six separate visual/audio libraries were confirmed to contain 1,000 numbered entries each: Roblox-oriented prompt banks, AFTERLIFE-specific generated concepts and production-oriented distinct concept libraries.
 - Exact normalized title comparison found zero exact title overlaps across the three visual-library pairings and zero across the three audio-library pairings.
-- A repository blob-SHA comparison at `6b2130d8658911ab5b108bc2411fc32ebb8a1369` found zero exact duplicate Markdown-content groups across the 300 Markdown documents.
+- A current repository blob-SHA comparison at `443ae1bf32ae1f10fc1586f67a4a3f9b4036ae09` found zero exact duplicate Markdown-content groups across all 306 current Markdown documents.
 - These checks establish no exact duplicates, not an absence of semantic similarity. The libraries remain separate; do not delete or merge ideas without item-level review and explicit preservation of unique treatments.
 
 ## 7. Canonicalization outcomes recorded in earlier passes
@@ -79,26 +79,50 @@ After the 300-document integrity scans, PR #19 added two new Markdown templates 
 - PR #8 completed the four domain-index inventories and clarified product specification precedence.
 - PR #9 and PR #10 repaired exact Obsidian link targets.
 - PR #11 reduced duplicate research navigation.
+- PRs #12–21 repaired links, recorded whole-vault integrity results, clarified source-repository code ownership, standardized templates and preserved the no-duplicate/semantic-similarity distinction.
+- PRs #22–24 established the architecture authority/conflict map, marked superseded source snapshots and restored the reviewed map/contracts onto the current main tree.
+- PR #25 aligned MatchPlace/bootstrap and result/reward/return ownership.
+- PR #26 established the research evidence/lifecycle map and marked older trend/retention/experiment notes as historical or supporting.
+- PR #27 separated feature packages, cosmetic proposals, Wave 2 briefs and written asset packs.
+- PR #28 mapped client UI/HUD screen-state authority.
+- PRs #29–31 aligned result/transfer/reward contracts and their authority links.
+- PR #32 surfaced the domain maps in portfolio navigation; PR #33 corrected one map link.
 
 All substantive historical research, idea-bank and generated-asset brief documents were retained.
 
-## 8. Important truth boundaries
+## 8. Semantic authority pass and current inventory
 
-- The four 1,000-entry idea/concept banks remain separate collections; similar themes do not establish item-level duplication.
+**Current main:** `443ae1bf32ae1f10fc1586f67a4a3f9b4036ae09`
+
+- Current inventory: **370 tracked files / 306 Markdown documents / 0 Lua or Luau files in the vault**.
+- Exact Markdown blob-SHA scan: **zero duplicate-content groups across 306 Markdown documents**. This is exact-duplicate evidence only; semantic overlap is not ruled out.
+- Four domain authority maps are now present: Architecture, Research, Products/Assets and Client Experience. They distinguish source facts, canonical proposals, supporting/historical notes, and owner-approval boundaries.
+- Targeted Obsidian-link validation covered the four new maps, root/project navigation and the key transfer/results/reward contracts: zero unresolved links in the checked set.
+- The full recursive wiki-link scan still applies to the earlier 300-document baseline. The two template additions and four authority maps were checked separately; a single full scan across all current 306 documents has **not** yet been run.
+- The full local Markdown destination scan also applies to the 300-document baseline. A fresh full 306-document relative-path scan remains open.
+- Architecture/contract reconciliation now proposes one public MatchBackend facade for MatchArrivalService; MatchRecordRepository owns only initial Lobby-to-Match transfer records; MatchResultsRepository owns the per-MatchId Result/RewardPlan/GrantDeliveryLedger/ReturnLedger aggregate. RewardOutboxRepository is a future subordinate materialization only. Owner approval and implementation remain pending.
+- Research canonicalization now distinguishes evidence atlas, synthesis, dated deltas, retention definitions, data dictionary, creative inventories and historical snapshots. AFTERLIFE retention remains Not measured; no experiment was run.
+- Product/asset canonicalization separates the 12 feature packages from optional cosmetic proposals and 11 Wave 2 briefs. The 54 asset-pack documents remain written briefs, not proof of generated/licensed/imported/runtime assets.
+- Client experience canonicalization separates overall UI grammar, core HUD, expanded screen states, remote protocol and accessibility contracts. No production client/shared source tree was added.
+
+## 9. Important truth boundaries
+
+- The six 1,000-entry visual/audio idea and concept libraries remain separate collections; similar themes do not establish item-level duplication.
 - Ranked audits are heuristic editorial triage, not measured preference, retention lift or revenue forecasts.
 - Product specifications remain proposals pending owner approval; no live product catalog or monetization IDs are implied.
 - Written asset and animation briefs do not prove that binary assets exist or are imported.
 - Static source reconciliation does not prove Studio execution, playtesting, runtime behavior or release readiness.
 - Project 001-specific contracts are not portfolio-wide shared systems.
 
-## 9. Remaining work
+## 10. Remaining work
 
-1. Validate external URL reachability, remote images and Roblox asset IDs where current production decisions depend on them. Local Markdown paths and Obsidian wiki-link resolution across all Markdown documents are complete.
-2. Review every document for scope, lifecycle status, canonical subject, authority, date/version and next action.
-3. Compare overlapping architecture reconciliations and handoffs; preserve source evidence while identifying the current controlling note for each topic.
-4. Compare the four idea banks at item level only where a genuine deduplication decision would reduce maintenance without losing unique ideas.
-5. Review research evidence freshness and label any stale or unverifiable market claims.
-6. Reconcile all remaining Project 001 proposals against owner decisions and the current source repository without promoting proposals to approved scope.
-7. Keep future game assumptions isolated and require explicit shared-system adoption records.
+1. Run a fresh recursive Obsidian wiki-link and local Markdown destination scan across all 306 current Markdown documents; the previous full scans cover the 300-document baseline only.
+2. Validate external URL reachability, remote images and Roblox asset IDs where current production decisions depend on them.
+3. Continue document-by-document semantic review across all 306 notes for scope, lifecycle status, canonical subject, authority, date/version and next action.
+4. Continue domain-specific conflict review beyond the architecture, research, product and client areas already mapped; preserve source evidence while identifying the current controlling note for each topic.
+5. Compare the six visual/audio libraries at item level only where a genuine deduplication decision would reduce maintenance without losing unique ideas.
+6. Review research evidence freshness and label any stale or unverifiable market claims.
+7. Reconcile remaining Project 001 proposals against owner decisions and current source without promoting proposals to approved scope.
+8. Keep future game assumptions isolated and require explicit shared-system adoption records.
 
 Related: [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] · [[AFTERLIFE - Unified Knowledge Map]] · [[Research/00 - Research Library Index]] · [[Architecture/README - Architecture]]
