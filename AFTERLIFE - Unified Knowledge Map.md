@@ -305,3 +305,28 @@ New consolidated research:
 
 ## December 2026 retention research refresh
 The retention atlas now includes the June 2026 RFY shift to a 28-day measurement horizon and the October 12, 2026 discovery event-pipeline change. It separates official ranking signals from AFTERLIFE's own telemetry and proposed experiments. No private AFTERLIFE performance data or guaranteed algorithm weights are asserted.
+
+
+---
+
+## Latest source and competitor research re-audit — 2026-12-26
+
+**Current source tree:** 123 tracked entries; 21 Luau files (19 services and two bootstraps); no client/shared tree and no authored map assets. The source remains a partial server-side foundation, not a V1.
+
+**Competitor Top 50:** all 50 curated rank positions are accounted for in Research/73–82. Six titles repeat across ranks, so the list contains 44 distinct experiences. This completes the initial title-level scan only; full in-game store captures, 90-day update timelines, top-20 creator samples and 7/30/90-day repeat sampling remain open.
+
+Current detailed static re-audit: [Research/83 — Source Static Re-Audit, V1 Readiness Truth and Completed Competitor Top 50](https://github.com/enginejank-arch/Afterlife/blob/main/Research/83%20-%20AFTERLIFE%20Current%20Source%20Static%20Re-Audit%20V1%20Readiness%20Truth%20and%20Completed%20Competitor%20Top%2050.md).
+
+### Competitor research batches
+- [Research/73 — batch 1](https://github.com/enginejank-arch/Afterlife/blob/main/Research/73%20-%20AFTERLIFE%20Horror%20Competitor%20Title%20Audit%20Batch%201%2099%20Nights%20DOORS%20Pressure%20Forsaken%20and%20Dandy%27s%20World.md)
+- [Research/74 — batch 2](https://github.com/enginejank-arch/Afterlife/blob/main/Research/74%20-%20AFTERLIFE%20Horror%20Competitor%20Title%20Audit%20Batch%202%20Natural%20Disaster%20Survival%20Piggy%20Evade%20The%20Mimic%20and%20Survive%20the%20Killer.md)
+- [Research/75 — batch 3](https://github.com/enginejank-arch/Afterlife/blob/main/Research/75%20-%20AFTERLIFE%20Horror%20Competitor%20Title%20Audit%20Batch%203%20Jailbreak%20Royale%20High%20Tower%20of%20Hell%20BedWars%20and%20Piggy.md)
+- [Research/76 — batch 4](https://github.com/enginejank-arch/Afterlife/blob/main/Research/76%20-%20AFTERLIFE%20Horror%20Competitor%20Title%20Audit%20Batch%204%20MeepCity%20Welcome%20to%20Bloxburg%20Work%20at%20a%20Pizza%20Place%20Natural%20Disaster%20Survival%20and%20Arsenal.md)
+- [Research/77 — batch 5](https://github.com/enginejank-arch/Afterlife/blob/main/Research/77%20-%20AFTERLIFE%20Horror%20Competitor%20Title%20Audit%20Batch%205%20RIVALS%20Blade%20Ball%20Evade%20Rainbow%20Friends%20and%20The%20Mimic.md)
+- [Research/78 — batch 6](https://github.com/enginejank-arch/Afterlife/blob/main/Research/78%20-%20AFTERLIFE%20Horror%20Competitor%20Title%20Audit%20Batch%206%20The%20Strongest%20Battlegrounds%20Shindo%20Life%20All%20Star%20Tower%20Defense%20Tower%20Defense%20Simulator%20and%20Pet%20Simulator%2099.md)
+- [Research/79 — batch 7](https://github.com/enginejank-arch/Afterlife/blob/main/Research/79%20-%20AFTERLIFE%20Horror%20Competitor%20Title%20Audit%20Batch%207%20Anime%20Adventures%20Anime%20Defenders%20Blue%20Lock%20Rivals%20Bee%20Swarm%20Simulator%20and%20Dandy%27s%20World.md)
+- [Research/80 — batch 8](https://github.com/enginejank-arch/Afterlife/blob/main/Research/80%20-%20AFTERLIFE%20Horror%20Competitor%20Title%20Audit%20Batch%208%20The%20Forge%20Phantom%20Forces%20Escape%20Tsunami%20for%20Brainrots%20Steal%20An%20Egg%20and%20Forsaken.md)
+- [Research/81 — batch 9](https://github.com/enginejank-arch/Afterlife/blob/main/Research/81%20-%20AFTERLIFE%20Horror%20Competitor%20Title%20Audit%20Batch%209%20Mining%20Simulator%202%20Murderers%20VS%20Sheriffs%20Hypershot%20Speed%20Run%204%20and%20Restaurant%20Tycoon%202.md)
+- [Research/82 — batch 10](https://github.com/enginejank-arch/Afterlife/blob/main/Research/82%20-%20AFTERLIFE%20Horror%20Competitor%20Title%20Audit%20Batch%2010%20Theme%20Park%20Tycoon%202%20Build%20A%20Boat%20For%20Treasure%20Mad%20City%20Epic%20Minigames%20and%20Survive%20the%20Killer.md)
+
+**Boundary:** research/design only; no implementation, testing, Studio/runtime, publishing, deployment or human playtesting.
