@@ -5,6 +5,8 @@ Use the template that matches the artifact being authored. Templates establish r
 ## Templates
 - [[Templates/Knowledge Document Template]] — general research, design, architecture, policy, decision and system documents.
 - [[Templates/Production Item Template]] — individual art, audio, UI, animation, model, product and production items.
+- [[Templates/Game Shared-System Adoption Register Template]] — per-game adoption, version pins and exceptions.
+- [[Templates/Game Decisions and Risks Index Template]] — navigation to canonical owner decisions, architecture conflicts and project risks.
 
 ## Filing and authority
 - Every substantive record declares scope, status, canonical subject, authority, owner, date/version, dependencies, evidence and next action.
