@@ -240,3 +240,28 @@ The eight new or modified Markdown documents were rechecked:
 - **10 root-level Markdown documents**
 
 The earlier full 306-document scans remain valid for their exact baseline. The eight changed/new documents were checked on the newer 310-document tree. A full semantic authority/lifecycle review remains open.
+
+## 15. API contract filename normalization
+
+**Verified ref:** `main` at `840afe79c56dcfef93a5560d16efc85d519584aa` (26 December 2026), before this section was committed.
+
+Four canonical API contract files now use consistent single-period `.md` filenames:
+- `API Contracts/MatchBackend - API Contract.md`
+- `API Contracts/MatchService - API Contract.md`
+- `API Contracts/ObjectiveService - API Contract.md`
+- `API Contracts/RoleService - API Contract.md`
+
+The former double-period paths remain as short compatibility stubs pointing to the canonical files. This preserves existing backlinks and historical source references without retaining duplicate contract content. The API Contracts index now links to the normalized canonical filenames.
+
+Nine affected/new files were revalidated:
+- **62 Obsidian wiki links:** zero unresolved and zero ambiguous.
+- **0 ordinary Markdown destinations:** no local destination failures.
+
+### Current inventory
+
+- **352 tracked files**
+- **314 Markdown documents**
+- **14 top-level folders**
+- **10 root-level Markdown documents**
+
+The old double-period filenames are compatibility paths only; all future edits belong in the normalized canonical files.
