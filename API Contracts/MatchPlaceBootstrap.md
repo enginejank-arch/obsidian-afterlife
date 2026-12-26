@@ -328,7 +328,7 @@ The proposed composition graph now includes RewardOutboxRepository/Dispatcher, M
 
 Important correction to readiness coverage: MatchRuntimeService currently forwards PlayerRemoving only after `_started` is true. A roster member leaving after RosterCompleted but before every profile is loaded can leave the runtime waiting indefinitely. Add an explicit pre-start roster-loss state and owner-approved policy; do not silently reduce the roster or invent a timeout.
 
-Required startup: start PlayerProfileSessionService; start RewardOutboxDispatcher's ProfileLoaded consumer; start MatchRuntimeService's roster/profile/departure consumers; start MonetizationService after its dependencies; start MatchArrivalService last. The last arrival handler emits RosterCompleted before PlayerAdmitted for that player, so the later ProfileLoaded signal is expected to satisfy the final gate.
+Required startup: start PlayerProfileSessionService; start RewardService's ProfileLoaded grant dispatcher; start MatchRuntimeService's roster/profile/departure consumers; start MonetizationService after its dependencies; start MatchArrivalService last. The last arrival handler emits RosterCompleted before PlayerAdmitted for that player, so the later ProfileLoaded signal is expected to satisfy the final gate.
 
 Required shutdown: stop new actions/admission, preserve finalized result and durable grant obligations, drain receipts/returns, confirm outbox writes, then release profile leases and destroy dependencies in reverse order. Exact drain budget, startup fallback and roster-loss behavior remain owner decisions. No implementation or verification performed.
 
@@ -417,7 +417,7 @@ Bootstrap must not construct an incomplete graph and then admit players. Require
 
 **Status:** Proposed; owner approval pending.
 
-The MatchPlace bootstrap must construct one shared PlayerDataService/profile-session owner and exactly one receipt callback owner if this place supports purchases. RewardOutboxDispatcher and MatchRuntimeService must subscribe to ProfileLoaded before MatchArrivalService starts. ProfileSessionService must not independently race shutdown lease release against pending queue operations.
+The MatchPlace bootstrap must construct one shared PlayerDataService/profile-session owner and exactly one receipt callback owner if this place supports purchases. RewardService grant dispatcher and MatchRuntimeService must subscribe to ProfileLoaded before MatchArrivalService starts. ProfileSessionService must not independently race shutdown lease release against pending queue operations.
 
 One ShutdownCoordinator owns the server's persistence-sensitive BindToClose lifecycle. It freezes new work, preserves result/reward/return/receipt/transfer obligations, drains per-user queues within an approved bounded budget and releases only exact LeaseToken/LeaseGeneration ownership. No independent participant may register a competing BindToClose cleanup path.
 
