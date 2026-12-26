@@ -53,7 +53,7 @@ The navigation now states six and explicitly warns that separate files do not pr
 
 ## 5. Remaining work
 
-1. Review all Research documents individually for primary disposition, source provenance, publication/retrieval date, sample/denominator/definition, freshness, duplicate-source dependence and evidence class.
+1. The document-level disposition gate is complete for all 94 current Research Markdown records in the ledger. Continue the claim-level evidence pass: source provenance, publication/retrieval date, sample/denominator/definition, freshness, duplicate-source dependence and evidence class.
 2. Review all 63 Products-domain documents individually; preserve the 54 written pack records and establish per-record provenance, rights, binary existence, import state, runtime consumer and owner decision only where evidence exists.
 3. Compare concept-bank entries item-by-item only where a real consolidation decision is proposed; title similarity is not sufficient evidence of duplication.
 4. Keep the 59 pending owner decisions pending until the owner decides.
