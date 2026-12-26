@@ -34,3 +34,12 @@ Direct source review confirms both Rojo mappings are server-only. No src/client 
 The client design is updated to use Roblox's Input Action System (InputContext/InputAction/InputBinding) and PreferredInput rather than building separate input logic for each device. Mobile, gamepad, keyboard/mouse, dynamic orientation, text scale, contrast, captions, reduced motion, low-effects presentation and non-color-only state cues are now explicit requirements.
 
 Source Research/71 includes the current client module graph, screen flows, lobby remote compatibility, MatchPlace remote requirements, streaming constraints and official Creator Hub evidence. No client code or project mapping was added.
+
+
+---
+
+## Match remote protocol and screen architecture — Research/92 — 2026-12-26
+
+Source Design/Client drafts define the ClientBootstrap/controller graph and MatchIntent/MatchSnapshot/MatchNotification protocol. Client requests are bounded intents; server derives identity, role, phase, map version, range/LOS, cost, progress, damage and success. Pending operations reuse the same OperationId. Existing LobbyRequest/LobbyNotification remain compatible until approved migration.
+
+Use InputContext/InputAction/InputBinding and PreferredInput for keyboard/mouse, gamepad and touch parity. Accessibility includes text/UI scale, contrast, captions, visual equivalents, reduced motion/shake, low-effects mode, independent audio, focus navigation and no mandatory voice chat. No src/client/src/shared or MatchPlace remotes exist in source.
