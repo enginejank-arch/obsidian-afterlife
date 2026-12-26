@@ -374,3 +374,15 @@ Deferred design/process ideas only; no implementation or testing authorized.
 - **Truthful promotion gate:** Marketing assets must match the current published build; no concept abilities, maps, events, or paid features may be advertised as live.
 
 All are proposed and unapproved. No creator campaign, feature, monetization SKU, testing, or implementation is authorized.
+
+
+## New ideas — gated measurement and experiment governance
+
+- **Qualified first-session activation:** distinguish lobby/teleport arrival from server-authoritative core-loop action and valid match completion.
+- **Metric dictionary before dashboards:** define D1, D2–7, D8–28, play days, co-play, creator-qualified visit, purchase conversion, and safety denominators before collecting data.
+- **Experiment preregistration:** future experiments require a falsifiable hypothesis, eligible cohort, randomization, observation window, sample-size rationale, guardrails, stop conditions, and archived result.
+- **Platform metric separation:** never merge Roblox visits, YouTube views, TikTok views, concurrent users, and retained players into one conversion rate without a documented attribution model.
+- **Monetization trust dashboard:** measure payer and non-payer retention, refunds, complaints, and fairness alongside conversion/revenue.
+- **Source citation correction queue:** Research/16's YouTube CEO reference uses a generic blog landing page; resolve exact dated source before public reuse.
+
+All are future design requirements. Research/16's 12 experiments remain blocked and unauthorized. No tests, telemetry rollout, or implementation authorized.
