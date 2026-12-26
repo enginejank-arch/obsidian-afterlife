@@ -152,3 +152,14 @@ Define an approved replay horizon, archive completeness proof, support/refund di
 - [ ] Verification separately authorized.
 
 No implementation or tests were performed.
+
+
+---
+
+## Architecture status correction — alternative, not V1 authority
+
+**Date:** 26 December 2026
+
+Source Research/88 and [[../API Contracts/MatchResultsRepository - API Contract]] recommend one MatchResultsRepository aggregate per MatchId containing immutable Result, immutable RewardPlan, GrantDeliveryLedger and ReturnLedger. That is the proposed V1 source of truth, pending owner approval.
+
+This separate RewardOutboxRepository/Dispatcher document is retained as a future scalability/materialization alternative only. It must not be implemented as a second authoritative grant ledger alongside MatchResultsRepository. If a separate delivery queue is later required, MatchResultsRepository remains the canonical obligation source and the queue requires explicit staged materialization, replay and acknowledgement semantics.
