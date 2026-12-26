@@ -30,5 +30,7 @@
 
 - [[Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Social Identity and Results]] — social/group acknowledgement, cosmetic idle variation, and authoritative match-result/return presentation SVG concept studies.
 
+- [[Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 008 - Survivor Traversal Extensions]] — short-climb, squeeze-through and controlled-drop landing animated SVG studies.
+
 ## Filing rule
 Each batch must record batch ID, individual asset IDs, domain, source prompt/specification, intended use, dimensions/format where applicable, source provenance, review status, owner decision, dependencies, acceptance criteria and whether an actual binary output exists. Keep concept briefs, generated previews, editable source and imported game assets distinct. Never invent an asset ID or claim an asset exists when only a prompt/brief exists.
