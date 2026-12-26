@@ -393,3 +393,13 @@ See `04 - Research/34 - Cross-Platform Creator Enablement and Content Safety Des
 - [ ] Human playtesting remains closed until fully functional, operational, monetized V1 and explicit owner authorization.
 
 See `04 - Research/35 - 2027 Experiment Readiness and Measurement Contract Design Only.md`.
+
+
+### Serial content and retained-audience design — 2026-12-26
+- [ ] Shorts/TikTok can serve discovery; searchable long-form and live can serve explanation/community depth. Do not assume raw reach produces a retained game cohort.
+- [ ] Any future series must use truthful live-build footage, versioned map/ruleset context, rights-cleared assets, player consent, moderation, and privacy boundaries.
+- [ ] Warden/Disaster Controller parallel series remain editorial hypotheses; no abilities, lore, or feature availability are invented or approved.
+- [ ] No replay, spectator, automatic capture, creator live event, or player submission workflow is approved.
+- [ ] Research/16's 12 ideas and Research/17's 15 ideas are separate future proposal lists; none were run.
+
+See `04 - Research/36 - Serial Story Content Architecture and Retained Audience Design.md`.
