@@ -207,3 +207,8 @@ The compiler must:
 - [ ] Verification separately authorized.
 
 No source files, YAML drafts, map assets or tests were changed.
+
+
+## Full candidate ID crosswalk
+
+See [[../Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions]] for the full item/recipe/resource/shelter/threat/objective/interaction/extraction matrix. The source YAML remains design-only/runtimeReady=false.
