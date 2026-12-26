@@ -1,7 +1,7 @@
 # AFTERLIFE — P0-B Profile Lease, Receipt, Reward Outbox and Shutdown Reconciliation
 
 **Date:** 26 December 2026  
-**Status:** Source-aligned persistence design; proposed, owner approval pending  
+**Status:** Historical P0-B synthesis; retained for source observations and design provenance. Its profile-lifecycle target is superseded by P0-J/P0-K, and its separate outbox model is superseded by P0-E's MatchResultsRepository aggregate. Owner approval remains pending.  
 **Source baseline:** PlayerDataService, PlayerProfileSessionService, MonetizationService, RewardService and both bootstraps on main  
 **Execution boundary:** Vault-only design/documentation. No game source edits, tests, Studio/runtime execution, publishing, deployment or playtesting.
 

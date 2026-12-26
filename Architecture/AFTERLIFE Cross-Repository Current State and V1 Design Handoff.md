@@ -1,10 +1,10 @@
 # AFTERLIFE — Cross-Repository Current State and V1 Design Handoff
 
 **Date:** 2026-12-26  
-**Status:** Current static reconciliation; design and research only  
+**Status:** Historical static source snapshot; use the current Cross-Repository Source of Truth Register for source baseline and the Architecture Canonical Authority and Conflict Register for proposed target architecture  
 **Game repository:** [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife)  
 **Vault repository:** [enginejank-arch/obsidian-afterlife](https://github.com/enginejank-arch/obsidian-afterlife)  
-**Latest game commit observed:** `d8a0e177bc54890bbeb5e92f9f7dc16f40626100`  
+**Game commit captured by this historical snapshot:** `d8a0e177bc54890bbeb5e92f9f7dc16f40626100`  
 **Execution boundary:** No tests, playtests, Studio/runtime execution, implementation runs, publishing or deployment.
 
 ## 1. Cross-repository correction

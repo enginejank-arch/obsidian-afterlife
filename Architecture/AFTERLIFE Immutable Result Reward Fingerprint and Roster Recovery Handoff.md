@@ -1,11 +1,12 @@
 # AFTERLIFE — Immutable Result, Reward Fingerprint and Roster Recovery Handoff
 
 **Date:** 2026-12-26  
+**Lifecycle:** Historical handoff; use [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] for the canonical V1 result/reward/return authority.  
 **Mode:** Static source review and contract design only.
 
 ## Updated vault contracts
 
-- `API Contracts/RewardService - API Contract.md`: versioned GrantId, payload fingerprint, participant-complete outbox.
+- `API Contracts/RewardService - API Contract.md`: versioned GrantId and payload-fingerprint requirements; the authoritative delivery ledger is now proposed inside MatchResultsRepository.
 - `API Contracts/PlayerDataService - API Contract.md`: ApplyDurableRewardGrant under exact Player + lease + ordered queue.
 - `API Contracts/MatchPlaceBootstrap.md`: pre-start roster-loss state and safe fallback.
 - `API Contracts/MatchResults and ReturnToHub - API Contract.md`: locked-roster result completeness and durable reward ordering.
@@ -22,7 +23,7 @@ Source companion: [Research/59 — Immutable Results, Reward Fingerprints and Pr
 
 ## Required architecture
 
-Terminal outcome → immutable result → participant-complete durable grant outbox → profile application under current fenced lease → per-player return reconciliation → cleanup.
+Terminal outcome → immutable Result + RewardPlan + GrantDeliveryLedger + ReturnLedger in MatchResultsRepository → profile application under current fenced lease → per-player return reconciliation → cleanup.
 
 Pre-start roster loss freezes startup. Conservative proposed default is abort-to-return for the locked roster. A reduced roster requires a new durable roster revision; never silently drop the departed member.
 

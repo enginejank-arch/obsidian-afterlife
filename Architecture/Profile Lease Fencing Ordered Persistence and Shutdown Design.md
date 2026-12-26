@@ -1,7 +1,7 @@
 # AFTERLIFE — Profile Lease Fencing, Ordered Persistence and Shutdown Design
 
 **Date:** 2026-12-26  
-**Status:** Proposed architecture for owner review; no implementation.  
+**Status:** Supporting historical architecture analysis; no implementation. Use [[Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]] for the canonical profile-lifecycle proposal.  
 **Source baseline:** `enginejank-arch/Afterlife` main @ `3dfaa3271b89be554be8674400f97fa41dda239d`.
 
 ## Executive finding
@@ -66,9 +66,9 @@ Roblox's official player-data reference specifically describes a per-key ThreadQ
 
 ## 5. Outbox and idempotency retention
 
-The Research/51 durable reward outbox remains the recommended grant path, but its dispatcher must use the unique profile lease token and per-user queue.
+The earlier Research/51 recommendation for a separate durable reward outbox is superseded as the V1 authoritative design by [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]]. The canonical proposal keeps GrantDeliveryLedger inside MatchResultsRepository; any later dispatcher/materialized queue must remain non-authoritative and use the exact profile lease token and per-user queue.
 
-The profile mutation and GrantId + payload fingerprint tombstone must be committed in one profile-key UpdateAsync. The outbox is acknowledged only after durable profile confirmation. If acknowledgement fails, replay checks the tombstone and does not double-award.
+The profile mutation and GrantId + payload fingerprint tombstone must be committed in one profile-key UpdateAsync. MatchResultsRepository marks the matching GrantDeliveryLedger entry Applied only after durable profile confirmation. If acknowledgement fails, replay checks the tombstone and does not double-award.
 
 A permanent per-profile transaction ledger can grow without bound. But pruning a tombstone while an outbox record can replay reopens duplicate-award risk. Before compaction, define the maximum outbox replay age, delayed result recovery age, archive guarantees, support/refund dispute window and schema compatibility. Compact only when no valid replay path can present the old ID again. Do not invent a retention duration.
 
@@ -78,7 +78,7 @@ PurchaseId remains a separate receipt identity. A receipt must not be acknowledg
 
 One shutdown coordinator should:
 1. Enter Draining and reject new gameplay/economy mutations.
-2. Stop admission/return work and preserve result/outbox obligations.
+2. Stop admission/return work and preserve result, GrantDeliveryLedger and ReturnLedger obligations.
 3. Stop accepting new receipt work without falsely acknowledging unresolved receipts.
 4. Await in-flight per-user queue work up to an internally budgeted deadline.
 5. Release every owned lease only with its matching token.
@@ -167,7 +167,7 @@ Key requirements:
 - One per-UserId FIFO queue includes retries and cache publication, not only the network call.
 - Unknown outcome is Pending until verification or idempotent replay.
 - Reward/receipt deltas and fingerprint tombstones commit atomically in the profile key.
-- Reward outbox acknowledgement follows profile-side Applied/AlreadyApplied confirmation.
+- MatchResultsRepository GrantDeliveryLedger acknowledgement follows profile-side Applied/AlreadyApplied confirmation.
 - Legacy JobId-only servers must be drained before relying on token fencing.
 - One shutdown coordinator owns persistence drain; multiple BindToClose callbacks run in parallel.
 

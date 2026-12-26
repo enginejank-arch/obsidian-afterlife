@@ -12,7 +12,7 @@ Depends on: Roblox DataStoreService
 
 "MatchRecordRepository" is the sole persistence boundary for durable match preparation, transfer, arrival and completion records shared by LobbyPlace and MatchPlace.
 
-It provides a stable API over DataStoreService behind MatchBackend so no caller independently defines record keys, schemas or mutation semantics. MatchArrivalService and MatchCoordinator use MatchBackend's public facade; only MatchBackend calls this repository.
+It provides a stable API over DataStoreService so MatchBackend and MatchArrivalService do not independently define record keys, schemas or mutation semantics.
 
 It owns durable record storage and concurrency-safe transitions. It does not own teleport initiation, lobby membership, player admission policy, gameplay state, rewards or client communication.
 
