@@ -421,3 +421,17 @@ All are research governance designs. No experiments or implementation authorized
 - **Failure-aware teardown:** track per-subsystem cleanup state and expose failed cleanup/settlement work to durable operator recovery.
 
 All are design requirements only. No source implementation, tests, or playtesting authorized.
+
+
+## New ideas — competitive differentiation and concept triage
+
+- **Do not chase the chart:** use competitor patterns as design pressure, not as instructions to clone current leaders or add every trending loop.
+- **Asymmetric agency as signature:** keep a player-controlled threat with distinct role objectives as the central differentiator from co-op-only survival games.
+- **Survivor interdependence:** make shared objective/resource/shelter decisions meaningful before adding collection, tycoon, or social-sandbox layers.
+- **Map identity:** each map should change routes, pressure, risk, and objective trade-offs—not only art.
+- **Match-story readability:** opening, escalation, decisive objective, result, and return should be understandable to players and creators.
+- **V1 scope filter:** defer creator-controlled events, UGC, trading, subscriptions, player shops, rewarded video, procedural content, and public spectator/replay systems until separate safety, moderation, fraud, privacy, and operations design exists.
+- **Concept-fit shortlist:** co-op night-shift survival, asymmetric hide-and-build, disaster-response roles, haunted camping, shared blackout, and rescue/rebuild are adjacent inspiration only; no new feature is approved.
+- **Monetization trust filter:** consider direct cosmetics and emotes only after operational V1; exclude pay-to-win, manipulative scarcity, distress prompts, and paid accessibility.
+
+All proposals remain unapproved and design-only.
