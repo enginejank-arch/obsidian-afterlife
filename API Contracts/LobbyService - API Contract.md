@@ -569,3 +569,20 @@ Important: This document defines the intended API. It does not claim that LobbyS
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+---
+
+## Source constructor/readiness/map-selection reconciliation — proposed revision 1.1
+
+**Status:** Proposed; owner approval pending.
+
+Current LobbyService constructor accepts ReadinessPolicy and validates it as nil or "AllReady". StartLobby requires:
+- invoking player is current host;
+- MapId is already selected;
+- LobbyPolicy.CanStart(lobby, injected ReadinessPolicy) succeeds;
+- all roster Player instances are connected;
+- at least eight players are ready.
+
+The source returns StartToken to the server-side caller only. WaitingRoomServer must never return it to the client.
+
+The current ReadinessPolicy is marked Provisional in MultiplayerConfig. It is not owner-approved. A no-vote result leaves MapId nil and StartLobby returns MapSelectionRequired; no default map is selected automatically.
