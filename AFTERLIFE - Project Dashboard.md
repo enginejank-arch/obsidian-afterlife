@@ -301,3 +301,10 @@ See `04 - Research/25 - Retry Lease Clock Semantics and Recovery Ownership Stati
 - [ ] ROLE-006: two-key role-history saga lacks an independent durable reconciliation owner for abandoned Pending records.
 
 See `04 - Research/26 - Profile Worker and Role Selection Fencing Static Review.md`. Static review only; no source changes or tests.
+
+
+### Objective graph capacity and reward replay review — 2026-12-26
+- [ ] OBJ-005: authored objective graphs have no explicit node/edge/fan-in/depth budget; define bounded content limits and safe validation.
+- [ ] REWARD-003: RewardService recalculates grants on retries while profile idempotency stores no grant fingerprint; partial settlement can split one match across policy revisions. Freeze and persist an immutable per-match reward manifest.
+
+See `04 - Research/27 - Objective Graph Capacity and Reward Policy Replay Static Review.md`. This pass was static review and design documentation only; game source was not changed and no tests/runtime work occurred.
