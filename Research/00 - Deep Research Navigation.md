@@ -37,3 +37,9 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 - [[2026-12-26 Eight-Year Research Audit and Evidence Addendum]] — audit of idea-bank counts, evidence boundaries and retention limitations.
 - [[2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] — AFTERLIFE-specific design and retention translation.
 - [[2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]] — current discovery signals, retention definitions, events, cohorts and experiments.
+
+
+## December 26, 2026 swarm refresh
+- [[2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]] — concise year-by-year trend atlas, official platform scale snapshots, cross-platform patterns, AFTERLIFE implications and source register.
+- [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — official retention definitions, discovery signals, event taxonomy, cohorts, dashboard, experiment protocol and evidence boundaries.
+- [[2026-12-26 Maximum Research Swarm Synthesis]] — workstream inventory, existing 1,000-item libraries, priority findings, research gaps and next swarm cycle.
