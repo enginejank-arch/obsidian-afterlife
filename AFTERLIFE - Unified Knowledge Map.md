@@ -486,3 +486,8 @@ Audio/AFTERLIFEAudioController.lua is a vault-only Luau prototype, not in the ga
 ## Cross-repository source-of-truth register — 26 December 2026
 
 [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] is the current cross-repository system/contract matrix. It records committed source versus missing modules, contract authority, blob evidence, source/contract conflicts and the next ordered P0 task. Static review only; no runtime claims.
+
+
+## Immutable result/reward/return durable authority — 26 December 2026
+
+[[API Contracts/MatchResultsRepository - API Contract]] is the proposed single durable owner of Result + RewardPlan + GrantDeliveryLedger + ReturnLedger per MatchId. [[API Contracts/RewardOutboxRepository and Dispatcher - API Contract]] is retained as a future alternative only, not a second V1 source of truth. Initial lobby-to-match transfer remains owned by MatchRecordRepository.
