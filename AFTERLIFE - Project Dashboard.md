@@ -736,3 +736,8 @@ Execution boundary unchanged: design and documentation only. No tests, playtests
 
 ## Q3 2026 research refresh
 Added [[Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]] to the research navigation. The update refines acquisition-source cohort separation and input/device transition requirements for existing visual/audio product candidates. Roblox public metrics remain external context; AFTERLIFE D1/D7/D28/D30 remains Not measured. No duplicate product entries or implementation authorization were created.
+
+
+## 58. Direct horror competitor 90-day update and creator sample — 2026-12-26
+
+Added source [[94 - AFTERLIFE Direct Horror Competitor 90-Day Update Timelines and Creator Sample 10-Title Deep Pass]] and appended the 90-day timeline/creator sample to the Top 50 database. Ten direct competitors now have date-stamped update patterns and creator examples where available. Pressure, Rainbow Friends, The Mimic and Survive the Killer creator evidence remains weak; Rainbow Friends Chapter 3 release evidence conflicts with its update tracker. Top-20 per-title creator sampling and repeat 7/30/90-day sampling remain open.
