@@ -177,3 +177,14 @@ Source Research/87 and API Contracts/Match Outcome Policies define:
 Only immutable finalized results and locked roster snapshots may be used. Ordinary rewards require Active start. Components are base participation plus validated role-specific contribution and individual outcome; no raw damage/AFK farming. Disconnected eligible participants remain in the same grant calculation. Pre-start abort gets no normal win/loss/reward; consolation is owner decision.
 
 QueuedDurably means every eligible grant is durably recoverable, not that all profile balances are updated. Partial outbox persistence returns Pending and preserves stable GrantIds. Numeric values/weights/caps remain owner decisions.
+
+
+---
+
+## Immutable result aggregate and grant delivery handshake — proposed revision 1.3 — 2026-12-26
+
+Research/88 recommends MatchResultsRepository as the single durable owner of immutable Result + RewardPlan + per-player GrantDeliveryLedger + ReturnLedger for each MatchId. This removes ambiguity between separate result/outbox/return writers.
+
+RewardService no longer calculates from mutable live MatchService snapshots at grant time. MatchResultsService freezes the canonical participant snapshot, RewardPolicy calculates versioned grant envelopes, and Result + RewardPlan are committed atomically. RewardService claims Pending grants, applies through PlayerDataService.ApplyDurableRewardGrant(player, envelope), then marks Applied in the result aggregate. If profile commit succeeds but ledger acknowledgement fails, the profile GrantId/fingerprint tombstone returns AlreadyApplied.
+
+A disconnected participant remains Pending until a future valid profile owner can apply the grant. QueuedDurably/PlanDurable is not Applied. Exact retry/claim lease/retention values remain owner decisions.
