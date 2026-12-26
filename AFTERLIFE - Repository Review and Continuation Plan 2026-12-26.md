@@ -1102,3 +1102,10 @@ Added source Research/87 and Match Outcome Policies API contract; updated Reward
 ## 2026-12-26 — P0 immutable result, reward outbox and return ledger
 
 Added source Research/88 and updated MatchResults, RewardService, MatchService and MatchPlace bootstrap contracts. Next P0 is exact Inventory/Resource/Crafting/Shelter/Combat/Threat/Escape transaction tuples and trusted server interaction boundaries, followed by map manifests/client accessibility. The MatchResultsRepository aggregate ownership and return target remain owner decisions. No implementation/testing.
+
+
+---
+
+## 2026-12-26 — Gameplay transaction and trusted interaction boundary
+
+Added source Research/89 and TrustedInteractionAdapter API contract; updated ObjectiveService, InventoryService, ResourceService, CraftingService, ShelterService and Map Manifest contracts. Next queue: finalize ThreatService/CombatService effect tuples and map-specific objective/resource/shelter manifest; then client UI/input/accessibility. No implementation/testing.
