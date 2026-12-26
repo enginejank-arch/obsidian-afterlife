@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="t d">
+<title id="t">AFTERLIFE cosmetic idle variation study</title><desc id="d">A neutral survivor silhouette with subtle breathing, head turn and weight shift variations.</desc>
+<rect width="720" height="420" rx="24" fill="#111923"/><path d="M36 330H684" stroke="#536273" stroke-width="3"/>
+<g transform="translate(360 0)" fill="none" stroke="#d5e0e8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="0" cy="132" r="26" fill="#d5e0e8"><animateTransform attributeName="transform" type="rotate" values="0 0 132;8 0 132;0 0 132;-5 0 132;0 0 132" dur="6s" repeatCount="indefinite"/></circle>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0;0 2;0 0" dur="3.2s" repeatCount="indefinite"/><path d="M0 165V260M0 190L-42 226M0 190L42 226M0 260L-28 326M0 260L28 326"/></g></g>
+<path d="M300 160Q360 145 420 160" stroke="#83b8c8" stroke-width="2" fill="none" opacity=".7"><animate attributeName="opacity" values=".25;.8;.25" dur="3.2s" repeatCount="indefinite"/></path>
+<text x="36" y="52" fill="#a9c4d8" font-family="sans-serif" font-size="19" letter-spacing="3">COSMETIC IDLE / LOW AMPLITUDE</text><text x="36" y="382" fill="#91a2b2" font-family="sans-serif" font-size="15">No gameplay state, hitbox, speed, aim or input changes.</text></svg>

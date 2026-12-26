@@ -1,0 +1,34 @@
+# Art & Model Production Index — Project 001
+
+**Scope:** AFTERLIFE characters, threats, props, equipment, landmarks, environments, materials, visual identity and asset build specifications. These are Project 001 production records, not portfolio-wide art standards.
+
+## Canonical specifications
+- [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]]
+
+- [[Art/AFTERLIFE 3D Model Asset Catalog and Build Specifications]]
+- [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
+- [[Art/AFTERLIFE Wave A Individual Model Design Sheets]]
+- [[Art/AFTERLIFE Wave B Supporting Model Design Sheets]]
+- [[Products/README - Products]]
+- [[Products/Generated Asset Packs/README - Generated Asset Packs]]
+
+## Logical filing taxonomy
+
+The following are recommended subject tags/sections for future records, not a claim that matching subfolders already exist:
+
+- Characters and creatures — survivor, Warden and NPC model families.
+- Environment — map landmarks, architecture, foliage and set dressing.
+- Props and equipment — objectives, resources, crafting stations, shelter pieces and tools.
+- VFX and hazards — impacts, telegraphs, weather and status effects.
+- Materials — surface, lighting, texture and damage-state direction.
+- References — licensed/reference material with provenance and usage restrictions.
+
+## Required production metadata
+
+Stable asset ID; owning game or shared system; model family; gameplay/readability purpose; scale reference; LOD, collision and performance budget; animation attachment points; material/texture requirements; accessibility contrast; provenance/license; dependencies; lifecycle state; acceptance criteria; and import/source location.
+
+## Lifecycle truth
+
+Concept → approved brief → generated/created source asset → reviewed asset → imported asset → runtime-integrated asset. Record the actual file/asset identifier at each transition. All current vault entries are written specifications unless a separate asset and provenance record proves otherwise. Do not claim a model was generated or imported based on a written brief.
+
+Related: [[AFTERLIFE - Creative Production & Code Index]] · [[Products/README - Products]] · [[Research/00 - Deep Research Navigation]]

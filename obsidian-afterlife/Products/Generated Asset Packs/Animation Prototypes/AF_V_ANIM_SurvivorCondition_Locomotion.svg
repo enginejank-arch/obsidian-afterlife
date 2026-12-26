@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">AFTERLIFE — Survivor condition locomotion</title><desc id="desc">A survivor silhouette loops through healthy, exhausted, and injured gait examples.</desc>
+<style>
+.bg{fill:#151b20}.line{stroke:#64737a;stroke-width:2}.sil{fill:#d0d8d3;stroke:#edf0e9;stroke-width:2;stroke-linejoin:round}.healthy{transform-origin:145px 230px;animation:gait .8s ease-in-out infinite alternate}.tired{transform-origin:320px 230px;animation:tired 1.2s ease-in-out infinite alternate}.injured{transform-origin:495px 230px;animation:injured 1s ease-in-out infinite alternate}.label{fill:#e5c58e;font: bold 13px sans-serif;letter-spacing:2px}
+@keyframes gait{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
+@keyframes tired{from{transform:translateY(2px) rotate(-2deg) scaleY(.98)}to{transform:translateY(-3px) rotate(2deg) scaleY(1)}}
+@keyframes injured{from{transform:translateY(1px) rotate(-5deg)}to{transform:translateY(-2px) rotate(-1deg)}}
+</style>
+<rect class="bg" width="640" height="360"/><path class="line" d="M40 286H600"/>
+<g class="healthy"><circle class="sil" cx="145" cy="104" r="22"/><path class="sil" d="M130 130L160 130 169 208 151 220 127 205Z M132 145L99 183 107 192 143 169Z M158 145L184 176 177 184 151 168Z M134 207L120 278 132 281 151 222 160 279 174 279 166 208Z"/></g>
+<g class="tired"><circle class="sil" cx="320" cy="111" r="22"/><path class="sil" d="M300 138Q320 130 340 144L346 211 316 224 292 205Z M302 151L275 184 283 193 314 174Z M337 151L361 181 352 190 329 172Z M303 211L294 278 308 282 324 226 332 279 346 278 334 213Z"/></g>
+<g class="injured"><circle class="sil" cx="495" cy="111" r="22"/><path class="sil" d="M475 138L507 143 516 211 490 226 469 204Z M479 151L454 181 462 190 489 171Z M506 153L530 182 521 191 500 172Z M480 211L469 278 483 281 499 226 510 279 524 277 511 213Z"/></g>
+<text class="label" x="95" y="322">HEALTHY</text><text class="label" x="269" y="322">EXHAUSTED</text><text class="label" x="460" y="322">INJURED</text>
+<text x="28" y="35" fill="#9da9a9" font-family="sans-serif" font-size="12">CONDITION IS ALSO SHOWN IN UI • NEVER COLOR-ONLY</text>
+</svg>

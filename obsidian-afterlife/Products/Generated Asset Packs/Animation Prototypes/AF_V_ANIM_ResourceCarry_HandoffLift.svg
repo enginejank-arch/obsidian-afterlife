@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">AFTERLIFE resource carry and handoff motion study</title><desc id="desc">A survivor lifts a supply crate, stabilizes it while carrying, then performs a deliberate handoff.</desc>
+<defs><style>
+.bg{fill:#121b24}.person{fill:#c5d2d8}.crate{fill:#d49a53;stroke:#f0c27e;stroke-width:4}.line{stroke:#c5d2d8;stroke-width:14;stroke-linecap:round;fill:none}
+@keyframes lift{0%,14%{transform:translateY(72px) rotate(0)}35%,72%{transform:translateY(0) rotate(-3deg)}88%,100%{transform:translateY(72px) rotate(0)}}
+@keyframes sway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+.lift{transform-origin:320px 210px;animation:lift 4s cubic-bezier(.22,.7,.25,1) infinite}.crate{transform-origin:320px 205px;animation:sway 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.lift,.crate{animation:none}}
+</style></defs><rect class="bg" width="640" height="360" rx="18"/><path d="M70 286H570" stroke="#52616d" stroke-width="3"/>
+<circle cx="320" cy="117" r="20" class="person"/><path d="M320 140L320 211M320 160L279 189M320 160L361 189M320 211L294 278M320 211L347 278" class="line"/>
+<g class="lift"><rect x="275" y="184" width="90" height="72" rx="7" class="crate"/><path d="M320 184V256M275 220H365" stroke="#8b5d2c" stroke-width="3" fill="none"/><path d="M287 183V171M353 183V171" stroke="#c5d2d8" stroke-width="9" stroke-linecap="round"/></g>
+<text x="72" y="62" fill="#e7b86c" font-family="sans-serif" font-size="18" letter-spacing="3">RESOURCE HANDLING</text><text x="72" y="88" fill="#aab8c2" font-family="sans-serif" font-size="12">PICK UP · CARRY · HANDOFF / DROP</text></svg>

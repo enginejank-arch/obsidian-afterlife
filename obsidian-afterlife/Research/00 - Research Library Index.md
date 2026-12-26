@@ -1,0 +1,140 @@
+# Research Library — Master Index
+
+This is the full topical inventory of research records. For a short decision-oriented reading route, use [[Research/00 - Deep Research Navigation]]. For source quality and methodology, use [[Research/Sources and Research Method]].
+
+## How to read this corpus
+
+For canonical reading order, evidence ownership, current synthesis and superseded research snapshots, start with [[Research/00 - Research Authority and Evidence Map]].
+
+- Research informs decisions; it does not approve requirements, implementation or monetization.
+- Each dated refresh is an evidence snapshot. Prefer the newest applicable source for current claims, but retain older records for provenance.
+- Verified platform facts, observed public proxies, inference, hypothesis and unknown/private data must remain distinct.
+- Public visits, CCU, video views, favorites and estimated session length are not D1/D7/D30 retention.
+- The 1,000-entry banks are creative inventories. Their audits are heuristic editorial triage, not measured preference or causal outcomes.
+- The generated visual/audio libraries are distinct production-oriented concept collections; do not merge or delete them based on title similarity alone.
+
+## 1. Method and research governance
+- [[Research/Sources and Research Method]]
+- [[Research/README - Trend Intelligence Vault]]
+- [[Research/2026-12-26 Maximum Research Swarm Review and Work Package Register]]
+- [[Research/2026-12-26 Maximum Research Swarm Synthesis]]
+- [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]]
+
+## 2. Idea inventories, audits and curated priorities
+- [[Research/1,000 Visual Design Ideas for Roblox Experiences]]
+- [[Research/1,000 Audio Design Ideas for Roblox Experiences]]
+- [[Research/1,000 Generated Visual Design Ideas for AFTERLIFE]]
+- [[Research/1,000 Generated Audio Design Ideas for AFTERLIFE]]
+- [[Research/1,000 Distinct Visual Design Concepts - Research Generated]]
+- [[Research/1,000 Distinct Audio Design Concepts - Research Generated]]
+- [[Research/AFTERLIFE Visual Design Audit - All 1000 Ranked]]
+- [[Research/AFTERLIFE Audio Design Audit - All 1000 Ranked]]
+- [[Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]]
+- [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]
+- [[Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]]
+
+## 3. Evidence, trends, competitors and creators
+- [[Research/2019-2026 Platform Trend History]]
+- [[Research/2019-2026 Roblox YouTube TikTok Trend Intelligence]]
+- [[Research/2018-2026 Cross-Platform Trend Dataset - Concise]]
+- [[Research/2019-2026 Cross-Platform Trends - AFTERLIFE Decision Brief]]
+- [[Research/2026-12-26 Cross-Platform Trend Deep Research - 2019 to 2026]]
+- [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]]
+- [[Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]]
+- [[Research/2026-12-26 Eight-Year Research Audit and Evidence Addendum]]
+- [[Research/2026-12-26 Deep Trend Intelligence Addendum]]
+- [[Research/2026 Year-End Platform Trend and Retention Update]]
+- [[Research/2026 Research Expansion - Visual, Audio, Creator and Retention Signals]]
+- [[Research/2026-12-26 Cross-Platform Trend and Retention Evidence Refresh]]
+- [[Research/2026-12-26 Platform Trend Deep Dive - Roblox Breakout Volatility and Creator Distribution]]
+- [[Research/Top 50 Roblox Experiences - Comparative Database]]
+- [[Research/100 Future Roblox Game and Growth Opportunities]]
+- [[Research/Live Competitor and Creator Tracking Template]]
+- [[Research/2026-12-26 Current Market Signals and Top 50 Audit Sprint]]
+- [[Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies]]
+- [[Research/2026-12-26 Creator Economy and Cross-Platform Attention Dataset]]
+- [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]]
+- [[Research/2026-12-26 AFTERLIFE Discovery and Receipt Evidence Refresh]]
+- [[Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications]]
+- [[Research/AFTERLIFE Asymmetric Horror and Co-op Survival Community Friction]]
+
+## 4. Retention, analytics and experimentation
+- [[Research/Player Retention Intelligence - Metrics and Playbook]]
+- [[Research/Retention Data Dictionary and Instrumentation Blueprint]]
+- [[Research/2019-2026 Roblox Retention Benchmarks and AFTERLIFE Measurement]]
+- [[Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]]
+- [[Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]]
+- [[Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model]]
+- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
+- [[Research/AFTERLIFE Product Validation Swarm Workboard]]
+- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]]
+- [[Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan]]
+
+## 5. Visual/audio production research and animation
+- [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]]
+- [[Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update]]
+- [[Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence]]
+- [[Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta]]
+- [[Research/2026-12-26 Visual Audio Retention Evidence Addendum]]
+- [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]]
+- [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]
+- [[Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]]
+- [[Research/AFTERLIFE Animation Idea Library and Production Blueprint]]
+- [[Research/AFTERLIFE Wave 1 Animation Specification Matrix]]
+- [[Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]]
+- [[Research/2026-12-26 AFTERLIFE Animation Clip-Family Variants and Blend Compatibility Guide]]
+- [[Research/2026-12-26 AFTERLIFE Animation Contact Choreography Atlas]]
+- [[Research/2026-12-26 AFTERLIFE Animation Failure-State and Interruption Atlas]]
+- [[Research/2026-12-26 AFTERLIFE Animation Framing and Screen-Readability Review Standard]]
+- [[Research/2026-12-26 AFTERLIFE Animation Layering Priority and Interruption Design Standard]]
+- [[Research/2026-12-26 AFTERLIFE Animation Performance LOD and Crowd Readability Plan]]
+- [[Research/2026-12-26 AFTERLIFE Animation Polish Pass and Secondary Motion Standards]]
+- [[Research/2026-12-26 AFTERLIFE Animation Production Wave 2]]
+- [[Research/2026-12-26 AFTERLIFE Animation QA Capture Protocol and Scenario Matrix]]
+- [[Research/2026-12-26 AFTERLIFE Animation Storyboard Deck Six High-Impact Sequences]]
+- [[Research/2026-12-26 AFTERLIFE Animation Timing Rhythm and Transition Design Guide]]
+- [[Research/2026-12-26 AFTERLIFE Character Acting Library Nonverbal Beats and Emotional Readability]]
+- [[Research/2026-12-26 AFTERLIFE Character Locomotion Pose and Transition Library]]
+- [[Research/2026-12-26 AFTERLIFE Character Motion Language and Pose Design Bible]]
+- [[Research/2026-12-26 AFTERLIFE Environmental Animation Cue Library Shelter Storm and Map Atmosphere]]
+- [[Research/2026-12-26 AFTERLIFE Signature Animation Moments and Reusable Clip Catalog]]
+- [[Research/2026-12-26 AFTERLIFE Warden Threat Silhouette and Telegraph Readability Atlas]]
+
+## 6. Project-specific synthesis and open work
+- [[Research/2026-12-26 AFTERLIFE Ordered Continuation Checkpoint and Design Backlog]]
+- [[Research/2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]]
+- [[Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions]]
+- [[Research/2026-12-26 AFTERLIFE Platform Product and Systems Research]]
+- [[Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications]]
+
+## 7. Additional dated evidence and research deliverables
+
+- [[Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern Audit Batch 2]]
+- [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh]]
+- [[Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]]
+- [[Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh]]
+- [[Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]]
+- [[Research/2026-12-26 Deep Research Swarm - Eight-Year Trends Visual Audio and Retention]]
+- [[Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]]
+- [[Research/AFTERLIFE Wave 1 Generated Asset Pack 01]]
+- [[Research/AFTERLIFE Wave 1 Generated Asset Pack 02 - Visual Identity and Environment Kit]]
+- [[Research/AFTERLIFE Wave 1 Generated Asset Pack 03 - Map Kits and Character Performance]]
+
+These are preserved as separate evidence refreshes, focused creator/competitor samples or first-wave production handoffs. Consult the newest applicable synthesis for current direction; retain each source for provenance rather than flattening distinct observations into one untraceable summary.
+
+## Document precedence
+
+1. Owner-approved Project 001 decisions and current specifications.
+2. Current architecture/API contracts for Project 001 intended behavior.
+3. Latest applicable source audit for committed-source facts.
+4. Latest dated research synthesis for evidence interpretation.
+5. Older dated snapshots for historical context.
+6. Idea banks and concept packs for inspiration only.
+
+Related: [[Research/00 - Deep Research Navigation]] · [[Research/README - Trend Intelligence Vault]] · [[AFTERLIFE - Unified Knowledge Map]]
+
+
+## Research corpus organization and disposition
+
+- [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] — document-level disposition register for the 92 pre-existing Research Markdown records; includes lifecycle classes, evidence boundaries and remaining verification work.
+- [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] — Wave 5 authority/index reconciliation and product/asset lifecycle review.

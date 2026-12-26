@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">AFTERLIFE — Forgotten Valley disaster warning</title><desc id="desc">A distant storm front builds, a beacon pulses, debris drifts, then the scene settles.</desc>
+<style>
+.sky{fill:#121b24}.ridge{fill:#263641}.water{fill:#365d68;transform-origin:bottom;animation:surge 5s ease-in-out infinite}.cloud{fill:#66777b;animation:front 5s ease-in-out infinite}.beacon{fill:#f0c47b;animation:pulse 1s ease-in-out infinite alternate}.beam{fill:#f0c47b;opacity:0;animation:beam 5s infinite}.debris{fill:#b5a88a;animation:drift 5s linear infinite}.caption{font: bold 13px sans-serif;fill:#e9c88d;letter-spacing:2px}
+@keyframes front{0%,100%{transform:translateX(85px);opacity:.45}45%,70%{transform:translateX(-12px);opacity:1}}
+@keyframes surge{0%,20%,100%{transform:scaleY(.4)}48%,68%{transform:scaleY(1)}}
+@keyframes pulse{from{opacity:.5}to{opacity:1}}
+@keyframes beam{0%,25%,85%,100%{opacity:0}35%,70%{opacity:.18}}
+@keyframes drift{0%{transform:translate(-30px,0)}100%{transform:translate(150px,0)}}
+</style>
+<rect class="sky" width="640" height="360"/><path class="cloud" d="M65 105 Q70 55 130 67 Q160 20 216 65 Q270 43 292 96 Q330 100 334 132 L70 132Z"/><path class="ridge" d="M0 228L100 160 190 220 285 145 390 222 492 160 640 226V360H0Z"/><path fill="#1b3039" d="M0 262Q120 238 230 265T460 258T640 260V360H0Z"/><g><path fill="#7f8c85" d="M480 160h13v120h-13z"/><path class="beacon" d="M475 160l12-25 12 25z"/><path class="beam" d="M487 158L365 285H610Z"/></g><rect class="water" x="0" y="275" width="640" height="85"/><g class="debris"><path d="M110 300l22-5 12 6-25 5z"/><path d="M280 320l17-4 11 5-22 4z"/><path d="M420 294l18-4 10 5-22 4z"/></g><text class="caption" x="28" y="36">DISTANT WARNING • IMMINENT • ACTIVE • SETTLE</text><text x="28" y="340" fill="#a9b7b7" font-family="sans-serif" font-size="11">Environmental motion is illustrative; hazard state remains server-authoritative.</text>
+</svg>

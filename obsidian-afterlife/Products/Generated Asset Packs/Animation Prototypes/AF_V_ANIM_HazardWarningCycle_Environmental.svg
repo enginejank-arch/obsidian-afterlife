@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="t d">
+<title id="t">AFTERLIFE environmental hazard warning cycle</title><desc id="d">A distant environmental front builds, approaches, becomes active, then recedes, using shape and value rather than color alone.</desc>
+<style>
+.bg{fill:#111923}.ground{fill:#344554}.ridge{fill:#526879}.front{fill:#8da1ad;opacity:.28;transform-origin:360px 200px;animation:front 9s ease-in-out infinite}.warning{fill:none;stroke:#f0d18a;stroke-width:5;stroke-dasharray:12 10;opacity:0;animation:ring 9s ease-in-out infinite}.beacon{fill:#f0d18a;animation:beacon 9s steps(2,end) infinite}.wave{fill:none;stroke:#c6d4dc;stroke-width:5;opacity:0;animation:wave 9s ease-in-out infinite}.label{fill:#e9f0f5;font:18px sans-serif}.small{fill:#aabac7;font:13px sans-serif}
+@keyframes front{0%,15%{transform:translateX(95px) scale(.8);opacity:.12}35%,60%{transform:translateX(0) scale(1.18);opacity:.42}82%,100%{transform:translateX(-80px) scale(1.35);opacity:.12}}
+@keyframes ring{0%,20%{opacity:0}28%,55%{opacity:.9}65%,100%{opacity:0}}
+@keyframes beacon{0%,20%{opacity:.35}25%,55%{opacity:1}65%,100%{opacity:.35}}
+@keyframes wave{0%,45%{opacity:0;transform:translateY(20px)}55%,75%{opacity:.8;transform:translateY(0)}90%,100%{opacity:0}}
+</style>
+<rect class="bg" width="720" height="420" rx="22"/><text class="label" x="34" y="42">ENVIRONMENTAL WARNING CYCLE</text>
+<path class="ridge" d="M0 255L110 180 210 245 340 150 465 240 590 170 720 245V420H0Z"/>
+<path class="ground" d="M0 300Q180 260 360 305T720 290V420H0Z"/>
+<ellipse class="front" cx="360" cy="200" rx="245" ry="92"/><circle class="warning" cx="360" cy="265" r="110"/>
+<path class="wave" d="M0 330Q180 285 360 330T720 325"/><path class="wave" d="M0 352Q180 307 360 352T720 347"/>
+<path d="M360 205V280" stroke="#d5b98b" stroke-width="8"/><circle class="beacon" cx="360" cy="195" r="12"/>
+<text class="small" x="36" y="365">Distant warning → imminent → active → receding</text><text class="small" x="36" y="389">Pair with authoritative hazard UI and boundaries. Never infer clearance from this loop.</text>
+</svg>

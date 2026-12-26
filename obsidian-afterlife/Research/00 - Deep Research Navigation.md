@@ -1,0 +1,60 @@
+# Deep Research Navigation — Decision-Oriented Entry Point
+
+**Updated:** 26 December 2026 · Wave 5 organization correction  
+**Scope:** Project 001 research; market and platform evidence may inform other games but does not create portfolio-wide requirements.
+
+## Start here — 20-minute route
+0. [[Research/00 - Research Authority and Evidence Map]] — source-of-truth map for the research corpus.
+1. [[Research/Sources and Research Method]] — what counts as evidence and how to interpret it.
+2. [[Research/2026-12-26 Maximum Research Swarm Synthesis]] — compact cross-workstream findings and gaps.
+3. [[Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] — platform history translated into design implications.
+4. [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — metrics, private-data boundaries and measurement plan.
+5. [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]] — constraints-first promotion and ranking integrity.
+6. [[Products/README - Products]] — current proposal/specification lifecycle and candidate portfolio.
+
+## Decision routes
+
+### Platform, competitors and creators
+- [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]]
+- [[Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies]]
+- [[Research/2026-12-26 Creator Economy and Cross-Platform Attention Dataset]]
+- [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]]
+- [[Research/2026-12-26 AFTERLIFE Discovery and Receipt Evidence Refresh]]
+
+### Visual and audio concepts
+- [[Research/1,000 Visual Design Ideas for Roblox Experiences]] and [[Research/1,000 Audio Design Ideas for Roblox Experiences]] — broad prompt inventories.
+- [[Research/1,000 Distinct Visual Design Concepts - Research Generated]] and [[Research/1,000 Distinct Audio Design Concepts - Research Generated]] — separate production-oriented concept inventories.
+- [[Research/AFTERLIFE Visual Design Audit - All 1000 Ranked]] and [[Research/AFTERLIFE Audio Design Audit - All 1000 Ranked]] — heuristic triage, not measured preference.
+- [[Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]] and [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]] — curated priorities and evaluation constraints.
+- [[Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]] — second-pass selection; still proposal.
+
+### Retention and experiments
+- [[Research/2019-2026 Roblox Retention Benchmarks and AFTERLIFE Measurement]]
+- [[Research/Retention Data Dictionary and Instrumentation Blueprint]]
+- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
+- [[Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]]
+- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]]
+
+### Animation and production
+- [[Research/AFTERLIFE Animation Idea Library and Production Blueprint]]
+- [[Research/AFTERLIFE Wave 1 Animation Specification Matrix]]
+- [[Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]]
+- [[Research/2026-12-26 AFTERLIFE Animation QA Capture Protocol and Scenario Matrix]]
+- [[Products/Generated Asset Packs/README - Generated Asset Packs]]
+
+## Idea-bank handling
+
+The corpus contains six distinct 1,000-entry files: canonical Roblox-oriented visual/audio prompts; AFTERLIFE-oriented generated visual/audio concepts; and separate generated distinct-concept visual/audio banks. The two heuristic audit files and priority indexes are additional derivative review artifacts, not extra source libraries. Preserve all six source/concept banks; do not treat similar concepts as duplicate files without item-level comparison. Their file-level separation does not prove that every individual entry is unique across banks. None is a measured list of platform winners or proof of retention impact.
+
+## Evidence and authority rules
+
+- Label claims Verified, Observed/public proxy, Inference, Hypothesis or Unknown/private.
+- Every metric should carry source, publication date, observation window, geography, denominator and definition where available.
+- Keep platform-reported totals separate from third-party estimates.
+- Visits, CCU, favorites, video views and estimated session length are not D1/D7/D30.
+- Research does not approve design, code, assets, products or monetization. Owner decisions and current specifications remain authoritative.
+- Written asset and animation briefs are not finished/imported assets. Record provenance and actual asset IDs separately.
+
+## Full inventory
+
+Use [[Research/00 - Research Library Index]] for every retained research record. See [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] for the Wave 5 count reconciliation and remaining review boundaries. Older dated snapshots remain available for historical comparison; this page intentionally stays short and decision-oriented.

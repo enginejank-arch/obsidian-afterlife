@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="t d">
+<title id="t">AFTERLIFE Warden threat interruption and recovery</title><desc id="d">A stylized Warden silhouette compresses into a telegraph, commits to a short motion, then visibly yields to a separate interruption reaction and returns to neutral.</desc>
+<style>
+.bg{fill:#111923}.ground{stroke:#718696;stroke-width:3}.body{fill:#91a6b3;transform-origin:360px 250px;animation:body 6s ease-in-out infinite}.arm{stroke:#91a6b3;stroke-width:23;stroke-linecap:round;transform-origin:360px 190px;animation:arm 6s ease-in-out infinite}.cue{fill:none;stroke:#e5bc78;stroke-width:5;stroke-dasharray:10 9;opacity:0;animation:cue 6s ease-in-out infinite}.interrupt{fill:none;stroke:#83c9b1;stroke-width:6;stroke-linecap:round;opacity:0;animation:interrupt 6s ease-in-out infinite}.label{fill:#e9f0f5;font:18px sans-serif}.small{fill:#aabac7;font:13px sans-serif}
+@keyframes body{0%,15%,100%{transform:translateY(0) scaleY(1)}25%,38%{transform:translateY(18px) scaleY(.88)}45%,53%{transform:translate(28px,0) scaleY(1)}60%,72%{transform:translate(-16px,8px) rotate(-9deg)}82%{transform:translateY(5px)}}
+@keyframes arm{0%,15%,100%{transform:rotate(0)}25%,38%{transform:rotate(-42deg)}45%,53%{transform:rotate(48deg)}60%,72%{transform:rotate(-65deg)}82%{transform:rotate(0)}}
+@keyframes cue{0%,18%{opacity:0}25%,38%{opacity:1}45%,100%{opacity:0}}
+@keyframes interrupt{0%,55%{opacity:0}60%,72%{opacity:1}82%,100%{opacity:0}}
+</style>
+<rect class="bg" width="720" height="420" rx="22"/><text class="label" x="34" y="42">WARDEN THREAT: INTERRUPTION / RECOVERY</text>
+<path class="ground" d="M100 330H620"/><circle cx="360" cy="130" r="34" fill="#91a6b3"/><path class="body" d="M320 175Q360 150 400 175L420 300H300Z"/>
+<path class="arm" d="M350 190L285 245"/><path d="M340 295L315 330M385 295L410 330" stroke="#91a6b3" stroke-width="19" stroke-linecap="round"/>
+<path class="cue" d="M260 160Q360 95 460 160"/><path class="interrupt" d="M260 220l-24 -20m24 20l-28 5m28 -5l-12 28M460 220l24 -20m-24 20l28 5m-28 -5l12 28"/>
+<text class="small" x="36" y="365">Neutral → anticipation → commit → interrupt → neutral</text><text class="small" x="36" y="389">Illustrative timing only. Server threat phases and interruption authority remain external.</text>
+</svg>
