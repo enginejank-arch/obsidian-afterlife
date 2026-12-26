@@ -145,3 +145,8 @@ Added [[Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact
 ### Order 7 complete — consolidated owner decision brief
 
 Created [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] with 59 owner-only decisions, proposed defaults, alternatives and consequences. No owner decisions were made. Non-blocked research/design continues without waiting for approval; implementation and human playtesting remain closed.
+
+
+### Research continuation — creator sample gap closure, Batch 3
+
+Added [[Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]]. New dated samples cover The Mimic, Pressure and Survive the Killer. The note distinguishes official Roblox page snapshots, secondary event trackers and creator-reported claims; public video views/likes are not treated as game acquisition or retention.
