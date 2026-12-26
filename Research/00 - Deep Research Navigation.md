@@ -3,6 +3,7 @@
 **Canonical vault:** `enginejank-arch/obsidian-afterlife`
 
 ## Start here
+- [[AFTERLIFE Wave 1 Generated Asset Pack 01]] — first written production-asset batch: Warden attacks, survivor locomotion, Forgotten Valley disaster language, objective states and individual escape.
 - [[2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]] — evidence-to-product traceability, product scoring, retention intelligence, experiment operations and ten parallel research work packages.
 - [[00 - Vault Home]] — central vault entry point and filing guide.
 - [[00 - Research Library Index]] — complete research corpus organized by topic.
