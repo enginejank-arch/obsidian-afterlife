@@ -949,3 +949,8 @@ Added [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and 
 ## 2026-12-26 — Creator sample gap closure, Batch 3
 
 Added [[Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]] and indexed it in Deep Research Navigation. It closes some Research/94/96 creator gaps for The Mimic, Pressure and Survive the Killer while keeping official page facts, secondary event listings and creator-reported claims separate.
+
+
+## 2026-12-26 — Rainbow Friends evidence refresh
+
+Added [[Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh]] and indexed it in Deep Research Navigation. The note records the current Roblox page snapshot, partial public activity tracker, small community patch report and an older verified creator sample. No current 2026 creator upload was confirmed; the gap remains explicit.
