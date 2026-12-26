@@ -1,0 +1,27 @@
+# Generated Asset Packs Index
+
+**Scope:** Dated written briefs, generation prompts, prototype artifacts and production batches. A pack is not automatically a finished or imported asset.
+
+## Current pack families
+- [[Products/Generated Asset Packs/2026-12-26 Asset Pack 001 - Core Readability and Identity]]
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 003]]
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 004]]
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 005]]
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 006]]
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 007]]
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 008]]
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 009]]
+
+## 3D model families
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Character Model Generation Batch 004]]
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environment Landmark Model Generation Batch 005]]
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Shelter and Objective Prop Model Generation Batch 006]]
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Resource Crafting and Survivor Equipment Model Generation Batch 007]]
+
+## Animation prototypes
+- [[Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 001 - Gameplay Readability]]
+- [[Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]]
+- [[Research/AFTERLIFE Wave 1 Animation Specification Matrix]]
+
+## Filing rule
+Each batch must record batch ID, individual asset IDs, domain, source prompt/specification, intended use, dimensions/format where applicable, source provenance, review status, owner decision, dependencies, acceptance criteria and whether an actual binary output exists. Keep concept briefs, generated previews, editable source and imported game assets distinct. Never invent an asset ID or claim an asset exists when only a prompt/brief exists.
