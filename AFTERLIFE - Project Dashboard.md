@@ -396,3 +396,8 @@ The next work remains design-only: close the P0 persistence and result/reward/re
 ## 21. Objective interaction and map graph continuation
 
 [[Architecture/AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff]] records the current ObjectiveService source/API mismatch, missing trusted server interaction adapter, fixed interaction-ledger ceilings and candidate objective graph IDs/dependencies. [[Architecture/Map Manifest and Objective Graph Design]] and [[API Contracts/ObjectiveService - API Contract..]] now carry the candidate graph and interaction authority addenda. Source companion: [Research/56](https://github.com/enginejank-arch/Afterlife/blob/main/Research/56%20-%20AFTERLIFE%20ObjectiveService%20Source%20Alignment%20Trusted%20Interaction%20Adapter%20and%20Candidate%20Map%20Graphs.md).
+
+
+## 22. Resource, crafting and shelter transaction integration
+
+[[Architecture/AFTERLIFE Resource Crafting Shelter Transaction Handoff]] records the aligned InventoryService transaction handoffs. ResourceService claims a node generation then grants once; CraftingService atomically commits inputs/outputs; ShelterService consumes one BuildableKit and uses linked compensation only after definitive failure. Updated ResourceService, CraftingService, ShelterService and InventoryService API contracts. Source companion: [Research/57](https://github.com/enginejank-arch/Afterlife/blob/main/Research/57%20-%20AFTERLIFE%20Resource%20Crafting%20Shelter%20Atomic%20Transaction%20Integration%20Design.md).
