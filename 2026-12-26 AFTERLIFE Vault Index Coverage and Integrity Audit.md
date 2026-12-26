@@ -1,0 +1,72 @@
+# AFTERLIFE — Vault Index Coverage and Integrity Audit
+
+**Audit date:** 26 December 2026  
+**Scope:** repository tree inventory, canonical index coverage and selected navigation integrity.  
+**Status:** structural/index audit completed; full semantic review and whole-vault backlink validation remain open.  
+**Authority:** factual snapshot of the vault repository at the commit recorded below.
+
+## 1. Snapshot
+
+- Repository: [enginejank-arch/obsidian-afterlife](https://github.com/enginejank-arch/obsidian-afterlife)
+- Audited main commit: `b7ee6e2b34b72036c5da45374698e484823a49e4`
+- Tracked files: 363
+- Markdown documents: 299
+- Lua/Luau files in the vault: 0
+- Project 001 source repository still owns the 36 prototype modules and all executable source.
+
+These counts describe this commit only.
+
+## 2. Canonical index coverage
+
+A recursive Git tree inventory was compared against the Obsidian targets in each domain index.
+
+| Collection | Substantive documents | Indexed | Unindexed |
+|---|---:|---:|---:|
+| Research | 90 | 90 | 0 |
+| Architecture | 50 | 50 | 0 |
+| API Contracts | 41 | 41 | 0 |
+| Generated Asset Packs | 54 | 54 | 0 |
+
+Each collection's own README/index is excluded from its substantive document count.
+
+## 3. Navigation integrity
+
+- 19 primary navigation and governance documents were checked against the repository tree.
+- One broken wiki target was found in the Products index and corrected in merged PR #10.
+- The Research index had one incorrect path-qualified title target; corrected in merged PR #9.
+- After correction, all four collection indexes reported zero unindexed documents and zero unresolved wiki targets.
+- The Trend Intelligence README was shortened in PR #11 so it delegates full corpus discovery to the master index instead of duplicating it.
+
+**Limitation:** this was not a full wiki-link scan of every link in all 299 Markdown documents. Links in the remaining content documents may still be stale or ambiguous. Do not claim a whole-vault link audit has passed.
+
+## 4. Canonicalization outcomes recorded in earlier passes
+
+- PR #5 established the portfolio → shared systems → games → Project 001 hierarchy.
+- PR #6 moved five early Project 001 documents into a named Legacy area, preserved their original content and compatibility stubs, and removed 61 duplicate Lua/Luau files from the vault.
+- PR #7 rebuilt domain entry points, clarified authority/lifecycle boundaries and surfaced the owner-authored operating rules.
+- PR #8 completed the four domain-index inventories and clarified product specification precedence.
+- PR #9 and PR #10 repaired exact Obsidian link targets.
+- PR #11 reduced duplicate research navigation.
+
+All substantive historical research, idea-bank and generated-asset brief documents were retained.
+
+## 5. Important truth boundaries
+
+- The four 1,000-entry idea/concept banks remain separate collections; similar themes do not establish item-level duplication.
+- Ranked audits are heuristic editorial triage, not measured preference, retention lift or revenue forecasts.
+- Product specifications remain proposals pending owner approval; no live product catalog or monetization IDs are implied.
+- Written asset and animation briefs do not prove that binary assets exist or are imported.
+- Static source reconciliation does not prove Studio execution, playtesting, runtime behavior or release readiness.
+- Project 001-specific contracts are not portfolio-wide shared systems.
+
+## 6. Remaining work
+
+1. Run a complete wiki-link and backlink audit across all Markdown documents, including relative links, ambiguous basenames, attachments and folder links.
+2. Review every document for scope, lifecycle status, canonical subject, authority, date/version and next action.
+3. Compare overlapping architecture reconciliations and handoffs; preserve source evidence while identifying the current controlling note for each topic.
+4. Compare the four idea banks at item level only where a genuine deduplication decision would reduce maintenance without losing unique ideas.
+5. Review research evidence freshness and label any stale or unverifiable market claims.
+6. Reconcile all remaining Project 001 proposals against owner decisions and the current source repository without promoting proposals to approved scope.
+7. Keep future game assumptions isolated and require explicit shared-system adoption records.
+
+Related: [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] · [[AFTERLIFE - Unified Knowledge Map]] · [[Research/00 - Research Library Index]] · [[Architecture/README - Architecture]]
