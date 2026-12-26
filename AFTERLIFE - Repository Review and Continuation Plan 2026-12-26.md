@@ -1022,3 +1022,14 @@ Added source Research/80 and the vault Top 50 database appendix for curated rank
 AFTERLIFE implications: no paid survival/counterplay power; no paid crafting speed, quality, capacity or resource multipliers; weapons earned through progression; hazards readable; seasonal content optional; social conflict requires fair protection/recovery; no exclusive gameplay rewards gated behind bundle purchases. Phantom Forces is a contrast case for earned rank-based weapons and no known gamepasses.
 
 **Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — Competitor Top 50 title-level audit batch 9
+
+Added source Research/81 and the vault Top 50 database appendix for curated ranks 41–45. New audits: Mining Simulator 2, Murderers VS Sheriffs, Hypershot, Speed Run 4 and Restaurant Tycoon 2. Unique title-level coverage is now 40/50, with 10 remaining.
+
+AFTERLIFE implications: no paid resource/crafting capacity, weapons or case-luck; no paid movement/flight or skip-to-win; shared server goals should reward solo and party contribution; deterministic free seasonal paths; save recovery and save-on-exit are core data-integrity UX. Conflicting shop snapshots are date-labeled, not normalized into invented canonical prices.
+
+**Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
