@@ -667,3 +667,14 @@ Mapped platform roles to Afterlife's real product dependencies: role reveal, sur
 External links in Research/14 and Research/15 were not opened individually in this pass; the claims remain repository-source-listed with their stated caveats, not independently cross-checked. Research/09 remains deferred and does not authorize testing.
 
 No game source changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 18 — 2027 experiment readiness and measurement contract design
+
+Game repository advanced to `main` at `ca949969718a2d8956d2b64d8e67f91367edcc75`. Recursive tree now contains 41 files: README, two Rojo mappings, two server bootstraps, 19 service modules, and Research/00–16 (17 research documents). Latest commit only indexes Research/16 in Research/00; no gameplay source changed.
+
+Reviewed Research/16, a December 2026 cross-platform data brief with 12 proposed 2027 experiments, retention operating dashboard, monetization order, and cross-platform content funnel. Its platform figures and forecasts are retained with their stated caveats. The generic YouTube CEO source URL is flagged for exact-source resolution before public reuse. External URLs were not opened individually in this GitHub-only pass.
+
+Created `04 - Research/35 - 2027 Experiment Readiness and Measurement Contract Design Only.md`. The document defines server-authoritative qualified-session metrics, retention windows, co-play, creator attribution, purchase conversion, safety denominators, experiment prerequisites, and guardrails. It maps all 12 proposals to missing Afterlife dependencies and marks every one Blocked / Not authorized. It explicitly distinguishes lobby arrival from gameplay activation and platform views from retained players.
+
+Updated Research/22 and Research/33 to the 41-file inventory, and updated the index, dashboard, future ideas, and development log. Research/09 and Research/16 remain planning material only. No tests, Studio, runtime simulations, human playtesting, telemetry rollout, publishing, or deployment occurred. No game source implementation was made. V1 remains incomplete, operationally unverified, and not monetized.
