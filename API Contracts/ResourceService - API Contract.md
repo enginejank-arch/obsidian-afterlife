@@ -142,3 +142,10 @@ GetCollectionStatus(matchId, userId, collectionOperationId) returns status, coll
 Both use Succeeded, AlreadyApplied, Rejected, Conflict, Pending and Unavailable. The stable operation identity binds MatchId, MapVersion, NodeInstanceId, CollectionGeneration and UserId. A client retry reuses its correlation ID; a node respawn increments CollectionGeneration and cannot be collected through an old request.
 
 A definitive inventory rejection releases only the same generation's node claim. Pending/Unavailable retains the claim and reconciles the same InventoryService OperationId. Never issue a new item grant while the original outcome is uncertain.
+
+
+---
+
+## Trusted interaction and collection transaction exactness — proposed revision 1.3 — 2026-12-26
+
+Research/89 formalizes CollectionOperationId as server-generated identity bound to MatchId + MapVersion + NodeInstanceId + CollectionGeneration + UserId. ClientRequestId is bounded correlation only. CollectResource validates server-side world instance, range/LOS, role, phase, required tool, node revision and rate limit, then calls InventoryService atomic transaction. Pending/Unavailable retains node claim; definitive Rejected releases only the same generation. ObjectiveService consumes committed ResourceCollected events only.
