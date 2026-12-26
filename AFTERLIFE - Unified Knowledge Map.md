@@ -301,3 +301,7 @@ New consolidated research:
 - [[Research/00 - Deep Research Navigation]] — updated research index.
 
 **Evidence boundary:** 2018–2023 Roblox annual averages/totals and selected 2024–2026 snapshots are not one perfectly comparable time series. YouTube/TikTok reporting is intermittent; missing years must not be interpolated. Public visits, CCU, video views and session-time estimates are not D1/D7/D30. Use Roblox Creator Hub's live similar-game benchmarks when eligible, and measure AFTERLIFE only from its own mature cohorts.
+
+
+## December 2026 retention research refresh
+The retention atlas now includes the June 2026 RFY shift to a 28-day measurement horizon and the October 12, 2026 discovery event-pipeline change. It separates official ranking signals from AFTERLIFE's own telemetry and proposed experiments. No private AFTERLIFE performance data or guaranteed algorithm weights are asserted.
