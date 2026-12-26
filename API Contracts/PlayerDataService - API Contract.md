@@ -249,3 +249,25 @@ The profile UpdateAsync transform must verify:
 The grant delta and tombstone are committed in one profile-key update. A duplicate GrantId with matching fingerprint returns AlreadyApplied and original profile revision. A duplicate GrantId with a different fingerprint returns Conflict. If persistence is uncertain, return Pending/Unavailable; do not acknowledge the outbox.
 
 A departed participant is not granted by calling this API with a bare UserId. The durable outbox remains queued until a future authorized profile session can apply it.
+
+
+---
+
+## P0 profile lease and ordered persistence protocol — proposed revision 1.3 (2026-12-26)
+
+Source Research/84 defines the current-source-aligned protocol. The required durable lock is now explicitly JobId + unique LeaseToken + LeaseGeneration + AcquiredAt + ExpiresAt + ProtocolVersion. Candidate token is generated outside UpdateAsync and remains stable across callback retries. Every transform evaluates current time inside the non-yielding callback and compares durable token/generation, not JobId alone.
+
+One per-UserId FIFO queue must serialize acquisition, mutations, receipts, reward grants, spends, renewal, save and release. Retries remain inside the current queue item; cache publication is ordered and revision-checked. Unknown write outcomes remain Pending until cache-bypassing verification or stable-ID replay.
+
+Stable grant/receipt envelopes must include operation ID, definition/catalog version and canonical payload fingerprint. Reward outbox obligations survive participant departure; only the current profile owner can apply a grant. No bare UserId write bypass is permitted. Tombstones cannot be compacted while a result/outbox/receipt can replay them.
+
+Migration from JobId-only leases requires draining all old writers because old code ignores LeaseToken. Shutdown must be owned by one coordinator; Roblox BindToClose callbacks run in parallel if multiple are registered and have a 30-second hard wait. Exact lease/queue/retention/deadline values remain owner decisions.
+
+Official platform sources:
+- https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing
+- https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits
+- https://create.roblox.com/docs/cloud-services/data-stores/versioning-listing-and-caching
+- https://create.roblox.com/docs/reference/engine/classes/DataModel
+
+No implementation, testing or runtime execution performed.
