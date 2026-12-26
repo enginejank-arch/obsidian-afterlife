@@ -61,3 +61,9 @@ Prioritize concepts with: (a) an understandable 5-second hook, (b) a satisfying 
 - [[2026-12-26 Creator Economy and Cross-Platform Attention Dataset]] (Roblox creator reach, YouTube gaming Shorts supply, TikTok Live and short-form viewing, niche video samples, creator-to-retention funnel)
 
 - [[2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies]] (live Top 50 snapshot, current catalog audit schema, dated update samples, real creator samples, activity and retention-proxy linkage)
+
+
+- [[2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] (cross-platform 2019–2026 synthesis, map/role-specific visual and audio priorities, retention metric model, evidence boundaries and research queue)
+
+## Quality note — idea-bank interpretation
+The 1,000 visual and 1,000 audio entries are structured creative prompts across 25 categories. They are not statistically ranked platform-wide top ideas or independently validated retention interventions. Use the new dated synthesis to prioritize AFTERLIFE-specific candidates, score evidence and cost, and deduplicate before describing any subset as a ranked top list.
