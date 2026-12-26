@@ -917,3 +917,10 @@ Added [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Scr
 ## 2026-12-26 — Competitor update and creator evidence refresh
 
 Added [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh]] and indexed it in [[Research/00 - Deep Research Navigation]]. It refreshes first-party Roblox page snapshots for 99 Nights, Forsaken, Dandy's World, Pressure and DOORS, plus one verified official Dandy's World devlog. It does not treat public activity or video metrics as retention, revenue or conversion.
+
+
+## Asset continuation — threat readability first (2026-12-26)
+
+Added [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Core Threat Readability and Warden Silhouette Asset Pack Batch 017]] to the Vault and indexed it in Products, Generated Asset Packs and Deep Research Navigation. The six written specifications prioritize Warden silhouette recognition, readable threat action phases, authoritative telegraph/impact presentation, three-value map composition, reduced-effects parity and cosmetic silhouette compatibility.
+
+This is a design-only specification batch selected from the existing visual top-candidate curation. No meshes, textures, animation files, VFX files, Roblox instances, source changes, imports, tests, Studio execution or publishing were performed. Owner approval remains pending.
