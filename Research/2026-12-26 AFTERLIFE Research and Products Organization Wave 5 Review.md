@@ -95,4 +95,9 @@ A limited primary-source spot-check confirms three core methodological anchors u
 - Roblox Creator Hub's **Retention** documentation defines D1/D7/D30 using new-user cohorts based on first-play date and return after the respective interval. Source: https://create.roblox.com/docs/production/analytics/retention
 - Roblox's **Optimizing Discovery** article, published 15 June 2026, states that Recommended For You expanded from a 7-day view to a 28-day view, with D1, D2–7 and D8–28 periods. This is platform discovery context, not a guarantee of ranking or an AFTERLIFE retention result. Source: https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
 
-These checks validate the cited source publications and definitions above only. They do not validate every number, competitor snapshot, third-party benchmark, creator sample, or URL across the 92 documents.
+A further source check distinguishes two additional denominators:
+
+- Roblox's Q3 2026 shareholder letter reports **138M average DAUs** and **34B hours engaged** for Q3, and describes further RFY personalization including age-cohort data. These are quarter-specific platform figures, not full-year totals or AFTERLIFE forecasts. Source: https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf
+- GameAnalytics' **2026 Roblox Benchmark Report**, last updated 1 September 2026, uses 500+ titles with at least 1M MAU for game-level benchmarks over August 2025–July 2026 (4.76B sessions); its median game-level D1/D7/D30 are 10.3% / 1.6% / 0.5%. Its device-coverage metric instead uses a separate pool of 17,000+ integrated Roblox games. Do not mix those denominators or treat the figures as new-game/AFTERLIFE targets. Source: https://www.gameanalytics.com/reports/2026-roblox-report
+
+These checks validate the cited source publications, definitions and denominators above only. They do not validate every number, competitor snapshot, third-party benchmark, creator sample, or URL across the 94 current Research documents.
