@@ -47,3 +47,10 @@ MatchArrivalService publishes RosterCompleted only after the final durable arriv
 - Add partial-arrival retry and server shutdown recovery.
 - Add safe player return flow if initialization fails.
 - Add operational logging/alerts for repeated startup failures.
+
+
+## Startup cancellation addendum — static review 2026-12-26 (research 24)
+
+`_tryStart` can be suspended in `MatchService:InitializeMatch`; after it resumes, the worker proceeds to `StartMatch` without rechecking `_destroyed`. Require a runtime lifecycle generation captured by each startup worker and revalidated after every yielding call, before `StartMatch`, before `_started` publication, and inside delayed retry callbacks. Destroy invalidates the generation before disconnecting resources. See MATCH-003 and existing RUNTIME-002 in research 24.
+
+No source implementation or tests were performed.
