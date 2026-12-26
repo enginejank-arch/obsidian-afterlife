@@ -13,7 +13,8 @@
 4. [[Always follow this rule no matter what]] — non-negotiable vault governance.
 5. [[01 - Project Overview/README - Project Overview]] — project identity and overview notes.
 6. [[02 - Game Design/README - Game Design]] — game modes, player loop, approved design direction.
-7. [[03 - Architecture/README - Architecture]] — system architecture and handoffs.
+7. [[Architecture/README - Architecture]] — current detailed system architecture and handoffs.
+8. [[03 - Architecture/README - Architecture]] — legacy architecture notes and original art direction reference.
 8. [[API Contracts/README - API Contracts]] — service interfaces and contract documents.
 9. [[Products/README - Products]] — product portfolio, briefs, specifications, and experiments.
 10. [[Research/00 - Deep Research Navigation]] — research index and evidence navigation.
@@ -47,7 +48,8 @@ Use the [[AFTERLIFE - Unified Knowledge Map]] truth labels. In short:
 
 - `01 - Project Overview/`: project identity and high-level overview.
 - `02 - Game Design/`: gameplay, modes, player roles, and experience design.
-- `03 - Architecture/`: system design, ownership, integration, and technical handoffs.
+- `Architecture/`: current detailed system design, ownership, integration, and technical handoffs.
+- `03 - Architecture/`: legacy foundation architecture and original art direction notes; retained for history and link safety.
 - `API Contracts/`: service-level contracts and invariants.
 - `Architecture/`: detailed architecture decisions and reconciliation records.
 - `Products/`: selected product concepts, portfolios, production specifications, and validation plans.
