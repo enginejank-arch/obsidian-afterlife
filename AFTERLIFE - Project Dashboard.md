@@ -822,3 +822,8 @@ Vault-only documentation. No production meshes, textures, VFX, audio, scripts, a
 - The source repository was read as static evidence at `enginejank-arch/Afterlife` main, commit `4902e9a5d43ac4eb25a889bb10dc56665f05e950`; no source files were modified.
 - Immediate next item: source-of-truth register, followed by MatchBackend/MatchRecordRepository single-writer reconciliation.
 - Execution boundary remains design/documentation only: no tests, playtests, Studio execution, implementation or deployment.
+
+
+## 2026-12-26 — Ordered continuation checkpoint
+
+Added [[Research/2026-12-26 AFTERLIFE Ordered Continuation Checkpoint and Design Backlog]] and indexed it in [[Research/00 - Deep Research Navigation]]. The note records the cross-repository static evidence, dependency-ordered design backlog, canonical documents to reconcile, and owner-only decisions that remain unresolved. The current design/documentation-only boundary is unchanged: no game source edits, tests, Studio execution, playtests or deployment.
