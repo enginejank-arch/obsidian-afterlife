@@ -1,0 +1,168 @@
+# AFTERLIFE — PlayerDataService API Contract
+
+**Module:** PlayerDataService.lua  
+**System:** Persistent Player Data / Economy Foundation  
+**Version:** 1.0  
+**Status:** Proposed design contract — implementation pending  
+**Owner:** PlayerDataService owns the authoritative persistent player profile lifecycle and profile-level atomic mutations.  
+**Dependencies:** DataStoreService, server clock, structured logger, profile schema registry and approved retry/session-lock policy.
+
+---
+
+## 1. Purpose
+
+PlayerDataService provides one authoritative profile session per UserId and the only approved boundary for persistent progression, owned cosmetics, permanent entitlements mirrored for display, earned/purchased currency ledgers, purchase receipt history, reward grants and profile migration.
+
+The service must make persistent writes concurrency-safe, recoverable and idempotent. Match-local inventory, shelter structures, crafting state and temporary objectives do not belong in the persistent profile.
+
+## 2. Ownership boundaries
+
+- PlayerDataService owns profile load, session lock, schema migration, in-memory authoritative profile, profile revision, durable save, profile-level transaction and shutdown lifecycle.
+- EconomyService owns catalog policy and the semantic validation of currency/entitlement mutations; it calls PlayerDataService for durable profile transactions.
+- ReceiptHandler is the sole MarketplaceService.ProcessReceipt callback owner and delegates grants to EconomyService/PlayerDataService.
+- RewardService calculates match rewards and calls the approved EconomyService grant API; it does not write profile fields.
+- RoleService reads/writes threat-role history through a narrow PlayerDataService API; it does not own profile storage.
+- MatchRecordRepository owns match/transfer records separately from player profiles.
+- No gameplay service may access DataStoreService directly for profile keys or mutate profile tables.
+
+## 3. Profile data model
+
+Proposed versioned profile:
+- SchemaVersion, ProfileRevision, UserId.
+- CreatedAt, LastSessionAt, LastSaveAt.
+- SessionLock: server/session identity, lease generation and last heartbeat.
+- Progression: level/xp or mastery tracks, with versioned definitions.
+- Cosmetics: owned cosmetic IDs, equipped loadout and cosmetic catalog version.
+- Entitlements: server-verified ownership snapshot metadata; live platform checks remain authoritative where required.
+- Wallets: currency IDs and integer balances.
+- CurrencyLedger: bounded support/audit references, not unbounded full event history.
+- PurchaseReceipts: PurchaseId records with ProductId, grant version, state and durable completion marker.
+- MatchRewardGrants: idempotency key, MatchId, reward definition version and completion marker.
+- ThreatRoleHistory: recent assignment summary and deterministic fairness metadata.
+- Profile migration ledger and recoverable pending operations.
+
+Exact field sizes, retention, maximum history and progression curve remain configuration/policy decisions. Never store chat, passwords, authentication secrets, unnecessary personal data or unbounded free-form client content.
+
+## 4. Session lifecycle and locking
+
+Proposed API:
+- LoadProfile(player) -> status, profileSnapshot.
+- GetProfileSnapshot(userId, projection) -> status, safeSnapshot.
+- IsProfileReady(userId).
+- ReleaseProfile(userId, reason).
+- SaveProfile(userId, reason).
+- ApplyProfileTransaction(userId, operationId, expectedRevision, mutationDescriptor) -> status, result.
+- GetOperationStatus(userId, operationId).
+- ReconcilePendingOperations(userId).
+- GetReadiness().
+- Shutdown(deadlineContext).
+- Destroy().
+
+Session lock requirements:
+- A profile is writable by one active server session at a time.
+- Lock acquisition and renewal use concurrency-safe UpdateAsync semantics and a server-generated session identity/lease generation.
+- A stale server cannot overwrite a newer session's profile.
+- Lock expiry is a recovery mechanism, not proof that the old server is dead; stale writes must be rejected by comparing lock generation/session ownership.
+- Duplicate PlayerAdded/load requests return the same in-flight result or a stable AlreadyLoaded status.
+- A failed load must not silently create and later save a default profile over real player data.
+- If profile authority cannot be established, gameplay requiring persistence or purchases must remain gated according to an explicit fail-closed policy.
+
+No numeric lease, heartbeat, retry count or shutdown deadline is approved in this contract.
+
+## 5. Save and concurrency model
+
+Use an in-memory authoritative profile during normal gameplay. Avoid a DataStore request for every currency or inventory action. Save on controlled intervals, critical durable operations and session release, with budgets and retry backoff.
+
+Use UpdateAsync for read-modify-write operations that require concurrency protection. The callback must be deterministic, non-yielding and free of side effects because it may be invoked more than once. Never send analytics, remote events, notifications or external mutations from inside the UpdateAsync transform callback.
+
+Profile writes must compare expected revision/session generation and reject stale writes. DataStore timeout/exception is Pending/Unavailable, never proof of absence or failure. Keep a bounded retry queue per profile key; serialize operations for one key so older snapshots cannot overwrite newer mutations.
+
+Roblox's current player-data guidance demonstrates in-memory session data, periodic and final saves, session locking and atomic purchase handling. Its reference sample is explicitly not guaranteed production-ready; AFTERLIFE must treat it as design input, not a drop-in implementation.
+
+## 6. Idempotent profile transaction envelope
+
+Every critical mutation includes:
+- UserId, OperationId and OperationType.
+- ExpectedProfileRevision.
+- SchemaVersion and definition/catalog version.
+- Validated mutation descriptor.
+- Related MatchId, PurchaseId or other source correlation ID.
+- CreatedAt and stable reason code.
+
+The transaction outcome is one of Applied, AlreadyApplied, Rejected, Pending, Conflict, Unavailable or UnsupportedSchema.
+
+The operation ledger and profile mutation must be committed as one logical profile update where possible. If an operation spans multiple durable keys, it requires an explicit staged-commit/recovery protocol; do not imply DataStore provides a cross-key transaction.
+
+## 7. Economy and receipt integration
+
+- Currency balances are integer and bounded; purchased and earned sources remain distinguishable in ledger metadata.
+- EconomyService validates amount, source, sink, catalog version, entitlement and idempotency key.
+- ReceiptHandler grants only after ProcessReceipt validates PlayerId, ProductId and PurchaseId against the server catalog.
+- PurchaseId must be recorded with the benefit in the same profile-level atomic update.
+- If persistence is uncertain, receipt processing remains unacknowledged so Roblox can retry.
+- Match reward idempotency is separate from purchase receipt idempotency.
+- Permanent cosmetics and progression use catalog/schema versioning and support-safe grant records.
+- Pass/trial access must not be permanently written as owned inventory or currency; runtime benefits follow current platform ownership semantics.
+
+## 8. Schema migration
+
+- Every profile has an explicit SchemaVersion.
+- Migrations are ordered, deterministic, bounded and idempotent.
+- Unknown future versions fail closed; never reinterpret data silently.
+- A migration is committed with the new schema version in the same profile update.
+- Preserve a bounded migration summary and support reference.
+- Define rollback/forward-recovery policy before any schema-changing release.
+- Catalog versions and profile schema versions are separate concepts.
+
+## 9. Privacy, retention and support
+
+- Store the minimum data needed for progression, ownership, purchase reconciliation and fairness.
+- Define retention for receipt ledgers, reward grant references, role history and migration records before implementation.
+- Support lookups require strict authorization and should return sanitized summaries, not full profiles.
+- Never log full profiles, purchase secrets, session lock tokens or sensitive player information.
+- Data deletion/export obligations and platform policy must be reviewed before production.
+
+No retention interval is approved here.
+
+## 10. Shutdown and failure behavior
+
+- Stop accepting new profile mutations before shutdown.
+- Drain or checkpoint pending critical transactions within a configured deadline.
+- Save only the newest authoritative revision.
+- Release session lock only after durable save or a clearly recorded recoverable state.
+- If final save is uncertain, do not claim success or release ownership in a way that allows an older server to overwrite newer data.
+- Shutdown policy must report pending profile IDs using privacy-safe correlation identifiers.
+- Economy receipt and reward operations remain recoverable and idempotent across restart.
+
+## 11. Future verification requirements — not authorized now
+
+When separately authorized: simultaneous session acquisition, stale lease writes, DataStore throttling, UpdateAsync callback replay, server crash before save, crash after save before receipt acknowledgement, duplicate receipt, profile migration interruption, profile size limits, shutdown deadline, unavailable profile and no-default-overwrite behavior.
+
+No tests or Studio execution are authorized or performed.
+
+## 12. Future ideas register
+
+- Profile migration ledger viewer for support with strict permissions.
+- Player-facing purchase history with plain-language grant status.
+- Cosmetic collection and loadout presets with versioned catalog references.
+- Profile health summary that exposes no internal storage keys.
+- Data retention registry tied to each stored field.
+- Economy inflation and source/sink simulation.
+- Role rotation fairness explanation that avoids exposing other players' private history.
+- Recovery queue dashboard showing operation state without raw profile payloads.
+
+## 13. Status
+
+- [x] Profile ownership and service boundaries proposed.
+- [x] Profile schema and session-lock requirements proposed.
+- [x] Revision, idempotency and UpdateAsync callback constraints documented.
+- [x] Economy, receipt and reward integration boundaries documented.
+- [x] Migration, privacy and shutdown requirements documented.
+- [ ] Exact profile schema and bounded history limits approved.
+- [ ] Retry, lock lease and shutdown policy approved.
+- [ ] Bootstrap and ReceiptHandler ownership reconciled.
+- [ ] EconomyService and RewardService transaction tuples reconciled.
+- [ ] Implementation and verification authorized.
+- [ ] Production approval.
+
+AFTERLIFE — One profile owner. One current session. Every critical grant is recoverable.
