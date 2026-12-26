@@ -6,7 +6,7 @@
 - [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — curated set of 8 visual and 4 audio candidate packages.
 - [[Products/AFTERLIFE Visual and Audio Product Specifications]] — current detailed specifications, dependencies, acceptance criteria, risks and telemetry.
 - [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — proposal catalog and fairness/approval boundaries.
-- [[2026-12-26 AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — refinements and overlap notes.
+- [[Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — refinements and overlap notes.
 - [[Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]] — production briefs and QA criteria.
 
 ## Historical / supporting specifications
