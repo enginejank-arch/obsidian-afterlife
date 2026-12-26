@@ -187,3 +187,14 @@ See STATIC-007 and STATIC-008 in 04 - Research/14 - Fresh Static Architecture Re
 - [x] Reward Settlement Recovery contract: immutable outcomes and durable idempotent grants independent of match timers.
 
 These are design artifacts only; no source implementation or tests were performed.
+
+
+### Lobby/matchmaking static review — 2026-12-26
+- [ ] LOBBY-001: closed lobby records have no retention/pruning path; owner must approve retention.
+- [ ] LOBBY-002: MapVoteService retains vote state after lobby closure.
+- [ ] LOBBY-003: several vault contracts say implementation pending although source modules exist; reconcile statuses and signatures.
+- [ ] LOBBY-004: MatchCoordinator teardown does not cancel already-running yielding workers.
+- [ ] LOBBY-005: retry-limit watcher termination needs an operator recovery queue.
+- [ ] Resolve last-member behavior, closed-record retention, and shutdown notification semantics; prior questions remain unanswered.
+
+See 04 - Research/15 - Lobby and Matchmaking Static Review.md. Source code was not changed in this review pass.
