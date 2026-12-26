@@ -496,3 +496,8 @@ Audio/AFTERLIFEAudioController.lua is a vault-only Luau prototype, not in the ga
 ## Result finalization and return transport — 26 December 2026
 
 [[API Contracts/MatchResultsRepository - API Contract]] owns the immutable result aggregate; [[API Contracts/ReturnTransferBackend - API Contract]] and [[API Contracts/ReturnArrivalService - API Contract]] define the proposed return transport and destination admission boundary. Current source has none of these modules; all remain design proposals.
+
+
+## Lobby map voting and provisional config
+
+[[API Contracts/MapVoteService - API Contract]] is the proposed contract for the existing committed MapVoteService. [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] records source/contract drift and provisional readiness/PlaceId/retry values. The current source implements one initial lobby vote only.
