@@ -55,3 +55,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P1 map, threat, combat and individual escape — 26 December 2026
 - [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation]] — map manifest/runtime projection, objective readiness, trusted interactions, threat effects, combat ownership and individual survivor escape. Proposed design only.
+
+
+## P1 client, shared protocol, HUD and accessibility — 26 December 2026
+- [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] — screen/state architecture, shared remote protocol, HUD hierarchy, accessibility and audio/animation integration. Proposed design only.
