@@ -924,3 +924,8 @@ Added [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evid
 Added [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Core Threat Readability and Warden Silhouette Asset Pack Batch 017]] to the Vault and indexed it in Products, Generated Asset Packs and Deep Research Navigation. The six written specifications prioritize Warden silhouette recognition, readable threat action phases, authoritative telegraph/impact presentation, three-value map composition, reduced-effects parity and cosmetic silhouette compatibility.
 
 This is a design-only specification batch selected from the existing visual top-candidate curation. No meshes, textures, animation files, VFX files, Roblox instances, source changes, imports, tests, Studio execution or publishing were performed. Owner approval remains pending.
+
+
+## 2026-12-26 — P1 trusted interaction, hazard and ping contracts
+
+Indexed the existing [[API Contracts/TrustedInteractionAdapter - API Contract]] and [[API Contracts/MapHazardService - API Contract]], and added [[API Contracts/PingService - API Contract]]. Reconciled ThreatService and MatchPlaceBootstrap ownership: MapHazardService is the sole environmental state owner; TrustedInteractionAdapter validates world actions; PingService is communication-only. No source modules exist or were created.
