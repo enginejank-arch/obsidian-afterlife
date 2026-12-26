@@ -40,6 +40,9 @@ This is a **document-level organization pass**, not a paragraph-by-paragraph fac
 | Product curation / validation / design system | Retain as candidate curation or proposed validation | No product, experiment, implementation or monetization approval is implied. |
 | Architecture / V1 readiness research | Retain as documentation evidence and proposed gate | Does not substitute for source-code, Studio, runtime or release verification. |
 | Dated market research / synthesis / dataset | Retain as dated synthesis or historical evidence | Prefer the newest applicable source for current claims while preserving older snapshots and their provenance. |
+| Portfolio opportunity bank | Preserve as speculative portfolio exploration | Ideas are hypotheses, not Project 001 requirements or approved commitments. |
+| Research coordination / work-package register | Retain as process and coverage record | A work-package plan or multi-lens synthesis is not evidence that autonomous agents or independent reviewers were deployed. |
+| Operational template | Retain as an unfilled reusable collection schema | A blank template is not collected evidence or a completed research sample. |
 
 ## 4. Per-document disposition register
 
@@ -54,7 +57,7 @@ This is a **document-level organization pass**, not a paragraph-by-paragraph fac
 | R-007 | [[Research/1,000 Generated Audio Design Ideas for AFTERLIFE]] | Primary idea / concept bank | Retain as a separate source collection; no item-level deduplication or global unique-count claim. |
 | R-008 | [[Research/1,000 Generated Visual Design Ideas for AFTERLIFE]] | Primary idea / concept bank | Retain as a separate source collection; no item-level deduplication or global unique-count claim. |
 | R-009 | [[Research/1,000 Visual Design Ideas for Roblox Experiences]] | Primary idea / concept bank | Retain as a separate source collection; no item-level deduplication or global unique-count claim. |
-| R-010 | [[Research/100 Future Roblox Game and Growth Opportunities]] | Competitor / creator / market observation | Retain with capture date and source grade; public proxies and anecdotes are not private retention. |
+| R-010 | [[Research/100 Future Roblox Game and Growth Opportunities]] | Portfolio opportunity bank | Preserve as speculative portfolio exploration; not Project 001 requirements or approved commitments. |
 | R-011 | [[Research/2018-2026 Cross-Platform Trend Dataset - Concise]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
 | R-012 | [[Research/2019-2026 Cross-Platform Trends - AFTERLIFE Decision Brief]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
 | R-013 | [[Research/2019-2026 Platform Trend History]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
@@ -104,7 +107,7 @@ This is a **document-level organization pass**, not a paragraph-by-paragraph fac
 | R-057 | [[Research/2026-12-26 Eight-Year Research Audit and Evidence Addendum]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
 | R-058 | [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
 | R-059 | [[Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
-| R-060 | [[Research/2026-12-26 Maximum Research Swarm Review and Work Package Register]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
+| R-060 | [[Research/2026-12-26 Maximum Research Swarm Review and Work Package Register]] | Research coordination / work-package register | Retain as process and coverage record; does not claim autonomous agents or independent reviewers were deployed. |
 | R-061 | [[Research/2026-12-26 Maximum Research Swarm Synthesis]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
 | R-062 | [[Research/2026-12-26 Platform Trend Deep Dive - Roblox Breakout Volatility and Creator Distribution]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
 | R-063 | [[Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]] | Retention / measurement specification | Retain as measurement design or dated evidence; no AFTERLIFE telemetry/results are established. |
@@ -131,7 +134,7 @@ This is a **document-level organization pass**, not a paragraph-by-paragraph fac
 | R-084 | [[Research/AFTERLIFE Wave 1 Generated Asset Pack 01]] | Animation / visual production design | Retain as proposal, brief, standard or storyboard; not proof of authored/imported/runtime asset. |
 | R-085 | [[Research/AFTERLIFE Wave 1 Generated Asset Pack 02 - Visual Identity and Environment Kit]] | Animation / visual production design | Retain as proposal, brief, standard or storyboard; not proof of authored/imported/runtime asset. |
 | R-086 | [[Research/AFTERLIFE Wave 1 Generated Asset Pack 03 - Map Kits and Character Performance]] | Animation / visual production design | Retain as proposal, brief, standard or storyboard; not proof of authored/imported/runtime asset. |
-| R-087 | [[Research/Live Competitor and Creator Tracking Template]] | Competitor / creator / market observation | Retain with capture date and source grade; public proxies and anecdotes are not private retention. |
+| R-087 | [[Research/Live Competitor and Creator Tracking Template]] | Operational template | Retain as an unfilled reusable collection schema; not collected evidence or a completed sample. |
 | R-088 | [[Research/Player Retention Intelligence - Metrics and Playbook]] | Retention / measurement specification | Retain as measurement design or dated evidence; no AFTERLIFE telemetry/results are established. |
 | R-089 | [[Research/README - Trend Intelligence Vault]] | Authority / navigation / method | Retain as canonical governance or navigation; source/method rules govern interpretation. |
 | R-090 | [[Research/Retention Data Dictionary and Instrumentation Blueprint]] | Retention / measurement specification | Retain as measurement design or dated evidence; no AFTERLIFE telemetry/results are established. |
