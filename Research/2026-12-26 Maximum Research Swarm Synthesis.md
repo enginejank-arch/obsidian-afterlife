@@ -120,3 +120,17 @@ Research caution: do not equate session length with enjoyment, do not optimize f
 Created [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] in the Products folder. It promotes 8 visual-forward and 4 audio-forward product candidates from the research libraries into a product-shaped proposal layer, with selection rationale, asset briefs, QA gates, analytics requirements and catalog schema mapping.
 
 The proposal layer is deliberately not a live catalog: no Roblox product IDs, prices, grants, uploaded assets or publication were created. It preserves the proposed cosmetic-only/no-paid-competitive-advantage boundary and requires explicit owner approval before monetization or implementation.
+
+
+## Latest official-source delta — 26 December 2026
+
+Added [[2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]] and linked it from the research navigation. It cross-checks the 15 December 2026 Roblox Replay against current Creator Hub Discovery, adaptive-design and performance guidance, then translates the findings into AFTERLIFE-specific visual/audio, co-play, retention and product-selection implications.
+
+Key additions:
+- 2026 Replay context: 130M+ DAU, 90B+ platform hours, 3B+ monthly friend-play hours, 476M daily avatar updates and 24% YoY growth in horror searches. These are platform-level indicators, never AFTERLIFE retention values.
+- Current RFY signal hierarchy and organic acquisition cohort boundary restated from Creator Hub.
+- Adaptive UI, input fluidity, legibility and low-end device constraints reinforced.
+- Product shortlist selection clarified: 8 visual + 4 audio product-shaped proposals, with essential gameplay and accessibility cues excluded from paid productization.
+- Actual AFTERLIFE D1/D7/D30 remains Unknown / not measured until eligible live cohorts and approved instrumentation exist.
+
+The research swarm is a set of parallel workstreams and cross-checks documented in the vault, not a claim that external human researchers or autonomous agents were deployed.
