@@ -391,3 +391,63 @@ Important: This is a proposed API contract. It does not claim that InventoryServ
 ---
 
 AFTERLIFE — Survivor Gameplay
+
+---
+
+## Atomic transaction contract reconciliation — proposed revision 1.1
+
+This section is normative for all new service integrations and supersedes any interpretation of separate AddItem/RemoveItem calls as a multi-step transaction.
+
+### Required transaction API
+
+`ApplyInventoryTransaction(player, operationId, expectedRevision, inputs, outputs, sourceService, relatedContext)`
+
+Returns:
+- `Succeeded, safeSnapshot, operationResult`
+- `AlreadyApplied, originalSafeSnapshot, originalOperationResult`
+- `Rejected, currentSafeSnapshot, reason`
+- `Conflict, currentSafeSnapshot, reason`
+- `Pending, safeSnapshotOrNil, reason`
+- `Unavailable, safeSnapshotOrNil, reason`
+
+`GetTransactionStatus(player, operationId)` returns the original stored status/result without executing another mutation.
+
+The operation key is scoped to MatchId + UserId + OperationId. `sourceService` is a server-owned enum, never client-supplied. `relatedContext` contains only bounded identifiers such as ResourceNodeId, RecipeId, StructureId or ObjectiveId; it never contains arbitrary client metadata.
+
+### Canonical validation and commit
+
+- Normalize inputs and outputs into a deterministic canonical representation before comparison.
+- Aggregate identical ItemIds deterministically; reject conflicting metadata for the same ItemId.
+- Require finite positive integer quantities; enforce per-item stack and inventory limits on the final candidate, not on intermediate steps.
+- Validate all input ownership, output definitions and metadata before mutating any live table.
+- Build a complete candidate inventory and recompute weight from authoritative item definitions.
+- Commit candidate state, increment Revision exactly once, and record the operation fingerprint/result as one non-yielding service-owned critical section.
+- Emit notifications only after commit. No callbacks, remotes, yielding logging, or other service mutation occurs while internal inventory state is being committed.
+- Same OperationId + same canonical payload returns the original result. Same OperationId + different payload returns Conflict.
+- A stale expected revision returns Conflict without mutation. A retry after a committed operation returns AlreadyApplied even if the caller's expected revision is now stale.
+
+### Operation ledger lifetime
+
+The ledger is match-local, not persistent player progression. Pending entries cannot be evicted. A terminal entry can be compacted only after every dependent service has closed the operation and no legitimate retry/reconciliation path remains. The match result/cleanup boundary must preserve unresolved operation references; a fixed arbitrary entry count is not sufficient as the sole safety rule.
+
+### Transfers
+
+Two-player transfers require one InventoryService-owned critical section: validate both player identities, both revisions and both final candidates before changing either inventory; acquire internal mutation ownership in deterministic UserId order; commit both snapshots and both revisions together; record one shared transfer operation result. If the service cannot provide this in-process atomic boundary, transfers are disabled. Separate RemoveItem then AddItem calls are prohibited.
+
+### Single-item methods
+
+AddItem and RemoveItem may remain for explicitly authorized one-sided administrative or simple single-domain actions. They are not valid building blocks for crafting, collection, shelter repair, transfers or any flow that must consume and produce multiple item changes atomically. New domain integrations must use ApplyInventoryTransaction.
+
+### Item use
+
+UseItem is an orchestration boundary, not permission to mutate another service. The effect owner validates and commits its effect using the same stable use-operation identity; inventory consumption then commits once or enters a recoverable Pending/CompensationRequired handoff. A timeout cannot cause a second effect or a second consumption.
+
+### Consumer obligations
+
+- ResourceService uses a stable node-generation operation ID and reconciles node claim against the original inventory transaction.
+- CraftingService submits all ingredients and outputs in one transaction.
+- ShelterService reserves world placement, uses a stable cost operation, and preserves a compensation obligation if inventory cost commits but world placement cannot finalize.
+- ObjectiveService reads inventory through safe snapshots/HasItem and never mutates it.
+- RewardService never places persistent currency/cosmetics into match inventory; it uses the persistent reward/economy boundary.
+
+**Status:** Proposed contract refinement only. This does not authorize source implementation or tests.
