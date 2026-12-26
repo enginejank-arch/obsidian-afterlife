@@ -446,3 +446,16 @@ Added `04 - Research/18 - Match Runtime Reward and Monetization Static Review.md
 - Reconfirmed stale lease-time capture in `_updateOwnedSession` and process-restart transfer recovery gaps.
 
 Updated the dashboard, research index, and Future Ideas vault. No game source code was changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing were performed. V1 remains incomplete and is not claimed operational or monetized.
+
+## Admission, profile lifecycle, and objective graph static review — 2026-12-26
+
+Reviewed MatchArrivalService, PlayerProfileSessionService, ObjectiveService, MapLoader, MatchService, MatchPlaceBootstrap, and their existing vault contracts against current GitHub main source.
+
+Added `04 - Research/19 - Admission Profile and Objective Graph Static Review.md`:
+- ARRIVAL-002: admission workers can resume after Destroy and attempt to publish to destroyed events.
+- SESSION-002: a prior profile-load worker can clear a newer reconnect worker's UserId loading flag.
+- OBJ-002: RequiredPlayers is not validated against admitted roster size.
+- OBJ-003: failed prerequisites leave dependent objectives Locked without explicit recovery semantics.
+- OBJ-004: zero or multiple final-escape objectives are accepted despite survivor escape outcome depending on a completed final-escape objective.
+
+Updated MatchArrivalService, PlayerProfileSessionService, ObjectiveService, MapLoader, and MatchPlace bootstrap design contracts, plus the dashboard, index, and future ideas backlog. No game source code changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete and unverified.
