@@ -28,9 +28,13 @@ https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33d5dcc8d666
 - PlaceId: published MatchPlace ID.
 - ReservedServerId: stable destination server ID.
 - MapId: finalized map selection.
-- RosterUserIds: unique authoritative roster.
+- RosterUserIds: unique authoritative roster sorted by UserId.
+- Roster: authoritative UserId, JoinOrder, and Unix JoinedAt entries sorted by JoinOrder.
 - Arrivals: server-recorded UserId map.
 - FailedUserIds: server-recorded failed teleport map.
+- RetryingUserIds: per-player retry lease map.
+- RetryAttempts: per-player bounded retry count.
+- LaunchAttempts: bounded full-roster launch count.
 - State: Prepared, LaunchRequested, Launched, Pending, NotLaunched, Rejected, Cancelled, Completed.
 - CreatedAt / UpdatedAt.
 
@@ -65,11 +69,12 @@ LaunchTransfer(lobbyId, startToken, preparedMatch, snapshot):
 
 ## Reconciliation
 
-- Prepared / NotLaunched: no active launch is confirmed; a launch may be attempted.
+- Prepared / NotLaunched: no active launch is confirmed; a launch may be attempted if the full-launch retry budget remains.
 - LaunchRequested: outcome is uncertain; do not launch again.
 - Launched: launch request succeeded; wait for destination arrivals.
 - Pending: uncertain; do not launch again.
 - Completed: every roster UserId has been durably recorded as arrived.
+- RetryLimitReached: the bounded full-launch retry budget is exhausted.
 - Rejected / Cancelled: definitive terminal preparation outcome.
 
 TeleportInitFailed is recorded per player. Only when every roster member has a failure record and no arrival record may the transfer be marked NotLaunched.
@@ -88,18 +93,30 @@ RecordArrival(lobbyId, matchId, player, privateServerId):
 
 TeleportData is a lookup hint, not authorization. The backend record and actual reserved-server identity are authoritative.
 
-## Partial arrivals
+## Partial arrivals and bounded retry
 
-The initial implementation records per-player failures and arrivals. It does not yet implement a safe missing-player retry workflow. A partial group remains Launched/Pending and must not trigger a duplicate full-roster launch. Implement a separately idempotent retry of only confirmed non-arrived players before claiming full transfer recovery.
+- The coordinator runs bounded reconciliation watchers for uncertain preparation and transfer outcomes.
+- A full-roster launch is claimed durably before TeleportAsync and is capped by MaxFullLaunchAttempts.
+- If no TeleportAsync call occurred because a roster member disconnected before launch, the backend returns the record to NotLaunched.
+- TeleportInitFailed records failure per UserId.
+- If every roster member failed and no one arrived, a bounded full-roster launch retry is permitted.
+- If only some players failed, RetryFailedPlayers claims per-player retry leases and retries only those confirmed non-arrived players.
+- Retries target the same PlaceId and ReservedServerId.
+- Each player has a bounded MaxPlayerTransferRetries count and a lease that prevents concurrent retry calls.
+- RecordArrival clears that player's failure and retry lease.
+- A partial group must never trigger an unguarded duplicate full-roster launch.
+- If a player disconnects from the source place or the retry budget is exhausted, the record remains unresolved for operator recovery.
+- Server-process restart recovery is still incomplete because the in-memory coordinator does not enumerate all pending transfer records at bootstrap.
 
 ## Current implementation status
 
-Implemented in src/server/Services/MatchBackend.lua. The MatchPlace arrival adapter is in src/server/Services/MatchArrivalService.lua. Actual PlaceId is deliberately invalid until supplied from the published experience.
+Implemented in src/server/Services/MatchBackend.lua. The MatchPlace arrival adapter is in src/server/Services/MatchArrivalService.lua. MatchCoordinator includes bounded start and transfer reconciliation watchers. Both actual PlaceIds are deliberately invalid until supplied from the published experience.
 
 ## Open production gates
 
-- Add missing-player retry/recovery.
+- Add process-restart enumeration/recovery for pending records.
 - Define transfer-record retention and cleanup.
-- Add operational reconciliation worker.
+- Add operational alerting and an operator reconciliation tool.
 - Define behavior for a match server that shuts down after partial arrival.
 - Ensure the lobby record and match transfer record have compatible retention.
+- Review the bounded retry values after operational telemetry is available.
