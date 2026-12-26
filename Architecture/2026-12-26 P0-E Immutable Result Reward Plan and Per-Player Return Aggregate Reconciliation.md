@@ -242,3 +242,8 @@ The newly drafted RewardOutboxRepository/Dispatcher contract is a valid alternat
 - [ ] Verification separately authorized.
 
 **No game source files were modified. No tests, Studio/runtime execution, publishing, deployment or playtesting occurred.**
+
+
+## Exact tuple and return transport follow-on
+
+See [[2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]] for exact MatchService finalization statuses, ResultId/fingerprint replay, RewardPolicy/RewardService separation, ReturnTransferBackend and ReturnArrivalService boundaries, and destination-confirmed per-player return. The current source does not implement these APIs.
