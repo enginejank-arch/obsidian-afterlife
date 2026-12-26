@@ -945,3 +945,14 @@ Added source Research/73 and a dated appendix to the vault Top 50 Comparative Da
 The remaining 45 title-level shop/update/creator audits and repeat 7/30/90-day samples remain open. Private competitor D1/D7/D30, payer conversion and revenue are not inferred.
 
 **Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — Competitor Top 50 title-level audit batch 2
+
+Added source Research/74 and a second dated appendix to the vault Top 50 Comparative Database. New titles: Natural Disaster Survival, Piggy, Evade, The Mimic and Survive the Killer. Total title-level audit coverage is now 10 of 50.
+
+The shop audit records role/progression/movement advantages visible in some competitors (e.g., paid killer chance, double-jump, paid revives and progression skips) as patterns AFTERLIFE should not copy. Evidence gaps remain for The Mimic and Survive the Killer creator samples. Forty titles remain.
+
+**Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
