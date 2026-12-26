@@ -279,3 +279,8 @@ Use MatchResultsRepository as the single durable owner of Result + RewardPlan + 
 ## Additional required service owners — 26 December 2026
 
 The source-aligned graph also includes the existing proposed [[../API Contracts/MapHazardService - API Contract]] as the sole environmental state owner, [[../API Contracts/TrustedInteractionAdapter - API Contract]] as the client/world interaction trust boundary and [[../API Contracts/PingService - API Contract]] for voice-independent team pings if enabled by the map manifest. They remain missing source modules. A generic UseItemCoordinator is not authorized until item-use effects and their domain owners are approved; remote protocol ItemUse must fail closed without a registered definition.
+
+
+## Role history/profile ownership clarification — 26 December 2026
+
+RoleHistoryStore is a separate fairness persistence domain, not a PlayerDataService profile subrecord. MatchPlace constructs one RoleHistoryStore and injects it into RoleService; PlayerProfileSessionService/PlayerDataService do not own or release it. See [[../API Contracts/RoleHistoryStore - API Contract]] and [[2026-12-26 P0-B Role History Persistence Ownership Reconciliation]].
