@@ -430,3 +430,19 @@ New review items in `04 - Research/17 - Role Assignment and History Static Revie
 - Durable role-history finalization remains vulnerable to the already-documented best-effort cleanup completion issue.
 
 Added deferred fairness/recovery ideas to Future Ideas. No source code changed and no testing occurred.
+
+## Match runtime, reward integrity, and monetization static review — 2026-12-26
+
+Reviewed current GitHub main source across MatchPlaceBootstrap, MatchRuntimeService, MatchService, RewardService, PlayerDataService, ObjectiveService, MonetizationService, MonetizationCatalog, MatchBackend, and MatchCoordinator.
+
+Added `04 - Research/18 - Match Runtime Reward and Monetization Static Review.md` with findings:
+- MatchPlaceBootstrap does not wire the match gameplay dependency graph.
+- MatchRuntimeService startup worker can continue after Destroy.
+- RewardService transaction identity is not bound to immutable outcome/policy/grant payload.
+- Partial per-player settlement lacks durable status/operator visibility.
+- MonetizationCatalog is empty; receipt infrastructure does not mean monetization is active.
+- Gamepass lookup exists without active entitlement application/catalog.
+- ObjectiveService lacks authored map definitions and trusted interaction adapters.
+- Reconfirmed stale lease-time capture in `_updateOwnedSession` and process-restart transfer recovery gaps.
+
+Updated the dashboard, research index, and Future Ideas vault. No game source code was changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing were performed. V1 remains incomplete and is not claimed operational or monetized.
