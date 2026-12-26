@@ -103,3 +103,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P1 map manifest compiler and catalog source alignment — 26 December 2026
 - [[Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] — compares Research/91 YAML drafts with current MapLoader/ObjectiveService and item/resource/recipe/buildable/threat contracts. Design-only; no runtime assets.
+
+
+## P1 client remote protocol and screen-state reconciliation — 26 December 2026
+- [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] — exact request/response/snapshot envelopes, request identity, recovery semantics, 17 screens and accessibility parity. Design only.
