@@ -503,3 +503,26 @@ Source Research/89 and TrustedInteractionAdapter contract identify UpdateProgres
 ObjectiveService accepts ApplyTrustedProgress(player, actionEnvelope) and IngestDomainEvent(eventEnvelope) only from registered server sources. Approved domain events: ResourceCollected, CraftCommitted, ShelterPlaced, ShelterRepaired and RescueCommitted. Every event is MatchId/MapVersion scoped and fingerprinted.
 
 Current 256-per-player and 1,024-per-objective interaction caps can block legitimate high-frequency progress; replace fixed caps as sole safety mechanism with action rate limits and unresolved-operation-aware retention. Individual escape remains owned by EscapeCoordinator/SurvivorStateService.
+
+
+---
+
+## Trusted progress and domain event ingestion — proposed revision 1.1
+
+**Status:** Proposed; owner approval pending.
+
+ObjectiveService must not accept arbitrary client/caller progress values as authoritative. The only interaction path is TrustedInteractionAdapter, which validates the exact server-owned world object, Player, MatchId/MapVersion/PhaseRevision, role, phase, server-derived range/LOS, cooldown and required item/tool.
+
+Proposed public methods:
+- ApplyTrustedProgress(player, actionEnvelope) -> status, objectiveSnapshotOrNil, reason.
+- IngestDomainEvent(eventEnvelope) -> status, objectiveSnapshotOrNil, reason.
+- GetObjectiveSnapshot(matchId, objectiveId) -> Found/NotFound/Pending/Unavailable, safeSnapshotOrNil, reason.
+- GetOutcomeSnapshot(matchId) -> Found/Pending/Unavailable, canonicalObjectiveSnapshotOrNil, reason.
+
+Accepted actionEnvelope is immutable and server-authored; it includes MatchId, MapId/MapVersion, ObjectiveId, InteractionId/Generation, server OperationId, source domain, server-derived progress semantics and canonical fingerprint. ObjectiveService revalidates prerequisites, role/phase, source allowlist and operation identity.
+
+IngestDomainEvent accepts only registered committed source events (for example ResourceCollected, CraftCommitted, ShelterPlaced, ShelterRepaired and approved rescue events) with stable EventId and payload fingerprint. Same EventId/same fingerprint returns AlreadyApplied; changed payload returns Conflict. Pending/Unavailable does not advance progress.
+
+Final objective completion means extraction readiness only. Individual escape is owned by EscapeCoordinator/SurvivorStateService and cannot be set through ApplyTrustedProgress.
+
+See [[../Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]].
