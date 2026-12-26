@@ -14,9 +14,9 @@ Research/94/96 already contain two ten-title creator discovery samples. Their re
 ### Official Roblox page snapshot
 - Experience: The Mimic by CTStudio.
 - Retrieved: 26 December 2026.
-- Updated: 25 December 2026.
+- Updated: 26 December 2026.
 - Visits: 1.2B+; active players: 2,969 at retrieval; server size: 50.
-- Current page event: Christmas Trials is back; Krampus is featured.
+- Current official page says Rage Chapter 2 is coming soon. The creator sample video documents the Christmas Trials event; treat event details as video evidence, not an official page changelog.
 - Description says Rage Chapter 2 is coming soon.
 - Maturity shown as MildFear/Violence; page warns about flashing lights, loud noises and jumpscares and recommends headphones.
 - Voice chat unsupported.
@@ -136,3 +136,12 @@ No implementation, tests, Studio execution, playtests or deployment were perform
 ## Rainbow Friends follow-on
 
 See [[2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh]] for the current page snapshot, community-reported Nov 2026 UX/bug-fix notes, partial public activity and the older 2025 Maizen creator sample. Current 2026 creator coverage remains Unknown.
+
+
+## Official Survive the Killer page cross-check — 26 December 2026
+
+The official Roblox experience page for Survive the Killer! shows an update on 26 December 2026, 2.7B+ visits, a 13-player server and a 1-vs-All survival premise. Its description states that survivors hide from the killer, save teammates and escape together; the killer eliminates players before they escape or time runs out. Voice chat is not supported. This is first-party page metadata; public visit totals are not retention.
+
+Official page: https://www.roblox.com/games/4580204640/Survive-the-Killer
+
+The Mimic official page snapshot was refreshed to 26 December 2026 (not 25 December). Its page warns about flashing lights, loud noises and jumpscares, recommends headphones and states Rage Chapter 2 is coming soon. The Christmas Trials detail in the creator sample comes from the creator video title/content, not a claim about the Roblox page's changelog.
