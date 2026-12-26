@@ -147,3 +147,10 @@ At the current game source baseline `d759c3cd0f2f83caf9a9fbe5eb24bd33a4d6c69b`, 
 New static-review refinements are MATCH-005 (reward settlement continuation can resume after MatchService Destroy and access cleared match state) and DATA-007 (same-JobId reconnect can let a delayed stale Player mutation pass the durable JobId-only lock check; a later local identity check cannot reverse the committed write). See Research/38 and the corresponding API contract addenda.
 
 Design-only integration ordering: construct all dependencies, connect profile and runtime listeners before starting arrival admission, and publish composition readiness only after all required services start. Shutdown must fence start/settlement workers and preserve unresolved durable work for reconciliation. No code source was changed and no execution occurred.
+
+
+## Repository inventory refresh — 2026-12-26 (46-file tree)
+
+The game repository has advanced to main at `347d436050b5834de504fba2a28e08b5e93b1f77`. A fresh recursive tree contains **46 tracked files**: README, two Rojo project mappings, two server bootstraps, 19 server service modules, and 22 research documents (Research/00–21). Research/19 adds a curated 50-experience competitor sample; Research/20 adds 100 future concepts and 100 monetization tactics; Research/21 adds a cross-platform retention/cohort manual. The latest game commit changes only Research/00 to index these documents. No gameplay source changed in that commit. These research additions do not close the MatchPlace composition, map-content, gameplay-system, UI, configuration, or monetization gaps.
+
+Research/19 explicitly labels its sample curated rather than ranked and warns that current shops/cadence require live audit. Research/20 is an idea generator with generic prototype-test templates; no prototypes or tests are authorized. Research/21's event names and instrumentation are proposals, not evidence of implemented telemetry. See vault Research/39 for the Afterlife-specific fit and differentiation review.
