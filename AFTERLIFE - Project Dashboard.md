@@ -345,3 +345,15 @@ See `04 - Research/30 - Repository Research Library and Verification Gate Alignm
 - [ ] SESSION-003 refinement: replace shared boolean load markers with Player-bound worker tokens/generations.
 
 See `04 - Research/31 - Receipt Grant Schema and Profile Ledger Integrity Static Review.md`. No source implementation or runtime validation was performed.
+
+
+### Research-to-product hypothesis synthesis — 2026-12-26
+- [ ] P0: create a role/map comparison design sheet and first-session explanation contract; no abilities or balance values approved.
+- [ ] P0: define clear survivor teamwork and result-screen contribution vocabulary, pending approved RewardPolicy.
+- [ ] P1: map mobile-first interaction, accessibility, and low-bandwidth requirements to both maps and roles.
+- [ ] P1: specify privacy-safe post-match recap data and consent/retention rules before any sharing feature.
+- [ ] P1: preserve strict separation of match resources, persistent currency, home inventory, platform entitlements, and reward settlement.
+- [ ] P2: defer creator distribution until operational readiness and retention evidence; evaluate cohort quality, not views alone.
+- [ ] Research quality: cross-check D7 definition, 2025 audience mix, 2026 discovery metric break, and monetization policy from primary sources before using as project targets.
+
+See `04 - Research/32 - Research-to-Product Hypothesis Matrix and Deferred Design Priorities.md`. All are proposed, unapproved design hypotheses.
