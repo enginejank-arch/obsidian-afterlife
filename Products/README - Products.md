@@ -25,7 +25,9 @@ This folder contains product proposals and production planning. A proposal, port
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Surface Decal Atlas, Aging Variants and Character Material Readability Batch 011]] — design-only static decal families, material-aging progression sheets and Warden/survivor silhouette readability review; no textures, meshes or Roblox imports created.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Door Gate Hatch, Map Edge Silhouette and Survivor Identity Prop Model Batch 012]] — design-only shared door/gate/hatch assemblies, distant map-edge silhouette kits and non-competitive survivor identity props; no meshes or Roblox imports created.
 
-- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Emergency Infrastructure and Evacuation Route Model Batch 013]] — design-only modular emergency power, communications support, flood/drainage, evacuation route repair and midground lookout model families; no meshes or Roblox imports created.\n\n## Validation and evidence
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Emergency Infrastructure and Evacuation Route Model Batch 013]] — design-only modular emergency power, communications support, flood/drainage, evacuation route repair and midground lookout model families; no meshes or Roblox imports created.\n\n- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Understory Flora and Forest Floor Model Batch 014]] — design-only modular understory plants, forest-floor/root dressing, tree-base transitions and non-interactive natural storytelling props; no meshes or Roblox imports created.
+
+## Validation and evidence
 
 - [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]] — shared traceability contract linking evidence, player problem, product scope, metrics, guardrails and promotion gates.
 - [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — E-01–E-12 experiment designs linked to the promoted candidates.
