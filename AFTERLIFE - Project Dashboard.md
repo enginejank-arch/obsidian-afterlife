@@ -867,3 +867,8 @@ Added [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Producti
 ## 2026-12-26 — V1 release and human playtest gate
 
 Added [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] and indexed it in [[Research/00 - Deep Research Navigation]] and [[Architecture/README - Architecture]]. Source Research/99 remains the detailed go/no-go authority. The human playtest gate remains closed until all prior gates are complete and the owner explicitly authorizes it.
+
+
+## 2026-12-26 — Source-of-truth register completed
+
+Added [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] and indexed it in Architecture and Deep Research Navigation. It maps committed modules, missing systems, canonical contract authority, source/contract conflicts and owner-only decisions. Next dependency-ordered task: reconcile MatchBackend/MatchRecordRepository while preserving the existing MatchBackend facade and current durable key/schema in the proposed Phase A. No game source changes or tests.
