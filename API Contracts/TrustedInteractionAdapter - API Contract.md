@@ -30,3 +30,27 @@ No client-provided progress amount, objective flag, item count, role, world iden
 
 ## 7. Status
 No source implementation exists. Numeric range/cooldown/ledger limits and per-map action definitions require owner approval.
+
+
+---
+
+## Source-safe request identity and domain routing addendum — proposed revision 1.1
+
+**Status:** Proposed; owner approval pending.
+
+The client submits TargetStableId/InteractionId and a RequestId only. The parameter named interactionInstance in the earlier API sketch must be a server-resolved instance produced by the adapter's map-version registry; it must never be a client-supplied raw Instance reference.
+
+The adapter validates exact Player instance/admission, MatchId/MapId/MapVersion/PhaseRevision, current participant state, server-owned map descendant, InteractionId/Generation, server-measured range and line-of-sight, role/phase/prerequisites, item/tool ownership through owner APIs, cooldown and rate limits. It derives action amount and server OperationId.
+
+Routing rules:
+- Objective progress: ObjectiveService through ApplyTrustedProgress/action envelope.
+- Resource collection: ResourceService; InventoryService atomic item grant is owned by ResourceService handoff.
+- Crafting: CraftingService; adapter validates station/action context but never consumes ingredients.
+- Shelter placement/repair: ShelterService; adapter validates target/zone intent but never changes structure/inventory state.
+- Threat ability: ThreatService through its own validated ability entry point, not generic objective progress.
+- Individual escape: EscapeCoordinator only; generic ObjectiveService.UpdateProgress cannot mark a player escaped.
+- Ping: PingService only if enabled; pings never advance objectives.
+
+Same RequestId/same canonical intent returns the original result/OperationId. Same RequestId with changed intent returns Conflict. Pending/Unavailable reuses the same OperationId. The adapter cannot create a new operation merely because the client timed out.
+
+The current source has no TrustedInteractionAdapter module and ObjectiveService does not expose ApplyTrustedProgress. These remain proposed interfaces; no implementation is implied.
