@@ -53,3 +53,8 @@ src/server/Services/MapLoader.lua
 - Add threat-specific spawn and traversal constraints.
 - Add streaming, collision, performance, and lighting configuration.
 - Add map cleanup ownership for all spawned objects.
+
+
+## Map preflight scope addendum — static review 2026-12-26
+
+MapLoader currently validates required top-level instance types and at least one direct BasePart under SurvivorSpawns. ObjectiveService separately validates objective IDs, attributes, dependency references, and dependency cycles. Neither layer currently validates RequiredPlayers against the actual roster or enforces a map's final-escape cardinality. A future map preflight contract should combine structural marker checks, objective graph checks, roster feasibility, map-specific win-condition declarations, and versioned asset manifests before match initialization. No map assets or source code were added in this review.
