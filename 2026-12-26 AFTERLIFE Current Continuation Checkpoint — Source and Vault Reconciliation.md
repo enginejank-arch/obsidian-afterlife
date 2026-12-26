@@ -185,3 +185,8 @@ Added [[API Contracts/PlayerProfileSessionService - API Contract]] and updated M
 ### ObjectiveService source/contract drift audit
 
 Updated [[API Contracts/ObjectiveService - API Contract..]] revision 1.2 with source findings: legacy UpdateProgress/CompleteObjective require trusted internal-only use, FailObjective lacks dependent failure propagation, RequiredPlayers counts distinct contributors over objective lifetime, FinalEscapeComplete is team extraction readiness not individual escape, and MapVersion is not pinned. P0-C/P1 map docs now link the audit.
+
+
+### P0-D MatchRuntimeService source/contract drift audit
+
+Updated [[API Contracts/MatchRuntimeService - API Contract]] revision 1.2 with exact source gaps: pre-start PlayerRemoving is not handled, five-second retry is hard-coded, non-retryable failure kicks the roster without durable abort/return, Destroy lacks lifecycle-generation cancellation/partial cleanup, and async startup does not revalidate immediately before Active. These remain design findings only.
