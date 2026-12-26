@@ -805,3 +805,12 @@ Added [[AFTERLIFE Client Experience Architecture and Accessibility Handoff]] wit
 Updated [[EconomyService and ReceiptHandler - API Contract]] with PurchaseId payload fingerprints, immutable ProductId/grant-version mapping, one receipt authority, and permanent pass versus free-trial ownership semantics. Added [[AFTERLIFE Monetization Analytics Privacy and Operations Handoff]] and source [Research/61](https://github.com/enginejank-arch/Afterlife/blob/main/Research/61%20-%20AFTERLIFE%20Fair%20Monetization%20Operational%20Readiness%20Analytics%20and%20Privacy%20Design.md). It defines cosmetic-first policy, event dictionary, D1/D7/D30 funnel questions, privacy/retention classes, kill switches, support and rollback.
 
 **Boundary:** no client/server Lua implementation, tests, Studio/runtime execution, product creation, publishing, deployment or human playtesting.
+
+
+---
+
+## 2026-12-26 — December horror competitor research update
+
+Added [[Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications]] and source [Research/62](https://github.com/enginejank-arch/Afterlife/blob/main/Research/62%20-%20AFTERLIFE%20December%202026%20Roblox%20Horror%20Competitor%20Snapshot%20Update%20Cadence%20and%20Design%20Implications.md). It captures Roblox Replay's 2026 horror/co-play signals, current official Horror Spotlight titles, a Dandy's World official page snapshot and secondary 99 Nights/Pressure/Forsaken update/community evidence with explicit source grades.
+
+Design implications: visible team contribution, voice-independent communication, readable threat telegraphs, party continuity, fast onboarding and cosmetic expression. Public visits/favorites/active users are not D1/D7/D30 retention, payer conversion or revenue. The Top 50 title-level shop/update/creator evidence audit remains open.
