@@ -384,3 +384,10 @@ These are anecdotes, not representative sentiment or competitor retention data. 
 [[AFTERLIFE December 26 Source Re-Audit and V1 Design Handoff]] and source [Research/54](https://github.com/enginejank-arch/Afterlife/blob/main/Research/54%20-%20AFTERLIFE%20December%2026%20Static%20Source%20Re-Audit%20Persistence%20Integrity%20and%20V1%20Research%20Update.md) record the current repository checkpoint, reaffirmed acquisition-token lease risk, per-user persistence ordering, MatchPlace composition gap, disconnected-player reward conflict, current official Roblox evidence and later ideas.
 
 The next work remains design-only: close the P0 persistence and result/reward/return ownership contracts, then align atomic inventory transactions, world interaction, maps, client experience and monetization. Do not edit Lua runtime modules or begin tests under the active owner directive.
+
+
+## 20. Inventory and transfer persistence contract reconciliation
+
+[[API Contracts/InventoryService - API Contract]] now includes the atomic transaction API and exact proposed result vocabulary; [[API Contracts/InventoryService Atomic Transactions - Contract Addendum]] now defines canonical payload fingerprints, same-operation replay, two-inventory commit ownership and ledger retention tied to dependent-service closure. Multi-item gameplay flows must not be assembled from sequential AddItem/RemoveItem calls.
+
+[[Architecture/AFTERLIFE MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff]] and source [Research/55](https://github.com/enginejank-arch/Afterlife/blob/main/Research/55%20-%20AFTERLIFE%20MatchBackend%20Persistence%20Ownership%20Launch%20Recovery%20and%20Inventory%20Contract%20Reconciliation.md) reaffirm MatchBackend as orchestration facade and MatchRecordRepository as proposed sole durable writer. Current source still writes DataStore directly from MatchBackend; extraction and migration remain design-only.
