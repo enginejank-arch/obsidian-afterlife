@@ -192,3 +192,24 @@ Next work should prioritize:
 3. Run the fresh ordinary Markdown local-destination scan against this exact 306-document ref.
 4. Review external links and asset references only where current production decisions depend on them.
 5. Preserve every unique research idea, historical record and owner-authored rule.
+
+## 13. Full recursive ordinary Markdown destination scan
+
+**Verified ref:** `main` at `0c0d64a662b80cac8d70edca9c79c8974349a3a9` (26 December 2026), before this section was committed.
+
+A second recursive pass covered all 306 Markdown documents in 21 bounded batches. It inspected ordinary Markdown link and image destination syntax `[label](destination)` and `![alt](destination)`, resolving relative destinations against the source document's folder and comparing them to tracked repository paths.
+
+- **306 / 306 Markdown documents scanned.**
+- **Zero unresolved local Markdown or image destinations.**
+- Remote HTTP(S), mailto and data destinations were treated as external; their availability was not tested.
+- The scan did not validate Obsidian embeds outside the wiki-link syntax, PDF internals, Roblox asset IDs or remote image contents.
+
+### Updated integrity status
+
+For the current 306-document / 344-file inventory:
+- Obsidian wiki links: **zero unresolved / zero ambiguous**.
+- Ordinary Markdown local destinations: **zero unresolved**.
+- Exact duplicate Markdown blobs: **zero duplicate-content groups**.
+- Research and Generated Asset Packs master indexes: **complete coverage**.
+
+The full semantic authority/lifecycle review, external URL reachability, factual freshness and asset provenance remain open. Structural integrity is now substantially validated; semantic review is the next major workstream.
