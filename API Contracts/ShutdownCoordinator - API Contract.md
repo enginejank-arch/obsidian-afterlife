@@ -153,3 +153,12 @@ No implementation or tests were performed.
 **Status:** Proposed; owner approval pending.
 
 ShutdownCoordinator must preserve the MatchResultsRepository aggregate (immutable Result, RewardPlan, GrantDeliveryLedger and ReturnLedger) as one durable recovery unit. The separate RewardOutboxRepository is not a second authoritative V1 writer; if later materialized, it must remain replay-safe and subordinate to the aggregate. MatchRecordRepository remains the independent initial transfer record owner.
+
+
+---
+
+## Return transport and unified aggregate shutdown — proposed revision 1.2
+
+**Status:** Proposed; owner approval pending.
+
+ShutdownCoordinator preserves MatchResultsRepository's Result + RewardPlan + GrantDeliveryLedger + ReturnLedger aggregate and any in-flight ReturnTransferBackend attempt identities. ReturnArrivalService is a destination-side consumer and does not own durable state. MatchRecordRepository initial-transfer records remain separately preserved. Unknown return outcomes remain Pending/RecoveryRequired; shutdown never marks a return complete.
