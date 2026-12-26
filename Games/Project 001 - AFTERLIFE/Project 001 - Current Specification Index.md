@@ -12,6 +12,7 @@
 ## 2. Architecture, contracts and decisions
 - [[Architecture/README - Architecture]]
 - [[API Contracts/README - API Contracts]]
+- [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]]
 - [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]]
 - [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
@@ -21,12 +22,15 @@
 - [[Art/README - Art and Models]]
 - [[Audio/README - Audio Design]]
 - [[Design/Client/README - Client Experience]]
+- [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]]
 - [[Products/README - Products]]
+- [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]]
 - [[Products/Generated Asset Packs/README - Generated Asset Packs]]
 - [[Code/README - Code Vault]]
 
 ## 4. Research and evidence
 - [[Research/00 - Deep Research Navigation]]
+- [[Research/00 - Research Authority and Evidence Map]]
 - [[Research/00 - Research Library Index]]
 - [[Research/README - Trend Intelligence Vault]]
 - [[Research/Sources and Research Method]]
