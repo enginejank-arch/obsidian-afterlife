@@ -75,3 +75,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## Cross-repository source-of-truth register — 26 December 2026
 - [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — maps each system's committed source, Vault contract authority, actual implementation state, conflict and owner decision. Design-only; game source remains read-only.
+
+
+## P0-A MatchBackend / MatchRecordRepository reconciliation — 26 December 2026
+- [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] — exact source-to-contract conflict resolution, Phase A facade-preserving extraction, Phase B migration alternatives, launch uncertainty and event correlation. Design only.
