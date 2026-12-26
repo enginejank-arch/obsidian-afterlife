@@ -218,3 +218,14 @@ These are design backlog items only; no behavior or implementation is authorized
 - **Profile recovery tooling:** Design backup/restore, migration audit, corruption quarantine, and support-side transaction lookup before increasing schema version.
 
 Design backlog only; no implementation or tests authorized.
+
+
+## MatchPlace composition and content manifest backlog
+
+- **MatchPlace composition root:** explicit dependency graph and reverse-order lifecycle ownership for role history, roles, map loading, objectives, rewards, match lifecycle, and runtime coordinator.
+- **Map content manifests:** versioned manifests for Forgotten Valley and Hollow Forest covering spawn folders, objective graph, contributor feasibility, final escape cardinality, resource nodes, shelter zones, and threat spawn.
+- **Content readiness gate:** refuse match start until map assets, objective adapters, map-specific threat kit, and all required shared gameplay dependencies are present and version-compatible.
+- **Gameplay service inventory:** design boundaries for inventory, resources, crafting, construction, shelter integrity, health/damage, incapacitation/rescue, day/night, Blackout, player homes, and UI/accessibility.
+- **Two-place integration ledger:** track source-authored, statically reviewed, integrated, platform-configured, operationally observed, and unverified statuses separately.
+
+Design backlog only; no source implementation or tests authorized.
