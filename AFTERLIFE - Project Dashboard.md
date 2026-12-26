@@ -509,3 +509,14 @@ Created `04 - Research/48 - Reward Settlement Identity and Player Profile Ledger
 New/refined findings: REWARD-004 (reward transaction idempotency key is not bound to grant fingerprint), REWARD-005 (policy recalculation can drift across retries), MON-006 (receipt identity is not bound to fulfillment fingerprint/catalog revision), MON-007 (purchase fulfillment schema differs across layers), and DATA-008 (ledger entries are shallow-cloned without deep schema validation). The design defines immutable grant manifests, per-user fingerprint-bound transactions, durable saga recovery, profile lease requirements, and privacy-safe settlement diagnostics.
 
 No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. RewardPolicy and catalog policy remain unapproved; V1 remains incomplete and not monetized.
+
+
+## Wave 32 — PlayerDataService lease ownership and profile integrity
+
+Reviewed current game main source blobs: PlayerDataService `39db028aaa85765a59c258b491f8d1ef3152cce1`, PlayerProfileSessionService `23253db096c548faabc447a7f26d6404f0d908e6`, MatchPlaceBootstrap `8aee581b83a69bb0595d82bdfaa2f8f2ffb87f15`. Created `04 - Research/49 - PlayerDataService Lease Ownership, Profile Integrity, and Recovery Review.md` and `API Contracts/PlayerDataService - Lease Ownership and Profile Integrity Contract.md`.
+
+New/refined findings DATA-009–DATA-015 and SHUTDOWN-002 cover same-JobId lease ambiguity/expired renewal, Player-instance lease fencing, load/shutdown lifecycle fencing, lossy schema normalization, local cache revision regression, mutable mutation commands across yielding persistence, unbounded profile/idempotency ledger growth, and unreported release failures. The design specifies LeaseToken + LeaseGeneration, explicit schema migration/quarantine, immutable mutation envelopes, monotonic cache revisions, and structured shutdown outcomes.
+
+Source status correction: PlayerDataService is wired into both place bootstraps through PlayerProfileSessionService. The current implementation does perform JobId/expiry checks for economy mutations, but JobId is not a unique lease fence; RenewSession and ReleaseProfile remain weaker. This does not make MatchPlace gameplay runtime integrated.
+
+No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
