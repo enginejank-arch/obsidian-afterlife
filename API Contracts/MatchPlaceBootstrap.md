@@ -466,3 +466,10 @@ These modules are absent from current source. A generic UseItemCoordinator is no
 ## PlayerProfileSessionService lifecycle contract reference — proposed revision 1.9
 
 PlayerProfileSessionService has its own [[PlayerProfileSessionService - API Contract]]. It owns only PlayerAdded/PlayerAdmitted subscription and profile load orchestration; PlayerDataService owns profile leases/data. MatchPlace must start it before MatchArrivalService, after RewardService and MatchRuntimeService have subscribed to ProfileLoaded. PlayerRemoving release must be coordinated through the per-user queue and exact LeaseToken/LeaseGeneration; no independent immediate release may race pending operations or shutdown.
+
+
+## Source reconciliation addendum — 2026-12-26
+
+Current MatchPlaceBootstrap constructs only MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService. It starts ProfileSessionService before MatchArrivalService, correctly allowing the profile service to subscribe to PlayerAdmitted. However, it does not subscribe any consumer to MatchArrivalService.RosterCompleted and does not construct/start MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService, RewardService, results repository, return transfer or threat/survivor/escape gameplay services. Thus current MatchPlace source records arrivals but has no event handoff that composes a gameplay match. Cleanup covers only the five constructed services.
+
+Target dependency order: subscribe the complete-roster lifecycle consumer and all other event consumers before MatchArrivalService:Start; wait for verified complete roster and all profile leases; hold players in non-interactive staging; initialize the complete runtime graph with lifecycle-generation fencing and rollback; activate gameplay only after readiness commits. This is a target, not implemented source. No tests or source changes.
