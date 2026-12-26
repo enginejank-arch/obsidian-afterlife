@@ -1,0 +1,28 @@
+# Products — Index
+
+This folder contains product proposals and production planning. A proposal, portfolio selection, or specification is not an approved implementation or a live in-game product.
+
+## Portfolio and selected candidates
+
+- [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — current curated portfolio of 8 visual and 4 audio candidate packages.
+- [[Products/AFTERLIFE Visual and Audio Product Specifications]] — detailed scope, dependencies, acceptance criteria, risks, and telemetry for the 12 promoted candidates.
+- [[Products/AFTERLIFE Visual and Audio Product Specification Pack]] — earlier/broader specification pack; compare against the newer 12-candidate specification before using.
+- [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — original presentation-only product shortlist and approval boundaries.
+- [[Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — refined sub-concepts mapped to the shortlist.
+- [[Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]] — second-wave concept briefs and QA criteria.
+
+## Validation and evidence
+
+- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — E-01–E-12 experiment designs linked to the promoted candidates.
+- [[Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]] — curation rationale and constraints.
+- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — retention evidence, metric boundaries, and measurement requirements.
+- [[Research/AFTERLIFE Product Validation Swarm Workboard]] — product validation workboard.
+
+## Promotion rules
+
+- Research bank → candidate curation → portfolio → detailed specification → approved prototype → measured validation → owner-approved production.
+- Keep heuristic scores distinct from measured outcomes.
+- Keep cosmetics/presentation proposals distinct from gameplay advantages.
+- Do not create live product IDs, publish assets, or implement proposals without explicit approval.
+
+Related: [[00 - Vault Home]] · [[AFTERLIFE - Unified Knowledge Map]] · [[AFTERLIFE - Project Dashboard]]
