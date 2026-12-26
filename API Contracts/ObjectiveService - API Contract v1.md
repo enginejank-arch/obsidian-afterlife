@@ -56,3 +56,12 @@ src/server/Services/ObjectiveService.lua
 - Add progress decay, interruption, sabotage, and failure conditions where approved.
 - Add phase gating and map-specific objective state machines.
 - Define exact win/escape conditions and integrate rescue/capture rules.
+
+
+## Additional static validation requirements — 2026-12-26
+
+- Validate every objective's RequiredPlayers against the actual admitted roster size; reject impossible requirements rather than silently reducing them.
+- Define dependency-failure propagation. A failed prerequisite currently leaves dependent objectives Locked because only Completed prerequisites unlock dependents. Map design must choose recursive failure, alternate branch, or explicit recovery semantics.
+- Define final-escape cardinality per map. The current service permits zero or multiple final-escape objectives, while SurvivorEscapeComplete can become true only when an objective marked IsFinalEscape completes. Map-specific win conditions remain an owner decision.
+
+See `04 - Research/19 - Admission Profile and Objective Graph Static Review.md` (OBJ-002 through OBJ-004). These are design/validation requirements, not gameplay implementation.
