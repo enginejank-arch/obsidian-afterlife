@@ -1,6 +1,8 @@
-# Project 001 — Current Specification Index
+# Ruin Season — Current Specification Index
 
 **Rule:** navigation only. This index does not duplicate the underlying specifications.
+
+**Official game identity:** Ruin Season (formerly Afterlife). Historical folder names and repository identifiers remain until a safe migration is complete.
 
 ## 1. Identity, vision and player experience
 - [[Games/Project 001 - AFTERLIFE/README - Project 001]]
@@ -20,6 +22,7 @@
 - [[Architecture/Design Reconciliation and Owner Decisions]]
 
 ## 3. Production and content
+- [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] — promote reusable code, systems, patterns, research and production lessons with provenance.
 - [[AFTERLIFE - Creative Production & Code Index]]
 - [[Art/README - Art and Models]]
 - [[Audio/README - Audio Design]]
@@ -44,4 +47,5 @@
 - [Prototype catalog](https://github.com/enginejank-arch/Afterlife/blob/main/prototypes/catalog.json)
 
 ## Status and authority
+Ruin Season-specific truth stays in this project area. Cross-project reusable knowledge belongs in the Development Intelligence Vault and must carry transferability labels.
 Use the newest applicable static source reconciliation for committed-source claims. Runtime-verified requires recorded execution evidence. Legacy proposals and research do not override owner-approved current specifications. See [[AFTERLIFE - Unified Knowledge Map]] and [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]].
