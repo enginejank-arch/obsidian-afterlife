@@ -214,3 +214,8 @@ Source Research/85 is the primary technical reconciliation baseline; source Rese
 ## Order 2 progress — P0-A transfer persistence contract alignment
 
 Added [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] and proposed addenda to MatchBackend v1.2, MatchRecordRepository v1.1 and MatchArrivalService v1.1. The selected design direction preserves MatchBackend as the public facade and MatchRecordRepository as sole private writer; MatchArrivalService no longer depends directly on the repository. Phase A preserves legacy `AFTERLIFE_MatchTransfers_v1` / `L_<LobbyId>` compatibility. Owner approval remains pending; no source implementation or tests.
+
+
+## Order 2 progress — exact transfer tuples and lifecycle
+
+Added [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] and proposed addenda to MatchBackend v1.3, MatchCoordinator v1.2, MatchArrivalService v1.2 and MatchRecordRepository v1.2. Static review confirmed the current source ReconcileTransfer does not return Partial, per-player arrival is a boolean without attempt identity, and RetryFailedPlayers accepts aggregate Pending. The proposal makes LaunchUnknown distinct, requires exact per-player failure evidence for retry and separates roster/profile/runtime readiness. Owner approval pending.
