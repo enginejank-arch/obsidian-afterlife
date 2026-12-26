@@ -709,3 +709,17 @@ Re-read the current MatchPlace bootstrap and core match/profile modules at game 
 Reconfirmed that MatchPlaceBootstrap only composes backend, profile data/session, arrival admission, and monetization. RoleHistoryStore, RoleService, MapLoader, ObjectiveService, RewardService, MatchService, and MatchRuntimeService are not constructed there. RewardPolicy and DisconnectPolicy remain unapproved dependencies. The full match lifecycle is therefore not integrated.
 
 Updated MatchService and PlayerDataService API contracts with the new findings, linked Research/38 in the research index, and updated the project dashboard and future ideas. No gameplay source code changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 22 — Competitor intelligence, concept triage, and retention manual
+
+Game repository main advanced to `347d436050b5834de504fba2a28e08b5e93b1f77`. Recursive tree contains 46 tracked files: README, two Rojo mappings, two server bootstraps, 19 service modules, and 22 research documents (Research/00–21). The latest commit changes only Research/00 to index Research/19–21; no gameplay source changed in that commit.
+
+Reviewed:
+- Research/19: curated top-50 Roblox experience competitive sample, with core loops, monetization categories, social mechanics, cadence notes, creator coverage, observable retention hooks, confidence labels, and explicit public-data limits.
+- Research/20: 100 future game concepts and 100 monetization tactics. Its broad template is useful for ideation but not a ranked roadmap; the generic first-test recipe does not constitute a concept-specific experiment plan. Its suggested top-ten prototypes remain unauthorized.
+- Research/21: Roblox D1/D7/D30, YouTube channel/video, and TikTok post/account metric separation; event and cohort instrumentation suggestions remain proposals, not implemented telemetry.
+
+Created `04 - Research/39 - Competitive Landscape and Product Differentiation Design.md`. It compares Afterlife against co-op survival, asymmetric deduction, co-op horror, hazard survival, social sandbox, collection/progression, and competitive mastery clusters. It recommends keeping asymmetric threat agency, survivor interdependence, map-specific identity, fair role continuity, and readable match stories as the product's differentiators. It triages adjacent ideas and filters out high-operations monetization/features from V1 scope.
+
+Updated Research/22 and Research/33 to the 46-file inventory, linked Research/39 in the index, and updated dashboard/backlog/development log. Competitor shop/cadence claims and external sources were not independently live-audited in this GitHub-only pass. No tests, prototypes, Studio, runtime simulations, telemetry rollout, human playtesting, publishing, or deployment occurred. No game source implementation was made. V1 remains incomplete, operationally unverified, and not monetized.
