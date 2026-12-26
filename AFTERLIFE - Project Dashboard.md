@@ -95,3 +95,6 @@ Preserve [[Always follow this rule no matter what]]. Owner approval remains requ
 - Production src/client and src/shared layers, HUD, authored runtime map assets and complete gameplay domains remain missing. Existing prototype UI files do not satisfy those gates.
 
 Continue from [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] and [[2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]]. Source remains read-only; no tests, Studio execution, playtesting or deployment.
+
+
+Canonical P0-B/P0-E continuation: [[2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]].
