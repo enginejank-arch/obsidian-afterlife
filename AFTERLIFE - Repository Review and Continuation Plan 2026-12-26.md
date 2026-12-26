@@ -726,3 +726,16 @@ Proposed corrections: fresh per-acquisition LeaseToken/generation, token and cur
 Current game source compare from previous checkpoint dd271be9c7de115bcbe3b589541a00ece764b47d to 3dfaa3271b89be554be8674400f97fa41dda239d contained one added research document only (Research/Build an AI Competitive Evidence Profile and December 2026 Update Audit.md); no Lua paths changed. This new file is cross-genre tycoon/progression research, not a direct horror competitor. Transfer only carefully bounded lessons about visible progression, event cadence, creator education and fair acceleration.
 
 **P0 sequence:** acquisition-scoped lease fence; ordered per-user mutation queue; reward outbox + tombstone replay horizon; shutdown drain; then MatchPlace composition and immutable result/reward/return lifecycle. No implementation, tests, playtests, Studio/runtime execution, publishing or deployment occurred.
+
+
+---
+
+## 2026-12-26 — Fresh static source re-audit and V1 handoff
+
+Added [[AFTERLIFE December 26 Source Re-Audit and V1 Design Handoff]] in the vault and source [Research/54](https://github.com/enginejank-arch/Afterlife/blob/main/Research/54%20-%20AFTERLIFE%20December%2026%20Static%20Source%20Re-Audit%20Persistence%20Integrity%20and%20V1%20Research%20Update.md).
+
+The re-audit confirms the acquisition-token lease gap in PlayerDataService, missing per-user ordered persistence queue, PlayerRemoving/profile-release versus match reward conflict, and incomplete MatchPlace composition root. It adds current Roblox DataStore retry/ordering and ProcessReceipt evidence, plus the December 2026 platform horror/co-play signals. These are source-derived risks and design implications, not executed failures or guaranteed market outcomes.
+
+**Next P0:** acquisition-scoped lease fencing; serialized per-user mutations/retries/cache publication; durable reward outbox and replay-horizon tombstones; bounded shutdown; roster-loss/reward lifecycle; single MatchRecordRepository persistence owner; complete MatchPlace dependency and listener ordering; immutable result and return ownership.
+
+**Boundary:** no Lua source changed, no tests/playtests/Studio/runtime execution, no publishing/deployment. V1 remains incomplete, non-operational and not monetized.
