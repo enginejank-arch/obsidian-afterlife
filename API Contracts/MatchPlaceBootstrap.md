@@ -276,7 +276,7 @@ The following proposed services and ownership boundaries now exist in the vault:
 - EconomyService owns currency/catalog semantics and delegates profile persistence to PlayerDataService.
 - ReceiptHandler is the sole ProcessReceipt callback owner for each running server; no other script or service may overwrite the callback.
 - RewardService calculates match rewards and delegates persistent grants through EconomyService/PlayerDataService; it does not write profile storage directly.
-- RoleService reads/writes role history through PlayerDataService's narrow public API.
+- RoleService uses the separate RoleHistoryStore for persistent threat-fairness history; PlayerDataService remains the profile owner.
 - MatchResultsService finalizes immutable match results; ReturnToHubCoordinator owns return orchestration but uses MatchBackend/MatchRecordRepository public APIs.
 
 ### Proposed LobbyPlace bootstrap responsibilities
