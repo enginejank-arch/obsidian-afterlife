@@ -49,7 +49,7 @@ Each collection's own README/index is excluded from its substantive document cou
 - The repairs were merged in PRs #13 and #14. The final two affected documents were rechecked after PR #14.
 - **Final result:** zero unresolved wiki-link targets and zero ambiguous basename collisions in the 300-document scan.
 
-**Scope limitation:** this validates Obsidian `[[wiki links]]` against repository paths. It does not validate ordinary Markdown URLs, image embeds, attachments, PDF/file paths, remote URL reachability or semantic correctness of every linked statement.
+**Scope limitation:** this validates Obsidian double-bracket wiki links against repository paths. It does not validate ordinary Markdown URLs, image embeds, attachments, PDF/file paths, remote URL reachability or semantic correctness of every linked statement.
 
 ## 5. Local Markdown path scan
 
