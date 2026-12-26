@@ -442,3 +442,29 @@ See source Research/78 for per-title sources, update dates, pass details, creato
 - TDS tower passes are not all Robux-only; most have level/currency/event unlock routes. Several seasonal towers are currently listed as Robux-only.
 - Pet Simulator 99's official updates emphasize RNG, but paid product-by-product odds and regional disclosures still need direct prompt-level audit.
 - Public CCU, visits, favorites, average playtime and creator views do not reveal private retention or revenue.
+
+
+---
+
+# Dated title-level audit batch 7 — curated ranks 31–35 — 2026-12-26
+
+Dandy's World (rank 35) was previously audited in Research/73 and is cross-referenced; four new title audits are added.
+
+| Rank | Title | Official page/update snapshot | Shop evidence | Creator evidence | Caveat |
+|---:|---|---|---|---|---|
+| 31 | Anime Adventures | Official page updated Dec 25; 2.8B+ visits; ~66K active; Update 21.6 Heaven's Arena Dec 13 | Secondary Dec 14: 5 passes on sale, 99–1,299 Robux; VIP summon discount, shiny odds, storage; 70 products | Bigfoot Dec 13: 8.1K; MrRhino Dec 13: 43.3K; SabariBlox: 15.4K | Fan-made IP; product-level odds not fully audited |
+| 32 | Anime Defenders | Official page last updated Nov 21; 3.4B visits; ~60–130 active snapshots | Secondary Dec 23: 8 passes, 99–1,299 Robux; speed, unboxing, shiny odds, battle passes | No reliable recent sample captured | December update and creator evidence gap |
+| 33 | Blue Lock: Rivals | Official page updated Dec 21; 5.1B visits; 8.4K–10.7K active snapshots; Dec seasonal/rework events | Secondary Dec 21: 12 passes on sale, 2,638 Robux; VIP 2x currency/XP; mostly cosmetic/audio | UltraHands Dec 21: 58.3K; Dec 20 rework 99K; Dec 13 131K | Fan-made unofficial IP experience |
+| 34 | Bee Swarm Simulator | Official page updated Dec 25; 4.8B+ visits; ~200K active snapshot; Beesmas soft launch | 4 legacy passes off sale; 4 seasonal Robux packs reported; pack details are secondary | Banana Dec 25: 43.1K; Dec 24 stream 62.9K; Dec 22 video 119.7K | Event was actively changing; recheck details |
+| 35 | Dandy's World | Official page Dec 24 snapshot; v1.1.13; weekly quests/seasonal floors | Secondary Dec 13: 7 passes, 47 products | Official Dec 11 devlog: 1.07M | Reused from Research/73 |
+
+See source Research/79 for per-title URLs, event dates, shop examples, creator samples and design implications.
+
+## Batch 7 maintenance notes
+
+- Anime Adventures page explicitly says fan-made/unofficial; do not imply official licensing of third-party anime IP.
+- Anime Defenders last recorded Roblox update is Nov 21; no December update should be inferred from current pass inventory.
+- Blue Lock: Rivals is explicitly fan-made and unofficial; pass catalog has 12 on-sale entries in the Dec 21 snapshot.
+- Bee Swarm Beesmas 2026 was a soft launch and changed throughout Dec 25–26; treat quest and pack detail as dated secondary evidence.
+- Dandy's World is reused from Research/73 and must not be double-counted.
+- Public CCU and creator views are snapshots, not private retention or revenue.
