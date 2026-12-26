@@ -163,3 +163,20 @@ Public sources do not provide a consistent annual 2019–2026 series for Roblox-
 - Stream Hatchet 2025 YouTube Gaming Trends Report (March 5, 2026): https://investors.gamesquare.com/news/news-details/2026/GameSquares-Stream-Hatchet-Publishes-2025-YouTube-Gaming-Trends-Report/default.aspx
 - Hatchet, YouTube Shorts and game discovery (2025): https://hatchet.gg/blog/how-youtube-shorts-impact-game-discovery/
 - Roblox Discovery, current signals and acquisition-source caveats: https://create.roblox.com/docs/discovery
+
+
+## Late-2026 evidence update (26 Dec 2026)
+- Roblox's Dec 15 Replay reports 130M+ daily active users and 90B+ hours in 2026, 476M daily avatar updates, roughly 18 new experiences tried and 26 total experiences played per player per month. Brookhaven RP led by total hours; action, shooter and RPG were the fastest-growing playtime genres. These are platform-wide aggregates, not a typical game's attainable scale.
+- Roblox says Steal An Egg, launched July 25, exceeded 14M concurrent users around eight weeks later. Treat this as an exceptional breakout, not a forecast baseline.
+- TikTok Next 2026 describes Reali-TEA, Curiosity Detours and Emotional ROI: timely human context, active discovery and clear value for attention. For game marketing, this supports responsive creator formats and searchable explainers, but does not prove any one content tactic causes installs.
+- Stream Hatchet/GameSquare's H1 2026 TikTok Live report, as reported Nov 13, estimates 2.5B gaming hours watched (+96% YoY), 5.0T gaming short-form views and 613M Roblox TikTok Live hours. This is third-party platform-viewing data, not in-game player time or retention.
+- Stream Hatchet/GameSquare's 2025 YouTube Gaming report estimates 8.8B hours watched (+12% YoY). YouTube's Dec 2025 year-end report lists creator-made Roblox experiences among US trending topics and names CaylusBlox among top US creators.
+- Roblox Creator Hub's lighting documentation covers global/local lighting, Atmosphere, Clouds and post-processing. Its audio effects documentation describes equalization, compression, reverb and chorus. Practical design principles and prototype scorecards are consolidated in [[2026 Research Expansion - Visual, Audio, Creator and Retention Signals]].
+
+### Additional primary / industry sources
+- Roblox 2026 Replay: https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
+- Roblox discovery update: https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
+- TikTok Next 2026: https://newsroom.tiktok.com/introducing-tiktok-next-2026-our-trend-forecast-for-marketers-for-the-year-ahead
+- TikTok Live gaming H1 2026 report coverage: https://www.nasdaq.com/press-release/gamesquares-hatchet-publishes-tiktok-live-gaming-h1-2026-report-2026-11-13
+- YouTube 2025 year-end trends: https://blog.youtube/culture-and-trends/end-of-year-summary-2025/
+- YouTube Gaming 2025 trends report coverage: https://investors.gamesquare.com/news/news-details/2026/GameSquares-Stream-Hatchet-Publishes-2025-YouTube-Gaming-Trends-Report/default.aspx
