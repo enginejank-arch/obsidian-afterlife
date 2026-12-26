@@ -389,3 +389,12 @@ Keep milestones distinct:
 The current source fires RosterCompleted before PlayerAdmitted for the final player. Consumers must subscribe before MatchArrivalService starts, and roster completion must be replayable/queryable so late subscribers cannot miss it. RosterCompleted does not mean profiles are loaded or gameplay is ready.
 
 See [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]].
+
+
+---
+
+## Source reconciliation addendum — 2026-12-26
+
+Current source validates PlaceId, SourcePlaceId, SourceGameId, PrivateServerId, MatchId and roster membership through MatchBackend. TeleportData is only a lookup hint. RosterCompleted fires inside HandlePlayerAdded before PlayerAdmitted is fired by Start's wrapper; bootstrap must subscribe before Start. The public HandlePlayerAdded method lacks its own per-user concurrency guard; only Start's _admitting table protects calls through Start. Pending admission retries every ten seconds indefinitely at the outer layer, without a max-attempt escalation state. No MapVersion or transfer schema version is checked, and this service does not define safe staging for admitted players while the roster is incomplete.
+
+Target contract must require pre-Start event subscription, one-time roster-completion semantics, admission generation/idempotency and non-interactive staging until the verified roster and profiles are ready.
