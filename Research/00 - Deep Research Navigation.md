@@ -54,5 +54,5 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 
 ## Visual/audio/product/retention deep research expansion — 2026-12-26
 - [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] — cross-checked visual craft, audio craft, Roblox discovery, 2026 avatar-expression data, creator culture, retention benchmarks, productization and evidence gaps.
-- [[Products/AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]] — 8 visual and 4 audio presentation-only product proposals, with production briefs, parity rules and approval gates.
+- [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — 8 visual and 4 audio presentation-only product proposals, with production briefs, parity rules and approval gates.
 - Existing canonical 1,000-item visual/audio banks and generated concept banks remain the source inventory. Existing 1,000-entry audits remain heuristic rankings, not measured popularity or retention predictions.
