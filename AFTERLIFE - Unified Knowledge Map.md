@@ -445,3 +445,10 @@ All YAML/Markdown files are design-only; there is still no src/client/src/shared
 
 ### Map manifest extraction semantic guardrail
 Forgotten Valley/Hollow Forest final objective nodes represent extraction readiness only. Individual escape is a per-player EscapeCoordinator -> SurvivorStateService transition. The current ObjectiveService boolean is insufficient and remains a source/contract mismatch; the YAML manifests are design-only/runtimeReady=false.
+
+
+## Latest continuation: client screen specifications — 2026-12-26
+
+Research/95 and source Design/Client/ScreenSpecifications.md + AssetRequirements.md define 17 screen flows, authoritative state dependencies, pending/recovery behavior, and visual/audio/animation/localization requirements. No client source or assets exist. Current source tree still has 21 Luau files and no src/client/src/shared folder.
+
+Research/84–95 are now indexed in the source Research Master Index and linked from the project dashboard/continuation plan. Research/94 begins the deeper 90-day competitor update/creator sample; top-20 creator samples and full purchase-prompt capture remain open.
