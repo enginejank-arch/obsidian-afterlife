@@ -244,3 +244,20 @@ Current cross-contract priorities:
 4. Author exact map manifests, objective graphs and item/resource/shelter/recipe/threat catalogs.
 5. Decide whether persistent personal homes are V1 scope; match-local ShelterService does not cover personal housing.
 6. Preserve all unresolved owner decisions; do not choose retention, timeout, pricing or partial-transfer policies unilaterally.
+
+
+## 13. Expanded source review discoveries — 2026-12-26
+
+The latest read-only source review adds these integration facts to the V1 backlog:
+
+- RewardService requires a RewardPolicy, but no RewardPolicy source module is tracked.
+- InventoryService, ResourceService, ThreatService, ShelterService and CraftingService exist as contracts/design targets, not tracked runtime source modules.
+- MapLoader requires server-owned templates for both maps with SurvivorSpawns, ThreatSpawn, ObjectiveDefinitions, ResourceSpawns and ShelterZones; those map assets are not yet present.
+- MatchPlaceBootstrap does not compose/start MatchRuntimeService or the gameplay service graph.
+- ProfileSessionService must subscribe to PlayerAdmitted and MatchRuntimeService must subscribe to RosterCompleted before MatchArrivalService starts.
+- MatchRuntimeService's permanent initialization failure path rejects the roster; the approved V1 recovery policy is still required.
+- LobbyPolicy and MultiplayerConfig both encode the 8–12 player / one-threat assumptions; any future tuning must keep them coherent.
+
+See [[48 - AFTERLIFE V1 Completion Architecture Monetization and Release Gates]] for the full source inventory and proposed dependency order.
+
+**No source implementation, tests, playtests, Roblox Studio execution or deployment were performed.**
