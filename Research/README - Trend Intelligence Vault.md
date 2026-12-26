@@ -7,6 +7,7 @@
 > Scope note: this is a market research layer, not a change to AFTERLIFE's approved design. Keep concept recommendations separate from approved game requirements.
 
 ## Core research
+- [[2026 Year-End Platform Trend and Retention Update]] — refreshed December 2026 Roblox, YouTube, TikTok and GameAnalytics evidence, plus AFTERLIFE design decisions.
 - [[2026-12-26 Deep Research Swarm - Eight-Year Trends Visual Audio and Retention]] — consolidated 2018–2026 timeline, verified platform evidence, visual/audio design principles, idea-bank quality audit, retention metrics and experiment protocol.
 - [[2026-12-26 Cross-Platform Trend Deep Research - 2019 to 2026]] — updated year-by-year Roblox, YouTube and TikTok evidence register, historical platform metrics, durable patterns and AFTERLIFE implications.
 - [[2026-12-26 Eight-Year Research Audit and Evidence Addendum]] — audited 1,000+1,000 idea-bank counts, rolling eight-year scope, refreshed 2025–2026 platform evidence, retention limits and AFTERLIFE measurement priorities.
@@ -16,6 +17,8 @@
 - [[2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]]
 
 ## Visual and audio design libraries
+- [[1,000 Generated Visual Design Ideas for AFTERLIFE]] — 1,000 concrete target-treatment concepts for characters, threats, maps, UI, animation, lighting and discovery art.
+- [[1,000 Generated Audio Design Ideas for AFTERLIFE]] — 1,000 concrete target-treatment concepts for movement, threat cues, objectives, ambience, UI, voice and adaptive music.
 - [[AFTERLIFE Visual Design Audit - All 1000 Ranked]] — individual heuristic triage of all 1,000 visual prompts, with score, tier, mobile/readability/build/shareability dimensions and evidence limitations.
 - [[AFTERLIFE Audio Design Audit - All 1000 Ranked]] — individual heuristic triage of all 1,000 audio prompts, with score, tier, mobile/mono clarity/build/shareability dimensions and evidence limitations.
 - [[2019-2026 Cross-Platform Trends - AFTERLIFE Decision Brief]] — concise platform timeline and decision-ready synthesis.
