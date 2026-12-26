@@ -480,3 +480,14 @@ Re-read MatchPlaceBootstrap, MatchRuntimeService, MonetizationCatalog, and Rewar
 The source-backed inventory confirms MatchPlaceBootstrap currently composes transfer admission, player data/profile sessions, and monetization receipt handling only. It does not construct MatchRuntimeService, MatchService, RoleHistoryStore, RoleService, MapLoader, ObjectiveService, or RewardService. MonetizationCatalog remains empty and RewardService still requires an unapproved RewardPolicy. Production map assets and approved platform IDs remain absent.
 
 Research/45 records a conceptual composition graph, dependency gates, integration risks, and staged sequencing. It is a design plan only; no implementation or testing was authorized or performed. V1 remains incomplete, not operationally verified, and not monetized.
+
+
+## Wave 29 — MatchService lifecycle, settlement, and runtime ownership
+
+Reconciled the MatchService API contract against current game main source. Created `04 - Research/46 - MatchService Lifecycle, Settlement, and Runtime Ownership Review.md` and added a source-reconciled MatchService contract copy under API Contracts.
+
+Current MatchService source is authored, with direct source integrations to RoleService, MapLoader, ObjectiveService, and RewardService. The previous contract incorrectly said the module was pending implementation. The correction distinguishes source-authored from MatchPlace-integrated and operationally verified.
+
+Wave 29 adds/refines MATCH-008 through MATCH-018: initialization and reward continuations after Destroy, public phase bypass, cleanup false-completion, startup worker lifecycle fencing, setup-time roster disconnect, objective phase gating, incomplete participant-state/outcome projection, reward retry exhaustion, and durable role-selection finalization. It proposes an aggregate state model and ownership split.
+
+No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, not integrated, operationally unverified, and not monetized.
