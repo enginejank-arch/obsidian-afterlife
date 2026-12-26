@@ -152,3 +152,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## HUD inventory and interaction clarity concept pack — 26 December 2026
 - [[Design/Client/AFTERLIFE HUD Concepts - Inventory and Interaction Clarity]] — HUD-47–HUD-54: pickup replacement previews, capacity explanations, item compatibility, quick-action commitment, conditional stack operations, interaction blocker explanations, item provenance context and contextual control hints. Design proposals only; conditional on existing approved inventory rules and authoritative transaction/input contracts.
+
+
+## HUD match closure and session continuity concept pack — 26 December 2026
+- [[Design/Client/AFTERLIFE HUD Concepts - Match Closure and Session Continuity]] — HUD-55–HUD-62: reward delivery status, progression change explanation, outcome rule receipt, leave destination preview, party continuation consent, rematch readiness, post-match report receipt and session continuity snapshot. Design proposals only; conditional on approved reward, persistence, routing, party and reporting contracts.
