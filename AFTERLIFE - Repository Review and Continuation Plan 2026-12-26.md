@@ -523,3 +523,23 @@ New proposed artifacts:
 ### Execution boundary
 
 No source code was authored, no tests or playtests were run, no Studio session was opened and nothing was deployed. The project remains in design and contract reconciliation. Human playtesting remains outside the current work phase and is not to be initiated until the owner's stated v1 readiness gate is met.
+
+
+---
+
+## 16. Continuation update — competitor spot audit (2026-12-26)
+
+The platform research note now includes a dated public-evidence spot audit of 99 Nights in the Forest, DOORS, Forsaken and Dandy's World. The analysis separates public listing snapshots, official creator/platform statements and design inference. Public active-player counts are volatile snapshots; visits, badges and likes are not private retention or revenue data. The spot audit is not a replacement for the existing 50-title shop/update/creator collection protocol.
+
+### AFTERLIFE-specific design signals
+- 99 Nights: camp as social anchor, memorable threat mascot, thematic multi-part events and visible update-party community ritual.
+- DOORS: learnable failure, friend-play milestones, modular content additions and a useful pre-run surface.
+- Forsaken: direct 1-vs-all benchmark for role clarity, teamwork, objectives and timer pressure; AFTERLIFE must differentiate through map-specific threat forms and construction/shelter gameplay.
+- Dandy's World: version launch packaging through devlog, cinematic trailer and release event; use a creator-ready calendar only after a real launch date is approved.
+
+### Next market-intelligence work
+- Continue the current live Top 50 baseline audit in rank-priority order.
+- Capture exact current shop items/prices, last 10 dated official updates, dated 20/20/20 creator samples and 28-day public activity series.
+- Keep live Top 50 and cross-era strategic benchmark panels separate.
+- Do not infer private D1/D7/D30 retention, conversion or revenue from public metrics.
+- Convert only evidence-backed patterns into AFTERLIFE proposals and record trade-offs in the vault.
