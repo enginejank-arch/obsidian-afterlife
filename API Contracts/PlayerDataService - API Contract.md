@@ -166,3 +166,23 @@ No tests or Studio execution are authorized or performed.
 - [ ] Production approval.
 
 AFTERLIFE — One profile owner. One current session. Every critical grant is recoverable.
+
+
+---
+
+## Departed participant reward recovery addendum — 2026-12-26
+
+Static source review identifies a lifecycle conflict that the proposed profile transaction contract must resolve.
+
+Current PlayerProfileSessionService releases a profile from Players.PlayerRemoving. MatchRuntimeService also handles PlayerRemoving through MatchService. MatchService may immediately resolve the match and RewardService attempts to grant every assigned participant. Current PlayerDataService:GrantRewardTransaction delegates to _updateOwnedSession, which requires the UserId to remain in the current server's loaded profile/session maps and the Player instance to remain in Players.
+
+A departed participant can therefore cause reward completion to remain Pending after the profile is released. Do not rely on PlayerRemoving listener order or silently skip that participant.
+
+Before implementation, approve one strategy:
+1. An idempotent durable grant operation that is safe by UserId after departure and still enforces session fencing/stale-writer protection.
+2. A separate durable pending-grant obligation that a future valid profile owner reconciles exactly once.
+3. A bounded result/reward finalization handoff that retains profile ownership under an explicit shutdown/recovery policy.
+
+Required semantics: stable MatchId + UserId + RewardDefinitionVersion identity; Pending is not success; retries reuse the same operation ID; no grant is lost if the participant disconnects; no stale server may mutate a newer profile session. Retention and recovery ownership require owner approval.
+
+No strategy is selected by this addendum. No source code was modified or executed.
