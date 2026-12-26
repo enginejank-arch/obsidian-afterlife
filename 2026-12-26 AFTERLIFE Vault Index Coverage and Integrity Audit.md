@@ -126,3 +126,24 @@ All substantive historical research, idea-bank and generated-asset brief documen
 8. Keep future game assumptions isolated and require explicit shared-system adoption records.
 
 Related: [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] · [[AFTERLIFE - Unified Knowledge Map]] · [[Research/00 - Research Library Index]] · [[Architecture/README - Architecture]]
+
+## 11. Post-reconciliation repository inventory refresh
+
+**Refresh ref:** `main` at `7b9edff69da62c6ba1350cab1aa27486acd73784` (26 December 2026).
+
+A fresh recursive Git tree inventory confirms:
+
+- **344 tracked files**
+- **306 Markdown documents**
+- **14 top-level domain folders**
+- **10 root-level Markdown documents**
+
+The 14 top-level folders are `01 - Project Overview`, `02 - Game Design`, `03 - Architecture`, `API Contracts`, `Architecture`, `Art`, `Audio`, `Code`, `Design`, `Games`, `Products`, `Research`, `Shared Systems` and `Templates`.
+
+The three numbered folders are intentionally retained as legacy/compatibility navigation entry points. Their current READMEs route users to the canonical portfolio, Project 001, and Architecture homes. They are not parallel authorities and should not be deleted or moved without a backlink/provenance review.
+
+The current root-level navigation set is limited to the Vault Home, portfolio charter, dashboard, unified knowledge map, canonicalization register, creative production/code index, owner-authored operating rule, and dated audit/checkpoint/review records. This is appropriate for a vault root: governance and high-level navigation stay visible; detailed domain material stays in its subject folders.
+
+**Important count reconciliation:** this refresh supersedes the earlier 370-tracked-file snapshot for the inspected `main` ref. The Markdown count remains 306. The difference in total tracked files is recorded as an inventory change only; this audit does not infer which historical non-Markdown files were removed or why.
+
+**Still not complete:** the full recursive wiki-link and local Markdown destination scans have not yet been rerun across all 306 current Markdown documents. The previous 300-document results remain valid only for their recorded baseline. External URL/asset reachability and full semantic review also remain open.
