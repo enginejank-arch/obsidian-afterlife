@@ -211,3 +211,37 @@ Segment every chart by acquisition source, device, party size, role, map, new/re
 - Roblox June 2026 discovery update: https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
 - GameAnalytics 2026 Roblox Benchmark: https://www.gameanalytics.com/reports/2026-roblox-report
 - GameAnalytics 2025 Roblox Benchmark: https://www.gameanalytics.com/reports/2025-roblox-report
+
+
+## 10. Platform-scale context: 2024–2026 (not retention rates)
+
+These figures describe platform-wide activity, not the percentage of players returning to a particular experience. Keep them separate from D1/D7/D30.
+
+| Period | Publicly reported figure | Correct interpretation |
+|---|---:|---|
+| 2024 | 82.9M average DAU; 73.5B annual hours engaged; ~2.4 hours per DAU per day; 21+ experiences explored per user per month | Roblox platform scale and breadth of game sampling |
+| 2025 | 127M average DAU; 123.9B annual hours engaged; ~2.7 hours per DAU per day; 24+ experiences explored per user per month | Platform-wide growth and increased multi-experience browsing |
+| 2026 Replay | 130M+ DAU and 90B+ hours cited in Roblox Replay; 476M avatar updates per day; average player tries ~18 new games and plays ~26 games per month | Replay snapshot and behavior signals; do not combine its hours figure with audited annual-report totals without checking period and methodology |
+
+**Why this matters for retention strategy:** players sample many experiences. A high click or first-session count is not proof that a game earned a repeat-play slot. AFTERLIFE should measure first-session promise delivery, return behavior, and intentional co-play separately.
+
+Sources:
+- Roblox 2024 Form 10-K: https://www.sec.gov/Archives/edgar/data/1315098/000131509825000033/rblx-20241231.htm
+- Roblox 2025 Form 10-K: https://www.sec.gov/Archives/edgar/data/1315098/000131509826000024/rblx-20251231.htm
+- Roblox 2026 Replay (published Dec. 15, 2026): https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
+
+## 11. Current measurement rules from Roblox Discovery documentation
+
+The live Creator Hub documentation identifies play-through rate and first-play bounce as top-priority signals, followed by play days and playtime per user across D1, D2–7 and D8–28. Intentional co-play days and qualified play sessions are also important. These are recommendation signals, not a public universal retention target.
+
+Operational rules:
+1. Keep cohorts split by acquisition source; do not mix Home Recommended traffic with search, friends, sponsored or external social traffic when diagnosing Home recommendation performance.
+2. Compare equivalent new-user cohorts and wait until D7/D30 windows mature before reading them.
+3. Use genre- and maturity-matched benchmarks where possible. The 500+ established-game GameAnalytics sample is informative but not a direct forecast for a new asymmetric horror game.
+4. Treat session length as diagnostic, not a target to maximize. A longer session can mean engagement or confusion.
+5. Run one material change per experiment where possible, record the cohort start date, and preserve a control group if traffic permits.
+
+Current primary documentation:
+- Retention cohorts: https://create.roblox.com/docs/production/analytics/retention
+- Discovery signals and source attribution: https://create.roblox.com/docs/discovery
+- Roblox June 2026 discovery update: https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
