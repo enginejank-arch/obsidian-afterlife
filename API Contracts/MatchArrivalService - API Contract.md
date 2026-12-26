@@ -4,7 +4,7 @@ Module: MatchArrivalService.lua
 System: MatchPlace admission and transfer validation
 Version: 1.0
 Status: Proposed contract — implementation pending
-Depends on: MatchRecordRepository.lua, Players, DataStoreService-backed durable match records
+Depends on: MatchRecordRepository.lua, Players
 
 ---
 
@@ -58,12 +58,14 @@ MatchPlaceBootstrap owns:
 - Registration of PlayerAdded and PlayerRemoving handlers.
 - Controlled startup failure behavior.
 
-MatchRuntime owns:
+MatchService owns:
 
-- Match gameplay after admission.
-- Role assignment and match state.
-- Map and objective lifecycle.
-- Match completion and results.
+- Match lifecycle after admission.
+- Phase transitions and timers.
+- Match outcome evaluation.
+- Results and return coordination.
+
+RoleService owns role assignment. MapLoader and gameplay services own map/objective execution.
 
 ---
 
@@ -170,7 +172,7 @@ Canonical sequence:
 7. Verify exact match, transfer, destination and roster membership.
 8. Atomically record arrival for this UserId.
 9. Return a sanitized admission result.
-10. Notify MatchRuntime only after the durable arrival write succeeds.
+10. Notify MatchPlaceBootstrap only after the durable arrival write succeeds. MatchService receives the finalized roster only after the transfer-completion policy is satisfied.
 
 Success result:
 
@@ -323,8 +325,8 @@ No tests or playtests were performed during this design session.
 - [x] Durable roster lookup specified.
 - [x] Idempotent per-player arrival specified.
 - [x] Fail-closed pending admission specified.
-- [ ] MatchRecordRepository contract finalized.
-- [ ] MatchPlaceBootstrap contract finalized.
+- [x] MatchRecordRepository contract documented.
+- [x] MatchPlaceBootstrap contract documented.
 - [ ] Lua module authored.
 - [ ] Roblox place access settings configured.
 - [ ] Verification completed.
