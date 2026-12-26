@@ -76,3 +76,12 @@ src/server/Services/MatchService.lua contains the initial state machine, timers,
 - MatchPlace bootstrap integration after all arrivals are durably admitted.
 - Approved threat disconnect policy.
 - Return-to-Lobby transfer flow.
+
+
+## Static review addendum — 2026-12-26
+
+The current source records a UserId as disconnected before DisconnectPolicy/outcome evaluation succeeds. If policy or evaluation fails, later calls can be suppressed as duplicates. The design must separate Observed from Applied/FailedRetryable and make survivor-count mutation idempotent. See `04 - Research/20 - Match Outcome and Cleanup Integrity Static Review.md` (MATCH-001).
+
+The current `_cleanupMatch` marks `_cleaned` before confirming subsystem cleanup and discards all pcall results. A failed durable RoleService:FinalizeMatch can therefore be hidden and cannot be retried through the same cleanup path. Design per-subsystem cleanup states and durable recovery visibility. See MATCH-002.
+
+No tests or implementation are authorized by this addendum. Source remains static-reviewed only; MatchPlace runtime integration and operational behavior remain unverified.
