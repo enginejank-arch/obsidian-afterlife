@@ -390,3 +390,7 @@ This is research and proposal work only. It does not change approved design, res
 - [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — official retention definitions, cohort rules and product-to-retention crosswalk.
 
 **Boundary:** these documents are design artifacts. They do not authorize implementation, testing, playtesting, Studio execution or deployment.
+
+
+## Visual/audio ranking integrity and product promotion re-audit — 26 December 2026
+- [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]] — spot-checks the full-bank P0 rankings, records templated-score limitations, defines constraints-first promotion gates, reconciles the 8 visual + 4 audio feature portfolio with separate cosmetic proposals, and preserves the retention-data truth boundary.
