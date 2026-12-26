@@ -728,3 +728,23 @@ Updated Research/22 and Research/33 to the 46-file inventory, linked Research/39
 ## Latest source-head reconciliation — 2026-12-26
 
 A subsequent game-repository commit advanced main to `f35faf6f6b5dda50278cda1ff324f2f659c45b1b`. Its only changed file is `Research/20 - Top 100 Future Viral Roblox Game Concepts and Monetization Experiments.md`; it consolidates the monetization tactic list at exactly 100 numbered entries and moves three guardrails into an always-on note. The recursive tree remains 46 files: 22 research docs, 19 server services, two bootstraps, two Rojo mappings, and README. No gameplay source changed. This is a research-only update; no prototype, test, monetization experiment, or implementation was run or authorized.
+
+
+## Wave 23 — Map manifest, objective graph, spawn, and interaction contract — 2026-12-26
+
+Reviewed MapLoader and ObjectiveService source at game main `f35faf6f6b5dda50278cda1ff324f2f659c45b1b`. MapLoader blob: `2fa886737fa2f2d3658de8d5389171ae3b9bcc10`; ObjectiveService blob: `6cf58331294e03b98fd484dea1b0fa542c2a438e`.
+
+Created:
+- `04 - Research/40 - Map Manifest Objective Graph Spawn Allocation and Trusted Interaction Contract.md`.
+- `API Contracts/MapLoader - API Contract v1.md`.
+
+Findings:
+- MAP-003: no versioned manifest/fingerprint/schema compatibility boundary.
+- MAP-002 refined: current one-spawn minimum cannot substantiate eleven-survivor capacity; resource/shelter folder presence is not content validation.
+- OBJ-005 refined: objective graph has no node/edge/fan-in/depth limits or reachability guarantee.
+- OBJ-002 refined: RequiredPlayers feasibility is not checked against the admitted eligible roster.
+- OBJ-003 refined: failure propagation and alternate/recovery branches are unspecified.
+- OBJ-004 refined: final-escape cardinality is unconstrained by map.
+- INTERACTION-001: no trusted map interaction adapters are tracked; ObjectiveService explicitly relies on caller-side validation.
+
+Research/40 defines versioned manifest fields, spawn capacity/allocation, draft graph guardrails, roster binding, failure semantics, resource/shelter contracts, trusted interaction requirements, and future evidence gates. Proposed graph ceilings are not approved or measured. No game source, map assets, code, or validator changed or was created. No tests, Studio, runtime simulations, telemetry rollout, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
