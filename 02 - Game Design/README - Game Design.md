@@ -1,19 +1,19 @@
-# Game Design — Index
+# Game Design — Project 001 Index
 
-This folder holds the player-facing game concept and gameplay direction. Check the [[AFTERLIFE - Project Dashboard]] and [[AFTERLIFE - Unified Knowledge Map]] before treating an older specification as current approval.
+This folder holds the player-facing rules and experience design for Project 001 — AFTERLIFE. The portfolio-level game registry is [[Games/README - Game Portfolio]].
 
-## Documents
+## Preserved foundational specifications
+- [[02 - Game Design/Untitled]] — original core gameplay specification; retained as a historical foundation. Reconcile player counts, map rules, win conditions and system scope against current owner decisions and architecture before use.
+- [[02 - Game Design/Untitled 1]] — original asymmetric multiplayer mechanics specification; retained as historical design context.
 
-- [[02 - Game Design/Untitled]] — legacy core gameplay overview covering major systems and security principles. Filename retained for link safety.
-- [[02 - Game Design/Untitled 1]] — legacy asymmetric multiplayer mechanics and technical architecture specification. Contains the two-mode structure, role design, player-count targets, and gameplay loop.
+These documents are not silently merged because they contain useful ideas and historical decisions. Where they conflict, current owner-approved decisions and canonical contracts take precedence.
 
-## Design authority and related references
-
-- [[03 - Architecture/README - Architecture]] — system-level design and integration constraints.
-- [[API Contracts/README - API Contracts]] — service behavior and interface contracts.
-- [[Products/README - Products]] — proposed visual/audio product work.
-- [[AFTERLIFE - Unified Knowledge Map]] — truth labels and subject authority.
+## Current authority
+- [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]]
+- [[AFTERLIFE - Project Dashboard]]
+- [[AFTERLIFE - Unified Knowledge Map]]
+- [[Architecture/Design Reconciliation and Owner Decisions]]
+- [[API Contracts/README - API Contracts]]
 
 ## Filing boundary
-
-Put player experience, rules, roles, objectives, pacing, and game-mode decisions here. Put implementation ownership and service lifecycle in Architecture; put exact API semantics in API Contracts. Mark proposals distinctly from owner-approved direction.
+Player experience, roles, objectives, maps, pacing, win/loss and progression rules belong here. Reusable cross-game standards must be promoted separately to Shared Systems; Project 001-specific mechanics remain game-scoped.
