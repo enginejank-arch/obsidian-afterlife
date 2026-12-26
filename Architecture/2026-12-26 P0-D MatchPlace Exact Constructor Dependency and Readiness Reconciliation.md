@@ -126,7 +126,7 @@ Proposed order:
 8. Construct MatchService with the exact approved policy interface and all required domain adapters.
 9. Construct MatchRuntimeService with the complete lifecycle graph.
 10. Start PlayerProfileSessionService so it subscribes to PlayerAdmitted.
-11. Start RewardOutboxDispatcher's ProfileLoaded consumer and any result/return recovery consumers.
+11. Start RewardService's ProfileLoaded grant dispatcher and MatchResultsRepository result/return recovery consumers.
 12. Start MatchRuntimeService so it subscribes to RosterCompleted, ProfileLoaded and PlayerRemoving, including pre-start departures.
 13. Start MonetizationService only after profile/receipt ownership is ready and only if this place supports purchase/receipt processing.
 14. Start other domain event consumers/readiness adapters.
