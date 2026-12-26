@@ -200,3 +200,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## V1 release readiness and human playtest gate — 26 December 2026
 - [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] — G1–G9 go/no-go gates and explicit human playtest entry criteria; V1 remains non-functional/non-operational/non-monetized. No testing or implementation authorized.
+
+
+## Cross-repository source-of-truth register — 26 December 2026
+- [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — source/contract matrix, 19-module inventory, missing runtime systems, contract/source conflicts and next ordered P0 task. Static review only.
