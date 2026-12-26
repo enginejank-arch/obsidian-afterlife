@@ -751,3 +751,8 @@ Added [[Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade 
 ## 59. Map manifest extraction semantics correction — 2026-12-26
 
 Forgotten Valley and Hollow Forest YAML drafts now explicitly mark the final objective as extraction readiness only. Individual escape is owned by EscapeCoordinator and committed per UserId to SurvivorStateService. The current ObjectiveService's FinalEscapeComplete/SurvivorEscapeComplete boolean is a known source mismatch and cannot be treated as individual escape evidence. Both manifests remain design-only/runtimeReady=false.
+
+
+## 60. Client screen and asset specifications — 2026-12-26
+
+Added source [[95 - AFTERLIFE Screen-by-Screen Client UX State Dependencies and Asset Requirements]] plus Design/Client/ScreenSpecifications.md and AssetRequirements.md. Seventeen screens now have server-state dependencies and failure states; visual/audio/animation/localization asset checklist is defined. All screens must distinguish Pending/PlanDurable from success/Applied, and team extraction readiness from individual escape. No UI source/assets were created.
