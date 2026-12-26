@@ -10,7 +10,7 @@
 
 The current V1 is not operational. The current source has a real multiplayer foundation, but the durable transfer and profile-session boundaries are not yet reconciled with the contracts. These are upstream blockers: gameplay, results, rewards and return-to-hub cannot be safely integrated on top of ambiguous persistence ownership.
 
-This note advances the existing P0-A (MatchBackend/MatchRecordRepository transfer ownership) and P0-B (profile lease, ordered persistence and shutdown) in dependency order. It consolidates existing source Research/84–86 and Vault architecture notes; it does not replace them.
+This P0 synthesis consolidates source Research/84–86 and Vault architecture notes. Use P0-A for transfer state/persistence, P0-K for the canonical profile lease/mutation/shutdown target, and P0-E for result/reward/return persistence. It remains supporting analysis rather than a competing authority.
 
 ## 2. P0-A — transfer record single-writer reconciliation
 
@@ -154,7 +154,7 @@ Never mutate a departed player's profile after its lease is released or another 
 
 ### 3.5 Replay horizon and tombstone retention
 
-A grant tombstone cannot be pruned while any pending result, outbox record, archive or recovery path can replay the same GrantId. Before compaction, define:
+A grant tombstone cannot be pruned while any pending Result/GrantDeliveryLedger entry, archive or recovery path can replay the same GrantId. Before compaction, define:
 - maximum replay/recovery horizon;
 - archive completeness and proof;
 - support/refund dispute window;
@@ -166,7 +166,7 @@ These are owner decisions. Do not invent a retention duration.
 
 One coordinator should:
 1. Enter Draining and reject new gameplay/economy mutations.
-2. Stop new admissions/returns and preserve result/outbox obligations.
+2. Stop new admissions/returns and preserve Result, GrantDeliveryLedger and ReturnLedger obligations.
 3. Stop accepting new receipt work without falsely acknowledging unresolved receipts.
 4. Drain in-flight per-user queues to an internally budgeted deadline.
 5. Release only leases whose exact token/generation is still owned.
@@ -204,7 +204,7 @@ These are work packages for continued research and design review, not claims tha
 2. **Teleport correctness:** event correlation, attempt identity, reserved-server identity and late-arrival races.
 3. **Crash recovery:** LaunchUnknown, staged writes, orphan records, restart behavior and operator recovery.
 4. **Profile integrity:** lease fencing, same-server rejoin, stale callbacks and per-user queue ordering.
-5. **Reward integrity:** immutable result, outbox delivery, payload fingerprints, receipt separation and replay horizon.
+5. **Reward integrity:** immutable Result, GrantDeliveryLedger delivery, payload fingerprints, receipt separation and replay horizon.
 6. **Operations:** bounded queues, shutdown drain, metrics, alerting, sanitized support evidence and rollback.
 7. **Security/privacy:** secret isolation, client-visible teleport data, minimum durable fields, retention and erasure.
 8. **Migration safety:** legacy compatibility, no dual writers, mixed-version server drain and rollback boundaries.
@@ -218,7 +218,7 @@ Each work package must end with evidence, source/contract diff, design consequen
 - Durable record archive with explicit proof before compaction.
 - Queue health dashboard: per-key/per-user depth, oldest age, retry class and pending age.
 - Profile lease timeline using a hashed diagnostic token, never the token itself.
-- Reward outbox reconciliation dashboard and tombstone replay-horizon report.
+- GrantDeliveryLedger reconciliation dashboard and tombstone replay-horizon report.
 - Automated contract/source ownership matrix to detect a second DataStore writer.
 - Release manifest that binds code version, contract version, map catalog version and persistence schema compatibility.
 
@@ -229,7 +229,7 @@ Each work package must end with evidence, source/contract diff, design consequen
 - Approve LaunchUnknown reconciliation horizon and manual/operator resolution policy.
 - Approve partial-arrival and partial-return rules.
 - Approve lease duration/renewal cadence, queue capacity, retry/backoff and shutdown budget.
-- Approve outbox/tombstone replay horizon, archive guarantee and support/refund window.
+- Approve GrantDeliveryLedger/profile tombstone replay horizon, archive guarantee and support/refund window.
 - Approve mixed-version server drain and migration cutoff.
 
 No value or policy is silently selected here.
@@ -275,4 +275,4 @@ See [[2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract R
 
 ## Profile/receipt/outbox contract reconciliation update — 26 December 2026
 
-See [[2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]] for exact source observations and the proposed lease-token/FIFO/fingerprint protocol. New contracts: [[../API Contracts/RewardOutboxRepository and Dispatcher - API Contract]] and [[../API Contracts/ShutdownCoordinator - API Contract]]. PlayerDataService, EconomyService/ReceiptHandler, RewardService and MatchPlaceBootstrap have proposed addenda. Owner decisions remain open.
+See [[2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]] for the canonical lease-token/FIFO/fingerprint/shutdown proposal and [[2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] for durable grant/return ownership. [[../API Contracts/ShutdownCoordinator - API Contract]] remains the shutdown interface proposal. The separate RewardOutboxRepository is a non-authoritative future materialization only. Owner decisions remain open.

@@ -4,7 +4,7 @@ Module: MatchPlaceBootstrap.server.lua
 System: MatchPlace startup and admission lifecycle
 Version: 1.0
 Status: Proposed contract — implementation pending
-Depends on: MatchRecordRepository.lua, MatchArrivalService.lua, MatchService.lua, RoleService.lua, MapLoader.lua
+Depends on: MatchRecordRepository.lua, MatchBackend.lua, MatchArrivalService.lua, MatchService.lua, RoleService.lua, MapLoader.lua
 
 ---
 
@@ -30,13 +30,13 @@ MatchPlaceBootstrap owns:
 - Startup failure handling.
 - Prevention of gameplay activation before admission.
 
-MatchRecordRepository owns durable match and arrival records.
+MatchRecordRepository owns durable initial Lobby-to-Match transfer records and arrival writes. MatchBackend is the public facade over that repository in each server process.
 
-MatchArrivalService owns destination admission decisions and idempotent arrival writes.
+MatchArrivalService owns destination admission decisions and requests durable record reads/writes through MatchBackend; it does not call MatchRecordRepository directly.
 
 MatchService owns match phases, timers, outcomes, results and lifecycle. RoleService owns role assignment; MapLoader and gameplay services own map and objective execution.
 
-MatchBackend in LobbyPlace owns source-side transfer orchestration and reconciliation.
+MatchBackend is the public transfer facade in both places: LobbyPlace uses it for source-side preparation/launch/reconciliation, while MatchPlace uses it for destination-side durable record lookup and arrival recording. MatchArrivalService consumes the facade.
 
 ---
 
@@ -50,6 +50,7 @@ The bootstrap must require explicit configuration:
 - Approved source PlaceId allowlist.
 - Expected place-access policy.
 - MatchRecordRepository DataStore name and scope.
+- MatchBackend server-side facade configuration and repository injection.
 - Match record schema version.
 - Supported map identifiers.
 - Logging and privacy policy.
@@ -85,16 +86,17 @@ The intended startup sequence is:
 1. Load and validate server-only ModuleScripts.
 2. Validate MatchPlace configuration and current environment.
 3. Construct one MatchRecordRepository using the same durable record schema as LobbyPlace.
-4. Construct one MatchArrivalService using that repository.
-5. Construct one RoleService.
-6. Construct one MapLoader using validated map manifests.
-7. Construct one MatchService using the shared RoleService and MapLoader in a non-active state.
-8. Connect Players.PlayerAdded and Players.PlayerRemoving handlers.
-9. Process players already present after handlers are connected.
-10. Begin per-player admission.
-11. Accumulate only durably accepted roster members in server memory.
-12. Initialize MatchService only after the authoritative transfer-completion policy is satisfied.
-13. Keep the match inactive until the approved roster/partial-arrival policy permits match start.
+4. Construct one MatchBackend facade with the repository injected.
+5. Construct one MatchArrivalService using the MatchBackend facade.
+6. Construct one RoleService.
+7. Construct one MapLoader using validated map manifests.
+8. Construct one MatchService using the shared RoleService and MapLoader in a non-active state.
+9. Connect Players.PlayerAdded and Players.PlayerRemoving handlers.
+10. Process players already present after handlers are connected.
+11. Begin per-player admission.
+12. Accumulate only durably accepted roster members in server memory.
+13. Initialize MatchService only after the authoritative transfer-completion policy is satisfied.
+14. Keep the match inactive until the approved roster/partial-arrival policy permits match start.
 
 The startup process must be idempotent and must not create duplicate event connections or service instances.
 
@@ -172,7 +174,7 @@ The bootstrap must:
 - Disconnect owned event connections.
 - Ask MatchService to stop according to its lifecycle contract.
 - Preserve durable match and arrival records.
-- Destroy MatchArrivalService and MatchRecordRepository resources in dependency order.
+- Destroy MatchArrivalService, MatchBackend and MatchRecordRepository resources in reverse dependency order.
 - Never delete unresolved transfer records.
 - Never mark the transfer complete merely because the server is shutting down.
 
@@ -246,6 +248,7 @@ The gameplay integration and economy contracts require Bootstrap to construct on
 
 MatchPlaceBootstrap construction must eventually account for:
 - MatchRecordRepository
+- MatchBackend facade
 - MatchArrivalService
 - MapLoader
 - RoleService
@@ -277,7 +280,7 @@ The following proposed services and ownership boundaries now exist in the vault:
 - ReceiptHandler is the sole ProcessReceipt callback owner for each running server; no other script or service may overwrite the callback.
 - RewardService calculates match rewards and delegates persistent grants through EconomyService/PlayerDataService; it does not write profile storage directly.
 - RoleService uses the separate RoleHistoryStore for persistent threat-fairness history; PlayerDataService remains the profile owner.
-- MatchResultsService finalizes immutable match results; ReturnToHubCoordinator owns return orchestration but uses MatchBackend/MatchRecordRepository public APIs.
+- MatchResultsService finalizes immutable match results; ReturnToHubCoordinator owns return orchestration through MatchResultsRepository ReturnLedger and ReturnTransferBackend. Return arrival is verified by ReturnArrivalService in LobbyPlace.
 
 ### Proposed LobbyPlace bootstrap responsibilities
 
@@ -330,7 +333,7 @@ Important correction to readiness coverage: MatchRuntimeService currently forwar
 
 Required startup: start PlayerProfileSessionService; start RewardService's ProfileLoaded grant dispatcher; start MatchRuntimeService's roster/profile/departure consumers; start MonetizationService after its dependencies; start MatchArrivalService last. The last arrival handler emits RosterCompleted before PlayerAdmitted for that player, so the later ProfileLoaded signal is expected to satisfy the final gate.
 
-Required shutdown: stop new actions/admission, preserve finalized result and durable grant obligations, drain receipts/returns, confirm outbox writes, then release profile leases and destroy dependencies in reverse order. Exact drain budget, startup fallback and roster-loss behavior remain owner decisions. No implementation or verification performed.
+Required shutdown: stop new actions/admission, preserve finalized Result, RewardPlan, GrantDeliveryLedger and ReturnLedger obligations, drain receipts and hand off recoverable grants/returns, then release profile leases through the ordered queue and destroy dependencies in reverse order. Exact drain budget, startup fallback and roster-loss behavior remain owner decisions. No implementation or verification performed.
 
 
 ---
@@ -401,7 +404,7 @@ The current MatchPlaceBootstrap constructs only MatchBackend, PlayerDataService,
 Required lifecycle order after the full graph is authorized:
 1. Construct all shared service instances and policy dependencies.
 2. Start PlayerProfileSessionService (PlayerAdmitted consumer).
-3. Start reward-outbox/profile-loaded consumer and result/return recovery consumers.
+3. Start MatchResultsRepository GrantDeliveryLedger/ProfileLoaded consumer and result/return recovery consumers.
 4. Start MatchRuntimeService (RosterCompleted/ProfileLoaded/PlayerRemoving consumers, including pre-start departure).
 5. Start MonetizationService only if the place supports purchases and the single profile/receipt owner is ready.
 6. Start MatchArrivalService last.
@@ -413,7 +416,7 @@ Bootstrap must not construct an incomplete graph and then admit players. Require
 
 ---
 
-## Profile/receipt/outbox/shutdown ownership addendum — proposed revision 1.5
+## Profile/receipt/grant-delivery/shutdown ownership addendum — proposed revision 1.5
 
 **Status:** Proposed; owner approval pending.
 

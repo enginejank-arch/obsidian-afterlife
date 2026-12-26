@@ -1,6 +1,7 @@
 # AFTERLIFE — MatchPlace Composition, Lifecycle and Reward Ownership Design
 
-**Date:** 2026-12-26  
+**Date:** 2026-12-26
+**Lifecycle:** Foundational architecture document with historical sections. Use [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] and P0-A/P0-D/P0-E/P0-K for current proposed transfer, readiness, result and profile boundaries.  
 **Design version:** 1.0  
 **Status:** Static architecture proposal — owner decisions and contract reconciliation pending  
 **Repositories reviewed:** `enginejank-arch/obsidian-afterlife` and `enginejank-arch/Afterlife`, branch `main`  
@@ -170,7 +171,7 @@ The vault's MatchRecordRepository contract says it is the sole durable record st
 There must be exactly one canonical owner. Proposed reconciliation:
 
 - Keep MatchBackend as the current public orchestration API.
-- Decide whether MatchRecordRepository is introduced as its private persistence dependency or whether the contract is narrowed to MatchBackend-owned storage.
+- Canonical proposed target: MatchRecordRepository is MatchBackend's private sole persistence dependency; MatchArrivalService calls only the MatchBackend facade. Owner approval OD-001 and migration authorization remain pending.
 - Do not allow both modules to write the same records or define competing key/schema versions.
 - Define how immutable match results and per-player return records attach to the existing transfer record or to a separate versioned result store.
 - Preserve staged-commit semantics because Roblox DataStore does not provide a transaction across independent keys.
@@ -245,7 +246,7 @@ No pricing, product mix, subscription scope or purchase-place policy is selected
 1. Update MatchPlaceBootstrap contract to match the actual dependency graph and consumer-before-producer start order.
 2. Define RewardPolicy and DisconnectPolicy ownership and owner-approved semantics.
 3. Resolve departed-player reward durability and profile release ordering.
-4. Resolve MatchBackend versus MatchRecordRepository storage ownership.
+4. Confirm owner approval of the MatchBackend facade + private MatchRecordRepository single-writer boundary and the Phase A migration policy.
 5. Align MatchResultsService/ReturnToHub with current MatchService phases, MatchBackend and LobbyService.
 6. Define shutdown/drain semantics for receipts, rewards, profile sessions and pending transfer records.
 
@@ -306,9 +307,9 @@ New verified details:
 - PlayerDataService's duplicate reward transaction path checks transaction type but not the original grant payload. Stable identity must include RewardDefinitionVersion and a canonical payload fingerprint; a changed payload is Conflict.
 - PlayerDataService has no explicit per-user serialized request queue across concurrent callers. Current Roblox player-data guidance recommends ordered per-key requests, bounded retries and jitter.
 
-Recommended design for owner approval: a durable per-participant RewardOutboxRepository records obligations independently of live profile sessions. PlayerDataService remains the sole profile writer and applies each grant under the current session lease. A dispatcher acknowledges only after the profile delta and fingerprint tombstone are durable. The two-key protocol is replay-safe, not cross-key atomic.
+Canonical proposed V1 design: MatchResultsRepository owns one per-MatchId aggregate containing immutable Result + RewardPlan + GrantDeliveryLedger + ReturnLedger. RewardService dispatches grants from that ledger and applies each through PlayerDataService under the current profile lease; MatchResultsRepository acknowledges Applied only after profile-side confirmation. A separate RewardOutboxRepository is a future non-authoritative materialization/scaling option only, not a second V1 authority. See [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]].
 
-Recommended MatchPlace order: construct all dependencies; start profile-session, outbox-dispatcher and runtime consumers; start monetization; start MatchArrivalService last. Shutdown should persist result/grant obligations and drain receipts/returns before profile release. Owner policies for pre-start roster loss, partial roster, disconnect outcome, return fallback and retention remain unresolved.
+Recommended MatchPlace order: construct all dependencies; start profile-session, MatchResultsRepository grant-delivery and runtime consumers; start monetization; start MatchArrivalService last. Shutdown preserves durable Result/RewardPlan/GrantDeliveryLedger/ReturnLedger obligations, drains receipts and safely hands off pending grants/returns before profile release. Owner policies for pre-start roster loss, partial roster, disconnect outcome, return fallback and retention remain unresolved.
 
 Current platform research is expanded in source [Research/51](https://github.com/enginejank-arch/Afterlife/blob/main/Research/51%20-%20AFTERLIFE%20Durable%20Reward%20Outbox%20and%20MatchPlace%20Lifecycle%20Reconciliation.md). No Lua source, tests or runtime artifacts were changed or executed.
 
