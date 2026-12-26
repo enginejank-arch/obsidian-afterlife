@@ -723,3 +723,8 @@ Reviewed:
 Created `04 - Research/39 - Competitive Landscape and Product Differentiation Design.md`. It compares Afterlife against co-op survival, asymmetric deduction, co-op horror, hazard survival, social sandbox, collection/progression, and competitive mastery clusters. It recommends keeping asymmetric threat agency, survivor interdependence, map-specific identity, fair role continuity, and readable match stories as the product's differentiators. It triages adjacent ideas and filters out high-operations monetization/features from V1 scope.
 
 Updated Research/22 and Research/33 to the 46-file inventory, linked Research/39 in the index, and updated dashboard/backlog/development log. Competitor shop/cadence claims and external sources were not independently live-audited in this GitHub-only pass. No tests, prototypes, Studio, runtime simulations, telemetry rollout, human playtesting, publishing, or deployment occurred. No game source implementation was made. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Latest source-head reconciliation — 2026-12-26
+
+A subsequent game-repository commit advanced main to `f35faf6f6b5dda50278cda1ff324f2f659c45b1b`. Its only changed file is `Research/20 - Top 100 Future Viral Roblox Game Concepts and Monetization Experiments.md`; it consolidates the monetization tactic list at exactly 100 numbered entries and moves three guardrails into an always-on note. The recursive tree remains 46 files: 22 research docs, 19 server services, two bootstraps, two Rojo mappings, and README. No gameplay source changed. This is a research-only update; no prototype, test, monetization experiment, or implementation was run or authorized.
