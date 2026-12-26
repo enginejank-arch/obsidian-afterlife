@@ -580,3 +580,10 @@ Ranks 36–40 are accounted for. New audits: The Forge, Phantom Forces, Escape T
 Added source [[81 - AFTERLIFE Horror Competitor Title Audit Batch 9 Mining Simulator 2 Murderers VS Sheriffs Hypershot Speed Run 4 and Restaurant Tycoon 2]] and appended the ninth dated batch to the vault Top 50 database.
 
 Ranks 41–45 are now audited. New findings include progression/capacity monetization, weapon bundles and paid case odds, paid movement/flight in skill courses, and conflicting live pass snapshots. Restaurant Tycoon 2's save-recovery and save-on-exit improvements are added as a concrete persistence UX reference for AFTERLIFE. Unique title-level coverage is now 40/50; 10 remain.
+
+
+## 46. Competitor Top 50 audit — batch 10 (curated ranks 46–50) — COMPLETE
+
+Added source [[82 - AFTERLIFE Horror Competitor Title Audit Batch 10 Theme Park Tycoon 2 Build A Boat For Treasure Mad City Epic Minigames and Survive the Killer]] and appended the final dated batch to the vault Top 50 database.
+
+All 50 curated rank positions are now accounted for. New audits: Theme Park Tycoon 2, Build A Boat For Treasure, Mad City: Chapter 2 and Epic Minigames. Survive the Killer reuses Research/74. The curated list contains six repeated titles, so there are 44 distinct experiences. The full top-level title audit is complete; deeper work remains open: evidence normalization, full store prompt captures, 90-day update timelines, creator top-20 samples and 7/30/90-day repeat samples.
