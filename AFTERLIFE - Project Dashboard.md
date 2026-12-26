@@ -632,3 +632,14 @@ The review records FLOW-001–FLOW-008. The most important source-backed blocker
 The design separates lobby, transfer, admission, profile, runtime, match-phase, and presentation state machines; defines a correlated JourneyStatus projection; specifies roster/profile barriers, match initialization ordering, role/spawn readiness, objective and escape trust, result/reward persistence, and idempotent return routing. It records deferred owner decisions for missing arrivals, tie policy, rejoin, match cancellation, party continuity, return destination, and map-specific victory rules.
 
 No game source changed. No MatchPlace runtime composition, client UI, gameplay adapters, conclusion coordinator, or other implementation was added. No tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 45 — Map-specific objective graph, escape, and victory architecture
+
+Reconciled the original project overview, two Game Design drafts, multiplayer architecture, ObjectiveService contract, MatchService contract, and current ObjectiveService/MatchService/MapLoader source. Created `04 - Research/62 - Map-Specific Objective Graph, Escape, and Victory Architecture Review.md` and `API Contracts/AFTERLIFE Map Objective, Escape, and Outcome Policy Contract.md`.
+
+The review records MAPOBJ-001–MAPOBJ-009. The critical source-backed correctness concern is that ObjectiveService exposes one global `FinalEscapeComplete` boolean and MatchService resolves SurvivorVictory from it; there is no per-player verified escape record or explicit map-specific aggregate victory policy. Additional gaps include absent map manifests/assets, unintegrated trusted world interaction adapters, dependency-failure softlocks, missing graph reachability checks, objective phase/event policy, and inconsistent legacy roster targets (early 5–9 versus later 8–12).
+
+The design preserves the distinct map identities: Forgotten Valley's disaster/flooding/infrastructure/evacuation loop and Hollow Forest's Warden/research-facility/forest-escape loop. It proposes immutable versioned map manifests, dependency failure strategies, server-derived interaction progress, EscapeSession and per-player escape states, shared day/night and Blackout policy, and map-owned outcome policies. Exact objective chains, escape thresholds, map content, roster target, and AI threat fallback remain owner decisions.
+
+No game source changed. No map assets, objective definitions, manifests, interaction adapters, escape controller, or outcome policy were implemented. No tests, Studio, simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
