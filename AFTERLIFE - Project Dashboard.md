@@ -1,5 +1,11 @@
 AFTERLIFE — Project Dashboard
 
+## Unified Knowledge Map
+
+Start with [[AFTERLIFE - Unified Knowledge Map]] for the cross-repository map of project systems, API contracts, source modules, research, unresolved owner decisions and evidence-status rules.
+
+
+
 «Project: AFTERLIFE
 Platform: Roblox
 Genre: Asymmetric Multiplayer Survival Horror
