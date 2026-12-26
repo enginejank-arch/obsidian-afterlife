@@ -1,6 +1,6 @@
 # AFTERLIFE — PlayerDataService API Contract v1
 
-Status: Initial implementation committed; schema migration and production load policy need further review.
+Status: Initial implementation committed; owned-session mutation guard added 2026-12-26. Schema migration and production load policy need further review.
 
 ## Ownership
 
@@ -45,6 +45,9 @@ Profiles use one DataStore key per UserId. The current schema version is 1.
 - MatchPlace profile loading begins only after MatchArrivalService validates the transfer.
 - WaitingRoomServer refuses lobby actions until the caller's profile is loaded.
 - All persistent mutations use UpdateAsync so a stale in-memory cache never overwrites newer data.
+- GrantRewardTransaction, GrantPurchase, SpendCurrency, and EquipCosmetic additionally require the current server to have a loaded profile session.
+- The owned-session mutation path rechecks SessionLock.JobId and a non-expired ExpiresAt inside the UpdateAsync transform; a lost or expired lease rejects the mutation.
+- After persistence returns, the mutation verifies the same Player instance still owns the local session mapping.
 
 ## Idempotency
 
