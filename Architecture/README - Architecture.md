@@ -133,3 +133,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P0 lobby foundation and map vote source reconciliation — 26 December 2026
 - [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] — exact lobby constructor, readiness policy, map vote timer/tie/no-vote and config source truth. Design only.
+
+
+## P0-B role history persistence ownership — 26 December 2026
+- [[Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation]] — distinguishes dedicated RoleHistoryStore fairness records from PlayerDataService profile data. Design only.
