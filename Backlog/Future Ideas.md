@@ -274,3 +274,13 @@ These are design requirements only; no source implementation or testing is autho
 - **Selection tombstones:** Preserve duplicate-selection protection after local match cleanup through compact, verifiable durable records and an explicit retention policy.
 
 These remain design proposals pending authorization and platform-specific review; no source implementation is implied.
+
+
+## New ideas — objective capacity and reward integrity
+
+- **Objective graph budget profile:** Define per-map limits for objective nodes, total dependency edges, per-node fan-in, and dependency depth; reject out-of-budget authored graphs before match initialization.
+- **Immutable match reward manifest:** Persist the terminal outcome, roster/role snapshot, policy/catalog revision, and exact per-user grants before the first reward write; retries must replay the same manifest.
+- **Reward grant fingerprint:** Store a canonical grant fingerprint with each transaction ID and treat payload mismatch as a conflict requiring operator reconciliation, not duplicate success.
+- **Reward policy migration ledger:** Correct policy mistakes through explicit compensating entries with audit metadata rather than silently recalculating already-pending match rewards.
+
+Deferred design ideas only; no implementation or testing authorized.
