@@ -9,7 +9,8 @@ RoleHistoryStore provides cross-server fair threat rotation. It is not sufficien
 ## Required API
 
 - GetSnapshot(candidateUserIds) -> snapshot, reason
-- CommitSelection(expectedVersion, selectedUserId, matchId, assignedAt) -> success, reason
+- GetMatchSelection(matchId) -> existing selection or nil, reason
+- CommitSelection(expectedVersion, selectedUserId, matchId, assignedAt) -> success, committedUserId, reason
 - GetHistory(userId) -> safe history copy, reason
 
 The snapshot contains:
@@ -19,7 +20,9 @@ The snapshot contains:
 - LastThreatAt.
 - WaitingSince.
 
-CommitSelection must be an atomic compare-and-commit operation. If another match server commits a role selection after the snapshot was read, return VersionConflict without applying the stale selection.
+CommitSelection must be an atomic per-user compare-and-commit operation. If another match server commits a role selection for the same candidate after the snapshot was read, return VersionConflict without applying the stale selection.
+
+A separate per-match selection record makes the chosen threat idempotent across server restarts. A pending selection must be resumed for the same UserId; a committed selection must always return the same UserId. A per-user version conflict marks the match selection Retryable so the role selector can choose again. The same MatchId must never commit two different threat users.
 
 ## Fairness order
 
@@ -43,4 +46,4 @@ https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d666
 
 ## Current status
 
-RoleService requires an injected HistoryStore implementing this contract. No fake in-memory fallback is enabled in production code. RoleService cannot be wired into the MatchPlace bootstrap until the atomic store exists.
+Implemented in src/server/Services/RoleHistoryStore.lua using DataStore UpdateAsync compare-and-commit per UserId and an idempotent per-MatchId selection record. RoleService consumes per-user versions and resumes a pending/committed MatchId selection. The store is not yet wired into MatchPlace bootstrap or MatchService.
