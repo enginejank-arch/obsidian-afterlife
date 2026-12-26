@@ -101,3 +101,18 @@ Current MatchPlaceBootstrap does not subscribe to RosterCompleted and does not c
 The user's instruction to assume authorized items are already implemented is not evidence that source files or runtime behavior exist. This register therefore treats only explicit owner approvals as approved design inputs, and never marks an absent module, product ID, map asset, PlaceId or runtime integration as implemented. No further clarification is requested unless a genuine blocking error or owner-only decision is reached.
 
 **Next work in order:** close P0 transfer and admission design, continue remaining static source/contract drift, reconcile the full release gate register, then continue competitor first-party catalog evidence and production asset specifications. No implementation or tests under current instruction.
+
+## 6. P0-J source re-audit — profile, reward, objectives, maps and voting
+
+The next read-only source pass is recorded in [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+New confirmed blockers:
+- **G1 profile integrity:** PlayerDataService uses JobId-only session locks, with no distributed LeaseToken/LeaseGeneration fencing, no per-user FIFO mutation queue, and no revision-safe cache publication. Release/shutdown failures are ignored after local ownership is cleared.
+- **G1 profile lifecycle:** PlayerProfileSessionService can race in-flight profile loads with PlayerRemoving; retryable load failures end in a kick, and shutdown does not freeze/drain/fence outstanding work.
+- **G3/G7 reward lifecycle:** RewardService requires missing RewardPolicy, consumes mutable match snapshots, uses an under-versioned MatchId:UserId transaction ID, requires the player to have an active local profile session, and has no durable per-player grant delivery ledger.
+- **G4 objective authority:** ObjectiveService trusts server callers to provide progress amount and interaction ID without a proof envelope from a trusted world adapter; required-player counts are lifetime contributors; failure does not cascade; FinalEscapeComplete is only a match-level boolean.
+- **G6 map provenance:** MapLoader does not bind a loaded map to MapVersion/manifest hash or validate marker child schemas; the YAML manifests are not runtime inputs and map template binaries remain absent.
+- **G0/G2 lobby vote:** MapVoteService has no VoteId generation; WaitingRoomServer delayed finalization carries only LobbyId and can act on a replacement vote; zero votes finalizes with SelectedMapId=nil and no defined lobby fallback.
+- **G2/G3 lifecycle:** MatchRuntimeService ignores roster departures before match start, has a kick-only non-retryable failure path, and does not cancel/fence in-flight startup work on Destroy.
+
+The existing G0–G9 gates remain unchanged and blocking. No default map, partial-roster behavior, timeout, retry budget, reward amount or retention period was chosen. The new audit is design evidence only; source remains read-only and no tests were run.
