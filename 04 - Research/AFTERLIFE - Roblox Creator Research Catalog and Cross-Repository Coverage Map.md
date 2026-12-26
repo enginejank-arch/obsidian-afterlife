@@ -112,3 +112,13 @@ Vault Research/74–79 now contains: eight-year trend intelligence; retention me
 The game repository separately contains Research/39–47: trend timeline, Top 50 ranks 41–50, retention signals, visual/audio evidence quality, master competitive refresh, normalized creator funnel, and cohort measurement playbook. Research/44 has two distinct files sharing the same numeric prefix; link by full title.
 
 The two vault prompt banks (1,000 visual / 1,000 audio) are not assumed identical to game Research/23–24 (1,030 visual / 1,020 audio). Deduplicate before combining; all remain prompts/hypotheses, not validated winners. Latest game main checkpoint `f6b6bf20bd12b0ea32c74e10cffdda39d50eb6c6` has 81 files, 57 Research docs, 19 services, and no tracked client/shared source.
+
+
+## Idea-bank count provenance and deduplication rule
+
+Three distinct inventories now exist and must not be collapsed by raw count:
+- Vault Research/76 and Research/77: 1,000 numbered visual prompts and 1,000 numbered audio prompts each, mirrored in this vault branch.
+- Game repository Research/23 and Research/24: latest expanded content/audit reports 1,030 visual and 1,020 audio prompts.
+- Some older Research/00 and Research/34 historical passages and file paths still say 1,000 each. Later current-evidence sections and the updated Research/34 continuation report 1,030/1,020. Treat those older 1,000 references as historical checkpoints, not the latest count.
+
+Do not add these counts together or assume numbering equality means identical content. A future curation pass should normalize text, cluster semantic near-duplicates, preserve each source ID, retain source/evidence tags, and produce one canonical entry only after manual review. No deduplication run or effectiveness claim is made here.
