@@ -489,3 +489,12 @@ Key refinements:
 - Map manifests must compile to the exact current MapLoader/ObjectiveService hierarchy and attributes.
 
 No source modules, map assets, tests, Studio/runtime execution, publishing or deployment were added.
+
+
+## 34. Client experience and accessibility design re-audit — 2026-12-26
+
+Added source [[71 - AFTERLIFE Client Experience Input Accessibility and Server UI Contract Deep Design]] and updated [[AFTERLIFE Client Experience Architecture and Accessibility Handoff]].
+
+Current source remains server-only: no client/shared code, no client controllers and no MatchPlace UI protocol. Existing lobby remotes are documented. The design now uses Roblox InputContext/InputAction/InputBinding and PreferredInput, with responsive mobile/gamepad/keyboard UI, captions, text scaling, contrast, reduced motion and server-confirmed success states.
+
+No client implementation, tests, Studio/runtime execution, publishing or deployment occurred.
