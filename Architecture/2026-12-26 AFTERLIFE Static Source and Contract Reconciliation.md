@@ -140,3 +140,21 @@ These are proposals for later evaluation, not V1 commitments:
 The project has a substantial server-side foundation, but the critical path is still design integration rather than adding more isolated service contracts. The immediate bottlenecks are MatchPlace composition, durable record ownership, reward idempotency, trusted world actions and complete map/content definitions.
 
 No source code was modified. No tests, playtests, Studio execution, deployment or production operations were performed. Human playtesting remains gated until a complete, operational and monetized V1 exists.
+
+
+---
+
+## 8. Latest continuation findings — 2026-12-26
+
+See [[MatchPlace Composition and Lifecycle Design]] and the game repository's Research/50 for the current MatchPlace dependency graph and lifecycle proposal.
+
+Additional P0 findings from direct source review:
+1. MatchPlaceBootstrap currently starts arrival admission without constructing MatchRuntimeService or the MatchService/RoleService/MapLoader/ObjectiveService/RewardService graph.
+2. MatchService constructor requires RewardPolicy and DisconnectPolicy; neither source module exists.
+3. Profile release and match disconnect handling share PlayerRemoving. RewardService then grants all assigned participants, but PlayerDataService grants require a loaded live session. Departed-player reward recovery must be designed before source integration.
+4. MatchRecordRepository contract and MatchBackend source disagree on durable record ownership. Current source MatchBackend owns the transfer DataStore and UpdateAsync mutations.
+5. MapLoader expects ServerStorage/AfterlifeMaps/{ForgottenValley|HollowForest} models with SurvivorSpawns, ThreatSpawn, ObjectiveDefinitions, ResourceSpawns and ShelterZones. ObjectiveService reads objective definition attributes and already rejects missing dependencies and cycles. The proposed manifest must compile to this runtime schema.
+
+Official Discovery and Replay sources were refreshed. Long-term per-user return and value signals reinforce the need for first-session role clarity and intentional co-play; horror search interest is a platform-level trend only.
+
+No implementation, tests, Studio execution, playtests or deployment occurred.
