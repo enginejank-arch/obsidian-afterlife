@@ -129,3 +129,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P2 cross-modal asset dependency matrix — 26 December 2026
 - [[Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production Matrix]] — gameplay-state-to-asset dependency map for both modes; production order and asset lifecycle. Design only.
+
+
+## P0 lobby foundation and map vote source reconciliation — 26 December 2026
+- [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] — exact lobby constructor, readiness policy, map vote timer/tie/no-vote and config source truth. Design only.
