@@ -103,3 +103,8 @@ Created [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Play
 Added [[Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]], [[API Contracts/ReturnTransferBackend - API Contract]] and [[API Contracts/ReturnArrivalService - API Contract]]. Updated MatchService, MatchResults/ReturnToHub, RewardService, MatchPlaceBootstrap and ShutdownCoordinator contracts. The target order is immutable Result + RewardPlan commit first, MatchService Results phase second, asynchronous grant delivery third, per-player return transport fourth, destination admission confirmation last. Current source remains unchanged and does not contain these modules.
 
 **Next:** continue the remaining P1 content/catalog and client/runtime contract reconciliation in dependency order; keep all numeric values and owner policies unresolved until approval.
+
+
+### P1 content catalog/compiler progress — 26 December 2026
+
+Added [[API Contracts/MapManifestCompiler and Catalog Registry - API Contract]] and [[Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]]. The three source Research/91 YAML drafts remain design-only/runtimeReady=false. The crosswalk records current runtime projection gaps, missing catalog fields, kit/buildable ID ambiguity and missing Hollow Forest item definitions. All quantities, weights, costs, yields, timings, coordinates and asset IDs remain TBD.
