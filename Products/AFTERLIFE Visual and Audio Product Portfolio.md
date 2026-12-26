@@ -159,3 +159,14 @@ See [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]] for 
 ## December 2026 research cross-link
 
 See [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] for the latest cross-disciplinary source review, visual/audio QA gates, mobile/performance/accessibility constraints and the updated retention evidence boundaries. This feature portfolio remains separate from [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]: core experience systems are not paid products, and critical gameplay information remains available to every player.
+
+
+## Specification and validation handoff — 26 December 2026
+
+The 12 candidates now have detailed product specifications, including player problem, hypothesis, scope, production brief, dependencies, acceptance tests, analytics, accessibility/performance constraints and rollback conditions:
+
+- [[Products/AFTERLIFE Visual and Audio Product Specification Pack]]
+- [[Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan]]
+- [[Research/AFTERLIFE Product Validation Swarm Workboard]]
+
+**Current gate:** specification-ready only. No candidate has been approved for implementation by this update. The recommended first bounded prototype is V-02 + V-03 + V-04 + A-01 as one coordinated readability system. Check existing source-of-truth architecture and P0 correctness work before implementation.
