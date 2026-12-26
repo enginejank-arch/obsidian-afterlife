@@ -573,3 +573,10 @@ Ranks 31–35 are accounted for. New audits: Anime Adventures, Anime Defenders, 
 Added source [[80 - AFTERLIFE Horror Competitor Title Audit Batch 8 The Forge Phantom Forces Escape Tsunami for Brainrots Steal An Egg and Forsaken]] and appended the eighth dated batch to the vault Top 50 database.
 
 Ranks 36–40 are accounted for. New audits: The Forge, Phantom Forces, Escape Tsunami for Brainrots and Steal An Egg. Forsaken reuses Research/73. Unique title-level coverage is now 35/50; 15 remain. The Forge shows paid craft speed/quality/capacity; Escape Tsunami sells anti-wave and survival tools; Steal An Egg uses money/growth multipliers and an 8,496-Robux four-bundle reward. Phantom Forces is a useful contrast: no known passes in Rolimon's current snapshot and rank-based weapon unlocks.
+
+
+## 45. Competitor Top 50 audit — batch 9 (curated ranks 41–45)
+
+Added source [[81 - AFTERLIFE Horror Competitor Title Audit Batch 9 Mining Simulator 2 Murderers VS Sheriffs Hypershot Speed Run 4 and Restaurant Tycoon 2]] and appended the ninth dated batch to the vault Top 50 database.
+
+Ranks 41–45 are now audited. New findings include progression/capacity monetization, weapon bundles and paid case odds, paid movement/flight in skill courses, and conflicting live pass snapshots. Restaurant Tycoon 2's save-recovery and save-on-exit improvements are added as a concrete persistence UX reference for AFTERLIFE. Unique title-level coverage is now 40/50; 10 remain.
