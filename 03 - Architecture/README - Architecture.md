@@ -1,4 +1,4 @@
-# Architecture — Index
+# Legacy Architecture Notes — Index
 
 Use this folder for technical system design, ownership, lifecycle, integration, reliability, and cross-service decisions. Exact service contracts live in [[API Contracts/README - API Contracts]].
 
