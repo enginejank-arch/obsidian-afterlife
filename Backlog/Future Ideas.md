@@ -145,3 +145,16 @@ Deferred design concepts only; no implementation or testing authorized.
 - **No-vote fallback decision:** Explicitly choose re-vote, host selection, or approved deterministic default; do not silently pick a map.
 
 All items are deferred design concepts; no implementation or testing authorized.
+
+
+## Configuration and decision follow-ups
+
+- **Readiness policy decision:** Decide whether every member must be ready, whether the host can force-start after a countdown, or whether another explicit quorum applies.
+- **Per-map phase schedule:** Separate Forgotten Valley and Hollow Forest timing curves; document early objective completion and server interruption behavior.
+- **No-vote UX:** Provide an approved re-vote or host-selection path rather than silently inventing a default.
+- **Rate-limit feedback:** Design consistent retry-after messaging and disabled-state UI for each WaitingRoom action.
+- **Invite lifecycle UX:** Show expiry, revoke/replace behavior, and clear feedback for already-in-lobby invitees.
+- **Recovery escalation ownership:** Define who/what owns unresolved reward and transfer records after automatic retry budgets end.
+- **Configuration provenance:** Each config field should carry status (Approved, Provisional, Platform-required), owner, and source decision link.
+
+Deferred concepts only; no implementation or testing authorized.
