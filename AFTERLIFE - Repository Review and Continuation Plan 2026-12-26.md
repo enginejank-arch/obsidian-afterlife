@@ -1151,3 +1151,10 @@ Added source Research/94 and vault Top 50 database appendix for ten direct compe
 ## 2026-12-26 — Map manifest extraction semantics correction
 
 Updated both map YAML drafts and Map Manifest architecture: IsFinalEscape is only a legacy projection for extraction readiness; individual escape is a per-player EscapeCoordinator/SurvivorStateService transition. Current ObjectiveService boolean is not sufficient. Runtime integration remains blocked; no implementation/testing.
+
+
+---
+
+## 2026-12-26 — Client screen-by-screen specifications
+
+Added Research/95, Design/Client/ScreenSpecifications.md and AssetRequirements.md; updated the vault client architecture handoff. Next: finish client navigation and accessibility acceptance matrix, then creator sampling and store-prompt evidence. No client implementation/assets/testing.
