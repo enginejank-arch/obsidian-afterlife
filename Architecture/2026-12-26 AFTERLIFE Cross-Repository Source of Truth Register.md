@@ -249,3 +249,8 @@ Added [[../API Contracts/MapManifestCompiler and Catalog Registry - API Contract
 ## Order 6 progress — exact gameplay transaction tuples
 
 Added [[2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] and proposed addenda to ResourceService, CraftingService, ShelterService, ObjectiveService and TrustedInteractionAdapter. The reconciliation normalizes mutation statuses, keeps server OperationId in safe snapshots, separates CraftOperationId from PlacementRequestId/KitConsumeOperationId, and restricts objective progress to trusted server actions/allowlisted domain events. These services remain absent from source.
+
+
+## P1 threat/combat/survivor/escape contract progress
+
+Added [[2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] and proposed exact tuple addenda to ThreatService, CombatService/SurvivorStateService, EscapeCoordinator and MatchService. All these runtime modules remain missing from source. The design preserves MatchService as sole winner/phase authority, SurvivorStateService as participant-state owner, ObjectiveService as extraction-readiness owner and EscapeCoordinator as individual escape orchestrator.
