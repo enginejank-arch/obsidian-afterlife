@@ -191,3 +191,31 @@ No tests or Studio execution are authorized or performed under the current desig
 - [ ] Production approval.
 
 AFTERLIFE — Shelter buys time, not certainty.
+
+ 
+---
+
+## InventoryService/CraftingService transaction handoff — proposed revision 1.1
+
+### Canonical buildable flow
+
+1. CraftingService atomically converts recipe ingredients into one or more server-defined BuildableKit inventory items.
+2. ShelterService validates placement geometry, region, map version, structure limits and protected objective/spawn/escape corridors.
+3. ShelterService reserves the placement request and transform under a stable PlacementRequestId.
+4. ShelterService consumes exactly one matching BuildableKit through InventoryService atomic transaction; it must not charge the original recipe ingredients again.
+5. ShelterService creates the server-owned structure and commits PlacementRequestId → StructureId.
+6. Duplicate requests return the same StructureId and never consume another kit.
+
+### Compensation
+
+If the kit consumption is definitively committed but structure creation definitively fails, ShelterService records a compensation obligation and requests a linked InventoryService transaction that returns one matching kit. The compensation OperationId is new and references the original placement and consume operation. Never compensate while the original consumption or placement outcome remains Pending/Unavailable.
+
+If structure creation succeeded but the response was lost, GetPlacementStatus returns the original StructureId and no compensation is issued.
+
+### Repair
+
+Repair cost is one atomic InventoryService transaction. ShelterService applies the health/revision mutation once under RepairOperationId. If item consumption commits but the health mutation is definitively rejected, use a linked compensation obligation; if the health mutation outcome is uncertain, reconcile the same RepairOperationId before refunding or retrying.
+
+### V1 scope recommendation
+
+Keep placement and repair operations bounded and synchronous at the service boundary. Client-side previews/animations may be asynchronous, but authoritative commit must have a stable request ID, explicit Pending state and bounded reservation lifecycle. Numeric reservation TTL, buildable catalog and protection values remain unapproved.
