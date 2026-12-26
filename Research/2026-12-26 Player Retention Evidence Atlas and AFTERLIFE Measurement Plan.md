@@ -211,3 +211,85 @@ GameAnalytics' 2026 Mobile & PC Gaming Benchmarks report uses 2025 data from 16,
 | GameAnalytics 2026 report | 16,000+ mobile games, nine regions; 2025 data | Median D1 ~22%, D7 just under 4%, D30 ~0.7–0.8% | Broad mobile context only; not a Roblox comparator |
 
 **Do not average these two sources.** Their populations, acquisition channels, event definitions, cohort rules and platform contexts differ.
+
+
+## December 2026 Roblox discovery and retention update
+
+### What changed in 2026
+
+Roblox's June 15, 2026 discovery update expanded the Recommended for You (RFY) algorithm's measurement horizon from 7 days to 28 days. Roblox describes the goal as better recognizing games that keep players returning, playing over time, bringing friends and choosing to spend. The public signal hierarchy places these signals at the center:
+
+1. Play-through rate (PTR).
+2. First-play bounce rate.
+3. Play days per user.
+4. Playtime per user.
+5. Intentional co-play days per user.
+6. Qualified play sessions per user.
+7. Spend days per user and Robux spent per user.
+
+Do not interpret this as a guaranteed formula or a fixed weighting table. Roblox says signals work together and their influence can evolve. For AFTERLIFE, retention and actual player value remain the design priority; do not build manipulative loops to chase an opaque ranking system.
+
+### Measurement break: October 12, 2026
+
+Roblox announced a change to how impressions, clicks and plays from Home, Search and Charts are recorded. The updated pipeline is intended to lose fewer events when the app closes or crashes. Roblox warned creators to expect higher recorded impressions/clicks/plays and a small decrease in play-through rate, with minimal expected effect on relative recommendation position.
+
+**Analysis rule:** annotate October 12, 2026 as a platform-wide measurement break. Do not interpret a discontinuity around that date as a sudden change in AFTERLIFE quality without corroborating in-game metrics. Preserve source and acquisition channel in all event records.
+
+### Retention definitions and operating interpretation
+
+- D1: a new player returns on the next day after their first-play day.
+- D7: the cohort returns seven days after first play.
+- D30: the cohort returns thirty days after first play.
+- Roblox cohort charts use the date of first play; recent D7/D30 cohorts are incomplete until enough time has elapsed.
+- Compare like with like: platform, acquisition source, age cohort where available, geography/language where relevant, and comparable game category.
+- Keep recommendation-acquired users separate from users acquired through friends, search, ads, social media, notifications or other sources when evaluating RFY-specific signals.
+
+### AFTERLIFE instrumentation priorities
+
+Record the minimum useful event set with timestamps and stable anonymous player identifiers:
+- session_started, session_ended, session_duration
+- tutorial_started, tutorial_step_completed, tutorial_abandoned, tutorial_completed
+- first_core_action, first_round_started, first_round_completed
+- objective_started, objective_completed, objective_failed
+- progression_milestone_reached, reward_earned, unlock_earned
+- party_created, party_joined, friend_joined, intentional_co_play_session
+- disconnect, crash_or_unexpected_exit where measurable
+- return_session and return_day cohort markers
+
+Attach context fields where appropriate: experience version, platform/device class, acquisition source, party size, map/mode, tutorial version, and experiment variant. Avoid collecting unnecessary personal data.
+
+### Diagnosis matrix
+
+| Observed pattern | Likely area to inspect | First diagnostic |
+|---|---|---|
+| Low play-through rate | Store presentation or audience mismatch | Verify title, icon, thumbnail and promise match actual gameplay |
+| High first-play bounce | First minute / onboarding | Watch new-player sessions; inspect spawn clarity, controls, first objective and time-to-fun |
+| Healthy D1, weak D7 | Progression and medium-term goals | Check whether players see a meaningful next milestone after first sessions |
+| Healthy D7, weak D30 | Endgame and social reasons to return | Inspect mastery, varied goals, events, groups and meaningful updates |
+| Low co-play | Social friction or weak shared value | Test party join, friend regrouping, shared objectives and post-round social flow |
+| Short sessions with high completion | Core loop may be too thin | Test meaningful next-round choices, not artificial delay |
+| Long sessions but poor return | Session may be compelling but lack future goals | Inspect progression clarity, saved goals and next-session anticipation |
+
+### Experiment discipline
+
+- Change one major variable per experiment where feasible.
+- Define the target cohort, primary metric, guardrail metrics and minimum observation window before shipping.
+- Use D1 for early onboarding readouts; do not call D7/D30 until cohorts mature.
+- Track session quality and player feedback alongside duration. Longer sessions alone do not prove enjoyment.
+- Segment results; an average can hide a broken mobile experience or a mode-specific failure.
+- Keep a control group when practical. If sample sizes are small, label findings directional rather than statistically conclusive.
+- Roll back changes that increase playtime by adding friction, confusion, coercion or unfairness.
+
+### Source register
+
+- Roblox Creator Hub, Retention: https://create.roblox.com/docs/production/analytics/retention
+- Roblox Creator Hub, Get started with analytics: https://create.roblox.com/docs/production/analytics/get-started
+- Roblox Creator Hub, Discovery: https://create.roblox.com/docs/discovery
+- Roblox Creator Hub, Discovery FAQ: https://create.roblox.com/docs/discovery-faq
+- Roblox Developer Forum, Recommended For You Algorithm Improvements That Better Value Long-Term Retention (June 15, 2026): https://devforum.roblox.com/t/recommended-for-you-algorithm-improvements-that-better-value-long-term-retention/4684575
+- Roblox Developer Forum, Improved Discovery Measurement in Creator Analytics (October 12, 2026): https://devforum.roblox.com/t/improved-discovery-measurement-in-creator-analytics/4930122
+- Roblox Newsroom, Optimizing Discovery: How Great Games Reach Millions of Players on Roblox (June 15, 2026): https://about.roblox.com/en-nz/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
+
+### Evidence boundary
+
+This note contains public platform documentation and a proposed AFTERLIFE measurement plan. It does not contain AFTERLIFE's private analytics, observed retention rates, causal experiment results or guaranteed discovery weights. Those require actual game telemetry and mature cohorts.
