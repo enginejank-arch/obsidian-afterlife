@@ -232,3 +232,21 @@ Research/87 defines the policy/result boundary:
 - Threat forfeit after approved disconnect grace can determine SurvivorVictory without falsely marking every survivor Escaped.
 - RewardPolicy calculates from the immutable finalized result; RewardService queues all eligible participant grants durably before return coordination.
 - QueuedDurably is not Applied.
+
+
+---
+
+## Immutable result + reward plan + per-player return ledger — proposed revision 1.3 — 2026-12-26
+
+Research/88 proposes MatchResultsRepository as the sole durable owner of one per-MatchId aggregate:
+- immutable Result subrecord;
+- immutable RewardPlan/grant envelopes;
+- mutable per-participant GrantDeliveryLedger;
+- mutable per-participant ReturnLedger;
+- monotonic RecordRevision.
+
+MatchService must finalize Result + RewardPlan atomically before entering Results. RewardService applies grants through PlayerDataService under the current profile lease and marks Applied only after profile-side GrantId/fingerprint tombstone commits. A crash between profile commit and ledger update is idempotent.
+
+ReturnToHubCoordinator creates per-player ReturnIds from the same aggregate. TeleportAsync success is not return completion; lobby admission confirms arrival. One player's failure does not block other returns. Disconnected participants retain pending reward/return obligations.
+
+Recommendation: return may begin once result, reward plan and return obligations are durably recoverable; it need not wait for every profile grant to be Applied. This is an owner decision. No implementation/testing performed.
