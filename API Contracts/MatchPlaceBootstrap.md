@@ -422,3 +422,14 @@ The MatchPlace bootstrap must construct one shared PlayerDataService/profile-ses
 One ShutdownCoordinator owns the server's persistence-sensitive BindToClose lifecycle. It freezes new work, preserves result/reward/return/receipt/transfer obligations, drains per-user queues within an approved bounded budget and releases only exact LeaseToken/LeaseGeneration ownership. No independent participant may register a competing BindToClose cleanup path.
 
 See [[../API Contracts/ShutdownCoordinator - API Contract]] and [[../API Contracts/RewardOutboxRepository and Dispatcher - API Contract]].
+
+
+---
+
+## Unified result/reward/return persistence owner — proposed revision 1.6
+
+**Status:** Proposed; owner approval pending.
+
+Construct one shared MatchResultsRepository as the sole durable owner of the per-MatchId Result + RewardPlan + GrantDeliveryLedger + ReturnLedger aggregate. MatchResultsService, RewardService and ReturnToHubCoordinator receive the same repository instance through public methods. Do not construct a separate authoritative RewardOutboxRepository for the same grant facts in V1.
+
+MatchRecordRepository remains separate and owns initial lobby-to-match transfer records only. A ReturnTransferBackend (or explicitly approved generic transfer facade) handles server-side return teleport transport without owning result/reward/return persistence. Exact constructors and transfer methods require final contract approval before implementation.
