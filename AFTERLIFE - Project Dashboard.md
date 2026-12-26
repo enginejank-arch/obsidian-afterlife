@@ -425,3 +425,8 @@ The next work remains design-only: close the P0 persistence and result/reward/re
 ## 27. December 2026 horror competitor evidence update
 
 [[Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications]] and source [Research/62](https://github.com/enginejank-arch/Afterlife/blob/main/Research/62%20-%20AFTERLIFE%20December%202026%20Roblox%20Horror%20Competitor%20Snapshot%20Update%20Cadence%20and%20Design%20Implications.md) add dated Roblox Replay, Horror Spotlight and game-page evidence, plus clearly graded secondary update reports and anecdotal community signals. The Top 50 title-level shop/update/creator audit remains incomplete; public activity is not private retention or revenue.
+
+
+## 28. Map resource, item, recipe and shelter catalogs
+
+[[Architecture/AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]] and source [Research/63](https://github.com/enginejank-arch/Afterlife/blob/main/Research/63%20-%20AFTERLIFE%20Map%20Resource%20Item%20Recipe%20and%20Shelter%20Catalog%20Design.md) define candidate item IDs, map resource regions, recipe IDs, BuildableKits and objective dependencies. Numeric balance and map assets remain open; no runtime modules were added.
