@@ -16,6 +16,11 @@
 - [[Sources and Research Method]]
 - [[2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]]
 
+- [[2018-2026 Cross-Platform Trend Dataset - Concise]] — compact year-by-year Roblox, YouTube and TikTok dataset, quantified platform signals, trend synthesis and design implications.
+- [[1,000 Distinct Visual Design Concepts - Research Generated]] — 25 visual domains × 40 distinct treatments, each with a validation test and production note.
+- [[1,000 Distinct Audio Design Concepts - Research Generated]] — 25 audio domains × 40 distinct treatments, each with a validation test and production note.
+- [[Retention Data Dictionary and Instrumentation Blueprint]] — metric formulas, event taxonomy, cohort definitions, dashboards, privacy minimization and experiment rules.
+
 ## Visual and audio design libraries
 - [[1,000 Generated Visual Design Ideas for AFTERLIFE]] — 1,000 concrete target-treatment concepts for characters, threats, maps, UI, animation, lighting and discovery art.
 - [[1,000 Generated Audio Design Ideas for AFTERLIFE]] — 1,000 concrete target-treatment concepts for movement, threat cues, objectives, ambience, UI, voice and adaptive music.
