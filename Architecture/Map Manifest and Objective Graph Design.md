@@ -358,3 +358,8 @@ Research/91 manifests now explicitly mark the final objective as extraction read
 Source Design/Maps/ForgottenValley-EncounterFlow.md and HollowForest-EncounterFlow.md define phase-by-phase V1 encounter flow. Forgotten Valley: Restore Power + Clear Evacuation Route -> Restore Communications -> Stage Evacuation -> extraction readiness -> individual escapes. Hollow Forest: Discover Access -> Restore Facility -> Prepare Extraction -> Activate Extraction -> readiness -> individual escapes.
 
 Optional objectives do not gate escape. Each threat ability has a telegraph, counterplay and hard route-preservation constraint. Resource/shelter regions are assigned; all numeric tuning, coordinates, assets and extraction fiction remain TBD.
+
+
+## Source YAML and catalog compiler reconciliation — 26 December 2026
+
+See [[2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] and [[../API Contracts/MapManifestCompiler and Catalog Registry - API Contract]]. The source Research/91 YAML drafts are design-only/runtimeReady=false. Current MapLoader/ObjectiveService do not consume the rich manifest, do not pin MapVersion/ObjectiveGraphVersion and require a compatibility projection. Candidate KIT_* identifiers currently blur inventory kit items and BuildableIds; use a versioned KitItemId ↔ BuildableId ↔ RecipeId crosswalk. All numeric/asset values remain TBD.
