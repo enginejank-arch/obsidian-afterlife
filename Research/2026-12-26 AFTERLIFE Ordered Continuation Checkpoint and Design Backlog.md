@@ -271,3 +271,10 @@ AFTERLIFE — Continue from the canonical record. One owner per state. One stabl
 Added [[Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation]] and indexed it in the Deep Research Navigation and Architecture README. This advances the first two ordered work packages with source-aligned transfer-record ownership, TeleportInitFailed attempt correlation, monotonic arrival/LaunchUnknown recovery, profile lease fencing, ordered per-user mutations, reward outbox and shutdown design. Official Roblox Creator Hub references were refreshed.
 
 Status distinction: the design synthesis is authored, but owner decisions and final API-contract reconciliation remain open. No source code was modified, and no tests, Studio execution or playtests were performed.
+
+
+## Progress update — P0-C gameplay transaction design synthesis (2026-12-26)
+
+Added [[Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction Reconciliation]] and indexed it in the Deep Research Navigation and Architecture README. This advances P0-C using source Research/89 and the canonical Vault contracts. It consolidates exact transaction ownership/status rules, ResourceService claims, atomic crafting, BuildableKit placement/compensation, trusted interaction validation, ObjectiveService domain-event ingestion and map manifest compilation requirements.
+
+Design status only: owner approval and final cross-contract revisions remain pending. No game source was changed and no tests, Studio execution or playtests were performed.
