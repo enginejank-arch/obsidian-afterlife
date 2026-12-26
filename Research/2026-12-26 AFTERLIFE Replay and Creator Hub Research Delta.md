@@ -152,3 +152,12 @@ The highest-ranked raw ideas are not automatically products: many are core UI fe
 - **Owner-approved:** only what the vault's approved design documents and direct owner decisions explicitly approve.
 
 Research does not silently change the approved game, authorize monetization, or override the project's design-only execution boundary.
+
+
+## Roblox-specific retention benchmark cross-reference
+
+The retention atlas and data dictionary now include GameAnalytics' 2026 Roblox Benchmark Report: 500+ established titles with 1M+ MAU, observed 1 August 2025–31 July 2026, covering 4.76B sessions. Reported median D1/D7/D30 is 10.3% / 1.6% / 0.5%. D1 P75/P90/P99 is 12.9% / 15.9% / 22.2%; D7 P25/P99 is 1.0% / 9.1%; D30 P25/P99 is 0.3% / 4.7%.
+
+This is a large-game selected sample, not a new-game target, official Roblox target or AFTERLIFE forecast. Percentiles are independently calculated per metric. Actual AFTERLIFE retention remains Unknown / not measured.
+
+Source: GameAnalytics, *2026 Roblox Benchmark Report* (last updated 1 September 2026): https://www.gameanalytics.com/reports/2026-roblox-report
