@@ -1,0 +1,76 @@
+# AFTERLIFE — MatchService API Contract v1.1
+
+Status: Initial phase-machine source committed; gameplay dependencies and runtime integration pending.
+
+## Ownership
+
+MatchService owns authoritative match phases, phase timers, terminal outcome commitment, and disconnect policy routing. RoleService, MapLoader, ObjectiveService, and RewardService retain their own responsibilities.
+
+## Phases
+
+Lobby → Preparation → Active → Escalation → FinalObjective → Results → Returning → Closed
+
+- Preparation timer: 75 seconds (provisional).
+- Active timer: 720 seconds (provisional).
+- Escalation timer: 180 seconds (provisional).
+- FinalObjective timer: 180 seconds (provisional).
+- Results: 15 seconds (provisional).
+- Returning: 10 seconds (provisional).
+
+The initial main-match target is approximately 18 minutes excluding preparation/results/return. All values are centralized in MultiplayerConfig and remain provisional until approved.
+
+## Initialization requirements
+
+InitializeMatch accepts a durable completed MatchBackend record. It validates exact roster equality, unique UserIds, selected map, all connected Players, and verified JoinedAt/JoinOrder metadata. It then:
+1. Loads the server-owned map through MapLoader.
+2. Initializes ObjectiveService.
+3. Assigns roles through RoleService and atomic RoleHistoryStore.
+4. Validates exactly one threat and all other players as survivors.
+5. Creates the authoritative match state.
+
+Any initialization failure must clean up already-created map/objective/role state.
+
+## Timer rules
+
+- Timers are server-owned.
+- Each timer captures a generation token and MatchId.
+- A stale delayed callback cannot transition a later phase.
+- Timers are invalidated on phase change and match destruction.
+- Client countdowns are informational only.
+
+## Outcome rules
+
+- SurvivorVictory requires ObjectiveService to report authoritative escape completion.
+- ThreatVictory occurs when no active survivors remain or the final objective timer expires.
+- Draw and InvalidMatch are exceptional outcomes.
+- RewardService must durably acknowledge an idempotent reward grant before Results is entered.
+- A terminal outcome cannot be replaced by a conflicting outcome.
+
+## Disconnect policy
+
+Threat disconnect behavior remains an owner decision. MatchService requires a DisconnectPolicy dependency and does not silently choose AI replacement, survivor victory, threat victory, or draw. Survivor disconnects reduce active survivor count.
+
+## Required API
+
+- InitializeMatch(matchRecord)
+- StartMatch()
+- SetPhase(nextPhase)
+- GetPhase()
+- GetMatchSnapshot()
+- EvaluateMatchOutcome()
+- ResolveMatch(outcome)
+- HandlePlayerRemoving(player)
+- Destroy()
+
+## Current implementation
+
+src/server/Services/MatchService.lua contains the initial state machine, timers, outcome provider interface, and required disconnect-policy injection.
+
+## Remaining production dependencies
+
+- ObjectiveService with GetOutcomeSnapshot and ClearObjectives.
+- RewardService with idempotent AwardMatchRewards.
+- Actual map templates and map-specific objective definitions.
+- MatchPlace bootstrap integration after all arrivals are durably admitted.
+- Approved threat disconnect policy.
+- Return-to-Lobby transfer flow.
