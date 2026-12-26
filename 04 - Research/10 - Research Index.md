@@ -42,3 +42,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[Reward Settlement Recovery - Design Contract]] — immutable outcomes, durable per-player grants, retry queue, and separation from match lifecycle.
 
 - [[15 - Lobby and Matchmaking Static Review]] — lobby/map-vote record retention, contract drift, coordinator teardown, and transfer retry-limit recovery.
+
+- [[MapVoteService - API Contract v1]] — current server-authoritative vote API, map selection, tie/no-vote behavior, and missing lobby-close cleanup hook.
