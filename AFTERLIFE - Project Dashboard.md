@@ -766,3 +766,8 @@ Added source [[96 - AFTERLIFE Direct Horror Competitor Creator Discovery Sample 
 ## 62. Roblox safety, content maturity and chat compliance — 2026-12-26
 
 Added source [[97 - AFTERLIFE Roblox Content Maturity Horror Safety Chat Compliance and Player Protection Design]] and Design/Client/CommunicationAndSafety.md. V1 recommendation is native TextChatService only, no custom rapid text/DM/radio or editable signs, fixed voice-independent pings, preserve platform block/report controls and complete content maturity questionnaire only after final assets. Horror remains atmospheric with accessible cues and no required flashing/headphones. No implementation occurred.
+
+
+## 63. V1 map encounter beat sheets — 2026-12-26
+
+Added source [[98 - AFTERLIFE V1 Map Encounter Beat Sheets Objective Pacing and Threat Counterplay]] and two source map encounter-flow drafts. Both maps now have phase-by-phase gameplay beats, required/optional objective separation, threat ability counterplay and resource/shelter region placement. Extraction readiness remains separate from each survivor's individual escape. Numeric tuning and assets remain TBD.
