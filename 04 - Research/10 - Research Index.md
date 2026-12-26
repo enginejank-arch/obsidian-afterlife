@@ -38,3 +38,5 @@ The initial audit's statement that the game repository was empty describes the a
 - Moderation/admin and incident response.
 - Economy balance, pricing, and monetization compliance.
 - Detailed product decision closure for V1.\n- [[14 - Fresh Static Architecture Review]] — current MatchPlace integration, lease, disconnect, startup cancellation, cleanup, receipts, Roblox discovery/chat, and TikTok SDK findings.\n
+- [[Transfer Recovery State Machine - Design Contract]] — durable launch claims, ambiguous TeleportAsync recovery, partial arrivals, and operator escalation.
+- [[Reward Settlement Recovery - Design Contract]] — immutable outcomes, durable per-player grants, retry queue, and separation from match lifecycle.
