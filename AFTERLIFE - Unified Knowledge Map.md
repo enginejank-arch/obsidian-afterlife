@@ -380,3 +380,12 @@ The existing 1,000-item canonical and generated visual/audio libraries and their
 - [[Research/2026-12-26 Maximum Research Swarm Review and Work Package Register]] — vault-only multi-lens review and next work-package register.
 
 This is research and proposal work only. It does not change approved design, resolve owner-only decisions, authorize monetization, or override the current design-only execution boundary.
+
+
+## Visual/audio product specifications and retention experiments
+- [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — promoted candidate portfolio.
+- [[Products/AFTERLIFE Visual and Audio Product Specifications]] — 12 detailed product specifications and dependency order.
+- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — E-01–E-12 hypotheses, variants, primary outcomes, guardrails and statistical requirements.
+- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — official retention definitions, cohort rules and product-to-retention crosswalk.
+
+**Boundary:** these documents are design artifacts. They do not authorize implementation, testing, playtesting, Studio execution or deployment.
