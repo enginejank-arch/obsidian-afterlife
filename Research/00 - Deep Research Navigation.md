@@ -290,3 +290,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0-B PlayerProfileSessionService lifecycle — 26 December 2026
 - [[API Contracts/PlayerProfileSessionService - API Contract]] — documents current immediate PlayerRemoving release and proposed queue/lease-coordinated departure handling.
+
+
+## Competitor shop and monetization pattern audit — 26 December 2026
+- [[Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern Audit Batch 2]] — four competitor cases (99 Nights in the Forest, DOORS, Pressure, Forsaken), evidence-quality labels, fairness constraints and cosmetics-first AFTERLIFE proposals. Secondary catalog observations are not authoritative prices; no products or IDs approved.
