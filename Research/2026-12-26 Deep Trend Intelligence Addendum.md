@@ -6,7 +6,7 @@
 
 ## Executive summary
 
-1. The existing vault already contains two large idea banks: **1,000 Visual Design Ideas** and **1,000 Audio Design Ideas**. The vault's other indexed work records 1,030 visual prompts and 1,020 audio prompts in expanded variants. Preserve the canonical file counts as written in each file; do not silently claim every prompt is a validated trend or statistically ranked winner.
+1. The existing vault already contains two large idea banks: **1,000 Visual Design Ideas** and **1,000 Audio Design Ideas**. The indexed visual/audio source, generated and distinct-concept banks are six separate files; each canonical file contains exactly 1,000 numbered entries. Do not aggregate them into a single unique-prompt total because semantic overlap has not been measured. No file-level support for 1,030/1,020 totals was identified in this audit. Preserve each file's own count; do not claim every prompt is a validated trend or statistically ranked winner.
 2. The strongest cross-platform pattern is **participatory entertainment**: players want to play, personalize, socialize, remix, watch, discuss and create stories around experiences.
 3. Roblox discovery is explicitly shifting toward long-term value. Roblox's June 2026 update says Recommended For You expanded from a 7-day to a 28-day view and prioritizes play-through, first-play bounce, return behavior, co-play, qualified sessions and spending signals.
 4. YouTube and TikTok are distribution and culture layers, not substitutes for in-game retention. Views, mentions and creator reach must never be presented as D1/D7/D30.
@@ -73,7 +73,7 @@ This is a **priority ranking for product fit**, not a claim that public research
 | 9 | Spectator/clip readability | Rescues, reveals and environmental changes remain clear in a vertical crop. |
 | 10 | Performance-aware spectacle | Effects, foliage, shadows and post-processing preserve frame rate and threat visibility. |
 
-**Visual idea bank:** `Research/1,000 Visual Design Ideas for Roblox Experiences.md`. Expanded index variants mention 1,030 prompts. Deduplicate before adding more. Tag each idea by map, role, visual system, player information, platform cost, accessibility and test criterion.
+**Visual idea bank:** `Research/1,000 Visual Design Ideas for Roblox Experiences.md`. This canonical file contains 1,000 numbered prompts. Deduplicate before adding more. Tag each idea by map, role, visual system, player information, platform cost, accessibility and test criterion.
 
 ### Audio design priorities
 
@@ -90,7 +90,7 @@ This is a **priority ranking for product fit**, not a claim that public research
 | 9 | Deliberate silence | Silence creates tension only when it does not remove necessary information. |
 | 10 | Original creator-recognizable motifs | Short original cues identify AFTERLIFE without relying on unlicensed trending music. |
 
-**Audio idea bank:** `Research/1,000 Audio Design Ideas for Roblox Experiences.md`. Expanded index variants mention 1,020 prompts. Deduplicate and tag by event, role, distance, priority, mix bus, accessibility alternative, repetition risk and mobile/mono test.
+**Audio idea bank:** `Research/1,000 Audio Design Ideas for Roblox Experiences.md`. This canonical file contains 1,000 numbered prompts. Deduplicate and tag by event, role, distance, priority, mix bus, accessibility alternative, repetition risk and mobile/mono test.
 
 ## Player retention: verified definitions and operating model
 

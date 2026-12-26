@@ -40,7 +40,9 @@ Evidence labels:
 
 The present visual/audio portfolio is at most **E1–E2** based on documentation and desk review. No E3–E5 claim is warranted without actual test records. Numeric idea-bank ranks are not evidence grades.
 
-## 3. Portfolio-wide architecture: one shared player-information contract
+## 3. Project 001 design proposal: shared player-information contract
+
+**Scope clarification:** this is a Project 001 design proposal, not a portfolio-wide standard or adopted shared system. Shared Systems SH-006 remains a candidate. Any future cross-game promotion requires the formal versioned specification, compatibility/security review and adopter record in [[Shared Systems/README - Shared Systems Registry]].
 
 Every critical event should be defined once at the design level and rendered consistently across channels.
 
