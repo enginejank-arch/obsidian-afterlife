@@ -241,3 +241,15 @@ Design backlog only; no source implementation or tests authorized.
 - **Lobby-to-backend roster reconciliation:** define an explicit protocol for post-commit roster changes without allowing LobbyService to mutate backend durable state implicitly.
 
 Design backlog only; no code changes or tests authorized.
+
+
+## Match initialization and shutdown recovery — deferred design queue
+
+- **Service lifecycle generations:** MatchService and MatchRuntimeService capture generation tokens for async workers; invalidate before Destroy and recheck after every yield and before publishing state.
+- **Generation-scoped compensation:** stale MatchService initialization cleans only map/objective/role resources acquired by its own generation.
+- **Profile load worker identity:** replace `_loading[userId]` boolean ownership with a per-Player worker token/generation; only its owner may clear state or publish completion.
+- **Shutdown coordinator:** shared deadline across both place bootstraps; stop new work, invalidate workers, stop heartbeat renewals, then attempt durable lease release.
+- **Cleanup result reporting:** Destroy contracts return structured per-service success/failure/timeout results; expose unresolved profile leases without claiming successful release.
+- **Lease expiry recovery:** define safe next-server reclaim after failed or timed-out shutdown release; do not make lease cleanup depend on process-local state.
+
+Design queue only. No source edits, tests, or runtime changes.
