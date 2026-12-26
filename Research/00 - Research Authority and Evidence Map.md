@@ -80,7 +80,7 @@ The six distinct 1,000-entry visual/audio source and concept banks are enumerate
 
 ## Research document disposition ledger
 
-Use [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] for the document-level disposition of all 94 current Research Markdown records (92 baseline documents plus the two Wave 5 review artifacts, including the ledger itself). It distinguishes authority, source/concept banks, heuristic audits, market/competitor observations, retention specifications, design proposals and templates. The ledger does not replace claim-level source verification, item-level uniqueness checks or full-vault semantic review.
+Use [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] for the document-level disposition of all 95 current Research Markdown records (92 baseline documents plus two Wave 5 artifacts and the Wave 11 source-verification note). It distinguishes authority, source/concept banks, heuristic audits, market/competitor observations, retention specifications, design proposals and templates. The ledger does not replace claim-level source verification, item-level uniqueness checks or full-vault semantic review.
 
 **Bank-count note:** six files are separately indexed: four principal canonical/AFTERLIFE-specific libraries plus two additional research-generated distinct-concept collections. File-level separation is not item-level uniqueness evidence.
 
