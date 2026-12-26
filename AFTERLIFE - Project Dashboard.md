@@ -176,3 +176,8 @@ New review artifact: 04 - Research/14 - Fresh Static Architecture Review.md.
 - [ ] TikTok mobile SDKs are not Roblox Lua integrations; V1 content publishing remains manual and human-reviewed.
 
 Current implementation status is unchanged. This review updated research/design artifacts only; no game source behavior was changed.
+### Additional high-severity static findings
+- [ ] MatchBackend can remain in ambiguous LaunchRequested after process crash; durable claim lease and operator reconciliation design required.
+- [ ] MatchService reward retry exhaustion can leave an immutable pending outcome with no active timer or durable settlement recovery path.
+
+See STATIC-007 and STATIC-008 in 04 - Research/14 - Fresh Static Architecture Review.md.
