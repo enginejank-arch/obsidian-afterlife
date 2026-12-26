@@ -4,7 +4,7 @@ Module: MatchService.lua
 System: Multiplayer Foundation
 Version: 1.1
 Status: Proposed contract — aligned with MatchPlace arrival and bootstrap design; implementation pending
-Depends on: MultiplayerConfig.lua, RoleService.lua
+Depends on: MultiplayerConfig.lua, RoleService.lua, MapLoader.lua
 
 ---
 
@@ -137,6 +137,7 @@ Required dependencies:
 - "Players"
 - "Config"
 - "RoleService"
+- "MapLoader"
 
 Additional gameplay services may be injected as implementation progresses.
 
@@ -219,7 +220,7 @@ Requirements:
 
 The phase transitions from Lobby to LoadingMap, then to Preparation only after successful map readiness. Preparation transitions to Active when its server timer expires.
 
-MapLoader's exact API contract remains a required design dependency.
+MapLoader's API is defined in [[MapLoader - API Contract]].
 
 ---
 
@@ -393,6 +394,7 @@ Test at minimum:
 - [x] API contract documented.
 - [x] Destination admission/transfer-completion preconditions aligned.
 - [x] RoleService ownership and circular dependency removed.
+- [x] MapLoader dependency and phase integration specified.
 - [ ] MatchService module authored.
 - [ ] Match state machine implemented.
 - [ ] Phase timers implemented.
