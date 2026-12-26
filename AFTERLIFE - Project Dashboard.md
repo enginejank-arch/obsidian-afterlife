@@ -1002,3 +1002,8 @@ The source repository remains unmodified. All implementation, verification, mone
 ## 2026-12-26 — Competitor shop and monetization research continuation
 
 Added [[Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern Audit Batch 2]] to the research index. Four competitor shop patterns were compared with explicit evidence-quality labels. AFTERLIFE design translation remains cosmetics-first and lobby-only, with no paid competitive advantage proposed for V1. Catalog IDs, prices, grants, PlaceIds and commercial policies remain unresolved; no monetization source or product catalog was modified. The source repository remains read-only and no tests, Studio execution or playtests were performed.
+
+
+## 2026-12-26 — P0-F lobby/map source drift audit
+
+Added [[Architecture/2026-12-26 P0-F Lobby Configuration Map Vote and MapLoader Source Drift Audit]]. Current source was compared against the Vault contracts for MultiplayerConfig, LobbyPolicy, MapVoteService and MapLoader, with cross-checks to MatchService and MonetizationCatalog. The note records vote generation/no-vote behavior, map ID/version mismatch, template validation limits and provisional config. Source repository remains read-only; no tests, Studio execution or playtests.
