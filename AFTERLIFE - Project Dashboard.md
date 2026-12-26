@@ -42,7 +42,7 @@ The source repository has a separate prototype library. Prototype code is not in
 ## 4. Vault organization and integrity
 
 - Current Vault inventory (main @ 6d460711c872ccaaa41f9da839f71c010ae8f39a): 356 tracked files / 318 Markdown documents / 38 SVG files / 0 Lua or Luau files across 14 top-level folders; 94 Research Markdown documents.
-- The 315-document pre-Wave-4 corpus has structural validation coverage through recursive 306-document baseline scans and targeted revalidation of later changes. Wave 4 added one review workboard and modified ten existing notes; all 15 files changed in Wave 5 received targeted wiki-link validation (437 links checked, zero broken or ambiguous). The complete 318-document corpus has not yet received a fresh full recursive scan.
+- The 315-document pre-Wave-4 corpus has structural validation coverage through recursive 306-document baseline scans and targeted revalidation of later changes. Wave 4's 15 changed/new documents received targeted wiki-link validation (227 links checked); Wave 5's 15 changed files received targeted validation (437 links checked, zero broken or ambiguous). The complete 318-document corpus has not yet received a fresh full recursive scan.
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
 - Four API contract files now have normalized canonical filenames; their former double-period paths remain compatibility stubs. Five `Untitled` paths are also retained compatibility stubs with active backlinks. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]].
