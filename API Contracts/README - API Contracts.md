@@ -80,3 +80,12 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 - [[MatchService - API Contract..]] — proposed 1.6 policy-shape and domain integration source reconciliation.
 - [[RewardService - API Contract]] — proposed 1.4 legacy source method versus immutable-result/outbox target.
 - [[../Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] — detailed dependency and readiness matrix.
+
+
+## P0-B profile persistence, reward outbox and shutdown contracts — 26 December 2026
+- [[PlayerDataService - API Contract]] — proposed 1.1 token-fenced lease, FIFO queue and fingerprint reconciliation.
+- [[EconomyService and ReceiptHandler - API Contract]] — proposed 1.1 receipt fingerprint and callback ownership.
+- [[RewardService - API Contract]] — proposed 1.5 durable outbox handoff.
+- [[RewardOutboxRepository and Dispatcher - API Contract]] — new proposed durable offline grant protocol.
+- [[ShutdownCoordinator - API Contract]] — new proposed single-owner drain and lease-release lifecycle.
+- [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]] — cross-source design synthesis.
