@@ -322,3 +322,10 @@ Added [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evid
 Added [[Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern Audit Batch 2]]. This batch compares publicly observable shop structures across 99 Nights in the Forest, DOORS, Pressure and Forsaken. First-party experience-page evidence is separated from secondary shop/pass trackers; current prices and availability are not treated as authoritative. AFTERLIFE proposals prioritize cosmetics and lobby-only purchasing while explicitly flagging paid revives, escape continuation, threat power, resource multipliers and other competitive advantages as high-risk. Product categories, IDs, prices, grants and policies remain owner-pending.
 
 **Next ordered work:** (1) continue first-party catalog verification where accessible; (2) complete remaining competitor shop audit; (3) continue static source/API drift audit for service contracts not yet reconciled; (4) maintain asset brief/cue registry deduplication; (5) keep private metrics and owner decisions marked Unknown/Pending. No source changes, tests or runtime activity.
+
+
+## Progress update — P0-F lobby, map vote and map loader audit (2026-12-26)
+
+Added [[Architecture/2026-12-26 P0-F Lobby Configuration Map Vote and MapLoader Source Drift Audit]]. The audit records current source behavior and contract gaps: duplicated player-limit constants, provisional AllReady/recovery/timing/rate values, LobbyId-only vote generation, no-vote finalization with nil MapId, no pinned eligible roster/VoteId/revision, MapLoader constructor mismatch, map identifier normalization and missing MapVersion/content validation. It also confirms the monetization catalog remains empty and MatchService requires the absent DisconnectPolicy. Owner decisions remain Pending. No source changes or tests.
+
+**Next ordered work:** continue remaining service-by-service static source/API drift audit; then reconcile any contract drift, update ordered V1 gates, and continue dated first-party competitor shop verification. Keep all source implementation and runtime verification outside this design-only phase.
