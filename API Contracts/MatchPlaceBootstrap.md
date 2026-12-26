@@ -34,7 +34,7 @@ MatchRecordRepository owns durable initial Lobby-to-Match transfer records and a
 
 MatchArrivalService owns destination admission decisions and requests durable record reads/writes through MatchBackend; it does not call MatchRecordRepository directly.
 
-MatchService owns match phases, timers, outcomes, results and lifecycle. RoleService owns role assignment; MapLoader and gameplay services own map and objective execution.
+MatchService owns match phases, timers and match-lifecycle orchestration. MatchResultsService owns immutable result finalization; MatchResultsRepository owns durable Result, RewardPlan, GrantDeliveryLedger and ReturnLedger state. RewardPolicy calculates the immutable plan during finalization; RewardService owns delivery. ReturnToHubCoordinator owns return orchestration. RoleService owns role assignment; MapLoader and gameplay services own map and objective execution.
 
 MatchBackend is the public transfer facade in both places: LobbyPlace uses it for source-side preparation/launch/reconciliation, while MatchPlace uses it for destination-side durable record lookup and arrival recording. MatchArrivalService consumes the facade.
 
@@ -278,7 +278,7 @@ The following proposed services and ownership boundaries now exist in the vault:
 - PlayerDataService owns persistent player profile sessions and profile-level durable mutations.
 - EconomyService owns currency/catalog semantics and delegates profile persistence to PlayerDataService.
 - ReceiptHandler is the sole ProcessReceipt callback owner for each running server; no other script or service may overwrite the callback.
-- RewardService calculates match rewards and delegates persistent grants through EconomyService/PlayerDataService; it does not write profile storage directly.
+- RewardPolicy calculates the immutable RewardPlan during MatchResultsService finalization; RewardService delivers persisted GrantDeliveryLedger obligations through PlayerDataService and does not recalculate or write profile storage directly.
 - RoleService uses the separate RoleHistoryStore for persistent threat-fairness history; PlayerDataService remains the profile owner.
 - MatchResultsService finalizes immutable match results; ReturnToHubCoordinator owns return orchestration through MatchResultsRepository ReturnLedger and ReturnTransferBackend. Return arrival is verified by ReturnArrivalService in LobbyPlace.
 
