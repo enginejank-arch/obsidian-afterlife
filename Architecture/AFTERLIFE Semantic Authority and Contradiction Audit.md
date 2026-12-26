@@ -104,14 +104,15 @@ All edits preserve the original source observations and historical material.
 | Games and legacy | 11 | Project home, specification/decision indexes and legacy player-count boundary reviewed | Complete per-document scope/status and supersession review |
 | Art / Audio / Code | 13 | Domain entry points plus two art specs, audio-controller prototype review and Code boundary reviewed | Verify every production item’s provenance, rights, asset existence and runtime status |
 | Templates | 5 | Knowledge template and filing standards reviewed | Check template consistency, mandatory/optional fields and examples |
-| Cross-cutting | All 314 | Authority and lifecycle spot-checks | Complete semantic overlap/contradiction matrix and metadata conformance ledger |
+| Cross-cutting | All 315 | Authority and lifecycle spot-checks | Complete semantic overlap/contradiction matrix and metadata conformance ledger |
 
-**Completion gate:** do not mark the 314-document semantic audit complete until every Markdown document has a recorded review disposition (reviewed/no issue, finding ID, historical, index/template, or explicitly out of scope), all findings have an owner/status, and a final cross-document reconciliation has been performed.
+**Completion gate:** do not mark the 315-document semantic audit complete until every Markdown document has a recorded review disposition (reviewed/no issue, finding ID, historical, index/template, or explicitly out of scope), all findings have an owner/status, and a final cross-document reconciliation has been performed.
 
 
 ## 8. Canonical navigation and evidence links
 
 - [[AFTERLIFE - Project Dashboard]] — current portfolio and V1 status.
+- [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] — full-vault workstreams and completion gates.
 - [[AFTERLIFE - Unified Knowledge Map]] — scoped authority hierarchy.
 - [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] — filing, preservation and lifecycle rules.
 - [[2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation]] — dated source/Vault checkpoint.
@@ -124,12 +125,12 @@ All edits preserve the original source observations and historical material.
 
 ## 9. Next ordered actions
 
-1. Owner review of SA-001 before any change to the master-rules document.
-2. Continue the remaining architecture/API contract crosswalk; preserve all 59 pending owner decisions.
-3. Review the Research corpus in bounded domain batches; verify claims against their cited sources only where evidence is available.
-4. Review Products and all 54 written asset packs for taxonomy, provenance, duplicate authority and lifecycle accuracy.
-5. Complete Design, Art, Audio, Code, Games/Legacy and Templates passes.
-6. Build the metadata conformance ledger and semantic-overlap matrix.
+1. Continue the remaining architecture/API contract crosswalk; preserve all 59 pending owner decisions and resolve SA-020 only through an explicit amendment-index convention.
+2. Review the Research corpus in bounded domain batches; verify claims against their cited sources only where evidence is available.
+3. Review Products and all 54 written asset packs for taxonomy, provenance, duplicate authority and lifecycle accuracy.
+4. Complete Design, Art, Audio, Code, Games/Legacy and Templates passes.
+5. Build the metadata conformance ledger and semantic-overlap matrix.
+6. Obtain a complete live-vault inventory and verify synchronization (SA-023/024).
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
 **Current status:** Waves 1–4 findings are recorded; the full 315-document semantic audit remains in progress. The current Git-tracked inventory is 353 files / 315 Markdown / 38 SVG. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
