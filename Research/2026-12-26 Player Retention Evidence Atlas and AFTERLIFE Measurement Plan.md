@@ -182,6 +182,8 @@ A third-party estimate of visits, CCU or average session duration is not a subst
 4. Roblox Creator Hub — Discovery: https://create.roblox.com/docs/discovery
 5. Roblox Q3 2026 shareholder communication: https://www.sec.gov/Archives/edgar/data/1315098/000162828026068235/ex991-q32026earningsshar.htm
 6. Roblox Q2 2026 shareholder communication: https://www.sec.gov/Archives/edgar/data/1315098/000162828026051059/ex991-robloxq22026earnin.htm
+7. GameAnalytics — 2026 Mobile & PC Gaming Benchmarks (2025 data; broad mobile/PC sample, not Roblox-specific): https://www.gameanalytics.com/reports/2026-mobile-pc-gaming-benchmarks
+8. GameAnalytics — 2025 Mobile Gaming Benchmarks: https://www.gameanalytics.com/reports/2025-mobile-gaming-benchmarks
 
 ## Related vault notes
 
@@ -191,3 +193,21 @@ A third-party estimate of visits, CCU or average session duration is not a subst
 - [[Player Retention Intelligence - Metrics and Playbook]]
 - [[2026-12-26 Cross-Platform Trend Deep Research - 2019 to 2026]]
 - [[AFTERLIFE - Unified Knowledge Map]]
+
+
+## Published benchmark reference points (use cautiously)
+
+### Roblox-native comparison
+Roblox's official Analytics dashboard explains that similar-experience benchmarks are displayed as a 50th–90th percentile range. Its documentation gives an **illustrative example** in which a D1 benchmark range is 12.11%–18.73%: 50% of similar experiences are at or below the lower boundary, while 10% are at or above the upper boundary. This is an example of how to interpret the dashboard, **not a universal current Roblox D1 benchmark** and not an AFTERLIFE target. The correct comparison is the live, category-/audience-matched benchmark shown for AFTERLIFE once eligible.
+
+Roblox says the similar-experience benchmark scorecards are available after an experience reaches 100+ DAU. Benchmark comparison pools and tiers can change; read the current dashboard definitions when reviewing the numbers.
+
+### Cross-platform mobile context (not Roblox-specific)
+GameAnalytics' 2026 Mobile & PC Gaming Benchmarks report uses 2025 data from 16,000+ mobile games across nine regions (with separate PC coverage). Its mobile summary reports median D1 around 22%, D7 just under 4%, and D30 roughly 0.7–0.8%; top 1% mobile games were substantially higher. This is a broad mobile-games comparison, not a Roblox-native benchmark, not a survival-horror segment and not directly comparable to Roblox's first-party RFY cohorts. Use it only as outside context for how difficult long-term retention is in mobile gaming.
+
+| Benchmark source | Population / period | Published reference | Appropriate use |
+|---|---|---|---|
+| Roblox Creator Hub | Similar experiences; live dashboard, eligibility and cohort definitions apply | Illustrative D1 P50–P90 example: 12.11%–18.73% | Interpret the Roblox dashboard's percentile bands; do not adopt as a fixed target |
+| GameAnalytics 2026 report | 16,000+ mobile games, nine regions; 2025 data | Median D1 ~22%, D7 just under 4%, D30 ~0.7–0.8% | Broad mobile context only; not a Roblox comparator |
+
+**Do not average these two sources.** Their populations, acquisition channels, event definitions, cohort rules and platform contexts differ.
