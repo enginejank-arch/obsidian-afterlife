@@ -1,3 +1,5 @@
+> **Superseded by MatchCoordinator API Contract v1.1.** This older proposal contains obsolete assumptions and a testing checklist. Current implementation status and no-testing workflow are documented in the v1.1 contract.
+
 AFTERLIFE — MatchCoordinator API Contract
 
 Module: MatchCoordinator.lua
