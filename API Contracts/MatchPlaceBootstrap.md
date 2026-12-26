@@ -297,3 +297,24 @@ MatchPlaceBootstrap must initialize only the profile/economy capabilities actual
 - This addendum does not resolve retention, retry, session lease or shutdown timeout values.
 
 **Status:** Proposed integration design only. No code, tests, Studio execution or deployment were performed.
+
+
+---
+
+## MatchPlace composition addendum — 2026-12-26
+
+**Status:** Proposed dependency/lifecycle reconciliation; source implementation pending.
+
+Current source MatchPlaceBootstrap constructs MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService only. The following source modules exist but are not yet constructed/started by the bootstrap: RoleHistoryStore, RoleService, MapLoader, ObjectiveService, MatchService and MatchRuntimeService. RewardService exists but requires a missing RewardPolicy. MatchService requires a missing DisconnectPolicy.
+
+Proposed construction graph and lifecycle are documented in [[MatchPlace Composition and Lifecycle Design]]. The critical startup rule is consumer-before-producer:
+1. Start PlayerProfileSessionService so it subscribes to PlayerAdmitted.
+2. Start MatchRuntimeService so it subscribes to RosterCompleted and ProfileLoaded.
+3. Start other adapters only after their dependencies are constructed and profile ownership exists.
+4. Start MatchArrivalService last so no admission event can be emitted before consumers are connected.
+
+MatchRuntimeService must wait for every durable roster member to be present and profile-loaded before MatchService.InitializeMatch/StartMatch.
+
+The MatchPlace shutdown design must explicitly address active reward/receipt operations before profile sessions are released. The current profile-session service releases on PlayerRemoving while MatchRuntimeService also routes PlayerRemoving to MatchService; this conflicts with RewardService granting every participant through session-bound PlayerDataService methods. See the lifecycle design for unresolved recovery options.
+
+No reward, disconnect, profile retention, timeout or partial-roster policy is selected here. No source implementation or verification was performed.
