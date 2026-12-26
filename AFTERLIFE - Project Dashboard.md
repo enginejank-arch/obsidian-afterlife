@@ -596,3 +596,10 @@ Added source [[83 - AFTERLIFE Current Source Static Re-Audit V1 Readiness Truth 
 The competitor Top 50 scan is complete: all 50 ranked positions, 44 distinct experiences after six repeats. The deeper evidence program remains open: full in-game store captures, 90-day update timelines, top-20 creator samples and 7/30/90-day repeat sampling.
 
 No implementation, tests, Studio/runtime, publishing, deployment or playtesting occurred.
+
+
+## 48. P0 profile persistence protocol deepening — 2026-12-26
+
+Added source [[84 - AFTERLIFE Profile Lease Protocol Ordered Persistence Queue Receipt Reward Idempotency and Shutdown Design]] and updated PlayerDataService contract/Profile Lease architecture. The protocol now defines acquisition-scoped tokens, per-user FIFO queue semantics, mutation/renew/release fencing, unknown-write verification, receipt/reward fingerprints, outbox acknowledgement, tombstone retention, mixed-version migration and one shutdown coordinator.
+
+Official Roblox guidance confirms ordered per-key retries, unknown write outcomes, non-yielding UpdateAsync callbacks, request queue limits and the 30-second BindToClose hard wait. Exact policy values remain owner decisions. No implementation or tests occurred.
