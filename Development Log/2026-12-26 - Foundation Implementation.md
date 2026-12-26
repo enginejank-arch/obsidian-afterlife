@@ -545,3 +545,18 @@ Added `04 - Research/26 - Profile Worker and Role Selection Fencing Static Revie
 - ROLE-006: the two-key role-history saga has no independent durable reconciler for abandoned Pending phases.
 
 Updated research index, dashboard, and Future Ideas. No game source files changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 9 — Objective capacity and reward replay static review
+
+Reviewed ObjectiveService, RewardService, PlayerDataService, MapLoader, MatchRuntimeService, LobbyService, and MapVoteService on game branch `main` at `5f756b938e37bebaab95fc9e590323c38f7ff552`.
+
+Created `04 - Research/27 - Objective Graph Capacity and Reward Policy Replay Static Review.md`.
+
+New finding OBJ-005: objective definition count, total dependency edges, per-node fan-in, and dependency depth have no explicit budgets. Individual dependency strings are bounded, but total graph complexity is not. Design a per-map budget and reject invalid authored graphs before publishing match state.
+
+New finding REWARD-003: RewardService recalculates grants on every settlement invocation, while RewardTransactions records only type and timestamp. If settlement is partial and RewardPolicy changes before retry, remaining users can receive a different policy revision from already-settled users. Freeze an immutable per-match reward manifest and persist/compare grant fingerprints.
+
+Reconfirmed without duplicating prior findings: MapVoteService cleanup remains disconnected from lobby closure; no-vote finalization leaves no map selection; MatchRuntimeService startup worker cancellation remains unresolved; closed lobby retention remains an owner decision.
+
+Vault updates are design/research documentation only. No game source changed. No tests, Studio, runtime simulation, playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
