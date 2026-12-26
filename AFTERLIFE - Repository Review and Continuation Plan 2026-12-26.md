@@ -882,3 +882,14 @@ Added source Research/67 and Research/68:
 The policy recommendations do not invent numeric values. Owner approval remains required before production use. The conservative pre-start roster-loss recommendation remains abort-to-return; no silent roster shrink.
 
 **Boundary:** no Lua implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — Inventory and gameplay transaction tuple reconciliation
+
+Added source Research/69 and updated the InventoryService, ResourceService, CraftingService and ShelterService vault contracts. The exact public mutation tuples now share stable status semantics and distinguish client request correlation from server-owned operation IDs. Crafting uses one atomic inventory transaction; shelter placement consumes a BuildableKit rather than charging recipe ingredients twice; compensation is prohibited while the original operation is uncertain.
+
+Numeric item/stack/weight limits, resource yields/respawns, recipe costs/timings, shelter reservation TTL and structure balance remain open owner-controlled values.
+
+**Boundary:** contract/design updates only; no source implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting.
