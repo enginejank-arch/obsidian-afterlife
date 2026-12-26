@@ -586,3 +586,12 @@ Current LobbyService constructor accepts ReadinessPolicy and validates it as nil
 The source returns StartToken to the server-side caller only. WaitingRoomServer must never return it to the client.
 
 The current ReadinessPolicy is marked Provisional in MultiplayerConfig. It is not owner-approved. A no-vote result leaves MapId nil and StartLobby returns MapSelectionRequired; no default map is selected automatically.
+
+
+---
+
+## Source reconciliation addendum — 2026-12-26
+
+Current source implements in-memory lobby membership, host succession, invitations, readiness, map selection, StartToken locking, transfer marking and backend-confirmed completion. The contract must explicitly distinguish process-local CompleteTransfer idempotency from durable MatchBackend state. Most lobby mutations do not accept expected LobbyRevision; only CancelStart uses an exact expected revision. Invitations are keyed by target UserId, so a new invite replaces the prior invite; expiry cleanup is lazy. StartToken has no local expiry. PlayerRemoving during Transferring removes local membership while the durable frozen roster remains unchanged. Destroy is shutdown-only and does not reconstruct lobbies after process restart.
+
+Target contract follow-up: define optimistic concurrency for settings/readiness/map mutations, single-pending-invite semantics, stale token recovery, and local lobby loss after server restart. Do not claim lobby persistence exists.
