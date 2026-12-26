@@ -314,3 +314,12 @@ The manifest compiler must reject unknown required service IDs, missing runtime 
 Required dependency failure is explicit: when a required prerequisite fails, its dependent required objectives fail with DependencyFailed. Optional objectives are excluded from the required chain. No dependent objective may remain permanently Locked because a prerequisite became Failed.
 
 Extraction readiness is distinct from individual escape. The final objective activates the extraction system; EscapeCoordinator and SurvivorStateService record individual escape outcomes.
+
+
+---
+
+## Trusted interaction and manifest compiler requirements — 2026-12-26
+
+Research/89 adds versioned InteractionDefinitions and ExtractionMarkers to the map manifest, while preserving MapLoader's current runtime folder schema. Every interaction references a stable map version, server-owned world instance, objective, action type, progress delta, source domain, role/tool/item requirement, phase, range/LOS and cooldown. Compiler checks unique IDs, resolved references, objective DAG validity, registered event sources and protected spawn/objective/extraction corridors.
+
+No map templates/assets are currently authored.
