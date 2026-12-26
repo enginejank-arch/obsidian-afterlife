@@ -17,6 +17,7 @@ This folder contains product proposals and production planning. A proposal, port
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 004]] — objective-state, character-readability, route-framing, impact, result, animation, and audio briefs.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Character Model Generation Batch 004]] — design-only Warden and survivor character model briefs; no meshes or Roblox imports created.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environment Landmark Model Generation Batch 005]] — design-only Floodgate Control House and Hollow Forest Research Outpost model-family briefs; no meshes or Roblox imports created.
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Shelter and Objective Prop Model Generation Batch 006]] — design-only shared/map-specific shelter kits and objective prop families; no meshes or Roblox imports created.
 
 ## Validation and evidence
 
