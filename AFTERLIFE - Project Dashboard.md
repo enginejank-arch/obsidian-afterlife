@@ -1032,3 +1032,17 @@ Added [[Architecture/2026-12-26 P0-I MatchPlace Bootstrap Event Wiring and Gamep
 ## 2026-12-26 — V1 blocking gate reconciliation
 
 Added [[Research/2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]] with consolidated G0–G9 release gates. Fresh source-tree review confirms no client/shared source, no authored map template binaries and no MatchPlace gameplay handoff. V1 remains not functional, operational or monetized. Source repository remains unchanged; no tests or playtests.
+
+
+## 15. Latest V1 status and P0-J source re-audit — 2026-12-26
+
+**V1 remains NOT functional, operational or monetized.** The latest static source pass confirms further P0/P1 gaps:
+- Profile locks lack unique lease-token/generation fencing and per-user serialized mutation ordering; release/shutdown errors can be hidden by local cleanup.
+- RewardService has no immutable result input or durable per-player grant delivery ledger and depends on missing RewardPolicy.
+- ObjectiveService lacks trusted interaction proof, dependency-failure propagation and per-player escape state.
+- MapLoader lacks MapVersion/manifest-hash provenance and deep marker validation.
+- Map voting lacks VoteId generation; stale delayed finalization can affect a newer vote, while zero votes leave MapId unset.
+- MatchRuntimeService does not recover pre-start roster loss or fence in-flight startup work at shutdown.
+- Prototyped client UI is not production client/shared source.
+
+See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] and the updated [[2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]]. The source repository remains read-only; no tests, Studio execution or playtesting occurred.
