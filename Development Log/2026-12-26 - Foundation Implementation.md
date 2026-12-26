@@ -172,3 +172,36 @@ No tests were run or created. All code remains unverified in Roblox Studio and m
 - Player profile persistence, economy, rewards, purchase receipt processing, and monetization products remain unimplemented.
 
 No tests were run or added. Source commits are not proof of Roblox runtime operation.
+
+
+## Persistence, objectives, rewards, and monetization — later 2026-12-26 commits
+
+| Component | Commit | Current boundary |
+|---|---|---|
+| ObjectiveService | `6cf95da`, `f66a4c3` | Server-owned objective graph, dependencies, idempotent interaction IDs, contributor counts, role-gated progress, escape state |
+| PlayerDataService | `f9bce70`, `9d04fb0`, `e05381d`, `0e0ae8d`, `2b60da9`, `7df1b51`, `18d454e`, `ca89dfc` | Versioned profiles, session lease, profile mutations, currency spending, cosmetic ownership/equip, idempotent reward and receipt ledgers, transient heartbeat tolerance |
+| PlayerProfileSessionService | `84a6a11`, `47ed454` | Lobby join profile loading; MatchPlace loading only after verified arrival; release on PlayerRemoving |
+| MonetizationService | `b4004e4`, `29a6842` | One ProcessReceipt owner, idempotent PlayerDataService grant, server gamepass checks, empty catalog until real IDs |
+| RewardService | `b4db724`, `68264c6` | Per-user idempotent reward orchestration with injected RewardPolicy; no reward values invented |
+| MatchRuntimeService | `0e761e9` | Waits for full roster arrival and all profiles before MatchService initialization |
+| MatchArrivalService completion event | `45c6cea` | Publishes full roster completion after durable arrival record is complete |
+| MatchPlace bootstrap profile/monetization | `ef28a47` | Wires PlayerDataService, profile session service, and receipt processor |
+| WaitingRoom bootstrap profile/monetization | `6e51586` | Wires profile sessions and receipt processor into lobby server |
+| WaitingRoomServer profile gate | `f6d4694` | Lobby actions require loaded profile session |
+| MatchService objective integration | `726cd63` | Match outcome evaluation reacts to completed objectives |
+
+## New production boundaries
+
+- ObjectiveService progress is server-only and requires trusted world-interaction validation before UpdateProgress. The current module does not implement distance/line-of-sight/tool checks or actual objective interactions.
+- MapLoader requires server-owned map templates under ServerStorage.AfterlifeMaps. No actual map assets are committed.
+- MatchService requires ObjectiveService, RewardService, and an explicit threat disconnect policy. The policy is not approved, so the MatchPlace runtime graph is not yet constructed.
+- RewardService requires a RewardPolicy. Reward amounts and contribution formulas are not invented.
+- MonetizationService is wired into both place bootstraps, but MonetizationCatalog is empty. No product/pass IDs or monetized grant definitions exist yet.
+- PlayerDataService persists profiles and transaction ledgers, but explicit migration modules, retention limits, backup/recovery tooling, and progression curve remain open.
+- MatchRuntimeService is committed but not yet wired into MatchPlaceBootstrap because reward policy, disconnect policy, and map assets are unresolved.
+- The initial transfer system still lacks safe missing-player retry for partial arrival.
+- Both published PlaceIds remain zero sentinels, so both bootstraps fail closed.
+
+## Current product status
+
+The codebase now has a substantially broader foundation, but it is not a functional V1. No testing was run or created. There are no human playtests before the V1 operational and monetization gate is met.
