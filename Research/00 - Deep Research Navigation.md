@@ -180,3 +180,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0 MatchPlace results, rewards and return lifecycle — 26 December 2026
 - [[Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecycle Reconciliation]] — source-aligned MatchPlace dependency/event order, readiness gates, pre-start roster loss, immutable result, durable reward outbox, individual escape and per-player return ledger. Proposed only; owner policy approval pending.
+
+
+## P1 map, threat, combat and individual escape — 26 December 2026
+- [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation]] — reconciles Research/70/91/98 with MapLoader and ObjectiveService: versioned map manifests, objective graph projection, threat counterplay, combat/survivor ownership and individual escape. Design only; no map assets or source implementation.
