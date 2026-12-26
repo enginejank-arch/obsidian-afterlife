@@ -192,3 +192,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P1 monetization, analytics, privacy and operations — 26 December 2026
 - [[Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations Reconciliation]] — refreshes receipt semantics, cosmetic-only fairness, empty catalog truth, Creator Hub event limits, retention cohort integrity, privacy, support and kill-switch design. Proposed only; no products/IDs/prices or source implementation.
+
+
+## P2 visual, animation, model, audio and VFX production — 26 December 2026
+- [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]] — consolidates asset lifecycle, gameplay-readability priorities, model/animation/audio/VFX production constraints and existing vault prototype status. Written specifications only; no binary assets or uploads.
