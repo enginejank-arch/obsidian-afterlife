@@ -22,6 +22,7 @@ This folder contains product proposals and production planning. A proposal, port
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Hazard and Threat Effect Model Generation Batch 008]] — design-only flood, blackout, structural shock, pressure-front, Warden Root Snare/sensory/Shadow Step, and shared hazard-state model/effect briefs; no production assets created.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Storytelling Route Framing and Interaction Affordance Model Generation Batch 009]] — design-only Forgotten Valley/Hollow Forest story clusters, route-framing kits and authoritative-state interaction affordance model families; no meshes or Roblox imports created.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Interior Modular Prop and Hardware Model Generation Batch 010]] — design-only ranger-station and research-outpost interior kits, shared hardware micro-kit, modular attachment/pivot vocabulary and damage-state applicability matrix; no meshes or Roblox imports created.
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Surface Decal Atlas, Aging Variants and Character Material Readability Batch 011]] — design-only static decal families, material-aging progression sheets and Warden/survivor silhouette readability review; no textures, meshes or Roblox imports created.
 
 ## Validation and evidence
 
