@@ -132,3 +132,11 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 - [[ObjectiveService - API Contract..]] — proposed 1.1 trusted progress and allowlisted domain event ingestion.
 - [[TrustedInteractionAdapter - API Contract]] — proposed 1.2 request-envelope signature; server resolves actual world instance.
 - [[../Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] — exact shared statuses, tuples and cross-domain sagas.
+
+
+## P1 threat/combat/survivor/escape exact contract reconciliation — 26 December 2026
+- [[ThreatService - API Contract]] — proposed 1.4 ability request/effect tuple and domain routing.
+- [[CombatService and SurvivorStateService - API Contract]] — proposed 1.3 effect/revive/participant transition tuples.
+- [[EscapeCoordinator - API Contract]] — proposed 1.2 individual escape tuple and trusted validation.
+- [[MatchService - API Contract..]] — proposed 1.8 canonical participant outcome and policy input.
+- [[../Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] — full ownership and tuple matrix.
