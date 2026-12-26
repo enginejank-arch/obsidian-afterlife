@@ -12,6 +12,13 @@
 - [[100 Future Roblox Game and Growth Opportunities]]
 - [[Player Retention Intelligence - Metrics and Playbook]]
 - [[Sources and Research Method]]
+- [[1,000 Visual Design Ideas for Roblox Experiences]]
+- [[1,000 Audio Design Ideas for Roblox Experiences]]
+
+## Visual and audio design libraries
+- 1,000 visual prompts across 25 categories, with a prototype scorecard for readability, distinctiveness, social value, accessibility and performance.
+- 1,000 audio prompts across 25 categories, with a scorecard for clarity, emotional fit, fatigue, accessibility, mobile mix and performance.
+- These are testable design hypotheses, not guaranteed viral mechanics or retention lifts.
 
 ## Evidence labels
 - **Verified:** stated by Roblox, YouTube, TikTok, or a named research firm.
