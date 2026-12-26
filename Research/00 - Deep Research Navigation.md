@@ -89,3 +89,7 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 - [[Products/AFTERLIFE Visual and Audio Product Specifications]] — updated acceptance criteria for threat-first visual hierarchy, contextual HUD, landmarks, spatial audio, cue contracts and audio fatigue controls.
 - [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — adds GameAnalytics 2026 benchmarks and independent social-coordination/match-fairness evidence.
 - [[Retention Data Dictionary and Instrumentation Blueprint]] — adds benchmark context and party/matchmaking instrumentation fields; no AFTERLIFE private values invented.
+
+
+## Decision-grade visual/audio/retention deep dive — 26 December 2026
+- [[2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]] — cross-modal event contract, product-by-product sequence and risk review, acceptance-test catalogue, testable retention hypotheses, cohort/event intake model, cosmetic proposal disposition and design-only work packages.
