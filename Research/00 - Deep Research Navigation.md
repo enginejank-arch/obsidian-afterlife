@@ -270,3 +270,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## Rainbow Friends update/creator evidence — 26 December 2026
 - [[Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh]] — first-party page snapshot, partial public CCU tracker, small community patch report and older verified creator sample; current 2026 creator sample remains Unknown.
+
+
+## Map catalog crosswalk table — 26 December 2026
+- [[Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions]] — enumerates all existing candidate items, recipes, resource nodes, shelter/buildable references, threat abilities and unresolved ID/definition gaps from Research/91 YAML.
