@@ -420,3 +420,11 @@ A small dated spot sample was captured from Roblox experience pages; these value
 Snapshot URLs: [99 Nights in the Forest](https://www.roblox.com/games/79546208627805/99-Nights-in-the-Forest), [Forsaken](https://www.roblox.com/games/18687417158/Forsaken), [DOORS](https://www.roblox.com/games/6516141723/DOORS).
 
 Method caveat: Roblox public page active-user counts are point-in-time and can vary between page responses; update timestamps only establish that the experience was updated, not what changed. Public visits do not reveal retention or revenue. This is a small spot sample, not completion of the Top 50 audit.
+
+
+---
+## 2026-12-26 — Qualitative community friction sample
+
+A separate small Reddit sample is summarized in [[AFTERLIFE Asymmetric Horror and Co-op Survival Community Friction]]. The recurring design prompts are: Forsaken players describe teamwork collapsing into isolated duels, role-specific balance disputes, skill-gap friction and repetitive chase loops; 99 Nights players describe camp clutter, resource hoarding and unclear task coordination, while other players describe family co-op and role-sharing as a positive; a small DOORS update thread illustrates that time pressure and encounter difficulty are interpreted differently by different players.
+
+This is self-selected anecdotal material, not representative sentiment. Do not convert vote counts or isolated posts into player-wide claims. Use it to generate design questions: can survivors make useful contributions together without voice? Are threat counterplay and survivor ability overlap readable? Can a player understand shared resource ownership and placement limits? Is there a meaningful tactical variation between rounds?
