@@ -29,6 +29,8 @@
 | Game registry | [[Games/README - Game Portfolio]] |
 | Shared systems and adoption | [[Shared Systems/README - Shared Systems Registry]] |
 | Project 001 design and requirements | [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]] |
+| Project 001 shared-system adoption | [[Games/Project 001 - AFTERLIFE/Adopted Shared Systems]] |
+| Project 001 decisions and risks | [[Games/Project 001 - AFTERLIFE/Decisions and Risks]] |
 | Architecture authority and source reconciliation | [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] |
 | Research evidence and synthesis authority | [[Research/00 - Research Authority and Evidence Map]] |
 | Product and asset lifecycle authority | [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] |
