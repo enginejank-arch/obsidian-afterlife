@@ -544,3 +544,12 @@ See source Research/82 for per-title URLs, event dates, pass details, creator ev
 - Epic Minigames' Christmas badge says purchased letters do not count, a positive earned-participation pattern.
 - Survive the Killer is reused from Research/74.
 - The curated Top 50 list contains 50 ranked positions but six repeated titles, so the completed audit covers 44 distinct experiences.
+
+
+---
+
+## Source re-audit after competitor Top 50 completion — 2026-12-26
+
+Source Research/83 rechecks the current 21-file Luau inventory and confirms the source baseline remains a partial server foundation: zero PlaceId sentinels, empty monetization catalogs, incomplete MatchPlace composition, JobId-only profile leases, no per-user ordered queue, departed-player reward/profile release conflict, no immutable match-results outbox, MatchBackend/repository ownership mismatch, final-escape boolean rather than individual escape state, bounded objective interaction ledgers and no trusted world interaction adapter. No client/shared source or map assets are present.
+
+The competitor title-level phase is complete: 50 curated rank positions, 44 distinct experiences after six repeats. Deeper store, update and creator sampling remains open. See Research/83 for exact findings and next sequence.
