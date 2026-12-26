@@ -1007,3 +1007,8 @@ Added [[Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern A
 ## 2026-12-26 — P0-F lobby/map source drift audit
 
 Added [[Architecture/2026-12-26 P0-F Lobby Configuration Map Vote and MapLoader Source Drift Audit]]. Current source was compared against the Vault contracts for MultiplayerConfig, LobbyPolicy, MapVoteService and MapLoader, with cross-checks to MatchService and MonetizationCatalog. The note records vote generation/no-vote behavior, map ID/version mismatch, template validation limits and provisional config. Source repository remains read-only; no tests, Studio execution or playtests.
+
+
+## 2026-12-26 — P0-G MatchService source drift audit
+
+Added [[Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect Source Drift Audit]]. This records exact MatchService constructor, phase, reward, disconnect and shutdown behavior and the remaining contract alignment. The canonical result aggregate and individual escape ownership remain design targets. Source remains unmodified; no tests, Studio execution or playtests.
