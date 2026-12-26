@@ -1,0 +1,161 @@
+# AFTERLIFE — EconomyService and ReceiptHandler API Contract
+
+**Version:** 1.0  
+**Status:** Proposed design contract — owner approval required; implementation pending  
+**Scope:** Cosmetic economy, entitlements, developer products, passes, receipts, durable grants and analytics  
+**Execution boundary:** Design only. No implementation, Studio execution, tests, playtests or deployment.
+
+## 1. Product philosophy
+
+AFTERLIFE is an asymmetric competitive survival horror experience. Monetization must support the project without selling victory, combat power, required survival resources or unfair role advantages.
+
+V1 proposal prioritizes survivor outfits, Warden/Disaster Controller cosmetic variants that preserve silhouette readability, emotes, lobby poses, banners, profile frames, victory/escape presentation, non-competitive shelter decorations and hub customization.
+
+No paid combat power, paid access to required objectives, pay-to-win upgrades or paid random reward system is approved by this contract.
+
+## 2. Ownership
+
+| Component | Sole responsibility |
+|---|---|
+| EconomyService (missing) | Product catalog, display metadata, entitlement queries, cosmetic grants and economy policy |
+| ReceiptHandler (missing) | One server-side MarketplaceService.ProcessReceipt owner |
+| PlayerDataService | Durable player profile and permanent ownership persistence; exact contract status must be confirmed |
+| InventoryService | Match-only inventory, not permanent purchased ownership |
+| RewardService (missing) | Match-earned reward calculation and idempotent match grants |
+| Shop client | Display catalog and request prompts; never grant ownership |
+| MatchService | Finalized match result; never grants paid purchases |
+
+Purchase receipts and match-earned rewards use separate idempotency namespaces and grant policies.
+
+## 3. Catalog model
+
+Each entry should include ProductKey, RobloxProductId or RobloxPassId, ProductType, Category, DisplayNameKey, DescriptionKey, IconAssetReference, AvailabilityState, GrantDefinitionVersion, GrantPayload, Repeatable, PriceDisplayPolicy, EligiblePlatforms, EffectiveFrom/EffectiveUntil and CatalogVersion.
+
+Never treat a hardcoded client price as authoritative where platform-managed or regional pricing applies. The server validates ProductId against its approved grant definition, not a client-supplied price.
+
+## 4. Product classes
+
+- **Permanent cosmetic/entitlement:** one-time ownership such as a cosmetic or profile presentation item. A game pass may be appropriate; ownership decisions remain server-authoritative.
+- **Repeatable developer product:** repeatable cosmetic token or non-competitive currency pack. Every receipt is separately identified by PurchaseId and granted once.
+- **Match-earned reward:** granted from finalized match results by RewardService using MatchId + UserId + RewardDefinitionVersion idempotency.
+- **Subscription:** deferred from V1 unless recurring benefits and sustainable support/content capacity are approved.
+
+## 5. ReceiptHandler singleton
+
+Exactly one server-side owner registers MarketplaceService.ProcessReceipt. No other script or service may overwrite the callback.
+
+Conceptual receipt flow:
+1. Receive Roblox receipt.
+2. Validate PlayerId, ProductId and PurchaseId.
+3. Resolve the product through the server-owned ProductId catalog.
+4. Load or recover the authoritative player profile.
+5. Check the durable receipt ledger for PurchaseId.
+6. If already granted, acknowledge without granting again.
+7. Otherwise apply the grant and record PurchaseId in one logical idempotent profile update.
+8. Confirm durable persistence.
+9. Only after durable grant confirmation return PurchaseGranted.
+10. If profile data is unavailable or grant persistence is uncertain, return NotProcessedYet so Roblox can retry.
+
+Unknown or retired products require a documented support/recovery policy; never silently grant arbitrary payloads.
+
+Receipt ledger fields: PurchaseId, UserId, ProductId, ProductKey, CatalogVersion, GrantDefinitionVersion, GrantStatus, GrantTimestamp, ProfileRevision and RecoveryMetadata.
+
+A receipt must never be marked granted before its benefit is durable.
+
+## 6. Pass entitlement handling
+
+Use server-side entitlement verification for ownership decisions. Client-side display is presentation only. Cache results only with documented refresh/invalidation. Handle unavailable, refunded or revoked states through platform-supported signals and a support policy. Never grant permanent benefits solely because the client reports ownership.
+
+## 7. Economy mutations and balances
+
+EconomyService owns the authoritative soft-currency ledger and catalog policy. Every mutation includes UserId, CurrencyId, Amount, Source/Sink, TransactionType, IdempotencyKey, ReasonCode, related MatchId/PurchaseId and ProfileRevision.
+
+Requirements:
+- Reject negative, non-finite or out-of-range amounts.
+- Never trust client balances or prices.
+- Prevent duplicate grants/spends with idempotency keys.
+- Use concurrency-safe profile updates.
+- Maintain an audit history sufficient for support/reconciliation.
+- Define caps, overflow, refund policy and migration before implementation.
+- Separate Robux purchases from earned soft currency.
+- Match services cannot directly edit persistent currency fields.
+
+## 8. Purchase UX and trust
+
+Show item, benefit, price and permanence/repeatability before prompting. Distinguish ownership from consumable currency. Avoid misleading countdowns, false scarcity and dark patterns. Do not interrupt combat or critical moments. Never make core play or required match participation depend on payment. Provide restoration and support paths. Cosmetics preserve gameplay silhouette and readability.
+
+## 9. Analytics and observability
+
+Track product impressions, prompt attempts, prompt completion/cancellation, receipt outcomes/retries, grant latency/failure, unique purchasers, payer conversion, revenue, ARPPU/ARPDAU, currency sources/sinks, average wallet balance, refunds/complaints, and cosmetic equip/use rates.
+
+Roblox Creator Analytics separates retention, engagement and monetization. Economy events support server-side source/sink tracking in published experiences; they are not sent from clients or Studio. Analytics are observational signals, not proof of causation. Do not place sensitive personal data in custom fields. Define schema, sampling, retention and access before implementation.
+
+## 10. API surface proposal
+
+EconomyService:
+- GetCatalogSnapshot(locale, platformContext)
+- GetProductDefinition(productKey)
+- GetEntitlementSnapshot(userId)
+- HasEntitlement(userId, entitlementKey)
+- GrantEntitlement(userId, entitlementKey, idempotencyKey, source)
+- ApplyCurrencyMutation(userId, currencyId, amount, transactionContext)
+- GetWalletSnapshot(userId)
+- GetTransactionStatus(userId, idempotencyKey)
+- Destroy()
+
+ReceiptHandler:
+- Start()
+- ProcessReceipt(receiptInfo) — internal callback only, never remotely callable.
+- GetReceiptStatus(userId, purchaseId) — server-side support/reconciliation.
+- Destroy() — only when lifecycle ownership can safely detach the singleton callback.
+
+Exact tuple shapes, retry behavior and profile transaction semantics must be reconciled with PlayerDataService and Bootstrap before implementation.
+
+## 11. Security and abuse boundaries
+
+Product IDs map to server-owned grant definitions. Clients cannot submit grant payloads, amounts, entitlement keys or receipt status. Prompt completion is not grant confirmation. All receipt processing is server-side and durable grants are idempotent. Internal errors/profile contents never reach clients. Rate-limit catalog/prompt requests. Log stable reason codes and correlation IDs, never secrets or full profiles.
+
+## 12. Future verification requirements — not authorized now
+
+When later authorized: duplicate receipt; retry after restart; profile datastore outage; concurrent purchases; unknown ProductId; retired item with outstanding receipt; grant persistence failure; already-granted PurchaseId; pass ownership unavailable/revoked; negative/oversized currency; duplicate match reward; catalog migration; forged client grant; mobile purchase interruption; refund/support reconciliation.
+
+No verification was performed.
+
+## 13. Future ideas register
+
+- Cosmetic collection index with presentation-only set effects.
+- Rotating free spotlight cosmetics.
+- Earnable premium-quality cosmetics through mastery.
+- Event cosmetics with permanent ownership and clear dates.
+- Post-match summary separating earned and purchased items.
+- Economy inflation simulator and currency sink planner.
+- Cosmetic preview room with mobile camera controls.
+- Ownership-aware bundles and duplicate prevention.
+- Support lookup by PurchaseId with strict operator permissions.
+- Product kill switch and catalog rollback manifest.
+
+## 14. Official Roblox references
+
+- Analytics: https://create.roblox.com/docs/production/analytics
+- Monetization overview: https://create.roblox.com/docs/production/analytics/monetization
+- Developer Products: https://create.roblox.com/docs/production/monetization/developer-products
+- Passes: https://create.roblox.com/docs/production/monetization/passes
+- Subscriptions: https://create.roblox.com/docs/production/monetization/subscriptions
+- Economy events: https://create.roblox.com/docs/production/analytics/economy-events
+- Data stores: https://create.roblox.com/docs/cloud-services/data-stores
+
+## 15. Status
+
+- [x] Fair monetization boundary documented.
+- [x] Catalog schema proposed.
+- [x] Receipt singleton and idempotent grant flow specified.
+- [x] Pass entitlement boundary specified.
+- [x] Currency mutation and audit requirements specified.
+- [x] Analytics requirements specified.
+- [ ] PlayerDataService contract reconciled.
+- [ ] ReceiptHandler ownership reconciled with Bootstrap.
+- [ ] V1 product catalog, prices and refund/support policy approved.
+- [ ] Implementation and verification authorized.
+- [ ] Production approval.
+
+AFTERLIFE — Sell identity and expression, never victory.
