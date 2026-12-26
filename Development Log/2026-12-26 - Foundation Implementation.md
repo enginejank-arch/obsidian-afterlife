@@ -509,3 +509,15 @@ Added `04 - Research/23 - Transfer Recovery and Lobby Commitment Static Review.m
 - LOBBY-006: voluntary leave/disconnect during Transferring changes in-memory membership while durable transfer roster stays frozen.
 
 Updated MatchBackend, LobbyService, MatchCoordinator contract addenda, dashboard, research index, and Future Ideas. No game source code changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete and unverified.
+
+
+## Match initialization and shutdown fencing static review — 2026-12-26
+
+Reviewed MatchService, MatchRuntimeService, PlayerProfileSessionService, PlayerDataService, WaitingRoomServer, and both place bootstraps.
+
+Added `04 - Research/24 - Match Initialization and Shutdown Fencing Static Review.md`:
+- MATCH-003: MatchService initialization can resume after Destroy and publish state; MatchRuntimeService can continue to StartMatch after Destroy.
+- SHUTDOWN-001: BindToClose cleanup discards service Destroy errors while profile lease releases may yield/fail without surfaced results or a shared deadline.
+- Reconfirmed SESSION-002 as existing, adding exact Player-bound worker token design requirements without duplicating its finding ID.
+
+Updated MatchService, MatchRuntimeService, PlayerProfileSessionService, Bootstrap contracts, dashboard, research index, and Future Ideas. No game source code changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete and unverified.
