@@ -403,3 +403,7 @@ This is research and proposal work only. It does not change approved design, res
 - [[Products/AFTERLIFE Visual and Audio Product Specification Pack]] — appended Creator Hub acceptance refinements for V-04, V-03, V-01/V-05, A-01, A-02 and A-04.
 
 **Evidence boundary:** actual AFTERLIFE D1/D7/D30 and private cohort tables remain unknown/not measured. Public platform data is not a substitute. The current project design-only restriction remains authoritative.
+
+
+## Q3 2026 discovery and cross-device research
+- [[Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]] — Q3 2026 Roblox recommendation update, organic RFY cohort boundary, device-mix/session benchmark caveats, and adaptive visual/audio QA implications.
