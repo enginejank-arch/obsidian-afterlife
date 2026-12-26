@@ -1,0 +1,101 @@
+# AFTERLIFE — ResourceService API Contract
+
+**Version:** 1.0  
+**Status:** Proposed contract — implementation pending  
+**System:** Match Gameplay / World Resources  
+**Dependencies:** Match context, MapLoader map context, InventoryService, Config, Clock
+
+## 1. Purpose and ownership
+
+ResourceService owns match-world resource node definitions, spawn state, availability, collection claims, respawn policy and resource-node snapshots. InventoryService remains the sole owner of player inventory contents. ResourceService never edits inventory tables. ObjectiveService owns objective progress; ResourceService may emit validated collection events but cannot complete objectives or declare winners.
+
+## 2. Resource definitions
+
+Each approved resource definition contains ResourceId, ItemId, MapId, NodeType, SpawnRegionId, SpawnCount, RespawnPolicy, RespawnDelayProfile, CollectionDuration, InteractionRange, RequiredTool, MaximumConcurrentClaims, and DefinitionVersion.
+
+Map manifests provide approved spawn regions and node identifiers. No client-supplied asset path, resource type or spawn coordinate is accepted.
+
+## 3. Node state model
+
+Proposed states: Inactive, Available, Claimed, Depleted, Respawning, Disabled.
+
+Allowed transitions:
+- Inactive → Available
+- Available → Claimed
+- Claimed → Depleted
+- Claimed → Available only after a definitive failed collection with no inventory grant
+- Depleted → Respawning → Available
+- Any non-terminal operational state → Disabled during match shutdown
+
+Each node has a stable NodeInstanceId scoped to MatchId and MapVersion. State changes increment a node revision. Stale claims are rejected.
+
+## 4. Collection transaction
+
+Conceptual operation: CollectResource(player, nodeInstanceId, requestId).
+
+Server validates:
+- Player is connected, admitted and eligible.
+- Player role and match phase permit collection.
+- Node belongs to the current MatchId/MapVersion and is Available.
+- Server-derived distance, line-of-sight and interaction constraints.
+- Required tool/item exists through InventoryService public API.
+- RequestId has not already been applied.
+
+The service claims the node before any yielding operation. It then requests the item grant through InventoryService using a stable idempotency key derived from MatchId, NodeInstanceId and collection generation. Only after the inventory grant is confirmed does the node become Depleted and the collection event become committed.
+
+If the grant is definitively rejected without mutation, release the claim and restore Available. If the outcome is Pending/uncertain, retain a recoverable claim and reconcile by idempotency key; do not respawn or allow another player to collect the same node. Duplicate requests return the original operation result.
+
+## 5. Respawn policy
+
+Respawn rules are map/config driven. The service must distinguish no-respawn, timed respawn and phase-gated respawn. No numeric delay, resource quantity or respawn rate is approved here. Match end cancels future respawns and cleanup is scoped to the current MatchId.
+
+## 6. API proposal
+
+- ResourceService.new(dependencies)
+- Initialize(matchContext, mapContext)
+- GetNodeSnapshot(nodeInstanceId)
+- GetResourceSnapshot(regionId)
+- CollectResource(player, nodeInstanceId, requestId)
+- GetCollectionStatus(matchId, requestId)
+- ApplyPhaseModifier(matchId, phase, configRevision)
+- GetReadiness(matchId)
+- DestroyMatch(matchId, reason)
+- Destroy()
+
+All snapshots are safe copies. Return tuples and stable reason codes must be finalized before implementation.
+
+## 7. Events and integration
+
+ResourceService may publish immutable events: ResourceCollected, NodeDepleted, NodeRespawning, NodeAvailable, CollectionRejected. Event payloads include MatchId, MapId, NodeInstanceId, PlayerUserId, ItemId, Quantity, node revision and operation ID. ObjectiveService consumes eligible events through a documented API; RewardService may use finalized match summaries only.
+
+## 8. Security and performance
+
+- Server owns node state and collection outcomes.
+- Never trust client distance, tool ownership, quantity or completion claims.
+- Rate-limit per-player interactions and validate request size.
+- Avoid one remote per node; use compact region snapshots and interest-based updates.
+- Bound active node counts, respawn work and per-frame processing.
+- Keep hidden/remote node state server-side where possible.
+- Never send internal inventory or profile records to clients.
+
+## 9. Recovery and verification requirements
+
+Persisting every transient node mutation is not required by this contract; match-world resources are runtime state unless a future design explicitly makes them durable. However, uncertain cross-service collection operations must reconcile while the server lives, and shutdown must not issue duplicate item grants.
+
+Future authorized verification should cover concurrent collection, duplicate request IDs, stale node revisions, player disconnect during collection, inventory capacity rejection, uncertain grant result, respawn generation, map isolation and cleanup.
+
+No testing or implementation was performed.
+
+## 10. Status
+
+- [x] Ownership boundary documented.
+- [x] Node state model proposed.
+- [x] Collection transaction and idempotency boundary proposed.
+- [x] Respawn and map-manifest dependencies documented.
+- [ ] Item catalog and map node manifests authored.
+- [ ] InventoryService API reconciled.
+- [ ] Numeric balance approved.
+- [ ] Implementation and verification authorized.
+- [ ] Production approval.
+
+AFTERLIFE — A resource node can be claimed once, and its item is granted once.
