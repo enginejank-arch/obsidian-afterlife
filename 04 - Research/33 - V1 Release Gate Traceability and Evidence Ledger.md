@@ -75,3 +75,8 @@ No overall completion percentage is asserted: the gates are dependent and not me
 ## Repository inventory correction — 2026-12-26
 
 The current game `main` tree at `c90ddd4e9efc713c04119c12132262f6cb5faf3f` contains **40 tracked files**, not 38: README, two Rojo mappings, two bootstraps, 19 server services, and 16 research documents (Research/00–15). Research/14 and Research/15 are newly present since the previous inventory. The latest commit adds Replay findings to Research/13; it does not alter gameplay source. All release-gate statuses and blockers in this ledger remain unchanged. A larger research library is not evidence of integration, platform configuration, operational observation, or V1 completion.
+
+
+## Repository inventory correction — 2026-12-26 (41 files)
+
+The current game `main` tree at `ca949969718a2d8956d2b64d8e67f91367edcc75` contains **41 tracked files**, not 40: README, two Rojo mappings, two bootstraps, 19 server service modules, and 17 research documents (Research/00–16). Research/16 adds a cross-platform data brief and 12 proposed future experiments. The latest commit changes only the Research/00 index. No gameplay source changed and all integration, configuration, operational, and monetization blockers remain. The experiment list does not authorize tests or playtesting.
