@@ -763,3 +763,14 @@ Updated [[Map Manifest and Objective Graph Design]] with stable candidate object
 Added [[AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff]] and source [Research/56](https://github.com/enginejank-arch/Afterlife/blob/main/Research/56%20-%20AFTERLIFE%20ObjectiveService%20Source%20Alignment%20Trusted%20Interaction%20Adapter%20and%20Candidate%20Map%20Graphs.md). Static review found that current ObjectiveService exposes UpdateProgress but not the contract's InteractWithObjective, lacks phase/spatial/line-of-sight validation itself, and has fixed per-player/per-objective interaction-ledger ceilings. Candidate graphs remain unapproved content proposals; no map assets or Lua source were created.
 
 **Boundary:** design/research only. No tests, Studio/runtime execution, publishing, deployment or human playtesting.
+
+
+---
+
+## 2026-12-26 — Resource, crafting and shelter transaction integration
+
+Updated InventoryService, ResourceService, CraftingService and ShelterService contracts to use one atomic inventory mutation boundary. ExpectedRevision is a concurrency precondition, not part of the semantic payload fingerprint. Resource collection uses node generations; craft commit consumes all inputs and grants all outputs at once; shelter placement consumes one BuildableKit and uses a linked compensation obligation only after definitive failure.
+
+Added [[AFTERLIFE Resource Crafting Shelter Transaction Handoff]] and source [Research/57](https://github.com/enginejank-arch/Afterlife/blob/main/Research/57%20-%20AFTERLIFE%20Resource%20Crafting%20Shelter%20Atomic%20Transaction%20Integration%20Design.md). All numeric catalogs, reservation TTLs and final public tuples remain design gates.
+
+**Boundary:** no Lua source modules were authored or modified; no tests, Studio/runtime execution, publishing, deployment or human playtesting.
