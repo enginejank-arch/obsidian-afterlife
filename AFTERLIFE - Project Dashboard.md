@@ -463,3 +463,14 @@ Added source research:
 Research/67 records the final-arrival RosterCompleted-before-PlayerAdmitted ordering, missing gameplay composition, pre-start roster-loss liveness gap, consumer-before-producer startup and one shutdown coordinator. Research/68 proposes versioned reward, disconnect and survivor-victory policies while keeping numeric values and owner approval explicit.
 
 No Lua implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting occurred.
+
+
+## 32. Inventory/resource/crafting/shelter API tuple reconciliation — 2026-12-26
+
+Added source [[69 - AFTERLIFE Inventory Resource Crafting and Shelter Exact Transaction Tuple Reconciliation]]. Updated the four vault service contracts with exact mutation/status tuples:
+- InventoryService: atomic ApplyInventoryTransaction and read-only GetTransactionStatus.
+- ResourceService: server-generated CollectionOperationId separated from client correlation ID.
+- CraftingService: non-consuming BeginCraft, atomic CommitCraft and stable operation status.
+- ShelterService: placement reservation/commit, BuildableKit consumption, repair and linked compensation.
+
+All consumers share Succeeded/AlreadyApplied/Rejected/Conflict/Pending/Unavailable semantics. Numeric limits, item quantities, recipe balance and reservation TTL remain unapproved. No source modules or tests were added.
