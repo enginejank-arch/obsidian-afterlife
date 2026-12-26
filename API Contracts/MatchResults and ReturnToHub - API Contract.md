@@ -1,0 +1,185 @@
+# AFTERLIFE — MatchResults and ReturnToHub API Contract
+
+**Modules:** MatchResultsService.lua (proposed), ReturnToHubCoordinator.lua (proposed)  
+**System:** Match Lifecycle / Results / Transfer Recovery  
+**Version:** 1.0  
+**Status:** Proposed design contract — implementation pending  
+**Authority:** MatchService remains the sole match-phase and winner authority. MatchResultsService owns immutable result construction/finalization. ReturnToHubCoordinator owns post-result return orchestration and recovery.
+
+---
+
+## 1. Purpose
+
+Define the boundary between a match reaching a terminal gameplay outcome, recording a canonical result, issuing durable rewards and returning eligible participants to the Waiting Room or approved recovery destination.
+
+This contract closes a gap between MatchService's Results/Returning phases, RewardService's immutable-result input and the existing LobbyService/MatchBackend transfer ownership.
+
+## 2. Single-owner boundaries
+
+- MatchService alone transitions match phases and determines the authoritative terminal outcome from validated gameplay service state.
+- MatchResultsService constructs, validates, freezes and exposes the canonical immutable result. It cannot choose a winner or change match phase.
+- RewardService calculates and grants match rewards from the finalized result; it owns reward idempotency.
+- PlayerDataService owns persistent profile mutation.
+- MatchRecordRepository owns durable match/transfer records and recovery state.
+- ReturnToHubCoordinator coordinates the post-result return using the approved transfer backend and source/destination contracts; it does not call TeleportService directly or write MatchRecordRepository internals.
+- LobbyService owns the source Waiting Room lobby state and group continuity.
+- MatchPlaceBootstrap owns destination service construction and lifecycle.
+- Analytics/telemetry adapters receive sanitized immutable events; they do not block result finalization.
+
+No parallel service may independently decide that a match ended or that a transfer completed.
+
+## 3. Canonical result envelope
+
+Proposed immutable result:
+- SchemaVersion and ResultDefinitionVersion.
+- MatchId, TransferId, MapId, MapVersion, ConfigVersion.
+- RosterRevision and the locked roster identifiers.
+- TerminalReason and WinnerSide (Survivors, Threat, Draw, Aborted, NoContest).
+- Start/end timestamps and phase-duration summary.
+- Per-player outcome: UserId, role, participation state, escape/survival outcome and approved contribution summary.
+- Objective summary with versioned objective IDs and terminal states.
+- Threat summary with archetype and bounded ability/event aggregates.
+- Resource/crafting/shelter summary using aggregates, not full event streams.
+- Disconnect/arrival/return status summary.
+- RewardDefinitionVersion reference; reward amounts are not client-supplied.
+- ResultRevision, finalized timestamp and integrity/correlation identifiers.
+
+Do not include chat, private messages, hidden survivor positions, raw profile data, receipt identifiers or unbounded client-supplied strings.
+
+## 4. Result lifecycle
+
+Proposed states:
+- Collecting — MatchService has reached a terminal gameplay condition and supplies final authoritative snapshots.
+- Validating — MatchResultsService checks schema, roster uniqueness, map/config versions and required domain summaries.
+- Finalized — canonical result is immutable and eligible for reward processing.
+- PendingRecovery — durable result persistence is uncertain; retry uses the same ResultId/MatchId.
+- Persisted — durable result record is confirmed.
+- Rejected — malformed or conflicting result; never invent a winner to recover.
+
+Finalization is idempotent by MatchId + ResultDefinitionVersion. A repeated finalize call returns the same result or stable conflict. No mutation is permitted after Finalized; corrections require an explicit versioned correction record with audit reason, not overwriting history.
+
+## 5. Proposed APIs
+
+MatchResultsService:
+- BuildCandidate(matchContext, terminalSnapshot) -> status, candidate.
+- ValidateCandidate(candidate) -> status, validationSummary.
+- FinalizeResult(candidate, operationId) -> status, immutableResult.
+- GetResult(matchId) -> status, immutableResult.
+- GetResultSnapshot(matchId, audience) -> safeSnapshot.
+- GetReadiness(matchId).
+- DestroyMatch(matchId, reason).
+- Destroy().
+
+ReturnToHubCoordinator:
+- BeginReturn(matchId, finalizedResultId, eligibleRoster, requestId) -> status, returnOperation.
+- GetReturnStatus(matchId, requestId) -> status, snapshot.
+- ReconcileReturn(matchId, requestId) -> status, snapshot.
+- HandlePlayerReturnOutcome(matchId, userId, outcome, correlationId).
+- CompleteReturn(matchId, requestId) -> status.
+- CancelReturn(matchId, requestId, reason) -> status.
+- DestroyMatch(matchId, reason).
+- Destroy().
+
+Exact tuple shapes, destination place identifiers and recovery outcomes require integration with MatchBackend, MatchRecordRepository and LobbyService before implementation.
+
+## 6. Finalization and reward ordering
+
+Required sequence:
+1. MatchService transitions to Results only after evaluating authoritative terminal conditions.
+2. MatchResultsService receives immutable snapshots from required domain services.
+3. Validate roster and all required result fields.
+4. Finalize one canonical result ID and persist/recover it through the designated durable record owner.
+5. RewardService receives that immutable result and grants each eligible participant using its stable MatchId/UserId/reward-version idempotency key.
+6. Record reward outcomes as Succeeded, Pending or Rejected; never treat Pending as granted.
+7. ReturnToHubCoordinator begins only after result state is durably recorded or explicitly recoverable and reward state has a durable reconciliation reference.
+8. Source and destination transfer owners reconcile each player's return outcome.
+9. LobbyService restores the approved private-party/public-lobby continuity policy only after authoritative return confirmation.
+10. MatchPlaceBootstrap cleans match-owned resources after durable result and return records are safe.
+
+A player leaving before reward completion does not cancel the durable reward. A failed return does not erase the result or cause a second reward grant.
+
+## 7. Return state and partial return
+
+Proposed operation states:
+- Prepared
+- Launching
+- Partial
+- Completed
+- Failed
+- PendingReconciliation
+- CancelledBeforeLaunch
+
+Each roster member has an independent return state:
+- Eligible
+- LaunchRequested
+- Arrived
+- Failed
+- Disconnected
+- ReconciliationRequired
+
+No partial roster is silently represented as Completed. Return-to-hub is a transfer operation with the same idempotency, reserved destination validation and durable per-player outcome discipline as initial lobby-to-match transfer.
+
+The owner must decide:
+- Whether returning players reunite in their original private group or a newly created lobby after partial departure.
+- What happens when the source lobby no longer exists.
+- How long to wait for a late return.
+- Whether failed players receive a safe fallback destination.
+- Whether a public match returns to public matchmaking or a fresh public lobby.
+
+Do not invent these policies or release lobby ownership based solely on a teleport call returning.
+
+## 8. Match summary and privacy
+
+Provide audience-specific snapshots:
+- Participant summary: own result, role, outcome, earned reward status and public match summary.
+- Public summary: approved map, duration band, broad result and non-sensitive highlights.
+- Support summary: sanitized operation IDs, phase transitions and per-player transfer status under strict authorization.
+- Never expose hidden roles, private player data or internal transfer credentials to other participants.
+
+## 9. Failure and recovery
+
+- Duplicate finalization returns the canonical result.
+- Result persistence timeout is Pending, not NotFound.
+- Reward failure does not roll back the result.
+- Return launch timeout is uncertain and must reconcile using the original request ID.
+- A single player's failure does not mark the entire roster returned.
+- Server shutdown preserves result, reward and return operation references for restart recovery.
+- Cleanup never deletes unresolved or partially returned records.
+- MatchService phase remains Results/Returning according to its own state machine; helper services cannot advance it independently.
+
+## 10. Operations and observability
+
+Record structured events for ResultCandidateBuilt, ResultFinalized, ResultPersisted, RewardBatchStarted, RewardGrantPending, ReturnPrepared, ReturnPartial, ReturnPlayerArrived, ReturnPlayerFailed, ReturnCompleted and ReturnReconciliationRequired.
+
+Include MatchId, ResultId, TransferId, operation IDs, schema/config versions, stable reason codes and timestamps. Do not log access credentials, secret tokens, full profiles or hidden gameplay information.
+
+## 11. Future verification requirements — not authorized now
+
+When separately authorized: duplicate finalization, invalid roster, conflicting winner snapshot, persistence timeout, server shutdown during result save, reward retry after result save, partial return, late arrival, deleted source lobby, player departure, duplicate return invocation, destination spoofing and privacy-safe result views.
+
+No tests, Studio execution or deployment are authorized or performed.
+
+## 12. Future ideas register
+
+- A post-match timeline that explains the key turning points without exposing hidden information from the live match.
+- Share cards with opt-in privacy controls and no hidden-role leakage.
+- A participant-facing reward breakdown with source and sink explanations.
+- A support incident view linking initial transfer, match, result, rewards and return.
+- Return preference presets for private groups, subject to explicit lobby policy.
+- A result correction ledger for support-approved error recovery.
+- A match highlight schema for creator clips and spectator-safe recaps.
+
+## 13. Status
+
+- [x] MatchService/result/reward/return ownership boundaries proposed.
+- [x] Canonical result envelope proposed.
+- [x] Finalization and reward ordering documented.
+- [x] Per-player partial-return state proposed.
+- [x] Privacy and recovery requirements documented.
+- [ ] MatchRecordRepository result/return record schema reconciled.
+- [ ] MatchBackend return API and LobbyService continuity reconciled.
+- [ ] Owner policies for partial return and party continuity approved.
+- [ ] Implementation and verification authorized.
+- [ ] Production approval.
+
+AFTERLIFE — A match is not complete until its result is durable and every player's return state is accounted for.
