@@ -214,3 +214,10 @@ A recipe that creates a shelter/buildable should create a server-defined Buildab
 - CancelCraft(player, craftOperationId, reason) -> status, craftOperationSnapshotOrNil, reason. Cancelled/AlreadyCancelled are terminal only before commit; a committed craft cannot be retroactively cancelled.
 
 CommitCraft submits every recipe input and output in one InventoryService ApplyInventoryTransaction. ExpectedRevision is refreshed on a definitive revision conflict without changing the stable CraftOperationId or semantic recipe payload. Pending/Unavailable is reconciled with the same ID.
+
+
+---
+
+## Crafting transaction and objective event boundary — proposed revision 1.3 — 2026-12-26
+
+Research/89 consolidates BeginCraft as a non-consuming preview and CommitCraft as one atomic InventoryService transaction for every input/output. Buildable recipes output a BuildableKit; ShelterService consumes one kit and never charges raw recipe ingredients again. Timed craft reservations require a separately approved reservation/expiry/cancellation/recovery protocol. ObjectiveService consumes only committed CraftCommitted events with stable fingerprints.
