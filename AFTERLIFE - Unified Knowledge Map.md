@@ -339,3 +339,7 @@ Current detailed static re-audit: [Research/83 — Source Static Re-Audit, V1 Re
 - [[Research/2026-12-26 Maximum Research Swarm Synthesis]] — consolidated research/productization workstream record.
 
 **Approval boundary:** AFTERLIFE monetization remains a proposal until the owner explicitly approves the scope and exact catalog. All shortlisted candidates are cosmetic/presentation only; critical gameplay information and competitive power remain free and unchanged.
+
+
+## Product research
+- [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — research-selected product candidates promoted from visual/audio audits; proposals only.
