@@ -41,13 +41,13 @@ The source repository has a separate prototype library. Prototype code is not in
 
 ## 4. Vault organization and integrity
 
-- Current Vault inventory: 354 tracked files / 316 Markdown documents / 38 SVG files / 0 Lua or Luau files across 14 top-level folders.
-- The 315-document pre-Wave-4 corpus has structural validation coverage through recursive 306-document baseline scans and targeted revalidation of later changes. Wave 4 added one review workboard and modified ten existing notes; all 15 changed/new documents received targeted wiki-link validation (227 links checked, zero broken or ambiguous). The complete 316-document corpus has not yet received a fresh full recursive scan.
+- Current Vault inventory (main @ 6d460711c872ccaaa41f9da839f71c010ae8f39a): 356 tracked files / 318 Markdown documents / 38 SVG files / 0 Lua or Luau files across 14 top-level folders; 94 Research Markdown documents.
+- The 315-document pre-Wave-4 corpus has structural validation coverage through recursive 306-document baseline scans and targeted revalidation of later changes. Wave 4 added one review workboard and modified ten existing notes; all 15 files changed in Wave 5 received targeted wiki-link validation (437 links checked, zero broken or ambiguous). The complete 318-document corpus has not yet received a fresh full recursive scan.
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
 - Four API contract files now have normalized canonical filenames; their former double-period paths remain compatibility stubs. Five `Untitled` paths are also retained compatibility stubs with active backlinks. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]].
-- Semantic authority: Waves 1–4 findings are recorded; the full 316-document semantic audit remains in progress. Current Git-tracked inventory is 354 files / 316 Markdown / 38 SVG. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
-- External URL/asset reachability, factual freshness, complete per-document semantic review and live Obsidian inventory/sync remain open; structural path/link integrity is validated for the 315-document pre-Wave-4 baseline plus targeted validation of all 15 changed/new Wave 4 documents; a fresh full 316-document scan remains open.
+- Semantic authority: Waves 1–5 findings are recorded; all 94 current Research Markdown documents have document-level dispositions, while the full 318-document semantic audit remains in progress. Current Git-tracked inventory is 356 files / 318 Markdown / 38 SVG. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
+- External URL/asset reachability, factual freshness, complete per-document semantic review and live Obsidian inventory/sync remain open; structural path/link integrity is validated for the 315-document pre-Wave-4 baseline plus targeted validation of all 15 changed/new Wave 4 documents; a fresh full 318-document scan remains open.
 
 ## 5. Project 001 development order
 
@@ -120,3 +120,8 @@ Canonical P0-B/P0-E continuation: [[2026-12-26 P0-K Canonical Profile Lease Muta
 - Conflicting early player-count proposals (5–9 and 8–12) are explicitly unresolved and require owner decision; neither is treated as approved.
 - 61 duplicate Lua/Luau copies have been removed from the vault. The Project 001 source repository remains the sole code location; its 36 prototype modules remain in `prototypes/` and are not thereby runtime-integrated.
 - See [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for filing, authority and redundancy rules.
+
+
+## Wave 5 Research disposition
+
+All 94 current Research Markdown documents have document-level dispositions in [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] (92 pre-existing documents plus the two Wave 5 review artifacts). This does not complete claim-level evidence verification or the full-vault semantic audit.
