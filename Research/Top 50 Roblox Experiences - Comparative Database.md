@@ -553,3 +553,22 @@ See source Research/82 for per-title URLs, event dates, pass details, creator ev
 Source Research/83 rechecks the current 21-file Luau inventory and confirms the source baseline remains a partial server foundation: zero PlaceId sentinels, empty monetization catalogs, incomplete MatchPlace composition, JobId-only profile leases, no per-user ordered queue, departed-player reward/profile release conflict, no immutable match-results outbox, MatchBackend/repository ownership mismatch, final-escape boolean rather than individual escape state, bounded objective interaction ledgers and no trusted world interaction adapter. No client/shared source or map assets are present.
 
 The competitor title-level phase is complete: 50 curated rank positions, 44 distinct experiences after six repeats. Deeper store, update and creator sampling remains open. See Research/83 for exact findings and next sequence.
+
+
+---
+
+# Direct horror competitor 90-day timeline and creator sample — 2026-12-26
+
+Source Research/94 adds a 90-day timeline (Sep 27–Dec 26) for 10 direct horror/survival competitors and a dated creator discovery sample. Key patterns:
+- 99 Nights: biweekly seasonal quests/building and rescue.
+- DOORS: October feature/event content followed by maintenance and a major-floor gap.
+- Pressure: November daily mode/QoL, On The Air and Frozen Echoes.
+- Forsaken: Halloween modes/maps, Thanksgiving, winter event and Stalker.
+- Dandy's World: weekly quests/skins, 1.0 and Christmas event.
+- Piggy: Halloween, Winter Update, Season 10 and Silvy side chapter.
+- Evade: special-round collaboration and winter event.
+- Rainbow Friends: Chapter 3 release evidence conflicts with version tracker.
+- The Mimic: many version publishes but little public change detail.
+- Survive the Killer: frequent small publishes plus seasonal map/event content.
+
+Creator sampling remains incomplete; no private retention or revenue is inferred. See Research/94 for URLs, confidence and title-level implications.
