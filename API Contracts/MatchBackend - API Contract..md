@@ -553,3 +553,28 @@ The attempt-index/MatchId-record design in MatchRecordRepository v1.0 is not par
 For legacy records that lack StartAttemptId/TransferId, do not invent a destructive migration. Preserve and read them through the compatibility layer until an approved migration plan exists.
 
 No source implementation, tests or runtime verification are implied.
+
+
+---
+
+## Exact transfer tuple and state addendum — proposed 1.3
+
+**Status:** Proposed; owner approval pending.
+
+The public facade must distinguish the following aggregate outcomes: Prepared, LaunchClaimed, LaunchUnknown, Launched, Partial, Completed, FailedAll and RecoveryRequired. Existing source states are not equivalent to this full vocabulary.
+
+ReconcileTransfer returns a strict status/snapshot/reason tuple:
+- Completed, snapshot, nil
+- NotLaunched, snapshot, nil — only when durable evidence proves no launch claim/invocation could have occurred
+- Launched, snapshot, nil
+- Partial, snapshot, nil
+- Pending, snapshotOrNil, reason — includes LaunchUnknown and unresolved recovery
+- FailedAll, snapshot, nil — only after a durable all-current-attempts-failed barrier
+
+RetryFailedPlayers may retry only a player with a durable definitive failure for the exact current PlayerTransferAttemptId and no ArrivalVerified fact. Aggregate Pending/LaunchUnknown is never sufficient retry evidence. Per-player retry preserves MatchId, TransferId and ReservedServerId and creates a new PlayerTransferAttemptId.
+
+RecordArrival persists an attempt-scoped arrival envelope and returns Accepted/DuplicateAccepted/Pending/Rejected. ArrivalVerified is monotonic. GetMatchRecord returns a sanitized authoritative snapshot and distinguishes Pending, confirmed NotFound, Conflict and UnsupportedSchema.
+
+TeleportInitFailed must be correlated with its TeleportOptions argument and exact per-player attempt identity. Stale events are diagnostic-only. A thrown TeleportAsync or failed DataStore response remains uncertain until durable evidence resolves it.
+
+See [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] for the full tuple proposal and source gaps.
