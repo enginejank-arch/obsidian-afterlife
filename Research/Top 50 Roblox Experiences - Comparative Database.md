@@ -418,3 +418,27 @@ See source Research/77 for per-title URLs, event evidence, shop examples, creato
 - Blade Ball's large Developer Product count is a secondary catalog count, not a verified inventory of unique purchase types.
 - Rainbow Friends' Chapter 3 date/channel evidence does not prove that a similarly named third-party experience is the official main game.
 - Public CCU, visits, favorites and video views do not reveal private retention or revenue.
+
+
+---
+
+# Dated title-level audit batch 6 — curated ranks 26–30 — 2026-12-26
+
+| Rank | Title | Official page/update snapshot | Shop evidence | Creator evidence | Caveat |
+|---:|---|---|---|---|---|
+| 26 | The Strongest Battlegrounds | Official page updated Dec 26; 19.9B+ visits; ~120K active snapshot; major move/destruction update in creator coverage | Secondary Dec 25: 8 pass records, 7 on sale, 1,593 Robux; includes WIP skill-set early access; random emote/spin products in older snapshot | STUD Dec 22: 233.9K; VineCoz Dec 24: 25.2K | Update details from creators, not official patch notes |
+| 27 | Shindo Life | Official page Build 252; Nov 29 update; 2.7B+ visits and ~1.9K–3.7K active snapshots | Secondary Dec 26: 16 passes, 15 on sale, 6,378 Robux; extra slots, spin/currency multipliers | Raf_Dev Nov 29: 28.5K | Written developer patch notes incomplete |
+| 28 | All Star Tower Defense [OG] | Official listing [OG]; Dec 25 update timestamp; 8.0B visits, ~1.0K–1.5K active | Secondary: 6 passes, 175–1,200 Robux; 3x game speed and Shiny Hunter | No grounded December sample | Patch details and creator sample missing |
+| 29 | Tower Defense Simulator | Official page v2.25.0; 5.2B visits; 28K–50K active snapshots; Christmas Incident | Secondary Dec 26: 24 passes on sale, 17 towers; most towers have free unlock routes, some seasonal Robux-only | Official trailer Dec 21: 191.3K; SebasDark25 Dec 25: 68.3K; ZowserTDS Dec 25: 21.4K | Price optimization and moving CCU |
+| 30 | Pet Simulator 99 | Official BIG Games updates 105–107 Dec 5/12/19; 2.8B visits, ~76K active | Secondary Dec 21: 13 passes on sale, 175–3,250 Robux; odds/drop/automation/capacity advantages | Nightfoxx Dec 19 stream ~66K; Sashamingon Dec 12 stream | Full paid prompt inventory not captured |
+
+See source Research/78 for per-title sources, update dates, pass details, creator samples and AFTERLIFE design implications.
+
+## Batch 6 maintenance notes
+
+- The Strongest Battlegrounds explicitly discloses randomized emote/spin rewards; older product catalog evidence needs item-level recheck before any policy classification.
+- Shindo Life Build 252 fan notes are incomplete; only confirmed official page details and clearly labeled creator showcase claims are used.
+- All Star Tower Defense currently appears as [OG]; do not conflate it with separate ASTD-branded experiences.
+- TDS tower passes are not all Robux-only; most have level/currency/event unlock routes. Several seasonal towers are currently listed as Robux-only.
+- Pet Simulator 99's official updates emphasize RNG, but paid product-by-product odds and regional disclosures still need direct prompt-level audit.
+- Public CCU, visits, favorites, average playtime and creator views do not reveal private retention or revenue.
