@@ -158,7 +158,11 @@ Returns the canonical record for source-side reconciliation.
 
 "GetByMatchId(matchId)"
 
-Returns the canonical record for destination admission.
+Returns the canonical record for trusted internal lookup.
+
+"GetMatchForArrival(matchId, transferId)"
+
+Returns the canonical record only when the attempt index is Committed, the match record is valid, and MatchId/TransferId match exactly. It must return Pending while the staged commit is incomplete and Conflict for mismatched identifiers. This is the destination admission lookup used by MatchArrivalService.
 
 "ClaimLaunch(matchId, transferId, expectedRevision)"
 
