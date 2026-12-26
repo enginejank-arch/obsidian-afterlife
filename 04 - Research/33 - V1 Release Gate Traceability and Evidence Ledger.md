@@ -1,0 +1,72 @@
+# AFTERLIFE — V1 Release Gate Traceability and Evidence Ledger
+
+Date: 2026-12-26  
+Source baseline: `enginejank-arch/Afterlife` `main` at `9733b942f10268550db2de0096c1ddced47c277f`  
+Vault baseline: `research/phase-1-foundation`  
+Method: static reconciliation of the V1 gate, source-to-runtime matrix, API contracts, research reviews, and current GitHub tree.  
+No runtime, Studio, test, or playtest evidence collected.
+
+## Purpose
+
+Translate the V1 Operational and Monetization Gate into a traceable evidence ledger. A source file or design contract is not proof that a system is integrated or operational. Every gate must remain in its own status until evidence exists.
+
+## Gate status summary
+
+| Gate area | Current evidence | Current status | Blocking evidence / work |
+|---|---|---|---|
+| Repository and source control | 38 tracked files: README, two Rojo mappings, two bootstraps, 19 server services, 14 research docs | Source-authored / Static-reviewed in reviewed areas | Source inventory does not prove place integration or V1 completeness |
+| Waiting Room | Bootstrap constructs LobbyService, MapVoteService, PlayerDataService, profile sessions, monetization, backend, coordinator, and WaitingRoomServer | Source-authored; statically reviewed | Real PlaceId/configuration, client UI, operational observation, unresolved lifecycle policies |
+| MatchPlace admission | Bootstrap constructs backend, profile data/session, arrival admission, and receipt service | Source-authored; partially composed | Gameplay composition root absent; admission chain is not a playable match |
+| Match gameplay | MatchService, ObjectiveService, MapLoader, RewardService, MatchRuntimeService, RoleService, RoleHistoryStore modules exist | Source-authored; not integrated in MatchPlace bootstrap | Full composition, approved policies, map content, threat kits, survivor systems, UI, recovery |
+| Map/content | MapLoader expects ForgottenValley and HollowForest template hierarchies | Designed/source-dependent; content unverified | No tracked map models/manifests, objective/resource/shelter content, or complete spawn-capacity contract |
+| Transfer and recovery | MatchBackend/Coordinator/Arrival source and multiple static reviews | Source-authored; static-reviewed | Durable operator queue, lease-token fencing, restart reconciliation, ambiguous launch disposition, late callback monotonicity |
+| Profile persistence | PlayerDataService and PlayerProfileSessionService source exist | Source-authored; static-reviewed | Unique durable lease token/generation, worker fencing, schema/ledger entry validation, bounded storage, migration/recovery |
+| Rewards and outcomes | RewardService and MatchService source exist | Source-authored; static-reviewed | Approved RewardPolicy/DisconnectPolicy, immutable settlement manifest, per-player settlement status, integrated outcome lifecycle |
+| Monetization | MonetizationService receipt handler exists; catalog is intentionally empty | Receipt infrastructure source-authored; not monetized | Real product/pass IDs, approved versioned grant schema, grant fingerprint, UI, entitlement application, support/refund/reconciliation |
+| Operations and player protection | Some logging and bounded retry behavior exists in source | Partially designed/source-authored | Operational health signals, durable incident queue, moderation/reporting, exploit response, privacy/retention and support procedures |
+| Mobile, PC, accessibility | Product requirement documented | Designed; unverified | Client UI, input implementations, accessibility and device-specific integration |
+| Platform configuration | Config contains intentional PlaceId sentinels and startup guards | Not platform-configured | Owner-supplied published LobbyPlace/MatchPlace IDs, real Creator Hub product IDs, settings and permissions |
+| Human playtesting | V1 gate explicitly says not achieved | Not authorized | User's complete functional + operational + monetized V1 condition and explicit authorization |
+
+## Evidence classification rules
+
+- **Designed:** requirement or intended behavior exists in a document.
+- **Source-authored:** code exists in the repository.
+- **Static-reviewed:** source was inspected without execution.
+- **Integrated:** dependencies are instantiated and connected by the correct place bootstrap.
+- **Platform-configured:** real published place/product IDs and platform settings are supplied.
+- **Operationally observed:** actual published Roblox operation is evidenced under an authorized process.
+- **Playtest-authorized:** owner explicitly opens the human playtest phase after the V1 gate.
+- **Verified:** evidence supports the exact claim and scope.
+- **Unverified:** evidence is absent, incomplete, or not authorized to obtain.
+
+A single module can be Source-authored and Static-reviewed while its feature remains Not integrated, Not platform-configured, and Operationally unverified.
+
+## Critical sequencing dependencies
+
+1. Resolve owner decisions and approved policies before finalizing behavior: AI threat fallback, threat/survivor disconnect and rejoin, no-vote fallback, map selection, reward policy, retention/shutdown behavior, and any scope changes.
+2. Complete authored content contracts and map manifests before integrating MapLoader/ObjectiveService.
+3. Define trusted server adapters and shared survivor systems before calling objectives or match lifecycle playable.
+4. Integrate RoleHistoryStore/RoleService, MapLoader, ObjectiveService, RewardService, MatchService, and MatchRuntimeService in MatchPlace only after policies and dependencies are approved.
+5. Establish durable recovery ownership for transfer, profile lease, role-history saga, outcome cleanup, and reward settlement.
+6. Complete client UI, accessibility, mobile/PC interaction, moderation, telemetry, support, and privacy operations.
+7. Configure real platform IDs and products only after approved configuration and fulfillment contracts.
+8. Keep the playtest gate closed until the entire V1 is fully functional, operational, and monetized, then obtain explicit authorization.
+
+## No-testing directive
+
+This ledger is not a test plan and does not authorize testing. The user instruction remains:
+
+- No testing.
+- No Studio sessions.
+- No runtime simulations.
+- No human playtesting before complete functional, operational, monetized V1 and explicit authorization.
+- No publishing or deployment.
+
+Research/09's future playtest framework remains deferred. The existence of a future verification requirement does not permit performing it now.
+
+## Current conclusion
+
+The current repository contains a meaningful multiplayer and persistence foundation, but the V1 gate is not achieved. MatchPlace gameplay composition, map assets and objective content, core survivor/threat systems, client UI, approved reward/disconnect policies, real platform configuration, full monetization, and operations readiness remain incomplete or unverified.
+
+No overall completion percentage is asserted: the gates are dependent and not meaningfully additive. No code source changes or runtime validation are part of this document.
