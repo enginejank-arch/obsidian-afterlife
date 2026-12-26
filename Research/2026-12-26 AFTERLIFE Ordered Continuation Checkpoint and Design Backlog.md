@@ -362,3 +362,20 @@ Added [[Architecture/2026-12-26 P0-I MatchPlace Bootstrap Event Wiring and Gamep
 Added [[Research/2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]] consolidating G0–G9 from published configuration through human playtest authorization. Fresh recursive source-tree review confirms 19 server service modules, two bootstraps, no src/client/src/shared, no authored map template binaries, only YAML map/catalog drafts and encounter-flow documents. MatchPlaceBootstrap has no RosterCompleted consumer and no gameplay runtime composition. P0-H and P0-I are now explicit release blockers. No source implementation, tests or runtime execution.
 
 **Next ordered work:** resolve the safe transfer-recovery design and durable roster-to-runtime handoff; continue remaining persistence and service/API drift; keep each gate evidence-backed and owner decisions Pending until actually approved.
+
+
+## 15. P0-J continuation — profile/reward/objective/map/vote re-audit
+
+Created [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] after a fresh static read of PlayerDataService, PlayerProfileSessionService, RewardService, ObjectiveService, MapLoader, MapVoteService, WaitingRoomServer, MatchRuntimeService and MatchPlaceBootstrap.
+
+Newly confirmed:
+- Player profile locks are JobId-only, without distributed lease-token/generation fencing; mutations are not serialized through a per-user FIFO queue; cache publication can follow asynchronous completion order.
+- Profile release and shutdown ignore durable failures after local state is cleared; in-flight profile loading can race player removal.
+- RewardService requires absent RewardPolicy, accepts mutable snapshots, has no immutable-result input or durable grant-delivery ledger, and cannot reliably grant after a participant's profile session is gone.
+- Objective progress trusts its server caller's amount/interaction ID without a bound trusted interaction proof; RequiredPlayers counts lifetime contributors; failure propagation is incomplete; escape is team-level only.
+- MapLoader does not consume/pin versioned manifests or content hashes and does not deeply validate marker schemas.
+- MapVoteService/WaitingRoomServer lack vote-generation correlation; stale delayed finalization can target a replacement vote, and no-vote finalization leaves the lobby MapId unset.
+- MatchRuntimeService has pre-start roster-loss, kick-only failure and async shutdown fencing gaps.
+- Source prototypes under prototypes/ do not count as production src/client or src/shared implementation.
+
+**Next order:** reconcile one canonical PlayerDataService/ProfileSession lease-and-queue contract; reconcile immutable result/reward/return with RewardService; complete trusted objective proof and individual escape; pin MapLoader to versioned manifest provenance; reconcile VoteId/no-vote invariants; extend MatchPlace lifecycle abort/recovery. Re-evaluate G0–G9 after each design milestone. No source files changed and no tests/runtime work performed.
