@@ -93,3 +93,28 @@ Do not make a custom hidden-text channel or unfiltered chat to implement asymmet
 ## No-testing constraint
 
 This page is research/design only. No chat or voice features were enabled, no settings were changed, and no runtime validation was performed.
+
+
+## Platform-integrated chat roadmap update — 2026-12-26
+
+Official Roblox Creator Docs now specify that any player-to-player back-and-forth communication within 60 seconds is chat and must use TextChatService. This includes team chat, radios, phones, direct messages, and custom messaging surfaces. Player-editable public text that is not chat must be filtered and rate-limited to at least one minute per player.
+
+The platform-integrated chat guide states that platform-integrated chat will be required for all games starting May 2027. When enabled:
+- Roblox renders messages through native chat UI.
+- Message text is not available to game code.
+- Custom chat UI must use native TextChannelWindow.
+- Chat-triggered commands must use TextChatCommand.
+- Preset gameplay phrases/chat wheels are moving to Quick Words by May 2027.
+
+AFTERLIFE design consequences:
+- Do not parse player chat to trigger objectives, commands, team abilities, or gameplay effects.
+- Do not create custom radio, phone, team text, or DM systems outside TextChatService.
+- Do not build moderation or analytics features that depend on reading chat content.
+- Use nonverbal pings, fixed game-authored callouts, objective markers, threat warnings, and role-authorized game state for tactical coordination.
+- Design any future chat customization to remain compatible with platform-integrated chat.
+- Treat May 2027 as a V1 compatibility requirement, not a distant optional enhancement.
+
+Official sources:
+- https://github.com/Roblox/creator-docs/blob/main/content/en-us/chat/guidelines.md
+- https://github.com/Roblox/creator-docs/blob/main/content/en-us/chat/platform-integrated-chat.md
+- https://github.com/Roblox/creator-docs/blob/main/content/en-us/chat/quick-words.md
