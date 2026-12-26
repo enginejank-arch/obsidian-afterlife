@@ -685,3 +685,8 @@ Vault-only research additions:
 - [[Research/2026-12-26 Maximum Research Swarm Review and Work Package Register]] — vault-only multi-lens synthesis and next research queue.
 
 The original 1,000-item visual/audio banks and heuristic audits remain intact. All new selections are proposals. The existing design-only boundary and owner-approval gates remain unchanged.
+
+
+## 54. P1 threat/combat effect ownership and exact tuples — 2026-12-26
+
+Added source [[90 - AFTERLIFE Threat Ability Combat Effect and Individual Escape Integration Contract]]. The design consolidates ThreatService ability lifecycle, server-generated effect envelopes, CombatService/SurvivorStateService tuples, individual EscapeCoordinator validation and identifies MapHazardService as a missing environmental-state owner. ThreatService must route effects and never directly mutate health, structure health, objective completion or participant state. No implementation/tests occurred.
