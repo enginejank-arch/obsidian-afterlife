@@ -121,3 +121,8 @@ Research/40 and the MapLoader API Contract define design-only acceptance evidenc
 ## Role-history recovery evidence addendum — Wave 24 — 2026-12-26
 
 Research/41 and the RoleHistoryStore API Contract define design-only controls for the durable two-key role selection saga. New ROLE-008 and ROLE-009 cover permissive malformed-record normalization and operations resuming after service destruction. Existing ROLE-005 is refined with ClaimToken/ClaimGeneration fencing; ROLE-006 requires independent Pending-claim discovery; ROLE-002 requires terminal MatchId uniqueness evidence instead of immediate deletion. RoleHistoryStore/RoleService remain Source-authored, not Integrated into MatchPlace, and Operationally unverified. No implementation or tests were performed.
+
+
+## Transfer recovery evidence addendum — Wave 25 — 2026-12-26
+
+Research/42 adds TRANSFER-007: a delayed TeleportAsync error path may regress a Completed transfer to Pending because the transform checks StartToken but not terminal State or complete arrival evidence. The contract requires Completed/Arrived monotonicity, token/generation-fenced per-user retries, attempt-level dispatch records, and durable recovery discovery independent of local watchers. TRANSFER-002/003/006 and ARRIVAL-002 are refined, not duplicated. All remain source-authored/static-reviewed design blockers; no implementation, tests, runtime observation, or playtesting occurred.
