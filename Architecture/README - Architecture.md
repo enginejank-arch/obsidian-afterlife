@@ -117,3 +117,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P0-C exact gameplay transaction tuple reconciliation — 26 December 2026
 - [[Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] — normalizes Inventory/Resource/Crafting/Shelter/Objective/Interaction tuples and corrects BuildableKit placement handoff. Proposed only.
+
+
+## P1 threat/combat/survivor/escape exact tuples — 26 December 2026
+- [[Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] — normalizes ability/effect, participant, revive and individual escape tuples and policy ownership. Proposed only.
