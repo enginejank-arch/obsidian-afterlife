@@ -1,11 +1,9 @@
-<!-- ARCHIVED / SUPERSEDED: Historical MatchService v1.0 draft. Canonical current contract: `MatchService - API Contract v1.1.md`. Do not use this draft as the active source-of-truth. Its implementation-pending status, dependency list, phase flow, and testing checklist are historical and are not current authorization. See `04 - Research/20 - Match Outcome and Cleanup Integrity Static Review.md`. -->
-
 AFTERLIFE — MatchService API Contract
 
 Module: MatchService.lua
 System: Multiplayer Foundation
 Version: 1.0
-Status: Proposed contract — implementation pending
+Status: Source-authored module exists; static review in progress; MatchPlace integration incomplete
 Depends on: MultiplayerConfig.lua, RoleService.lua
 
 ---
@@ -385,19 +383,119 @@ Test at minimum:
 17. Implementation Status
 
 - [x] API contract documented.
-- [ ] MatchService module authored.
-- [ ] Match state machine implemented.
-- [ ] Phase timers implemented.
-- [ ] ObjectiveService integration completed.
-- [ ] RoleService integration completed.
+- [x] MatchService source module authored (not runtime-verified).
+- [x] Match phase state machine source-authored (integration and policy reconciliation incomplete).
+- [x] Phase timer source-authored (operational behavior unverified).
+- [~] ObjectiveService source integration exists; trusted interaction adapters and phase gates remain incomplete.
+- [~] RoleService source integration exists; durable claim recovery and MatchPlace composition remain incomplete.
 - [ ] Disconnect policy finalized.
-- [ ] Victory conditions implemented.
-- [ ] Results integration completed.
-- [ ] Multiplayer tests completed.
+- [~] Basic escape and survivor-count outcome paths source-authored; incapacitation and full map outcome policies remain incomplete.
+- [~] RewardService call path source-authored; durable settlement recovery and return flow remain incomplete.
+- [ ] Future verification gate — not authorized or performed.
 - [ ] Approved for production.
 
-Important: This is a proposed API contract. It does not claim that MatchService.lua exists or has been implemented or tested.
+Important: MatchService.lua exists as committed source. This contract does not claim runtime integration, Studio execution, operational readiness, or production verification. No tests were run.
 
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+## 18. Source reconciliation and lifecycle hardening — Wave 29 (2026-12-26)
+
+Reviewed current game main source:
+- MatchService.lua blob `81c9bb8f67cd159eed530d6d357f818d2c0f76f6`
+- MatchRuntimeService.lua blob `f5f758f3478aa0b71145fe420d28b94d79080246`
+- RoleService.lua blob `4066f18cebda284f7454a3d0e035ac3d2450052f`
+- RoleHistoryStore.lua blob `7115464b6ed993e3a9017a5c3a8e4db6b6771857`
+- MapLoader.lua blob `2fa886737fa2f2d3658de8d5389171ae3b9bcc10`
+- ObjectiveService.lua blob `6cf58331294e03b98fd484dea1b0fa542c2a438e`
+- RewardService.lua blob `e0ff47e3291d6496f44963cdd706b6e1a11c5de7`
+- MultiplayerConfig.lua blob `3cacff933d2cc41a58e73092adb052ab102d9a58`
+
+### Implemented source behavior (not operationally verified)
+
+MatchService source validates a Completed transfer record, roster size, unique roster identities, and live Player presence; loads map content; initializes objectives; obtains persistent fair role selection; sets objective roster; requires exactly one Threat; owns phase timers; evaluates escape/survivor-count outcomes; calls RewardService before Results; and cleans objectives, roles, role-history selection, and map state on normal closure.
+
+The previous contract understated source status. MatchService is authored and has direct source integrations with RoleService, MapLoader, ObjectiveService, and RewardService. Those source-level integrations do not mean MatchPlaceBootstrap composes the graph or that it has been operationally verified.
+
+### New/refined findings
+
+**MATCH-008 — InitializeMatch continuation after Destroy.** RoleService:AssignRoles can yield during persistent reads, claim writes, and retry waits. MatchService checks _destroyed only at method entry. Destroy during that yield does not invalidate the continuation, which can still write self._match after teardown. Require service-generation and operation-token fencing plus post-yield ownership checks.
+
+**MATCH-009 — ResolveMatch post-yield settlement ownership.** ResolveMatch yields through AwardMatchRewards and then writes Outcome/phase without revalidating the service generation and exact match aggregate. Destroy clears self._match. Capture MatchId, aggregate reference, and generation before settlement; revalidate after return; keep durable settlement state outside the in-memory aggregate.
+
+**MATCH-010 / MATCH-018 — Public phase bypass and missing terminal cause.** SetPhase is public and the transition table allows direct Results transitions from nonterminal phases. This bypasses ResolveMatch and RewardService, with no outcome/reason envelope. Ordinary advancement should be internal; all terminal transitions should use one typed outcome/abort command.
+
+**MATCH-011 / MATCH-017 — Cleanup false-completion.** _cleanupMatch sets _cleaned before confirming ObjectiveService clear, local role clear, durable role-selection finalization, and map destruction. pcall results are discarded, so a failed operation is hidden and subsequent cleanup is suppressed. Use per-resource idempotent outcomes and retry ownership; report unresolved cleanup explicitly.
+
+**MATCH-012 — Runtime startup worker outlives Destroy.** MatchRuntimeService spawns an asynchronous worker. Destroy disconnects listeners but does not invalidate the worker; after a yielding InitializeMatch/StartMatch it can still mutate flags, schedule retries, or reject players. Add a runtime generation and revalidate after every yielding call and before every side effect.
+
+**MATCH-013 — Setup-time roster disconnect gap.** MatchRuntimeService forwards PlayerRemoving only after _started. RoleService validates Player instances before persistent selection yields but does not revalidate exact instance/parent membership afterward. Define setup roster fencing and owner-approved abort/rejoin behavior before Preparation.
+
+**MATCH-014 — Objective mutations lack a phase gate.** ObjectiveService validates player, roster, role, objective state, interaction ID, and progress but does not enforce match phase. Add server-owned phase/action policy at the service or trusted adapter boundary; never rely on client UI visibility.
+
+**MATCH-015 — Outcome participant-state contract is incomplete.** MatchService optionally reads ActiveSurvivorCount from ObjectiveService:GetOutcomeSnapshot, but ObjectiveService currently returns only SurvivorEscapeComplete. MatchService's local count changes on Survivor PlayerRemoving; no integrated PlayerCondition/incapacitation source updates it. Define one authoritative participant model for Connected, Disconnected, Downed, Eliminated, Escaped, and Rejoining.
+
+**MATCH-016 — Reward retry exhaustion has no durable owner.** Reward failures stop the phase timer and retry in memory. At MaxAttempts the service emits RewardRecoveryExhausted but leaves the pending outcome unresolved. Process shutdown loses the retry owner. Persist an immutable outcome/settlement manifest and discover pending per-user grants through a recovery worker.
+
+### Cross-service invariants
+
+1. Stale operations never mutate a destroyed or superseded match aggregate.
+2. Every dependency operation is fenced by MatchId and service generation.
+3. Only one terminal outcome envelope is committed for a MatchId.
+4. Reward settlement is separate from outcome determination and phase timers.
+5. Every per-user grant is idempotent and bound to a canonical immutable grant payload/revision.
+6. Pending settlement remains discoverable after process restart.
+7. Cleanup reports local resource release separately from durable finalization.
+8. Objective progress is legal only in explicitly allowed authoritative phases.
+9. Player departure during setup is resolved before Preparation.
+10. Role-history finalization is distinct from clearing in-memory role maps.
+11. Shutdown reports pending settlement and cleanup obligations truthfully.
+12. Client notifications and snapshots are projections, never authority.
+
+### Proposed aggregate state model
+
+```mermaid
+stateDiagram-v2
+  [*] --> Admitting
+  Admitting --> Initializing: roster + profiles complete
+  Initializing --> Ready: map + objectives + roles committed
+  Initializing --> Aborting: setup failure or roster invalidated
+  Ready --> Preparation: StartMatch
+  Preparation --> Active
+  Active --> Escalation
+  Escalation --> FinalObjective
+  FinalObjective --> OutcomePending
+  Active --> OutcomePending: terminal condition
+  Escalation --> OutcomePending: terminal condition
+  OutcomePending --> Settling
+  Settling --> Results: all required grants confirmed
+  Settling --> SettlementPending: retry/deadline exhausted
+  SettlementPending --> Settling: recovery resumes
+  Results --> Returning
+  Returning --> Closed
+  Aborting --> CleanupPending
+  Closed --> CleanupPending
+  CleanupPending --> Cleaned
+```
+
+This is proposed architecture, not current implementation. Owner decisions remain required for draw/invalid match, disconnect/rejoin, shutdown during active play, reward deadlines, and return-to-lobby failure.
+
+### Proposed future API surface (design only)
+
+- `InitializeMatch(matchRecord, operationToken)`
+- `StartMatch(expectedMatchId, expectedGeneration)`
+- `AdvancePhase(expectedMatchId, expectedGeneration, phaseCause)` — internal-only.
+- `CommitOutcome(expectedMatchId, expectedGeneration, outcomeEnvelope)`
+- `GetMatchSnapshot()` — immutable, versioned safe snapshot.
+- `GetSettlementStatus(matchId)` — operator-safe status without player secrets.
+- `BeginShutdown(deadline, reason)` — stop new work and return structured cleanup/settlement status.
+- `Destroy()` — idempotent local release; never claims durable recovery succeeded unless confirmed.
+
+These names are proposals, not existing APIs.
+
+### Future verification gates (not authorized)
+
+When verification is later authorized, release evidence should cover stale initialization and reward continuations, duplicate terminal commits, public phase bypass, partial cleanup failures, setup-time disconnects, objective phase gating, retry exhaustion/restart recovery, and idempotent role-history finalization. No tests were run or added in this wave.
+
+No game source changed. No implementation, Studio execution, runtime simulation, publishing, deployment, or human playtesting occurred. V1 remains incomplete, not integrated, operationally unverified, and not monetized.
