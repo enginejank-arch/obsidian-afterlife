@@ -42,11 +42,11 @@ The source repository has a separate prototype library. Prototype code is not in
 ## 4. Vault organization and integrity
 
 - Current Vault inventory: 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files across 14 top-level folders.
-- Full recursive Obsidian wiki-link and local Markdown destination scans passed on the 306-document baseline; four new governance/template records and four changed navigation documents passed targeted revalidation on the 310-document tree.
+- The complete current 314-document corpus has baseline-plus-delta validation coverage: the recursive 306-document baseline scans plus targeted revalidation of every later addition or modification. Current result: zero unresolved or ambiguous Obsidian wiki-link targets and zero unresolved local ordinary Markdown destinations.
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
 - Four API contract files now have normalized canonical filenames; their former double-period paths remain compatibility stubs. Five `Untitled` paths are also retained compatibility stubs with active backlinks. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]].
-- Ordinary Markdown local destinations were scanned across all 306 documents with zero unresolved paths. External URL reachability and full semantic authority review remain separate open checks.
+- External URL/asset reachability, factual freshness and full semantic authority/lifecycle review remain open; structural path/link integrity is validated across the current 314-document corpus.
 
 ## 5. Project 001 development order
 
