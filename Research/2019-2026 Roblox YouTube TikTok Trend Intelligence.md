@@ -114,3 +114,52 @@ These are forecasts, not verified outcomes. Re-score quarterly against evidence.
 - GameAnalytics 2026 Roblox Benchmark: https://www.gameanalytics.com/reports/2026-roblox-report
 - Roblox retention analytics: https://create.roblox.com/docs/production/analytics/retention
 - Roblox discovery documentation: https://create.roblox.com/docs/discovery
+
+
+## Research expansion: platform trend measurements and caveats (26 Dec 2026)
+
+### YouTube gaming growth markers
+
+| Period | Publicly reported measurement | What it establishes | Caveat |
+|---|---|---|---|
+| 2020 | 100B gaming watch hours; 40M+ active gaming channels; 10B+ hours of gaming livestream watch time; Roblox 75B video views | Massive scale for gaming VOD and live content; Roblox already had major YouTube reach | Platform totals and game video views are different measures |
+| H1 2021 | 800B+ gaming-related views; 90M+ live-stream hours; 250M+ gaming uploads | Creator output and multi-format gaming coverage expanded rapidly | First-half view count cannot be compared directly to full-year watch hours |
+| 2025 | YouTube Gaming 8.8B live-streaming hours watched, +12% year over year; gaming Shorts uploads reportedly peaked at 6.1M in August | Live gaming and short-form publishing both remained significant | 8.8B refers to YouTube Gaming live-streaming watch time, not all gaming video views; Shorts count is a third-party analytics estimate |
+
+Sources: YouTube 2020 year-in-review (https://blog.youtube/news-and-events/youtube-gaming-2020/); YouTube 2021 gaming update (https://blog.youtube/inside-youtube/innovation-series-gaming/); Stream Hatchet / GameSquare 2025 report (https://investors.gamesquare.com/news/news-details/2026/GameSquares-Stream-Hatchet-Publishes-2025-YouTube-Gaming-Trends-Report/default.aspx); Hatchet analysis of Shorts and gaming discovery (https://hatchet.gg/blog/how-youtube-shorts-impact-game-discovery/).
+
+### Roblox's YouTube footprint
+
+- YouTube reported 75B Roblox views in 2020.
+- Roblox said Roblox-related video views passed 1T cumulative in 2025.
+- Hatchet's 2025 analysis estimated Roblox at 425M hours watched on YouTube Gaming in 2025, up 294% year over year. This is a third-party estimate of YouTube Gaming watch time, not total Roblox-related YouTube video views.
+- Dress to Impress title variations generated 4B+ gaming-video views in 2024 (YouTube data, Jan 1–Oct 31, 2024). The game crossed from gameplay into IRL fashion, beauty, fan art and lore formats.
+
+**Interpretation:** a Roblox title's creator ecosystem is strongest when it can support multiple formats: short reveal, long progression series, challenge, roleplay narrative, guide, livestream event, and fan-made derivative content.
+
+### TikTok gaming culture markers
+
+TikTok reported more than 3T global gaming-content views in 2022. Its 2023 gaming trend framework identified three durable behaviors:
+1. **Actionable entertainment:** fan edits, animations, cosplay and tools that let users bring game worlds into real-life content.
+2. **Joy and humor:** relatable fails, playful ideas, welcoming communities and creator-led humor.
+3. **Community-built ideas:** challenges, memes, creative modes, lifestyle aesthetics and cross-interest fandom.
+
+Roblox's 2025 Replay reported that one in five game-related videos posted on TikTok globally in July and August mentioned Roblox. This is a two-month Roblox penetration statistic, not an annual share and not proof that those videos generated game visits.
+
+### Eight-year data integrity note
+
+Public sources do not provide a consistent annual 2019–2026 series for Roblox-specific TikTok views, Roblox-specific YouTube views, creator counts, and cross-platform conversion. Therefore:
+- Keep 2019 as a qualitative baseline unless a dated comparable source is found.
+- Never interpolate missing years or present separate metrics as a continuous line.
+- Label platform first-party numbers separately from third-party estimates.
+- Preserve each metric's unit, geography, time window, denominator and publication date.
+- Treat creator search samples as snapshots; use the tracking template for repeated measurements.
+
+### Additional source links
+- YouTube 2020 Gaming Year in Review: https://blog.youtube/news-and-events/youtube-gaming-2020/
+- YouTube, Upping our gaming (Oct 29, 2021): https://blog.youtube/inside-youtube/innovation-series-gaming/
+- TikTok, What's Next: Gaming Trend Report (July 12, 2023): https://newsroom.tiktok.com/whats-next-gaming-2023?lang=en
+- YouTube Global Trends Report, Dress to Impress data (2024): https://services.google.com/fh/files/misc/youtube_global_trends_report.pdf
+- Stream Hatchet 2025 YouTube Gaming Trends Report (March 5, 2026): https://investors.gamesquare.com/news/news-details/2026/GameSquares-Stream-Hatchet-Publishes-2025-YouTube-Gaming-Trends-Report/default.aspx
+- Hatchet, YouTube Shorts and game discovery (2025): https://hatchet.gg/blog/how-youtube-shorts-impact-game-discovery/
+- Roblox Discovery, current signals and acquisition-source caveats: https://create.roblox.com/docs/discovery
