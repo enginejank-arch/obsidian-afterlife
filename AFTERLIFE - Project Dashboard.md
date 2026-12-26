@@ -452,3 +452,14 @@ New source research:
 - [[66 - AFTERLIFE MatchBackend Single-Writer Persistence Ownership and Transfer Recovery Migration Design]]
 
 Current work remains design/research only. No testing, implementation, Studio/runtime execution, publishing, deployment or human playtesting. Do not describe the project as a functional, operational or monetized V1.
+
+
+## 31. MatchPlace lifecycle and policy design — 2026-12-26
+
+Added source research:
+- [[67 - AFTERLIFE MatchPlace Composition Event Ordering Roster Loss and Shutdown Design]]
+- [[68 - AFTERLIFE Provisional Reward Disconnect and Survivor Victory Policy Recommendations]]
+
+Research/67 records the final-arrival RosterCompleted-before-PlayerAdmitted ordering, missing gameplay composition, pre-start roster-loss liveness gap, consumer-before-producer startup and one shutdown coordinator. Research/68 proposes versioned reward, disconnect and survivor-victory policies while keeping numeric values and owner approval explicit.
+
+No Lua implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting occurred.
