@@ -23,3 +23,14 @@ Core principles:
 Source companion: [Research/60 — Client Experience Architecture and Accessibility Design](https://github.com/enginejank-arch/Afterlife/blob/main/Research/60%20-%20AFTERLIFE%20Client%20Experience%20Architecture%20and%20Accessibility%20Design.md).
 
 No client source implementation, tests, Studio/runtime execution, publishing or deployment occurred.
+
+
+---
+
+## Current source and platform re-audit — 2026-12-26
+
+Direct source review confirms both Rojo mappings are server-only. No src/client or src/shared source tree exists. WaitingRoomServer creates only LobbyRequest (RemoteFunction) and LobbyNotification (RemoteEvent); no MatchPlace client protocol or client controllers are present.
+
+The client design is updated to use Roblox's Input Action System (InputContext/InputAction/InputBinding) and PreferredInput rather than building separate input logic for each device. Mobile, gamepad, keyboard/mouse, dynamic orientation, text scale, contrast, captions, reduced motion, low-effects presentation and non-color-only state cues are now explicit requirements.
+
+Source Research/71 includes the current client module graph, screen flows, lobby remote compatibility, MatchPlace remote requirements, streaming constraints and official Creator Hub evidence. No client code or project mapping was added.
