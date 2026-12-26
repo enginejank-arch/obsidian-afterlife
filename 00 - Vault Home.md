@@ -67,3 +67,8 @@ Use [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for f
 
 ### Vault-first execution rule
 The complete Obsidian vault—not merely its GitHub repository activity—is the deliverable. Follow [[Always follow this rule no matter what]] before every substantial task. Verify which Obsidian vault copy is live and synchronized; inspect and update all relevant vault surfaces and dependencies; validate Obsidian links/assets/navigation; and report exactly what was changed and whether it reached the live vault. A branch, commit, or open PR alone never counts as completion. If the live vault cannot be accessed or sync cannot be verified, state that limitation and leave the work explicitly pending.
+
+
+## Current vault synchronization review
+
+The ObsidianMultiSync merge introduced a nested repository mirror and root-level underscore aliases. Preserve all copies pending owner confirmation of the actual vault root and sync exclusions. The canonical reconciliation record is [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
