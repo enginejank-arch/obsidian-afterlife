@@ -295,3 +295,14 @@ Deferred design ideas only; no implementation or testing authorized.
 - **Survivor reconnect grace policy:** Decide whether a disconnected survivor is immediately eliminated or can rejoin during a bounded grace period; define objective quorum and outcome interactions before implementation.
 
 Deferred design ideas only; no implementation or testing authorized.
+
+
+## New ideas — transfer state integrity and recovery operations
+
+- **Monotonic per-user transfer state:** Represent transfer progression with explicit states and legal transitions; verified arrival is authoritative and cannot be overwritten by a late failure callback.
+- **Attempt-correlated failure events:** Correlate TeleportInitFailed observations to immutable transfer attempt IDs and ignore stale events after arrival or superseding attempts.
+- **Lease-fenced retry executor:** Each per-user retry lease carries a unique token/generation; workers prove ownership immediately before side effects and after every yield.
+- **Durable recovery queue:** Persist watcher exhaustion, ambiguous launch, and retry-limit cases with safe operator disposition and audit history; recover queue items after server replacement.
+- **Admission lifecycle generation:** Invalidate all in-flight admission workers on service destruction and require exact Player identity before publishing admission outcomes.
+
+Deferred design ideas only; no implementation or testing authorized.
