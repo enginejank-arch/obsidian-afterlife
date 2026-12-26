@@ -190,3 +190,26 @@ Updated [[API Contracts/ObjectiveService - API Contract..]] revision 1.2 with so
 ### P0-D MatchRuntimeService source/contract drift audit
 
 Updated [[API Contracts/MatchRuntimeService - API Contract]] revision 1.2 with exact source gaps: pre-start PlayerRemoving is not handled, five-second retry is hard-coded, non-retryable failure kicks the roster without durable abort/return, Destroy lacks lifecycle-generation cancellation/partial cleanup, and async startup does not revalidate immediately before Active. These remain design findings only.
+
+
+## Latest continuation status update — 26 December 2026
+
+Additional static/design work completed after the prior checkpoint refresh:
+- P0 lobby foundation: MapVoteService API contract added; LobbyPolicy readiness signature, LobbyService map-selection requirement, WaitingRoomServer dependencies and provisional config values reconciled.
+- P0 persistence: RoleHistoryStore is now documented as a dedicated fairness-history store separate from PlayerDataService; PlayerProfileSessionService has its own lifecycle contract.
+- P0-C: ObjectiveService source audit records trusted-progress, dependency-failure, RequiredPlayers and ExtractionReady gaps.
+- P0-D: MatchRuntimeService source audit records pre-start departure, hard-coded retry, Kick-only failure, stale async completion and partial-cleanup gaps.
+- P0-E: RewardOutboxRepository/Dispatcher references in canonical V1 contracts are superseded by MatchResultsRepository's unified Result + RewardPlan + GrantDeliveryLedger + ReturnLedger aggregate; the separate outbox document is retained as a future alternative only.
+- P1 content: full map item/recipe/resource/buildable/threat/objective/interaction/extraction ID crosswalk saved; all missing definitions and ambiguities enumerated.
+- P1 client: RequestId/OperationId, response status, revision-bound snapshot and PingService contracts reconciled.
+- P2 production: cross-modal asset dependency matrix maps gameplay state to existing model/visual/animation/VFX/audio/HUD/accessibility families.
+- Research: creator sample batches now include The Mimic, Pressure, Survive the Killer and a Rainbow Friends evidence note. Current 2026 Rainbow Friends creator sample remains Unknown; do not fabricate it. Official Survive the Killer page was refreshed to 26 December 2026.
+
+### Current non-blocked next work
+1. Continue official-source competitor shop/catalog research; do not enter games or treat creator claims as official store facts under the no-testing boundary.
+2. Finish any remaining creator samples only where a dated, verifiable public source exists; otherwise mark Unknown.
+3. Continue static source/contract drift review for remaining service APIs and keep the contract register aligned.
+4. Refine existing asset dependency briefs and cue registries without assigning duplicate IDs or inventing binary asset status.
+5. Preserve all owner decisions and numeric values as Pending/TBD until explicit approval.
+
+The V1 remains non-functional, non-operational and non-monetized. No source implementation, tests, Studio execution, deployment or playtesting has occurred.
