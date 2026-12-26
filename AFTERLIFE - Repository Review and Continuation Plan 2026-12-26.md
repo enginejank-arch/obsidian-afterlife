@@ -1065,3 +1065,10 @@ Next queue:
 8. Deepen competitor evidence quality and creator/update sampling.
 
 **Boundary:** no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — P0 profile persistence protocol deepening
+
+Added source Research/84 and reconciled the PlayerDataService API contract and Profile Lease architecture. Next P0 work remains MatchBackend/MatchRecordRepository single-writer ownership and migration/recovery; then MatchPlace lifecycle/event ordering/pre-start roster loss; then immutable results/outbox and policy approval. No implementation/testing.
