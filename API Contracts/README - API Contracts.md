@@ -111,3 +111,8 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 ## P1 map content authoring contracts — 26 December 2026
 - [[MapManifestCompiler and Catalog Registry - API Contract]] — proposed versioned manifest compiler, runtime projection, item/resource/recipe/buildable/threat schemas and catalog cross-reference validation.
 - [[../Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] — exact current YAML/source schema gaps and candidate ID crosswalk.
+
+
+## P1 client remote protocol exactness — 26 December 2026
+- [[Match Client and Remote Protocol - API Contract]] — proposed 1.1 RequestId/OperationId separation, exact response statuses, revision-bound snapshots and status recovery.
+- [[../Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] — source Research/92/95 and 17-screen state/asset crosswalk.
