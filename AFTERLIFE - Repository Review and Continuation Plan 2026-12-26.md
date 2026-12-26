@@ -1095,3 +1095,10 @@ Added source Research/86 and the MatchRuntimeService API contract. Next sequence
 ## 2026-12-26 — P0 outcome policy exact tuples
 
 Added source Research/87 and Match Outcome Policies API contract; updated RewardService, Combat/SurvivorStateService, MatchService and MatchResults/ReturnToHub contracts. Next P0 is to reconcile immutable result/outbox/return data model and exact transaction API, then exact Inventory/Resource/Crafting/Shelter tuples. Numeric reward/grace/timing values remain owner decisions. No implementation/testing.
+
+
+---
+
+## 2026-12-26 — P0 immutable result, reward outbox and return ledger
+
+Added source Research/88 and updated MatchResults, RewardService, MatchService and MatchPlace bootstrap contracts. Next P0 is exact Inventory/Resource/Crafting/Shelter/Combat/Threat/Escape transaction tuples and trusted server interaction boundaries, followed by map manifests/client accessibility. The MatchResultsRepository aggregate ownership and return target remain owner decisions. No implementation/testing.
