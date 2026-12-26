@@ -1116,3 +1116,10 @@ Added source Research/89 and TrustedInteractionAdapter API contract; updated Obj
 ## 2026-12-26 — Threat/combat effect ownership and exact tuples
 
 Added source Research/90 and updated ThreatService, Combat/SurvivorStateService and EscapeCoordinator contracts plus map manifest architecture. Next queue: complete map-specific manifest authoring (objective/resource/shelter/interaction/extraction IDs) without inventing numeric balance; then client UI/input/accessibility and operational/analytics design. No implementation/testing.
+
+
+---
+
+## 2026-12-26 — Versioned map manifest drafts
+
+Added Research/91 and source Design/Maps YAML drafts for Forgotten Valley, Hollow Forest and shared item/recipe/buildable catalog. Next: resolve map story/graph and item/recipe ownership with owner approval, then build the non-runtime manifest compiler specification and content validation checklist. Numeric yields/costs/limits/asset IDs remain TBD. No assets or implementation.
