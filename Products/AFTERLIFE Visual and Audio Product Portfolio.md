@@ -129,3 +129,28 @@ Use the separate retention atlas for event definitions, cohort rules, public ben
 ## Decision status
 
 All 12 candidates are **proposed**. None is an approved change to the game, source code, asset pipeline, paid catalog, or release plan.
+
+
+## Latest research alignment — 26 December 2026
+
+The portfolio remains the destination for concrete visual/audio feature packages promoted from research. The December 2026 Roblox Replay and current Creator Hub guidance reinforce several reasons to prioritize these packages, without proving that any individual feature improves retention:
+
+- Roblox reported 3B+ hours per month of play with friends and 476M daily avatar appearance updates in 2026. These are platform-wide activity indicators, not AFTERLIFE demand or conversion data.
+- Roblox's current adaptive-design guidance emphasizes input fluidity, responsive layouts, dynamic sizing and legibility across devices.
+- Roblox's current performance guidance emphasizes low-end device memory/frame-rate constraints, streaming and efficient asset reuse.
+- Current Recommended for You signals emphasize play-through, first-play bounce, play days and playtime, with co-play and qualified-session signals also relevant. Preserve acquisition-source cohorts and do not treat these signals as a fixed public formula.
+
+### Portfolio priority interpretation
+
+P0 candidates V-01 through V-04 and A-01 through A-02 are foundational readability/identity systems. They should be considered before decorative polish because they communicate map identity, role, threat counterplay and the next useful action. P1 candidates add phase presentation, feedback polish, social space, result clarity, movement texture and objective/UI sound. This ordering is a design-risk recommendation, not a claim about player preference or measured retention.
+
+### Explicit separation from cosmetic monetization
+
+This feature portfolio is not a paid product catalog. A separate cosmetic monetization proposal, [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]], contains optional presentation-only ideas and its own owner approval gates. Do not conflate:
+- core visual/audio systems in this portfolio;
+- optional cosmetic product concepts;
+- actual Roblox passes/developer products or live entitlements.
+
+Critical warning, threat, objective, interaction and accessibility information stays universal and free. No price, paid entitlement, product ID, implementation or publication is approved by this research update.
+
+See [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]] for the full current-source evidence and limitations.
