@@ -138,3 +138,23 @@ Do not log chat content or unnecessary personal data. Keep purchase and receipt 
 **Unknown/private:** AFTERLIFE D1/D7/D30, actual bounce, match completion, co-play, role retention, conversion, LTV and player satisfaction.  
 **Not run:** all experiment rows in this file.  
 **Next action:** once the experience has eligible live cohorts, export Creator Hub cohort data and populate the template without inventing missing values.
+
+
+## 2026-12-26 official documentation refresh
+
+Current Roblox Creator Hub guidance confirms that retention is measured using first-play cohorts for D1, D7 and D30. Daily cohorts can be tracked over the first 10 days and weekly cohorts over 10 weeks; recent D7/D30 values remain unavailable until the observation window matures. Use cohort-aligned comparisons for updates and campaigns.
+
+**Diagnostic map:** D1 weakness points first to onboarding, core-loop clarity, time-to-fun, difficulty, stability and performance. D7 weakness points to progression, goals, content variety and pacing. D30 weakness points to endgame goals, social play and content depth. First-session retention and funnel completion should be inspected step by step, not inferred from average session time alone.
+
+Roblox's analytics dashboard provides similar-game benchmark ranges and percentile tiers. These are context for comparison, not guaranteed targets or direct discovery-algorithm scores. Record the benchmark date and comparison cohort. Segment by platform, age group, country/language, acquisition source, role/team, party status and queue wait where the available analytics and privacy rules permit.
+
+Use controlled experiments with one primary metric, guardrails, defined audience, duration and stopping rule. Do not claim a D7/D30 lift until cohorts mature. Roblox Experiments documents D1/D7, playtime and revenue-related metrics; for AFTERLIFE, non-monetary guardrails should include crash/error rates, first-session completion, queue abandonment, role-specific outcomes and accessibility regressions.
+
+**No AFTERLIFE private retention data was supplied.** Do not fill D1/D7/D30 values with platform-wide numbers, public popularity signals, CCU, total hours or estimates. Keep actual project values blank until Creator Hub analytics or instrumented cohort data exists.
+
+### Current official sources
+- Retention cohorts and D1/D7/D30: https://create.roblox.com/docs/production/analytics/retention
+- Analytics overview and metric interpretation: https://create.roblox.com/docs/production/analytics
+- Analytics dashboard and benchmark percentiles: https://create.roblox.com/docs/production/analytics/analytics-dashboard
+- Experiments and metric tracking: https://create.roblox.com/docs/production/experiments
+- First-session retention and engagement: https://create.roblox.com/docs/production/analytics/engagement
