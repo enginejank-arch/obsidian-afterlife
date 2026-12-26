@@ -276,3 +276,11 @@ See `04 - Research/22 - Source to Runtime Integration and Content Dependency Mat
 - [ ] LOBBY-006: LeaveLobby/PlayerRemoving can remove a member during Transferring while durable backend roster remains frozen; commitment policy unresolved.
 
 See `04 - Research/23 - Transfer Recovery and Lobby Commitment Static Review.md`. Static source review only; no behavior changed.
+
+
+### Match initialization and shutdown fencing — 2026-12-26
+- [ ] MATCH-003: MatchService initialization can resume after Destroy and publish `_match`; MatchRuntimeService can proceed to StartMatch after its owner is destroyed.
+- [ ] SHUTDOWN-001: BindToClose cleanup discards Destroy errors; profile lease release can yield/fail without surfaced outcome or shared shutdown budget.
+- SESSION-002 remains tracked from research 19: profile loading boolean can be cleared by a stale worker. Research 24 deepens its worker-token design; it is not a duplicate new finding.
+
+See `04 - Research/24 - Match Initialization and Shutdown Fencing Static Review.md`. Static review only; no source changes.
