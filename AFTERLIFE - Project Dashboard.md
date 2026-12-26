@@ -974,3 +974,8 @@ Added [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source R
 ## 2026-12-26 — Player profile session lifecycle contract
 
 Added [[API Contracts/PlayerProfileSessionService - API Contract]] and linked it from MatchPlaceBootstrap/PlayerDataService. The contract captures Lobby/Match admission ordering, current retry behavior, immediate PlayerRemoving release and duplicate cleanup; the target delegates release through the exact profile lease and shutdown coordinator.
+
+
+## 2026-12-26 — ObjectiveService trust and failure audit
+
+Updated [[API Contracts/ObjectiveService - API Contract..]] with exact source findings: legacy UpdateProgress is not a trusted world-interaction boundary, CompleteObjective has no interaction proof, FailObjective does not cascade dependency failure, RequiredPlayers counts lifetime distinct contributors and FinalEscapeComplete is only a team-level extraction-ready flag. MapVersion is not pinned in the current source.
