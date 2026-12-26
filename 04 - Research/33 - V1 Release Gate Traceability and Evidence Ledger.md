@@ -80,3 +80,8 @@ The current game `main` tree at `c90ddd4e9efc713c04119c12132262f6cb5faf3f` conta
 ## Repository inventory correction — 2026-12-26 (41 files)
 
 The current game `main` tree at `ca949969718a2d8956d2b64d8e67f91367edcc75` contains **41 tracked files**, not 40: README, two Rojo mappings, two bootstraps, 19 server service modules, and 17 research documents (Research/00–16). Research/16 adds a cross-platform data brief and 12 proposed future experiments. The latest commit changes only the Research/00 index. No gameplay source changed and all integration, configuration, operational, and monetization blockers remain. The experiment list does not authorize tests or playtesting.
+
+
+## Repository inventory correction — 2026-12-26 (42 files)
+
+The current game `main` tree at `26d25ae9ab95df2afa58d5583ca7926c89ec6d0a` contains **42 tracked files**: README, two Rojo mappings, two bootstraps, 19 server services, and 18 research documents (Research/00–17). Research/17 adds cross-platform 2027 trend/retention strategy. The latest inspected commit changes only Research/14. No gameplay source changed; all V1 integration, configuration, operational and monetization statuses remain unchanged. Research/17's proposed tests are not authorized by the user's no-testing directive.
