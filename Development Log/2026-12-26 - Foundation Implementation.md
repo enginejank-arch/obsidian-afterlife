@@ -459,3 +459,15 @@ Added `04 - Research/19 - Admission Profile and Objective Graph Static Review.md
 - OBJ-004: zero or multiple final-escape objectives are accepted despite survivor escape outcome depending on a completed final-escape objective.
 
 Updated MatchArrivalService, PlayerProfileSessionService, ObjectiveService, MapLoader, and MatchPlace bootstrap design contracts, plus the dashboard, index, and future ideas backlog. No game source code changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete and unverified.
+
+
+## Match outcome and cleanup integrity static review — 2026-12-26
+
+Reviewed MatchService disconnect handling, outcome retry behavior, cleanup, RoleService/RoleHistoryStore persistence, canonical API contracts, and V1 release gates.
+
+Added `04 - Research/20 - Match Outcome and Cleanup Integrity Static Review.md`:
+- MATCH-001: disconnect is marked processed before policy/outcome success; later retry can be suppressed.
+- MATCH-002: cleanup is marked complete before subsystem cleanup results are checked; durable role-history finalization can be hidden.
+- CONTRACT-001: legacy unversioned MatchService and RoleService contracts remain beside newer v1.1 contracts with conflicting implementation status and requirements.
+
+Updated canonical MatchService and RoleHistoryStore contract addenda, dashboard, research index, and Future Ideas. No game source code changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete and unverified.
