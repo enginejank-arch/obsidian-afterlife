@@ -42,12 +42,12 @@ The source repository has a separate prototype library. Prototype code is not in
 ## 4. Vault organization and integrity
 
 - Current Vault inventory: 354 tracked files / 316 Markdown documents / 38 SVG files / 0 Lua or Luau files across 14 top-level folders.
-- The 315-document pre-Wave-4 corpus has structural validation coverage through recursive 306-document baseline scans and targeted revalidation of later changes. Wave 4 added one review workboard and modified ten existing notes; all 11 changed/new documents received targeted wiki-link validation (217 links checked, zero broken or ambiguous). The complete 316-document corpus has not yet received a fresh full recursive scan.
+- The 315-document pre-Wave-4 corpus has structural validation coverage through recursive 306-document baseline scans and targeted revalidation of later changes. Wave 4 added one review workboard and modified ten existing notes; all 15 changed/new documents received targeted wiki-link validation (227 links checked, zero broken or ambiguous). The complete 316-document corpus has not yet received a fresh full recursive scan.
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
 - Four API contract files now have normalized canonical filenames; their former double-period paths remain compatibility stubs. Five `Untitled` paths are also retained compatibility stubs with active backlinks. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]].
-- Semantic authority: Waves 1–4 findings are recorded; the full 316-document semantic audit remains in progress. Current Git-tracked inventory is 353 files / 315 Markdown / 38 SVG. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
-- External URL/asset reachability, factual freshness, complete per-document semantic review and live Obsidian inventory/sync remain open; structural path/link integrity is validated across the current 316-document corpus.
+- Semantic authority: Waves 1–4 findings are recorded; the full 316-document semantic audit remains in progress. Current Git-tracked inventory is 354 files / 316 Markdown / 38 SVG. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
+- External URL/asset reachability, factual freshness, complete per-document semantic review and live Obsidian inventory/sync remain open; structural path/link integrity is validated for the 315-document pre-Wave-4 baseline plus targeted validation of all 15 changed/new Wave 4 documents; a fresh full 316-document scan remains open.
 
 ## 5. Project 001 development order
 
