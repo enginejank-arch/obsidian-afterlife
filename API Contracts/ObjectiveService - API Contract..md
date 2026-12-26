@@ -460,3 +460,17 @@ Current source uses fixed caps of 256 interactions per player per objective and 
 Every objective definition must include AllowedPhases, InteractionType, MapVersion and ObjectiveGraphVersion. The current ObjectiveService source does not consume these fields; the trusted adapter must enforce phase until the source contract is deliberately revised. A running match pins one immutable map/graph version.
 
 **Status:** Proposed contract correction only. No source implementation or testing authorized.
+
+
+---
+
+## Individual escape and participant-state ownership addendum — proposed revision 1.2
+
+Current ObjectiveService source sets `FinalEscapeComplete = true` when an objective marked IsFinalEscape completes. It does not store individual escaped UserIds, and the source does not implement the contract's `CompleteEscape(player)` method. Current `GetOutcomeSnapshot` returns only `SurvivorEscapeComplete`.
+
+Required correction:
+- ObjectiveService owns final objective graph state and extraction-system activation only.
+- EscapeCoordinator validates the individual player's extraction interaction.
+- SurvivorStateService owns per-player Escaped state and idempotent EscapeOperationId.
+- MatchService evaluates SurvivorVictoryPolicy from the participant outcome snapshot, not merely the final objective's Completed state.
+- Generic UpdateProgress/CompleteObjective cannot mark every survivor escaped.
