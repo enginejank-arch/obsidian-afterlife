@@ -453,3 +453,8 @@ Created Research/41 and API Contracts/RoleHistoryStore - API Contract v1 after s
 ## Wave 25 — Transfer retry ownership and monotonic recovery — 2026-12-26
 
 Created Research/42 and MatchBackend Transfer Recovery API Contract v1 after reviewing MatchBackend, MatchCoordinator, and MatchArrivalService on game main `f35faf6f6b5dda50278cda1ff324f2f659c45b1b`. New TRANSFER-007: TeleportAsync exception handling can write State = Pending based only on StartToken without protecting terminal Completed. Refined TRANSFER-002/003/006 and ARRIVAL-002: require retry claim tokens/generations, per-attempt dispatch state, arrival precedence, durable recovery discovery, and post-yield lifecycle fencing. No source code changed. No tests, Studio, runtime, implementation, publishing, deployment, or playtesting. V1 remains incomplete and not monetized.
+
+
+## Wave 26 — Shared Survivor and map-specific Threat architecture — 2026-12-26
+
+Created Research/43 and Shared Gameplay Domain API Contract v1 from the current game README and DisconnectPolicy contract. The design defines match-scoped PlayerCondition, Inventory, ResourceNodes, Crafting, Shelter, Environment, and map-specific ThreatController boundaries; establishes transaction/idempotency and objective integration rules; and separates ephemeral match state from persistent profiles and reward settlement. This is Designed only: all balance values and owner policies remain unresolved, and no source modules or assets were created. MatchPlace gameplay remains unintegrated. No tests, Studio, runtime, publishing, deployment, or playtesting. V1 remains incomplete and not monetized.
