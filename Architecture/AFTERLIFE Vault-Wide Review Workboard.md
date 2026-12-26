@@ -83,7 +83,7 @@ The full vault review is complete only when:
 ## 7. Current blockers and next actions
 
 1. Obtain direct access to the actual live Obsidian vault or a complete export that includes hidden/configuration and attachment content; reconcile it with the Git tree.
-2. Extend the document-level disposition ledger across the remaining 225 non-Research Markdown documents in the current 319-document snapshot; the 94-document Research segment is recorded. Then continue deeper semantic review separately.
+2. After the owner confirms root/mirror authority, extend document-level disposition across the remaining 226 non-Research canonical-root Markdown documents (320 canonical-root Markdown docs excluding nine root-level aliases; all 94 Research docs already have dispositions). Do not count the 319-document nested mirror or nine aliases as new content. Continue deeper semantic/source review separately.
 3. Complete the API contract dependency/tuple crosswalk, including the open PlayerDataService amendment chronology finding SA-020.
 4. Continue Research and Products in bounded batches: verify dated source claims and denominators; review all 54 written asset-pack records for per-pack provenance, binary existence, rights, import/runtime status and unique ideas.
 5. Complete Design, Art, Audio, Code, Games/Legacy and Templates passes.
