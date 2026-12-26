@@ -352,3 +352,31 @@ Source: GameAnalytics, *2026 Roblox Benchmark Report*, updated 1 September 2026:
 ## Current visual/audio/product research link — 26 December 2026
 
 See [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] for the current visual/audio design evidence, creator-culture context, mobile/performance/accessibility gates and the distinction between platform-scale avatar expression and game-specific retention. See [[Products/AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]] for the 8 visual + 4 audio proposal shortlist. No actual AFTERLIFE retention data exists in this evidence update.
+
+
+## Roblox-specific external benchmark — GameAnalytics 2026 report
+
+**Source:** GameAnalytics, *2026 Roblox Benchmark Report*, last updated 1 September 2026.  
+**Observation window:** 1 August 2025–31 July 2026.  
+**Sample:** 500+ Roblox titles that reached at least 1 million monthly active users; 4.76 billion sessions in the sample.  
+**Unit:** individual game-level benchmark distributions, not a pooled all-Roblox new-player cohort.
+
+| Retention metric | P25 | P50 (median) | P99 |
+|---|---:|---:|---:|
+| D1 | 8.4% | 10.3% | 22.2% |
+| D7 | 1.0% | 1.6% | 9.1% |
+| D30 | 0.3% | 0.5% | 4.7% |
+
+GameAnalytics also reports D1 P75 at 12.9% and P90 at 15.9%. Do not infer unpublished D7/D30 percentile values from the chart or interpolate missing percentiles.
+
+**How to use this benchmark:**
+- It is a Roblox-specific reference and is more relevant than a generic mobile-game benchmark for platform context.
+- It is still a selected sample of large, established experiences (1M+ MAU), not a representative sample of new, small or pre-launch games.
+- It is not a guaranteed target, an official Roblox benchmark, or an AFTERLIFE forecast.
+- Percentiles are calculated independently for each metric; do not infer that a game at P90 D1 is also P90 D7 or D30.
+- Roblox Creator Hub's own similar-experience dashboard remains the preferred live comparison when AFTERLIFE becomes eligible.
+- Keep this dataset separate from GameAnalytics' 2026 Mobile & PC report and Roblox's illustrative Creator Hub P50–P90 D1 example. The populations and methods differ; do not average them.
+
+Source: https://www.gameanalytics.com/reports/2026-roblox-report
+
+**AFTERLIFE status:** actual D1/D7/D30 remains Unknown / not measured. The external benchmark informs context only; it does not populate the game's own dashboard.
