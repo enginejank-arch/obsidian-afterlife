@@ -536,3 +536,22 @@ Important: This is a proposed API contract. It does not claim that MatchCoordina
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+---
+
+## Exact transfer reconciliation addendum — proposed 1.2
+
+**Status:** Proposed; owner approval pending.
+
+MatchCoordinator must explicitly handle Completed, NotLaunched, Launched, Partial, Pending/LaunchUnknown, FailedAll, RetryLimitReached and RecoveryRequired. Unknown/malformed statuses are Pending.
+
+- Completed: finalize LobbyService only after durable backend confirmation; set local completion only after LobbyService confirms.
+- NotLaunched: one guarded full launch is permitted only when durable evidence proves no launch began.
+- Launched: continue reconciliation; no full-group relaunch.
+- Partial: preserve verified arrivals; retry only exact definitive per-player failures under approved policy.
+- Pending/LaunchUnknown: preserve uncertainty; no full-group relaunch and no retry based solely on aggregate Pending.
+- FailedAll/RecoveryRequired/RetryLimitReached: use the approved recovery/abort path; do not allocate a new MatchId automatically.
+
+RetryFailedPlayers must be invoked only when the backend snapshot includes eligible per-player definitive failure identities. MatchCoordinator must not infer those identities from local state.
+
+The current source does not return Partial from ReconcileTransfer, despite the existing contract vocabulary. The exact proposal is in [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]].
