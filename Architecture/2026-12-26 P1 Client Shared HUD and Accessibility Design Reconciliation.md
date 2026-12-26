@@ -183,3 +183,8 @@ Instrument server outcomes with stable operation/event IDs, reason code, latency
 ## Exact remote envelope and screen-state follow-on
 
 See [[2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] and [[../API Contracts/Match Client and Remote Protocol - API Contract]]. RequestId is client correlation; OperationId is server-generated mutation identity. Accepted is not success, Pending/Unavailable reuse the same identity, and every snapshot/notification is bound to MatchId/MapVersion/domain revision. Research/95's 17 screen dependencies remain the canonical screen set.
+
+
+## Exact remote protocol cross-reference
+
+The client UI/HUD design depends on [[2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] and the updated [[../API Contracts/Match Client and Remote Protocol - API Contract]]. Use its RequestId/OperationId and status semantics across all screens; do not create screen-specific alternate request identity or success behavior.
