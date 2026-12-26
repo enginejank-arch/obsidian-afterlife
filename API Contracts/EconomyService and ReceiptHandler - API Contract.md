@@ -188,3 +188,22 @@ For permanent cosmetics/entitlements, use the permanent ownership semantics. If 
 ### Product fairness
 
 V1 paid catalog remains cosmetic/expression only. No paid threat ability, cooldown reduction, stronger shelter, extra life, inventory capacity, objective shortcut, resource multiplier or faster crafting. Avoid paid randomized item rewards in V1. Product IDs and Robux prices must come from Creator Hub and be verified before catalog entries exist.
+
+
+---
+
+## Current source and 2026 pass/receipt semantics addendum — proposed revision 1.2
+
+Current MonetizationService source uses UserOwnsGamePassAsync and returns one boolean. Roblox now distinguishes temporary free-trial access from permanent ownership:
+- UserOwnsGamePassAsync / GetPassOwnershipAsync.Active indicate current access, including a free trial.
+- GetPassOwnershipAsync.Owned indicates permanent purchase.
+
+Permanent cosmetic grants/profile unlocks must require Owned. Temporary trial access must never be written as permanent profile ownership. Re-check when access matters; do not cache trial access indefinitely.
+
+Current ProcessReceipt code returns PurchaseGranted only after PlayerDataService.GrantPurchase reports success, which is the correct direction. However the receipt ledger currently lacks CatalogVersion, GrantDefinitionVersion and canonical PayloadFingerprint. These must be committed atomically with PurchaseId and the grant.
+
+Roblox documents that a receipt callback can run on two servers concurrently and that NotProcessedYet has no time-based retry; redelivery occurs on a later purchase opportunity or next join. The profile lease and per-user queue must therefore provide cross-server idempotency. A local in-flight flag is not sufficient.
+
+Roblox also documents BindReceiptHandler as an alternative to ProcessReceipt. Keep one logical receipt authority; do not register duplicate handlers for the same ProductId. Any migration must explicitly define filtered/catch-all routing and fallback behavior.
+
+Source: https://create.roblox.com/docs/reference/engine/classes/MarketplaceService and https://create.roblox.com/docs/production/monetization/passes
