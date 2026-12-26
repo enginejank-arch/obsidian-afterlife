@@ -197,7 +197,7 @@ Constraints:
 
 The catalog requires:
 - trusted interaction adapter and server-authoritative character state;
-- map hazard/effect adapter for DisasterController;
+- MapHazardService for DisasterController;
 - character movement/combat/effect adapter for Warden;
 - audio/VFX telegraph registry with accessibility equivalents;
 - shelter/environment resistance query where relevant;
@@ -216,7 +216,7 @@ ThreatService owns ability eligibility, cooldown/resource reservation, telegraph
 - player damage/status -> CombatService;
 - shelter damage -> ShelterService;
 - objective pressure/availability -> ObjectiveService through an authorized adapter;
-- map hazards/lighting/weather -> map-owned hazard adapter.
+- map hazards/lighting/weather -> MapHazardService.
 
 Every effect has a stable ID and canonical fingerprint. Same ID/same payload returns original result; changed payload conflicts. Client aim is a hint only; server derives target, range, occlusion, phase and effect outcome.
 
@@ -239,3 +239,10 @@ Source Research/90 consolidates the effect boundary:
 RequestAbility(player, abilityId, clientRequestId, clientAimHint) -> status, abilityRequestSnapshotOrNil, serverAbilityRequestIdOrReason. Server creates AbilityRequestId/EffectId and derives target/region; client aim is a hint only. Ability lifecycle is Requested -> Validated -> ResourceReserved -> Telegraphing -> EffectCommitted -> Applied/Rejected/Expired/RecoveryPending. All values/cooldowns/ranges remain unapproved.
 
 No MapHazardService source or implementation exists.
+
+
+---
+
+## Environmental state owner clarification — proposed revision 1.3
+
+MapHazardService is the canonical owner for environmental state (weather, water, temporary route hazards, power/lighting and cleanup). ThreatService orchestrates an ability and calls MapHazardService.ApplyHazard with a versioned/fingerprinted effect envelope. Do not create a second adapter that owns environmental state. A thin translation adapter is permitted only if it does not retain competing hazard state.
