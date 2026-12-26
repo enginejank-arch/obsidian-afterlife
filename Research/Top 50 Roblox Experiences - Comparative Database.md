@@ -115,3 +115,54 @@ Public platform search results are personalized, volatile and incomplete. Treat 
 - Roblox 2025 Replay: https://about.roblox.com/newsroom/2025/12/roblox-replay-decoded-search-style
 - Newzoo, Top Roblox experiences of 2025: https://new.newzoo.com/articles/top-roblox-experiences-2025
 - Roblox discovery signals: https://create.roblox.com/docs/discovery-faq
+
+
+## Dated live-market snapshot: 2026-12-26
+
+**Snapshot source:** Rolican's third-party Top 100 live ranking, updated 2026-12-26 11:47 UTC. This is a point-in-time concurrent-player snapshot, not an official Roblox all-time or annual ranking. The ranking can change within minutes and should not replace the cross-era research sample above.
+
+### Live top 30 observed by concurrent players
+
+| Live rank | Experience | Playing now | Total visits shown |
+|---:|---|---:|---:|
+| 1 | Anime Pixel Legends | 1,341,301 | 402.87M |
+| 2 | Steal An Egg | 1,003,303 | 14.03B |
+| 3 | Blox Fruits | 969,807 | 66.46B |
+| 4 | Brookhaven RP | 390,447 | 90.81B |
+| 5 | Adopt Me! | 308,337 | 46.01B |
+| 6 | Fisch | 305,049 | 5.40B |
+| 7 | Chop a Tree and Grow an Egg | 263,452 | 137.37M |
+| 8 | 99 Nights in the Forest | 262,600 | 31.17B |
+| 9 | RIVALS | 255,417 | 20.07B |
+| 10 | Murder Mystery 2 | 222,752 | 33.10B |
+| 11 | Bee Swarm Simulator | 201,826 | 4.87B |
+| 12 | Snipe For Animals | 140,611 | 321.77M |
+| 13 | The Strongest Battlegrounds | 109,990 | 19.94B |
+| 14 | Dandy's World | 109,233 | 8.40B |
+| 15 | Hyper Realistic Ragdoll | 109,035 | 316.64M |
+| 16 | Steal a Brainrot | 107,240 | 75.02B |
+| 17 | Roburbia | 98,195 | 115.83M |
+| 18 | Grow a Garden | 95,550 | 36.08B |
+| 19 | Fish It! | 94,417 | 4.89B |
+| 20 | Throw An Egg Into Space | 86,302 | 158.50M |
+| 21 | Steal an Anime Pack | 78,597 | 68.52M |
+| 22 | Evade | 75,967 | 9.71B |
+| 23 | Volleyball Legends | 75,217 | 4.35B |
+| 24 | Jujutsu Shenanigans | 74,515 | 8.31B |
+| 25 | Road to Area 51 | 69,708 | 187.57M |
+| 26 | Anime Adventures | 69,545 | 2.81B |
+| 27 | Native Southerner (คนใต้เนทีฟ) | 66,810 | 59.91M |
+| 28 | Thrift Off! | 65,951 | 36.46M |
+| 29 | Forsaken | 65,228 | 6.10B |
+| 30 | Pet Simulator 99! | 64,226 | 2.83B |
+
+**Interpretation:** The live snapshot shows a mix of enduring catalogue leaders (Brookhaven, Blox Fruits, Adopt Me!, Murder Mystery 2), durable progression/social games (Bee Swarm Simulator, Fisch), and short-cycle viral hits or clones built around a highly legible hook (egg/brainrot/collection concepts). Anime Pixel Legends' very high live count alongside a comparatively small visit total is a reminder that CCU can be dominated by a fast-growing new title; it does not prove durable retention.
+
+### How to use this snapshot
+- Preserve the date, time zone, metric and source whenever recording a live ranking.
+- Do not compare live CCU directly with total visits or total hours played.
+- Do not infer retention from CCU, visits, favorites, or estimated earnings.
+- Re-snapshot at consistent times (for example, same weekday and hour) and compare 7-day and 28-day direction, not one isolated reading.
+- Treat third-party estimates as directional until independently cross-checked with Roblox public data or creator analytics.
+
+**Sources:** Rolican live Top 100, https://rolican.com/top-100 (snapshot observed 2026-12-26 11:47 UTC); Roblox 2026 Replay, https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next; Newzoo 2025 experience analysis, https://new.newzoo.com/articles/top-roblox-experiences-2025.
