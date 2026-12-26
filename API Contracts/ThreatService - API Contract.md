@@ -221,3 +221,21 @@ ThreatService owns ability eligibility, cooldown/resource reservation, telegraph
 Every effect has a stable ID and canonical fingerprint. Same ID/same payload returns original result; changed payload conflicts. Client aim is a hint only; server derives target, range, occlusion, phase and effect outcome.
 
 The five Hollow Forest and four Forgotten Valley ability candidates in the catalog remain proposed content IDs; numeric costs, ranges, durations, cooldowns and asset references are unapproved.
+
+
+---
+
+## Exact ability/effect orchestration and domain routing — proposed revision 1.2 — 2026-12-26
+
+Source Research/90 consolidates the effect boundary:
+- ThreatService owns authorization, cooldown/resource reservation, telegraph lifecycle and effect orchestration.
+- Character health/status/knockback -> CombatService.
+- Participant states -> SurvivorStateService.
+- Structure health -> ShelterService.ApplyStructureDamage(structureId, effectEnvelope).
+- Environmental hazards/water/lighting/weather -> proposed MapHazardService.ApplyHazard.
+- Objective graph -> ObjectiveService only; threat cannot directly complete objectives.
+- Individual extraction -> EscapeCoordinator.
+
+RequestAbility(player, abilityId, clientRequestId, clientAimHint) -> status, abilityRequestSnapshotOrNil, serverAbilityRequestIdOrReason. Server creates AbilityRequestId/EffectId and derives target/region; client aim is a hint only. Ability lifecycle is Requested -> Validated -> ResourceReserved -> Telegraphing -> EffectCommitted -> Applied/Rejected/Expired/RecoveryPending. All values/cooldowns/ranges remain unapproved.
+
+No MapHazardService source or implementation exists.
