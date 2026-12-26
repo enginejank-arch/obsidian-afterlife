@@ -401,7 +401,7 @@ The review also records unresolved owner decisions for last-member departure, cl
 
 Vault index, dashboard, and Future Ideas were updated. No source implementation or tests were performed.
 
-- Added `API Contracts/MapVoteService - API Contract v1.md` from the exact current source API. Confirmed CancelVote exists; the missing piece is lifecycle invocation on lobby closure, not a missing disposal method.
+- Reconciled the existing canonical `API Contracts/MapVoteService - API Contract.md` against exact current source. Confirmed CancelVote exists; the missing piece is lifecycle invocation on lobby closure, not a missing disposal method. Removed a duplicate contract created during review.
 
 
 ## Configuration and product-decision review — 2026-12-26
