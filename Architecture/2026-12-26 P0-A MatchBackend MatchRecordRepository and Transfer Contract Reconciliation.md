@@ -293,3 +293,8 @@ No decision above is silently selected on the owner's behalf.
 - [ ] Verification separately authorized.
 
 **No game source files were changed. No tests, Studio/runtime execution, publishing, deployment or playtesting occurred.**
+
+
+## Exact tuple follow-on
+
+See [[2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] for the detailed public result tuple proposal, current source return shapes, explicit Partial/LaunchUnknown state distinction, exact retry eligibility, arrival envelopes and MatchPlace event-order requirements. The current source is not yet aligned; no implementation was performed.
