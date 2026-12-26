@@ -978,3 +978,14 @@ Added source Research/76 and the vault Top 50 database appendix for curated rank
 AFTERLIFE implications: visible survivor jobs and shared progress, a low-friction social hub, earnable shelter functionality, optional seasonal activities, transparent contribution rewards, forgiving event calendars, mobile performance and no paid competitive power. MeepCity evidence is sparse; do not infer causes of decline from public activity alone.
 
 **Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — Competitor Top 50 title-level audit batch 5
+
+Added source Research/77 and the vault Top 50 database appendix for curated ranks 21–25. New audits: RIVALS, Blade Ball, Evade and Rainbow Friends. The Mimic cross-references Research/74. Unique title-level coverage is now 22/50, with 28 remaining.
+
+AFTERLIFE implications: no paid weapons or combat kits, readable threat telegraphs/counterplay, visible voice-independent rescue, free seasonal participation without Robux-linked event pressure, accessible horror cues and accurate playable-content announcements. Rainbow Friends Chapter 3 source discrepancy is explicitly flagged.
+
+**Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
