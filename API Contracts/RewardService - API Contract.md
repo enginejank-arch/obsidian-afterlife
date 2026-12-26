@@ -135,7 +135,7 @@ Distinguish:
 - Pending/Unavailable — persistence outcome is uncertain; retry the same GrantId.
 - Conflict — same identity with a different payload.
 
-The dispatcher applies the grant through PlayerDataService and acknowledges the outbox only after profile persistence. A crash between profile write and outbox acknowledgement is recovered by the profile-side GrantId/fingerprint tombstone. A disconnected participant remains owed the grant without the old MatchPlace server writing their profile.
+The dispatcher applies the grant through PlayerDataService and marks the MatchResultsRepository GrantDeliveryLedger entry Applied only after profile persistence. A crash between profile write and aggregate-ledger acknowledgement is recovered by the profile-side GrantId/fingerprint tombstone. A disconnected participant remains owed the grant without the old MatchPlace server writing their profile.
 
 The immutable result must be finalized before grant calculation. MatchService owns outcome/phase authority; MatchResultsService owns immutable result finalization; RewardService owns reward policy calculation and durable grant obligations. No grant amounts or reward policy values are approved by this addendum.
 
@@ -144,7 +144,7 @@ The immutable result must be finalized before grant calculation. MatchService ow
 
 ## Grant fingerprint and participant-completeness addendum — proposed revision 1.1
 
-Current source uses `MatchId:UserId` as the PlayerDataService transaction ID and the current profile record stores only reward Type/AppliedAt. The same ID with a different grant payload is not compared against a canonical fingerprint. The proposed outbox contract must make this explicit.
+Current source uses `MatchId:UserId` as the PlayerDataService transaction ID and the current profile record stores only reward Type/AppliedAt. The same ID with a different grant payload is not compared against a canonical fingerprint. The canonical MatchResultsRepository GrantDeliveryLedger/PlayerDataService fingerprint protocol must make this explicit.
 
 Required GrantId:
 `MatchId + UserId + RewardDefinitionVersion`.
@@ -157,7 +157,7 @@ Required envelope fields:
 - Role/outcome/source references and eligibility reason.
 - CreatedAt, state and bounded support correlation.
 
-PlayerDataService profile tombstone stores GrantId + fingerprint + applied profile revision. Same ID/same fingerprint returns AlreadyApplied. Same ID/different fingerprint returns Conflict. The outbox acknowledgement occurs only after profile persistence is confirmed.
+PlayerDataService profile tombstone stores GrantId + fingerprint + applied profile revision. Same ID/same fingerprint returns AlreadyApplied. Same ID/different fingerprint returns Conflict. The GrantDeliveryLedger acknowledgement occurs only after profile persistence is confirmed.
 
 QueueMatchRewards must preserve every eligible locked-roster participant, including departed users. It returns QueuedDurably only when every participant obligation is durably recorded or the partial queue result is explicitly Pending and recoverable. It may not report batch success after silently skipping one participant.
 
@@ -200,7 +200,7 @@ Current source RewardService.new requires PlayerDataService and RewardPolicy and
 
 Later contract revisions require MatchResultsService to finalize an immutable result, RewardPolicy to create versioned grant envelopes, and MatchResultsRepository GrantDeliveryLedger and dispatcher orchestration to preserve per-player obligations independently of live Player instances. The current source method does not satisfy this target contract.
 
-The future API must accept only a finalized immutable Result + RewardPlan and must not write the outbox or profile ledger through competing paths. PlayerDataService remains the sole profile writer. The exact migration interface and policy object shape require cross-contract approval before implementation.
+The future API must accept only a finalized immutable Result + RewardPlan and must not create a separate authoritative RewardOutboxRepository or bypass MatchResultsRepository's GrantDeliveryLedger. PlayerDataService remains the sole profile writer. The exact migration interface and policy object shape require cross-contract approval before implementation.
 
 
 ---

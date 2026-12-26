@@ -343,8 +343,8 @@ No tests were run during this design-only session.
 - [x] MemoryStore/DataStore boundary documented.
 - [x] Retention policy explicitly left for approval.
 - [x] MatchBackend dependency updated to this contract.
-- [x] MatchArrivalService dependency updated to this contract.
-- [x] MatchArrivalService lookup API aligned through GetMatchForArrival.
+- [x] MatchArrivalService has no direct MatchRecordRepository dependency; it calls MatchBackend facade methods.
+- [x] Repository GetMatchForArrival/RecordArrival methods are internal to MatchBackend.
 - [ ] Repository Lua module authored.
 - [ ] Verification completed.
 - [ ] Approved for production.
