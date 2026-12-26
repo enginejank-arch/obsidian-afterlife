@@ -164,3 +164,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## Current continuation checkpoint — 26 December 2026
 - [[2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation]] — cross-repository evidence, confirmed V1 gaps, and ordered design-only work packages. Next: source-of-truth register, then MatchBackend/MatchRecordRepository single-writer reconciliation.
+
+
+## Ordered V1 continuation checkpoint — 26 December 2026
+- [[Research/2026-12-26 AFTERLIFE Ordered Continuation Checkpoint and Design Backlog]] — source-linked, dependency-ordered P0/P1/P2 design queue; confirms design-only boundary and preserves owner-only decisions. Vault documentation only; no source changes or tests.
