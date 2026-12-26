@@ -37,7 +37,8 @@ The contracts remain proposed design artifacts. No corresponding runtime modules
 | Permanent player profile, schema, session lock, profile revision and durable profile transaction | PlayerDataService | Only service allowed to read/write persistent player-profile records |
 | Currency policy, catalog, wallet semantics and entitlement policy | EconomyService | Validates semantic mutations; delegates durable profile changes to PlayerDataService |
 | Roblox purchase callback and receipt orchestration | ReceiptHandler | Exactly one ProcessReceipt owner; delegates grant decisions to EconomyService and durable mutation to PlayerDataService |
-| Match-earned reward calculation and reward idempotency | RewardService | Accepts only finalized immutable match results; uses EconomyService for eligible persistent currency/entitlements |
+| Match-earned reward calculation | RewardPolicy | Pure, versioned calculation of immutable RewardPlan during MatchResultsService finalization | Mutable match snapshots, profile writes or delivery state |
+| Match-earned reward delivery and idempotency | RewardService | Claims MatchResultsRepository GrantDeliveryLedger obligations and applies them through PlayerDataService under a valid profile lease | Recalculation, separate authoritative outbox, purchase receipt handling |
 | Match-local item inventory | InventoryService | Owns item quantities, stacks, capacity, item identity and match-local revisions; does not own permanent profile inventory |
 | World resource nodes and collection claims | ResourceService | Owns node lifecycle; calls InventoryService through a transaction-safe public API |
 | Recipe governance and crafting operation lifecycle | CraftingService | Owns recipe eligibility and craft operation state; InventoryService owns ingredient/output mutations |
@@ -67,7 +68,7 @@ The profile may retain bounded audit references, but it must not grow an unbound
 ### 4.3 Match reward versus purchase receipt
 
 - Purchase idempotency is anchored to Roblox PurchaseId.
-- Match reward idempotency is anchored to MatchId + UserId + RewardDefinitionVersion + RewardCategory (as proposed by RewardService).
+- Match reward idempotency is anchored to MatchId + UserId + RewardDefinitionVersion + RewardCategory in the persisted MatchResultsRepository GrantDeliveryLedger; RewardPolicy calculates the immutable RewardPlan and RewardService delivers persisted obligations through PlayerDataService.
 - A receipt retry must never create a match reward.
 - A reward retry must never be treated as a purchase receipt.
 - ReceiptHandler remains the only ProcessReceipt callback owner.

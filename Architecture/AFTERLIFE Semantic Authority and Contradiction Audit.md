@@ -3,7 +3,7 @@
 **Audit date:** 26 December 2026  
 **Vault baseline:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13`  
 **Baseline inventory:** 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents.  
-**Status:** Waves 1–5 completed as bounded review passes; the full 318-document semantic audit remains in progress. Wave 5 assigned document-level dispositions to all 94 current Research Markdown documents (92 baseline plus two Wave 5 artifacts). This is not a completed claim-by-claim semantic certification of every document in the current corpus.  
+**Status:** Waves 1–6 completed as bounded review passes; the full 318-document semantic audit remains in progress. Wave 5 assigned document-level dispositions to all 94 current Research Markdown documents (92 baseline plus two Wave 5 artifacts). This is not a completed claim-by-claim semantic certification of every document in the current corpus.  
 **Execution boundary:** Vault-only documentation. The Project 001 source repository remains read-only. No source edits, tests, Studio execution, playtests, publishing or deployment.
 
 **Current repository snapshot:** `main` @ `3d33a8ff91e28baceb4ddfc77f1df4076661d9fd` contained 353 tracked files at Wave 4 start; this wave adds one Markdown workboard, bringing the branch snapshot to 354 tracked files: 316 Markdown documents and 38 SVG files. This is a Git-tracked inventory, not proof that the connected/local Obsidian vault has synchronized or that untracked settings, attachments or plugin state are represented. See SA-024.
@@ -137,7 +137,7 @@ All edits preserve the original source observations and historical material.
 6. Obtain a complete live-vault inventory and verify synchronization (SA-023/024).
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Waves 1–5 findings and the 94-document Research disposition ledger are recorded; the full 318-document semantic audit remains in progress. Merged main @ 6d460711c872ccaaa41f9da839f71c010ae8f39a is 356 files / 318 Markdown / 38 SVG / 94 Research Markdown. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
+**Current status:** Waves 1–6 findings (including residual RewardPolicy/RewardService ownership corrections) and the 94-document Research disposition ledger are recorded; the full 318-document semantic audit remains in progress. Merged main @ 6d460711c872ccaaa41f9da839f71c010ae8f39a is 356 files / 318 Markdown / 38 SVG / 94 Research Markdown. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
 
 
 ## 10. Wave 5 — Research and Products organization
@@ -166,3 +166,13 @@ All 94 current Research Markdown documents were individually fetched and assigne
 ### Post-merge structural spot-check
 
 The 15 files changed by PR #47 were fetched from the merged branch and their Obsidian wiki links (including embeds and relative `../` paths) were checked against the current recursive Git tree. **437 wiki links checked; zero broken or ambiguous targets.** No Markdown-style local destinations were present in those 15 files. This is targeted changed-file validation, not a fresh full 318-document recursive link/embed scan or an external-URL reachability audit.
+
+
+## 11. Wave 6 — residual reward ownership wording
+
+| ID | Severity | Finding | Evidence and assessment | Disposition |
+|---|---|---|---|---|
+| SA-029 | P1 — corrected in Wave 6 | Earlier Match Gameplay Integration contract retained stale reward calculation ownership | Its responsibility table and integration sequence still assigned calculation from a finalized match result to RewardService, despite current API contracts assigning immutable result finalization to MatchResultsService and pure/versioned calculation to RewardPolicy. | Added an explicit supersession boundary and corrected the current responsibility map/sequence. MatchService remains terminal-outcome authority; MatchResultsService finalizes; RewardPolicy calculates; MatchResultsRepository persists; RewardService delivers; ReturnToHubCoordinator orchestrates. No implementation is claimed. |
+| SA-030 | P1 — corrected in Wave 6 | Inventory/Progression ownership table still assigned match reward calculation to RewardService | The table grouped calculation and idempotency under RewardService and referenced EconomyService for reward policy, while current MatchResultsRepository and RewardService contracts make RewardPolicy the calculator and RewardService delivery-only. | Split calculation and delivery into separate owner rows. RewardPolicy creates the immutable plan during result finalization; RewardService claims persisted delivery obligations through PlayerDataService. No numeric reward policy or owner-pending decision changed. |
+
+These are residual documentation references, not a change to the canonical API design. Preserve the historical source-reconciliation material; the current API contracts and P0-D/P0-E/P0-K remain the controlling proposed design.

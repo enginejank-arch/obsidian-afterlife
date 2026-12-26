@@ -5,6 +5,9 @@
 **Scope:** MatchPlace service ownership, initialization, readiness, phase gates, recovery and cleanup  
 **Execution boundary:** Design only. No source modules, Studio execution, tests, playtests or deployment.
 
+
+> **Supersession note (2026-12-26):** This is an earlier broad integration proposal. For current result/reward/return ownership, use P0-D, P0-E, P0-K and the current API contracts. Any older wording below that assigns reward calculation to RewardService or assigns durable result/reward/return state to MatchService is superseded. Current target: MatchService determines terminal outcome; MatchResultsService finalizes immutable Result and invokes pure versioned RewardPolicy; MatchResultsRepository persists Result, RewardPlan, GrantDeliveryLedger and ReturnLedger; RewardService delivers persisted grant obligations through PlayerDataService; ReturnToHubCoordinator orchestrates return through the durable ledger and transfer backend. This is a design boundary, not an implementation claim.
+
 ## 1. Purpose
 
 This contract closes the integration gap between MatchService, MapLoader, RoleService, ObjectiveService and InventoryService. MatchService remains the sole owner of match phases and terminal outcomes. Each domain service owns its own state and exposes documented public APIs. This document does not create a second match state machine.
@@ -29,7 +32,11 @@ The following contracts have since been authored as proposed design artifacts: R
 | ShelterService (missing) | ShelterService | Placement, structure state and protection calculations | Resource ownership or match phase |
 | CraftingService (missing) | CraftingService | Recipe validation and crafting orchestration | Inventory internals or node spawning |
 | ThreatService (missing) | ThreatService | Map-specific threat abilities, cooldowns and effects | Role selection or match winner |
-| RewardService (missing) | RewardService | Match reward calculation and idempotent grant requests | Purchase receipt handling |
+| MatchResultsService (missing) | MatchResultsService | Immutable result finalization and RewardPlan creation | Match phase, profile writes or transport |
+| RewardPolicy (missing) | RewardPolicy | Pure, versioned calculation of RewardPlan during MatchResultsService finalization | Profile writes, mutable match snapshots or delivery state |
+| MatchResultsRepository (missing) | MatchResultsRepository | Durable Result, RewardPlan, GrantDeliveryLedger and ReturnLedger per MatchId | Live gameplay state or player profile |
+| RewardService (missing) | RewardService | Delivery of persisted GrantDeliveryLedger obligations through PlayerDataService under a valid profile lease | Reward calculation, purchase receipt handling |
+| ReturnToHubCoordinator (missing) | ReturnToHubCoordinator | Return orchestration through ReturnLedger and ReturnTransferBackend | Durable ledger ownership or transport implementation |
 | MatchRecordRepository | MatchRecordRepository | Durable initial Lobby-to-Match transfer records and recovery, accessed only through MatchBackend | Results/reward/return aggregate, live combat or transient objective state |
 
 ## 4. Dependency direction
@@ -43,7 +50,7 @@ Use constructor injection and one-way dependencies. Avoid circular require relat
 5. InventoryService creates match inventories for admitted participants.
 6. ResourceService, ShelterService, CraftingService, ObjectiveService and ThreatService receive the same validated match context and only their required dependencies.
 7. MatchService orchestrates readiness and lifecycle through public APIs.
-8. RewardService receives the immutable result from MatchService and requests durable, idempotent grants through the player progression boundary.
+8. MatchResultsService finalizes the immutable Result and invokes RewardPolicy to calculate the versioned RewardPlan; MatchResultsRepository persists the result aggregate and participant GrantDeliveryLedger obligations; RewardService delivers those persisted obligations through PlayerDataService.
 9. Return-to-hub coordination runs only after result/reward state is durably recorded or explicitly marked recoverable.
 
 Domain services must never mutate another service's private tables.
@@ -113,7 +120,7 @@ MatchService activates the configured escalation schedule. Threat and map hazard
 MatchService opens the final objective gate only after prerequisites. ObjectiveService validates escape conditions. ThreatService enforces archetype constraints. Escape registration is per-player and idempotent.
 
 ### Results
-MatchService freezes one terminal result containing MatchId, MapId, result reason, winning side, participation, escape outcomes, finalized roles and objective summary. RewardService calculates grants from this immutable result. Duplicate processing cannot duplicate grants.
+MatchService determines the authoritative terminal outcome. MatchResultsService freezes the canonical immutable Result; RewardPolicy calculates the versioned RewardPlan; MatchResultsRepository persists the aggregate and participant grant obligations. RewardService only delivers persisted grant obligations through PlayerDataService. Duplicate processing cannot duplicate grants.
 
 ### Returning
 Result and reward state are durably recorded or marked recoverable. Bootstrap coordinates return routing. MapLoader and domain services clean only resources owned by this MatchId. Failed return teleports are recoverable per player and cannot rewrite the result.
