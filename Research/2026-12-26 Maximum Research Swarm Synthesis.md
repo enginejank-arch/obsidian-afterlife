@@ -147,7 +147,7 @@ Current evidence delta: [[2026-12-26 AFTERLIFE Replay and Creator Hub Research D
 
 ## Visual/audio/product/retention research expansion — 26 December 2026
 
-Added [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] and [[Products/AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]]. The new synthesis cross-checks Roblox's 15 December Replay, June discovery update, current Creator Hub Discovery/Retention/Audio/Accessibility/Performance/Streaming guidance, GameAnalytics' 2026 Roblox benchmark report, and YouTube's 2024 analog-horror and 2025 horror-gaming reporting.
+Added [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] and [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]. The new synthesis cross-checks Roblox's 15 December Replay, June discovery update, current Creator Hub Discovery/Retention/Audio/Accessibility/Performance/Streaming guidance, GameAnalytics' 2026 Roblox benchmark report, and YouTube's 2024 analog-horror and 2025 horror-gaming reporting.
 
 The product proposal promotes 8 visual and 4 audio presentation candidates. Critical gameplay audio, tactical visibility and competitive information are excluded from paid products. No price, product ID, asset ID, purchase grant or live listing was created.
 
