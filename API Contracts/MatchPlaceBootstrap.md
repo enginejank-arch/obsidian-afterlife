@@ -364,3 +364,20 @@ On any locked-roster departure before ReadyToStart:
 The current `_rejectRoster` behavior kicks connected members after non-retryable initialization failure. The future composition should prefer an explicit ReturnToHubCoordinator or reconnectable recovery state rather than dropping players without a safe destination. Exact player messaging and fallback destination remain owner policy.
 
 This is a liveness contract proposal, not an implemented state machine.
+
+
+---
+
+## Current source ordering and pre-start lifecycle re-audit — Research/86 — 2026-12-26
+
+Current MatchPlaceBootstrap does not construct MatchRuntimeService/MatchService/RoleService/MapLoader/ObjectiveService/RewardService. When these are composed, required order is:
+- start PlayerProfileSessionService (subscribes to PlayerAdmitted);
+- start MatchRuntimeService (subscribes to RosterCompleted/ProfileLoaded/PlayerRemoving);
+- start return/result recovery consumers;
+- start MatchArrivalService last (producer).
+
+MatchArrivalService fires RosterCompleted inside HandlePlayerAdded before Start's admit() wrapper fires PlayerAdmitted for the final player. This is safe only if runtime treats RosterCompleted as roster-complete and waits for ProfileLoaded; it must not assume profile readiness.
+
+Current MatchRuntimeService only handles PlayerRemoving after _started. A locked roster member leaving while profiles load leaves _allProfilesLoaded false indefinitely. It has no pre-start abort state, readiness deadline, durable abort result or return-to-hub action. Its async initialization task also needs cancellation/revalidation if roster membership changes or Destroy occurs.
+
+Research/86 recommends AbortLockedRoster as the conservative pre-start policy: freeze, persist AbortedPreStart, create per-player return obligations, do not silently reduce roster. Reconnect grace, timeout values and consolation policy remain owner decisions. No source implementation or testing occurred.
