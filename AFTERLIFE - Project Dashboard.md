@@ -741,3 +741,8 @@ Added [[Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence
 ## 58. Direct horror competitor 90-day update and creator sample — 2026-12-26
 
 Added source [[94 - AFTERLIFE Direct Horror Competitor 90-Day Update Timelines and Creator Sample 10-Title Deep Pass]] and appended the 90-day timeline/creator sample to the Top 50 database. Ten direct competitors now have date-stamped update patterns and creator examples where available. Pressure, Rainbow Friends, The Mimic and Survive the Killer creator evidence remains weak; Rainbow Friends Chapter 3 release evidence conflicts with its update tracker. Top-20 per-title creator sampling and repeat 7/30/90-day sampling remain open.
+
+
+## Visual/audio/retention decision-grade research — 2026-12-26
+
+Added [[Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]]. This vault-only review converts the existing 8 visual + 4 audio feature packages into a dependency-aware sequence; defines one shared event contract for visual/audio/HUD semantics; adds product-level acceptance tests, cross-modal fairness risks, testable retention hypotheses and a privacy-conscious cohort/event intake model. The 7 visual + 4 audio cosmetic briefs remain proposal-only. No AFTERLIFE first-party retention values were supplied; D1/D7/D28/D30 and cohort sizes remain Not measured / not supplied. No implementation, assets, tests, playtests, experiments, Studio execution, monetization or deployment occurred.
