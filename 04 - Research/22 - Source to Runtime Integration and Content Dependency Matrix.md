@@ -159,3 +159,19 @@ Research/19 explicitly labels its sample curated rather than ranked and warns th
 ## Latest source-head reconciliation — 2026-12-26
 
 A subsequent game-repository commit advanced main to `f35faf6f6b5dda50278cda1ff324f2f659c45b1b`. Its only changed file is `Research/20 - Top 100 Future Viral Roblox Game Concepts and Monetization Experiments.md`; it consolidates the monetization tactic list at exactly 100 numbered entries and moves three guardrails into an always-on note. The recursive tree remains 46 files: 22 research docs, 19 server services, two bootstraps, two Rojo mappings, and README. No gameplay source changed. This is a research-only update; no prototype, test, monetization experiment, or implementation was run or authorized.
+
+
+## Map/content contract addendum — Wave 23
+
+Reviewed current MapLoader and ObjectiveService source blobs on game main `f35faf6f6b5dda50278cda1ff324f2f659c45b1b`: MapLoader `2fa886737fa2f2d3658de8d5389171ae3b9bcc10`; ObjectiveService `6cf58331294e03b98fd484dea1b0fa542c2a438e`.
+
+New design blockers:
+- MAP-003: no versioned map manifest/content fingerprint or schema compatibility boundary.
+- MAP-002 refined: one direct-child survivor spawn is insufficient evidence for up to eleven survivors; resource/shelter folder presence does not prove usable content; direct-child counting and authoring rules must agree.
+- OBJ-005 refined: no graph node/edge/fan-in/depth budget or all-required-node reachability contract; recursive validation is not bounded by authored graph limits.
+- OBJ-002 refined: RequiredPlayers is not compared with eligible admitted roster size at roster binding.
+- OBJ-003 refined: failed prerequisite propagation/alternate/recovery semantics are absent; dependents can remain Locked.
+- OBJ-004 refined: final-escape cardinality and outcome semantics are not map-level constrained.
+- INTERACTION-001: ObjectiveService requires trusted adapters; no tracked adapter implementation exists. Proximity, LOS, tool/resource, phase, cooldown, and server-derived progress must be validated before calling UpdateProgress.
+
+Research/40 specifies the proposed manifest, spawn, graph, resource/shelter, and trust boundaries. The proposed 64-node / 128-edge / 8-fan-in / 16-depth ceilings are draft content guardrails only, not approved performance limits. No map assets, validator, source code, or runtime integration were created.
