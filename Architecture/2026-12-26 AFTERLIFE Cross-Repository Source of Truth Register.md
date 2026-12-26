@@ -266,3 +266,8 @@ Added [[2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Rec
 ## Order 7 complete — owner decision brief
 
 Created [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]. It consolidates 59 unresolved owner decisions and preserves all as Pending. No policies, numeric values, pricing, retention or V1 scope were approved by inference.
+
+
+## P0 lobby foundation and map voting source review
+
+Added [[2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] and [[../API Contracts/MapVoteService - API Contract]]. Updated LobbyPolicy, LobbyService, WaitingRoomServer, MultiplayerConfig and Bootstrap contract addenda. Current MapVoteService source has no Vault API contract, no VoteId/VoteRevision, and an uncorrelated delayed finalize timer; no-vote leaves MapId nil. All readiness/tie/no-vote/rejoin policy values remain owner-pending.
