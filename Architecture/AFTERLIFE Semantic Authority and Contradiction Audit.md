@@ -117,4 +117,4 @@ All edits preserve the original source observations and historical material.
 6. Build the metadata conformance ledger and semantic-overlap matrix.
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Wave 1 and Wave 2 findings are recorded; the full 315-document semantic audit remains in progress. No owner policy, product, monetization or V1 scope decision has been approved by this audit.
+**Current status:** Waves 1–3 findings are recorded; the full 315-document semantic audit remains in progress. No owner policy, product, monetization or V1 scope decision has been approved by this audit.
