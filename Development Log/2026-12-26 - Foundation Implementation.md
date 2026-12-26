@@ -521,3 +521,14 @@ Added `04 - Research/24 - Match Initialization and Shutdown Fencing Static Revie
 - Reconfirmed SESSION-002 as existing, adding exact Player-bound worker token design requirements without duplicating its finding ID.
 
 Updated MatchService, MatchRuntimeService, PlayerProfileSessionService, Bootstrap contracts, dashboard, research index, and Future Ideas. No game source code changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete and unverified.
+
+
+## Retry lease clock and recovery ownership static review — 2026-12-26
+
+Reviewed MatchBackend retry flow, MatchCoordinator bounded reconciliation watchers, and MatchArrivalService delayed admission retry.
+
+Added `04 - Research/25 - Retry Lease Clock Semantics and Recovery Ownership Static Review.md`:
+- TRANSFER-005: RetryFailedPlayers captures `now` before UpdateAsync and reuses it inside the transform; transform retries can commit shortened/expired leases, compounding missing cross-process claim fencing.
+- Extended design requirements for per-user claim token/generation, post-yield conditional updates, arrival-dominant reconciliation, and claimed-player disconnect handling.
+
+Updated research index, dashboard, and Future Ideas. No game source files changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete, operationally unverified, and not monetized.
