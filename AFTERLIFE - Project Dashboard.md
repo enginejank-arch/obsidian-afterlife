@@ -420,3 +420,8 @@ The next work remains design-only: close the P0 persistence and result/reward/re
 ## 26. Monetization, analytics, privacy and operations
 
 [[Architecture/AFTERLIFE Monetization Analytics Privacy and Operations Handoff]] and source [Research/61](https://github.com/enginejank-arch/Afterlife/blob/main/Research/61%20-%20AFTERLIFE%20Fair%20Monetization%20Operational%20Readiness%20Analytics%20and%20Privacy%20Design.md) define cosmetic-first product boundaries, receipt fingerprints, pass trial semantics, event taxonomy, privacy classes, retention matrix, kill switches and support operations. MonetizationCatalog remains empty; no product IDs or prices were fabricated.
+
+
+## 27. December 2026 horror competitor evidence update
+
+[[Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications]] and source [Research/62](https://github.com/enginejank-arch/Afterlife/blob/main/Research/62%20-%20AFTERLIFE%20December%202026%20Roblox%20Horror%20Competitor%20Snapshot%20Update%20Cadence%20and%20Design%20Implications.md) add dated Roblox Replay, Horror Spotlight and game-page evidence, plus clearly graded secondary update reports and anecdotal community signals. The Top 50 title-level shop/update/creator audit remains incomplete; public activity is not private retention or revenue.
