@@ -3,8 +3,8 @@
 **Review date:** 26 December 2026  
 **Repository:** `enginejank-arch/obsidian-afterlife`  
 **Working branch:** `organization/wave-5-research-products-reconciliation`  
-**Baseline:** 92 pre-existing Research Markdown documents on the Wave 5 base snapshot; this ledger is a new 93rd Research Markdown file on the branch.  
-**Status:** Completed document-level scope/lifecycle disposition for the 92-document baseline. Research claim validation, source freshness, per-entry uniqueness and full semantic audit remain in progress.
+**Baseline:** 92 pre-existing Research Markdown documents on the Wave 5 base snapshot; the merged main branch now contains 94 Research Markdown documents after adding the Wave 5 review note and this ledger.  
+**Status:** Completed document-level scope/lifecycle disposition for all 94 current Research Markdown documents (92 baseline documents plus the two Wave 5 artifacts). Research claim validation, source freshness, per-entry uniqueness and full semantic audit remain in progress.
 
 ## 1. Purpose and review method
 
@@ -15,7 +15,7 @@ This is a **document-level organization pass**, not a paragraph-by-paragraph fac
 ## 2. Research inventory and denominator
 
 - **92** pre-existing Research Markdown documents in the base snapshot.
-- **93** Research Markdown documents on this Wave 5 branch after adding the Wave 5 review note and this disposition ledger.
+- **94** Research Markdown documents on merged main after adding the Wave 5 review note and this disposition ledger.
 - **6** separately indexed 1,000-entry visual/audio source and concept files:
   1. canonical Roblox visual prompts;
   2. canonical Roblox audio prompts;
@@ -137,6 +137,8 @@ This is a **document-level organization pass**, not a paragraph-by-paragraph fac
 | R-090 | [[Research/Retention Data Dictionary and Instrumentation Blueprint]] | Retention / measurement specification | Retain as measurement design or dated evidence; no AFTERLIFE telemetry/results are established. |
 | R-091 | [[Research/Sources and Research Method]] | Authority / navigation / method | Retain as canonical governance or navigation; source/method rules govern interpretation. |
 | R-092 | [[Research/Top 50 Roblox Experiences - Comparative Database]] | Competitor / creator / market observation | Retain with capture date and source grade; public proxies and anecdotes are not private retention. |
+| R-093 | [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] | Wave 5 review record | Retain as a dated review artifact; records scope, evidence, decisions not made and remaining work. |
+| R-094 | [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] | Document disposition ledger | Retain as the current per-document disposition register; this row records the ledger itself. |
 
 ## 5. Cross-corpus findings and remaining checks
 
@@ -160,7 +162,7 @@ This is a **document-level organization pass**, not a paragraph-by-paragraph fac
 - W6/W7: reconcile design proposals with authoritative gameplay/client contracts; verify asset/source existence separately.
 - W10/W11: full recursive structural/link/embed scan and direct live Obsidian export/synchronization proof.
 
-**Completion rule:** this ledger completes the 92-document *document-level disposition* gate only. It does not complete the full Research evidence audit, full-vault semantic audit, Products per-asset audit, structural scan, or live Obsidian verification.
+**Completion rule:** this ledger completes the 94-document current Research *document-level disposition* gate only. It does not complete the full Research evidence audit, full-vault semantic audit, Products per-asset audit, structural scan, or live Obsidian verification.
 
 
 ## 7. Primary-source verification spot-check
