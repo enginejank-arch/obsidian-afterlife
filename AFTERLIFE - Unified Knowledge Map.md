@@ -457,3 +457,8 @@ Research/84–95 are now indexed in the source Research Master Index and linked 
 ## Competitor creator discovery batch 2 — 2026-12-26
 
 Research/96 adds dated YouTube creator/video examples across ten direct horror competitors. Stronger samples now exist for 99 Nights, DOORS, Forsaken, Dandy's World, Piggy and Evade; Pressure, The Mimic and Survive the Killer remain low-confidence. A Nov 27 Thinknoodles Chapter 3 walkthrough supports Rainbow Friends Chapter 3 being playable despite a stale version tracker. This is still not a top-20-per-title census; TikTok and repeat 7/30/90-day sampling remain open.
+
+
+## Safety and content maturity research — 2026-12-26
+
+Research/97 and Design/Client/CommunicationAndSafety.md document Roblox chat/text filtering, content maturity, reporting/blocking and horror sensory guardrails. V1 communication recommendation is native TextChatService plus fixed voice-independent pings; no custom rapid chat or editable text. Final content rating remains pending actual assets.
