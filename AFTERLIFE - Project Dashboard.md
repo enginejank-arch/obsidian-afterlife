@@ -603,3 +603,12 @@ No implementation, tests, Studio/runtime, publishing, deployment or playtesting 
 Added source [[84 - AFTERLIFE Profile Lease Protocol Ordered Persistence Queue Receipt Reward Idempotency and Shutdown Design]] and updated PlayerDataService contract/Profile Lease architecture. The protocol now defines acquisition-scoped tokens, per-user FIFO queue semantics, mutation/renew/release fencing, unknown-write verification, receipt/reward fingerprints, outbox acknowledgement, tombstone retention, mixed-version migration and one shutdown coordinator.
 
 Official Roblox guidance confirms ordered per-key retries, unknown write outcomes, non-yielding UpdateAsync callbacks, request queue limits and the 30-second BindToClose hard wait. Exact policy values remain owner decisions. No implementation or tests occurred.
+
+
+## 49. P0 MatchBackend ownership and transfer recovery deepening — 2026-12-26
+
+Added source [[85 - AFTERLIFE MatchBackend Single Writer Repository Teleport Attempt Correlation and Partial Arrival Recovery Design]]. Re-audited current MatchBackend/MatchCoordinator and the vault MatchRecordRepository contract.
+
+New gaps: direct DataStore ownership mismatch; no per-key queue; one lobby record overwrites terminal attempt history; TeleportInitFailed ignores TeleportOptions and correlates by UserId only; TeleportData omits attempt identity; aggregate FailedAll/NotLaunched can race a late arrival; LaunchRequested process crash can remain unresolved.
+
+The design specifies MatchBackend facade + single repository writer, Phase A compatibility extraction, optional Phase B attempt-record migration, per-player attempt IDs, monotonic arrival facts and LaunchUnknown recovery. No implementation/tests occurred.
