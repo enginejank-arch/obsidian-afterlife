@@ -196,3 +196,12 @@ Exact timeouts, ledger capacity, retention and compensation limits remain owner 
 - [ ] Production approval.
 
 AFTERLIFE — Every gameplay mutation has one owner, one operation identity and one recoverable outcome.
+
+
+---
+
+## Exact API tuple handoff — proposed revision 1.2
+
+Source Research/69 defines the shared mutation status vocabulary and exact return tuples for InventoryService, ResourceService, CraftingService and ShelterService. The contract updates separate client correlation IDs from server-owned operation IDs, define BeginCraft as non-consuming, require one atomic InventoryService call for all craft inputs/outputs, and align BuildableKit placement and linked compensation.
+
+All cross-service retries preserve the same operation ID and semantic payload. Pending/Unavailable never authorize a second grant, charge, placement or speculative compensation. Numeric capacities, quantities, timings and reservation TTLs remain owner-approved configuration.
