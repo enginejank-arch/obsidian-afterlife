@@ -290,3 +290,12 @@ The three changed navigation documents were rechecked: **75 wiki links, zero unr
 - 0 exact duplicate Markdown blob groups.
 
 The SVG files are tracked image assets, but their presence alone does not establish that they are Roblox-imported, licensed production assets or integrated runtime content.
+
+## 18. Current-corpus validation coverage
+
+The complete current 314-document corpus has validation coverage through the combination of:
+- The recursive 306-document baseline wiki-link and ordinary Markdown destination scans.
+- Targeted revalidation of every document added or modified after that baseline, including the four new Project 001 governance/template documents, four normalized API contracts, four former-path compatibility stubs, and all changed landing pages/indexes/governance registers.
+- Final targeted checks of the audit, canonicalization register, dashboard and Vault Home after their latest edits.
+
+**Current-corpus result:** zero unresolved Obsidian wiki-link targets, zero ambiguous wiki-link targets and zero unresolved local ordinary Markdown destinations across the 314-document corpus, using the baseline-plus-delta validation method. This is not a claim that all external URLs or semantic statements have been verified.
