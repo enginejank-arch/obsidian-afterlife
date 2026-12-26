@@ -133,3 +133,15 @@ These are deferred design concepts. They do not authorize implementation or test
 - **Reward recovery queue:** Durable queue keyed by MatchId with immutable outcome and idempotent per-player grant receipts.
 
 Deferred design concepts only; no implementation or testing authorized.
+
+## Lobby and matchmaking follow-up ideas
+
+- **Closed-lobby retention policy:** Owner-approved TTL or bounded in-memory archive; never prune active/Locked/Transferring records or durable transfer evidence.
+- **Lobby lifecycle cleanup event:** One idempotent Closed event consumed by MapVoteService, notification adapters, and diagnostic retention.
+- **Map-vote state disposal:** Release vote state when its lobby closes; optionally retain only a bounded summary if diagnostics require it.
+- **Coordinator cancellation generation:** Prevent already-running start/transfer workers from beginning new side effects after coordinator teardown.
+- **Transfer recovery operator queue:** Durable, auditable RecoveryRequired cases for full-launch ambiguity and per-player retry exhaustion.
+- **API contract drift ledger:** Track each contract's source signatures, source-authored status, static review, integration, and operational verification separately.
+- **No-vote fallback decision:** Explicitly choose re-vote, host selection, or approved deterministic default; do not silently pick a map.
+
+All items are deferred design concepts; no implementation or testing authorized.
