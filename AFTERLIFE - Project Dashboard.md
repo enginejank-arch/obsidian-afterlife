@@ -862,3 +862,8 @@ Added [[Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations
 ## 2026-12-26 — P2 asset production specification synthesis
 
 Added [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]] and indexed it in [[Research/00 - Deep Research Navigation]], [[Architecture/README - Architecture]] and [[AFTERLIFE - Creative Production & Code Index]]. It consolidates existing visual, model, animation, sound and VFX briefs into a prioritized production sequence, while keeping all artifact statuses truthful. No binary assets or uploads were created.
+
+
+## 2026-12-26 — V1 release and human playtest gate
+
+Added [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] and indexed it in [[Research/00 - Deep Research Navigation]] and [[Architecture/README - Architecture]]. Source Research/99 remains the detailed go/no-go authority. The human playtest gate remains closed until all prior gates are complete and the owner explicitly authorizes it.
