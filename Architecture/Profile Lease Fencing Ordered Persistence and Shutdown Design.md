@@ -122,3 +122,34 @@ The internal deadline must leave headroom below the platform's 30-second hard wa
 - [ ] Production approval.
 
 **No implementation, tests, playtests, Studio/runtime execution, publishing or deployment occurred.**
+
+
+---
+
+## Source re-audit addendum — 2026-12-26
+
+The current linked source repository was re-read at main after Research/64. This addendum tightens the previous lease proposal against the actual PlayerDataService and MatchBackend implementations.
+
+### P0 profile persistence
+
+The current PlayerDataService still:
+- persists JobId + ExpiresAt without a unique acquisition LeaseToken;
+- captures the lease check time before the yielding UpdateAsync call;
+- renews by JobId without token or expiry fencing;
+- releases any same-JobId lock without verifying the exact Player/acquisition;
+- has no per-UserId FIFO queue spanning retries and cache publication;
+- stores reward transaction Type/AppliedAt without a payload fingerprint or reward version.
+
+Added source Research/65 with a detailed lease, queue, reward outbox, tombstone retention, mixed-version migration and shutdown design. Its key additional constraint is that old and new server builds cannot safely share profile writes during migration because old code ignores LeaseToken; a controlled server-drain/compatibility barrier is required.
+
+### P0 MatchBackend ownership
+
+The current MatchBackend directly obtains AFTERLIFE_MatchTransfers_v1 and writes L_<LobbyId> records. The MatchRecordRepository contract proposes a separate owner, but no repository source module exists. MatchBackend currently keeps one active record per lobby; a later attempt may replace a terminal record, so historical attempt retention is not established.
+
+Added source Research/66 with a compatibility-first extraction recommendation: keep MatchBackend as the public facade and make MatchRecordRepository its sole private persistence dependency and writer. Preserve the existing store/key/record shape first; do not dual-write. A later MatchId index requires a staged multi-key protocol.
+
+The source also exposes an arrival/failure race to resolve: aggregate failure handling can mark NotLaunched when no arrivals are recorded yet, while RecordArrival accepts only LaunchRequested, Launched or Pending. A late arrival racing with that state transition could be rejected. Per-player arrival facts must be monotonic, and aggregate NotLaunched requires a reconciliation barrier.
+
+### Status and boundary
+
+Both new notes are static audit/design only. No Lua source, tests, Studio/runtime, publishing, deployment or playtesting were changed or run. Owner-controlled values and partial-transfer policy remain open.
