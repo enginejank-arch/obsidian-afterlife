@@ -1,0 +1,89 @@
+# AFTERLIFE — Source-to-Runtime Integration and Content Dependency Matrix
+
+Audit date: 2026-12-26
+Source repository: `enginejank-arch/Afterlife`, `main` at `5f756b938e37bebaab95fc9e590323c38f7ff552`.
+Method: GitHub-only source-tree, Rojo mapping, bootstrap, README, and contract reconciliation.
+Boundary: static design/research only. No tests, Studio, runtime simulation, playtesting, deployment, publishing, or source edits.
+
+## Executive status
+
+The repository contains 24 tracked files: README, two Rojo project mappings, two server bootstraps, and 19 service modules. It contains no tracked map asset models, objective manifests, UI/client source, inventory/resource/crafting/shelter implementations, threat ability implementations, or RewardPolicy module. The Rojo mappings describe server code only; they do not supply the missing content or runtime integrations.
+
+## Place mapping
+
+| Mapping | Source mapping | Bootstrap | Current source status |
+|---|---|---|---|
+| `default.project.json` | `src/server` → `ServerScriptService/Afterlife` | `src/server/WaitingRoomBootstrap.server.lua` | Waiting Room service construction exists; startup is gated by real distinct PlaceIds and validated config. |
+| `match.project.json` | `src/server/Services` → `ServerScriptService/AfterlifeServices`; `src/match/MatchPlaceBootstrap.server.lua` → `ServerScriptService/MatchPlaceBootstrap` | MatchPlace bootstrap | Admission, profile session, and receipt infrastructure are constructed; full gameplay runtime is not wired. |
+
+## Service-to-bootstrap matrix
+
+| Service/module | Waiting Room bootstrap | MatchPlace bootstrap | Dependency / gap |
+|---|---|---|---|
+| MultiplayerConfig | Required | Required | Provisional values remain; PlaceIds are zero sentinels. |
+| LobbyPolicy | Used by LobbyService | — | Lobby constraints authored. |
+| LobbyService | Constructed | — | In-memory lobby records; retention and vote lifecycle remain design concerns. |
+| MapVoteService | Constructed and injected | — | Vote lifecycle cleanup must be called on lobby close; map-vote UI absent. |
+| PlayerDataService | Constructed | Constructed | Profile schema/lease/ledger design findings DATA-002–004. |
+| PlayerProfileSessionService | Started | Started before arrival service | Match mode listens to verified admission; worker ownership race SESSION-002 remains open. |
+| MonetizationService | Started | Started | Catalog intentionally empty; no active monetized products or passes. |
+| MatchBackend | Constructed | Constructed | Durable transfer and arrival verification exist in source; operator/restart recovery incomplete. |
+| MatchCoordinator | Constructed | — | Transfer watchers are process-local and teardown cancellation needs explicit generation ownership. |
+| WaitingRoomServer | Constructed and started | — | Server remote adapter exists; UI/client code absent from repository. |
+| MatchArrivalService | — | Constructed and started | Admission only; profile listener is started before arrival listener. |
+| RoleHistoryStore | — | Not constructed | Durable role fairness module exists but not integrated into MatchPlace bootstrap. |
+| RoleService | — | Not constructed | Depends on RoleHistoryStore; role assignment not integrated. |
+| MapLoader | — | Not constructed | Requires ServerStorage/AfterlifeMaps templates, none tracked in this source tree. |
+| ObjectiveService | — | Not constructed | Requires map-owned objective definitions and trusted interaction adapters, absent. |
+| MatchService | — | Not constructed | Requires ObjectiveService, RoleService, MapLoader, RewardService, and approved DisconnectPolicy. |
+| RewardService | — | Not constructed | Requires approved RewardPolicy and PlayerDataService; RewardPolicy is absent. |
+| MatchRuntimeService | — | Not constructed | Intended to wait for full admission/profile readiness and start MatchService; absent from bootstrap. |
+
+## Content dependency manifest
+
+### Forgotten Valley / Disaster Controller
+- MapLoader expects a Model under `ServerStorage/AfterlifeMaps/ForgottenValley`.
+- Required direct children: `SurvivorSpawns` Folder with at least one BasePart, `ThreatSpawn` BasePart, `ObjectiveDefinitions` Folder, `ResourceSpawns` Folder, and `ShelterZones` Folder.
+- Map-specific objective graph, resource nodes, shelter zones, trusted interaction adapters, escape definition, and Disaster Controller abilities are not represented by tracked content in this repository.
+
+### Hollow Forest / Warden
+- MapLoader expects a Model under `ServerStorage/AfterlifeMaps/HollowForest` with the same required structural children.
+- Map-specific objective graph, resource nodes, shelter zones, trusted interaction adapters, escape definition, and Warden abilities are not represented by tracked content in this repository.
+
+### Shared gameplay systems
+- Inventory, resources, crafting, construction, shelter integrity, health/damage, incapacitation, rescue, day/night, Blackout, and player homes have no corresponding service modules in the tracked source tree.
+- ObjectiveService is an engine for server-owned objective state, not a completed content pack or world interaction system.
+- MatchService is a phase/outcome engine, not a complete gameplay runtime until its dependencies are instantiated and connected.
+
+## Integration sequencing design
+
+1. **Configuration and Place mapping:** owner supplies published LobbyPlaceId and MatchPlaceId; reconcile all provisional values and map startup gates. No fabricated IDs.
+2. **Content manifests:** define both map manifests, required instances, objective IDs/dependencies, contributor requirements, final escape cardinality, spawn validation, resource/shelter manifests, and content version identity.
+3. **Trusted gameplay adapters:** define server-owned interaction adapters and ownership boundaries for every objective/resource/crafting/building action. Client payloads remain untrusted.
+4. **MatchPlace composition root:** construct RoleHistoryStore → RoleService, MapLoader, ObjectiveService, PlayerData/Profile sessions, approved RewardPolicy → RewardService, DisconnectPolicy, MatchService, and MatchRuntimeService with explicit reverse-order teardown ownership.
+5. **Admission-to-start handshake:** require exact durable roster admission, unique connected Player instances, profile session ownership, loaded map/content validation, objective graph feasibility, role assignment commit, and only then StartMatch.
+6. **Outcome and recovery:** bind immutable match outcome and reward policy version to reward transactions; keep cleanup, role-history finalization, transfer, and return-to-lobby work separately recoverable.
+7. **Product completion:** author the two threat kits and shared survivor systems, then connect progression, UI, accessibility, moderation, telemetry, and approved cosmetic-first monetization.
+
+## Owner decisions still required
+- Confirm whether AI threat fallback is V1 or later; the older GDD and newer architecture conflict.
+- Approve or revise AllReady, invite TTL, match timings, and rate limits; source labels these provisional.
+- Approve threat disconnect/rejoin policy, survivor disconnect behavior, and return-to-lobby failure handling.
+- Approve each map's final escape objective and failure/dependency propagation rules.
+- Decide personal homes and private-group continuity scope; README treats them as original design scope but not implemented.
+- Approve RewardPolicy, progression curve, monetization products, and support/refund operations.
+
+## Status vocabulary
+
+- **Source-authored:** module exists in GitHub.
+- **Statically reviewed:** source and contract inspected without execution.
+- **Integrated:** instantiated and connected by the correct bootstrap.
+- **Platform-configured:** real published place/product IDs and platform settings supplied.
+- **Operationally observed:** actual published Roblox services have been observed functioning. Not claimed here.
+- **Unverified:** no runtime/Studio/production evidence is asserted.
+
+## Explicit non-claims
+- This matrix is not a test plan and does not authorize testing.
+- No human playtesting before complete functional, operational, monetized V1.
+- No source code or gameplay behavior was changed.
+- No V1 completion, operational readiness, or monetization claim is made.
