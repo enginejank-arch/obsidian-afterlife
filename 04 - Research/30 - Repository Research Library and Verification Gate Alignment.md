@@ -73,3 +73,10 @@ Therefore, Research/09 is a deferred framework, not proof of readiness. V1 remai
 - No game source was changed.
 - No tests, Studio sessions, runtime simulations, human playtesting, publishing, or deployment occurred.
 - This document is research governance and workflow alignment only.
+
+
+## Repository source-register refresh — 2026-12-26
+
+The game repository has advanced again to `main` at `9733b942f10268550db2de0096c1ddced47c277f`. The latest inspected commit changes only `Research/08 - Research Sources and Evidence.md`, adding a late-2026 primary-source list. The current recursive tree contains 38 tracked files, including Research/13 - 2026 Platform Signals and Competitive Opportunity Map.md. This is a research-library expansion, not gameplay integration.
+
+The current Research/13 document labels FACT / INTERPRETATION / TEST and maps Roblox discovery, social co-play, creator tooling, Moments, TikTok discovery, and competitor formats into hypotheses. Its external sources were not opened in this pass. Treat the table's claims as source-listed and not independently cross-checked here; treat all proposed experiments as deferred because no testing is authorized. The old source baseline and file count in Research/22 have been refreshed by its repository-inventory addendum.
