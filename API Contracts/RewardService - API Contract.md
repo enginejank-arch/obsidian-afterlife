@@ -108,3 +108,14 @@ No testing or implementation was performed.
 - [ ] Production approval.
 
 AFTERLIFE — Match-earned rewards are durable, explainable and never duplicated.
+
+
+---
+
+## Departed participant grant dependency — source reconciliation (2026-12-26)
+
+Current RewardService iterates the full assignment set and calls PlayerDataService:GrantRewardTransaction for each participant. PlayerDataService currently requires an active loaded session for that UserId. PlayerProfileSessionService releases that session on PlayerRemoving, while MatchRuntimeService separately routes PlayerRemoving into MatchService and may trigger immediate outcome resolution.
+
+This creates a P0 recovery gap for disconnected participants. RewardService must not mark a match complete after dropping a departed user's grant, and it must not rely on event listener order. The grant obligation needs a durable idempotency record that survives departure and can be reconciled by an authorized profile owner. See the PlayerDataService departed participant reward recovery addendum and [[MatchPlace Composition and Lifecycle Design]].
+
+**Status:** Contract gap recorded; owner recovery policy and exact transaction API remain unresolved. No implementation or verification performed.
