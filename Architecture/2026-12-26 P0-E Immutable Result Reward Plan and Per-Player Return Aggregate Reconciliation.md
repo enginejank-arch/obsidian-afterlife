@@ -44,7 +44,7 @@ Owner approval is pending.
 | Individual participant state | SurvivorStateService | Match-local participant state; snapshot frozen into Result |
 | Individual escape | EscapeCoordinator + SurvivorStateService | Escape state frozen into Result |
 | Immutable result and RewardPlan | MatchResultsService | MatchResultsRepository |
-| Reward policy calculation | RewardService + versioned RewardPolicy | Immutable RewardPlan created through MatchResultsService |
+| Reward policy calculation | Pure versioned RewardPolicy invoked by MatchResultsService | Immutable RewardPlan persisted through MatchResultsRepository |
 | Grant delivery status | RewardService/Dispatcher | MatchResultsRepository GrantDeliveryLedger |
 | Persistent profile delta | PlayerDataService | Profile key with GrantId/fingerprint tombstone |
 | Return orchestration | ReturnToHubCoordinator | MatchResultsRepository ReturnLedger |
