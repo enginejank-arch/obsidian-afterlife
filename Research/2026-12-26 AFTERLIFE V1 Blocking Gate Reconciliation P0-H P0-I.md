@@ -116,3 +116,8 @@ New confirmed blockers:
 - **G2/G3 lifecycle:** MatchRuntimeService ignores roster departures before match start, has a kick-only non-retryable failure path, and does not cancel/fence in-flight startup work on Destroy.
 
 The existing G0–G9 gates remain unchanged and blocking. No default map, partial-roster behavior, timeout, retry budget, reward amount or retention period was chosen. The new audit is design evidence only; source remains read-only and no tests were run.
+
+
+## 7. P0-K canonical lifecycle contract
+
+[[2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]] now defines the proposed end-to-end profile/reward/shutdown contract. G1 and G7 remain blocked until the actual source implements and runtime-verifies token/generation fencing, per-user ordered writes, payload-fingerprinted idempotency, immutable result/reward ledgers, reconnect delivery and shutdown recovery. The design does not choose owner-pending budgets or retention policies.
