@@ -158,3 +158,14 @@ All items are deferred design concepts; no implementation or testing authorized.
 - **Configuration provenance:** Each config field should carry status (Approved, Provisional, Platform-required), owner, and source decision link.
 
 Deferred concepts only; no implementation or testing authorized.
+
+
+## Role assignment and fairness follow-ups
+
+- **Durable finalized role-selection marker:** Retain a terminal MatchId selection record or document a stronger match-lifecycle invariant before removing the per-match idempotency key.
+- **Pending role-selection reconciler:** Resume Pending/Retryable selection claims from the authoritative match record after process restart.
+- **Role-history recovery journal:** Track match-key reservation, per-user history commit, and terminal finalization separately.
+- **Fairness policy explainer:** Document the exact priority ordering (never selected, oldest threat assignment, longest lobby wait) and expose only privacy-safe player-facing feedback.
+- **Role candidate eligibility contract:** Align role selection with DisconnectPolicy, rejoin grace, and AI threat fallback decisions.
+
+Deferred design only; no implementation or testing authorized.
