@@ -350,3 +350,11 @@ Current detailed static re-audit: [Research/83 — Source Static Re-Audit, V1 Re
 - [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — primary destination for 8 visual and 4 audio feature packages promoted from the research banks/audits; proposals with acceptance checks, not approved implementation.
 - [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]] — December 2026 official Roblox Replay and Creator Hub cross-check, visual/audio design implications and retention evidence boundaries.
 - [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — separate cosmetic/presentation monetization proposal; not the feature portfolio and not approved/live.
+
+
+## Visual/audio/product/retention research expansion — 2026-12-26
+
+- [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] — current cross-disciplinary evidence synthesis and prioritized visual/audio/retention work.
+- [[Products/AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]] — eight visual and four audio cosmetic/presentation proposals with fairness and approval gates.
+- Existing 1,000-item canonical visual/audio prompt banks, 1,000-item generated visual/audio concept banks and both 1,000-entry heuristic audits remain intact. Do not describe their rankings as measured audience winners.
+- Retention evidence remains public/platform/third-party context until AFTERLIFE has mature first-party cohorts. No private AFTERLIFE retention values are asserted.
