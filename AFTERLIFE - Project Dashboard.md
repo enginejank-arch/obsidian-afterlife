@@ -678,3 +678,14 @@ Wave 48 defines eight ordered V1 gates: product/policy closure; durable multipla
 Platform-specific architecture constraints are recorded from Roblox Creator Hub: BindToClose has a 30-second shutdown wait and multiple callbacks run in parallel; UpdateAsync transforms can be retried and cannot yield; UpdateAsync consumes read and write request budgets; failed writes may have unknown final outcomes and require reconciliation; recovery/Open Cloud activity must be budget-aware. References are linked in the Wave 48 research document.
 
 No game source changed. No bootstrap wiring, gameplay, map content, UI, monetization configuration, recovery tool, test, Studio session, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 49 — MatchPlace composition blueprint and lifecycle ownership
+
+Performed a constructor/API audit of MatchArrivalService, PlayerProfileSessionService, MatchRuntimeService, MatchService, MapLoader, ObjectiveService, RoleService, RoleHistoryStore, and RewardService. Created `04 - Research/66 - MatchPlace Composition Blueprint and Lifecycle Ownership Review.md` and `API Contracts/AFTERLIFE MatchPlace Composition and Lifecycle Ownership Contract.md`.
+
+Wave 49 records the exact required constructor inputs and the existing MatchService initialization sequence. It identifies the event-safe startup order: construct all dependencies, start Match ProfileSessionService, start MatchRuntimeService subscribers, then start MatchArrivalService so current-player admission cannot publish before consumers are connected. It defines B0–B7 readiness barriers, lifecycle generation fencing, per-resource cleanup receipts, initialization compensation, reverse dependency teardown, MatchStartupReport, and MatchTeardownReport.
+
+Important source-backed integration details: MatchRuntimeService already waits for RosterCompleted and all profiles before calling MatchService.InitializeMatch/StartMatch; MatchService itself loads map, initializes objectives, assigns roles, sets objective roster and validates exactly one Threat. But MatchPlaceBootstrap still does not compose this graph. RewardPolicy and DisconnectPolicy are mandatory constructor inputs and remain unresolved. MapLoader requires five folders in each map template, while actual map assets are absent. MatchRuntimeService's spawned startup worker and delayed retry lack generation fencing; arrival/profile workers also need exact worker ownership. Existing best-effort cleanup remains a blocker.
+
+No game source changed. No bootstrap composition, module implementation, map asset, UI, runtime adapter, test, Studio session, simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
