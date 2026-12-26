@@ -379,3 +379,16 @@ Newly confirmed:
 - Source prototypes under prototypes/ do not count as production src/client or src/shared implementation.
 
 **Next order:** reconcile one canonical PlayerDataService/ProfileSession lease-and-queue contract; reconcile immutable result/reward/return with RewardService; complete trusted objective proof and individual escape; pin MapLoader to versioned manifest provenance; reconcile VoteId/no-vote invariants; extend MatchPlace lifecycle abort/recovery. Re-evaluate G0–G9 after each design milestone. No source files changed and no tests/runtime work performed.
+
+
+## 16. P0-K — canonical profile/reward/shutdown lifecycle design
+
+Created [[2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]] to consolidate the P0-J findings into one end-to-end contract:
+- One PlayerDataService owner for token/generation-fenced leases and per-UserId FIFO mutation execution.
+- PlayerProfileSessionService owns lifecycle orchestration, not independent lease release.
+- Separate reward, economy-spend and platform-receipt idempotency namespaces with semantic-payload fingerprints.
+- MatchResultsRepository remains the single V1 aggregate for immutable Result, versioned RewardPlan, GrantDeliveryLedger and ReturnLedger.
+- Disconnected reward targets remain durable Pending rather than being silently dropped.
+- One bootstrap-owned shutdown coordinator freezes work, drains queues, releases only matching leases and preserves unresolved obligations.
+
+All lease durations, retries, deadlines, retention, disconnected-player grant policy and shutdown budgets remain owner-pending. This is a design artifact only; source remains unchanged.
