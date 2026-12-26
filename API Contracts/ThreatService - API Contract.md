@@ -246,3 +246,18 @@ No MapHazardService source or implementation exists.
 ## Environmental state owner clarification — proposed revision 1.3
 
 MapHazardService is the canonical owner for environmental state (weather, water, temporary route hazards, power/lighting and cleanup). ThreatService orchestrates an ability and calls MapHazardService.ApplyHazard with a versioned/fingerprinted effect envelope. Do not create a second adapter that owns environmental state. A thin translation adapter is permitted only if it does not retain competing hazard state.
+
+
+---
+
+## Canonical ability request tuple and effect lifecycle — proposed revision 1.4
+
+**Status:** Proposed; owner approval pending.
+
+RequestAbility(player, abilityId, clientRequestId, clientAimHint) -> status, abilityRequestSnapshotOrNil, reason. The snapshot contains server-generated AbilityRequestId and EffectId; the third tuple field is always reason/nil, not a server ID/reason union.
+
+GetAbilityRequestStatus(matchId, abilityRequestId) -> status, originalAbilityResultOrNil, reason.
+
+Shared statuses: Succeeded, AlreadyApplied, Rejected, Conflict, Pending, Unavailable. ClientAimHint is a hint only; server resolves target/region/range/LOS. Pending/Unavailable preserves ability resource reservation and reconciles the same EffectId. A duplicate effect cannot charge or apply twice.
+
+ThreatService routes character effects to CombatService, environmental effects to MapHazardService and structure effects to ShelterService. It does not mutate those domains directly. See [[../Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]].
