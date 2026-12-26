@@ -114,3 +114,6 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 
 - [Research/96 — Direct horror creator discovery sample batch 2](https://github.com/enginejank-arch/Afterlife/blob/main/Research/96%20-%20AFTERLIFE%20Direct%20Horror%20Competitor%20Creator%20Discovery%20Sample%20Batch%202%2010%20Titles%20Dated%20Videos%20and%20Reach%20Caveats.md)
+
+
+- [Research/97 — Roblox content maturity, horror safety and chat compliance](https://github.com/enginejank-arch/Afterlife/blob/main/Research/97%20-%20AFTERLIFE%20Roblox%20Content%20Maturity%20Horror%20Safety%20Chat%20Compliance%20and%20Player%20Protection%20Design.md)
