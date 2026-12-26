@@ -44,6 +44,8 @@ Any initialization failure must clean up already-created map/objective/role stat
 - ThreatVictory occurs when no active survivors remain or the final objective timer expires.
 - Draw and InvalidMatch are exceptional outcomes.
 - RewardService must durably acknowledge an idempotent reward grant before Results is entered.
+- One pending outcome is locked while reward persistence is retried.
+- Reward retries are bounded by MultiplayerConfig.RewardRecovery.
 - A terminal outcome cannot be replaced by a conflicting outcome.
 
 ## Disconnect policy
