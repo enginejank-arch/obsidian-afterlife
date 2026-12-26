@@ -232,3 +232,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P1 map catalog and manifest compiler — 26 December 2026
 - [[Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] — Research/91 YAML source alignment, candidate item/buildable ID collisions, resource/recipe/shelter/threat catalog gaps and MapVersion pinning.
+
+
+## P1 client remote protocol exact envelope — 26 December 2026
+- [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] — reconciles Research/92/95 with the client protocol contract and HUD/UI designs; no client/shared source exists.
