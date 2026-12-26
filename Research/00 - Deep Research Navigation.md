@@ -131,3 +131,6 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## HUD screen concept expansion — 26 December 2026
 - [[Design/Client/AFTERLIFE HUD Screen Concepts Expansion]] — eight additional HUD concepts covering lobby readiness, loading continuity, critical survivor state, spectating, multi-step objectives, connection recovery, accessibility settings and action-failure feedback. Proposal only; no implementation or tests.
+
+
+- [Research/100 — Latest vault additions and AudioController static audit](https://github.com/enginejank-arch/Afterlife/blob/main/Research/100%20-%20AFTERLIFE%20Latest%20Vault%20Additions%20Review%20and%20Audio%20Controller%20Prototype%20Static%20Audit.md)
