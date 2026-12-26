@@ -161,3 +161,16 @@ This is a **document-level organization pass**, not a paragraph-by-paragraph fac
 - W10/W11: full recursive structural/link/embed scan and direct live Obsidian export/synchronization proof.
 
 **Completion rule:** this ledger completes the 92-document *document-level disposition* gate only. It does not complete the full Research evidence audit, full-vault semantic audit, Products per-asset audit, structural scan, or live Obsidian verification.
+
+
+## 7. Primary-source verification spot-check
+
+The following high-impact platform anchors were checked against current first-party source pages on 26 December 2026:
+
+| Source | Verified detail | Boundary |
+|---|---|---|
+| Roblox 2026 Replay, published 15 Dec 2026 — https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next | 130M+ DAU, 90B+ hours on platform in 2026, 476M avatar updates/day | Platform-wide, not AFTERLIFE results; other metrics in the article need their own claim-specific verification. |
+| Roblox Creator Hub Retention — https://create.roblox.com/docs/production/analytics/retention | D1/D7/D30 are first-play cohorts measured by return after the respective interval | Supports cohort definitions; does not supply private AFTERLIFE analytics. |
+| Roblox Optimizing Discovery, published 15 Jun 2026 — https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox | Recommended For You expanded from a 7-day view to 28-day view; D1, D2–7 and D8–28 signals described | Platform discovery context; not a guarantee of exposure or ranking outcome. |
+
+This is a targeted source spot-check, not a full external-source audit. The W4 source/freshness/denominator work package remains open.
