@@ -99,3 +99,8 @@ The current MatchPlace bootstrap is admission/profile/receipt infrastructure onl
 Research/38 adds MATCH-005: ResolveMatch can resume after a yielding reward grant and write through `_match` after Destroy clears it. It also adds DATA-007: JobId-only durable ownership cannot distinguish a stale Player A operation from Player B after a same-server reconnect; the post-write local Player check is too late to prevent a committed mutation. Required design is exact match/session generation fencing and durable recovery visibility.
 
 No game source changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Repository inventory correction — 2026-12-26 (46 files)
+
+The current game main tree at `347d436050b5834de504fba2a28e08b5e93b1f77` contains **46 tracked files**: README, two Rojo mappings, two bootstraps, 19 server services, and 22 research documents (Research/00–21). Research/19–21 are newly indexed competitor, concept/monetization, and retention research. The latest commit changes only Research/00. No gameplay source changed; all release gate statuses remain unchanged. The competitor and concept research does not prove product demand, live competitor retention, revenue, integration, or V1 readiness. The suggested prototypes/experiments remain unauthorized under the no-testing directive.
