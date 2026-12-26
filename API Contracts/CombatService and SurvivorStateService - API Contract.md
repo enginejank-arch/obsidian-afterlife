@@ -141,3 +141,22 @@ Future ideas:
 - Threat effect timeline with warning/counterplay windows.
 - Solo queue recovery that does not require voice chat.
 - Spectator-safe participant state summary.
+
+
+---
+
+## Exact status tuples and canonical outcome revision — proposed 0.2
+
+All combat and participant mutations return status, safeSnapshotOrNil, reason. Shared status values are Succeeded, AlreadyApplied, Rejected, Conflict, Pending and Unavailable. The same EffectId/EscapeOperationId/ReviveOperationId with the same payload returns the original result; a changed payload returns Conflict.
+
+CombatService exact mutation tuples:
+- ApplyDamage(matchId, targetUserId, effectId, sourceContext, damageDescriptor) -> status, combatSnapshotOrNil, reason.
+- ApplyStatusEffect(matchId, targetUserId, effectId, effectDescriptor) -> status, combatSnapshotOrNil, reason.
+- BeginRevive(matchId, reviver, targetUserId, clientRequestId) -> status, reviveSnapshotOrNil, serverReviveOperationIdOrReason.
+- CommitRevive(matchId, reviveOperationId) -> status, combatSnapshotOrNil, reason.
+- CancelRevive(matchId, reviveOperationId, reasonCode) -> status, reviveSnapshotOrNil, reason.
+- GetEffectStatus(matchId, effectId) -> status, originalEffectResultOrNil, reason.
+
+SurvivorStateService mutations use status, participantSnapshotOrNil, reason. GetOutcomeSnapshot returns one canonical roster-revisioned participant snapshot with sorted participant states and derived escaped/active/downed/eliminated/disconnected counts. MatchService must not maintain a second mutable ActiveSurvivorCount.
+
+Downed/revive is an explicit feature policy. If disabled, lethal damage transitions directly to Eliminated. No numeric combat values are approved.
