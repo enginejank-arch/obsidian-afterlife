@@ -1088,3 +1088,10 @@ Added source Research/85 and updated MatchRecordRepository/MatchBackend contract
 ## 2026-12-26 — P0 MatchPlace lifecycle and pre-start recovery
 
 Added source Research/86 and the MatchRuntimeService API contract. Next sequence: finalize RewardPolicy/DisconnectPolicy/SurvivorVictoryPolicy; reconcile immutable results/outbox/return contracts; then exact gameplay API tuples and trusted interaction boundaries. No implementation/testing.
+
+
+---
+
+## 2026-12-26 — P0 outcome policy exact tuples
+
+Added source Research/87 and Match Outcome Policies API contract; updated RewardService, Combat/SurvivorStateService, MatchService and MatchResults/ReturnToHub contracts. Next P0 is to reconcile immutable result/outbox/return data model and exact transaction API, then exact Inventory/Resource/Crafting/Shelter tuples. Numeric reward/grace/timing values remain owner decisions. No implementation/testing.
