@@ -227,3 +227,13 @@ Important: This is an API contract, not executable Lua source code. Implementati
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+---
+
+## Source signature and readiness policy reconciliation — proposed revision 1.1
+
+**Status:** Proposed; owner approval pending.
+
+Current source signature is LobbyPolicy.CanStart(lobby, readinessPolicy), not CanStart(lobby). The readinessPolicy argument is required and currently accepts only "AllReady"; nil/unknown policy returns ReadinessPolicyRequired. All members must be ready and connected, the roster must meet the minimum and not exceed capacity, and the host must be valid.
+
+MultiplayerConfig currently marks ReadinessPolicyStatus="Provisional". The implementation passes ReadinessPolicy from config, but this is not owner approval. The contract must preserve the provisional status until the owner explicitly approves AllReady or an alternative.
