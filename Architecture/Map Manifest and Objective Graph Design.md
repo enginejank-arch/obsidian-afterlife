@@ -323,3 +323,10 @@ Extraction readiness is distinct from individual escape. The final objective act
 Research/89 adds versioned InteractionDefinitions and ExtractionMarkers to the map manifest, while preserving MapLoader's current runtime folder schema. Every interaction references a stable map version, server-owned world instance, objective, action type, progress delta, source domain, role/tool/item requirement, phase, range/LOS and cooldown. Compiler checks unique IDs, resolved references, objective DAG validity, registered event sources and protected spawn/objective/extraction corridors.
 
 No map templates/assets are currently authored.
+
+
+---
+
+## Threat effect and environment ownership — 2026-12-26
+
+Research/90 adds MapHazardService as a missing domain owner for environmental state (weather, water, temporary route hazards, power/lighting and cleanup). ThreatService orchestrates abilities but cannot mutate character health, shelter health, objective graph or map geometry directly. Character effects route to CombatService, structure damage to ShelterService, environmental effects to MapHazardService. All effect envelopes bind MatchId, MapVersion, ability definition version, target domain/ID and canonical fingerprint.
