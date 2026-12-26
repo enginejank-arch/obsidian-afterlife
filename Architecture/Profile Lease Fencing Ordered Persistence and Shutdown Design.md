@@ -1,0 +1,124 @@
+# AFTERLIFE — Profile Lease Fencing, Ordered Persistence and Shutdown Design
+
+**Date:** 2026-12-26  
+**Status:** Proposed architecture for owner review; no implementation.  
+**Source baseline:** `enginejank-arch/Afterlife` main @ `3dfaa3271b89be554be8674400f97fa41dda239d`.
+
+## Executive finding
+
+A fresh static review uncovered a more fundamental profile-integrity risk than the missing per-user request queue: PlayerDataService identifies a profile lease by server JobId only. It does not use a unique token for each profile acquisition. Stale asynchronous work from an earlier player session can therefore potentially be mistaken for work from a later same-server session for the same UserId.
+
+The design needs a unique per-acquisition lease token, validation inside every DataStore transform, a serialized per-user mutation queue, and a single bounded shutdown coordinator. This is a design risk inferred from source; it was not executed.
+
+## 1. Exact current-source observations
+
+1. Durable SessionLock currently stores JobId and ExpiresAt.
+2. `_updateOwnedSession` captures `now` before its yielding UpdateAsync call and validates JobId/expiry against that timestamp.
+3. The transform does not compare a unique token belonging to the exact acquisition that initiated the operation.
+4. `ReleaseProfile` clears SessionLock when JobId matches; it does not prove that the release belongs to the current acquisition.
+5. The service has no explicit per-user queue covering UpdateAsync calls, transient retries and publication of the returned profile into the in-memory session cache.
+6. `PlayerDataService:Destroy()` releases profiles sequentially. MatchPlaceBootstrap cleanup also calls ProfileSessionService:Destroy(), which releases loaded profiles before PlayerDataService:Destroy() runs. There is no shared drain coordinator.
+7. Roblox documents a hard 30-second BindToClose wait; callbacks are invoked in parallel. Current sequential release has no explicit bounded budget or prioritization.
+
+## 2. Same-server rejoin race (static inference)
+
+- Old Player instance owns UserId U in server S.
+- A profile mutation or release starts and yields.
+- Old instance leaves; its profile is released.
+- U rejoins S and a new Player instance acquires the profile. JobId remains S.
+- Delayed work from the old acquisition reaches UpdateAsync. The durable JobId still matches, and there is no acquisition token to distinguish the old session from the new one.
+- The post-write local Player-instance check can return SessionLost after a stale mutation or lock clear has already been persisted.
+
+A token fence is required in the DataStore transform itself; a post-write check alone cannot undo the mutation.
+
+## 3. Proposed per-acquisition lease fence
+
+Persist SessionLock fields:
+- JobId;
+- fresh opaque LeaseToken for every acquisition;
+- local LeaseGeneration/acquisition nonce;
+- ExpiresAt.
+
+Every owned mutation, renewal and release compares:
+1. current Player instance identity;
+2. local active LeaseToken/Generation;
+3. durable JobId;
+4. durable LeaseToken;
+5. current expiry evaluated inside the non-yielding UpdateAsync transform.
+
+A stale operation or release returns SessionLost and cannot change the profile. UserId alone is never write authority. LeaseToken is internal and never client supplied.
+
+## 4. Proposed per-user serialized queue
+
+One queue per profile key serializes acquisition/migration, renewal, rewards, purchases, spends, cosmetics, saves and release. The queue includes the complete retry lifecycle and publication of the resulting in-memory snapshot. This prevents an older retry or stale response from overtaking a newer mutation.
+
+Requirements:
+- bounded queue length and request budget;
+- observable depth/oldest age and sanitized operation class;
+- bounded exponential backoff with jitter;
+- no retry for invalid requests, stale lease or definitive conflict;
+- stable operation IDs across retries;
+- Pending for unknown outcomes;
+- no yielding inside UpdateAsync callbacks;
+- explicit re-entrancy rules to avoid a queue deadlock.
+
+Roblox's official player-data reference specifically describes a per-key ThreadQueue because an older retry can overwrite a newer state even when UpdateAsync is used. It is reference guidance, not a drop-in production solution. See [Roblox player data and purchasing](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing) and [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices).
+
+## 5. Outbox and idempotency retention
+
+The Research/51 durable reward outbox remains the recommended grant path, but its dispatcher must use the unique profile lease token and per-user queue.
+
+The profile mutation and GrantId + payload fingerprint tombstone must be committed in one profile-key UpdateAsync. The outbox is acknowledged only after durable profile confirmation. If acknowledgement fails, replay checks the tombstone and does not double-award.
+
+A permanent per-profile transaction ledger can grow without bound. But pruning a tombstone while an outbox record can replay reopens duplicate-award risk. Before compaction, define the maximum outbox replay age, delayed result recovery age, archive guarantees, support/refund dispute window and schema compatibility. Compact only when no valid replay path can present the old ID again. Do not invent a retention duration.
+
+PurchaseId remains a separate receipt identity. A receipt must not be acknowledged as granted until the grant and receipt record are durably committed. A duplicate PurchaseId with incompatible product/payload is a conflict.
+
+## 6. Shutdown under Roblox's 30-second bound
+
+One shutdown coordinator should:
+1. Enter Draining and reject new gameplay/economy mutations.
+2. Stop admission/return work and preserve result/outbox obligations.
+3. Stop accepting new receipt work without falsely acknowledging unresolved receipts.
+4. Await in-flight per-user queue work up to an internally budgeted deadline.
+5. Release every owned lease only with its matching token.
+6. Leave unconfirmed releases to expire while durable obligations remain recoverable.
+7. Destroy services after drain or durable handoff.
+8. Record sanitized aggregate status and correlation IDs.
+
+The internal deadline must leave headroom below the platform's 30-second hard wait. Exact deadline/concurrency limits require owner approval and capacity modeling. See [DataModel:BindToClose](https://create.roblox.com/docs/reference/engine/classes/DataModel) and [Roblox player data and purchasing](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing).
+
+## 7. Future ideas
+
+- Profile-session timeline with hashed lease identifier and profile revision.
+- Per-user queue diagnostics: depth, oldest age, retry state and operation class.
+- Player-safe persistence incident code for support.
+- Compact grant ledger archive with verifiable replay cutoff.
+- Shutdown budget dashboard.
+- Stale lease, unknown UpdateAsync and pending receipt recovery runbook.
+- Source contract map connecting every persistent mutation to its queue and lease fence.
+
+## 8. Owner decisions
+
+- Lease duration and renewal cadence.
+- Queue capacity, retry limits, backoff and shutdown drain budget.
+- Outbox replay and tombstone retention horizon.
+- Profile ledger archival/compaction guarantees.
+- Support/refund dispute window and incident escalation.
+- Behavior when a profile cannot be released before shutdown.
+
+## 9. Status
+
+- [x] Current source lease fields and validation path reviewed.
+- [x] Same-server stale-session risk documented as static inference.
+- [x] Per-acquisition token fence proposed.
+- [x] Per-user serialized queue proposed.
+- [x] Shutdown coordinator and 30-second platform bound documented.
+- [x] Future ideas recorded.
+- [ ] Owner approval.
+- [ ] PlayerDataService and profile-session contracts reconciled.
+- [ ] Implementation separately authorized.
+- [ ] Testing/verification separately authorized.
+- [ ] Production approval.
+
+**No implementation, tests, playtests, Studio/runtime execution, publishing or deployment occurred.**
