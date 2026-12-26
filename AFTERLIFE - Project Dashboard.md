@@ -4,7 +4,7 @@ AFTERLIFE — Project Dashboard
 Platform: Roblox
 Genre: Asymmetric Multiplayer Survival Horror
 Project Status: Design approved — implementation pending
-Current Phase: Multiplayer Foundation design and contract reconciliation»
+Current Phase: Multiplayer Foundation and Match Gameplay contract integration»
 
 ---
 
@@ -42,12 +42,13 @@ Art Direction Bible| 1.0| Approved
 - Project Overview
 - Game Design
 - Architecture
-- Source Code
+- Source Code (not yet present in reviewed repository tree)
 - API Contracts
 - Bug Tracking
 - Development Log
 - Release History
 - Backups
+- Research
 
 5. Development Priorities
 
@@ -55,13 +56,19 @@ P0 — Multiplayer foundation coherence:
 - Reconcile LobbyService, MatchBackend, MatchCoordinator, WaitingRoomServer and Bootstrap.
 - Finalize destination arrival and partial-transfer policy.
 - Define durable match, progression and receipt records.
-- Keep all transfer credentials and gameplay authority server-side.
+- Keep transfer credentials and gameplay authority server-side.
+
+P0 — Match gameplay integration:
+- Finalize MatchService readiness protocol and domain dependency graph.
+- Author missing ResourceService, ThreatService, RewardService, ShelterService and CraftingService contracts.
+- Define immutable match result and return-to-hub recovery.
+- Author versioned map manifests and required-service declarations.
 
 P1 — Production system designs:
-- Progression and inventory.
-- Economy and fair monetization.
+- Progression and permanent inventory.
+- EconomyService, ReceiptHandler, entitlements and fair monetization.
 - Match lifecycle, results and reward grants.
-- Analytics, monitoring, recovery and privacy.
+- Analytics, monitoring, recovery, privacy and support.
 
 P2 — Experience design:
 - Hollow Forest objectives and win/loss conditions.
@@ -86,7 +93,6 @@ Visual pillars:
 - Mystery and danger.
 
 Primary palette: midnight blue, deep charcoal, storm grey, muted teal, weathered green, and ash grey.
-
 Accent palette: ember orange, warm amber, muted red, and pale moonlight.
 
 7. Development Rules
@@ -116,22 +122,37 @@ Accent palette: ember orange, warm amber, muted red, and pale moonlight.
 
 9. Current Development Phase
 
-Phase 1 — Multiplayer Foundation design and contract reconciliation.
+Phase 1 — Multiplayer Foundation and Match Gameplay design/contract reconciliation.
 
-New platform compatibility work:
-- MatchBackend API Contract 1.1 specifies TeleportAsync and ReservedServerId rather than deprecated reserved-server APIs.
-- MatchCoordinator and WaitingRoomServer contracts 1.1 now agree on the preparedMatch handoff and partial-transfer state.
-- MatchArrivalService API Contract 1.0 specifies destination admission, server-side GetJoinData validation, reserved-server identity checks and durable roster verification.
-- MatchRecordRepository API Contract 1.0 defines durable record ownership, idempotent attempt indexing, staged recovery and per-player arrival writes.
+Existing platform and multiplayer work:
+- MatchBackend 1.1 specifies TeleportAsync and ReservedServerId.
+- MatchCoordinator and WaitingRoomServer 1.1 agree on preparedMatch handoff and partial-transfer state.
+- MatchArrivalService specifies destination admission and durable roster validation.
+- MatchRecordRepository defines durable match/transfer records and staged recovery.
 - MatchPlaceBootstrap defines destination startup and admission gating.
-- MatchService 1.1 is aligned with the arrival flow; RoleService's circular dependency was removed.
+- MatchService and RoleService contracts are aligned to avoid circular ownership.
 - MapLoader defines the shared, manifest-driven two-map loading lifecycle.
-- MatchBackend now depends on MatchRecordRepository rather than owning raw durable-store writes.
-- Roblox Platform Services and Production Architecture documents storage boundaries, secure place access, purchase receipts, monetization and observability.
+- Roblox Platform Services and Production Architecture documents storage, secure place access, purchase receipts, monetization and observability.
+
+New integration work:
+- [[Match Gameplay Integration and Readiness Contract]] defines ownership, match context, readiness acknowledgements, lifecycle gates, failure recovery and future ideas.
+- [[EconomyService and ReceiptHandler - API Contract]] defines fair monetization, durable idempotent receipt grants, catalog governance and analytics.
+- ObjectiveService and InventoryService contracts exist. ResourceService, ThreatService, RewardService, ShelterService, CraftingService and return-to-hub contracts remain missing.
+- Research already includes 1,000 visual ideas, 1,000 audio ideas, 2019–2026 trend history, Top 50 competitor intelligence and player-retention intelligence. Expand with new evidence; do not duplicate counts.
+
+Next design milestone:
+1. Reconcile PlayerDataService and Bootstrap with durable receipt/reward ownership.
+2. Author ResourceService and ThreatService contracts.
+3. Author RewardService, ShelterService and CraftingService contracts.
+4. Complete exact map manifests and objective graphs.
+5. Resolve partial-roster and other owner-only policy decisions.
+6. Continue dated competitor/shop/update/creator evidence collection.
 
 See:
 - [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]]
 - [[Roblox Platform Services and Production Architecture]]
+- [[Match Gameplay Integration and Readiness Contract]]
+- [[EconomyService and ReceiptHandler - API Contract]]
 - [[MatchArrivalService - API Contract]]
 - [[MatchRecordRepository - API Contract]]
 - [[MatchPlaceBootstrap]]
@@ -139,8 +160,6 @@ See:
 - [[MatchService - API Contract..]]
 - [[AFTERLIFE - Multiplayer Foundation Architecture]]
 - [[AFTERLIFE - Art Direction Bible]]
-
-Next design milestone: reconcile LobbyService's start-attempt identity with MatchRecordRepository, define map manifests and MapLoader readiness signals, then resolve the open partial-roster policy.
 
 ---
 
