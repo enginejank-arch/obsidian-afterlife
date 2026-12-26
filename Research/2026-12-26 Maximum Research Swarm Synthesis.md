@@ -189,3 +189,20 @@ Added the following additive artifacts after reviewing the vault's approved Art 
 **Truth status:** the original 1,000-item banks and heuristic audits remain intact. The new candidate lists are editorial prototype priorities, not empirical winners. The retention pack contains public platform references and a measurement plan; no actual AFTERLIFE D1/D7/D28/D30 telemetry was present. Cosmetic catalog and monetization decisions remain owner-controlled. The current design-only boundary remains in force.
 
 **Swarm disclosure:** this cycle was a multi-lens analysis of existing vault material, not a claim that independent agents or human researchers were deployed. No web research, source implementation, Studio execution, tests, playtests, publishing or deployment occurred.
+
+
+## Q3 2026 official discovery and cross-device evidence delta
+
+Added [[2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]] and cross-referenced it in the retention pack and visual/audio research expansion.
+
+New evidence integrated:
+- Roblox's August 2026 Home recommendation rollout emphasizes long-term retention together with sustainable monetization; Q3 2026 shareholder reporting says personalization also incorporated age-cohort data.
+- Roblox's Discovery FAQ defines RFY ranking signals around organically acquired RFY users. Acquisition-source cohorts must not be blended.
+- GameAnalytics' broad Roblox device-coverage pool reports 44% PC+mobile use, 40.76% PC-only and 11.55% mobile-only; its separate 1M+ MAU game sample reports median 9.8-minute sessions and 1.56 sessions/player/day.
+- Roblox adaptive-design and hardware-test documentation reinforces mid-session input changes, responsive orientation/layout, actual phone touch-target checks and phone-speaker audio testing.
+
+**Production translation:** refine existing V-04/V-07/V-08 and A-01/A-02/A-04 acceptance checks; do not create duplicate product entries. Preserve all 1,000-entry banks and 25+25 candidate curation. Keep cosmetic proposals distinct from core systems.
+
+**Retention truth:** no AFTERLIFE cohort telemetry has appeared. D1/D7/D28/D30 remains Not measured. The new public data is platform context only, and device/session denominators must remain separate.
+
+**Swarm scope:** this is additional source triangulation and cross-document synthesis. It does not claim independent agents were deployed, and it does not authorize Studio work, implementation, tests, playtests or release.
