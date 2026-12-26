@@ -128,3 +128,8 @@ The two additions since the prior 38-file inventory are Research/14 (YouTube gam
 ## Repository inventory refresh — 2026-12-26 (41-file tree)
 
 The game repository has advanced to `main` at `ca949969718a2d8956d2b64d8e67f91367edcc75`. The latest recursive tree contains **41 tracked files**: README, two Rojo mappings, two server bootstraps, 19 server service modules, and 17 research documents (Research/00–16). The additional file since the prior 40-file snapshot is Research/16, a December 2026 cross-platform data brief and proposed 2027 experiments. The latest inspected commit changes only Research/00 (indexing Research/16); no gameplay source files changed in that commit. The full MatchPlace integration and content gaps remain unchanged.
+
+
+## Repository inventory refresh — 2026-12-26 (42-file tree)
+
+The game repository has advanced to `main` at `26d25ae9ab95df2afa58d5583ca7926c89ec6d0a`. Its current recursive tree contains **42 tracked files**: README, two Rojo mappings, two server bootstraps, 19 server service modules, and 18 research documents (Research/00–17). Research/17 adds a 2027 trend intelligence update and cross-platform retention playbook. The latest inspected game commit changes only Research/14 with additional YouTube creator-discovery findings; no gameplay source files changed in that commit. MatchPlace integration and missing content/system gaps remain unchanged.
