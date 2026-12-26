@@ -287,3 +287,18 @@ The highest-priority design bottlenecks are now:
 6. Receipt concurrency/recovery and monetization governance.
 
 The source still has no complete operational V1. No source code, tests, Studio execution, playtests or deployment were performed in this continuation update. Continue design/research only under the current owner directive.
+
+
+---
+
+## 2026-12-26 — Cross-repository status reconciliation (current override)
+
+The vault and game source are separate repositories. The game repository `enginejank-arch/Afterlife` contains 21 tracked Lua files (19 service modules). The source is authored but V1 is not complete or operational. The earlier continuation note's statement that no Lua source was established applies only to the vault repository, not the separate game repository.
+
+**Authored source areas:** lobby/matchmaking, map voting, transfer/admission, role history/assignment, map/objective/match primitives, profile/session persistence, reward orchestration, monetization receipt primitive and two server bootstraps.
+
+**Critical gaps:** MatchPlaceBootstrap does not yet compose/start the full MatchRuntimeService/MatchService/RoleService/MapLoader/ObjectiveService/RewardService graph; RewardPolicy and approved DisconnectPolicy are absent; InventoryService, ResourceService, ThreatService, ShelterService and CraftingService remain contracts only; map templates and trusted objective adapters are absent; client UI/input/camera/audio/animation source is absent; MonetizationCatalog is empty; PlaceIds are zero sentinels and multiple policies remain provisional.
+
+**Current mode:** design, research and source authoring only. No tests, playtests, Studio/runtime execution, publishing or deployment. Do not describe committed code as tested or operational. The next design sequence is cross-service transaction ownership, complete MatchPlace composition, map manifests/objective graphs, threat and survivor mechanics, client experience, monetization catalog and operations/recovery design.
+
+See [[AFTERLIFE Cross-Repository Current State and V1 Design Handoff]] in the vault and [Research/49](https://github.com/enginejank-arch/Afterlife/blob/main/Research/49%20-%20AFTERLIFE%20Cross-Repository%20Static%20Readiness%20and%202026%20Platform%20Research.md) in the game repository.
