@@ -91,3 +91,8 @@ Do **not** sell V04/V05/V06/V18 or A01–A20 when they convey gameplay-critical 
 - [[AFTERLIFE Audio Design Audit - All 1000 Ranked]].
 - [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]].
 - [[../Architecture/Design Reconciliation and Owner Decisions]].
+
+
+## Six-file idea-bank inventory clarification
+
+This document's reference to four principal visual/audio libraries names the canonical Roblox visual/audio prompt banks and the AFTERLIFE-specific generated visual/audio concept banks. The full Research Authority and Evidence Map and Research Library Index also enumerate two additional, separately indexed research-generated distinct-concept files: [[Research/1,000 Distinct Visual Design Concepts - Research Generated]] and [[Research/1,000 Distinct Audio Design Concepts - Research Generated]]. The complete file-level inventory is six separate 1,000-entry files. The two additional files are not silently merged into the four principal libraries, and file-level separation does not establish item-level semantic uniqueness. Preserve all six; do not claim 6,000 unique ideas without an item-level comparison.
