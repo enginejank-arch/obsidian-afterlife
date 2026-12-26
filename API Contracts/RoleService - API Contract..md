@@ -77,10 +77,7 @@ MatchService owns:
 
 RoleService and MatchService communicate only through documented public APIs. RoleService must not require MatchService, avoiding a circular module dependency.
 
-RoleHistoryStore owns:
-
-- Persistent player data.
-- Long-term assignment history storage.
+RoleHistoryStore owns the dedicated persistent threat-fairness history and per-match selection record. It does not own general player profile data.
 
 MatchCoordinator owns:
 
@@ -106,9 +103,14 @@ Required dependencies:
 - "Players"
 - "Config"
 
-Optional dependencies:
+Required dependencies:
 
 - "HistoryStore" (RoleHistoryStore instance)
+
+Optional dependencies:
+
+- "Clock"
+- "Random"
 - "Clock"
 - "Random"
 - Logging callback.
@@ -125,7 +127,7 @@ Requirements:
 
 5. Role Assignment
 
-"AssignRoles(players, mapId, matchId)"
+"AssignRoles(players, mapId, matchId, waitingSinceByUserId?)"
 
 Assigns roles for a new match.
 
@@ -183,7 +185,7 @@ Session history must survive between matches within the same server session.
 
 Long-term fairness history is persisted through RoleHistoryStore, separate from PlayerDataService profile data.
 
-Persistent history must not be required for the first working multiplayer prototype if persistence is not yet implemented.
+Current source requires HistoryStore to select the threat role. If persistent fairness history is unavailable, assignment fails/retries; do not fall back to untracked random selection.
 
 ---
 
@@ -258,6 +260,10 @@ Clears temporary assignments after the match is safely resolved.
 "GetAssignmentHistory(userId)"
 
 Returns a safe copy of the available assignment history.
+
+"FinalizeMatch(matchId)"
+
+Clears or archives the per-match fairness selection record through RoleHistoryStore after the match is safely resolved.
 
 All returned tables must be protected against external mutation.
 
