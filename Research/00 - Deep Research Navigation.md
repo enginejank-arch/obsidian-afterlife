@@ -188,3 +188,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P1 client, shared protocol, HUD and accessibility — 26 December 2026
 - [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] — reconciles Research/92/95 with existing UI/HUD systems, server-authoritative snapshots, 17 screens, cross-device input, accessibility, audio/animation cue parity and privacy. Design only; no client/shared source or assets.
+
+
+## P1 monetization, analytics, privacy and operations — 26 December 2026
+- [[Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations Reconciliation]] — refreshes receipt semantics, cosmetic-only fairness, empty catalog truth, Creator Hub event limits, retention cohort integrity, privacy, support and kill-switch design. Proposed only; no products/IDs/prices or source implementation.
