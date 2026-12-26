@@ -248,3 +248,12 @@ A new research artifact, `Research/Design Contradictions and V1 Decisions Requir
 The V1 Operational and Monetization Gate now explicitly includes personal homes and private group continuity, with AI fallback pending owner confirmation.
 
 RoleService API Contract v1.1 supersedes the old proposed contract and matches the actual implementation: map-specific ThreatRole, persistent per-user compare-and-commit, per-MatchId idempotency, verified JoinedAt fairness tie-break, and explicit FinalizeMatch.
+
+
+## Final transfer and reward hardening in this implementation wave
+
+- MatchBackend now promotes LaunchRequested/Pending to Launched when a verified arrival or TeleportInitFailed event proves the teleport attempt occurred.
+- Partial retries persist Launched after TeleportAsync succeeds and retain a longer retry lease to avoid duplicate in-flight teleports.
+- MatchCoordinator retries LobbyService completion while the durable backend remains Completed instead of abandoning a transient completion failure.
+- MatchService locks one pending outcome, retries idempotent reward persistence within a bounded configured window, rejects conflicting outcomes, and performs cleanup on every Closed transition.
+- Reward retry exhaustion remains an operator recovery gate; it does not fabricate a successful reward or outcome.
