@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="t d">
+<title id="t">AFTERLIFE survivor directional transition study</title><desc id="d">A survivor's torso and feet turn together from one facing direction to another with a clean settle.</desc>
+<rect width="720" height="420" rx="24" fill="#111923"/><path d="M40 330H680" stroke="#536273" stroke-width="3"/>
+<g fill="none" stroke="#dce6ed" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><g><animateTransform attributeName="transform" type="rotate" values="-18 360 245;0 360 245;22 360 245;0 360 245" keyTimes="0;.38;.72;1" dur="2.8s" repeatCount="indefinite"/><circle cx="360" cy="130" r="22" fill="#dce6ed"/><path d="M360 155L360 250M360 185L320 225M360 185L400 225M360 250L330 325M360 250L390 325"/></g></g>
+<path d="M260 190Q220 240 260 285M460 190Q500 240 460 285" fill="none" stroke="#7794a8" stroke-width="3" stroke-dasharray="7 9"/>
+<text x="38" y="52" fill="#a9c4d8" font-family="sans-serif" font-size="19" letter-spacing="3">DIRECTION CHANGE / PREPARE • ROTATE • SETTLE</text><text x="38" y="382" fill="#91a2b2" font-family="sans-serif" font-size="15">Only present when supported by validated movement direction; no added turn speed.</text></svg>
