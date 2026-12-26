@@ -40,6 +40,7 @@ Expected Roblox Studio layout:
 - "WaitingRoomBootstrap.server.lua"
 - "LobbyPolicy.lua"
 - "LobbyService.lua"
+- "MapVoteService.lua"
 - "MatchCoordinator.lua"
 - "MatchBackend.lua"
 - "WaitingRoomServer.lua"
@@ -308,3 +309,7 @@ Important: This contract documents the intended bootstrap architecture. It does 
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+## Current implementation alignment note — 2026-12-26
+
+The game repository now contains a WaitingRoomBootstrap.server.lua and a separate MatchPlaceBootstrap.server.lua project mapping. Waiting Room construction includes LobbyService, MapVoteService, MatchBackend, MatchCoordinator, and WaitingRoomServer. MatchPlace construction includes MatchBackend and MatchArrivalService. Both bootstraps intentionally fail closed until the published MatchPlace PlaceId is supplied and validated.
