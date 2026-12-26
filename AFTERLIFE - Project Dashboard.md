@@ -651,6 +651,6 @@ Latest source refresh: [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Re
 
 ## 53. Visual/audio/product/retention research expansion — 2026-12-26
 
-Added [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] and [[Products/AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]]. The research consolidates current Roblox discovery, Replay, audio, visual-performance, accessibility and creator-culture sources with the existing visual/audio banks and retention atlas.
+Added [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] and [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]. The research consolidates current Roblox discovery, Replay, audio, visual-performance, accessibility and creator-culture sources with the existing visual/audio banks and retention atlas.
 
 The product proposal contains 8 visual and 4 audio candidates. Audio proposals are restricted to lobby/UI/post-match contexts; critical gameplay cues are never monetized or replaceable. All candidates remain proposals. No product IDs, prices, uploaded assets, purchase grants or live catalog entries were created. Existing 1,000-item banks and ranked audits were retained without duplication.
