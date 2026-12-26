@@ -484,3 +484,15 @@ Added `04 - Research/21 - Profile Lease and Transaction Idempotency Static Revie
 - DATA-004: profile dynamic maps lack deep schema/size/cardinality validation and durable idempotency ledgers have no bounded growth policy.
 
 Updated PlayerDataService and MonetizationService contract addenda, dashboard, research index, and Future Ideas. No game source code changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete, unverified, and not monetized.
+
+
+## Source-to-runtime and content dependency mapping — 2026-12-26
+
+Reconciled the 24-file game source tree, `default.project.json`, `match.project.json`, README, both bootstraps, MultiplayerConfig, MapLoader, ObjectiveService, MatchService, RewardService, and current service contracts.
+
+Added `04 - Research/22 - Source to Runtime Integration and Content Dependency Matrix.md`:
+- RUNTIME-003: MatchPlace bootstrap does not instantiate the role, map, objective, reward, match lifecycle, or match runtime services.
+- CONTENT-001: MapLoader's required map template hierarchy is not present as tracked content/manifests.
+- GAMEPLAY-001: shared survivor systems, both threat kits, and client UI are absent from the tracked source tree.
+
+Updated dashboard, research index, and Future Ideas. This is a source-to-runtime design inventory; no source files were changed and no tests, Studio, runtime execution, playtesting, deployment, or publishing occurred.
