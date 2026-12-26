@@ -365,3 +365,12 @@ See `04 - Research/32 - Research-to-Product Hypothesis Matrix and Deferred Desig
 - [ ] Research/22 has a current inventory addendum. The research file count does not change the documented missing runtime integrations, map content, client UI, or gameplay systems.
 
 See Research/22 and Research/30. No source implementation or testing was performed.
+
+
+### V1 release gate traceability — 2026-12-26
+- [ ] Keep each release gate status distinct: Source-authored, Static-reviewed, Integrated, Platform-configured, Operationally observed, Playtest-authorized, Verified, or Unverified.
+- [ ] MatchPlace gameplay remains not integrated; map assets/content and client UI are absent from the current tracked tree; reward/disconnect policies remain unapproved; monetization catalog remains empty.
+- [ ] Platform PlaceIds and product IDs remain owner/platform configuration blockers.
+- [ ] Human playtesting remains unauthorized until the full V1 operational and monetization gate is met and explicitly authorized.
+
+See `04 - Research/33 - V1 Release Gate Traceability and Evidence Ledger.md`.
