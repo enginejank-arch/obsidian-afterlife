@@ -261,3 +261,8 @@ Added [[2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga 
 ## P1 threat/combat/survivor/escape contract progress
 
 Added [[2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] and proposed exact tuple addenda to ThreatService, CombatService/SurvivorStateService, EscapeCoordinator and MatchService. All these runtime modules remain missing from source. The design preserves MatchService as sole winner/phase authority, SurvivorStateService as participant-state owner, ObjectiveService as extraction-readiness owner and EscapeCoordinator as individual escape orchestrator.
+
+
+## Order 7 complete — owner decision brief
+
+Created [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]. It consolidates 59 unresolved owner decisions and preserves all as Pending. No policies, numeric values, pricing, retention or V1 scope were approved by inference.
