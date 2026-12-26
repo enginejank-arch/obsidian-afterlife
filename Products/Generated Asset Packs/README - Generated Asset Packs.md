@@ -12,6 +12,7 @@
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 008]]
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 009]]
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Core Threat Readability and Warden Silhouette Asset Pack Batch 017]] — six P0/P1 visual/model specifications for Warden silhouette, threat-phase pose readability, telegraph punctuation, map composition, reduced-effects parity and cosmetic silhouette compatibility.
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Cross-Modal Critical Cue Asset Kit Batch 018]] — six P0/P1 written asset families for visual cue grammar, HUD/caption pairing, VFX phase punctuation, audio handoff, accessibility parity and future cue validation.
 
 ## 3D model families
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Character Model Generation Batch 004]]
