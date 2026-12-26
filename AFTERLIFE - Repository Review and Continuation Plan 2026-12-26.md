@@ -923,3 +923,14 @@ Added source Research/71 and updated the client architecture handoff. Confirmed 
 Official Roblox Creator Hub research is cited in Research/71. No client source or project mapping was created.
 
 **Boundary:** design/research only; no implementation, testing, Studio/runtime execution, publishing, deployment or playtesting.
+
+
+---
+
+## 2026-12-26 — Monetization receipt and operations source re-audit
+
+Added source Research/72 and updated EconomyService/ReceiptHandler and the monetization operations handoff. Direct source review confirms empty product/pass catalogs, zero PlaceId sentinels, current ProcessReceipt ownership, PurchaseId/ProductId-only profile tombstones and UserOwnsGamePassAsync-only pass checks.
+
+Official Creator Hub research confirms concurrent receipt callbacks across servers, no time-based NotProcessedYet retry, BindReceiptHandler as an alternative routing system, and separate temporary trial Active versus permanent Owned pass semantics. The profile lease/queue/fingerprint design is a prerequisite to monetized V1.
+
+No product IDs/prices or products were created. No implementation, testing, Studio/runtime execution, publishing or deployment.
