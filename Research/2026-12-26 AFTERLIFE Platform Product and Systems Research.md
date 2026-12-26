@@ -209,3 +209,85 @@ These are proposed designs, not implementation or production approval.
 - This research is a dated design input and must be refreshed before final product, pricing or launch decisions.
 
 AFTERLIFE — Research should sharpen the experience, not replace evidence with assumptions.
+
+
+---
+
+## 8. Competitor and adjacent-experience spot audit — 2026-12-26
+
+**Evidence rule:** Public Roblox listing activity is a timestamped snapshot, not unique players, revenue or retention. Badge completion counts and public activity are proxies only. Do not interpret a listing's current active-player count as a stable ranking.
+
+### 8.1 99 Nights in the Forest — co-op survival and camp identity
+
+Public listing snapshot observed on 2026-12-26:
+- The public listing describes the promise in one sentence: build a camp with friends while something watches.
+- Listing showed 31.1B+ visits, about 10.7M favorites and approximately 245K active players in one captured result; other same-day captures differed, demonstrating snapshot volatility.
+- Server size shown: 25. Public badges include survive 10/20/30 days.
+- Roblox Creator Spotlight describes a small team, a fast development cycle, a recognizable creature mascot and a recurring 45-minute Update Party sandbox before weekly updates. Its Halloween update was split into three parts and added items, classes, cosmetics/potions and event currency.
+
+AFTERLIFE implications:
+- A memorable threat silhouette and instantly understandable survival promise help discovery.
+- Camp/shelter can become the social anchor, not merely a defensive mechanic.
+- Recurring events can combine atmosphere, new items and temporary goals; do not rely only on numeric reward inflation.
+- An update-party concept is a future community/creator idea, not a V1 requirement.
+- AFTERLIFE must differentiate through the player-controlled opposing threat and two-map identity, not copy the camp/night formula.
+
+### 8.2 DOORS — episodic horror, learnable failure and co-op return hooks
+
+Public listing snapshot observed on 2026-12-26:
+- Public listing showed 8.1B+ visits and a 2026-11-27 updated date; active-player counts varied across captures.
+- The listing explicitly recommends learning from deaths, advertises a group-based free revive and a UGC-linked reward offer.
+- Public badges include Buddy System (run with a friend) and Welcome Back (join again the next day). These are visible product hooks and badge proxies, not measured retention cohorts.
+- A secondary 2026 update log reports the October Access Granted update added/expanded The Stairwell, a pre-run shop in subfloors, items, entity improvements, modifiers and shop rotation. Treat the community wiki as a secondary source and verify future dates against official announcements.
+
+AFTERLIFE implications:
+- Death/failure should teach a recognizable threat rule and preserve a clear path to try again.
+- Social co-play should have visible milestones and rewards without requiring voice chat.
+- A pre-match preparation/shop surface can make the Waiting Room useful, but avoid slowing match formation.
+- Content can be modularized into sub-areas/variants and new item sets; map manifests should support versioned modules.
+- Paid revives or UGC-linked rewards should not be copied automatically; AFTERLIFE's fair competitive boundary remains cosmetic-first.
+
+### 8.3 Forsaken — closest 1-vs-all role-loop benchmark
+
+Public listing snapshot observed on 2026-12-26:
+- The public description explicitly frames Survivors as protecting teammates, completing objectives and surviving until a timer reaches zero; Killers aim to eliminate the survivors.
+- Listing showed a 9-player server, 6.0B+ visits, approximately 76K active players in one captured result and an update date of 2026-12-25. These are volatile public listing fields.
+- It is explicitly labeled beta in the listing description.
+
+AFTERLIFE implications:
+- This is a direct benchmark for asymmetric role clarity, match pacing, survivor teamwork, killer counterplay and player-facing outcome communication.
+- AFTERLIFE's differentiator must be made obvious: one threat player changes form by map (environmental disaster vs. physical Warden), with resource/shelter construction and map-specific escape systems.
+- The match design should avoid making survivors passive timer-holders; objectives must create meaningful choices and map movement.
+- Compare server size and match duration only after gathering a dated sample across multiple days; one public listing snapshot is not enough to infer the optimal configuration.
+
+### 8.4 Dandy's World — launch-event and creator packaging signal
+
+Official BlushCrunch Studio YouTube search results showed:
+- Official 1.0 Devlog announcing a November 20, 2026 release event, published November 19, with approximately 2.68M views and 149K likes in the captured result.
+- Official 1.0 cinematic trailer published November 11, with approximately 3.77M views and 150K likes in the captured result.
+
+AFTERLIFE implications:
+- A major version release can be packaged as a sequence: devlog, cinematic promise, release event and post-launch content proof.
+- AFTERLIFE should maintain a creator-ready reveal calendar once a real launch date exists; do not announce a date before the project is ready.
+- Distinctive characters, threat silhouettes and a recognizable visual vocabulary matter for trailer comprehension.
+
+### 8.5 Cross-title lessons and risks
+
+1. **Immediate promise:** The listing and first-session message should communicate the unique fantasy in seconds.
+2. **Social anchor:** The Waiting Room and shelters can strengthen group identity; private party continuity remains a P0 owner decision.
+3. **Learnable failure:** Threat tells and objective feedback should make losses understandable and encourage a fair rematch.
+4. **Modular content:** Versioned sub-areas, map events and catalog rotations support repeatable updates, but every addition adds operational and localization cost.
+5. **Creator packaging:** Show authentic emergent moments, not just cinematic footage; creator-ready clips must never expose hidden player information.
+6. **Fair monetization:** Competitor purchase mechanics are observations, not a reason to adopt paid revives or gameplay advantages. AFTERLIFE keeps cosmetic-first monetization as the proposed direction.
+
+## 9. Competitor source register
+
+- 99 Nights in the Forest Roblox listing: https://www.roblox.com/games/79546208627805/99-Nights-in-the-Forest
+- Roblox Creator Spotlight — The Story Behind 99 Nights in the Forest: https://devforum.roblox.com/t/creator-spotlight-the-story-behind-99-nights-in-the-forest/4036940
+- DOORS Roblox listing: https://www.roblox.com/games/6516141723/DOORS
+- DOORS 2026 update log (secondary community source): https://doorswiki.com/wiki/update-logs/2026/
+- Forsaken Roblox listing: https://www.roblox.com/games/18687417158/Forsaken
+- Dandy's World official 1.0 Devlog: https://www.youtube.com/watch?v=61zPppIwcQo
+- Dandy's World official 1.0 cinematic trailer: https://www.youtube.com/watch?v=MDhGjithpig
+
+**Audit limitation:** This is a spot audit, not the full 50-title catalog/shop/update/creator sample. Current in-game shop contents and exact prices were not captured. Repeat snapshots and exact source records remain required before pricing or cadence decisions.
