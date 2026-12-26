@@ -407,3 +407,32 @@ This is research and proposal work only. It does not change approved design, res
 
 ## Q3 2026 discovery and cross-device research
 - [[Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]] — Q3 2026 Roblox recommendation update, organic RFY cohort boundary, device-mix/session benchmark caveats, and adaptive visual/audio QA implications.
+
+
+---
+
+## P0/P1 continuation and competitor evidence — 2026-12-26
+
+Current source tree snapshot: 147 tracked entries and 21 Luau files. The new additions since the source re-audit are design-only:
+- Research/84 — profile lease token, ordered queue, receipt/reward fingerprints, outbox and shutdown protocol.
+- Research/85 — MatchBackend single-writer ownership, TeleportInitFailed correlation and partial-arrival recovery.
+- Research/86 — MatchPlace consumer-before-producer order, pre-start roster abort and return flow.
+- Research/87 — exact RewardPolicy, DisconnectPolicy and SurvivorVictoryPolicy tuples.
+- Research/88 — immutable Result + RewardPlan + per-player grant/return ledger.
+- Research/89 — exact Inventory/Resource/Crafting/Shelter tuples and trusted interaction adapter.
+- Research/90 — Threat/Combat/SurvivorState/Escape effect ownership and MapHazardService.
+- Research/91 — Forgotten Valley and Hollow Forest versioned manifest drafts.
+- Research/92 — client remote protocol, input, HUD and accessibility.
+- Research/93 — analytics event dictionary, privacy, feature flags and incident runbook.
+- Research/94 — 90-day timeline and creator sample for ten direct horror competitors.
+
+Source design directories now contain:
+- Design/Maps: Forgotten Valley, Hollow Forest and SharedCatalog YAML drafts.
+- Design/Client: client architecture and MatchPlace remote protocol drafts.
+- Design/Operations: analytics schema, feature flag registry and incident runbook drafts.
+
+All YAML/Markdown files are design-only; there is still no src/client/src/shared code, no map assets, no new Luau modules and no operational/monetized V1.
+
+**Competitor audit:** all 50 curated rank positions are accounted for; six duplicate entries mean 44 distinct experiences. Research/94 adds the first 90-day update timeline and creator discovery pass for ten direct horror competitors. Full in-game purchase prompt capture, top-20 YouTube/Shorts/TikTok samples and repeat 7/30/90-day creator sampling remain open.
+
+**Next P0/P1 order:** finalize exact result/reward/return and MatchPlace lifecycle contracts; complete map/client/operations design; fill competitor creator/shop evidence gaps. No implementation, testing, Studio/runtime execution, publishing or deployment.
