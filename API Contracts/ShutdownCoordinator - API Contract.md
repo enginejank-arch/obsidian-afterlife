@@ -18,7 +18,7 @@ It owns the one BindToClose callback for the server process. Other services must
 - PlayerProfileSessionService owns profile admission/loading lifecycle but delegates shutdown release coordination.
 - MonetizationService/ReceiptHandler owns receipt callback decisions; unresolved receipts remain NotProcessedYet.
 - MatchResultsService owns immutable result finalization.
-- RewardOutboxRepository owns durable reward obligations.
+- MatchResultsRepository owns durable Result + RewardPlan + GrantDeliveryLedger + ReturnLedger.
 - RewardService dispatches grant delivery through PlayerDataService under the current profile lease.
 - ReturnToHubCoordinator owns per-player return obligations.
 - MatchBackend/MatchRecordRepository own transfer records.
