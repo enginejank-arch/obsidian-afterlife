@@ -265,3 +265,14 @@ Nine affected/new files were revalidated:
 - **10 root-level Markdown documents**
 
 The old double-period filenames are compatibility paths only; all future edits belong in the normalized canonical files.
+
+## 16. Portfolio navigation reconciliation
+
+**Verified ref:** `main` at `285b0a4a5c6ca4a3783bdc02fc47ea576bd97b33` (26 December 2026), before this section was committed.
+
+Updated Vault Home, Unified Knowledge Map and Shared Systems Registry to surface:
+- Project 001's shared-system adoption register.
+- Project 001's decisions and risks index.
+- Reusable adoption and decision/risk index templates for future games.
+
+The three changed navigation documents were rechecked: **75 wiki links, zero unresolved targets and zero ambiguous targets**. The Vault Home audit link's line break was also corrected.
