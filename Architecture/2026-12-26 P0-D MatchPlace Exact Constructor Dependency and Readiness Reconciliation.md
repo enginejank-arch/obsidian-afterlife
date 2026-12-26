@@ -60,7 +60,7 @@ Current RewardService source requires PlayerDataService and RewardPolicy, and ex
 Current source runtime only waits for RosterCompleted and ProfileLoaded and then calls MatchService.InitializeMatch/StartMatch. The later contract adds result, return and shutdown coordination plus pre-start abort/recovery. Those dependencies and lifecycle methods are not in the current source constructor.
 
 ### 3.5 Missing runtime services
-No source modules exist for InventoryService, ResourceService, CraftingService, ShelterService, ThreatService, CombatService, SurvivorStateService, EscapeCoordinator, MatchResultsService, ReturnToHubCoordinator, RewardOutboxRepository/Dispatcher, ShutdownCoordinator or trusted world-interaction adapters.
+No source modules exist for InventoryService, ResourceService, CraftingService, ShelterService, ThreatService, CombatService, SurvivorStateService, EscapeCoordinator, MatchResultsRepository, MatchResultsService, ReturnToHubCoordinator, ShutdownCoordinator or trusted world-interaction adapters.
 
 ## 4. Proposed dependency graph
 
@@ -98,7 +98,7 @@ This graph is a construction plan, not a final constructor signature for missing
 - SurvivorVictoryPolicy (missing; explicit versioned owner-approved policy).
 - MatchService (existing; phase/outcome owner, but policy interface and service integrations require reconciliation).
 - MatchResultsService (missing; immutable result owner).
-- RewardOutboxRepository/Dispatcher (missing; durable participant grant obligations).
+- MatchResultsRepository (missing; canonical Result + RewardPlan + GrantDeliveryLedger + ReturnLedger aggregate).
 - RewardService (existing legacy orchestrator; must be reconciled to immutable result/outbox design).
 - ReturnToHubCoordinator (missing; per-player return obligations through transfer facade).
 - ShutdownCoordinator (missing; one bounded drain owner).
