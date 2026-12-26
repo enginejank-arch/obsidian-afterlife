@@ -209,3 +209,17 @@ These are selected platform milestones, not a complete annual time series. Defin
 - YouTube 2021 gaming lists: https://blog.youtube/culture-and-trends/five-things-to-know-about-youtubes-2021-top-10-lists/
 - TikTok What's Next 2023 Gaming Trend Report: https://newsroom.tiktok.com/whats-next-gaming-2023
 - TikTok What's Next 2021 report: https://sf16-sg.tiktokcdn.com/obj/eden-sg/tpslsslojpt/WhatsNext_NA.pdf
+
+
+## 2026 primary-source refresh (26 Dec 2026)
+
+Use these as the latest dated anchors; do not extrapolate them into unsupported claims about every creator or player.
+
+- **Roblox 2026 Replay (15 Dec 2026):** Roblox reports 130M+ daily active users and 90B+ hours in its Replay overview; 476M daily avatar updates; roughly 18 new games sampled and 26 total played per player per month. Brookhaven RP led total hours. Action, shooter and RPG were the fastest-growing playtime genres. *Interpretation:* the market rewards a sharp identity and a loop that earns repeat visits amid heavy game sampling. Source: https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
+- **Roblox 2025 Form 10-K:** average 127M DAU and 123.9B annual hours engaged; users explored 24+ experiences per month. These are audited platform operating metrics, not a game's retention rate. Source: https://www.sec.gov/Archives/edgar/data/1315098/000131509826000024/rblx-20251231.htm
+- **Roblox discovery update (15 Jun 2026):** Recommended for You expanded its measurement horizon from 7 to 28 days, emphasizing longer-term retention. Source: https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
+- **Creator Hub Discovery docs:** play-through rate and first-play bounce are high-priority signals; play days and playtime are evaluated across D1, D2–7 and D8–28. Intentional co-play and qualified sessions also matter. Source: https://create.roblox.com/docs/discovery
+- **YouTube / Google trend research:** Dress to Impress title variations generated 4B+ YouTube gaming-video views in 2024; The Amazing Digital Circus-related videos exceeded 25B views globally (excluding episodes). This supports the reach of recognizable visual formats and expandable fandoms, not a guaranteed game-design formula. Source: https://business.google.com/en-all/think/search-and-video/2025-youtube-trends/
+- **TikTok Gaming Trend Report (2023):** TikTok reported 3T+ gaming-content views in 2022 and identified actionable entertainment, humor/joy, and community-built ideas as trend forces. Source: https://newsroom.tiktok.com/whats-next-gaming-2023?lang=en
+
+**Data hygiene:** platform-wide DAU, hours, views, searches, avatar updates, CCU and social-video volume are reach/attention indicators. They are not D1, D7 or D30 retention. Only cohort return measurements answer retention directly.
