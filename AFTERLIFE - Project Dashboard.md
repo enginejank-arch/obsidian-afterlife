@@ -122,16 +122,19 @@ New platform compatibility work:
 - MatchBackend API Contract 1.1 specifies TeleportAsync and ReservedServerId rather than deprecated reserved-server APIs.
 - MatchCoordinator and WaitingRoomServer contracts 1.1 now agree on the preparedMatch handoff and partial-transfer state.
 - MatchArrivalService API Contract 1.0 specifies destination admission, server-side GetJoinData validation, reserved-server identity checks and durable roster verification.
+- MatchRecordRepository API Contract 1.0 defines durable record ownership, idempotent attempt indexing, staged recovery and per-player arrival writes.
+- MatchBackend now depends on MatchRecordRepository rather than owning raw durable-store writes.
 - Roblox Platform Services and Production Architecture documents storage boundaries, secure place access, purchase receipts, monetization and observability.
 
 See:
 - [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]]
 - [[Roblox Platform Services and Production Architecture]]
 - [[MatchArrivalService - API Contract]]
+- [[MatchRecordRepository - API Contract]]
 - [[AFTERLIFE - Multiplayer Foundation Architecture]]
 - [[AFTERLIFE - Art Direction Bible]]
 
-Next design milestone: define MatchRecordRepository and MatchPlaceBootstrap contracts, then reconcile LobbyService's start-attempt identity and the open partial-roster policy.
+Next design milestone: reconcile LobbyService's start-attempt identity and define MatchPlaceBootstrap, then resolve the open partial-roster policy.
 
 ---
 
