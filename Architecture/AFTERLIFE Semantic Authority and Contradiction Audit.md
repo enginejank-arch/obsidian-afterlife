@@ -185,3 +185,12 @@ These are residual documentation references, not a change to the canonical API d
 | SA-031 | P2 — corrected in Wave 7 | Bootstrap dependency headers lagged the later source/constructor reconciliations | WaitingRoomBootstrap's top dependency list omitted MultiplayerConfig, MapVoteService, PlayerDataService, PlayerProfileSessionService and MonetizationService despite the later source reconciliation describing those constructed dependencies. WaitingRoomServer's top dependency list omitted MapVoteService and PlayerProfileSessionService despite its current constructor requiring them. | Reconciled both dependency headers to the later source records and added local revision notes. This is a documentation correction only; the MatchPlace composition remains incomplete and no runtime readiness is implied. |
 
 Wave 7 also verified that the API Contracts index contains 41 unique canonical links with zero missing or unindexed canonical documents. Four double-period filenames are explicit moved compatibility stubs, not duplicate active contracts. See [[API Contracts/AFTERLIFE API Contract Inventory and Reconciliation Ledger]]. Exact cross-contract tuple/caller/source verification remains open.
+
+
+## 13. Wave 8 — inventory transaction signature and consumer reconciliation
+
+| ID | Severity | Finding | Evidence and assessment | Disposition |
+|---|---|---|---|---|
+| SA-032 | P2 — corrected in Wave 8 | Inventory/Progression architecture note and standalone transaction addendum retained an older five-argument ApplyInventoryTransaction signature | The canonical InventoryService revision 1.4 and ResourceService/CraftingService consumers use the seven-argument envelope with sourceService and relatedContext. ShelterService described BuildableKit consumption but did not specify its exact call tuple. | Updated the architecture note to the seven-argument form; marked the standalone five-argument sketch as historical; added ShelterService revision 1.5 with the exact KitConsumeOperationId call and retry/commit boundary; added a consumer crosswalk to the API inventory ledger. Runtime call-site verification remains open. |
+
+No inventory capacity, item quantity, recipe, buildable, reward, or economy policy was approved or changed.
