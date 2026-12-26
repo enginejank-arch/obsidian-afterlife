@@ -439,3 +439,26 @@ The existing staged attempt-index/match-record protocol remains a future schema 
 A durable record mutation must use an expected revision and stable operation identity. Duplicate same-payload operations return the original outcome; same identity with a changed payload returns Conflict. ArrivalVerified is monotonic and cannot be erased by a failure callback. Unknown write outcomes remain Pending until verified.
 
 No source module, tests or runtime verification are implied.
+
+
+---
+
+## Exact attempt/arrival transition addendum — proposed 1.2
+
+**Status:** Proposed; owner approval pending.
+
+The repository's internal transition results must preserve per-player attempt identity and monotonic arrival facts.
+
+- Every launch claim has LaunchAttemptId.
+- Every player's initial/retry transfer has PlayerTransferAttemptId.
+- Every accepted arrival has ArrivalAttemptId and actual destination identity.
+- Every durable mutation validates expected RecordRevision and canonical operation payload.
+- ArrivalVerified is monotonic and never erased by InitFailed.
+- InitFailed applies only to the exact current PlayerTransferAttemptId.
+- FailedAll requires a durable reconciliation barrier confirming every exact current player attempt failed and no arrival exists.
+- LaunchUnknown cannot be silently rewritten to NotLaunched.
+- Retry of one player preserves MatchId, TransferId and ReservedServerId and uses a new PlayerTransferAttemptId.
+
+Repository internal aggregate results must distinguish Partial from Pending/LaunchUnknown and FailedAll. MatchBackend translates these into its public facade tuple. MatchArrivalService and MatchCoordinator do not call the repository directly.
+
+See [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]].
