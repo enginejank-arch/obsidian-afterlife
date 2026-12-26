@@ -45,3 +45,8 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 - [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — 12 research-selected product candidates and approval gates.
 - [[Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]] — production briefs, QA criteria and recommended prototype batch. No live products or IDs.
 
+
+
+## Product promotion and current evidence
+- [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — 8 visual and 4 audio feature packages promoted from the research banks/audits, with P0/P1 priorities and acceptance checks; not approved implementation.
+- [[2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]] — latest Roblox Replay and Creator Hub evidence, design implications, retention limitations and product-selection boundaries.
