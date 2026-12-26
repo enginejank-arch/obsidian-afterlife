@@ -515,7 +515,7 @@ See Research/71–75, the descriptive-path Luau engineering reference, and the C
 
 ## Cross-repository Roblox Creator research ideas — deferred
 
-- [ ] Deduplicate and tag the 1,000 visual and 1,000 audio prompt banks by map, role, interaction, accessibility, and production cost.
+- [ ] Deduplicate and tag the 1,030 visual and 1,020 audio prompt banks by map, role, interaction, accessibility, and production cost.
 - [ ] Convert only owner-selected prompts into a cohesive visual/audio style guide; do not treat raw counts as approved assets.
 - [ ] Reconcile Research/35 client screen inventory with Research/71 remote/HUD coverage and the UI/input API contract.
 - [ ] Reconcile Research/36 animation state matrix with the Character Animation and Presentation Contract.

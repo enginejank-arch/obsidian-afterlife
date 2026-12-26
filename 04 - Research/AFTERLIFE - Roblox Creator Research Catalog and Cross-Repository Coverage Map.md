@@ -10,7 +10,7 @@ This page prevents duplicated research and gives the Obsidian vault a single map
 
 ## 2. Current game repository checkpoint
 
-Latest observed game main: 8324a819b95bc44f001275e14510b92602927ef5.  
+Latest observed game main: 47025985fac5ea1c0af571920eacdda5b0486e4e.  
 Tracked file inventory: 73 total; 49 Research documents; 19 server service modules; 2 server bootstraps; 2 Rojo mappings; client source files: 0; shared source files: 0.
 
 The current source tree still contains no tracked client/shared source, GUI/HUD, input controller, animation presentation controller, camera controller, or audio presentation controller. Both Rojo mappings are server-only. This is a repository observation, not proof that unpublished Studio assets do not exist.

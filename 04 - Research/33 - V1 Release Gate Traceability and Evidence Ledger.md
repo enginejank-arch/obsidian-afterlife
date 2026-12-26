@@ -140,9 +140,14 @@ Research/71–75, the descriptive-path Luau engineering reference, and two API c
 
 ## Cross-repository Creator research evidence addendum — Wave 53
 
-Reconciled the game repository's Research/33–38, descriptive-path Roblox Production Engineering Deep Reference, Core Server Source Audit Pass 1, and 1,000-entry visual/audio idea banks (Research/23–24) with vault Research/71–75. Research/76 is the catalog/coverage map. These documents provide source-backed platform research and project design, but no client/shared source, UI/HUD, animation/audio/VFX assets, map assets, or gameplay integration is established. Visual/audio prompt banks are not validated deliverables. All work remains Designed/static-reviewed; no testing, Studio, runtime, publishing, deployment, or playtesting occurred.
+Reconciled the game repository's Research/33–38, descriptive-path Roblox Production Engineering Deep Reference, Core Server Source Audit Pass 1, and 1,030-visual / 1,020-audio idea banks (Research/23–24) with vault Research/71–75. Research/76 is the catalog/coverage map. These documents provide source-backed platform research and project design, but no client/shared source, UI/HUD, animation/audio/VFX assets, map assets, or gameplay integration is established. Visual/audio prompt banks are not validated deliverables. All work remains Designed/static-reviewed; no testing, Studio, runtime, publishing, deployment, or playtesting occurred.
 
 
 ## Wave 54 evidence addendum — Lobby and map-vote projection
 
 Research/73 and the Lobby Snapshot and Map Vote Projection Contract record source-observed snapshot shapes and PROJ-001–PROJ-010. Lobby Revision does not advance on CastVote; vote counts/lifecycle are not included in LobbyNotification; delayed vote finalization has no dedicated push event; GetMapVote is the current aggregate query; timestamps mix clock domains; NoVotes finalizes without SelectedMapId; and successful finalization differs from the query snapshot shape. These are source/design findings, not runtime-reproduced failures. No remote/client/schema change, polling interval, timestamp migration, or policy approval occurred. No tests, Studio, visual validation, runtime, publishing, deployment, or playtesting occurred.
+
+
+## Cross-repository idea-bank count correction
+
+The latest game Research/34 audit confirms 1,030 uniquely numbered visual prompts in Research/23 and 1,020 uniquely numbered audio prompts in Research/24. These are prompt banks, not validated or approved assets. The latest game main reviewed for this correction is `47025985fac5ea1c0af571920eacdda5b0486e4e`; the source tree remains server-only for client/presentation purposes.
