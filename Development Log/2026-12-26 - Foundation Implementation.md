@@ -775,3 +775,12 @@ Created Research/42 and API Contracts/MatchBackend Transfer Recovery - API Contr
 New finding TRANSFER-007: TeleportAsync error handling can set overall State to Pending based only on matching StartToken, without checking whether the record has already reached Completed. Refined TRANSFER-002/003/006 and ARRIVAL-002: retry claims require unique token/generation; per-attempt dispatch outcomes must be separated from transfer state; Arrived/Completed evidence is monotonic; ambiguous TeleportAsync outcomes require reconciliation; recovery discovery must survive process restart; and delayed admission workers need post-yield generation checks.
 
 No source code changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 26 — Shared Survivor systems and map-specific Threat architecture — 2026-12-26
+
+Reviewed the current game README and DisconnectPolicy design contract. The README confirms the initial server foundation does not include inventory, resources, crafting, shelters, day/night, map-specific Threat abilities, or progression, and that MatchPlace gameplay composition remains incomplete.
+
+Created Research/43 and API Contracts/Shared Gameplay Domain - API Contract v1. The design defines match-scoped ownership boundaries for PlayerCondition, Inventory, ResourceNodes, Crafting, Shelter, Environment, ThreatController, and trusted Objective adapters. It specifies idempotent resource/crafting/construction transactions, server-authoritative client intent boundaries, map-specific Threat capability separation, and strict separation between temporary match state, persistent profiles, and reward settlement.
+
+No source code, assets, UI, catalogs, or abilities were implemented. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. All balance and policy decisions remain unresolved. V1 remains incomplete, operationally unverified, and not monetized.
