@@ -250,3 +250,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 - [[API Contracts/TrustedInteractionAdapter - API Contract]] — validates real server-owned interactions before domain mutations.
 - [[API Contracts/MapHazardService - API Contract]] — sole environmental hazard/weather/water/lighting state owner.
 - [[API Contracts/PingService - API Contract]] — preset voice-independent team communication, not an objective/gameplay mutation.
+
+
+## P0-C exact gameplay transaction and domain event reconciliation — 26 December 2026
+- [[Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] — exact tuple matrix, shared statuses, resource/craft/shelter sagas, trusted objective progress and ledger retention.
