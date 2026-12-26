@@ -698,3 +698,18 @@ Official platform research refreshed the design baseline: current Roblox Discove
 [[Gameplay Transaction Ownership and Idempotency Design]] now defines a single cross-service transaction vocabulary for resource collection, crafting, shelter placement/repair, objective event ingestion, match rewards and purchase receipts. It explicitly prohibits sequential inventory mutations as a substitute for atomicity, requires stable IDs across retries, and distinguishes Pending/Unavailable from definitive Rejected. It also specifies a linked compensation obligation for uncertain or failed world placement after inventory commit.
 
 Next contract work: reconcile exact public tuples and state transitions across InventoryService, ResourceService, CraftingService, ShelterService and ObjectiveService. Do not author these missing runtime modules until owner decisions and contracts are stable.
+
+
+---
+
+## 2026-12-26 — Durable reward outbox and MatchPlace lifecycle checkpoint
+
+Latest verified heads after this update: vault `559aa5695d1552f090550990693df0684f912731`; game source `dd271be9c7de115bcbe3b589541a00ece764b47d`. Game-source compare from the prior checkpoint `591ec2adbf6d1880f5cb1466d41c02112cfcf832` shows documentation-only changes (README, Research/00, Research/49, Research/51); no Lua source paths changed.
+
+New artifacts: [[Disconnected Reward Outbox and Profile Reconciliation Design]] and source [Research/51](https://github.com/enginejank-arch/Afterlife/blob/main/Research/51%20-%20AFTERLIFE%20Durable%20Reward%20Outbox%20and%20MatchPlace%20Lifecycle%20Reconciliation.md). Related PlayerDataService, RewardService, MatchPlaceBootstrap, MatchResults/ReturnToHub, MatchRecordRepository and MatchPlace lifecycle documents now carry the addenda.
+
+New P0 findings: pre-start roster departure can strand MatchRuntimeService before profile readiness; MatchService currently passes a mutable snapshot rather than an immutable finalized result; duplicate reward transaction IDs do not compare grant payload fingerprints. Recommended design is a durable per-participant outbox, profile-side GrantId/fingerprint tombstone and session-fenced application through PlayerDataService. MatchBackend remains the proposed orchestration facade with MatchRecordRepository as the sole persistence owner.
+
+Next: owner approval of the outbox/result/recovery model; finalize roster-loss/disconnect/partial-return policies; reconcile MatchPlace composition and shutdown; author map manifest/objective content; continue the Top 50 dated evidence audit. All recommendations remain design proposals.
+
+**Boundary:** no implementation, tests, playtests, Studio/runtime execution, publishing or deployment. No Lua source changed. V1 remains incomplete, non-operational and not monetized.
