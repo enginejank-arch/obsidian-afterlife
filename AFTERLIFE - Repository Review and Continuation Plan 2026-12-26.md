@@ -674,3 +674,18 @@ No source code was modified. No tests, playtests, Studio sessions, builds, deplo
 - Complete client architecture and analytics/privacy/operations design.
 
 **Execution boundary:** No source code was modified. No tests, playtests, Studio execution, deployment or production operations were performed. All new work is documentation/research only.
+
+
+---
+
+## 2026-12-26 — Cross-repository source correction and continuation
+
+A fresh joint review of both repositories resolves ambiguity in the earlier wording. The vault repository contains design documentation and contracts; the separate game repository `enginejank-arch/Afterlife` contains 21 tracked Lua files, including 19 service modules. Therefore, the statement in earlier sections that no Lua source was established must be scoped to the vault repository only. It must not be used to imply that the separate game repository has no code.
+
+The source is substantial but incomplete. MatchPlaceBootstrap currently starts MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService; it does not compose/start MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService or RewardService. RewardPolicy and an approved DisconnectPolicy are absent. InventoryService, ResourceService, ThreatService, ShelterService, CraftingService and MatchRecordRepository are not present as tracked runtime modules. Map templates, trusted objective adapters and client UI/input/camera/audio/animation source are also absent. MonetizationCatalog is intentionally empty. PlaceIds remain zero sentinels and several operational/gameplay policies remain provisional or owner-controlled.
+
+Official platform research refreshed the design baseline: current Roblox Discovery uses long-term retention and monetization signals over a 28-day horizon; Roblox Replay 2026 reports horror search interest up 24% year over year; current reserved-server routing uses TeleportAsync + ReservedServerId; ProcessReceipt is the developer-product grant authority; DataStoreService is durable storage while MemoryStoreService is temporary coordination; and instance streaming requires streaming-aware client logic.
+
+**Next continuation:** complete InventoryService atomic transaction design and persistent economy ownership mapping; reconcile MatchBackend/MatchRecordRepository/MatchArrivalService/ReturnToHub; define MatchPlace composition/event order and shutdown; author both map manifests/objective graphs and the missing gameplay/client designs; close owner decisions before source implementation.
+
+**Execution boundary:** no Lua modules changed, no tests/playtests/Studio/runtime execution, no publishing or deployment. The explicit no-implementation directive remains active. See [[AFTERLIFE Cross-Repository Current State and V1 Design Handoff]] and the game repository's Research/49.
