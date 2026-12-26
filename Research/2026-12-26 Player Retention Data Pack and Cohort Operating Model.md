@@ -148,3 +148,18 @@ This pack consolidates references already recorded in the vault. Preserve source
 - [[2026-12-26 Maximum Research Swarm Synthesis]]
 
 No AFTERLIFE retention outcome, private competitor D1/D7/D30, LTV, causal product effect or guaranteed discovery weighting is known from the reviewed vault.
+
+
+## 13. Q3 2026 discovery and cross-device evidence refresh
+
+See [[2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]] for the full dated source register and design crosswalk.
+
+New verified context:
+- Roblox's August 2026 Home recommendation rollout emphasizes long-term retention together with sustainable monetization; Roblox's Q3 2026 shareholder letter says Q3 personalization also incorporated age-cohort data into recommendation weighting.
+- Roblox's Discovery FAQ says RFY ranking signals are based on users organically acquired from the RFY Home sort. Keep RFY organic cohorts separate from search, friends/party, sponsored ads, external creators/social and other sources.
+- GameAnalytics' 2026 Roblox report: 44.00% of players in its broad 17,000+ integrated-game pool used both PC and mobile over the measured period; 40.76% PC only; 11.55% mobile only. Its separate 500+ games with 1M+ MAU sample reports median 9.8-minute sessions and 1.56 sessions per player per day. Do not merge these denominators or treat them as AFTERLIFE targets.
+- Roblox's adaptive design and hardware-testing guidance reinforces tracking device at session start and input type at event time, because input/device can change mid-session.
+
+**Schema refinement:** add mutually exclusive first-touch source, platform measurement epoch, device-at-session-start, and input-type-at-event. Keep platform Creator Analytics metrics distinct from custom event telemetry. Do not infer or collect age; use only appropriately aggregated platform-provided reporting where permitted.
+
+**Truth status unchanged:** AFTERLIFE D1/D7/D28/D30 and all private cohort outcomes remain **Not measured**. Public benchmark data is context, not project telemetry.
