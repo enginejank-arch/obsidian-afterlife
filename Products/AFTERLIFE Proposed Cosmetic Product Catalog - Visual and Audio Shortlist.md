@@ -286,3 +286,10 @@ The December 2026 Roblox Replay reports large platform-wide activity in avatar e
 See [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] for the current cross-check of visual design, audio-object architecture, accessibility, low-end performance, creator-culture context and Roblox discovery/retention evidence. The product-selection boundary remains unchanged: identity and presentation may be optional; competitive information, critical cues and gameplay power remain universal and free.
 
 The GameAnalytics 2026 Roblox benchmark report describes 500+ established titles with at least 1M monthly active users (Aug 2025–Jul 2026). Its reported median D1/D7/D30 figures are contextual third-party benchmarks, not product demand evidence, not AFTERLIFE telemetry and not a sales forecast. Roblox's 2026 Replay avatar-update totals likewise establish platform-scale expression activity, not willingness to purchase any catalog item.
+
+
+## Productization Wave 2 cross-reference — 26 December 2026
+
+Detailed asset briefs and acceptance criteria for the strongest additional visual/audio candidates are maintained in [[2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]]. The current official documentation refresh adds explicit checks for mobile/adaptive readability, low-end performance, role/threat silhouette clarity, spatial-audio intelligibility, mono/muted accessibility and protection of critical gameplay cues. These checks are mandatory review gates before any candidate is approved for production.
+
+The Wave 2 brief file is a proposal layer, not a second live catalog. Avoid duplicate product entries: consolidate overlapping concepts under one catalog item during owner review. No new item receives an ID, price, asset upload or live implementation from research alone.
