@@ -96,3 +96,10 @@ Created [[Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and S
 Created [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] and [[API Contracts/MatchResultsRepository - API Contract]]. Reconciled source Research/88's unified per-MatchId aggregate model: immutable Result + RewardPlan + mutable GrantDeliveryLedger + mutable ReturnLedger under one RecordRevision. The separate RewardOutboxRepository is explicitly an alternative/future materialization, not a second V1 authority. MatchRecordRepository remains the initial transfer writer. Return transport requires a separate approved adapter/facade and destination policy.
 
 **Next:** reconcile the exact result finalization and return API tuples, including MatchService phase commit ordering and the ReturnTransferBackend/MatchBackend boundary. No source implementation or testing.
+
+
+### Order 5 progress — exact result finalization and return tuples
+
+Added [[Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]], [[API Contracts/ReturnTransferBackend - API Contract]] and [[API Contracts/ReturnArrivalService - API Contract]]. Updated MatchService, MatchResults/ReturnToHub, RewardService, MatchPlaceBootstrap and ShutdownCoordinator contracts. The target order is immutable Result + RewardPlan commit first, MatchService Results phase second, asynchronous grant delivery third, per-player return transport fourth, destination admission confirmation last. Current source remains unchanged and does not contain these modules.
+
+**Next:** continue the remaining P1 content/catalog and client/runtime contract reconciliation in dependency order; keep all numeric values and owner policies unresolved until approval.
