@@ -137,7 +137,7 @@ All edits preserve the original source observations and historical material.
 6. Obtain a complete live-vault inventory and verify synchronization (SA-023/024).
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Waves 1–10 findings and the 94-document Research disposition ledger are recorded. The pre-sync canonical root baseline contains 319 Markdown documents; the later ObsidianMultiSync merge expanded the GitHub tree to 647 Markdown paths, including a 319-document nested mirror and nine root-level aliases/snapshots. The full semantic audit remains in progress; root-path authority, all-file mirror equivalence, live Obsidian completeness and untracked/native content remain unverified. Merged snapshot @ c953a62e9ae8d8059ef3bc4cca9b65a01a59f587: 723 paths / 647 Markdown / 76 SVG; canonical parent @ 088c5bc5: 357 files / 319 Markdown / 38 SVG; incoming parent @ 47235639: 366 paths / 328 Markdown / 38 SVG. No unique document count is inferred.
+**Current status:** Waves 1–10 findings and the 94-document Research disposition ledger are recorded. The merged GitHub tree at main @ 58e7aa8fa5c8cbffdc15dfc3900807525f91889e contains 724 paths / 648 Markdown / 76 SVG: canonical root 367 files (329 Markdown/38 SVG, including nine underscore aliases) and nested mirror 357 files (319 Markdown/38 SVG). The canonical pre-sync parent was 357/319/38. Full semantic audit, root-path authority, all-file mirror equivalence, live Obsidian completeness and untracked/native content remain unverified. No unique document count is inferred.
 
 
 ## 10. Wave 5 — Research and Products organization
