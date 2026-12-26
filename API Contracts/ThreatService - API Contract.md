@@ -204,3 +204,20 @@ The catalog requires:
 - MatchService phase/revision and map-version binding.
 
 No ability should be implemented as direct mutation of ObjectiveService, InventoryService, MapLoader or MatchService private state.
+
+
+---
+
+## Combat/effect integration and exact request tuples — proposed revision 1.1
+
+RequestAbility(player, abilityId, clientRequestId, clientAimHint) returns status, abilityRequestSnapshotOrNil, serverAbilityRequestIdOrReason. GetAbilityRequestStatus(matchId, abilityRequestId) returns status, originalAbilityResultOrNil, reason. The server generates AbilityRequestId and EffectId; clientRequestId is correlation only.
+
+ThreatService owns ability eligibility, cooldown/resource reservation, telegraph lifecycle and orchestration. It does not directly change health, survivor state, shelter health or objective completion. Effect routing:
+- player damage/status -> CombatService;
+- shelter damage -> ShelterService;
+- objective pressure/availability -> ObjectiveService through an authorized adapter;
+- map hazards/lighting/weather -> map-owned hazard adapter.
+
+Every effect has a stable ID and canonical fingerprint. Same ID/same payload returns original result; changed payload conflicts. Client aim is a hint only; server derives target, range, occlusion, phase and effect outcome.
+
+The five Hollow Forest and four Forgotten Valley ability candidates in the catalog remain proposed content IDs; numeric costs, ranges, durations, cooldowns and asset references are unapproved.
