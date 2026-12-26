@@ -156,3 +156,7 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 - [[RoleHistoryStore - API Contract]] — dedicated AFTERLIFE_RoleHistory_v1 per-user fairness history and per-match compare-and-commit record; separate from PlayerDataService profile data.
 - [[RoleService - API Contract..]] — corrected to depend on RoleHistoryStore.
 - [[../Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation]] — source/contract discrepancy and tombstone cleanup risk.
+
+
+## P0-B profile session lifecycle contract — 26 December 2026
+- [[PlayerProfileSessionService - API Contract]] — Lobby/Match profile load adapter, ProfileLoaded ordering, departure drain and coordinated lease release.
