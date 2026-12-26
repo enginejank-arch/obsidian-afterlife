@@ -70,3 +70,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[27 - Objective Graph Capacity and Reward Policy Replay Static Review]] — objective graph complexity budgets and immutable reward-manifest replay consistency.
 
 - [[28 - Map Template Capacity and Settlement Diagnostics Static Review]] — roster-capable spawn capacity, map marker schema, per-player reward reconciliation visibility, and survivor disconnect policy gap.
+
+- [[29 - Transfer Arrival Precedence and Recovery Exhaustion Static Review]] — stale failure callbacks versus verified arrival, retry lease ownership, bounded watcher exhaustion, and post-yield admission fencing.
