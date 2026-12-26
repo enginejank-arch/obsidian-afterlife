@@ -436,3 +436,8 @@ All YAML/Markdown files are design-only; there is still no src/client/src/shared
 **Competitor audit:** all 50 curated rank positions are accounted for; six duplicate entries mean 44 distinct experiences. Research/94 adds the first 90-day update timeline and creator discovery pass for ten direct horror competitors. Full in-game purchase prompt capture, top-20 YouTube/Shorts/TikTok samples and repeat 7/30/90-day creator sampling remain open.
 
 **Next P0/P1 order:** finalize exact result/reward/return and MatchPlace lifecycle contracts; complete map/client/operations design; fill competitor creator/shop evidence gaps. No implementation, testing, Studio/runtime execution, publishing or deployment.
+
+
+## Decision-grade visual/audio/retention deep dive — 26 December 2026
+- [[Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]] — consolidates 12 core feature packages into a dependency-aware product sequence; defines shared cross-modal event semantics, accessibility/fairness/performance acceptance checks, testable retention hypotheses and the first-party data intake contract. Cosmetic proposals remain separate and unapproved.
+
