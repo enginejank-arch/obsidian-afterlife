@@ -452,3 +452,16 @@ Required dependency:
 The current source resolves SurvivorVictory when ObjectiveService reports FinalEscapeComplete. That must be reconciled with individual escape registration and the approved SurvivorVictoryPolicy before V1 integration.
 
 No numeric health/damage/revive values or one/all/threshold escape policy are approved here.
+
+
+---
+
+## Exact policy dependencies and terminal outcome tuple — proposed revision 1.4 — 2026-12-26
+
+MatchService must receive explicit versioned SurvivorVictoryPolicy and DisconnectPolicy. It must not embed hidden thresholds or duplicate participant state. MatchService owns phase and final outcome authority; SurvivorStateService owns participant states; EscapeCoordinator records individual escape; ObjectiveService only reports extraction readiness.
+
+Policy tuple:
+- SurvivorVictoryPolicy.Evaluate(snapshot, policyVersion) -> decision, reason, policyVersion.
+- DisconnectPolicy.Evaluate(snapshot, disconnectEvent, policyVersion) -> action, participantState, matchState, graceDeadlineOrNil, reason.
+
+Decision statuses: Continue, SurvivorVictory, ThreatVictory, Pending, AbortedNoContest. Pending disconnect or infrastructure recovery blocks finalization. AtLeastOneEscaped is provisional; first escape does not mark others escaped. Finalize only when remaining participants are terminal, deadline resolves or threat forfeit occurs.
