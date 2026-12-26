@@ -516,3 +516,40 @@ Source Research/85 is the source-aligned design reference. MatchBackend currentl
 Required first migration phase: keep MatchBackend public API stable, extract all DataStore/key/UpdateAsync/queue/retry logic into MatchRecordRepository as the sole writer, preserve existing L_ schema, and do not dual-write. Later MatchId-keyed immutable attempts and LobbyId pointer require staged multi-key recovery and owner approval.
 
 Also required: per-key ordered queue; stable RecordRevision; attempt-scoped TeleportInitFailed correlation using TeleportOptions; per-player arrival/failure monotonicity; LaunchUnknown state; partial-arrival recovery; no blind full relaunch.
+
+
+---
+
+## Contract reconciliation addendum — private repository and compatibility-preserving extraction (proposed 1.2)
+
+**Status:** Proposed clarification; owner approval pending.
+
+MatchBackend remains the stable public orchestration facade. MatchRecordRepository is injected as a private dependency and is the sole owner of durable DataStore access.
+
+After the separately authorized extraction:
+- MatchBackend must not call DataStoreService:GetDataStore, GetAsync or UpdateAsync directly.
+- MatchBackend must not construct durable record keys or implement record transforms.
+- MatchBackend delegates preparation, reconciliation, launch claims, per-player failure/arrival writes and record reads to MatchRecordRepository.
+- MatchCoordinator and MatchArrivalService continue to call MatchBackend public methods; neither receives repository access.
+- The repository owns one per-key FIFO queue, ordered retry, revision checks, deterministic transforms and unknown-write reconciliation.
+
+### Phase A compatibility requirement
+
+The first extraction preserves `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>` and the current record shape. No dual-writes, second store, shadow repository or destructive key migration. Existing MatchBackend public method signatures remain stable unless a separate API version is approved.
+
+### Phase B remains separate
+
+The attempt-index/MatchId-record design in MatchRecordRepository v1.0 is not part of Phase A. It requires separate owner approval, a staged-write recovery plan, legacy compatibility, rollback and retention decisions.
+
+### Launch uncertainty and event correlation
+
+- Introduce a durable LaunchAttemptId before invoking TeleportAsync.
+- Correlate TeleportInitFailed using its TeleportOptions argument and the exact per-player attempt identity.
+- A thrown TeleportAsync or failed DataStore response is an unknown outcome unless authoritative evidence proves otherwise.
+- LaunchUnknown/Pending never permits an automatic full-group relaunch.
+- ArrivalVerified is monotonic; aggregate failure requires a durable reconciliation barrier.
+- Per-player retry preserves MatchId, TransferId and ReservedServerId while assigning a new PlayerTransferAttemptId.
+
+For legacy records that lack StartAttemptId/TransferId, do not invent a destructive migration. Preserve and read them through the compatibility layer until an approved migration plan exists.
+
+No source implementation, tests or runtime verification are implied.
