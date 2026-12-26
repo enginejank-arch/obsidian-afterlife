@@ -284,3 +284,8 @@ The source-aligned graph also includes the existing proposed [[../API Contracts/
 ## Role history/profile ownership clarification — 26 December 2026
 
 RoleHistoryStore is a separate fairness persistence domain, not a PlayerDataService profile subrecord. MatchPlace constructs one RoleHistoryStore and injects it into RoleService; PlayerProfileSessionService/PlayerDataService do not own or release it. See [[../API Contracts/RoleHistoryStore - API Contract]] and [[2026-12-26 P0-B Role History Persistence Ownership Reconciliation]].
+
+
+## Player profile session adapter contract follow-on
+
+See [[../API Contracts/PlayerProfileSessionService - API Contract]]. The adapter must start before MatchArrivalService, after MatchRuntimeService and RewardService have subscribed to ProfileLoaded. PlayerRemoving must mark departure and drain the exact per-user queue before lease release; no direct race with ShutdownCoordinator.
