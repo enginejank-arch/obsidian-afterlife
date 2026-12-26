@@ -44,3 +44,10 @@ Cosmetic-first monetization. Do not sell combat power, survivor advantage, threa
 - Define prices, product copy, regional considerations, refund/support process, and entitlement UX.
 - Add purchase UI and server-side entitlement application.
 - Define receipt failure alerts and operational reconciliation.
+
+
+## Static review addendum — 2026-12-26 (research 21)
+
+`GrantPurchase` currently treats an existing PurchaseId as a duplicate when ProductId matches, but the durable receipt record does not bind the committed grant payload or catalog version. Define an immutable canonical grant fingerprint and catalog version on first fulfillment. A replay is duplicate success only when PurchaseId, ProductId, and grant identity all match; mismatches must surface a durable operator-visible conflict and must never silently re-grant. See `04 - Research/21 - Profile Lease and Transaction Idempotency Static Review.md` (MON-003).
+
+MonetizationCatalog remains intentionally empty. Receipt infrastructure must not be described as active monetization until real product/pass IDs, approved grants, entitlement application, purchase UX, and operational receipt reconciliation exist. No source changes or tests were performed.
