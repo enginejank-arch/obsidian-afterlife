@@ -361,3 +361,16 @@ All are deferred design hypotheses. No tests or implementation authorized.
 - **Closed playtest gate:** Keep the human-playtest gate explicitly closed until full functional, operational, monetized V1 and owner authorization.
 
 Deferred design/process ideas only; no implementation or testing authorized.
+
+
+## New ideas — creator enablement and content safety
+
+- **Three-platform content architecture:** Roblox is the interactive product, YouTube is searchable long-form/live fandom, and TikTok is fast discovery/search/remix. Adapt one truthful moment natively per platform.
+- **Role/map creator brief:** Prepare accurate role explanations and map identity sheets only after content and UI are integrated; clearly label planned vs shipped features.
+- **Creator challenge contract:** Future challenge sessions require versioned rules, host permissions, reward isolation, private-server controls, and no matchmaking/economy bypass.
+- **Spectator privacy boundary:** Any future spectator/replay design must prevent disclosure of hidden role information, survivor positions, join tokens, or reserved-server identifiers.
+- **Consent-first highlights:** No automatic capture/public sharing of player identifiers, chat, or voice; future submissions require opt-in, moderation, rights clearance, and deletion policy.
+- **Qualified creator attribution:** Evaluate qualified first sessions, retained cohorts, and meaningful co-play—not raw views or unqualified clicks.
+- **Truthful promotion gate:** Marketing assets must match the current published build; no concept abilities, maps, events, or paid features may be advertised as live.
+
+All are proposed and unapproved. No creator campaign, feature, monetization SKU, testing, or implementation is authorized.
