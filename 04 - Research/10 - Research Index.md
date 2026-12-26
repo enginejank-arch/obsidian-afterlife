@@ -81,3 +81,5 @@ The initial audit's statement that the game repository was empty describes the a
 
 - [[22 - Source to Runtime Integration and Content Dependency Matrix]] — inventory refreshed against current game `main` (38 tracked files; 14 research documents, 19 server modules, two bootstraps, two Rojo mappings, README).
 - [[30 - Repository Research Library and Verification Gate Alignment]] — source register refreshed for Research/13 and late-2026 source-list additions; linked sources remain unverified until opened and cross-checked.
+
+- [[33 - V1 Release Gate Traceability and Evidence Ledger]] — maps every V1 gate to source/design evidence, current status, missing integration/configuration/operations evidence, and the closed human-playtest gate.
