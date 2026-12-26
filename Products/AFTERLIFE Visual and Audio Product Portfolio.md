@@ -154,3 +154,8 @@ This feature portfolio is not a paid product catalog. A separate cosmetic moneti
 Critical warning, threat, objective, interaction and accessibility information stays universal and free. No price, paid entitlement, product ID, implementation or publication is approved by this research update.
 
 See [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]] for the full current-source evidence and limitations.
+
+
+## December 2026 research cross-link
+
+See [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] for the latest cross-disciplinary source review, visual/audio QA gates, mobile/performance/accessibility constraints and the updated retention evidence boundaries. This feature portfolio remains separate from [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]: core experience systems are not paid products, and critical gameplay information remains available to every player.
