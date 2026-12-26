@@ -134,3 +134,6 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 
 - [Research/100 — Latest vault additions and AudioController static audit](https://github.com/enginejank-arch/Afterlife/blob/main/Research/100%20-%20AFTERLIFE%20Latest%20Vault%20Additions%20Review%20and%20Audio%20Controller%20Prototype%20Static%20Audit.md)
+
+## HUD field intelligence concept pack — 26 December 2026
+- [[Design/Client/AFTERLIFE HUD Concepts - Field Intelligence and Moment-to-Moment Clarity]] — eight additional concepts covering environmental evidence, noise/exposure feedback, hazard forecasting, quick-use loadouts, nonverbal team pings, escape commitment, personal condition changes and reconnect reconciliation. Proposal only; conditional on approved gameplay rules and authoritative data contracts.
