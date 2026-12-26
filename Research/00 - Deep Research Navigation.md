@@ -254,3 +254,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0-C exact gameplay transaction and domain event reconciliation — 26 December 2026
 - [[Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] — exact tuple matrix, shared statuses, resource/craft/shelter sagas, trusted objective progress and ledger retention.
+
+
+## P1 threat, combat, survivor state and individual escape exactness — 26 December 2026
+- [[Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] — reconciles Research/90 with Threat/Combat/Survivor/Escape/MatchService contracts; owner policy values remain open.
