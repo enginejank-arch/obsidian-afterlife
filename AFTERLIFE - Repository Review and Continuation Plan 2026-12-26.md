@@ -739,3 +739,16 @@ The re-audit confirms the acquisition-token lease gap in PlayerDataService, miss
 **Next P0:** acquisition-scoped lease fencing; serialized per-user mutations/retries/cache publication; durable reward outbox and replay-horizon tombstones; bounded shutdown; roster-loss/reward lifecycle; single MatchRecordRepository persistence owner; complete MatchPlace dependency and listener ordering; immutable result and return ownership.
 
 **Boundary:** no Lua source changed, no tests/playtests/Studio/runtime execution, no publishing/deployment. V1 remains incomplete, non-operational and not monetized.
+
+
+---
+
+## 2026-12-26 — Inventory transaction and MatchBackend ownership continuation
+
+Updated the InventoryService main contract and atomic transaction addendum to reconcile the required ApplyInventoryTransaction/GetTransactionStatus API, canonical payload fingerprint, same-operation replay, all-or-nothing candidate commit, two-player transfer boundary, item-use handoff and dependent-service ledger retention.
+
+Added [[AFTERLIFE MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff]] and source [Research/55](https://github.com/enginejank-arch/Afterlife/blob/main/Research/55%20-%20AFTERLIFE%20MatchBackend%20Persistence%20Ownership%20Launch%20Recovery%20and%20Inventory%20Contract%20Reconciliation.md). Static source confirms MatchBackend currently owns the MatchTransfers DataStore, lobby key construction and UpdateAsync transitions, while its contract expects MatchRecordRepository. The proposed migration preserves MatchBackend as orchestration facade and makes MatchRecordRepository the sole durable writer, with a schema-compatible first extraction and no dual-write.
+
+TeleportAsync launch remains a distributed side effect that cannot be atomically committed with DataStore. Preserve Pending for uncertain invocation; do not claim exactly-once launch or relaunch on timeout alone.
+
+**Boundary:** no Lua source changes, tests, Studio/runtime execution, publishing, deployment or human playtesting.
