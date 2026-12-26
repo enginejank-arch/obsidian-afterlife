@@ -827,3 +827,8 @@ Vault-only documentation. No production meshes, textures, VFX, audio, scripts, a
 ## 2026-12-26 — Ordered continuation checkpoint
 
 Added [[Research/2026-12-26 AFTERLIFE Ordered Continuation Checkpoint and Design Backlog]] and indexed it in [[Research/00 - Deep Research Navigation]]. The note records the cross-repository static evidence, dependency-ordered design backlog, canonical documents to reconcile, and owner-only decisions that remain unresolved. The current design/documentation-only boundary is unchanged: no game source edits, tests, Studio execution, playtests or deployment.
+
+
+## 2026-12-26 — P0 persistence and transfer integrity continuation
+
+Added [[Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation]] and indexed it in [[Research/00 - Deep Research Navigation]] and [[Architecture/README - Architecture]]. It consolidates P0-A MatchBackend/MatchRecordRepository single-writer extraction and attempt-correlated transfer recovery, then P0-B profile lease fencing, per-user ordered persistence, reward outbox and shutdown. The note includes refreshed official Roblox references, parallel research work packages and future ideas. These remain proposed designs pending owner decisions and contract reconciliation; no game source, tests or Studio work were performed.
