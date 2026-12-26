@@ -340,3 +340,14 @@ Deferred design ideas only; no implementation or testing authorized.
 - **Evidence validation queue:** Reconcile platform metric definitions, D7 wording, 2026 discovery instrumentation changes, audience mix, and current monetization eligibility before adopting targets.
 
 All are future design hypotheses, not approved features. No implementation or testing authorized.
+
+
+## New ideas — platform-signal research governance
+
+- **28-day retention lens:** Keep D1, D2–7, and D8–28 behavior distinct when eventually designing retention instrumentation; do not optimize only click-through or raw playtime.
+- **Intentional co-play quality:** Future social features should measure successful friend joins and meaningful co-play rather than simply adding invites or party prompts.
+- **Moments-ready but privacy-safe:** Design visually legible match events and consent-safe recap data; do not assume automatic video capture or publishing is approved.
+- **Competitor watchlist discipline:** Record dated snapshots and inspect loops, social systems, onboarding, and ethical monetization; never clone a competitor or present a qualitative watchlist as a revenue ranking.
+- **Evidence status for platform claims:** FACT labels in the game's research document still require a source URL, retrieval date, scope, and cross-check before being used as an Afterlife target.
+
+All are deferred design hypotheses. No tests or implementation authorized.
