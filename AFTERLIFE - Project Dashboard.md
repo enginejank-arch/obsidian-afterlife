@@ -1,22 +1,22 @@
-# AFTERLIFE — Portfolio and Project Dashboard
+# Development Portfolio and Project Dashboard
 
 > **Portfolio source of truth:** [[00 - Vault Home]] · [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]]  
-> **Project 001:** [[Games/Project 001 - AFTERLIFE/README - Project 001]]  
+> **Project 001:** Ruin Season · [[Games/Project 001 - AFTERLIFE/README - Project 001]]  
 > **Last structural review:** 2026-12-26
 
 ## 1. Portfolio identity
 
-AFTERLIFE is an expandable game-development portfolio and canonical knowledge source. The portfolio can contain indefinitely many games and shared systems.
+The development portfolio is an expandable game-development portfolio and canonical knowledge source. The official name of Project 001 is **Ruin Season** (formerly Afterlife). The portfolio can contain indefinitely many games and shared systems.
 
-- **Project 001 / Goal 001:** the game named AFTERLIFE.
+- **Project 001 / Goal 001:** Ruin Season (formerly Afterlife).
 - **Additional games:** none registered yet.
 - **Shared systems:** registry established; promotion and per-game adoption are deliberate, versioned steps.
 - **Knowledge vault:** `enginejank-arch/obsidian-afterlife`.
 - **Project 001 source:** `enginejank-arch/Afterlife`.
 
-## 2. Project 001 — game identity
+## 2. Project 001 — Ruin Season game identity
 
-AFTERLIFE is a Roblox asymmetric multiplayer survival-horror game. Its documented initial experiences are:
+Ruin Season (formerly Afterlife) is a Roblox asymmetric multiplayer survival-horror game. Its documented initial experiences are:
 - **The Forgotten Valley:** survivors face a player-controlled environmental disaster.
 - **The Hollow Forest:** survivors face a player-controlled monster, the Warden.
 
@@ -77,6 +77,8 @@ Do not delay Project 001 by inventing future games, and do not constrain future 
 
 ## 6. Canonical navigation
 
+- [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] — binding naming, provenance, reusable-knowledge and migration rules.
+
 - [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]]
 - [[AFTERLIFE - Unified Knowledge Map]]
 - [[Games/README - Game Portfolio]]
@@ -93,6 +95,8 @@ Do not delay Project 001 by inventing future games, and do not constrain future 
 - Repository status and live Obsidian synchronization are separate facts. Current Git-tracked inventory is not a certification of local settings, attachments, canvases or untracked content.
 
 ## 7. Governance
+
+**Official identity:** Ruin Season. **Reusable knowledge domain:** Development Intelligence Vault. Former Afterlife Core material, including code and systems, must be assessed for transfer and preserved with provenance under the policy above. The game-specific source and requirements remain Ruin Season-scoped.
 
 Preserve [[Always follow this rule no matter what]]. Owner approval remains required for changes to master rules, scope, unresolved policy decisions and production promotion. Research and assistant-generated proposals are not approvals.
 
