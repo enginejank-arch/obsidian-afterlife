@@ -2,7 +2,7 @@
 
 **Purpose:** maintain one navigable source of truth across the portfolio while preserving provenance, avoiding duplicate authorities and preventing proposals from masquerading as approved requirements.
 
-**Inventory history:** the initial 26 December 2026 canonicalization pass verified 363 tracked files, including 299 Markdown documents. A later pre-normalization snapshot recorded 344 tracked files and 306 Markdown documents. These are historical snapshots, not the current inventory. The current verified `main` tree at `9470a23d7332e32e33ececa8c6f2072ac14357d4` records **352 tracked files, 314 Markdown documents, 38 SVG files, 0 Lua/Luau files, 14 top-level folders and 10 root-level Markdown documents**. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for the chronological inventory and validation scope. Treat counts as dated snapshots, not permanent totals.
+**Inventory history:** the initial 26 December 2026 canonicalization pass verified 363 tracked files, including 299 Markdown documents. A later pre-normalization snapshot recorded 344 tracked files and 306 Markdown documents. These are historical snapshots, not the current inventory. The current verified `main` tree at `5d153402d20158cc99991eefecec747e5b7c5c38` records **352 tracked files, 314 Markdown documents, 38 SVG files, 0 Lua/Luau files, 14 top-level folders and 10 root-level Markdown documents**. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for the chronological inventory and validation scope. Treat counts as dated snapshots, not permanent totals.
 
 ## Authority layers
 
@@ -77,6 +77,22 @@ See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for the da
 ## Latest structural and link-integrity status
 
 The latest recursive wiki-link and ordinary Markdown destination scans covered the 306-document baseline with zero unresolved targets. Every document added or modified since then was individually revalidated; together, the baseline and delta checks cover all 314 current Markdown documents with zero unresolved or ambiguous wiki links and zero unresolved local Markdown destinations. Current inventory after API filename normalization is 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files in the Vault. All five legacy `Untitled` paths are referenced compatibility stubs, not empty notes; preserve them unless a backlink-aware migration is approved. Four API contract filenames have been normalized; their former double-period paths remain compatibility stubs so historical backlinks continue to resolve. The three numbered top-level folders remain legacy navigation entry points. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for exact refs, index coverage and limitations.
+
+## Domain entry-point review — 26 December 2026
+
+All 14 top-level domain entry points were reviewed for scope, canonical routing and lifecycle boundaries:
+
+- The three numbered legacy folders route readers to current portfolio, game-design and architecture homes; they remain compatibility/navigation layers, not parallel authorities.
+- Architecture and API Contracts have distinct responsibilities and remain explicitly Project 001-scoped.
+- Games has one project registry; Project 001 has separate specification, decisions/risks and shared-system adoption indexes.
+- Shared Systems remains conservative: SH-001–SH-003 are portfolio governance foundations; SH-004–SH-007 remain technical candidates, not promoted cross-game systems.
+- Art, Audio, Client Experience, Products and Code distinguish written specifications/prototypes from actual created, licensed, imported, integrated or runtime assets and code.
+- Research has a separate evidence hierarchy and navigation layer; public proxies, inference and hypotheses are not represented as private retention results or approved requirements.
+- Templates provide reusable document/adoption/governance structures without granting authority or approval.
+
+**Disposition:** no folder moves, broad renames or deletions are justified by this entry-point review. Preserve legacy paths and provenance. The two current inventory and validation-status corrections are recorded in the dashboard and this register.
+
+**Still open:** semantic authority and contradiction review across substantive documents; completeness/consistency of document metadata; external URL and asset provenance/reachability; research freshness; and all owner-only decisions. This entry-point review is not a claim that every statement in all 314 Markdown documents has been fact-checked.
 
 ## Maintenance checklist
 
