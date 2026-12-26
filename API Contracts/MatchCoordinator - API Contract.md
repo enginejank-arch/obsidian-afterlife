@@ -388,7 +388,7 @@ The backend must provide authoritative completion confirmation.
 
 Only after that confirmation may the coordinator invoke:
 
-"LobbyService:CompleteTransfer(lobbyId, startToken)"
+"LobbyService:CompleteTransfer(lobbyId, startToken, true)"
 
 The coordinator's local "_completed" state must be set only after "CompleteTransfer" succeeds.
 
@@ -516,3 +516,7 @@ Important: This is a proposed API contract. It does not claim that MatchCoordina
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+## Implementation alignment note — 2026-12-26
+
+The committed MatchCoordinator validates start tokens through LobbyService, claims its local transfer guard before yielding, uses the authoritative snapshot returned by MarkTransferring, and only finalizes LobbyService after MatchBackend reports Completed. Backend transfer completion is passed as an explicit trusted confirmation argument.
