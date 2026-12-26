@@ -169,20 +169,27 @@ Use these labels in every register and dashboard:
 - **Missing:** no source module/asset found in the reviewed tree.
 - **Unknown/unresolved:** evidence or owner decision absent.
 
-## 7. Next ordered task — MatchBackend/MatchRecordRepository
+## 7. Current status and next ordered work
 
-Proceed to Order 2 in the current continuation checkpoint:
-1. Preserve the existing MatchBackend public facade.
-2. Define Phase A extraction of the current store/key/schema into a sole-writer MatchRecordRepository.
-3. Reconcile MatchArrivalService's repository dependency with the facade-only alternative.
-4. Define exact operation/result tuples and record revision rules.
-5. Define per-key FIFO and retry/unknown-write semantics.
-6. Define LaunchAttemptId/PlayerTransferAttemptId and TeleportInitFailed correlation.
-7. Define monotonic per-player arrival and safe aggregate failure barrier.
-8. Preserve LaunchUnknown and never auto-relaunch an uncertain group.
-9. Keep Phase B key migration, attempt-history storage, archive and retention as separate owner decisions.
+### Design/reconciliation status
+- Order 1 — source-of-truth register: complete as a Vault artifact.
+- Order 2 — MatchBackend/MatchRecordRepository and exact transfer tuples: design reconciliation complete; owner approval pending.
+- Order 3 — MatchPlace constructor/readiness: design reconciliation complete; owner approval pending.
+- Order 4 — profile lease/receipt/reward/shutdown: design reconciliation complete; budgets and owner approval pending.
+- Order 5 — immutable result/reward/return aggregate and exact tuples: design reconciliation complete; destination/party policy pending.
+- Order 6 — gameplay transaction tuples/sagas: design reconciliation complete; numeric/catalog policy pending.
+- Order 7 — consolidated owner decision brief: created; all decisions remain pending until explicit approval.
+- P1 map/catalog/compiler, threat/combat/escape, client/shared/HUD/accessibility, monetization/analytics/operations: design artifacts and contract addenda created; owner approvals and source implementation remain pending.
+- P2 asset production and V1 release/playtest gates: design artifacts created; no assets/source or operational evidence.
 
-Source Research/85 is the primary technical reconciliation baseline; source Research/66 and Vault MatchBackend/MatchRecordRepository contracts are supporting material. Do not duplicate Research/85 or create a second migration proposal without identifying a concrete unresolved conflict.
+### Next non-blocked tasks
+1. Close the remaining dated creator/update/shop/catalog evidence gaps in Research/94/96 and the latest competitor refresh.
+2. Complete map item/recipe/buildable/threat catalog crosswalks using existing candidate IDs only; keep quantities/costs/balance/asset IDs TBD.
+3. Continue asset dependency and production briefs through the existing registries; do not duplicate idea banks or IDs.
+4. Continue source/contract drift review for remaining required services and update this register with exact evidence.
+5. Preserve owner-only decisions and keep the human playtest gate closed.
+
+The project owner has not approved the proposed policies in this register. No source implementation, tests, Studio execution, deployment or playtesting is authorized by these design artifacts.
 
 ## 8. Future ideas register
 
