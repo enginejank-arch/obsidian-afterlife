@@ -54,3 +54,16 @@ Routing rules:
 Same RequestId/same canonical intent returns the original result/OperationId. Same RequestId with changed intent returns Conflict. Pending/Unavailable reuses the same OperationId. The adapter cannot create a new operation merely because the client timed out.
 
 The current source has no TrustedInteractionAdapter module and ObjectiveService does not expose ApplyTrustedProgress. These remain proposed interfaces; no implementation is implied.
+
+
+---
+
+## Request-envelope method signature correction — proposed revision 1.2
+
+**Status:** Proposed; owner approval pending.
+
+The client sends RequestId + IntentType + MatchId/MapVersion hints + TargetStableId/InteractionId and bounded options. It does not send a raw authoritative Instance reference.
+
+The public method should be HandleInteraction(player, requestEnvelope) -> status, actionSnapshotOrNil, reason. The adapter resolves the actual world Instance from the active server-owned MapVersion registry and passes only that resolved instance/action envelope to internal validators. Any earlier interactionInstance parameter is a server-resolved value, never a client argument.
+
+OperationId is server-generated and included in the returned action snapshot. The tuple's third field is always reason or nil. Status uses Succeeded, AlreadyApplied, Rejected, Conflict, Pending and Unavailable.
