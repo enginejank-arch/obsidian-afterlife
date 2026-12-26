@@ -621,3 +621,14 @@ The review records SEC-001–SEC-009: no canonical authorization envelope; neste
 The design preserves the existing positive controls: WaitingRoomServer's strict action/key allowlists, player validation, profile-loaded gate, per-action token buckets, host checks, sanitized responses, and MatchArrivalService's source/place checks plus durable MatchBackend roster and reserved-server validation. It explicitly prohibits trusting client-supplied identity, role, phase, position, progress amount, reward, currency, entitlement, or completion state.
 
 No game source changed. No remotes, security modules, anti-cheat, telemetry, moderation, operator tooling, or gameplay adapters were implemented. No tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 44 — Lobby-to-match player journey and runtime integration
+
+Reviewed the current Waiting Room and MatchPlace source composition, lobby and map vote services, transfer coordinator/backend, arrival admission, profile readiness barrier, MatchRuntimeService, MatchService, MapLoader, ObjectiveService, RewardService, and README integration inventory. Created `04 - Research/61 - Lobby-to-Match Player Journey and Integration Architecture Review.md` and `API Contracts/AFTERLIFE Lobby-to-Match Journey and Runtime Integration Contract.md`.
+
+The review records FLOW-001–FLOW-008. The most important source-backed blocker is that the current `MatchPlaceBootstrap.server.lua` constructs and starts backend, profile, monetization, and arrival services but does not compose MapLoader, RoleHistoryStore/RoleService, ObjectiveService, RewardService, MatchService, or MatchRuntimeService. README independently confirms that the full MatchPlace runtime is not integrated. A complete tracked client presentation/controller layer is also absent. Thus, durable transfer admission is not yet a complete playable match journey.
+
+The design separates lobby, transfer, admission, profile, runtime, match-phase, and presentation state machines; defines a correlated JourneyStatus projection; specifies roster/profile barriers, match initialization ordering, role/spawn readiness, objective and escape trust, result/reward persistence, and idempotent return routing. It records deferred owner decisions for missing arrivals, tie policy, rejoin, match cancellation, party continuity, return destination, and map-specific victory rules.
+
+No game source changed. No MatchPlace runtime composition, client UI, gameplay adapters, conclusion coordinator, or other implementation was added. No tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
