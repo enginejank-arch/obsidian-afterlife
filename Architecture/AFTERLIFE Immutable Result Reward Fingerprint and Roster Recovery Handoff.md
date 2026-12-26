@@ -27,3 +27,19 @@ Terminal outcome → immutable result → participant-complete durable grant out
 Pre-start roster loss freezes startup. Conservative proposed default is abort-to-return for the locked roster. A reduced roster requires a new durable roster revision; never silently drop the departed member.
 
 No Lua implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting occurred. V1 remains incomplete and not monetized.
+
+
+---
+
+## Provisional V1 policy recommendation addendum — 2026-12-26
+
+Source Research/68 now proposes versioned, deterministic policy contracts for RewardPolicy, DisconnectPolicy and SurvivorVictoryPolicy without inventing numeric reward values or grace durations.
+
+Provisional recommendations:
+- Reward grants derive only from immutable result and validated contribution snapshots; no raw damage/down farming or AFK rewards.
+- Disconnected participants remain eligible when their immutable result meets the same criteria; durable outbox delivery waits for a valid profile lease.
+- Survivor and threat disconnects enter explicit grace/recovery states; infrastructure failure is not player elimination.
+- Initial SurvivorVictoryPolicy recommendation is AtLeastOneEscaped, with cooperative extraction prerequisites and distinct individual outcomes.
+- Threat disconnect after the approved grace period resolves by forfeit; no AI replacement is silently introduced.
+
+All values and policy versions remain owner-approval gates. These are recommendations, not approved production rules.
