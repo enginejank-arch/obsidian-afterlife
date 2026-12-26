@@ -583,3 +583,12 @@ Created `04 - Research/56 - V1 Readiness Dependency Graph, Critical Path, and Re
 Consolidated source-authored vs integrated status, current critical blockers, dependency order, owner decisions, and release gates across Waves 29–38. Explicitly records that Lobby foundation is partially integrated; MatchPlace gameplay is not integrated; content and client layers are incomplete; monetization is inactive; and production operations are design-only. Human playtesting remains gated until V1 is complete, operational, monetized, and explicitly authorized.
 
 No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred.
+
+
+## Wave 40 — Map-specific Threat Controller and competitive fairness architecture
+
+Created `04 - Research/57 - Map-Specific Threat Controller Architecture and Competitive Fairness Review.md` and `API Contracts/Map-Specific ThreatController Contract.md`.
+
+Expanded the two distinct player-controlled Threat fantasies: Forgotten Valley Disaster Controller and Hollow Forest Warden Controller. Defined shared authority/lifecycle interfaces, map-specific subsystem boundaries, command envelopes, phase policy, survivor counterplay, fairness invariants, telemetry, cleanup, and unresolved AI fallback/ability/balance decisions.
+
+No game source changed. No Threat modules, abilities, maps, assets, balance values, or UI controls were implemented. No tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete and not monetized.
