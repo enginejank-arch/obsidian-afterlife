@@ -1081,3 +1081,10 @@ Added source Research/84 and reconciled the PlayerDataService API contract and P
 Added source Research/85 and updated MatchRecordRepository/MatchBackend contracts and architecture handoff. Next P0 after this is MatchPlace lifecycle: consumer/producer event ordering, pre-start roster loss, all-profile readiness, immutable results and return-to-hub. Then finalize RewardPolicy/DisconnectPolicy/SurvivorVictoryPolicy and exact gameplay API tuples.
 
 **Boundary:** design only; no implementation, testing, Studio/runtime, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — P0 MatchPlace lifecycle and pre-start recovery
+
+Added source Research/86 and the MatchRuntimeService API contract. Next sequence: finalize RewardPolicy/DisconnectPolicy/SurvivorVictoryPolicy; reconcile immutable results/outbox/return contracts; then exact gameplay API tuples and trusted interaction boundaries. No implementation/testing.
