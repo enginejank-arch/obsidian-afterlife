@@ -501,3 +501,8 @@ Audio/AFTERLIFEAudioController.lua is a vault-only Luau prototype, not in the ga
 ## Lobby map voting and provisional config
 
 [[API Contracts/MapVoteService - API Contract]] is the proposed contract for the existing committed MapVoteService. [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] records source/contract drift and provisional readiness/PlaceId/retry values. The current source implements one initial lobby vote only.
+
+
+## Role fairness persistence ownership
+
+RoleService uses [[API Contracts/RoleHistoryStore - API Contract]] for dedicated threat-fairness history. PlayerDataService remains the profile owner. These are separate persistent domains and must not become competing writers for the same record.
