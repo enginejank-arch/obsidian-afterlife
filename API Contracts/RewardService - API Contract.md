@@ -3,11 +3,11 @@
 **Version:** 1.0  
 **Status:** Proposed contract — implementation pending  
 **System:** Match Results / Progression  
-**Dependencies:** MatchService finalized result, PlayerDataService, EconomyService (proposed), Config
+**Dependencies:** MatchResultsRepository, PlayerDataService, Config and structured logging; RewardPolicy is invoked by MatchResultsService during result finalization, not by RewardService.
 
 ## 1. Purpose and ownership
 
-RewardService calculates and requests match-earned progression grants from a finalized immutable MatchService result. It does not own purchase receipts, shop catalog, paid entitlements or match outcome calculation.
+MatchResultsService finalizes the immutable Result and invokes the pure, versioned RewardPolicy to calculate the immutable RewardPlan. MatchResultsRepository persists Result + RewardPlan + per-player GrantDeliveryLedger + ReturnLedger. RewardService only delivers persisted GrantDeliveryLedger obligations through PlayerDataService under a valid profile lease. It does not calculate or recalculate rewards, own match outcomes, or own purchase receipts, shop catalog or paid entitlements.
 
 EconomyService owns currency policy and durable currency mutations. PlayerDataService owns durable profile persistence. ReceiptHandler owns paid purchase receipt processing. RewardService must not register MarketplaceService.ProcessReceipt or reuse PurchaseId for match rewards.
 
@@ -20,52 +20,40 @@ EconomyService owns currency policy and durable currency mutations. PlayerDataSe
 - Avoid rewarding harmful behavior such as intentional disconnects, teammate sabotage or farming.
 - Exact amounts, caps and progression curves require separate balance approval.
 
-## 3. Finalized result input
+## 3. Immutable result and delivery input
 
-RewardService accepts only a server-authored immutable result containing MatchId, ResultVersion, MapId, result reason, winning side, player participation, finalized role, survivor escape state, objective contribution summary, match duration bucket and relevant validated events.
+MatchResultsService owns finalization of the server-authored immutable Result, including the locked participant snapshot, outcome, finalized role, survivor escape state, objective contribution summary and validated events. RewardPolicy consumes that Result and a pinned RewardDefinitionVersion to produce the immutable RewardPlan before the aggregate is committed.
 
-It must reject client-submitted result payloads and mutable MatchService tables.
+RewardService does not accept a mutable MatchService snapshot or recalculate from a Result at delivery time. It claims only persisted GrantDeliveryLedger obligations from MatchResultsRepository and applies each envelope through PlayerDataService. Client-submitted result or grant payloads are never authoritative.
 
-## 4. Reward calculation
+## 4. Reward calculation ownership
 
-Proposed categories:
-- Participation baseline.
-- Match completion.
-- Role-specific contribution.
-- Objective contribution.
-- Team support/rescue contribution.
-- Survivor escape or threat objective outcome.
-- First-time progression milestones where separately configured.
+RewardPolicy is a pure, versioned calculator invoked once by MatchResultsService during immutable result finalization. It creates RewardPlan using a pinned RewardDefinitionVersion. RewardService does not own calculation, eligibility, balance values or post-finalization recalculation.
 
-Calculation is versioned by RewardDefinitionVersion. A result can be recalculated only under an explicit migration/recovery policy; it cannot silently change after grants are committed.
+Candidate categories and numeric values remain governed by the separate owner-pending reward policy. A committed RewardPlan is immutable; any migration or correction requires an explicit versioned policy and owner-approved recovery path.
 
-## 5. Idempotent grant protocol
+## 5. Idempotent grant-delivery protocol
 
-Stable idempotency key: MatchId + UserId + RewardDefinitionVersion + RewardCategory.
+The immutable RewardPlan and one GrantDeliveryLedger entry per participant are persisted in MatchResultsRepository before delivery. Each envelope carries stable GrantId, ResultId, RewardDefinitionVersion, canonical payload fingerprint and the approved profile delta.
 
-For each eligible player:
-1. Validate finalized result and player participation.
-2. Calculate bounded reward payload.
-3. Query durable grant status.
-4. If already granted, return AlreadyApplied.
-5. Submit the mutation through EconomyService/PlayerDataService public API.
-6. Persist grant status and result association.
-7. Return Succeeded only after durable confirmation.
-8. If outcome is uncertain, return Pending and reconcile; never issue a second grant with a new key.
+For each claimed obligation:
+1. Claim a Pending ledger entry through MatchResultsRepository using its documented lease/claim tuple.
+2. Apply the immutable envelope through PlayerDataService under the exact current profile lease and per-user serialized queue.
+3. Treat matching GrantId + fingerprint tombstone as AlreadyApplied; a changed fingerprint is Conflict.
+4. Mark the aggregate ledger Applied only after profile-side durable confirmation.
+5. Preserve Pending/Unavailable outcomes for replay and recovery; never acknowledge uncertain persistence.
 
-A player leaving before grant completion does not cancel the durable grant. A server shutdown preserves pending grant work for recovery.
+A disconnected participant remains owed the durable grant. No bare-UserId profile write is allowed. A server shutdown preserves unresolved ledger obligations for recovery.
 
 ## 6. API proposal
 
 - RewardService.new(dependencies)
-- CalculateRewards(finalizedResult)
-- GrantMatchRewards(finalizedResult)
-- GetGrantStatus(matchId, userId, rewardDefinitionVersion)
-- ReconcilePendingGrants()
-- GetRewardSummary(matchId)
-- Destroy()
+- Start() / Destroy()
+- DispatchPendingGrants() — claim and deliver persisted GrantDeliveryLedger obligations
+- OnProfileLoaded(player) — attempt eligible pending obligations for the newly authorized profile session
+- ReconcilePendingGrants() — recover durable ledger entries without changing their immutable payloads
 
-The calculation API may be pure, but grant APIs must be durable and idempotent. Exact tuple shapes and profile transaction semantics require PlayerDataService reconciliation.
+Reward calculation is not a RewardService API; it belongs to RewardPolicy during MatchResultsService finalization. Exact claim, acknowledgement, retry and constructor tuple shapes remain proposed and must agree with MatchResultsRepository and PlayerDataService contracts before implementation.
 
 ## 7. Abuse and economy safety
 
@@ -102,7 +90,7 @@ No testing or implementation was performed.
 - [x] Immutable result requirements documented.
 - [x] Idempotent grant key and recovery flow proposed.
 - [x] Abuse and analytics boundaries documented.
-- [ ] PlayerDataService and EconomyService APIs reconciled.
+- [ ] MatchResultsRepository claim/acknowledgement and PlayerDataService durable grant APIs reconciled.
 - [ ] Reward definition and numeric balance approved.
 - [ ] Implementation and verification authorized.
 - [ ] Production approval.
