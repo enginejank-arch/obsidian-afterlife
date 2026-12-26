@@ -1,0 +1,44 @@
+# AFTERLIFE — MonetizationService API Contract v1
+
+Status: Receipt processor committed; catalog intentionally empty pending real product IDs.
+
+## Ownership
+
+MonetizationService is the only owner of MarketplaceService.ProcessReceipt in each server. It delegates durable grants to PlayerDataService.
+
+## Developer products
+
+- ProductCatalog maps real Creator Hub ProductIds to server-owned grant definitions.
+- ProcessReceipt validates PlayerId, ProductId, and PurchaseId.
+- The player must be present in the current server; otherwise return NotProcessedYet.
+- Unknown products remain NotProcessedYet and are logged for correction.
+- GrantPurchase commits the PurchaseId and grant atomically in the player profile.
+- Return PurchaseGranted only after the durable grant succeeds.
+- Any persistence failure returns NotProcessedYet.
+- PromptProductPurchaseFinished is not a grant authority.
+
+## Gamepasses
+
+- GamePassCatalog maps real pass IDs to server-owned benefits.
+- UserOwnsGamePassAsync is called server-side.
+- Ownership API failures are not treated as ownership.
+- Perks are applied by server gameplay services only.
+
+## Current implementation
+
+src/server/Services/MonetizationService.lua
+src/server/Services/MonetizationCatalog.lua
+
+The catalog contains no product IDs or pass IDs. No monetized product is currently operational.
+
+## Required V1 policy
+
+Cosmetic-first monetization. Do not sell combat power, survivor advantage, threat strength, or paid progression that changes match balance.
+
+## Remaining production work
+
+- Create and publish actual Developer Products and Gamepasses.
+- Populate the catalog with verified IDs and approved grant definitions.
+- Define prices, product copy, regional considerations, refund/support process, and entitlement UX.
+- Add purchase UI and server-side entitlement application.
+- Define receipt failure alerts and operational reconciliation.
