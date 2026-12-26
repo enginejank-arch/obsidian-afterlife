@@ -7,12 +7,12 @@
 
 ## 1. Inventory and index reconciliation
 
-The recursive Git tree contains **46 Markdown files** in `API Contracts/`:
+The recursive Git tree contains **47 Markdown files** in `API Contracts/` after this ledger was added:
 - **41 canonical contract and addendum documents**;
 - **4 moved compatibility stubs** preserving backlinks to former double-period filenames;
 - **1 API Contracts index**.
 
-The API index contains **41 unique canonical links**, with **zero missing targets and zero unindexed canonical documents**. The four compatibility stubs are intentionally not separate active contracts and are not included as canonical index entries.
+The API index contains **41 unique canonical contract/addendum links** plus a link to this inventory ledger, with **zero missing targets and zero unindexed canonical contract documents**. The four compatibility stubs are intentionally not separate active contracts and are not included as canonical index entries.
 
 Compatibility stubs:
 - `MatchBackend - API Contract..md` → `MatchBackend - API Contract.md`
