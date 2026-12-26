@@ -182,3 +182,8 @@ Research/40 specifies the proposed manifest, spawn, graph, resource/shelter, and
 Reviewed MatchBackend blob `d4d8e581b1ebe3cde596a06b159c9cc747c73732`, MatchCoordinator blob `f920868092cd3fde3b323773463f258792b4d814`, and MatchArrivalService blob `d1b75d94b0f9542351466e307cba886d647515c4` at game main `f35faf6f6b5dda50278cda1ff324f2f659c45b1b`.
 
 TRANSFER-007: TeleportAsync exception paths can set the transfer State to Pending when StartToken matches without checking if all arrivals already made the record Completed. Require monotonic terminal state and per-attempt dispatch outcomes. Refined TRANSFER-002/003/006 and ARRIVAL-002 with unique retry claim tokens/generations, ambiguity-safe dispatch, arrival precedence, durable recovery discovery, and post-yield generation checks. See Research/42 and MatchBackend Transfer Recovery API Contract v1. No source edits or runtime validation.
+
+
+## Shared gameplay domain design addendum — Wave 26
+
+The current game README identifies inventory, resources, crafting, shelters, day/night, Disaster Controller/Warden abilities, and progression as missing V1 systems. Research/43 and Shared Gameplay Domain API Contract v1 define conceptual ownership and integration order only: PlayerCondition, Inventory, ResourceNodes, Crafting, Shelter, Environment, map-specific ThreatController, trusted objective adapters, and a strict match-vs-profile persistence boundary. These systems are not Source-authored or Integrated. Exact item catalogs, capacity, recipes, health/damage, construction limits, threat abilities, and phase policies remain owner decisions. No source implementation or assets were created.
