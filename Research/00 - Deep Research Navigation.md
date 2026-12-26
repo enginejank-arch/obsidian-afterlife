@@ -220,3 +220,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0-B profile lease, receipt, reward outbox and shutdown — 26 December 2026
 - [[Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]] — reconciles current JobId-only profile leases, missing FIFO queue, reward/receipt fingerprint gaps, departed participant grant loss and fragmented cleanup. Design only.
+
+
+## P0-E immutable result, reward plan and per-player return — 26 December 2026
+- [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] — source Research/88 unified aggregate reconciliation; Result + RewardPlan + GrantDeliveryLedger + ReturnLedger, profile-side replay and return transport gap. Design only.
