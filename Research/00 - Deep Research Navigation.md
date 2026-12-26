@@ -184,3 +184,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P1 map, threat, combat and individual escape — 26 December 2026
 - [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation]] — reconciles Research/70/91/98 with MapLoader and ObjectiveService: versioned map manifests, objective graph projection, threat counterplay, combat/survivor ownership and individual escape. Design only; no map assets or source implementation.
+
+
+## P1 client, shared protocol, HUD and accessibility — 26 December 2026
+- [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] — reconciles Research/92/95 with existing UI/HUD systems, server-authoritative snapshots, 17 screens, cross-device input, accessibility, audio/animation cue parity and privacy. Design only; no client/shared source or assets.
