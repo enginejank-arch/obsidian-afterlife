@@ -137,3 +137,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P0-B role history persistence ownership — 26 December 2026
 - [[Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation]] — distinguishes dedicated RoleHistoryStore fairness records from PlayerDataService profile data. Design only.
+
+
+## P0-B profile session lifecycle — 26 December 2026
+- [[API Contracts/PlayerProfileSessionService - API Contract]] — source-aligned profile load/admission lifecycle and coordinated departure/shutdown release.
