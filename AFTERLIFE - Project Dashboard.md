@@ -705,3 +705,8 @@ Completed design documentation for the 12 visual/audio product candidates:
 ## 55. Versioned map manifest drafts — 2026-12-26
 
 Added source [[91 - AFTERLIFE Forgotten Valley and Hollow Forest Versioned Map Manifest Drafts]] and three source-side YAML design drafts under Design/Maps. Candidate objective IDs/dependencies, map regions, resource nodes, shelter zones, trusted interactions, extraction markers, threat ability IDs and shared item/recipe IDs are now explicit. Numeric values and asset references remain TBD. YAML files are design-only and not runtime-consumed.
+
+
+## 56. Client UI, remote protocol and accessibility — 2026-12-26
+
+Added source [[92 - AFTERLIFE Client UI Match Remote Protocol Cross-Platform Input and Accessibility Design]], source Design/Client drafts and new Match Client/Remote API contract. The design defines a bounded intent/snapshot protocol, server-owned state, semantic Input Action System bindings, screen flow, HUD hierarchy, accessibility, streaming and privacy constraints. Current source remains server-only; no client/shared code or remotes were added.
