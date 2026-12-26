@@ -236,3 +236,32 @@ No tests or playtests were performed during this design-only session.
 ---
 
 AFTERLIFE — MatchPlace Bootstrap
+
+
+---
+
+## Bootstrap integration addendum — proposed contract 1.1
+
+The gameplay integration and economy contracts require Bootstrap to construct one shared instance of every approved service and inject dependencies without circular construction.
+
+MatchPlaceBootstrap construction must eventually account for:
+- MatchRecordRepository
+- MatchArrivalService
+- MapLoader
+- RoleService
+- InventoryService
+- ResourceService (contract missing)
+- ShelterService (contract missing)
+- CraftingService (contract missing)
+- ObjectiveService
+- ThreatService (contract missing)
+- RewardService (contract missing)
+- MatchService
+
+The exact order must follow finalized constructor dependencies. Do not instantiate a service whose contract is missing or guess constructor signatures. This addendum records the required future dependency graph, not permission to implement it.
+
+ReceiptHandler and EconomyService belong to the durable player/economy ownership boundary and must have one clearly designated bootstrap owner. Do not register MarketplaceService.ProcessReceipt independently in multiple places.
+
+Bootstrap must not open active gameplay until MatchService confirms the shared readiness protocol. Shutdown must preserve pending durable match, receipt and reward operations for reconciliation.
+
+No implementation or verification was performed.
