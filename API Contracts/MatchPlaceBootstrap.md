@@ -1,0 +1,232 @@
+AFTERLIFE — MatchPlaceBootstrap API Contract
+
+Module: MatchPlaceBootstrap.server.lua
+System: MatchPlace startup and admission lifecycle
+Version: 1.0
+Status: Proposed contract — implementation pending
+Depends on: MatchRecordRepository.lua, MatchArrivalService.lua, MatchRuntime.lua
+
+---
+
+1. Purpose
+
+"MatchPlaceBootstrap.server.lua" is the server startup entry point for the reserved AFTERLIFE match place.
+
+It constructs the destination-side record and admission services, validates the reserved-server environment, registers player lifecycle handlers, and ensures that no player enters active match gameplay before MatchArrivalService accepts them.
+
+It does not implement lobby matchmaking, teleport initiation, map gameplay, role assignment, or player progression.
+
+---
+
+2. Ownership
+
+MatchPlaceBootstrap owns:
+
+- MatchPlace startup and shutdown.
+- Configuration validation.
+- Shared destination-side service construction.
+- PlayerAdded and PlayerRemoving connection lifecycle.
+- Admission-to-runtime handoff.
+- Startup failure handling.
+- Prevention of gameplay activation before admission.
+
+MatchRecordRepository owns durable match and arrival records.
+
+MatchArrivalService owns destination admission decisions and idempotent arrival writes.
+
+MatchRuntime owns admitted player state, match state, map lifecycle, role assignment and gameplay.
+
+MatchBackend in LobbyPlace owns source-side transfer orchestration and reconciliation.
+
+---
+
+3. Required Configuration
+
+The bootstrap must require explicit configuration:
+
+- Experience GameId.
+- LobbyPlaceId.
+- MatchPlaceId.
+- Approved source PlaceId allowlist.
+- Expected place-access policy.
+- MatchRecordRepository DataStore name and scope.
+- Match record schema version.
+- Supported map identifiers.
+- Logging and privacy policy.
+- MatchRuntime configuration.
+
+No production PlaceId, DataStore name, or credential may be invented.
+
+The configured MatchPlaceId must match game.PlaceId at runtime.
+
+---
+
+4. Environment Validation
+
+Before gameplay initialization, the bootstrap must validate:
+
+- Current game.PlaceId matches configured MatchPlaceId.
+- Current game.GameId matches configured experience.
+- game.PrivateServerId is non-empty.
+- game.PrivateServerOwnerId equals 0, indicating a reserved server.
+- Required modules and configuration are valid.
+
+A public server or player-owned VIP server must not be treated as a valid reserved match destination.
+
+A valid reserved-server environment does not by itself authorize any player; every player still requires MatchArrivalService validation.
+
+---
+
+5. Construction Order
+
+The intended startup sequence is:
+
+1. Load and validate server-only ModuleScripts.
+2. Validate MatchPlace configuration and current environment.
+3. Construct one MatchRecordRepository using the same durable record schema as LobbyPlace.
+4. Construct one MatchArrivalService using that repository.
+5. Construct one MatchRuntime in a non-active, admission-locked state.
+6. Connect Players.PlayerAdded and Players.PlayerRemoving handlers.
+7. Process players already present after handlers are connected.
+8. Begin per-player admission.
+9. Allow MatchRuntime to receive only accepted players.
+10. Keep the match inactive until the approved roster/partial-arrival policy permits match start.
+
+The startup process must be idempotent and must not create duplicate event connections or service instances.
+
+---
+
+6. Player Admission Handoff
+
+For each Player:
+
+1. Keep the player outside active gameplay.
+2. Call MatchArrivalService:ValidateAndRecordArrival(player).
+3. If Accepted, pass the sanitized admission snapshot to MatchRuntime:AddAdmittedPlayer(player, admissionSnapshot).
+4. If Pending, keep the player unadmitted and follow the bounded repository recovery policy.
+5. If Rejected, do not add the player to the active roster and invoke the approved rejection/recovery route.
+6. Never trust client requests to bypass this flow.
+
+MatchRuntime must not accept a Player instance through any alternate path that bypasses MatchArrivalService.
+
+---
+
+7. Match Activation Gate
+
+MatchRuntime must remain in an admission-locked state until the authoritative transfer policy is satisfied.
+
+Required conditions:
+
+- The MatchId and TransferId are canonical.
+- The current server matches the durable ReservedServerId.
+- All admitted players are members of the authoritative roster.
+- Arrival state has been recorded durably.
+- The approved roster-completion policy has been satisfied.
+- The match configuration and selected MapId are valid.
+
+The project owner has not yet approved whether matches may begin with a reduced roster. Until that decision is recorded, the bootstrap must not assume reduced-roster start is permitted.
+
+---
+
+8. Player Removal
+
+When a player leaves during admission or an active match:
+
+- Notify MatchArrivalService/MatchRuntime through their documented public APIs.
+- Preserve the durable fact that the player arrived.
+- Record departure state separately from arrival state.
+- Do not delete the player's roster entry.
+- Do not mark the entire transfer completed or failed because one player left.
+- Ensure repeated PlayerRemoving handling is safe.
+
+MatchRuntime owns the gameplay consequence of an admitted player's departure.
+
+---
+
+9. Startup and Repository Failure
+
+If required modules, configuration, reserved-server identity, or repository access cannot be validated:
+
+- Do not activate MatchRuntime.
+- Do not admit players.
+- Do not load the active map for unvalidated players.
+- Preserve existing durable records.
+- Log only sanitized diagnostic information.
+- Return a stable Pending/Rejected operational state as appropriate.
+
+A temporary DataStore outage must not be treated as proof that a player is unauthorized or that a match record does not exist.
+
+The exact player-facing waiting, timeout, return-to-lobby and support experience remains an open product/operations decision.
+
+---
+
+10. Shutdown
+
+The bootstrap must:
+
+- Stop new admission work.
+- Disconnect owned event connections.
+- Ask MatchRuntime to stop according to its lifecycle contract.
+- Preserve durable match and arrival records.
+- Destroy MatchArrivalService and MatchRecordRepository resources in dependency order.
+- Never delete unresolved transfer records.
+- Never mark the transfer complete merely because the server is shutting down.
+
+The platform may terminate a server without graceful shutdown; durable records must remain sufficient for source-side reconciliation.
+
+---
+
+11. Security and Place Access
+
+- MatchPlace scripts and authoritative assets remain server-only until needed.
+- Configure secure place access for restricted match subplaces in Creator Dashboard.
+- Maintain an explicit approved source PlaceId allowlist.
+- Validate every player even when secure place access is enabled.
+- Never expose StartToken, AttemptKey, private record keys or internal routing metadata to clients.
+- Never rely on teleport data alone for authorization.
+
+Secure place access reduces direct subplace entry risk but does not replace server-side admission checks.
+
+---
+
+12. Required Future Verification
+
+Release requirements must eventually cover:
+
+- Invalid place configuration.
+- Public server rejection.
+- VIP server rejection.
+- Reserved server identity validation.
+- Duplicate initialization.
+- PlayerAdded race handling.
+- Existing players at startup.
+- Admission pending and rejection paths.
+- No gameplay activation before acceptance.
+- Repository outage behavior.
+- MatchRuntime handoff validation.
+- PlayerRemoving during admission.
+- Server shutdown with pending arrivals.
+- Recovery after abrupt server termination.
+- Secure place access configuration.
+
+No tests or playtests were performed during this design-only session.
+
+---
+
+13. Implementation Status
+
+- [x] MatchPlace startup ownership documented.
+- [x] Reserved-server environment checks specified.
+- [x] Admission-locked startup specified.
+- [x] Repository and arrival service dependency specified.
+- [x] Player lifecycle and shutdown boundaries specified.
+- [ ] MatchRuntime API contract finalized.
+- [ ] MatchPlace configuration finalized.
+- [ ] Lua bootstrap authored.
+- [ ] Place access settings configured.
+- [ ] Verification completed.
+- [ ] Approved for production.
+
+---
+
+AFTERLIFE — MatchPlace Bootstrap
