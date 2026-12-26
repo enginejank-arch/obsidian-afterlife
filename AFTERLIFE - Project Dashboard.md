@@ -877,3 +877,8 @@ Added [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Regis
 ## 2026-12-26 — P0-A transfer persistence reconciliation
 
 Added [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]]. Updated the MatchBackend, MatchRecordRepository and MatchArrivalService API contracts: MatchBackend remains the public facade, MatchRecordRepository is the sole private durable writer, and MatchArrivalService calls the facade rather than the repository directly. Phase A preserves the current store/key/schema; Phase B migration remains a separate owner decision. Source code remains unchanged.
+
+
+## 2026-12-26 — P0-A exact transfer tuple reconciliation
+
+Added [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] and proposed addenda to MatchBackend, MatchCoordinator, MatchArrivalService and MatchRecordRepository contracts. The reconciliation distinguishes Partial from LaunchUnknown, restricts retry to exact definitive per-player failure evidence, and separates RosterCompleted, PlayerAdmitted, ProfileLoaded, MatchRuntimeReady and Active. No source changes or tests.
