@@ -1,0 +1,164 @@
+# AFTERLIFE — Repository Review and Continuation Plan
+
+**Review date:** 2026-12-26  
+**Repository:** enginejank-arch/obsidian-afterlife  
+**Branch reviewed:** main  
+**Review type:** Documentation, architecture and project-state review  
+**Execution boundary:** No testing, no playtesting, no Roblox deployment, and no claim of operational readiness.
+
+---
+
+## 1. Authoritative project state
+
+The project dashboard identifies AFTERLIFE as a Roblox asymmetric multiplayer survival horror experience. Its approved concept includes:
+
+- The Forgotten Valley: a player-controlled catastrophic environmental threat.
+- The Hollow Forest: a player-controlled monster threat.
+- One shared multiplayer foundation supporting both maps.
+- 8-player minimum, 10-player preferred, 12-player maximum.
+- One threat player and 7–11 survivors.
+- Server-authoritative gameplay, fair threat rotation, and safe match transfer.
+
+The dashboard and architecture documents describe design approval with implementation pending. API contracts are proposed specifications, not proof of functioning modules.
+
+## 2. Repository state observed
+
+The repository root contains project overview, game design, architecture, API Contracts, and Research material. The root listing reviewed did not contain a Source Code directory. The project overview also marks Source Code as not yet created.
+
+The API Contracts directory contains contracts for the multiplayer foundation and additional systems, including LobbyPolicy, LobbyService, MatchCoordinator, MatchBackend, WaitingRoomServer, Bootstrap, InventoryService and MatchService.
+
+No actual Lua source was established by this review. Do not infer that a module exists from its contract or filename reference.
+
+## 3. Current continuation point
+
+The immediate documented development phase is the Multiplayer Foundation. The intended dependency/ownership model is:
+
+1. LobbyPolicy — validation rules and policy decisions.
+2. LobbyService — authoritative lobby state, membership, host, readiness, invitations, revisions and start lifecycle.
+3. MatchBackend — reserved match preparation, durable records and transfer reconciliation.
+4. MatchCoordinator — start orchestration, reconciliation and transfer coordination.
+5. WaitingRoomServer — remote interface, request validation, rate limits and client-safe notifications.
+6. Bootstrap — one shared instance of each service, dependency injection and controlled lifecycle.
+
+The same LobbyService and MatchCoordinator instances must be shared across the server components. No component should create competing service instances or mutate another component's private state.
+
+## 4. Existing decisions recorded in current contracts
+
+The current LobbyService contract specifies:
+
+- An empty Open lobby is closed.
+- An empty Transferring lobby remains Transferring with HostUserId nil until trusted transfer completion.
+- Host succession selects the earliest eligible JoinOrder, with UserId as deterministic tie-breaker.
+- A start requires at least eight eligible connected players and cannot exceed capacity or twelve.
+- StartToken is server-only and must never be exposed to clients.
+- A stale cancellation cannot cancel a later attempt.
+- Cancellation cannot reopen a Transferring lobby.
+- Unknown, timed-out or exceptional transfer outcomes remain uncertain and require reconciliation.
+- Transfer completion requires authoritative backend confirmation and must be idempotent.
+
+These are recorded contract rules. This review does not convert them into newly approved human decisions.
+
+## 5. Unresolved human decisions — preserve for approval
+
+The following questions remain open in the continuation record:
+
+1. **Closed lobby retention:** define whether Closed records are retained indefinitely or expire after an explicitly approved interval. No retention interval is assumed.
+2. **Notification shutdown:** decide whether shutdown drains queued notification work until delivery attempts complete or uses a bounded timeout and reports undelivered notifications.
+3. **Empty lobby behavior confirmation:** the current contract says an empty Open lobby closes. Confirm this remains the intended product behavior before implementation.
+
+Do not silently change these contract decisions or choose answers on the owner's behalf.
+
+## 6. Architecture gaps to resolve in design
+
+### 6.1 Match lifecycle ownership
+The architecture document describes the complete lifecycle from lobby through voting, role assignment, map loading, active play, results and return to hub. The current service contracts concentrate on lobby and transfer responsibilities. The remaining MatchPlace state machine, map lifecycle, role assignment, results and return-to-hub contracts must connect without duplicating ownership.
+
+### 6.2 Match arrival and transfer trust
+Specify the complete destination-side validation contract: expected MatchId, reserved server association, player UserId, roster membership, transfer association, duplicate arrival handling and recovery when only part of the roster arrives.
+
+### 6.3 Persistence and idempotency
+Define durable record ownership, keys, expiry semantics, concurrent reconciliation behavior, restart recovery and duplicate reward prevention. Temporary coordination data must not be treated as permanent proof of completion.
+
+### 6.4 Public matchmaking and map voting
+The architecture includes public matchmaking, public pre-match map voting, private initial voting and private between-match voting. Ensure the contracts define who owns queue membership, vote eligibility, tie resolution, vote closure, roster lock and post-match party continuity.
+
+### 6.5 Monetization and economy
+The reviewed project overview and multiplayer architecture do not yet provide a complete approved monetization specification. Design a fair, non-pay-to-win economy before implementation: cosmetic ownership, character expression, optional convenience boundaries, private-server policy, product catalog, pricing research, purchase grants, refunds/receipt idempotency, entitlements and platform compliance. No monetization feature is considered operational merely because it is designed.
+
+### 6.6 Operations and observability
+Define structured server logs, correlation IDs, transfer-state metrics, match lifecycle metrics, error taxonomies, alert thresholds, privacy boundaries, data retention and operator recovery procedures. Never log secret tokens, reserved access codes or sensitive player data.
+
+## 7. Research vault state
+
+The Research folder already contains broad 2019–2026 trend history, Roblox/YouTube/TikTok research, visual and audio idea libraries, retention intelligence, a Top 50 comparative database, and dated December 26, 2026 research sprints.
+
+The Top 50 Competitor Intelligence document explicitly remains an active baseline and identifies further collection work:
+- Current catalogs and prices per title.
+- Dated official update histories.
+- Real creator samples with exact URLs and publication dates.
+- Dated public activity series and clearly labeled retention proxies.
+- Creator concentration and repeat sampling at 7/30/90 days.
+- Explicit unknown/unavailable fields and evidence confidence.
+
+Do not describe public CCU, visits, likes or views as D1/D7/D30 retention. Keep private cohort metrics unavailable unless directly disclosed or authorized.
+
+## 8. Prioritized design and documentation queue
+
+### P0 — Multiplayer foundation coherence
+- Reconcile the service contracts against the approved architecture.
+- Finalize the two unresolved operational policy decisions above.
+- Define complete public interfaces, ownership, return tuples and error taxonomies.
+- Specify MatchPlace arrival validation and partial-transfer recovery.
+- Specify match state transitions and return-to-hub behavior.
+- Specify persistence, idempotency and restart recovery.
+
+### P1 — Production system designs
+- Define progression and inventory ownership boundaries.
+- Define reward calculation and duplicate-grant protection.
+- Define cosmetic/economy and monetization architecture.
+- Define analytics, logging, monitoring and operator recovery.
+- Define privacy, data retention and abuse-prevention policies.
+
+### P2 — Experience and content designs
+- Complete Hollow Forest objectives and win/loss conditions.
+- Detail Forgotten Valley disaster phases, survivor counterplay and evacuation.
+- Define shared resource, shelter, crafting and day/night systems.
+- Complete UI/HUD, mobile interaction, accessibility and feedback specifications.
+- Define animation state libraries, rig constraints, audio states and asset budgets.
+- Tie content cadence to a sustainable small-team production plan.
+
+### P3 — Evidence and market intelligence
+- Continue the dated Top 50 catalog/update/creator audit.
+- Track official Roblox platform changes and creator distribution patterns.
+- Keep evidence, inference and forecasts visibly separate.
+- Convert useful research into AFTERLIFE-specific design proposals only after documenting trade-offs.
+
+## 9. Future ideas register — not approved requirements
+
+Preserve these as proposals for later evaluation; do not silently promote them into approved scope:
+
+- Match transfer incident timeline with per-player arrival state and operator-readable reconciliation.
+- Versioned lobby and match snapshots with explicit schema migration policy.
+- Deterministic match replay/event ledger for support investigations, with privacy-safe retention.
+- Cosmetic preview and entitlement state separated from gameplay authority.
+- Creator-ready spectator/replay moments that do not expose hidden survivor information.
+- Map-specific event modifiers using shared, data-driven interfaces.
+- Accessibility profiles for camera shake, audio intensity, subtitles, contrast and input complexity.
+- Content/update manifest linking each release to assets, configuration, localization and rollback notes.
+- Economy simulation and price sensitivity research before any paid catalog is finalized.
+- Operational kill switches for economy grants, matchmaking, map rotation and risky content releases.
+
+## 10. Execution rules for the next work sessions
+
+- Use this repository as the authoritative project source.
+- Inspect existing files before editing them; preserve established decisions and history.
+- Keep proposed, authored, reviewed, tested and production-approved statuses distinct.
+- Do not run tests, playtests, Studio sessions, deployment or production operations under the current owner directive.
+- Do not claim untested or unimplemented systems are functional.
+- Make code/design changes only when supported by the current project state and record meaningful decisions and future ideas in the vault.
+- Never delete ideas merely because they are not in the current release scope.
+- Do not modify the master rules file without human approval.
+
+---
+
+**Review outcome:** The project is in a substantial design and research phase. The next correct step is to close architecture and contract gaps, resolve the explicitly open human decisions, and then author source modules against the approved contracts when authorized. No tests or implementation were performed as part of this review.
