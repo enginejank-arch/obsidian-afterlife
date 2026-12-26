@@ -78,3 +78,14 @@ src/server/Services/PlayerProfileSessionService.lua
 - Review session heartbeat grace behavior under DataStore outages.
 - Define level progression curve and authoritative stat update policy.
 - Add profile backup/recovery and support tooling.
+
+
+## Static review addendum — 2026-12-26 (research 21)
+
+The current durable SessionLock is identified by JobId and ExpiresAt only. `RenewSession` does not fence an already-yielding heartbeat against a later ReleaseProfile/reconnect generation. Design a unique persisted lease token and require exact JobId + token + unexpired lease checks inside every renewal, release, and owned mutation. Release must clear only the token it owns; stale workers must not publish local state after losing ownership. See `04 - Research/21 - Profile Lease and Transaction Idempotency Static Review.md` (DATA-002).
+
+RewardTransactions currently store only Type/AppliedAt and replay checks only Type. Bind each transaction ID to a canonical immutable grant fingerprint; a changed payload under the same ID must return TransactionConflict. See DATA-003 and existing REWARD-001.
+
+Profile normalization shallow-clones the four dynamic maps without key/value/cardinality/size validation, while reward and receipt maps grow without a defined retention or compaction policy. Specify map schemas, storage budgets, and safe checkpointed archival that never silently drops idempotency protection. See DATA-004.
+
+These are design requirements only. No game source code or runtime behavior changed; no tests were run.
