@@ -369,3 +369,14 @@ Current detailed static re-audit: [Research/83 — Source Static Re-Audit, V1 Re
 - [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — authoritative public evidence boundaries and AFTERLIFE telemetry plan.
 
 **Status note:** these additions create design specifications and research governance only. They do not authorize implementation, asset upload, live experiments, publishing or deployment. Existing owner decisions and P0 source-correctness priorities remain authoritative.
+
+
+## 2026-12-26 vault-only visual/audio/retention curation update
+
+The existing 1,000-item canonical and generated visual/audio libraries and their 1,000-entry heuristic audits remain intact. New additive research notes:
+- [[Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]] — 25 visual and 25 audio directions selected against the approved Art Direction Bible, gameplay fairness, accessibility, mobile performance and map identity.
+- [[Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — refinements to the existing proposed catalog, with overlap control and explicit exclusions for gameplay-critical information.
+- [[Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model]] — metric definitions, benchmark caveats, cohort/event model, dashboard and intake template. No actual AFTERLIFE cohort results were present; game-specific D1/D7/D28/D30 remain not measured.
+- [[Research/2026-12-26 Maximum Research Swarm Review and Work Package Register]] — vault-only multi-lens review and next work-package register.
+
+This is research and proposal work only. It does not change approved design, resolve owner-only decisions, authorize monetization, or override the current design-only execution boundary.
