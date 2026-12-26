@@ -330,3 +330,14 @@ end
 
 local singleton = AudioController.new()
 return singleton
+
+
+---
+
+## Static review of the vault-side audio prototype — Research/100 — 2026-12-26
+
+Research/100 reviews Audio/AFTERLIFEAudioController.lua as a 332-line vault-side prototype only. It is not in the Afterlife game source, not referenced by Rojo, not integrated and not tested.
+
+Static risks: legacy SoundGroup routing needs reconciliation with current Audio API guidance; Master group is not actually routing sound and Critical is not scaled by master; overlapping critical duck callbacks can restore mix too early; exact threat distance input could leak hidden positions; thresholds are hard-coded; numeric/options validation is incomplete; one-shot counter does not provide true polyphony; Destroy leaves SoundGroups and pending tweens/callbacks; captions/visual equivalents are external.
+
+The HUD design system, Asset Pack 001, animation blueprint, Wave 2 product briefs and ranking-integrity re-audit are all authored design artifacts only. No assets, products, IDs, source integration or test evidence exist. Keep P0 ranking as heuristic, not measured preference.
