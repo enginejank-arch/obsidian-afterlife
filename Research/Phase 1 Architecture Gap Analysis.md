@@ -243,3 +243,29 @@ MapLoader and MatchService provide initial server-side map loading and phase/tim
 MatchBackend now persists per-player failure and retry leases, retries only failed non-arrived players into the same ReservedServerId, and caps both per-player retries and full-roster launch attempts. MatchCoordinator runs bounded live-server watchers for uncertain starts/transfers and closes the lobby only after durable Completed.
 
 Process-restart recovery remains an open production gate: watcher state is in memory and there is no startup enumeration/index for all pending records. Operator reconciliation UI and alerts are also missing.
+
+
+### Developer product receipt concurrency research
+
+The current official Roblox Creator Docs revision describes ProcessReceipt as the legacy developer-product callback and BindReceiptHandler as a newer alternative. ProcessReceipt remains supported and must be configured once per server-side Script for all developer products.
+
+Important documented guarantees and risks:
+- A receipt may be delivered again if it remains unresolved.
+- There is no time-based retry; it is retried on another purchase or when the user rejoins.
+- The same receipt callback can run on two different servers at the same time.
+- A PurchaseGranted result may still fail to be recorded by Roblox, leaving the receipt unresolved.
+- The player must be on a server for the callback to fire.
+- PurchaseId must be persisted with the grant before acknowledging the receipt.
+
+Implementation alignment:
+- MonetizationService is the single ProcessReceipt owner per server bootstrap.
+- PlayerDataService stores PurchaseId and the grant in the same atomic profile UpdateAsync.
+- Concurrent duplicate callbacks are deduplicated by PurchaseId.
+- The callback returns NotProcessedYet for unavailable players, unknown products, and persistence failures.
+- A future migration to BindReceiptHandler can be considered if the product catalog grows or Robux transfer receipts are added; it is not required for the current developer-product-only design.
+
+Official source:
+https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d6668d81/content/en-us/reference/engine/classes/MarketplaceService.yaml
+
+Session-locking purchase guidance:
+https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d6668d81/content/en-us/cloud-services/data-stores/player-data-purchasing.md
