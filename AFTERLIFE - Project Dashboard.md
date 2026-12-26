@@ -954,3 +954,8 @@ Added [[Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]] and i
 ## 2026-12-26 — Rainbow Friends evidence refresh
 
 Added [[Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh]] and indexed it in Deep Research Navigation. The note records the current Roblox page snapshot, partial public activity tracker, small community patch report and an older verified creator sample. No current 2026 creator upload was confirmed; the gap remains explicit.
+
+
+## 2026-12-26 — Map catalog crosswalk completed
+
+Added [[Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions]] and indexed it in Deep Research Navigation. It enumerates every existing candidate item, recipe, resource node, shelter zone/buildable reference, threat ability, objective, interaction and extraction ID from the current YAML drafts. It does not invent inputs, outputs, values or new IDs.
