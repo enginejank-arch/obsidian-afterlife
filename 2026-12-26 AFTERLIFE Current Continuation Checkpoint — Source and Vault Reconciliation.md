@@ -150,3 +150,8 @@ Created [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief an
 ### Research continuation — creator sample gap closure, Batch 3
 
 Added [[Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]]. New dated samples cover The Mimic, Pressure and Survive the Killer. The note distinguishes official Roblox page snapshots, secondary event trackers and creator-reported claims; public video views/likes are not treated as game acquisition or retention.
+
+
+### Research continuation — Rainbow Friends evidence refresh
+
+Added [[Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh]]. The note records the first-party page update snapshot, partial secondary public activity history, small community-reported patch observations and a verified 2025 creator sample. No current 2026 creator sample was confirmed; left Unknown rather than inventing one.
