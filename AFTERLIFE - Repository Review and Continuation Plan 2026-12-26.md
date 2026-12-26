@@ -794,3 +794,14 @@ Added [[AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handof
 Static source review confirms RewardService currently grants from a mutable match snapshot; PlayerDataService reward tombstones do not compare grant payload fingerprints or RewardDefinitionVersion; departed participants can lose live-session access before grants apply; and MatchRuntimeService can wait indefinitely after a pre-start roster departure. The design now requires a versioned GrantId/fingerprint, durable participant outbox, lease-owned profile application and explicit pre-start roster-loss state.
 
 **Boundary:** no Lua source changes, tests, Studio/runtime execution, publishing, deployment or human playtesting.
+
+
+---
+
+## 2026-12-26 — Client, monetization and operations design continuation
+
+Added [[AFTERLIFE Client Experience Architecture and Accessibility Handoff]] with source [Research/60](https://github.com/enginejank-arch/Afterlife/blob/main/Research/60%20-%20AFTERLIFE%20Client%20Experience%20Architecture%20and%20Accessibility%20Design.md). It defines the client composition root, screen flows, role reveal, HUD, input abstraction, camera/audio/animation and accessibility requirements.
+
+Updated [[EconomyService and ReceiptHandler - API Contract]] with PurchaseId payload fingerprints, immutable ProductId/grant-version mapping, one receipt authority, and permanent pass versus free-trial ownership semantics. Added [[AFTERLIFE Monetization Analytics Privacy and Operations Handoff]] and source [Research/61](https://github.com/enginejank-arch/Afterlife/blob/main/Research/61%20-%20AFTERLIFE%20Fair%20Monetization%20Operational%20Readiness%20Analytics%20and%20Privacy%20Design.md). It defines cosmetic-first policy, event dictionary, D1/D7/D30 funnel questions, privacy/retention classes, kill switches, support and rollback.
+
+**Boundary:** no client/server Lua implementation, tests, Studio/runtime execution, product creation, publishing, deployment or human playtesting.
