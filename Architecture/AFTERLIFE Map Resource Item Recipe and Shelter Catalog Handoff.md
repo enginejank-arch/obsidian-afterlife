@@ -15,3 +15,15 @@ Source companion: [Research/63 — Map Resource, Item, Recipe and Shelter Catalo
 The document maps the candidate resource regions to the existing objective graphs and sets rules that no required objective depends on paid items, a single random drop or an inaccessible resource. All quantities, weights, stack limits, node yields, respawn, structure health and costs remain unapproved.
 
 No source modules, map assets, tests or runtime work were performed.
+
+
+---
+
+## Versioned map manifest draft set — 2026-12-26
+
+Source Research/91 and three source-side YAML design drafts were added:
+- Design/Maps/ForgottenValley.manifest.yaml
+- Design/Maps/HollowForest.manifest.yaml
+- Design/Maps/SharedCatalog.manifest.yaml
+
+Both map drafts pin candidate objective IDs/dependencies, regions, resources, shelter zones, interactions, extraction markers and threat catalog IDs. SharedCatalog lists candidate item/buildable/recipe IDs. Every unresolved numeric or asset value remains explicit TBD. All files are marked design-only/runtimeReady=false and are not consumed by MapLoader.
