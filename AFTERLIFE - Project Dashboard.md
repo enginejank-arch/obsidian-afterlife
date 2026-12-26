@@ -547,3 +547,12 @@ Reviewed current game main blobs: MonetizationService `0b28a7635a68b47e08b1a06be
 New/refined findings MON-008–MON-012 cover incomplete catalog validation/revision identity, absence of a full game-pass entitlement lifecycle, missing operator receipt reconciliation, noncanonical catalog/profile fulfillment schemas, and conflated monetization readiness states. The design defines immutable catalogs, fingerprint-bound receipts, entitlement ownership states, fairness boundaries, and explicit release gates.
 
 MonetizationCatalog remains intentionally empty. No IDs, prices, products, or revenue claims were invented. No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete and monetization is inactive.
+
+
+## Wave 36 — Participant state, disconnect resolution, and rejoin architecture
+
+Reviewed MatchService disconnect and outcome paths at game main blob `81c9bb8f67cd159eed530d6d357f818d2c0f76f6`. Created `04 - Research/53 - Match Participant State, Disconnect Resolution, and Rejoin Architecture Review.md` and `API Contracts/ParticipantStateService and DisconnectPolicy Contract.md`.
+
+New/refined findings MATCH-019–MATCH-024 cover the absence of a canonical participant state machine, Threat disconnect marker committed before policy success, hard-coded immediate Survivor elimination, missing rejoin protocol, mutable ActiveSurvivorCount projection, and outcome commits not bound to coherent participant/objective/phase revisions. The design defines participant states, disconnect operation lifecycle, rejoin claim, versioned snapshots, and unresolved owner policy decisions.
+
+No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
