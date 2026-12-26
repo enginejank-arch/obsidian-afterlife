@@ -755,3 +755,10 @@ The design preserves the mismatch between the existing lobby wire format and the
 
 No game source, client source, Rojo mapping, remote implementation, Studio asset, UI asset, product catalog, or platform configuration changed. No tests, Studio sessions, simulations, visual validation, publishing, deployment, monetization setup, or playtesting occurred. No owner decisions were approved. V1 remains incomplete, operationally unverified, and not monetized; human playtesting remains deferred until a fully functional, operational, monetized V1 exists and the owner separately authorizes it.
 
+
+
+## Cross-repository research reconciliation — 2026-12-26
+
+Latest game main observed at `8324a819b95bc44f001275e14510b92602927ef5`; recursive tree contains 73 tracked files, including 49 research documents, 19 server services, 2 bootstraps, 2 Rojo mappings, and no tracked client/shared source. Main now includes project-specific production bibles Research/35 (client/UI/HUD), Research/36 (animation/audio/VFX), Research/37 (mechanics/system contracts), Research/38 (code audit/risk register), plus the descriptive-path Roblox Production Engineering Deep Reference and Core Server Source Audit Pass 1. Research/23 and Research/24 contain 1,000 visual and 1,000 audio idea prompts respectively; these are not approved/validated assets.
+
+Created vault Research/76 as the cross-repository catalog and coverage map. It connects those game-repository documents to vault Research/71–75 and existing Research/54, 57–70. The catalog explicitly distinguishes Creator Docs platform facts, project source observations, design proposals, and prompt-style idea banks. No game source code changed. No Studio, testing, visual validation, runtime simulation, publishing, deployment, or playtesting occurred.

@@ -147,3 +147,12 @@ The initial audit's statement that the game repository was empty describes the a
 - [[75 - AFTERLIFE Core Gameplay Mechanics, Game Feel, and Match Loop Design Reference]] — Survivor/Threat loops, interaction grammar, telegraphs, counterplay, onboarding.
 - [[AFTERLIFE Character Animation and Presentation Contract]] — client presentation authority, animation state, marker, camera/audio lifecycle.
 - [[AFTERLIFE UI HUD and Input Contract v1]] — semantic actions, screen states, safe snapshots, responsive UI, accessibility.
+
+
+## Cross-repository Roblox Creator and AFTERLIFE production references
+- [[Roblox Creator Research Catalog and Cross-Repository Coverage Map]] — canonical map of game-repository Research/23–42 and vault Research/71–75; separates official platform facts, project bibles, static audits, and unvalidated idea banks.
+- Game repository Research/35 — AFTERLIFE Client Architecture UI and HUD Production Bible: https://github.com/enginejank-arch/Afterlife/blob/main/Research/35%20-%20AFTERLIFE%20Client%20Architecture%20UI%20and%20HUD%20Production%20Bible.md
+- Game repository Research/36 — AFTERLIFE Animation Audio and Visual Effects Production Bible: https://github.com/enginejank-arch/Afterlife/blob/main/Research/36%20-%20AFTERLIFE%20Animation%20Audio%20and%20Visual%20Effects%20Production%20Bible.md
+- Game repository Research/37 — AFTERLIFE Gameplay Mechanics and System Contracts Specification: https://github.com/enginejank-arch/Afterlife/blob/main/Research/37%20-%20AFTERLIFE%20Gameplay%20Mechanics%20and%20System%20Contracts%20Specification.md
+- Game repository Research/38 — AFTERLIFE Code Audit Risk Register and Verification Plan: https://github.com/enginejank-arch/Afterlife/blob/main/Research/38%20-%20AFTERLIFE%20Code%20Audit%20Risk%20Register%20and%20Verification%20Plan.md
+- Game repository visual/audio prompt banks: Research/23 (1,000 visual ideas) and Research/24 (1,000 audio ideas). These are prompts, not approved assets or validated outcomes.

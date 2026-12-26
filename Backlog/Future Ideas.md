@@ -511,3 +511,14 @@ See Research/43 and Shared Gameplay Domain API Contract v1. No implementation or
 - [ ] Keep Survivor and Threat loops distinct while sharing command lifecycle and presentation conventions.
 
 See Research/71–75 and the Character Animation and UI HUD/Input contracts. Design only; no implementation or testing authorized.
+
+
+## Cross-repository Roblox Creator research ideas — deferred
+
+- [ ] Deduplicate and tag the 1,000 visual and 1,000 audio prompt banks by map, role, interaction, accessibility, and production cost.
+- [ ] Convert only owner-selected prompts into a cohesive visual/audio style guide; do not treat raw counts as approved assets.
+- [ ] Reconcile Research/35 client screen inventory with Research/71 remote/HUD coverage and the UI/input API contract.
+- [ ] Reconcile Research/36 animation state matrix with the Character Animation and Presentation Contract.
+- [ ] Reconcile Research/37 mechanic design cards with Research/57–63 and the V1 owner decision docket.
+- [ ] Resolve the code-audit gaps in Research/38 before any implementation sequence is approved.
+- [ ] Maintain the cross-repository source registry in Research/76 with exact Git SHAs and evidence labels.

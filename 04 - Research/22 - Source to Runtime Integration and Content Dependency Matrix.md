@@ -196,3 +196,10 @@ Game main checkpoint `123e35db1f0d48e800cedfc74372ddc35a58328b` contains 59 trac
 Vault Research/71–75 add detailed design references for the boot-to-return journey, remote families/authorization, Luau/runtime/physics/performance, animation/camera/audio, responsive UI/HUD/input/accessibility, and Survivor/Threat match loops. New API contracts define client presentation ownership and UI/input invariants. These artifacts are Designed only, not Source-authored or Integrated.
 
 Captured platform requirements: RemoteEvent as default asynchronous transport, RemoteFunction only with explicit yielding semantics, UnreliableRemoteEvent only for disposable high-frequency presentation; server-authoritative outcomes; revisioned snapshots; streaming-safe client references; deliberate physics ownership; Animator-based animation loading; markers only for presentation; semantic input abstraction; mobile reserved/thumb zones; and accessibility/localization. The captured Input Action System docs include a BetaAlert, so it is not an unconditional dependency.
+
+
+## Cross-repository Creator research reconciliation — Wave 53
+
+The latest game main tree at `8324a819b95bc44f001275e14510b92602927ef5` contains 73 tracked files (49 Research docs, 19 server services, 2 bootstraps, 2 Rojo mappings). It includes project-specific Research/35 (client/UI/HUD Bible), Research/36 (animation/audio/VFX Bible), Research/37 (mechanics/system contracts), Research/38 (code audit/risk register), and a descriptive-path engineering deep reference/source audit. Research/23 and Research/24 contain 1,000 visual and 1,000 audio prompt ideas. The game repo remains server-only in source mapping; no client/shared source is present.
+
+Vault Research/76 catalogs these cross-repository sources and maps them to Research/71–75. Prompt banks are ideation inputs, not approved or validated assets. The 71–75 documents are designed supplements; they do not imply implementation, asset publication, or visual validation.
