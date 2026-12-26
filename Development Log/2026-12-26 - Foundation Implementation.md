@@ -257,3 +257,13 @@ RoleService API Contract v1.1 supersedes the old proposed contract and matches t
 - MatchCoordinator retries LobbyService completion while the durable backend remains Completed instead of abandoning a transient completion failure.
 - MatchService locks one pending outcome, retries idempotent reward persistence within a bounded configured window, rejects conflicting outcomes, and performs cleanup on every Closed transition.
 - Reward retry exhaustion remains an operator recovery gate; it does not fabricate a successful reward or outcome.
+
+
+## Purchase receipt concurrency hardening — later 2026-12-26
+
+- MonetizationService now waits for PlayerProfileSessionService to confirm the current server owns the player's profile lease before acknowledging a developer product.
+- Profile wait is bounded at 150 seconds to cover the current cross-place lease handoff/retry window.
+- Unknown ProductIds are rejected before waiting on profile load.
+- Both place bootstraps pass the profile session service into MonetizationService.
+- PurchaseId and grant remain in the same atomic DataStore UpdateAsync; duplicate receipt callbacks across servers remain idempotent.
+- Official Roblox docs now describe BindReceiptHandler as a newer alternative to ProcessReceipt. The current implementation intentionally uses the supported single ProcessReceipt callback for developer products; BindReceiptHandler can be evaluated if product-specific routing or Robux-transfer receipts are added.
