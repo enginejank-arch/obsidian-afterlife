@@ -28,7 +28,7 @@ This note reconciles those artifacts into one ordered content/runtime design bou
 | Per-player participation | SurvivorStateService (missing) | Active, downed, escaped, eliminated, disconnected/rejoin and canonical counts |
 | Individual extraction | EscapeCoordinator (missing) | Validates each player's escape and commits one individual transition |
 | Threat ability lifecycle | ThreatService (missing) | Catalog, role/phase checks, resources, cooldown, telegraph and activation |
-| Environmental effects | MapHazardAdapter (missing) | Routes disaster effects through domain owners |
+| Environmental effects | MapHazardService (missing) | Routes disaster effects through domain owners |
 | Warden effects | WardenEffectAdapter (missing) | Routes creature effects through CombatService and trusted movement/character systems |
 | Structure health/protection | ShelterService (missing) | Structure damage, repair, protection and destruction |
 
@@ -231,3 +231,8 @@ Future ideas:
 ## Manifest/catalog source alignment follow-on
 
 See [[2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] and [[../API Contracts/MapManifestCompiler and Catalog Registry - API Contract]] for the exact Research/91 YAML crosswalk, compiler/runtime projection boundary and ItemId/KitItemId/BuildableId/RecipeId separation. The current source does not consume the richer manifest or pin MapVersion.
+
+
+## Environmental hazard owner reconciliation — 26 December 2026
+
+[[../API Contracts/MapHazardService - API Contract]] is the canonical proposed owner for weather regions, water levels, temporary route hazards, power/lighting interruptions and cleanup. ThreatService orchestrates an ability and routes environmental effects through MapHazardService.ApplyHazard; character effects route to CombatService and structure damage to ShelterService. Do not create a second MapHazardAdapter that owns environmental state. A thin adapter may translate an ability effect envelope, but MapHazardService remains the sole state owner.
