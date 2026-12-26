@@ -23,6 +23,7 @@
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Resource Crafting and Survivor Equipment Model Generation Batch 007]]
 
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Ranger Station and Research Outpost Interior Dressing Model Batch 020]] — nine proposed model families for reusable ranger-station and research-outpost interior dressing; written specifications only.
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Survivor Personal Keepsake and Identity Dressing Model Batch 021]] — eight proposed non-competitive personal keepsake and identity-dressing model families; written specifications only.
 
 ## Animation prototypes
 - [[Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 001 - Gameplay Readability]]
