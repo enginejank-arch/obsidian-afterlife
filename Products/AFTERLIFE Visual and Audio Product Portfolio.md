@@ -170,3 +170,11 @@ The 12 candidates now have detailed product specifications, including player pro
 - [[Research/AFTERLIFE Product Validation Swarm Workboard]]
 
 **Current gate:** specification-ready only. No candidate has been approved for implementation by this update. The recommended first bounded prototype is V-02 + V-03 + V-04 + A-01 as one coordinated readability system. Check existing source-of-truth architecture and P0 correctness work before implementation.
+
+
+## Detailed specifications and experiment linkage — 26 December 2026
+
+- [[Products/AFTERLIFE Visual and Audio Product Specifications]] — detailed scope, player problem/promise, dependencies, acceptance criteria, telemetry, risks and product sequencing for all 12 candidates.
+- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — E-01 through E-12 with hypotheses, variants, assignment unit, primary metrics, guardrails, prerequisites and analysis requirements.
+
+**Status:** all 12 candidates now have detailed design specifications and proposed experiment mappings. This does not lift the design-only restriction. No test, Studio session, implementation or deployment occurred.
