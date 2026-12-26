@@ -6,6 +6,8 @@
 **Review type:** Documentation, architecture and project-state review  
 **Execution boundary:** No testing, no playtesting, no Roblox deployment, and no claim of operational readiness.
 
+> **Historical snapshot — superseded continuation order:** This 26 December 2026 review preserves earlier repository findings and dated continuation states. Its embedded “Current next actionable item” (Order 1: source-of-truth register) is no longer the current work order; that register and later P0/P1 reconciliations now exist. Use [[AFTERLIFE - Project Dashboard]], [[2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation]] and [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]] for current status and next actions. Preserve the original text below as historical provenance; do not treat its earlier queue as active.
+
 ---
 
 ## 1. Authoritative project state
