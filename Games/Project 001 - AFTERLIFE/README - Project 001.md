@@ -30,7 +30,11 @@ The exact approved scope and current status are defined in the canonical specifi
 
 ## Shared-system use
 
-Project 001 may adopt shared systems from [[Shared Systems/README - Shared Systems Registry]]. Record each adoption, version, configuration and exception in the project adoption register. Existing Project 001 contracts are not automatically portfolio-wide shared contracts.
+Project 001 may adopt shared systems from [[Shared Systems/README - Shared Systems Registry]]. Record each adoption, version, configuration and exception in [[Games/Project 001 - AFTERLIFE/Adopted Shared Systems]]. Existing Project 001 contracts are not automatically portfolio-wide shared contracts.
+
+## Decisions and risks
+
+Use [[Games/Project 001 - AFTERLIFE/Decisions and Risks]] as the project-level navigation index. The linked consolidated owner-decision, architecture authority and source-of-truth registers remain the canonical authorities; do not duplicate their decision text here.
 
 ## Current source boundary
 
