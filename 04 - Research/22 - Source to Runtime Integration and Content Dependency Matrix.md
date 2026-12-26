@@ -123,3 +123,8 @@ The game repository has advanced to `main` at `c90ddd4e9efc713c04119c12132262f6c
 - 16 research documents (Research/00 through Research/15).
 
 The two additions since the prior 38-file inventory are Research/14 (YouTube gaming creator culture and monetization) and Research/15 (100 cross-platform Roblox/YouTube/TikTok ideas). The latest game commit updates Research/13 with Roblox Replay December 2026 signals. No gameplay source files changed in that latest commit. The prior runtime/content integration gaps remain; the larger research library does not imply gameplay integration or V1 readiness.
+
+
+## Repository inventory refresh — 2026-12-26 (41-file tree)
+
+The game repository has advanced to `main` at `ca949969718a2d8956d2b64d8e67f91367edcc75`. The latest recursive tree contains **41 tracked files**: README, two Rojo mappings, two server bootstraps, 19 server service modules, and 17 research documents (Research/00–16). The additional file since the prior 40-file snapshot is Research/16, a December 2026 cross-platform data brief and proposed 2027 experiments. The latest inspected commit changes only Research/00 (indexing Research/16); no gameplay source files changed in that commit. The full MatchPlace integration and content gaps remain unchanged.
