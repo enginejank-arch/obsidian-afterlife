@@ -355,6 +355,6 @@ Current detailed static re-audit: [Research/83 — Source Static Re-Audit, V1 Re
 ## Visual/audio/product/retention research expansion — 2026-12-26
 
 - [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] — current cross-disciplinary evidence synthesis and prioritized visual/audio/retention work.
-- [[Products/AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]] — eight visual and four audio cosmetic/presentation proposals with fairness and approval gates.
+- [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — eight visual and four audio cosmetic/presentation proposals with fairness and approval gates.
 - Existing 1,000-item canonical visual/audio prompt banks, 1,000-item generated visual/audio concept banks and both 1,000-entry heuristic audits remain intact. Do not describe their rankings as measured audience winners.
 - Retention evidence remains public/platform/third-party context until AFTERLIFE has mature first-party cohorts. No private AFTERLIFE retention values are asserted.
