@@ -202,3 +202,15 @@ On revision Conflict, refresh the inventory revision and retry the same Operatio
 ### World outputs
 
 A recipe that creates a shelter/buildable should create a server-defined BuildableKit item. ShelterService later consumes that kit during placement. Do not both consume raw recipe ingredients and separately charge the same kit cost during placement.
+
+
+---
+
+## Exact craft tuple reconciliation — proposed revision 1.2
+
+- BeginCraft(player, recipeId, stationRef, clientRequestId) -> status, craftOperationSnapshotOrNil, reason. Status: Ready, AlreadyReady, Rejected, Conflict, Pending or Unavailable. It creates a server-owned CraftOperationId and preview but consumes no ingredients.
+- CommitCraft(player, craftOperationId) -> status, craftResultOrNil, reason. Status: Succeeded, AlreadyApplied, Rejected, Conflict, Pending or Unavailable.
+- GetCraftStatus(matchId, userId, craftOperationId) -> status, originalCraftResultOrNil, reason.
+- CancelCraft(player, craftOperationId, reason) -> status, craftOperationSnapshotOrNil, reason. Cancelled/AlreadyCancelled are terminal only before commit; a committed craft cannot be retroactively cancelled.
+
+CommitCraft submits every recipe input and output in one InventoryService ApplyInventoryTransaction. ExpectedRevision is refreshed on a definitive revision conflict without changing the stable CraftOperationId or semantic recipe payload. Pending/Unavailable is reconciled with the same ID.
