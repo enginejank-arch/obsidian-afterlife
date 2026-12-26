@@ -160,3 +160,16 @@ CombatService exact mutation tuples:
 SurvivorStateService mutations use status, participantSnapshotOrNil, reason. GetOutcomeSnapshot returns one canonical roster-revisioned participant snapshot with sorted participant states and derived escaped/active/downed/eliminated/disconnected counts. MatchService must not maintain a second mutable ActiveSurvivorCount.
 
 Downed/revive is an explicit feature policy. If disabled, lethal damage transitions directly to Eliminated. No numeric combat values are approved.
+
+
+---
+
+## Disconnect and individual outcome policy reconciliation — proposed revision 1.1 — 2026-12-26
+
+Source Research/87 and Match Outcome Policies define exact pure policy tuples:
+- DisconnectPolicy.Evaluate(snapshot, disconnectEvent, policyVersion) -> action, participantState, matchState, graceDeadlineOrNil, reason.
+- SurvivorVictoryPolicy.Evaluate(snapshot, policyVersion) -> decision, reason, policyVersion.
+
+Recommended defaults: survivor disconnect becomes DisconnectedPending, not Escaped/Eliminated; threat disconnect pauses the entire simulation during grace and becomes SurvivorVictory by forfeit after expiry; no AI replacement in V1. Infrastructure failure remains RecoveryPending. Reconnect requires a new verified MatchReconnect admission path and fresh profile lease; current MatchArrivalService rejects same-MatchPlace rejoin.
+
+AtLeastOneEscaped is provisional, but the first escape does not rewrite other participant outcomes. Continue extraction while active survivors remain; finalize at terminal roster/deadline/forfeit. No individual escape can be inferred from objective completion.
