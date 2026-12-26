@@ -560,3 +560,18 @@ New finding REWARD-003: RewardService recalculates grants on every settlement in
 Reconfirmed without duplicating prior findings: MapVoteService cleanup remains disconnected from lobby closure; no-vote finalization leaves no map selection; MatchRuntimeService startup worker cancellation remains unresolved; closed lobby retention remains an owner decision.
 
 Vault updates are design/research documentation only. No game source changed. No tests, Studio, runtime simulation, playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 10 — Map capacity and settlement diagnostics static review
+
+Reviewed RewardService, PlayerDataService, MatchService, ObjectiveService, MapLoader, and MatchBackend source on game branch `main` at `5f756b938e37bebaab95fc9e590323c38f7ff552`.
+
+Created `04 - Research/28 - Map Template Capacity and Settlement Diagnostics Static Review.md`.
+
+New finding MAP-002: MapLoader accepts one survivor spawn marker although the current roster allows up to eleven survivors; resource/shelter folders are checked for existence only, not usable contents. Designed versioned per-map content manifests, roster-capable spawn validation, and marker schemas.
+
+New finding MATCH-004: survivor disconnect currently decrements active survivor count immediately while threat disconnect uses an injected policy. This is observed source behavior, not an approved policy; owner decision required on immediate elimination versus bounded rejoin grace.
+
+Deepened existing reward findings: reward grants are recalculated per invocation, transaction identity stores no grant fingerprint, and RewardService returns generic pending status while retaining only one last failure reason. Designed immutable reward manifest plus durable per-user settlement visibility; these are refinements to REWARD-001/002/003, not extra root-cause IDs.
+
+Vault updates are design/research documentation only. Game source unchanged. No tests, Studio, runtime simulation, playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
