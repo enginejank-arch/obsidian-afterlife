@@ -67,3 +67,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P2 visual, animation, model, audio and VFX production — 26 December 2026
 - [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]] — production-specification order, cross-modal fairness, asset lifecycle and audio prototype blockers. Documentation only.
+
+
+## V1 release readiness and human playtest gate — 26 December 2026
+- [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] — ordered release gates and hard human-playtest entry criteria. Design only.
