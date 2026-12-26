@@ -144,3 +144,12 @@ Drain snapshot includes state, elapsed budget, participant statuses, queue depth
 - [ ] Verification separately authorized.
 
 No implementation or tests were performed.
+
+
+---
+
+## Unified result aggregate shutdown handoff — proposed revision 1.1
+
+**Status:** Proposed; owner approval pending.
+
+ShutdownCoordinator must preserve the MatchResultsRepository aggregate (immutable Result, RewardPlan, GrantDeliveryLedger and ReturnLedger) as one durable recovery unit. The separate RewardOutboxRepository is not a second authoritative V1 writer; if later materialized, it must remain replay-safe and subordinate to the aggregate. MatchRecordRepository remains the independent initial transfer record owner.
