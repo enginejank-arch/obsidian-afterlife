@@ -92,3 +92,16 @@ A second ownership mismatch remains: MatchRecordRepository contract says it owns
 MapLoader's required folders and ObjectiveService's objective attributes/cycle validation are now recorded as the runtime target schema for future versioned map manifests. No map assets are currently present.
 
 No source modules were changed. No tests, Studio execution, playtests, publishing or deployment occurred.
+
+
+---
+
+## Latest handoff addendum — 2026-12-26
+
+Current heads: vault `559aa5695d1552f090550990693df0684f912731`; game source `dd271be9c7de115bcbe3b589541a00ece764b47d`.
+
+The current source review identified three additional lifecycle gaps: (1) pre-start roster departure can strand MatchRuntimeService while waiting for profile readiness; (2) MatchService currently calls RewardService with a mutable snapshot rather than a finalized immutable result; (3) PlayerDataService duplicate reward transaction handling does not compare the original payload fingerprint. Per-user concurrent profile writes also lack an explicit serialized queue.
+
+The proposed durable reward outbox design is in [[Disconnected Reward Outbox and Profile Reconciliation Design]]. PlayerDataService remains the sole profile writer; a separate outbox stores obligations for departed players; the dispatcher applies under the valid profile lease and acknowledges only after the profile delta and idempotency tombstone are durable. No cross-key atomicity is assumed.
+
+See source Research/51 for full current platform evidence, competitor snapshot and P0/P1 queue. No Lua source was modified; no implementation, tests, playtests, Studio/runtime execution, publishing or deployment occurred.
