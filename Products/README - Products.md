@@ -1,26 +1,28 @@
 # Products — Project 001 Production and Product Index
 
-This folder contains Project 001 product proposals, production planning and generated-asset briefs. A proposal, portfolio selection or specification is not an approved implementation or a live in-game product. The wider portfolio production taxonomy is [[AFTERLIFE - Creative Production & Code Index]].
+**Scope:** AFTERLIFE product proposals, production planning, written asset briefs and validation. This is not a live store catalog and is not a portfolio-wide product standard.
 
-## Portfolio and selected candidates
-- [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — curated portfolio of visual/audio candidate packages.
-- [[Products/AFTERLIFE Visual and Audio Product Specifications]] — detailed scope, dependencies, acceptance criteria, risks and telemetry.
-- [[Products/AFTERLIFE Visual and Audio Product Specification Pack]] — earlier/broader specification pack; consult the newer specification first.
-- [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — presentation-only product shortlist and approval boundaries.
-- [[Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]]
-- [[Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]]
+## Current product authority and candidate portfolio
+- [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — curated set of 8 visual and 4 audio candidate packages.
+- [[Products/AFTERLIFE Visual and Audio Product Specifications]] — current detailed specifications, dependencies, acceptance criteria, risks and telemetry.
+- [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — proposal catalog and fairness/approval boundaries.
+- [[2026-12-26 AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — refinements and overlap notes.
+- [[Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]] — production briefs and QA criteria.
 
-## Generated asset packs
-All records under [[Products/Generated Asset Packs/README - Generated Asset Packs]] are written specifications or concept briefs unless actual binary assets and provenance are recorded. No model, texture, animation or sound should be described as generated/imported based only on a brief.
+## Historical / supporting specifications
+- [[Products/AFTERLIFE Visual and Audio Product Specification Pack]] — earlier/broader specification pack; consult the current specifications first.
+- [[Products/AFTERLIFE Visual and Audio Product Specifications]] — current specification authority for the selected 12 candidate packages.
+- [[Research/AFTERLIFE Product Validation Swarm Workboard]] — validation workstream tracking.
+- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — hypotheses, metrics and experiment design.
 
-## Validation and evidence
-- [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]]
-- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]]
-- [[Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]]
-- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
+## Generated asset briefs
+- [[Products/Generated Asset Packs/README - Generated Asset Packs]] — index of written asset-generation batches.
+- All entries in that index are prompts, concepts or written specifications unless a separate binary asset, provenance and import record exists. A brief is not proof that an asset was generated, licensed, imported or wired into the game.
 
-## Promotion rules
-Research bank → candidate curation → portfolio → detailed specification → owner-approved prototype → measured validation → owner-approved production.
-Keep heuristic scores distinct from measured outcomes, presentation cosmetics distinct from gameplay advantages, and proposed catalogs distinct from live monetization. Do not create live product IDs, publish assets or implement proposals without approval.
+## Promotion lifecycle
 
-Project 001 documents remain game-scoped. Promote a production standard to Shared Systems only when it is genuinely reusable and versioned.
+Research inventory → candidate curation → product portfolio → detailed specification → owner-approved prototype → measured validation → owner-approved production → source integration → release verification.
+
+P0/P1 means prototype priority, not proven player preference. Keep core gameplay readability, accessibility equivalents and fair telegraphs free of paid advantage. Do not create live product IDs, prices, entitlements or publish assets without explicit approval.
+
+Project 001 proposals remain game-scoped. Promote a reusable pipeline or standard to Shared Systems only through the formal registry and versioned adoption process.

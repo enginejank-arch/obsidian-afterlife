@@ -1,21 +1,32 @@
 # Art & Model Production Index — Project 001
 
-**Scope:** Project 001 characters, creatures, props, equipment, landmarks, environments, visual identity and asset build specifications. Portfolio-wide production standards are indexed in [[AFTERLIFE - Creative Production & Code Index]].
+**Scope:** AFTERLIFE characters, threats, props, equipment, landmarks, environments, materials, visual identity and asset build specifications. These are Project 001 production records, not portfolio-wide art standards.
 
-## Canonical catalog
+## Canonical specifications
 - [[Art/AFTERLIFE 3D Model Asset Catalog and Build Specifications]]
+- [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
+- [[Art/AFTERLIFE Wave A Individual Model Design Sheets]]
+- [[Art/AFTERLIFE Wave B Supporting Model Design Sheets]]
 - [[Products/README - Products]]
 - [[Products/Generated Asset Packs/README - Generated Asset Packs]]
 
-## Filing sections
-- `Art/Characters/` — survivor, Warden and NPC model families.
-- `Art/Environment/` — map landmarks, architecture, foliage and set dressing.
-- `Art/Props/` — objectives, resources, crafting stations, shelter pieces and equipment.
-- `Art/VFX/` — hazards, impacts, telegraphs, weather and status effects.
-- `Art/Materials/` — surface, lighting, texture and material direction.
-- `Art/References/` — licensed/reference material with provenance.
+## Logical filing taxonomy
 
-## Required metadata
-Stable ID, owning game/shared system, model family, gameplay silhouette/readability purpose, scale reference, LOD/collision/performance budget, animation attachment points, material/texture requirements, accessibility contrast, asset provenance/license, dependencies, status and acceptance criteria.
+The following are recommended subject tags/sections for future records, not a claim that matching subfolders already exist:
 
-All current briefs remain concepts/specifications unless actual assets and provenance are recorded. Do not claim a model was generated or imported based on a written brief.
+- Characters and creatures — survivor, Warden and NPC model families.
+- Environment — map landmarks, architecture, foliage and set dressing.
+- Props and equipment — objectives, resources, crafting stations, shelter pieces and tools.
+- VFX and hazards — impacts, telegraphs, weather and status effects.
+- Materials — surface, lighting, texture and damage-state direction.
+- References — licensed/reference material with provenance and usage restrictions.
+
+## Required production metadata
+
+Stable asset ID; owning game or shared system; model family; gameplay/readability purpose; scale reference; LOD, collision and performance budget; animation attachment points; material/texture requirements; accessibility contrast; provenance/license; dependencies; lifecycle state; acceptance criteria; and import/source location.
+
+## Lifecycle truth
+
+Concept → approved brief → generated/created source asset → reviewed asset → imported asset → runtime-integrated asset. Record the actual file/asset identifier at each transition. All current vault entries are written specifications unless a separate asset and provenance record proves otherwise. Do not claim a model was generated or imported based on a written brief.
+
+Related: [[AFTERLIFE - Creative Production & Code Index]] · [[Products/README - Products]] · [[Research/00 - Deep Research Navigation]]
