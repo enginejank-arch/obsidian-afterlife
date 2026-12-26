@@ -756,3 +756,8 @@ Forgotten Valley and Hollow Forest YAML drafts now explicitly mark the final obj
 ## 60. Client screen and asset specifications — 2026-12-26
 
 Added source [[95 - AFTERLIFE Screen-by-Screen Client UX State Dependencies and Asset Requirements]] plus Design/Client/ScreenSpecifications.md and AssetRequirements.md. Seventeen screens now have server-state dependencies and failure states; visual/audio/animation/localization asset checklist is defined. All screens must distinguish Pending/PlanDurable from success/Applied, and team extraction readiness from individual escape. No UI source/assets were created.
+
+
+## 61. Direct horror creator discovery sample batch 2 — 2026-12-26
+
+Added source [[96 - AFTERLIFE Direct Horror Competitor Creator Discovery Sample Batch 2 10 Titles Dated Videos and Reach Caveats]] and a dated appendix to the Top 50 database. Additional video examples now cover all ten direct horror competitors, with strongest evidence for 99 Nights, Forsaken, Dandy's World, Piggy and DOORS. Pressure, The Mimic and Survive the Killer remain weak. Rainbow Friends Chapter 3 availability is supported by a Nov 27 Thinknoodles walkthrough, resolving the earlier tracker conflict. Full top-20 YouTube/Shorts/TikTok per-title sampling remains open.
