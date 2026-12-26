@@ -10,7 +10,7 @@ The vault has enough raw design volume. The next quality gain comes from correct
 
 The full-bank audits are useful triage indexes, but their P0 ordering is not a defensible “best ideas” ranking. A spot-check of the actual top-ranked entries exposes generic prompt combinations and repeated templates. The product portfolio and detailed specifications remain the safer promotion layer because they translate ideas into AFTERLIFE-specific player problems, scope, acceptance criteria, risks and telemetry.
 
-**Decision:** retain every original bank and audit; do not delete or rewrite their scores. Treat their numeric ranks as discovery hints only. Use the constraints-first promotion gates in this document for future selection. The existing 8 visual + 4 audio product packages remain the promoted feature portfolio; the 12 cosmetic Wave 2 briefs remain a separate proposal set.
+**Decision:** retain every original bank and audit; do not delete or rewrite their scores. Treat their numeric ranks as discovery hints only. Use the constraints-first promotion gates in this document for future selection. The existing 8 visual + 4 audio product packages remain the promoted feature portfolio; the 11 Wave 2 written briefs remain a separate proposal set.
 
 ## 1. Integrity check of the 1,000-entry audits
 
