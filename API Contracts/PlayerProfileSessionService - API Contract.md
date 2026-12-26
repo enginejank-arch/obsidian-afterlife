@@ -35,3 +35,8 @@ src/server/Services/PlayerProfileSessionService.lua
 - Tune load retries and lease duration with production telemetry.
 - Add a safe recovery UX for profile lock conflicts.
 - Wire MatchRuntimeService to wait for all roster profiles before match initialization.
+
+
+## Reconnect and teardown ownership addendum — static review 2026-12-26
+
+The current `_loading[userId]` boolean is not sufficient ownership for asynchronous workers: PlayerRemoving can clear it, a replacement Player can start another worker, and the older worker can later clear the newer worker's flag. A future correction must use a monotonically increasing generation or unique token per UserId, bind it to the Player instance, and allow a worker to clear/publish only while it still owns the current token. Invalidate the token on PlayerRemoving and Destroy. See `04 - Research/19 - Admission Profile and Objective Graph Static Review.md` (SESSION-002). No source changes were made.
