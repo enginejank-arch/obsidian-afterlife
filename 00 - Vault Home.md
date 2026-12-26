@@ -58,4 +58,4 @@ A specification does not prove implementation. A committed file does not prove i
 - Future games may have separate source repositories, each linked from its game home and adopting shared-system versions explicitly.
 
 ## Maintenance
-Use [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for filing, lifecycle and redundancy rules. Preserve useful history; remove duplicate authority, not provenance. Do not silently promote Project 001 assumptions into portfolio-wide rules.
+Use [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for filing, lifecycle and redundancy rules. Preserve useful history; remove duplicate authority, not provenance.\n- [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] — latest tracked-file inventory, index coverage and outstanding integrity work. Do not silently promote Project 001 assumptions into portfolio-wide rules.
