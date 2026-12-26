@@ -138,3 +138,14 @@ All edits preserve the original source observations and historical material.
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
 **Current status:** Waves 1–4 findings are recorded; the full 316-document semantic audit remains in progress. The current Git-tracked inventory is 354 files / 316 Markdown / 38 SVG. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
+
+
+## 10. Wave 5 — Research and Products organization
+
+| ID | Severity | Finding | Evidence and assessment | Disposition |
+|---|---|---|---|---|
+| SA-028 | P2 — corrected | Deep Research Navigation undercounted the distinct 1,000-entry visual/audio libraries | `Research/00 - Deep Research Navigation.md` described four distinct 1,000-entry libraries and said to preserve all four. The Research Authority and Evidence Map and Research Library Index each enumerate six separate files: Roblox visual prompts, Roblox audio prompts, AFTERLIFE generated visual concepts, AFTERLIFE generated audio concepts, distinct generated visual concepts, and distinct generated audio concepts. The navigation's own route list also links the two distinct-concept banks, contradicting its four-library statement. | Corrected the navigation to say six distinct libraries and preserve all six. No bank was deleted, merged, renamed or treated as redundant. The six-file count is a document inventory fact; it does not establish item-level uniqueness across the banks. |
+
+Wave 5 reviewed the Research Authority and Evidence Map, Deep Research Navigation, Research Library Index, Sources and Research Method, Products README, Product Authority and Asset Lifecycle Map, Generated Asset Packs index, Product Validation Swarm Workboard, and Ranking Integrity/Product Promotion Re-Audit. This was an authority/navigation/lifecycle cross-check, not an item-by-item review of all 92 Research or 63 Products documents. The 54 written asset-pack documents remain prompts/briefs unless separate binary, provenance/rights, import and runtime evidence exists. No owner decisions, product approvals, monetization approvals, asset-existence claims or implementation status were changed.
+
+The research/product organization work is recorded in [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]].
