@@ -334,3 +334,14 @@ See `04 - Research/29 - Transfer Arrival Precedence and Recovery Exhaustion Stat
 - [ ] Maintain separate Designed, Source-authored, Static-reviewed, Integrated, Platform-configured, Operationally observed, Playtest-authorized, Verified, and Unverified statuses.
 
 See `04 - Research/30 - Repository Research Library and Verification Gate Alignment.md`.
+
+
+### Receipt grant schema and profile ledger integrity review — 2026-12-26
+- [ ] DATA-006: dynamic profile maps are shallow-cloned without entry-level validation; malformed RewardTransactions/Receipts values can throw inside UpdateAsync callbacks. Define strict bounded schemas, quarantine/repair semantics, and preserve idempotency evidence.
+- [ ] MON-004: MonetizationService accepts unsupported grant fields while GrantPurchase ignores Stats; define one strict versioned catalog/fulfillment schema and reject unsupported fields.
+- [ ] MON-005: ProcessReceipt loses the thrown pcall error because its logger records the third return value rather than distinguishing an exception from a normal false result.
+- [ ] MON-003 refinement: persist canonical grant fingerprint and catalog revision with receipt identity; replay success requires exact grant identity.
+- [ ] DATA-002/DATA-005 refinement: require exact local profile owner plus durable unique lease token/generation in renewal, release, and mutation transforms.
+- [ ] SESSION-003 refinement: replace shared boolean load markers with Player-bound worker tokens/generations.
+
+See `04 - Research/31 - Receipt Grant Schema and Profile Ledger Integrity Static Review.md`. No source implementation or runtime validation was performed.
