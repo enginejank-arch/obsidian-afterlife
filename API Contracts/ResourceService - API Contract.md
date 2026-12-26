@@ -129,3 +129,16 @@ CollectResource and GetCollectionStatus must preserve the shared status vocabula
 A node's stable identity is MatchId + MapVersion + NodeInstanceId + CollectionGeneration. Respawn creates a new generation. Old request IDs can never collect a newly respawned instance.
 
 ResourceService does not durably persist ordinary match-local node state. Any unresolved cross-service grant must be resolved before node cleanup; server shutdown must not fabricate a second grant.
+
+
+---
+
+## Exact collection tuple reconciliation — proposed revision 1.2
+
+CollectResource(player, nodeInstanceId, clientRequestId) returns status, collectionSnapshotOrNil, serverOperationIdOrReason. The client request ID is a bounded correlation/deduplication key scoped to MatchId and UserId; the server creates the canonical CollectionOperationId after validation.
+
+GetCollectionStatus(matchId, userId, collectionOperationId) returns status, collectionSnapshotOrNil, reason.
+
+Both use Succeeded, AlreadyApplied, Rejected, Conflict, Pending and Unavailable. The stable operation identity binds MatchId, MapVersion, NodeInstanceId, CollectionGeneration and UserId. A client retry reuses its correlation ID; a node respawn increments CollectionGeneration and cannot be collected through an old request.
+
+A definitive inventory rejection releases only the same generation's node claim. Pending/Unavailable retains the claim and reconciles the same InventoryService OperationId. Never issue a new item grant while the original outcome is uncertain.
