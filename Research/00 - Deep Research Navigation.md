@@ -236,3 +236,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P1 client remote protocol exact envelope — 26 December 2026
 - [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] — reconciles Research/92/95 with the client protocol contract and HUD/UI designs; no client/shared source exists.
+
+
+## Competitor update cadence and creator evidence refresh — 26 December 2026
+- [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh]] — refreshes five first-party Roblox experience pages and one official studio devlog; keeps secondary tracker evidence, public activity and retention/revenue claims separate.
