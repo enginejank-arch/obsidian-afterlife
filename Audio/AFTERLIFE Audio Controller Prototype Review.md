@@ -1,7 +1,8 @@
 # AFTERLIFE Audio Controller Prototype — Static Review
 
 **Date:** 2026-12-26  
-**Status:** Static review only. The prototype remains vault-side, not in game source/Rojo, not integrated and not tested.
+**Status:** Static review only. The prototype remains vault-side, not in game source/Rojo, not integrated and not tested.  
+**Canonical code path:** [[Code/Audio/AFTERLIFEAudioController.lua]]
 
 ## Findings
 - All audio IDs are rbxassetid://0 placeholders; no recordings/assets exist.
@@ -27,4 +28,4 @@
 8. Promote only after owner approval and client architecture integration review.
 
 ## Truth status
-The file Audio/AFTERLIFEAudioController.lua is a vault-side Luau prototype only. It is not in the Afterlife game source repository, not referenced by Rojo, not integrated, not tested and not runtime-verified.
+[[Code/Audio/AFTERLIFEAudioController.lua]] is a vault-side Luau prototype only. It is not in the Afterlife game source repository, not referenced by Rojo, not integrated, not tested and not runtime-verified.
