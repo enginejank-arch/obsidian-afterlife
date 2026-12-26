@@ -218,3 +218,28 @@ https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d666
 - MatchBackend now persists lobby JoinOrder and Unix JoinedAt, and returns verified tenure metadata at arrival.
 - MatchArrivalService now validates SourcePlaceId and SourceGameId in addition to reserved-server identity.
 - MultiplayerConfig now requires distinct LobbyPlaceId and MatchPlaceId; both default to invalid zero sentinels.
+
+
+### Persistent profiles and purchase fulfillment
+
+The current code now has a versioned DataStore profile with session leases, atomic currency/experience mutations, cosmetics, reward transaction IDs, and PurchaseId receipt records. PlayerProfileSessionService loads profiles in the Waiting Room and only after verified admission in MatchPlace. WaitingRoomServer refuses actions until the profile is loaded.
+
+MonetizationService is the sole ProcessReceipt owner in each place bootstrap. It delegates to PlayerDataService. The catalog is intentionally empty because real Creator Hub ProductIds and GamePassIds have not been created or supplied. No monetized product is operational yet.
+
+Important implementation boundaries:
+- RewardTransactions and Receipts are durable idempotency ledgers in the profile record; ledger growth/compaction requires a deliberate design that preserves idempotency.
+- Future profile schema changes require explicit migration modules; future schemas are rejected rather than overwritten.
+- Session lease retry/grace behavior still needs operational tuning.
+- Product receipt grants are atomic with PurchaseId recording in the same profile UpdateAsync.
+
+### Objective and match runtime boundaries
+
+ObjectiveService now validates a server-owned acyclic dependency graph, tracks objective state/progress/contributors, deduplicates server-generated interaction IDs, and enforces Survivor versus Threat role access. It intentionally does not validate distance, line of sight, tool ownership, or client input; trusted world-interaction adapters must do that before calling UpdateProgress.
+
+MapLoader and MatchService provide initial server-side map loading and phase/timer orchestration. MatchRuntimeService waits for durable full-roster arrival and profile readiness. The MatchPlace bootstrap does not yet construct the full match dependency graph because map assets, RewardPolicy, and threat disconnect policy are unresolved.
+
+### Bounded transfer recovery
+
+MatchBackend now persists per-player failure and retry leases, retries only failed non-arrived players into the same ReservedServerId, and caps both per-player retries and full-roster launch attempts. MatchCoordinator runs bounded live-server watchers for uncertain starts/transfers and closes the lobby only after durable Completed.
+
+Process-restart recovery remains an open production gate: watcher state is in memory and there is no startup enumeration/index for all pending records. Operator reconciliation UI and alerts are also missing.
