@@ -956,3 +956,14 @@ Added source Research/74 and a second dated appendix to the vault Top 50 Compara
 The shop audit records role/progression/movement advantages visible in some competitors (e.g., paid killer chance, double-jump, paid revives and progression skips) as patterns AFTERLIFE should not copy. Evidence gaps remain for The Mimic and Survive the Killer creator samples. Forty titles remain.
 
 **Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — Competitor Top 50 title-level audit batch 3
+
+Added source Research/75 and the vault Top 50 database appendix for curated ranks 11–15. New audits: Jailbreak, Royale High, Tower of Hell and BedWars. Piggy is cross-referenced to Research/74 rather than duplicated. Total unique title-level coverage is now 14/50, with 36 remaining.
+
+AFTERLIFE implications: one short next-action objective per phase; visible shared progress; optional seasonal world dressing; cosmetic identity; no paid competitive kits; short retry/return flow; mobile performance; and a sustainable update cadence.
+
+**Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
