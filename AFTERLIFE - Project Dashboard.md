@@ -135,3 +135,8 @@ SA-029 and SA-030 corrected the remaining stale RewardService-calculates-rewards
 ## Wave 7 API contract organization
 
 The API Contracts folder contains 41 canonical contract/addendum documents, four moved compatibility stubs and one index. The index has 41 unique canonical links with zero missing or unindexed canonical targets. [[API Contracts/AFTERLIFE API Contract Inventory and Reconciliation Ledger]] records the document-level scope and remaining exact tuple/source crosswalk. SA-031 corrected stale WaitingRoomBootstrap and WaitingRoomServer dependency headers. No implementation or approval status changed.
+
+
+## Wave 8 inventory transaction reconciliation
+
+SA-032 corrected the stale five-argument inventory transaction sketch to the canonical seven-argument envelope and added ShelterService's exact BuildableKit consumption call. ResourceService and CraftingService consumer tuples were cross-checked. This is contract/documentation alignment only; runtime call-site verification and the full API crosswalk remain open.
