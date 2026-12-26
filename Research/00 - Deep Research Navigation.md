@@ -262,3 +262,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## Consolidated owner decision register — 26 December 2026
 - [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] — decision IDs, proposed defaults, alternatives and consequences; explicit human approval required.
+
+
+## Creator sample gap closure — Batch 3, 26 December 2026
+- [[Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]] — adds dated samples for The Mimic, Pressure and Survive the Killer, including official page context and non-representative creator view/like snapshots.
