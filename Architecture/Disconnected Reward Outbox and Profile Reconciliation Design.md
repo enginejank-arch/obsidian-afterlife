@@ -35,9 +35,9 @@ This is a proposal. It does not authorize source implementation or select owner-
 |---|---|
 | MatchService | Match phase and terminal outcome authority |
 | MatchResultsService | Immutable result validation, finalization and durable result reference |
-| RewardService | Versioned reward calculation from the immutable result |
+| RewardPolicy | Pure versioned reward calculation invoked by MatchResultsService |
 | MatchResultsRepository | Canonical per-MatchId Result + RewardPlan + GrantDeliveryLedger + ReturnLedger aggregate |
-| RewardService | Claims and applies GrantDeliveryLedger obligations through PlayerDataService |
+| RewardService | Claims and delivers persisted GrantDeliveryLedger obligations through PlayerDataService |
 | PlayerDataService | Only writer of persistent player profile mutations |
 | PlayerProfileSessionService | Profile lease acquisition/release and readiness events |
 | ReturnToHubCoordinator | Per-player return transfer orchestration and recovery |
@@ -58,8 +58,8 @@ The client never supplies grant amounts, role, outcome, contribution or identity
 
 1. MatchService determines the terminal outcome.
 2. MatchResultsService validates and finalizes the immutable result.
-3. RewardService calculates each participant grant using the approved RewardPolicy version.
-4. RewardOutboxRepository writes each grant obligation idempotently. Retries reuse the same GrantId.
+3. RewardPolicy calculates the immutable RewardPlan during MatchResultsService finalization.
+4. MatchResultsRepository persists the canonical GrantDeliveryLedger obligation idempotently. A separate RewardOutboxRepository may only materialize this state as a non-authoritative queue; it must not become a second V1 writer.
 5. The match may proceed only when all required obligations are durable or an explicit owner-approved non-reward status is recorded.
 6. A dispatcher applies the grant through PlayerDataService only while the correct profile lease is held.
 7. PlayerDataService persists the profile delta and a GrantId + payload fingerprint tombstone in the same profile-key UpdateAsync.
@@ -83,7 +83,8 @@ PlayerDataService:
 - A duplicate ID with a different payload must fail closed.
 
 RewardService:
-- QueueMatchRewards(immutableResult) → QueuedDurably, Pending, Conflict, Unavailable plus per-player statuses.
+- DispatchPendingGrants() claims and delivers persisted GrantDeliveryLedger obligations; it does not calculate rewards or create a competing durable ledger.
+- OnProfileLoaded(player) retries obligations only under the current valid PlayerDataService lease.
 - "QueuedDurably" must never be displayed as "balance applied."
 
 ## 6. Result and return order
