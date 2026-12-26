@@ -402,3 +402,18 @@ The review also records unresolved owner decisions for last-member departure, cl
 Vault index, dashboard, and Future Ideas were updated. No source implementation or tests were performed.
 
 - Added `API Contracts/MapVoteService - API Contract v1.md` from the exact current source API. Confirmed CancelVote exists; the missing piece is lifecycle invocation on lobby closure, not a missing disposal method.
+
+
+## Configuration and product-decision review — 2026-12-26
+
+Reviewed MultiplayerConfig, LobbyPolicy, LobbyService, MapVoteService, and MatchArrivalService source against the product decision register.
+
+New findings in `04 - Research/16 - Configuration and Product Decision Static Review.md`:
+- AllReady is labeled provisional in config but enforced by Config.Validate and LobbyPolicy.CanStart.
+- Match timings total 1,180 seconds but remain provisional while product timing decisions are open.
+- Invite TTL and per-action rate limits are provisional active settings with no production telemetry baseline.
+- Reward/transfer retry budgets lack complete terminal operator disposition.
+- No-vote map selection finalizes without a map, leaving StartLobby blocked until a selection is made.
+- PlaceId zero sentinels intentionally prevent normal startup until platform configuration.
+
+Added CON-011 through CON-015 to the product decision register and deferred configuration provenance/UX ideas to Future Ideas. No source code changes or tests.
