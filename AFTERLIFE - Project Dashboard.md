@@ -261,3 +261,8 @@ The latest read-only source review adds these integration facts to the V1 backlo
 See [[48 - AFTERLIFE V1 Completion Architecture Monetization and Release Gates]] for the full source inventory and proposed dependency order.
 
 **No source implementation, tests, playtests, Roblox Studio execution or deployment were performed.**
+
+
+## 12. Competitor research continuation — 2026-12-26
+
+The platform research note now includes a dated spot audit of 99 Nights in the Forest, DOORS, Forsaken and Dandy's World, with source links, snapshot caveats and AFTERLIFE-specific design implications. This is not the completed Top 50 audit and does not establish competitor private retention or revenue. Continue the existing audit protocol rather than duplicating research already in the vault.
