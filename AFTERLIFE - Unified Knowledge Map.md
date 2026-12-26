@@ -472,3 +472,7 @@ Research/98 and Design/Maps encounter-flow drafts define phase-by-phase gameplay
 ## V1 readiness gates — 2026-12-26
 
 Research/99 and Design/Operations/V1ReadinessGate.md consolidate the ordered G0–G9 readiness gates. Current status: G0 complete, G1 design/owner approval in progress, G2–G7 incomplete, G8 design-only and G9 human playtest blocked until fully functional, operational and monetized V1 plus explicit owner authorization.
+
+
+### Vault-side audio prototype
+Audio/AFTERLIFEAudioController.lua is a vault-only Luau prototype, not in the game source/Rojo. Static findings are recorded in Audio/AFTERLIFE Audio Controller Prototype Review.md and Research/100. No audio assets or runtime integration exist.
