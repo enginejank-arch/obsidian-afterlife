@@ -271,3 +271,8 @@ These are future design/verification acceptance criteria. No tests or verificati
 ## Transfer contract reconciliation update — 26 December 2026
 
 See [[2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] for the exact source/contract matrix and the proposed Phase A facade-preserving extraction. The MatchBackend, MatchRecordRepository and MatchArrivalService contract addenda now align the intended public call path. This supersedes any ambiguous reading that MatchArrivalService should write MatchRecordRepository directly. Owner approval remains pending.
+
+
+## Profile/receipt/outbox contract reconciliation update — 26 December 2026
+
+See [[2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]] for exact source observations and the proposed lease-token/FIFO/fingerprint protocol. New contracts: [[../API Contracts/RewardOutboxRepository and Dispatcher - API Contract]] and [[../API Contracts/ShutdownCoordinator - API Contract]]. PlayerDataService, EconomyService/ReceiptHandler, RewardService and MatchPlaceBootstrap have proposed addenda. Owner decisions remain open.
