@@ -65,6 +65,7 @@ The navigation now states six and explicitly warns that separate files do not pr
 - [[Research/00 - Research Authority and Evidence Map]]
 - [[Research/00 - Deep Research Navigation]]
 - [[Research/00 - Research Library Index]]
+- [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]]
 - [[Research/Sources and Research Method]]
 - [[Products/README - Products]]
 - [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]]
@@ -82,3 +83,16 @@ The complete Products domain comprises 63 Markdown documents in the current work
 Thirteen Animation Prototype pack notes describe editable animated SVG concept studies as saved in the vault. This is a more specific artifact state than a text-only brief, but it is still not a rigged Roblox animation, imported asset, tested runtime asset, or approved production deliverable. The exact SVG file inventory and per-file linkage were not verified in this pass; do not upgrade those notes to asset-existence or integration proof without checking the actual files.
 
 The 63-document pass is not a full semantic review of every paragraph, per-item rights audit, item-level semantic deduplication, or binary-file inventory. Those remain open.
+
+
+## 7. Research document disposition and primary-source spot-check — Wave 5 continuation
+
+The 92-document document-level disposition gate is complete and recorded in [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]]. This is not full claim-level semantic verification. The next evidence pass remains source-by-source.
+
+A limited primary-source spot-check confirms three core methodological anchors used throughout the Research corpus:
+
+- Roblox's **2026 Replay**, published 15 December 2026, reports 130M+ daily active users, 90B+ hours on the platform in 2026, and 476M avatar updates per day. These are platform-wide measures, not AFTERLIFE outcomes. Source: https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
+- Roblox Creator Hub's **Retention** documentation defines D1/D7/D30 using new-user cohorts based on first-play date and return after the respective interval. Source: https://create.roblox.com/docs/production/analytics/retention
+- Roblox's **Optimizing Discovery** article, published 15 June 2026, states that Recommended For You expanded from a 7-day view to a 28-day view, with D1, D2–7 and D8–28 periods. This is platform discovery context, not a guarantee of ranking or an AFTERLIFE retention result. Source: https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
+
+These checks validate the cited source publications and definitions above only. They do not validate every number, competitor snapshot, third-party benchmark, creator sample, or URL across the 92 documents.
