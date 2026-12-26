@@ -287,3 +287,8 @@ The profile-side grant handshake now targets [[../API Contracts/MatchResultsRepo
 ## Dedicated role-fairness store boundary correction — 26 December 2026
 
 Current source RoleService uses a separate RoleHistoryStore backed by AFTERLIFE_RoleHistory_v1; it does not store role fairness history in PlayerDataService. See [[2026-12-26 P0-B Role History Persistence Ownership Reconciliation]] and [[../API Contracts/RoleHistoryStore - API Contract]]. The PlayerDataService per-UserId profile FIFO/lease protocol does not automatically apply to RoleHistoryStore. RoleHistoryStore remains a separate single-writer fairness domain with its own per-user version and per-match claim/commit protocol. Its M_<MatchId> tombstone retention is an owner decision.
+
+
+## PlayerProfileSessionService lifecycle contract follow-on
+
+Added [[../API Contracts/PlayerProfileSessionService - API Contract]]. It records current Lobby/Match profile load behavior, consumer-before-producer event ordering, hard-coded retry values, immediate PlayerRemoving release and duplicate Destroy release. The target delegates exact lease release through PlayerDataService's FIFO queue and ShutdownCoordinator; it does not hold departed profiles open for future reward delivery because MatchResultsRepository preserves offline grants.
