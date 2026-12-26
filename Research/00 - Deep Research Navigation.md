@@ -298,3 +298,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0-F lobby/map source drift audit — 26 December 2026
 - [[Architecture/2026-12-26 P0-F Lobby Configuration Map Vote and MapLoader Source Drift Audit]] — static comparison of MultiplayerConfig, LobbyPolicy, MapVoteService, MapLoader, MatchService and monetization catalog; records vote-generation/no-vote gaps, map identity/version drift and provisional configuration.
+
+
+## P0-G MatchService source drift audit — 26 December 2026
+- [[Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect Source Drift Audit]] — exact phase graph, constructor, initialization, reward retry, participant disconnect and shutdown behavior compared with the Vault contract.
