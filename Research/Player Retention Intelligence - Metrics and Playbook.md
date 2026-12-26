@@ -202,3 +202,28 @@ Newzoo's March 2026 analysis, using RoMonitor Stats data, reported Grow a Garden
 - GameAnalytics, 2026 Roblox Benchmark Report: https://www.gameanalytics.com/reports/2026-roblox-report
 - Roblox 2026 Replay: https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
 - Newzoo, Bigger, faster, more concentrated: the top Roblox experiences of 2025 (March 4, 2026): https://new.newzoo.com/articles/top-roblox-experiences-2025
+
+
+## 13. Verified December 26, 2026 Creator Hub signal definitions
+
+The current Roblox Discovery documentation provides more detail than the older shorthand list. For organic users acquired through the Recommended for You Home sort, it describes these signals and time windows:
+
+| Priority grouping | Signal | What to measure |
+|---|---|---|
+| Highest | Play-through rate | Share of recommendation impressions that result in a play |
+| Highest | First-play bounce | Early exits, segmented into under 60 seconds and 61–180 seconds |
+| Highest | Play days per user | Day 1, Days 2–7, and Days 8–28 |
+| Highest | Playtime per user | Day 1, Days 2–7, and Days 8–28; documented cap of 60 minutes per user, per game, per day for this signal |
+| Important | Intentional co-play days per user | Return days with friends via join, invites, or private servers |
+| Important | Qualified play sessions per user | Meaningful sessions from Home recommendations, filtering accidental clicks and quick bounces |
+| Important | Spend days per user | Unique days a player spends Robux in the experience |
+| Important | Robux spent per user | Average Robux spend for the relevant organic cohort |
+
+**Acquisition-source caveat:** Roblox states that ranking-stage engagement, monetization and retention are based on users who organically joined from Recommended for You. Users first acquired from ads, curation, search, charts, friends, teleport, notifications, or social sharing are treated differently in that ranking stage. Keep acquisition sources separate in your own analytics rather than blending all traffic into one number.
+
+**Operational implication:** diagnose in this order: (1) does the promise earn a play, (2) does the first session avoid a fast bounce, (3) do players return across days, (4) do sessions remain meaningful, and then (5) do friends and optional purchases add durable value? A high spend signal cannot compensate for a weak first session or poor return behavior.
+
+### Official source
+- Roblox Creator Hub, Discovery, accessed 2026-12-26: https://create.roblox.com/docs/discovery
+- Roblox Creator Hub, Discovery FAQ, accessed 2026-12-26: https://create.roblox.com/docs/discovery-faq
+- Roblox Creator Hub, Retention, accessed 2026-12-26: https://create.roblox.com/docs/production/analytics/retention
