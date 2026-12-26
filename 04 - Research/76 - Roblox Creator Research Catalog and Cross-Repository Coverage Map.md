@@ -93,3 +93,8 @@ Research/71–75 are supplements and coverage bridges, not replacements for thos
 ## 10. Explicit non-actions
 
 No gameplay source code, Rojo mapping, UI, HUD, animation, audio, VFX, map assets, or mechanics were implemented. No tests, Studio, runtime simulation, visual validation, publishing, deployment, monetization setup, or human playtesting occurred.
+
+
+## Wave 53 numbered-document reconciliation
+
+The live vault already contained the canonical Wave 53 numbered documents Research/71 (Client Journey, Remote Protocol, and HUD Surface Coverage Blueprint) and Research/72 (Client Surface and Remote Traceability Matrix). Those source-specific documents were retained as canonical. The supplemental Luau engineering reference is stored at a descriptive path to avoid a duplicate Research/72 number. Research/73–75 remain the animation/audio, UI/HUD/input, and gameplay mechanics references. A shorter duplicate draft of Research/71 and the colliding numbered Luau draft were removed during this reconciliation.

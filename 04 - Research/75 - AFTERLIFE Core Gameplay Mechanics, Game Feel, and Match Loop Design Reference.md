@@ -54,7 +54,7 @@ Align visual, audio, mechanical, and social feedback. Never show objective/rewar
 
 ## Coverage map
 
-Threat: Research/57. Survivor systems: Research/58. Objective/manifests: Research/40 and 51. Escape/victory: Research/62. Participant state: Research/53. Progression: Research/59 and 63. Client/UI: Research/54 and 71/74. Security: Research/60. Journey: Research/61 and 71. Technical presentation: Research/72–74 and game Research/33.
+Threat: Research/57. Survivor systems: Research/58. Objective/manifests: Research/40 and 51. Escape/victory: Research/62. Participant state: Research/53. Progression: Research/59 and 63. Client/UI: Research/54 and 71/74. Security: Research/60. Journey: Research/61 and 71. Technical engineering: the descriptive-path Luau reference; presentation: Research/73–74 and game Research/33.
 
 ## Deferred ideas
 

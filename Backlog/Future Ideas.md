@@ -510,7 +510,7 @@ See Research/43 and Shared Gameplay Domain API Contract v1. No implementation or
 - [ ] Define mechanic cards with affordance, authority, cost, telegraph, counterplay, failure, and recovery.
 - [ ] Keep Survivor and Threat loops distinct while sharing command lifecycle and presentation conventions.
 
-See Research/71–75 and the Character Animation and UI HUD/Input contracts. Design only; no implementation or testing authorized.
+See Research/71–75, the descriptive-path Luau engineering reference, and the Character Animation and UI HUD/Input contracts. Design only; no implementation or testing authorized.
 
 
 ## Cross-repository Roblox Creator research ideas — deferred

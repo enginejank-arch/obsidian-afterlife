@@ -140,9 +140,10 @@ The initial audit's statement that the game repository was empty describes the a
 - [[70 - V1 Requirement-to-Source Traceability Matrix]] — owner decision, module, contract, and evidence mapping.
 
 ## Wave 53 — Roblox Creator engineering and presentation research
-- [[71 - V1 Client Journey, Remote Protocol, and HUD Surface Coverage Blueprint]] — boot-to-return journey, remote families, authorization, snapshots, HUD, mobile, accessibility.
-- [[72 - Roblox Luau Engineering, Runtime, Networking, Physics, and Performance Reference]] — Luau, remotes, physics ownership, streaming, Rojo boundaries, performance.
+- [[Roblox Luau Engineering, Runtime, Networking, Physics, and Performance Reference]] — strict Luau, service boundaries, remotes, physics ownership, streaming, Rojo, performance.
 - [[73 - Roblox Animation, Character Movement, Camera, and Audio Production Reference]] — Animator pipeline, blending, markers, IK, camera, spatial audio, assets.
+- [[71 - Client Journey, Remote Protocol, and HUD Surface Coverage Blueprint]] — source-observed lobby remote actions, complete player journey, role-safe snapshots, HUD, accessibility, and privacy.
+- [[72 - Client Surface and Remote Traceability Matrix]] — remote/action-to-screen, authority, security, and release-gate traceability.
 - [[74 - Roblox UI, HUD, Input, UX, and Accessibility Reference]] — responsive UI, safe/thumb zones, semantic input, HUD hierarchy, accessibility.
 - [[75 - AFTERLIFE Core Gameplay Mechanics, Game Feel, and Match Loop Design Reference]] — Survivor/Threat loops, interaction grammar, telegraphs, counterplay, onboarding.
 - [[AFTERLIFE Character Animation and Presentation Contract]] — client presentation authority, animation state, marker, camera/audio lifecycle.
