@@ -239,3 +239,8 @@ Added [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player
 ## Order 5 progress — exact result and return tuples
 
 Added [[Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]], [[../API Contracts/ReturnTransferBackend - API Contract]] and [[../API Contracts/ReturnArrivalService - API Contract]]. Proposed contract addenda define MatchService's Finalized/AlreadyFinalized/Pending/Conflict result commit behavior, RewardPolicy as pure plan calculation, RewardService as grant delivery only, per-player ReturnLedger attempts, and destination-confirmed completion. Current source still lacks all result/return modules and does not implement this flow.
+
+
+## P1 content catalog/compiler progress — 26 December 2026
+
+Added [[../API Contracts/MapManifestCompiler and Catalog Registry - API Contract]] and [[2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]]. The source YAML drafts are design-only/runtimeReady=false. Current MapLoader/ObjectiveService do not consume rich manifest fields or pin MapVersion. Candidate KIT_* identifiers mix inventory items and BuildableIds; ITEM_RESEARCH_SAMPLE/ITEM_NOISE_DECOY lack full definitions. Resource/recipe/buildable/threat schemas require additional catalog fields. No source or YAML changes were made.
