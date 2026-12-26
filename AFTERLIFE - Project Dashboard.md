@@ -41,7 +41,7 @@ The source repository has a separate prototype library. Prototype code is not in
 
 ## 4. Vault organization and integrity
 
-- Current Vault inventory: 352 tracked files / 314 Markdown documents across 14 top-level folders.
+- Current Vault inventory: 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files across 14 top-level folders.
 - Full recursive Obsidian wiki-link and local Markdown destination scans passed on the 306-document baseline; four new governance/template records and four changed navigation documents passed targeted revalidation on the 310-document tree.
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
