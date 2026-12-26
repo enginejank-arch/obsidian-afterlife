@@ -1,0 +1,193 @@
+# 2026-12-26 — Player Retention Evidence Atlas and AFTERLIFE Measurement Plan
+
+**Status:** public evidence synthesis + instrumentation specification. No private AFTERLIFE telemetry was supplied.  
+**Purpose:** distinguish platform facts, comparable benchmarks, measurement design and testable retention hypotheses.
+
+## Executive conclusions
+
+1. Retention is cohort return behavior. Visits, peak CCU, total playtime, favorites, likes, video views and session length are not substitutes for D1/D7/D30.
+2. Roblox officially defines D1, D7 and D30 using first-play cohorts. Cohort comparisons are the correct way to judge updates and acquisition campaigns.
+3. Roblox recommends fixing first-session experience and core-loop clarity before spending heavily on acquisition.
+4. Roblox Home Recommendation analytics emphasize play-through, first-play bounce, play days and playtime across D1, D2–7 and D8–28; intentional co-play and qualified sessions are additional signals.
+5. Benchmarks are context, not targets. Roblox's similar-game benchmark cohorts depend on the game's comparison set and should be interpreted against the actual genre, device and audience.
+6. AFTERLIFE must measure both individual retention and intentional group return. An asymmetric multiplayer game can look healthy on total hours while losing new users or one role.
+7. No public source can tell us AFTERLIFE's retention until the experience has real eligible cohorts and its own analytics.
+
+## Official metric definitions
+
+| Metric | Definition | Operational note |
+|---|---|---|
+| D1 | Percentage of a new-player cohort returning one day after first play | Cohort by first-play date; keep timezone consistent |
+| D7 | Percentage returning seven days after first play | Mature cohorts only |
+| D30 | Percentage returning 30 days after first play | Mature cohorts only |
+| D2–7 play days | Active days in days 2 through 7 | Useful for early habit formation |
+| D8–28 play days | Active days in days 8 through 28 | Useful for longer-term repeat use |
+| Play-through rate | Experience starts / eligible impressions | Segment by acquisition surface |
+| First-play bounce | Very short first sessions | Roblox describes under-60s and 61–180s bands in RFY context |
+| Playtime per user | Qualified time played per eligible user | State the cap/definition and use distributions |
+| Intentional co-play days | Days users intentionally play with friends | Separate from merely being in same server |
+| Qualified sessions | Sessions that pass platform-defined meaningful-play filters | Do not equate to raw joins |
+| Match completion | Completed matches / started matches | Segment by mode, map, role and party size |
+| Rematch rate | Players starting another match / eligible match finishers | Avoid rewarding endless queue waiting |
+| Invite conversion | Invited users who start / valid invite recipients | Attribute the invite channel |
+| Crash/disconnect rate | Affected sessions / total sessions | Segment by device, OS, region, version |
+| Progression conversion | Users reaching step n / users reaching step n-1 | Identify grind walls and confusing steps |
+
+## Public Roblox platform and benchmark facts
+
+- Roblox Creator Hub describes D1/D7/D30 cohort retention and recommends examining new-player cohorts over time.
+- Roblox recommends focusing on the core loop, first-time user experience and performance to improve D1.
+- Roblox recommends progression goals, content variety and balanced difficulty to improve D7.
+- Roblox recommends meaningful endgame, content updates and social mechanics for D30.
+- Roblox's analytics dashboard says similar-game benchmarks are available when the experience has at least 100 DAU. Benchmark scorecards show 50th–90th percentile ranges and use comparable games.
+- Roblox says benchmark comparisons are guidance for creators, not a direct input to the discovery algorithm.
+- Roblox discovery analytics show play-through, first-play bounce, play days and playtime as key signals, with D1, D2–7 and D8–28 views. Additional signals include intentional co-play days, qualified sessions and spending metrics.
+- Roblox's 2026 Q3 shareholder communication said its Recommended for You improvements were optimized toward longer-term retention and personalization, and described incorporating player behavior, social graph, cohort and co-play signals. These statements describe platform-level strategy, not a disclosed ranking formula.
+
+**Do not invent a universal Roblox D1/D7/D30 target.** Similar-game benchmarks vary by category, audience, platform and acquisition source. Use the live Creator Hub benchmark for AFTERLIFE's actual comparable set after it has enough eligible data.
+
+## Retention funnel for AFTERLIFE
+
+1. **Impression → qualified start:** does the icon/title promise match the actual match?
+2. **Start → first meaningful action:** does a player understand their role and what to do?
+3. **First action → first match outcome:** can the player participate and understand why the round ended?
+4. **Outcome → rematch:** was the round fair, readable and satisfying?
+5. **Day 1 return:** is there a reason to return, and was the first session smooth?
+6. **Day 7 return:** is there mastery, role variety, map variety or a social reason to return?
+7. **Day 30 return:** is there a living experience with meaningful new content, social continuity and long-term goals?
+
+## AFTERLIFE-specific event taxonomy
+
+Every event should include a stable schema version, timestamp, anonymous user/session identifiers, place, game version, mode, map, device class and acquisition cohort where allowed. Minimize personal data and never log chat content.
+
+| Event | Trigger | Required properties |
+|---|---|---|
+| experience_start | Player enters experience | source, place, device, version |
+| lobby_ready | Player is ready for queue | party size, queue wait |
+| match_assigned | Role and match assigned | mode, map, role, party size |
+| match_arrived | Player reaches reserved server | expected roster, arrival delay |
+| first_meaningful_action | First valid gameplay action | action category, elapsed time |
+| objective_started | Objective interaction begins | objective id, phase |
+| objective_completed | Objective resolves | objective id, elapsed time |
+| resource_collected | Resource gained | resource type, source |
+| craft_completed | Craft succeeds | recipe id, elapsed time |
+| shelter_state_changed | Shelter built/damaged/repaired | region, state, material |
+| threat_telegraph_seen | Telegraph presented | ability id, range band, cue version |
+| threat_ability_resolved | Ability outcome resolves | ability id, hit/miss/counter |
+| survivor_state_changed | Survivor state changes | state, cause |
+| escape_attempted | Escape action begins | route/objective, state |
+| player_escaped | Individual escape completes | elapsed time, party status |
+| match_result_finalized | Immutable match outcome | result id, result, roster fingerprint |
+| reward_grant_resolved | Durable reward is resolved | result id, grant status, idempotency key |
+| match_returned | Player returns to hub | result, return latency |
+| rematch_started | Player starts another match | time since finish, same/new party |
+| invite_sent / invite_joined | Intentional invitation and join | channel, party id |
+| session_end | Session closes | duration, exit reason, disconnect flag |
+| client_error | Client reports actionable error | category, version, device |
+| server_health_sample | Server health sampled | server job, frame time, memory band |
+
+## Required cohort breakdowns
+
+- First-play week and date.
+- Acquisition: Home/RFY, search, friend, external social, direct/other where available.
+- Device: phone/tablet, desktop, console.
+- Region/country only at an appropriate aggregate level.
+- Mode: Forgotten Valley / Hollow Forest.
+- Role: threat / survivor.
+- Party size: solo, duo, small group, full party.
+- Map and map version.
+- New versus returning player.
+- Game version and experiment variant.
+- Performance bucket: stable, degraded, severe.
+- Match outcome: win, loss, escaped, disconnected, incomplete.
+
+Never publish tiny cohort slices that could expose individual players. Follow Roblox privacy and data-retention requirements.
+
+## Core AFTERLIFE dashboard
+
+### Acquisition and first session
+- Impressions, play-through rate, qualified starts.
+- First meaningful action median and p90 time.
+- Under-60-second bounce and 61–180-second bounce.
+- Tutorial/role comprehension.
+- First match completion.
+
+### Match quality
+- Match completion by role and mode.
+- Median/p90 queue and match duration.
+- Threat win rate and survivor outcome rate.
+- Individual escape rate.
+- Objective completion and abandonment.
+- Disconnects, server errors and late arrivals.
+- Rematch rate and post-match satisfaction.
+
+### Retention and social return
+- D1, D7, D30 by first-play cohort.
+- D2–7 and D8–28 play days.
+- Returning users per cohort.
+- Intentional co-play days.
+- Invite conversion.
+- Return rate by mode, role, device and party size.
+
+### Reliability and fairness guardrails
+- Crash/disconnect rate.
+- Server frame-time and memory bands.
+- Ping/latency distribution where safely available.
+- Role assignment frequency and repeat-threat streak distribution.
+- Outcome rates by skill/experience cohort.
+- Report rate, quit rate and early-leave rate.
+- Accessibility setting usage and cue comprehension.
+
+## Experiment protocol
+
+1. Write one falsifiable hypothesis before changing anything.
+2. Define one primary metric and two or more guardrails.
+3. Randomize eligible users where practical; do not compare unrelated cohorts.
+4. Segment by device, source, mode, role and party size.
+5. Run long enough for the metric to mature (D7 and D30 cannot be read early).
+6. Report sample size, confidence interval, observation window and exclusions.
+7. Keep a control group for material changes when practical.
+8. Roll back if reliability, fairness, accessibility or player trust degrades.
+9. Record negative and neutral results; do not publish only winners.
+10. Avoid shipping simultaneous changes that make causal interpretation impossible.
+
+## AFTERLIFE hypotheses to test, not assume
+
+| Hypothesis | Primary metric | Guardrail |
+|---|---|---|
+| Faster role clarity improves D1 | D1 by new-player cohort | Role comprehension / fairness |
+| Shorter queue wait improves first-session completion | First-match completion | Match quality and server fill |
+| Fair threat rotation increases role satisfaction | Return rate by role | Role assignment parity |
+| More distinct map layouts increase D7 | D7 by map exposure | Navigation errors / objective completion |
+| Better rescue and co-play systems increase return | Intentional co-play days | Solo viability |
+| Better threat telegraphs improve rematch | Rematch rate | Threat/survivor win-rate balance |
+| Meaningful mastery goals improve D7/D30 | D7/D30 | Grind friction and completion |
+| A satisfying match ending improves next-session intent | Rematch and D1 | Match duration / rage quit |
+
+## Evidence boundaries
+
+- **Platform verified:** metric definitions and official platform guidance.
+- **Public benchmark:** comparison bands available inside Creator Hub for eligible experiences.
+- **AFTERLIFE instrumented:** only after events are implemented, validated and privacy-reviewed.
+- **AFTERLIFE measured:** only after enough mature cohorts exist.
+- **Unknown:** competitor private D1/D7/D30, lifetime value, exact recommendation weights and any AFTERLIFE outcome not measured.
+
+A third-party estimate of visits, CCU or average session duration is not a substitute for private cohort retention. Label it as a proxy and keep it out of the D1/D7/D30 table.
+
+## Sources
+
+1. Roblox Creator Hub — Retention: https://create.roblox.com/docs/production/analytics/retention
+2. Roblox Creator Hub — Analytics: https://create.roblox.com/docs/production/analytics
+3. Roblox Creator Hub — Analytics dashboard and benchmarks: https://create.roblox.com/docs/production/analytics/analytics-dashboard
+4. Roblox Creator Hub — Discovery: https://create.roblox.com/docs/discovery
+5. Roblox Q3 2026 shareholder communication: https://www.sec.gov/Archives/edgar/data/1315098/000162828026068235/ex991-q32026earningsshar.htm
+6. Roblox Q2 2026 shareholder communication: https://www.sec.gov/Archives/edgar/data/1315098/000162828026051059/ex991-robloxq22026earnin.htm
+
+## Related vault notes
+
+- [[Retention Data Dictionary and Instrumentation Blueprint]]
+- [[2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]]
+- [[2019-2026 Roblox Retention Benchmarks and AFTERLIFE Measurement]]
+- [[Player Retention Intelligence - Metrics and Playbook]]
+- [[2026-12-26 Cross-Platform Trend Deep Research - 2019 to 2026]]
+- [[AFTERLIFE - Unified Knowledge Map]]
