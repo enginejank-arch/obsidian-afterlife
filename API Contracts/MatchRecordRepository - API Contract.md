@@ -118,7 +118,7 @@ Required conceptual sequence:
 
 1. Derive the opaque AttemptKey from LobbyId and StartToken.
 2. Create or recover the attempt index using concurrency-safe UpdateAsync semantics.
-3. The attempt index stores the canonical MatchId, TransferId, schema version, and a recoverable preparation seed.
+3. The attempt index stores the canonical StartAttemptId, MatchId, TransferId, schema version, and a recoverable preparation seed. MatchBackend generates StartAttemptId for the first attempt; the repository preserves that canonical value on retries.
 4. Create or recover the match record keyed by MatchId.
 5. Validate that the match record exactly matches the attempt index.
 6. Mark the attempt index Committed.
