@@ -474,3 +474,21 @@ Required correction:
 - SurvivorStateService owns per-player Escaped state and idempotent EscapeOperationId.
 - MatchService evaluates SurvivorVictoryPolicy from the participant outcome snapshot, not merely the final objective's Completed state.
 - Generic UpdateProgress/CompleteObjective cannot mark every survivor escaped.
+
+
+---
+
+## Extraction readiness and individual escape source alignment — proposed revision 1.3
+
+Current source signature is UpdateProgress(player, objectiveId, amount, interactionId, matchId) -> boolean, safeObjectiveSnapshotOrNil, reason. The current source does not implement the contract's generic InteractWithObjective method. The trusted adapter owns world validation and derives amount/InteractionId server-side.
+
+The final escape objective is only an extraction-system readiness fact:
+- Generic UpdateProgress and generic CompleteObjective must reject a FinalEscape objective with DedicatedEscapePathRequired.
+- A dedicated trusted extraction activation operation completes the final objective and sets ExtractionReady.
+- GetOutcomeSnapshot returns ExtractionReady and graph revision; it must not return a team-level SurvivorEscapeComplete boolean.
+- EscapeCoordinator validates each player's extraction interaction and SurvivorStateService records that UserId as Escaped exactly once.
+- MatchService applies SurvivorVictoryPolicy to the canonical participant snapshot.
+
+Required dependency failure behavior: current graph dependencies are AND prerequisites. If a required prerequisite fails, dependent required objectives fail with DependencyFailed rather than remaining Locked forever. Optional objectives must not gate the required escape chain.
+
+Current fixed interaction caps (256 per player/objective, 1,024 per objective) are not approved design limits. Replace them with an explicit bounded idempotency/replay policy or constrain objectives to discrete actions with a documented budget.
