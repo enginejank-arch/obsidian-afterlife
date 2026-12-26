@@ -111,3 +111,8 @@ At the post-PR53 inventory snapshot (`58e7aa8fa5c8cbffdc15dfc3900807525f91889e`)
 ## 9. Wave 11 post-merge link sample
 
 The eight Wave 11 Research/authority/workboard/audit/dashboard documents contained 342 wiki links and nine Markdown links. Fifteen basename targets were ambiguous because the nested mirror duplicates canonical-root note names; zero missing targets were found in this sample. This adds one more affected basename than the earlier nine-document Wave 10 sample (14 ambiguous). Do not mass-rewrite links before the owner confirms whether the nested mirror is inside the active vault.
+
+
+## 10. Post-PR54 current tree and Research disposition count
+
+At the post-PR54 snapshot (`b7ee9a568b8756fb1d7383835eaf9046f554dd16`), main contained 725 paths / 649 Markdown / 76 SVG: canonical root 368 files (330 Markdown/38 SVG, including nine root-level aliases) and nested mirror 357 files (319 Markdown/38 SVG). The Wave 11 source-verification note is the 95th Research Markdown document and is recorded as R-095 in the disposition ledger. These counts do not imply 649 unique documents.
