@@ -106,3 +106,10 @@ Never:
 
 ## Retention benchmark triangulation addendum
 The retention atlas now includes a Roblox-native interpretation example (Creator Hub's illustrative D1 P50–P90 range of 12.11%–18.73%, explicitly not a universal target) and a separate GameAnalytics 2026 cross-platform mobile benchmark context (2025 data: median D1 ~22%, D7 just under 4%, D30 ~0.7–0.8%). These populations and definitions differ and must not be averaged or represented as Roblox-specific results. See [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]].
+
+
+## 2026 discovery-algorithm update incorporated
+
+A new official-source refresh documents Roblox's June 2026 expansion of Recommended for You measurement from 7 to 28 days, the published hierarchy of discovery signals, and the October 12, 2026 measurement-pipeline change. The retention plan now includes a platform measurement-break annotation, event taxonomy, diagnosis matrix and experiment discipline. See [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]].
+
+Research caution: do not equate session length with enjoyment, do not optimize for opaque algorithm weights at the expense of player trust, and do not treat platform-wide measurement changes as game-specific performance changes.
