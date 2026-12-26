@@ -118,3 +118,8 @@ Added [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Scr
 ### Research continuation — competitor update/creator evidence refresh
 
 Added [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh]] and indexed it in Deep Research Navigation. The refresh uses current Roblox experience-page snapshots for five direct comparators and one official verified studio devlog. Existing Research/83/94/96 baselines were checked first; the new note adds a delta rather than duplicating the Top 50 or creator sample. Remaining creator and shop/catalog gaps are preserved.
+
+
+### P1 trusted interaction, hazard and communication contracts
+
+Updated the existing TrustedInteractionAdapter and MapHazardService ownership references, and added [[API Contracts/PingService - API Contract]]. ThreatService now routes environmental effects to MapHazardService, character effects to CombatService and structure damage to ShelterService. Generic item-use remains disabled until an approved item-effect owner exists.
