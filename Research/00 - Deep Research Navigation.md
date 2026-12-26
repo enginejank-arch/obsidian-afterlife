@@ -120,3 +120,6 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 
 - [Research/98 — V1 map encounter beat sheets and threat counterplay](https://github.com/enginejank-arch/Afterlife/blob/main/Research/98%20-%20AFTERLIFE%20V1%20Map%20Encounter%20Beat%20Sheets%20Objective%20Pacing%20and%20Threat%20Counterplay.md)
+
+
+- [Research/99 — Ordered V1 readiness gates and human playtest entry](https://github.com/enginejank-arch/Afterlife/blob/main/Research/99%20-%20AFTERLIFE%20Ordered%20V1%20Readiness%20Gates%20Dependency%20Register%20and%20Human%20Playtest%20Entry%20Criteria.md)
