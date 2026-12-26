@@ -76,3 +76,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[30 - Repository Research Library and Verification Gate Alignment]] — reviewed the game's research source inventory and future KPI/playtest framework; separates deferred testing plans from current authorization and defines evidence-status governance.
 
 - [[31 - Receipt Grant Schema and Profile Ledger Integrity Static Review]] — strict product grant schema, receipt fingerprint/replay integrity, lost exception diagnostics, malformed dynamic profile ledger entries, and exact session/worker fencing.
+
+- [[32 - Research-to-Product Hypothesis Matrix and Deferred Design Priorities]] — maps Roblox/TikTok research themes to Afterlife's asymmetric survival loop, mobile UX, social continuity, retention, ethical monetization, and creator distribution; all remain hypotheses and gated future work.
