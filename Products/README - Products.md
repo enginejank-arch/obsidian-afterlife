@@ -27,6 +27,8 @@ This folder contains product proposals and production planning. A proposal, port
 
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Emergency Infrastructure and Evacuation Route Model Batch 013]] — design-only modular emergency power, communications support, flood/drainage, evacuation route repair and midground lookout model families; no meshes or Roblox imports created.\n\n- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Understory Flora and Forest Floor Model Batch 014]] — design-only modular understory plants, forest-floor/root dressing, tree-base transitions and non-interactive natural storytelling props; no meshes or Roblox imports created.
 
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Underground Facility Structural and Utility Model Batch 015]] — design-only modular underground corridor structure, descent transitions, nonfunctional utility/drainage dressing and facility threshold identity; no meshes or Roblox imports created.
+
 ## Validation and evidence
 
 - [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]] — shared traceability contract linking evidence, player problem, product scope, metrics, guardrails and promotion gates.
