@@ -52,3 +52,8 @@ PlayerProfileSessionService listens to PlayerAdmitted in MatchPlace. MatchRuntim
 
 src/server/Services/MatchArrivalService.lua
 src/match/MatchPlaceBootstrap.server.lua
+
+
+## Lifecycle cancellation addendum — static review 2026-12-26
+
+The current implementation can yield inside backend admission and resume after Destroy. A future source correction must give every admission worker a captured lifecycle generation/token, invalidate it during Destroy, and re-check it after every yielding backend operation and immediately before setting admission attributes or firing PlayerAdmitted/RosterCompleted. Delayed retry callbacks must carry the same token. No event may be published after teardown. See `04 - Research/19 - Admission Profile and Objective Graph Static Review.md` (ARRIVAL-002). This is a design requirement only; source was not changed.
