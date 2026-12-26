@@ -110,3 +110,24 @@ Required event consumers must be connected before MatchArrivalService starts:
 Current source only forwards PlayerRemoving to MatchService after _started is true. The future runtime must record pre-start roster loss, invalidate the current lifecycle generation, and enter the approved abort/return path rather than waiting indefinitely or silently shrinking the roster.
 
 Every yielding initialization stage revalidates exact roster Player instances, profile lease readiness and MatchId/context revision. A stale async task cannot commit Active after abort/destroy. RosterCompleted remains separate from ProfileLoaded, MatchRuntimeReady and Active.
+
+
+---
+
+## Exact current source lifecycle gap audit — proposed revision 1.2
+
+**Status:** Proposed; owner approval pending.
+
+Static source inspection of MatchRuntimeService.lua confirms:
+- Current constructor requires only Players, MatchArrivalService, ProfileSessionService and MatchService. It does not receive MatchResultsRepository/MatchResultsService, ReturnToHubCoordinator, ShutdownCoordinator, MapLoader, RoleService, ObjectiveService or other gameplay dependencies directly.
+- Start subscribes to RosterCompleted, ProfileLoaded and PlayerRemoving, but PlayerRemoving is forwarded to MatchService only after _started is true.
+- A roster member leaving after RosterCompleted but before every profile is loaded can leave _allProfilesLoaded false indefinitely; no pre-start departure event changes lifecycle state.
+- Startup retries use a hard-coded task.delay(5) and no approved deadline/backoff configuration.
+- Non-retryable initialization/start failure kicks the locked roster; it does not persist an immutable AbortedPreStart result or per-player ReturnLedger obligations.
+- Destroy disconnects event connections and clears them, but does not invalidate an explicit lifecycle generation or ask partially initialized MatchService/map/objective services to clean up.
+- The async task spawned by _tryStart does not revalidate _destroyed/lifecycle generation immediately before committing _started=true. A late completion can race shutdown/destroy.
+- No explicit MatchRuntimeReady acknowledgement exists; current code directly calls MatchService.InitializeMatch/StartMatch once all profiles are loaded.
+
+The target contract requires lifecycle generation/cancellation, pre-start roster-loss handling, a durable abort/result + return path, post-yield roster/profile revalidation, and cleanup of partial initialization. MatchResultsRepository is the proposed durable owner of Result + RewardPlan + GrantDeliveryLedger + ReturnLedger; a separate RewardOutboxRepository is not the V1 authority.
+
+The hard-coded five-second retry and Kick-only failure path are current source behavior, not approved production policy.
