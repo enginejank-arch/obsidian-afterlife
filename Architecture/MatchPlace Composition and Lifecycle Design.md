@@ -292,3 +292,22 @@ These are future proposals, not V1 commitments:
 - [ ] Production approval.
 
 AFTERLIFE — One match owner, one durable outcome, one recoverable reward per player.
+
+
+---
+
+## Deeper source reconciliation — durable reward, roster loss and result ordering (2026-12-26)
+
+See [[Disconnected Reward Outbox and Profile Reconciliation Design]] for the complete proposed protocol.
+
+New verified details:
+- MatchRuntimeService does not handle PlayerRemoving before `_started`; a departure after roster completion but before profile readiness can strand startup.
+- The current MatchService → RewardService call supplies a mutable snapshot, not a finalized MatchResultsService result.
+- PlayerDataService's duplicate reward transaction path checks transaction type but not the original grant payload. Stable identity must include RewardDefinitionVersion and a canonical payload fingerprint; a changed payload is Conflict.
+- PlayerDataService has no explicit per-user serialized request queue across concurrent callers. Current Roblox player-data guidance recommends ordered per-key requests, bounded retries and jitter.
+
+Recommended design for owner approval: a durable per-participant RewardOutboxRepository records obligations independently of live profile sessions. PlayerDataService remains the sole profile writer and applies each grant under the current session lease. A dispatcher acknowledges only after the profile delta and fingerprint tombstone are durable. The two-key protocol is replay-safe, not cross-key atomic.
+
+Recommended MatchPlace order: construct all dependencies; start profile-session, outbox-dispatcher and runtime consumers; start monetization; start MatchArrivalService last. Shutdown should persist result/grant obligations and drain receipts/returns before profile release. Owner policies for pre-start roster loss, partial roster, disconnect outcome, return fallback and retention remain unresolved.
+
+Current platform research is expanded in source [Research/51](https://github.com/enginejank-arch/Afterlife/blob/main/Research/51%20-%20AFTERLIFE%20Durable%20Reward%20Outbox%20and%20MatchPlace%20Lifecycle%20Reconciliation.md). No Lua source, tests or runtime artifacts were changed or executed.
