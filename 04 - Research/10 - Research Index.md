@@ -37,4 +37,4 @@ The initial audit's statement that the game repository was empty describes the a
 - Accessibility and localization.
 - Moderation/admin and incident response.
 - Economy balance, pricing, and monetization compliance.
-- Detailed product decision closure for V1.
+- Detailed product decision closure for V1.\n- [[14 - Fresh Static Architecture Review]] — current MatchPlace integration, lease, disconnect, startup cancellation, cleanup, receipts, Roblox discovery/chat, and TikTok SDK findings.\n
