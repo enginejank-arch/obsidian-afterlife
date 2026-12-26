@@ -271,3 +271,29 @@ Official platform sources:
 - https://create.roblox.com/docs/reference/engine/classes/DataModel
 
 No implementation, testing or runtime execution performed.
+
+
+---
+
+## Source lease, ordered queue and grant fingerprint reconciliation — proposed revision 1.1
+
+**Status:** Proposed; owner approval pending.
+
+Current source PlayerDataService persists SessionLock.JobId + ExpiresAt only, captures time before yielding UpdateAsync, has no per-UserId FIFO queue, and uses reward/receipt tombstones without canonical payload fingerprints. The source also retries direct UpdateAsync requests with fixed waits.
+
+The target protocol requires:
+- JobId + unique LeaseToken + LeaseGeneration + AcquiredAt + ExpiresAt + ProtocolVersion.
+- LeaseToken generated once outside UpdateAsync and reused across retries of that acquisition.
+- Current time evaluated inside every non-yielding transform.
+- Exact Player instance + JobId + LeaseToken + LeaseGeneration + unexpired lock checked for every mutation, renewal and release.
+- No same-JobId reacquisition of an unexpired lock without a new approved session decision.
+- One per-UserId FIFO queue spanning acquisition, migration, mutations, receipts, rewards, spends, renewal, save, retry, cache publication and release.
+- Retries remain inside the active queue item; cache publication is ordered.
+- Reward GrantId and PurchaseId use separate canonical payload fingerprints and definition/catalog versions.
+- Same ID/same fingerprint returns AlreadyApplied; same ID/different fingerprint returns Conflict.
+- Offline participant rewards are applied only through a future valid profile lease using RewardOutboxDispatcher; never by bare UserId after release.
+- PlayerProfileSessionService departure/shutdown release is coordinated through one ShutdownCoordinator.
+
+Legacy JobId-only locks require a controlled old-writer drain/compatibility barrier; new token-aware code cannot fence old writers that ignore LeaseToken. Exact lease, queue, retry, retention and shutdown values remain owner decisions.
+
+See [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]].
