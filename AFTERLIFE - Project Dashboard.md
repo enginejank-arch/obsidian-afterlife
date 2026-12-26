@@ -907,3 +907,8 @@ Added [[Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transf
 ## 2026-12-26 — P1 map manifest and catalog reconciliation
 
 Added [[Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] and [[API Contracts/MapManifestCompiler and Catalog Registry - API Contract]]. Reconciled the existing Research/91 YAML drafts with current MapLoader/ObjectiveService runtime expectations and Resource/Crafting/Shelter/Threat contracts. Candidate kit/buildable identifiers and missing item definitions are recorded as unresolved; numeric values, assets and IDs remain unmodified.
+
+
+## 2026-12-26 — P1 client remote protocol exactness
+
+Added [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] and proposed Match Client and Remote Protocol contract revision 1.1. It separates client RequestId from server OperationId, defines response statuses and revision-bound snapshots, and maps recovery behavior across the existing 17 screen specifications. Client/shared source remains absent and unmodified.
