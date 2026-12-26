@@ -732,3 +732,7 @@ Product effect: existing 12 visual/audio product IDs remain the portfolio. Resea
 Retention evidence effect: daily and weekly cohort definitions, same-first-play D1/D7/D30 interpretation, maturity rules, DAU/MAU and acquisition-source separation were refreshed in the retention atlas. **Actual AFTERLIFE D1/D7/D30, cohort tables and role/device/party retention remain Unknown / not measured.** Public platform statistics and popularity proxies are not private game retention data.
 
 Execution boundary unchanged: design and documentation only. No tests, playtests, Roblox Studio execution, implementation, agent deployment or deployment to production occurred or is authorized by this update.
+
+
+## Q3 2026 research refresh
+Added [[Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]] to the research navigation. The update refines acquisition-source cohort separation and input/device transition requirements for existing visual/audio product candidates. Roblox public metrics remain external context; AFTERLIFE D1/D7/D28/D30 remains Not measured. No duplicate product entries or implementation authorization were created.
