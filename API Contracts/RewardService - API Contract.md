@@ -212,10 +212,10 @@ The future API must accept only a finalized immutable Result + RewardPlan and mu
 RewardService must create durable per-player grant obligations from the immutable finalized Result + RewardPlan. It must not rely on the live Player or profile session remaining present until grant completion.
 
 - CreateOrGet grant obligations in MatchResultsRepository's immutable RewardPlan using stable GrantId and canonical PayloadFingerprint.
-- RewardOutboxDispatcher applies only through PlayerDataService under the current valid profile lease.
+- RewardService's dispatcher applies only through PlayerDataService under the current valid profile lease.
 - PlayerDataService commits profile delta + GrantId/fingerprint tombstone in one profile-key update.
-- Outbox marks Applied only after profile-side durable confirmation.
-- If profile commit succeeds but outbox acknowledgement is uncertain, replay the same GrantId/fingerprint; the profile returns AlreadyApplied.
+- MatchResultsRepository marks GrantDeliveryLedger Applied only after profile-side durable confirmation.
+- If profile commit succeeds but the aggregate ledger acknowledgement is uncertain, replay the same GrantId/fingerprint; the profile returns AlreadyApplied.
 - Departed/offline participant obligations remain Pending until a future valid profile session.
 - Match-earned GrantId remains separate from purchase PurchaseId.
 
