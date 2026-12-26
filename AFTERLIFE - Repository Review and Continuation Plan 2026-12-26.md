@@ -426,3 +426,59 @@ No source modules were authored. No tests, Studio execution, playtests or deploy
 ### Execution boundary
 
 No Lua source implementation, tests, playtests, Roblox Studio execution, deployment or production operations were performed. No claim of operational v1 or monetization readiness is made. Continue using the repository as the authoritative project source and preserve every future idea in the vault.
+
+
+---
+
+## 13. Continuation review — current repository state reconciliation
+
+**Review date:** 2026-12-26  
+**Branch:** `main`  
+**Work performed:** Obsidian-vault-only review and documentation status reconciliation. No external sources were used for this review.  
+**Execution boundary:** No tests, playtests, Roblox Studio execution, runtime implementation or deployment.
+
+### 13.1 Confirmed repository state
+
+- The connected repository is `enginejank-arch/obsidian-afterlife`; `main` is the default branch. The repository also contains `research/phase-1-foundation`.
+- The latest project documents identify AFTERLIFE as a Roblox asymmetric multiplayer survival-horror experience with The Forgotten Valley (player-controlled environmental disaster) and The Hollow Forest (player-controlled monster).
+- The project remains design-approved / implementation-pending. The reviewed root tree contains project overview, game design, architecture, API Contracts and Research material; no Source Code directory was present in the reviewed tree.
+- The repository contains a current continuation review, project dashboard, match gameplay readiness contract, Roblox platform architecture document, and API contracts for ResourceService, ThreatService, RewardService, ShelterService and CraftingService.
+- Those service contracts are proposed design artifacts. Their presence does not establish that corresponding Lua modules exist or work.
+
+### 13.2 Correction to prior continuation wording
+
+The earlier continuation queue described ResourceService, ThreatService, RewardService, ShelterService and CraftingService contracts as missing. Direct review confirms that proposed contracts for all five now exist. The dashboard has been updated to reflect this. Their remaining work is contract reconciliation and authored content/configuration, not initial contract creation.
+
+### 13.3 Current highest-priority design work
+
+1. **Persistence/economy ownership reconciliation:** compare PlayerDataService, InventoryService, Bootstrap, EconomyService and ReceiptHandler contracts. Resolve the single owner for profile writes, earned currency, paid currency, receipt grants, entitlements and durable grant history. Keep purchase receipt idempotency separate from match reward idempotency.
+2. **Atomic inventory transaction boundary:** CraftingService requires atomic input consumption/output grant; ResourceService requires idempotent inventory grant after node claim; ShelterService requires a safe craft-to-placement handoff. Reconcile all three against the actual InventoryService API before defining implementation-ready signatures.
+3. **Match result and return recovery:** specify immutable result persistence, reward grant completion/recoverability, per-player return state, partial return failures and restart reconciliation without allowing a return failure to rewrite the match result.
+4. **Map manifests and objective graphs:** author versioned manifests for both maps, including required/optional services, objective dependencies, resource nodes, shelter regions, threat archetype/ability registry, escalation schedule, final objective and extraction rules. Keep numeric balance unapproved until explicitly authored and approved.
+5. **Readiness integration:** reconcile each domain service's readiness tuple, context revision, failure reason and cleanup contract with MatchService and MatchPlaceBootstrap. MatchService remains the sole match-phase owner.
+6. **Open owner decisions:** do not select policy values for closed-lobby retention, notification shutdown, empty-open-lobby behavior, partial-roster recovery, durable match-record retention, PlaceIds, V1 monetization catalog/pricing or private-server scope without owner approval.
+
+### 13.4 Contract-specific gaps surfaced by this pass
+
+- CraftingService explicitly depends on an atomic InventoryService transaction API; the contract says this must be reconciled before implementation.
+- ResourceService's claim/grant/commit sequence needs to be reconciled with the same inventory transaction/idempotency model.
+- ShelterService's placement reservation and craft/inventory handoff still needs a single agreed commit/compensation protocol.
+- RewardService's durable grant protocol depends on PlayerDataService/EconomyService APIs that still require reconciliation.
+- Match Gameplay Integration and Readiness Contract still lists the match result/return-to-hub contract, map manifests/objective graphs and owner decisions as open.
+- The approved project dashboard and individual contracts must continue to distinguish proposed, authored, reviewed, tested and production-approved states. Under the current directive, testing and production approval remain out of scope.
+
+### 13.5 Future ideas — preserve as proposals, not requirements
+
+- A single transaction-sequence diagram shared by resource collection, crafting, shelter placement and match rewards, showing operation IDs, durable boundaries, retries and compensation ownership.
+- A versioned economy/catalog decision record that separates earned currency, purchased currency, cosmetic entitlements and match-local inventory.
+- A match-return incident ledger keyed by MatchId and UserId, with independently recoverable result, reward and return states.
+- A map-manifest authoring checklist that cross-links objective graph nodes, resource regions, shelter build regions, threat ability IDs, audio/lighting profiles and accessibility cues.
+- A dependency/readiness matrix generated from the authored contracts, while retaining the Markdown contracts as the source of truth.
+
+These ideas are additions for later evaluation only. Existing ideas and unresolved decisions must not be removed.
+
+### 13.6 Immediate next artifact
+
+The next design artifact should be an **Inventory, Progression and Economy Ownership Reconciliation** document. It should compare the existing PlayerDataService, InventoryService, EconomyService, ReceiptHandler, RewardService, CraftingService, ResourceService and ShelterService contracts; identify conflicting or underspecified APIs; propose one-way ownership and transaction boundaries; and list owner decisions separately. Do not author Lua runtime modules, run tests, open Studio or deploy under the current no-implementation directive.
+
+**Review outcome:** The project has moved beyond the initial five gameplay service contracts. The next bottleneck is cross-service transaction and persistence coherence, followed by content manifests and terminal match recovery. No runtime code was implemented or tested in this review.
