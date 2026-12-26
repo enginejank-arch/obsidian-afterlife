@@ -116,3 +116,8 @@ A subsequent game-repository commit advanced main to `f35faf6f6b5dda50278cda1ff3
 The current game main head is `f35faf6f6b5dda50278cda1ff324f2f659c45b1b`; its latest commit changes only Research/20. The recursive inventory remains 46 tracked files (README, two Rojo mappings, two bootstraps, 19 server services, 22 research docs); no map models/manifests, UI/client source, or new gameplay services were added.
 
 Research/40 and the MapLoader API Contract define design-only acceptance evidence for map package schema/version/fingerprint, 11-survivor plus one-threat capacity, objective graph budgets/reachability, failure propagation, final-escape cardinality, resource/shelter schemas, and trusted interaction adapters. These are Designed requirements only. Actual map content remains Unverified and not platform-integrated. Proposed graph limits are unapproved. No source implementation, validator, Studio, tests, runtime observation, playtesting, publishing, or deployment occurred. The human playtest gate remains closed; V1 remains incomplete and not monetized.
+
+
+## Role-history recovery evidence addendum — Wave 24 — 2026-12-26
+
+Research/41 and the RoleHistoryStore API Contract define design-only controls for the durable two-key role selection saga. New ROLE-008 and ROLE-009 cover permissive malformed-record normalization and operations resuming after service destruction. Existing ROLE-005 is refined with ClaimToken/ClaimGeneration fencing; ROLE-006 requires independent Pending-claim discovery; ROLE-002 requires terminal MatchId uniqueness evidence instead of immediate deletion. RoleHistoryStore/RoleService remain Source-authored, not Integrated into MatchPlace, and Operationally unverified. No implementation or tests were performed.
