@@ -233,3 +233,12 @@ See 04 - Research/17 - Role Assignment and History Static Review.md. No source c
 - [ ] TRANSFER-001: process-local coordinator watchers and no restart enumeration remain recovery gaps.
 
 See `04 - Research/18 - Match Runtime Reward and Monetization Static Review.md`. No source code changes, tests, Studio, runtime execution, deployment, or playtesting were performed.
+
+### Admission, profile lifecycle, and objective graph review — 2026-12-26
+- [ ] ARRIVAL-002: in-flight MatchArrivalService admission worker can resume after Destroy and publish to destroyed events.
+- [ ] SESSION-002: UserId boolean loading marker can be cleared by an older reconnect worker; use generation/token ownership bound to Player instance.
+- [ ] OBJ-002: objective RequiredPlayers is not bounded by admitted roster size.
+- [ ] OBJ-003: failed prerequisites do not resolve dependent objectives; define recursive failure/alternate branch/recovery behavior.
+- [ ] OBJ-004: objective graph permits zero or multiple final-escape objectives; define per-map win-condition cardinality.
+
+See `04 - Research/19 - Admission Profile and Objective Graph Static Review.md`. Contracts and integration design updated; no game source code was changed.
