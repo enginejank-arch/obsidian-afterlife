@@ -119,10 +119,10 @@ Requirements:
 4. Validate player eligibility.
 5. Validate match capacity.
 6. Validate the selected map and approved destination PlaceId.
-7. Generate a server-side unique MatchId.
-8. Generate a server-side ReservedServerId using HttpService:GenerateGUID(false).
-9. Persist the prepared match record before launch is permitted.
-10. Return the prepared match.
+7. Generate a server-side unique StartAttemptId and MatchId.
+8. Generate a server-side TransferId and ReservedServerId using HttpService:GenerateGUID(false).
+9. Persist the prepared match record through MatchRecordRepository before launch is permitted.
+10. Return the canonical prepared match.
 
 The backend must use the authoritative server-side roster, not client-provided player lists.
 
@@ -140,7 +140,7 @@ Every preparation must use the exact key:
 
 "(lobbyId, startToken)"
 
-Repeated requests with the same key must recover the original preparation result rather than generate a second MatchId or ReservedServerId.
+Repeated requests with the same key must recover the original preparation result rather than generate a second StartAttemptId, MatchId, TransferId or ReservedServerId.
 
 Different start tokens must be treated as different start attempts.
 
