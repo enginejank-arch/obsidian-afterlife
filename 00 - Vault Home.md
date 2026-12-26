@@ -19,7 +19,6 @@
 10. [[Research/00 - Deep Research Navigation]]
 11. [[Always follow this rule no matter what]]
 12. [[Templates/README - Templates]]
-11. [[Always follow this rule no matter what]]
 
 ## Navigate by purpose
 
@@ -30,6 +29,10 @@
 | Game registry | [[Games/README - Game Portfolio]] |
 | Shared systems and adoption | [[Shared Systems/README - Shared Systems Registry]] |
 | Project 001 design and requirements | [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]] |
+| Architecture authority and source reconciliation | [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] |
+| Research evidence and synthesis authority | [[Research/00 - Research Authority and Evidence Map]] |
+| Product and asset lifecycle authority | [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] |
+| Client UI/HUD state authority | [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]] |
 | Project 001 architecture and APIs | [[Architecture/README - Architecture]] · [[API Contracts/README - API Contracts]] |
 | Art, audio, client, code and asset production | [[AFTERLIFE - Creative Production & Code Index]] |
 | Research and evidence | [[Research/00 - Deep Research Navigation]] |

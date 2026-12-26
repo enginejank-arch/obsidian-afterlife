@@ -63,17 +63,17 @@ Future projects are registered under [[Games/README - Game Portfolio]].
 
 | Domain | Canonical vault home | Source boundary |
 |---|---|---|
-| Lobby, matchmaking, match lifecycle, transfer | [[Architecture/README - Architecture]] and [[API Contracts/README - API Contracts]] | Project 001 `src/` |
+| Lobby, matchmaking, match lifecycle, transfer | [[Architecture/README - Architecture]], [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] and [[API Contracts/README - API Contracts]] | Project 001 `src/` |
 | Persistence, profile leases, records, rewards | Architecture and API contract indexes | Project 001 `src/` |
 | Inventory, resources, crafting, shelter | API Contracts and current gameplay architecture | Implementation gaps remain |
 | Combat, survivor state, threat, objectives, escape | API Contracts and game design | Implementation gaps remain |
 | Results, reward delivery, return | API Contracts and lifecycle architecture | Implementation gaps remain |
-| Client, HUD, input, accessibility | [[Design/Client/README - Client Experience]] | Prototype/design only unless integrated |
+| Client, HUD, input, accessibility | [[Design/Client/README - Client Experience]] and [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]] | Prototype/design only unless integrated |
 | Maps, manifests, hazards and objective graphs | Architecture and asset catalogs | Authored runtime map assets incomplete |
 | Art and models | [[Art/README - Art and Models]] | Written specifications are not generated meshes |
 | Audio | [[Audio/README - Audio Design]] and [[Code/Audio/README - Audio Code]] | Prototype code remains distinct from runtime |
-| Products and monetization | [[Products/README - Products]] and economy contracts | Empty catalogs/IDs in reviewed baseline |
-| Research and analytics | [[Research/00 - Deep Research Navigation]] | Hypotheses are not measured private outcomes |
+| Products and monetization | [[Products/README - Products]], [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] and economy contracts | Empty catalogs/IDs in reviewed baseline |
+| Research and analytics | [[Research/00 - Deep Research Navigation]] and [[Research/00 - Research Authority and Evidence Map]] | Hypotheses are not measured private outcomes |
 
 ## 6. Production and code
 
