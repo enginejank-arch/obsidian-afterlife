@@ -170,15 +170,16 @@ Role assignments are generated and validated through RoleService after the admit
 
 Requirements:
 
-1. Validate match data.
-2. Validate roster size.
-3. Validate unique UserIds.
-4. Validate map identifier.
-5. Confirm exactly one threat.
-6. Confirm all remaining players are survivors.
-7. Initialize match state.
-8. Initialize timers.
-9. Enter the Lobby phase.
+1. Validate match data and durable transfer-completion confirmation.
+2. Validate that every roster Player is connected and was admitted by MatchArrivalService.
+3. Validate roster size is between 8 and 12.
+4. Validate unique UserIds.
+5. Validate the map identifier.
+6. Call RoleService:AssignRoles(players, mapId, matchId).
+7. Validate the returned assignments contain exactly one map-appropriate threat and all remaining players as survivors.
+8. Reject initialization if RoleService returns an incomplete, duplicate or conflicting assignment.
+9. Initialize match state and timers.
+10. Enter the Lobby phase.
 
 The match must not begin with an incomplete or invalid roster.
 
