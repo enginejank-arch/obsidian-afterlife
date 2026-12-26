@@ -893,3 +893,22 @@ Added source Research/69 and updated the InventoryService, ResourceService, Craf
 Numeric item/stack/weight limits, resource yields/respawns, recipe costs/timings, shelter reservation TTL and structure balance remain open owner-controlled values.
 
 **Boundary:** contract/design updates only; no source implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting.
+
+
+---
+
+## 2026-12-26 — Combat, threat, objective and map runtime design
+
+Added source Research/70 and the vault EscapeCoordinator contract. Refined CombatService/SurvivorStateService exact status tuples, ThreatService ability/effect routing, ObjectiveService extraction readiness versus individual escape, and map manifest compilation into current runtime hierarchy.
+
+Fresh source findings include missing server-side world interaction validation in ObjectiveService, fixed interaction ledger caps, missing dependency failure propagation, team-level final escape boolean and no canonical participant state owner. MapLoader's exact required template hierarchy is documented; no map templates exist.
+
+P1 remaining order:
+1. CombatService/SurvivorStateService and EscapeCoordinator contract approval.
+2. Threat ability effect adapters and map-specific effect routing.
+3. Trusted objective interaction adapter and dependency-failure handling.
+4. Exact map manifests and map assets, preserving numeric tuning as owner-approved data.
+5. Client combat/extraction HUD and accessibility integration.
+6. Monetization/operations follow-through and Top 50 competitor evidence audit.
+
+**Boundary:** design/contract updates only. No source implementation, tests, playtests, Studio/runtime execution, publishing or deployment.
