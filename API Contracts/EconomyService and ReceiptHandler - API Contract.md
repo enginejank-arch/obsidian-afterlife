@@ -223,4 +223,4 @@ Same PurchaseId/same fingerprint returns AlreadyApplied. Same PurchaseId with ch
 
 Use exactly one receipt registration model per server process. ProcessReceipt and BindReceiptHandler must not create duplicate grant paths for the same ProductId. The catalog remains empty until real Creator Hub IDs and approved grant definitions exist.
 
-See [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]].
+See [[../Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]] for the current proposed profile/receipt/lease boundary.

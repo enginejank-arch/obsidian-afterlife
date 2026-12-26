@@ -327,7 +327,7 @@ No reward, disconnect, profile retention, timeout or partial-roster policy is se
 
 ## Durable reward and pre-start roster lifecycle addendum — 2026-12-26
 
-The proposed composition graph now includes MatchResultsRepository, MatchResultsService, RewardService grant delivery and ReturnToHubCoordinator. The separate RewardOutboxRepository is a future materialization alternative only. Construction order and consumer-before-producer subscription order are recorded in [[Disconnected Reward Outbox and Profile Reconciliation Design]].
+The proposed composition graph now includes MatchResultsRepository, MatchResultsService, RewardService grant delivery and ReturnToHubCoordinator. The separate RewardOutboxRepository is a future materialization alternative only. Canonical startup and consumer-before-producer order are recorded in [[../Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] and [[../Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]].
 
 Important correction to readiness coverage: MatchRuntimeService currently forwards PlayerRemoving only after `_started` is true. A roster member leaving after RosterCompleted but before every profile is loaded can leave the runtime waiting indefinitely. Add an explicit pre-start roster-loss state and owner-approved policy; do not silently reduce the roster or invent a timeout.
 
