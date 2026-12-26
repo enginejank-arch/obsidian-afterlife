@@ -16,6 +16,7 @@
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Floodwater Surface and Shoreline Transition Model Batch 020]] — seven proposed 3D model families for shoreline transitions, flooded street edges, static debris, vegetation, flood residue, water-surface breakup and drainage exteriors.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Civic and Commercial Frontage Model Batch 021]] — seven proposed model families for modular street façades, awnings, blank signage, closed shutters, display shells, fixtures and weathered trim; map/owner approval pending.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Weather Phase Visual Transition Asset Batch 022]] — eight proposed visual asset families for storm-cloud silhouettes, restrained rain, roof runoff, damp materials, low-density mist, wind accents, optional lightning presentation and accessibility fallbacks; written specs only.
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Warm Shelter and Cold Exterior Lighting Asset Batch 023]] — seven proposed lighting-art asset families for warm shelter pools, cool exteriors, doorway transitions, practical fixtures, window spill, landmark restraint and accessibility review; written specs only.
 
 ## 3D model families
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Character Model Generation Batch 004]]
