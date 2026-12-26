@@ -51,3 +51,9 @@ Cosmetic-first monetization. Do not sell combat power, survivor advantage, threa
 `GrantPurchase` currently treats an existing PurchaseId as a duplicate when ProductId matches, but the durable receipt record does not bind the committed grant payload or catalog version. Define an immutable canonical grant fingerprint and catalog version on first fulfillment. A replay is duplicate success only when PurchaseId, ProductId, and grant identity all match; mismatches must surface a durable operator-visible conflict and must never silently re-grant. See `04 - Research/21 - Profile Lease and Transaction Idempotency Static Review.md` (MON-003).
 
 MonetizationCatalog remains intentionally empty. Receipt infrastructure must not be described as active monetization until real product/pass IDs, approved grants, entitlement application, purchase UX, and operational receipt reconciliation exist. No source changes or tests were performed.
+
+
+## Static review addendum — 2026-12-26 (research 31)
+
+The current product grant validator checks Currency, Experience, and CosmeticId but does not reject unknown fields. PlayerDataService:GrantPurchase applies those three fields and does not apply Stats, unlike GrantRewardTransaction. A future product grant containing Stats can therefore pass catalog validation while its declared benefit is silently omitted. Define one strict, versioned schema shared by catalog validation and fulfillment; reject unsupported fields before startup, or implement an explicitly approved atomic Stats grant. Extend MON-003 so the receipt records a canonical grant fingerprint and catalog revision. Also distinguish pcall exceptions from ordinary grant rejections: ProcessReceipt currently logs the third pcall return value, which is nil when the protected call throws and the error is in the second return value. See `04 - Research/31 - Receipt Grant Schema and Profile Ledger Integrity Static Review.md` (MON-004/MON-005).
+
