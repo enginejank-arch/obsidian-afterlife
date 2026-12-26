@@ -545,3 +545,10 @@ The latest trend, visual/audio and retention research is indexed in [[Research/0
 Added source [[76 - AFTERLIFE Horror Competitor Title Audit Batch 4 MeepCity Welcome to Bloxburg Work at a Pizza Place Natural Disaster Survival and Arsenal]] and appended the fourth dated batch to the vault database.
 
 Ranks 16–20 are accounted for. New audits: MeepCity, Welcome to Bloxburg, Work at a Pizza Place and Arsenal. Natural Disaster Survival reuses Research/74. Unique title-level coverage is now 18/50; 32 remain. Design implications include visible team jobs, low-friction social hub use, earnable shelter functionality, optional seasonal activities, transparent contribution rewards and no paid competitive power.
+
+
+## 41. Competitor Top 50 audit — batch 5 (curated ranks 21–25)
+
+Added source [[77 - AFTERLIFE Horror Competitor Title Audit Batch 5 RIVALS Blade Ball Evade Rainbow Friends and The Mimic]] and appended the fifth dated batch to the vault Top 50 database.
+
+Ranks 21–25 are accounted for. New audits: RIVALS, Blade Ball, Evade and Rainbow Friends. The Mimic reuses Research/74. Unique title-level coverage is now 22/50; 28 remain. Important fairness findings: RIVALS paid bundles include weapons; Evade's gifting meter converts Robux spend into event progress; Blade Ball has a very large secondary Developer Product count; Rainbow Friends Chapter 3 availability needs careful source disambiguation.
