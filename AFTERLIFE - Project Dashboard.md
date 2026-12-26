@@ -41,12 +41,12 @@ The source repository has a separate prototype library. Prototype code is not in
 
 ## 4. Vault organization and integrity
 
-- Current Vault inventory (main @ 6d460711c872ccaaa41f9da839f71c010ae8f39a): 356 tracked files / 318 Markdown documents / 38 SVG files / 0 Lua or Luau files across 14 top-level folders; 94 Research Markdown documents.
+- Current Vault inventory (main @ be6c47a4e3968d2530d9c366eb3d0edcc2374dfd): 356 tracked files / 318 Markdown documents / 38 SVG files / 0 Lua or Luau files across 14 top-level folders; 94 Research Markdown documents.
 - The 315-document pre-Wave-4 corpus has structural validation coverage through recursive 306-document baseline scans and targeted revalidation of later changes. Wave 4's 15 changed/new documents received targeted wiki-link validation (227 links checked); Wave 5's 15 changed files received targeted validation (437 links checked, zero broken or ambiguous). The complete 318-document corpus has not yet received a fresh full recursive scan.
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
 - Four API contract files now have normalized canonical filenames; their former double-period paths remain compatibility stubs. Five `Untitled` paths are also retained compatibility stubs with active backlinks. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]].
-- Semantic authority: Waves 1–5 findings are recorded; all 94 current Research Markdown documents have document-level dispositions, while the full 318-document semantic audit remains in progress. Current Git-tracked inventory is 356 files / 318 Markdown / 38 SVG. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
+- Semantic authority: Waves 1–6 findings are recorded; all 94 current Research Markdown documents have document-level dispositions, while the full 318-document semantic audit remains in progress. SA-029/SA-030 corrected residual reward ownership wording. Current Git-tracked inventory is 356 files / 318 Markdown / 38 SVG. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
 - External URL/asset reachability, factual freshness, complete per-document semantic review and live Obsidian inventory/sync remain open; structural path/link integrity is validated for the 315-document pre-Wave-4 baseline plus targeted validation of all 15 changed/new Wave 4 documents; a fresh full 318-document scan remains open.
 
 ## 5. Project 001 development order
@@ -125,3 +125,8 @@ Canonical P0-B/P0-E continuation: [[2026-12-26 P0-K Canonical Profile Lease Muta
 ## Wave 5 Research disposition
 
 All 94 current Research Markdown documents have document-level dispositions in [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] (92 pre-existing documents plus the two Wave 5 review artifacts). This does not complete claim-level evidence verification or the full-vault semantic audit.
+
+
+## Wave 6 architecture ownership reconciliation
+
+SA-029 and SA-030 corrected the remaining stale RewardService-calculates-rewards wording in the broad Match Gameplay Integration contract and Inventory/Progression ownership table. Current target: RewardPolicy calculates the immutable RewardPlan during MatchResultsService finalization; MatchResultsRepository persists the immutable result aggregate and grant/return ledgers; RewardService delivers persisted grant obligations through PlayerDataService. No reward amounts, eligibility thresholds, or pending owner decisions were changed. See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]] and [[Architecture/AFTERLIFE Vault-Wide Review Workboard]].
