@@ -102,7 +102,17 @@ Use `Unknown` or `TBD` instead of guessing. Record rejected ideas with rationale
 - Add dated appendices for new evidence; do not rewrite historical research as if it had always been known.
 - Record owner accept/reject decisions in [[Architecture/Design Reconciliation and Owner Decisions]].
 
-## 9. Current filing queue
+## 9. Subject indexes and templates
+
+- [[Audio/README - Audio Design]] and [[Code/Audio/README - Audio Code]] — audio design and executable prototypes.
+- [[Design/Client/README - Client Experience]] and [[Code/Client/UI/README - UI Code]] — UI/HUD specifications and screen code.
+- [[Code/Client/HUD/README - HUD Code]] — reserved HUD implementation section.
+- [[Code/Client/Animation/README - Client Animation Code]] — reserved client animation implementation section.
+- [[Art/README - Art and Models]] — model families and visual production.
+- [[Products/Generated Asset Packs/README - Generated Asset Packs]] — generated briefs, asset batches and animation prototypes.
+- [[Templates/Production Item Template]] — repeatable metadata and acceptance checklist for every new production item.
+
+## 10. Current filing queue
 
 - Reconcile legacy code files currently outside `Code/` with their canonical copies; check all internal links and require paths before retiring duplicates.
 - Complete the client UI/HUD code filing under `Code/Client/`.
