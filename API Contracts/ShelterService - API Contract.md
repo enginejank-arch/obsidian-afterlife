@@ -234,3 +234,10 @@ Keep placement and repair operations bounded and synchronous at the service boun
 - ApplyDamage(structureId, effectId, amount, damageType, context) -> status, structureSnapshotOrNil, reason.
 
 All mutation IDs are stable and payload-fingerprinted. A placement consumes one BuildableKit, never the raw ingredients already consumed by CraftingService. Compensation is issued only after the original consumption is definitively committed and structure creation definitively failed; uncertain outcomes are reconciled, never refunded speculatively.
+
+
+---
+
+## Placement/repair and trusted structure-effect boundary — proposed revision 1.3 — 2026-12-26
+
+Research/89 clarifies that ShelterService owns structure health/protection and CombatService owns character health/damage. ThreatService requests structure effects through server-owned ShelterService.ApplyStructureDamage; client damage amounts are never trusted. Placement consumes exactly one BuildableKit; uncertain placement is reconciled before compensation. Repair cost is atomic and structure revision commits once. ObjectiveService receives only committed ShelterPlaced/ShelterRepaired events.
