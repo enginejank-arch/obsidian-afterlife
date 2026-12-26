@@ -213,3 +213,30 @@ For the current 306-document / 344-file inventory:
 - Research and Generated Asset Packs master indexes: **complete coverage**.
 
 The full semantic authority/lifecycle review, external URL reachability, factual freshness and asset provenance remain open. Structural integrity is now substantially validated; semantic review is the next major workstream.
+
+## 14. Project-level governance register additions
+
+**Verified ref:** `main` at `5b9a190bc2e1647e966eee59fde2a700097db471` (26 December 2026), before this section was committed.
+
+Added two Project 001 governance/navigation records:
+- `Games/Project 001 - AFTERLIFE/Adopted Shared Systems.md` — records inherited portfolio governance foundations and explicitly leaves SH-004–SH-007 as candidates, not adopted technical systems.
+- `Games/Project 001 - AFTERLIFE/Decisions and Risks.md` — routes project decisions and risk domains to their canonical owner-decision, architecture and source-of-truth authorities without duplicating their contents.
+
+Added reusable templates:
+- `Templates/Game Shared-System Adoption Register Template.md`
+- `Templates/Game Decisions and Risks Index Template.md`
+
+Updated the Project 001 landing page, specification index, Games registry instructions and Templates index to use the new records/templates.
+
+The eight new or modified Markdown documents were rechecked:
+- **76 Obsidian wiki links:** zero unresolved, zero ambiguous.
+- **5 ordinary Markdown destinations:** zero unresolved local destinations.
+
+### Current inventory after governance additions
+
+- **348 tracked files**
+- **310 Markdown documents**
+- **14 top-level folders**
+- **10 root-level Markdown documents**
+
+The earlier full 306-document scans remain valid for their exact baseline. The eight changed/new documents were checked on the newer 310-document tree. A full semantic authority/lifecycle review remains open.
