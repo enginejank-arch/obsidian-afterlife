@@ -1,0 +1,93 @@
+# MatchRuntimeService — API Contract
+
+**Date:** 2026-12-26  
+**Status:** Design-only contract; current module exists but is not composed by MatchPlaceBootstrap.
+
+## 1. Responsibility
+
+MatchRuntimeService is the MatchPlace lifecycle coordinator. It consumes the durable completed roster, waits for every exact roster Player to be admitted and profile-loaded, initializes the gameplay graph, commits Active start, routes post-start departures to MatchService and coordinates pre-start abort/return.
+
+It does not own durable transfer records, profile storage, combat state, objective graphs, rewards or return persistence.
+
+## 2. Dependencies
+
+Required:
+- Players;
+- MatchArrivalService;
+- ProfileSessionService;
+- MatchService;
+- MatchResultsService;
+- ReturnToHubCoordinator;
+- ShutdownCoordinator;
+- Config/clock/logger;
+- optionally a durable MatchAttemptRepository interface for readiness/abort state.
+
+## 3. Start ordering
+
+MatchPlace bootstrap must:
+1. construct all services;
+2. start ProfileSessionService (subscribes PlayerAdmitted);
+3. start MatchRuntimeService (subscribes RosterCompleted, ProfileLoaded and PlayerRemoving);
+4. start result/return recovery consumers;
+5. start MatchArrivalService last.
+
+RosterCompleted may fire before PlayerAdmitted for the final player. Runtime must treat it as durable roster completion only and wait for ProfileLoaded.
+
+## 4. API
+
+- Start() -> Started | AlreadyStarted | ServiceUnavailable
+- OnRosterCompleted(matchRecord)
+- OnProfileLoaded(player, profile)
+- OnPlayerRemoving(player)
+- BeginAbort(reason, userId?)
+- RevalidateRoster(stage)
+- BeginInitialization(generation)
+- CommitActive(generation)
+- GetReadinessSnapshot()
+- BeginShutdown()
+
+All callbacks must be idempotent by MatchId and lifecycle generation.
+
+## 5. State model
+
+Match:
+WaitingForArrivals -> RosterComplete -> ProfilesLoading -> ReadyToInitialize -> Initializing -> ReadyToStart -> Starting -> Active
+Pre-active failure -> AbortingPreStart -> ReturnPending -> Closed
+Active match -> Results -> Returning -> Closed
+
+Participant:
+TransferPending -> Admitted -> ProfileLoading -> Ready
+Pre-start loss -> DepartedPreStart/ProfileFailed/ReturnPending/Returned
+Active loss -> ActiveDisconnected -> canonical SurvivorState/DisconnectPolicy state
+
+## 6. Pre-start roster policy
+
+Recommended default: AbortLockedRoster. Any departure, profile failure or readiness deadline expiry before Active freezes startup and aborts the entire locked roster. Do not silently shrink the roster. Reduced-roster continuation requires a new durable roster revision and owner approval. Reconnect grace is not assumed; it requires exact MatchId/reserved server/roster proof and a fresh profile lease.
+
+Abort writes an immutable AbortedPreStart result and per-player return obligations. It does not grant normal win/loss rewards. Consolation reward and exact deadlines require owner approval.
+
+## 7. Async safety
+
+- Revalidate all roster Player instances and profile leases before initialization.
+- Revalidate after every yielding dependency operation.
+- Use a lifecycle generation/cancellation token; Destroy/Abort invalidates stale async startup tasks.
+- Revalidate immediately before Active commit.
+- Before Active, PlayerRemoving transitions to abort; after Active, delegate to MatchService.
+- Startup errors clean partially initialized maps/objectives/roles and enter durable abort/return, not a bare Kick-only path.
+
+## 8. Return obligations
+
+ReturnToHubCoordinator owns durable ReturnId per UserId/MatchId/ResultId. It persists obligations independently of live Player objects, teleports only a currently connected exact Player, retries only that participant and confirms lobby arrival from durable state. Unknown teleport outcomes remain Pending. Departed players reconcile on next valid join.
+
+## 9. Status
+
+- [x] Current source event order and pre-start roster-loss gap documented.
+- [x] Proposed state model and abort policy documented.
+- [x] Bootstrap order specified.
+- [x] Return contract specified.
+- [ ] Owner approval of policy and timing.
+- [ ] MatchPlace bootstrap contract reconciliation.
+- [ ] Implementation separately authorized.
+- [ ] Testing separately authorized.
+
+No implementation or testing occurred.
