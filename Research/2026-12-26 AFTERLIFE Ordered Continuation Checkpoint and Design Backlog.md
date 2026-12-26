@@ -295,3 +295,8 @@ Added [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design 
 ## Progress update — P1 client/HUD/accessibility synthesis (2026-12-26)
 
 Added [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] and indexed it in the Deep Research Navigation and Architecture README. It consolidates the existing 17-screen UX specification, HUD system, client/shared protocol needs, input parity, accessibility, privacy and audio/animation cue integration. The absent src/client/src/shared source trees and vault-only AudioController prototype status remain explicit.
+
+
+## Progress update — P1 monetization and operations synthesis (2026-12-26)
+
+Added [[Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations Reconciliation]] and indexed it in the Deep Research Navigation and Architecture README. It refreshes current Roblox MarketplaceService receipt semantics, paid-random-item policy, analytics event limits, cohort measurement, privacy, support and kill-switch requirements. The monetization catalog remains empty and zero PlaceId sentinels remain unresolved; no IDs, prices or product entries were invented.
