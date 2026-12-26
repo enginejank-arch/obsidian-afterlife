@@ -225,3 +225,34 @@ Findings:
 - Only source/design review and authored documentation updates.
 - Human playtesting remains deferred until complete V1 is fully functional, operational, and monetized.
 - Every future source change must have its design/API contract and future ideas recorded in the vault.
+
+
+### STATIC-007 — Transfer launch claim can remain permanently ambiguous after process restart
+
+Files: `src/server/Services/MatchBackend.lua`, `src/server/Services/MatchCoordinator.lua`
+
+The backend writes `LaunchRequested` before calling TeleportAsync. Its reconciliation path treats that state as Pending rather than safely retryable. This is correct for avoiding duplicate full-roster launches when the prior process may already have called TeleportAsync, but a process crash after writing LaunchRequested and before calling TeleportAsync leaves no evidence that distinguishes "not yet called" from "call outcome unknown." The in-memory coordinator watcher is bounded and is lost on process restart.
+
+Design correction required:
+- Add an explicit durable launch-claim lease with owner JobId, claim generation, claimed-at, and expiry.
+- Separate "claim acquired", "teleport call entered", "teleport call returned", and "arrival observed" evidence.
+- Define conservative recovery for expired claims without duplicating already-arrived players.
+- Keep per-player arrival/failure records authoritative.
+- Add an operator-visible stuck-transfer state and reconciliation procedure.
+- Never blindly relaunch the entire roster after partial arrival.
+
+### STATIC-008 — Reward retry exhaustion leaves the match unresolved
+
+File: `src/server/Services/MatchService.lua`
+Functions: `ResolveMatch`, `_scheduleRewardRetry`
+
+When reward delivery fails, ResolveMatch stores `_pendingOutcome`, stops the phase timer, and schedules bounded retries. Once `RewardRecovery.MaxAttempts` is reached, the scheduler emits `RewardRecoveryExhausted` and returns without committing a terminal match phase or providing a durable operator recovery state. The match can remain stuck with a pending outcome and no active timer.
+
+Design correction required:
+- Persist an immutable pending settlement record keyed by MatchId.
+- Separate gameplay outcome finalization from reward delivery status.
+- Transition the match into an explicit settlement-pending/closed-to-gameplay state after the outcome is fixed.
+- Continue durable reward reconciliation outside the active match lifecycle.
+- Expose bounded diagnostics and an operator recovery path.
+- Do not duplicate reward grants; retain PlayerDataService transaction idempotency.
+
