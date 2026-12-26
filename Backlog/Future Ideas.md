@@ -169,3 +169,17 @@ Deferred concepts only; no implementation or testing authorized.
 - **Role candidate eligibility contract:** Align role selection with DisconnectPolicy, rejoin grace, and AI threat fallback decisions.
 
 Deferred design only; no implementation or testing authorized.
+
+## Runtime integrity and monetization operations — deferred design queue
+
+- **Match runtime lifecycle generation:** Every yielding startup worker captures a generation; teardown invalidates it, and every state-changing continuation checks it after yield boundaries. Define compensation when initialization partially succeeds before cancellation.
+- **Immutable reward settlement identity:** Persist outcome, policy version, participant, and canonical grant fingerprint with each reward transaction. A repeated transaction key with a different fingerprint must become a conflict, not a successful duplicate.
+- **Per-player settlement ledger:** Durable Pending/Granted/Conflict/OperatorReview state for each participant, with restart-safe retry scheduling and auditable terminal disposition.
+- **Receipt operations console:** Queue age, ProductId mapping, profile-lock waits, retry reason, durable grant state, and operator disposition for receipts remaining NotProcessedYet. Never expose receipt secrets.
+- **Cross-place entitlement contract:** One server-owned catalog and consistent entitlement evaluation across LobbyPlace and MatchPlace, including cache freshness and failure behavior.
+- **Bootstrap dependency manifest:** Machine-readable source of required services, policies, assets, configuration, and startup order; report missing dependencies before any approved integration work.
+- **Map content manifest:** Versioned map contract for spawn points, objective graph, role-specific assets, extraction conditions, resource markers, and required adapters.
+- **Objective adapter coverage ledger:** Track each objective action's server-side distance, line-of-sight, role, tool, cooldown, token, and state validation requirements.
+- **Transfer recovery discovery:** Durable enumeration/lease ownership for unresolved transfer records after source-server restart, with explicit ambiguous-teleport treatment and operator queue.
+
+These are design/backlog items only. They do not authorize new gameplay implementation or catalog activation.
