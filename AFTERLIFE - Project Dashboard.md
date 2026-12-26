@@ -266,3 +266,24 @@ See [[48 - AFTERLIFE V1 Completion Architecture Monetization and Release Gates]]
 ## 12. Competitor research continuation — 2026-12-26
 
 The platform research note now includes a dated spot audit of 99 Nights in the Forest, DOORS, Forsaken and Dandy's World, with source links, snapshot caveats and AFTERLIFE-specific design implications. This is not the completed Top 50 audit and does not establish competitor private retention or revenue. Continue the existing audit protocol rather than duplicating research already in the vault.
+
+
+## 14. Continuation update — GitHub source and research review (2026-12-26)
+
+Latest linked repositories reviewed:
+- Vault: `enginejank-arch/obsidian-afterlife`, `main`.
+- Source: `enginejank-arch/Afterlife`, `main`.
+
+New vault artifacts:
+- [[2026-12-26 AFTERLIFE Static Source and Contract Reconciliation]]
+- [[2026-12-26 AFTERLIFE Discovery and Receipt Evidence Refresh]]
+
+The highest-priority design bottlenecks are now:
+1. MatchPlace composition and full service readiness.
+2. MatchBackend versus MatchRecordRepository durable-record ownership.
+3. Immutable match result and reward idempotency alignment.
+4. Trusted objective/action adapter design.
+5. Complete versioned map content and gameplay catalogs.
+6. Receipt concurrency/recovery and monetization governance.
+
+The source still has no complete operational V1. No source code, tests, Studio execution, playtests or deployment were performed in this continuation update. Continue design/research only under the current owner directive.
