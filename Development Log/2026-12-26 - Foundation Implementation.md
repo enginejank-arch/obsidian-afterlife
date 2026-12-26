@@ -689,3 +689,14 @@ Reviewed Research/17 - 2027 Trend Intelligence Update and Cross-Platform Retenti
 Created `04 - Research/36 - Serial Story Content Architecture and Retained Audience Design.md`. It defines a truthful one-match/multi-episode content system, parallel role identity series, native YouTube/TikTok adaptations, content version metadata, canon separation, player consent, privacy/rights/moderation rules, and content-to-qualified-retained-player measurement. It explicitly blocks spectator/replay/capture/creator-event promises until product and operations dependencies exist.
 
 Updated repository inventory references in Research/22 and Research/33 to 42 files; updated the research index, dashboard, backlog, and development log. External links in Research/17 and Research/14 were not opened individually in this GitHub-only pass; source claims retain their repository caveats. No tests, Studio, runtime simulations, human playtesting, telemetry rollout, publishing, or deployment occurred. No game source implementation was made. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 20 — Comparable data appendix and evidence quality register
+
+Game repository advanced to `main` at `d759c3cd0f2f83caf9a9fbe5eb24bd33a4d6c69b`. Current recursive tree contains 43 files: README, two Rojo mappings, two bootstraps, 19 server service modules, and Research/00–18 (19 research documents). The latest inspected commit modifies only Research/11 with data-quality and cross-platform comparability notes; no gameplay source changed.
+
+Reviewed Research/18 - Comparable Data Appendix: Roblox annual DAU/hours table, Replay-specific metrics, third-party Activate/Tubular gaming video views, YouTube official gaming milestones, TikTok MAU/ad-reach caveats, Roblox cohort definitions, and native YouTube/TikTok retention metrics. Its central methodological warning is correct: there is no apples-to-apples cross-platform D1/D7/D30 benchmark. Roblox annual filings, Replay, Creator Hub, YouTube views/watch time, TikTok ad reach/MAU, and third-party estimates must retain their own definitions and populations.
+
+Created `04 - Research/37 - Cross-Platform Evidence Quality and Forecast Confidence Register.md`. It classifies evidence, maps quantitative claims to appropriate use, records unresolved source-audit items, defines forecast confidence discipline, and prevents platform-scale data from becoming an unsupported Afterlife forecast. No linked external pages were opened individually in this GitHub-only pass.
+
+Updated Research/22 and Research/33 inventory references to 43 files, plus the index, dashboard, future ideas, and development log. No tests, A/B tests, Studio, runtime simulations, telemetry rollout, human playtesting, publishing, or deployment occurred. No game source implementation was made. V1 remains incomplete, operationally unverified, and not monetized.
