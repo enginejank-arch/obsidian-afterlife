@@ -5,6 +5,8 @@
 ## Subsystems
 
 - [[Code/Client/UI/README - UI Code]] — themes, reusable components, screen compositions and routing.
+- [[Code/Client/HUD/README - HUD Code]] — reserved for HUD widgets, controllers and view models.
+- [[Code/Client/Animation/README - Client Animation Code]] — reserved for presentation-side animation adapters.
 - [[Code/Client/HUD/README - HUD Code]] — HUD presentation and view-model adapters.
 - [[Code/Client/Animation/README - Client Animation Code]] — state-to-animation presentation adapters.
 
