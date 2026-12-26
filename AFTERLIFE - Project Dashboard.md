@@ -374,3 +374,12 @@ See Research/22 and Research/30. No source implementation or testing was perform
 - [ ] Human playtesting remains unauthorized until the full V1 operational and monetization gate is met and explicitly authorized.
 
 See `04 - Research/33 - V1 Release Gate Traceability and Evidence Ledger.md`.
+
+
+### Cross-platform creator enablement design — 2026-12-26
+- [ ] Treat Roblox as product/community, YouTube as searchable/long-form/live fandom, and TikTok as fast discovery/remix/search; adapt content natively rather than reposting identical assets.
+- [ ] Do not promote features, abilities, maps, events, or cosmetics that are not actually available in the published build.
+- [ ] Creator kits depend on V1 readiness, safe private-server permissions, spectator information boundaries, player consent, moderation, rights clearance, and support operations.
+- [ ] No campaigns, creator partnerships, replay/spectator features, capture systems, or affiliate programs are approved.
+
+See `04 - Research/34 - Cross-Platform Creator Enablement and Content Safety Design.md`. No implementation or testing authorized.
