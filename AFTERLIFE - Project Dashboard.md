@@ -781,3 +781,6 @@ Added source [[99 - AFTERLIFE Ordered V1 Readiness Gates Dependency Register and
 ## 65. Latest vault additions and audio prototype static review — 2026-12-26
 
 Added source [[100 - AFTERLIFE Latest Vault Additions Review and Audio Controller Prototype Static Audit]]. Reviewed the latest vault HUD design system, Asset Pack 001, animation idea library, Wave 2 cosmetic/audio briefs and ranking-integrity re-audit. Added a static risk review of Audio/AFTERLIFEAudioController.lua: vault-only prototype, not in game source/Rojo, no audio assets, no integration/tests; issues include SoundGroup modernization, master bus routing, overlapping duck callbacks, hidden-position privacy, hard-coded thresholds, validation and cleanup. No implementation occurred.
+
+
+**Audio prototype review note:** static findings are stored separately at [[AFTERLIFE Audio Controller Prototype Review]]. The Lua prototype file itself contains only Luau source; the review text was not left inside the code file.
