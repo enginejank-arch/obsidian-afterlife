@@ -288,7 +288,8 @@ No decision above is silently selected on the owner's behalf.
 - [x] Official Roblox platform references refreshed.
 - [ ] Owner approval of facade/repository boundary.
 - [ ] Owner approval of migration phase and policy values.
-- [ ] MatchBackend, MatchRecordRepository and MatchArrivalService contracts updated/approved.
+- [x] MatchBackend, MatchRecordRepository and MatchArrivalService contract text aligned to the facade-only public boundary.
+- [ ] Owner approval of those contracts and the migration phase/policy values.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
 
