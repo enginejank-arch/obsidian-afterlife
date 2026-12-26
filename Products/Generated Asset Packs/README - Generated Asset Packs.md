@@ -17,6 +17,7 @@
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Civic and Commercial Frontage Model Batch 021]] — seven proposed model families for modular street façades, awnings, blank signage, closed shutters, display shells, fixtures and weathered trim; map/owner approval pending.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Weather Phase Visual Transition Asset Batch 022]] — eight proposed visual asset families for storm-cloud silhouettes, restrained rain, roof runoff, damp materials, low-density mist, wind accents, optional lightning presentation and accessibility fallbacks; written specs only.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Warm Shelter and Cold Exterior Lighting Asset Batch 023]] — seven proposed lighting-art asset families for warm shelter pools, cool exteriors, doorway transitions, practical fixtures, window spill, landmark restraint and accessibility review; written specs only.
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Surface-Aware Footstep and Environmental Foley Audio Batch 024]] — seven proposed audio families for wet pavement, forest floor, gravel/stone, interior footsteps, material-contact foley, landing/stop contact and surface-transition variation; written briefs only.
 
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Shared Door Gate and Hatch Component Model Batch 022]] — proposed reusable door, gate and hatch model families with open/closed silhouette rules, shared anchors, material guidance and strict map/gameplay boundaries; written specifications only.
 
