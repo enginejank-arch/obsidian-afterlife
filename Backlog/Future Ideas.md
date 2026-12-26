@@ -253,3 +253,13 @@ Design backlog only; no code changes or tests authorized.
 - **Lease expiry recovery:** define safe next-server reclaim after failed or timed-out shutdown release; do not make lease cleanup depend on process-local state.
 
 Design queue only. No source edits, tests, or runtime changes.
+
+
+## Transfer retry lease hardening — deferred design
+
+- **Transform-local lease clock:** Derive lease comparison and expiry from a fresh clock read inside each UpdateAsync transform invocation, not from a timestamp captured before a yielding/retried transform.
+- **Per-user retry fencing:** Persist claim token and generation; require exact ownership for every post-TeleportAsync result mutation.
+- **Arrival-dominant reconciliation:** A verified reserved-server arrival must not be undone by a stale TeleportInitFailed callback or retry worker.
+- **Claimed-player disappearance handling:** Define the durable state and operator diagnostics when a player disconnects after claim but before TeleportAsync begins.
+
+These are design requirements only; no source implementation or testing is authorized by this review.
