@@ -41,7 +41,7 @@ The source repository has a separate prototype library. Prototype code is not in
 
 ## 4. Vault organization and integrity
 
-- Current Vault inventory (main @ be6c47a4e3968d2530d9c366eb3d0edcc2374dfd): 356 tracked files / 318 Markdown documents / 38 SVG files / 0 Lua or Luau files across 14 top-level folders; 94 Research Markdown documents.
+- Current Vault inventory (main @ e2a0091f55d79c416cb543dcf0edfa0f68c92163): 357 tracked files / 319 Markdown documents / 38 SVG files / 0 Lua or Luau files across 14 top-level folders; 94 Research Markdown documents and 47 API Contracts Markdown documents.
 - The 315-document pre-Wave-4 corpus has structural validation coverage through recursive 306-document baseline scans and targeted revalidation of later changes. Wave 4's 15 changed/new documents received targeted wiki-link validation (227 links checked); Wave 5's 15 changed files received targeted validation (437 links checked, zero broken or ambiguous). The complete 318-document corpus has not yet received a fresh full recursive scan.
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
