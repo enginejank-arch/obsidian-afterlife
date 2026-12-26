@@ -56,3 +56,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[20 - Match Outcome and Cleanup Integrity Static Review]] — disconnect retry suppression, cleanup completion masking, durable role-history finalization, and legacy contract drift.
 
 - [[21 - Profile Lease and Transaction Idempotency Static Review]] — durable lease fencing, immutable reward/purchase grant identity, profile map validation, and idempotency ledger growth.
+
+- [[22 - Source to Runtime Integration and Content Dependency Matrix]] — two-place Rojo mapping, bootstrap integration matrix, map content requirements, gameplay module gaps, and V1 composition sequence.
