@@ -544,3 +544,18 @@ Static source review of ObjectiveService.lua confirms:
 - Current per-player/per-objective interaction limits are 256 and per-objective limit is 1,024. These are source constants, not owner-approved content budgets; ledger capacity/retention must be reconciled with legitimate repeated interactions.
 
 The current InitializeObjectives(mapId, matchId) does not pin MapVersion/ObjectiveGraphVersion. The future API must bind all objective state to the immutable MapContext version.
+
+
+## Source reconciliation addendum — 2026-12-26 (P0-J)
+
+Current source accepts a caller-supplied progress amount and interaction ID in UpdateProgress; the source comment expects a trusted adapter, but the API carries no InteractionProof or server-validated target context. RequiredPlayers counts distinct lifetime contributors. FailObjective does not cascade to dependents. FinalEscapeComplete is a single match boolean, not individual escape state.
+
+Required contract alignment:
+- Replace caller-authoritative progress amounts with a trusted server InteractionProof envelope bound to MatchId, MapVersion, ObjectiveId, TargetId, UserId, server timestamp, request nonce and canonical payload fingerprint.
+- Client remotes may request an interaction but may not assert amount, target validity, range, required item, objective completion or escape.
+- Define RequiredPlayers semantics per objective as lifetime contributors, simultaneous participants or a bounded quorum; do not use one ambiguous field for all three.
+- Failure propagation must mark dependent objectives deterministically with causal reason and preserve the original failure source.
+- Individual escape is a per-UserId ledger with distinct eligible/initiated/escaped/failed/disconnected states; team extraction readiness is separate.
+- Emit immutable objective/escape evidence into the result builder; no client-originated event is sufficient proof.
+
+The trusted adapter, individual escape module and durable result integration are not present in current source. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
