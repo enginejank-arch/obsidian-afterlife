@@ -72,3 +72,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[28 - Map Template Capacity and Settlement Diagnostics Static Review]] — roster-capable spawn capacity, map marker schema, per-player reward reconciliation visibility, and survivor disconnect policy gap.
 
 - [[29 - Transfer Arrival Precedence and Recovery Exhaustion Static Review]] — stale failure callbacks versus verified arrival, retry lease ownership, bounded watcher exhaustion, and post-yield admission fencing.
+
+- [[30 - Repository Research Library and Verification Gate Alignment]] — reviewed the game's research source inventory and future KPI/playtest framework; separates deferred testing plans from current authorization and defines evidence-status governance.
