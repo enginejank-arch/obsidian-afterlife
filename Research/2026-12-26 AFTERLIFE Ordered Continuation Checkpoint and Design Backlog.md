@@ -264,3 +264,10 @@ These links identify the separate source repository and are evidence references,
 **No source implementation, tests, playtests, Studio execution, publishing or deployment were performed.**
 
 AFTERLIFE — Continue from the canonical record. One owner per state. One stable identity per operation. No invented decisions.
+
+
+## Progress update — P0-A and P0-B design synthesis (2026-12-26)
+
+Added [[Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation]] and indexed it in the Deep Research Navigation and Architecture README. This advances the first two ordered work packages with source-aligned transfer-record ownership, TeleportInitFailed attempt correlation, monotonic arrival/LaunchUnknown recovery, profile lease fencing, ordered per-user mutations, reward outbox and shutdown design. Official Roblox Creator Hub references were refreshed.
+
+Status distinction: the design synthesis is authored, but owner decisions and final API-contract reconciliation remain open. No source code was modified, and no tests, Studio execution or playtests were performed.
