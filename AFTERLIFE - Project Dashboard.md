@@ -566,3 +566,10 @@ Ranks 26–30 are accounted for. New audits: The Strongest Battlegrounds, Shindo
 Added source [[79 - AFTERLIFE Horror Competitor Title Audit Batch 7 Anime Adventures Anime Defenders Blue Lock Rivals Bee Swarm Simulator and Dandys World]] and appended the seventh dated batch to the vault database.
 
 Ranks 31–35 are accounted for. New audits: Anime Adventures, Anime Defenders, Blue Lock: Rivals and Bee Swarm Simulator. Dandy's World reuses Research/73. Unique title-level coverage is now 31/50; 19 remain. Findings include paid summon odds/speed, currency/XP multipliers, cosmetic role readability and Beesmas-style quest chains. Fan-made/unofficial IP status is explicitly recorded for Anime Adventures and Blue Lock: Rivals.
+
+
+## 44. Competitor Top 50 audit — batch 8 (curated ranks 36–40)
+
+Added source [[80 - AFTERLIFE Horror Competitor Title Audit Batch 8 The Forge Phantom Forces Escape Tsunami for Brainrots Steal An Egg and Forsaken]] and appended the eighth dated batch to the vault Top 50 database.
+
+Ranks 36–40 are accounted for. New audits: The Forge, Phantom Forces, Escape Tsunami for Brainrots and Steal An Egg. Forsaken reuses Research/73. Unique title-level coverage is now 35/50; 15 remain. The Forge shows paid craft speed/quality/capacity; Escape Tsunami sells anti-wave and survival tools; Steal An Egg uses money/growth multipliers and an 8,496-Robux four-bundle reward. Phantom Forces is a useful contrast: no known passes in Rolimon's current snapshot and rank-based weapon unlocks.
