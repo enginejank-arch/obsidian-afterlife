@@ -1186,3 +1186,10 @@ Added Research/98 and Design/Maps encounter-flow drafts for Forgotten Valley and
 ## 2026-12-26 — V1 readiness master gate register
 
 Added Research/99 and Design/Operations/V1ReadinessGate.md. Use G0–G9 as the ordered go/no-go checklist. Current state: G0 complete; G1 in progress; G2–G7 incomplete; G8 design-only; G9 blocked. Human playtesting only after all prior gates and explicit owner authorization. No implementation/testing.
+
+
+---
+
+## 2026-12-26 — Latest vault additions and AudioController static review
+
+Added Research/100. The new HUD, asset, animation and product briefs are design-only. AudioController is a vault-only prototype and must not be copied into game source before Audio API modernization, privacy-safe threat bands, deterministic ducking, bus/volume routing, cleanup and caption/visual event contracts are resolved. No testing or implementation.
