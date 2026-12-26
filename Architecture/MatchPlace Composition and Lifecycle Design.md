@@ -311,3 +311,16 @@ Recommended design for owner approval: a durable per-participant RewardOutboxRep
 Recommended MatchPlace order: construct all dependencies; start profile-session, outbox-dispatcher and runtime consumers; start monetization; start MatchArrivalService last. Shutdown should persist result/grant obligations and drain receipts/returns before profile release. Owner policies for pre-start roster loss, partial roster, disconnect outcome, return fallback and retention remain unresolved.
 
 Current platform research is expanded in source [Research/51](https://github.com/enginejank-arch/Afterlife/blob/main/Research/51%20-%20AFTERLIFE%20Durable%20Reward%20Outbox%20and%20MatchPlace%20Lifecycle%20Reconciliation.md). No Lua source, tests or runtime artifacts were changed or executed.
+
+
+---
+
+## MatchPlace lifecycle source addendum — 2026-12-26
+
+Direct source review confirms the current MatchPlace bootstrap constructs only MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService. It does not construct or start the full gameplay dependency graph.
+
+A critical event-order fact is now recorded: MatchArrivalService fires RosterCompleted inside the final arrival handler before Start() fires PlayerAdmitted for that same player. Therefore MatchRuntimeService must subscribe to RosterCompleted and ProfileLoaded, and PlayerProfileSessionService must subscribe to PlayerAdmitted, before MatchArrivalService.Start() is called.
+
+MatchRuntimeService currently handles PlayerRemoving only after _started. A locked-roster departure during profile loading can leave _allProfilesLoaded false indefinitely. The recommended conservative policy is RosterLossPending and abort-to-return; reduced-roster continuation requires a new durable roster revision.
+
+Source Research/67 provides the full composition graph, consumer-before-producer start order, immutable result/grant/return sequence and one shutdown coordinator design.
