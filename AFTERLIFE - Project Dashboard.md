@@ -538,3 +538,10 @@ Ranks 11–15 are now accounted for: Jailbreak, Royale High, Tower of Hell, BedW
 
 ## Research swarm refresh — 2026-12-26
 The latest trend, visual/audio and retention research is indexed in [[Research/00 - Deep Research Navigation]]. Start with [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]], [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] and [[Research/2026-12-26 Maximum Research Swarm Synthesis]]. The four existing 1,000-item visual/audio libraries and their heuristic audits remain intact. Research is not an approved design change; generated ideas require validation and owner approval.
+
+
+## 40. Competitor Top 50 audit — batch 4 (curated ranks 16–20)
+
+Added source [[76 - AFTERLIFE Horror Competitor Title Audit Batch 4 MeepCity Welcome to Bloxburg Work at a Pizza Place Natural Disaster Survival and Arsenal]] and appended the fourth dated batch to the vault database.
+
+Ranks 16–20 are accounted for. New audits: MeepCity, Welcome to Bloxburg, Work at a Pizza Place and Arsenal. Natural Disaster Survival reuses Research/74. Unique title-level coverage is now 18/50; 32 remain. Design implications include visible team jobs, low-friction social hub use, earnable shelter functionality, optional seasonal activities, transparent contribution rewards and no paid competitive power.
