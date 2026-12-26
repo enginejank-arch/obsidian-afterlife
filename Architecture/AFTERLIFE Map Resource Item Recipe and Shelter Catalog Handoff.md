@@ -27,3 +27,8 @@ Source Research/91 and three source-side YAML design drafts were added:
 - Design/Maps/SharedCatalog.manifest.yaml
 
 Both map drafts pin candidate objective IDs/dependencies, regions, resources, shelter zones, interactions, extraction markers and threat catalog IDs. SharedCatalog lists candidate item/buildable/recipe IDs. Every unresolved numeric or asset value remains explicit TBD. All files are marked design-only/runtimeReady=false and are not consumed by MapLoader.
+
+
+## Catalog identifier and runtime schema reconciliation — 26 December 2026
+
+See [[2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] for source Research/91 findings. Candidate catalog IDs require a strict separation between ItemId, KitItemId, BuildableId and RecipeId. ITEM_RESEARCH_SAMPLE/ITEM_NOISE_DECOY lack complete item definitions; KIT_NOISE_DECOY/KIT_FACILITY_COMPONENT have category ambiguity. ResourceService, CraftingService and ShelterService require richer definition fields than the current YAML projections. No IDs are renamed and no numeric values are invented here.
