@@ -176,3 +176,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0 gameplay transaction and trusted interaction continuation — 26 December 2026
 - [[Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction Reconciliation]] — source-aligned inventory/resource/crafting/shelter transaction ownership, trusted interaction adapter, objective domain-event ingestion and manifest compiler requirements. Proposed only; no source implementation or tests.
+
+
+## P0 MatchPlace results, rewards and return lifecycle — 26 December 2026
+- [[Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecycle Reconciliation]] — source-aligned MatchPlace dependency/event order, readiness gates, pre-start roster loss, immutable result, durable reward outbox, individual escape and per-player return ledger. Proposed only; owner policy approval pending.
