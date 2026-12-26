@@ -172,3 +172,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0 persistence and transfer integrity continuation — 26 December 2026
 - [[Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation]] — source-aligned single-writer MatchBackend/MatchRecordRepository design, attempt-correlated teleport recovery, profile lease fencing, ordered per-user queues, reward outbox, shutdown, official Roblox references and eight research work packages. Proposed only; no source implementation or tests.
+
+
+## P0 gameplay transaction and trusted interaction continuation — 26 December 2026
+- [[Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction Reconciliation]] — source-aligned inventory/resource/crafting/shelter transaction ownership, trusted interaction adapter, objective domain-event ingestion and manifest compiler requirements. Proposed only; no source implementation or tests.
