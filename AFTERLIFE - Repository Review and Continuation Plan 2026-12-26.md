@@ -1144,3 +1144,10 @@ Added Research/93 plus Design/Operations/AnalyticsEventSchema.yaml, FeatureFlagR
 ## 2026-12-26 — Direct horror competitor 90-day timelines and creator sample
 
 Added source Research/94 and vault Top 50 database appendix for ten direct competitors. Next research queue: fill creator gaps, collect top-20 YouTube/Shorts/TikTok samples, repeat 7/30/90-day capture and verify full in-game purchase prompts. Do not infer private retention/revenue. Continue map/client/operations design in parallel. No implementation/testing.
+
+
+---
+
+## 2026-12-26 — Map manifest extraction semantics correction
+
+Updated both map YAML drafts and Map Manifest architecture: IsFinalEscape is only a legacy projection for extraction readiness; individual escape is a per-player EscapeCoordinator/SurvivorStateService transition. Current ObjectiveService boolean is not sufficient. Runtime integration remains blocked; no implementation/testing.
