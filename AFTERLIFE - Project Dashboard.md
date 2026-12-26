@@ -587,3 +587,12 @@ Ranks 41–45 are now audited. New findings include progression/capacity monetiz
 Added source [[82 - AFTERLIFE Horror Competitor Title Audit Batch 10 Theme Park Tycoon 2 Build A Boat For Treasure Mad City Epic Minigames and Survive the Killer]] and appended the final dated batch to the vault Top 50 database.
 
 All 50 curated rank positions are now accounted for. New audits: Theme Park Tycoon 2, Build A Boat For Treasure, Mad City: Chapter 2 and Epic Minigames. Survive the Killer reuses Research/74. The curated list contains six repeated titles, so there are 44 distinct experiences. The full top-level title audit is complete; deeper work remains open: evidence normalization, full store prompt captures, 90-day update timelines, creator top-20 samples and 7/30/90-day repeat samples.
+
+
+## 47. Current source static re-audit and V1 truth — 2026-12-26
+
+Added source [[83 - AFTERLIFE Current Source Static Re-Audit V1 Readiness Truth and Completed Competitor Top 50]]. Direct review of current source confirms zero PlaceId sentinels, empty monetization catalog, incomplete MatchPlace composition, JobId-only profile lease, no per-user ordered queue, departed-player reward/profile release conflict, no immutable result/outbox, MatchBackend ownership mismatch, final-escape boolean rather than individual escape state, no trusted world interaction adapter, 256/1,024 interaction ledger caps, no client/shared tree and no map assets.
+
+The competitor Top 50 scan is complete: all 50 ranked positions, 44 distinct experiences after six repeats. The deeper evidence program remains open: full in-game store captures, 90-day update timelines, top-20 creator samples and 7/30/90-day repeat sampling.
+
+No implementation, tests, Studio/runtime, publishing, deployment or playtesting occurred.
