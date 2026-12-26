@@ -178,3 +178,17 @@ The 12 candidates now have detailed product specifications, including player pro
 - [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — E-01 through E-12 with hypotheses, variants, assignment unit, primary metrics, guardrails, prerequisites and analysis requirements.
 
 **Status:** all 12 candidates now have detailed design specifications and proposed experiment mappings. This does not lift the design-only restriction. No test, Studio session, implementation or deployment occurred.
+
+
+## Creator Hub deep research refinement — 26 December 2026
+
+New official Roblox research is consolidated in [[Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta]]. It strengthens the existing portfolio rather than adding duplicate candidates:
+
+- **V-04:** contextual role/phase HUD, input-aware prompts, responsive safe-area layout and accessible dynamic sizing.
+- **V-03:** attention budget and consistent threat-state semantics; avoid competing pulses and decorative effects during critical decisions.
+- **V-01 / V-05:** streaming-aware landmark tiers and atmosphere constrained by route, threat and objective visibility.
+- **A-01:** semantic cue contract, priority mix/ducking, rate limits and visual equivalents.
+- **A-02:** coherent 2D ambient bed plus localized 3D spot ambiences and state-aware transitions.
+- **A-04:** independent mix controls, captions/text equivalents for critical events, loudness ceilings and fatigue controls.
+
+**Product decision:** retain the existing 12 product IDs and promote these as acceptance-criteria refinements, not duplicate product entries. V-04, V-03, A-01 and A-02 are the strongest research-backed refinement order. This is not a retention-lift claim or implementation authorization.
