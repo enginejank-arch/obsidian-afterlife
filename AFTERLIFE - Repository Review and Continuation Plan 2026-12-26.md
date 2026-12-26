@@ -1193,3 +1193,6 @@ Added Research/99 and Design/Operations/V1ReadinessGate.md. Use G0–G9 as the o
 ## 2026-12-26 — Latest vault additions and AudioController static review
 
 Added Research/100. The new HUD, asset, animation and product briefs are design-only. AudioController is a vault-only prototype and must not be copied into game source before Audio API modernization, privacy-safe threat bands, deterministic ducking, bus/volume routing, cleanup and caption/visual event contracts are resolved. No testing or implementation.
+
+
+**Audio prototype review correction:** static findings live in Audio/AFTERLIFE Audio Controller Prototype Review.md; Audio/AFTERLIFEAudioController.lua remains source-only and vault-only. No review prose is embedded in the Luau file.
