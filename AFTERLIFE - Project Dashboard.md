@@ -302,3 +302,17 @@ The vault and game source are separate repositories. The game repository `engine
 **Current mode:** design, research and source authoring only. No tests, playtests, Studio/runtime execution, publishing or deployment. Do not describe committed code as tested or operational. The next design sequence is cross-service transaction ownership, complete MatchPlace composition, map manifests/objective graphs, threat and survivor mechanics, client experience, monetization catalog and operations/recovery design.
 
 See [[AFTERLIFE Cross-Repository Current State and V1 Design Handoff]] in the vault and [Research/49](https://github.com/enginejank-arch/Afterlife/blob/main/Research/49%20-%20AFTERLIFE%20Cross-Repository%20Static%20Readiness%20and%202026%20Platform%20Research.md) in the game repository.
+
+
+## 15. Cross-platform trend and retention research — 2026-12-26
+
+Added [[2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] to the Obsidian research vault. It consolidates 2019–2026 Roblox, YouTube and TikTok patterns into AFTERLIFE-specific visual/audio priorities, creator-format opportunities, and D1/D7/D30 retention hypotheses.
+
+Research status:
+- Existing visual and audio idea banks retained (1,000 entries each).
+- The idea banks are structured prompt libraries, not statistically ranked or validated top-1,000 lists.
+- Official Roblox retention definitions and analytics benchmarks are distinguished from public competitor proxies.
+- No AFTERLIFE retention values are claimed; those require post-launch owner analytics.
+- Future work: deduplicate and score idea banks by map, role, horror impact, creator readability, accessibility, performance and cost.
+
+**Execution boundary unchanged:** research and design documentation only. No tests, playtests, Studio execution, implementation or deployment performed.
