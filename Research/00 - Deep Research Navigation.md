@@ -196,3 +196,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P2 visual, animation, model, audio and VFX production — 26 December 2026
 - [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]] — consolidates asset lifecycle, gameplay-readability priorities, model/animation/audio/VFX production constraints and existing vault prototype status. Written specifications only; no binary assets or uploads.
+
+
+## V1 release readiness and human playtest gate — 26 December 2026
+- [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] — G1–G9 go/no-go gates and explicit human playtest entry criteria; V1 remains non-functional/non-operational/non-monetized. No testing or implementation authorized.
