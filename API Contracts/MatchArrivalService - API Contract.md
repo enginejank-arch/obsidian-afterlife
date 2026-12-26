@@ -1,42 +1,54 @@
 # AFTERLIFE — MatchArrivalService API Contract
 
-Status: Initial implementation committed; match runtime integration pending.
+Status: Implemented and wired into MatchPlaceBootstrap.
 
 ## Purpose
 
-MatchArrivalService is the MatchPlace admission gate. It must not allow a player into gameplay until the durable backend confirms that the player belongs to the expected reserved match.
+Admit only players who were transferred from the configured LobbyPlace into the exact reserved MatchPlace server for a durable match record.
 
-## Dependencies
+## Required validation
 
-- Players
-- MatchBackend
-- PrivateServerId from game.PrivateServerId
-- PlaceId from game.PlaceId
-- ExpectedPlaceId from validated MultiplayerConfig
+- MatchPlace runtime PlaceId equals Config.MatchPlaceId.
+- The server is a reserved server with non-empty game.PrivateServerId.
+- Player:GetJoinData returns TeleportData containing bounded MatchId and LobbyId.
+- SourcePlaceId equals Config.LobbyPlaceId.
+- SourceGameId equals the current experience GameId.
+- MatchBackend record matches LobbyId, MatchId, and actual game.PrivateServerId.
+- The record roster contains the player.
+- MatchBackend durably records the arrival.
 
-## PlayerAdded flow
+TeleportData contains only MatchId and LobbyId. It never contains StartToken or ReservedServerId.
 
-1. Confirm this server is the configured MatchPlace.
-2. Confirm game.PrivateServerId is non-empty and the server is a reserved server.
-3. Read player:GetJoinData().TeleportData.
-4. Require LobbyId and MatchId as non-secret correlation fields.
-5. Call MatchBackend:RecordArrival with the actual game.PrivateServerId.
-6. Backend verifies the durable record, exact MatchId, exact ReservedServerId, roster membership, and launch state.
-7. Mark the player as admitted only after the durable arrival record succeeds.
-8. Keep temporary persistence failures in Pending admission and retry; do not treat a transient DataStore outage as proof of an invalid transfer.
-9. Reject an invalid or unauthorized arrival.
+## API
 
-## Security
+- HandlePlayerAdded(player)
+- Start()
+- Destroy()
 
-TeleportData is not proof of authorization. The backend record and actual reserved server identity are required. StartToken and ReservedServerId must not be exposed to the client.
+## Server attributes
+
+After successful backend admission:
+- AfterlifeMatchAdmission = Accepted
+- AfterlifeLobbyJoinedAt = verified Unix JoinedAt
+- AfterlifeLobbyJoinOrder = verified lobby JoinOrder
+
+Attributes are server-authored and are not authority for client-submitted requests.
+
+## Events
+
+- PlayerAdmitted: fires for each individually verified player after durable arrival recording.
+- RosterCompleted: fires with the durable MatchBackend record after all roster UserIds have arrived.
+
+PlayerProfileSessionService listens to PlayerAdmitted in MatchPlace. MatchRuntimeService listens to RosterCompleted and waits for every profile to load before initializing the match.
+
+## Failure behavior
+
+- Invalid source, transfer data, reserved server, roster, or match record fails closed.
+- Transient backend errors remain Pending and are retried within the configured admission retry window.
+- Duplicate arrivals are idempotent.
+- No match gameplay begins from client-supplied transfer data alone.
 
 ## Current implementation
 
-Implemented in src/server/Services/MatchArrivalService.lua and wired through src/match/MatchPlaceBootstrap.server.lua. The service currently marks AfterlifeMatchAdmission as Accepted only after durable validation.
-
-## Deferred
-
-- Arrival UX while admission is Pending.
-- Safe handling of players who disconnect during pending admission.
-- MatchService startup only after the complete roster is admitted.
-- Recovery for partial arrivals and missing players.
+src/server/Services/MatchArrivalService.lua
+src/match/MatchPlaceBootstrap.server.lua
