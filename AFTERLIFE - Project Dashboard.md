@@ -892,3 +892,8 @@ Added [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and
 ## 2026-12-26 — P0-B profile, receipt, reward outbox and shutdown reconciliation
 
 Added [[Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]], plus proposed PlayerDataService, EconomyService/ReceiptHandler, RewardService and MatchPlaceBootstrap contract addenda. Added explicit RewardOutboxRepository/Dispatcher and ShutdownCoordinator contracts. The current source remains unchanged; profile lease fencing, ordered writes, durable offline grants and coordinated shutdown are not implemented.
+
+
+## 2026-12-26 — P0-E immutable result, reward and return aggregate
+
+Added [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] and [[API Contracts/MatchResultsRepository - API Contract]]. This reconciles source Research/88 with the existing result/outbox/return contracts. Proposed V1 authority is one MatchResultsRepository aggregate per MatchId: immutable Result + RewardPlan + per-player GrantDeliveryLedger + ReturnLedger. The separate RewardOutboxRepository is retained as a future scaling alternative, not a competing V1 writer. Return transport still needs an approved adapter/facade and destination policy. No source code was changed.
