@@ -393,3 +393,28 @@ See source Research/76 for URLs, event dates, shop examples, creator samples and
 - Work at a Pizza Place pass counts differ (15 vs 16) by tracker/capture.
 - Arsenal pass records include off-sale/legacy entries; current on-sale set is smaller.
 - Public activity and creator views are not private retention or revenue.
+
+
+---
+
+# Dated title-level audit batch 5 — curated ranks 21–25 — 2026-12-26
+
+The Mimic (rank 25) was previously audited in Research/74 and is cross-referenced. Four new title audits are added.
+
+| Rank | Title | Official page/update snapshot | Shop evidence | Creator evidence | Caveat |
+|---:|---|---|---|---|---|
+| 21 | RIVALS | Official page updated Dec 25; 20.0B+ visits; ~195K–278K active snapshot; RIVALSMAS | Secondary Dec 21–26: 8 passes on sale, 59–1,425 Robux; several unlock actual weapons | Mud Dec 11: 322K; RD 阿東 Dec 11: 164K; TinyDude Dec 25: 204K | Weapon bundles are competitive power; catalogs secondary |
+| 22 | Blade Ball | Official page updated Dec 25; 6.6B+ visits; winter/Snowman/Christmas events | Secondary Dec 14: 4 passes on sale, 112–240 Robux; 3,135 products in one snapshot | Official channel Dec 5: 4.9K; Dec 25: 371 | Developer product inventory not item-audited |
+| 23 | Evade | Official page updated Dec 25; 9.7B+ visits; Winter event and quests | Secondary Dec 26: 46 pass records, 35 on sale, 95 products; mostly cosmetics/audio/emotes | Official HDC Dec 12 teaser: 55.9K | Robux-linked gifting meter is observed, not recommended |
+| 24 | Rainbow Friends | Official page updated Nov 4; 5.2B+ visits; 3.9K–6.6K active snapshots | No known passes in Rolimon's; in-game products unverified | Official Roy & Charcle channel has older Chapter 3 announcement trailer | Chapter 3 current availability is not independently confirmed by main page |
+| 25 | The Mimic | Official page Dec 24 snapshot; four-story horror anthology | Secondary Dec 25 pass snapshot; see Research/74 | Prior sample insufficient | Reused from Research/74 |
+
+See source Research/77 for per-title URLs, event evidence, shop examples, creator samples and design implications.
+
+## Batch 5 maintenance notes
+
+- RIVALS' paid bundles include gameplay weapons; this is a competitive fairness risk and must not be treated as cosmetic monetization.
+- Evade's event description explicitly says Robux spend fills a gifting meter; do not copy this pressure mechanic.
+- Blade Ball's large Developer Product count is a secondary catalog count, not a verified inventory of unique purchase types.
+- Rainbow Friends' Chapter 3 date/channel evidence does not prove that a similarly named third-party experience is the official main game.
+- Public CCU, visits, favorites and video views do not reveal private retention or revenue.
