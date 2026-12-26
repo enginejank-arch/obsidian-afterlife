@@ -279,3 +279,10 @@ The December 2026 Roblox Replay reports large platform-wide activity in avatar e
 - Full synthesis: [[2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]]
 
 **Status remains unchanged:** all 12 items are proposals only. No monetization, V1 inclusion, asset production, Roblox IDs, prices, implementation or publication is approved by this research update.
+
+
+## 12. December 2026 research refresh
+
+See [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] for the current cross-check of visual design, audio-object architecture, accessibility, low-end performance, creator-culture context and Roblox discovery/retention evidence. The product-selection boundary remains unchanged: identity and presentation may be optional; competitive information, critical cues and gameplay power remain universal and free.
+
+The GameAnalytics 2026 Roblox benchmark report describes 500+ established titles with at least 1M monthly active users (Aug 2025–Jul 2026). Its reported median D1/D7/D30 figures are contextual third-party benchmarks, not product demand evidence, not AFTERLIFE telemetry and not a sales forecast. Roblox's 2026 Replay avatar-update totals likewise establish platform-scale expression activity, not willingness to purchase any catalog item.
