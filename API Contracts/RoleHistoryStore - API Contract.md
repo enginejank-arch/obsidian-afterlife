@@ -47,3 +47,10 @@ https://github.com/Roblox/creator-docs/blob/c8bbcdb645a1c1530019f35c33c5dcc8d666
 ## Current status
 
 Implemented in src/server/Services/RoleHistoryStore.lua using DataStore UpdateAsync compare-and-commit per UserId and an idempotent per-MatchId selection record. RoleService consumes per-user versions and resumes a pending/committed MatchId selection. The store is not yet wired into MatchPlace bootstrap or MatchService.
+
+
+## Reconciliation ownership addendum — static review 2026-12-26
+
+RoleHistoryStore uses a match-scoped Pending/Committed record and per-user versioned history. The vault must separately define the owner and recovery process for unresolved Pending/Committed records after process restart, including stale-claim disposition, duplicate AssignRoles calls after finalization, and operator escalation when durable state cannot be reconciled. MatchService shutdown intentionally preserves active-match selection; Closed-phase finalization is a separate operation and must not be treated as equivalent to successful cleanup. See `04 - Research/20 - Match Outcome and Cleanup Integrity Static Review.md` and `17 - Role Assignment and History Static Review.md`.
+
+No source changes or tests were performed.
