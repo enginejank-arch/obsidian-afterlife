@@ -384,3 +384,19 @@ No implementation or tests were performed in this pass. Source files were read f
 - Added Transfer Recovery State Machine design contract for durable launch claims, ambiguous teleport outcomes, partial arrivals, and safe process-restart recovery.
 - Added Reward Settlement Recovery design contract for immutable match outcomes, durable per-player settlement, retry queues, and operator review.
 - Indexed both contracts and updated the dashboard. No source code was changed in this review pass.
+
+
+## Lobby and matchmaking review — 2026-12-26
+
+GitHub-only static review of LobbyService, LobbyPolicy, WaitingRoomServer, MapVoteService, MatchCoordinator, MatchBackend, and MatchArrivalService.
+
+New findings documented in `04 - Research/15 - Lobby and Matchmaking Static Review.md`:
+- Closed lobby records remain in the in-memory `_lobbies` table with no pruning/retention policy.
+- MapVoteService retains `_votes[lobbyId]` after lobby closure; no closure subscription or per-lobby disposal exists.
+- API contracts still say implementation pending even though source modules exist; source-authored/static-reviewed/integrated/operational states must be distinguished.
+- MatchCoordinator Destroy clears state but does not cancel already-running workers inside yielding calls.
+- RetryLimitReached stops automatic transfer watchers without an operator recovery queue.
+
+The review also records unresolved owner decisions for last-member departure, closed-lobby retention, and shutdown notification handling. Current source behavior is not treated as owner approval.
+
+Vault index, dashboard, and Future Ideas were updated. No source implementation or tests were performed.
