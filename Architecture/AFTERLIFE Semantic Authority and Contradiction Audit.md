@@ -3,7 +3,7 @@
 **Audit date:** 26 December 2026  
 **Vault baseline:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13`  
 **Baseline inventory:** 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents.  
-**Status:** Waves 1–10 completed as bounded review passes; the full 319-document semantic audit remains in progress. Wave 5 assigned document-level dispositions to all 94 current Research Markdown documents (92 baseline plus two Wave 5 artifacts). This is not a completed claim-by-claim semantic certification of every document in the current corpus.  
+**Status:** Waves 1–11 completed as bounded review passes; the full semantic audit of the 321 canonical-root Markdown documents (excluding nine root-level aliases) remains in progress. The merged tree has 649 Markdown paths including 319 nested-mirror docs and nine aliases; do not treat them as unique. The Research disposition ledger now covers all 95 current Research docs (92 baseline + two Wave 5 artifacts + one Wave 11 source note). This is document-level classification, not claim-level semantic certification.  
 **Execution boundary:** Vault-only documentation. The Project 001 source repository remains read-only. No source edits, tests, Studio execution, playtests, publishing or deployment.
 
 **Current repository snapshot:** `main` @ `3d33a8ff91e28baceb4ddfc77f1df4076661d9fd` contained 353 tracked files at Wave 4 start; this wave adds one Markdown workboard, bringing the branch snapshot to 354 tracked files: 316 Markdown documents and 38 SVG files. This is a Git-tracked inventory, not proof that the connected/local Obsidian vault has synchronized or that untracked settings, attachments or plugin state are represented. See SA-024.
@@ -137,7 +137,7 @@ All edits preserve the original source observations and historical material.
 6. Obtain a complete live-vault inventory and verify synchronization (SA-023/024).
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Waves 1–10 findings and the 95-document Research disposition ledger are recorded. The last verified merged GitHub tree snapshot at commit 58e7aa8fa5c8cbffdc15dfc3900807525f91889e (subsequent commits changed document contents only) contains 725 paths / 649 Markdown / 76 SVG: canonical root 368 files (330 Markdown/38 SVG, including nine underscore aliases) and nested mirror 357 files (319 Markdown/38 SVG). The canonical pre-sync parent was 357/319/38. Full semantic audit, root-path authority, all-file mirror equivalence, live Obsidian completeness and untracked/native content remain unverified. No unique document count is inferred.
+**Current status:** Waves 1–10 findings and the 95-document Research disposition ledger are recorded. The last verified merged GitHub tree snapshot at commit b7ee9a568b8756fb1d7383835eaf9046f554dd16 (subsequent commits changed document contents only) contains 725 paths / 649 Markdown / 76 SVG: canonical root 368 files (330 Markdown/38 SVG, including nine underscore aliases) and nested mirror 357 files (319 Markdown/38 SVG). The canonical pre-sync parent was 357/319/38. Full semantic audit, root-path authority, all-file mirror equivalence, live Obsidian completeness and untracked/native content remain unverified. No unique document count is inferred.
 
 
 ## 10. Wave 5 — Research and Products organization
