@@ -480,3 +480,18 @@ Current ResolveMatch calls AwardMatchRewards before setting Outcome or transitio
 6. ReturnToHubCoordinator creates per-player durable return obligations.
 
 MatchService must not wait for profile balance application before result durability, and must not enter Results while Result/RewardPlan is only Pending. It must not grant currency directly or recalculate a mutable snapshot on retries.
+
+
+---
+
+## MatchPlace constructor and policy-shape source reconciliation — proposed revision 1.6
+
+**Status:** Proposed; owner approval pending.
+
+Current source MatchService.new requires Players, Config, RoleService, MapLoader, ObjectiveService, RewardService and a DisconnectPolicy function. Later contract revisions describe versioned DisconnectPolicy and SurvivorVictoryPolicy objects. The function and object shapes are incompatible and must not be mixed or silently adapted.
+
+Before implementation, approve one exact policy interface and update source/contract together. MatchService remains the sole match phase and winner authority; SurvivorStateService owns per-player state; EscapeCoordinator owns individual escape recording; ObjectiveService reports extraction readiness only.
+
+The current MatchService constructor also has no direct CombatService, ThreatService, InventoryService, ResourceService, CraftingService or ShelterService dependencies. Those systems must be integrated through explicit public APIs/readiness adapters, not by adding duplicate mutable state inside MatchService.
+
+Current source ResolveMatch calls legacy RewardService.AwardMatchRewards with a mutable MatchService snapshot. The immutable Result + RewardPlan + durable outbox flow in later contracts is a separate target design and is not implemented by the current method.
