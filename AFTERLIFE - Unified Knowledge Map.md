@@ -467,3 +467,8 @@ Research/97 and Design/Client/CommunicationAndSafety.md document Roblox chat/tex
 ## Map encounter beat sheets — 2026-12-26
 
 Research/98 and Design/Maps encounter-flow drafts define phase-by-phase gameplay for Forgotten Valley and Hollow Forest, including required/optional objective sequencing, threat telegraph/counterplay and resource/shelter region placement. Final extraction readiness is separate from individual escape. Numeric values, coordinates and assets remain TBD.
+
+
+## V1 readiness gates — 2026-12-26
+
+Research/99 and Design/Operations/V1ReadinessGate.md consolidate the ordered G0–G9 readiness gates. Current status: G0 complete, G1 design/owner approval in progress, G2–G7 incomplete, G8 design-only and G9 human playtest blocked until fully functional, operational and monetized V1 plus explicit owner authorization.
