@@ -1,23 +1,23 @@
-# AFTERLIFE — Portfolio Charter and Multi-Game Operating Model
+# Development Intelligence Vault — Portfolio Charter and Multi-Game Operating Model
 
 **Status:** Owner-directed portfolio structure  
-**Scope:** Entire AFTERLIFE game-development portfolio  
+**Scope:** Entire multi-game development portfolio and reusable intelligence library  
 **Canonical location:** `enginejank-arch/obsidian-afterlife`
 
 ## 1. Purpose
 
-AFTERLIFE is the portfolio-level project and the one-stop source of truth for future game development. It is not limited to one game. The portfolio may expand indefinitely to include additional games, shared systems, production pipelines, tools, standards, research and operating practices.
+The **Development Intelligence Vault** is the portfolio-level knowledge system and the one-stop source of truth for future game development. It is not limited to one game. The portfolio may expand indefinitely to include additional games, shared systems, production pipelines, tools, standards, research and operating practices.
 
-**Project 001, Goal 001 is the game named AFTERLIFE.** It remains the first game and the immediate development focus. Its name does not limit the scope of the wider AFTERLIFE portfolio.
+**Project 001, Goal 001 is Ruin Season (formerly Afterlife).** It remains the first game and the immediate development focus. Its name does not limit the scope of the wider AFTERLIFE portfolio.
 
 ## 2. Portfolio hierarchy
 
 ```
-AFTERLIFE — Portfolio / Canonical Knowledge Source
+Development Intelligence Vault — Portfolio / Canonical Knowledge Source
 ├── Governance, standards and portfolio decisions
 ├── Shared Systems — reusable specifications and contracts
 ├── Game Portfolio
-│   ├── Project 001 — AFTERLIFE (first game)
+│   ├── Project 001 — Ruin Season (formerly Afterlife)
 │   ├── Project 002 — reserved for a future game
 │   └── Project NNN — future games, added indefinitely
 ├── Production disciplines and asset pipelines
@@ -25,7 +25,7 @@ AFTERLIFE — Portfolio / Canonical Knowledge Source
 └── Tools, experiments and historical records
 ```
 
-The vault is the canonical knowledge source. Each game may have its own source repository, build, release lifecycle and game-specific implementation.
+The Development Intelligence Vault is the canonical knowledge source. Each game may have its own source repository, build, release lifecycle and game-specific implementation.
 
 ## 3. Shared systems model
 
@@ -59,7 +59,7 @@ Every game is an independently scoped project inside the portfolio. Each game re
 - Risks, unresolved owner decisions and acceptance gates.
 - Current implementation and runtime-verification status.
 
-Project 001 — AFTERLIFE is the first project. Its existing design, architecture, API contracts, research and source references remain associated with Project 001 unless explicitly promoted to a genuinely reusable shared system.
+Project 001 — Ruin Season is the first project. Its existing design, architecture, API contracts, research and source references remain associated with Project 001 unless explicitly promoted to a genuinely reusable shared system.
 
 ## 5. Source-of-truth boundaries
 
