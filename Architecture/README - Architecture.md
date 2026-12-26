@@ -51,3 +51,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P0 MatchPlace results, rewards and return lifecycle — 26 December 2026
 - [[Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecycle Reconciliation]] — reconciles composition, consumer-before-producer startup, readiness, immutable results, disconnected rewards and per-player return recovery. Design proposal only.
+
+
+## P1 map, threat, combat and individual escape — 26 December 2026
+- [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation]] — map manifest/runtime projection, objective readiness, trusted interactions, threat effects, combat ownership and individual survivor escape. Proposed design only.
