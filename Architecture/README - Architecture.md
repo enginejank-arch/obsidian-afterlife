@@ -47,3 +47,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P0 gameplay transaction and trusted interaction continuation — 26 December 2026
 - [[Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction Reconciliation]] — reconciles atomic inventory mutation, resource collection, craft/BuildableKit placement, shelter compensation and trusted objective progress. Design proposal only.
+
+
+## P0 MatchPlace results, rewards and return lifecycle — 26 December 2026
+- [[Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecycle Reconciliation]] — reconciles composition, consumer-before-producer startup, readiness, immutable results, disconnected rewards and per-player return recovery. Design proposal only.
