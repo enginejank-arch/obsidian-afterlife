@@ -183,3 +183,15 @@ Deferred design only; no implementation or testing authorized.
 - **Transfer recovery discovery:** Durable enumeration/lease ownership for unresolved transfer records after source-server restart, with explicit ambiguous-teleport treatment and operator queue.
 
 These are design/backlog items only. They do not authorize new gameplay implementation or catalog activation.
+
+## Admission, persistence lifecycle, and objective graph — deferred design queue
+
+- **Generation-owned admission workers:** Give every MatchArrivalService worker a lifecycle token; invalidate on Destroy and suppress all post-teardown attributes/events. Carry the token through delayed retry callbacks.
+- **Reconnect-safe profile loading:** Track each profile load by UserId generation plus Player instance identity. Older workers must never clear a newer worker's loading slot or publish a stale ProfileLoaded event.
+- **Async teardown registry:** Shared design pattern for spawned workers across admission, profile loading, match startup, and transfer coordination; track cancellation, yield boundaries, and side-effect suppression.
+- **Roster-feasible objective definitions:** Reject map objective definitions whose RequiredPlayers exceeds the admitted roster size; preserve authored values and identify the exact invalid objective.
+- **Objective dependency failure policy:** Decide between descendant failure, alternate dependency branches, or explicit recovery objectives when a prerequisite fails.
+- **Final escape manifest:** Per-map declared final-escape objective count, dependencies, role ownership, and outcome mapping; validate the authored graph against the approved win condition.
+- **Map preflight manifest:** One server-side preflight report combining marker structure, objective schema/graph, roster feasibility, required map assets, and map content version.
+
+These are design ideas only. They do not authorize new gameplay behavior or implementation.
