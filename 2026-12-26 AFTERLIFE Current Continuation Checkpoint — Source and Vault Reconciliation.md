@@ -245,4 +245,4 @@ Next authorized work: preserve all files; complete a normalized nested-mirror eq
 
 ## Post-PR53 inventory update
 
-After Wave 10 merged, main @ `58e7aa8fa5c8cbffdc15dfc3900807525f91889e` contains 724 tracked paths / 648 Markdown / 76 SVG: canonical root 367 files (329 Markdown/38 SVG, including nine root-level underscore aliases) and nested mirror 357 files (319 Markdown/38 SVG). The reconciliation note itself accounts for the one added canonical-root Markdown document after the initial 723/647/76 merge snapshot. Do not treat the merged path count as unique content.
+At the post-PR53 inventory snapshot (`58e7aa8fa5c8cbffdc15dfc3900807525f91889e`), the tree contained 724 tracked paths / 648 Markdown / 76 SVG: canonical root 367 files (329 Markdown/38 SVG, including nine root-level underscore aliases) and nested mirror 357 files (319 Markdown/38 SVG). The reconciliation note itself accounts for the one added canonical-root Markdown document after the initial 723/647/76 merge snapshot. Do not treat the merged path count as unique content.
