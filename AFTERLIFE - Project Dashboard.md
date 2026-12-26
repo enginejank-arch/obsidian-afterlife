@@ -734,7 +734,7 @@ No game source or client code changed. No tests, Studio sessions, simulations, v
 
 ## Wave 53 — Roblox Creator engineering, animation, UI/HUD, and mechanics coverage — 2026-12-26
 
-Reviewed game main at `47025985fac5ea1c0af571920eacdda5b0486e4e`: 59 tracked files, including Research/33 (Roblox Engineering, Animation, UI, Audio and Gameplay Field Guide) and Research/34 (project audit). Both Rojo mappings remain server-only; no client/shared source tree, client UI, HUD, input controller, animation presentation, or camera/audio controller is tracked.
+Reviewed game main at `fae4bcc9d73f7430225e8618cb3d889e950fb9b0`: 59 tracked files, including Research/33 (Roblox Engineering, Animation, UI, Audio and Gameplay Field Guide) and Research/34 (project audit). Both Rojo mappings remain server-only; no client/shared source tree, client UI, HUD, input controller, animation presentation, or camera/audio controller is tracked.
 
 Reviewed the live vault through Wave 52. Existing Research/54 and 57–70 already cover client architecture, security, Threat mechanics, Survivor systems, progression, operations, persistence, and traceability. This wave extends rather than duplicates that work. Integrated Research/71–72 and added the Luau engineering reference, Research/73–75, and two API contracts covering the boot-to-return client journey and remote/HUD coverage; Luau/runtime/networking/physics/performance; animation/character/camera/audio; UI/HUD/input/UX/accessibility; and core gameplay loops/game feel.
 
@@ -759,9 +759,9 @@ No game source, client source, Rojo mapping, remote implementation, Studio asset
 
 ## Cross-repository research reconciliation — 2026-12-26
 
-Latest game main observed at `47025985fac5ea1c0af571920eacdda5b0486e4e`; recursive tree contains 73 tracked files, including 49 research documents, 19 server services, 2 bootstraps, 2 Rojo mappings, and no tracked client/shared source. Main now includes project-specific production bibles Research/35 (client/UI/HUD), Research/36 (animation/audio/VFX), Research/37 (mechanics/system contracts), Research/38 (code audit/risk register), plus the descriptive-path Roblox Production Engineering Deep Reference and Core Server Source Audit Pass 1. Research/23 and Research/24 contain 1,030 visual and 1,020 audio idea prompts respectively; these are not approved/validated assets.
+Latest game main observed at `fae4bcc9d73f7430225e8618cb3d889e950fb9b0`; recursive tree contains 76 tracked files, including 52 research documents, 19 server services, 2 bootstraps, 2 Rojo mappings, and no tracked client/shared source. Main now includes project-specific production bibles Research/35 (client/UI/HUD), Research/36 (animation/audio/VFX), Research/37 (mechanics/system contracts), Research/38 (code audit/risk register), plus the descriptive-path Roblox Production Engineering Deep Reference and Core Server Source Audit Pass 1. Research/23 and Research/24 contain 1,030 visual and 1,020 audio idea prompts respectively; these are not approved/validated assets.
 
-Created vault Research/76 as the cross-repository catalog and coverage map. It connects those game-repository documents to vault Research/71–75 and existing Research/54, 57–70. The catalog explicitly distinguishes Creator Docs platform facts, project source observations, design proposals, and prompt-style idea banks. No game source code changed. No Studio, testing, visual validation, runtime simulation, publishing, deployment, or playtesting occurred.
+Created vault the descriptive-path Creator Research Catalog as the cross-repository catalog and coverage map. It connects those game-repository documents to vault Research/71–75 and existing Research/54, 57–70. The catalog explicitly distinguishes Creator Docs platform facts, project source observations, design proposals, and prompt-style idea banks. No game source code changed. No Studio, testing, visual validation, runtime simulation, publishing, deployment, or playtesting occurred.
 
 
 ## Wave 54 — Lobby snapshot, map vote, and client projection contract
@@ -792,4 +792,4 @@ The canonical Wave 53 client blueprint and remote traceability matrix are the ex
 
 ## Game repository evidence-count correction — 2026-12-26
 
-Latest game main is `47025985fac5ea1c0af571920eacdda5b0486e4e`. Research/23 contains 1,030 uniquely numbered visual prompts and Research/24 contains 1,020 uniquely numbered audio prompts, as corrected in the game audit. These remain ideation prompts, not validated assets or approved production selections. The current game tree remains 73 files with 49 research docs, 19 server services, two bootstraps, two Rojo mappings, and no tracked client/shared source.
+Latest game main is `fae4bcc9d73f7430225e8618cb3d889e950fb9b0`. Research/23 contains 1,030 uniquely numbered visual prompts and Research/24 contains 1,020 uniquely numbered audio prompts, as corrected in the game audit. These remain ideation prompts, not validated assets or approved production selections. The current game tree remains 76 files with 49 research docs, 19 server services, two bootstraps, two Rojo mappings, and no tracked client/shared source.

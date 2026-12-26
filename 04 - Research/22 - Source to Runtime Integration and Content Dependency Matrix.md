@@ -191,18 +191,18 @@ The current game README identifies inventory, resources, crafting, shelters, day
 
 ## Wave 53 — Client journey, remote protocol, and presentation coverage
 
-Game main checkpoint `47025985fac5ea1c0af571920eacdda5b0486e4e` contains 59 tracked files. Game Research/33 already covers broad Creator Hub engineering and presentation; Research/34 records the client gap. Both Rojo mappings and the tracked source tree remain server-only: no client/shared mapping, HUD, GUI, input controller, animation presentation, or camera/audio controller is present.
+Game main checkpoint `fae4bcc9d73f7430225e8618cb3d889e950fb9b0` contains 59 tracked files. Game Research/33 already covers broad Creator Hub engineering and presentation; Research/34 records the client gap. Both Rojo mappings and the tracked source tree remain server-only: no client/shared mapping, HUD, GUI, input controller, animation presentation, or camera/audio controller is present.
 
-Vault Research/71–75 add detailed design references for the boot-to-return journey, remote families/authorization, Luau/runtime/physics/performance, animation/camera/audio, responsive UI/HUD/input/accessibility, and Survivor/Threat match loops. New API contracts define client presentation ownership and UI/input invariants. These artifacts are Designed only, not Source-authored or Integrated.
+Vault Research/71–73 plus descriptive-path engineering, animation, UI/HUD, and gameplay references add detailed design references for the boot-to-return journey, remote families/authorization, Luau/runtime/physics/performance, animation/camera/audio, responsive UI/HUD/input/accessibility, and Survivor/Threat match loops. New API contracts define client presentation ownership and UI/input invariants. These artifacts are Designed only, not Source-authored or Integrated.
 
 Captured platform requirements: RemoteEvent as default asynchronous transport, RemoteFunction only with explicit yielding semantics, UnreliableRemoteEvent only for disposable high-frequency presentation; server-authoritative outcomes; revisioned snapshots; streaming-safe client references; deliberate physics ownership; Animator-based animation loading; markers only for presentation; semantic input abstraction; mobile reserved/thumb zones; and accessibility/localization. The captured Input Action System docs include a BetaAlert, so it is not an unconditional dependency.
 
 
 ## Cross-repository Creator research reconciliation — Wave 53
 
-The latest game main tree at `47025985fac5ea1c0af571920eacdda5b0486e4e` contains 73 tracked files (49 Research docs, 19 server services, 2 bootstraps, 2 Rojo mappings). It includes project-specific Research/35 (client/UI/HUD Bible), Research/36 (animation/audio/VFX Bible), Research/37 (mechanics/system contracts), Research/38 (code audit/risk register), and a descriptive-path engineering deep reference/source audit. Research/23 and Research/24 contain 1,030 visual and 1,020 audio prompt ideas. The game repo remains server-only in source mapping; no client/shared source is present.
+The latest game main tree at `fae4bcc9d73f7430225e8618cb3d889e950fb9b0` contains 76 tracked files (52 Research docs, 19 server services, 2 bootstraps, 2 Rojo mappings). It includes project-specific Research/35 (client/UI/HUD Bible), Research/36 (animation/audio/VFX Bible), Research/37 (mechanics/system contracts), Research/38 (code audit/risk register), and a descriptive-path engineering deep reference/source audit. Research/23 and Research/24 contain 1,030 visual and 1,020 audio prompt ideas. The game repo remains server-only in source mapping; no client/shared source is present.
 
-Vault Research/76 catalogs these cross-repository sources and maps them to Research/71–75. Prompt banks are ideation inputs, not approved or validated assets. The 71–75 documents are designed supplements; they do not imply implementation, asset publication, or visual validation.
+Vault The descriptive-path Creator Research Catalog catalogs these cross-repository sources and maps them to Research/71–75. Prompt banks are ideation inputs, not approved or validated assets. The 71–75 documents are designed supplements; they do not imply implementation, asset publication, or visual validation.
 
 
 ## Wave 54 — Lobby snapshot and map-vote projection evidence
