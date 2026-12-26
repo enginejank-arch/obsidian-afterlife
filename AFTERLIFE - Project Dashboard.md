@@ -500,3 +500,12 @@ Created `04 - Research/47 - MatchPlace Bootstrap Composition and Shutdown Contra
 Reconciled constructor dependencies and event subscriptions for MatchArrivalService, PlayerProfileSessionService, MonetizationService, RoleHistoryStore, RoleService, MapLoader, ObjectiveService, RewardService, MatchService, and MatchRuntimeService. The design defines a dependency-ordered constructor graph, listener-before-arrival startup sequence, reverse dependency teardown, one shutdown budget, and per-service cleanup outcomes.
 
 New blocker confirmation: RewardPolicy and DisconnectPolicy are not approved/available; PlaceIds remain zero sentinels; map assets and objective adapters are absent. No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete and not monetized.
+
+
+## Wave 31 — Reward settlement identity and profile ledger contract
+
+Created `04 - Research/48 - Reward Settlement Identity and Player Profile Ledger Contract Review.md` and `API Contracts/Reward Settlement and Profile Ledger Contract.md` after static review of PlayerDataService and RewardService.
+
+New/refined findings: REWARD-004 (reward transaction idempotency key is not bound to grant fingerprint), REWARD-005 (policy recalculation can drift across retries), MON-006 (receipt identity is not bound to fulfillment fingerprint/catalog revision), MON-007 (purchase fulfillment schema differs across layers), and DATA-008 (ledger entries are shallow-cloned without deep schema validation). The design defines immutable grant manifests, per-user fingerprint-bound transactions, durable saga recovery, profile lease requirements, and privacy-safe settlement diagnostics.
+
+No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. RewardPolicy and catalog policy remain unapproved; V1 remains incomplete and not monetized.
