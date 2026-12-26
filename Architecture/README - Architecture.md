@@ -125,3 +125,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## Consolidated owner decision register — 26 December 2026
 - [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] — 59 owner-only choices across persistence, transfers, gameplay, maps, client, monetization, analytics, operations and release. All remain pending; no decisions are made by this note.
+
+
+## P2 cross-modal asset dependency matrix — 26 December 2026
+- [[Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production Matrix]] — gameplay-state-to-asset dependency map for both modes; production order and asset lifecycle. Design only.
