@@ -198,7 +198,7 @@ A disconnected participant remains Pending until a future valid profile owner ca
 
 Current source RewardService.new requires PlayerDataService and RewardPolicy and exposes AwardMatchRewards(matchId, outcome, matchSnapshot). It calculates grants from a mutable live MatchService snapshot and writes profile grants through PlayerDataService.
 
-Later contract revisions require MatchResultsService to finalize an immutable result, RewardPolicy to create versioned grant envelopes, and RewardOutboxRepository/Dispatcher to preserve per-player obligations independently of live Player instances. The current source method does not satisfy this target contract.
+Later contract revisions require MatchResultsService to finalize an immutable result, RewardPolicy to create versioned grant envelopes, and MatchResultsRepository GrantDeliveryLedger and dispatcher orchestration to preserve per-player obligations independently of live Player instances. The current source method does not satisfy this target contract.
 
 The future API must accept only a finalized immutable Result + RewardPlan and must not write the outbox or profile ledger through competing paths. PlayerDataService remains the sole profile writer. The exact migration interface and policy object shape require cross-contract approval before implementation.
 
@@ -211,7 +211,7 @@ The future API must accept only a finalized immutable Result + RewardPlan and mu
 
 RewardService must create durable per-player grant obligations from the immutable finalized Result + RewardPlan. It must not rely on the live Player or profile session remaining present until grant completion.
 
-- CreateOrGet grant obligations in RewardOutboxRepository using stable GrantId and canonical PayloadFingerprint.
+- CreateOrGet grant obligations in MatchResultsRepository's immutable RewardPlan using stable GrantId and canonical PayloadFingerprint.
 - RewardOutboxDispatcher applies only through PlayerDataService under the current valid profile lease.
 - PlayerDataService commits profile delta + GrantId/fingerprint tombstone in one profile-key update.
 - Outbox marks Applied only after profile-side durable confirmation.
@@ -220,3 +220,14 @@ RewardService must create durable per-player grant obligations from the immutabl
 - Match-earned GrantId remains separate from purchase PurchaseId.
 
 The current source AwardMatchRewards mutable-snapshot method is legacy and does not implement this outbox protocol. See [[RewardOutboxRepository and Dispatcher - API Contract]] and [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]].
+
+
+---
+
+## Unified aggregate authority correction — proposed revision 1.6
+
+**Status:** Proposed; owner approval pending.
+
+The V1 durable authority for result, reward plan, grant delivery and per-player return is MatchResultsRepository's per-MatchId aggregate. RewardService claims and updates GrantDeliveryLedger through MatchResultsRepository; it does not write a separate authoritative RewardOutboxRepository. The separately drafted RewardOutboxRepository contract is an alternative/future materialization only and must not become a competing source of truth.
+
+See [[../API Contracts/MatchResultsRepository - API Contract]] and [[../Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]].
