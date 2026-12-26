@@ -1027,3 +1027,8 @@ Added [[Architecture/2026-12-26 P0-H Lobby Membership and Cross-Server Transfer 
 ## 2026-12-26 — P0-I MatchPlace bootstrap composition audit
 
 Added [[Architecture/2026-12-26 P0-I MatchPlace Bootstrap Event Wiring and Gameplay Admission Composition Audit]] and updated MatchPlaceBootstrap/MatchRuntimeService contracts. Current bootstrap has no RosterCompleted subscriber and no MatchRuntimeService or gameplay dependency construction; it only admits players and starts profile/monetization services. The target requires complete-roster event wiring, profile readiness, safe staging and generation-fenced runtime activation. Source unchanged; no tests or Studio execution.
+
+
+## 2026-12-26 — V1 blocking gate reconciliation
+
+Added [[Research/2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]] with consolidated G0–G9 release gates. Fresh source-tree review confirms no client/shared source, no authored map template binaries and no MatchPlace gameplay handoff. V1 remains not functional, operational or monetized. Source repository remains unchanged; no tests or playtests.
