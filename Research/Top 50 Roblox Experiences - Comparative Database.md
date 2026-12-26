@@ -468,3 +468,29 @@ See source Research/79 for per-title URLs, event dates, shop examples, creator s
 - Bee Swarm Beesmas 2026 was a soft launch and changed throughout Dec 25–26; treat quest and pack detail as dated secondary evidence.
 - Dandy's World is reused from Research/73 and must not be double-counted.
 - Public CCU and creator views are snapshots, not private retention or revenue.
+
+
+---
+
+# Dated title-level audit batch 8 — curated ranks 36–40 — 2026-12-26
+
+Forsaken (rank 36) was previously audited in Research/73 and is cross-referenced; four new title audits are added.
+
+| Rank | Title | Official page/update snapshot | Shop evidence | Creator evidence | Caveat |
+|---:|---|---|---|---|---|
+| 37 | The Forge | Official page updated Dec 19; ~1.0–1.1B visits; ~12K–15K active; Forgemas Dec 19 | Secondary Dec 1: 11 passes on sale, 129–549 Robux; crafting speed/quality, slots, storage, XP/luck; 71 products in OOF snapshot | Cocajola Dec 19: 28.9K; BHAT BLOX Dec 20: 6.9K | Event end date conflict; catalog secondary |
+| 38 | Phantom Forces | Official page updated Dec 21; 1.8B visits; ~2.3K active; December QoL update | No known passes in Rolimon's snapshot | No reliable Dec QOL creator sample captured | Full products/cases not audited |
+| 39 | Escape Tsunami for Brainrots | Official page updated Dec 25; 5.8B visits; ~2.7K–3.9K active; Christmas event PT2 | Secondary Dec 23: 10 passes on sale, 129–888 Robux; speed, shield, anti-wave, harpoon, shockwave | No strong recent Dec sample captured; one older March video | Store secondary; creator gap |
+| 40 | Steal An Egg | Official page updated Dec 25; 14B visits; ~878K–1.1M active snapshots; Update 19 Christmas event | 2 passes: X2 Money 299, X2 Growth Speed 467; 154 products; four bundles total 8,496 Robux unlock Divine Krampus | SkellyPlays Dec 26: 122K; Numerous Dec 25: 17.6K; ShuRoxen Dec 25: 3K | Active count volatile; bundle details secondary |
+| 36 | Forsaken | Official page Dec 25 snapshot; asymmetric 1-vs-all loop | Secondary Dec 26: 14 passes; see Research/73 | BEGOBLOX Dec 24/25 | Reused from Research/73 |
+
+See source Research/80 for per-title sources, event dates, pass details, creator samples and AFTERLIFE implications.
+
+## Batch 8 maintenance notes
+
+- The Forge's 11 current passes include direct craft-speed/quality/capacity and XP/luck advantages. The event end date conflicts between in-game event guide and Roblox event listing.
+- Phantom Forces has no known passes in Rolimon's snapshot; do not infer that it has no monetization at all.
+- Escape Tsunami passes include direct survival power (anti-wave device, shield, speed and knockback tools); these are not fair competitive monetization patterns.
+- Steal An Egg's four Christmas bundles cost 8,496 Robux total and gate a Divine Krampus reward; this is a pressure pattern, not a recommendation.
+- Forsaken is reused from Research/73.
+- Public CCU, visits, average playtime and creator views are not private retention or revenue.
