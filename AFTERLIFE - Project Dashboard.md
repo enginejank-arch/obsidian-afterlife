@@ -412,3 +412,17 @@ See `04 - Research/36 - Serial Story Content Architecture and Retained Audience 
 - [ ] No cross-platform D1/D7/D30 equivalence exists; use native platform analytics and a documented qualified-visit funnel.
 
 See `04 - Research/37 - Cross-Platform Evidence Quality and Forecast Confidence Register.md`.
+
+
+## Wave 21 — MatchPlace composition and post-yield ownership fencing
+
+The latest static pass re-read MatchPlaceBootstrap, MatchRuntimeService, MatchService, ObjectiveService, PlayerProfileSessionService, PlayerDataService, RoleHistoryStore, RewardService, MapLoader, and transfer/lobby services at game main `d759c3cd0f2f83caf9a9fbe5eb24bd33a4d6c69b`.
+
+Created `04 - Research/38 - MatchPlace Composition and Post-Yield Ownership Fencing Review.md`.
+
+New/refined findings:
+- MATCH-005: ResolveMatch yields through AwardMatchRewards, then writes to self._match without verifying service/match ownership after the yield. Destroy can clear `_match` while settlement is in flight. Design generation/reference fencing and an explicit bounded shutdown or durable reconciliation contract.
+- DATA-007: a delayed owned-profile mutation can commit under the same JobId after the local Player changes on reconnect. Post-write identity validation cannot undo a stale durable write. Require persisted LeaseToken + LeaseGeneration in all mutation/renew/release transforms.
+- RUNTIME-003 reaffirmed: MatchPlaceBootstrap creates backend, profile data/session, arrival, and monetization only. It does not compose RoleHistoryStore, RoleService, MapLoader, ObjectiveService, RewardService, MatchService, or MatchRuntimeService. The match module set is not an integrated gameplay runtime.
+
+The review distinguishes new refinements from previously known RUNTIME-002, MATCH-001/002/003, DATA-002/005/006, SESSION-003, REWARD-002/003, ROLE-006, CONTENT-001, and RUNTIME-003 findings. No game source was edited. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
