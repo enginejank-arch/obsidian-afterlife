@@ -1033,3 +1033,14 @@ Added source Research/81 and the vault Top 50 database appendix for curated rank
 AFTERLIFE implications: no paid resource/crafting capacity, weapons or case-luck; no paid movement/flight or skip-to-win; shared server goals should reward solo and party contribution; deterministic free seasonal paths; save recovery and save-on-exit are core data-integrity UX. Conflicting shop snapshots are date-labeled, not normalized into invented canonical prices.
 
 **Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — Competitor Top 50 title-level audit batch 10 — all ranks complete
+
+Added source Research/82 and the vault Top 50 database appendix for curated ranks 46–50. New audits: Theme Park Tycoon 2, Build A Boat For Treasure, Mad City: Chapter 2 and Epic Minigames. Survive the Killer cross-references Research/74.
+
+**All 50 curated rank positions are now accounted for.** Six titles repeat across the ranking list, so the work covers 44 distinct experiences. This completes the initial title-level audit phase, not the deeper competitor intelligence program. Remaining work: evidence-quality re-audit, full store prompt captures, 90-day update timelines, top-20 YouTube/Shorts/TikTok creator samples and 7/30/90-day repeat creator sampling. Private retention/revenue remains unavailable without developer disclosure.
+
+**Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
