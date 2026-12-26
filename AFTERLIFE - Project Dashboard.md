@@ -325,3 +325,12 @@ See `04 - Research/28 - Map Template Capacity and Settlement Diagnostics Static 
 - [ ] ARRIVAL-002 refinement: after yielding admission retries, recheck service generation, exact Player instance, and parent membership before attributes/events/kick.
 
 See `04 - Research/29 - Transfer Arrival Precedence and Recovery Exhaustion Static Review.md`. No source implementation or runtime validation was performed.
+
+
+### Repository research library and verification gate alignment — 2026-12-26
+- [ ] Research governance: track claims by source retrieval/read/cross-check/application status; a URL inventory is not completed research.
+- [ ] Benchmark governance: retain cohort, geography, population, period, metric definition, and caveats; do not turn illustrative examples into universal launch targets.
+- [ ] Playtest framework is deferred planning only. Current authorization remains no testing, no Studio, no runtime simulation, and no human playtesting until the user-defined V1 gate and explicit authorization.
+- [ ] Maintain separate Designed, Source-authored, Static-reviewed, Integrated, Platform-configured, Operationally observed, Playtest-authorized, Verified, and Unverified statuses.
+
+See `04 - Research/30 - Repository Research Library and Verification Gate Alignment.md`.
