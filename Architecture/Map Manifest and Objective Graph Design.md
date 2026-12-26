@@ -214,3 +214,90 @@ Mobile visual tiers may reduce particles, fog density, shadow complexity, distan
 - [ ] Production approval.
 
 AFTERLIFE — Two maps. One foundation. Two unmistakably different survival problems.
+
+
+---
+
+## 12. Candidate graph revision 1.1 — stable IDs and runtime alignment
+
+The following are proposed content IDs and dependency edges for design reconciliation. They do not finalize fiction, map geometry, objective quantities, timings, asset names or win policy.
+
+### The Forgotten Valley — candidate graph
+
+| ObjectiveId | Type | Dependencies | Purpose | RequiredProgress |
+|---|---|---|---|---|
+| FV_RESTORE_POWER | Primary | — | Restore the emergency power system | TBD positive integer |
+| FV_RESTORE_COMMS | Primary | FV_RESTORE_POWER | Bring emergency communications online | TBD positive integer |
+| FV_CLEAR_EVAC_ROUTE | Primary | — | Clear/repair the evacuation corridor | TBD positive integer |
+| FV_STAGE_EVACUATION | Primary | FV_RESTORE_COMMS, FV_CLEAR_EVAC_ROUTE | Stage supplies and activate the evacuation plan | TBD positive integer |
+| FV_FINAL_EVAC | FinalEscape | FV_STAGE_EVACUATION | Register eligible survivor evacuation | TBD positive integer |
+| FV_RESCUE_SURVIVORS | Secondary | — | Optional rescue route and team contribution | TBD positive integer |
+| FV_RESTORE_BEACONS | Secondary | FV_RESTORE_POWER | Optional emergency beacon network | TBD positive integer |
+
+Graph properties:
+- Power and route clearance can proceed in parallel.
+- Communications requires power in this candidate.
+- Evacuation staging requires both communications and route clearance.
+- Final evacuation is the only terminal escape objective.
+- Optional rescue/beacon objectives do not gate the main escape chain.
+- Blackout must not make FV_RESTORE_POWER permanently impossible; use a bounded alternate repair/restart interaction or a versioned recovery condition.
+
+### The Hollow Forest — candidate graph
+
+| ObjectiveId | Type | Dependencies | Purpose | RequiredProgress |
+|---|---|---|---|---|
+| HF_DISCOVER_ACCESS | Primary | — | Discover a valid access route to the facility | TBD positive integer |
+| HF_RESTORE_FACILITY | Primary | HF_DISCOVER_ACCESS | Restore the facility system needed by the escape plan | TBD positive integer |
+| HF_PREPARE_EXTRACTION | Primary | HF_RESTORE_FACILITY | Deliver/prepare required extraction equipment | TBD positive integer |
+| HF_ACTIVATE_EXTRACTION | Primary | HF_PREPARE_EXTRACTION | Start the abstract map-defined extraction sequence | TBD positive integer |
+| HF_FINAL_ESCAPE | FinalEscape | HF_ACTIVATE_EXTRACTION | Register eligible survivors escaping | TBD positive integer |
+| HF_RECOVER_RESEARCH | Secondary | — | Optional lore/evidence recovery | TBD positive integer |
+| HF_ESTABLISH_SAFE_ROUTE | Secondary | HF_DISCOVER_ACCESS | Optional temporary route improvement | TBD positive integer |
+
+Graph properties:
+- Facility access is the first required milestone.
+- Optional research and safe-route objectives do not block extraction.
+- The extraction fiction remains abstract until owner/content approval; do not assume vehicle, lift, gate, signal or exact prop.
+- Warden pressure can alter risk and routing but cannot permanently disable the required escape graph.
+
+### Runtime projection to current ObjectiveService
+
+Current source reads direct children of `ServerStorage/AfterlifeMaps/<MapId>/ObjectiveDefinitions`. Each direct child must be a Folder or Configuration with attributes:
+- ObjectiveId (string, unique)
+- Name (string)
+- Description (string)
+- ObjectiveType (Primary, Secondary, Preparation, FinalEscape or Threat)
+- RequiredProgress (finite positive number)
+- RequiredPlayers (positive integer)
+- Dependencies (comma-separated ObjectiveIds)
+- IsFinalEscape (boolean)
+
+Candidate IDs above fit the current dependency parser's character/length constraints. Runtime content still requires a versioned manifest and explicit MapVersion/ObjectiveGraphVersion binding; current ObjectiveService accepts only MapId + MatchId and does not pin graph version. Do not claim manifest integration exists.
+
+### RequiredProgress and cooperation semantics
+
+- Use integer progress for countable tasks; fractional progress requires a separately approved normalization/rounding rule.
+- RequiredPlayers currently means distinct contributors recorded over the objective lifetime, not simultaneous cooperation. Preserve that distinction in UI and balance.
+- The final escape node must not be marked complete by a generic progress event alone; it must be completed by a dedicated escape adapter that verifies the final conditions and eligible survivor.
+- Define optional objective failure as non-blocking by default.
+- Every objective must declare an allowed phase and interaction type in the manifest, even though the current source does not yet read these fields.
+
+## 13. Objective source alignment addendum
+
+Static review of `ObjectiveService.lua` found:
+- The implemented public progress method is `UpdateProgress(player, objectiveId, amount, interactionId, matchId)`; the API contract also describes `InteractWithObjective`, which is not the current source entry point.
+- UpdateProgress validates player identity, roster admission, role, objective state, positive finite progress and duplicate interaction IDs. It does not itself validate distance, line-of-sight, ProximityPrompt provenance, match phase or objective-specific allowed phases. Those checks must be performed by a trusted server interaction adapter.
+- The source has fixed per-player and per-objective interaction-ledger ceilings. A legitimate objective can become permanently unable to accept more progress after the cap, and the graph schema does not currently constrain RequiredProgress against those caps. Replace arbitrary global constants with an explicit per-match budget/retention policy or a bounded idempotency strategy whose replay horizon is defined.
+- A duplicate interaction currently returns a failure-style DuplicateInteraction outcome rather than the original successful objective snapshot. The adapter/UI should treat a duplicate as already processed and must not resend progress under a new ID.
+- The source has no MapVersion/ObjectiveGraphVersion field in the match objective state.
+
+Required adapter boundary:
+1. Receive only a bounded client intent: stable marker/objective ID, requested action and opaque request nonce. Never accept client-reported progress amount, role, inventory, target winner or completion.
+2. Resolve the marker against server-owned map context and stable IDs, not client-supplied Instance references.
+3. Validate current Player instance, alive/admitted state, role, phase, distance, line-of-sight, cooldown, rate limit, required items and interaction state.
+4. Derive progress amount and operation identity server-side.
+5. Call ObjectiveService.UpdateProgress only after every check passes.
+6. Route final escape through a separate server-authoritative completion method; never through arbitrary UpdateProgress.
+7. Publish sanitized snapshots only after the objective mutation commits.
+
+The adapter is a missing source system and remains design-only.
