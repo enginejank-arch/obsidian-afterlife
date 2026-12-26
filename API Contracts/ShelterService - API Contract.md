@@ -219,3 +219,18 @@ Repair cost is one atomic InventoryService transaction. ShelterService applies t
 ### V1 scope recommendation
 
 Keep placement and repair operations bounded and synchronous at the service boundary. Client-side previews/animations may be asynchronous, but authoritative commit must have a stable request ID, explicit Pending state and bounded reservation lifecycle. Numeric reservation TTL, buildable catalog and protection values remain unapproved.
+
+
+---
+
+## Exact placement and repair tuple reconciliation — proposed revision 1.2
+
+- CanPlace(player, buildableId, placementIntent) -> Allowed/Rejected, normalizedPlacementPreviewOrNil, reason.
+- ReservePlacement(player, buildableId, placementIntent, clientRequestId) -> status, reservationSnapshotOrNil, reason. Status: Reserved, AlreadyReserved, Rejected, Conflict, Pending or Unavailable.
+- CommitPlacement(player, reservationId, buildableKitOperationId) -> status, structureSnapshotOrNil, reason. Status: Committed, AlreadyApplied, Rejected, Conflict, Pending or Unavailable.
+- CancelPlacement(player, reservationId, reason) -> status, reservationSnapshotOrNil, reason.
+- GetPlacementStatus(matchId, userId, placementRequestId) -> status, reservationOrStructureSnapshotOrNil, reason.
+- RepairStructure(player, structureId, requestId) -> status, structureSnapshotOrNil, reason.
+- ApplyDamage(structureId, effectId, amount, damageType, context) -> status, structureSnapshotOrNil, reason.
+
+All mutation IDs are stable and payload-fingerprinted. A placement consumes one BuildableKit, never the raw ingredients already consumed by CraftingService. Compensation is issued only after the original consumption is definitively committed and structure creation definitively failed; uncertain outcomes are reconciled, never refunded speculatively.
