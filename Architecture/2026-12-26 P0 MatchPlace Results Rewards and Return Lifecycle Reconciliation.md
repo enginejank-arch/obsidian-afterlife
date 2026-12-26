@@ -42,7 +42,7 @@ Before admission:
 - Fail closed if RewardPolicy, DisconnectPolicy, required gameplay services or map content are missing.
 - Keep player admission and gameplay remotes locked until the complete required graph exists.
 
-Construct one shared instance of each owner. Reconcile exact constructors against source before implementation. The proposed dependency graph includes MatchBackend/MatchRecordRepository, PlayerDataService, MatchArrivalService, PlayerProfileSessionService, RoleHistoryStore/RoleService, MapLoader, ObjectiveService, Inventory/Resource/Crafting/Shelter/Threat/Combat/SurvivorState services, RewardOutboxRepository/Dispatcher, approved RewardPolicy, MatchResultsService, approved DisconnectPolicy, MatchService, ReturnToHubCoordinator and MatchRuntimeService. Monetization is constructed only where receipt processing is supported and must share the one profile owner.
+Construct one shared instance of each owner. Reconcile exact constructors against source before implementation. The proposed dependency graph includes MatchBackend/MatchRecordRepository, PlayerDataService, MatchArrivalService, PlayerProfileSessionService, RoleHistoryStore/RoleService, MapLoader, ObjectiveService, Inventory/Resource/Crafting/Shelter/Threat/Combat/SurvivorState services, MatchResultsRepository, approved RewardPolicy, MatchResultsService, RewardService grant dispatcher, approved DisconnectPolicy, MatchService, ReturnToHubCoordinator and MatchRuntimeService. Monetization is constructed only where receipt processing is supported and must share the one profile owner.
 
 ### 3.2 Consumer-before-producer order
 
@@ -100,11 +100,9 @@ After Finalized, no mutation is allowed. A correction requires a separate versio
 
 Recommended ordering:
 1. MatchService determines terminal outcome.
-2. MatchResultsService finalizes/persists the immutable result.
-3. RewardService calculates grants under approved RewardPolicy.
-4. RewardOutboxRepository writes one immutable grant obligation for every eligible participant.
-5. The outbox confirms obligations are durable or preserves a recoverable partial queue state.
-6. RewardOutboxDispatcher applies each grant through PlayerDataService only while the correct profile lease is held.
+2. MatchResultsService invokes the pure approved RewardPolicy and atomically persists immutable Result + RewardPlan in MatchResultsRepository.
+3. RewardService claims per-player GrantDeliveryLedger entries from the same aggregate.
+4. RewardService applies each grant through PlayerDataService only while the correct profile lease is held.
 7. PlayerDataService commits profile delta and GrantId + canonical payload fingerprint tombstone atomically in the profile key.
 8. Dispatcher acknowledges the outbox only after profile-side Applied/AlreadyApplied confirmation.
 
