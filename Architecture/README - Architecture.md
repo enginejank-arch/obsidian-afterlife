@@ -43,3 +43,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P0 persistence and transfer integrity continuation — 26 December 2026
 - [[Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation]] — cross-repository P0-A/P0-B reconciliation for durable transfer records, profile lease fencing, idempotent rewards and bounded shutdown. Design proposal only.
+
+
+## P0 gameplay transaction and trusted interaction continuation — 26 December 2026
+- [[Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction Reconciliation]] — reconciles atomic inventory mutation, resource collection, craft/BuildableKit placement, shelter compensation and trusted objective progress. Design proposal only.
