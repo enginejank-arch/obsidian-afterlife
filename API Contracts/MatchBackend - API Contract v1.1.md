@@ -1,6 +1,6 @@
 # AFTERLIFE — MatchBackend API Contract v1.1
 
-Status: Updated implementation direction based on official Roblox Creator Docs in GitHub.
+Status: Source implementation exists on main; transfer recovery contract remains incomplete; static-reviewed; process-restart recovery and operational behavior unverified.
 Supersedes legacy AccessCode assumptions in v1.0.
 
 ## Purpose
