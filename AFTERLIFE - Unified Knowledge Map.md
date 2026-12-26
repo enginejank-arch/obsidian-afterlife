@@ -330,3 +330,12 @@ Current detailed static re-audit: [Research/83 — Source Static Re-Audit, V1 Re
 - [Research/82 — batch 10](https://github.com/enginejank-arch/Afterlife/blob/main/Research/82%20-%20AFTERLIFE%20Horror%20Competitor%20Title%20Audit%20Batch%2010%20Theme%20Park%20Tycoon%202%20Build%20A%20Boat%20For%20Treasure%20Mad%20City%20Epic%20Minigames%20and%20Survive%20the%20Killer.md)
 
 **Boundary:** research/design only; no implementation, testing, Studio/runtime, publishing, deployment or human playtesting.
+
+
+## Visual/audio productization and retention research — 2026-12-26
+
+- [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — curated 8 visual-forward and 4 audio-forward product proposals derived from the 1,000-item idea banks and ranked audits. Proposals only; no live Roblox products, IDs, prices or grants created.
+- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — updated to distinguish RFY acquisition cohorts from other sources and separate product conversion from causal retention.
+- [[Research/2026-12-26 Maximum Research Swarm Synthesis]] — consolidated research/productization workstream record.
+
+**Approval boundary:** AFTERLIFE monetization remains a proposal until the owner explicitly approves the scope and exact catalog. All shortlisted candidates are cosmetic/presentation only; critical gameplay information and competitive power remain free and unchanged.
