@@ -143,3 +143,18 @@ Roblox's June 2026 discovery update uses a 28-day horizon and separates day 1, d
 
 ## 9. Missing data for actual AFTERLIFE measurement
 To populate this document with the game's actual data, export Roblox Creator Analytics cohort retention, acquisition, engagement and performance data after the experience has enough traffic. This session has no access to the game's private Creator Analytics dashboard or raw player event stream. Do not fabricate D1/D7/D28/D30 values.
+
+
+## 10. Roblox 2026 benchmark percentile detail
+
+GameAnalytics' *2026 Roblox Benchmark Report* (last updated 1 September 2026) analyzes 500+ Roblox titles with at least 1 million MAU over 1 August 2025–31 July 2026, covering 4.76 billion sessions.
+
+| Metric | P25 | P50 | P75 | P90 | P99 |
+|---|---:|---:|---:|---:|---:|
+| D1 retention | 8.4% | 10.3% | 12.9% | 15.9% | 22.2% |
+| D7 retention | 1.0% | 1.6% | Not stated here | Not stated here | 9.1% |
+| D30 retention | 0.3% | 0.5% | Not stated here | Not stated here | 4.7% |
+
+The report's prose states median D7 at 1.6%. Its percentile distributions are independently calculated per metric. The sample is deliberately restricted to large, established games and is not a universal Roblox target or a typical new-game baseline. Use Creator Hub's eligible similar-experience comparison when available, and compare AFTERLIFE to its own mature cohorts over time.
+
+Source: https://www.gameanalytics.com/reports/2026-roblox-report
