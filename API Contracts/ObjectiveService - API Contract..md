@@ -424,3 +424,39 @@ Important: This is a proposed API contract. It does not claim that ObjectiveServ
 ---
 
 AFTERLIFE — Match Gameplay
+
+---
+
+## Trusted interaction adapter and source alignment — proposed revision 1.1
+
+The API contract must distinguish objective state ownership from world interaction authorization.
+
+### Implemented source entry point observed
+
+Current source exposes `UpdateProgress(player, objectiveId, amount, interactionId, matchId)`. The contract's `InteractWithObjective` is a design-level interaction boundary, not a currently tracked source method.
+
+### Authority split
+
+- Trusted map interaction adapter owns client intent validation, stable marker resolution, distance/line-of-sight, player alive/admitted state, role, phase, cooldown and server rate limits.
+- ObjectiveService owns graph state, dependency unlocking, progress, distinct-contributor tracking, duplicate interaction IDs and objective snapshots.
+- MatchService owns final match outcome.
+- A dedicated escape adapter owns final extraction eligibility and calls a narrow objective completion/escape API; generic progress requests cannot declare escape.
+
+### Required request flow
+
+1. Client sends a bounded intent and opaque nonce only.
+2. Adapter resolves objective marker using server-owned MapId + MapVersion + marker ID.
+3. Adapter validates player state, phase, role, spatial context, interaction type, cooldown, rate limit and item requirements.
+4. Adapter derives progress amount and namespaced InteractionId on the server.
+5. ObjectiveService applies one idempotent progress update.
+6. Adapter returns the committed safe snapshot/status; duplicate request IDs return AlreadyApplied semantics and never add progress again.
+
+### Interaction ledger capacity
+
+Current source uses fixed caps of 256 interactions per player per objective and 1,024 interactions per objective. These are implementation constants, not approved game-design limits. The objective manifest must not define progress requirements that cannot be satisfied within the accepted interaction budget. Future source design should prefer a bounded idempotency retention scheme with explicit maximum replay age and operation closure over a permanent unbounded set or an arbitrary cap that silently blocks progress.
+
+### Phase and manifest version
+
+Every objective definition must include AllowedPhases, InteractionType, MapVersion and ObjectiveGraphVersion. The current ObjectiveService source does not consume these fields; the trusted adapter must enforce phase until the source contract is deliberately revised. A running match pins one immutable map/graph version.
+
+**Status:** Proposed contract correction only. No source implementation or testing authorized.
