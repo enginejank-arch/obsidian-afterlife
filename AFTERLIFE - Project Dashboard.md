@@ -712,3 +712,8 @@ Added source [[91 - AFTERLIFE Forgotten Valley and Hollow Forest Versioned Map M
 ## 56. Client UI, remote protocol and accessibility — 2026-12-26
 
 Added source [[92 - AFTERLIFE Client UI Match Remote Protocol Cross-Platform Input and Accessibility Design]], source Design/Client drafts and new Match Client/Remote API contract. The design defines a bounded intent/snapshot protocol, server-owned state, semantic Input Action System bindings, screen flow, HUD hierarchy, accessibility, streaming and privacy constraints. Current source remains server-only; no client/shared code or remotes were added.
+
+
+## 57. Analytics, privacy, feature flags and incident operations — 2026-12-26
+
+Added source [[93 - AFTERLIFE Analytics Event Dictionary Privacy Retention Feature Kill Switches and Incident Runbook]] and three source-side design drafts under Design/Operations. Roblox custom events are server-only/published-game-only, limited to 100 event names and 3 custom fields, rate-limited at 120 + 20×CCU per minute, and roll off after 90 days. The new schema uses 13 low-cardinality events, separates analytics from transaction ledgers, and defines feature kill-switch invariants and a support/refund/incident runbook. No implementation occurred.
