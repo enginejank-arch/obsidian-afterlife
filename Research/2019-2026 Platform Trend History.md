@@ -1,4 +1,7 @@
 # 2019–2026 Platform Trend History
+
+> **Lifecycle:** Historical narrative baseline. Retain as provenance; use [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]] for the current evidence atlas and [[Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] for the current AFTERLIFE translation.
+
 **Window:** Eight calendar years, 2019 through 2026  
 **Forward look:** 2027–2030
 

@@ -4,7 +4,7 @@
 **Forward horizon:** 2027–2030 hypotheses.  
 **Scope:** market/platform evidence for Roblox, YouTube, TikTok, creator distribution, discovery, monetization patterns and retention measurement.
 
-This page is the market-intelligence entry point, not the full research index. Use [[Research/00 - Deep Research Navigation]] for a short decision-oriented route and [[Research/00 - Research Library Index]] for all retained research documents.
+This page is the market-intelligence entry point, not the full research index. Use [[Research/00 - Research Authority and Evidence Map]] to distinguish primary evidence, canonical synthesis, dated deltas and historical snapshots. Use [[Research/00 - Deep Research Navigation]] for a short decision-oriented route and [[Research/00 - Research Library Index]] for all retained research documents.
 
 ## Current synthesis route
 

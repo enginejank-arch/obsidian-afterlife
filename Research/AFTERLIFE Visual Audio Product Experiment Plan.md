@@ -1,5 +1,8 @@
 # AFTERLIFE Visual/Audio Product Experiment Plan
 
+> **Lifecycle:** Compact experiment register and summary. The detailed test-card authority is [[Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan]]. ID crosswalk: E-01–E-08 correspond to EXP-V01–EXP-V08; E-09–E-12 correspond to EXP-A01–EXP-A04. No experiment is approved or run by either document.
+
+
 **Date:** 2026-12-26  
 **Status:** Proposed only. No experiment has been authorized or run.  
 **Related:** [[Products/AFTERLIFE Visual and Audio Product Portfolio]], [[Products/AFTERLIFE Visual and Audio Product Specifications]], [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]

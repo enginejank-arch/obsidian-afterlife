@@ -4,6 +4,7 @@
 **Scope:** Project 001 research; market and platform evidence may inform other games but does not create portfolio-wide requirements.
 
 ## Start here — 20-minute route
+0. [[Research/00 - Research Authority and Evidence Map]] — source-of-truth map for the research corpus.
 1. [[Research/Sources and Research Method]] — what counts as evidence and how to interpret it.
 2. [[Research/2026-12-26 Maximum Research Swarm Synthesis]] — compact cross-workstream findings and gaps.
 3. [[Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] — platform history translated into design implications.

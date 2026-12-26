@@ -1,5 +1,7 @@
 # Sources and Research Method
-**Compiled:** 2026-12-26  
+**Compiled:** 2026-12-26
+
+**Authority:** This note defines evidence standards and source quality. Use [[Research/00 - Research Authority and Evidence Map]] for the canonical research routes and document lifecycle.  
 **Research window:** 2019–2026
 
 ## Primary sources

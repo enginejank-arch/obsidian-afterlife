@@ -1,5 +1,8 @@
 # 2026-12-26 Research Sprint - Current Roblox, YouTube and TikTok Signals
 
+> **Lifecycle:** Dated sprint snapshot. For later current evidence use [[Research/2026-12-26 AFTERLIFE Discovery and Receipt Evidence Refresh]], [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]], and [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh]]; this sprint remains historical context.
+
+
 **Compiled:** 2026-12-26  
 **Research purpose:** Add a dated, current-market layer to the 2019–2026 retrospective and the Top 50 experience audit.  
 **Evidence convention:** Platform/company statements are identified as first-party. Third-party trackers are snapshots, not canonical rankings. Inferences are explicitly labeled.
