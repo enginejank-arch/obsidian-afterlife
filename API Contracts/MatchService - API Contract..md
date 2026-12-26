@@ -4,7 +4,7 @@ Module: MatchService.lua
 System: Multiplayer Foundation
 Version: 1.0
 Status: Source-authored module exists; static review in progress; MatchPlace integration incomplete
-Depends on: MultiplayerConfig.lua, RoleService.lua
+Depends on: MultiplayerConfig.lua, RoleService.lua, MapLoader.lua, ObjectiveService.lua, RewardService.lua, DisconnectPolicy (injected function), Players
 
 ---
 
@@ -130,13 +130,20 @@ MatchService must not duplicate those systems' responsibilities.
 
 "MatchService.new(dependencies)"
 
-Required dependencies:
+Required dependencies in the current source:
 
 - "Players"
 - "Config"
 - "RoleService"
+- "MapLoader"
+- "ObjectiveService"
+- "RewardService"
+- "DisconnectPolicy" (function)
 
-Additional gameplay services may be injected as implementation progresses.
+Optional dependency:
+- "Clock" (defaults to os.time)
+
+RoleHistoryStore is injected into RoleService; it is not directly injected into MatchService.
 
 Requirements:
 
