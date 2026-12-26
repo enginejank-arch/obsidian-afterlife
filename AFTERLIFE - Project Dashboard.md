@@ -902,3 +902,8 @@ Added [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player
 ## 2026-12-26 — P0-E exact result and return API reconciliation
 
 Added [[Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]], [[API Contracts/ReturnTransferBackend - API Contract]] and [[API Contracts/ReturnArrivalService - API Contract]]. Updated MatchService, MatchResults/ReturnToHub, RewardService, MatchPlaceBootstrap and ShutdownCoordinator contract addenda. The target flow commits immutable Result + RewardPlan before MatchService enters Results; grants are applied separately; each return is tracked and destination-verified independently. The actual return transport/admission modules remain missing from source.
+
+
+## 2026-12-26 — P1 map manifest and catalog reconciliation
+
+Added [[Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] and [[API Contracts/MapManifestCompiler and Catalog Registry - API Contract]]. Reconciled the existing Research/91 YAML drafts with current MapLoader/ObjectiveService runtime expectations and Resource/Crafting/Shelter/Threat contracts. Candidate kit/buildable identifiers and missing item definitions are recorded as unresolved; numeric values, assets and IDs remain unmodified.
