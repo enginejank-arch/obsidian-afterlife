@@ -57,8 +57,11 @@ A specification does not prove implementation. A committed file does not prove i
 ## Repository boundaries
 - `obsidian-afterlife`: canonical knowledge, specifications, decisions, research and production records.
 - `Afterlife`: Project 001 Roblox/Luau implementation and prototype library.
-- Future games may have separate source repositories, each linked from its game home and adopting shared-system versions explicitly.
+- Future games may have separate source repositories, each linked from their game home and adopting shared-system versions explicitly.
 
 ## Maintenance
 Use [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for filing, lifecycle and redundancy rules. Preserve useful history; remove duplicate authority, not provenance.
 - [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] — latest tracked-file inventory, index coverage and outstanding integrity work. Do not silently promote Project 001 assumptions into portfolio-wide rules.
+
+### Vault-first execution rule
+The complete Obsidian vault—not merely its GitHub repository activity—is the deliverable. Follow [[Always follow this rule no matter what]] before every substantial task. Verify which Obsidian vault copy is live and synchronized; inspect and update all relevant vault surfaces and dependencies; validate Obsidian links/assets/navigation; and report exactly what was changed and whether it reached the live vault. A branch, commit, or open PR alone never counts as completion. If the live vault cannot be accessed or sync cannot be verified, state that limitation and leave the work explicitly pending.
