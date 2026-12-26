@@ -1,0 +1,279 @@
+AFTERLIFE — MapLoader API Contract
+
+Module: MapLoader.lua
+System: MatchPlace map lifecycle
+Version: 1.0
+Status: Proposed contract — implementation pending
+Depends on: ServerStorage, Workspace, Config
+
+---
+
+1. Purpose
+
+"MapLoader" owns the server-side loading, validation, activation and cleanup of AFTERLIFE match maps.
+
+The initial shared match framework supports:
+
+- The Forgotten Valley.
+- The Hollow Forest.
+
+MapLoader loads the approved map package for a validated MatchId and returns a server-only map context to MatchService and map-specific gameplay services.
+
+It does not own match phases, role assignment, objectives, resource logic, threat abilities, player inventory or victory conditions.
+
+---
+
+2. Ownership Boundaries
+
+MapLoader owns:
+
+- Map definition registry.
+- Approved map identifiers.
+- Map asset package lookup.
+- Map template validation.
+- Map cloning and activation.
+- Map context ownership.
+- Spawn/marker metadata validation.
+- Map cleanup and unload.
+- Map version and asset manifest reporting.
+
+MatchService owns:
+
+- Match lifecycle and phase transitions.
+- Calling MapLoader before Preparation.
+- Aborting initialization if the map cannot be loaded safely.
+
+RoleService owns player role assignment.
+
+ObjectiveService owns objective state and completion.
+
+ResourceService owns resource spawning and collection.
+
+ThreatService owns threat-specific behavior.
+
+MapLoader must not duplicate those systems.
+
+---
+
+3. Constructor
+
+"MapLoader.new(dependencies)"
+
+Required dependencies:
+
+- "ServerStorage"
+- "Workspace"
+- "Config"
+
+Optional dependencies:
+
+- "CollectionService"
+- "Lighting"
+- "SoundService"
+- "Logger"
+- "Clock"
+
+Requirements:
+
+- Validate all dependencies.
+- Validate map registry configuration.
+- Validate the approved asset root.
+- Reject duplicate initialization.
+- Keep authoritative map templates server-side.
+- Never load arbitrary client-supplied asset paths or identifiers.
+
+---
+
+4. Approved Map Registry
+
+The initial registry must contain:
+
+"TheForgottenValley"
+- Display name: The Forgotten Valley
+- Theme: abandoned mountain town, catastrophic storm and flooding.
+- Threat archetype: DisasterController.
+- Required map-specific systems: environmental hazard zones, infrastructure objectives, shelter/defense areas and evacuation route.
+
+"TheHollowForest"
+- Display name: The Hollow Forest
+- Theme: dangerous forest and player-controlled monster.
+- Threat archetype: Warden.
+- Required map-specific systems: monster navigation space, environmental traps, resource areas, shelter/protection locations and escape route.
+
+The exact map asset hierarchy, spawn coordinates, objective identifiers, hazard volumes and required asset IDs must be defined in versioned map manifests. Do not invent production asset IDs or map coordinates.
+
+---
+
+5. Map Manifest
+
+Each map manifest must provide:
+
+- MapId.
+- SchemaVersion.
+- MapVersion.
+- AssetRootName.
+- RequiredModelNames.
+- RequiredFolderNames.
+- SurvivorSpawnMarkers.
+- ThreatSpawnMarkers.
+- ResourceSpawnRegions.
+- ObjectiveMarkers.
+- ShelterBuildRegions.
+- Escape/ExtractionMarkers.
+- HazardRegions.
+- LightingProfileId.
+- AudioProfileId.
+- Streaming/performance metadata.
+
+All identifiers must be validated against the approved registry. A missing required marker or malformed manifest must prevent activation.
+
+Map-specific markers are configuration and placement data; MapLoader does not implement the gameplay behavior associated with them.
+
+---
+
+6. Public API
+
+"LoadMap(mapId, matchId)"
+
+Loads the approved map for one active match.
+
+Requirements:
+
+1. Validate mapId and matchId.
+2. Reject unsupported map IDs.
+3. Reject a second active map for the same MatchId.
+4. Retrieve the approved server-side map template.
+5. Validate its manifest and required descendants.
+6. Create an isolated match-owned map instance.
+7. Place it in the approved Workspace container.
+8. Return a safe map context.
+
+Returns:
+
+- "true, mapContext, nil" on success.
+- "false, nil, reason" on definitive validation/load failure.
+- "Pending", nil, reason for a recoverable load uncertainty.
+
+The map context must include only server-side references and validated metadata. It must never be sent directly to clients.
+
+"GetMapContext(matchId)"
+
+Returns the current server-side map context or a stable unavailable reason.
+
+"UnloadMap(matchId)"
+
+Removes the exact map instance owned by the specified match.
+
+Requirements:
+- Validate ownership.
+- Stop or detach map-owned resources through documented service boundaries.
+- Avoid deleting unrelated Workspace content.
+- Be safe to retry.
+- Preserve diagnostic metadata needed for cleanup recovery.
+
+"Destroy()"
+
+Releases MapLoader-owned resources and connections without deleting unrelated map content.
+
+---
+
+7. Match Integration
+
+MatchService owns the phase transition:
+
+"Lobby → LoadingMap → Preparation"
+
+Required sequence:
+
+1. MatchService validates the admitted roster and finalized role assignments.
+2. MatchService requests MapLoader:LoadMap(mapId, matchId).
+3. MapLoader returns a validated map context.
+4. MatchService passes the context to the appropriate map/gameplay services.
+5. Required map services report readiness through their documented APIs.
+6. Only then may MatchService enter Preparation.
+
+A successful clone alone does not prove the map is playable. Readiness requires the required manifest components and service initialization acknowledgements.
+
+If map loading or required service initialization fails, MatchService must not enter Preparation. It must enter the documented abort/recovery path and preserve the match incident record.
+
+---
+
+8. Isolation and Cleanup
+
+- Every active map instance belongs to exactly one MatchId.
+- One match cleanup must not remove another match's assets.
+- Repeated LoadMap calls for the same MatchId return the existing canonical context or a stable conflict; they must not clone duplicates.
+- Repeated UnloadMap calls are safe.
+- Map templates remain immutable.
+- Runtime changes occur only in the match-owned clone.
+- Map-specific state must not leak into the next match.
+- Shared global Lighting/Sound settings must be restored or managed through explicit ownership, not arbitrary global mutation.
+
+---
+
+9. Performance and Accessibility
+
+Map packages must follow the approved Art Direction Bible:
+
+- Mobile performance is a first-class constraint.
+- Efficient geometry and texture budgets.
+- Controlled particle and fog effects.
+- Readable lighting and silhouettes.
+- Streaming-aware content organization.
+- Avoid unnecessary replication of hidden or distant assets.
+- Preserve navigation and objective readability in low-visibility conditions.
+
+Each map manifest should declare approximate geometry, texture, particle, audio and memory budgets. Exact numerical budgets require device and experience profiling at a later authorized stage.
+
+---
+
+10. Security
+
+- Clients cannot request arbitrary map asset paths.
+- Clients cannot select unsupported map IDs after the lobby vote is locked.
+- Map templates and authoritative marker data remain server-side.
+- MapLoader never trusts client-reported map readiness.
+- All map activation and cleanup is server-authoritative.
+- A missing or invalid map must fail closed; never silently load a different map.
+
+---
+
+11. Future Verification
+
+Release requirements must eventually cover:
+
+- Both approved map IDs.
+- Invalid map rejection.
+- Missing template rejection.
+- Invalid manifest rejection.
+- Missing required markers.
+- Duplicate LoadMap calls.
+- Match ownership isolation.
+- Safe UnloadMap retry.
+- Cleanup after failed initialization.
+- Lighting/audio restoration.
+- Mobile performance budgets.
+- No client-controlled asset paths.
+- No cross-match asset leakage.
+
+No tests or playtests were performed during this design-only session.
+
+---
+
+12. Implementation Status
+
+- [x] MapLoader ownership and API designed.
+- [x] Initial two-map registry documented.
+- [x] Manifest schema proposed.
+- [x] MatchService integration sequence specified.
+- [x] Match-owned cleanup boundaries specified.
+- [ ] Map asset manifests authored.
+- [ ] Map templates created.
+- [ ] MapLoader Lua module authored.
+- [ ] Map-specific gameplay integration completed.
+- [ ] Verification completed.
+- [ ] Approved for production.
+
+---
+
+AFTERLIFE — Map Loading and Lifecycle
