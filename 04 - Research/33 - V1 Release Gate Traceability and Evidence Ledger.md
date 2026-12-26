@@ -70,3 +70,8 @@ Research/09's future playtest framework remains deferred. The existence of a fut
 The current repository contains a meaningful multiplayer and persistence foundation, but the V1 gate is not achieved. MatchPlace gameplay composition, map assets and objective content, core survivor/threat systems, client UI, approved reward/disconnect policies, real platform configuration, full monetization, and operations readiness remain incomplete or unverified.
 
 No overall completion percentage is asserted: the gates are dependent and not meaningfully additive. No code source changes or runtime validation are part of this document.
+
+
+## Repository inventory correction — 2026-12-26
+
+The current game `main` tree at `c90ddd4e9efc713c04119c12132262f6cb5faf3f` contains **40 tracked files**, not 38: README, two Rojo mappings, two bootstraps, 19 server services, and 16 research documents (Research/00–15). Research/14 and Research/15 are newly present since the previous inventory. The latest commit adds Replay findings to Research/13; it does not alter gameplay source. All release-gate statuses and blockers in this ledger remain unchanged. A larger research library is not evidence of integration, platform configuration, operational observation, or V1 completion.
