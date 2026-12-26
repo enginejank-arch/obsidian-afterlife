@@ -241,3 +241,8 @@ See [[2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] and [
 ## Exact effect and participant tuple follow-on
 
 See [[2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] for exact ThreatService, CombatService, SurvivorStateService and EscapeCoordinator tuples and MatchService policy ownership. MapHazardService and ShelterService remain the environmental/structure effect owners.
+
+
+## ObjectiveService source audit cross-reference
+
+See [[../API Contracts/ObjectiveService - API Contract..]] revision 1.2 for current source trust/failure findings and the required changes to trusted progress, dependency failure propagation, ExtractionReady naming and MapVersion binding.
