@@ -290,3 +290,8 @@ P0-A through P0-E now have cross-contract design synthesis in the Vault. This do
 ## Progress update — P1 map and gameplay-state design synthesis (2026-12-26)
 
 Added [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation]] and indexed it in the Deep Research Navigation and Architecture README. It consolidates the existing Forgotten Valley/Hollow Forest manifest drafts, encounter beat sheets, MapLoader runtime schema, ObjectiveService limitations, threat counterplay, CombatService/SurvivorStateService ownership and individual EscapeCoordinator flow. Coordinates, assets, balance values and owner policies remain unresolved by design.
+
+
+## Progress update — P1 client/HUD/accessibility synthesis (2026-12-26)
+
+Added [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] and indexed it in the Deep Research Navigation and Architecture README. It consolidates the existing 17-screen UX specification, HUD system, client/shared protocol needs, input parity, accessibility, privacy and audio/animation cue integration. The absent src/client/src/shared source trees and vault-only AudioController prototype status remain explicit.
