@@ -1,0 +1,115 @@
+# AFTERLIFE — Semantic Authority and Contradiction Audit
+
+**Audit date:** 26 December 2026  
+**Vault baseline:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13`  
+**Baseline inventory:** 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents.  
+**Status:** Wave 1 high-authority semantic review and corrections in progress. This is not a completed semantic certification of all 314 baseline documents.  
+**Execution boundary:** Vault-only documentation. The Project 001 source repository remains read-only. No source edits, tests, Studio execution, playtests, publishing or deployment.
+
+## 1. Mission and review standard
+
+Establish one coherent, scoped, evidence-backed knowledge system without erasing historical material or promoting proposals into approvals.
+
+Each finding is classified as one of:
+- **Contradiction:** two current statements cannot both be true within the same scope.
+- **Authority collision:** a document claims authority outside its declared scope or conflicts with the portfolio authority hierarchy.
+- **Stale navigation/status:** a document points to an obsolete work order, source snapshot or lifecycle state.
+- **Metadata gap:** a substantive record does not provide enough identity, authority, provenance or lifecycle information for safe reuse.
+- **Verified boundary:** a potential conflict was checked and is correctly scoped or already reconciled.
+
+Review lenses run in parallel: portfolio governance; architecture and source truth; API/transaction contracts; game design and participant outcomes; product/asset lifecycle; research evidence; metadata/lifecycle; navigation and preservation. Findings are reconciled here rather than copied into competing registers.
+
+## 2. Wave 1 coverage
+
+The first wave prioritized documents with the greatest authority and downstream influence:
+
+- Portfolio root: Vault Home, Portfolio Charter, Unified Knowledge Map, Project Dashboard, Canonicalization Register and creative/code index.
+- Governance: Game Portfolio, Project 001 landing/specification/decision indexes, Shared Systems Registry, Templates standards and the preserved master-rules note.
+- Architecture: Architecture Canonical Authority, Cross-Repository Source of Truth, Consolidated Owner Decision Brief, Design Reconciliation, P0-B through P0-K transfer/profile/gameplay/bootstrap/result reconciliations and the current continuation records.
+- API contracts: MatchBackend, MatchRecordRepository, MatchArrivalService, MatchPlaceBootstrap, MatchService, MatchResults/Repository, Inventory, Resource, Crafting, Shelter, Objective, Threat, Combat/Survivor, Escape, MapLoader/Manifest/MapVote, Role/RoleHistory, PlayerData/ProfileSession, Reward, Economy/Receipt, Shutdown, Return transfer/arrival, MatchRuntime, MatchCoordinator, WaitingRoom, Client Remote Protocol and supporting bootstrap/config contracts.
+- Research/product authority: Research Authority and Evidence Map, Deep Research Navigation, Research Library Index, Sources and Research Method, Maximum Research Swarm Synthesis, Ranking Integrity Re-Audit, Retention Evidence Atlas, Evidence-to-Product System, Product Authority and Asset Lifecycle Map, Product indexes/portfolio/specifications, cosmetic shortlist, Wave 2 briefs, Generated Asset Packs index and Product Validation Workboard.
+- Historical/source boundary: legacy Project 001 design/architecture records, old continuation plan and source-prototype indexes.
+
+This is a prioritized semantic pass, not a claim that every line of every document has been independently reviewed. The remaining document-level queue is in section 6.
+
+## 3. Findings register
+
+| ID | Severity | Finding | Evidence and assessment | Disposition |
+|---|---|---|---|---|
+| SA-001 | P0 — owner review | Master-rules authority conflict | `Always follow this rule no matter what.md` says the Vault is “the source of all truth.” Portfolio governance and the Unified Knowledge Map distinguish approved requirements, committed source, static audits, runtime evidence and research. The Vault cannot be the sole factual authority for what code is committed or what runtime behavior has been verified. | **Do not edit the master-rules file.** Its own instruction says not to change master rules without a human. Owner decision required: clarify that the Vault is the canonical knowledge/requirements authority while source repositories and execution evidence remain authoritative for their respective facts. |
+| SA-002 | P1 — corrected in this wave | Stale continuation instruction in the large repository review | `AFTERLIFE - Repository Review and Continuation Plan 2026-12-26.md` ends with “Current next actionable item: Order 1: source-of-truth register,” although the source-of-truth register, transfer, profile, gameplay, result, map, client and owner-decision work has since been produced. It also contains earlier queue statements that later sections correct. | Added a historical-snapshot notice at the top. Preserve the original chronology; current work order is governed by the Dashboard, latest continuation checkpoint and this audit. |
+| SA-003 | P1 — corrected in this wave | Stale Vault commit pointer | The Canonicalization Register and current continuation checkpoint cited Vault main at `5d153402...`, while the verified baseline for this wave is `2f01c02...`. | Updated both references to identify the 2f commit as the dated inventory/pointer snapshot, not a self-updating “current” ref. |
+| SA-004 | P1 — corrected in this wave | Audit header contradicts its later current-corpus result | The Vault Index Coverage Audit header still said the 300-document scan was current and a fresh 306-document scan remained open. Its later section 18 states that baseline-plus-delta validation covers all 314 documents with zero unresolved/ambiguous wiki links and zero unresolved local Markdown destinations. | Updated the summary status to reflect the 314-document baseline-plus-delta result while retaining the historical scan chronology and explicit external/semantic limitations. |
+| SA-005 | P2 — corrected in this wave | Incorrect Wave 2 brief count | The Visual/Audio Ranking Integrity Re-Audit says there are 12 cosmetic Wave 2 briefs. The Wave 2 source contains 11 distinct brief IDs: seven visual and four audio (some headings combine two IDs). The 12 detailed feature specifications are a separate 8-visual/4-audio feature portfolio. | Corrected the Wave 2 count to 11. Keep feature packages, cosmetic candidates and Wave 2 written briefs as separate categories. |
+| SA-006 | P2 — open | Metadata standard is not consistently applied | Templates/README requires substantive records to declare scope, status, canonical subject, authority, owner, date/version, dependencies, evidence and next action. Several high-authority navigation/overview records use abbreviated metadata; some substantive contracts have version/status but omit owner, review date, canonical location or explicit supersession. Some omissions are reasonable for navigation pages, but there is no corpus-wide conformance ledger yet. | Do not mass-edit mechanically. Create a per-document metadata gap register in later waves; apply full identity fields to substantive specifications/decisions/contracts and a lighter profile to indexes. |
+| SA-007 | P2 — open | Appended chronology has uneven supersession cues | The large repository review and several dated architecture handoffs accumulate later corrections and new findings. A top-level historical notice now protects the repository review, but not every internal checkpoint/section has a local “superseded by” cue. | Preserve all dated sections. In later waves, map each still-referenced checkpoint to its successor and add local supersession links only where ambiguity is demonstrated. |
+| SA-008 | Verified boundary | MatchResultsRepository versus RewardOutboxRepository | Earlier P0-B material proposed a separate outbox. P0-E, P0-K, MatchResultsRepository, RewardService, MatchPlaceBootstrap, ShutdownCoordinator and the canonical architecture register now consistently make MatchResultsRepository the proposed V1 owner of Result + RewardPlan + GrantDeliveryLedger + ReturnLedger. RewardOutboxRepository is explicitly a future non-authoritative materialization alternative. | No correction needed. P0-B is labelled historical/superseded and the outbox contract is labelled non-authoritative for V1. Preserve both for provenance. |
+| SA-009 | Verified boundary | Project-specific contracts versus portfolio shared systems | API Contracts explicitly scope service contracts to Project 001. SH-001–SH-003 are governance foundations; SH-004–SH-007 remain technical candidates with no adoption. Project 001 has a separate adoption register. | No correction needed. Do not promote game-specific contracts to Shared Systems without a versioned reuse/security/compatibility review. |
+| SA-010 | Verified boundary | Legacy player-count conflict | Legacy design records contain earlier 5–9 and 8–12 proposals. Current Project 001 design/decision navigation preserves the conflict as historical and points to the later 8–12 direction; the old documents are not silently promoted. | No mass rewrite. Preserve legacy text and keep its historical status explicit. Revisit only if an owner decision changes the current player-count policy. |
+| SA-011 | Verified boundary | V1 implementation and design truth | Dashboard, project home, architecture authority and source registers consistently state that V1 is not functional, operational or monetized. Missing runtime modules/assets and pending owner decisions are not described as implemented merely because contracts/prototypes exist. | No correction needed. Maintain this distinction in every future status update. |
+| SA-012 | Verified boundary | Retention and research evidence limits | Research authority and retention records state that AFTERLIFE D1/D7/D28/D30 are Not measured; public competitor/platform metrics are context, not private game telemetry. Research and product workboards state that no autonomous agents, live experiments or implementation were launched. | No correction needed. Continue to keep public proxies, hypotheses and measured AFTERLIFE results separate. |
+| SA-013 | Verified count | Generated asset pack inventory | The Generated Asset Packs index claims 54 pack documents plus itself. The current tree contains 54 Markdown pack documents beneath that folder, excluding the index. | Count confirmed. Continue to describe these as written briefs/prompts unless a binary asset, provenance/license and import/runtime record exists. |
+| SA-014 | P2 — open | External evidence and asset reachability | Structural path checks do not establish that external URLs, remote images, Creator Hub assets, licenses or source links remain reachable/current. Research method notes contain appropriate caveats, but no current comprehensive link-reachability ledger exists. | Separate later verification wave. Do not label a URL or asset “verified” without a dated check and recorded evidence. |
+
+## 4. Critical authority and lifecycle conclusions
+
+1. The portfolio charter and Unified Knowledge Map establish scoped authority, not one undifferentiated source of truth.
+2. The Vault is canonical for approved knowledge, requirements, design and recorded decisions. The Project 001 source repository establishes committed implementation facts. Tests/Studio/playtests establish only the behaviors actually exercised and recorded.
+3. A proposed API contract is not owner approval; owner approval is not implementation authorization; committed code is not runtime verification; a written asset brief is not an asset.
+4. The 59 owner decisions OD-001 through OD-059 in the consolidated register are all Pending. This review approves none of them.
+5. SH-004–SH-007 remain candidates, not adopted cross-game runtime systems.
+6. The separate RewardOutboxRepository is not a competing V1 authority.
+7. No documents or ideas were deleted, no source code was changed, and no tests or runtime operations were performed.
+
+## 5. Safe corrections made in Wave 1
+
+- Reconcile the Canonicalization Register and continuation checkpoint to the verified Vault baseline ref.
+- Correct the Vault Index Coverage Audit's top-level status so it agrees with its later 314-document baseline-plus-delta result.
+- Correct the Wave 2 written-brief count from 12 to 11.
+- Mark the large repository review as a historical snapshot whose embedded next-action text is superseded.
+- Add this findings register and link it from the canonical architecture/navigation route.
+
+All edits preserve the original source observations and historical material.
+
+## 6. Remaining swarm queue
+
+| Workstream | Corpus | Wave 1 coverage | Next pass |
+|---|---:|---|---|
+| Portfolio/root governance | 10 root Markdown files | Core authority, dashboard, map, charter and indexes reviewed | Review all remaining root records, rule conflicts and cross-links |
+| Architecture | 52 | Canonical authority, source register, owner register and P0-A–P0-K high-priority reconciliations sampled/reviewed | Review every remaining handoff/reconciliation for stale proposed authority, repeated decisions and source-ref drift |
+| API Contracts | 46 | Core transfer, profile, gameplay, result/reward, map, role, client and shutdown contracts reviewed | Complete contract-by-contract tuple/version/dependency and owner-status crosswalk |
+| Research | 92 | Research authority, method, synthesis, ranking integrity, retention, evidence-to-product and continuation records reviewed | Review remaining dated deltas, source claims, duplicate concepts, freshness, denominators and evidence links |
+| Products | 63 | Product authority, portfolio, specifications, cosmetic shortlist, addenda, Wave 2 briefs and pack index reviewed | Review every product/asset-pack record for count, provenance, lifecycle, overlap and approval status |
+| Design | 13 | Client authority route and product/design links sampled | Full screen-state, HUD, accessibility and prototype-vs-runtime consistency pass |
+| Games and legacy | 11 | Project home, specification/decision indexes and legacy player-count boundary reviewed | Complete per-document scope/status and supersession review |
+| Art / Audio / Code | 13 | Domain entry points and prototype/source boundaries reviewed | Verify every production item’s provenance, rights, asset existence and runtime status |
+| Templates | 5 | Knowledge template and filing standards reviewed | Check template consistency, mandatory/optional fields and examples |
+| Cross-cutting | All 314 | Authority and lifecycle spot-checks | Complete semantic overlap/contradiction matrix and metadata conformance ledger |
+
+**Completion gate:** do not mark the 314-document semantic audit complete until every Markdown document has a recorded review disposition (reviewed/no issue, finding ID, historical, index/template, or explicitly out of scope), all findings have an owner/status, and a final cross-document reconciliation has been performed.
+
+
+## 8. Canonical navigation and evidence links
+
+- [[AFTERLIFE - Project Dashboard]] — current portfolio and V1 status.
+- [[AFTERLIFE - Unified Knowledge Map]] — scoped authority hierarchy.
+- [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] — filing, preservation and lifecycle rules.
+- [[2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation]] — dated source/Vault checkpoint.
+- [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] — structural integrity evidence and limitations.
+- [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — Project 001 architecture precedence and supersession.
+- [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — committed-source to contract traceability.
+- [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] — 59 pending owner decisions.
+- [[Research/00 - Research Authority and Evidence Map]] — research evidence hierarchy.
+- [[Products/README - Products]] — Project 001 product and asset lifecycle route.
+
+## 9. Next ordered actions
+
+1. Owner review of SA-001 before any change to the master-rules document.
+2. Continue the remaining architecture/API contract crosswalk; preserve all 59 pending owner decisions.
+3. Review the Research corpus in bounded domain batches; verify claims against their cited sources only where evidence is available.
+4. Review Products and all 54 written asset packs for taxonomy, provenance, duplicate authority and lifecycle accuracy.
+5. Complete Design, Art, Audio, Code, Games/Legacy and Templates passes.
+6. Build the metadata conformance ledger and semantic-overlap matrix.
+7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
+
+**Current status:** Wave 1 findings are recorded; the full 314-document semantic audit remains in progress. No owner policy, product, monetization or V1 scope decision has been approved by this audit.

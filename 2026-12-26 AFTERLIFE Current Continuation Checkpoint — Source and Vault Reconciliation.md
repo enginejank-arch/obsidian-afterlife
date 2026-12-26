@@ -221,6 +221,11 @@ The source baseline recorded near the top of this checkpoint, `4902e9a5d43ac4eb2
 The current read-only repository pointers were subsequently confirmed as:
 
 - **Project 001 source:** `enginejank-arch/Afterlife` · `main` @ `c3ead1ce57277879550c4d96e1f05c16aef8cee3` (20:35 UTC). This is the source ref recorded in the current Architecture Canonical Authority and Cross-Repository Source of Truth registers.
-- **Knowledge Vault:** `enginejank-arch/obsidian-afterlife` · `main` @ `5d153402d20158cc99991eefecec747e5b7c5c38` (22:23 UTC). Current inventory: 352 tracked files, 314 Markdown documents, 38 SVG files, zero Lua/Luau files, 14 top-level folders and 10 root-level Markdown documents.
+- **Knowledge Vault:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13` (pre-semantic-audit baseline snapshot). Inventory at that snapshot: 352 tracked files, 314 Markdown documents, 38 SVG files, zero Lua/Luau files, 14 top-level folders and 10 root-level Markdown documents. The semantic-audit register adds one Markdown file; the post-merge baseline is 353 tracked files / 315 Markdown documents.
 
 Use the Cross-Repository Source of Truth Register and Architecture Canonical Authority and Conflict Register for current source-to-contract detail. Preserve the original `4902e9a5` snapshot as historical evidence; do not present it as the current source head. The source repository remains read-only under this continuation boundary. No source edits, tests, Studio execution, playtests or deployment were performed.
+
+
+## Latest Vault organization audit — 26 December 2026
+
+The current organization continuation is [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]]. Wave 1 records high-authority semantic findings and safe documentation corrections. The full 315-document semantic review, metadata conformance ledger, remaining research/product/production batches and external URL/asset reachability remain open. This checkpoint's earlier continuation queue is preserved as a dated snapshot; use the Dashboard and semantic-audit register for the current organization work order.

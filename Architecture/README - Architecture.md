@@ -7,6 +7,7 @@ Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - 
 ## Canonical authority and conflict routing
 - [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — current proposed authority map, supersession register and cross-domain conflict resolutions.
 - [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — current source evidence and implementation-status matrix.
+- [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]] — cross-domain semantic findings, corrections and remaining document-review queue.
 
 ## Current design foundations
 - [[Architecture/Roblox Platform Services and Production Architecture]]
