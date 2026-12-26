@@ -887,3 +887,8 @@ Added [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Rec
 ## 2026-12-26 — P0-D MatchPlace composition/readiness reconciliation
 
 Added [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] and proposed addenda to MatchPlaceBootstrap, MatchRuntimeService, MatchService and RewardService contracts. It records exact current constructors, missing service dependencies, consumer-before-producer order, readiness barriers, pre-start roster loss and shutdown ownership. Source remains unchanged; owner policy decisions remain open.
+
+
+## 2026-12-26 — P0-B profile, receipt, reward outbox and shutdown reconciliation
+
+Added [[Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]], plus proposed PlayerDataService, EconomyService/ReceiptHandler, RewardService and MatchPlaceBootstrap contract addenda. Added explicit RewardOutboxRepository/Dispatcher and ShutdownCoordinator contracts. The current source remains unchanged; profile lease fencing, ordered writes, durable offline grants and coordinated shutdown are not implemented.
