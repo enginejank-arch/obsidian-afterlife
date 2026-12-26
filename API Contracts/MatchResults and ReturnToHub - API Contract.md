@@ -250,3 +250,20 @@ MatchService must finalize Result + RewardPlan atomically before entering Result
 ReturnToHubCoordinator creates per-player ReturnIds from the same aggregate. TeleportAsync success is not return completion; lobby admission confirms arrival. One player's failure does not block other returns. Disconnected participants retain pending reward/return obligations.
 
 Recommendation: return may begin once result, reward plan and return obligations are durably recoverable; it need not wait for every profile grant to be Applied. This is an owner decision. No implementation/testing performed.
+
+
+---
+
+## Unified result aggregate ownership addendum — proposed revision 1.4
+
+**Status:** Proposed; owner approval pending.
+
+MatchResultsRepository is the sole durable owner of one per-MatchId aggregate containing immutable Result, immutable RewardPlan, mutable GrantDeliveryLedger and mutable ReturnLedger. MatchResultsService, RewardService and ReturnToHubCoordinator are orchestrators and do not create competing durable stores for the same facts.
+
+MatchRecordRepository remains the separate sole owner of initial LobbyPlace-to-MatchPlace transfer records. It is not the owner of results, reward delivery or return obligations.
+
+The separate RewardOutboxRepository proposal is superseded as the V1 authoritative design. If a separate queue/store is needed later for scale, it is a non-authoritative materialization of the immutable RewardPlan and requires a staged replay/acknowledgement protocol.
+
+ReturnToHubCoordinator updates ReturnLedger through MatchResultsRepository and uses a server-only ReturnTransferBackend or explicitly approved generic transfer facade for TeleportAsync. It does not call TeleportService directly or write MatchRecordRepository internals. The return transport adapter does not own durable result/reward/return state.
+
+See [[../API Contracts/MatchResultsRepository - API Contract]] and [[../Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]].
