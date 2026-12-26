@@ -471,3 +471,16 @@ Added `04 - Research/20 - Match Outcome and Cleanup Integrity Static Review.md`:
 - CONTRACT-001: legacy unversioned MatchService and RoleService contracts remain beside newer v1.1 contracts with conflicting implementation status and requirements.
 
 Updated canonical MatchService and RoleHistoryStore contract addenda, dashboard, research index, and Future Ideas. No game source code changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete and unverified.
+
+
+## Profile lease and transaction idempotency static review — 2026-12-26
+
+Reviewed PlayerDataService, PlayerProfileSessionService, MonetizationService, MonetizationCatalog, WaitingRoomBootstrap, MatchBackend, and current PlayerData/Monetization contracts.
+
+Added `04 - Research/21 - Profile Lease and Transaction Idempotency Static Review.md` with:
+- DATA-002: JobId-only lease ownership cannot fence an already-yielding heartbeat across ReleaseProfile/reconnect generations.
+- DATA-003: reward transaction replay validates transaction Type but not the immutable grant payload.
+- MON-003: purchase receipt replay validates ProductId but not the immutable grant definition/catalog version.
+- DATA-004: profile dynamic maps lack deep schema/size/cardinality validation and durable idempotency ledgers have no bounded growth policy.
+
+Updated PlayerDataService and MonetizationService contract addenda, dashboard, research index, and Future Ideas. No game source code changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete, unverified, and not monetized.
