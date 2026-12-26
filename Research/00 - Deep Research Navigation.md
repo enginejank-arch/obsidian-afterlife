@@ -274,3 +274,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## Map catalog crosswalk table — 26 December 2026
 - [[Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions]] — enumerates all existing candidate items, recipes, resource nodes, shelter/buildable references, threat abilities and unresolved ID/definition gaps from Research/91 YAML.
+
+
+## P2 cross-modal asset dependency and production matrix — 26 December 2026
+- [[Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production Matrix]] — links MatchId/MapVersion/domain events to existing MOD/VIS/AUD/W1/HUD families; preserves asset lifecycle and cross-modal accessibility gates.
