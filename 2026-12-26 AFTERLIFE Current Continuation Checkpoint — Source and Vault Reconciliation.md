@@ -160,3 +160,8 @@ Added [[Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidenc
 ### P1 map catalog crosswalk progress
 
 Added [[Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions]]. It enumerates the full candidate catalog IDs and map node/zone/objective/interaction/extraction references, identifies missing item/buildable/recipe definitions and preserves all numeric values as TBD. No YAML or source files were changed.
+
+
+### P2 asset dependency and production matrix
+
+Added [[Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production Matrix]] and indexed it in the Creative Production & Code Index. It maps server-authoritative gameplay events to existing MOD/VIS/AUD/W1/HUD concept families, defines cross-modal cue requirements and preserves asset lifecycle distinctions. No binary assets or source files were created.
