@@ -165,3 +165,49 @@ Before production, record stable asset key/version, owning product and invoking 
 6. V-05 + V-07 + V-08 after lifecycle, queue and durable reward contracts stabilize.
 
 All 12 specifications are proposals. Owner approval is required before any execution.
+
+
+## New concept promotion batch — 26 December 2026
+
+The focused research refresh in [[Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence]] generated additional treatments and promoted the strongest into the existing product specifications. These are refinements to existing package IDs, not duplicate products.
+
+### V-01 — Map Identity and Landmark Kit refinements
+- Create a 3–5 landmark silhouette family per map, each readable at distance and in grayscale.
+- Use architecture, terrain, negative space and restrained light to frame routes naturally.
+- Define quiet-zone composition for safe rooms/social spaces: reduced visual motion, clear interaction zones and calmer contrast.
+- Streaming/low-graphics validation: landmarks must not disappear when decorative details fail to load.
+
+### V-02 / V-03 — Role and Threat Readability refinements
+- Threat-first composition grid: threat, counterplay route and objective compete for a deliberately limited visual attention budget.
+- Test silhouettes at thumbnail, phone, normal gameplay and spectator distances.
+- Critical role/threat/objective states must remain distinguishable in grayscale; combine shape, value, icon and motion rather than color alone.
+- Reserve strong animation for state change and confirmation; suppress decorative pulses during high-stakes decisions.
+
+### V-04 — Survivor Objective and Interaction HUD refinements
+- Contextual HUD attention budget: surface only information relevant to current role, phase, location and held item.
+- Input-aware prompt skin: touch, gamepad and keyboard labels/icons must reflect the active input immediately.
+- Responsive safe-area layout and user-respecting text/UI scaling.
+- Measure first meaningful action latency, first objective action latency, rejected interactions and comprehension, not subjective neatness alone.
+
+### V-08 — Result and Reward Presentation refinements
+- Add a match-memory card treatment: map identity, team result, truthful contribution summary and clear next action.
+- Share-safe layout must avoid exposing private identifiers or implying a false achievement.
+- Reward display remains contingent on durable grant confirmation; no manipulative near-miss or misleading rarity presentation.
+
+### A-01 — Threat Warning and Counterplay Sound Grammar refinements
+- Every cue requires a semantic contract: meaning, source, priority, audible range, distance behavior, concurrency cap, repetition/rate limit and visual equivalent.
+- Critical cue mix priority must pre-empt noncritical ambience/music without painful peaks.
+- Audio-off parity: essential threat/counterplay information remains available visually and is not reduced by muting.
+
+### A-02 — Map Sonic Identity refinements
+- Use a stable 2D soundbed plus localized 3D spot ambiences, with map-specific motifs and controlled phase transitions.
+- Adaptive music stems are P1 and may change mood/intensity only after threat cue priority is validated.
+- Add source-position/range/clipping visualization to internal audio QA; not a player-facing feature.
+
+### A-03 / A-04 — Movement and Feedback refinements
+- Add expressive but short character-action signatures and controlled material acoustic zones.
+- Maintain recognizable movement feedback in mono and on phone speakers; randomization must preserve semantic identity.
+- Add audio fatigue controls: concurrency limits, variation pools, repetition limits, separate mix controls and clipping ceilings.
+- Essential cues need visual/text equivalents; cosmetic audio cannot modify gameplay information.
+
+**Promotion status:** research-selected refinements only. Product IDs, owners, implementation approval, Studio validation and release authorization remain unchanged and are not granted by this document update.
