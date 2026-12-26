@@ -363,3 +363,66 @@ The dashboard now links these contracts and records the remaining missing servic
 No source modules were authored. No tests, Studio execution, playtests or deployment occurred. The new contracts are proposed, not approved for production.
 
 **Next design queue:** ShelterService; CraftingService; MatchResults/ReturnToHub; PlayerDataService; exact per-map objective/resource/shelter/threat manifests; and remaining lobby/transfer owner decisions.
+
+
+---
+
+## 14. Continuation update — design contracts and deep platform research (2026-12-26)
+
+**Repository:** enginejank-arch/obsidian-afterlife  
+**Branch:** main  
+**Work performed:** GitHub repository review, official Roblox platform research, new API-contract design and vault documentation updates only.
+
+### New design artifacts authored
+
+- [[ShelterService - API Contract]] — match-local shelter placement, structure state, damage, repair, protection calculation, idempotency and cleanup.
+- [[CraftingService - API Contract]] — versioned recipe schema, crafting operation state machine, atomic inventory transaction requirement and recovery.
+- [[PlayerDataService - API Contract]] — authoritative persistent profile ownership, session locking, revision fencing, idempotent profile transactions, schema migration and shutdown.
+- [[MatchResults and ReturnToHub - API Contract]] — canonical immutable result, reward sequencing, per-player return state and partial-return recovery.
+- [[2026-12-26 AFTERLIFE Platform Product and Systems Research]] — dated official Roblox evidence and product/system implications.
+
+### Research conclusions
+
+- Roblox's 2026 Replay reports over 130M DAU, 90B hours, approximately 18 new experiences tried per player per month, 476M daily avatar appearance updates and a 24% year-over-year increase in searches for horror. These are platform-wide signals, not forecasts or AFTERLIFE retention measurements.
+- Current Roblox guidance reinforces strict server validation, in-memory session profile patterns, session locking, atomic purchase handling and separation of durable DataStore state from ephemeral MemoryStore coordination.
+- Current reserved-server routing uses a generated GUID as TeleportOptions.ReservedServerId with TeleportService:TeleportAsync; MatchBackend 1.1 already reflects this direction.
+- ProcessReceipt, not purchase-prompt completion events, is the developer-product grant authority. PurchaseId and the benefit need durable idempotent treatment.
+- Instance streaming can improve join time, memory and replication performance; MapLoader manifests need explicit critical/optional content classifications and streaming-aware entity identity.
+- Roblox Creator Analytics provides cohort retention and economy source/sink measures. Public competitor visits, CCU, likes and views remain proxies and must not be mislabeled as private retention.
+
+### Repository-state confirmation
+
+- The reviewed main-branch tree contains 50 entries and no Lua/Luau source implementation files.
+- No Source Code directory is present.
+- The work remains in design/contract authoring. Proposed contracts do not establish implementation, testing or production readiness.
+- The master rules file was not modified.
+
+### New cross-contract issues identified
+
+1. InventoryService must expose a true atomic multi-item transaction or an explicit compensation contract before CraftingService and ShelterService can safely consume and grant multiple items.
+2. PlayerDataService must be the single profile mutation boundary. EconomyService, ReceiptHandler, RewardService and RoleService need reconciled APIs and Bootstrap lifecycle ownership.
+3. MatchResults/ReturnToHub must use MatchRecordRepository/MatchBackend public APIs and preserve per-player partial outcomes; it must not duplicate durable record ownership.
+4. Map manifests and exact objective/resource/shelter/recipe/threat catalogs remain un-authored.
+5. Partial initial transfer, partial return, private-party continuity, record retention, shutdown queue behavior, PlaceIds and V1 catalog/pricing remain owner decisions.
+
+### Next work queue
+
+**P0**
+- Reconcile LobbyService, MatchBackend and MatchRecordRepository attempt identity and transfer recovery.
+- Reconcile MatchResults/ReturnToHub with durable record ownership and LobbyService party continuity.
+- Author an InventoryService atomic transaction contract amendment and align CraftingService/ShelterService.
+- Reconcile PlayerDataService, Bootstrap, EconomyService, ReceiptHandler, RewardService and RoleService.
+- Prepare explicit owner-decision briefs for unresolved transfer and retention policies.
+
+**P1**
+- Author versioned Forgotten Valley and Hollow Forest map manifests and objective graphs.
+- Author item, resource-node, shelter/buildable, recipe and threat ability catalogs.
+- Define analytics event dictionary, incident taxonomy, privacy classes and retention matrix.
+
+**P2**
+- Complete first-session onboarding, role reveal, mobile UI/HUD, accessibility, visual/audio/animation state libraries and creator-safe recap design.
+- Continue the Top 50 dated catalog/update/creator audit.
+
+### Execution boundary
+
+No Lua source implementation, tests, playtests, Roblox Studio execution, deployment or production operations were performed. No claim of operational v1 or monetization readiness is made. Continue using the repository as the authoritative project source and preserve every future idea in the vault.
