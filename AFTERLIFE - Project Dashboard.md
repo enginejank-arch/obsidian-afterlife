@@ -198,3 +198,5 @@ These are design artifacts only; no source implementation or tests were performe
 - [ ] Resolve last-member behavior, closed-record retention, and shutdown notification semantics; prior questions remain unanswered.
 
 See 04 - Research/15 - Lobby and Matchmaking Static Review.md. Source code was not changed in this review pass.
+
+- [x] Added source-aligned MapVoteService API contract; CancelVote exists but is not connected to lobby closure.
