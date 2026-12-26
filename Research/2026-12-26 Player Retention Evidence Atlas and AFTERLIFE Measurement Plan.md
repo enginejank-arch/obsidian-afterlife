@@ -351,7 +351,7 @@ Source: GameAnalytics, *2026 Roblox Benchmark Report*, updated 1 September 2026:
 
 ## Current visual/audio/product research link — 26 December 2026
 
-See [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] for the current visual/audio design evidence, creator-culture context, mobile/performance/accessibility gates and the distinction between platform-scale avatar expression and game-specific retention. See [[Products/AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]] for the 8 visual + 4 audio proposal shortlist. No actual AFTERLIFE retention data exists in this evidence update.
+See [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] for the current visual/audio design evidence, creator-culture context, mobile/performance/accessibility gates and the distinction between platform-scale avatar expression and game-specific retention. See [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] for the 8 visual + 4 audio proposal shortlist. No actual AFTERLIFE retention data exists in this evidence update.
 
 
 ## Roblox-specific external benchmark — GameAnalytics 2026 report
