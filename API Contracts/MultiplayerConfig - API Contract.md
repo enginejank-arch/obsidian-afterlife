@@ -332,3 +332,19 @@ Important: This document defines the intended configuration interface. It does n
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+---
+
+## Provisional source values and readiness/PlaceId gate reconciliation — proposed revision 1.1
+
+**Status:** Proposed; owner approval pending.
+
+Current source includes ReadinessPolicy="AllReady" and ReadinessPolicyStatus="Provisional", zero LobbyPlaceId/MatchPlaceId sentinels, provisional MatchTimings, RewardRecovery, TransferRecovery and RateLimits. Config.Validate rejects zero/equal PlaceIds and invalid ranges. These values are committed source configuration but are not production-approved policy.
+
+The contract and dashboard must distinguish:
+- documented/committed value;
+- provisional value;
+- owner-approved value;
+- production-configured value.
+
+No production PlaceId, retry budget, lease duration, match timing or rate limit may be inferred from the current provisional constants. Actual PlaceIds must come from the published Roblox experience configuration.
