@@ -324,7 +324,7 @@ No reward, disconnect, profile retention, timeout or partial-roster policy is se
 
 ## Durable reward and pre-start roster lifecycle addendum — 2026-12-26
 
-The proposed composition graph now includes RewardOutboxRepository/Dispatcher, MatchResultsService and ReturnToHubCoordinator. Construction order and consumer-before-producer subscription order are recorded in [[Disconnected Reward Outbox and Profile Reconciliation Design]].
+The proposed composition graph now includes MatchResultsRepository, MatchResultsService, RewardService grant delivery and ReturnToHubCoordinator. The separate RewardOutboxRepository is a future materialization alternative only. Construction order and consumer-before-producer subscription order are recorded in [[Disconnected Reward Outbox and Profile Reconciliation Design]].
 
 Important correction to readiness coverage: MatchRuntimeService currently forwards PlayerRemoving only after `_started` is true. A roster member leaving after RosterCompleted but before every profile is loaded can leave the runtime waiting indefinitely. Add an explicit pre-start roster-loss state and owner-approved policy; do not silently reduce the roster or invent a timeout.
 
@@ -421,7 +421,7 @@ The MatchPlace bootstrap must construct one shared PlayerDataService/profile-ses
 
 One ShutdownCoordinator owns the server's persistence-sensitive BindToClose lifecycle. It freezes new work, preserves result/reward/return/receipt/transfer obligations, drains per-user queues within an approved bounded budget and releases only exact LeaseToken/LeaseGeneration ownership. No independent participant may register a competing BindToClose cleanup path.
 
-See [[../API Contracts/ShutdownCoordinator - API Contract]] and [[../API Contracts/RewardOutboxRepository and Dispatcher - API Contract]].
+See [[../API Contracts/ShutdownCoordinator - API Contract]] and [[../API Contracts/MatchResultsRepository - API Contract]].
 
 
 ---
