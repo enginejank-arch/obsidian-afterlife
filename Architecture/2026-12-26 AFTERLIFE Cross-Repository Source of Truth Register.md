@@ -271,3 +271,8 @@ Created [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief an
 ## P0 lobby foundation and map voting source review
 
 Added [[2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] and [[../API Contracts/MapVoteService - API Contract]]. Updated LobbyPolicy, LobbyService, WaitingRoomServer, MultiplayerConfig and Bootstrap contract addenda. Current MapVoteService source has no Vault API contract, no VoteId/VoteRevision, and an uncorrelated delayed finalize timer; no-vote leaves MapId nil. All readiness/tie/no-vote/rejoin policy values remain owner-pending.
+
+
+## P0-B role history ownership correction
+
+Added [[2026-12-26 P0-B Role History Persistence Ownership Reconciliation]] and [[../API Contracts/RoleHistoryStore - API Contract]]. Current RoleService uses the separate RoleHistoryStore, not PlayerDataService, for threat fairness. RoleService contract and PlayerDataService/MatchPlaceBootstrap references have been corrected. The M_<MatchId> selection tombstone cleanup policy remains owner-pending.
