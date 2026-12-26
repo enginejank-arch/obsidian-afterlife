@@ -316,3 +316,12 @@ See `04 - Research/27 - Objective Graph Capacity and Reward Policy Replay Static
 - [ ] REWARD-002 refinement: RewardService returns generic RewardPending and retains only one last failure reason; add durable per-user settlement states and operator-safe reconciliation output alongside the immutable manifest/fingerprint design.
 
 See `04 - Research/28 - Map Template Capacity and Settlement Diagnostics Static Review.md`. No game source changed; no testing, Studio, runtime execution, playtesting, publishing, or deployment occurred.
+
+
+### Transfer arrival precedence and recovery exhaustion review — 2026-12-26
+- [ ] TRANSFER-006: asynchronous teleport-failure recording can re-add FailedUserIds after RecordArrival has recorded the same user as arrived. Make arrival authoritative and enforce monotonic per-user transfer states inside durable transforms.
+- [ ] TRANSFER-002/005 refinement: retry leases need unique owner token/generation and transform-local time; stale workers must recheck ownership before TeleportAsync and after yields.
+- [ ] TRANSFER-001/LOBBY-005 refinement: bounded coordinator watcher exhaustion needs durable restart-safe operator reconciliation, not only a log entry and local watcher cleanup.
+- [ ] ARRIVAL-002 refinement: after yielding admission retries, recheck service generation, exact Player instance, and parent membership before attributes/events/kick.
+
+See `04 - Research/29 - Transfer Arrival Precedence and Recovery Exhaustion Static Review.md`. No source implementation or runtime validation was performed.
