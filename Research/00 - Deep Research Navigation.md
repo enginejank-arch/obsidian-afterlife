@@ -1,6 +1,6 @@
 # Deep Research Navigation — Decision-Oriented Entry Point
 
-**Updated:** 26 December 2026  
+**Updated:** 26 December 2026 · Wave 5 organization correction  
 **Scope:** Project 001 research; market and platform evidence may inform other games but does not create portfolio-wide requirements.
 
 ## Start here — 20-minute route
@@ -44,7 +44,7 @@
 
 ## Idea-bank handling
 
-The corpus contains four distinct 1,000-entry libraries: canonical Roblox-oriented visual/audio prompts and AFTERLIFE-oriented generated visual/audio concepts. Separate 1,000-entry visual/audio heuristic audits and priority indexes also exist. Preserve all four libraries; do not treat similar concepts as duplicate files without item-level comparison. None is a measured list of platform winners or proof of retention impact.
+The corpus contains six distinct 1,000-entry files: canonical Roblox-oriented visual/audio prompts; AFTERLIFE-oriented generated visual/audio concepts; and separate generated distinct-concept visual/audio banks. The two heuristic audit files and priority indexes are additional derivative review artifacts, not extra source libraries. Preserve all six source/concept banks; do not treat similar concepts as duplicate files without item-level comparison. Their file-level separation does not prove that every individual entry is unique across banks. None is a measured list of platform winners or proof of retention impact.
 
 ## Evidence and authority rules
 
@@ -57,4 +57,4 @@ The corpus contains four distinct 1,000-entry libraries: canonical Roblox-orient
 
 ## Full inventory
 
-Use [[Research/00 - Research Library Index]] for every retained research record. Older dated snapshots remain available for historical comparison; this page intentionally stays short and decision-oriented.
+Use [[Research/00 - Research Library Index]] for every retained research record. See [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] for the Wave 5 count reconciliation and remaining review boundaries. Older dated snapshots remain available for historical comparison; this page intentionally stays short and decision-oriented.
