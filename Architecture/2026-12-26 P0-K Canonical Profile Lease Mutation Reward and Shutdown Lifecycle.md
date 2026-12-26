@@ -16,7 +16,7 @@ This note turns the P0-J static findings into one end-to-end contract for Player
 | Player join/admission load orchestration | PlayerProfileSessionService | MatchArrivalService proves transfer admission |
 | Per-user ordered mutation execution | PlayerDataService queue | Economy/Reward/Receipt submit typed commands |
 | Match result and reward/return obligations | MatchResultsRepository | MatchService finalizes; RewardService derives/delivers grants |
-| Reward calculation | Versioned RewardPolicy | RewardService validates and persists plan |
+| Reward calculation | Versioned RewardPolicy invoked by MatchResultsService | RewardService only delivers persisted GrantDeliveryLedger obligations |
 | Platform purchase receipt callback | MonetizationService/sole ProcessReceipt owner | Economy/PlayerDataService execute durable grant |
 | Server shutdown sequence | One bootstrap-owned LifecycleCoordinator | Each service exposes Freeze/Drain/Destroy semantics |
 
