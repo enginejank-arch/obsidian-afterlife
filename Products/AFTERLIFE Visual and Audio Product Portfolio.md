@@ -192,3 +192,16 @@ New official Roblox research is consolidated in [[Research/2026-12-26 AFTERLIFE 
 - **A-04:** independent mix controls, captions/text equivalents for critical events, loudness ceilings and fatigue controls.
 
 **Product decision:** retain the existing 12 product IDs and promote these as acceptance-criteria refinements, not duplicate product entries. V-04, V-03, A-01 and A-02 are the strongest research-backed refinement order. This is not a retention-lift claim or implementation authorization.
+
+
+## New visual/audio concept promotion — 26 December 2026
+
+The new research workstream generated additional treatments and promoted the strongest into the existing product packages. No duplicate product IDs were created. Detailed evidence and all 20 generated concepts are in [[Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence]].
+
+**Visual refinements promoted:** threat-first composition, contextual HUD attention budget, map landmark silhouette family, input-aware prompts, grayscale/value-only readability, phase-transition grammar, quiet-zone composition, match-memory result card and cosmetic camera-distance QA. These refine V-01, V-02, V-03, V-04 and V-08.
+
+**Audio refinements promoted:** expressive character-action signatures, 2D bed + localized 3D spot ambience, acoustic material zones, semantic threat-cue contracts, priority mix ladder, adaptive music stems, audio fatigue budget, mono-safe movement identity and critical-cue caption/visual pairing. These refine A-01 through A-04.
+
+**Priority order:** V-04/V-03/A-01 first (immediate player comprehension and counterplay), then V-01/A-02 (map identity), then A-03/A-04 and V-08 (feedback, social memory and polish). This is an editorial risk-based order, not a measured player preference ranking.
+
+**Status:** specification refinement only. No implementation, experiment, Studio validation or production approval is implied. The current design-only restriction remains in force.
