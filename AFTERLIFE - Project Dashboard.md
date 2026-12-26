@@ -929,3 +929,8 @@ This is a design-only specification batch selected from the existing visual top-
 ## 2026-12-26 — P1 trusted interaction, hazard and ping contracts
 
 Indexed the existing [[API Contracts/TrustedInteractionAdapter - API Contract]] and [[API Contracts/MapHazardService - API Contract]], and added [[API Contracts/PingService - API Contract]]. Reconciled ThreatService and MatchPlaceBootstrap ownership: MapHazardService is the sole environmental state owner; TrustedInteractionAdapter validates world actions; PingService is communication-only. No source modules exist or were created.
+
+
+## 2026-12-26 — P0-C exact gameplay transaction tuple reconciliation
+
+Added [[Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] and proposed addenda to ResourceService, CraftingService, ShelterService, ObjectiveService and TrustedInteractionAdapter contracts. All mutations now share one status vocabulary; OperationIds are server-generated and included in snapshots; shelter placement consumes one BuildableKit in a distinct placement transaction. No source modules were added or changed.
