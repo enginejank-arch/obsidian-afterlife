@@ -939,3 +939,8 @@ Added [[Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross
 ## 2026-12-26 — P1 threat/combat/survivor/escape contract reconciliation
 
 Added [[Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] and proposed exact tuple addenda to ThreatService, CombatService/SurvivorStateService, EscapeCoordinator and MatchService. This separates character, environmental and shelter effect ownership, makes participant state canonical and keeps extraction readiness separate from individual escape. Victory/disconnect/downed/revive policies remain owner decisions.
+
+
+## 2026-12-26 — Consolidated owner decision brief
+
+Added [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]. It consolidates 59 policy/scope/balance/monetization/retention/release decisions discovered during the design reconciliations. No choice has been approved or silently selected; all remain owner-pending.
