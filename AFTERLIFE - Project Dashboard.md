@@ -4,7 +4,7 @@ AFTERLIFE — Project Dashboard
 Platform: Roblox
 Genre: Asymmetric Multiplayer Survival Horror
 Project Status: Design approved — implementation pending
-Current Phase: Multiplayer Foundation»
+Current Phase: Multiplayer Foundation design and contract reconciliation»
 
 ---
 
@@ -51,27 +51,34 @@ Art Direction Bible| 1.0| Approved
 
 5. Development Priorities
 
-6. Waiting Room and multiplayer lobby.
-7. Match state machine.
-8. Fair threat-role selection.
-9. Survivor spawning and movement.
-10. Warden monster spawning and movement.
-11. Monster abilities and attacks.
-12. Trap placement.
-13. Resources and inventory.
-14. Shelter construction.
-15. Day/night cycle.
-16. Disaster Controller.
-17. Objectives and escape.
-18. Match results and rewards.
-19. Disconnect handling and security.
+P0 — Multiplayer foundation coherence:
+- Reconcile LobbyService, MatchBackend, MatchCoordinator, WaitingRoomServer and Bootstrap.
+- Finalize destination arrival and partial-transfer policy.
+- Define durable match, progression and receipt records.
+- Keep all transfer credentials and gameplay authority server-side.
 
-20. Official Visual Identity
+P1 — Production system designs:
+- Progression and inventory.
+- Economy and fair monetization.
+- Match lifecycle, results and reward grants.
+- Analytics, monitoring, recovery and privacy.
+
+P2 — Experience design:
+- Hollow Forest objectives and win/loss conditions.
+- Forgotten Valley disaster phases and evacuation.
+- Resource, shelter, crafting and day/night systems.
+- UI/HUD, mobile interaction, accessibility, animation and audio.
+
+P3 — Evidence and market intelligence:
+- Complete dated Top 50 catalog, update and creator audit.
+- Connect public activity proxies to dated events without claiming private retention.
+- Convert research into AFTERLIFE proposals with explicit trade-offs.
+
+6. Official Visual Identity
 
 Approved aesthetic: Premium cinematic stylized survival horror.
 
 Visual pillars:
-
 - Atmosphere.
 - Beautiful environments.
 - Memorable characters.
@@ -89,15 +96,15 @@ Accent palette: ember orange, warm amber, muted red, and pale moonlight.
 - Keep server authority over gameplay-critical state.
 - Validate every client request.
 - Track bugs and release blockers.
-- Test before declaring systems complete.
-- Clearly label reconstructed drafts.
+- Clearly label proposed, authored, reviewed, tested and production-approved states.
 - Never treat untested code as production-ready.
 - Maintain backups before major changes.
+- Current owner directive: no testing, playtesting, Studio execution, implementation or deployment during this design-only phase.
 
 8. Current Implementation Status
 
 - [x] Initial project documentation structure created.
-- [x] Core game design documented.
+- [x] Core game documentation created.
 - [x] Multiplayer architecture documented.
 - [x] Asymmetric threat specification documented.
 - [x] Art direction approved.
@@ -109,18 +116,20 @@ Accent palette: ember orange, warm amber, muted red, and pale moonlight.
 
 9. Current Development Phase
 
-Phase 1 — Multiplayer Foundation
+Phase 1 — Multiplayer Foundation design and contract reconciliation.
 
-The immediate goal is to establish a reliable multiplayer foundation before building the complete maps or advanced gameplay systems.
+New platform compatibility work:
+- MatchBackend API Contract 1.1 now specifies TeleportAsync and ReservedServerId rather than deprecated reserved-server APIs.
+- Roblox Platform Services and Production Architecture documents durable versus ephemeral storage, secure arrival validation, partial transfer handling, purchase receipts, monetization boundaries and observability.
 
-Next milestone: Create the Roblox Studio project structure and begin the first server-side foundation module.
+See:
+- [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]]
+- [[Roblox Platform Services and Production Architecture]]
+- [[AFTERLIFE - Multiplayer Foundation Architecture]]
+- [[AFTERLIFE - Art Direction Bible]]
+
+Next design milestone: reconcile the remaining LobbyService/MatchCoordinator/WaitingRoomServer contracts with the updated MatchBackend transfer model, then specify destination MatchPlace arrival and partial-roster recovery.
 
 ---
 
 AFTERLIFE — The danger is controlled by another player.
-
-## Repository review — 2026-12-26
-
-See [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]] for the current GitHub review, contract status, unresolved human decisions, architecture gaps, research queue and preserved future ideas.
-
-Current execution boundary: design and documentation review only. No testing, playtesting, Studio execution or deployment. API contracts remain proposals until source modules are authored and later verified. The Source Code directory was not present in the root listing reviewed on this date.
