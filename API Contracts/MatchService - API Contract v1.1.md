@@ -92,3 +92,12 @@ No tests or implementation are authorized by this addendum. Source remains stati
 `InitializeMatch` checks `_destroyed` only at entry, then yields through MapLoader, ObjectiveService, and RoleService before publishing `_match`. `Destroy` cannot cancel that suspended worker. Require a lifecycle generation captured at entry, checked after every yielding dependency call and before publishing state, plus generation-scoped compensating cleanup for resources acquired by stale initialization. See MATCH-003 in `04 - Research/24 - Match Initialization and Shutdown Fencing Static Review.md`.
 
 No source implementation or tests were performed.
+
+
+## Post-yield settlement ownership addendum — static review 2026-12-26 (research 38)
+
+`ResolveMatch` yields while RewardService awards participants, then writes `self._match.Outcome` and transitions phase without rechecking `_destroyed`, the captured MatchId, or match-object identity. `Destroy` can clear `_match` during that yield. Require a captured match reference/operation generation, post-yield ownership checks, and an explicit bounded-wait versus durable-reconciliation shutdown policy. Do not let a stale settlement continuation publish Results or schedule retries after teardown. See MATCH-005 in `04 - Research/38 - MatchPlace Composition and Post-Yield Ownership Fencing Review.md`.
+
+The current MatchPlace bootstrap also does not construct MatchRuntimeService or its gameplay dependencies; admission/profile loading is not a playable match composition.
+
+No source implementation or testing was performed.
