@@ -351,3 +351,13 @@ All are future design hypotheses, not approved features. No implementation or te
 - **Evidence status for platform claims:** FACT labels in the game's research document still require a source URL, retrieval date, scope, and cross-check before being used as an Afterlife target.
 
 All are deferred design hypotheses. No tests or implementation authorized.
+
+
+## New ideas — release gate evidence and ownership
+
+- **Gate evidence ledger:** Each V1 requirement must link to its source, integration owner, platform configuration, and operational evidence; status cannot be inferred from commits or code presence.
+- **Dependency-first completion:** Resolve policies, authored content, server adapters, and composition dependencies before calling MatchPlace gameplay integrated.
+- **No additive completion percentage:** Track dependent release gates individually instead of inventing an overall percentage that hides critical blockers.
+- **Closed playtest gate:** Keep the human-playtest gate explicitly closed until full functional, operational, monetized V1 and owner authorization.
+
+Deferred design/process ideas only; no implementation or testing authorized.
