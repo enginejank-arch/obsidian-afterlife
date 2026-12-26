@@ -314,3 +314,9 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## V1 blocking gate reconciliation — 26 December 2026
 - [[Research/2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]] — consolidated G0–G9 release gates, current source-tree evidence and the new P0-H transfer/P0-I gameplay handoff blockers.
+
+
+## Latest static source reconciliation — 26 December 2026
+
+- [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] — PlayerDataService lease fencing and ordered writes; ProfileSessionService lifecycle; RewardService immutable result/grant delivery; ObjectiveService trusted proof and individual escape; MapLoader version provenance; MapVoteService/WaitingRoomServer vote-generation recovery; MatchRuntimeService startup/shutdown fencing.
+- [[2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]] — consolidated G0–G9 V1 blockers, updated with P0-J findings.
