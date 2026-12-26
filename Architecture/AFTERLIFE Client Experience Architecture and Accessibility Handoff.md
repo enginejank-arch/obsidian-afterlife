@@ -43,3 +43,12 @@ Source Research/71 includes the current client module graph, screen flows, lobby
 Source Design/Client drafts define the ClientBootstrap/controller graph and MatchIntent/MatchSnapshot/MatchNotification protocol. Client requests are bounded intents; server derives identity, role, phase, map version, range/LOS, cost, progress, damage and success. Pending operations reuse the same OperationId. Existing LobbyRequest/LobbyNotification remain compatible until approved migration.
 
 Use InputContext/InputAction/InputBinding and PreferredInput for keyboard/mouse, gamepad and touch parity. Accessibility includes text/UI scale, contrast, captions, visual equivalents, reduced motion/shake, low-effects mode, independent audio, focus navigation and no mandatory voice chat. No src/client/src/shared or MatchPlace remotes exist in source.
+
+
+---
+
+## Screen-by-screen server state and asset production brief — Research/95 — 2026-12-26
+
+Research/95 adds 17 screen specifications with server snapshot dependencies and failure states: Lobby, Match Loading, Role Reveal, Active HUD, Objective Board, Inventory, Crafting, Shelter Placement, Threat Ability Controls, Pings, Downed/Revive (conditional), Final Objective/Extraction, Results, Reward Delivery, Return, Recovery Overlay and Settings/Accessibility.
+
+The brief distinguishes extraction readiness from individual escape and PlanDurable from Applied. Every action has one server intent route and stable OperationId. Asset production includes visual state icons, critical audio cues with captions/visual equivalents, reduced-motion animation, camera alternatives and localization keys. No client source/assets created.
