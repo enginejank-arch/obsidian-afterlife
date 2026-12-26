@@ -2,28 +2,30 @@ AFTERLIFE — MatchBackend API Contract
 
 Module: MatchBackend.lua
 System: Multiplayer Foundation
-Version: 1.0
-Status: Proposed contract — implementation pending
-Depends on: Roblox TeleportService, MatchCoordinator.lua
+Version: 1.1
+Status: Proposed contract — platform compatibility revision; implementation pending
+Depends on: Roblox TeleportService, MatchCoordinator.lua, DataStoreService, MemoryStoreService
 
 ---
 
 1. Purpose
 
-"MatchBackend" connects the Waiting Room multiplayer system to Roblox reserved match servers.
+"MatchBackend" connects the Waiting Room multiplayer system to reserved match servers.
 
 It is responsible for:
 
-- Preparing reserved match servers.
-- Generating match identifiers.
-- Reserving server access.
-- Recording match preparation.
-- Launching player transfers.
+- Preparing a reserved match destination.
+- Generating match and transfer identifiers.
+- Recording match preparation and transfer state.
+- Initiating server-authoritative group teleports.
 - Reconciling uncertain transfers.
-- Preventing duplicate launches.
-- Maintaining authoritative transfer records.
+- Recording per-player arrival state.
+- Preventing duplicate preparation and launch operations.
+- Maintaining durable authoritative transfer records.
 
 It must not own lobby membership, host authorization, or client-facing communication.
+
+Platform compatibility note: new design must use TeleportService:TeleportAsync() with TeleportOptions.ReservedServerId. Do not design new work around deprecated ReserveServer(), ReserveServerAsync(), ReservedServerAccessCode, TeleportToPrivateServer(), or TeleportOptions.ShouldReserveServer.
 
 ---
 
@@ -31,11 +33,12 @@ It must not own lobby membership, host authorization, or client-facing communica
 
 MatchBackend owns:
 
-- Match reservation.
+- Match destination identity.
 - Match preparation records.
-- Reserved server information.
+- ReservedServerId assignment.
 - Transfer launch operations.
 - Backend idempotency.
+- Per-player transfer and arrival records.
 - Transfer reconciliation.
 - Backend operational status.
 
@@ -60,6 +63,13 @@ WaitingRoomServer owns:
 - Client responses.
 - RemoteEvents and RemoteFunctions.
 
+MatchPlace server systems own:
+
+- Destination-side arrival validation.
+- Match roster admission.
+- Match lifecycle after arrival.
+- Reporting authoritative arrival state through the approved backend interface.
+
 ---
 
 3. Constructor
@@ -71,11 +81,12 @@ Required dependencies:
 - "TeleportService"
 - "Players"
 - "HttpService"
+- "DataStoreService"
 
 Optional dependencies:
 
 - "MemoryStoreService"
-- "DataStoreService"
+- "MessagingService"
 - "Clock"
 - "Config"
 - Logging callback.
@@ -86,10 +97,11 @@ Requirements:
 - Validate configuration.
 - Reject invalid PlaceIds.
 - Validate the clock if supplied.
-- Never expose reserved server credentials.
+- Keep routing identifiers and internal transfer records server-side.
 - Do not silently substitute missing dependencies.
+- The backend must not create another LobbyService or MatchCoordinator.
 
-The backend must not create another LobbyService or MatchCoordinator.
+DataStoreService is the durable record layer. MemoryStoreService may provide temporary leases, queueing, and short-lived coordination. MemoryStore records alone must not be treated as durable match-completion history. MessagingService may provide best-effort notifications only.
 
 ---
 
@@ -97,7 +109,7 @@ The backend must not create another LobbyService or MatchCoordinator.
 
 "PrepareMatch(player, snapshot, startToken)"
 
-Prepares a reserved match server for an authorized lobby start.
+Prepares a reserved match destination for an authorized lobby start.
 
 Requirements:
 
@@ -106,13 +118,21 @@ Requirements:
 3. Validate the authoritative locked roster.
 4. Validate player eligibility.
 5. Validate match capacity.
-6. Select the approved destination PlaceId.
-7. Reserve a match server.
-8. Generate or retrieve the match identifier.
-9. Record the preparation result.
+6. Validate the selected map and approved destination PlaceId.
+7. Generate a server-side unique MatchId.
+8. Generate a server-side ReservedServerId using HttpService:GenerateGUID(false).
+9. Persist the prepared match record before launch is permitted.
 10. Return the prepared match.
 
 The backend must use the authoritative server-side roster, not client-provided player lists.
+
+Current Roblox routing design:
+
+- Create a TeleportOptions instance.
+- Set TeleportOptions.ReservedServerId to the generated ReservedServerId.
+- Initiate the group transfer with TeleportService:TeleportAsync(destinationPlaceId, authoritativePlayers, teleportOptions).
+- Do not call a deprecated reserve-server API first.
+- Reuse the same ReservedServerId only for retries or continuation of the exact same MatchId and start attempt.
 
 Idempotency
 
@@ -120,39 +140,69 @@ Every preparation must use the exact key:
 
 "(lobbyId, startToken)"
 
-Repeated requests with the same key must recover the original preparation result rather than create another reserved match.
+Repeated requests with the same key must recover the original preparation result rather than generate a second MatchId or ReservedServerId.
 
 Different start tokens must be treated as different start attempts.
+
+The durable preparation record must be created with concurrency-safe semantics. A conflicting writer must recover the canonical existing record rather than overwrite it with a second destination.
 
 ---
 
 5. Prepared Match Schema
 
-A successful preparation must return a validated prepared-match object.
+A successful preparation returns a validated prepared-match object.
 
 Required fields:
 
 Field| Type| Purpose
 "MatchId"| string| Unique match identifier
-"PlaceId"| integer| Destination Roblox PlaceId
-"AccessCode"| string| Reserved server access credential
-"PrivateServerId"| string| Reserved server identifier
+"LobbyId"| string| Source lobby identifier
+"StartAttemptId"| string| Server-side start-attempt correlation identifier
+"TransferId"| string| Unique transfer operation identifier
+"PlaceId"| integer| Approved destination Roblox PlaceId
+"ReservedServerId"| string| Server-generated reserved destination identifier
 "MapId"| string| Selected map identifier
 "RosterUserIds"| array| Authoritative ordered player roster
+"SchemaVersion"| integer| Durable record schema version
+"PreparedAt"| number| Server timestamp
 
-All required fields must be validated.
+All required fields must be validated. The roster must contain unique UserIds. The prepared match must correspond to the exact lobby and start token.
 
-The roster must contain unique UserIds.
-
-The prepared match must correspond to the exact lobby and start token.
-
-The backend must reject malformed or incomplete prepared-match records.
-
-Security: "AccessCode" must remain server-only. It must never be included in client snapshots, RemoteEvents, public logs, or client-facing errors.
+"ReservedServerId" replaces the legacy "AccessCode" and "PrivateServerId" fields in this prepared-match contract. The value is a server-side routing identifier, not a client-facing field. Never expose it in lobby snapshots, RemoteEvents, client logs, or public listings.
 
 ---
 
-6. Start Reconciliation
+6. Durable Transfer Record
+
+The durable match record is authoritative for preparation, transfer, arrival and completion.
+
+Minimum logical record:
+
+- SchemaVersion
+- MatchId
+- LobbyId
+- StartAttemptId
+- TransferId
+- PlaceId
+- ReservedServerId
+- MapId
+- RosterUserIds
+- PreparationState
+- LaunchState
+- PerPlayerTransferState keyed by UserId
+- PerPlayerArrivalState keyed by UserId
+- CreatedAt
+- UpdatedAt
+- CompletedAt, when completed
+- RecordRevision
+
+All state transitions must be concurrency-safe and idempotent. Use DataStore UpdateAsync-style compare/validate/commit semantics for shared durable records; never use an unguarded overwrite for a transition that could race with another server.
+
+The exact key format, record retention interval, partitioning, and archival policy require a separately approved persistence specification. Do not invent a retention period.
+
+---
+
+7. Start Reconciliation
 
 "ReconcileStart(lobbyId, startToken)"
 
@@ -167,16 +217,13 @@ Supported outcomes:
 Required return contract:
 
 Accepted:
-
-""Accepted", preparedMatch, nil"
+"Accepted", preparedMatch, nil
 
 Rejected:
-
-""Rejected", nil, reason"
+"Rejected", nil, reason
 
 Pending:
-
-""Pending", nil, reason"
+"Pending", nil, reason
 
 Requirements:
 
@@ -189,7 +236,7 @@ Requirements:
 
 ---
 
-7. Transfer Launch
+8. Transfer Launch
 
 "LaunchTransfer(lobbyId, startToken, preparedMatch, snapshot)"
 
@@ -198,27 +245,31 @@ Initiates transfer to the prepared reserved match.
 Requirements:
 
 1. Validate the lobby and start token.
-2. Validate the prepared match.
-3. Verify the roster.
-4. Verify the destination.
-5. Verify that the match has not already been launched.
-6. Record the launch attempt.
-7. Initiate the authorized Roblox teleport operation.
-8. Preserve the transfer result for reconciliation.
+2. Validate the prepared match against its durable record.
+3. Verify the exact roster and current connected Player instances.
+4. Verify the approved destination PlaceId and ReservedServerId.
+5. Verify that the same transfer has not already been launched.
+6. Atomically claim or transition the launch state.
+7. Construct TeleportOptions with only the approved ReservedServerId.
+8. Call TeleportService:TeleportAsync() from the server with the authoritative player list.
+9. Persist the launch outcome and per-player status.
+10. Preserve the transfer result for reconciliation.
 
 The operation must use the same idempotency key:
 
 "(lobbyId, startToken)"
 
-Duplicate requests must not create conflicting launches.
+Duplicate requests must not create conflicting launches or a second reserved destination.
 
-A request being submitted successfully does not prove that every player arrived.
+A successful TeleportAsync invocation is evidence that the teleport request was initiated, not proof that every player arrived.
 
-The backend must preserve enough information to reconcile the outcome.
+TeleportService.TeleportInitFailed must be handled on the source server. It identifies a player whose teleport failed to start or complete and must update that player's transfer state without incorrectly marking the entire roster as completed.
+
+A player-level retry, if authorized by the coordinator, must reuse the same MatchId, TransferId and ReservedServerId. It must not silently create a new match.
 
 ---
 
-8. Transfer Reconciliation
+9. Transfer Reconciliation
 
 "ReconcileTransfer(lobbyId, startToken)"
 
@@ -227,109 +278,137 @@ Determines the authoritative status of an earlier transfer.
 Supported outcomes:
 
 Outcome| Meaning
-"Completed"| Transfer completion is confirmed
-"Launched"| Launch occurred, but completion is not confirmed
-"NotLaunched"| No transfer was launched
+"Completed"| All required roster arrivals are authoritatively confirmed and the transfer is finalized
+"Launched"| Teleport was initiated; full arrival is not confirmed
+"NotLaunched"| Durable evidence proves no launch was initiated
+"Partial"| Some roster members arrived; others remain unresolved or failed
 "Pending"| Outcome remains uncertain
 
 Required behavior:
 
 Completed
-
 - Return Completed.
 - Never launch again.
 
 Launched
-
 - Return Launched.
 - Continue reconciliation.
-- Never launch again.
+- Never relaunch the entire roster.
+
+Partial
+- Return Partial with per-player status.
+- Preserve the same match and destination.
+- Do not mark the lobby transfer complete.
+- Coordinator follows the separately approved partial-roster recovery policy.
 
 NotLaunched
-
-- Return NotLaunched.
+- Return NotLaunched only when authoritative durable state proves no launch began.
 - Permit the coordinator to authorize a launch attempt.
 
 Pending
-
 - Return Pending.
 - Preserve all transfer records.
 - Do not launch again.
 
-Exceptions, timeouts, malformed responses, and unknown states must be treated as Pending.
+Exceptions, timeouts, malformed responses, conflicting revisions, and unknown states must be treated as Pending.
 
-Only an authoritative NotLaunched result permits another launch attempt.
+Only an authoritative NotLaunched result permits a new full launch attempt.
 
 ---
 
-9. Transfer Completion
+10. Transfer Completion
 
 The backend must distinguish between:
 
-- Transfer requested.
-- Transfer launched.
-- Players arriving.
-- Transfer completed.
+- Transfer prepared.
+- Transfer launch claimed.
+- Teleport request initiated.
+- Per-player teleport failure.
+- Per-player destination arrival.
+- Roster transfer completed.
+- Match accepted for active play.
 
-A successful teleport request is not automatically a completed match transfer.
+A successful TeleportAsync request is not automatically a completed match transfer.
 
-Completion must be based on authoritative evidence from the match destination and the transfer coordination system.
+Completion is based on destination-side server validation and durable per-player arrival records for the required roster, according to the approved partial-arrival policy.
 
 The backend must provide sufficient information for MatchCoordinator to safely call:
 
 "LobbyService:CompleteTransfer(lobbyId, startToken)"
 
-Completion records must be idempotent.
-
-Duplicate completion requests must not create duplicate side effects.
+Completion records must be idempotent. Duplicate completion requests must not create duplicate side effects.
 
 ---
 
-10. Reserved Server Security
+11. Reserved Server and Teleport Data Security
 
 Requirements:
 
-- Reserved server access codes remain server-only.
-- Never send access codes to lobby clients.
-- Never store access codes in public DataStores or public snapshots.
+- ReservedServerId is generated on the server.
+- Never send ReservedServerId to lobby clients.
 - Never trust client-supplied destination information.
 - Never allow clients to select arbitrary PlaceIds.
 - Never expose internal backend records.
-- Validate all teleport destinations.
+- Validate all teleport destinations against server configuration.
 - Validate roster membership before launch.
+- Keep StartToken and all internal credentials server-only.
 
-All reserved match servers must use server-authoritative arrival validation.
+TeleportData is not an authorization credential. Roblox documents that teleport data can be spoofed by exploiters. It may carry non-secret correlation hints such as SchemaVersion, MatchId and TransferId, but the destination must independently verify the player, destination server identity, roster membership and active transfer against authoritative server-side records.
+
+Never use client-side GetLocalPlayerTeleportData output as proof of identity, currency, roster membership or permission.
+
+The destination server must verify that its server-side game.PrivateServerId matches the ReservedServerId recorded for the match. It must also validate the joining Player.UserId against the authoritative roster and mark arrival idempotently.
 
 ---
 
-11. Match Arrival Validation
+12. Match Arrival Validation
 
-The backend must support the match system's need to verify incoming players.
+The MatchPlace must validate:
 
-The MatchPlace must eventually validate:
-
-- Expected MatchId.
-- Expected reserved server.
+- Expected MatchId and TransferId.
+- Expected PlaceId.
+- Expected ReservedServerId against the current server's server-side identity.
 - Expected player UserId.
 - Expected roster membership.
-- Valid transfer association.
+- Active and unexpired-by-policy transfer state.
 - Duplicate arrival attempts.
+- Match state still accepting arrivals.
 
-Unrecognized players must not be allowed to join an active reserved match through an invalid transfer.
+Unrecognized players must not be admitted to an active reserved match through an invalid transfer.
 
-The MatchPlace arrival-validation implementation will be documented separately.
+TeleportData is only a lookup hint. Durable server-side records are authoritative.
+
+A valid arrival must be recorded exactly once. Duplicate PlayerAdded, retry or reconciliation paths must not create duplicate roster entries or rewards.
 
 ---
 
-12. Failure Handling
+13. Cross-Server Messaging
+
+MessagingService may be used to accelerate reconciliation notifications, such as "arrival recorded" or "match state changed".
+
+MessagingService delivery is best-effort and not guaranteed. Therefore:
+
+- A message never proves a transfer completed.
+- A missing message never proves a transfer failed.
+- A message payload never replaces durable record validation.
+- Consumers must be idempotent.
+- Periodic or event-triggered reconciliation must be able to recover without a message.
+
+The durable transfer record remains authoritative.
+
+---
+
+14. Failure Handling
 
 The backend must distinguish:
 
 - Definitive preparation rejection.
-- Temporary reservation failure.
+- Temporary preparation failure.
 - Teleport request failure.
-- Confirmed transfer launch.
-- Confirmed transfer completion.
+- Per-player teleport initialization failure.
+- Confirmed launch.
+- Partial arrival.
+- Confirmed completion.
 - Uncertain transfer outcome.
 
 A timeout must never automatically mean NotLaunched.
@@ -340,101 +419,87 @@ Unknown backend states must remain Pending.
 
 Internal backend errors must not be exposed directly to clients.
 
+A partial roster must not be silently converted into a successful full transfer. The recovery action for missing players, departed players and a partially populated match requires an explicit MatchCoordinator/MatchPlace policy.
+
 ---
 
-13. Persistence and Recovery
+15. Persistence and Recovery
 
 Transfer records must survive individual server process restarts.
 
-The implementation must use an appropriate durable or recoverable backend storage strategy.
-
 Requirements:
 
-- Preserve preparation records.
-- Preserve launch records.
-- Preserve completion records.
+- Persist preparation records.
+- Persist launch claims and outcomes.
+- Persist per-player arrival records.
+- Persist completion records.
 - Support reconciliation after server restart.
 - Prevent duplicate reservations.
 - Prevent duplicate launches.
 - Handle concurrent reconciliation requests.
 - Handle expired records safely.
+- Preserve enough information to investigate partial arrivals without exposing secrets.
 
-MemoryStoreService may support temporary coordination, but temporary records alone must not be treated as permanent completion history.
+MemoryStoreService may support short-lived locks, leases, queues or caches. Its entries expire and it must not be the only record of match completion.
 
-The final storage design must be reviewed before production.
+DataStoreService is the durable cross-server record layer. All durable state transitions require concurrency-safe semantics and explicit error handling.
 
----
-
-14. Roblox Integration
-
-The implementation must use Roblox server-side APIs.
-
-Relevant services include:
-
-- "TeleportService"
-- "Players"
-- "HttpService"
-- "MemoryStoreService"
-- "DataStoreService"
-
-The implementation must account for Roblox teleport failures, player disconnections, reserved-server behavior, and asynchronous arrival.
-
-Reserved-server and teleport behavior must be tested in a published Roblox experience.
-
-Studio-only testing must not be treated as proof that production teleportation works.
+The final storage keys, retention intervals, record-size budgets, and cleanup policy require a separately approved persistence specification.
 
 ---
 
-15. Testing Requirements
+16. Roblox Integration
 
-Test at minimum:
+The design must use current server-side Roblox APIs:
 
-- Constructor validation.
-- Invalid PlaceId rejection.
-- Invalid roster rejection.
-- Duplicate UserId rejection.
-- Reserved server preparation.
-- Idempotent preparation.
-- Duplicate preparation recovery.
-- Start reconciliation Accepted.
-- Start reconciliation Rejected.
-- Start reconciliation Pending.
-- Malformed prepared-match rejection.
-- Transfer launch.
-- Duplicate launch prevention.
-- Transfer reconciliation Completed.
-- Transfer reconciliation Launched.
-- Transfer reconciliation NotLaunched.
-- Transfer reconciliation Pending.
-- Teleport request failure.
-- Teleport timeout.
-- Player disconnect during transfer.
-- Completion confirmation.
-- Backend recovery after restart.
-- Concurrent launch attempts.
-- Reserved credential protection.
-- Match arrival validation.
-- No false completion.
+- TeleportService:TeleportAsync()
+- TeleportOptions.ReservedServerId
+- TeleportService.TeleportInitFailed
+- HttpService:GenerateGUID(false)
+- DataStoreService
+- MemoryStoreService, for ephemeral coordination only
+- MessagingService, for best-effort notifications only
+- Players.PlayerAdded / PlayerRemoving, as appropriate for source and destination lifecycle
+
+The design must account for Roblox teleport failures, player disconnections, reserved-server behavior, partial arrivals and asynchronous destination startup.
+
+Platform references:
+- https://create.roblox.com/docs/projects/teleport
+- https://create.roblox.com/docs/projects/teleport-private-servers
+- https://create.roblox.com/docs/reference/engine/classes/TeleportService
+- https://create.roblox.com/docs/cloud-services/data-stores
+- https://create.roblox.com/docs/cloud-services/memory-stores
+- https://create.roblox.com/docs/cloud-services/cross-server-messaging
 
 ---
 
-16. Implementation Status
+17. Testing Requirements
+
+The existing project test requirements remain release requirements, but no tests are authorized or performed during the current design-only phase.
+
+---
+
+18. Implementation Status
 
 - [x] API contract documented.
+- [x] Current teleport API design specified.
+- [x] Durable versus ephemeral storage boundaries specified.
+- [x] TeleportData trust boundary specified.
+- [x] Partial-arrival state represented in the contract.
 - [ ] Constructor implemented.
 - [ ] Prepared-match schema implemented.
-- [ ] Reserved server preparation implemented.
+- [ ] Reserved destination preparation implemented.
 - [ ] Idempotency implemented.
 - [ ] Start reconciliation implemented.
 - [ ] Transfer launch implemented.
 - [ ] Transfer reconciliation implemented.
 - [ ] Durable transfer records implemented.
 - [ ] Arrival validation integrated.
-- [ ] Roblox teleport testing completed.
-- [ ] Multiplayer integration testing completed.
+- [ ] Roblox teleport behavior verified.
+- [ ] Multiplayer integration verified.
 - [ ] Approved for production.
 
-Important: This is an API contract, not an operational backend. No reserved server, teleport, or recovery functionality is considered implemented until the actual Lua module is authored and tested.
+Important: This is a proposed API contract and design revision, not an operational backend. No Lua module was implemented and no tests were run during this update.
 
 ---
 
