@@ -20,7 +20,7 @@ This contract closes a gap between MatchService's Results/Returning phases, Rewa
 - MatchResultsService constructs, validates, freezes and exposes the canonical immutable result. It cannot choose a winner or change match phase.
 - RewardService calculates and grants match rewards from the finalized result; it owns reward idempotency.
 - PlayerDataService owns persistent profile mutation.
-- MatchRecordRepository owns durable match/transfer records and recovery state.
+- MatchRecordRepository owns initial LobbyPlace-to-MatchPlace transfer records and recovery state only. MatchResultsRepository owns immutable result, reward-delivery and return obligations.
 - ReturnToHubCoordinator coordinates the post-result return using the approved transfer backend and source/destination contracts; it does not call TeleportService directly or write MatchRecordRepository internals.
 - LobbyService owns the source Waiting Room lobby state and group continuity.
 - MatchPlaceBootstrap owns destination service construction and lifecycle.
@@ -80,7 +80,7 @@ ReturnToHubCoordinator:
 - DestroyMatch(matchId, reason).
 - Destroy().
 
-Exact tuple shapes, destination place identifiers and recovery outcomes require integration with MatchBackend, MatchRecordRepository and LobbyService before implementation.
+Exact tuple shapes, destination place identifiers and recovery outcomes require integration with MatchResultsRepository, ReturnTransferBackend, ReturnArrivalService and LobbyService before implementation. MatchRecordRepository remains limited to initial transfer.
 
 ## 6. Finalization and reward ordering
 
@@ -176,7 +176,8 @@ No tests, Studio execution or deployment are authorized or performed.
 - [x] Finalization and reward ordering documented.
 - [x] Per-player partial-return state proposed.
 - [x] Privacy and recovery requirements documented.
-- [ ] MatchRecordRepository result/return record schema reconciled.
+- [x] MatchRecordRepository boundary limited to initial transfer; MatchResultsRepository result/reward/return aggregate specified.
+- [ ] Owner approval of MatchResultsRepository aggregate ownership and return policy.
 - [ ] MatchBackend return API and LobbyService continuity reconciled.
 - [ ] Owner policies for partial return and party continuity approved.
 - [ ] Implementation and verification authorized.
@@ -195,7 +196,7 @@ Recommended order: terminal outcome → immutable result finalized/persisted →
 
 QueuedDurably is not equivalent to Applied. A participant-facing summary must distinguish an owed/pending grant from a profile balance update. Return may proceed only when result and reward obligations are durably recoverable under the approved policy. A disconnected player is not dropped from the result roster or grant obligation. See [[Disconnected Reward Outbox and Profile Reconciliation Design]].
 
-MatchResultsService, ReturnToHubCoordinator and RewardOutboxRepository remain proposed modules; no source implementation or verification occurred. Owner approval remains required for partial return, fallback destination, retention and shutdown policies.
+MatchResultsService and ReturnToHubCoordinator remain proposed modules; RewardOutboxRepository is retained only as a future non-authoritative materialization alternative. No source implementation or verification occurred. Owner approval remains required for partial return, fallback destination, retention and shutdown policies.
 
 
 ---

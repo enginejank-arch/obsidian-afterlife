@@ -219,7 +219,7 @@ RewardService must create durable per-player grant obligations from the immutabl
 - Departed/offline participant obligations remain Pending until a future valid profile session.
 - Match-earned GrantId remains separate from purchase PurchaseId.
 
-The current source AwardMatchRewards mutable-snapshot method is legacy and does not implement the unified aggregate protocol. See [[MatchResultsRepository - API Contract]], [[../Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] and [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]].
+The current source AwardMatchRewards mutable-snapshot method is legacy and does not implement the unified aggregate protocol. See [[MatchResultsRepository - API Contract]], [[../Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] and [[../Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]].
 
 
 ---
