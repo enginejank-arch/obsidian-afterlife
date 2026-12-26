@@ -1,3 +1,5 @@
+> **Superseded by RoleService API Contract v1.1.** The old proposal predates the persistent RoleHistoryStore and current map-specific ThreatRole assignment.
+
 AFTERLIFE — RoleService API Contract
 
 Module: RoleService.lua
