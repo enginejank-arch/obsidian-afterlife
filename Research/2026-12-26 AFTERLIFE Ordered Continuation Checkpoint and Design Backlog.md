@@ -355,3 +355,10 @@ Added [[Architecture/2026-12-26 P0-H Lobby Membership and Cross-Server Transfer 
 Added [[Architecture/2026-12-26 P0-I MatchPlace Bootstrap Event Wiring and Gameplay Admission Composition Audit]] and updated [[API Contracts/MatchPlaceBootstrap]] and [[API Contracts/MatchRuntimeService - API Contract]]. Current MatchPlaceBootstrap constructs five services only, subscribes ProfileSessionService to PlayerAdmitted before arrival Start, but does not subscribe to RosterCompleted or construct/start MatchRuntimeService or any gameplay dependency graph. Thus completed arrivals have no current gameplay handoff. Target ordering now explicitly requires pre-Start complete-roster subscription, all profile leases ready, non-interactive staging, full runtime composition, generation-fenced activation and partial cleanup. No source changes or tests.
 
 **Next ordered work:** reconcile V1 gate dependencies across transfer recovery, admission-to-runtime handoff, persistence, result/reward/return; continue static source/API drift and missing client/shared/map/asset register. Owner abort/return and profile readiness policies remain Pending.
+
+
+## Progress update — V1 blocking gate reconciliation (2026-12-26)
+
+Added [[Research/2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]] consolidating G0–G9 from published configuration through human playtest authorization. Fresh recursive source-tree review confirms 19 server service modules, two bootstraps, no src/client/src/shared, no authored map template binaries, only YAML map/catalog drafts and encounter-flow documents. MatchPlaceBootstrap has no RosterCompleted consumer and no gameplay runtime composition. P0-H and P0-I are now explicit release blockers. No source implementation, tests or runtime execution.
+
+**Next ordered work:** resolve the safe transfer-recovery design and durable roster-to-runtime handoff; continue remaining persistence and service/API drift; keep each gate evidence-backed and owner decisions Pending until actually approved.
