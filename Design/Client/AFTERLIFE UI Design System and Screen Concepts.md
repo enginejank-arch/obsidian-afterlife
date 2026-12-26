@@ -322,3 +322,8 @@ Open decisions are intentionally not guessed here: exact color values, type scal
 - [[AFTERLIFE Art Direction Bible]]
 - [[2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]]
 - [[AFTERLIFE - Project Dashboard]]
+
+
+## Remote protocol source alignment — 26 December 2026
+
+The screen set and UI behavior depend on [[../../API Contracts/Match Client and Remote Protocol - API Contract]] and [[../../Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]]. UI must distinguish client RequestId from server OperationId, Accepted from Succeeded, and Pending/Unavailable from failure. Every display uses a MatchId/MapVersion/domain-revision snapshot. No local animation or prompt may claim success without authoritative confirmation.
