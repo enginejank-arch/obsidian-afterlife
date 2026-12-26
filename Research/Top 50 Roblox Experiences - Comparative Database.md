@@ -368,3 +368,28 @@ See source Research/75 for per-title URLs, dates, catalog details, creator examp
 - BedWars catalog pass counts differ by tracker and capture date; this appendix uses the Dec 24–26 snapshot with 82 records, 49 on sale.
 - Piggy's previous research is reused; do not double-count it as a newly audited title.
 - Public activity and video views do not reveal private retention or revenue.
+
+
+---
+
+# Dated title-level audit batch 4 — curated ranks 16–20 — 2026-12-26
+
+Natural Disaster Survival (rank 19) was previously audited in Research/74 and is cross-referenced; four new title audits are added.
+
+| Rank | Title | Official page/update snapshot | Shop evidence | Creator evidence | Caveat |
+|---:|---|---|---|---|---|
+| 16 | MeepCity | Official page last updated Jan 12, 2026; 16.2B+ visits; ~75–83 active snapshot | Secondary catalog: PLUS 400, Candy Pack furniture 199, Custom Boom Box 300 | No recent game-specific sample | Sparse changelog; historical reach is not current momentum |
+| 17 | Welcome to Bloxburg | Official page updated Dec 23; 10.2B+ visits; Dec 3 Christmas update, elf hunt, Winter Woodland, sleigh | Secondary Dec 26: 8 passes on sale, 100–600 Robux | PeetahBread Dec 3: 23K views; Dec 5: 18K; Marliina Dec 6/18 | Catalog secondary |
+| 18 | Work at a Pizza Place | Official page updated Dec 25; 5.6B+ visits; Christmas event Dec 12–Jan 4 | Secondary Dec 13–26: 15–16 passes, 45 products in one snapshot; Christmas Cabin 1,400; Candy Cane products | Insightspeep Dec 2: 2.6K; Dec 4: 2.5K | Counts differ by tracker |
+| 19 | Natural Disaster Survival | Official page last updated Nov 24; 4.6B+ visits; random hazard survival | Older secondary pass snapshot | One small Sep sample | Reused from Research/74 |
+| 20 | Arsenal | Official page updated Dec 19; 6.3B+ visits; Christmas event, currency and 32 items | Secondary Dec 26: 17 pass records, 6 on sale, 245–725 Robux; mainly cosmetics | Excitable Dec 16: 9.6K; Dec 14: 5.5K; Akauoneak event guides | Developer Product catalog incomplete |
+
+See source Research/76 for URLs, event dates, shop examples, creator samples and design implications.
+
+## Batch 4 maintenance notes
+
+- MeepCity's 16.2B visits are lifetime activity, not evidence of current engagement; active snapshot/update date are low and dated.
+- Bloxburg's official news is stronger than a page timestamp for understanding actual feature changes.
+- Work at a Pizza Place pass counts differ (15 vs 16) by tracker/capture.
+- Arsenal pass records include off-sale/legacy entries; current on-sale set is smaller.
+- Public activity and creator views are not private retention or revenue.
