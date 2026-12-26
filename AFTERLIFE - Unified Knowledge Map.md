@@ -82,7 +82,7 @@ Future projects are registered under [[Games/README - Game Portfolio]].
 - [[Audio/README - Audio Design]] — sound design.
 - [[Design/Client/README - Client Experience]] — UI/HUD and accessibility.
 - [[Products/README - Products]] — candidate products and asset briefs.
-- [[Code/README - Code Vault]] — vault-side prototypes.
+- [[Code/README - Code Vault]] — source-repository implementation/prototype boundary and vault-side code indexes.
 - [Project 001 source](https://github.com/enginejank-arch/Afterlife) — committed implementation.
 
 ## 7. Research and evidence
