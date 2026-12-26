@@ -160,3 +160,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## HUD match closure and session continuity concept pack — 26 December 2026
 - [[Design/Client/AFTERLIFE HUD Concepts - Match Closure and Session Continuity]] — HUD-55–HUD-62: reward delivery status, progression change explanation, outcome rule receipt, leave destination preview, party continuation consent, rematch readiness, post-match report receipt and session continuity snapshot. Design proposals only; conditional on approved reward, persistence, routing, party and reporting contracts.
+
+
+## Current continuation checkpoint — 26 December 2026
+- [[2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation]] — cross-repository evidence, confirmed V1 gaps, and ordered design-only work packages. Next: source-of-truth register, then MatchBackend/MatchRecordRepository single-writer reconciliation.
