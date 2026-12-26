@@ -39,7 +39,15 @@ The source repository has a separate prototype library. Prototype code is not in
 
 **Do not report a feature as implemented, tested, operational or monetized without current repository/runtime evidence.** Refresh the source audit before making a new implementation-status claim.
 
-## 4. Project 001 development order
+## 4. Vault organization and integrity
+
+- Current Vault inventory: 344 tracked files / 306 Markdown documents across 14 top-level folders.
+- Full recursive Obsidian wiki-link scan: 306/306 documents; zero unresolved or ambiguous internal targets.
+- Research and generated asset pack indexes cover their complete document collections.
+- Four API contract filenames have a double-period naming inconsistency; five `Untitled` paths are retained compatibility stubs with active backlinks. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]].
+- Ordinary Markdown local destinations, external URL reachability and full semantic authority review remain separate open checks.
+
+## 5. Project 001 development order
 
 1. **P0 — source and architecture truth:** maintain the source-to-contract register; resolve owner decisions; establish exact system ownership and constructor dependencies.
 2. **P0 — multiplayer lifecycle:** lobby, match transfer, arrival admission, persistence ownership, recovery and shutdown.
