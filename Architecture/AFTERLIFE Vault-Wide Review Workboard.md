@@ -2,7 +2,7 @@
 
 **Status:** Active — full-vault review is not complete.  
 **Review date:** 2026-12-26  
-**Canonical vault repository snapshot:** enginejank-arch/obsidian-afterlife · main @ cd42e2f564b06ac8680cf1e908ca9d81e8cb0742  
+**Canonical root baseline (pre-sync parent):** enginejank-arch/obsidian-afterlife · parent @ 088c5bc50aa0547d76573c1cdba07efc6385f76 · 357 files / 319 Markdown / 38 SVG. Current merged tree snapshot and sync-path reconciliation are recorded below and in [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
 **Merged repository tree snapshot (main @ c953a62e9ae8d8059ef3bc4cca9b65a01a59f587): 723 tracked paths / 647 Markdown / 76 SVG. This is not 723 unique project files: canonical root 357 files (319 Markdown/38 SVG), nested `obsidian-afterlife/` mirror 357 files (319 Markdown/38 SVG), plus nine root-level underscore aliases/snapshots. Incoming ObsidianMultiSync parent 47235639 had 366 paths (328 Markdown/38 SVG); canonical-root parent 088c5bc5 had 357 paths (319 Markdown/38 SVG).
 **Execution mode:** multi-lens review register. This record does not claim that autonomous agents or independent human reviewers were launched.
 
