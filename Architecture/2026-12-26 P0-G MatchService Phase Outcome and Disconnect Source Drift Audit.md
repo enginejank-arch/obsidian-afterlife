@@ -103,7 +103,7 @@ The source has no explicit LoadingMap phase. Map loading happens inside Initiali
 - [x] Record phase graph and constructor drift.
 - [x] Record reward-before-results and retry-exhaustion behavior.
 - [x] Record disconnect and shutdown semantics.
-- [ ] Update canonical MatchService contract and ordered V1 gate after synthesis.
+- [x] Update canonical MatchService contract and ordered continuation checkpoint after synthesis.
 - [ ] Owner approval of disconnect/reconnect/interrupted-match policies.
 
 **No source files were changed. No tests or runtime execution were performed.**
