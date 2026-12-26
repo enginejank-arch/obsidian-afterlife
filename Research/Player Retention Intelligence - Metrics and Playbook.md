@@ -147,3 +147,58 @@ Do not apply universal D1/D7/D30 benchmarks without genre, platform, acquisition
 - Roblox Creator Hub: Analytics — https://create.roblox.com/docs/production/analytics
 - Roblox Creator Hub: Discovery — https://create.roblox.com/docs/discovery
 - Roblox Creator Hub: Discovery FAQ — https://create.roblox.com/docs/discovery-faq
+
+
+## 12. December 2026 benchmark and discovery update
+
+### Roblox discovery signals: 28-day horizon
+Roblox announced in June 2026 that Recommended For You expanded from a 7-day proxy view to a 28-day view. The published signal framework distinguishes:
+- Day 1 retention.
+- Days 2–7 retention.
+- Days 8–28 retention.
+- Play-through behavior and first-play bounce.
+- Session quality, including playtime and play days.
+- Intentional co-play.
+- Spend days and Robux spent per user.
+
+Roblox lists play-through rate, first-play bounce, play days per user and playtime per user among its highest-priority public signals. Co-play, qualified sessions and spend are additional signals. The exact weighting can evolve. Optimize for genuine player value rather than trying to manipulate one metric.
+
+### Public benchmark: GameAnalytics 2026
+GameAnalytics' 2026 Roblox Benchmark Report analyzes 500+ experiences with at least 1 million monthly active users, covering Aug 2025–July 2026. It reports:
+- Median D1 retention: **10.3%**.
+- Median D7 retention: **1.6%**.
+- Median D30 retention: **0.5%**.
+- Median player opens Roblox about three times daily.
+- 44% of players in its dataset used both mobile and PC.
+
+**Interpretation warning:** these are benchmarks among large established experiences, not a target for every new game and not necessarily representative of small launches or every genre. Use genre and acquisition-source cohorts before comparing.
+
+### Platform-scale context: Roblox 2026 Replay
+Roblox's Dec. 15, 2026 Replay reported:
+- More than 130 million daily active users and over 90 billion hours on-platform in 2026.
+- Brookhaven RP led 2026 by total hours played.
+- Steal An Egg peaked above 14 million concurrent users in September after launching in July.
+- Players explored about 18 new experiences monthly and played around 26 total experiences monthly.
+- More than 3 billion hours per month were spent playing with friends.
+- Players made 476 million avatar appearance updates daily.
+
+These platform-wide values describe scale and discovery behavior; they are not retention rates for an individual experience.
+
+### 2025 viral scale and decay
+Newzoo's March 2026 analysis, using RoMonitor Stats data, reported Grow a Garden at 12.3 billion quarterly visits in Q2 2025 and Steal a Brainrot at 26.4 billion in Q3. It also documented rapid post-peak normalization: Grow a Garden fell out of the top 10 by December and Steal a Brainrot monthly visits declined about 30% from August to December. This is a useful warning: peak CCU and visits prove reach, not durable retention.
+
+### Practical measurement protocol
+1. Split cohorts by first-play date, acquisition source, device, region, and new/returning status.
+2. Record D1, D7, D28 (and D30 for continuity with common benchmarks), play days, session length, bounce, and first-session funnel completion.
+3. Track friend joins, party sessions, intentional co-play days, rematches, group return, and trade completion where relevant.
+4. Compare pre-update and post-update cohorts only after accounting for acquisition mix, seasonality, platform changes and major creator campaigns.
+5. Track monetization separately: payer conversion, spend days, revenue per user, ARPPU, refunds and purchase complaints.
+6. Pair quantitative results with crash rate, load time, device performance, moderation reports and player feedback.
+7. Record the hypothesis and the result for every major update. Never claim causation from a simple before/after correlation.
+
+### Source links for this update
+- Roblox, Optimizing Discovery (June 15, 2026): https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
+- Roblox Discovery FAQ: https://create.roblox.com/docs/discovery-faq
+- GameAnalytics, 2026 Roblox Benchmark Report: https://www.gameanalytics.com/reports/2026-roblox-report
+- Roblox 2026 Replay: https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
+- Newzoo, Bigger, faster, more concentrated: the top Roblox experiences of 2025 (March 4, 2026): https://new.newzoo.com/articles/top-roblox-experiences-2025
