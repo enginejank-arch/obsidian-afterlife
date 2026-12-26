@@ -805,3 +805,10 @@ This is documentation-only asset preparation. No image files, meshes, textures, 
 Created [[Research/AFTERLIFE Wave 1 Generated Asset Pack 03 - Map Kits and Character Performance]] and indexed it in Research navigation. The pack adds five Forgotten Valley prop families, six Hollow Forest prop/story families, three character performance/presentation briefs and three shared environment polish briefs. Content is mapped to candidate objective IDs and the existing Warden ability catalog; unresolved survivor roster and Hollow Forest extraction fiction are deliberately not invented.
 
 Vault-only written preparation. No production images, meshes, textures, rigs, animation/audio files, asset IDs, scripts, tests, Studio/runtime work, playtesting, publishing or deployment were created or performed. All briefs remain proposals pending owner approval and final map/rig/budget contracts.
+
+
+## 19. Environmental hazard and threat-effect model briefs — 2026-12-26
+
+Created [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Hazard and Threat Effect Model Generation Batch 008]] and indexed it in Products. Eight written families cover Forgotten Valley flood boundaries, blackout infrastructure, structural shock, pressure-front atmosphere; Hollow Forest Root Snare, sensory ability cue geometry and Shadow Step; plus shared hazard-phase glyph principles. The briefs elaborate existing candidate abilities and map hazards without inventing new mechanics, numeric tuning, hazard regions or extraction fiction.
+
+Vault-only documentation. No production meshes, textures, VFX, audio, scripts, asset IDs, imports, tests, Studio/runtime work, playtesting, publishing or deployment were created or performed. All items remain proposals pending owner approval and the relevant map, threat, effect, UI and performance contracts.
