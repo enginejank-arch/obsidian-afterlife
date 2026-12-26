@@ -229,3 +229,8 @@ Added [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and
 ## Order 4 progress — profile lease, receipt, reward outbox and shutdown
 
 Added [[Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]], [[../API Contracts/RewardOutboxRepository and Dispatcher - API Contract]] and [[../API Contracts/ShutdownCoordinator - API Contract]]. Proposed addenda update PlayerDataService, EconomyService/ReceiptHandler, RewardService and MatchPlaceBootstrap. Static source confirms JobId-only leases, no per-user FIFO queue, stale payload-insensitive tombstones, PlayerRemoving profile release and legacy mutable-snapshot rewards. Owner approval pending; no source implementation or tests.
+
+
+## Order 5 progress — immutable result, reward and return authority
+
+Added [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] and [[../API Contracts/MatchResultsRepository - API Contract]]. Source Research/88 recommends one MatchResultsRepository aggregate per MatchId for immutable Result, immutable RewardPlan, mutable GrantDeliveryLedger and mutable ReturnLedger. This is the proposed V1 authority; the separate RewardOutboxRepository is now explicitly a future materialization alternative only. MatchRecordRepository remains the initial lobby-to-match transfer owner. A return transport adapter/facade and destination policy remain unresolved.
