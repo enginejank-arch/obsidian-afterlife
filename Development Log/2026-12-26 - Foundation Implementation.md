@@ -748,3 +748,19 @@ Findings:
 - INTERACTION-001: no trusted map interaction adapters are tracked; ObjectiveService explicitly relies on caller-side validation.
 
 Research/40 defines versioned manifest fields, spawn capacity/allocation, draft graph guardrails, roster binding, failure semantics, resource/shelter contracts, trusted interaction requirements, and future evidence gates. Proposed graph ceilings are not approved or measured. No game source, map assets, code, or validator changed or was created. No tests, Studio, runtime simulations, telemetry rollout, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 24 — Role-history saga ownership and recovery design — 2026-12-26
+
+Reviewed current RoleHistoryStore and RoleService source on game main `f35faf6f6b5dda50278cda1ff324f2f659c45b1b` (RoleHistoryStore blob `7115464b6ed993e3a9017a5c3a8e4db6b6771857`; RoleService blob `4066f18cebda284f7454a3d0e035ac3d2450052f`).
+
+Created Research/41 and API Contracts/RoleHistoryStore - API Contract v1.
+
+Refined findings:
+- ROLE-005: Retryable claim replacement is not uniquely fenced; a stale worker may finalize a successor claim if the same UserId is selected again. Require ClaimToken + ClaimGeneration in every transition.
+- ROLE-006: Pending claims are caller-driven; no independent discovery/reconciliation owner exists.
+- ROLE-002: RemoveAsync deletes the only durable terminal MatchId selection reservation; preserve a terminal marker/uniqueness proof.
+- ROLE-008: malformed user history is silently normalized to defaults; require strict schema validation and quarantine/repair.
+- ROLE-009: GetSnapshot retry continuations do not recheck service destruction after yielding.
+
+The design specifies crash-point recovery, durable record schema, token-fenced CAS transitions, retention, corruption repair, and shutdown behavior. No game source changed. No DataStore operations, tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, not fully integrated, operationally unverified, and not monetized.
