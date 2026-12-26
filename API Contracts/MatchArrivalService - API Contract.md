@@ -76,7 +76,7 @@ RoleService owns role assignment. MapLoader and gameplay services own map/object
 Required dependencies:
 
 - "Players"
-- "MatchRecordRepository"
+- "MatchBackend"
 - "Config"
 - "Clock"
 
@@ -93,7 +93,7 @@ Requirements:
 - Require an allowlist of approved source PlaceIds.
 - Require a server-side clock.
 - Do not accept client-supplied Player identity.
-- Do not create another MatchBackend or MatchRecordRepository.
+- Do not construct another MatchBackend or MatchRecordRepository; MatchBackend is injected by the composition root and owns the repository dependency.
 - Do not start match gameplay before admission initialization succeeds.
 
 ---
@@ -136,7 +136,7 @@ Record JobId as operational diagnostic metadata only. Do not substitute JobId fo
 
 6. Match Record Lookup
 
-"MatchRecordRepository:GetMatchForArrival(matchId, transferId)"
+"MatchBackend:GetMatchRecord(lobbyId, matchId, reservedServerId)" followed by "MatchBackend:RecordArrival(lobbyId, matchId, player, reservedServerId)" using the validated join context.
 
 Returns a validated durable match record or a stable failure reason.
 
@@ -222,7 +222,7 @@ Per-player arrival states:
 
 The durable record must preserve the accepted arrival and its timestamp. Transient in-process states may be reconstructed after a server restart.
 
-The match-level transfer status is derived by MatchBackend/MatchRecordRepository from per-player state and the approved roster policy. MatchArrivalService must not independently mark the entire transfer Completed.
+The match-level transfer status is derived by MatchBackend from repository-owned per-player state and the approved roster policy. MatchArrivalService must not independently mark the entire transfer Completed.
 
 ---
 
