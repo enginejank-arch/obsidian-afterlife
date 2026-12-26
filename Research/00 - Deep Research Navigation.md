@@ -148,3 +148,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## HUD survival rhythm and environmental feedback concept pack — 26 December 2026
 - [[Design/Client/AFTERLIFE HUD Concepts - Survival Rhythm and Environmental Feedback]] — HUD-39–HUD-46: survival trend strip, environmental transitions, shelter explanation, recovery options, landmark recall, hazard aftermath, calm-state interface and survival debrief timeline. Design proposals only; dependent on approved gameplay rules and authoritative event/state contracts.
+
+
+## HUD inventory and interaction clarity concept pack — 26 December 2026
+- [[Design/Client/AFTERLIFE HUD Concepts - Inventory and Interaction Clarity]] — HUD-47–HUD-54: pickup replacement previews, capacity explanations, item compatibility, quick-action commitment, conditional stack operations, interaction blocker explanations, item provenance context and contextual control hints. Design proposals only; conditional on existing approved inventory rules and authoritative transaction/input contracts.
