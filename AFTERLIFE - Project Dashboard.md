@@ -959,3 +959,8 @@ Added [[Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidenc
 ## 2026-12-26 — Map catalog crosswalk completed
 
 Added [[Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions]] and indexed it in Deep Research Navigation. It enumerates every existing candidate item, recipe, resource node, shelter zone/buildable reference, threat ability, objective, interaction and extraction ID from the current YAML drafts. It does not invent inputs, outputs, values or new IDs.
+
+
+## 2026-12-26 — P2 cross-modal asset dependency matrix
+
+Added [[Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production Matrix]] and indexed it in Creative Production & Code Index and Deep Research Navigation. It connects authoritative gameplay events to existing model, visual, animation, VFX, audio, HUD and accessibility assets without creating duplicate IDs or claiming binary assets exist.
