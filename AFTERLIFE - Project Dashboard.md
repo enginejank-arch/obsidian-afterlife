@@ -812,3 +812,13 @@ Vault-only written preparation. No production images, meshes, textures, rigs, an
 Created [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Hazard and Threat Effect Model Generation Batch 008]] and indexed it in Products. Eight written families cover Forgotten Valley flood boundaries, blackout infrastructure, structural shock, pressure-front atmosphere; Hollow Forest Root Snare, sensory ability cue geometry and Shadow Step; plus shared hazard-phase glyph principles. The briefs elaborate existing candidate abilities and map hazards without inventing new mechanics, numeric tuning, hazard regions or extraction fiction.
 
 Vault-only documentation. No production meshes, textures, VFX, audio, scripts, asset IDs, imports, tests, Studio/runtime work, playtesting, publishing or deployment were created or performed. All items remain proposals pending owner approval and the relevant map, threat, effect, UI and performance contracts.
+
+
+---
+
+## Current linked-repository continuation checkpoint — 2026-12-26
+
+- [[2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation]] is the latest evidence-linked continuation record.
+- The source repository was read as static evidence at `enginejank-arch/Afterlife` main, commit `4902e9a5d43ac4eb25a889bb10dc56665f05e950`; no source files were modified.
+- Immediate next item: source-of-truth register, followed by MatchBackend/MatchRecordRepository single-writer reconciliation.
+- Execution boundary remains design/documentation only: no tests, playtests, Studio execution, implementation or deployment.
