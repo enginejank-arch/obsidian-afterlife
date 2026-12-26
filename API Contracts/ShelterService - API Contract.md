@@ -241,3 +241,23 @@ All mutation IDs are stable and payload-fingerprinted. A placement consumes one 
 ## Placement/repair and trusted structure-effect boundary — proposed revision 1.3 — 2026-12-26
 
 Research/89 clarifies that ShelterService owns structure health/protection and CombatService owns character health/damage. ThreatService requests structure effects through server-owned ShelterService.ApplyStructureDamage; client damage amounts are never trusted. Placement consumes exactly one BuildableKit; uncertain placement is reconciled before compensation. Repair cost is atomic and structure revision commits once. ObjectiveService receives only committed ShelterPlaced/ShelterRepaired events.
+
+
+---
+
+## Canonical placement/repair tuple and kit identity correction — proposed revision 1.4
+
+**Status:** Proposed; owner approval pending.
+
+- CanPlace(player, buildableId, placementIntent) -> Allowed/Rejected, normalizedPlacementPreviewOrNil, reason (read-only).
+- ReservePlacement(player, buildableId, placementIntent, clientRequestId) -> status, reservationSnapshotOrNil, reason. Succeeded/AlreadyApplied snapshots carry ReservationId and PlacementRequestId.
+- CommitPlacement(player, reservationId) -> status, structureSnapshotOrNil, reason. This replaces earlier sketches that passed craftOperationId/buildableKitOperationId.
+- ShelterService resolves BuildableDefinition.KitItemId and generates a separate stable KitConsumeOperationId derived from PlacementRequestId. It consumes exactly one existing BuildableKit item through InventoryService, then creates the world structure.
+- CraftOperationId belongs to the earlier recipe transaction and is not reused as the placement/kit-consumption operation identity.
+- RepairStructure(player, structureId, clientRequestId) -> status, structureSnapshotOrNil, reason. Server generates RepairOperationId and linked inventory transaction identity.
+- ApplyStructureDamage(structureId, effectId, damageDescriptor, sourceContext) -> status, structureSnapshotOrNil, reason.
+- All mutations use Succeeded, AlreadyApplied, Rejected, Conflict, Pending and Unavailable; domain state is in the returned snapshot.
+
+Compensation is a linked new operation only after original kit consumption is definitively committed and structure creation definitively failed. Pending/Unavailable is reconciled before any compensation.
+
+See [[../Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]].
