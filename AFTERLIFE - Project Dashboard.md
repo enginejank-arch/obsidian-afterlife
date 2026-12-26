@@ -123,6 +123,9 @@ New platform compatibility work:
 - MatchCoordinator and WaitingRoomServer contracts 1.1 now agree on the preparedMatch handoff and partial-transfer state.
 - MatchArrivalService API Contract 1.0 specifies destination admission, server-side GetJoinData validation, reserved-server identity checks and durable roster verification.
 - MatchRecordRepository API Contract 1.0 defines durable record ownership, idempotent attempt indexing, staged recovery and per-player arrival writes.
+- MatchPlaceBootstrap defines destination startup and admission gating.
+- MatchService 1.1 is aligned with the arrival flow; RoleService's circular dependency was removed.
+- MapLoader defines the shared, manifest-driven two-map loading lifecycle.
 - MatchBackend now depends on MatchRecordRepository rather than owning raw durable-store writes.
 - Roblox Platform Services and Production Architecture documents storage boundaries, secure place access, purchase receipts, monetization and observability.
 
@@ -131,10 +134,13 @@ See:
 - [[Roblox Platform Services and Production Architecture]]
 - [[MatchArrivalService - API Contract]]
 - [[MatchRecordRepository - API Contract]]
+- [[MatchPlaceBootstrap]]
+- [[MapLoader - API Contract]]
+- [[MatchService - API Contract..]]
 - [[AFTERLIFE - Multiplayer Foundation Architecture]]
 - [[AFTERLIFE - Art Direction Bible]]
 
-Next design milestone: reconcile LobbyService's start-attempt identity and define MatchPlaceBootstrap, then resolve the open partial-roster policy.
+Next design milestone: reconcile LobbyService's start-attempt identity with MatchRecordRepository, define map manifests and MapLoader readiness signals, then resolve the open partial-roster policy.
 
 ---
 
