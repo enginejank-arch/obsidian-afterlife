@@ -3,8 +3,8 @@
 **Review date:** 26 December 2026  
 **Repository:** `enginejank-arch/obsidian-afterlife`  
 **Working branch:** `organization/wave-5-research-products-reconciliation`  
-**Baseline:** 92 pre-existing Research Markdown documents on the Wave 5 base snapshot; the merged main branch now contains 94 Research Markdown documents after adding the Wave 5 review note and this ledger.  
-**Status:** Completed document-level scope/lifecycle disposition for all 94 current Research Markdown documents (92 baseline documents plus the two Wave 5 artifacts). Research claim validation, source freshness, per-entry uniqueness and full semantic audit remain in progress.
+**Baseline:** 92 pre-existing Research Markdown documents on the Wave 5 base snapshot; the merged main branch now contains 95 Research Markdown documents after adding the Wave 5 review note, this ledger and the Wave 11 source-verification note.  
+**Status:** Completed document-level scope/lifecycle disposition for all 95 current Research Markdown documents (92 baseline documents plus two Wave 5 artifacts and one Wave 11 source-verification note). Research claim validation, source freshness, per-entry uniqueness and full semantic audit remain in progress.
 
 ## 1. Purpose and review method
 
@@ -143,6 +143,8 @@ This is a **document-level organization pass**, not a paragraph-by-paragraph fac
 | R-093 | [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] | Wave 5 review record | Retain as a dated review artifact; records scope, evidence, decisions not made and remaining work. |
 | R-094 | [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] | Document disposition ledger | Retain as the current per-document disposition register; this row records the ledger itself. |
 
+| R-095 | [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]] | Dated source verification delta / claim-level audit | Retain as a dated source-verification note; seven high-impact sources checked for time windows, definitions and denominators; not AFTERLIFE telemetry or owner approval. |
+
 ## 5. Cross-corpus findings and remaining checks
 
 1. **Authority and navigation:** use [[Research/00 - Research Authority and Evidence Map]], [[Research/00 - Deep Research Navigation]], [[Research/00 - Research Library Index]] and [[Research/Sources and Research Method]] as the entry and interpretation route. Wave 5 corrected the four-versus-six navigation wording in the working branch; see [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]].
@@ -165,7 +167,7 @@ This is a **document-level organization pass**, not a paragraph-by-paragraph fac
 - W6/W7: reconcile design proposals with authoritative gameplay/client contracts; verify asset/source existence separately.
 - W10/W11: full recursive structural/link/embed scan and direct live Obsidian export/synchronization proof.
 
-**Completion rule:** this ledger completes the 94-document current Research *document-level disposition* gate only. It does not complete the full Research evidence audit, full-vault semantic audit, Products per-asset audit, structural scan, or live Obsidian verification.
+**Completion rule:** this ledger completes the 95-document current Research *document-level disposition* gate only. It does not complete the full Research evidence audit, full-vault semantic audit, Products per-asset audit, structural scan, or live Obsidian verification.
 
 
 ## 7. Primary-source verification spot-check
