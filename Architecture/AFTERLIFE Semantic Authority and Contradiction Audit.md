@@ -135,7 +135,7 @@ All edits preserve the original source observations and historical material.
 4. Review Products and all 54 written asset packs for taxonomy, provenance, duplicate authority and lifecycle accuracy.
 5. Complete Design, Art, Audio, Code, Games/Legacy and Templates passes.
 6. Reconcile PlayerDataService amendment numbering and add explicit supersession metadata without rewriting historical design decisions.
-6. Build the metadata conformance ledger and semantic-overlap matrix.
-7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
+7. Build the metadata conformance ledger and semantic-overlap matrix.
+8. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
 **Current status:** Waves 1–4 findings are recorded; the full 315-document semantic audit remains in progress. No owner policy, product, monetization or V1 scope decision has been approved by this audit.
