@@ -60,7 +60,7 @@ P0 — Multiplayer foundation coherence:
 
 P0 — Match gameplay integration:
 - Finalize MatchService readiness protocol and domain dependency graph.
-- Author missing ResourceService, ThreatService, RewardService, ShelterService and CraftingService contracts.
+- Author missing ResourceService, ThreatService, RewardService, ShelterService and CraftingService contracts (ResourceService, ThreatService and RewardService contracts now authored).
 - Define immutable match result and return-to-hub recovery.
 - Author versioned map manifests and required-service declarations.
 
@@ -136,7 +136,7 @@ Existing platform and multiplayer work:
 
 New integration work:
 - [[Match Gameplay Integration and Readiness Contract]] defines ownership, match context, readiness acknowledgements, lifecycle gates, failure recovery and future ideas.
-- [[EconomyService and ReceiptHandler - API Contract]] defines fair monetization, durable idempotent receipt grants, catalog governance and analytics.
+- [[EconomyService and ReceiptHandler - API Contract]]\n- [[ResourceService - API Contract]]\n- [[ThreatService - API Contract]]\n- [[RewardService - API Contract]] defines fair monetization, durable idempotent receipt grants, catalog governance and analytics.\n- [[ResourceService - API Contract]] defines node lifecycle and atomic/idempotent collection handoff to InventoryService.\n- [[ThreatService - API Contract]] defines server-authoritative DisasterController/Warden ability activation and telegraph fairness.\n- [[RewardService - API Contract]] defines immutable-result-based durable match rewards and duplicate-grant protection.
 - ObjectiveService and InventoryService contracts exist. ResourceService, ThreatService, RewardService, ShelterService, CraftingService and return-to-hub contracts remain missing.
 - Research already includes 1,000 visual ideas, 1,000 audio ideas, 2019–2026 trend history, Top 50 competitor intelligence and player-retention intelligence. Expand with new evidence; do not duplicate counts.
 
