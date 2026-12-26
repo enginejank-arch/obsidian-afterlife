@@ -73,8 +73,8 @@ Proposed ownership:
 - ProfileSessionCoordinator/PlayerProfileSessionService: profile acquisition/release lifecycle and ProfileLoaded event; it does not mutate profile fields directly.
 - EconomyService: currency/catalog/entitlement semantics; delegates all durable profile mutations to PlayerDataService.
 - MonetizationService/ReceiptHandler: one logical ProcessReceipt owner per server process; delegates purchase grants through the same profile writer.
-- RewardOutboxRepository: durable match-earned grant obligations independent of the live Player.
-- RewardOutboxDispatcher: applies an obligation only through PlayerDataService under the current valid profile lease; acknowledges outbox only after durable profile-side confirmation.
+- MatchResultsRepository: canonical durable Result + RewardPlan + GrantDeliveryLedger + ReturnLedger aggregate.
+- RewardService: claims aggregate grant obligations and applies only through PlayerDataService under the current valid profile lease; acknowledges only after durable profile-side confirmation.
 - MatchResultsService: freezes immutable result and RewardPlan; it does not write profile state.
 - ShutdownCoordinator: sole persistence-sensitive shutdown owner; freezes, drains, preserves obligations and coordinates lease release.
 
