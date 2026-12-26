@@ -704,3 +704,16 @@ The policy contract defines immutable decision records, policy versioning, effec
 The recommended next design unit is Wave 51: V1 data ownership and persistence topology, mapping every durable record to its source of truth, writer authority, immutable snapshot, lease/claim, idempotency key, revision/fencing model, retention class, and reconciliation owner. All unresolved policy-dependent fields must remain explicit.
 
 No game source changed. No owner decisions were made on the owner's behalf. No implementation, tests, Studio session, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized. Human playtesting remains deferred until a complete, operational, monetized V1 exists and the owner separately authorizes it.
+
+
+## Wave 51 — V1 data ownership and persistence topology
+
+Performed a record-centric static audit of PlayerDataService, MatchBackend, LobbyService, RoleHistoryStore, MonetizationService, MatchCoordinator, ObjectiveService, RewardService, and README. Created `04 - Research/68 - V1 Data Ownership and Persistence Topology Review.md` and `API Contracts/AFTERLIFE Durable Record Ownership, Fencing, and Reconciliation Contract.md`.
+
+The source-backed durable inventory is now explicit: `AFTERLIFE_PlayerProfiles_v1` is owned by PlayerDataService; `AFTERLIFE_MatchTransfers_v1` is owned by MatchBackend; and `AFTERLIFE_RoleHistory_v1` is owned by RoleHistoryStore, with per-user and per-match records. LobbyService is explicitly in-memory. Match/Objective runtime state is process-local; a durable MatchSettlementManifest and restart-recoverable settlement topology are not present in the reviewed baseline. MonetizationService owns ProcessReceipt callback semantics while PlayerDataService owns durable profile receipt/grant effects.
+
+Wave 51 defines a proposed record authority matrix, immutable policy/content snapshot references, single-writer boundaries, lease generation/fencing, deterministic non-yielding UpdateAsync transforms, stable operation identity plus payload fingerprints, cross-place transfer handoff, settlement-intent/effect separation, rebuildable RecoveryCase indexes, and retention/compaction constraints. It explicitly distinguishes current source facts from proposed future records/services. No DataStore names, keys, TTLs, partitions, retention periods, migrations, or new authorities were invented.
+
+Unresolved Wave 50 decisions remain dependencies, especially OWNER-004/005 lobby retention; OWNER-007–012 participant and transfer lifecycle; OWNER-016/017 outcome and objective evidence; OWNER-020–023 profile/receipt/settlement/progression/role finalization; and OWNER-027–032 operations and release authority.
+
+No game source, DataStore, schema, key, migration, index, or service changed. No implementation, tests, Studio session, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
