@@ -430,3 +430,8 @@ The next work remains design-only: close the P0 persistence and result/reward/re
 ## 28. Map resource, item, recipe and shelter catalogs
 
 [[Architecture/AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]] and source [Research/63](https://github.com/enginejank-arch/Afterlife/blob/main/Research/63%20-%20AFTERLIFE%20Map%20Resource%20Item%20Recipe%20and%20Shelter%20Catalog%20Design.md) define candidate item IDs, map resource regions, recipe IDs, BuildableKits and objective dependencies. Numeric balance and map assets remain open; no runtime modules were added.
+
+
+## 29. Combat state, individual escape and match outcome ownership
+
+[[Architecture/AFTERLIFE Combat State Individual Escape and Match Outcome Handoff]] and source [Research/64](https://github.com/enginejank-arch/Afterlife/blob/main/Research/64%20-%20AFTERLIFE%20Combat%20State%20Individual%20Escape%20and%20Match%20Outcome%20Ownership%20Audit.md) record the final-escape boolean versus individual escape gap, missing combat/participant-state services and duplicated survivor count ownership. Updated ObjectiveService and MatchService contracts; created the proposed CombatService/SurvivorStateService contract.
