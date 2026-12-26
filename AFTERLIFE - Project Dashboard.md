@@ -601,3 +601,12 @@ Created `04 - Research/58 - Survivor Inventory, Resource, Crafting, and Shelter 
 Expanded the Survivor gameplay economy into match-scoped InventoryService, ResourceNodeService, CraftingService, ShelterService, immutable item/recipe catalogs, SurvivorConditionService, and MatchTransactionCoordinator. Defined revisioned commands, atomic reservation/commit/rollback, objective/Threat integration, exploit prevention, cleanup, and unresolved owner balance policies.
 
 No game source modules, catalogs, recipes, resources, shelters, assets, or UI were implemented. No tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete and not monetized.
+
+
+## Wave 42 — Progression, reward policy, and cosmetic economy
+
+Reviewed PlayerDataService, RewardService, and MonetizationCatalog source. Created `04 - Research/59 - Progression, Reward Policy, and Cosmetic Economy Architecture Review.md` and `API Contracts/ProgressionService, RewardPolicy, and Cosmetic Economy Contract.md`.
+
+New findings PROG-001–PROG-006: Experience grants do not derive/update Level; RewardPolicy is absent/unapproved; spend idempotency is not bound to purchase purpose; cosmetic slots/catalog compatibility are unconstrained; stats/achievements lack a canonical event source; and match-scoped rewards lack a formal persistent progression boundary. Design defines LevelCurve revisions, immutable reward manifests, purpose-bound spend commands, cosmetic catalog, and server-owned progression events.
+
+No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. No XP values, reward formulas, products, or prices were invented. V1 remains incomplete and not monetized.
