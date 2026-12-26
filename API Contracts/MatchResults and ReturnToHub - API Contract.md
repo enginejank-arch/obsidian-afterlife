@@ -18,7 +18,7 @@ This contract closes a gap between MatchService's Results/Returning phases, Rewa
 
 - MatchService alone transitions match phases and determines the authoritative terminal outcome from validated gameplay service state.
 - MatchResultsService constructs, validates, freezes and exposes the canonical immutable result. It cannot choose a winner or change match phase.
-- RewardService calculates and grants match rewards from the finalized result; it owns reward idempotency.
+- RewardPolicy calculates the immutable RewardPlan during MatchResultsService finalization. RewardService delivers persisted MatchResultsRepository GrantDeliveryLedger obligations through PlayerDataService; it does not calculate rewards or own a separate authoritative ledger.
 - PlayerDataService owns persistent profile mutation.
 - MatchRecordRepository owns initial LobbyPlace-to-MatchPlace transfer records and recovery state only. MatchResultsRepository owns immutable result, reward-delivery and return obligations.
 - ReturnToHubCoordinator coordinates the post-result return using the approved transfer backend and source/destination contracts; it does not call TeleportService directly or write MatchRecordRepository internals.
@@ -89,7 +89,7 @@ Required sequence:
 2. MatchResultsService receives immutable snapshots from required domain services.
 3. Validate roster and all required result fields.
 4. Finalize one canonical result ID and persist/recover it through the designated durable record owner.
-5. RewardService receives that immutable result and grants each eligible participant using its stable MatchId/UserId/reward-version idempotency key.
+5. MatchResultsService invokes RewardPolicy to create the immutable RewardPlan and persists one GrantDeliveryLedger obligation per eligible participant in MatchResultsRepository; RewardService later claims and delivers those obligations through PlayerDataService.
 6. Record reward outcomes as Succeeded, Pending or Rejected; never treat Pending as granted.
 7. ReturnToHubCoordinator begins only after result state is durably recorded or explicitly recoverable and reward state has a durable reconciliation reference.
 8. Source and destination transfer owners reconcile each player's return outcome.
@@ -190,7 +190,7 @@ AFTERLIFE — A match is not complete until its result is durable and every play
 
 ## Source alignment and durable reward outbox addendum — 2026-12-26
 
-Current MatchService source passes a mutable match snapshot and outcome directly to RewardService. That is not the canonical boundary in this contract. Future integration must keep MatchService as phase/outcome authority, finalize one immutable result through MatchResultsService, and then have RewardService create durable participant grant obligations from that result.
+Current MatchService source passes a mutable match snapshot and outcome directly to RewardService. That is not the canonical boundary in this contract. Future integration must keep MatchService as phase/outcome authority, finalize one immutable result and RewardPlan through MatchResultsService/MatchResultsRepository, and have RewardService deliver the resulting durable participant obligations.
 
 Recommended order: terminal outcome → immutable result finalized/persisted → all participant reward obligations durably queued → profile application under valid PlayerDataService leases → return orchestration → per-player return reconciliation → cleanup.
 
