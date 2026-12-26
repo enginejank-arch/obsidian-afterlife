@@ -81,3 +81,10 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 
 ## Q3 2026 Roblox discovery and cross-device update
 - [[2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]] — Q3 recommendation personalization, August Home rollout, RFY organic acquisition boundary, GameAnalytics device/session context, adaptive design and hardware-test implications.
+
+## Visual/audio/retention maximum research refresh — 26 December 2026
+- [[2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence]] — 20 focused concepts, current Roblox guidance, independent visual/audio/social-retention studies, and product promotion decisions.
+- [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — existing 12 product packages with the strongest new concepts promoted as refinements, not duplicate IDs.
+- [[Products/AFTERLIFE Visual and Audio Product Specifications]] — updated acceptance criteria for threat-first visual hierarchy, contextual HUD, landmarks, spatial audio, cue contracts and audio fatigue controls.
+- [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — adds GameAnalytics 2026 benchmarks and independent social-coordination/match-fairness evidence.
+- [[Retention Data Dictionary and Instrumentation Blueprint]] — adds benchmark context and party/matchmaking instrumentation fields; no AFTERLIFE private values invented.
