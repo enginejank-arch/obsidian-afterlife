@@ -173,3 +173,14 @@ Source Research/87 and Match Outcome Policies define exact pure policy tuples:
 Recommended defaults: survivor disconnect becomes DisconnectedPending, not Escaped/Eliminated; threat disconnect pauses the entire simulation during grace and becomes SurvivorVictory by forfeit after expiry; no AI replacement in V1. Infrastructure failure remains RecoveryPending. Reconnect requires a new verified MatchReconnect admission path and fresh profile lease; current MatchArrivalService rejects same-MatchPlace rejoin.
 
 AtLeastOneEscaped is provisional, but the first escape does not rewrite other participant outcomes. Continue extraction while active survivors remain; finalize at terminal roster/deadline/forfeit. No individual escape can be inferred from objective completion.
+
+
+---
+
+## Exact combat effect and participant state tuples — proposed revision 1.2 — 2026-12-26
+
+Source Research/90 refines ApplyDamage into ApplyEffect(matchId, targetPlayer, effectEnvelope) -> status, combatSnapshotOrNil, reason. Damage values resolve from server-owned EffectDefinitionId/version; no client-supplied amount. Stable EffectId + canonical fingerprint provides idempotency.
+
+CombatService owns health/damage/status/downed/revive and character effects. SurvivorStateService owns canonical participant states/revisions. A lethal effect records once and requests MarkDowned/MarkEliminated with the same EffectId; Pending state transition is reconciled without reapplying damage. MatchService reads canonical roster snapshot and does not maintain a duplicate ActiveSurvivorCount.
+
+Downed/revive inclusion and numeric values remain owner decisions.
