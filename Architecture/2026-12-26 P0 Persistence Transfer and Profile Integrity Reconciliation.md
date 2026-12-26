@@ -266,3 +266,8 @@ These are future design/verification acceptance criteria. No tests or verificati
 - [ ] Production approval.
 
 **No source code was modified. No tests, playtests, Studio/runtime execution, publishing or deployment occurred.**
+
+
+## Transfer contract reconciliation update — 26 December 2026
+
+See [[2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] for the exact source/contract matrix and the proposed Phase A facade-preserving extraction. The MatchBackend, MatchRecordRepository and MatchArrivalService contract addenda now align the intended public call path. This supersedes any ambiguous reading that MatchArrivalService should write MatchRecordRepository directly. Owner approval remains pending.
