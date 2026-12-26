@@ -1,19 +1,15 @@
-# Project Overview — Index
+# Project Overview — Project 001 Index
 
-Start with [[AFTERLIFE - Project Dashboard]] for the live project state and [[AFTERLIFE - Unified Knowledge Map]] for the complete authority and system map.
+This folder contains Project 001 — the game named AFTERLIFE. The wider AFTERLIFE portfolio and its multi-game rules are defined in [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]].
 
-## Documents
+## Canonical project navigation
+- [[Games/Project 001 - AFTERLIFE/README - Project 001]] — Project 001 home.
+- [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]] — ordered specification map.
+- [[AFTERLIFE - Project Dashboard]] — current status and development order.
+- [[AFTERLIFE - Unified Knowledge Map]] — truth and source boundaries.
 
-- [[01 - Project Overview/Untitled]] — legacy project overview note. Filename is retained for link safety; consult the content as background and reconcile any statements against the current dashboard and knowledge map.
-
-## Related authoritative navigation
-
-- [[00 - Vault Home]]
-- [[AFTERLIFE - Project Dashboard]]
-- [[AFTERLIFE - Unified Knowledge Map]]
-- [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]]
-- [[Always follow this rule no matter what]]
+## Preserved overview
+- [[01 - Project Overview/Untitled]] — original project overview, retained as historical context. Its old status and checklist are not current; use the dashboard for current truth.
 
 ## Filing boundary
-
-Use this folder for project identity, goals, scope, high-level pillars, and owner-level overview. Put detailed gameplay rules in [[02 - Game Design/README - Game Design]], technical designs in [[03 - Architecture/README - Architecture]], and evidence in [[Research/00 - Deep Research Navigation]].
+Use this folder for Project 001 identity, goals, audience, platforms and high-level scope. Portfolio-wide governance belongs in the portfolio charter. Shared reusable specifications belong in Shared Systems. Detailed gameplay, architecture, contracts, production and research remain in their respective canonical subject indexes.

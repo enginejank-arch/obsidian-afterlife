@@ -1,24 +1,25 @@
-# Code Vault
+# Code Vault — Project 001 Prototype Index
 
-**Purpose:** Canonical location for executable code prototypes and authored tooling stored in the AFTERLIFE Obsidian vault.
+**Purpose:** executable prototypes and authored tooling preserved in the knowledge vault. This is not the live game source.
 
-> This folder is not the game source repository. Files here are design/prototype artifacts until separately reviewed and promoted.
+## Portfolio boundary
+- Portfolio governance and specifications: [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]].
+- Project 001 source of truth for committed implementation: [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife).
+- Project 001 prototype intake: [source repository prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes).
+
+The vault-side code folder preserves authored material and design context. The game-source repository contains the current code artifacts. A copy in either location is not evidence of runtime integration.
 
 ## Subsystems
-
 - [[Code/Audio/README - Audio Code]] — audio cue catalogs, soundscape manifests, directors, schedulers and controllers.
 - [[Code/Client/README - Client Code]] — client presentation code, UI, HUD and animation adapters.
-- `Code/Shared/` — genuinely shared pure types and helpers.
-- `Code/Tools/` — offline authoring and content-pipeline utilities.
-- `Code/Experiments/` — prototypes awaiting a stable subsystem home.
+- Future portfolio-wide shared code requires an explicitly governed package/repository and versioning model; do not infer it from a folder name.
 
-## Filing rules
+## Filing and promotion rules
+1. Put code under the subsystem that owns its runtime responsibility.
+2. Keep specifications and rationale in the relevant design/architecture folders.
+3. Include status, intended execution side, dependencies, authority boundary and promotion blockers.
+4. Never infer source integration, tests, Studio execution, publication or deployment from a vault file.
+5. Promote prototypes only through review, source integration, tests and a documented adopter.
+6. Preserve prototypes and rejected ideas; supersede rather than silently delete.
 
-1. Put code under the subsystem that owns its runtime responsibility, not the folder of the design document that describes it.
-2. Keep design specs and rationale in Design/Architecture/Research; link them from code headers or README files.
-3. Include status, intended execution side, dependencies, authority boundary, and promotion blockers in each prototype header.
-4. Never infer source integration, test coverage, Studio execution, publication, or deployment from a vault file.
-5. Keep actual game source in `enginejank-arch/Afterlife`; this repository remains the vault.
-6. Preserve prototypes and rejected ideas. Supersede by version or addendum rather than silently deleting content.
-
-See [[AFTERLIFE - Creative Production & Code Index]] for taxonomy, lifecycle, IDs and required metadata.
+See [[AFTERLIFE - Creative Production & Code Index]] and [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]].

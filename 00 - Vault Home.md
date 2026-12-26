@@ -1,89 +1,76 @@
-# AFTERLIFE Vault Home
+# AFTERLIFE — Knowledge Vault Home
 
-> The single starting point for finding project truth, design, architecture, contracts, products, research, and production/code work.
->
-> Repository: `enginejank-arch/obsidian-afterlife` · Branch: `main`
-> Organization rule: preserve ideas and history. Improve navigation before moving or retiring material.
+> **The canonical knowledge source for the complete game-development portfolio.** This vault holds portfolio governance, shared-system specifications, game-specific truth, production standards, research evidence, and historical decisions. It is designed to grow indefinitely without making any one game the boundary of the whole project.
 
-## Start here
+**Canonical vault:** `enginejank-arch/obsidian-afterlife` · `main`  
+**Current first game:** Project 001 — AFTERLIFE  
+**Project model:** one portfolio, shared systems, independently scoped games.
 
-1. [[AFTERLIFE - Project Dashboard]] — current phase, priorities, constraints, and project status.
-2. [[AFTERLIFE - Unified Knowledge Map]] — authoritative subject map, truth labels, source-to-vault relationships.
-3. [[AFTERLIFE - Creative Production & Code Index]] — cross-domain taxonomy, filing system, code locations, lifecycle and naming rules.
-4. [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]] — cross-repository audit and continuation record.
-5. [[Always follow this rule no matter what]] — non-negotiable vault governance.
-6. [[01 - Project Overview/README - Project Overview]] — project identity and overview notes.
-7. [[02 - Game Design/README - Game Design]] — game modes, player loop, approved design direction.
-8. [[Architecture/README - Architecture]] — current detailed system architecture and handoffs.
-9. [[03 - Architecture/README - Architecture]] — legacy architecture notes and original art direction reference.
-10. [[API Contracts/README - API Contracts]] — service interfaces and contract documents.
-11. [[Products/README - Products]] — product portfolio, briefs, specifications, and experiments.
-12. [[Research/00 - Deep Research Navigation]] — research index and evidence navigation.
-13. [[Research/README - Trend Intelligence Vault]] — market/trend intelligence index.
-14. [[Code/README - Code Vault]] — vault-side code prototypes, organized by subsystem.
+## Start here — read in this order
 
-## Find material by job
+1. [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]] — purpose, scope, hierarchy, cross-game reuse and governance.
+2. [[AFTERLIFE - Project Dashboard]] — current portfolio and Project 001 status, priorities and verified gaps.
+3. [[AFTERLIFE - Unified Knowledge Map]] — authority, truth labels, source-of-truth boundaries and system relationships.
+4. [[Games/README - Game Portfolio]] — game registry and project navigation.
+5. [[Shared Systems/README - Shared Systems Registry]] — reusable systems, ownership, adoption and maturity.
+6. [[Games/Project 001 - AFTERLIFE/README - Project 001]] — Project 001 home and current game specification.
+7. [[AFTERLIFE - Creative Production & Code Index]] — production taxonomy, code lifecycle and asset pipelines.
+8. [[Architecture/README - Architecture]] — Project 001 architecture and integration.
+9. [[API Contracts/README - API Contracts]] — exact Project 001 service interfaces.
+10. [[Research/00 - Deep Research Navigation]] — research and evidence navigation.
+11. [[Always follow this rule no matter what]] — preserved master rules.
 
-| If you need to… | Go to |
+## Navigate by work
+
+| Need | Canonical entry |
 |---|---|
-| Understand the project and current priorities | [[AFTERLIFE - Project Dashboard]] |
-| Check what is authoritative or unresolved | [[AFTERLIFE - Unified Knowledge Map]] |
-| Find gameplay rules and experience direction | [[02 - Game Design/README - Game Design]] |
-| Find technical design and system ownership | [[Architecture/README - Architecture]] |
-| Check exact service inputs, outputs, and invariants | [[API Contracts/README - API Contracts]] |
-| Find proposed features, cosmetic concepts, or production specs | [[Products/README - Products]] |
-| Find the 1,000-item visual/audio banks | [[Research/00 - Deep Research Navigation]] |
-| Find retention metrics, cohorts, or experiment plans | [[Research/00 - Deep Research Navigation]] |
-| Find market, competitor, creator, and platform trend research | [[Research/README - Trend Intelligence Vault]] |
-| Find audio, UI/HUD, animation, model and visual production work | [[AFTERLIFE - Creative Production & Code Index]] |
-| Find vault-side Luau prototypes | [[Code/README - Code Vault]] |
+| Portfolio direction, scope, governance | [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]] |
+| Current work and priorities | [[AFTERLIFE - Project Dashboard]] |
+| A specific game | [[Games/README - Game Portfolio]] |
+| A reusable system or standard | [[Shared Systems/README - Shared Systems Registry]] |
+| Project 001 game design | [[02 - Game Design/README - Game Design]] |
+| Project 001 architecture | [[Architecture/README - Architecture]] |
+| Project 001 API contracts | [[API Contracts/README - API Contracts]] |
+| Art, audio, UI, animation and asset specifications | [[AFTERLIFE - Creative Production & Code Index]] |
+| Prototypes and actual code locations | [[Code/README - Code Vault]] |
+| Evidence, competitors, platform and retention research | [[Research/00 - Deep Research Navigation]] |
+| Decisions, conflicts and unresolved approvals | [[Architecture/Design Reconciliation and Owner Decisions]] |
 
-## Authority and status
+## Authority order
 
-Use the [[AFTERLIFE - Unified Knowledge Map]] truth labels. In short:
-- Owner-approved direction outranks proposals and assistant-generated recommendations.
-- Contracts describe intended interfaces; they do not prove implementation.
-- Committed source is not runtime proof.
-- Research scores and rankings are heuristic unless the document supplies empirical evidence.
-- Private AFTERLIFE retention is unknown until measured from actual cohorts.
-- When sources conflict, record the conflict and route owner decisions to [[Architecture/Design Reconciliation and Owner Decisions]].
+When records disagree, use this order and record unresolved conflicts rather than silently choosing:
 
-## Vault map
+1. Explicit owner instruction or owner-approved decision.
+2. This portfolio charter for portfolio-wide governance and scope.
+3. The current approved specification for the affected game or shared system.
+4. The relevant system contract and architecture record.
+5. Current committed source, for what is actually present in a repository.
+6. Static audits and source-to-contract reconciliations.
+7. Research, proposals, drafts, generated concepts and historical records.
 
-- `01 - Project Overview/`: project identity and high-level overview.
-- `02 - Game Design/`: gameplay, modes, player roles, and experience design.
-- `Architecture/`: current detailed system design, ownership, integration, and technical handoffs.
-- `03 - Architecture/`: legacy foundation architecture and original art direction notes; retained for history and link safety.
-- `API Contracts/`: service-level contracts and invariants.
-- `Products/`: selected product concepts, portfolios, production specifications, and validation plans.
-- `Research/`: evidence, trend intelligence, idea banks, audits, retention, and experiments.
-- `Design/`: screen, HUD, interaction, and other experience specifications.
-- `Art/`: model and visual asset catalogs/specifications.
-- `Audio/`: audio design reviews and subject-level documentation.
-- `Code/`: vault-only executable prototypes grouped by runtime responsibility; not the game source.
-- Root-level dashboard/map/review/index documents: project-wide entry points and cross-cutting records.
+**Evidence labels:** Owner-approved · Documented decision · Proposed · Committed · Statically reviewed · Runtime-verified · Unknown/unresolved.
 
-## Filing rules for future notes
+A specification does not prove implementation. A committed file does not prove it runs. A prototype does not prove production readiness. Research does not grant approval.
 
-1. Put a note in the folder matching its primary purpose, not every topic it mentions.
-2. Use descriptive filenames. Prefix dated research with `YYYY-MM-DD`; use stable subject names for evergreen references.
-3. Keep one canonical source per subject. Other documents should link to it and state whether they are summaries, historical snapshots, addenda, or proposals.
-4. Mark each new decision/proposal with status, date, source/owner, and unresolved questions.
-5. Do not overwrite historical research or erase ideas. Add a dated addendum when evidence changes.
-6. Link new work from the relevant folder index and the central navigation page.
-7. Do not promote a research idea into approved design or implementation without the required owner approval.
-8. Avoid filenames such as `Untitled.md`. Give every note a searchable subject name when it is safe to do so; preserve legacy content and links during any later rename.
-9. Executable vault prototypes belong under `Code/`; their explanatory specifications remain in their subject folders.
-10. Keep `enginejank-arch/Afterlife` as the separate game-source repository. A vault prototype is not source integration.
+## Repository boundaries
 
-## Maintenance
+- `enginejank-arch/obsidian-afterlife` is the canonical knowledge, specification, decision and research vault.
+- `enginejank-arch/Afterlife` is the Project 001 Roblox/Luau game-source repository.
+- Other game repositories may be created as the portfolio expands. Each game source repository must link back to this vault and declare its adopted shared-system versions.
+- The vault may contain prototypes and generated production briefs, but those are not silently promoted into game source.
 
-When adding a document:
-- Add it to its folder index.
-- Add cross-folder links only where they help a real workflow.
-- Update [[AFTERLIFE - Unified Knowledge Map]] if authority, system ownership, or project truth changes.
-- Update [[AFTERLIFE - Project Dashboard]] only for meaningful status, priority, or phase changes.
-- Update the relevant research/product index when adding research or product work.
-- Update [[AFTERLIFE - Creative Production & Code Index]] when adding a new production domain, code subsystem, or lifecycle rule.
+## Existing content organization
 
-Last organized: 2026-12-26.
+Existing subject folders are retained to preserve document history and established Obsidian links. Their indexes now route readers through the portfolio/game/shared-system hierarchy. New portfolio-wide standards belong under `Shared Systems/`; each new game's canonical home belongs under `Games/Project NNN - Name/`. Existing Project 001 folders remain the detailed content stores until a deliberate, link-safe migration is performed.
+
+## Maintenance rules
+
+- Keep one canonical specification per subject; link to it rather than copy it.
+- Preserve original ideas and historical evidence. Supersede with a dated decision or archive marker; do not silently erase.
+- Every new game receives a unique project ID, home page, scope, owner, source repository, status and adopted shared-system register.
+- Every reusable system receives an owner, stable ID, contract/version, maturity, dependencies, security boundary and adoption notes.
+- Each game explicitly adopts, configures, extends or declines a shared system. Availability does not imply mandatory use.
+- Separate owner-approved facts, proposals, implementation status and runtime evidence.
+- Add cross-links only when they represent a real dependency or useful navigation path.
+- Update the dashboard only when status, priority or a decision materially changes.
+- Preserve [[Always follow this rule no matter what]]; do not rewrite master rules without explicit owner approval.
