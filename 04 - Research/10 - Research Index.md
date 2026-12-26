@@ -83,3 +83,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[30 - Repository Research Library and Verification Gate Alignment]] — source register refreshed for Research/13 and late-2026 source-list additions; linked sources remain unverified until opened and cross-checked.
 
 - [[33 - V1 Release Gate Traceability and Evidence Ledger]] — maps every V1 gate to source/design evidence, current status, missing integration/configuration/operations evidence, and the closed human-playtest gate.
+
+- [[34 - Cross-Platform Creator Enablement and Content Safety Design]] — maps YouTube, TikTok, and Roblox content roles to Afterlife; documents creator prerequisites, privacy/rights/moderation, and a deferred attribution model.
