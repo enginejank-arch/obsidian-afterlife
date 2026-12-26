@@ -149,3 +149,52 @@ This is a design sequence, not an authorization to change bootstrap behavior.
 ## 9. Explicit non-actions
 
 No game source was changed. No implementation, testing, Studio execution, runtime simulation, publishing, deployment, or playtesting occurred. The reviewed code is source-authored but not operationally verified. The three owner decisions remain unresolved.
+
+
+## 10. Cross-service static review expansion
+
+Additional source reviewed on game main:
+
+- WaitingRoomServer blob: `1d7f082c91527968638430ca6315ddcc763b6c0d`
+- WaitingRoomBootstrap blob: `4c62d1f01f605fed2f431e532476ab82460f7cc8`
+- MatchCoordinator blob: `f920868092cd3fde3b323773463f258792b4d814`
+
+### LOBBY-NOTIFY-003 — Adapter delivery is deferred and intentionally lossy at shutdown
+
+WaitingRoomServer subscribes to LobbyChanged and defers another task before calling `_notifyMembers`. `_notifyMembers` exits when `_destroyed` is true. Destroy sets that flag and disconnects the subscription, but it does not wait for already deferred fan-out tasks. Thus a lobby mutation can commit while its client-facing notification is subsequently skipped during shutdown. This is acceptable only if snapshots/polling or reconnect refresh are authoritative and the delivery is explicitly best-effort.
+
+### LOBBY-NOTIFY-004 — Recipient fan-out lacks per-recipient failure isolation
+
+`_notifyMembers` loops over snapshot members and calls RemoteEvent:FireClient directly. A failure for one recipient can interrupt the loop and prevent later recipients from receiving the same notification. Design separate per-recipient attempt accounting and failure isolation. Do not allow client notification failure to affect the authoritative lobby mutation.
+
+### SHUTDOWN-002 — Bootstrap cleanup suppresses per-service failure details
+
+WaitingRoomBootstrap cleanup iterates owned services in reverse order and wraps each Destroy call in pcall, but discards the pcall result and error. It then clears ownership and destroys the runtime lock. The bootstrap therefore has no truthful service-by-service cleanup report and cannot distinguish successful release from unresolved cleanup.
+
+### SHUTDOWN-003 — No shared shutdown deadline or explicit stop-new-work phase
+
+The bootstrap calls cleanup directly from BindToClose. There is no shared deadline, no explicit aggregate cleanup budget, and no surfaced outcome for yielding profile/session release work. A local LobbyService notification drain must not consume the full platform shutdown window or race durable transfer/profile cleanup.
+
+### TRANSFER-OWNERSHIP-001 — Coordinator destruction is local-state cleanup, not transfer resolution
+
+MatchCoordinator:Destroy marks the coordinator destroyed and clears prepared snapshots and watcher tracking tables. It deliberately does not mark backend transfer records complete. This preserves backend authority, but means pending operations need durable discovery and recovery outside the destroyed in-memory coordinator. Do not interpret Destroy success as transfer recovery success.
+
+### ADAPTER-LIFECYCLE-001 — Adapter shutdown owns its listeners, not shared services
+
+WaitingRoomServer:Destroy disconnects its own event/player connections, clears rate buckets and remote references, and intentionally does not destroy LobbyService, MatchCoordinator, or MapVoteService. The bootstrap is the shared-service owner. Any shutdown design must preserve this separation and order adapter shutdown before shared-service destruction.
+
+## 11. Updated decision and risk implications
+
+The original three owner decisions remain unresolved. The expanded review adds two design decisions that should be resolved at the system level rather than independently inside LobbyService:
+
+- Whether lobby notifications are best-effort hints with authoritative snapshot refresh, or whether any consumer requires bounded delivery before shutdown.
+- What the bootstrap's global shutdown deadline and per-service outcome contract must be, including how unresolved profile leases and pending transfers are surfaced.
+
+Recommended default architecture for owner review:
+- Treat client notifications as lossy hints; authoritative state is obtained through safe snapshot APIs.
+- Isolate every recipient/channel delivery attempt.
+- Keep backend transfer records authoritative and recoverable independently of lobby service memory.
+- Use one bootstrap-owned shutdown budget, with per-service cleanup results and unresolved-work reporting.
+- Do not promise full drain unless the consumer contract proves it is required and the deadline can be honored.
+
+These are architecture recommendations only; no policy or code change is authorized by this review.
