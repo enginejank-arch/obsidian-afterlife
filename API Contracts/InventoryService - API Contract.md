@@ -458,3 +458,18 @@ UseItem is an orchestration boundary, not permission to mutate another service. 
 ExpectedRevision is a concurrency precondition, not part of the semantic mutation payload fingerprint. The fingerprint includes MatchId, UserId, OperationId namespace/source, transaction schema version, canonical inputs, canonical outputs and bounded relatedContext. This permits the same logical operation to be retried with a refreshed expectedRevision after a definitive revision Conflict, without changing the operation identity or semantic payload.
 
 If the semantic inputs, outputs, source domain or related entity identity changes, the same OperationId must return Conflict. A previously committed operation is looked up before revision comparison and returns AlreadyApplied with its original result.
+
+
+---
+
+## Exact transaction tuple reconciliation — proposed revision 1.3
+
+The shared mutation tuple is now explicit:
+
+ApplyInventoryTransaction(player, operationId, expectedRevision, inputs, outputs, sourceService, relatedContext) returns status, safeInventorySnapshotOrNil, operationResultOrReason.
+
+GetTransactionStatus(player, operationId) returns status, safeInventorySnapshotOrNil, originalOperationResultOrReason and is read-only.
+
+Status values: Succeeded, AlreadyApplied, Rejected, Conflict, Pending and Unavailable. Pending/Unavailable are not definitive failure. The semantic payload fingerprint includes source service, transaction schema, canonical inputs/outputs and related entity identity; ExpectedRevision is only a concurrency precondition. A committed operation is looked up before stale revision rejection.
+
+Two-player transfers remain disabled unless InventoryService can atomically validate and commit both inventories in one service-owned critical section. No sequence of independent removals/additions is permitted.
