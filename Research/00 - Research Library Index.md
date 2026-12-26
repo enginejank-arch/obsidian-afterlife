@@ -136,5 +136,5 @@ Related: [[Research/00 - Deep Research Navigation]] · [[Research/README - Trend
 
 ## Research corpus organization and disposition
 
-- [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] — document-level disposition register for the 92 pre-existing Research Markdown records; includes lifecycle classes, evidence boundaries and remaining verification work.
+- [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] — document-level disposition register for all 94 current Research Markdown records (92 baseline plus two Wave 5 artifacts); includes lifecycle classes, evidence boundaries and remaining verification work.
 - [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] — Wave 5 authority/index reconciliation and product/asset lifecycle review.
