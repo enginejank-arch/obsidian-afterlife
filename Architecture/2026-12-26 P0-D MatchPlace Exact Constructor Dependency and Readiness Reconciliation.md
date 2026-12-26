@@ -269,3 +269,8 @@ The current bootstrap's cleanup callback does not provide this full lifecycle.
 - [ ] Verification separately authorized.
 
 **No game source files were modified. No tests, Studio/runtime execution, publishing, deployment or playtesting occurred.**
+
+
+## Result/reward/return aggregate owner correction — 26 December 2026
+
+Use MatchResultsRepository as the single durable owner of Result + RewardPlan + GrantDeliveryLedger + ReturnLedger. Do not construct a separate authoritative RewardOutboxRepository in the V1 graph. The separate outbox document is a future alternative only. MatchRecordRepository remains the initial Lobby-to-Match transfer owner. Return transport remains a separate adapter/facade design decision; see [[2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]].
