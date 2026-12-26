@@ -967,3 +967,14 @@ Added source Research/75 and the vault Top 50 database appendix for curated rank
 AFTERLIFE implications: one short next-action objective per phase; visible shared progress; optional seasonal world dressing; cosmetic identity; no paid competitive kits; short retry/return flow; mobile performance; and a sustainable update cadence.
 
 **Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — Competitor Top 50 title-level audit batch 4
+
+Added source Research/76 and the vault Top 50 database appendix for curated ranks 16–20. New audits: MeepCity, Welcome to Bloxburg, Work at a Pizza Place and Arsenal. Natural Disaster Survival cross-references Research/74. Unique title-level coverage is now 18/50, with 32 remaining.
+
+AFTERLIFE implications: visible survivor jobs and shared progress, a low-friction social hub, earnable shelter functionality, optional seasonal activities, transparent contribution rewards, forgiving event calendars, mobile performance and no paid competitive power. MeepCity evidence is sparse; do not infer causes of decline from public activity alone.
+
+**Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
