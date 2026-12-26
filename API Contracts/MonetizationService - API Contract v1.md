@@ -11,10 +11,12 @@ MonetizationService is the only owner of MarketplaceService.ProcessReceipt in ea
 - ProductCatalog maps real Creator Hub ProductIds to server-owned grant definitions.
 - ProcessReceipt validates PlayerId, ProductId, and PurchaseId.
 - The player must be present in the current server; otherwise return NotProcessedYet.
+- The callback waits for PlayerProfileSessionService to confirm the profile lease before granting.
 - Unknown products remain NotProcessedYet and are logged for correction.
 - GrantPurchase commits the PurchaseId and grant atomically in the player profile.
 - Return PurchaseGranted only after the durable grant succeeds.
 - Any persistence failure returns NotProcessedYet.
+- Concurrent callback invocations are safe because PurchaseId and the grant are committed atomically by PlayerDataService.
 - PromptProductPurchaseFinished is not a grant authority.
 
 ## Gamepasses
@@ -29,7 +31,7 @@ MonetizationService is the only owner of MarketplaceService.ProcessReceipt in ea
 src/server/Services/MonetizationService.lua
 src/server/Services/MonetizationCatalog.lua
 
-The catalog contains no product IDs or pass IDs. No monetized product is currently operational.
+The catalog contains no product IDs or pass IDs. No monetized product is currently operational. The current implementation uses the supported single ProcessReceipt callback; BindReceiptHandler is a documented newer alternative and may be evaluated if Robux-transfer receipts or product-specific routing are later needed.
 
 ## Required V1 policy
 
