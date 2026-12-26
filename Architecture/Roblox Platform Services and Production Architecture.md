@@ -42,6 +42,7 @@ Roblox documentation distinguishes persistent DataStores from temporary MemorySt
 - MatchCoordinator remains the orchestrator of start and transfer operations.
 - MatchBackend owns durable match preparation, transfer and arrival records.
 - MatchPlace owns admission to its active match runtime.
+- Creator Dashboard place access must be configured securely for restricted match subplaces; server-side rejection alone may occur after content begins replicating.
 - WaitingRoomServer remains the client request adapter.
 
 ### 3.2 Transfer protocol
@@ -61,9 +62,9 @@ Do not use deprecated ReserveServerAsync/ReservedServerAccessCode patterns for n
 
 ### 3.3 TeleportData trust boundary
 
-TeleportData may carry non-secret correlation fields only. Roblox explicitly warns that teleport data can be spoofed. It is not proof of a player's identity, role, inventory, currency, roster membership or authorization.
+TeleportData may carry non-secret correlation fields only. On the destination server, read join metadata through Player:GetJoinData(), validate SourceGameId and SourcePlaceId against the approved source allowlist, and use MatchId/TransferId only as lookup hints. Roblox documents that GetJoinData validates that data was sent by a Roblox server, is associated with the joining player, and identifies the source place, but also warns that teleport data can still be abused. It is not proof of a player's role, inventory, currency, roster membership or authorization.
 
-The destination must use the joining Player.UserId, its own server-side reserved-server identity and the durable transfer record to decide admission. Never authorize a player solely because a MatchId appears in TeleportData.
+The destination must use the joining Player.UserId, its own server-side reserved-server identity and the durable transfer record to decide admission. Never authorize a player solely because a MatchId appears in TeleportData. Never use client-side GetLocalPlayerTeleportData as the admission authority.
 
 ### 3.4 Partial arrival and failure policy
 
@@ -298,6 +299,8 @@ These are proposals, not approved V1 requirements:
 7. Roblox Creator Hub — Cross-server messaging: https://create.roblox.com/docs/cloud-services/cross-server-messaging
 8. Roblox Creator Hub — Implement player data and purchasing systems: https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing
 9. Roblox Creator Hub — Developer Products: https://create.roblox.com/docs/production/monetization/developer-products
+10. Roblox Creator Hub — Player:GetJoinData: https://create.roblox.com/docs/reference/engine/classes/Player
+11. Roblox Creator Hub — Access control and confidentiality: https://create.roblox.com/docs/scripting/security/access-control
 
 ---
 
