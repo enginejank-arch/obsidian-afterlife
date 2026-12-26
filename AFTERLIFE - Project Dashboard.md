@@ -969,3 +969,8 @@ Added [[Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production M
 ## 2026-12-26 — P0 lobby foundation and map voting reconciliation
 
 Added [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] and [[API Contracts/MapVoteService - API Contract]]. Updated LobbyPolicy, LobbyService, WaitingRoomServer, MultiplayerConfig and Bootstrap contract addenda. The review records the provisional AllReady policy, required MapId, no-vote behavior, stale vote timer risk, and the absence of public/between-match vote contexts. Source remains unchanged.
+
+
+## 2026-12-26 — Player profile session lifecycle contract
+
+Added [[API Contracts/PlayerProfileSessionService - API Contract]] and linked it from MatchPlaceBootstrap/PlayerDataService. The contract captures Lobby/Match admission ordering, current retry behavior, immediate PlayerRemoving release and duplicate cleanup; the target delegates release through the exact profile lease and shutdown coordinator.
