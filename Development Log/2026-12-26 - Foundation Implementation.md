@@ -267,3 +267,41 @@ RoleService API Contract v1.1 supersedes the old proposed contract and matches t
 - Both place bootstraps pass the profile session service into MonetizationService.
 - PurchaseId and grant remain in the same atomic DataStore UpdateAsync; duplicate receipt callbacks across servers remain idempotent.
 - Official Roblox docs now describe BindReceiptHandler as a newer alternative to ProcessReceipt. The current implementation intentionally uses the supported single ProcessReceipt callback for developer products; BindReceiptHandler can be evaluated if product-specific routing or Robux-transfer receipts are added.
+
+
+## Additional source review and growth research — 2026-12-26
+
+### Player data mutation ownership
+- `PlayerDataService.lua` now routes reward grants, purchase grants, currency spends, and cosmetic equipment changes through `_updateOwnedSession`.
+- The helper requires the current local Player/profile mapping and verifies the active JobId and non-expired lease inside UpdateAsync.
+- Mutations fail with ProfileNotLoaded or SessionLost if the current server does not own the profile.
+- API contract v1 was updated.
+
+### Objective idempotency bounds
+- `ObjectiveService.lua` now namespaces interaction IDs by UserId.
+- Interaction ledger capped at 256 IDs per player and 1,024 total per objective.
+- A full ledger rejects further progress instead of evicting old IDs and allowing replay.
+- API contract v1 was updated.
+
+### Static integration findings
+- MatchPlace bootstrap does not yet instantiate RoleHistoryStore, RoleService, MapLoader, ObjectiveService, RewardService, MatchService, or MatchRuntimeService.
+- RewardPolicy is absent.
+- DisconnectPolicy remains unresolved.
+- Both map assets and ObjectiveDefinitions are absent.
+- Objective interaction adapters are absent.
+- Monetization catalog remains empty and no real IDs are configured.
+- MatchPlace/LobbyPlace IDs remain zero startup sentinels.
+- See `04 - Research/12 - Current Static Review Findings.md`.
+
+### Roblox discovery research
+- Official Roblox Creator Docs describe Recommended for You as retrieval followed by personalized ranking.
+- External/social acquisition can help consideration in retrieval, but ranking uses behavior from organically Recommended-for-You-acquired users. Do not promise TikTok traffic directly improves ranking.
+- Key signals include play-through rate, first-play bounce, play days, playtime, intentional co-play, qualified sessions, spend days, and Robux spent. Exact weights/formula are not published.
+- Product priority: make the first match understandable and rewarding, support friend/co-play continuity, and build reasons to return before scaling acquisition.
+
+### TikTok research
+- Official TikTok OpenSDK for iOS is a native iOS login/share SDK.
+- Official TikTok Business App Events SDK is for Android/iOS mobile-app event reporting and campaign optimization.
+- Neither is a Roblox Lua SDK; no TikTok SDK should be embedded in the Roblox game.
+- V1 growth recommendation: manually publish accurate vertical gameplay clips, separate TikTok attribution from Roblox organic discovery, use creator-consented footage, and track actual Roblox first matches/returns rather than views alone.
+- Automated posting is deferred until official API requirements, app review, scopes, and creator authorization are verified.
