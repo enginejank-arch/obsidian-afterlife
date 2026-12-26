@@ -278,3 +278,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P2 cross-modal asset dependency and production matrix — 26 December 2026
 - [[Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production Matrix]] — links MatchId/MapVersion/domain events to existing MOD/VIS/AUD/W1/HUD families; preserves asset lifecycle and cross-modal accessibility gates.
+
+
+## P0 lobby foundation/map vote reconciliation — 26 December 2026
+- [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] — static audit of LobbyPolicy/LobbyService/MapVoteService/MatchCoordinator/WaitingRoomServer/MultiplayerConfig/WaitingRoomBootstrap.
