@@ -49,3 +49,4 @@ Prioritize concepts with: (a) an understandable 5-second hook, (b) a satisfying 
 
 - [[2019-2026 Roblox YouTube TikTok Trend Intelligence]]
 - [[Live Competitor and Creator Tracking Template]]
+- [[2026 Research Expansion - Visual, Audio, Creator and Retention Signals]] (late-2026 evidence, visual/audio scorecards, creator-format matrix and retention lifecycle experiments)
