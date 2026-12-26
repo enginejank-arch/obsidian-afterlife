@@ -138,3 +138,27 @@ Distinguish:
 The dispatcher applies the grant through PlayerDataService and acknowledges the outbox only after profile persistence. A crash between profile write and outbox acknowledgement is recovered by the profile-side GrantId/fingerprint tombstone. A disconnected participant remains owed the grant without the old MatchPlace server writing their profile.
 
 The immutable result must be finalized before grant calculation. MatchService owns outcome/phase authority; MatchResultsService owns immutable result finalization; RewardService owns reward policy calculation and durable grant obligations. No grant amounts or reward policy values are approved by this addendum.
+
+
+---
+
+## Grant fingerprint and participant-completeness addendum — proposed revision 1.1
+
+Current source uses `MatchId:UserId` as the PlayerDataService transaction ID and the current profile record stores only reward Type/AppliedAt. The same ID with a different grant payload is not compared against a canonical fingerprint. The proposed outbox contract must make this explicit.
+
+Required GrantId:
+`MatchId + UserId + RewardDefinitionVersion`.
+
+Required envelope fields:
+- GrantId, MatchId, ResultId, UserId.
+- RewardDefinitionVersion and grant schema version.
+- Canonical payload fingerprint.
+- Server-calculated currency/experience/stat/cosmetic deltas.
+- Role/outcome/source references and eligibility reason.
+- CreatedAt, state and bounded support correlation.
+
+PlayerDataService profile tombstone stores GrantId + fingerprint + applied profile revision. Same ID/same fingerprint returns AlreadyApplied. Same ID/different fingerprint returns Conflict. The outbox acknowledgement occurs only after profile persistence is confirmed.
+
+QueueMatchRewards must preserve every eligible locked-roster participant, including departed users. It returns QueuedDurably only when every participant obligation is durably recorded or the partial queue result is explicitly Pending and recoverable. It may not report batch success after silently skipping one participant.
+
+The current AwardMatchRewards method is a legacy source path and must not be treated as the future immutable-result/outbox API. No source implementation is authorized here.
