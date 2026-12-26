@@ -43,3 +43,5 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 - [[2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]] — concise year-by-year trend atlas, official platform scale snapshots, cross-platform patterns, AFTERLIFE implications and source register.
 - [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — official retention definitions, discovery signals, event taxonomy, cohorts, dashboard, experiment protocol and evidence boundaries.
 - [[2026-12-26 Maximum Research Swarm Synthesis]] — workstream inventory, existing 1,000-item libraries, priority findings, research gaps and next swarm cycle.
+
+- [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — refreshed with June/October 2026 Roblox discovery changes, 28-day signal horizon, measurement-break warning, event taxonomy and diagnosis matrix.
