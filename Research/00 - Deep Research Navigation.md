@@ -282,3 +282,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0 lobby foundation/map vote reconciliation — 26 December 2026
 - [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] — static audit of LobbyPolicy/LobbyService/MapVoteService/MatchCoordinator/WaitingRoomServer/MultiplayerConfig/WaitingRoomBootstrap.
+
+
+## P0-B role fairness persistence ownership — 26 December 2026
+- [[Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation]] — RoleService/RoleHistoryStore source alignment, two-key compare-and-commit and M_<MatchId> tombstone retention risk.
