@@ -229,3 +229,15 @@ Use the Cross-Repository Source of Truth Register and Architecture Canonical Aut
 ## Latest Vault organization audit — 26 December 2026
 
 The current organization continuation is [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]]. Wave 1 records high-authority semantic findings and safe documentation corrections. The full 315-document semantic review, metadata conformance ledger, remaining research/product/production batches and external URL/asset reachability remain open. This checkpoint's earlier continuation queue is preserved as a dated snapshot; use the Dashboard and semantic-audit register for the current organization work order.
+
+
+## Wave 10 continuation checkpoint — ObsidianMultiSync merge
+
+- Current merged GitHub tree: 723 paths / 647 Markdown / 76 SVG, composed of the canonical root (357 files/319 Markdown/38 SVG), a nested `obsidian-afterlife/` mirror (357 files/319 Markdown/38 SVG), and nine root-level underscore alias/snapshot documents.
+- The nested mirror has the same 357 relative paths as canonical root. Five representative files compare exactly after CRLF/LF normalization; all-file equivalence is not certified.
+- Seven root-level underscore docs exactly match canonical files; the root-level dashboard is stale; the root master-rule snapshot had two extra truncated lines, restored verbatim to canonical master rules with provenance.
+- SA-034 is open: human confirmation is required for actual vault root and whether the nested repository folder should be excluded from sync. No copies were deleted, renamed or merged.
+- The incoming snapshot contains no `.obsidian/` configuration or binary attachments. The sync commit is evidence of an ObsidianMultiSync snapshot event, not proof of complete/current local app synchronization.
+- The full recursive link scan was interrupted after 64 of 319 Markdown paths before the merge changed the tree. Later batches used a different tree and do not form a complete scan. Re-run only after root/mirror authority is classified.
+
+Next authorized work: preserve all files; complete a normalized nested-mirror equivalence check if needed; wait for owner decision on vault root/sync exclusion; then rebuild the structural scan against the confirmed snapshot and obtain a live-vault inventory.

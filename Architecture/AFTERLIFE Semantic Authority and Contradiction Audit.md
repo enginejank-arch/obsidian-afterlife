@@ -3,7 +3,7 @@
 **Audit date:** 26 December 2026  
 **Vault baseline:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13`  
 **Baseline inventory:** 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents.  
-**Status:** Waves 1–9 completed as bounded review passes; the full 319-document semantic audit remains in progress. Wave 5 assigned document-level dispositions to all 94 current Research Markdown documents (92 baseline plus two Wave 5 artifacts). This is not a completed claim-by-claim semantic certification of every document in the current corpus.  
+**Status:** Waves 1–10 completed as bounded review passes; the full 319-document semantic audit remains in progress. Wave 5 assigned document-level dispositions to all 94 current Research Markdown documents (92 baseline plus two Wave 5 artifacts). This is not a completed claim-by-claim semantic certification of every document in the current corpus.  
 **Execution boundary:** Vault-only documentation. The Project 001 source repository remains read-only. No source edits, tests, Studio execution, playtests, publishing or deployment.
 
 **Current repository snapshot:** `main` @ `3d33a8ff91e28baceb4ddfc77f1df4076661d9fd` contained 353 tracked files at Wave 4 start; this wave adds one Markdown workboard, bringing the branch snapshot to 354 tracked files: 316 Markdown documents and 38 SVG files. This is a Git-tracked inventory, not proof that the connected/local Obsidian vault has synchronized or that untracked settings, attachments or plugin state are represented. See SA-024.
@@ -137,7 +137,7 @@ All edits preserve the original source observations and historical material.
 6. Obtain a complete live-vault inventory and verify synchronization (SA-023/024).
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Waves 1–9 findings (including residual RewardPolicy/RewardService ownership corrections) and the 94-document Research disposition ledger are recorded; the full 318-document semantic audit remains in progress. Merged main @ d2d38fca071e8bef85611961ebe90e1835d0cf11 is 357 files / 319 Markdown / 38 SVG / 94 Research Markdown / 47 API Contracts Markdown. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
+**Current status:** Waves 1–10 findings and the 94-document Research disposition ledger are recorded. The pre-sync canonical root baseline contains 319 Markdown documents; the later ObsidianMultiSync merge expanded the GitHub tree to 647 Markdown paths, including a 319-document nested mirror and nine root-level aliases/snapshots. The full semantic audit remains in progress; root-path authority, all-file mirror equivalence, live Obsidian completeness and untracked/native content remain unverified. Merged snapshot @ c953a62e9ae8d8059ef3bc4cca9b65a01a59f587: 723 paths / 647 Markdown / 76 SVG; canonical parent @ 088c5bc5: 357 files / 319 Markdown / 38 SVG; incoming parent @ 47235639: 366 paths / 328 Markdown / 38 SVG. No unique document count is inferred.
 
 
 ## 10. Wave 5 — Research and Products organization
@@ -203,3 +203,18 @@ No inventory capacity, item quantity, recipe, buildable, reward, or economy poli
 | SA-033 | P2 — clarified in Wave 9 | PlayerProfileSessionService.BeginShutdown could be read as a competing global shutdown owner | Its method list exposed BeginShutdown(deadlineContext), while ShutdownCoordinator separately owns global BeginShutdown/BindToClose/drain ordering. Later lifecycle sections already said PlayerProfileSessionService delegates release and does not register another BindToClose, but the participant-hook meaning was not explicit. | Clarified BeginShutdown as a participant-local callback invoked by the single ShutdownCoordinator. PlayerDataService remains the lease-release executor. The short ProfileSessionService dependency alias remains a source-injection verification item, not an asserted duplicate instance. |
 
 No lease duration, retry limit, queue policy, retention value or owner approval was changed.
+
+
+## 15. Wave 10 — ObsidianMultiSync merge and root-path authority
+
+| ID | Severity | Finding | Evidence and assessment | Disposition |
+|---|---|---|---|---|
+| SA-034 | P1 — open, owner decision required | ObsidianMultiSync merged a vault snapshot containing a nested repository mirror and root-level underscore aliases | Merge commit `c953a62e9ae8d8059ef3bc4cca9b65a01a59f587` (message `sync: merge remote changes`) joins snapshot parent `47235639d9ba6b224efaf26f321802b60083cf03` with canonical-root parent `088c5bc50aa0547d76573c1cdba07efc6385f76`. The incoming parent has 366 paths: 357 under `obsidian-afterlife/` and nine root-level Markdown docs. The merged tree has 723 paths/647 Markdown/76 SVG, comprising the 357-file canonical root, 357-file nested mirror and nine root aliases/snapshots. Five representative nested files normalize to exact canonical content after CRLF/LF normalization; full mirror equivalence is not yet certified. The snapshot contains no `.obsidian/` configuration or binary attachments. | Preserve all paths. Record the nested mirror and root aliases as a sync/path-authority issue. Human confirmation is required for actual vault root and whether the nested repository should be excluded from future sync. Do not delete or rename anything. |
+| SA-035 | P2 — corrected in Wave 10 | Root-level sync snapshot contained two master-rule lines absent from the canonical master file | `Always_follow_this_rule_no_matter_what.md` includes the additional source lines “Add sources whenever possible in the vault so we can reduce redundancy” and “Explain your reasoning and update information when you do, why you think something”. The captured wording is incomplete. | Restored both lines verbatim in the canonical master rules with snapshot provenance. No completion or interpretation was added. |
+
+The full recursive link scan was interrupted by this merge: 64 of the prior 319 Markdown paths had been processed before the tree changed. Later batches ran against the 647-path tree and cannot be combined into a complete scan. The full scan remains open pending root/mirror authority classification.
+
+The sync commit is evidence that an ObsidianMultiSync process wrote a repository snapshot; it does not prove the local Obsidian app is fully synchronized, the vault is complete, or `.obsidian`/untracked attachments are represented.
+
+
+Post-merge validation note for SA-034: a targeted scan of nine Wave 10 root documents found 14 ambiguous basename wiki links caused by the nested mirror; no missing target was confirmed in that sample. The prior 1,052 targeted links across Waves 4–9 were checked before this merge and do not certify the merged tree. Full post-merge scan is pending path-authority confirmation.

@@ -120,3 +120,8 @@ When two documents disagree:
 - [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] governs lifecycle labels, filing, duplication and historical preservation.
 - [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]] identifies preserved initial documents and unresolved conflicts.
 - Vault-side Lua/Luau duplicates were removed; [Project 001 runtime source](https://github.com/enginejank-arch/Afterlife/tree/main/src) and [prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes) remain the source locations.
+
+
+## ObsidianMultiSync snapshot and vault-root authority
+
+[[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]] records the merge snapshot, nested repository mirror, root-level underscore aliases, recovered master-rule lines and the owner decision required before any deletion or sync exclusion.

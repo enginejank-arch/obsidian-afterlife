@@ -1,0 +1,103 @@
+# AFTERLIFE — ObsidianMultiSync Snapshot Reconciliation
+
+**Review date:** 26 December 2026  
+**Status:** Active — vault-root and sync-exclusion decision required  
+**Finding:** SA-034 (P1 open), SA-035 (P2 corrected)  
+**Repository:** `enginejank-arch/obsidian-afterlife`
+
+## 1. Merge evidence
+
+Current main contains merge commit:
+
+- Commit: `c953a62e9ae8d8059ef3bc4cca9b65a01a59f587`
+- Message: `sync: merge remote changes`
+- Author: `ObsidianMultiSync`
+- Parent 1 (incoming vault snapshot): `47235639d9ba6b224efaf26f321802b60083cf03`
+- Parent 2 (canonical repository snapshot): `088c5bc50aa0547d76573c1cdba07efc6385f76`
+
+This is evidence that an ObsidianMultiSync process wrote and merged a vault snapshot. It is **not** proof that the local Obsidian app is currently synchronized, that every local file was included, or that the repository root is the actual vault root.
+
+## 2. Parent and merged-tree inventory
+
+| Snapshot | Total tracked paths | Markdown | SVG | Interpretation |
+|---|---:|---:|---:|---|
+| Incoming parent `47235639` | 366 | 328 | 38 | 357 files under `obsidian-afterlife/` plus nine root-level Markdown documents |
+| Canonical parent `088c5bc5` | 357 | 319 | 38 | Canonical repository root before the sync merge |
+| Merged main `c953a62e` | 723 | 647 | 76 | Both path trees coexist; do not treat 647 Markdown paths as 647 unique project documents |
+
+The incoming parent contains:
+- A nested `obsidian-afterlife/` folder with **357 files** (319 Markdown/38 SVG).
+- Nine additional root-level underscore-named Markdown documents.
+- No tracked `.obsidian/` configuration paths.
+- No tracked binary attachments such as PNG/JPG/PDF/Canvas files.
+
+The nested folder has the same 357 relative file paths as the canonical repository root. Three blob hashes match exactly and 354 differ. Five representative files across master rules, workboard, Research, dashboard and Bootstrap become exactly equal after CRLF/LF normalization. The raw hash and size differences are consistent with line-ending conversion, but a complete 357-file normalized comparison has not been performed. Therefore classify the nested folder as a **probable line-ending-converted repository mirror**, not a verified content-divergent copy and not yet a certified byte-normalized duplicate.
+
+## 3. Nine root-level underscore documents
+
+| Incoming root-level file | Comparison with canonical-root counterpart | Disposition |
+|---|---|---|
+| `00_-_Vault_Home.md` | Exact blob match | Alias/snapshot; preserve |
+| `2026-12-26_AFTERLIFE_Current_Continuation_Checkpoint__Source_and_Vault_Reconciliation.md` | Exact blob match | Alias/snapshot; preserve |
+| `AFTERLIFE_-_Creative_Production__Code_Index.md` | Exact blob match | Alias/snapshot; preserve |
+| `AFTERLIFE_-_Portfolio_Charter_and_Multi-Game_Operating_Model.md` | Exact blob match | Alias/snapshot; preserve |
+| `AFTERLIFE_-_Project_Dashboard.md` | Differs; older inventory and earlier wave status | Stale snapshot; do not treat as current dashboard; preserve |
+| `AFTERLIFE_-_Repository_Review_and_Continuation_Plan_2026-12-26.md` | Exact blob match | Alias/snapshot; preserve |
+| `AFTERLIFE_-_Unified_Knowledge_Map.md` | Exact blob match | Alias/snapshot; preserve |
+| `AFTERLIFE_-_Vault_Canonicalization_and_Document_Lifecycle_Register.md` | Exact blob match | Alias/snapshot; preserve |
+| `Always_follow_this_rule_no_matter_what.md` | Contains two additional truncated rule lines not present in the canonical-root file | Restored verbatim to canonical master rules with provenance; preserve snapshot |
+
+Seven root-level files are exact blob matches. The root-level dashboard is stale relative to the canonical dashboard. The root-level master-rules snapshot includes two additional lines, captured exactly as follows:
+
+> Add sources whenever possible in the vault so we can reduce redundancy
+>
+> Explain your reasoning and update information when you do, why you think something
+
+Both source lines are incomplete as captured. They were restored verbatim to `Always follow this rule no matter what.md` with a provenance note. No missing wording was inferred or completed. This is recorded as SA-035.
+
+## 4. Path-authority and sync risk
+
+The merged tree suggests the ObsidianMultiSync snapshot may have included the repository folder itself inside the synchronized vault. If the sync root includes the repository clone, later syncs could repeatedly ingest the nested repository and produce another full mirror. This is a **potential configuration risk**, not a confirmed plugin setting or observed repeated loop.
+
+The current evidence cannot establish:
+- Which directory is the user's actual Obsidian vault root.
+- Whether `obsidian-afterlife/` is intentionally a nested vault folder, a repository clone inside the vault, or a backup.
+- Whether the sync process should exclude the nested repository folder.
+- Whether the nine root-level aliases are active vault files or preserved path snapshots.
+- Whether untracked files, attachments, canvases, plugins or `.obsidian/` settings exist locally.
+
+**Owner decision required:** confirm the actual vault root and whether the nested repository directory should be excluded from future synchronization. Until then, preserve all copies. Do not delete, rename, move, merge or overwrite the nested mirror or root aliases.
+
+## 5. Structural scan interruption
+
+A full recursive link scan was started against the 319-Markdown canonical-root snapshot. Sixty-four paths were processed before main changed to the 647-Markdown merged tree. Later batches ran against the new tree and cannot be combined into a complete scan. No full 319-document or 647-path scan is claimed.
+
+The targeted validation results remain valid for their own changed-file sets:
+- Wave 4: 15 files / 227 wiki links.
+- Wave 5: 15 files / 437 wiki links.
+- Wave 6: 4 files / 45 wiki links.
+- Wave 7: 7 files / 146 wiki links.
+- Wave 8: 7 files / 105 wiki links.
+- Wave 9: 6 files / 92 wiki links.
+
+Across those targeted checks: **1,052 wiki links, zero broken or ambiguous targets**. A new complete scan must be performed after path authority is resolved and against a stable tree. It must distinguish canonical root, nested mirror, root aliases and live-vault content.
+
+## 6. Required next actions
+
+1. Obtain owner confirmation of the actual Obsidian vault root and the intended role of `obsidian-afterlife/`.
+2. If authorized, verify sync-plugin exclusion settings in the live Obsidian environment; this repository snapshot does not contain `.obsidian/` configuration.
+3. Complete a 357-file normalized comparison of nested mirror versus canonical root if the owner wants the mirror classified as exact duplicate.
+4. Preserve the stale root-level dashboard as a historical snapshot; do not promote it over the canonical dashboard.
+5. Run a fresh full structural/link/embed scan against the owner-confirmed repository/vault representation.
+6. Continue the W11 live-vault inventory for untracked attachments, native Obsidian content and sync completeness.
+
+## 7. Execution boundary
+
+No files were deleted, renamed, moved or merged as part of this reconciliation. The two recovered master-rule lines were added verbatim to the canonical master file. No local Obsidian app, plugin settings, `.obsidian/` directory, untracked attachments, Studio runtime, Roblox source, tests, playtests or deployment were accessed or changed.
+
+
+## 8. Post-merge link ambiguity sample
+
+A targeted check of the nine Wave 10 reconciliation documents found 191 wiki links and 11 Markdown links. Fourteen wiki-link targets were ambiguous by basename because both the canonical root and nested `obsidian-afterlife/` mirror contain the same note names. The sample included links to the dashboard, vault home, master rules, unified map, canonicalization register, vault-index audit and three P0 records. No missing target was confirmed in this nine-document sample. This is an ambiguity caused by the merged duplicate path space; do not rewrite links globally until the owner decides whether the nested mirror is part of the active vault.
+
+The 1,052 targeted wiki-link checks from Waves 4–9 predate this sync merge and do not certify the merged tree.

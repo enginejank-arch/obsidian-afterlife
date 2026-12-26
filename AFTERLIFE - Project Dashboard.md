@@ -41,12 +41,12 @@ The source repository has a separate prototype library. Prototype code is not in
 
 ## 4. Vault organization and integrity
 
-- Current Vault inventory (main @ d2d38fca071e8bef85611961ebe90e1835d0cf11): 357 tracked files / 319 Markdown documents / 38 SVG files / 0 Lua or Luau files across 14 top-level folders; 94 Research Markdown documents and 47 API Contracts Markdown documents.
+- Current Vault inventory (main @ c953a62e9ae8d8059ef3bc4cca9b65a01a59f587): 723 tracked paths / 647 Markdown / 76 SVG in the merged GitHub tree, including a 357-file canonical root, a 357-file nested `obsidian-afterlife/` mirror, and nine root-level underscore aliases/snapshots; do not treat these as unique documents.
 - The 315-document pre-Wave-4 corpus has structural validation coverage through recursive 306-document baseline scans and targeted revalidation of later changes. Targeted changed-file checks: Wave 4 15 files/227 wiki links; Wave 5 15/437; Wave 6 4/45; Wave 7 7/146; Wave 8 7/105; Wave 9 6/92. Across these six waves, 1,052 wiki-link checks produced zero broken or ambiguous targets. The complete 319-document corpus has not yet received a fresh full recursive scan.
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
 - Four API contract files now have normalized canonical filenames; their former double-period paths remain compatibility stubs. Five `Untitled` paths are also retained compatibility stubs with active backlinks. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]].
-- Semantic authority: Waves 1–9 findings are recorded; all 94 current Research Markdown documents have document-level dispositions, while the full 318-document semantic audit remains in progress. SA-029/SA-030 corrected residual reward ownership wording; SA-031 reconciled API dependency headers; SA-032 aligned inventory transaction consumers; SA-033 clarified profile-session shutdown participation. Current Git-tracked inventory is 356 files / 318 Markdown / 38 SVG. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
+- Semantic authority: Waves 1–10 findings are recorded; all 94 current Research Markdown documents have document-level dispositions, while the full 318-document semantic audit remains in progress. SA-029/SA-030 corrected residual reward ownership wording; SA-031 reconciled API dependency headers; SA-032 aligned inventory transaction consumers; SA-033 clarified profile-session shutdown participation. Current Git-tracked inventory is 356 files / 318 Markdown / 38 SVG. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
 - External URL/asset reachability, factual freshness, complete per-document semantic review and live Obsidian inventory/sync remain open; structural path/link integrity is validated for the 315-document pre-Wave-4 baseline plus the 54 per-wave changed-file checks across Waves 4–9; a fresh full 319-document scan remains open.
 
 ## 5. Project 001 development order
@@ -145,3 +145,13 @@ SA-032 corrected the stale five-argument inventory transaction sketch to the can
 ## Wave 9 profile and shutdown ownership
 
 SA-033 clarifies that PlayerProfileSessionService.BeginShutdown is a participant-local hook, while ShutdownCoordinator owns global shutdown order and PlayerDataService performs exact lease-token release after queue drain. The ProfileSessionService constructor alias and source call sites still require verification; no source changes or operational claims were made.
+
+
+## Wave 10 — ObsidianMultiSync snapshot reconciliation
+
+The current GitHub tree contains 723 paths (647 Markdown/76 SVG) because an ObsidianMultiSync merge added a 357-file nested `obsidian-afterlife/` mirror and nine root-level underscore Markdown documents alongside the 357-file canonical root. Five representative nested files normalize to exact canonical content after CRLF/LF normalization; full mirror equivalence is not certified. Seven root-level underscore files exactly match canonical counterparts; the root dashboard is stale; the root master-rule file carried two extra truncated lines, now restored verbatim to the canonical master rules.
+
+SA-034 remains open pending human confirmation of the actual vault root and whether the nested repository folder should be excluded from synchronization. No files were deleted, renamed or merged. The full recursive scan was interrupted by the tree change and must be rerun after root/mirror classification. A sync commit exists, but local Obsidian app state and full sync completeness remain unverified. See [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
+
+
+**Post-merge link warning:** A targeted check of nine current root documents found 14 ambiguous basename links because the nested repository mirror contains notes with the same names as canonical-root notes. No missing target was confirmed in that nine-document sample. Do not mass-rewrite links until the owner confirms whether the nested mirror belongs inside the live vault or should be excluded from sync.
