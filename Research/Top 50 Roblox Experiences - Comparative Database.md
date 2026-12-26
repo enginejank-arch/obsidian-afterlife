@@ -494,3 +494,27 @@ See source Research/80 for per-title sources, event dates, pass details, creator
 - Steal An Egg's four Christmas bundles cost 8,496 Robux total and gate a Divine Krampus reward; this is a pressure pattern, not a recommendation.
 - Forsaken is reused from Research/73.
 - Public CCU, visits, average playtime and creator views are not private retention or revenue.
+
+
+---
+
+# Dated title-level audit batch 9 — curated ranks 41–45 — 2026-12-26
+
+| Rank | Title | Official page/update snapshot | Shop evidence | Creator evidence | Caveat |
+|---:|---|---|---|---|---|
+| 41 | Mining Simulator 2 | Official page 210.8M visits, ~12 active; Cleanup update, Magma Mystery Egg, Season 20 Mining Pass; Nov 17/Dec 9 timestamp conflict | Secondary Dec 26: 15 passes, 10,540 Robux total; tools, storage, pets, hatch speed, luck, gems | No current sample | Very low activity snapshot; catalog secondary |
+| 42 | Murderers VS Sheriffs | Official page 2.2B visits, ~49K–84K active snapshots; Christmas season 15/advent/Giftsplosion | Conflicting snapshots: 3 current passes vs 5 older passes; 164 products in Dec 14 snapshot | SmookyOff Dec 12: 5.8K; Conor3D Dec 17: 62.4K | Pass prices/counts conflict |
+| 43 | Hypershot | Official page 1.5B visits, ~17K–20K active, Dec 25/26 update; Christmas battle pass and boss gift | Secondary Dec 24: 24 pass records, 10 on sale, 3,347 Robux; weapons/case luck/VIP; 433 products | Exolts Dec 4: 7.7K | Case purchase rules differ by region |
+| 44 | Speed Run 4 | Official page 4.6M favorites, ~1.2K active, Dec 22 update; Christmas world with 10 levels | Secondary Dec 12: 12 passes, 4,849 Robux; speed/gravity coils, flight, levelpack, cosmetics | No current sample | Pass effects need deeper verification |
+| 45 | Restaurant Tycoon 2 | Official page 1.6B visits, ~1K–1.6K active, Dec 18 update; winter shop and shared Santa goal | Secondary Dec 23: 11 passes, 50–1,299 Robux; income, cooking, customer, worker and item capacity | No reliable current sample | Creator sample gap; save-recovery details secondary event notes |
+
+See source Research/81 for per-title sources, update dates, shop examples, creator evidence and design implications.
+
+## Batch 9 maintenance notes
+
+- Mining Simulator 2 has a low current activity snapshot and an update timestamp discrepancy; don't infer causes.
+- Murderers VS Sheriffs pass catalog snapshots conflict; record dates and recheck the live purchase prompt.
+- Hypershot has a large Developer Product catalog and region-specific case restriction notice; do not assume identical offers in every country.
+- Speed Run 4's paid flight/coils/levelpacks may undermine intended skill progression.
+- Restaurant Tycoon 2's save-recovery improvements are a useful reliability pattern for AFTERLIFE.
+- Public activity and creator views are snapshots, not private retention or revenue.
