@@ -204,3 +204,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## Cross-repository source-of-truth register — 26 December 2026
 - [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — source/contract matrix, 19-module inventory, missing runtime systems, contract/source conflicts and next ordered P0 task. Static review only.
+
+
+## P0-A MatchBackend/MatchRecordRepository contract reconciliation — 26 December 2026
+- [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] — aligns the source facade path, repository sole-writer ownership, legacy key/schema Phase A, optional Phase B migration, exact teleport attempt correlation and launch uncertainty. Proposed only.
