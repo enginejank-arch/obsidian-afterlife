@@ -583,3 +583,10 @@ AFTERLIFE — Multiplayer Foundation
 ## Implementation alignment note — 2026-12-26
 
 The game repository now includes MapId in safe lobby snapshots, trusted SetMapSelection/ClearMapSelection methods, and ValidateStartToken for coordinator authorization. StartLobby refuses to lock a lobby until MapVoteService has committed a map selection. The current readiness setting is injected explicitly as provisional AllReady; it is not represented as final design approval.
+
+
+## Transfer commitment addendum — static review 2026-12-26
+
+LeaveLobby currently permits a member to leave while lobby State is Transferring, while the durable MatchBackend roster remains frozen. PlayerRemoving during transfer similarly removes only the in-memory lobby membership. Define the owner-approved commitment boundary: post-commit voluntary leave, disconnect, roster withdrawal, cancellation, rejoin, and any refund/support behavior. Do not silently mutate the backend roster from LobbyService. See `04 - Research/23 - Transfer Recovery and Lobby Commitment Static Review.md` (LOBBY-006).
+
+No implementation or tests were performed; behavior remains unchanged pending owner policy.
