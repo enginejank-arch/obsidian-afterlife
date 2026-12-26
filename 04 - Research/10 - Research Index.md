@@ -17,6 +17,10 @@ Research policy: GitHub only.
 - [[09 - Performance and Device Coverage]] — 8–12 player risks, map-specific performance constraints.
 - [[11 - Roblox Discovery and TikTok Growth Strategy]] — official Roblox discovery signals, analytics funnel, TikTok channel design, attribution, and deferred marketing ideas.
 - [[12 - Current Static Review Findings]] — current code gaps, session-lease correction, objective ledger bounds, and MatchPlace integration blockers.
+- [[RewardPolicy - Design Contract]] — deterministic reward calculation boundaries and unresolved economy values.
+- [[DisconnectPolicy - Design Contract]] — Threat/Survivor disconnect and rejoin policy alternatives.
+- [[ObjectiveInteractionAdapter - Design Contract]] — secure server-side world interaction validation.
+- [[MatchPlace Bootstrap Integration Design]] — dependency graph, startup ordering, shutdown, and failure behavior.
 
 ## Important distinction
 The initial audit's statement that the game repository was empty describes the audit-time baseline only. The game repository now contains an initial server-side foundation. No Roblox runtime behavior, published experience, active monetization, or live operational status is claimed.
