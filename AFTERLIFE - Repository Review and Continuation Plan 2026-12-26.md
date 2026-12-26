@@ -869,3 +869,16 @@ Reconnected to both private GitHub repositories and re-read the current source a
 P1 then continues with combat/individual escape, threat effect integration, trusted objective adapters and map manifests, client experience/accessibility, monetization and operations. P2 competitor Top 50 evidence audit remains open.
 
 **Execution boundary:** no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment. Human playtesting remains gated until a fully functional, operational and monetized V1 exists.
+
+
+---
+
+## 2026-12-26 — MatchPlace lifecycle and provisional policy design
+
+Added source Research/67 and Research/68:
+- Research/67: exact MatchPlace construction/start order, final arrival event ordering, pre-start roster-loss recovery, immutable result/reward/return sequencing and single shutdown coordinator.
+- Research/68: provisional RewardPolicy, DisconnectPolicy and SurvivorVictoryPolicy recommendations, including AtLeastOneEscaped as a proposed initial team rule, individual outcome preservation, reconnect grace states and anti-farm reward constraints.
+
+The policy recommendations do not invent numeric values. Owner approval remains required before production use. The conservative pre-start roster-loss recommendation remains abort-to-return; no silent roster shrink.
+
+**Boundary:** no Lua implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
