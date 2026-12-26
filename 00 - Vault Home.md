@@ -1,19 +1,20 @@
-# AFTERLIFE — Knowledge Vault Home
+# Development Intelligence Vault — Knowledge Home
 
 > **The canonical knowledge source for the complete game-development portfolio.** This vault holds portfolio governance, shared-system specifications, game-specific truth, production standards, research evidence, and historical decisions. It is designed to grow indefinitely without making any one game the boundary of the whole project.
 
 **Canonical vault:** `enginejank-arch/obsidian-afterlife` · `main`  
-**First game:** Project 001 — AFTERLIFE  
+**Current game:** Project 001 — Ruin Season (formerly Afterlife)  
 **Model:** one portfolio, shared systems, independently scoped games.
 
 ## Read in order
+0. [[Development Intelligence/Official Project Rename and Development Intelligence Policy]]
 1. [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]]
 2. [[AFTERLIFE - Project Dashboard]]
 3. [[AFTERLIFE - Unified Knowledge Map]]
 4. [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]]
 5. [[Games/README - Game Portfolio]]
 6. [[Shared Systems/README - Shared Systems Registry]]
-7. [[Games/Project 001 - AFTERLIFE/README - Project 001]]
+7. [[Games/Project 001 - AFTERLIFE/README - Project 001]] — Ruin Season (legacy folder path retained pending safe migration)
 8. [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]]
 9. [[AFTERLIFE - Creative Production & Code Index]]
 10. [[Research/00 - Deep Research Navigation]]
@@ -39,7 +40,8 @@
 | Art, audio, client, code and asset production | [[AFTERLIFE - Creative Production & Code Index]] |
 | Research and evidence | [[Research/00 - Deep Research Navigation]] |
 | Decisions and unresolved conflicts | [[Architecture/Design Reconciliation and Owner Decisions]] |
-| Code implementation | [Project 001 source repository](https://github.com/enginejank-arch/Afterlife) |
+| Reusable development intelligence | [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] |
+| Code implementation | [Ruin Season source repository (legacy repository name)](https://github.com/enginejank-arch/Afterlife) |
 
 ## Authority order
 1. Explicit owner instruction or owner-approved decision.
@@ -66,7 +68,7 @@ Use [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for f
 - [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] — live workstreams, coverage gates, blockers and completion criteria for the full vault.
 
 ### Vault-first execution rule
-The complete Obsidian vault—not merely its GitHub repository activity—is the deliverable. Follow [[Always follow this rule no matter what]] before every substantial task. Verify which Obsidian vault copy is live and synchronized; inspect and update all relevant vault surfaces and dependencies; validate Obsidian links/assets/navigation; and report exactly what was changed and whether it reached the live vault. A branch, commit, or open PR alone never counts as completion. If the live vault cannot be accessed or sync cannot be verified, state that limitation and leave the work explicitly pending.
+The complete Obsidian vault—not merely its GitHub repository activity—is the deliverable. Use the official Ruin Season identity and Development Intelligence policy for all future filing and task work. Follow [[Always follow this rule no matter what]] before every substantial task. Verify which Obsidian vault copy is live and synchronized; inspect and update all relevant vault surfaces and dependencies; validate Obsidian links/assets/navigation; and report exactly what was changed and whether it reached the live vault. A branch, commit, or open PR alone never counts as completion. If the live vault cannot be accessed or sync cannot be verified, state that limitation and leave the work explicitly pending.
 
 
 ## Current vault synchronization review
