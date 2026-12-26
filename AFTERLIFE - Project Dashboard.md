@@ -46,7 +46,7 @@ The source repository has a separate prototype library. Prototype code is not in
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
 - Four API contract files now have normalized canonical filenames; their former double-period paths remain compatibility stubs. Five `Untitled` paths are also retained compatibility stubs with active backlinks. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]].
-- Semantic authority: Waves 1–6 findings are recorded; all 94 current Research Markdown documents have document-level dispositions, while the full 318-document semantic audit remains in progress. SA-029/SA-030 corrected residual reward ownership wording. Current Git-tracked inventory is 356 files / 318 Markdown / 38 SVG. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
+- Semantic authority: Waves 1–7 findings are recorded; all 94 current Research Markdown documents have document-level dispositions, while the full 318-document semantic audit remains in progress. SA-029/SA-030 corrected residual reward ownership wording; SA-031 reconciled API dependency headers. Current Git-tracked inventory is 356 files / 318 Markdown / 38 SVG. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
 - External URL/asset reachability, factual freshness, complete per-document semantic review and live Obsidian inventory/sync remain open; structural path/link integrity is validated for the 315-document pre-Wave-4 baseline plus targeted validation of all 15 changed/new Wave 4 documents; a fresh full 318-document scan remains open.
 
 ## 5. Project 001 development order
@@ -130,3 +130,8 @@ All 94 current Research Markdown documents have document-level dispositions in [
 ## Wave 6 architecture ownership reconciliation
 
 SA-029 and SA-030 corrected the remaining stale RewardService-calculates-rewards wording in the broad Match Gameplay Integration contract and Inventory/Progression ownership table. Current target: RewardPolicy calculates the immutable RewardPlan during MatchResultsService finalization; MatchResultsRepository persists the immutable result aggregate and grant/return ledgers; RewardService delivers persisted grant obligations through PlayerDataService. No reward amounts, eligibility thresholds, or pending owner decisions were changed. See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]] and [[Architecture/AFTERLIFE Vault-Wide Review Workboard]].
+
+
+## Wave 7 API contract organization
+
+The API Contracts folder contains 41 canonical contract/addendum documents, four moved compatibility stubs and one index. The index has 41 unique canonical links with zero missing or unindexed canonical targets. [[API Contracts/AFTERLIFE API Contract Inventory and Reconciliation Ledger]] records the document-level scope and remaining exact tuple/source crosswalk. SA-031 corrected stale WaitingRoomBootstrap and WaitingRoomServer dependency headers. No implementation or approval status changed.

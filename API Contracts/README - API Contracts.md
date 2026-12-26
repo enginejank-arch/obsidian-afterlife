@@ -77,3 +77,9 @@ Related: [[Architecture/README - Architecture]] · [[Games/Project 001 - AFTERLI
 ## Vault-wide boundary
 
 API contracts are part of the Obsidian knowledge vault, not a substitute for the complete vault. Contract changes must update affected architecture records, dependency maps, dashboards and decision registers. A GitHub write does not prove that the live Obsidian vault synchronized. Follow [[Always follow this rule no matter what]] and track cross-contract review in [[Architecture/AFTERLIFE Vault-Wide Review Workboard]]. A contract describes intended behavior; it does not prove source integration or runtime behavior.
+
+
+## Canonical inventory and compatibility paths
+
+- [[API Contracts/AFTERLIFE API Contract Inventory and Reconciliation Ledger]] is the document-level register for all 41 canonical contracts and addenda in this folder.
+- Four legacy double-period filenames are moved compatibility stubs only: `MatchBackend - API Contract..md`, `MatchService - API Contract..md`, `ObjectiveService - API Contract..md` and `RoleService - API Contract..md`. They preserve backlinks; edit the canonical filenames linked above, not the stubs.
