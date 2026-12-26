@@ -205,3 +205,27 @@ No tests were run or added. Source commits are not proof of Roblox runtime opera
 ## Current product status
 
 The codebase now has a substantially broader foundation, but it is not a functional V1. No testing was run or created. There are no human playtests before the V1 operational and monetization gate is met.
+
+
+## Bounded transfer recovery expansion — later 2026-12-26 commits
+
+| Component | Commit | Current boundary |
+|---|---|---|
+| Transfer recovery config | `59891f6`, `b86abc3` | Start/transfer watcher windows, per-player retry leases, bounded player retries, bounded full launch attempts |
+| MatchBackend partial retry | `c7754e6`, `70845e3` | Retries only confirmed failed non-arrived players into the same ReservedServerId; per-player lease and retry count |
+| MatchBackend pre-launch recovery | `89fd118` | If a roster member is missing before TeleportAsync has been called, safely reset to NotLaunched |
+| MatchBackend full-launch cap | `8ddd02c` | Bounded full-roster launches; explicit RetryLimitReached state |
+| MatchCoordinator watchers | `4a37a71`, `104f54e4`, `b3bc6a5`, `a49d856` | Bounded start and transfer reconciliation; partial retry coordination; exceptions remain Pending; exhaustion is logged |
+| MatchBackend contract | `0cf3a8e` | Documents bounded partial arrival and process-restart limitation |
+| MatchCoordinator contract | `a4b964c`, `28f0178` | Obsolete proposal marked superseded; current v1.1 contract created |
+
+## Transfer recovery rules now implemented
+
+- A full-roster launch is claimed durably and capped.
+- If a member is missing before any teleport call, the record returns to NotLaunched; the coordinator may retry when the roster is present.
+- A partial arrival never causes an unguarded full-roster relaunch.
+- Confirmed failed players are retried individually into the same ReservedServerId with per-player retry leases.
+- Arrivals clear failure/retry records.
+- The coordinator watches for durable Completed and then closes the source lobby.
+- Start and transfer watchers have bounded attempt windows and log unresolved outcomes.
+- Process-restart enumeration/recovery and operator reconciliation tooling remain incomplete.
