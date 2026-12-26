@@ -367,3 +367,13 @@ New P0 static-source finding: PlayerDataService's durable SessionLock uses JobId
 Required design: unique per-acquisition LeaseToken/generation checked inside every transform; current expiry evaluated inside the non-yielding transform; token-aware release; per-user serialized queue covering all operations, retries and in-memory publication; one bounded shutdown coordinator. Roblox documents per-key ordered request processing and a 30-second BindToClose wait. Do not treat the sample implementation as drop-in code.
 
 **P0 order updated:** profile lease fencing + queue; durable reward outbox and tombstone replay horizon; shutdown drain; then MatchPlace composition/result/reward/return alignment. No Lua files changed. No testing or runtime work occurred.
+
+
+---
+## 19. Competitor community friction research — 2026-12-26
+
+Added [[AFTERLIFE Asymmetric Horror and Co-op Survival Community Friction]] and source [Research/53](https://github.com/enginejank-arch/Afterlife/blob/main/Research/53%20-%20AFTERLIFE%20Asymmetric%20Horror%20and%20Co-op%20Survival%20Community%20Friction%20Research.md).
+
+A small Reddit sample highlights design risks worth addressing: asymmetric roles can feel like isolated duels rather than teamwork; rising skill gaps and role-specific balance complaints can reduce enjoyment; repeated chase loops can feel stale; shared camp spaces can be cluttered; and shared resources can be hoarded or spent on low-priority builds. Positive family co-op accounts also highlight the value of clear roles and voice-independent teamwork.
+
+These are anecdotes, not representative sentiment or competitor retention data. Design implications recorded: legible team contribution, no-voice callouts, learnable counterplay, role-specific onboarding, shelter placement governance, transparent shared-resource reservations and meaningful tactical variation. Future ideas are recorded in the research document. No source implementation or testing occurred.
