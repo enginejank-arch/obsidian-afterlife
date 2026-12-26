@@ -1,3 +1,5 @@
+> **Superseded:** This v1.0 contract uses legacy access-code terminology. Use [MatchBackend API Contract v1.1](MatchBackend%20-%20API%20Contract%20v1.1.md), which adopts ReservedServerId and TeleportAsync per official Roblox Creator Docs.
+
 AFTERLIFE — MatchBackend API Contract
 
 Module: MatchBackend.lua
