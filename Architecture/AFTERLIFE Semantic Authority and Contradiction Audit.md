@@ -3,7 +3,7 @@
 **Audit date:** 26 December 2026  
 **Vault baseline:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13`  
 **Baseline inventory:** 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents.  
-**Status:** Waves 1–7 completed as bounded review passes; the full 319-document semantic audit remains in progress. Wave 5 assigned document-level dispositions to all 94 current Research Markdown documents (92 baseline plus two Wave 5 artifacts). This is not a completed claim-by-claim semantic certification of every document in the current corpus.  
+**Status:** Waves 1–9 completed as bounded review passes; the full 319-document semantic audit remains in progress. Wave 5 assigned document-level dispositions to all 94 current Research Markdown documents (92 baseline plus two Wave 5 artifacts). This is not a completed claim-by-claim semantic certification of every document in the current corpus.  
 **Execution boundary:** Vault-only documentation. The Project 001 source repository remains read-only. No source edits, tests, Studio execution, playtests, publishing or deployment.
 
 **Current repository snapshot:** `main` @ `3d33a8ff91e28baceb4ddfc77f1df4076661d9fd` contained 353 tracked files at Wave 4 start; this wave adds one Markdown workboard, bringing the branch snapshot to 354 tracked files: 316 Markdown documents and 38 SVG files. This is a Git-tracked inventory, not proof that the connected/local Obsidian vault has synchronized or that untracked settings, attachments or plugin state are represented. See SA-024.
@@ -137,7 +137,7 @@ All edits preserve the original source observations and historical material.
 6. Obtain a complete live-vault inventory and verify synchronization (SA-023/024).
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Waves 1–7 findings (including residual RewardPolicy/RewardService ownership corrections) and the 94-document Research disposition ledger are recorded; the full 318-document semantic audit remains in progress. Merged main @ e2a0091f55d79c416cb543dcf0edfa0f68c92163 is 357 files / 319 Markdown / 38 SVG / 94 Research Markdown / 47 API Contracts Markdown. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
+**Current status:** Waves 1–9 findings (including residual RewardPolicy/RewardService ownership corrections) and the 94-document Research disposition ledger are recorded; the full 318-document semantic audit remains in progress. Merged main @ d2d38fca071e8bef85611961ebe90e1835d0cf11 is 357 files / 319 Markdown / 38 SVG / 94 Research Markdown / 47 API Contracts Markdown. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
 
 
 ## 10. Wave 5 — Research and Products organization
