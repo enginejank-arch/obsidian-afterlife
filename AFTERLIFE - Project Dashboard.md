@@ -556,3 +556,12 @@ Reviewed MatchService disconnect and outcome paths at game main blob `81c9bb8f67
 New/refined findings MATCH-019–MATCH-024 cover the absence of a canonical participant state machine, Threat disconnect marker committed before policy success, hard-coded immediate Survivor elimination, missing rejoin protocol, mutable ActiveSurvivorCount projection, and outcome commits not bound to coherent participant/objective/phase revisions. The design defines participant states, disconnect operation lifecycle, rejoin claim, versioned snapshots, and unresolved owner policy decisions.
 
 No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 37 — Client experience, remote protocol, and server-authoritative UI
+
+Reviewed README `e78af69e82a8ab760246ffa5a4b4bc7d7cc80345`, default.project.json `a16712a860af11e6c1ce07522fde215b3c22935b`, match.project.json `7cd88310c7c29165c2269447cad3e75013c8bb50`, and WaitingRoomServer. Created `04 - Research/54 - Client Experience, Remote Protocol, and Server-Authoritative UI Architecture Review.md` and `API Contracts/AFTERLIFE Client Protocol and Presentation Contract.md`.
+
+New findings CLIENT-001–CLIENT-005 cover absent client project/UI source, server-local-only remote schema, missing request correlation/snapshot ordering contract, no match gameplay client protocol, and missing end-to-end player journey. The design defines client controllers, strict versioned request/response/notification envelopes, authoritative projections, accessibility requirements, and use of platform-integrated chat.
+
+No client code, UI, remotes, or project mappings were added. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
