@@ -2,8 +2,8 @@ AFTERLIFE — MatchService API Contract
 
 Module: MatchService.lua
 System: Multiplayer Foundation
-Version: 1.0
-Status: Proposed contract — implementation pending
+Version: 1.1
+Status: Proposed contract — aligned with MatchPlace arrival and bootstrap design; implementation pending
 Depends on: MultiplayerConfig.lua, RoleService.lua
 
 ---
@@ -27,13 +27,15 @@ It controls:
 
 The server is the sole authority over match state and outcomes.
 
+MatchService does not own lobby transfer state or destination admission. MatchPlaceBootstrap and MatchArrivalService must validate the roster and durable transfer completion before MatchService initializes.
+
 ---
 
 2. Match Phases
 
 The initial match lifecycle is:
 
-"Lobby → Preparation → Active → Escalation → FinalObjective → Results → Returning"
+"Lobby → LoadingMap → Preparation → Active → Escalation → FinalObjective → Results → Returning"
 
 Lobby
 
@@ -157,10 +159,13 @@ Initializes a match after incoming players and transfer information have been va
 Required information:
 
 - MatchId.
+- TransferId.
 - MapId.
-- Authoritative roster.
-- Prepared match information.
-- Valid role assignments.
+- Authoritative roster of admitted Player instances and UserIds.
+- Durable transfer-completion confirmation.
+- Supported schema/configuration version.
+
+Role assignments are generated and validated through RoleService after the admitted roster is accepted; callers must not supply client-controlled roles.
 
 Requirements:
 
@@ -201,17 +206,20 @@ The phase sequence must not be controlled by client requests.
 
 "StartMatch()"
 
-Begins the Preparation phase.
+Begins map loading and then the Preparation phase.
 
 Requirements:
 
 - Match initialization must have succeeded.
-- Required players must be present.
+- Required players must be present and admitted.
 - Role assignments must be finalized.
-- Required map systems must be ready.
+- The selected map must be loaded through the shared MapLoader contract.
+- Required map systems must report ready.
 - Match timers must be initialized.
 
-Preparation must transition to Active when its server timer expires.
+The phase transitions from Lobby to LoadingMap, then to Preparation only after successful map readiness. Preparation transitions to Active when its server timer expires.
+
+MapLoader's exact API contract remains a required design dependency.
 
 ---
 
@@ -383,6 +391,8 @@ Test at minimum:
 17. Implementation Status
 
 - [x] API contract documented.
+- [x] Destination admission/transfer-completion preconditions aligned.
+- [x] RoleService ownership and circular dependency removed.
 - [ ] MatchService module authored.
 - [ ] Match state machine implemented.
 - [ ] Phase timers implemented.
