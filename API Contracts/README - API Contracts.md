@@ -72,3 +72,11 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 - [[MatchArrivalService - API Contract]] — proposed 1.2 attempt-scoped arrival envelope and separate roster/profile/runtime readiness milestones.
 - [[MatchRecordRepository - API Contract]] — proposed 1.2 monotonic per-player attempt/arrival transitions.
 - [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] — detailed source and API alignment.
+
+
+## P0-D MatchPlace composition/readiness addenda — 26 December 2026
+- [[MatchPlaceBootstrap]] — proposed 1.4 exact constructor and consumer-before-producer startup order.
+- [[MatchRuntimeService - API Contract]] — proposed 1.1 expanded lifecycle dependencies and pre-start departure handling.
+- [[MatchService - API Contract..]] — proposed 1.6 policy-shape and domain integration source reconciliation.
+- [[RewardService - API Contract]] — proposed 1.4 legacy source method versus immutable-result/outbox target.
+- [[../Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] — detailed dependency and readiness matrix.
