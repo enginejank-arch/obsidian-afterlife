@@ -125,3 +125,82 @@ No testing or implementation was performed.
 - [ ] Production approval.
 
 AFTERLIFE — The threat is powerful, readable and answerable.
+
+
+---
+
+## Map-specific ability catalog proposal — revision 1.1
+
+This is a first content catalog proposal, not an approved balance sheet. Ability IDs are stable candidates; numeric costs, cooldowns, durations, ranges, damage, charges and asset references remain unapproved.
+
+### Shared ability contract
+
+Every ability definition must include:
+- AbilityId, ArchetypeId, DefinitionVersion and CatalogVersion.
+- DisplayNameKey, DescriptionKey and InputActionKey.
+- Activation phase allowlist and role requirement.
+- Targeting mode, server range/occlusion profile and affected region constraints.
+- Threat resource cost, cooldown profile and concurrency limit.
+- Telegraph profile: wind-up, active window, end cue and recovery.
+- Counterplay actions and expected survivor information.
+- EffectDefinitionId, AnimationProfileId, AudioProfileId, VfxProfileId.
+- Accessibility equivalent cues, mobile readability and low-effects behavior.
+- Spawn/extraction/objective exclusion tags.
+- Cleanup behavior and immutable event schema.
+
+A request is not an activation. Server validation and cost reservation happen before any effect. An effect request ID is stable across retries. If effect outcome is uncertain, query the same request and never apply the effect twice.
+
+### The Forgotten Valley — DisasterController catalog candidates
+
+| AbilityId | Function | Telegraph | Survivor counterplay |
+|---|---|---|---|
+| FV_PRESSURE_FRONT | Shift a bounded storm-pressure region, increasing environmental difficulty without directly deciding the match | Forecast band, wind direction cue, rising environmental audio | Relocate, use cover, choose an alternate route |
+| FV_FLASH_FLOOD | Temporarily make one approved low-lying route hazardous | Visible waterline/flow direction and warning interval | Move to marked high ground, use an approved flood barrier or alternate path |
+| FV_GRID_BLACKOUT | Temporarily interrupt a bounded electrical region | Transformer hum, light flicker and clear blackout warning | Use backup lighting, restore a secondary circuit or complete a recovery interaction |
+| FV_STRUCTURAL_SHOCK | Create a localized debris/collapse threat in an eligible zone | Structural creak, falling-dust cue and marked danger area | Evacuate the area, reinforce/avoid the structure, use alternate route |
+
+Constraints:
+- A hazard cannot permanently remove every path to a required objective or extraction.
+- A blackout cannot permanently disable the only power/communications recovery path.
+- No instant global damage or unavoidable map-wide wipe.
+- The threat receives aggregate activity/pressure cues, not exact hidden survivor positions.
+- Hazards must respect spawn protection, objective interaction protection and extraction grace rules.
+- Environmental changes are bounded, versioned and reversible.
+
+### The Hollow Forest — Warden catalog candidates
+
+| AbilityId | Function | Telegraph | Survivor counterplay |
+|---|---|---|---|
+| HF_SCENT_TRACE | Briefly identify a broad recent-trail sector, never a permanent exact player marker | Audible inhale and directional sensory pulse | Break line/route predictability, use decoy/noise diversion or change elevation |
+| HF_POUNCE | Short committed gap-close attack with a bounded recovery window | Low stance, directional audio and clear launch tell | Side-step, use hard cover or bait the recovery |
+| HF_ROOT_SNARE | Place a visible, limited trap in an eligible region | Ground disturbance and discoverable trap cue | Spot, disarm, route around or trigger from safe distance |
+| HF_ECHO_HOWL | Reveal a rough activity sector from recent noise, not exact positions | Audible wind-up and survivor-facing direction cue | Pause noisy actions, create a decoy sound or reposition |
+| HF_SHADOW_STEP | Brief reposition/concealment with no attack during the concealment window | Distinct audio signature and environmental distortion | Track cue direction, hold a defensive route and punish the visible recovery |
+
+Constraints:
+- No permanent exact-location wallhack.
+- Concealment ends before an attack can deal damage; attack wind-up remains readable.
+- Traps cannot be placed inside protected spawn/extraction/objective interaction volumes.
+- Survivor counterplay cannot require voice chat or a specific paid item.
+- Warden silhouette, hitbox and attack tells remain consistent across cosmetics and quality settings.
+
+### Resource and escalation policy
+
+- Use a bounded threat resource budget with visible activation feedback and no hidden unlimited spam.
+- Threat resource generation must not increase without bound from repeated survivor mistakes or spawn camping.
+- Escalation may unlock a broader ability option or environmental intensity, but it must not silently remove counterplay windows.
+- Ability concurrency and overlap rules must be explicit: two control effects cannot stack into a permanent stun/slow lock.
+- Cooldowns begin at a documented lifecycle point (accepted activation vs completed effect); this must be consistent across both archetypes.
+- An ability is not monetized for competitive advantage. Cosmetics may change presentation only.
+
+### Survivor-side system dependencies
+
+The catalog requires:
+- trusted interaction adapter and server-authoritative character state;
+- map hazard/effect adapter for DisasterController;
+- character movement/combat/effect adapter for Warden;
+- audio/VFX telegraph registry with accessibility equivalents;
+- shelter/environment resistance query where relevant;
+- MatchService phase/revision and map-version binding.
+
+No ability should be implemented as direct mutation of ObjectiveService, InventoryService, MapLoader or MatchService private state.
