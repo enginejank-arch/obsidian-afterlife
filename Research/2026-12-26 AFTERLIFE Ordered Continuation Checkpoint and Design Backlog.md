@@ -341,3 +341,10 @@ Added [[Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect S
 ## Progress update — MatchService contract reconciliation (2026-12-26)
 
 Updated [[API Contracts/MatchService - API Contract..]] with a source-reconciliation addendum: exact constructor dependencies, verified roster initialization tuple, actual phase graph, pre-phase map load, reward-before-Results legacy behavior, retry exhaustion, disconnect handling, normal-close versus shutdown cleanup, and the target immutable-result/return ownership split. The contract explicitly distinguishes observed source from target V1 requirements. Owner disconnect/reconnect policies remain Pending. No source code or tests.
+
+
+## Progress update — P0-H lobby and transfer recovery audit (2026-12-26)
+
+Added [[Architecture/2026-12-26 P0-H Lobby Membership and Cross-Server Transfer Recovery Source Drift Audit]] and reconciled source addenda into LobbyService, MatchBackend, MatchCoordinator and MatchArrivalService contracts. Critical finding: MatchBackend persists LaunchRequested before TeleportAsync, but ReconcileTransfer returns Pending for that state and RetryFailedPlayers cannot process it. Without a claimant lease/owner generation or durable transport invocation journal, a crashed claimant can leave the transfer indefinitely ambiguous. A timeout-only reset is unsafe because TeleportAsync may already have succeeded. Additional gaps include bounded coordinator watchers without restart enumeration, RetryLimitReached leaving the lobby Transferring, process-local teleport failure correlation, missing admission staging, no internal HandlePlayerAdded concurrency guard, and indefinite outer admission retry. No source changes or tests.
+
+**Next ordered work:** (1) reconcile the P0 transfer contracts and V1 gate register around safe LaunchRequested resolution; (2) audit remaining persistence/profile/reward source interactions against this finding; (3) continue remaining service/API drift and client/shared/map absence register; (4) continue first-party competitor catalog evidence. Owner policies for partial transfer, retry exhaustion, operator resolution and reconnect remain Pending.
