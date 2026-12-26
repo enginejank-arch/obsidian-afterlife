@@ -386,3 +386,15 @@ All are proposed and unapproved. No creator campaign, feature, monetization SKU,
 - **Source citation correction queue:** Research/16's YouTube CEO reference uses a generic blog landing page; resolve exact dated source before public reuse.
 
 All are future design requirements. Research/16's 12 experiments remain blocked and unauthorized. No tests, telemetry rollout, or implementation authorized.
+
+
+## New ideas — serial story and retained audience
+
+- **One real match, multiple episodes:** role premise, pressure decision, outcome, learning guide, and community takeaway—each adapted natively for platform.
+- **Parallel threat identity series:** Warden and Disaster Controller can have parallel editorial structures after real kits and canonical presentation exist; never invent abilities or lore.
+- **Versioned content metadata:** tie every creator asset to game build, map/ruleset revision, role/mechanic shown, live/planned status, consent, rights, and destination.
+- **Shorts-to-depth ladder:** use short-form discovery to introduce a truthful premise, then searchable guides/long-form to support mastery and repeat viewing.
+- **Content-to-cohort attribution:** separate viewers, clicks, visits, qualified first sessions, match completion, D1/D2–7/D8–28, and meaningful co-play.
+- **Editorial canon/safety rules:** distinguish canon from theory; avoid private identifiers, hidden role information, fake scarcity, and unsupported feature claims.
+
+All are proposed editorial/product designs. No campaign, feature, test, or implementation is authorized.
