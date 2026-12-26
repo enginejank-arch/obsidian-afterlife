@@ -317,3 +317,28 @@ See source Research/73 for per-title URLs, dates, confidence labels and AFTERLIF
 - The Roblox game-page Store tab is JavaScript-driven and not fully captured in the text-only page snapshot. Secondary store trackers are clearly marked.
 - Shop price snapshots are date- and region-sensitive; never copy competitor prices into AFTERLIFE without independent pricing research.
 - No private D1/D7/D30, payer conversion, ARPPU or revenue is inferred.
+
+
+---
+
+# Dated title-level audit batch 2 — 2026-12-26
+
+Second five-title evidence pass. Together with batch 1, ten of the curated Top 50 titles now have dated title-level shop/update/creator research.
+
+| Title | Official page/update snapshot | Shop evidence snapshot | Creator evidence snapshot | Confidence caveat |
+|---|---|---|---|---|
+| Natural Disaster Survival | Official page updated Nov 24; 4.6B+ visits; simple random hazard loop | Secondary Sep 14 pass snapshot: Green Balloon, Red Apple, Yellow Compass; utility effects | One small Sep 25 YouTube sample | Shop data is older; creator sample is tiny |
+| Piggy | Official page updated Dec 25; 14.4B+ visits; seasonal Frozen Over and new chapter | Secondary Dec 14: 8 passes, 33 products; revives, event currency, quest/season skips | ErnieC3 Dec 9: 164.8K views | Shop is secondary; event details partly tracker-derived |
+| Evade | Official page updated Dec 25; 9.7B+ visits; Winter event/quests | Secondary Dec 26: 46 passes/35 on sale, largely cosmetics; event boosts are described separately | Official HDC teaser Dec 12: 55.9K views | Catalog snapshots vary; gifting meter is observed, not recommended |
+| The Mimic | Official page updated Dec 24; 1.2B+ visits; Rage Chapter 2 teaser | Secondary Dec 25: VIP, special lantern and brighter lantern; price changes logged Nov 28–30 | No strong recent sample found | Creator sample gap; shop data secondary |
+| Survive the Killer! | Official page updated Dec 26; 2.7B+ visits; survivor rescue vs killer loop | Secondary Dec 13/26: VIP XP, double jump, 3x killer chance, revives/currency; pass count differs | No strong recent sample found | Shop count conflict; creator sample gap |
+
+See source Research/74 for per-title URLs, evidence dates, confidence labels and design implications. Public active users, visits, favorites and creator views are snapshots/proxies only.
+
+## Batch 2 maintenance notes
+
+- Natural Disaster Survival pass snapshot is older than the other titles; recheck current catalog.
+- Piggy and Survive the Killer shop snapshots show paid role/progression/movement advantages; AFTERLIFE explicitly rejects copying those patterns.
+- Evade's official description separates cosmetic event battle-pass items from temporary in-match boosts and a Robux-linked gifting meter. Do not conflate those systems.
+- The Mimic and Survive the Killer creator audit remains incomplete.
+- The total title-level audit now covers 10 of 50; 40 remain.
