@@ -113,3 +113,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 - [[API Contracts/TrustedInteractionAdapter - API Contract]] — validated client/world interaction boundary.
 - [[API Contracts/MapHazardService - API Contract]] — environmental state ownership.
 - [[API Contracts/PingService - API Contract]] — voice-independent team communication.
+
+
+## P0-C exact gameplay transaction tuple reconciliation — 26 December 2026
+- [[Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] — normalizes Inventory/Resource/Crafting/Shelter/Objective/Interaction tuples and corrects BuildableKit placement handoff. Proposed only.
