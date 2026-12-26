@@ -4,7 +4,7 @@ Module: MatchPlaceBootstrap.server.lua
 System: MatchPlace startup and admission lifecycle
 Version: 1.0
 Status: Proposed contract — implementation pending
-Depends on: MatchRecordRepository.lua, MatchArrivalService.lua, MatchService.lua, RoleService.lua
+Depends on: MatchRecordRepository.lua, MatchArrivalService.lua, MatchService.lua, RoleService.lua, MapLoader.lua
 
 ---
 
@@ -54,6 +54,7 @@ The bootstrap must require explicit configuration:
 - Supported map identifiers.
 - Logging and privacy policy.
 - MatchService configuration.
+- MapLoader registry and manifest configuration.
 
 No production PlaceId, DataStore name, or credential may be invented.
 
@@ -86,13 +87,14 @@ The intended startup sequence is:
 3. Construct one MatchRecordRepository using the same durable record schema as LobbyPlace.
 4. Construct one MatchArrivalService using that repository.
 5. Construct one RoleService.
-6. Construct one MatchService using the shared RoleService in a non-active state.
-7. Connect Players.PlayerAdded and Players.PlayerRemoving handlers.
-8. Process players already present after handlers are connected.
-9. Begin per-player admission.
-10. Accumulate only durably accepted roster members in server memory.
-11. Initialize MatchService only after the authoritative transfer-completion policy is satisfied.
-12. Keep the match inactive until the approved roster/partial-arrival policy permits match start.
+6. Construct one MapLoader using validated map manifests.
+7. Construct one MatchService using the shared RoleService and MapLoader in a non-active state.
+8. Connect Players.PlayerAdded and Players.PlayerRemoving handlers.
+9. Process players already present after handlers are connected.
+10. Begin per-player admission.
+11. Accumulate only durably accepted roster members in server memory.
+12. Initialize MatchService only after the authoritative transfer-completion policy is satisfied.
+13. Keep the match inactive until the approved roster/partial-arrival policy permits match start.
 
 The startup process must be idempotent and must not create duplicate event connections or service instances.
 
@@ -222,6 +224,7 @@ No tests or playtests were performed during this design-only session.
 - [x] Admission-locked startup specified.
 - [x] Repository and arrival service dependency specified.
 - [x] MatchService/RoleService ownership sequence specified.
+- [x] MapLoader construction dependency specified.
 - [x] Player lifecycle and shutdown boundaries specified.
 - [ ] MatchService integration finalized.
 - [ ] MatchPlace configuration finalized.
