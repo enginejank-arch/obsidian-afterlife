@@ -261,3 +261,14 @@ Research/89 clarifies that ShelterService owns structure health/protection and C
 Compensation is a linked new operation only after original kit consumption is definitively committed and structure creation definitively failed. Pending/Unavailable is reconciled before any compensation.
 
 See [[../Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]].
+
+
+## Exact BuildableKit inventory transaction handoff — proposed revision 1.5
+
+During CommitPlacement, ShelterService resolves the approved BuildableDefinition.KitItemId and uses the stable server-generated KitConsumeOperationId derived from PlacementRequestId. After reading the safe inventory snapshot for ExpectedRevision, it submits exactly one kit input through the canonical seven-argument InventoryService API:
+
+`ApplyInventoryTransaction(player, kitConsumeOperationId, expectedRevision, kitConsumeInputs, {}, "ShelterService", {PlacementRequestId, ReservationId, BuildableId, KitItemId})`
+
+`kitConsumeInputs` contains exactly one unit of the resolved KitItemId. The same KitConsumeOperationId and semantic payload are reused for every retry. A definitive revision Conflict refreshes ExpectedRevision without changing the operation identity or payload. Pending/Unavailable is reconciled with GetTransactionStatus before any structure creation or compensation. Only Succeeded/AlreadyApplied permits the idempotent PlacementRequestId → StructureId commit. No second kit may be consumed for a duplicate placement. Compensation is permitted only after the kit commit is confirmed and structure creation is definitively failed; uncertain outcomes are never refunded speculatively.
+
+This makes the ShelterService consumer tuple explicit against InventoryService revision 1.4; it does not claim source implementation or owner approval.

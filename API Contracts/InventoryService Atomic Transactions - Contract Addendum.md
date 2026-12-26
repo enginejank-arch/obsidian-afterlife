@@ -97,3 +97,12 @@ Additional constraints:
 - Pending operation records survive normal per-match cleanup until a recovery owner has explicitly resolved or preserved the obligation.
 
 **Exact status tuple remains proposed:** `status, safeSnapshotOrNil, operationResultOrReason`. No implementation, tests or production approval are implied.
+
+
+## Canonical signature supersession note — 2026-12-26
+
+The five-argument `ApplyInventoryTransaction(player, operationId, expectedRevision, inputs, outputs)` shown in this historical addendum is an earlier sketch. The controlling proposed API is the seven-argument signature in [[InventoryService - API Contract]] revision 1.4:
+
+`ApplyInventoryTransaction(player, operationId, expectedRevision, inputs, outputs, sourceService, relatedContext)`
+
+Consumers must supply the stable source-service name and bounded related entity context. Preserve this addendum for its transaction semantics; do not call the shorter signature as a separate current API.

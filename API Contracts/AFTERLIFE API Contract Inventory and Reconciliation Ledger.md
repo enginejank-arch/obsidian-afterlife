@@ -112,3 +112,14 @@ The headers were reconciled to the later source-aligned dependency records. This
 - Keep every owner approval, reward value, disconnect policy, monetization catalog, PlaceId and implementation gate pending until explicitly authorized and evidenced.
 
 **Execution boundary:** contracts are design records. This ledger does not prove a service exists, is composed, passes tests, runs in Studio, or is published. No source code, tests, Studio sessions, playtests, asset imports or deployment were performed.
+
+
+## 7. Inventory transaction consumer crosswalk — Wave 8
+
+| Consumer | Stable operation identity | Canonical InventoryService call | Retry/commit boundary |
+|---|---|---|---|
+| ResourceService | server-generated CollectionOperationId | `ApplyInventoryTransaction(player, operationId, expectedRevision, {}, outputs, "ResourceService", {ResourceNodeId, CollectionGeneration})` | Same operation ID and output payload across retry; refresh only ExpectedRevision on definitive revision Conflict; node depletion commits only after Succeeded/AlreadyApplied. |
+| CraftingService | server-generated craft operation ID | `ApplyInventoryTransaction(player, operationId, expectedRevision, recipeInputs, recipeOutputs, "CraftingService", {RecipeId, RecipeVersion, CatalogVersion})` | One atomic input/output mutation; preview does not consume; same operation ID/payload reconciled on Pending/Unavailable. |
+| ShelterService | KitConsumeOperationId derived from PlacementRequestId | `ApplyInventoryTransaction(player, kitConsumeOperationId, expectedRevision, kitConsumeInputs, {}, "ShelterService", {PlacementRequestId, ReservationId, BuildableId, KitItemId})` | Consume exactly one BuildableKit; create/confirm one StructureId only after Succeeded/AlreadyApplied; no speculative compensation. |
+
+The old five-argument form remains in the standalone Atomic Transactions addendum and an earlier architecture sketch. Both are now explicitly marked historical/subordinate to InventoryService revision 1.4. Exact runtime call-site verification remains open because this pass reconciles contract documents, not implementation code.
