@@ -181,3 +181,9 @@ Current implementation status is unchanged. This review updated research/design 
 - [ ] MatchService reward retry exhaustion can leave an immutable pending outcome with no active timer or durable settlement recovery path.
 
 See STATIC-007 and STATIC-008 in 04 - Research/14 - Fresh Static Architecture Review.md.
+
+### New recovery designs authored
+- [x] Transfer Recovery State Machine contract: durable launch claims, crash ambiguity, partial arrival safety, and operator recovery.
+- [x] Reward Settlement Recovery contract: immutable outcomes and durable idempotent grants independent of match timers.
+
+These are design artifacts only; no source implementation or tests were performed.
