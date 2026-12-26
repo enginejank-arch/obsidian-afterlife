@@ -2,7 +2,7 @@
 
 **Audit date:** 26 December 2026  
 **Scope:** repository tree inventory, canonical index coverage and selected navigation integrity.  
-**Status:** structural/index and whole-vault Obsidian wiki-link resolution audits completed; full semantic review and ordinary Markdown URL/attachment validation remain open.  
+**Status:** structural/index, whole-vault Obsidian wiki-link and local Markdown-path audits completed; full semantic review and external URL reachability remain open.  
 **Authority:** factual snapshot of the vault repository at the commit recorded below.
 
 ## 1. Snapshot
@@ -51,7 +51,16 @@ Each collection's own README/index is excluded from its substantive document cou
 
 **Scope limitation:** this validates Obsidian `[[wiki links]]` against repository paths. It does not validate ordinary Markdown URLs, image embeds, attachments, PDF/file paths, remote URL reachability or semantic correctness of every linked statement.
 
-## 5. Canonicalization outcomes recorded in earlier passes
+## 5. Local Markdown path scan
+
+**Verified main at scan:** `ed8d4b8cdc2e4d7aad53db3916416cb716fad872`
+
+- Recursive local-destination scan covered all 300 Markdown documents.
+- Ordinary relative Markdown links and image destinations were checked against tracked repository paths.
+- **Result:** zero unresolved local relative destinations.
+- External URL reachability, remote image availability, Roblox asset availability, and semantic correctness of destinations were not tested.
+
+## 6. Canonicalization outcomes recorded in earlier passes
 
 - PR #5 established the portfolio → shared systems → games → Project 001 hierarchy.
 - PR #6 moved five early Project 001 documents into a named Legacy area, preserved their original content and compatibility stubs, and removed 61 duplicate Lua/Luau files from the vault.
@@ -62,7 +71,7 @@ Each collection's own README/index is excluded from its substantive document cou
 
 All substantive historical research, idea-bank and generated-asset brief documents were retained.
 
-## 6. Important truth boundaries
+## 7. Important truth boundaries
 
 - The four 1,000-entry idea/concept banks remain separate collections; similar themes do not establish item-level duplication.
 - Ranked audits are heuristic editorial triage, not measured preference, retention lift or revenue forecasts.
@@ -71,9 +80,9 @@ All substantive historical research, idea-bank and generated-asset brief documen
 - Static source reconciliation does not prove Studio execution, playtesting, runtime behavior or release readiness.
 - Project 001-specific contracts are not portfolio-wide shared systems.
 
-## 7. Remaining work
+## 8. Remaining work
 
-1. Validate ordinary Markdown URLs, image embeds, attachments, PDF/file paths and remote URL reachability. Obsidian wiki-link resolution across all Markdown documents is complete.
+1. Validate external URL reachability, remote images and Roblox asset IDs where current production decisions depend on them. Local Markdown paths and Obsidian wiki-link resolution across all Markdown documents are complete.
 2. Review every document for scope, lifecycle status, canonical subject, authority, date/version and next action.
 3. Compare overlapping architecture reconciliations and handoffs; preserve source evidence while identifying the current controlling note for each topic.
 4. Compare the four idea banks at item level only where a genuine deduplication decision would reduce maintenance without losing unique ideas.
