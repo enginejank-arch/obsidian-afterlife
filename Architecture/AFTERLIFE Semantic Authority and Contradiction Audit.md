@@ -215,3 +215,6 @@ No lease duration, retry limit, queue policy, retention value or owner approval 
 The full recursive link scan was interrupted by this merge: 64 of the prior 319 Markdown paths had been processed before the tree changed. Later batches ran against the 647-path tree and cannot be combined into a complete scan. The full scan remains open pending root/mirror authority classification.
 
 The sync commit is evidence that an ObsidianMultiSync process wrote a repository snapshot; it does not prove the local Obsidian app is fully synchronized, the vault is complete, or `.obsidian`/untracked attachments are represented.
+
+
+Post-merge validation note for SA-034: a targeted scan of nine Wave 10 root documents found 14 ambiguous basename wiki links caused by the nested mirror; no missing target was confirmed in that sample. The prior 1,052 targeted links across Waves 4–9 were checked before this merge and do not certify the merged tree. Full post-merge scan is pending path-authority confirmation.
