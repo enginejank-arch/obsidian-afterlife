@@ -96,6 +96,8 @@ Dated research notes are preserved as evidence snapshots. Prefer the latest synt
 
 ## 9. Dated evidence deltas and quality audits
 
+- [[Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence]]
+
 - [[Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta]]
 - [[Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]]
 - [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]]
