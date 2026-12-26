@@ -236,3 +236,8 @@ See [[2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] and [
 ## Environmental hazard owner reconciliation — 26 December 2026
 
 [[../API Contracts/MapHazardService - API Contract]] is the canonical proposed owner for weather regions, water levels, temporary route hazards, power/lighting interruptions and cleanup. ThreatService orchestrates an ability and routes environmental effects through MapHazardService.ApplyHazard; character effects route to CombatService and structure damage to ShelterService. Do not create a second MapHazardAdapter that owns environmental state. A thin adapter may translate an ability effect envelope, but MapHazardService remains the sole state owner.
+
+
+## Exact effect and participant tuple follow-on
+
+See [[2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] for exact ThreatService, CombatService, SurvivorStateService and EscapeCoordinator tuples and MatchService policy ownership. MapHazardService and ShelterService remain the environmental/structure effect owners.
