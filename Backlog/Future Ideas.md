@@ -111,3 +111,19 @@ These are deferred concepts, not approved V1 requirements. The current code esta
 - Match start success, complete roster arrival, match completion, reward settlement, and receipt grant reliability.
 
 These are design and research ideas, not promises about platform ranking or guaranteed growth.
+
+## Additional future ideas — discovery, safety, operations, and lifecycle
+
+- **Lifecycle cancellation token:** A shared generation token for MatchRuntimeService startup, delayed retries, and shutdown so a stale worker cannot start a match after teardown.
+- **Disconnect decision state machine:** Separate disconnect observation from policy decision pending/committed; make policy retries idempotent and visible.
+- **Lease-aware mutation guard:** Evaluate profile lease expiry at each DataStore transform invocation; capture no stale wall-clock value outside a yielding UpdateAsync operation.
+- **Durable cleanup journal:** Track objective/map local cleanup separately from durable role-history finalization, with retryable pending stages and operator visibility.
+- **Receipt exception console:** Show product ID, receipt deferral reason, player profile readiness, and retry age without exposing purchase secrets or private data.
+- **Creator asset provenance log:** Track source, creator permission, map/version, and claim accuracy for every thumbnail, icon, and social clip.
+- **Channel-specific share links:** Separate TikTok organic, creator collaborations, Roblox group/community, and other external sources; compare visits to first match and returns.
+- **Integrated-chat-safe tactical UI:** Use fixed Quick Words/pings and contextual HUD cues rather than custom radio/chat parsing.
+- **No-chat-content telemetry:** Measure channel use and action outcomes without storing player message text.
+- **Content quality release checklist:** Confirm custom thumbnail, accurate title/description, original icon, and real gameplay screenshots before public discovery.
+- **Creator consent registry:** Track permission for player likeness, voice, usernames, creator clips, and cross-platform reuse; default to no identifiable reuse without permission.
+
+These are deferred design concepts. They do not authorize implementation or testing.
