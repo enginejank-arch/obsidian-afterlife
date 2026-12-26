@@ -87,6 +87,11 @@ Do not delay Project 001 by inventing future games, and do not constrain future 
 - [[AFTERLIFE - Creative Production & Code Index]]
 - [[Research/00 - Deep Research Navigation]]
 
+## 6. Vault-wide review
+
+- [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] tracks the multi-lens review of all vault domains, remaining per-document dispositions and live-Obsidian completion gates.
+- Repository status and live Obsidian synchronization are separate facts. Current Git-tracked inventory is not a certification of local settings, attachments, canvases or untracked content.
+
 ## 7. Governance
 
 Preserve [[Always follow this rule no matter what]]. Owner approval remains required for changes to master rules, scope, unresolved policy decisions and production promotion. Research and assistant-generated proposals are not approvals.
