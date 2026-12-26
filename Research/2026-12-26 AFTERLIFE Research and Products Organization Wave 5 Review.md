@@ -73,3 +73,12 @@ The navigation now states six and explicitly warns that separate files do not pr
 - [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]]
 - [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]]
 - [[Architecture/AFTERLIFE Vault-Wide Review Workboard]]
+
+
+## 3A. Document-level sweep of all 54 generated asset-pack notes
+
+The Generated Asset Packs index contains 54 unique note links. Each linked note was fetched individually for a header and lifecycle-status sweep. The reviewed leads consistently describe design-only specifications, written briefs, proposals, or concept studies rather than finished production assets. The note-level status wording is not perfectly uniform, so the index's lifecycle warning remains necessary.
+
+Thirteen Animation Prototype pack notes describe editable animated SVG concept studies as saved in the vault. This is a more specific artifact state than a text-only brief, but it is still not a rigged Roblox animation, imported asset, tested runtime asset, or approved production deliverable. The exact SVG file inventory and per-file linkage were not verified in this pass; do not upgrade those notes to asset-existence or integration proof without checking the actual files.
+
+The 54-note sweep is not a per-item rights audit, item-level semantic deduplication, binary-file inventory, or full review of all 63 Products-domain documents. Those remain open.
