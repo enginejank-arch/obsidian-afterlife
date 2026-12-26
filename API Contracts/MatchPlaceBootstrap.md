@@ -433,3 +433,14 @@ See [[../API Contracts/ShutdownCoordinator - API Contract]] and [[../API Contrac
 Construct one shared MatchResultsRepository as the sole durable owner of the per-MatchId Result + RewardPlan + GrantDeliveryLedger + ReturnLedger aggregate. MatchResultsService, RewardService and ReturnToHubCoordinator receive the same repository instance through public methods. Do not construct a separate authoritative RewardOutboxRepository for the same grant facts in V1.
 
 MatchRecordRepository remains separate and owns initial lobby-to-match transfer records only. A ReturnTransferBackend (or explicitly approved generic transfer facade) handles server-side return teleport transport without owning result/reward/return persistence. Exact constructors and transfer methods require final contract approval before implementation.
+
+
+---
+
+## Result and return destination services — proposed revision 1.7
+
+**Status:** Proposed; owner approval pending.
+
+The complete MatchPlace graph must construct one MatchResultsRepository shared by MatchResultsService, RewardService and ReturnToHubCoordinator. It must also construct one ReturnTransferBackend transport adapter. LobbyPlace requires a separate ReturnArrivalService that validates return admission through the same MatchResultsRepository aggregate before LobbyService restores membership.
+
+MatchRecordRepository remains the initial lobby-to-match transfer owner only. MatchResultsRepository owns result/reward/return facts. No dual-writer or separate authoritative RewardOutboxRepository is allowed in the proposed V1 graph.
