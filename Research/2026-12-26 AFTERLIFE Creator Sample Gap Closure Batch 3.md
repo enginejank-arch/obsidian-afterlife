@@ -131,3 +131,8 @@ These are examples, not market-share estimates. View/like counts are retrieval-t
 - [ ] Repeat 7/30/90-day creator sample completed.
 
 No implementation, tests, Studio execution, playtests or deployment were performed.
+
+
+## Rainbow Friends follow-on
+
+See [[2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh]] for the current page snapshot, community-reported Nov 2026 UX/bug-fix notes, partial public activity and the older 2025 Maizen creator sample. Current 2026 creator coverage remains Unknown.
