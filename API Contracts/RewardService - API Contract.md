@@ -1,0 +1,110 @@
+# AFTERLIFE — RewardService API Contract
+
+**Version:** 1.0  
+**Status:** Proposed contract — implementation pending  
+**System:** Match Results / Progression  
+**Dependencies:** MatchService finalized result, PlayerDataService, EconomyService (proposed), Config
+
+## 1. Purpose and ownership
+
+RewardService calculates and requests match-earned progression grants from a finalized immutable MatchService result. It does not own purchase receipts, shop catalog, paid entitlements or match outcome calculation.
+
+EconomyService owns currency policy and durable currency mutations. PlayerDataService owns durable profile persistence. ReceiptHandler owns paid purchase receipt processing. RewardService must not register MarketplaceService.ProcessReceipt or reuse PurchaseId for match rewards.
+
+## 2. Reward principles
+
+- Reward participation and meaningful match contribution without encouraging griefing, stalling or exploitation.
+- Do not make paid purchases affect match reward eligibility.
+- Do not reward only the winning side so heavily that losing players feel their time was wasted.
+- Keep role-specific scoring comparable and explainable.
+- Avoid rewarding harmful behavior such as intentional disconnects, teammate sabotage or farming.
+- Exact amounts, caps and progression curves require separate balance approval.
+
+## 3. Finalized result input
+
+RewardService accepts only a server-authored immutable result containing MatchId, ResultVersion, MapId, result reason, winning side, player participation, finalized role, survivor escape state, objective contribution summary, match duration bucket and relevant validated events.
+
+It must reject client-submitted result payloads and mutable MatchService tables.
+
+## 4. Reward calculation
+
+Proposed categories:
+- Participation baseline.
+- Match completion.
+- Role-specific contribution.
+- Objective contribution.
+- Team support/rescue contribution.
+- Survivor escape or threat objective outcome.
+- First-time progression milestones where separately configured.
+
+Calculation is versioned by RewardDefinitionVersion. A result can be recalculated only under an explicit migration/recovery policy; it cannot silently change after grants are committed.
+
+## 5. Idempotent grant protocol
+
+Stable idempotency key: MatchId + UserId + RewardDefinitionVersion + RewardCategory.
+
+For each eligible player:
+1. Validate finalized result and player participation.
+2. Calculate bounded reward payload.
+3. Query durable grant status.
+4. If already granted, return AlreadyApplied.
+5. Submit the mutation through EconomyService/PlayerDataService public API.
+6. Persist grant status and result association.
+7. Return Succeeded only after durable confirmation.
+8. If outcome is uncertain, return Pending and reconcile; never issue a second grant with a new key.
+
+A player leaving before grant completion does not cancel the durable grant. A server shutdown preserves pending grant work for recovery.
+
+## 6. API proposal
+
+- RewardService.new(dependencies)
+- CalculateRewards(finalizedResult)
+- GrantMatchRewards(finalizedResult)
+- GetGrantStatus(matchId, userId, rewardDefinitionVersion)
+- ReconcilePendingGrants()
+- GetRewardSummary(matchId)
+- Destroy()
+
+The calculation API may be pure, but grant APIs must be durable and idempotent. Exact tuple shapes and profile transaction semantics require PlayerDataService reconciliation.
+
+## 7. Abuse and economy safety
+
+- Reject duplicate participants and malformed result fields.
+- Enforce per-match and per-user caps.
+- Never accept client score, contribution, currency or result claims.
+- Prevent replay across MatchIds.
+- Separate earned currency from purchased currency in ledger metadata.
+- Maintain a support-readable grant history without exposing private profile data.
+- Define rollback/refund behavior for erroneous grants before implementation.
+
+## 8. Analytics
+
+Record reward calculation version, source category, amount bucket, grant status, latency and stable reason code. Compare reward sources/sinks and player retention cohorts through Creator Analytics; do not infer retention from public competitor activity.
+
+## 9. Future verification requirements
+
+When later authorized: duplicate result delivery, duplicate grant retry, profile outage, player departure, server shutdown, malformed result, duplicate participant, reward cap, old definition migration, conflicting grant status and replayed MatchId.
+
+No testing or implementation was performed.
+
+## 10. Future ideas register
+
+- Role-specific contribution rubric reviewed for fairness.
+- Post-match breakdown explaining earned rewards.
+- Catch-up progression that avoids punishing missed days.
+- Mastery tracks that grant cosmetics and identity, not competitive power.
+- Seasonal reward track with transparent free/premium distinction only if approved.
+- Economy simulation before final values are chosen.
+
+## 11. Status
+
+- [x] Ownership split documented.
+- [x] Immutable result requirements documented.
+- [x] Idempotent grant key and recovery flow proposed.
+- [x] Abuse and analytics boundaries documented.
+- [ ] PlayerDataService and EconomyService APIs reconciled.
+- [ ] Reward definition and numeric balance approved.
+- [ ] Implementation and verification authorized.
+- [ ] Production approval.
+
+AFTERLIFE — Match-earned rewards are durable, explainable and never duplicated.
