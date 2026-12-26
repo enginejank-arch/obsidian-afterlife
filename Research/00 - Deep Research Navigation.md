@@ -258,3 +258,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P1 threat, combat, survivor state and individual escape exactness — 26 December 2026
 - [[Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] — reconciles Research/90 with Threat/Combat/Survivor/Escape/MatchService contracts; owner policy values remain open.
+
+
+## Consolidated owner decision register — 26 December 2026
+- [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] — decision IDs, proposed defaults, alternatives and consequences; explicit human approval required.
