@@ -140,3 +140,8 @@ Created [[Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cro
 ### P1 threat/combat/survivor/escape contract progress — 26 December 2026
 
 Added [[Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] and proposed contract addenda to ThreatService, CombatService/SurvivorStateService, EscapeCoordinator and MatchService. Ability/effect IDs and statuses are now normalized; canonical participant snapshots replace duplicate ActiveSurvivorCount; final objective remains ExtractionReady and individual Escaped is a separate state. Downed/revive, victory threshold and disconnect/rejoin policies remain owner-controlled.
+
+
+### Order 7 complete — consolidated owner decision brief
+
+Created [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] with 59 owner-only decisions, proposed defaults, alternatives and consequences. No owner decisions were made. Non-blocked research/design continues without waiting for approval; implementation and human playtesting remain closed.
