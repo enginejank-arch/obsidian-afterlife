@@ -218,3 +218,17 @@ Required ordering:
 Pre-start roster loss freezes match start. Recommended conservative default is to abort and return the locked roster; a reduced-roster continuation requires a new durable roster revision before match initialization. Never silently drop a departed player from the result or reward obligation.
 
 A reward batch is not complete merely because connected participants were granted. QueuedDurably and Applied remain distinct statuses.
+
+
+---
+
+## Policy-to-result integration — proposed revision 1.2 — 2026-12-26
+
+Research/87 defines the policy/result boundary:
+- MatchService consumes canonical participant snapshot and versioned SurvivorVictoryPolicy.
+- Pre-start abort becomes AbortedPreStart/AbortedNoContest with no normal win/loss/reward.
+- Infrastructure uncertainty remains Pending/RecoveryPending, not player forfeit.
+- AtLeastOneEscaped determines the team outcome, but each participant's individual outcome remains distinct.
+- Threat forfeit after approved disconnect grace can determine SurvivorVictory without falsely marking every survivor Escaped.
+- RewardPolicy calculates from the immutable finalized result; RewardService queues all eligible participant grants durably before return coordination.
+- QueuedDurably is not Applied.
