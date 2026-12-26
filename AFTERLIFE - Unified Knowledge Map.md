@@ -1,0 +1,122 @@
+# AFTERLIFE — Unified Portfolio Knowledge Map
+
+**Purpose:** identify the canonical authority for every portfolio, game, system, production and evidence domain.  
+**Portfolio:** AFTERLIFE · **First game:** Project 001 — AFTERLIFE  
+**Repositories:** `obsidian-afterlife` (knowledge) · `Afterlife` (Project 001 source)
+
+## 1. Portfolio hierarchy
+
+- [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]] — portfolio purpose, scope, governance and multi-game operating model.
+- [[Games/README - Game Portfolio]] — registered games and project IDs.
+- [[Shared Systems/README - Shared Systems Registry]] — reusable systems, maturity and adoption.
+- [[AFTERLIFE - Project Dashboard]] — current portfolio and Project 001 status.
+- [[00 - Vault Home]] — ordered navigation.
+
+## 2. Authority rules
+
+Use the following precedence:
+1. Explicit owner instruction/approved decision.
+2. Portfolio charter for portfolio-wide matters.
+3. Current approved game/system specification.
+4. Canonical system contract and architecture.
+5. Current committed source for implementation presence.
+6. Static audits for source/contract reconciliation.
+7. Research, proposals and historical documents as supporting evidence.
+
+### Truth labels
+
+| Label | Meaning |
+|---|---|
+| Owner-approved | Explicitly approved by the owner. |
+| Documented decision | Recorded decision; approval must be explicit. |
+| Proposed | Recommendation awaiting approval. |
+| Committed | Present in the named repository/ref. Not runtime proof. |
+| Statically reviewed | Source inspected; not runtime proof. |
+| Runtime-verified | Executed in the intended environment with recorded evidence. |
+| Unknown/unresolved | Missing, conflicting or awaiting decision. |
+
+Never infer owner approval, implementation, runtime success, monetization or production readiness from document volume or specificity.
+
+## 3. Cross-game shared systems
+
+Canonical registry: [[Shared Systems/README - Shared Systems Registry]].
+
+A shared system must have a stable ID, versioned contract, ownership, authority/security boundaries, dependencies, failure behavior, compatibility and adoption records. Every game explicitly adopts, configures, extends or declines each relevant system. A system's presence in the portfolio does not imply that every game uses it.
+
+Current shared-system registry entries SH-001–SH-007 are governance foundations or candidates. Candidate systems are not yet globally promoted implementations.
+
+## 4. Game portfolio
+
+### Project 001 — AFTERLIFE
+- Project home: [[Games/Project 001 - AFTERLIFE/README - Project 001]].
+- Specification index: [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]].
+- Shared-system adoption: [[Games/Project 001 - AFTERLIFE/Adopted Shared Systems]].
+- Decisions and risks: [[Games/Project 001 - AFTERLIFE/Decisions and Risks]].
+- Game design: [[02 - Game Design/README - Game Design]].
+- Technical architecture: [[Architecture/README - Architecture]].
+- API contracts: [[API Contracts/README - API Contracts]].
+- Owner decisions: [[Architecture/Design Reconciliation and Owner Decisions]].
+- Source: [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife).
+- Status: V1 incomplete; consult dashboard and latest source reconciliation.
+
+Future projects are registered under [[Games/README - Game Portfolio]].
+
+## 5. Project 001 system map
+
+| Domain | Canonical vault home | Source boundary |
+|---|---|---|
+| Lobby, matchmaking, match lifecycle, transfer | [[Architecture/README - Architecture]], [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] and [[API Contracts/README - API Contracts]] | Project 001 `src/` |
+| Persistence, profile leases, records, rewards | Architecture and API contract indexes | Project 001 `src/` |
+| Inventory, resources, crafting, shelter | API Contracts and current gameplay architecture | Implementation gaps remain |
+| Combat, survivor state, threat, objectives, escape | API Contracts and game design | Implementation gaps remain |
+| Results, reward delivery, return | API Contracts and lifecycle architecture | Implementation gaps remain |
+| Client, HUD, input, accessibility | [[Design/Client/README - Client Experience]] and [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]] | Prototype/design only unless integrated |
+| Maps, manifests, hazards and objective graphs | Architecture and asset catalogs | Authored runtime map assets incomplete |
+| Art and models | [[Art/README - Art and Models]] | Written specifications are not generated meshes |
+| Audio | [[Audio/README - Audio Design]] and [[Code/Audio/README - Audio Code]] | Prototype code remains distinct from runtime |
+| Products and monetization | [[Products/README - Products]], [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] and economy contracts | Empty catalogs/IDs in reviewed baseline |
+| Research and analytics | [[Research/00 - Deep Research Navigation]] and [[Research/00 - Research Authority and Evidence Map]] | Hypotheses are not measured private outcomes |
+
+## 6. Production and code
+
+- [[AFTERLIFE - Creative Production & Code Index]] — production taxonomy and lifecycle.
+- [[Art/README - Art and Models]] — models and visual assets.
+- [[Audio/README - Audio Design]] — sound design.
+- [[Design/Client/README - Client Experience]] — UI/HUD and accessibility.
+- [[Products/README - Products]] — candidate products and asset briefs.
+- [[Code/README - Code Vault]] — source-repository implementation/prototype boundary and vault-side code indexes.
+- [Project 001 source](https://github.com/enginejank-arch/Afterlife) — committed implementation.
+
+## 7. Research and evidence
+
+- [[Research/00 - Deep Research Navigation]] — research navigation.
+- [[Research/00 - Research Library Index]] — topic-level research index.
+- [[Research/README - Trend Intelligence Vault]] — market/platform/creator intelligence.
+- [[Research/Sources and Research Method]] — evidence provenance and interpretation.
+
+Research may inform proposals; it does not automatically change approved game design or shared-system contracts. Public activity proxies are not private retention cohorts.
+
+## 8. Historical and dated records
+
+Dated audits, checkpoints, reconciliations and research snapshots are preserved as evidence of what was known at that time. The latest relevant reconciliation should be used for current-state claims; older records remain useful for history but must not be presented as current truth when superseded.
+
+## 9. Vault-wide review and completion
+
+- [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] is the canonical workstream and completion-gate register for full-vault semantic, metadata, evidence, structural and live-Obsidian review.
+- A Git-tracked inventory is not proof that local Obsidian settings, attachments, canvases or synchronization are represented. Report repository and live-vault state separately.
+
+## 10. Conflict resolution
+
+When two documents disagree:
+1. Identify the exact disputed statement and scope (portfolio, shared system or game).
+2. Check owner approval and document date/status.
+3. Compare the canonical specification and current source.
+4. Record the conflict in [[Architecture/Design Reconciliation and Owner Decisions]] or the relevant game decision register.
+5. Update only the canonical document and navigation links that depend on it.
+6. Preserve historical records with a superseded/historical note where needed.
+
+
+## Vault canonicalization
+- [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] governs lifecycle labels, filing, duplication and historical preservation.
+- [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]] identifies preserved initial documents and unresolved conflicts.
+- Vault-side Lua/Luau duplicates were removed; [Project 001 runtime source](https://github.com/enginejank-arch/Afterlife/tree/main/src) and [prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes) remain the source locations.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+<title id="title">AFTERLIFE survivor short-climb transition study</title><desc id="desc">A survivor silhouette reaches, braces, rises over a ledge, and settles. Movement is presentation only and follows validated traversal.</desc>
+<rect width="720" height="420" rx="24" fill="#111923"/><path d="M40 295H285V230H480V330H680" fill="none" stroke="#718596" stroke-width="12" stroke-linejoin="round"/>
+<g fill="none" stroke="#dce6ed" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;24 -45;54 -65;70 -65;70 -65" keyTimes="0;.18;.42;.7;.85;1" dur="2.4s" repeatCount="indefinite"/><circle cx="190" cy="205" r="20" fill="#dce6ed"/><path d="M190 230L190 278L160 312M190 278L222 310M190 244L245 225L280 225M190 245L150 267"/></g></g>
+<path d="M40 350H680" stroke="#536273" stroke-width="2"/><text x="38" y="52" fill="#a9c4d8" font-family="sans-serif" font-size="19" letter-spacing="3">SHORT CLIMB / REACH • BRACE • RISE • SETTLE</text><text x="38" y="386" fill="#91a2b2" font-family="sans-serif" font-size="15">Traversal permission, displacement and collision remain movement-owned.</text></svg>

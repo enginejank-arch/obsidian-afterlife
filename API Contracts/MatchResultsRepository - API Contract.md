@@ -1,0 +1,258 @@
+# AFTERLIFE — MatchResultsRepository API Contract
+
+**Version:** 1.0  
+**Status:** Proposed contract — owner approval pending; implementation pending  
+**System:** Immutable Match Result / Reward Plan / Grant Delivery / Return Ledger  
+**Execution boundary:** Design only. No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting.
+
+## 1. Purpose
+
+MatchResultsRepository is the sole durable writer for one per-MatchId result aggregate. The aggregate contains:
+1. immutable Result;
+2. immutable RewardPlan/grant envelopes;
+3. mutable per-participant GrantDeliveryLedger;
+4. mutable per-participant ReturnLedger;
+5. monotonic RecordRevision.
+
+MatchResultsService, RewardService and ReturnToHubCoordinator are orchestrators. They do not create separate competing durable writers for the same result/grant/return facts.
+
+MatchRecordRepository remains the sole durable owner of initial LobbyPlace-to-MatchPlace transfer records. It does not own match results, reward delivery or return obligations.
+
+## 2. Ownership
+
+MatchResultsRepository owns:
+- aggregate DataStore name/scope/key configuration;
+- Result/RewardPlan/GrantDeliveryLedger/ReturnLedger schema;
+- Result fingerprint and immutable result enforcement;
+- per-MatchId RecordRevision;
+- concurrency-safe state transitions;
+- claim/replay/idempotency rules;
+- schema migration and retention/archive interfaces;
+- recovery reads and reconciliation.
+
+It does not:
+- determine match outcome or winner;
+- calculate reward values;
+- write player profiles;
+- own purchase receipts;
+- call TeleportAsync;
+- own LobbyService membership or private party policy;
+- expose private aggregate fields to clients.
+
+## 3. Aggregate identity and schema
+
+Proposed key identity: one record per MatchId using a configured, collision-safe key builder. Exact store name, scope and prefix are configuration/owner decisions and are not invented here.
+
+Required aggregate envelope:
+- SchemaVersion;
+- MatchId;
+- RecordRevision;
+- CreatedAt/UpdatedAt;
+- Result subrecord;
+- RewardPlan subrecord;
+- GrantDeliveryLedger keyed by GrantId;
+- ReturnLedger keyed by UserId/ReturnId;
+- archive/recovery metadata where approved.
+
+### Immutable Result
+
+- ResultId and ResultRevision;
+- ResultFingerprint;
+- MatchId and initial TransferId;
+- locked RosterRevision and complete participant list;
+- MapId/MapVersion and MatchConfigVersion;
+- StartedAt/EndedAt/duration summary;
+- Outcome/OutcomeReason;
+- WinnerPolicyVersion and DisconnectPolicyVersion;
+- RewardDefinitionVersion;
+- participant states, role, escape/disconnect/forfeit/eligibility and validated contribution summary.
+
+Result is immutable after Finalized. Corrections require a separate audited versioned correction record.
+
+### Immutable RewardPlan
+
+Contains one canonical grant envelope per eligible participant:
+- GrantId;
+- UserId;
+- RewardDefinitionVersion;
+- canonical GrantPayload;
+- PayloadFingerprint;
+- eligibility reason and source references.
+
+RewardPlan is committed in the same aggregate UpdateAsync as Result. A result cannot be considered Finalized unless its complete RewardPlan is durable.
+
+### GrantDeliveryLedger
+
+Each entry includes:
+- GrantId/UserId/PayloadFingerprint;
+- Pending/Claimed/Applying/Applied/Conflict/RecoveryRequired;
+- claim identity/generation/expiry if approved;
+- attempt count, last attempt/reason;
+- applied profile revision and timestamps.
+
+PlanDurable means the immutable Result and complete RewardPlan are stored. It is not Applied.
+
+### ReturnLedger
+
+Each participant entry includes:
+- ReturnId, ResultId, MatchId, UserId;
+- target destination policy version;
+- ReturnAttemptId, attempt count and claim identity;
+- Pending/Claimed/TeleportRequested/ArrivalVerified/Completed/Failed/Disconnected/RecoveryRequired;
+- destination lobby/server identity and timestamps;
+- sanitized reason code and RecordRevision.
+
+One participant's return failure does not mark other participants returned.
+
+## 4. Public API proposal
+
+### Result finalization
+
+FinalizeResult(resultCandidate, rewardPlan, operationId, expectedRevision):
+- Finalized, aggregateSnapshot, nil
+- AlreadyFinalized, aggregateSnapshot, nil
+- Pending, nil, reason
+- Conflict, nil, reason
+- Invalid, nil, reason
+- Unavailable, nil, reason
+
+Same ResultId + same canonical ResultFingerprint/RewardPlan fingerprint returns AlreadyFinalized. Same identity with a different fingerprint returns Conflict. Finalized Result/RewardPlan are immutable.
+
+GetResult(matchId):
+- Found, aggregateSnapshot, nil
+- NotFound, nil, reason only after authoritative absence
+- Pending, nil, reason
+- UnsupportedSchema, nil, reason
+- Unavailable, nil, reason
+
+### Grant delivery
+
+ClaimGrant(matchId, grantId, claimIdentity, expectedRevision):
+- Claimed, grantSnapshot, nil
+- AlreadyClaimed, grantSnapshot, nil
+- Applied, grantSnapshot, nil
+- Conflict, nil, reason
+- Pending, nil, reason
+- Unavailable, nil, reason
+
+MarkGrantApplied(matchId, grantId, claimIdentity, profileRevision, expectedRevision):
+- Applied, grantSnapshot, nil
+- AlreadyApplied, grantSnapshot, nil
+- Conflict, nil, reason
+- Pending, nil, reason
+- Unavailable, nil, reason
+
+MarkGrantConflict(matchId, grantId, reasonCode, expectedRevision):
+- Conflict, grantSnapshot, nil
+- AlreadyConflict, grantSnapshot, nil
+- Pending, nil, reason
+- Unavailable, nil, reason
+
+### Return ledger
+
+CreateReturnObligations(matchId, returnPolicyVersion, expectedRevision):
+- Created, returnSnapshots, nil
+- AlreadyCreated, returnSnapshots, nil
+- Pending, nil, reason
+- Conflict, nil, reason
+- Unavailable, nil, reason
+
+ClaimReturn(matchId, userId, returnAttemptId, claimIdentity, expectedRevision):
+- Claimed, returnSnapshot, nil
+- AlreadyClaimed, returnSnapshot, nil
+- Completed, returnSnapshot, nil
+- Conflict, nil, reason
+- Pending, nil, reason
+- Unavailable, nil, reason
+
+RecordReturnArrival(matchId, userId, returnAttemptId, arrivalContext, expectedRevision):
+- Completed, returnSnapshot, nil
+- AlreadyCompleted, returnSnapshot, nil
+- Conflict, nil, reason
+- Pending, nil, reason
+- Unavailable, nil, reason
+
+RecordReturnFailure(matchId, userId, returnAttemptId, failureClass, expectedRevision):
+- Failed, returnSnapshot, nil
+- RetryEligible, returnSnapshot, nil
+- Conflict, nil, reason
+- Pending, nil, reason
+- Unavailable, nil, reason
+
+ReconcileAggregate(matchId):
+- Reconciled, summary, nil
+- Pending, summaryOrNil, reason
+- RecoveryRequired, summaryOrNil, reason
+- Unavailable, nil, reason
+
+Exact signatures/tuple syntax must be normalized before implementation. These are conceptual contract results, not implemented methods.
+
+## 5. Atomicity and UpdateAsync rules
+
+Result + RewardPlan must be committed atomically in one aggregate key. GrantDeliveryLedger and ReturnLedger mutations update that same aggregate under expected RecordRevision.
+
+- UpdateAsync transform is deterministic, non-yielding and side-effect-free.
+- It may be invoked multiple times.
+- No events, analytics, teleports or external writes occur inside the transform.
+- RecordRevision increments once per committed logical transition.
+- Same operation ID + same payload returns the original result.
+- Same operation ID + changed payload returns Conflict.
+- Unknown write outcome remains Pending until cache-bypassing verification or stable-ID replay.
+- All local operations for one MatchId use one FIFO queue; retries remain in the same queue item.
+- DataStore does not provide cross-key transactions; no cross-key atomicity is claimed.
+
+## 6. Two-ledger profile grant protocol
+
+MatchResultsRepository and PlayerDataService are separate keys. Profile application is a replay-safe two-ledger protocol:
+1. Claim GrantId in this repository.
+2. Require a current authorized PlayerDataService profile lease.
+3. Call PlayerDataService.ApplyDurableRewardGrant(player, envelope).
+4. PlayerDataService atomically commits profile delta + GrantId/fingerprint tombstone.
+5. Mark GrantDeliveryLedger Applied only after profile confirmation.
+6. If the result-ledger update is uncertain, replay same GrantId/fingerprint; profile returns AlreadyApplied.
+7. If the profile grant payload conflicts, mark Conflict and require support recovery.
+
+No bare UserId profile mutation after departure.
+
+## 7. Return transport boundary
+
+This repository records return obligations and verified arrival outcomes; it never calls TeleportAsync. ReturnToHubCoordinator owns orchestration. A separate ReturnTransferBackend or approved generic transfer facade performs server-side teleport transport and reports attempt-correlated outcomes. Lobby arrival verifies ReturnId/ResultId/UserId and durable aggregate state.
+
+Exact return destination, private-party continuity, fallback behavior and retry/grace policy remain owner decisions.
+
+## 8. Failure, retention and privacy
+
+- Pending/Unavailable is not failure.
+- Never delete Pending/Claimed/Applying/Conflict/RecoveryRequired obligations.
+- Applied tombstones cannot be pruned while any result/archive/support/retry can replay the same GrantId.
+- Result retention, correction history, grant replay horizon and return history require owner approval.
+- Store minimum identifiers/state; no chat, full profile, raw positions, credentials or secret tokens.
+- Support snapshots are sanitized and access-controlled.
+
+## 9. Shutdown
+
+ShutdownCoordinator freezes new aggregate mutations, preserves result/plan/ledgers, drains accepted operations within an approved budget and leaves unresolved grants/returns durable. It never marks obligations complete because the server is shutting down.
+
+## 10. Future ideas
+
+- Aggregate revision diff viewer.
+- Result/RewardPlan/Grant/Return integrity manifest.
+- Recovery command that replays the same ResultId/GrantId/ReturnId.
+- Per-MatchId aggregate size budget and archive manifest.
+- Participant-facing reward and return status projection.
+
+## 11. Status
+
+- [x] Unified per-MatchId aggregate model proposed.
+- [x] Immutable Result + RewardPlan atomic commit specified.
+- [x] GrantDeliveryLedger and profile fingerprint handshake specified.
+- [x] Per-player ReturnLedger specified.
+- [x] MatchRecordRepository boundary separated.
+- [x] Return transport adapter boundary identified.
+- [ ] Owner approval of aggregate ownership and key/schema.
+- [ ] MatchResults/Reward/Return contracts reconciled.
+- [ ] Retention and correction policy approved.
+- [ ] Source implementation separately authorized.
+- [ ] Verification separately authorized.
+
+No implementation or tests were performed.

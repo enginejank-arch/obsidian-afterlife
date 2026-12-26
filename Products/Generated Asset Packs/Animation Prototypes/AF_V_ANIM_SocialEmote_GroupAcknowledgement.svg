@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="t d">
+<title id="t">AFTERLIFE social emote and group pose study</title><desc id="d">Three abstract survivor silhouettes perform a brief greeting, acknowledgement and stable group pose. Presentation-only storyboard.</desc>
+<rect width="720" height="420" rx="24" fill="#111923"/><path d="M36 330H684" stroke="#536273" stroke-width="3"/>
+<g fill="#d5e0e8" stroke="#d5e0e8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(210 0)"><circle cx="0" cy="135" r="24"/><path d="M0 166V255M0 190L-35 220M0 190L38 174M0 255L-25 322M0 255L25 322" fill="none"/><path d="M38 174L52 138" fill="none"><animateTransform attributeName="transform" type="rotate" values="0 38 174;-28 38 174;0 38 174" dur="1.6s" repeatCount="indefinite"/></path></g>
+<g transform="translate(360 0)"><circle cx="0" cy="135" r="24"/><path d="M0 166V255M0 190L-38 174M0 190L38 174M0 255L-25 322M0 255L25 322" fill="none"/><path d="M-38 174L-52 145" fill="none"><animateTransform attributeName="transform" type="rotate" values="0 -38 174;20 -38 174;0 -38 174" dur="1.6s" repeatCount="indefinite"/></path></g>
+<g transform="translate(510 0)"><circle cx="0" cy="135" r="24"/><path d="M0 166V255M0 190L-38 174M0 190L38 174M0 255L-25 322M0 255L25 322" fill="none"/></g></g>
+<text x="36" y="52" fill="#a9c4d8" font-family="sans-serif" font-size="19" letter-spacing="3">SOCIAL ACKNOWLEDGEMENT / LOOP STUDY</text><text x="36" y="382" fill="#91a2b2" font-family="sans-serif" font-size="15">Gesture is optional, brief, interruptible; gameplay input always wins.</text></svg>

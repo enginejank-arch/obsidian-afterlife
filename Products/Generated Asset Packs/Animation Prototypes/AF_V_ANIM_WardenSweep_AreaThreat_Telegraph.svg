@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" aria-labelledby="t d"><title id="t">AFTERLIFE Warden sweep area-threat telegraph</title><desc id="d">A four-stage visual sequence depicts a readable windup, committed sweep pose, follow-through and recovery. It does not define hit timing or hit area.</desc><style>
+.bg{fill:#121a20}.panel{fill:#1c282f;stroke:#52636a;stroke-width:2}.warden{fill:#9eaaa5;stroke:#e1e6dc;stroke-width:2;stroke-linejoin:round}.arm{stroke:#9eaaa5;stroke-width:13;stroke-linecap:round;fill:none}.arc{stroke:#d8bd87;stroke-width:4;fill:none;stroke-dasharray:8 7;opacity:.8}.floor{stroke:#7d8b8e;stroke-width:2}.heading{fill:#e2c58c;font:bold 14px sans-serif;letter-spacing:1.5px}.note{fill:#aab7b5;font:12px sans-serif}
+.wind{transform-origin:85px 230px;animation:wind 3.6s ease-in-out infinite}.sweep{transform-origin:265px 230px;animation:sweep 3.6s ease-in-out infinite}.follow{transform-origin:445px 230px;animation:follow 3.6s ease-in-out infinite}.recover{transform-origin:625px 230px;animation:recover 3.6s ease-in-out infinite}
+@keyframes wind{0%,12%,100%{transform:rotate(0)}28%,40%{transform:rotate(-18deg)}}
+@keyframes sweep{0%,28%{transform:rotate(-20deg)}45%,60%{transform:rotate(32deg)}100%{transform:rotate(0)}}
+@keyframes follow{0%,45%{transform:rotate(30deg)}62%,76%{transform:rotate(8deg)}100%{transform:rotate(0)}}
+@keyframes recover{0%,62%{transform:translateY(5px) rotate(5deg)}80%,100%{transform:translateY(0) rotate(0)}}
+</style><rect class="bg" width="720" height="390"/><text class="heading" x="24" y="32">WARDEN SWEEP • TELEGRAPH / COMMIT / RECOVER</text>
+<g><rect class="panel" x="18" y="52" width="164" height="285" rx="9"/><rect class="panel" x="194" y="52" width="164" height="285" rx="9"/><rect class="panel" x="370" y="52" width="164" height="285" rx="9"/><rect class="panel" x="546" y="52" width="156" height="285" rx="9"/></g>
+<g class="wind"><circle class="warden" cx="85" cy="145" r="16"/><path class="warden" d="M67 165L103 165 113 235 85 252 57 235Z"/><path class="arm" d="M68 180L45 218M102 180L120 204M68 240L57 290M102 240L113 290"/></g><path class="arc" d="M111 170Q150 190 145 245"/>
+<g class="sweep"><circle class="warden" cx="265" cy="145" r="16"/><path class="warden" d="M247 165L283 165 293 235 265 252 237 235Z"/><path class="arm" d="M248 180L225 205M282 180L318 214M248 240L237 290M282 240L293 290"/></g><path class="arc" d="M245 205Q300 250 340 180"/>
+<g class="follow"><circle class="warden" cx="445" cy="145" r="16"/><path class="warden" d="M427 165L463 165 473 235 445 252 417 235Z"/><path class="arm" d="M428 180L408 214M462 180L492 235M428 240L417 290M462 240L473 290"/></g>
+<g class="recover"><circle class="warden" cx="625" cy="145" r="16"/><path class="warden" d="M607 165L643 165 653 235 625 252 597 235Z"/><path class="arm" d="M608 180L588 215M642 180L662 215M608 240L597 290M642 240L653 290"/></g>
+<path class="floor" d="M28 300H172M204 300H348M380 300H524M556 300H692"/>
+<text class="heading" x="36" y="80">WINDUP</text><text class="heading" x="218" y="80">SWEEP</text><text class="heading" x="391" y="80">FOLLOW</text><text class="heading" x="567" y="80">RECOVER</text>
+<text class="note" x="24" y="370">Hitbox, active frames, damage and interruption windows must come from approved combat data.</text></svg>

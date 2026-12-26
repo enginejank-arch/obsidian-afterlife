@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="t d">
+<title id="t">AFTERLIFE shelter stress and repair states</title><desc id="d">A modular shelter wall transitions from stable to stressed, damaged, repair activity, and stable recovery.</desc>
+<style>
+.bg{fill:#111923}.panel{fill:#243342;stroke:#9eb2c2;stroke-width:5}.beam{stroke:#d5b98b;stroke-width:13;stroke-linecap:round;fill:none}.crack{stroke:#e7a45d;stroke-width:4;fill:none;stroke-dasharray:60;stroke-dashoffset:60;animation:crack 8s ease-in-out infinite}.brace{stroke:#7cc6a5;stroke-width:10;stroke-linecap:round;stroke-dasharray:150;stroke-dashoffset:150;animation:brace 8s ease-in-out infinite}.lamp{fill:#f0cf78;animation:lamp 8s linear infinite}.label{fill:#e9f0f5;font:18px sans-serif}.small{fill:#aabac7;font:13px sans-serif}
+@keyframes crack{0%,20%{stroke-dashoffset:60;opacity:0}35%,48%{stroke-dashoffset:0;opacity:1}60%,100%{opacity:0}}
+@keyframes brace{0%,55%{stroke-dashoffset:150;opacity:0}68%,86%{stroke-dashoffset:0;opacity:1}100%{opacity:.3}}
+@keyframes lamp{0%,18%{opacity:1}25%,52%{opacity:.25}62%,100%{opacity:1}}
+</style>
+<rect class="bg" width="720" height="420" rx="22"/><text class="label" x="34" y="42">SHELTER CONDITION STUDY</text>
+<path class="panel" d="M170 315V155L360 65 550 155V315Z"/><path class="beam" d="M170 155L360 65 550 155M210 315V174L360 104 510 174V315M170 315H550"/>
+<path class="beam" d="M260 315V150M460 315V150" opacity=".55"/><circle class="lamp" cx="360" cy="143" r="13"/>
+<path class="crack" d="M420 178l-18 28 19 12-24 34 13 20"/><path class="brace" d="M405 170L510 290M510 170L405 290"/>
+<text class="small" x="36" y="365">Stable → stress → damage → repair → stable</text><text class="small" x="36" y="389">Presentation only. Durability and repair completion remain service-owned.</text>
+</svg>

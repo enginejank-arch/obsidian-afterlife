@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" aria-labelledby="t d"><title id="t">AFTERLIFE survivor traversal transitions</title><desc id="d">Three panels show a survivor jumping, vaulting a low obstacle, and landing from a short drop. The motion is illustrative and has no gameplay authority.</desc><style>
+.bg{fill:#121a20}.panel{fill:#1c282f;stroke:#52636a;stroke-width:2}.floor{stroke:#859397;stroke-width:3}.body{fill:#d5ddd6;stroke:#f0f1e9;stroke-width:2;stroke-linejoin:round}.limb{stroke:#d5ddd6;stroke-width:10;stroke-linecap:round;fill:none}.accent{stroke:#d8bd87;stroke-width:3;fill:none;stroke-dasharray:5 7}.heading{fill:#e2c58c;font:bold 14px sans-serif;letter-spacing:2px}.small{fill:#aab7b5;font:12px sans-serif}
+.jump{transform-origin:110px 245px;animation:jump 3.8s ease-in-out infinite}.vault{transform-origin:355px 235px;animation:vault 3.8s ease-in-out infinite}.land{transform-origin:600px 250px;animation:land 3.8s ease-in-out infinite}
+@keyframes jump{0%,12%{transform:translateY(0)}35%,56%{transform:translateY(-48px)}78%,100%{transform:translateY(0)}}
+@keyframes vault{0%,12%{transform:translate(0,0) rotate(0)}35%,58%{transform:translate(35px,-32px) rotate(18deg)}78%,100%{transform:translate(0,0) rotate(0)}}
+@keyframes land{0%,12%{transform:translateY(-28px)}32%,54%{transform:translateY(0) scaleY(.88)}78%,100%{transform:translateY(0) scaleY(1)}}
+</style><rect class="bg" width="720" height="390"/><text class="heading" x="26" y="32">SURVIVOR TRAVERSAL • TRANSITION STUDIES</text>
+<rect class="panel" x="20" y="52" width="215" height="290" rx="10"/><rect class="panel" x="252" y="52" width="215" height="290" rx="10"/><rect class="panel" x="484" y="52" width="215" height="290" rx="10"/>
+<text class="heading" x="38" y="80">01 / JUMP</text><path class="floor" d="M35 292H220"/><path class="accent" d="M75 270Q115 145 170 270"/>
+<g class="jump"><circle class="body" cx="110" cy="195" r="13"/><path class="body" d="M99 210L121 210 127 248 108 258 92 244Z"/><path class="limb" d="M99 219L81 234M120 218L138 203M101 250L88 270M119 250L135 265"/></g>
+<text class="heading" x="270" y="80">02 / VAULT</text><path class="floor" d="M267 292H452"/><rect x="350" y="245" width="78" height="47" fill="#697a78" stroke="#b6c2b8" stroke-width="2"/><path class="accent" d="M300 270Q365 160 430 245"/>
+<g class="vault"><circle class="body" cx="325" cy="198" r="13"/><path class="body" d="M314 213L336 213 343 248 325 258 307 244Z"/><path class="limb" d="M315 222L344 238M335 220L356 207M316 246L300 263M337 246L354 259"/></g>
+<text class="heading" x="502" y="80">03 / DROP LAND</text><path class="floor" d="M499 292H684"/><path class="accent" d="M555 190V265M545 255L555 268 565 255"/>
+<g class="land"><circle class="body" cx="600" cy="210" r="13"/><path class="body" d="M589 225L611 225 618 258 600 268 582 254Z"/><path class="limb" d="M590 234L573 250M610 234L627 250M590 257L574 274M610 257L626 274"/></g>
+<text class="small" x="28" y="370">Root motion, collision, stamina, fall damage and traversal permission remain gameplay-service owned.</text></svg>
