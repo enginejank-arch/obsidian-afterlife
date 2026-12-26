@@ -175,3 +175,10 @@ New design blockers:
 - INTERACTION-001: ObjectiveService requires trusted adapters; no tracked adapter implementation exists. Proximity, LOS, tool/resource, phase, cooldown, and server-derived progress must be validated before calling UpdateProgress.
 
 Research/40 specifies the proposed manifest, spawn, graph, resource/shelter, and trust boundaries. The proposed 64-node / 128-edge / 8-fan-in / 16-depth ceilings are draft content guardrails only, not approved performance limits. No map assets, validator, source code, or runtime integration were created.
+
+
+## Transfer state monotonicity addendum — Wave 25
+
+Reviewed MatchBackend blob `d4d8e581b1ebe3cde596a06b159c9cc747c73732`, MatchCoordinator blob `f920868092cd3fde3b323773463f258792b4d814`, and MatchArrivalService blob `d1b75d94b0f9542351466e307cba886d647515c4` at game main `f35faf6f6b5dda50278cda1ff324f2f659c45b1b`.
+
+TRANSFER-007: TeleportAsync exception paths can set the transfer State to Pending when StartToken matches without checking if all arrivals already made the record Completed. Require monotonic terminal state and per-attempt dispatch outcomes. Refined TRANSFER-002/003/006 and ARRIVAL-002 with unique retry claim tokens/generations, ambiguity-safe dispatch, arrival precedence, durable recovery discovery, and post-yield generation checks. See Research/42 and MatchBackend Transfer Recovery API Contract v1. No source edits or runtime validation.
