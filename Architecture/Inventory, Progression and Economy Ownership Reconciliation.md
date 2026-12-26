@@ -79,9 +79,9 @@ The profile may retain bounded audit references, but it must not grow an unbound
 
 InventoryService 1.0 currently exposes AddItem, RemoveItem, TransferItem and UseItem. It requires atomic mutations in principle, but it does not define an operation ID, expected revision, durable-in-memory operation record, or a single atomic multi-input/multi-output transaction method.
 
-CraftingService explicitly proposes an atomic operation equivalent to:
+CraftingService's earlier short-form sketch is superseded by the canonical seven-argument InventoryService revision 1.4. The current cross-domain operation is:
 
-`ApplyInventoryTransaction(player, operationId, expectedRevision, inputs, outputs)`
+`ApplyInventoryTransaction(player, operationId, expectedRevision, inputs, outputs, sourceService, relatedContext)`
 
 ResourceService requires an idempotent item grant after claiming a node. ShelterService requires a safe craft-to-placement handoff and compensation semantics.
 
@@ -235,3 +235,6 @@ These are proposals for later evaluation. Preserve existing ideas elsewhere in t
 - [ ] Production approval.
 
 AFTERLIFE — Every mutation has one owner, one identity and one recoverable outcome.
+
+
+The seven-argument envelope is now used by the ResourceService and CraftingService contracts. ShelterService revision 1.5 defines the BuildableKit consume call with its own stable KitConsumeOperationId, `sourceService="ShelterService"` and bounded placement context. The old five-argument sketch in this document and the standalone atomic-transactions addendum is historical only. Source implementation still needs to be checked against this proposed API.
