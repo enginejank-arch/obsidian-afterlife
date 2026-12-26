@@ -107,3 +107,9 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P1 client remote protocol and screen-state reconciliation — 26 December 2026
 - [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] — exact request/response/snapshot envelopes, request identity, recovery semantics, 17 screens and accessibility parity. Design only.
+
+
+## P1 trusted interaction and communication services — 26 December 2026
+- [[API Contracts/TrustedInteractionAdapter - API Contract]] — validated client/world interaction boundary.
+- [[API Contracts/MapHazardService - API Contract]] — environmental state ownership.
+- [[API Contracts/PingService - API Contract]] — voice-independent team communication.
