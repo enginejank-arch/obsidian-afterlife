@@ -4,6 +4,8 @@ This is the full topical inventory of research records. For a short decision-ori
 
 ## How to read this corpus
 
+For canonical reading order, evidence ownership, current synthesis and superseded research snapshots, start with [[Research/00 - Research Authority and Evidence Map]].
+
 - Research informs decisions; it does not approve requirements, implementation or monetization.
 - Each dated refresh is an evidence snapshot. Prefer the newest applicable source for current claims, but retain older records for provenance.
 - Verified platform facts, observed public proxies, inference, hypothesis and unknown/private data must remain distinct.

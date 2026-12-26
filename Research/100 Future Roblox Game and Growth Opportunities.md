@@ -1,4 +1,6 @@
 # 100 Future Roblox Game and Growth Opportunities
+
+**Scope:** Portfolio-wide future-game opportunity exploration, not Project 001 requirements or approved commitments.
 **Forecast horizon:** 2027–2030  
 **Purpose:** A ranked-by-theme idea bank for prototypes, trend monitoring, and market tests. These are hypotheses, not predictions of guaranteed hits.
 

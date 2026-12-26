@@ -1,5 +1,8 @@
 # 2026-12-26 — Visual, Audio, Product and Retention Deep Research Expansion
 
+> **Lifecycle:** Earlier broad expansion synthesis. Use [[Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]] for the current decision-oriented synthesis and [[Research/2026-12-26 AFTERLIFE Visual Audio Ranking Integrity and Product Promotion Re-Audit]] for candidate promotion/ranking constraints. Preserve this document's unique evidence and design notes.
+
+
 **Status:** research synthesis and curated proposals; not production approval.  
 **Research date:** 26 December 2026.  
 **Project:** AFTERLIFE, Roblox asymmetric multiplayer survival horror.  

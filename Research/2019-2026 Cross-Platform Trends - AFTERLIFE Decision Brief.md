@@ -1,5 +1,8 @@
 # 2019–2026 Platform Trend Evidence: AFTERLIFE Decision Brief
 
+> **Lifecycle:** Earlier decision brief; preserve as a dated interpretation. Use [[Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] plus the newest official-source deltas for current decisions.
+
+
 **Updated:** 26 December 2026  
 **Scope:** Roblox, YouTube and TikTok gaming signals, with emphasis on horror, social play, discovery, creator culture, visuals/audio and durable retention.  
 **Purpose:** concise decision-ready synthesis; this is not a claim that views or peak concurrency equal retention.

@@ -1,4 +1,7 @@
 # Player Retention Intelligence - Metrics and Playbook
+
+> **Lifecycle:** Supporting historical playbook. Use [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] for canonical current metric definitions and measurement design, [[Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]] for public evidence ledger entries, and [[Research/Retention Data Dictionary and Instrumentation Blueprint]] for event/data fields.
+
 **Scope:** Roblox player retention, public signals, measurement, and design levers.
 
 ## 1. What retention means
