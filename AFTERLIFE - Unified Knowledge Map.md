@@ -476,3 +476,8 @@ Research/99 and Design/Operations/V1ReadinessGate.md consolidate the ordered G0�
 
 ### Vault-side audio prototype
 Audio/AFTERLIFEAudioController.lua is a vault-only Luau prototype, not in the game source/Rojo. Static findings are recorded in Audio/AFTERLIFE Audio Controller Prototype Review.md and Research/100. No audio assets or runtime integration exist.
+
+
+## Latest continuation checkpoint — 2026-12-26
+
+- [[2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation]] — authoritative latest source/Vault static checkpoint and dependency-ordered continuation queue. Source code is read-only evidence during the current design-only phase. No runtime readiness is implied.
