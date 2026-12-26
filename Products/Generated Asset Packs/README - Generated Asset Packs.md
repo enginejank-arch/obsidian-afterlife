@@ -11,6 +11,7 @@
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 007]]
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 008]]
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 009]]
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Core Threat Readability and Warden Silhouette Asset Pack Batch 017]] — six P0/P1 visual/model specifications for Warden silhouette, threat-phase pose readability, telegraph punctuation, map composition, reduced-effects parity and cosmetic silhouette compatibility.
 
 ## 3D model families
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Character Model Generation Batch 004]]
