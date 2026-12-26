@@ -435,3 +435,18 @@ All are design requirements only. No source implementation, tests, or playtestin
 - **Monetization trust filter:** consider direct cosmetics and emotes only after operational V1; exclude pay-to-win, manipulative scarcity, distress prompts, and paid accessibility.
 
 All proposals remain unapproved and design-only.
+
+
+## Wave 23 — Map content and interaction architecture ideas (deferred)
+
+- [ ] Define a versioned map manifest and immutable content fingerprint per map.
+- [ ] Define eleven-survivor spawn capacity and deterministic allocation/fallback rules for both maps.
+- [ ] Create map-specific objective graph authoring sheets with explicit required/optional branches, failure propagation, reachability, and one final escape outcome by default.
+- [ ] Review proposed objective graph ceilings (64 nodes, 128 edges, fan-in 8, depth 16) before approval; they are not measured or approved limits.
+- [ ] Define stable resource-node and shelter-zone schemas, capacity, interaction, and lifecycle policies.
+- [ ] Design a server-owned adapter registry with narrow capabilities; remote handlers must never call ObjectiveService progress methods directly.
+- [ ] Define match/content-generation-bound idempotency for resource reservations and objective interactions.
+- [ ] Specify content migration and rollback compatibility across manifest/schema versions.
+- [ ] Author map-specific hazard/monster interaction contracts without inventing balance values.
+
+See Research/40 and API Contracts/MapLoader - API Contract v1. These are deferred design ideas, not implementation authorization.
