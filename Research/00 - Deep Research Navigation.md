@@ -228,3 +228,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0-E exact result finalization and return transport — 26 December 2026
 - [[Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]] — exact MatchService finalization statuses, ResultId/fingerprint retry, ReturnTransferBackend and ReturnArrivalService contracts, and destination confirmation semantics.
+
+
+## P1 map catalog and manifest compiler — 26 December 2026
+- [[Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] — Research/91 YAML source alignment, candidate item/buildable ID collisions, resource/recipe/shelter/threat catalog gaps and MapVersion pinning.
