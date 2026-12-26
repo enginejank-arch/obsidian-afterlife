@@ -114,5 +114,6 @@ The full vault review is complete only when:
 - The ledger classifies authority/method, six idea banks, two heuristic audits, market/competitor research, retention specifications, design proposals and templates. It explicitly does not certify every claim, every entry's uniqueness, every URL's current availability, or every proposed asset's existence.
 
 - Wave 8: reconciled InventoryService's seven-argument transaction envelope across ResourceService, CraftingService and ShelterService; superseded older five-argument sketches explicitly; recorded SA-032. Runtime call-site verification and the wider exact tuple crosswalk remain open.
+- Wave 9: clarified PlayerProfileSessionService.BeginShutdown as a participant-local hook under the single ShutdownCoordinator; PlayerDataService remains the lease-release executor; the ProfileSessionService alias remains open for source verification (SA-033).
 
 - Wave 9: clarified PlayerProfileSessionService.BeginShutdown as a participant hook under the single ShutdownCoordinator; PlayerDataService remains lease-release executor; recorded SA-033. The ProfileSessionService constructor alias and source call sites remain unverified.
