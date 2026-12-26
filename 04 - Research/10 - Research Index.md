@@ -99,3 +99,6 @@ The initial audit's statement that the game repository was empty describes the a
 
 - [[40 - Map Manifest Objective Graph Spawn Allocation and Trusted Interaction Contract]] — versioned map packages, roster-capable spawn allocation, bounded/reachable objective graphs, explicit failure/escape semantics, resource/shelter schemas, and server-trusted interaction adapters.
 - [[MapLoader - API Contract v1]] — proposed MapLoader manifest, content compatibility, capacity, error, and evidence contract.
+
+- [[41 - Role-History Saga Ownership Recovery and Retention Design]] — unique claim-token/generation fencing, independent Pending-claim recovery, terminal retention, schema quarantine, and post-yield lifecycle fencing.
+- [[RoleHistoryStore - API Contract v1]] — proposed token-fenced two-key selection saga, recovery, and terminal-state API contract.
