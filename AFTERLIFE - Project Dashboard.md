@@ -762,3 +762,24 @@ No game source, client source, Rojo mapping, remote implementation, Studio asset
 Latest game main observed at `8324a819b95bc44f001275e14510b92602927ef5`; recursive tree contains 73 tracked files, including 49 research documents, 19 server services, 2 bootstraps, 2 Rojo mappings, and no tracked client/shared source. Main now includes project-specific production bibles Research/35 (client/UI/HUD), Research/36 (animation/audio/VFX), Research/37 (mechanics/system contracts), Research/38 (code audit/risk register), plus the descriptive-path Roblox Production Engineering Deep Reference and Core Server Source Audit Pass 1. Research/23 and Research/24 contain 1,000 visual and 1,000 audio idea prompts respectively; these are not approved/validated assets.
 
 Created vault Research/76 as the cross-repository catalog and coverage map. It connects those game-repository documents to vault Research/71–75 and existing Research/54, 57–70. The catalog explicitly distinguishes Creator Docs platform facts, project source observations, design proposals, and prompt-style idea banks. No game source code changed. No Studio, testing, visual validation, runtime simulation, publishing, deployment, or playtesting occurred.
+
+
+## Wave 54 — Lobby snapshot, map vote, and client projection contract
+
+Reviewed the full source of LobbyService, MapVoteService, LobbyPolicy, MultiplayerConfig, and WaitingRoomServer. Created `04 - Research/73 - Lobby Snapshot, Map Vote, and Client Projection Contract Review.md` and `API Contracts/AFTERLIFE Lobby Snapshot and Map Vote Projection Contract.md`.
+
+Wave 54 records the exact LobbyService snapshot shape (Id, HostUserId, Privacy, Capacity, MapId, State, Revision, Members, CreatedAt, UpdatedAt) and member projection (UserId, JoinOrder, JoinedAt, Ready). It records the exact MapVoteService projection (LobbyId, StartedAt, EndsAt, VoteCounts, Finalized, SelectedMapId), plus the distinct winner-finalization response shape and the NoVotes terminal path.
+
+Important source-level findings:
+- Lobby revision increments on lobby mutations, but CastVote changes vote counts without changing Lobby Revision.
+- LobbyNotification sends lobby change type and lobby snapshot; it does not send vote counts or vote lifecycle events.
+- StartMapVote schedules finalization but the delayed result is not surfaced through a dedicated vote completion event.
+- The client must use GetMapVote for current aggregate vote counts under the existing adapter; no high-frequency polling interval is approved.
+- Lobby CreatedAt/UpdatedAt use the default os.clock domain, while member JoinedAt uses os.time. MapVote StartedAt/EndsAt use the server-local monotonic clock. These fields must not be compared as if they were all UTC timestamps.
+- Successful vote finalization returns a different shape from GetVoteSnapshot; NoVotes finalizes without a selected map.
+- Current rate-limit defaults are source-active but explicitly provisional.
+
+The review adds PROJ-001–PROJ-010 and keeps all protocol normalization, timestamp migration, vote push events, map catalog revisions, refresh budgets, and retention rules as future design work. No source behavior was changed and no client implementation was authored.
+
+No game source/client code, remote, schema, Rojo mapping, UI asset, map catalog, configuration, or platform setting changed. No tests, Studio sessions, simulations, visual validation, publishing, deployment, monetization setup, or playtesting occurred. No owner decisions were approved. V1 remains incomplete, operationally unverified, and not monetized; human playtesting remains deferred until a complete, operational, monetized V1 exists and the owner separately authorizes it.
+
