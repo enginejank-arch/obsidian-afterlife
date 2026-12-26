@@ -3,7 +3,7 @@
 **Status:** Active — full-vault review is not complete.  
 **Review date:** 2026-12-26  
 **Canonical vault repository snapshot:** enginejank-arch/obsidian-afterlife · main @ cd42e2f564b06ac8680cf1e908ca9d81e8cb0742  
-**Current verified repository inventory (main @ be6c47a4e3968d2530d9c366eb3d0edcc2374dfd):** 357 tracked files / 319 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 94 Research Markdown documents / 47 API Contracts Markdown documents. This is a Git-tracked snapshot, not a live Obsidian inventory.  
+**Merged repository tree snapshot (main @ c953a62e9ae8d8059ef3bc4cca9b65a01a59f587): 723 tracked paths / 647 Markdown / 76 SVG. This is not 723 unique project files: it comprises canonical root 357 files (319 Markdown/38 SVG), nested `obsidian-afterlife/` mirror 357 files (319 Markdown/38 SVG), and nine root-level underscore aliases/snapshots. Incoming ObsidianMultiSync parent 47235639 had 366 paths (328 Markdown/38 SVG); canonical-root parent 088c5bc5 had 357 paths (319 Markdown/38 SVG).
 **Execution mode:** multi-lens review register. This record does not claim that autonomous agents or independent human reviewers were launched.
 
 ## 1. Purpose
@@ -115,5 +115,6 @@ The full vault review is complete only when:
 
 - Wave 8: reconciled InventoryService's seven-argument transaction envelope across ResourceService, CraftingService and ShelterService; superseded older five-argument sketches explicitly; recorded SA-032. Runtime call-site verification and the wider exact tuple crosswalk remain open.
 - Wave 9: clarified PlayerProfileSessionService.BeginShutdown as a participant-local hook under the single ShutdownCoordinator; PlayerDataService remains the lease-release executor; the ProfileSessionService alias remains open for source verification (SA-033).
+- Wave 10: inspected the ObsidianMultiSync merge and its parents; recorded the nested 357-file mirror, nine root-level underscore docs, stale dashboard alias and two recovered master-rule lines (SA-034/SA-035). The full link scan was interrupted by the tree change; vault-root/exclusion decision remains with the owner.
 
 - Wave 9: clarified PlayerProfileSessionService.BeginShutdown as a participant hook under the single ShutdownCoordinator; PlayerDataService remains lease-release executor; recorded SA-033. The ProfileSessionService constructor alias and source call sites remain unverified.
