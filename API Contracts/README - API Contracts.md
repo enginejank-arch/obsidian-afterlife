@@ -106,3 +106,8 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 - [[MatchResults and ReturnToHub - API Contract]] — proposed 1.5 exact finalization and return transport handoff.
 - [[MatchService - API Contract..]] — proposed 1.7 Finalizing/Results commit ordering.
 - [[../Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]] — exact tuples and current source gaps.
+
+
+## P1 map content authoring contracts — 26 December 2026
+- [[MapManifestCompiler and Catalog Registry - API Contract]] — proposed versioned manifest compiler, runtime projection, item/resource/recipe/buildable/threat schemas and catalog cross-reference validation.
+- [[../Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] — exact current YAML/source schema gaps and candidate ID crosswalk.
