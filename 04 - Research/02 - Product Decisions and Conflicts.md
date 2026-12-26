@@ -63,3 +63,22 @@ Legacy contracts include testing checklists. Latest owner direction prohibits te
 7. Which monetization categories, if any, may affect match gameplay?
 
 Mark unresolved features OPEN; do not invent irreversible behavior.
+
+## Additional decisions exposed by current source — 2026-12-26
+
+### CON-011 — Lobby readiness policy
+The source config sets `ReadinessPolicy = AllReady` but labels it `Provisional`; Config.Validate and LobbyPolicy.CanStart nevertheless require AllReady. This is currently the only accepted start policy in source, not an approved owner decision. Decide AllReady vs another quorum/host rule before treating it as final.
+
+### CON-012 — Match phase schedule
+Source defaults are Preparation 75s, Active 720s, Escalation 180s, FinalObjective 180s, Results 15s, Returning 10s. They are marked provisional while match duration remains open in product design. Approve per-map timings and interruption/early-completion rules.
+
+### CON-013 — No-vote fallback
+MapVoteService finalizes a no-vote result without selecting a map; LobbyService then blocks match start because MapId is nil. Decide re-vote, host selection, or a default map. No fallback is approved.
+
+### CON-014 — Invite expiry and action rate limits
+Invite TTL (120s) and token-bucket limits are provisional active configuration. Define user-facing expiry/rate-limit behavior; do not tune from fabricated telemetry.
+
+### CON-015 — Retry exhaustion disposition
+Retry budgets are configured, but terminal operator escalation and unresolved-case retention remain incomplete. Reuse the Transfer Recovery and Reward Settlement contracts.
+
+These are open decisions. Existing source defaults are observations, not owner approvals.
