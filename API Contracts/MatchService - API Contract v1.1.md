@@ -85,3 +85,10 @@ The current source records a UserId as disconnected before DisconnectPolicy/outc
 The current `_cleanupMatch` marks `_cleaned` before confirming subsystem cleanup and discards all pcall results. A failed durable RoleService:FinalizeMatch can therefore be hidden and cannot be retried through the same cleanup path. Design per-subsystem cleanup states and durable recovery visibility. See MATCH-002.
 
 No tests or implementation are authorized by this addendum. Source remains static-reviewed only; MatchPlace runtime integration and operational behavior remain unverified.
+
+
+## Initialization cancellation addendum — static review 2026-12-26 (research 24)
+
+`InitializeMatch` checks `_destroyed` only at entry, then yields through MapLoader, ObjectiveService, and RoleService before publishing `_match`. `Destroy` cannot cancel that suspended worker. Require a lifecycle generation captured at entry, checked after every yielding dependency call and before publishing state, plus generation-scoped compensating cleanup for resources acquired by stale initialization. See MATCH-003 in `04 - Research/24 - Match Initialization and Shutdown Fencing Static Review.md`.
+
+No source implementation or tests were performed.
