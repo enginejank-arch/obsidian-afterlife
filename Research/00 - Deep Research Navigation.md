@@ -168,3 +168,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## Ordered V1 continuation checkpoint — 26 December 2026
 - [[Research/2026-12-26 AFTERLIFE Ordered Continuation Checkpoint and Design Backlog]] — source-linked, dependency-ordered P0/P1/P2 design queue; confirms design-only boundary and preserves owner-only decisions. Vault documentation only; no source changes or tests.
+
+
+## P0 persistence and transfer integrity continuation — 26 December 2026
+- [[Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation]] — source-aligned single-writer MatchBackend/MatchRecordRepository design, attempt-correlated teleport recovery, profile lease fencing, ordered per-user queues, reward outbox, shutdown, official Roblox references and eight research work packages. Proposed only; no source implementation or tests.
