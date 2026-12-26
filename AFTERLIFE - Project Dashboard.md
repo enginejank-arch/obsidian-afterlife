@@ -612,3 +612,12 @@ Added source [[85 - AFTERLIFE MatchBackend Single Writer Repository Teleport Att
 New gaps: direct DataStore ownership mismatch; no per-key queue; one lobby record overwrites terminal attempt history; TeleportInitFailed ignores TeleportOptions and correlates by UserId only; TeleportData omits attempt identity; aggregate FailedAll/NotLaunched can race a late arrival; LaunchRequested process crash can remain unresolved.
 
 The design specifies MatchBackend facade + single repository writer, Phase A compatibility extraction, optional Phase B attempt-record migration, per-player attempt IDs, monotonic arrival facts and LaunchUnknown recovery. No implementation/tests occurred.
+
+
+## Productization research update — 2026-12-26
+
+Added [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] with 8 visual and 4 audio cosmetic product candidates. The shortlist translates the strongest research themes into product-shaped proposals, with product fit, production order, asset briefs, fairness/accessibility gates, analytics and required EconomyService catalog fields.
+
+No live Roblox products, ProductIds/PassIds, prices, asset uploads, grants, code, testing or publication were created. Cosmetic monetization remains subject to explicit owner approval. Critical gameplay cues, role readability and competitive advantages remain free and unchanged.
+
+Retention research was also refreshed to preserve acquisition-source segmentation and distinguish product conversion from causal retention lift.
