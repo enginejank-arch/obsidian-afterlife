@@ -89,3 +89,11 @@ RewardTransactions currently store only Type/AppliedAt and replay checks only Ty
 Profile normalization shallow-clones the four dynamic maps without key/value/cardinality/size validation, while reward and receipt maps grow without a defined retention or compaction policy. Specify map schemas, storage budgets, and safe checkpointed archival that never silently drops idempotency protection. See DATA-004.
 
 These are design requirements only. No game source code or runtime behavior changed; no tests were run.
+
+
+## Static review addendum — 2026-12-26 (research 31)
+
+Dynamic profile maps are only checked as top-level tables and shallow-cloned. RewardTransactions and Receipts entries are later accessed as structured records without entry-level type/schema validation; malformed scalar entries can throw inside UpdateAsync callbacks and repeatedly block mutations. Define bounded per-map key/value schemas, reject/quarantine malformed records distinctly from transient DataStore failures, and never repair by silently dropping idempotency keys. See DATA-006 in `04 - Research/31 - Receipt Grant Schema and Profile Ledger Integrity Static Review.md`.
+
+Further DATA-002/DATA-005 refinement: RenewSession validates durable JobId/expiry but not the exact current local Player/profile mapping before the transform; without a unique durable lease token/generation, stale same-JobId workers remain indistinguishable. SESSION-003 remains a boolean load-marker race; use exact worker tokens tied to Player instances.
+
