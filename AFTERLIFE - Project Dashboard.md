@@ -337,3 +337,22 @@ Official Roblox Discovery evidence was refreshed: first-session play-through/bou
 ## 16. Gameplay transaction ownership design — 2026-12-26
 
 Added [[Gameplay Transaction Ownership and Idempotency Design]] to unify the ResourceService → InventoryService collection handoff, CraftingService atomic inputs/outputs, ShelterService placement/repair compensation, ObjectiveService event ingestion and persistent RewardService/PlayerDataService grant separation. The document defines stable operation namespaces, Pending/Unavailable semantics and a CompensationRequired state. All policies remain proposals; no source modules or runtime code were changed.
+
+
+---
+
+## 17. Durable reward outbox and MatchPlace lifecycle continuation — 2026-12-26
+
+Added [[Disconnected Reward Outbox and Profile Reconciliation Design]] and source-repository [Research/51 — Durable Reward Outbox and MatchPlace Lifecycle Reconciliation](https://github.com/enginejank-arch/Afterlife/blob/main/Research/51%20-%20AFTERLIFE%20Durable%20Reward%20Outbox%20and%20MatchPlace%20Lifecycle%20Reconciliation.md).
+
+New source-reconciled findings:
+- MatchRuntimeService does not handle a roster member leaving before profile readiness; it can remain waiting without a pre-start roster-loss policy.
+- MatchService currently sends a mutable match snapshot directly to RewardService, contrary to the immutable MatchResults/ReturnToHub contract.
+- PlayerDataService's duplicate reward transaction path does not compare payload fingerprints. A reused GrantId with changed contents must conflict.
+- Concurrent PlayerDataService calls lack an explicit per-user serialized request queue; current Roblox guidance warns about out-of-order retries.
+- The departed-player grant conflict is addressed by a proposed durable reward outbox: grant obligations are persisted separately, then applied by PlayerDataService under a valid profile lease and acknowledged only after the profile mutation is durable.
+- MatchBackend is recommended as the stable transfer orchestration facade with MatchRecordRepository as its single private persistence owner; owner approval and contract reconciliation remain pending.
+
+**Next P0:** approve/revise the outbox and result/reward order; define pre-start roster-loss and disconnect policies; reconcile MatchPlace startup/readiness/shutdown; settle canonical match-record persistence ownership; align MatchService, immutable results, reward and return APIs.
+
+**Execution boundary unchanged:** no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment. No Lua source was modified. V1 is not operational or monetized.
