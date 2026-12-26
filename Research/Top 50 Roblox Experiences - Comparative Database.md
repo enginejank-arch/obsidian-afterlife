@@ -572,3 +572,12 @@ Source Research/94 adds a 90-day timeline (Sep 27–Dec 26) for 10 direct horror
 - Survive the Killer: frequent small publishes plus seasonal map/event content.
 
 Creator sampling remains incomplete; no private retention or revenue is inferred. See Research/94 for URLs, confidence and title-level implications.
+
+
+---
+
+## Creator discovery sample batch 2 — 2026-12-26
+
+Source Research/96 adds a dated video discovery sample across the ten direct horror competitors. Strongest observed coverage: 99 Nights (Kat, Yario, Zinister, xnehaha, Lana's Life), DOORS (Thinknoodles, CyPiKSX, ya9ceR), Forsaken (BEGOBLOX, TMGBoom, KotseAnak, D4RKV1BEZ), Dandy's World (official BlushCrunch, MoonyCaroll, dandiiclaire, Kreative Kyle), Piggy (ErnieC3, Bananamin, MiniMoon), and Evade (HDC official, nezu, vynelrr). Pressure, The Mimic and Survive the Killer remain low-confidence. Rainbow Friends Chapter 3 is confirmed playable by a Nov 27 creator walkthrough despite the version-tracker gap.
+
+This is not a top-20-per-title census. Views/likes are snapshots; no revenue or retention is inferred.
