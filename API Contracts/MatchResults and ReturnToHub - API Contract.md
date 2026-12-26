@@ -267,3 +267,18 @@ The separate RewardOutboxRepository proposal is superseded as the V1 authoritati
 ReturnToHubCoordinator updates ReturnLedger through MatchResultsRepository and uses a server-only ReturnTransferBackend or explicitly approved generic transfer facade for TeleportAsync. It does not call TeleportService directly or write MatchRecordRepository internals. The return transport adapter does not own durable result/reward/return state.
 
 See [[../API Contracts/MatchResultsRepository - API Contract]] and [[../Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]].
+
+
+---
+
+## Exact finalization and return transport tuple addendum — proposed revision 1.5
+
+**Status:** Proposed; owner approval pending.
+
+MatchResultsService.FinalizeResult(candidate, rewardDefinitionVersion) returns Finalized/AlreadyFinalized/Pending/Conflict/Invalid/Unavailable with aggregate snapshot and reason. It uses RewardPolicy as a pure versioned calculation dependency and commits Result + RewardPlan atomically through MatchResultsRepository.
+
+MatchService commits Outcome and Results only after Finalized/AlreadyFinalized. Pending remains recoverable under the same ResultId/fingerprint.
+
+ReturnToHubCoordinator claims/updates ReturnLedger through MatchResultsRepository and uses ReturnTransferBackend for server-side TeleportAsync transport. ReturnArrivalService in LobbyPlace verifies destination admission and marks ArrivalVerified/Completed. Neither transport adapter owns durable return state. MatchRecordRepository remains the initial Lobby-to-Match transfer owner.
+
+See [[../API Contracts/MatchResultsRepository - API Contract]], [[../API Contracts/ReturnTransferBackend - API Contract]], [[../API Contracts/ReturnArrivalService - API Contract]] and [[../Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]].
