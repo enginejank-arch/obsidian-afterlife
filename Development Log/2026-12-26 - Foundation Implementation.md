@@ -417,3 +417,16 @@ New findings in `04 - Research/16 - Configuration and Product Decision Static Re
 - PlaceId zero sentinels intentionally prevent normal startup until platform configuration.
 
 Added CON-011 through CON-015 to the product decision register and deferred configuration provenance/UX ideas to Future Ideas. No source code changes or tests.
+
+
+## Role assignment and history review — 2026-12-26
+
+Reviewed RoleService and RoleHistoryStore source. Positive architecture: fair priority ordering, random tie-break, per-user version compare, match-scoped Pending/Committed reservation, and LastThreatMatchId idempotency.
+
+New review items in `04 - Research/17 - Role Assignment and History Static Review.md`:
+- Selection spans two DataStore keys and needs explicit crash-point recovery ownership.
+- FinalizeMatch removes the per-match selection key; a later duplicate AssignRoles with the same MatchId could potentially select a different player after process restart unless a higher-level invariant prevents it.
+- Pending role claims are reconciled only when AssignRoles is called again.
+- Durable role-history finalization remains vulnerable to the already-documented best-effort cleanup completion issue.
+
+Added deferred fairness/recovery ideas to Future Ideas. No source code changed and no testing occurred.
