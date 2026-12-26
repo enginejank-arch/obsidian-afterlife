@@ -313,3 +313,10 @@ AFTERLIFE — Multiplayer Foundation
 ## Current implementation alignment note — 2026-12-26
 
 The game repository now contains a WaitingRoomBootstrap.server.lua and a separate MatchPlaceBootstrap.server.lua project mapping. Waiting Room construction includes LobbyService, MapVoteService, MatchBackend, MatchCoordinator, and WaitingRoomServer. MatchPlace construction includes MatchBackend and MatchArrivalService. Both bootstraps intentionally fail closed until the published MatchPlace PlaceId is supplied and validated.
+
+
+## Current source reconciliation addendum — 2026-12-26
+
+The WaitingRoomBootstrap.server.lua source now exists at `src/server/WaitingRoomBootstrap.server.lua` and constructs LobbyService, MapVoteService, PlayerDataService, PlayerProfileSessionService, MonetizationService, MatchBackend, MatchCoordinator, and WaitingRoomServer. It registers BindToClose cleanup and performs reverse-order destruction of bootstrap-owned services. The original proposed/implementation-pending status above is historical and superseded by this source-backed status.
+
+Status distinctions: bootstrap source authored and statically reviewed; runtime/Studio behavior unverified; PlaceIds remain intentional zero sentinels and Config.Validate blocks startup until real distinct IDs are supplied; monetization catalog remains empty; no V1 operational claim. No testing is authorized or claimed. See `04 - Research/18 - Match Runtime Reward and Monetization Static Review.md` and `04 - Research/20 - Match Outcome and Cleanup Integrity Static Review.md`.
