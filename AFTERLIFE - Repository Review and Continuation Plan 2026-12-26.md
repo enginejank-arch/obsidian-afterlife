@@ -1044,3 +1044,24 @@ Added source Research/82 and the vault Top 50 database appendix for curated rank
 **All 50 curated rank positions are now accounted for.** Six titles repeat across the ranking list, so the work covers 44 distinct experiences. This completes the initial title-level audit phase, not the deeper competitor intelligence program. Remaining work: evidence-quality re-audit, full store prompt captures, 90-day update timelines, top-20 YouTube/Shorts/TikTok creator samples and 7/30/90-day repeat creator sampling. Private retention/revenue remains unavailable without developer disclosure.
 
 **Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — Current source static re-audit and competitor scan closure
+
+Added source Research/83 and updated the unified knowledge map. Current source tree: 123 tracked entries and 21 Luau files (19 services, two bootstraps), no client/shared tree and no map assets. Research/83 records the exact persistence, MatchPlace, reward, objective, escape, map and monetization blockers.
+
+All 50 curated rank positions are accounted for; six repeated titles mean 44 distinct experiences. The deeper competitor program remains open for in-game store capture, 90-day update timelines, top-20 creator samples and repeat 7/30/90-day creator sampling.
+
+Next queue:
+1. Reconcile source README, vault dashboard, knowledge map and contracts to exact source truth.
+2. Complete profile lease fencing, per-user queue, durable reward outbox, receipt fingerprint and shutdown design.
+3. Complete MatchBackend/MatchRecordRepository single-writer ownership and launch recovery.
+4. Complete MatchPlace composition, event ordering, pre-start roster loss, immutable results and return flow.
+5. Finalize provisional RewardPolicy, DisconnectPolicy and SurvivorVictoryPolicy for owner review.
+6. Complete exact gameplay API tuples and trusted interaction adapters.
+7. Continue map/client/monetization/analytics/operations design.
+8. Deepen competitor evidence quality and creator/update sampling.
+
+**Boundary:** no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
