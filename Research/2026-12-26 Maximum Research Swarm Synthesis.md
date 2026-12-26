@@ -155,3 +155,10 @@ The four existing 1,000-item banks and both ranked audits remain intact. The nex
 
 ### Added benchmark context
 GameAnalytics' 2026 Roblox Benchmark Report (500+ titles at 1M+ MAU; Aug 2025–Jul 2026) reports median D1 10.3%, D7 1.6%, D30 0.5%, and median session length 9.8 minutes. This is established-game third-party context only, not an AFTERLIFE target or measurement. The retention atlas contains full scope and caveats.
+
+
+## Roblox-specific retention benchmark added — 26 December 2026
+
+The retention atlas and data dictionary now include GameAnalytics' *2026 Roblox Benchmark Report*: 500+ titles with at least 1M MAU, observed 1 August 2025–31 July 2026, covering 4.76B sessions. Reported medians: D1 10.3%, D7 1.6%, D30 0.5%; D1 P75 12.9%, P90 15.9%, P99 22.2%; D7 P25 1.0% / P99 9.1%; D30 P25 0.3% / P99 4.7%.
+
+This is a selected sample of large established experiences, not a representative new-game baseline, official Roblox target or AFTERLIFE forecast. Percentiles are independent per metric. Actual AFTERLIFE D1/D7/D30 remains Unknown / not measured. Source: https://www.gameanalytics.com/reports/2026-roblox-report
