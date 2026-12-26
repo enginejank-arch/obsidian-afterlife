@@ -3,6 +3,7 @@
 **Canonical vault:** `enginejank-arch/obsidian-afterlife`
 
 ## Start here
+- [[2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]] — evidence-to-product traceability, product scoring, retention intelligence, experiment operations and ten parallel research work packages.
 - [[00 - Vault Home]] — central vault entry point and filing guide.
 - [[00 - Research Library Index]] — complete research corpus organized by topic.
 - [[2026-12-26 Deep Trend Intelligence Addendum]] — consolidated 2018–2026 evidence, platform metrics, design priorities, retention model and research work packages.
