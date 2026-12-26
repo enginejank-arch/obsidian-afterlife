@@ -154,7 +154,7 @@ The current GitHub tree contains 724 paths (648 Markdown/76 SVG): a 367-file can
 SA-034 remains open pending human confirmation of the actual vault root and whether the nested repository folder should be excluded from synchronization. No files were deleted, renamed or merged. The full recursive scan was interrupted by the tree change and must be rerun after root/mirror classification. A sync commit exists, but local Obsidian app state and full sync completeness remain unverified. See [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
 
 
-**Post-merge link warning:** A targeted check of nine current root documents found 14 ambiguous basename links because the nested repository mirror contains notes with the same names as canonical-root notes. No missing target was confirmed in that nine-document sample. Do not mass-rewrite links until the owner confirms whether the nested mirror belongs inside the live vault or should be excluded from sync.
+**Post-merge link warning:** A targeted check of nine Wave 10 documents found 14 ambiguous basename links; a later eight-document Wave 11 sample found 15 ambiguous basename links across 342 wiki links and nine Markdown links, with zero missing targets. The nested repository mirror contains notes with the same names as canonical-root notes. Do not mass-rewrite links until the owner confirms whether the nested mirror belongs inside the live vault or should be excluded from sync.
 
 
 ## Wave 11 Research source verification
