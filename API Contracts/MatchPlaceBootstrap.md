@@ -388,3 +388,24 @@ Research/86 recommends AbortLockedRoster as the conservative pre-start policy: f
 ## Result/reward/return shutdown handoff — proposed revision 1.3 — 2026-12-26
 
 MatchPlace cleanup is not complete merely because MatchService phase timers reach Closed. Research/88 requires durable immutable Result + RewardPlan + per-player GrantDeliveryLedger + ReturnLedger before releasing match-owned resources. Shutdown coordinator preserves unresolved grants/returns; it must not require every profile grant to be Applied if PlanDurable obligations can be safely handed off.
+
+
+---
+
+## Exact source constructor and readiness reconciliation — proposed revision 1.4
+
+**Status:** Proposed; owner approval pending.
+
+The current MatchPlaceBootstrap constructs only MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService. The exact existing constructor matrix and proposed missing-service graph are documented in [[../Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]].
+
+Required lifecycle order after the full graph is authorized:
+1. Construct all shared service instances and policy dependencies.
+2. Start PlayerProfileSessionService (PlayerAdmitted consumer).
+3. Start reward-outbox/profile-loaded consumer and result/return recovery consumers.
+4. Start MatchRuntimeService (RosterCompleted/ProfileLoaded/PlayerRemoving consumers, including pre-start departure).
+5. Start MonetizationService only if the place supports purchases and the single profile/receipt owner is ready.
+6. Start MatchArrivalService last.
+
+MatchArrivalService fires RosterCompleted before PlayerAdmitted for the final arriving player. These events represent different milestones. RosterCompleted is not ProfileLoaded or MatchRuntimeReady.
+
+Bootstrap must not construct an incomplete graph and then admit players. Required services/policies/templates fail closed before admission. No service constructor may be guessed; use its finalized API contract. Shutdown and partial-start cleanup are owned by one ShutdownCoordinator after that design is approved.
