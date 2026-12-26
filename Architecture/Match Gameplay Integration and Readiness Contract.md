@@ -235,3 +235,25 @@ P2:
 - Continue dated Top 50 shop/update/creator audit with exact URLs, dates and evidence confidence.
 
 **No source code was authored. No tests, playtests, Studio execution or deployment were performed.**
+
+
+---
+
+## 15. Integration continuation — atomic inventory, map manifests and profile ownership (2026-12-26)
+
+New supporting design artifacts:
+- [[InventoryService Atomic Transactions - Contract Addendum]] defines the all-or-nothing multi-item operation required by ResourceService, CraftingService and ShelterService. The main InventoryService contract remains to be reconciled to this addendum.
+- [[Map Manifest and Objective Graph Design]] proposes versioned map manifests, distinct objective chains, shared Blackout/day-night configuration and streaming/mobile content classifications.
+- [[Design Reconciliation and Owner Decisions]] identifies older GDD conflicts and owner-only decisions.
+
+Important new boundary:
+- ShelterService covers temporary match shelters only. The GDD separately calls for persistent personal homes. If personal homes remain in V1, a separate HousingService design is required for plot ownership, saved layouts, asset allowlists, permissions, migration and optional decoration purchases. Do not mix permanent housing state into match-local ShelterService.
+
+Updated dependency work:
+1. Reconcile InventoryService public API to the atomic transaction addendum and align ResourceService, CraftingService and ShelterService operation IDs.
+2. Reconcile PlayerDataService, EconomyService, ReceiptHandler, RewardService and RoleService with both place bootstraps.
+3. Reconcile MatchResults/ReturnToHub with MatchRecordRepository, MatchBackend and LobbyService.
+4. Author exact map asset/marker manifests and versioned objective graphs.
+5. Decide whether persistent personal housing and AI threat fallback are V1 requirements or later scope.
+
+No implementation, tests, playtests, Studio execution or deployment were performed.
