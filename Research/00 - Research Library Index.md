@@ -72,7 +72,7 @@ This is the full topical inventory of research records. For a short decision-ori
 - [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]]
 - [[Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update]]
 - [[Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence]]
-- [[Research/2026-12-26 Visual Audio Retention Deep Research Delta]]
+- [[Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta]]
 - [[Research/2026-12-26 Visual Audio Retention Evidence Addendum]]
 - [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]]
 - [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]
