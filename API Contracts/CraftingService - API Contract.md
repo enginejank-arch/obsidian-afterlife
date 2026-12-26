@@ -221,3 +221,19 @@ CommitCraft submits every recipe input and output in one InventoryService ApplyI
 ## Crafting transaction and objective event boundary — proposed revision 1.3 — 2026-12-26
 
 Research/89 consolidates BeginCraft as a non-consuming preview and CommitCraft as one atomic InventoryService transaction for every input/output. Buildable recipes output a BuildableKit; ShelterService consumes one kit and never charges raw recipe ingredients again. Timed craft reservations require a separately approved reservation/expiry/cancellation/recovery protocol. ObjectiveService consumes only committed CraftCommitted events with stable fingerprints.
+
+
+---
+
+## Canonical craft tuple and shared status reconciliation — proposed revision 1.4
+
+**Status:** Proposed; owner approval pending.
+
+- BeginCraft(player, recipeId, stationContext, clientRequestId) -> status, craftOperationSnapshotOrNil, reason.
+- BeginCraft is a non-consuming preview/operation creation. Top-level success is Succeeded/AlreadyApplied; the snapshot carries CraftState=Ready and server-generated CraftOperationId. Rejected/Conflict/Pending/Unavailable use the shared status vocabulary.
+- CommitCraft(player, craftOperationId) -> status, craftResultOrNil, reason. Mutation statuses are Succeeded, AlreadyApplied, Rejected, Conflict, Pending and Unavailable.
+- GetCraftStatus(matchId, userId, craftOperationId) -> status, originalCraftResultOrNil, reason.
+- CancelCraft is terminal only before commit; a committed craft cannot be retroactively cancelled.
+- Buildable recipes output a BuildableKit ItemId. ShelterService later consumes one kit in a separate placement transaction; it never charges raw recipe inputs again.
+
+See [[../Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]].
