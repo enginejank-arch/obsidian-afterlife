@@ -31,6 +31,8 @@ This folder contains product proposals and production planning. A proposal, port
 
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Mountain Evacuation Vista Terrain and Skyline Model Batch 016]] — design-only ridgeline, scenic terrain transitions, distant destination silhouettes and weather/skyline dressing; no meshes or Roblox imports created.
 
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Extraction Preparation Equipment Model Batch 017]] — design-only sealed equipment cases, blank portable control-unit shell, cable/clamp dressing, protective transit frame and neutral interaction plinth; extraction fiction remains undecided.
+
 ## Validation and evidence
 
 - [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]] — shared traceability contract linking evidence, player problem, product scope, metrics, guardrails and promotion gates.
