@@ -127,7 +127,7 @@ This creates a P0 recovery gap for disconnected participants. RewardService must
 
 The current source calls RewardService with a mutable match snapshot/outcome and directly invokes session-bound PlayerDataService grants. This does not satisfy the MatchResults/ReturnToHub contract or the departed-participant recovery requirement.
 
-Proposed future API: `QueueMatchRewards(immutableResult)` calculates versioned grants from the finalized canonical result and writes one immutable grant envelope per participant to RewardOutboxRepository. Stable identity: `MatchId + UserId + RewardDefinitionVersion`. Each envelope carries ResultId, role/outcome references, server-calculated deltas and a canonical payload fingerprint. Duplicate identity with matching fingerprint is idempotent; a changed payload is Conflict.
+Proposed V1 boundary: MatchResultsService invokes the pure versioned RewardPolicy during immutable result finalization and commits Result + RewardPlan in MatchResultsRepository. RewardService claims GrantDeliveryLedger entries and applies them through PlayerDataService; it does not recalculate from a mutable match snapshot. Stable identity: `MatchId + UserId + RewardDefinitionVersion`. Each envelope carries ResultId, role/outcome references, server-calculated deltas and a canonical payload fingerprint. Duplicate identity with matching fingerprint is idempotent; a changed payload is Conflict.
 
 Distinguish:
 - QueuedDurably — every required participant obligation is durably recoverable; profile balances may not yet reflect it.
@@ -219,7 +219,7 @@ RewardService must create durable per-player grant obligations from the immutabl
 - Departed/offline participant obligations remain Pending until a future valid profile session.
 - Match-earned GrantId remains separate from purchase PurchaseId.
 
-The current source AwardMatchRewards mutable-snapshot method is legacy and does not implement this outbox protocol. See [[RewardOutboxRepository and Dispatcher - API Contract]] and [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]].
+The current source AwardMatchRewards mutable-snapshot method is legacy and does not implement the unified aggregate protocol. See [[MatchResultsRepository - API Contract]], [[../Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] and [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]].
 
 
 ---
