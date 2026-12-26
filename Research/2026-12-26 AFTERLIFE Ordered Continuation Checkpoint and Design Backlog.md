@@ -310,3 +310,8 @@ Added [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Producti
 ## Progress update — V1 release/playtest gate reconciliation (2026-12-26)
 
 Added [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] and indexed it in Deep Research Navigation and Architecture README. It aligns the current Vault design progress with source Research/99 G1–G9 readiness gates. Human playtesting remains blocked until V1 is fully functional, operational and monetized, prior gates are completed and the owner explicitly authorizes playtesting.
+
+
+## Research continuation — competitor update and creator evidence refresh (2026-12-26)
+
+Added [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh]]. It supplements the existing completed 50-rank/44-distinct competitor baseline and Research/94/96 creator samples with fresh first-party Roblox page snapshots and one official verified studio devlog. Public visits/current players/video views remain public activity signals, not private retention or revenue.
