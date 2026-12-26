@@ -832,3 +832,40 @@ Added [[AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]] and sou
 Added [[AFTERLIFE Combat State Individual Escape and Match Outcome Handoff]] and source [Research/64](https://github.com/enginejank-arch/Afterlife/blob/main/Research/64%20-%20AFTERLIFE%20Combat%20State%20Individual%20Escape%20and%20Match%20Outcome%20Ownership%20Audit.md). Updated ObjectiveService and MatchService contracts and created [[CombatService and SurvivorStateService - API Contract]]. Static review confirms ObjectiveService currently tracks final escape as a team boolean, MatchService resolves SurvivorVictory from that boolean and maintains its own ActiveSurvivorCount; no CombatService/SurvivorStateService/HealthService module was found. Individual escape, damage/downed/revive, elimination and disconnect/rejoin state now have explicit proposed owners.
 
 **Boundary:** design only; no source implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting.
+
+
+---
+
+## 2026-12-26 — P0 persistence and transfer ownership deep re-audit
+
+Reconnected to both private GitHub repositories and re-read the current source and vault state. Latest heads at review:
+- obsidian-afterlife main: 2684b2639328f4aabe406c354c930a9177eed3aa
+- Afterlife main: 0fbd0c26dd4c3246ad910303383e6b9cbdb519d0
+
+### Completed in this design pass
+
+- Source Research/65 refines acquisition-token fencing, per-user ordered queues, reward fingerprints/outbox, tombstone replay horizon, legacy schema migration, mixed-version safety and one shutdown coordinator.
+- Source Research/66 refines MatchBackend/MatchRecordRepository single-writer ownership, compatibility-first extraction, staged future indexing, launch uncertainty and monotonic arrival/failure recovery.
+- Vault [[Architecture/Profile Lease Fencing Ordered Persistence and Shutdown Design]] updated with source-grounded findings.
+- Dashboard and research indexes updated.
+
+### Fresh source facts
+
+- PlayerDataService still uses JobId + ExpiresAt only; renewal/release are not fenced by a unique acquisition token.
+- PlayerDataService has no per-user queue spanning writes, retries and cache publication; reward tombstones do not fingerprint payloads.
+- MatchBackend owns AFTERLIFE_MatchTransfers_v1 and L_<LobbyId> directly; no MatchRecordRepository source module exists.
+- MatchBackend has one current record per lobby and can replace a terminal record; historical attempt retention needs a separate archive policy.
+- MatchBackend aggregate failure handling can race a late RecordArrival because NotLaunched is not an accepted arrival state.
+- MatchPlaceBootstrap still starts only arrival/profile/monetization; it does not compose the complete match gameplay graph.
+
+### Ordered remaining P0 queue
+
+1. Finish profile lease/outbox contract tuples and policy decisions without inventing production values.
+2. Finish MatchBackend/MatchRecordRepository public tuples, schema/revision model and migration/retention rules.
+3. Finish MatchPlace composition order, event subscription order, pre-start roster loss, shutdown drain and return-to-hub ownership.
+4. Finalize provisional RewardPolicy, DisconnectPolicy and SurvivorVictoryPolicy recommendations; preserve owner approval gates.
+5. Finish Inventory/Resource/Crafting/Shelter exact transaction tuples and compensation rules.
+
+P1 then continues with combat/individual escape, threat effect integration, trusted objective adapters and map manifests, client experience/accessibility, monetization and operations. P2 competitor Top 50 evidence audit remains open.
+
+**Execution boundary:** no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment. Human playtesting remains gated until a fully functional, operational and monetized V1 exists.
