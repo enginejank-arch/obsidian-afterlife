@@ -276,3 +276,17 @@ Updated Vault Home, Unified Knowledge Map and Shared Systems Registry to surface
 - Reusable adoption and decision/risk index templates for future games.
 
 The three changed navigation documents were rechecked: **75 wiki links, zero unresolved targets and zero ambiguous targets**. The Vault Home audit link's line break was also corrected.
+
+## 17. Current tree composition after normalization
+
+**Verified ref:** `main` at `fd39f062cc611cc7a2a39a08d89aa03195a441e7` (26 December 2026), before this section was committed.
+
+- 352 tracked files total.
+- 314 Markdown documents.
+- 38 SVG files.
+- 0 Lua/Luau files in the Vault.
+- 14 top-level domain folders, plus the repository root.
+- 10 root-level Markdown documents.
+- 0 exact duplicate Markdown blob groups.
+
+The SVG files are tracked image assets, but their presence alone does not establish that they are Roblox-imported, licensed production assets or integrated runtime content.
