@@ -225,3 +225,22 @@ See [[Roblox Platform Services and Production Architecture]] for the service res
 ### Execution boundary
 
 No Roblox Lua implementation was authored, no Roblox Studio session was opened, no tests or playtests were run, and nothing was deployed. The API contracts and architecture documents remain proposed design artifacts. The code-search index did not return additional matches for the deprecated API names; this is not proof that no other stale references exist, so future contract review must continue by direct file inspection.
+
+
+### Destination admission design added
+
+A new [[MatchArrivalService - API Contract]] defines server-side destination admission:
+- Read Player:GetJoinData() on the server.
+- Validate SourceGameId and approved SourcePlaceId.
+- Treat TeleportData as correlation metadata only, not authorization.
+- Compare game.PrivateServerId and game.PlaceId with the durable match record.
+- Validate UserId against the locked roster.
+- Record each arrival idempotently before enabling match gameplay.
+- Keep unresolved arrivals out of active gameplay.
+- Configure secure place access for restricted MatchPlace subplaces, because server-side kick logic alone may occur after content replication begins.
+
+Roblox's GetJoinData documentation provides source-place and source-experience metadata but still cautions against treating TeleportData as trusted game state. The secure place access documentation also warns that direct subplace access can expose content before server-side rejection.
+
+### Next missing contract dependency
+
+MatchArrivalService depends on MatchRecordRepository, whose exact key/index strategy, durable record transitions, schema migration and retention rules are not yet documented. This is now the next P0 design item, followed by MatchPlaceBootstrap and a decision on partial-roster recovery.
