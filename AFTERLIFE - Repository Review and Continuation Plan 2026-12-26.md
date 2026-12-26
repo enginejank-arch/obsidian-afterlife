@@ -273,7 +273,7 @@ Additional corrections:
 
 ### Remaining design dependencies
 
-- LobbyService must expose a stable start-attempt identity consistent with MatchRecordRepository's AttemptKey/StartAttemptId.
+- MatchBackend generates StartAttemptId on the first accepted preparation; MatchRecordRepository preserves the canonical value in the durable attempt index. LobbyService continues to own its secret StartToken and does not need to expose StartAttemptId to clients.
 - MatchRecordRepository's staged index design and MatchBackend/MatchArrivalService API integration need a final consistency pass.
 - Map manifests, exact map content hierarchy and MapLoader readiness acknowledgements remain to be authored.
 - MatchService's dependency and readiness interface to ObjectiveService, ResourceService, ThreatService, RewardService and return-to-hub coordination still needs reconciliation.
