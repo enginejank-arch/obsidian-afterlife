@@ -175,3 +175,17 @@ The deep research expansion now includes peer-reviewed and research-through-desi
 - Horror orchestration research: sequencing and gradual audiovisual build-up can shape tension.
 
 Full methods, caveats, design implications and DOI/source links are recorded in [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]]. This evidence does not establish AFTERLIFE retention lift or justify a production change without validation.
+
+
+## 26 December 2026 — vault-only second-pass curation and retention pack
+
+Added the following additive artifacts after reviewing the vault's approved Art Direction Bible, owner-decision register, 1,000-entry visual/audio concept banks, ranked audits, current product proposal and retention atlas:
+
+- [[2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]] — 25 visual and 25 audio directions selected for AFTERLIFE fit, map identity, readability, accessibility, fairness and mobile feasibility.
+- [[../Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — seven refined presentation-only product sub-concepts mapped to the existing 8 visual + 4 audio proposal catalog. No new separate live products or identifiers.
+- [[2026-12-26 Player Retention Data Pack and Cohort Operating Model]] — consolidated cohort metrics, existing benchmark caveats, event taxonomy, dashboard and first-data intake template.
+- [[2026-12-26 Maximum Research Swarm Review and Work Package Register]] — cross-lens vault-only review and 12 next work packages.
+
+**Truth status:** the original 1,000-item banks and heuristic audits remain intact. The new candidate lists are editorial prototype priorities, not empirical winners. The retention pack contains public platform references and a measurement plan; no actual AFTERLIFE D1/D7/D28/D30 telemetry was present. Cosmetic catalog and monetization decisions remain owner-controlled. The current design-only boundary remains in force.
+
+**Swarm disclosure:** this cycle was a multi-lens analysis of existing vault material, not a claim that independent agents or human researchers were deployed. No web research, source implementation, Studio execution, tests, playtests, publishing or deployment occurred.
