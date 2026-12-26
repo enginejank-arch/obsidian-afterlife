@@ -227,3 +227,6 @@ Post-merge validation note for SA-034: a targeted scan of nine Wave 10 root docu
 | SA-036 | P2 — corrected in Wave 11 | Roblox Replay platform scale figures could be read as full-year 2026 totals | The 15 Dec 2026 Replay article reports 130M+ DAU and 90B+ platform hours with footnote 1 specifying **as of 30 Sep 2026**. Its search analysis uses Jan 1–Oct 31, 2026, with top-search analysis based on a 1% random sample. Q3 shareholder letter's 138M is average DAUs for Q3, a different measure. | Corrected the Research source ledger to state the exact cutoff and separate windows; recorded the distinction in [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]]. No AFTERLIFE metric or decision was inferred. |
 
 Wave 11 also verified Creator Hub D1/D7/D30 cohort definitions, Roblox's 28-day discovery signal description, the Q3 shareholder letter, GameAnalytics Roblox sample/denominator, Mobile/PC sample scope and the 12 Oct discovery-measurement discontinuity. Broader claim-by-claim review remains open.
+
+
+Wave 11 post-merge structural sample: eight documents, 342 wiki links and nine Markdown links; 15 basename links were ambiguous due to the nested mirror, with zero missing targets. This is a targeted sample only, not a full tree scan.
