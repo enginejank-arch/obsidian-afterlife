@@ -224,3 +224,8 @@ Added [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Rec
 ## Order 3 progress — MatchPlace constructor and readiness reconciliation
 
 Added [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] and proposed addenda to MatchPlaceBootstrap, MatchRuntimeService, MatchService and RewardService contracts. The current MatchRuntimeService constructor is narrower than its expanded contract; MatchService's source DisconnectPolicy function differs from the versioned policy object contract; RewardService's mutable-snapshot API differs from the immutable-result/outbox target. Exact startup/readiness and pre-start roster-loss gaps are recorded. Owner approval pending.
+
+
+## Order 4 progress — profile lease, receipt, reward outbox and shutdown
+
+Added [[Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]], [[../API Contracts/RewardOutboxRepository and Dispatcher - API Contract]] and [[../API Contracts/ShutdownCoordinator - API Contract]]. Proposed addenda update PlayerDataService, EconomyService/ReceiptHandler, RewardService and MatchPlaceBootstrap. Static source confirms JobId-only leases, no per-user FIFO queue, stale payload-insensitive tombstones, PlayerRemoving profile release and legacy mutable-snapshot rewards. Owner approval pending; no source implementation or tests.
