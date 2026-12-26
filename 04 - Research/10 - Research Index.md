@@ -105,3 +105,6 @@ The initial audit's statement that the game repository was empty describes the a
 
 - [[42 - Transfer Retry Ownership Monotonic Arrival and Ambiguous Dispatch Contract]] — per-user retry tokens/generations, monotonic Arrived/Completed states, ambiguous TeleportAsync outcomes, durable recovery discovery, and operator disposition.
 - [[MatchBackend Transfer Recovery - API Contract v1]] — current transfer operations and required state/ownership invariants.
+
+- [[43 - Shared Survivor Systems and Map-Specific Threat Capability Architecture]] — match-scoped PlayerCondition, Inventory, ResourceNodes, Crafting, Shelter, Environment, map-specific ThreatController, objective transaction integration, and persistent-profile boundaries.
+- [[Shared Gameplay Domain - API Contract v1]] — proposed shared domain ownership, invariants, and MatchPlace integration order.
