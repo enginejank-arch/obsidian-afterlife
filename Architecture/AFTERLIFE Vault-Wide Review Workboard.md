@@ -66,7 +66,7 @@ A document may have secondary tags, but it must have one primary disposition. Do
 ## 6. Completion gates
 
 The full vault review is complete only when:
-1. All 316 currently tracked Markdown documents have a recorded primary disposition, and any newly added/removed documents are reconciled against a fresh tree.
+1. All 318 currently tracked Markdown documents have a recorded primary disposition, and any newly added/removed documents are reconciled against a fresh tree.
 2. All open findings have a clear status, owner/approval requirement and next action.
 3. Every canonical index and map has been checked against the files it claims to cover.
 4. Cross-document authority, contract dependencies and key numeric/count claims have been reconciled.
@@ -107,5 +107,5 @@ The full vault review is complete only when:
 
 ## Wave 5 Research document-level disposition
 
-- [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] records a disposition for each of the 92 pre-existing Research Markdown documents. Merged main now has 94 Research Markdown documents: the 92-document baseline plus the Wave 5 review note and this ledger.
+- [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] records a disposition for all 94 current Research Markdown documents. Merged main now has 94 Research Markdown documents: the 92-document baseline plus the Wave 5 review note and this ledger.
 - The ledger classifies authority/method, six idea banks, two heuristic audits, market/competitor research, retention specifications, design proposals and templates. It explicitly does not certify every claim, every entry's uniqueness, every URL's current availability, or every proposed asset's existence.
