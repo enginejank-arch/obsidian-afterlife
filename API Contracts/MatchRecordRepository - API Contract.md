@@ -342,8 +342,9 @@ No tests were run during this design-only session.
 - [x] Concurrency and idempotency requirements documented.
 - [x] MemoryStore/DataStore boundary documented.
 - [x] Retention policy explicitly left for approval.
-- [ ] MatchBackend dependency updated to this contract.
-- [ ] MatchArrivalService dependency updated to this contract.
+- [x] MatchBackend dependency updated to this contract.
+- [x] MatchArrivalService dependency updated to this contract.
+- [x] MatchArrivalService lookup API aligned through GetMatchForArrival.
 - [ ] Repository Lua module authored.
 - [ ] Verification completed.
 - [ ] Approved for production.
