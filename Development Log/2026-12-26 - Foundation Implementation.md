@@ -324,3 +324,20 @@ RoleService API Contract v1.1 supersedes the old proposed contract and matches t
 - Added moderation design principles: server-side validation, prevent harm first, proportional/reversible action, and multi-signal detection.
 - Added UGC constraints for persistent homes, player-authored signs, and guestbook ideas.
 - Added 13 - Moderation and Player Communication and updated the research index.
+
+
+### Exact latest game-source commits
+
+- PlayerDataService owned-session mutation guard: `8ac7d870c7939c5ab0200354b3dabf90bf7e06f5`
+- ObjectiveService bounded per-player interaction ledger: `b7be1e51bc2944f877ee4a96656b2ddd3999cb73`
+- Game README source-boundary update: `5f756b938e37bebaab95fc9e590323c38f7ff552`
+
+### Exact new research/design artifacts
+
+- Roblox Discovery and TikTok Growth Strategy: `116a2f56400f0473e7660169b482a3671f8bbb12`
+- Current Static Review Findings: `f52a4842af99ca232e1a4053573b5e0c6292bfbd`
+- RewardPolicy design contract: `f2124cde32fc11f454c667469256cd3eed36c381`
+- DisconnectPolicy design contract: `ed34e841da17c56814e4a86254aa0d6e0a10eab7`
+- ObjectiveInteractionAdapter design contract: `6765d047963a2a2685457dd46a4c446ed505bd3b`
+- MatchPlace bootstrap integration design: `7b1f9363bee662b0d3fd89d8b1faff54265afd9f`
+- Moderation and Player Communication research: `3bb6c6d0265286b7571a66780a526c13202044b3`
