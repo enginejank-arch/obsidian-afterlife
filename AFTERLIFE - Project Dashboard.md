@@ -242,3 +242,11 @@ See `04 - Research/18 - Match Runtime Reward and Monetization Static Review.md`.
 - [ ] OBJ-004: objective graph permits zero or multiple final-escape objectives; define per-map win-condition cardinality.
 
 See `04 - Research/19 - Admission Profile and Objective Graph Static Review.md`. Contracts and integration design updated; no game source code was changed.
+
+
+### Match outcome, cleanup, and contract hygiene review — 2026-12-26
+- [ ] MATCH-001: disconnect marker is committed before policy/outcome success; transient failures can suppress retry.
+- [ ] MATCH-002: `_cleanupMatch` marks completion before subsystem cleanup succeeds and discards cleanup results; durable role-history finalization can remain pending invisibly.
+- [ ] CONTRACT-001: legacy unversioned MatchService and RoleService contracts conflict with canonical v1.1 source-reconciled contracts and need explicit archive/superseded labels.
+
+See `04 - Research/20 - Match Outcome and Cleanup Integrity Static Review.md`. No game source changes, tests, runtime execution, or playtesting occurred.
