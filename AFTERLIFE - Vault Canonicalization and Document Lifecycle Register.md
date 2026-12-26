@@ -76,7 +76,7 @@ See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for the da
 
 ## Latest structural and link-integrity status
 
-The latest full recursive wiki-link scan covered all 306 Markdown documents: zero unresolved targets and zero ambiguous basename collisions. All five legacy `Untitled` paths are referenced compatibility stubs, not empty notes; preserve them unless a backlink-aware migration is approved. Four API contract filenames have a double-period naming inconsistency and are candidates for controlled cleanup. The three numbered top-level folders remain legacy navigation entry points. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for exact inventory, index coverage and limitations.
+The latest full recursive wiki-link and ordinary Markdown destination scans covered the 306-document baseline with zero unresolved targets. Four newly created governance/template records and four modified navigation documents were then checked on the 310-document tree: 76 wiki links and 5 Markdown destinations, with zero unresolved or ambiguous targets. Current inventory is 348 tracked files / 310 Markdown documents. All five legacy `Untitled` paths are referenced compatibility stubs, not empty notes; preserve them unless a backlink-aware migration is approved. Four API contract filenames have a double-period naming inconsistency and are candidates for controlled cleanup. The three numbered top-level folders remain legacy navigation entry points. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for exact refs, index coverage and limitations.
 
 ## Maintenance checklist
 
