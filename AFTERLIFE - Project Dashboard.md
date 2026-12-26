@@ -211,3 +211,12 @@ See 04 - Research/15 - Lobby and Matchmaking Static Review.md. Source code was n
 - [ ] CONFIG-006: PlaceId zero sentinels intentionally block configured startup pending platform setup.
 
 See 04 - Research/16 - Configuration and Product Decision Static Review.md and the updated decision register.
+
+
+### Role assignment/history review
+- [ ] ROLE-001: document and reconcile crash points across per-match and per-user DataStore keys.
+- [ ] ROLE-002: MatchHistory finalization removes the durable MatchId selection idempotency key; define terminal retention or prove duplicate assignment impossible.
+- [ ] ROLE-003: Pending role-selection claims are only reconciled by a later AssignRoles call.
+- [ ] ROLE-004: durable role-history finalization must not be hidden by best-effort match cleanup.
+
+See 04 - Research/17 - Role Assignment and History Static Review.md. No source changes were made.
