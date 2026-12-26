@@ -60,6 +60,10 @@ Each collection's own README/index is excluded from its substantive document cou
 - **Result:** zero unresolved local relative destinations.
 - External URL reachability, remote image availability, Roblox asset availability, and semantic correctness of destinations were not tested.
 
+## 6. Post-audit template additions
+
+After the 300-document integrity scans, PR #19 added two new Markdown templates and a Templates landing page, bringing the current inventory to 366 tracked files / 302 Markdown documents. The new template landing-page and canonicalization-register wiki links were checked against the repository tree. The original 300-document full scan remains tied to its recorded commit; the two new template documents have targeted link validation.
+
 ## 6. Idea-bank and exact-duplicate check
 
 - Six separate visual/audio libraries were confirmed to contain 1,000 numbered entries each: Roblox-oriented prompt banks, AFTERLIFE-specific generated concepts and production-oriented distinct concept libraries.
