@@ -106,3 +106,8 @@ Two further source checks sharpen the benchmark boundaries:
 - Roblox's **Improved Discovery Measurement in Creator Analytics** announcement, dated 12 October 2026, confirms the Home/Search/Charts pipeline change: impressions/clicks/plays may rise, PTR may dip slightly, historical data is unchanged, and RFY ranking logic is not changed. Source: https://devforum.roblox.com/t/improved-discovery-measurement-in-creator-analytics/4930122
 
 These checks validate the cited source publications, definitions and denominators above only. They do not validate every number, competitor snapshot, third-party benchmark, creator sample, or URL across the 94 current Research documents.
+
+
+## Wave 11 follow-up — claim-level source verification
+
+The document-level disposition gate remains complete for all 94 current Research Markdown records. Wave 11 verified seven high-impact Roblox/retention/benchmark sources against their published pages and corrected the Roblox Replay time-window wording. The remaining Research work is broader claim-by-claim provenance, denominator, freshness and definition validation across the corpus; see [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]].
