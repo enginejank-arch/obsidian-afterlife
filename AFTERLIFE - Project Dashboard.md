@@ -228,3 +228,19 @@ This design records:
 - Owner-controlled decisions and future ideas.
 
 **Execution boundary remains unchanged:** no tests, playtests, Roblox Studio execution, implementation, deployment or production operations during this phase. No Lua source was modified in this checkpoint. Human playtesting remains gated until a complete, operational and monetized V1 exists.
+
+
+## 11. Design reconciliation update — 2026-12-26
+
+New design artifacts:
+- [[Map Manifest and Objective Graph Design]] proposes versioned content manifests and distinct objective graph outlines for both maps.
+- [[Design Reconciliation and Owner Decisions]] records older-document conflicts, owner-only policy decisions and the separate persistent personal-housing gap.
+- [[InventoryService Atomic Transactions - Contract Addendum]] proposes an all-or-nothing inventory mutation boundary required by crafting, resource collection and shelter repair/placement.
+
+Current cross-contract priorities:
+1. Reconcile InventoryService with its atomic transaction addendum and align ResourceService, CraftingService and ShelterService.
+2. Reconcile PlayerDataService with Lobby/Match bootstraps, EconomyService, ReceiptHandler, RewardService and RoleService.
+3. Reconcile MatchResults/ReturnToHub with MatchRecordRepository, MatchBackend and LobbyService.
+4. Author exact map manifests, objective graphs and item/resource/shelter/recipe/threat catalogs.
+5. Decide whether persistent personal homes are V1 scope; match-local ShelterService does not cover personal housing.
+6. Preserve all unresolved owner decisions; do not choose retention, timeout, pricing or partial-transfer policies unilaterally.
