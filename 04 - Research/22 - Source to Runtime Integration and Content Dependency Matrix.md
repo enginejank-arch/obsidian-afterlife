@@ -87,3 +87,11 @@ The repository contains 24 tracked files: README, two Rojo project mappings, two
 - No human playtesting before complete functional, operational, monetized V1.
 - No source code or gameplay behavior was changed.
 - No V1 completion, operational readiness, or monetization claim is made.
+
+## Dashboard finding identifiers
+
+- **RUNTIME-003:** MatchPlace bootstrap does not construct the role-history, role assignment, map loading, objective, reward, match lifecycle, or match runtime services.
+- **CONTENT-001:** The required map-template hierarchy and map-specific objective/resource/shelter content are not tracked in the current source repository.
+- **GAMEPLAY-001:** Shared survivor gameplay systems, both threat ability kits, and client UI are absent from the tracked source tree.
+
+These identifiers are the dashboard references for the gaps described in the matrix above. They are source inventory findings, not test results.
