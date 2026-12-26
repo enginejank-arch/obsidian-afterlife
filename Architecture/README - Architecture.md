@@ -63,3 +63,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P1 monetization, analytics, privacy and operations — 26 December 2026
 - [[Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations Reconciliation]] — product/receipt governance, analytics, retention, privacy and incident operations. Design proposal only.
+
+
+## P2 visual, animation, model, audio and VFX production — 26 December 2026
+- [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]] — production-specification order, cross-modal fairness, asset lifecycle and audio prototype blockers. Documentation only.
