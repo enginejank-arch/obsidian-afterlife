@@ -91,3 +91,27 @@
 
 ## Confidence and limitations
 The loop and genre are generally observable. Exact update frequency, shop inventory, creator coverage volume, and retention are dynamic and must be rechecked per title. This table is a strategic baseline, not a claim that every listed experience has the same current popularity or exact monetization catalog.
+
+
+## 2026 update: ranking and creator-coverage interpretation
+
+Roblox's 2026 Replay identifies Brookhaven RP as the year's leader by total hours played, with Steal An Egg, 99 Nights in the Forest, Blox Fruits and Adopt Me! rounding out the top five by that metric. The same report notes that the average player explores roughly 18 new experiences per month and plays around 26 total experiences monthly. This reinforces the need for an immediately legible game promise and a satisfying first session.
+
+Newzoo's March 2026 review of 2025 top experiences highlights the rapid rise of Grow a Garden, Steal a Brainrot and 99 Nights in the Forest, while Brookhaven RP and Blox Fruits remained in the top 10 every month of 2025. RIVALS and The Strongest Battlegrounds were in the top 10 in 11 of 12 months. These rankings are based on quarterly visits and should not be mixed with Roblox's hours-played ranking.
+
+### Creator coverage: what can be measured publicly
+The creator coverage column above describes common video formats and the content hooks that creators can demonstrate. It does **not** claim a complete creator census or exact view totals. For a proper dated coverage snapshot, record per experience:
+- YouTube: search-result count is not a stable metric; sample the top 20 recent relevant videos, recording channel, upload date, views, format, sponsorship disclosure and whether the game is central or incidental.
+- YouTube Shorts: separately sample short-form videos; do not combine their view totals with long-form.
+- TikTok: sample recent hashtag and exact-title results, recording post date, creator, views/likes/comments/shares when visible, clip format and whether the clip drives a playable challenge.
+- Creator concentration: estimate share of sampled views attributable to the top 3 and top 10 creators.
+- Coverage persistence: compare 7-day, 30-day and 90-day samples. One viral video is not durable creator coverage.
+- Clip-to-game fit: note whether the clip demonstrates the core loop, a social interaction, a rare reveal, a funny reversal or an event.
+
+Public platform search results are personalized, volatile and incomplete. Treat sample counts as a reproducible snapshot, not total platform coverage. Use creator analytics or licensed social-listening data for more complete measurement.
+
+### Additional sources
+- Roblox 2026 Replay: https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next
+- Roblox 2025 Replay: https://about.roblox.com/newsroom/2025/12/roblox-replay-decoded-search-style
+- Newzoo, Top Roblox experiences of 2025: https://new.newzoo.com/articles/top-roblox-experiences-2025
+- Roblox discovery signals: https://create.roblox.com/docs/discovery-faq
