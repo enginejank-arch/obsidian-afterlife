@@ -103,7 +103,7 @@ Accent palette: ember orange, warm amber, muted red, and pale moonlight.
 - [x] Art direction approved.
 - [x] Initial Rojo server project mapping created in the game repository.
 - [x] MultiplayerConfig, LobbyPolicy, LobbyService, and MapVoteService initial implementations committed.
-- [~] MatchBackend and MatchCoordinator committed; durable transfer path exists but partial-arrival retry and operations recovery remain incomplete.
+- [~] MatchBackend and MatchCoordinator committed; bounded partial-arrival retry and live-server reconciliation exist, but process-restart recovery and operator tooling remain incomplete.
 - [~] WaitingRoomServer strict remote adapter and WaitingRoomBootstrap committed; startup is blocked until both published PlaceIds are configured.
 - [~] MatchArrivalService and MatchPlaceBootstrap committed; source place, universe, roster, and reserved-server identity are validated.
 - [x] RoleService and RoleHistoryStore committed; per-user compare-and-commit and per-match idempotency are implemented but not wired into MatchPlace runtime.
@@ -119,7 +119,7 @@ Phase 1 — Multiplayer Foundation
 
 The immediate goal is to establish a reliable multiplayer foundation before building the complete maps or advanced gameplay systems.
 
-Next milestone: complete partial-arrival recovery, author both map assets, approve reward and disconnect policies, and wire MatchRuntimeService with the complete dependency graph. Then implement Warden/Disaster Controller gameplay, inventory/resources/crafting/shelters, progression, return flow, and populate the monetization catalog with verified published product IDs. Both published PlaceIds remain hard startup gates.
+Next milestone: complete process-restart transfer recovery and operator tooling, author both map assets, approve reward and disconnect policies, and wire MatchRuntimeService with the complete dependency graph. Then implement Warden/Disaster Controller gameplay, inventory/resources/crafting/shelters, progression, return flow, and populate the monetization catalog with verified published product IDs. Both published PlaceIds remain hard startup gates.
 
 ---
 
