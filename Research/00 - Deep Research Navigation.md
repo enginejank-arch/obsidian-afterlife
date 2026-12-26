@@ -212,3 +212,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0-A exact transfer tuple reconciliation — 26 December 2026
 - [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] — exact facade tuples, missing Partial status, LaunchUnknown, per-player attempt IDs, monotonic arrival and MatchPlace event-order semantics. Design only.
+
+
+## P0-D MatchPlace composition and readiness — 26 December 2026
+- [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] — maps current constructors to target dependency graph, identifies MatchRuntime/MatchService/RewardService contract skew, and defines event order/readiness barriers. Proposed design only.
