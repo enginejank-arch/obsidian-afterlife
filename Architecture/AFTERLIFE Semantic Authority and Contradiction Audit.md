@@ -42,7 +42,7 @@ This is a prioritized semantic pass, not a claim that every line of every docume
 | SA-004 | P1 — corrected in this wave | Audit header contradicts its later current-corpus result | The Vault Index Coverage Audit header still said the 300-document scan was current and a fresh 306-document scan remained open. Its later section 18 states that baseline-plus-delta validation covers all 314 documents with zero unresolved/ambiguous wiki links and zero unresolved local Markdown destinations. | Updated the summary status to reflect the 314-document baseline-plus-delta result while retaining the historical scan chronology and explicit external/semantic limitations. |
 | SA-005 | P2 — corrected in this wave | Incorrect Wave 2 brief count | The Visual/Audio Ranking Integrity Re-Audit says there are 12 cosmetic Wave 2 briefs. The Wave 2 source contains 11 distinct brief IDs: seven visual and four audio (some headings combine two IDs). The 12 detailed feature specifications are a separate 8-visual/4-audio feature portfolio. | Corrected the Wave 2 count to 11. Keep feature packages, cosmetic candidates and Wave 2 written briefs as separate categories. |
 | SA-006 | P2 — open | Metadata standard is not consistently applied | Templates/README requires substantive records to declare scope, status, canonical subject, authority, owner, date/version, dependencies, evidence and next action. Several high-authority navigation/overview records use abbreviated metadata; some substantive contracts have version/status but omit owner, review date, canonical location or explicit supersession. Some omissions are reasonable for navigation pages, but there is no corpus-wide conformance ledger yet. | Do not mass-edit mechanically. Create a per-document metadata gap register in later waves; apply full identity fields to substantive specifications/decisions/contracts and a lighter profile to indexes. |
-| SA-007 | P2 — open | Historical continuation documents can be mistaken for current work orders | The 1,259-line repository review contains multiple dated continuation states and old “next” actions. Later appendices correct earlier gaps, but the document is still easy to misread without a prominent historical boundary. | Historical notice added. Future dated updates should link to current authorities and avoid reusing “current” in a frozen snapshot. |
+| SA-007 | P2 — open | Appended chronology has uneven supersession cues | The large repository review and several dated architecture handoffs accumulate later corrections and new findings. A top-level historical notice now protects the repository review, but not every internal checkpoint/section has a local “superseded by” cue. | Preserve all dated sections. In later waves, map each still-referenced checkpoint to its successor and add local supersession links only where ambiguity is demonstrated. |
 | SA-008 | Verified boundary | MatchResultsRepository versus RewardOutboxRepository | Earlier P0-B material proposed a separate outbox. P0-E, P0-K, MatchResultsRepository, RewardService, MatchPlaceBootstrap, ShutdownCoordinator and the canonical architecture register now consistently make MatchResultsRepository the proposed V1 owner of Result + RewardPlan + GrantDeliveryLedger + ReturnLedger. RewardOutboxRepository is explicitly a future non-authoritative materialization alternative. | No correction needed. P0-B is labelled historical/superseded and the outbox contract is labelled non-authoritative for V1. Preserve both for provenance. |
 | SA-009 | Verified boundary | Project-specific contracts versus portfolio shared systems | API Contracts explicitly scope service contracts to Project 001. SH-001–SH-003 are governance foundations; SH-004–SH-007 remain technical candidates with no adoption. Project 001 has a separate adoption register. | No correction needed. Do not promote game-specific contracts to Shared Systems without a versioned reuse/security/compatibility review. |
 | SA-010 | Verified boundary | Legacy player-count conflict | Legacy design records contain earlier 5–9 and 8–12 proposals. Current Project 001 design/decision navigation preserves the conflict as historical and points to the later 8–12 direction; the old documents are not silently promoted. | No mass rewrite. Preserve legacy text and keep its historical status explicit. Revisit only if an owner decision changes the current player-count policy. |
@@ -88,7 +88,21 @@ All edits preserve the original source observations and historical material.
 
 **Completion gate:** do not mark the 314-document semantic audit complete until every Markdown document has a recorded review disposition (reviewed/no issue, finding ID, historical, index/template, or explicitly out of scope), all findings have an owner/status, and a final cross-document reconciliation has been performed.
 
-## 7. Next ordered actions
+
+## 8. Canonical navigation and evidence links
+
+- [[AFTERLIFE - Project Dashboard]] — current portfolio and V1 status.
+- [[AFTERLIFE - Unified Knowledge Map]] — scoped authority hierarchy.
+- [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] — filing, preservation and lifecycle rules.
+- [[2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation]] — dated source/Vault checkpoint.
+- [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] — structural integrity evidence and limitations.
+- [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — Project 001 architecture precedence and supersession.
+- [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — committed-source to contract traceability.
+- [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] — 59 pending owner decisions.
+- [[Research/00 - Research Authority and Evidence Map]] — research evidence hierarchy.
+- [[Products/README - Products]] — Project 001 product and asset lifecycle route.
+
+## 9. Next ordered actions
 
 1. Owner review of SA-001 before any change to the master-rules document.
 2. Continue the remaining architecture/API contract crosswalk; preserve all 59 pending owner decisions.
