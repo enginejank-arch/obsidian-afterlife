@@ -149,3 +149,18 @@ A definitive inventory rejection releases only the same generation's node claim.
 ## Trusted interaction and collection transaction exactness — proposed revision 1.3 — 2026-12-26
 
 Research/89 formalizes CollectionOperationId as server-generated identity bound to MatchId + MapVersion + NodeInstanceId + CollectionGeneration + UserId. ClientRequestId is bounded correlation only. CollectResource validates server-side world instance, range/LOS, role, phase, required tool, node revision and rate limit, then calls InventoryService atomic transaction. Pending/Unavailable retains node claim; definitive Rejected releases only the same generation. ObjectiveService consumes committed ResourceCollected events only.
+
+
+---
+
+## Canonical collection result tuple — proposed revision 1.4
+
+**Status:** Proposed; owner approval pending.
+
+- CollectResource(player, nodeInstanceId, clientRequestId) -> status, collectionSnapshotOrNil, reason.
+- The server-generated CollectionOperationId is included in collectionSnapshotOrNil; the third tuple field is always a reason or nil, never an OperationId/reason union.
+- GetCollectionStatus(matchId, userId, collectionOperationId) -> status, collectionSnapshotOrNil, reason.
+- Mutation statuses are Succeeded, AlreadyApplied, Rejected, Conflict, Pending and Unavailable. Node lifecycle (Claimed/Depleted/Respawning) is a field in the snapshot, not the top-level mutation status.
+- RequestId is client correlation only. CollectionOperationId is server-generated and binds MatchId + MapVersion + NodeInstanceId + CollectionGeneration + UserId.
+
+See [[../Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]].
