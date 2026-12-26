@@ -206,3 +206,15 @@ These are design ideas only. They do not authorize new gameplay behavior or impl
 - **No-testing archive annotation:** Historical test checklists remain preserved as historical text but are never treated as an active workflow or authorization.
 
 These are design backlog items only; no behavior or implementation is authorized.
+
+
+## Profile ownership and durable ledger design — deferred queue
+
+- **Unique profile lease token:** Persist a unique token/generation with JobId; require exact token match for heartbeat renewal, release, and all owned mutations. Fence old Player instances and in-flight yielding workers after reconnect.
+- **Reward transaction fingerprint:** Store canonical immutable grant identity (currency, experience, sorted stats, cosmetic IDs, policy/version) with each transaction ID; reject changed-payload replay.
+- **Purchase receipt fingerprint:** Bind PurchaseId to ProductId, catalog version, and canonical immutable grant definition; route mismatches to durable operator review.
+- **Profile schema validator:** Validate every nested map's key/value types, cardinality, and encoded size; quarantine malformed data rather than shallow-copying unknown values.
+- **Idempotency ledger lifecycle:** Define retention horizon, archival, partitioning, and checkpoint recovery without silently deleting replay protection.
+- **Profile recovery tooling:** Design backup/restore, migration audit, corruption quarantine, and support-side transaction lookup before increasing schema version.
+
+Design backlog only; no implementation or tests authorized.
