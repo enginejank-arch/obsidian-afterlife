@@ -41,7 +41,7 @@ The source repository has a separate prototype library. Prototype code is not in
 
 ## 4. Vault organization and integrity
 
-- Current Vault inventory (main @ d2d38fca071e8bef85611961ebe90e1835d0cf11): 723 tracked paths / 647 Markdown / 76 SVG in the merged GitHub tree, including a 357-file canonical root, a 357-file nested `obsidian-afterlife/` mirror, and nine root-level underscore aliases/snapshots; do not treat these as unique documents.
+- Current Vault inventory (main @ c953a62e9ae8d8059ef3bc4cca9b65a01a59f587): 723 tracked paths / 647 Markdown / 76 SVG in the merged GitHub tree, including a 357-file canonical root, a 357-file nested `obsidian-afterlife/` mirror, and nine root-level underscore aliases/snapshots; do not treat these as unique documents.
 - The 315-document pre-Wave-4 corpus has structural validation coverage through recursive 306-document baseline scans and targeted revalidation of later changes. Targeted changed-file checks: Wave 4 15 files/227 wiki links; Wave 5 15/437; Wave 6 4/45; Wave 7 7/146; Wave 8 7/105; Wave 9 6/92. Across these six waves, 1,052 wiki-link checks produced zero broken or ambiguous targets. The complete 319-document corpus has not yet received a fresh full recursive scan.
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
@@ -152,3 +152,6 @@ SA-033 clarifies that PlayerProfileSessionService.BeginShutdown is a participant
 The current GitHub tree contains 723 paths (647 Markdown/76 SVG) because an ObsidianMultiSync merge added a 357-file nested `obsidian-afterlife/` mirror and nine root-level underscore Markdown documents alongside the 357-file canonical root. Five representative nested files normalize to exact canonical content after CRLF/LF normalization; full mirror equivalence is not certified. Seven root-level underscore files exactly match canonical counterparts; the root dashboard is stale; the root master-rule file carried two extra truncated lines, now restored verbatim to the canonical master rules.
 
 SA-034 remains open pending human confirmation of the actual vault root and whether the nested repository folder should be excluded from synchronization. No files were deleted, renamed or merged. The full recursive scan was interrupted by the tree change and must be rerun after root/mirror classification. A sync commit exists, but local Obsidian app state and full sync completeness remain unverified. See [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
+
+
+**Post-merge link warning:** A targeted check of nine current root documents found 14 ambiguous basename links because the nested repository mirror contains notes with the same names as canonical-root notes. No missing target was confirmed in that nine-document sample. Do not mass-rewrite links until the owner confirms whether the nested mirror belongs inside the live vault or should be excluded from sync.
