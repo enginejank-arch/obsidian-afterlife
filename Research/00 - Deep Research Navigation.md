@@ -216,3 +216,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0-D MatchPlace composition and readiness — 26 December 2026
 - [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] — maps current constructors to target dependency graph, identifies MatchRuntime/MatchService/RewardService contract skew, and defines event order/readiness barriers. Proposed design only.
+
+
+## P0-B profile lease, receipt, reward outbox and shutdown — 26 December 2026
+- [[Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]] — reconciles current JobId-only profile leases, missing FIFO queue, reward/receipt fingerprint gaps, departed participant grant loss and fragmented cleanup. Design only.
