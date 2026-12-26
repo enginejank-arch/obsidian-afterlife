@@ -172,3 +172,12 @@ No second BindToClose callback is registered by this service.
 - [ ] Verification separately authorized.
 
 No implementation or tests were performed.
+
+
+## Shutdown participant-hook clarification — proposed revision 1.1
+
+`BeginShutdown(deadlineContext)` is a **participant-local hook** invoked by the single ShutdownCoordinator; it is not an independent global shutdown owner. It may stop new profile admissions, report readiness/drain status and coordinate per-user work, but it must not register BindToClose, choose the global deadline/order, or independently release profiles outside the coordinator's drain protocol.
+
+PlayerProfileSessionService remains the admission/loading lifecycle adapter. PlayerDataService remains the sole profile writer and exact lease-token release executor. ShutdownCoordinator owns global drain order and invokes this service's participant hook. BeginDeparture marks one exact Player instance as departing and preserves the per-UserId FIFO/lease-fencing rules; Destroy disconnects owned listeners and delegates drain/release rather than racing PlayerDataService.Destroy.
+
+This clarifies the existing BeginShutdown signature without renaming it or adding a second shutdown coordinator. Owner approval of retry/departure/shutdown values remains pending.

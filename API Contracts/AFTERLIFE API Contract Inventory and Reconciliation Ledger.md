@@ -123,3 +123,14 @@ The headers were reconciled to the later source-aligned dependency records. This
 | ShelterService | KitConsumeOperationId derived from PlacementRequestId | `ApplyInventoryTransaction(player, kitConsumeOperationId, expectedRevision, kitConsumeInputs, {}, "ShelterService", {PlacementRequestId, ReservationId, BuildableId, KitItemId})` | Consume exactly one BuildableKit; create/confirm one StructureId only after Succeeded/AlreadyApplied; no speculative compensation. |
 
 The old five-argument form remains in the standalone Atomic Transactions addendum and an earlier architecture sketch. Both are now explicitly marked historical/subordinate to InventoryService revision 1.4. Exact runtime call-site verification remains open because this pass reconciles contract documents, not implementation code.
+
+
+## 8. Profile-session and shutdown participant crosswalk — Wave 9
+
+- **PlayerProfileSessionService** owns admission/loading lifecycle and per-player departure signaling. Its `BeginShutdown(deadlineContext)` is clarified as a participant-local hook only.
+- **ShutdownCoordinator** owns the single global Draining state, BindToClose lifecycle, deadline budget, participant ordering and drain summary. It invokes the profile-session participant hook once.
+- **PlayerDataService** remains the sole profile writer and exact LeaseToken/LeaseGeneration release executor after the accepted per-UserId FIFO queue is drained.
+- PlayerProfileSessionService.Destroy must disconnect listeners and delegate drain/release; it must not independently release profiles in competition with PlayerDataService.Destroy or ShutdownCoordinator.
+- The shorter dependency name `ProfileSessionService` appears in MatchRuntimeService/other source-aligned records while the canonical contract is `PlayerProfileSessionService`. Verify constructor injection resolves to the same instance; do not create a second session owner. This source alias check remains open.
+
+This is a proposed contract clarification, not evidence that the current source has token fencing, FIFO draining, one global shutdown coordinator or complete departed-player reward recovery.

@@ -194,3 +194,12 @@ Wave 7 also verified that the API Contracts index contains 41 unique canonical l
 | SA-032 | P2 — corrected in Wave 8 | Inventory/Progression architecture note and standalone transaction addendum retained an older five-argument ApplyInventoryTransaction signature | The canonical InventoryService revision 1.4 and ResourceService/CraftingService consumers use the seven-argument envelope with sourceService and relatedContext. ShelterService described BuildableKit consumption but did not specify its exact call tuple. | Updated the architecture note to the seven-argument form; marked the standalone five-argument sketch as historical; added ShelterService revision 1.5 with the exact KitConsumeOperationId call and retry/commit boundary; added a consumer crosswalk to the API inventory ledger. Runtime call-site verification remains open. |
 
 No inventory capacity, item quantity, recipe, buildable, reward, or economy policy was approved or changed.
+
+
+## 14. Wave 9 — profile-session shutdown hook ownership
+
+| ID | Severity | Finding | Evidence and assessment | Disposition |
+|---|---|---|---|---|
+| SA-033 | P2 — clarified in Wave 9 | PlayerProfileSessionService.BeginShutdown could be read as a competing global shutdown owner | Its method list exposed BeginShutdown(deadlineContext), while ShutdownCoordinator separately owns global BeginShutdown/BindToClose/drain ordering. Later lifecycle sections already said PlayerProfileSessionService delegates release and does not register another BindToClose, but the participant-hook meaning was not explicit. | Clarified BeginShutdown as a participant-local callback invoked by the single ShutdownCoordinator. PlayerDataService remains the lease-release executor. The short ProfileSessionService dependency alias remains a source-injection verification item, not an asserted duplicate instance. |
+
+No lease duration, retry limit, queue policy, retention value or owner approval was changed.
