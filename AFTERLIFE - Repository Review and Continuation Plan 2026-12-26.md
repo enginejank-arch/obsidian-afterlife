@@ -1109,3 +1109,10 @@ Added source Research/88 and updated MatchResults, RewardService, MatchService a
 ## 2026-12-26 — Gameplay transaction and trusted interaction boundary
 
 Added source Research/89 and TrustedInteractionAdapter API contract; updated ObjectiveService, InventoryService, ResourceService, CraftingService, ShelterService and Map Manifest contracts. Next queue: finalize ThreatService/CombatService effect tuples and map-specific objective/resource/shelter manifest; then client UI/input/accessibility. No implementation/testing.
+
+
+---
+
+## 2026-12-26 — Threat/combat effect ownership and exact tuples
+
+Added source Research/90 and updated ThreatService, Combat/SurvivorStateService and EscapeCoordinator contracts plus map manifest architecture. Next queue: complete map-specific manifest authoring (objective/resource/shelter/interaction/extraction IDs) without inventing numeric balance; then client UI/input/accessibility and operational/analytics design. No implementation/testing.
