@@ -107,3 +107,9 @@ When two documents disagree:
 4. Record the conflict in [[Architecture/Design Reconciliation and Owner Decisions]] or the relevant game decision register.
 5. Update only the canonical document and navigation links that depend on it.
 6. Preserve historical records with a superseded/historical note where needed.
+
+
+## Vault canonicalization
+- [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] governs lifecycle labels, filing, duplication and historical preservation.
+- [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]] identifies preserved initial documents and unresolved conflicts.
+- Vault-side Lua/Luau duplicates were removed; [Project 001 runtime source](https://github.com/enginejank-arch/Afterlife/tree/main/src) and [prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes) remain the source locations.

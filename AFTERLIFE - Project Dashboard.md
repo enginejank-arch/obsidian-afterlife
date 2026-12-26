@@ -98,3 +98,10 @@ Continue from [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Dr
 
 
 Canonical P0-B/P0-E continuation: [[2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]].
+
+
+## Vault integrity update
+- The five original `Untitled` Project 001 documents are preserved under [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]] with descriptive filenames; old paths are navigation stubs.
+- Conflicting early player-count proposals (5–9 and 8–12) are explicitly unresolved and require owner decision; neither is treated as approved.
+- 61 duplicate Lua/Luau copies have been removed from the vault. The Project 001 source repository remains the sole code location; its 36 prototype modules remain in `prototypes/` and are not thereby runtime-integrated.
+- See [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for filing, authority and redundancy rules.

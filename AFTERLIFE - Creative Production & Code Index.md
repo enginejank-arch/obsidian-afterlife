@@ -52,3 +52,7 @@ Stable ID, owning game or shared system, discipline, purpose, status, specificat
 ## 6. Filing rules
 
 Keep existing folder indexes as subject entry points. New portfolio-wide production rules go in the portfolio/shared-system layer; game-specific specifications remain in their established subject folders and are linked from the game's specification index. Avoid redundant copies of the same catalog or status table.
+
+
+## Single code source
+The vault no longer stores duplicate Lua/Luau copies. Project 001 implementation and prototypes live in [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife). Vault code indexes link to the source repository; specifications and reviews remain here. Prototype presence is not runtime integration.
