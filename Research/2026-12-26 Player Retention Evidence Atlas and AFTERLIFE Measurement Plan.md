@@ -339,3 +339,16 @@ https://create.roblox.com/docs/discovery
 **Measurement guardrail:** Do not confuse the D8–28 RFY signal window with D30 cohort retention. Preserve the official definitions and cohort maturity rules for D1/D7/D30. Record the October 2026 measurement-pipeline break already documented above when comparing historical discovery analytics.
 
 For the cross-disciplinary visual, audio, adaptive-design and product implications, see [[2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]].
+
+
+## GameAnalytics 2026 Roblox benchmark update — 26 December 2026
+
+GameAnalytics' *2026 Roblox Benchmark Report*, last updated 1 September 2026, analyzes 500+ Roblox titles with at least 1 million monthly active users during 1 August 2025–31 July 2026. It reports median game-level D1 retention of 10.3%, D7 of 1.6%, D30 of 0.5%, and median session length of 9.8 minutes. Reported percentile ranges include D1 P25 8.4% to P99 22.2%, D7 P25 1.0% to P99 9.1%, and D30 P25 0.3% to P99 4.7%.
+
+**Interpretation boundary:** this is a third-party sample of established, very large Roblox experiences, not a representative new-game sample, not specific to asymmetric horror, and not AFTERLIFE telemetry. It is contextual benchmarking only. Do not set guaranteed targets or average it with mobile/PC benchmarks that use different populations and definitions.
+
+Source: GameAnalytics, *2026 Roblox Benchmark Report*, updated 1 September 2026: https://www.gameanalytics.com/reports/2026-roblox-report
+
+## Current visual/audio/product research link — 26 December 2026
+
+See [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] for the current visual/audio design evidence, creator-culture context, mobile/performance/accessibility gates and the distinction between platform-scale avatar expression and game-specific retention. See [[Products/AFTERLIFE Cosmetic Product Shortlist - Visual and Audio]] for the 8 visual + 4 audio proposal shortlist. No actual AFTERLIFE retention data exists in this evidence update.
