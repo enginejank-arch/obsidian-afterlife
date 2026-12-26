@@ -514,3 +514,10 @@ No product IDs, prices, products, source implementation, tests or deployment wer
 Added source [[73 - AFTERLIFE Horror Competitor Title Audit Batch 1 99 Nights DOORS Pressure Forsaken and Dandy's World]] and appended a dated title-level audit to the vault's Top 50 Comparative Database.
 
 Five high-relevance titles now have dated official-page, update, shop and creator evidence with confidence caveats: 99 Nights in the Forest, DOORS, Pressure, Forsaken and Dandy's World. The remaining 45 titles and repeat 7/30/90-day creator samples remain open. No private competitor retention/revenue is inferred.
+
+
+## 37. Competitor Top 50 audit — batch 2
+
+Added source [[74 - AFTERLIFE Horror Competitor Title Audit Batch 2 Natural Disaster Survival Piggy Evade The Mimic and Survive the Killer]] and appended a second dated title-level audit to the vault database.
+
+Five more titles covered: Natural Disaster Survival, Piggy, Evade, The Mimic and Survive the Killer. Total dated title-level coverage is now 10/50; 40 remain. Evidence gaps for The Mimic and Survive the Killer creator samples are explicitly recorded.
