@@ -127,3 +127,9 @@ These are design and research ideas, not promises about platform ranking or guar
 - **Creator consent registry:** Track permission for player likeness, voice, usernames, creator clips, and cross-platform reuse; default to no identifiable reuse without permission.
 
 These are deferred design concepts. They do not authorize implementation or testing.
+- **Durable transfer launch lease:** Persist claim owner/generation/expiry and distinguish claim, teleport entry/return, and arrival evidence so process restart recovery is safe without replaying a full roster.
+- **Settlement-pending match state:** Freeze gameplay outcome once, close gameplay, and continue reward reconciliation durably outside the match timer lifecycle.
+- **Transfer incident timeline:** Operator-readable, secret-free timeline for claim, launch, teleport failure, player arrival, partial retry, and completion.
+- **Reward recovery queue:** Durable queue keyed by MatchId with immutable outcome and idempotent per-player grant receipts.
+
+Deferred design concepts only; no implementation or testing authorized.
