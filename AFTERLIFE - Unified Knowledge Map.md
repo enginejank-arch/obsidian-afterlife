@@ -358,3 +358,14 @@ Current detailed static re-audit: [Research/83 — Source Static Re-Audit, V1 Re
 - [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — eight visual and four audio cosmetic/presentation proposals with fairness and approval gates.
 - Existing 1,000-item canonical visual/audio prompt banks, 1,000-item generated visual/audio concept banks and both 1,000-entry heuristic audits remain intact. Do not describe their rankings as measured audience winners.
 - Retention evidence remains public/platform/third-party context until AFTERLIFE has mature first-party cohorts. No private AFTERLIFE retention values are asserted.
+
+
+## Visual/audio productization and validation
+
+- [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — the 8 visual + 4 audio product candidates.
+- [[Products/AFTERLIFE Visual and Audio Product Specification Pack]] — bounded scope, production briefs, dependencies, acceptance tests, analytics, accessibility/performance gates and rollback for all 12 candidates.
+- [[Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan]] — preregistered experiment design, event contract, guardrails and measurement rules.
+- [[Research/AFTERLIFE Product Validation Swarm Workboard]] — 12 specialist review lanes and four sequential work waves.
+- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — authoritative public evidence boundaries and AFTERLIFE telemetry plan.
+
+**Status note:** these additions create design specifications and research governance only. They do not authorize implementation, asset upload, live experiments, publishing or deployment. Existing owner decisions and P0 source-correctness priorities remain authoritative.
