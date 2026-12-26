@@ -38,6 +38,9 @@ This folder contains product proposals and production planning. A proposal, port
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Research Evidence Artifact and Sample Presentation Model Batch 018]] — design-only field notebooks, fictional survey records, abstract sample shells, evidence tags and research storage details; optional storytelling only.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Cross-Modal Critical Cue Asset Kit Batch 018]] — six design-only P0/P1 asset-family specifications for visual cue grammar, HUD/caption pairing, VFX phase punctuation, audio handoff, accessibility parity and cue validation; no binary assets or Roblox imports created.
 
+
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Flooded Residential Shells and Domestic Salvage Model Batch 019]] — design-only modular residential shells, porch/roof/threshold assemblies and inert domestic salvage for Forgotten Valley; no meshes, textures or Roblox imports created.
+
 ## Validation and evidence
 
 - [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]] — shared traceability contract linking evidence, player problem, product scope, metrics, guardrails and promotion gates.
