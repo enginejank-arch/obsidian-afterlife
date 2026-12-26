@@ -184,3 +184,20 @@ Source Research/90 refines ApplyDamage into ApplyEffect(matchId, targetPlayer, e
 CombatService owns health/damage/status/downed/revive and character effects. SurvivorStateService owns canonical participant states/revisions. A lethal effect records once and requests MarkDowned/MarkEliminated with the same EffectId; Pending state transition is reconciled without reapplying damage. MatchService reads canonical roster snapshot and does not maintain a duplicate ActiveSurvivorCount.
 
 Downed/revive inclusion and numeric values remain owner decisions.
+
+
+---
+
+## Canonical effect and participant tuple reconciliation — proposed revision 1.3
+
+**Status:** Proposed; owner approval pending.
+
+- CombatService.ApplyEffect(matchId, targetPlayer, effectEnvelope) -> status, combatSnapshotOrNil, reason.
+- CombatService.GetEffectStatus(matchId, effectId) -> status, originalEffectResultOrNil, reason.
+- BeginRevive/CommitRevive/CancelRevive use status, safeSnapshotOrNil, reason; server-generated ReviveOperationId is in the snapshot.
+- SurvivorStateService participant reads return Found/NotFound/Pending/Unavailable, safeSnapshotOrNil, reason.
+- SurvivorStateService mutations (MarkDowned/MarkEliminated/MarkRevived/MarkEscaped/MarkDisconnected/ReconcileRejoin) return status, participantSnapshotOrNil, reason.
+
+EffectId/ReviveOperationId and canonical payload fingerprints provide idempotency. Same ID/different payload returns Conflict. ParticipantRevision increments once per committed transition. Escaped/Eliminated are terminal; Disconnected is not implicitly terminal without the approved DisconnectPolicy.
+
+MatchService consumes GetOutcomeSnapshot and does not maintain a duplicate ActiveSurvivorCount. See [[../Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]].
