@@ -344,3 +344,22 @@ Creator Analytics distinguishes D1/D7/D30 retention, session time, payer convers
 ### Execution boundary
 
 No Lua source implementation, Studio execution, tests, playtests or deployment occurred. No operational or monetization readiness is claimed.
+
+
+---
+
+## 13. Continuation update — core gameplay domain contracts
+
+**Updated:** 2026-12-26  
+**Work performed:** Contract authoring and repository documentation only.
+
+New proposed contracts:
+- [[ResourceService - API Contract]] — authoritative resource-node lifecycle, server-validated collection, node claim revisions, InventoryService grant handoff and uncertain-operation reconciliation.
+- [[ThreatService - API Contract]] — DisasterController and Warden archetype boundary, server-authoritative ability activation, cooldown/target validation, readable telegraphs and effect-service ownership.
+- [[RewardService - API Contract]] — immutable match result input, versioned reward calculation, durable idempotency keys and recovery after player departure or server shutdown.
+
+The dashboard now links these contracts and records the remaining missing service designs: ShelterService, CraftingService, match result/return-to-hub integration and full PlayerDataService/EconomyService reconciliation.
+
+No source modules were authored. No tests, Studio execution, playtests or deployment occurred. The new contracts are proposed, not approved for production.
+
+**Next design queue:** ShelterService; CraftingService; MatchResults/ReturnToHub; PlayerDataService; exact per-map objective/resource/shelter/threat manifests; and remaining lobby/transfer owner decisions.
