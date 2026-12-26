@@ -552,3 +552,10 @@ Ranks 16–20 are accounted for. New audits: MeepCity, Welcome to Bloxburg, Work
 Added source [[77 - AFTERLIFE Horror Competitor Title Audit Batch 5 RIVALS Blade Ball Evade Rainbow Friends and The Mimic]] and appended the fifth dated batch to the vault Top 50 database.
 
 Ranks 21–25 are accounted for. New audits: RIVALS, Blade Ball, Evade and Rainbow Friends. The Mimic reuses Research/74. Unique title-level coverage is now 22/50; 28 remain. Important fairness findings: RIVALS paid bundles include weapons; Evade's gifting meter converts Robux spend into event progress; Blade Ball has a very large secondary Developer Product count; Rainbow Friends Chapter 3 availability needs careful source disambiguation.
+
+
+## 42. Competitor Top 50 audit — batch 6 (curated ranks 26–30)
+
+Added source [[78 - AFTERLIFE Horror Competitor Title Audit Batch 6 The Strongest Battlegrounds Shindo Life All Star Tower Defense Tower Defense Simulator and Pet Simulator 99]] and appended the sixth dated batch to the vault database.
+
+Ranks 26–30 are accounted for. New audits: The Strongest Battlegrounds, Shindo Life, All Star Tower Defense [OG], Tower Defense Simulator and Pet Simulator 99. Unique title-level coverage is now 27/50; 23 remain. Key fairness findings: paid early access to WIP combat skills, paid progression/slot multipliers, paid tower access, paid hatch/drop odds and automation. Positive design reference: Pet Simulator 99's shared server Mega Present credits solo contribution equally.
