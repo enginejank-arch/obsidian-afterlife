@@ -132,3 +132,43 @@ The legacy MatchBackend v1.0 contract is explicitly marked superseded by v1.1, w
 ## Workflow status
 
 No tests were run or created. All code remains unverified in Roblox Studio and must not be described as production-ready. Human playtesting remains gated behind a fully functional, operational, monetized V1.
+
+
+## Match runtime and fairness expansion — later 2026-12-26 commits
+
+| Component | Commit | Current boundary |
+|---|---|---|
+| RoleHistoryStore | `fefac27`, `44da69d`, `0cf85b6` | Per-user persistent history, compare-and-commit versioning, idempotent per-match selection, explicit terminal cleanup |
+| RoleService hardening | `9f5be55`, `c8b9afc`, `e47b94b`, `3847b7b` | Uses per-user versions, resumes same MatchId selection, uses verified lobby tenure, separates assignment cleanup from history finalization |
+| Lobby join tenure | `545ba79`, `753b692` | Safe snapshots include JoinOrder and Unix JoinedAt |
+| MatchBackend roster metadata | `41cf0cd`, `73ba94e` | Durable roster includes JoinOrder/JoinedAt; arrival returns verified tenure |
+| MatchPlace source validation | `f2e8a37`, `d02ff11`, `171a19e` | Requires distinct LobbyPlaceId/MatchPlaceId and checks SourcePlaceId/SourceGameId |
+| MapLoader | `60eef94` | Validates server-owned map template structure and clones into Workspace |
+| MatchService | `0429ab8`, `d0e0471`, `01bfc01` | Authoritative phase machine, generation-protected timers, outcome provider/reward interface, explicit threat-disconnect policy, terminal cleanup |
+| Config phase timings | `4bbdc4a` | Central provisional match durations |
+| Lobby lifecycle hardening | `d46ce0c`, `21c1859`, `f034822` | Empty Closed lobby validity, hostless Transferring state, no host succession during transfer, clears player-to-lobby index on transfer completion |
+| Remote error mapping | `1eafed4` | Adds safe VoteNotFound response |
+| README | `5084055` | Corrected current implementation boundaries and PlaceId gates |
+
+## Updated architecture decisions
+
+- Both LobbyPlaceId and MatchPlaceId are explicit invalid-zero configuration sentinels; they must be distinct and supplied from the published experience.
+- Player:GetJoinData SourcePlaceId and SourceGameId are validated against the configured LobbyPlace and current experience before MatchBackend admission.
+- TeleportData contains only MatchId and LobbyId; backend record, actual PrivateServerId, roster, and source place are authoritative.
+- RoleHistoryStore uses persistent DataStore records rather than MemoryStore for long-term role history. A per-user version conflict causes role selection to refresh; a per-match record prevents a second threat assignment after process restart.
+- Lobby member JoinedAt uses Unix wall-clock time, not os.clock, so the value remains meaningful after cross-place transfer.
+- Empty Closed lobbies are valid retained records. A Transferring lobby does not promote a new host when its original host leaves.
+- MatchService requires an explicit DisconnectPolicy dependency; no AI replacement or default threat-disconnect outcome is invented.
+- MapLoader's current asset schema is provisional. Actual map models are not present in the repository.
+
+## Current remaining integration blockers
+
+- MatchPlaceBootstrap still initializes arrival validation only; it does not yet wait for full roster completion and then construct MatchService.
+- RoleHistoryStore and RoleService are implemented but not yet instantiated in MatchPlace bootstrap.
+- MapLoader and MatchService are implemented but need ObjectiveService and RewardService.
+- No map assets have been authored in the experience.
+- MatchBackend partial-arrival missing-player retry and an operational reconciliation worker remain incomplete.
+- LobbyPlaceId and MatchPlaceId remain zero; both bootstraps fail closed until real published IDs are provided.
+- Player profile persistence, economy, rewards, purchase receipt processing, and monetization products remain unimplemented.
+
+No tests were run or added. Source commits are not proof of Roblox runtime operation.
