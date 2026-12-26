@@ -2,7 +2,7 @@
 
 **Purpose:** maintain one navigable source of truth across the portfolio while preserving provenance, avoiding duplicate authorities and preventing proposals from masquerading as approved requirements.
 
-**Original inventory baseline:** the initial 26 December 2026 canonicalization pass verified 363 tracked files, including 299 Markdown documents. This is historical. The latest verified refresh on 26 December 2026 records 344 tracked files and 306 Markdown documents; see [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for the exact ref and scan scope. Treat counts as dated snapshots, not permanent totals.
+**Inventory history:** the initial 26 December 2026 canonicalization pass verified 363 tracked files, including 299 Markdown documents. A later pre-normalization snapshot recorded 344 tracked files and 306 Markdown documents. These are historical snapshots, not the current inventory. The current verified `main` tree at `9470a23d7332e32e33ececa8c6f2072ac14357d4` records **352 tracked files, 314 Markdown documents, 38 SVG files, 0 Lua/Luau files, 14 top-level folders and 10 root-level Markdown documents**. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for the chronological inventory and validation scope. Treat counts as dated snapshots, not permanent totals.
 
 ## Authority layers
 
