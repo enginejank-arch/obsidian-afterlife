@@ -4,7 +4,7 @@ Module: MatchArrivalService.lua
 System: MatchPlace admission and transfer validation
 Version: 1.0
 Status: Proposed contract — implementation pending
-Depends on: MatchRecordRepository.lua, Players
+Depends on: MatchBackend.lua, Players
 
 ---
 
@@ -351,3 +351,21 @@ Required behavior:
 - no silent reduced roster.
 
 No implementation/testing performed.
+
+
+---
+
+## Contract reconciliation addendum — MatchBackend facade boundary (proposed 1.1)
+
+**Status:** Proposed clarification; owner approval pending.
+
+MatchArrivalService depends on the public MatchBackend facade, not directly on MatchRecordRepository.
+
+- MatchArrivalService calls MatchBackend:RecordArrival/GetMatchRecord (or the explicitly versioned equivalent facade methods).
+- MatchBackend delegates every durable read/write to its injected MatchRecordRepository instance.
+- MatchArrivalService must not construct DataStoreService stores, build durable keys, call UpdateAsync, or import MatchRecordRepository.
+- MatchRecordRepository remains the only durable record writer.
+- This preserves the current committed MatchArrivalService → MatchBackend call path while removing the contract's direct repository dependency.
+- Repository result states are translated by MatchBackend into the stable admission statuses Accepted, Rejected and Pending; internal keys, raw DataStore errors and secret tokens are never exposed.
+
+This addendum supersedes the original direct repository dependency line and any interpretation that MatchArrivalService writes the repository directly. No source changes or verification are implied.
