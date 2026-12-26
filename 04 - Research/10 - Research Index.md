@@ -68,3 +68,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[26 - Profile Worker and Role Selection Fencing Static Review]] — stale profile workers, JobId-only renew/release ownership, role-claim fencing, and two-key recovery reconciliation.
 
 - [[27 - Objective Graph Capacity and Reward Policy Replay Static Review]] — objective graph complexity budgets and immutable reward-manifest replay consistency.
+
+- [[28 - Map Template Capacity and Settlement Diagnostics Static Review]] — roster-capable spawn capacity, map marker schema, per-player reward reconciliation visibility, and survivor disconnect policy gap.
