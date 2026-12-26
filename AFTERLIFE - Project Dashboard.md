@@ -118,3 +118,9 @@ Next milestone: Create the Roblox Studio project structure and begin the first s
 ---
 
 AFTERLIFE — The danger is controlled by another player.
+
+## Repository review — 2026-12-26
+
+See [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]] for the current GitHub review, contract status, unresolved human decisions, architecture gaps, research queue and preserved future ideas.
+
+Current execution boundary: design and documentation review only. No testing, playtesting, Studio execution or deployment. API contracts remain proposals until source modules are authored and later verified. The Source Code directory was not present in the root listing reviewed on this date.
