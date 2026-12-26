@@ -159,3 +159,32 @@ No verification was performed.
 - [ ] Production approval.
 
 AFTERLIFE — Sell identity and expression, never victory.
+
+ 
+---
+
+## Receipt fingerprint, catalog immutability and pass-trial addendum — proposed revision 1.1
+
+### Developer-product grant identity
+
+PurchaseId is the stable idempotency key. The durable receipt record must include ProductId, ProductKey, CatalogVersion, GrantDefinitionVersion and a canonical grant payload fingerprint. Same PurchaseId/same fingerprint returns AlreadyApplied; same PurchaseId with a changed ProductId or grant fingerprint returns Conflict and enters support recovery. Never silently treat a changed grant as already applied.
+
+ProductId mappings are immutable once sales begin. A retired ProductId remains resolvable to its original GrantDefinitionVersion for outstanding/replayed receipts. Do not repoint an existing ProductId to a different cosmetic or currency amount. Catalog changes create new product IDs or versioned grant entries.
+
+The current PlayerDataService receipt tombstone stores ProductId/GrantedAt only; this is insufficient to prove payload identity. The future profile transaction must commit PurchaseId + fingerprint + grant mutation in one profile-key update.
+
+### Receipt callback ownership
+
+Current source uses the legacy singleton ProcessReceipt callback. Roblox documentation now also describes BindReceiptHandler as a newer alternative with filtered/catch-all routing. Keep one logical receipt authority. Do not register both paths for the same product or create competing grant owners. Any migration to BindReceiptHandler must explicitly map all product IDs, fallback behavior and duplicate handling before the old callback is removed.
+
+ProcessReceipt/BindReceiptHandler must acknowledge only after durable benefit confirmation. Unknown, unavailable or uncertain outcomes remain unresolved and are retried; PromptProductPurchaseFinished is never purchase proof.
+
+### Pass ownership and free trials
+
+Roblox's current passes documentation distinguishes temporary free-trial access from permanent ownership: UserOwnsGamePassAsync may return true during a free trial; GetPassOwnershipAsync and its Owned field are the permanent ownership check. The current MonetizationService source uses UserOwnsGamePassAsync only.
+
+For permanent cosmetics/entitlements, use the permanent ownership semantics. If a pass intentionally supports a free trial, represent TrialAccess and PermanentOwned as separate states and never persist a trial as permanent ownership. No pass or free trial is currently approved.
+
+### Product fairness
+
+V1 paid catalog remains cosmetic/expression only. No paid threat ability, cooldown reduction, stronger shelter, extra life, inventory capacity, objective shortcut, resource multiplier or faster crafting. Avoid paid randomized item rewards in V1. Product IDs and Robux prices must come from Creator Hub and be verified before catalog entries exist.
