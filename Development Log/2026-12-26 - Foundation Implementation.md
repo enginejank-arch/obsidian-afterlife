@@ -229,3 +229,22 @@ The codebase now has a substantially broader foundation, but it is not a functio
 - The coordinator watches for durable Completed and then closes the source lobby.
 - Start and transfer watchers have bounded attempt windows and log unresolved outcomes.
 - Process-restart enumeration/recovery and operator reconciliation tooling remain incomplete.
+
+
+## Design conflict research — later 2026-12-26
+
+Reviewed the original GDD v1.0, asymmetric mechanics spec v1.0, architecture v1.1, and current implementation.
+
+A new research artifact, `Research/Design Contradictions and V1 Decisions Required.md`, records material conflicts without silently choosing a design:
+- Older GDD player count 5–9 conflicts with newer 8–12 architecture; current code follows 8–12.
+- GDD requests AI threat fallback; newer architecture and current RoleService do not define it.
+- Canonical architecture match state machine differs from the current MatchService phase machine.
+- Private group between-match map voting and persistent group identity are not implemented.
+- Map-specific win conditions are not finalized in MatchService.
+- Day/night is required by GDD; Blackout is proposed in GDD and described in the asymmetric spec.
+- Persistent personal homes are required by GDD but not implemented.
+- Reward formulas, AI disconnect/rejoin policy, and monetization catalog remain unresolved.
+
+The V1 Operational and Monetization Gate now explicitly includes personal homes and private group continuity, with AI fallback pending owner confirmation.
+
+RoleService API Contract v1.1 supersedes the old proposed contract and matches the actual implementation: map-specific ThreatRole, persistent per-user compare-and-commit, per-MatchId idempotency, verified JoinedAt fairness tie-break, and explicit FinalizeMatch.
