@@ -308,3 +308,11 @@ See `04 - Research/26 - Profile Worker and Role Selection Fencing Static Review.
 - [ ] REWARD-003: RewardService recalculates grants on retries while profile idempotency stores no grant fingerprint; partial settlement can split one match across policy revisions. Freeze and persist an immutable per-match reward manifest.
 
 See `04 - Research/27 - Objective Graph Capacity and Reward Policy Replay Static Review.md`. This pass was static review and design documentation only; game source was not changed and no tests/runtime work occurred.
+
+
+### Map content, reward diagnostics, and survivor disconnect review — 2026-12-26
+- [ ] MAP-002: MapLoader accepts one survivor spawn marker for a roster that can contain eleven survivors and checks resource/shelter folder presence without validating usable marker contents. Define versioned per-map content manifests and roster-capable validation.
+- [ ] MATCH-004: Survivor disconnect currently decrements active survivor count immediately, unlike the injected Threat disconnect policy path. Decide immediate elimination versus bounded rejoin grace before treating this as approved design.
+- [ ] REWARD-002 refinement: RewardService returns generic RewardPending and retains only one last failure reason; add durable per-user settlement states and operator-safe reconciliation output alongside the immutable manifest/fingerprint design.
+
+See `04 - Research/28 - Map Template Capacity and Settlement Diagnostics Static Review.md`. No game source changed; no testing, Studio, runtime execution, playtesting, publishing, or deployment occurred.
