@@ -156,6 +156,8 @@ The current AwardMatchRewards method is a legacy source path and must not be tre
 
 ## Exact RewardPolicy and durable queue tuples — proposed revision 1.2 — 2026-12-26
 
+**Status:** Historical proposed queue API; superseded for V1 by the MatchResultsRepository aggregate and the RewardPolicy/RewardService separation in revisions 1.3 and 1.7. Preserve for provenance; do not implement QueueMatchRewards as a competing obligation writer.
+
 Source Research/87 and API Contracts/Match Outcome Policies define:
 - RewardPolicy.Calculate(finalizedResult, rewardDefinitionVersion) -> status, grantEnvelopesOrNil, reason.
 - RewardService.QueueMatchRewards(finalizedResult) -> QueuedDurably | AlreadyQueued | Pending | Conflict | Unavailable, batchSnapshotOrNil, reason.
