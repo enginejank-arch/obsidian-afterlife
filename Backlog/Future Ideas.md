@@ -450,3 +450,16 @@ All proposals remain unapproved and design-only.
 - [ ] Author map-specific hazard/monster interaction contracts without inventing balance values.
 
 See Research/40 and API Contracts/MapLoader - API Contract v1. These are deferred design ideas, not implementation authorization.
+
+
+## Wave 24 — Role-history recovery ideas (deferred)
+
+- [ ] Add unique claim token and monotonic claim generation to every role-selection saga transition.
+- [ ] Design a durable Pending-claim discovery index linked to authoritative match records.
+- [ ] Replace immediate match-selection deletion with Finalized/Expired tombstones and owner-approved retention/compaction.
+- [ ] Add schema versioning, strict record validation, quarantine, and idempotent migration for fairness history.
+- [ ] Fence every yielding RoleHistoryStore operation against service-generation invalidation and stale match ownership.
+- [ ] Define repair policy for malformed role-history records without silently resetting fairness.
+- [ ] Decide the durable recovery owner, terminal retention horizon, fairness priority semantics, and AI threat fallback.
+
+See Research/41 and API Contracts/RoleHistoryStore - API Contract v1. Design only; no source implementation or testing authorized.
