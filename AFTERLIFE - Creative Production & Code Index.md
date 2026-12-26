@@ -132,3 +132,7 @@ Use `Unknown` or `TBD` instead of guessing. Record rejected ideas with rationale
 
 ## P2 production reconciliation — 26 December 2026
 - [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]] — cross-domain production order for gameplay readability, map identity, models, animation, audio and VFX; maintains strict idea/spec/prototype/integrated/verified status distinctions.
+
+
+## P2 cross-modal asset dependency matrix — 26 December 2026
+- [[Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production Matrix]] — maps authoritative gameplay events to existing model/visual/animation/VFX/audio/HUD/accessibility IDs and production gates. No new asset IDs assigned.
