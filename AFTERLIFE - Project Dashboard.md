@@ -127,3 +127,13 @@ Implementation repository: https://github.com/enginejank-arch/Afterlife
 Current code also includes RoleHistoryStore, MapLoader, ObjectiveService, MatchService, MatchRuntimeService, PlayerDataService, PlayerProfileSessionService, RewardService, and MonetizationService. The profile and receipt services are wired into both bootstraps; the match gameplay dependency graph is not yet wired. See the implementation repository commit history for exact revisions.
 
 AFTERLIFE — The danger is controlled by another player.
+
+## Design decisions still blocking full V1
+
+- Newer 8–12 player architecture is implemented; older GDD 5–9 proposal is superseded for current code but should be explicitly confirmed.
+- AI threat fallback is required by the older GDD but not specified in the newer architecture and is not implemented.
+- Current MatchService phases differ from the architecture's canonical state machine; reconcile before gameplay integration.
+- Private-group between-match voting and persistent group continuity are not implemented.
+- Exact Forgotten Valley evacuation and Hollow Forest capture/elimination outcomes are not finalized.
+- Day/night, Blackout, and persistent personal homes remain gameplay scope requirements/proposals from the original design and are not implemented.
+- See `Research/Design Contradictions and V1 Decisions Required.md` for source-by-source conflicts and owner decisions.
