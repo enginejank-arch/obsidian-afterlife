@@ -37,7 +37,7 @@ This is the initial implementation schema. Map-specific hazard, threat traversal
 - A match cannot load a second map under the same MatchId.
 - Templates are read from ServerStorage, never from client-supplied instances.
 - Required folders and spawn parts are validated before cloning.
-- ObjectiveDefinitions are read from the ServerStorage template and removed from the Workspace clone so hidden objective metadata is not replicated to clients.
+- SurvivorSpawns, ThreatSpawn, ObjectiveDefinitions, ResourceSpawns, and ShelterZones remain server-only in the ServerStorage template and are stripped from the Workspace clone so spawn/resource/shelter metadata is not replicated to clients.
 - Cloned gameplay map is parented to Workspace and tracked by MatchId.
 - GetTemplate(mapId) exposes the server-owned template to server services only.
 - DestroyMap is idempotent.
