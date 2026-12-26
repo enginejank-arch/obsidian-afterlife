@@ -100,7 +100,12 @@ Research may inform proposals; it does not automatically change approved game de
 
 Dated audits, checkpoints, reconciliations and research snapshots are preserved as evidence of what was known at that time. The latest relevant reconciliation should be used for current-state claims; older records remain useful for history but must not be presented as current truth when superseded.
 
-## 9. Conflict resolution
+## 9. Vault-wide review and completion
+
+- [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] is the canonical workstream and completion-gate register for full-vault semantic, metadata, evidence, structural and live-Obsidian review.
+- A Git-tracked inventory is not proof that local Obsidian settings, attachments, canvases or synchronization are represented. Report repository and live-vault state separately.
+
+## 10. Conflict resolution
 
 When two documents disagree:
 1. Identify the exact disputed statement and scope (portfolio, shared system or game).

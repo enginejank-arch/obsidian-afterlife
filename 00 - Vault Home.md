@@ -63,5 +63,7 @@ A specification does not prove implementation. A committed file does not prove i
 Use [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for filing, lifecycle and redundancy rules. Preserve useful history; remove duplicate authority, not provenance.
 - [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] — latest tracked-file inventory, index coverage and outstanding integrity work. Do not silently promote Project 001 assumptions into portfolio-wide rules.
 
+- [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] — live workstreams, coverage gates, blockers and completion criteria for the full vault.
+
 ### Vault-first execution rule
 The complete Obsidian vault—not merely its GitHub repository activity—is the deliverable. Follow [[Always follow this rule no matter what]] before every substantial task. Verify which Obsidian vault copy is live and synchronized; inspect and update all relevant vault surfaces and dependencies; validate Obsidian links/assets/navigation; and report exactly what was changed and whether it reached the live vault. A branch, commit, or open PR alone never counts as completion. If the live vault cannot be accessed or sync cannot be verified, state that limitation and leave the work explicitly pending.

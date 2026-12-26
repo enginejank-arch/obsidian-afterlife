@@ -3,8 +3,10 @@
 **Audit date:** 26 December 2026  
 **Vault baseline:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13`  
 **Baseline inventory:** 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents.  
-**Status:** Wave 1 governance/API, Wave 2 research evidence/scope, and Wave 3 production/design review; full corpus audit remains in progress. This is not a completed semantic certification of all 314 baseline documents.  
+**Status:** Waves 1–4 completed as prioritized review passes; the full 316-document semantic audit remains in progress. This is not a completed semantic certification of every document in the current corpus.  
 **Execution boundary:** Vault-only documentation. The Project 001 source repository remains read-only. No source edits, tests, Studio execution, playtests, publishing or deployment.
+
+**Current repository snapshot:** `main` @ `3d33a8ff91e28baceb4ddfc77f1df4076661d9fd` contained 353 tracked files at Wave 4 start; this wave adds one Markdown workboard, bringing the branch snapshot to 354 tracked files: 316 Markdown documents and 38 SVG files. This is a Git-tracked inventory, not proof that the connected/local Obsidian vault has synchronized or that untracked settings, attachments or plugin state are represented. See SA-024.
 
 ## 1. Mission and review standard
 
@@ -37,7 +39,7 @@ This is a prioritized semantic pass, not a claim that every line of every docume
 
 | ID | Severity | Finding | Evidence and assessment | Disposition |
 |---|---|---|---|---|
-| SA-001 | P0 — owner review | Master-rules authority conflict | `Always follow this rule no matter what.md` says the Vault is “the source of all truth.” Portfolio governance and the Unified Knowledge Map distinguish approved requirements, committed source, static audits, runtime evidence and research. The Vault cannot be the sole factual authority for what code is committed or what runtime behavior has been verified. | **Do not edit the master-rules file.** Its own instruction says not to change master rules without a human. Owner decision required: clarify that the Vault is the canonical knowledge/requirements authority while source repositories and execution evidence remain authoritative for their respective facts. |
+| SA-001 | P0 — corrected by explicit owner direction | Master-rules authority wording needed an operational boundary | The original master rule says the Vault is “the source of all truth,” while portfolio governance distinguishes canonical knowledge from committed source and runtime evidence. The owner explicitly authorized an additive rules update. | Appended the vault-first execution and completion-proof protocol to `Always follow this rule no matter what.md` without deleting or rewriting the original rules. It clarifies that the Vault is canonical for knowledge, specifications and decisions; source repositories establish committed implementation; execution evidence establishes only tested runtime behavior. The owner-authorized clarification resolves the operational ambiguity. |
 | SA-002 | P1 — corrected in this wave | Stale continuation instruction in the large repository review | `AFTERLIFE - Repository Review and Continuation Plan 2026-12-26.md` ends with “Current next actionable item: Order 1: source-of-truth register,” although the source-of-truth register, transfer, profile, gameplay, result, map, client and owner-decision work has since been produced. It also contains earlier queue statements that later sections correct. | Added a historical-snapshot notice at the top. Preserve the original chronology; current work order is governed by the Dashboard, latest continuation checkpoint and this audit. |
 | SA-003 | P1 — corrected in this wave | Stale Vault commit pointer | The Canonicalization Register and current continuation checkpoint cited Vault main at `5d153402...`, while the verified baseline for this wave is `2f01c02...`. | Updated both references to identify the 2f commit as the dated inventory/pointer snapshot, not a self-updating “current” ref. |
 | SA-004 | P1 — corrected in this wave | Audit header contradicts its later current-corpus result | The Vault Index Coverage Audit header still said the 300-document scan was current and a fresh 306-document scan remained open. Its later section 18 states that baseline-plus-delta validation covers all 314 documents with zero unresolved/ambiguous wiki links and zero unresolved local Markdown destinations. | Updated the summary status to reflect the 314-document baseline-plus-delta result while retaining the historical scan chronology and explicit external/semantic limitations. |
@@ -55,6 +57,23 @@ This is a prioritized semantic pass, not a claim that every line of every docume
 | SA-016 | P2 — corrected in this wave | Project 001 design section mislabeled as portfolio-wide architecture | `Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive.md` scoped itself to Project 001 but titled its player-information design proposal “Portfolio-wide architecture.” Shared Systems SH-006 remains a candidate and has not been promoted. | Retitled the section as a Project 001 proposal and explicitly stated that it is not a portfolio-wide standard or SH-006 promotion. |
 | SA-017 | Verified boundary | Written asset briefs versus actual assets | Ten consecutive Generated Asset Pack records (003–012) consistently describe design-only specifications and explicitly avoid claims of finished assets, imports, tests or release. The index separately requires provenance/license and binary-output evidence before asset-existence claims. | No correction needed. Keep each of the 54 pack documents in the written-brief lifecycle state until actual asset records exist. |
 | SA-018 | Verified boundary | Client/HUD concepts versus production client runtime | The client authority map, HUD systems and screen expansions consistently label their contents as proposals and state that the production `src/client`/`src/shared` tree and integrated HUD are absent. The “owner approved” phrase in HUD expansion is a quality-gate prerequisite, not a claim of approval. | No correction needed. Do not promote screen concepts or prototype UI into runtime status without approved implementation and verification. |
+
+## Wave 4 coverage — cross-contract ownership and vault-operation boundary
+
+Wave 4 reviewed the current master rules and Vault Home plus the RewardService, MatchPlaceBootstrap, PlayerDataService, MatchResults and ReturnToHub, MatchResultsRepository, ReturnTransferBackend, ReturnArrivalService, ObjectiveService, EscapeCoordinator and related P0-D/P0-E/P0-K ownership records. It also compared the dashboard and knowledge map against the current repository tree. The pass identified stale top-level reward/result ownership language and a separate amendment chronology ambiguity. It did not certify every line of every document or verify the live Obsidian app's sync state.
+
+| ID | Severity | Finding | Evidence and assessment | Disposition |
+|---|---|---|---|---|
+| SA-019 | P1 — corrected in Wave 4 | RewardService calculation-versus-delivery boundary drift | RewardService's opening purpose, input, calculation and API sections described RewardService as calculating rewards from a finalized result. Later addenda assign calculation to pure/versioned RewardPolicy during MatchResultsService finalization and delivery to RewardService via MatchResultsRepository GrantDeliveryLedger and PlayerDataService. | Rewrote the current controlling sections to match the later aggregate ownership. Historical source-reconciliation addenda remain intact. |
+| SA-020 | P2 — open | PlayerDataService amendment chronology is ambiguous | The contract appends proposed revisions in the sequence 1.1, 1.3, 1.1, 1.2 and then dated source-reconciliation addenda. This may be an intentional historical sequence, but readers cannot infer a monotonic current version from the labels. | Preserve historical addenda. Do not silently renumber; add an explicit amendment index or owner-approved numbering convention in a later pass. |
+| SA-021 | P1 — corrected in Wave 4 | MatchPlaceBootstrap assigns results too broadly to MatchService | The opening ownership paragraph says MatchService owns outcomes and results, while later architecture assigns immutable result finalization and aggregate persistence to MatchResultsService/MatchResultsRepository. | Corrected the current ownership paragraph. MatchService retains phase, match-level outcome policy and lifecycle; MatchResultsService owns immutable result finalization. |
+| SA-022 | P1 — corrected in Wave 4 | PlayerDataService contract repeats stale RewardService calculation ownership | Its ownership section says RewardService calculates rewards and calls EconomyService, conflicting with the immutable RewardPlan and grant-delivery split. | Corrected the ownership line: RewardPolicy calculates during MatchResultsService finalization; RewardService delivers persisted grant envelopes under PlayerDataService profile authority. |
+| SA-023 | P1 — open | Live Obsidian synchronization cannot be established from GitHub evidence alone | The repository is a Git-tracked representation. No connected Obsidian application/session or local-vault sync receipt is available in this review. | Report repository changes as repository changes only. Do not claim the live Obsidian vault is updated until synchronization is independently confirmed. |
+| SA-024 | P2 — open | Git-tracked inventory may omit Obsidian-native configuration and untracked vault assets | The current tree contains 315 Markdown and 38 SVG files; it does not expose `.obsidian` configuration, canvases, binary attachments or other untracked/local vault content. These may be intentionally excluded from Git and their absence from the tree does not prove absence from the live vault. | Obtain a complete live-vault inventory or owner-provided export before certifying total vault coverage. Preserve settings, plugins, attachments and Obsidian-native structures. |
+
+| SA-025 | P1 — corrected in Wave 4 | MatchResults contract assigns calculation to RewardService | Its ownership list and finalization sequence described RewardService as calculating or creating durable participant obligations, while later revisions assign calculation to RewardPolicy/MatchResultsService and durable obligations to MatchResultsRepository. | Corrected the current controlling ownership and sequence. RewardService now only delivers persisted GrantDeliveryLedger obligations. |
+| SA-026 | P1 — corrected in Wave 4 | Disconnected Reward Outbox design contains competing responsibility statements | The note's header correctly labels RewardOutboxRepository as a future non-authoritative materialization, but its responsibility table and protocol still described RewardService as calculator and the separate outbox as canonical writer. | Reconciled the table and protocol: RewardPolicy calculates, MatchResultsRepository owns canonical obligations, RewardService dispatches. Historical source observations are preserved. |
+| SA-027 | P1 — corrected in Wave 4 | P0-E/P0-K ownership matrices retain outdated reward calculator attribution | P0-E's owner matrix assigned calculation to RewardService + RewardPolicy; P0-K said RewardService validates and persists the plan. | Corrected both matrices to assign pure calculation to RewardPolicy invoked by MatchResultsService and delivery to RewardService. |
 
 ## 4. Critical authority and lifecycle conclusions
 
@@ -89,14 +108,15 @@ All edits preserve the original source observations and historical material.
 | Games and legacy | 11 | Project home, specification/decision indexes and legacy player-count boundary reviewed | Complete per-document scope/status and supersession review |
 | Art / Audio / Code | 13 | Domain entry points plus two art specs, audio-controller prototype review and Code boundary reviewed | Verify every production item’s provenance, rights, asset existence and runtime status |
 | Templates | 5 | Knowledge template and filing standards reviewed | Check template consistency, mandatory/optional fields and examples |
-| Cross-cutting | All 314 | Authority and lifecycle spot-checks | Complete semantic overlap/contradiction matrix and metadata conformance ledger |
+| Cross-cutting | All 316 | Authority and lifecycle spot-checks | Complete semantic overlap/contradiction matrix and metadata conformance ledger |
 
-**Completion gate:** do not mark the 314-document semantic audit complete until every Markdown document has a recorded review disposition (reviewed/no issue, finding ID, historical, index/template, or explicitly out of scope), all findings have an owner/status, and a final cross-document reconciliation has been performed.
+**Completion gate:** do not mark the 316-document semantic audit complete until every Markdown document has a recorded review disposition (reviewed/no issue, finding ID, historical, index/template, or explicitly out of scope), all findings have an owner/status, and a final cross-document reconciliation has been performed.
 
 
 ## 8. Canonical navigation and evidence links
 
 - [[AFTERLIFE - Project Dashboard]] — current portfolio and V1 status.
+- [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] — full-vault workstreams and completion gates.
 - [[AFTERLIFE - Unified Knowledge Map]] — scoped authority hierarchy.
 - [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] — filing, preservation and lifecycle rules.
 - [[2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation]] — dated source/Vault checkpoint.
@@ -109,12 +129,12 @@ All edits preserve the original source observations and historical material.
 
 ## 9. Next ordered actions
 
-1. Owner review of SA-001 before any change to the master-rules document.
-2. Continue the remaining architecture/API contract crosswalk; preserve all 59 pending owner decisions.
-3. Review the Research corpus in bounded domain batches; verify claims against their cited sources only where evidence is available.
-4. Review Products and all 54 written asset packs for taxonomy, provenance, duplicate authority and lifecycle accuracy.
-5. Complete Design, Art, Audio, Code, Games/Legacy and Templates passes.
-6. Build the metadata conformance ledger and semantic-overlap matrix.
+1. Continue the remaining architecture/API contract crosswalk; preserve all 59 pending owner decisions and resolve SA-020 only through an explicit amendment-index convention.
+2. Review the Research corpus in bounded domain batches; verify claims against their cited sources only where evidence is available.
+3. Review Products and all 54 written asset packs for taxonomy, provenance, duplicate authority and lifecycle accuracy.
+4. Complete Design, Art, Audio, Code, Games/Legacy and Templates passes.
+5. Build the metadata conformance ledger and semantic-overlap matrix.
+6. Obtain a complete live-vault inventory and verify synchronization (SA-023/024).
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Waves 1–3 findings are recorded; the full 315-document semantic audit remains in progress. No owner policy, product, monetization or V1 scope decision has been approved by this audit.
+**Current status:** Waves 1–4 findings are recorded; the full 316-document semantic audit remains in progress. The current Git-tracked inventory is 353 files / 315 Markdown / 38 SVG. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.

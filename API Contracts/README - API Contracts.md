@@ -72,3 +72,8 @@ Architecture explains service composition and lifecycle; this index points to th
 Dated P0/P1/P2 audits and handoffs live in [[Architecture/README - Architecture]]. They are evidence snapshots and decision proposals, not automatic overrides of a later owner-approved specification.
 
 Related: [[Architecture/README - Architecture]] · [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]] · [[AFTERLIFE - Unified Knowledge Map]] · [[00 - Vault Home]]
+
+
+## Vault-wide boundary
+
+API contracts are part of the Obsidian knowledge vault, not a substitute for the complete vault. Contract changes must update affected architecture records, dependency maps, dashboards and decision registers. A GitHub write does not prove that the live Obsidian vault synchronized. Follow [[Always follow this rule no matter what]] and track cross-contract review in [[Architecture/AFTERLIFE Vault-Wide Review Workboard]]. A contract describes intended behavior; it does not prove source integration or runtime behavior.

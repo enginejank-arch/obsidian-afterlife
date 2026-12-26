@@ -4,6 +4,10 @@
 
 **Inventory history:** the initial 26 December 2026 canonicalization pass verified 363 tracked files, including 299 Markdown documents. A later pre-normalization snapshot recorded 344 tracked files and 306 Markdown documents. These are historical snapshots, not the current inventory. The pre-semantic-audit inventory snapshot at `2f01c02f6d59c452d2858ce6d9ce13ee38796a13` records **352 tracked files, 314 Markdown documents, 38 SVG files, 0 Lua/Luau files, 14 top-level folders and 10 root-level Markdown documents**. The semantic-audit register adds one Markdown file; the post-merge corpus baseline is therefore **353 tracked files / 315 Markdown documents**, with the same 38 SVG files, zero Lua/Luau files, 14 top-level folders and 10 root-level Markdown documents. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for the chronological inventory and validation scope. Treat counts as dated snapshots, not permanent totals.
 
+## Vault-first execution and repository boundary
+
+The complete Obsidian vault is the deliverable. A Git repository may back up or synchronize vault content, but a repository commit/branch/PR is not proof that the live Obsidian vault changed. Before substantial work, identify the actual live vault, reconcile its complete file/asset/configuration inventory with any repository mirror, preserve Obsidian-native structures, and verify synchronization after changes. If direct live-vault access or sync evidence is unavailable, record the work as repository-only and leave live-vault completion unverified. Use [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] for the review gates and per-workstream status.
+
 ## Authority layers
 
 1. Portfolio charter, governance and explicit owner-approved decisions.

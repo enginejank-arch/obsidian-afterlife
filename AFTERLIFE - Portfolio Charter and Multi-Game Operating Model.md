@@ -113,3 +113,8 @@ A system may be at different maturity levels in different games. Record adoption
 ## 9. Expansion rule
 
 Add new games and systems as new registered entries. Do not redesign the portfolio hierarchy to accommodate each addition. Keep stable IDs, canonical homes, ownership, versioned contracts and clear game adoption records.
+
+
+## 10. Complete-vault operating rule
+
+The complete Obsidian vault is the canonical knowledge deliverable. A Git repository may provide versioning and synchronization, but repository activity alone does not prove that the live vault has been updated or that all Obsidian-native content is represented. Substantial work must identify the actual vault, inspect and update all relevant linked surfaces, preserve settings/attachments/canvases/metadata/history, validate navigation and links, and verify sync. When live access or sync verification is unavailable, report that limitation explicitly. The [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] defines the review and completion gates.

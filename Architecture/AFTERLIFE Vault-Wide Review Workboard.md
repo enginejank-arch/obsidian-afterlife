@@ -1,0 +1,98 @@
+# AFTERLIFE — Vault-Wide Review Workboard
+
+**Status:** Active — full-vault review is not complete.  
+**Review date:** 2026-12-26  
+**Canonical vault repository snapshot:** enginejank-arch/obsidian-afterlife · main @ 3d33a8ff91e28baceb4ddfc77f1df4076661d9fd  
+**Wave 4 starting inventory:** 353 files / 315 Markdown documents / 38 SVG files at main commit 3d33a8ff91e28baceb4ddfc77f1df4076661d9fd. This workboard adds one Markdown file; the current Wave 4 branch inventory is 354 files / 316 Markdown documents / 38 SVG files.  
+**Execution mode:** multi-lens review register. This record does not claim that autonomous agents or independent human reviewers were launched.
+
+## 1. Purpose
+
+Coordinate the remaining semantic, authority, metadata, evidence, navigation and Obsidian-usability review across the complete AFTERLIFE knowledge vault. The repository is a backing/synchronization representation; it is not proof that every local Obsidian file, setting, attachment or plugin state is represented or synchronized.
+
+The complete live Obsidian vault remains the intended deliverable. Until a complete live-vault inventory and synchronization receipt are available, repository-only work must be reported as repository-only.
+
+## 2. Review rules
+
+1. Review each substantive document for scope, lifecycle status, canonical subject, authority, provenance/date/version, dependencies, evidence, owner/approval state and next action.
+2. Review indexes and navigation notes for coverage, valid targets, aliases, backlinks and correct canonical destinations.
+3. Review contracts and architecture as a connected graph: ownership, exact tuples, invariants, persistence, idempotency, failure behavior, dependencies, startup/shutdown and owner-pending policy.
+4. Review research for source provenance, dates, denominator/definition consistency, measured versus proxy claims, duplicate concepts and freshness.
+5. Review production and asset records for written-brief versus binary-asset status, rights/provenance, import state, runtime use and owner approval.
+6. Preserve useful ideas and history. Mark superseded records; do not erase them to make the current view look clean.
+7. Do not convert proposals into approved policy or documentation into implementation/runtime evidence.
+8. Every document receives a final disposition before the corpus can be called semantically reviewed.
+9. Validate Obsidian-native links, embeds, aliases, frontmatter, attachments, canvases, templates and settings in the live vault—not just repository paths.
+10. Record blockers and exact next actions; never silently mark uninspected material complete.
+
+## 3. Workstream register
+
+| Workstream | Scope | Current coverage | Status | Exit evidence |
+|---|---|---|---|---|
+| W1 — Portfolio/root governance | Vault Home, master rules, charter, dashboard, knowledge map, lifecycle register, root records | Core authority route reviewed; master rules and Vault Home updated with vault-first protocol; dashboard updated | In progress | Every root record has a disposition; authority hierarchy and navigation cross-check complete |
+| W2 — Architecture and source truth | Architecture authority, source registers, handoffs, P0/P1/P2 reconciliations, decisions | High-authority source and P0 records reviewed in Waves 1–4; targeted stale ownership corrections recorded | In progress | Contract/source/owner decision crosswalk and per-file disposition ledger |
+| W3 — API contracts | All API Contracts notes and their dependency graph | Core contracts reviewed; RewardService, MatchPlaceBootstrap, PlayerDataService and MatchResults/ReturnToHub ownership wording corrected in Wave 4; P0-E/P0-K matrices and the alternative outbox note reconciled | In progress | Every contract has owner, caller, exact tuples, invariants, failure/retry semantics, dependencies and approval status reconciled |
+| W4 — Research and evidence | Research indexes, methods, dated deltas, competitor/creator/retention records and six 1,000-entry banks | Authority/method/retention and selected 20 dated synthesis records reviewed; six banks counted; broad remaining corpus not individually certified | In progress | Source/freshness/denominator ledger and each research note's disposition |
+| W5 — Products and asset lifecycle | Product catalogs, briefs, all generated asset packs, asset indexes and production records | Product authority, shortlist, Wave 2 briefs and generated-pack index reviewed; 54 written pack records counted; selected packs sampled | In progress | Per-asset lifecycle, provenance/license, binary existence, import/runtime and approval status |
+| W6 — Design and client | HUD/UI, screen-state, accessibility, input, client prototypes and design handoffs | Client authority route and selected HUD records reviewed; design/runtime boundary confirmed | In progress | Screen-by-screen state and protocol crosswalk; proposal/prototype/integrated status |
+| W7 — Art, audio and code indexes | Art models/materials, audio design/controller, code indexes and source boundary | Domain indexes and selected art/audio/code records reviewed | In progress | Every production record checked for provenance, rights, artifact existence and implementation state |
+| W8 — Games and legacy | Game portfolio, Project 001 specs, decisions, legacy records and future-game boundaries | Project 001 authority route and player-count legacy conflict reviewed | In progress | Per-document scope/status/supersession and project isolation check |
+| W9 — Templates and metadata | All templates and substantive metadata conformance | Template standard inspected; corpus-wide metadata ledger not yet built | Not complete | Required/optional metadata matrix and per-file conformance ledger |
+| W10 — Structural and link integrity | Wiki links, Markdown links, SVG embeds, attachments, aliases, duplicate paths and backlinks | The 315-document pre-Wave-4 structural baseline/delta checks are recorded; all 15 changed/new Wave 4 documents received targeted wiki-link validation (227 links); a fresh full 316-document recrawl remains open | In progress | Fresh complete-corpus report with broken/ambiguous targets and verified fixes |
+| W11 — Live Obsidian completeness | Local vault inventory, .obsidian, plugins, canvases, attachments, ignored/untracked files and sync | Not accessible/verified through the current GitHub connection; repository tree shows only tracked Markdown/SVG content | Blocked | Direct live-vault inventory plus confirmed sync state and reconciliation against Git-tracked snapshot |
+
+## 4. Wave record
+
+- Waves 1–3: prioritized governance/API, research evidence/scope and production/design review; findings SA-001–SA-018 recorded.
+- Wave 4: corrected RewardService calculation-versus-delivery ownership across RewardService, MatchPlaceBootstrap, PlayerDataService, MatchResults/ReturnToHub, P0-E, P0-K and the alternative outbox design; recorded SA-019–SA-027. The PlayerDataService amendment-numbering ambiguity remains open.
+- Current master-rule update: the owner authorized an additive vault-first execution protocol. Existing rules and historical material were preserved.
+- Live-vault boundary: the repository changes do not prove the local Obsidian application has synchronized. See SA-023 and SA-024.
+
+## 5. Mandatory final disposition labels
+
+Use exactly one primary disposition per document:
+- Reviewed — no issue found
+- Reviewed — finding SA-###
+- Historical — preserved
+- Index/navigation — reviewed
+- Template/standard — reviewed
+- Out of scope — reason recorded
+- Not reviewed
+- Blocked — dependency recorded
+
+A document may have secondary tags, but it must have one primary disposition. Do not infer review completion from folder-level sampling.
+
+## 6. Completion gates
+
+The full vault review is complete only when:
+1. All 316 currently tracked Markdown documents have a recorded primary disposition, and any newly added/removed documents are reconciled against a fresh tree.
+2. All open findings have a clear status, owner/approval requirement and next action.
+3. Every canonical index and map has been checked against the files it claims to cover.
+4. Cross-document authority, contract dependencies and key numeric/count claims have been reconciled.
+5. Wiki links, ordinary Markdown links and local embeds have been freshly validated.
+6. External links and asset IDs have dated reachability/provenance results or explicit unresolved labels.
+7. Metadata conformance has been measured rather than assumed.
+8. Obsidian-native files, settings, plugins, attachments and canvases have been inventoried from the actual live vault.
+9. Git/repository sync with the live Obsidian vault has been independently confirmed.
+10. The Dashboard and Vault Home accurately state completed, partial, blocked and unattempted work.
+
+## 7. Current blockers and next actions
+
+1. Obtain direct access to the actual live Obsidian vault or a complete export that includes hidden/configuration and attachment content; reconcile it with the Git tree.
+2. Build the 316-document disposition ledger by reviewing documents individually, not by sampling.
+3. Complete the API contract dependency/tuple crosswalk, including the open PlayerDataService amendment chronology finding SA-020.
+4. Continue the Research and Products review in bounded batches, preserving every unique idea and its provenance.
+5. Complete Design, Art, Audio, Code, Games/Legacy and Templates passes.
+6. Run a fresh structural/link/embed scan over the complete live-vault export and verify external assets separately.
+7. Update this workboard, the semantic audit and Dashboard after each verified wave.
+
+## 8. Canonical references
+
+- [[Always follow this rule no matter what]]
+- [[00 - Vault Home]]
+- [[AFTERLIFE - Project Dashboard]]
+- [[AFTERLIFE - Unified Knowledge Map]]
+- [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]]
+- [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]]
+- [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]]
+- [[Architecture/Design Reconciliation and Owner Decisions]]

@@ -20,7 +20,7 @@ The service must make persistent writes concurrency-safe, recoverable and idempo
 - PlayerDataService owns profile load, session lock, schema migration, in-memory authoritative profile, profile revision, durable save, profile-level transaction and shutdown lifecycle.
 - EconomyService owns catalog policy and the semantic validation of currency/entitlement mutations; it calls PlayerDataService for durable profile transactions.
 - ReceiptHandler is the sole MarketplaceService.ProcessReceipt callback owner and delegates grants to EconomyService/PlayerDataService.
-- RewardService calculates match rewards and calls the approved EconomyService grant API; it does not write profile fields.
+- RewardService delivers already-calculated immutable grant envelopes from MatchResultsRepository through PlayerDataService under the active profile lease. RewardPolicy calculation belongs to MatchResultsService result finalization; RewardService does not calculate rewards or own EconomyService currency policy.
 - RoleHistoryStore owns dedicated persistent threat-fairness history. RoleService uses RoleHistoryStore, not PlayerDataService, for role fairness records.
 - MatchRecordRepository owns match/transfer records separately from player profiles.
 - No gameplay service may access DataStoreService directly for profile keys or mutate profile tables.
