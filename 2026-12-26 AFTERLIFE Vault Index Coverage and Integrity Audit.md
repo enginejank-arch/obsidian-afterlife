@@ -147,3 +147,48 @@ The current root-level navigation set is limited to the Vault Home, portfolio ch
 **Important count reconciliation:** this refresh supersedes the earlier 370-tracked-file snapshot for the inspected `main` ref. The Markdown count remains 306. The difference in total tracked files is recorded as an inventory change only; this audit does not infer which historical non-Markdown files were removed or why.
 
 **Still not complete:** the full recursive wiki-link and local Markdown destination scans have not yet been rerun across all 306 current Markdown documents. The previous 300-document results remain valid only for their recorded baseline. External URL/asset reachability and full semantic review also remain open.
+
+## 12. Full recursive wiki-link and index coverage refresh
+
+**Verified ref:** `main` at `f10a8fa1aed1b5fe080c32bcb08501ce1ef1cd2e` (26 December 2026), before this section was committed.
+
+A recursive Git tree and content scan was performed in 21 bounded batches across every Markdown document.
+
+- **306 / 306 Markdown documents scanned** for Obsidian `[[wiki links]]`.
+- **Zero unresolved internal wiki-link targets.**
+- **Zero ambiguous basename collisions** under the repository's current path/target rules.
+- All five legacy compatibility stubs were confirmed to point to their preserved, descriptively named documents.
+- Relative path-qualified wiki links using `../` were resolved relative to the linking document; four apparent misses in the initial pass were confirmed valid on corrected recheck.
+
+The five `Untitled` paths are not empty documents. They are compatibility stubs and are still referenced by the legacy register, design reconciliation, art-direction and production records. **Do not rename or delete them as a cosmetic cleanup.** If a future migration replaces them, update every backlink and retain a redirect/alias strategy.
+
+### Index coverage reconciliation
+
+| Index | Unique targets | Result |
+|---|---:|---|
+| Research master index | 92 | All resolve; covers 89 substantive Research records plus its three navigation/governance records |
+| Architecture index | 58 | All resolve |
+| API Contracts index | 47 | All resolve; one target is a cross-domain Architecture index |
+| Generated Asset Packs index | 59 | All resolve; covers all 54 pack documents plus navigation/supporting targets |
+| Vault Home | 20 | All resolve |
+
+The current Research folder contains 92 Markdown documents: 89 substantive research records plus the three principal navigation/governance pages. The generated asset pack collection contains 54 pack documents, matching its index declaration.
+
+### Structural and naming observations
+
+- Current tree: **344 tracked files, 306 Markdown documents, 14 top-level folders and 10 root-level Markdown documents**.
+- The three numbered top-level folders (`01 - Project Overview`, `02 - Game Design`, `03 - Architecture`) are legacy compatibility/navigation areas. Their README files route to canonical homes. Retain them until a backlink-aware migration is explicitly completed.
+- Four API contract filenames contain a double period before `.md`: MatchBackend, MatchService, ObjectiveService and RoleService. Their current links resolve, but the naming is inconsistent. This is a controlled rename candidate, not permission to move them without updating all references.
+- Generated asset pack batch numbers repeat across different categories. The Generated Asset Packs index already states that batch numbers are not globally unique asset IDs. Preserve this rule; future individual assets require stable IDs.
+- Git tree blob-SHA comparison found **zero exact duplicate Markdown-content groups** across the 306 documents. This does not rule out semantic overlap.
+
+### Validation boundaries and remaining work
+
+This pass validates Obsidian wiki-link targets and the listed index inventories. It does not establish external URL reachability, ordinary Markdown local-link/image destination validity for this 306-document ref, remote asset availability, factual freshness, semantic non-duplication or runtime behavior.
+
+Next work should prioritize:
+1. Reconcile the four double-period API contract filenames through a backlink-safe rename plan.
+2. Complete a semantic authority/lifecycle pass across all 306 documents; the link scan is not a semantic review.
+3. Run the fresh ordinary Markdown local-destination scan against this exact 306-document ref.
+4. Review external links and asset references only where current production decisions depend on them.
+5. Preserve every unique research idea, historical record and owner-authored rule.
