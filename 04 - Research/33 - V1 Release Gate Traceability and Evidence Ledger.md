@@ -126,3 +126,8 @@ Research/41 and the RoleHistoryStore API Contract define design-only controls fo
 ## Transfer recovery evidence addendum — Wave 25 — 2026-12-26
 
 Research/42 adds TRANSFER-007: a delayed TeleportAsync error path may regress a Completed transfer to Pending because the transform checks StartToken but not terminal State or complete arrival evidence. The contract requires Completed/Arrived monotonicity, token/generation-fenced per-user retries, attempt-level dispatch records, and durable recovery discovery independent of local watchers. TRANSFER-002/003/006 and ARRIVAL-002 are refined, not duplicated. All remain source-authored/static-reviewed design blockers; no implementation, tests, runtime observation, or playtesting occurred.
+
+
+## Shared gameplay systems evidence addendum — Wave 26 — 2026-12-26
+
+Research/43 and Shared Gameplay Domain API Contract v1 add Designed-only boundaries for shared Survivor systems and map-specific Threat capabilities. The README still confirms these systems are absent from the tracked source tree. Inventory/resources/crafting/shelters, health/rescue, Environment/day-night/Blackout, Threat abilities, client UI/input, and trusted adapters remain Unimplemented/Unintegrated/Unverified. Match resources and temporary state are designed to remain match-scoped; persistent profiles and immutable reward settlement stay separate. No source code, tests, Studio, runtime, publishing, deployment, or playtesting occurred. V1 remains incomplete and not monetized.
