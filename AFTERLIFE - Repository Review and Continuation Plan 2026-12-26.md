@@ -912,3 +912,14 @@ P1 remaining order:
 6. Monetization/operations follow-through and Top 50 competitor evidence audit.
 
 **Boundary:** design/contract updates only. No source implementation, tests, playtests, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — Client experience and accessibility re-audit
+
+Added source Research/71 and updated the client architecture handoff. Confirmed both Rojo project mappings remain server-only, no src/client or src/shared tree exists, and WaitingRoomServer is the only current client-facing remote owner. Research/71 defines the client controller graph, all major screen flows, lobby compatibility, MatchPlace request protocol requirements, cross-platform Input Action System, accessibility and streaming constraints.
+
+Official Roblox Creator Hub research is cited in Research/71. No client source or project mapping was created.
+
+**Boundary:** design/research only; no implementation, testing, Studio/runtime execution, publishing, deployment or playtesting.
