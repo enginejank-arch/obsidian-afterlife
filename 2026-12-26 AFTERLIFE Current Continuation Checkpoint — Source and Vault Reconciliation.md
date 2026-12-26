@@ -65,3 +65,8 @@ Proceed with **Order 1: source-of-truth register**, then Order 2: MatchBackend/M
 Created [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] and indexed it in the Architecture README, Deep Research Navigation, Project Dashboard and Unified Knowledge Map. It maps the current 19-module source inventory, bootstraps/Rojo mappings, missing V1 systems, canonical Vault contract authority, source/contract conflicts and owner-decision state.
 
 **Next:** Order 2 — MatchBackend/MatchRecordRepository single-writer reconciliation, beginning with the current facade and compatibility-preserving Phase A extraction. Source remains read-only; no tests or implementation.
+
+
+### Order 2 progress — MatchBackend/MatchRecordRepository reconciliation
+
+Created [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] and added proposed reconciliation addenda to the MatchBackend, MatchRecordRepository and MatchArrivalService API contracts. The design preserves MatchBackend as the public facade, MatchRecordRepository as sole private durable writer and MatchArrivalService as a facade consumer. Phase A preserves the current store/key/schema; Phase B remains a separate owner decision. Next: complete exact transfer state/result tuples and reconcile MatchCoordinator/MatchBackend/MatchArrivalService lifecycle semantics. No game source edits, tests or runtime execution.
