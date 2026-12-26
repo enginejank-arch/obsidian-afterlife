@@ -99,3 +99,33 @@ No testing or implementation was performed.
 - [ ] Production approval.
 
 AFTERLIFE — A resource node can be claimed once, and its item is granted once.
+
+ 
+---
+
+## InventoryService transaction integration — proposed revision 1.1
+
+ResourceService is the sole owner of node claim/depletion/respawn. InventoryService is the sole owner of player item quantities.
+
+### Canonical collection flow
+
+1. Validate current Player instance, MatchId, MapVersion, roster/role, phase, node state/revision, server-derived range/line-of-sight, required tool and rate limit.
+2. Claim the node with a server-owned CollectionGeneration and stable CollectionOperationId. The claim is committed before any yielding dependency call.
+3. Read the safe inventory snapshot to obtain ExpectedRevision.
+4. Call `ApplyInventoryTransaction(player, operationId, expectedRevision, {}, outputs, "ResourceService", {ResourceNodeId, CollectionGeneration})`.
+5. On Succeeded/AlreadyApplied, commit node Depleted and emit ResourceCollected once.
+6. On revision Conflict, refresh inventory revision and retry the same OperationId and same semantic output payload.
+7. On definitive Rejected, release claim and return node to Available only if the same generation still owns it.
+8. On Pending/Unavailable, retain the claim and reconcile with GetTransactionStatus using the same OperationId. Never increment generation, respawn or grant a second output while uncertain.
+
+The semantic payload fingerprint excludes ExpectedRevision, which is a concurrency precondition; it includes source, output item/quantity, node ID and collection generation.
+
+### API return alignment
+
+CollectResource and GetCollectionStatus must preserve the shared status vocabulary: Succeeded, AlreadyApplied, Rejected, Conflict, Pending and Unavailable. A duplicate request returns the original result. A client request ID is correlation only; the server creates the canonical collection operation identity.
+
+### Respawn identity
+
+A node's stable identity is MatchId + MapVersion + NodeInstanceId + CollectionGeneration. Respawn creates a new generation. Old request IDs can never collect a newly respawned instance.
+
+ResourceService does not durably persist ordinary match-local node state. Any unresolved cross-service grant must be resolved before node cleanup; server shutdown must not fabricate a second grant.
