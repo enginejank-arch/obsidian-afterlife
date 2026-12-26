@@ -491,3 +491,12 @@ Current MatchService source is authored, with direct source integrations to Role
 Wave 29 adds/refines MATCH-008 through MATCH-018: initialization and reward continuations after Destroy, public phase bypass, cleanup false-completion, startup worker lifecycle fencing, setup-time roster disconnect, objective phase gating, incomplete participant-state/outcome projection, reward retry exhaustion, and durable role-selection finalization. It proposes an aggregate state model and ownership split.
 
 No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, not integrated, operationally unverified, and not monetized.
+
+
+## Wave 30 — MatchPlace bootstrap composition and shutdown contract
+
+Created `04 - Research/47 - MatchPlace Bootstrap Composition and Shutdown Contract Design.md` and `API Contracts/MatchPlaceBootstrap - Composition and Shutdown Contract.md`.
+
+Reconciled constructor dependencies and event subscriptions for MatchArrivalService, PlayerProfileSessionService, MonetizationService, RoleHistoryStore, RoleService, MapLoader, ObjectiveService, RewardService, MatchService, and MatchRuntimeService. The design defines a dependency-ordered constructor graph, listener-before-arrival startup sequence, reverse dependency teardown, one shutdown budget, and per-service cleanup outcomes.
+
+New blocker confirmation: RewardPolicy and DisconnectPolicy are not approved/available; PlaceIds remain zero sentinels; map assets and objective adapters are absent. No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete and not monetized.
