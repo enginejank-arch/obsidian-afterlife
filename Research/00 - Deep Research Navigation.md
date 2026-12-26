@@ -56,3 +56,8 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 - [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] — cross-checked visual craft, audio craft, Roblox discovery, 2026 avatar-expression data, creator culture, retention benchmarks, productization and evidence gaps.
 - [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — 8 visual and 4 audio presentation-only product proposals, with production briefs, parity rules and approval gates.
 - Existing canonical 1,000-item visual/audio banks and generated concept banks remain the source inventory. Existing 1,000-entry audits remain heuristic rankings, not measured popularity or retention predictions.
+
+## Latest refresh — 26 December 2026
+- [[2026-12-26 Visual Audio Retention Deep Research Swarm Update]] — expanded cross-workstream synthesis with current official Roblox UI, adaptive design, performance, audio-object and retention guidance.
+- [[2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]] — public platform data, D1/D7/D30 cohort definitions, measurement schema and experiment blueprint; AFTERLIFE private values remain unmeasured.
+- [[Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]] — selected visual/audio proposals with asset briefs and QA gates; proposals only, not published products.
