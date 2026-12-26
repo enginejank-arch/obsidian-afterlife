@@ -451,3 +451,10 @@ UseItem is an orchestration boundary, not permission to mutate another service. 
 - RewardService never places persistent currency/cosmetics into match inventory; it uses the persistent reward/economy boundary.
 
 **Status:** Proposed contract refinement only. This does not authorize source implementation or tests.
+ 
+---
+## Idempotency fingerprint clarification — proposed revision 1.2
+
+ExpectedRevision is a concurrency precondition, not part of the semantic mutation payload fingerprint. The fingerprint includes MatchId, UserId, OperationId namespace/source, transaction schema version, canonical inputs, canonical outputs and bounded relatedContext. This permits the same logical operation to be retried with a refreshed expectedRevision after a definitive revision Conflict, without changing the operation identity or semantic payload.
+
+If the semantic inputs, outputs, source domain or related entity identity changes, the same OperationId must return Conflict. A previously committed operation is looked up before revision comparison and returns AlreadyApplied with its original result.
