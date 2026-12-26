@@ -229,3 +229,15 @@ Design backlog only; no implementation or tests authorized.
 - **Two-place integration ledger:** track source-authored, statically reviewed, integrated, platform-configured, operationally observed, and unverified statuses separately.
 
 Design backlog only; no source implementation or tests authorized.
+
+
+## Transfer recovery and lobby commitment — deferred design queue
+
+- **Retry claim fencing:** durable per-player retry owner token/generation; side effects and result writes must verify current ownership; define safe lease expiry for yielding TeleportAsync.
+- **Launch intent reconciler:** explicit claim/dispatch/acknowledgement/arrival phases for LaunchRequested, with no blind relaunch after ambiguous side effects.
+- **Durable transfer recovery index:** enumerate unresolved transfer records after server restart and expose Pending/RetryLimitReached states to operator workflows.
+- **Teleport failure event correlation:** one active transfer generation per player/destination; generation-conditional mapping and diagnostics for uncorrelated callbacks.
+- **Transfer commitment policy:** owner-approved voluntary leave, disconnect, roster withdrawal, cancellation, rejoin, and support/refund rules after MarkTransferring.
+- **Lobby-to-backend roster reconciliation:** define an explicit protocol for post-commit roster changes without allowing LobbyService to mutate backend durable state implicitly.
+
+Design backlog only; no code changes or tests authorized.
