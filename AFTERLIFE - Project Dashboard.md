@@ -534,3 +534,7 @@ Five more titles covered: Natural Disaster Survival, Piggy, Evade, The Mimic and
 Added source [[75 - AFTERLIFE Horror Competitor Title Audit Batch 3 Jailbreak Royale High Tower of Hell BedWars and Piggy]] and appended the third dated batch to the vault Top 50 database.
 
 Ranks 11–15 are now accounted for: Jailbreak, Royale High, Tower of Hell, BedWars and Piggy. Piggy reuses its prior Research/74 audit; four new title-level audits were added. Total unique title coverage is 14/50, with 36 remaining. New design findings include one-action objective clarity, seasonal world dressing, cosmetic expression, short retry loops and the fairness risk of paid combat kits.
+
+
+## Research swarm refresh — 2026-12-26
+The latest trend, visual/audio and retention research is indexed in [[Research/00 - Deep Research Navigation]]. Start with [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]], [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] and [[Research/2026-12-26 Maximum Research Swarm Synthesis]]. The four existing 1,000-item visual/audio libraries and their heuristic audits remain intact. Research is not an approved design change; generated ideas require validation and owner approval.
