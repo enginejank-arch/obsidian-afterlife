@@ -15,8 +15,8 @@ Architecture explains service composition and lifecycle; this index points to th
 
 ## 2. Match admission, runtime and transfer
 - [[API Contracts/MatchCoordinator - API Contract]]
-- [[API Contracts/MatchBackend - API Contract.]]
-- [[API Contracts/MatchService - API Contract.]]
+- [[API Contracts/MatchBackend - API Contract]]
+- [[API Contracts/MatchService - API Contract]]
 - [[API Contracts/MatchRuntimeService - API Contract]]
 - [[API Contracts/MatchArrivalService - API Contract]]
 - [[API Contracts/MatchPlaceBootstrap]]
@@ -26,12 +26,12 @@ Architecture explains service composition and lifecycle; this index points to th
 - [[API Contracts/ShutdownCoordinator - API Contract]]
 
 ## 3. Gameplay, maps, roles and survivor state
-- [[API Contracts/RoleService - API Contract.]]
+- [[API Contracts/RoleService - API Contract]]
 - [[API Contracts/RoleHistoryStore - API Contract]]
 - [[API Contracts/MapLoader - API Contract]]
 - [[API Contracts/MapManifestCompiler and Catalog Registry - API Contract]]
 - [[API Contracts/MapHazardService - API Contract]]
-- [[API Contracts/ObjectiveService - API Contract.]]
+- [[API Contracts/ObjectiveService - API Contract]]
 - [[API Contracts/EscapeCoordinator - API Contract]]
 - [[API Contracts/CombatService and SurvivorStateService - API Contract]]
 - [[API Contracts/ThreatService - API Contract]]
