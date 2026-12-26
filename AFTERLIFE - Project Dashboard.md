@@ -621,3 +621,8 @@ Added [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist
 No live Roblox products, ProductIds/PassIds, prices, asset uploads, grants, code, testing or publication were created. Cosmetic monetization remains subject to explicit owner approval. Critical gameplay cues, role readability and competitive advantages remain free and unchanged.
 
 Retention research was also refreshed to preserve acquisition-source segmentation and distinguish product conversion from causal retention lift.
+
+
+## 50. P0 MatchPlace lifecycle and pre-start recovery — 2026-12-26
+
+Added source [[86 - AFTERLIFE MatchPlace Composition Admission Event Ordering Pre-Start Roster Loss and Return Recovery Design]] and new MatchRuntimeService API contract. Static review confirms RosterCompleted fires before final PlayerAdmitted; current consumer-before-producer order must be enforced. MatchRuntimeService ignores PlayerRemoving before Active and can wait indefinitely when a locked roster member leaves during profile loading. The design defines AbortLockedRoster, revalidation around yielding initialization, cancellation generations and durable return obligations. No implementation/tests occurred.
