@@ -72,7 +72,7 @@ Each member record must contain:
 
 The Player reference is server-side only.
 
-Snapshots must not expose internal Player references or secret transfer tokens.
+Snapshots must not expose internal Player references or secret transfer tokens. Safe snapshots include MapId but never StartToken.
 
 The canonical lobby identifier field is "Id", not "LobbyId".
 
@@ -164,6 +164,10 @@ It must not expose:
 "GetPlayerLobbyId(player)"
 
 Returns the player's current lobby identifier, or nil.
+
+"SetMapSelection(lobbyId, mapId)" and "ClearMapSelection(lobbyId)"
+
+Trusted server-only APIs used by MapVoteService. Only the supported map IDs "ForgottenValley" and "HollowForest" are accepted. Both operations require an Open lobby, increment Revision, and publish a safe snapshot. Clients must not call these APIs directly.
 
 This is the public replacement for directly reading "PlayerToLobby".
 
@@ -307,6 +311,10 @@ Invitation expiration must not modify unrelated lobbies.
 
 10. Match Start
 
+"ValidateStartToken(lobbyId, startToken, expectedRevision?)"
+
+Trusted server-only API used by MatchCoordinator to verify the exact active Locked/Transferring attempt and optional revision. It returns a safe snapshot and never returns the token.
+
 "StartLobby(player)"
 
 Begins an authorized match-start attempt.
@@ -319,6 +327,7 @@ Requirements:
 - At least 8 eligible connected players are present.
 - Player count does not exceed capacity or 12.
 - All required readiness conditions are satisfied.
+- A finalized MapId is present.
 - The roster is validated and frozen.
 - A new revision is committed.
 - A unique secret StartToken is generated.
@@ -553,7 +562,8 @@ Test at minimum:
 19. Implementation Status
 
 - [x] API contract documented.
-- [ ] Lua module authored.
+- [x] Initial Lua module authored and committed.
+- [x] Map selection snapshot field and trusted selection APIs implemented.
 - [ ] Constructor and dependency validation tested.
 - [ ] Membership operations tested.
 - [ ] Host succession tested.
@@ -569,3 +579,7 @@ Important: This document defines the intended API. It does not claim that LobbyS
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+## Implementation alignment note — 2026-12-26
+
+The game repository now includes MapId in safe lobby snapshots, trusted SetMapSelection/ClearMapSelection methods, and ValidateStartToken for coordinator authorization. StartLobby refuses to lock a lobby until MapVoteService has committed a map selection. The current readiness setting is injected explicitly as provisional AllReady; it is not represented as final design approval.
