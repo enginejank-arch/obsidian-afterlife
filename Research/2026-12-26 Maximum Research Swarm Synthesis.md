@@ -1,0 +1,104 @@
+# 2026-12-26 — Maximum Research Swarm Synthesis: Roblox, YouTube, TikTok, Visual, Audio and Retention
+
+**Status:** research consolidation and workstream coordination.  
+**Window:** 2019–2026, with 2018 Roblox baseline.  
+**Important:** “Swarm” here means parallel research workstreams and cross-checks, not a claim that independent human researchers or external agents were deployed. All generated design concepts are candidates, not empirically proven winners.
+
+## Workstream results
+
+| Workstream | Coverage | Result / artifact | Confidence |
+|---|---|---|---|
+| Roblox platform trends | 2018–2026 scale, discovery, genre, avatar, co-play | [[2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]] | High for official platform metrics; medium for interpretation |
+| YouTube gaming culture | Creator formats, gaming views, horror, lore, roleplay, Shorts | Trend Atlas + source register | High for cited platform reports |
+| TikTok gaming culture | Gaming clips, edits, community challenges, cultural crossover | Trend Atlas + TikTok report sources | Medium-high; reporting periods differ |
+| Visual idea generation | 1,000 canonical prompts + 1,000 generated distinct concepts + ranked audit | [[1,000 Visual Design Ideas for Roblox Experiences]], [[1,000 Distinct Visual Design Concepts - Research Generated]], [[AFTERLIFE Visual Design Audit - All 1000 Ranked]] | Creative library + heuristic audit, not user-tested |
+| Audio idea generation | 1,000 canonical prompts + 1,000 generated distinct concepts + ranked audit | [[1,000 Audio Design Ideas for Roblox Experiences]], [[1,000 Distinct Audio Design Concepts - Research Generated]], [[AFTERLIFE Audio Design Audit - All 1000 Ranked]] | Creative library + heuristic audit, not user-tested |
+| Retention evidence | D1/D7/D30, RFY signals, benchmarks, event design | [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] | High for official definitions; no private AFTERLIFE data |
+| AFTERLIFE translation | Map, role, threat, co-op, first session, creator moments | Trend Atlas + existing design handoffs | Inferred / requires prototypes |
+
+## Idea-bank inventory audit
+
+The vault already contains four substantial idea libraries. The two canonical banks and the two generated concept banks are distinct collections; do not conflate or silently replace them.
+
+| Library | Current file size | Audit interpretation |
+|---|---:|---|
+| Canonical visual ideas | ~127k characters | 1,000-item visual prompt bank |
+| Generated visual concepts | ~333k characters | 1,000 distinct production-oriented visual concepts |
+| Canonical audio ideas | ~124k characters | 1,000-item audio prompt bank |
+| Generated audio concepts | ~334k characters | 1,000 distinct production-oriented audio concepts |
+
+Existing ranked audits report 1,000 visual entries and 1,000 audio entries, with transparent heuristic tiers. Their score is editorial prioritization, not measured player preference or retention lift. The generated concept banks add breadth, but more ideas do not automatically equal better game design.
+
+## Priority findings for AFTERLIFE
+
+### P0 — Must influence core production
+1. Readability at mobile scale before decorative detail.
+2. Threat telegraphs communicate danger, timing and counterplay fairly.
+3. Distinct visual and acoustic signatures for Forgotten Valley and Hollow Forest.
+4. First meaningful action arrives quickly; tutorial is contextual and brief.
+5. A match creates a complete story arc and understandable result.
+6. Match lifecycle, reward persistence and disconnect recovery must be reliable.
+7. Co-play is intentionally designed, while solo players remain viable.
+8. D1/D7/D30 cohorts are measured separately by mode, role, device and acquisition source.
+
+### P1 — High-value content and social layer
+1. Environmental lore fragments and optional mystery chains.
+2. Distinct map landmarks and route silhouettes.
+3. Original threat motifs and adaptive ambience.
+4. Rescue, recovery and coordinated shelter moments.
+5. Role mastery and fair long-term goals.
+6. Creator-friendly match stories, vertical-safe action and clean spectator context.
+7. Map, objective and threat variation without random unfairness.
+8. Regular small updates supported by sustainable production.
+
+### P2 — Use when validated
+1. Complex post-match social spaces.
+2. Large seasonal events.
+3. Advanced dynamic audio systems.
+4. Extensive cosmetic identity systems.
+5. Deep lore collectibles.
+6. Elaborate cinematic transitions.
+7. Additional progression layers beyond the core loop.
+
+## Research gaps requiring future evidence
+
+- Exact comparable retention percentiles for AFTERLIFE's eventual Roblox category and audience; pull the live Creator Hub scorecard once the experience reaches eligibility.
+- Publicly available, independently reproducible year-by-year YouTube gaming trend data for every year; official reports are intermittent, so no interpolated annual view totals should be fabricated.
+- TikTok gaming-specific year-by-year global data; the 2023 gaming report and annual What’s Next reports are not a complete continuous dataset.
+- Competitor private cohort retention and LTV; these remain private unless a developer publishes them.
+- Real AFTERLIFE player telemetry; no retention outcome exists until live cohorts are measured.
+- Visual/audio preference validation on actual target devices.
+- Accessibility testing with players using captions, mono audio, reduced effects and mobile speakers.
+
+## Evidence hygiene
+
+Every new metric must carry: source, publication date, period measured, geography, denominator, definition, units and whether it is first-party or third-party. Use confidence labels: Verified, Observed, Inferred, Hypothesis, Unknown/private.
+
+Never:
+- fabricate missing annual data;
+- use visits/CCU/views as retention;
+- call a prompt bank a list of proven “top performers”;
+- convert a heuristic score into predicted revenue or retention;
+- infer that a design trend caused a hit game's success;
+- auto-approve generated ideas as game requirements.
+
+## Recommended next swarm cycle
+
+1. Re-audit official Roblox Creator Hub discovery and analytics documentation quarterly.
+2. Refresh Roblox Replay and quarterly earnings data after each release.
+3. Capture YouTube Culture & Trends and TikTok What's Next reports when published.
+4. Select 20 visual and 20 audio concepts from the ranked P0/P1 pools for low-cost prototype tests.
+5. Test readability on phone, tablet, desktop and console.
+6. Run audio tests on headphones, phone speakers and mono.
+7. Instrument first-session, match quality, social return and mature retention cohorts.
+8. Publish an experiment log with positive, neutral and negative results.
+9. Re-rank idea banks only when new evidence or actual playtests justify a score change.
+
+## Navigation
+
+- [[AFTERLIFE - Unified Knowledge Map]]
+- [[Research/00 - Deep Research Navigation]]
+- [[2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]]
+- [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
+- [[1,000 Distinct Visual Design Concepts - Research Generated]]
+- [[1,000 Distinct Audio Design Concepts - Research Generated]]
