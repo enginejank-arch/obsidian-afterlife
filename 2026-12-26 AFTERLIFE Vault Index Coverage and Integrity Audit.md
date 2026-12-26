@@ -2,7 +2,7 @@
 
 **Audit date:** 26 December 2026  
 **Scope:** repository tree inventory, canonical index coverage and selected navigation integrity.  
-**Status:** structural/index audit completed; full semantic review and whole-vault backlink validation remain open.  
+**Status:** structural/index and whole-vault Obsidian wiki-link resolution audits completed; full semantic review and ordinary Markdown URL/attachment validation remain open.  
 **Authority:** factual snapshot of the vault repository at the commit recorded below.
 
 ## 1. Snapshot
@@ -39,7 +39,19 @@ Each collection's own README/index is excluded from its substantive document cou
 
 **Limitation:** this was not a full wiki-link scan of every link in all 299 Markdown documents. Links in the remaining content documents may still be stale or ambiguous. Do not claim a whole-vault link audit has passed.
 
-## 4. Canonicalization outcomes recorded in earlier passes
+## 4. Follow-up whole-vault wiki-link scan
+
+**Verified main before this audit-note update:** `929b720d59628fe72ba5d5394919070057959375`
+
+- Current inventory: 364 tracked files, including 300 Markdown documents.
+- Recursive Obsidian wiki-link target scan covered all 300 Markdown documents in bounded batches.
+- The scan found stale links to moved legacy documents, old contract filenames, missing research title prefixes, nonexistent planned folders and incorrectly resolved relative links in nested animation packs.
+- The repairs were merged in PRs #13 and #14. The final two affected documents were rechecked after PR #14.
+- **Final result:** zero unresolved wiki-link targets and zero ambiguous basename collisions in the 300-document scan.
+
+**Scope limitation:** this validates Obsidian `[[wiki links]]` against repository paths. It does not validate ordinary Markdown URLs, image embeds, attachments, PDF/file paths, remote URL reachability or semantic correctness of every linked statement.
+
+## 5. Canonicalization outcomes recorded in earlier passes
 
 - PR #5 established the portfolio → shared systems → games → Project 001 hierarchy.
 - PR #6 moved five early Project 001 documents into a named Legacy area, preserved their original content and compatibility stubs, and removed 61 duplicate Lua/Luau files from the vault.
@@ -50,7 +62,7 @@ Each collection's own README/index is excluded from its substantive document cou
 
 All substantive historical research, idea-bank and generated-asset brief documents were retained.
 
-## 5. Important truth boundaries
+## 6. Important truth boundaries
 
 - The four 1,000-entry idea/concept banks remain separate collections; similar themes do not establish item-level duplication.
 - Ranked audits are heuristic editorial triage, not measured preference, retention lift or revenue forecasts.
@@ -59,9 +71,9 @@ All substantive historical research, idea-bank and generated-asset brief documen
 - Static source reconciliation does not prove Studio execution, playtesting, runtime behavior or release readiness.
 - Project 001-specific contracts are not portfolio-wide shared systems.
 
-## 6. Remaining work
+## 7. Remaining work
 
-1. Run a complete wiki-link and backlink audit across all Markdown documents, including relative links, ambiguous basenames, attachments and folder links.
+1. Validate ordinary Markdown URLs, image embeds, attachments, PDF/file paths and remote URL reachability. Obsidian wiki-link resolution across all Markdown documents is complete.
 2. Review every document for scope, lifecycle status, canonical subject, authority, date/version and next action.
 3. Compare overlapping architecture reconciliations and handoffs; preserve source evidence while identifying the current controlling note for each topic.
 4. Compare the four idea banks at item level only where a genuine deduplication decision would reduce maintenance without losing unique ideas.
