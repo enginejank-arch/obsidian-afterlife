@@ -117,3 +117,6 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 
 - [Research/97 — Roblox content maturity, horror safety and chat compliance](https://github.com/enginejank-arch/Afterlife/blob/main/Research/97%20-%20AFTERLIFE%20Roblox%20Content%20Maturity%20Horror%20Safety%20Chat%20Compliance%20and%20Player%20Protection%20Design.md)
+
+
+- [Research/98 — V1 map encounter beat sheets and threat counterplay](https://github.com/enginejank-arch/Afterlife/blob/main/Research/98%20-%20AFTERLIFE%20V1%20Map%20Encounter%20Beat%20Sheets%20Objective%20Pacing%20and%20Threat%20Counterplay.md)
