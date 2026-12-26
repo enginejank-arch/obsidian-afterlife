@@ -575,3 +575,16 @@ New finding MATCH-004: survivor disconnect currently decrements active survivor 
 Deepened existing reward findings: reward grants are recalculated per invocation, transaction identity stores no grant fingerprint, and RewardService returns generic pending status while retaining only one last failure reason. Designed immutable reward manifest plus durable per-user settlement visibility; these are refinements to REWARD-001/002/003, not extra root-cause IDs.
 
 Vault updates are design/research documentation only. Game source unchanged. No tests, Studio, runtime simulation, playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 11 — Transfer arrival precedence and recovery exhaustion static review
+
+Reviewed MatchBackend, MatchCoordinator, MatchArrivalService, LobbyService, and MatchService on game branch `main` at `5f756b938e37bebaab95fc9e590323c38f7ff552`.
+
+Created `04 - Research/29 - Transfer Arrival Precedence and Recovery Exhaustion Static Review.md`.
+
+New finding TRANSFER-006: the asynchronous teleport-failure callback sets FailedUserIds when StartToken matches but does not check whether RecordArrival has already committed Arrivals[userId]. A late callback can therefore leave contradictory Arrived and Failed evidence. Retry candidate selection currently excludes arrived users, but durable state should still be monotonic and internally consistent.
+
+Deepened existing findings: retry leases lack unique ownership token/generation and use a timestamp captured before UpdateAsync; coordinator reconciliation watchers are bounded and process-local, with exhaustion only logged; admission workers can resume from a yielding retry and publish after teardown without a second generation/player-instance check. These are refinements to TRANSFER-001/002/005, LOBBY-005, and ARRIVAL-002, not duplicate new findings.
+
+Vault updates are design/research documentation only. No game source changed. No tests, Studio, runtime simulation, playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
