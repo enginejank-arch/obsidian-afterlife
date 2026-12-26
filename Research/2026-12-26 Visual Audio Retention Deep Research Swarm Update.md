@@ -274,3 +274,8 @@ These are platform implementation recommendations, not evidence that any particu
 ## Ranking integrity and product promotion re-audit — 26 December 2026
 
 See [[2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]] for the spot-check of templated P0 rankings, constraints-first promotion gates, core-feature versus cosmetic-product separation, and the retention data truth boundary. The existing 1,000-item libraries and historical audit scores remain intact.
+
+
+## Six-file idea-bank inventory clarification
+
+This document's reference to four principal visual/audio libraries names the canonical Roblox visual/audio prompt banks and the AFTERLIFE-specific generated visual/audio concept banks. The full Research Authority and Evidence Map and Research Library Index also enumerate two additional, separately indexed research-generated distinct-concept files: [[Research/1,000 Distinct Visual Design Concepts - Research Generated]] and [[Research/1,000 Distinct Audio Design Concepts - Research Generated]]. The complete file-level inventory is six separate 1,000-entry files. The two additional files are not silently merged into the four principal libraries, and file-level separation does not establish item-level semantic uniqueness. Preserve all six; do not claim 6,000 unique ideas without an item-level comparison.
