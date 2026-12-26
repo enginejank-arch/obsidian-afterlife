@@ -802,3 +802,10 @@ No game source code, client mapping, UI, HUD, remotes, input bindings, animation
 Rechecked the latest game main commit `8324a819b95bc44f001275e14510b92602927ef5` and its 73-file tree. The game repository already contains project-specific production bibles: Research/35 (client/UI/HUD), Research/36 (animation/audio/VFX), Research/37 (gameplay mechanics/system contracts), Research/38 (code audit/risk register), plus a descriptive-path Roblox Production Engineering Deep Reference and Core Server Source Audit Pass 1. Research/23 and Research/24 contain 1,000 visual and 1,000 audio idea prompts. These are not approved assets or validated design outcomes.
 
 Created vault Research/76 to catalog and map these sources to Research/71–75 and existing vault architecture. Updated index, dashboard, source-to-runtime matrix, evidence ledger, future ideas, and development log. No game source code changed; no client mapping, UI, HUD, animations, audio, VFX, or gameplay systems were implemented. No tests, Studio, visual validation, runtime simulation, publishing, deployment, monetization setup, or playtesting occurred.
+
+
+## Wave 54 — Lobby snapshot, map vote, and client projection contract review — 2026-12-26
+
+Reviewed LobbyService, MapVoteService, LobbyPolicy, MultiplayerConfig, and WaitingRoomServer. Created Research/73 and API Contracts/AFTERLIFE Lobby Snapshot and Map Vote Projection Contract. Captured lobby snapshot/member shapes and map-vote snapshot/finalization shapes. Findings PROJ-001–PROJ-010 cover lobby revision not changing on CastVote, missing vote count/lifecycle notifications, delayed finalization without push event, GetMapVote as current aggregate query, mixed os.clock/os.time/server-monotonic timestamp domains, NoVotes terminal behavior, response shape drift, and provisional rate defaults.
+
+No game source, remote, schema, client UI, Rojo mapping, configuration, or platform setting changed. No tests, Studio, runtime simulations, visual validation, publishing, deployment, monetization setup, or playtesting occurred. No owner decision was approved. V1 remains incomplete, operationally unverified, and not monetized.

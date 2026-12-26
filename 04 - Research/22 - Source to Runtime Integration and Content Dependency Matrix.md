@@ -203,3 +203,10 @@ Captured platform requirements: RemoteEvent as default asynchronous transport, R
 The latest game main tree at `8324a819b95bc44f001275e14510b92602927ef5` contains 73 tracked files (49 Research docs, 19 server services, 2 bootstraps, 2 Rojo mappings). It includes project-specific Research/35 (client/UI/HUD Bible), Research/36 (animation/audio/VFX Bible), Research/37 (mechanics/system contracts), Research/38 (code audit/risk register), and a descriptive-path engineering deep reference/source audit. Research/23 and Research/24 contain 1,000 visual and 1,000 audio prompt ideas. The game repo remains server-only in source mapping; no client/shared source is present.
 
 Vault Research/76 catalogs these cross-repository sources and maps them to Research/71–75. Prompt banks are ideation inputs, not approved or validated assets. The 71–75 documents are designed supplements; they do not imply implementation, asset publication, or visual validation.
+
+
+## Wave 54 — Lobby snapshot and map-vote projection evidence
+
+Static review of LobbyService, MapVoteService, LobbyPolicy, MultiplayerConfig, and WaitingRoomServer identified exact source projections and client gaps. Lobby snapshot fields: Id, HostUserId, Privacy, Capacity, MapId, State, Revision, Members, CreatedAt, UpdatedAt. Member fields: UserId, JoinOrder, JoinedAt, Ready. Map vote snapshot fields: LobbyId, StartedAt, EndsAt, VoteCounts, Finalized, SelectedMapId. The winner-finalization response differs from GetVoteSnapshot; NoVotes is terminal with no selected map.
+
+New PROJ-001–PROJ-010 include: Lobby Revision increments for lobby mutations but CastVote does not increment it; LobbyNotification does not publish vote counts or vote lifecycle; StartMapVote's delayed finalization is not surfaced as a dedicated completion event; current adapter GetMapVote is the aggregate-count recovery query; timestamps use mixed clock domains (os.clock, os.time, server-local monotonic time); client countdown is advisory; rate defaults are active but provisional. No polling interval, timestamp migration, VoteRevision, or vote push protocol is approved. See Research/73 and the Map Vote Projection Contract.

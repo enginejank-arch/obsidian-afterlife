@@ -144,16 +144,22 @@ The initial audit's statement that the game repository was empty describes the a
 - [[73 - Roblox Animation, Character Movement, Camera, and Audio Production Reference]] — Animator pipeline, blending, markers, IK, camera, spatial audio, assets.
 - [[71 - Client Journey, Remote Protocol, and HUD Surface Coverage Blueprint]] — source-observed lobby remote actions, complete player journey, role-safe snapshots, HUD, accessibility, and privacy.
 - [[72 - Client Surface and Remote Traceability Matrix]] — remote/action-to-screen, authority, security, and release-gate traceability.
-- [[74 - Roblox UI, HUD, Input, UX, and Accessibility Reference]] — responsive UI, safe/thumb zones, semantic input, HUD hierarchy, accessibility.
-- [[75 - AFTERLIFE Core Gameplay Mechanics, Game Feel, and Match Loop Design Reference]] — Survivor/Threat loops, interaction grammar, telegraphs, counterplay, onboarding.
+- [[AFTERLIFE - Roblox Animation, Character Movement, Camera, and Audio Production Reference]] — rig/Animator production, priority/blending, marker authority, IK, camera, audio, asset permissions.
+- [[AFTERLIFE - Roblox UI, HUD, Input, UX, and Accessibility Reference]] — responsive layout, mobile safe zones, semantic input, HUD hierarchy, accessibility and localization.
+- [[AFTERLIFE - Core Gameplay Mechanics, Game Feel, and Match Loop Design Reference]] — Survivor/Threat loops, mechanic cards, telegraphs, counterplay, onboarding, feedback.
+- [[AFTERLIFE - Roblox Creator Research Catalog and Cross-Repository Coverage Map]] — canonical map of game-repository Research/23–42 and vault research; evidence tiers and idea-bank caveats.
 - [[AFTERLIFE Character Animation and Presentation Contract]] — client presentation authority, animation state, marker, camera/audio lifecycle.
 - [[AFTERLIFE UI HUD and Input Contract v1]] — semantic actions, screen states, safe snapshots, responsive UI, accessibility.
 
 
 ## Cross-repository Roblox Creator and AFTERLIFE production references
-- [[Roblox Creator Research Catalog and Cross-Repository Coverage Map]] — canonical map of game-repository Research/23–42 and vault Research/71–75; separates official platform facts, project bibles, static audits, and unvalidated idea banks.
 - Game repository Research/35 — AFTERLIFE Client Architecture UI and HUD Production Bible: https://github.com/enginejank-arch/Afterlife/blob/main/Research/35%20-%20AFTERLIFE%20Client%20Architecture%20UI%20and%20HUD%20Production%20Bible.md
 - Game repository Research/36 — AFTERLIFE Animation Audio and Visual Effects Production Bible: https://github.com/enginejank-arch/Afterlife/blob/main/Research/36%20-%20AFTERLIFE%20Animation%20Audio%20and%20Visual%20Effects%20Production%20Bible.md
 - Game repository Research/37 — AFTERLIFE Gameplay Mechanics and System Contracts Specification: https://github.com/enginejank-arch/Afterlife/blob/main/Research/37%20-%20AFTERLIFE%20Gameplay%20Mechanics%20and%20System%20Contracts%20Specification.md
 - Game repository Research/38 — AFTERLIFE Code Audit Risk Register and Verification Plan: https://github.com/enginejank-arch/Afterlife/blob/main/Research/38%20-%20AFTERLIFE%20Code%20Audit%20Risk%20Register%20and%20Verification%20Plan.md
 - Game repository visual/audio prompt banks: Research/23 (1,000 visual ideas) and Research/24 (1,000 audio ideas). These are prompts, not approved assets or validated outcomes.
+
+
+## Wave 54 — Lobby snapshot, map vote, and client projection
+- [[73 - Lobby Snapshot, Map Vote, and Client Projection Contract Review]] — exact lobby/member/vote snapshot shapes, revision and clock-domain gaps, vote event/resync behavior, no-vote path.
+- [[AFTERLIFE Lobby Snapshot and Map Vote Projection Contract]] — source-observed projection and future protocol invariants.

@@ -522,3 +522,16 @@ See Research/71–75, the descriptive-path Luau engineering reference, and the C
 - [ ] Reconcile Research/37 mechanic design cards with Research/57–63 and the V1 owner decision docket.
 - [ ] Resolve the code-audit gaps in Research/38 before any implementation sequence is approved.
 - [ ] Maintain the cross-repository source registry in Research/76 with exact Git SHAs and evidence labels.
+
+
+## Wave 54 — Lobby snapshot and map-vote ideas (deferred)
+
+- [ ] Define a separate VoteRevision or aggregate revision; do not overload Lobby Revision.
+- [ ] Define a typed stable response shape for vote finalization, including NoVotes.
+- [ ] Decide whether vote lifecycle events are pushed or queried; do not invent a polling interval.
+- [ ] Define a timestamp contract that distinguishes UTC display timestamps from monotonic deadlines.
+- [ ] Add source-to-client field drift coverage for lobby/member/vote snapshots.
+- [ ] Define safe reconnect/resync behavior when RemoteEvent notifications were missed.
+- [ ] Approve query/mutation rate budgets and retention only after owner review.
+
+See Research/73 and API Contracts/AFTERLIFE Lobby Snapshot and Map Vote Projection Contract. Design only.

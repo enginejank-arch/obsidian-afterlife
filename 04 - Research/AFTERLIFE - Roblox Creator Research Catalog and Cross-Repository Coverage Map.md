@@ -19,7 +19,7 @@ The current source tree still contains no tracked client/shared source, GUI/HUD,
 
 | Game repository document | Coverage | Vault companion |
 |---|---|---|
-| Research/33 — Roblox Engineering, Animation, UI, Audio and Gameplay Field Guide | Broad Creator Hub overview across coding, server/client, persistence, security, animation, UI, audio, mechanics, performance | Research/72–75 |
+| Research/33 — Roblox Engineering, Animation, UI, Audio and Gameplay Field Guide | Broad Creator Hub overview across coding, server/client, persistence, security, animation, UI, audio, mechanics, performance | Research/72 and the descriptive-path engineering, animation, UI/HUD, and gameplay references |
 | Research/34 — AFTERLIFE Project Audit Current State and Decision Backlog | Source truth, current gaps, implementation sequence and owner decisions | Dashboard, Research/69–70 |
 | Research/35 — AFTERLIFE Client Architecture UI and HUD Production Bible | Client/server boundary, lobby/Survivor/Threat screens, component contracts, remotes/snapshots, accessibility/device coverage | Research/71 and 74 |
 | Research/36 — AFTERLIFE Animation Audio and Visual Effects Production Bible | Rig/asset pipeline, naming, priority matrix, markers, IK, audio map, VFX/lighting and quality gates | Research/73 |
@@ -57,7 +57,7 @@ Official Creator Docs blob SHAs are recorded in Research/72–75 to make the sou
 - Research/68 — data ownership and persistence topology.
 - Research/69–70 — traceability and evidence matrix.
 
-Research/71–75 are supplements and coverage bridges, not replacements for those domain contracts.
+Research/71–73 plus the descriptive-path engineering, animation, UI/HUD, and gameplay references are supplements and coverage bridges, not replacements for those domain contracts.
 
 ## 7. Remaining real gaps
 
@@ -83,7 +83,7 @@ Research/71–75 are supplements and coverage bridges, not replacements for thos
 
 ## 9. Next design sequence
 
-1. Maintain one requirement-to-source map across game Research/33–42 and vault Research/71–75.
+1. Maintain one requirement-to-source map across game Research/33–42 and vault Research/71–73 plus descriptive-path engineering, animation, UI/HUD, and gameplay references.
 2. Resolve client protocol and UI screen owners before client source is authorized.
 3. Resolve gameplay/participant/phase contracts before animation, VFX, and HUD states are frozen.
 4. Approve one minimal visual/audio style system and deduplicate the 1,000-item idea banks into tagged shortlists.
@@ -97,4 +97,9 @@ No gameplay source code, Rojo mapping, UI, HUD, animation, audio, VFX, map asset
 
 ## Wave 53 numbered-document reconciliation
 
-The live vault already contained the canonical Wave 53 numbered documents Research/71 (Client Journey, Remote Protocol, and HUD Surface Coverage Blueprint) and Research/72 (Client Surface and Remote Traceability Matrix). Those source-specific documents were retained as canonical. The supplemental Luau engineering reference is stored at a descriptive path to avoid a duplicate Research/72 number. Research/73–75 remain the animation/audio, UI/HUD/input, and gameplay mechanics references. A shorter duplicate draft of Research/71 and the colliding numbered Luau draft were removed during this reconciliation.
+The live vault already contained the canonical Wave 53 numbered documents Research/71 (Client Journey, Remote Protocol, and HUD Surface Coverage Blueprint) and Research/72 (Client Surface and Remote Traceability Matrix). Those source-specific documents were retained as canonical. The supplemental Luau engineering reference is stored at a descriptive path to avoid a duplicate Research/72 number. the descriptive-path animation, UI/HUD, and gameplay references remain the animation/audio, UI/HUD/input, and gameplay mechanics references. A shorter duplicate draft of Research/71 and the colliding numbered Luau draft were removed during this reconciliation.
+
+
+## Wave 54 — Lobby/vote projection research
+
+The live vault also contains Wave 54 Research/73, which records exact LobbyService and MapVoteService snapshot projections, source-observed LobbyRequest/Notification behavior, the missing VoteRevision/push event, mixed clock domains, and NoVotes finalization. See API Contracts/AFTERLIFE Lobby Snapshot and Map Vote Projection Contract. Research/73 is a numbered Wave 54 source review; the supplemental animation, UI/HUD, and gameplay references therefore use descriptive paths rather than colliding numbered filenames.

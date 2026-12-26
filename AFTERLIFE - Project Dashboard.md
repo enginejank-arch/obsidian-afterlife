@@ -783,3 +783,8 @@ The review adds PROJ-001–PROJ-010 and keeps all protocol normalization, timest
 
 No game source/client code, remote, schema, Rojo mapping, UI asset, map catalog, configuration, or platform setting changed. No tests, Studio sessions, simulations, visual validation, publishing, deployment, monetization setup, or playtesting occurred. No owner decisions were approved. V1 remains incomplete, operationally unverified, and not monetized; human playtesting remains deferred until a complete, operational, monetized V1 exists and the owner separately authorizes it.
 
+
+
+## Wave 53/54 cross-reference reconciliation
+
+The canonical Wave 53 client blueprint and remote traceability matrix are the existing numbered Research/71 and Research/72 documents. The separate Roblox Luau engineering reference and the animation, UI/HUD, and gameplay design supplements use descriptive paths to avoid colliding with Wave 54's numbered Research/73 Lobby Snapshot and Map Vote review. Research/76 was renamed to a descriptive-path cross-repository catalog. The Wave 54 source review is preserved below this dashboard section and remains design-only.
