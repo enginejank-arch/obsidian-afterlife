@@ -305,3 +305,13 @@ RoleService API Contract v1.1 supersedes the old proposed contract and matches t
 - Neither is a Roblox Lua SDK; no TikTok SDK should be embedded in the Roblox game.
 - V1 growth recommendation: manually publish accurate vertical gameplay clips, separate TikTok attribution from Roblox organic discovery, use creator-consented footage, and track actual Roblox first matches/returns rather than views alone.
 - Automated posting is deferred until official API requirements, app review, scopes, and creator authorization are verified.
+
+
+## Additional design artifacts — 2026-12-26
+
+- Added RewardPolicy design contract; no reward amounts or formulas invented.
+- Added DisconnectPolicy design contract; rejoin grace, AI takeover, invalidation, and immediate victory documented as alternatives, with owner approval still required.
+- Added ObjectiveInteractionAdapter design contract; all client interaction remains intent-only and server-validated.
+- Added MatchPlace Bootstrap Integration Design with event ordering, dependency graph, shutdown order, and failure handling.
+- Added Roblox discovery and TikTok growth strategy with official GitHub sources and explicit SDK non-applicability to Roblox Lua.
+- Updated research index, V1 implementation sequence, static review findings, and project dashboard.
