@@ -411,3 +411,12 @@ The next work remains design-only: close the P0 persistence and result/reward/re
 ## 24. Immutable result, reward and roster recovery
 
 [[Architecture/AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handoff]] and source [Research/59](https://github.com/enginejank-arch/Afterlife/blob/main/Research/59%20-%20AFTERLIFE%20Immutable%20Results%20Reward%20Fingerprints%20and%20Pre-Start%20Roster%20Recovery.md) document the reward tombstone payload mismatch, mutable result input, departed participant outbox requirement and pre-start roster-loss liveness gap. Updated RewardService, PlayerDataService, MatchPlaceBootstrap and MatchResults/ReturnToHub contracts.
+
+
+## 25. Client experience and accessibility
+
+[[Architecture/AFTERLIFE Client Experience Architecture and Accessibility Handoff]] and source [Research/60](https://github.com/enginejank-arch/Afterlife/blob/main/Research/60%20-%20AFTERLIFE%20Client%20Experience%20Architecture%20and%20Accessibility%20Design.md) define the client module graph, lobby/match/result flows, device input, HUD, camera, audio, animation and accessibility. Client source remains absent.
+
+## 26. Monetization, analytics, privacy and operations
+
+[[Architecture/AFTERLIFE Monetization Analytics Privacy and Operations Handoff]] and source [Research/61](https://github.com/enginejank-arch/Afterlife/blob/main/Research/61%20-%20AFTERLIFE%20Fair%20Monetization%20Operational%20Readiness%20Analytics%20and%20Privacy%20Design.md) define cosmetic-first product boundaries, receipt fingerprints, pass trial semantics, event taxonomy, privacy classes, retention matrix, kill switches and support operations. MonetizationCatalog remains empty; no product IDs or prices were fabricated.
