@@ -68,3 +68,6 @@ Research informs AFTERLIFE; it does not automatically authorize changes to appro
 - [[2026-12-26 Player Retention Data Pack and Cohort Operating Model]] — consolidated metric definitions, existing public benchmark caveats, cohort dimensions, event contract, dashboard and first-data intake template. Actual AFTERLIFE retention remains unmeasured.
 - [[2026-12-26 Maximum Research Swarm Review and Work Package Register]] — multi-lens vault-only synthesis, inventory confirmation and 12 next work packages.
 - [[../Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — seven refined product sub-concepts mapped to the existing 8 visual + 4 audio proposal catalog; no new live products or IDs.
+
+- [[Products/AFTERLIFE Visual and Audio Product Specifications]] — detailed specifications for all 12 promoted visual/audio candidates, with scope, dependencies, acceptance criteria, risks and telemetry.
+- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — E-01–E-12 experiment designs linking product hypotheses to primary metrics, guardrails and cohort analysis.
