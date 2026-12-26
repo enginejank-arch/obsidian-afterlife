@@ -141,3 +141,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P0-B profile session lifecycle — 26 December 2026
 - [[API Contracts/PlayerProfileSessionService - API Contract]] — source-aligned profile load/admission lifecycle and coordinated departure/shutdown release.
+
+
+## P0-D MatchRuntimeService source lifecycle audit
+- [[API Contracts/MatchRuntimeService - API Contract]] — exact current constructor/event/retry/cleanup gaps and proposed lifecycle contract.
