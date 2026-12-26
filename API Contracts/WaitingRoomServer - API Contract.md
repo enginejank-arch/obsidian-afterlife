@@ -4,7 +4,7 @@ Module: WaitingRoomServer.lua
 System: Multiplayer Foundation
 Version: 1.1
 Status: Proposed contract — reconciled with MatchCoordinator 1.1; implementation pending
-Depends on: LobbyService.lua, MatchCoordinator.lua, LobbyPolicy.lua
+Depends on: Players, ReplicatedStorage, LobbyService.lua, MatchCoordinator.lua, LobbyPolicy.lua, MapVoteService.lua, PlayerProfileSessionService.lua
 
 ---
 
@@ -489,3 +489,8 @@ Current WaitingRoomServer.new requires MapVoteService and ProfileSessionService 
 Current request actions include StartMapVote, CastMapVote and GetMapVote. StartMapVote checks HostUserId in the adapter; CastMapVote/GetMapVote require current lobby membership. MapVoteService remains server-owned and returns safe vote snapshots only.
 
 MapVoteService is a separate service and must have its own API contract. WaitingRoomServer delayed vote finalization must carry VoteId/VoteRevision to prevent stale timer finalizing a later vote. See [[MapVoteService - API Contract]] and [[../Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]].
+
+
+## Dependency header reconciliation — proposed revision 1.3
+
+The dependency header now includes MapVoteService and PlayerProfileSessionService, matching the current constructor/source reconciliation. The adapter remains a proposed API contract; this does not certify the full lobby or match experience as production-ready.
