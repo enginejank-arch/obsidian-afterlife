@@ -94,3 +94,16 @@ Cosmetic-only monetization approval; exact products and V1/later scope; IDs, ent
 - [[../Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]
 - [[../Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]]
 - [[../AFTERLIFE - Unified Knowledge Map]]
+
+
+## Complete six-file source/concept bank inventory
+
+The four entries listed above as principal libraries are not the entire bank inventory. The six separately indexed files are:
+1. [[Research/1,000 Visual Design Ideas for Roblox Experiences]] — canonical Roblox-oriented visual prompts.
+2. [[Research/1,000 Audio Design Ideas for Roblox Experiences]] — canonical Roblox-oriented audio prompts.
+3. [[Research/1,000 Generated Visual Design Ideas for AFTERLIFE]] — AFTERLIFE-specific generated visual concepts.
+4. [[Research/1,000 Generated Audio Design Ideas for AFTERLIFE]] — AFTERLIFE-specific generated audio concepts.
+5. [[Research/1,000 Distinct Visual Design Concepts - Research Generated]] — separately indexed research-generated distinct visual concepts.
+6. [[Research/1,000 Distinct Audio Design Concepts - Research Generated]] — separately indexed research-generated distinct audio concepts.
+
+The two 1,000-entry heuristic audits are separate editorial triage artifacts, not additional source banks. The six file counts do not prove 6,000 semantically unique ideas; no item-level cross-bank deduplication is claimed. Preserve all files and their provenance.

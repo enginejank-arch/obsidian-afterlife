@@ -2,8 +2,8 @@
 
 **Status:** Active — full-vault review is not complete.  
 **Review date:** 2026-12-26  
-**Canonical vault repository snapshot:** enginejank-arch/obsidian-afterlife · main @ 3d33a8ff91e28baceb4ddfc77f1df4076661d9fd  
-**Wave 4 starting inventory:** 353 files / 315 Markdown documents / 38 SVG files at main commit 3d33a8ff91e28baceb4ddfc77f1df4076661d9fd. This workboard adds one Markdown file; the current Wave 4 branch inventory is 354 files / 316 Markdown documents / 38 SVG files.  
+**Canonical vault repository snapshot:** enginejank-arch/obsidian-afterlife · main @ cd42e2f564b06ac8680cf1e908ca9d81e8cb0742  
+**Current verified repository inventory (main @ cd42e2f564b06ac8680cf1e908ca9d81e8cb0742):** 354 tracked files / 316 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders. **Wave 5 working branch after the review note and disposition ledger:** 356 tracked files / 318 Markdown / 38 SVG / 94 Research Markdown. These are Git-tracked snapshots, not a live Obsidian inventory.  
 **Execution mode:** multi-lens review register. This record does not claim that autonomous agents or independent human reviewers were launched.
 
 ## 1. Purpose
@@ -32,8 +32,8 @@ The complete live Obsidian vault remains the intended deliverable. Until a compl
 | W1 — Portfolio/root governance | Vault Home, master rules, charter, dashboard, knowledge map, lifecycle register, root records | Core authority route reviewed; master rules and Vault Home updated with vault-first protocol; dashboard updated | In progress | Every root record has a disposition; authority hierarchy and navigation cross-check complete |
 | W2 — Architecture and source truth | Architecture authority, source registers, handoffs, P0/P1/P2 reconciliations, decisions | High-authority source and P0 records reviewed in Waves 1–4; targeted stale ownership corrections recorded | In progress | Contract/source/owner decision crosswalk and per-file disposition ledger |
 | W3 — API contracts | All API Contracts notes and their dependency graph | Core contracts reviewed; RewardService, MatchPlaceBootstrap, PlayerDataService and MatchResults/ReturnToHub ownership wording corrected in Wave 4; P0-E/P0-K matrices and the alternative outbox note reconciled | In progress | Every contract has owner, caller, exact tuples, invariants, failure/retry semantics, dependencies and approval status reconciled |
-| W4 — Research and evidence | Research indexes, methods, dated deltas, competitor/creator/retention records and six 1,000-entry banks | Authority/method/retention and selected 20 dated synthesis records reviewed; six banks counted; broad remaining corpus not individually certified | In progress | Source/freshness/denominator ledger and each research note's disposition |
-| W5 — Products and asset lifecycle | Product catalogs, briefs, all generated asset packs, asset indexes and production records | Product authority, shortlist, Wave 2 briefs and generated-pack index reviewed; 54 written pack records counted; selected packs sampled | In progress | Per-asset lifecycle, provenance/license, binary existence, import/runtime and approval status |
+| W4 — Research and evidence | Research indexes, methods, dated deltas, competitor/creator/retention records and six 1,000-entry banks | All 92 pre-existing Research Markdown documents fetched and assigned document-level dispositions in the Research Corpus Document Disposition Ledger; six separate 1,000-entry files indexed; source-by-source claim/freshness/denominator validation and item-level uniqueness remain open | In progress | Verify high-impact sources, publication dates, definitions, denominators and source grades; preserve each bank and document provenance |
+| W5 — Products and asset lifecycle | Product catalogs, briefs, all generated asset packs, asset indexes and production records | All 63 Products-domain Markdown documents were fetched for a document-level scope/lifecycle pass (9 product authority/index/specification notes plus 54 pack notes); 13 animation prototype notes describe editable SVG concept studies, but exact source-file existence and per-asset provenance/import/runtime remain unverified | In progress | Per-asset lifecycle, provenance/license, binary existence, import/runtime and approval status |
 | W6 — Design and client | HUD/UI, screen-state, accessibility, input, client prototypes and design handoffs | Client authority route and selected HUD records reviewed; design/runtime boundary confirmed | In progress | Screen-by-screen state and protocol crosswalk; proposal/prototype/integrated status |
 | W7 — Art, audio and code indexes | Art models/materials, audio design/controller, code indexes and source boundary | Domain indexes and selected art/audio/code records reviewed | In progress | Every production record checked for provenance, rights, artifact existence and implementation state |
 | W8 — Games and legacy | Game portfolio, Project 001 specs, decisions, legacy records and future-game boundaries | Project 001 authority route and player-count legacy conflict reviewed | In progress | Per-document scope/status/supersession and project isolation check |
@@ -45,6 +45,7 @@ The complete live Obsidian vault remains the intended deliverable. Until a compl
 
 - Waves 1–3: prioritized governance/API, research evidence/scope and production/design review; findings SA-001–SA-018 recorded.
 - Wave 4: corrected RewardService calculation-versus-delivery ownership across RewardService, MatchPlaceBootstrap, PlayerDataService, MatchResults/ReturnToHub, P0-E, P0-K and the alternative outbox design; recorded SA-019–SA-027. The PlayerDataService amendment-numbering ambiguity remains open.
+- Wave 5: reconciled Research authority/navigation and Products lifecycle entry points; corrected SA-028 (navigation said four distinct libraries while its route list and authority/index enumerate six). All 92 pre-existing Research Markdown documents were fetched and assigned document-level dispositions in [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]]. This completes only the Research document-level disposition gate; it does not complete claim-level verification or the full 316-document semantic audit.
 - Current master-rule update: the owner authorized an additive vault-first execution protocol. Existing rules and historical material were preserved.
 - Live-vault boundary: the repository changes do not prove the local Obsidian application has synchronized. See SA-023 and SA-024.
 
@@ -79,12 +80,18 @@ The full vault review is complete only when:
 ## 7. Current blockers and next actions
 
 1. Obtain direct access to the actual live Obsidian vault or a complete export that includes hidden/configuration and attachment content; reconcile it with the Git tree.
-2. Build the 316-document disposition ledger by reviewing documents individually, not by sampling.
+2. Extend the document-level disposition ledger across the remaining 224 Markdown documents in the 316-document base snapshot; the 92-document Research segment is recorded. Then continue deeper semantic review separately.
 3. Complete the API contract dependency/tuple crosswalk, including the open PlayerDataService amendment chronology finding SA-020.
-4. Continue the Research and Products review in bounded batches, preserving every unique idea and its provenance.
+4. Continue Research and Products in bounded batches: verify dated source claims and denominators; review all 54 written asset-pack records for per-pack provenance, binary existence, rights, import/runtime status and unique ideas.
 5. Complete Design, Art, Audio, Code, Games/Legacy and Templates passes.
 6. Run a fresh structural/link/embed scan over the complete live-vault export and verify external assets separately.
 7. Update this workboard, the semantic audit and Dashboard after each verified wave.
+
+
+
+## Wave 5 review note — Research and Products organization
+
+- [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] records the scope, cross-checks, finding SA-028, decisions not made, and remaining work.
 
 ## 8. Canonical references
 
@@ -96,3 +103,9 @@ The full vault review is complete only when:
 - [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]]
 - [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
+
+
+## Wave 5 Research document-level disposition
+
+- [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] records a disposition for each of the 92 pre-existing Research Markdown documents. The branch now has 94 Research Markdown documents: the 92-document baseline plus the Wave 5 review note and this ledger.
+- The ledger classifies authority/method, six idea banks, two heuristic audits, market/competitor research, retention specifications, design proposals and templates. It explicitly does not certify every claim, every entry's uniqueness, every URL's current availability, or every proposed asset's existence.

@@ -44,3 +44,8 @@ Use evidence to generate and prioritize hypotheses, then validate through approv
 The full corpus—including the 1,000-item visual/audio banks, generated concept libraries, heuristic audits, animation production research, retention plans, competitor snapshots and dated evidence refreshes—is listed in [[Research/00 - Research Library Index]].
 
 Related: [[Research/00 - Deep Research Navigation]] · [[Research/Sources and Research Method]] · [[AFTERLIFE - Unified Knowledge Map]]
+
+
+## Corpus disposition
+
+For a per-document retention/lifecycle register, see [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]]. It covers the 92 pre-existing Research Markdown documents and distinguishes source banks, heuristic audits, evidence records, proposals and templates without deleting or merging content.

@@ -161,3 +161,8 @@ The retention atlas and data dictionary now include GameAnalytics' 2026 Roblox B
 This is a large-game selected sample, not a new-game target, official Roblox target or AFTERLIFE forecast. Percentiles are independently calculated per metric. Actual AFTERLIFE retention remains Unknown / not measured.
 
 Source: GameAnalytics, *2026 Roblox Benchmark Report* (last updated 1 September 2026): https://www.gameanalytics.com/reports/2026-roblox-report
+
+
+## Six-file idea-bank inventory clarification
+
+This document's reference to four principal visual/audio libraries names the canonical Roblox visual/audio prompt banks and the AFTERLIFE-specific generated visual/audio concept banks. The full Research Authority and Evidence Map and Research Library Index also enumerate two additional, separately indexed research-generated distinct-concept files: [[Research/1,000 Distinct Visual Design Concepts - Research Generated]] and [[Research/1,000 Distinct Audio Design Concepts - Research Generated]]. The complete file-level inventory is six separate 1,000-entry files. The two additional files are not silently merged into the four principal libraries, and file-level separation does not establish item-level semantic uniqueness. Preserve all six; do not claim 6,000 unique ideas without an item-level comparison.
