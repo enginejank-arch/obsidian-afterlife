@@ -97,3 +97,10 @@ Dynamic profile maps are only checked as top-level tables and shallow-cloned. Re
 
 Further DATA-002/DATA-005 refinement: RenewSession validates durable JobId/expiry but not the exact current local Player/profile mapping before the transform; without a unique durable lease token/generation, stale same-JobId workers remain indistinguishable. SESSION-003 remains a boolean load-marker race; use exact worker tokens tied to Player instances.
 
+
+
+## Same-JobId reconnect fencing addendum — static review 2026-12-26 (research 38)
+
+DATA-007: `_updateOwnedSession` checks the local Player mapping before a DataStore operation and after it returns, but the durable transform matches only JobId and expiry. If a stale Player A mutation is delayed, A leaves, and Player B with the same UserId acquires a new local session in the same server JobId, the durable transform cannot distinguish A's operation from B's session. The stale mutation may commit before the post-write identity check returns `SessionLost`. `RenewSession` has the same JobId-only ambiguity. Require a unique persisted LeaseToken + LeaseGeneration on acquisition and exact matching in every mutation, renewal, and release transform; post-write checks remain necessary but are not sufficient. See `04 - Research/38 - MatchPlace Composition and Post-Yield Ownership Fencing Review.md`.
+
+No source implementation or testing was performed.
