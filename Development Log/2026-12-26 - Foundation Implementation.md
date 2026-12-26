@@ -654,3 +654,16 @@ The ledger separates Waiting Room source composition from the admission-only Mat
 No overall completion percentage is asserted because the gates are dependent. Research/09 remains deferred and the human-playtest gate stays closed until fully functional, operational, monetized V1 and explicit authorization.
 
 No game source changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 17 — Cross-platform creator enablement and content safety design
+
+Reviewed game repository Research/00, Research/08, Research/09, Research/13, Research/14, Research/15, and README at `main` commit `c90ddd4e9efc713c04119c12132262f6cb5faf3f`. Current repository tree contains 40 tracked files. The latest game commit only updates Research/13 with Roblox Replay December 2026 signals; no gameplay source changes were present in that commit. Research/14 adds YouTube 2018–2026 creator/format/monetization history; Research/15 contains 100 Roblox × YouTube × TikTok hypotheses.
+
+Created `04 - Research/34 - Cross-Platform Creator Enablement and Content Safety Design.md`.
+
+Mapped platform roles to Afterlife's real product dependencies: role reveal, survivor teamwork, threat mastery, map identity, match story, and community identity. Documented native YouTube Shorts/long-form/live roles, TikTok search/reaction formats, truthful Roblox product promises, creator-kit prerequisites, private-server and spectator boundaries, opt-in capture, moderation, copyright/rights, sponsorship disclosure, and qualified-retained-player attribution. No campaign, creator partnership, spectator/replay feature, capture workflow, private-server challenge kit, or affiliate program is approved.
+
+External links in Research/14 and Research/15 were not opened individually in this pass; the claims remain repository-source-listed with their stated caveats, not independently cross-checked. Research/09 remains deferred and does not authorize testing.
+
+No game source changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
