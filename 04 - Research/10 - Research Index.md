@@ -1,0 +1,33 @@
+# AFTERLIFE Research Vault
+
+Research branch: research/phase-1-foundation  
+Audit date: 2026-12-26  
+Research policy: GitHub only.
+
+## Pages
+- [[00 - Repository Audit]] — repositories, existing documentation, source-of-truth, conflicts.
+- [[01 - Roblox Platform Research]] — persistence, MemoryStore, server authority, teleportation, purchases, analytics.
+- [[02 - Product Decisions and Conflicts]] — approved baseline and unresolved design decisions.
+- [[03 - Asymmetric Gameplay Systems Architecture]] — shared survivor systems and map-specific threat architecture.
+- [[04 - Lobby Matchmaking and Transfer Architecture]] — lobby ownership, idempotent transfer, destination validation.
+- [[05 - Monetization and Persistent Economy]] — monetization principles, receipt integrity, economy separation.
+- [[06 - No Testing Build Constraint]] — approved development constraint and honest status vocabulary.
+- [[07 - V1 Implementation Sequence]] — dependency-ordered V1 workstreams.
+- [[08 - Security Threat Model]] — assets, abuse cases, remote boundaries, secret handling.
+- [[09 - Performance and Device Coverage]] — 8–12 player risks, map-specific performance constraints.
+
+## Important distinction
+Research and design documentation are not implementation. The separate game source repository is empty at the initial audit. No Roblox runtime behavior, published experience, active monetization, or live operational status is claimed.
+
+## Research coverage still needed
+- Roblox text/voice moderation and user-generated content constraints.
+- Experience configuration and multi-place release topology.
+- Rojo workflow, project mapping, and deployment discipline.
+- Detailed DataStore schema, migrations, and receipt ledger design.
+- Match rejoin, reconnect, reserved-server recovery, and partial arrival.
+- Warden movement/physics ownership and hit validation.
+- Flood/weather simulation design within Roblox engine constraints.
+- Accessibility and localization.
+- Moderation/admin and incident response.
+- Economy balance, pricing, and monetization compliance.
+- Detailed product decision closure for V1.
