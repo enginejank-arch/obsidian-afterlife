@@ -791,3 +791,10 @@ Added source [[100 - AFTERLIFE Latest Vault Additions Review and Audio Controlle
 Created [[Research/AFTERLIFE Wave 1 Generated Asset Pack 01]] in the vault. The first written production batch covers five P0 concepts: Warden attack language, survivor condition locomotion, Forgotten Valley disaster escalation, objective interaction states and individual escape. The Research navigation index now links the pack.
 
 This is written asset preparation only. No Roblox animation files, rigs, meshes, textures, audio files, asset IDs, Lua source, tests, Studio/runtime execution, publishing, deployment or playtesting were created or performed. Owner approval and unresolved gameplay/state contracts remain prerequisites for implementation.
+
+
+## 17. Visual identity asset generation — 2026-12-26
+
+Created [[Research/AFTERLIFE Wave 1 Generated Asset Pack 02 - Visual Identity and Environment Kit]] and indexed it in Research navigation. The pack contains seven written briefs: two-map skyline identity, Warden Echoform silhouette/material family, survivor identity capsule, landmark/callout family, shelter decompression kit, shared material/weather sheet and three-value gameplay composition guide.
+
+This is documentation-only asset preparation. No image files, meshes, textures, rigs, Roblox IDs, scripts, tests, Studio/runtime work, playtesting, publishing or deployment were created or performed. All briefs remain subject to approved map/rig contracts and owner approval.
