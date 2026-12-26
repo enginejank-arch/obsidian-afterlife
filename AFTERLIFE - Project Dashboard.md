@@ -137,7 +137,7 @@ Existing platform and multiplayer work:
 New integration work:
 - [[Match Gameplay Integration and Readiness Contract]] defines ownership, match context, readiness acknowledgements, lifecycle gates, failure recovery and future ideas.
 - [[EconomyService and ReceiptHandler - API Contract]]\n- [[ResourceService - API Contract]]\n- [[ThreatService - API Contract]]\n- [[RewardService - API Contract]] defines fair monetization, durable idempotent receipt grants, catalog governance and analytics.\n- [[ResourceService - API Contract]] defines node lifecycle and atomic/idempotent collection handoff to InventoryService.\n- [[ThreatService - API Contract]] defines server-authoritative DisasterController/Warden ability activation and telegraph fairness.\n- [[RewardService - API Contract]] defines immutable-result-based durable match rewards and duplicate-grant protection.
-- ObjectiveService and InventoryService contracts exist. ResourceService, ThreatService, RewardService, ShelterService, CraftingService and return-to-hub contracts remain missing.
+- ObjectiveService and InventoryService contracts exist. ResourceService, ThreatService, RewardService, ShelterService and CraftingService now have proposed API contracts. Match result persistence and return-to-hub integration remain to be specified.
 - Research already includes 1,000 visual ideas, 1,000 audio ideas, 2019–2026 trend history, Top 50 competitor intelligence and player-retention intelligence. Expand with new evidence; do not duplicate counts.
 
 Next design milestone:
@@ -185,3 +185,14 @@ New research:
 Repository review confirms the tree still contains no Lua/Luau source files and no Source Code directory. All service contracts remain proposals. This work expands design coverage; it does not establish an operational v1.
 
 **Next exact design tasks:** reconcile PlayerDataService with Bootstrap/EconomyService/ReceiptHandler/RewardService; add an atomic inventory transaction API to the InventoryService contract; reconcile MatchResults/ReturnToHub with MatchRecordRepository/MatchBackend/LobbyService; author both map manifests and objective graphs; author item/buildable/recipe/ability catalogs; preserve unresolved owner decisions.
+
+
+## Latest continuation review — 2026-12-26
+
+- GitHub-linked Obsidian vault reviewed on `main`; repository: `enginejank-arch/obsidian-afterlife`.
+- Current phase remains multiplayer foundation and match gameplay contract reconciliation.
+- Proposed contracts now exist for ResourceService, ThreatService, RewardService, ShelterService and CraftingService. They are design artifacts, not implemented modules.
+- Source Code directory remains absent from the reviewed repository tree.
+- Next design focus: reconcile PlayerDataService/InventoryService/Bootstrap/EconomyService/ReceiptHandler ownership and transaction APIs; then complete map manifests/objective graphs and match result/return recovery.
+- Owner-only decisions remain open; see the dated Repository Review and Continuation Plan.
+- Execution boundary: no tests, playtests, Studio execution, deployment or runtime implementation.
