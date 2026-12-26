@@ -1179,3 +1179,10 @@ Added Research/97 and Design/Client/CommunicationAndSafety.md. Next queue: conti
 ## 2026-12-26 — V1 map encounter beat sheets
 
 Added Research/98 and Design/Maps encounter-flow drafts for Forgotten Valley and Hollow Forest. Next: reconcile map story/graph with owner decisions, then continue creator/store evidence and finalize remaining operational readiness decisions. No map assets or implementation.
+
+
+---
+
+## 2026-12-26 — V1 readiness master gate register
+
+Added Research/99 and Design/Operations/V1ReadinessGate.md. Use G0–G9 as the ordered go/no-go checklist. Current state: G0 complete; G1 in progress; G2–G7 incomplete; G8 design-only; G9 blocked. Human playtesting only after all prior gates and explicit owner authorization. No implementation/testing.
