@@ -1123,3 +1123,10 @@ Added source Research/90 and updated ThreatService, Combat/SurvivorStateService 
 ## 2026-12-26 — Versioned map manifest drafts
 
 Added Research/91 and source Design/Maps YAML drafts for Forgotten Valley, Hollow Forest and shared item/recipe/buildable catalog. Next: resolve map story/graph and item/recipe ownership with owner approval, then build the non-runtime manifest compiler specification and content validation checklist. Numeric yields/costs/limits/asset IDs remain TBD. No assets or implementation.
+
+
+---
+
+## 2026-12-26 — Client UI, remote protocol and accessibility design
+
+Added source Research/92, Design/Client/ClientArchitecture.md, Design/Client/MatchRemoteProtocol.md and vault Match Client/Remote API contract. Next queue: continue client screen-by-screen specifications and asset requirements, then analytics/privacy/operations and deeper competitor evidence. No client code, Rojo mappings, tests or runtime work.
