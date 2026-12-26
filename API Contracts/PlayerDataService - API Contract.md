@@ -201,7 +201,7 @@ Required future API:
 - Return Applied, AlreadyApplied, Conflict, ProfileNotLoaded, SessionLost, Pending or Unavailable distinctly.
 - Same GrantId + same fingerprint is idempotent; same GrantId + different fingerprint is Conflict.
 
-A separate RewardOutboxRepository stores pending obligations independently of profile ownership. The dispatcher writes the profile transaction first, then acknowledges the outbox. If acknowledgement fails after profile persistence, replay sees the profile tombstone and acknowledges without double-awarding. No cross-key atomic transaction is assumed. Do not expose a userId-only write method that bypasses the profile lease.
+MatchResultsRepository stores the canonical per-MatchId RewardPlan and GrantDeliveryLedger independently of profile ownership. RewardService applies a grant through PlayerDataService under the exact profile lease, then MatchResultsRepository marks the grant Applied. If aggregate acknowledgement fails after profile persistence, replay sees the profile GrantId/fingerprint tombstone and marks Applied without double-awarding. No cross-key atomic transaction is assumed. Do not expose a userId-only write method that bypasses the profile lease.
 
 The current source duplicate check only distinguishes transaction Type and does not compare the original grant payload. This is a contract gap, not an implemented feature. Tombstone and outbox retention/compaction require owner-approved replay guarantees.
 
