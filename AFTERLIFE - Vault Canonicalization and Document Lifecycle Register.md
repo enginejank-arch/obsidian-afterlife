@@ -1,60 +1,81 @@
 # AFTERLIFE — Vault Canonicalization and Document Lifecycle Register
 
-**Purpose:** govern the full 400+ file knowledge vault without losing source history, creating duplicate authorities or allowing old proposals to masquerade as current specifications.
+**Purpose:** maintain one navigable source of truth across the portfolio while preserving provenance, avoiding duplicate authorities and preventing proposals from masquerading as approved requirements.
+
+**Inventory baseline:** the 26 December 2026 canonicalization pass verified 363 tracked files, including 299 Markdown documents. Treat counts as dated snapshots, not permanent totals.
 
 ## Authority layers
 
-1. Portfolio charter, governance and owner-approved decisions.
-2. Current game-specific or shared-system specification.
-3. Versioned API/system contract.
-4. Source repository for committed implementation.
-5. Static audit and runtime evidence, each labelled by what it actually proves.
+1. Portfolio charter, governance and explicit owner-approved decisions.
+2. Current game-specific or promoted shared-system specifications.
+3. Versioned API/system contracts within their declared scope.
+4. The relevant source repository for committed implementation.
+5. Static source audits and runtime/test evidence, each labelled for what it actually proves.
 6. Research, proposals, historical notes and generated concept packs.
 
-## Scope labels
+Authority is scoped: a Project 001 contract is not a portfolio-wide standard. A source implementation does not silently approve a design change. A static audit does not prove runtime behavior.
 
-- **Portfolio-wide:** applies to all games unless a project records an exception.
-- **Shared-system candidate:** not a shared contract until promoted and versioned.
-- **Project 001:** specific to the first AFTERLIFE game.
-- **Historical:** preserved for provenance; not current authority.
+## Scope and lifecycle labels
+
+- **Portfolio-wide:** applies to all registered games unless an explicit exception is recorded.
+- **Shared-system candidate:** reusable idea, not a shared contract until promoted and versioned.
+- **Project 001:** specific to the first game, AFTERLIFE.
+- **Historical:** retained for provenance; not current authority.
 - **Research/proposal:** evidence or ideas, not approval.
-- **Prototype:** experimental code or asset brief, not production implementation.
+- **Prototype:** experimental source or asset brief, not production implementation.
+- **Implemented:** present in the canonical source repository; runtime verification is a separate status.
+- **Runtime-verified:** backed by dated execution/test evidence with environment and result.
+
+Every new substantive document should declare scope, status, canonical subject, authority/owner, date or version, dependencies, evidence and next action.
 
 ## Canonical filing model
 
-- Portfolio home, charter, dashboard, knowledge map and decision governance remain at the vault root.
-- [[Games/README - Game Portfolio]] is the project registry.
-- [[Games/Project 001 - AFTERLIFE/README - Project 001]] is the first game's home.
-- Project 001 architecture and contracts remain in their established subject folders with explicit Project 001 scope to preserve existing path-qualified Obsidian links.
-- Art, audio, client, products, code and generated assets retain subject-specific entry points, linked from the Project 001 specification index.
-- [[Shared Systems/README - Shared Systems Registry]] is the only promotion registry for genuinely reusable cross-game systems.
-- [[Research/00 - Deep Research Navigation]] and [[Research/00 - Research Library Index]] are the evidence navigation layer.
+- Portfolio charter, vault home, dashboard, knowledge map, decision governance and canonicalization register stay at the vault root.
+- [[Games/README - Game Portfolio]] is the registry of games and project IDs.
+- Each game owns a home, specification index, decisions/risks register and shared-system adoption register under `Games/`.
+- Project 001 architecture and contracts remain in their established subject folders to preserve path-qualified Obsidian links.
+- Art, audio, client experience, products and generated asset briefs retain domain indexes; these are Project 001-scoped unless explicitly promoted.
+- [[Shared Systems/README - Shared Systems Registry]] is the only registry for promoted cross-game systems.
+- [[Research/00 - Deep Research Navigation]] is the short research entry point; [[Research/00 - Research Library Index]] is the full topical inventory.
 - [[Templates/Production Item Template]] is the starting point for new production records.
+- [[Always follow this rule no matter what]] is a preserved owner-authored operating instruction. Do not delete or rewrite it; clarify conflicts through human review.
 
-## Legacy documents
+## Project 001 and source boundary
 
-Five original `Untitled` source documents were renamed into descriptive files under [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]]. Their content is preserved byte-for-byte. The old paths now contain navigation stubs to keep older path-qualified links discoverable.
+Project 001 is the first registered game, named AFTERLIFE. Its canonical implementation repository is [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife). The vault is the canonical knowledge, decision, design and research layer; it is not a second executable-code repository.
 
-The early player-count proposals conflict (5–9 vs 8–12). Neither is silently selected. Resolve through the owner decision register before updating current specifications.
-
-## Code deduplication
-
-Vault-side Lua/Luau files duplicated the Project 001 prototype library. The duplicate copies were removed from the vault. The authoritative code locations are:
 - [Runtime source](https://github.com/enginejank-arch/Afterlife/tree/main/src)
 - [Prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes)
+- [Prototype catalog](https://github.com/enginejank-arch/Afterlife/blob/main/prototypes/catalog.json)
 
-The vault retains requirements, contracts, reviews and source links. A prototype is not runtime integration.
+The 61 duplicate Lua/Luau copies were removed from the vault. The source repository retains 36 prototype modules; prototype presence is not runtime integration.
 
-## Redundancy policy
+## Legacy and unresolved decisions
 
-- Keep one current canonical specification per subject.
-- Keep dated audits/checkpoints as immutable evidence snapshots; link them from the current index rather than repeating their content.
-- Keep competing proposals only when their disagreement is meaningful; label both and route the decision to the owner register.
-- Keep generated asset briefs separate from actual imported asset files.
+Five early Project 001 source documents were moved intact into [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]]. Old paths remain as compatibility stubs. The early player-count proposals conflict (5–9 versus 8–12); neither is approved by virtue of being older or more detailed. Resolve via the owner decision register.
+
+## Redundancy and consolidation policy
+
+- Maintain one current canonical specification per subject and scope.
+- Use indexes for navigation, not duplicated specification text.
+- Keep dated audits/checkpoints as immutable evidence snapshots; link them from current indexes instead of copying their conclusions into many documents.
+- Preserve distinct idea banks and generated concept libraries when their scope or content differs. Similar titles are not proof of duplication.
+- Keep ranking audits explicitly heuristic; never present them as player preference, causal retention lift or validated market ranking.
+- Keep product proposals, written asset briefs, binary assets, imported assets and live catalog entries as separate lifecycle states.
 - Keep research separate from requirements and approval.
-- Remove exact duplicate code copies and stale navigation, not useful historical context.
-- Do not merge documents solely because titles are similar; compare scope, version, evidence and decisions first.
+- Remove only verified duplicates, dead stubs or superseded navigation after checking backlinks and provenance. Do not delete unique ideas or historical evidence merely to reduce file count.
+- Prefer domain-by-domain consolidation and link repair over blind folder-wide moves.
 
-## Full-vault maintenance rule
+## Shared-system promotion gate
 
-Every future document must declare scope, status, canonical subject, owner/authority, date/version where relevant, dependencies and next action. New games must not inherit Project 001 assumptions by default. Every shared system must have a stable ID, versioned contract and per-game adoption record.
+A topic is shared only when it has a stable reusable responsibility, versioned contract, configuration points, ownership/security boundaries, failure behavior, compatibility policy, verification evidence and at least one recorded adopter or explicit portfolio rationale. Record per-game Adopt, Configure, Extend, Decline or Candidate status in each game's adoption register. New games do not inherit Project 001 assumptions by default.
+
+## Maintenance checklist
+
+1. Confirm scope and authority before editing.
+2. Find the canonical document and its dependents before creating another.
+3. Preserve original evidence and decision provenance.
+4. Update the relevant domain index and affected cross-links in the same change.
+5. Distinguish proposal, approval, implementation and runtime verification.
+6. Record discoveries and owner decisions; never fabricate missing approvals or evidence.
+7. Run a path/link integrity audit after structural changes.

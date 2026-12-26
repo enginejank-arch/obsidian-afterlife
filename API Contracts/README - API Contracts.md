@@ -1,15 +1,19 @@
 # API Contracts — Project 001 Contract Index
 
-**Scope:** service-level interfaces, invariants, ownership boundaries and failure behavior for Project 001 — AFTERLIFE. These contracts are not portfolio-wide shared contracts unless separately promoted in [[Shared Systems/README - Shared Systems Registry]].
+**Scope:** service interfaces, invariants, ownership boundaries, data shapes and failure behavior for Project 001 — AFTERLIFE. These contracts are not portfolio-wide contracts unless separately promoted and versioned in [[Shared Systems/README - Shared Systems Registry]].
 
-Architecture explains how services fit together; these notes define individual Project 001 contracts. For portfolio-wide authority, use [[AFTERLIFE - Unified Knowledge Map]].
+Architecture explains service composition and lifecycle; this index points to the service-level contracts. Use [[AFTERLIFE - Unified Knowledge Map]] for authority and truth labels.
 
-## Foundation and multiplayer flow
+## 1. Bootstrap, configuration and lobby
 - [[API Contracts/Bootstrap]]
 - [[API Contracts/MultiplayerConfig - API Contract]]
 - [[API Contracts/LobbyPolicy - API Contract]]
 - [[API Contracts/LobbyService - API Contract]]
 - [[API Contracts/WaitingRoomServer - API Contract]]
+- [[API Contracts/MapVoteService - API Contract]]
+- [[API Contracts/PingService - API Contract]]
+
+## 2. Match admission, runtime and transfer
 - [[API Contracts/MatchCoordinator - API Contract]]
 - [[API Contracts/MatchBackend - API Contract.]]
 - [[API Contracts/MatchService - API Contract.]]
@@ -17,43 +21,54 @@ Architecture explains how services fit together; these notes define individual P
 - [[API Contracts/MatchArrivalService - API Contract]]
 - [[API Contracts/MatchPlaceBootstrap]]
 - [[API Contracts/MatchRecordRepository - API Contract]]
+- [[API Contracts/ReturnTransferBackend - API Contract]]
+- [[API Contracts/ReturnArrivalService - API Contract]]
+- [[API Contracts/ShutdownCoordinator - API Contract]]
 
-## Gameplay, roles, and maps
+## 3. Gameplay, maps, roles and survivor state
 - [[API Contracts/RoleService - API Contract.]]
+- [[API Contracts/RoleHistoryStore - API Contract]]
 - [[API Contracts/MapLoader - API Contract]]
+- [[API Contracts/MapManifestCompiler and Catalog Registry - API Contract]]
 - [[API Contracts/MapHazardService - API Contract]]
 - [[API Contracts/ObjectiveService - API Contract.]]
 - [[API Contracts/EscapeCoordinator - API Contract]]
 - [[API Contracts/CombatService and SurvivorStateService - API Contract]]
+- [[API Contracts/ThreatService - API Contract]]
+- [[API Contracts/ShelterService - API Contract]]
 - [[API Contracts/Match Outcome Policies - API Contract]]
 
-## Player data, inventory, resources, and rewards
+## 4. Player profile, inventory and economy
 - [[API Contracts/PlayerDataService - API Contract]]
 - [[API Contracts/PlayerProfileSessionService - API Contract]]
 - [[API Contracts/InventoryService - API Contract]]
 - [[API Contracts/InventoryService Atomic Transactions - Contract Addendum]]
 - [[API Contracts/ResourceService - API Contract]]
 - [[API Contracts/CraftingService - API Contract]]
-- [[API Contracts/ShelterService - API Contract]]
 - [[API Contracts/EconomyService and ReceiptHandler - API Contract]]
+
+## 5. Results, rewards and return
+- [[API Contracts/MatchResults and ReturnToHub - API Contract]]
+- [[API Contracts/MatchResultsRepository - API Contract]]
 - [[API Contracts/RewardService - API Contract]]
 - [[API Contracts/RewardOutboxRepository and Dispatcher - API Contract]]
-- [[API Contracts/MatchResults and ReturnToHub - API Contract]]
 
-## Client, remote protocol, and trust
+## 6. Client, remotes and trust
 - [[API Contracts/Match Client and Remote Protocol - API Contract]]
-- [[API Contracts/ThreatService - API Contract]]
 - [[API Contracts/TrustedInteractionAdapter - API Contract]]
 
-## Contract usage rules
-1. Check the matching architecture note before changing cross-service ownership.
-2. Treat contract behavior as intended behavior, not proof source implements it.
-3. Record contract changes with rationale, compatibility impact and linked owner decision.
-4. Keep one primary contract per service; use addenda for narrow amendments.
-5. Do not copy a Project 001 contract into the shared catalog without a reuse and compatibility review.
-6. When contracts conflict, record the exact conflict in [[Architecture/Design Reconciliation and Owner Decisions]] and update the [[AFTERLIFE - Unified Knowledge Map]] when authority changes.
+## Contract usage and change rules
 
-## Dated reconciliation records
-The dated P0/P1 contract reconciliations in this folder's linked Architecture index are retained as source-aligned evidence snapshots. They do not silently override later owner decisions or current canonical contracts.
+1. Read the matching architecture note before changing cross-service ownership.
+2. A contract specifies intended behavior; it does not prove that source implements it.
+3. A source audit establishes static facts only; runtime behavior requires execution evidence.
+4. Keep one primary contract per service. Use a clearly scoped addendum for a narrow amendment.
+5. Record rationale, compatibility impact, dependencies and owner approval for contract changes.
+6. Do not promote a Project 001 contract into Shared Systems without a reuse, security and compatibility review.
+7. When two contracts conflict, record the exact conflict and affected callers in [[Architecture/Design Reconciliation and Owner Decisions]]; update the knowledge map when authority changes.
+
+## Reconciliation records
+
+Dated P0/P1/P2 audits and handoffs live in [[Architecture/README - Architecture]]. They are evidence snapshots and decision proposals, not automatic overrides of a later owner-approved specification.
 
 Related: [[Architecture/README - Architecture]] · [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]] · [[AFTERLIFE - Unified Knowledge Map]] · [[00 - Vault Home]]

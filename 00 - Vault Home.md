@@ -18,6 +18,7 @@
 9. [[AFTERLIFE - Creative Production & Code Index]]
 10. [[Research/00 - Deep Research Navigation]]
 11. [[Always follow this rule no matter what]]
+11. [[Always follow this rule no matter what]]
 
 ## Navigate by purpose
 

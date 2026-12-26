@@ -1,17 +1,24 @@
 # Research Library — Master Index
 
-This index groups the research corpus by the question it answers. For current research priorities and evidence rules, start with [[Research/00 - Deep Research Navigation]]; for broader market intelligence, use [[Research/README - Trend Intelligence Vault]].
+This is the full topical inventory of research records. For a short decision-oriented reading route, use [[Research/00 - Deep Research Navigation]]. For source quality and methodology, use [[Research/Sources and Research Method]].
 
-## 1. Master navigation and methodology
+## How to read this corpus
 
-- [[Research/00 - Deep Research Navigation]]
-- [[Research/README - Trend Intelligence Vault]]
+- Research informs decisions; it does not approve requirements, implementation or monetization.
+- Each dated refresh is an evidence snapshot. Prefer the newest applicable source for current claims, but retain older records for provenance.
+- Verified platform facts, observed public proxies, inference, hypothesis and unknown/private data must remain distinct.
+- Public visits, CCU, video views, favorites and estimated session length are not D1/D7/D30 retention.
+- The 1,000-entry banks are creative inventories. Their audits are heuristic editorial triage, not measured preference or causal outcomes.
+- The generated visual/audio libraries are distinct production-oriented concept collections; do not merge or delete them based on title similarity alone.
+
+## 1. Method and research governance
 - [[Research/Sources and Research Method]]
+- [[Research/README - Trend Intelligence Vault]]
 - [[Research/2026-12-26 Maximum Research Swarm Review and Work Package Register]]
 - [[Research/2026-12-26 Maximum Research Swarm Synthesis]]
+- [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]]
 
-## 2. Visual and audio idea banks
-
+## 2. Idea inventories, audits and curated priorities
 - [[Research/1,000 Visual Design Ideas for Roblox Experiences]]
 - [[Research/1,000 Audio Design Ideas for Roblox Experiences]]
 - [[Research/1,000 Generated Visual Design Ideas for AFTERLIFE]]
@@ -24,34 +31,7 @@ This index groups the research corpus by the question it answers. For current re
 - [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]
 - [[Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]]
 
-**Interpretation:** the 1,000-entry banks are idea inventories. Audits and priority indexes are heuristic curation, not empirically proven popularity or retention rankings.
-
-## 3. Visual/audio productization and validation
-
-- [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]]
-- [[Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update]]
-- [[Research/AFTERLIFE Product Validation Swarm Workboard]]
-- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]]
-- [[Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan]] — earlier validation framework retained for historical continuity.
-- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
-- [[Products/AFTERLIFE Visual and Audio Product Portfolio]]
-- [[Products/AFTERLIFE Visual and Audio Product Specifications]]
-- [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]
-
-## 4. Retention, cohorts, and analytics
-
-- [[Research/Player Retention Intelligence - Metrics and Playbook]]
-- [[Research/Retention Data Dictionary and Instrumentation Blueprint]]
-- [[Research/2019-2026 Roblox Retention Benchmarks and AFTERLIFE Measurement]]
-- [[Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]]
-- [[Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]]
-- [[Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model]]
-- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
-
-**Interpretation:** public activity signals are not D1/D7/D30 retention. AFTERLIFE private cohort outcomes remain unmeasured until real data is collected.
-
-## 5. Roblox, YouTube, and TikTok trend history
-
+## 3. Evidence, trends, competitors and creators
 - [[Research/2019-2026 Platform Trend History]]
 - [[Research/2019-2026 Roblox YouTube TikTok Trend Intelligence]]
 - [[Research/2018-2026 Cross-Platform Trend Dataset - Concise]]
@@ -65,9 +45,6 @@ This index groups the research corpus by the question it answers. For current re
 - [[Research/2026 Research Expansion - Visual, Audio, Creator and Retention Signals]]
 - [[Research/2026-12-26 Cross-Platform Trend and Retention Evidence Refresh]]
 - [[Research/2026-12-26 Platform Trend Deep Dive - Roblox Breakout Volatility and Creator Distribution]]
-
-## 6. Competitors, market, creators, and discovery
-
 - [[Research/Top 50 Roblox Experiences - Comparative Database]]
 - [[Research/100 Future Roblox Game and Growth Opportunities]]
 - [[Research/Live Competitor and Creator Tracking Template]]
@@ -79,36 +56,62 @@ This index groups the research corpus by the question it answers. For current re
 - [[Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications]]
 - [[Research/AFTERLIFE Asymmetric Horror and Co-op Survival Community Friction]]
 
-## 7. Research synthesis and swarm work
+## 4. Retention, analytics and experimentation
+- [[Research/Player Retention Intelligence - Metrics and Playbook]]
+- [[Research/Retention Data Dictionary and Instrumentation Blueprint]]
+- [[Research/2019-2026 Roblox Retention Benchmarks and AFTERLIFE Measurement]]
+- [[Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]]
+- [[Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]]
+- [[Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model]]
+- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
+- [[Research/AFTERLIFE Product Validation Swarm Workboard]]
+- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]]
+- [[Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan]]
 
-- [[Research/2026-12-26 Deep Research Swarm - Eight-Year Trends Visual Audio and Retention]]
-- [[Research/2026-12-26 Maximum Research Swarm Review and Work Package Register]]
-- [[Research/2026-12-26 Maximum Research Swarm Synthesis]]
+## 5. Visual/audio production research and animation
+- [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]]
 - [[Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update]]
-- [[Research/2026-12-26 AFTERLIFE Platform Product and Systems Research]]
+- [[Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence]]
+- [[Research/2026-12-26 Visual Audio Retention Deep Research Delta]]
+- [[Research/2026-12-26 Visual Audio Retention Evidence Addendum]]
+- [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]]
 - [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]
 - [[Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]]
+- [[Research/AFTERLIFE Animation Idea Library and Production Blueprint]]
+- [[Research/AFTERLIFE Wave 1 Animation Specification Matrix]]
+- [[Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]]
+- [[Research/2026-12-26 AFTERLIFE Animation Clip-Family Variants and Blend Compatibility Guide]]
+- [[Research/2026-12-26 AFTERLIFE Animation Contact Choreography Atlas]]
+- [[Research/2026-12-26 AFTERLIFE Animation Failure-State and Interruption Atlas]]
+- [[Research/2026-12-26 AFTERLIFE Animation Framing and Screen-Readability Review Standard]]
+- [[Research/2026-12-26 AFTERLIFE Animation Layering Priority and Interruption Design Standard]]
+- [[Research/2026-12-26 AFTERLIFE Animation Performance LOD and Crowd Readability Plan]]
+- [[Research/2026-12-26 AFTERLIFE Animation Polish Pass and Secondary Motion Standards]]
+- [[Research/2026-12-26 AFTERLIFE Animation Production Wave 2]]
+- [[Research/2026-12-26 AFTERLIFE Animation QA Capture Protocol and Scenario Matrix]]
+- [[Research/2026-12-26 AFTERLIFE Animation Storyboard Deck Six High-Impact Sequences]]
+- [[Research/2026-12-26 AFTERLIFE Animation Timing Rhythm and Transition Design Guide]]
+- [[Research/2026-12-26 AFTERLIFE Character Acting Library Nonverbal Beats and Emotional Readability]]
+- [[Research/2026-12-26 AFTERLIFE Character Locomotion Pose and Transition Library]]
+- [[Research/2026-12-26 AFTERLIFE Character Motion Language and Pose Design Bible]]
+- [[Research/2026-12-26 AFTERLIFE Environmental Animation Cue Library Shelter Storm and Map Atmosphere]]
+- [[Research/2026-12-26 AFTERLIFE Signature Animation Moments and Reusable Clip Catalog]]
+- [[Research/2026-12-26 AFTERLIFE Warden Threat Silhouette and Telegraph Readability Atlas]]
 
-## 8. Historical and dated working records
-
-Dated research notes are preserved as evidence snapshots. Prefer the latest synthesis for current conclusions, but retain older snapshots when tracing how a conclusion changed. Do not delete or silently overwrite historical records.
-
-
-## 9. Dated evidence deltas and quality audits
-
-- [[Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence]]
-
-- [[Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta]]
-- [[Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]]
-- [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]]
-- [[Research/2026-12-26 Visual Audio Retention Evidence Addendum]]
+## 6. Project-specific synthesis and open work
+- [[Research/2026-12-26 AFTERLIFE Ordered Continuation Checkpoint and Design Backlog]]
+- [[Research/2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]]
+- [[Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions]]
+- [[Research/2026-12-26 AFTERLIFE Platform Product and Systems Research]]
+- [[Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications]]
 
 ## Document precedence
 
-- Research method/source notes govern how evidence is labeled.
-- Latest dated evidence refreshes supersede older snapshots only for current-state claims, not historical observations.
-- Priority indexes and audits curate ideas; they do not establish causal outcomes.
-- Product specifications define proposed scope; experiment plans define how hypotheses would be tested.
-- Owner-approved design and project governance remain in the project dashboard and unified knowledge map.
+1. Owner-approved Project 001 decisions and current specifications.
+2. Current architecture/API contracts for Project 001 intended behavior.
+3. Latest applicable source audit for committed-source facts.
+4. Latest dated research synthesis for evidence interpretation.
+5. Older dated snapshots for historical context.
+6. Idea banks and concept packs for inspiration only.
 
-Related: [[00 - Vault Home]] · [[Research/00 - Deep Research Navigation]] · [[Research/README - Trend Intelligence Vault]]
+Related: [[Research/00 - Deep Research Navigation]] · [[Research/README - Trend Intelligence Vault]] · [[AFTERLIFE - Unified Knowledge Map]]
