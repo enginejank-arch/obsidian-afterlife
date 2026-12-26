@@ -2,8 +2,8 @@ AFTERLIFE — MatchCoordinator API Contract
 
 Module: MatchCoordinator.lua
 System: Multiplayer Foundation
-Version: 1.0
-Status: Proposed contract — implementation pending
+Version: 1.1
+Status: Proposed contract — reconciled with MatchBackend 1.1; implementation pending
 Depends on: LobbyService.lua, MatchBackend.lua
 
 ---
@@ -126,11 +126,13 @@ Requirements:
 
 The coordinator must not accept arbitrary client-supplied lobby data.
 
-Returns:
+Returns a strict status tuple:
 
-- "true, nil" when accepted and ready for transfer initiation.
-- "false, reason" when definitively rejected.
-- A separately documented pending result when acceptance cannot yet be determined.
+- "Accepted", preparedMatch, nil — backend preparation is durably accepted and preparedMatch passes the MatchBackend 1.1 schema.
+- "Rejected", nil, reason — definitive rejection only.
+- "Pending", nil, reason — outcome is uncertain and must be reconciled.
+
+The adapter must never infer acceptance from a boolean alone or call BeginTransfer without the validated preparedMatch.
 
 The adapter must distinguish definitive rejection from uncertainty.
 
@@ -192,17 +194,20 @@ It must identify the correct match and reserved destination.
 
 The implementation must define and validate the exact required fields before integration approval.
 
-At minimum, the schema must account for:
+The exact schema is defined by MatchBackend API Contract 1.1 and must account for:
 
 - MatchId.
-- Destination PlaceId.
-- Reserved server access credential.
-- Selected MapId.
-- Authoritative roster association.
+- LobbyId.
+- StartAttemptId.
+- TransferId.
+- PlaceId.
+- ReservedServerId.
+- MapId.
+- RosterUserIds.
+- SchemaVersion.
+- PreparedAt.
 
-The access credential is secret server-side data.
-
-It must never appear in client snapshots, public RemoteEvents, or client-facing logs.
+ReservedServerId is a server-generated routing identifier. Keep it server-side and never include it in client snapshots, public RemoteEvents or client-facing logs. The new design does not use deprecated ReservedServerAccessCode APIs.
 
 The exact schema and Roblox place configuration must be finalized before the backend is considered production-ready.
 
@@ -313,9 +318,10 @@ Determines the authoritative status of a transfer.
 Supported outcomes:
 
 Outcome| Meaning
-Completed| Backend confirms the transfer completed.
-Launched| Backend confirms the transfer was launched but completion is not confirmed.
-NotLaunched| Backend definitively confirms no transfer was launched.
+Completed| All required arrivals are authoritatively confirmed and transfer is finalized.
+Launched| Teleport was initiated; full arrival is not confirmed.
+Partial| Some roster members arrived; others remain unresolved or failed.
+NotLaunched| Durable evidence proves no launch was initiated.
 Pending| Transfer outcome remains uncertain.
 
 The backend must persist transfer state durably.
@@ -338,6 +344,13 @@ NotLaunched
 
 - A launch attempt is permitted.
 - Invoke the backend launch operation idempotently.
+
+Partial
+
+- Do not relaunch the entire roster.
+- Preserve per-player arrival and failure state.
+- Do not mark transfer complete.
+- Follow the approved partial-roster recovery policy.
 
 Pending
 
@@ -365,8 +378,12 @@ Requirements:
 - Backend validates the prepared match.
 - Backend uses the same idempotency key.
 - Duplicate launch requests must not create conflicting transfers.
-- Destination credentials remain server-side.
+- ReservedServerId and all routing metadata remain server-side.
+- Backend initiates TeleportService:TeleportAsync() with TeleportOptions.ReservedServerId.
+- TeleportInitFailed is reconciled per player.
 - The authoritative roster is used.
+- TeleportData is correlation-only and is not authorization.
+- The destination validates arrivals against durable records.
 - The operation returns a documented result.
 
 The coordinator must not interpret a successful request submission as proof that all players arrived.
@@ -384,7 +401,7 @@ The coordinator must not mark a transfer completed merely because:
 - A player disconnected.
 - A timeout expired.
 
-The backend must provide authoritative completion confirmation.
+The backend must provide authoritative completion confirmation based on destination-side validation and durable per-player arrival records. A Partial result is not completion.
 
 Only after that confirmation may the coordinator invoke:
 
@@ -500,6 +517,9 @@ Test at minimum:
 17. Implementation Status
 
 - [x] API contract documented.
+- [x] AcceptStart result tuple aligned with prepared-match handoff.
+- [x] Prepared-match schema aligned with MatchBackend 1.1.
+- [x] Partial-arrival reconciliation represented.
 - [ ] Coordinator module authored.
 - [ ] Backend interface finalized.
 - [ ] Prepared-match schema finalized.
