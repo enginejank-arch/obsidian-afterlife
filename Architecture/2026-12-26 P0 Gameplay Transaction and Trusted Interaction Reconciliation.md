@@ -137,3 +137,8 @@ Content validation must reject duplicate IDs, missing references, cycles, wrong 
 - [ ] Verification separately authorized.
 
 **No source code was modified. No tests or playtests were run.**
+
+
+## Exact tuple and saga reconciliation follow-on
+
+See [[2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] for the normalized status/tuple matrix and cross-domain saga boundaries. ResourceService, CraftingService, ShelterService, ObjectiveService and TrustedInteractionAdapter now have proposed addenda aligning RequestId vs OperationId, kit consumption, event ingestion and trusted world resolution. No source implementation was performed.
