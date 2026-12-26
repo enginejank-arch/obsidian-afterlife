@@ -79,3 +79,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P0-A MatchBackend / MatchRecordRepository reconciliation — 26 December 2026
 - [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] — exact source-to-contract conflict resolution, Phase A facade-preserving extraction, Phase B migration alternatives, launch uncertainty and event correlation. Design only.
+
+
+## P0-A exact transfer tuples and state machine — 26 December 2026
+- [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] — source-to-contract return-shape matrix, Partial/LaunchUnknown gaps, exact per-player retry eligibility and MatchPlace readiness event order. Proposed only.
