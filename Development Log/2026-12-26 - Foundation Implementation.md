@@ -58,3 +58,20 @@ No testing workflow was run or added. The code is committed but has not been ver
 - The in-memory `_completedTransfers` table needs a retention strategy only after durable backend reconciliation is in place.
 - Ensure all Roblox service references and module paths are aligned with the actual Rojo project tree when the remaining bootstrap modules are created.
 - Revisit the snapshot schema before exposing it through remotes; keep all secret transfer fields excluded.
+
+
+## Follow-up implementation commits
+
+| File | Commit | Change |
+|---|---|---|
+| `LobbyService.lua` | `6c4ff53` | Fixed delivery through the intentionally unparented private BindableEvent; deferred notifications now stop after destruction |
+| `MultiplayerConfig.lua` | `0ac2d60` | Added centralized player limits, provisional readiness/invitation settings, and a hard invalid PlaceId startup gate |
+| `README.md` | `709dbbd` | Documented centralized configuration and the current production gate |
+
+## Additional source-backed findings
+
+Official Roblox Creator Docs are maintained in the GitHub repository Roblox/creator-docs. The current reserved-server guide recommends ReservedServerId with TeleportOptions and TeleportAsync for new work; legacy ReserveServerAsync/access-code flows are backward compatibility. The MatchBackend API contract must be updated before its implementation.
+
+The official player data/purchasing guide emphasizes atomic, idempotent receipt grants, per-key write ordering, session locking, and durable persistence. One central ProcessReceipt owner must record PurchaseId with the grant before acknowledging the purchase. These are V1 operational requirements, not post-launch polish.
+
+See Research/Phase 1 Architecture Gap Analysis.md for the source links and implementation consequences.
