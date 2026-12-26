@@ -610,3 +610,14 @@ Reviewed PlayerDataService, RewardService, and MonetizationCatalog source. Creat
 New findings PROG-001–PROG-006: Experience grants do not derive/update Level; RewardPolicy is absent/unapproved; spend idempotency is not bound to purchase purpose; cosmetic slots/catalog compatibility are unconstrained; stats/achievements lack a canonical event source; and match-scoped rewards lack a formal persistent progression boundary. Design defines LevelCurve revisions, immutable reward manifests, purpose-bound spend commands, cosmetic catalog, and server-owned progression events.
 
 No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. No XP values, reward formulas, products, or prices were invented. V1 remains incomplete and not monetized.
+
+
+## Wave 43 — Security, exploit prevention, and trust boundaries
+
+Reviewed the current WaitingRoomServer, MatchArrivalService, MatchCoordinator, MultiplayerConfig, PlayerDataService, ObjectiveService, MonetizationService, and source inventory. Created `04 - Research/60 - Security, Exploit Prevention, and Trust Boundary Architecture Review.md` and `API Contracts/AFTERLIFE Security and Remote Authorization Contract.md`.
+
+The review records SEC-001–SEC-009: no canonical authorization envelope; nested payload bounds are not standardized; commit-time authorization must be revalidated after yields; objective progress lacks a trusted world-interaction adapter and server-derived contribution bound; economy idempotency is not bound to complete immutable payload fingerprints; teleport admission must remain bound to durable transfer authority and lifecycle ownership; privileged internal service methods must never be exposed through generic remotes; rate limits need action-cost and aggregate budgets; and abuse detection/enforcement requires evidence, proportionality, and privacy controls.
+
+The design preserves the existing positive controls: WaitingRoomServer's strict action/key allowlists, player validation, profile-loaded gate, per-action token buckets, host checks, sanitized responses, and MatchArrivalService's source/place checks plus durable MatchBackend roster and reserved-server validation. It explicitly prohibits trusting client-supplied identity, role, phase, position, progress amount, reward, currency, entitlement, or completion state.
+
+No game source changed. No remotes, security modules, anti-cheat, telemetry, moderation, operator tooling, or gameplay adapters were implemented. No tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, operationally unverified, and not monetized.
