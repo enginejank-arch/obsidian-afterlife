@@ -19,7 +19,7 @@ It owns the one BindToClose callback for the server process. Other services must
 - MonetizationService/ReceiptHandler owns receipt callback decisions; unresolved receipts remain NotProcessedYet.
 - MatchResultsService owns immutable result finalization.
 - RewardOutboxRepository owns durable reward obligations.
-- RewardOutboxDispatcher owns delivery attempts through PlayerDataService.
+- RewardService dispatches grant delivery through PlayerDataService under the current profile lease.
 - ReturnToHubCoordinator owns per-player return obligations.
 - MatchBackend/MatchRecordRepository own transfer records.
 - MatchRuntimeService/MatchService own gameplay stop and match-state cleanup.
@@ -41,7 +41,7 @@ Registered participants may include:
 - MatchService;
 - domain gameplay services;
 - ReturnToHubCoordinator;
-- RewardOutboxDispatcher;
+- RewardService grant dispatcher;
 - MonetizationService/ReceiptHandler;
 - PlayerProfileSessionService;
 - PlayerDataService;
