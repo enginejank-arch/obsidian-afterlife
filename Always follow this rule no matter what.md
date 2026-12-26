@@ -16,6 +16,10 @@ Do not ever remove ideas
 Always mark down developmental discoveries 
 Do not be redundant when talking 
 Be concise 
+Add sources whenever possible in the vault so we can reduce redundancy 
+Explain your reasoning and update information when you do, why you think something 
+
+> **Recovery provenance:** These two lines were restored verbatim from the root-level `Always_follow_this_rule_no_matter_what.md` in ObsidianMultiSync snapshot parent `47235639d9ba6b224efaf26f321802b60083cf03`. The captured source wording is truncated; no missing text has been inferred or completed.
 
 ## Added rule: vault-first execution and completion proof
 
