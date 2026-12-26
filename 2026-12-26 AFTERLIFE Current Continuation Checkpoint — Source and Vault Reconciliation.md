@@ -75,3 +75,10 @@ Created [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Tr
 ### Order 2 progress — exact transfer tuples and readiness milestones
 
 Added [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] and proposed exact tuple/state addenda to MatchBackend, MatchCoordinator, MatchArrivalService and MatchRecordRepository contracts. The source currently collapses partial transfer into Launched/Pending, does not persist per-player attempt identity, and allows retry processing while aggregate Pending. The design separates Partial/LaunchUnknown and requires exact definitive failure evidence. It also records that RosterCompleted fires before PlayerAdmitted for the final arrival and that profile/runtime readiness are separate gates. No source edits or tests.
+
+
+### Order 3 progress — MatchPlace constructor and readiness reconciliation
+
+Created [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] and added proposed source-alignment addenda to MatchPlaceBootstrap, MatchRuntimeService, MatchService and RewardService contracts. It records the exact existing constructor matrix, target missing-service graph, consumer-before-producer event order, readiness barriers, pre-start roster-loss and shutdown requirements. The current source remains read-only; no tests or implementation.
+
+**Next:** Order 4 — profile ownership, receipt/reward interaction, durable reward outbox and shutdown drain contract reconciliation.
