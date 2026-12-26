@@ -304,3 +304,19 @@ See [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Sh
 ## PlayerProfileSessionService coordination — proposed revision 1.2
 
 PlayerProfileSessionService is a lifecycle adapter only. It calls PlayerDataService public LoadProfile/ReleaseProfile methods and never writes profile keys. Departure release must be a per-UserId FIFO operation fenced by exact Player instance + LeaseToken + LeaseGeneration. ShutdownCoordinator owns global drain order. See [[PlayerProfileSessionService - API Contract]].
+
+
+## Source reconciliation addendum — 2026-12-26 (P0-J)
+
+Static source alignment: the current module uses JobId + ExpiresAt only, has no distributed LeaseToken/LeaseGeneration, no per-user FIFO command queue, and does not fence cache publication by committed revision. Reward/spend idempotency does not consistently compare canonical payload fingerprints. ReleaseProfile and Destroy can clear local state after a failed durable release.
+
+Contract requirement for the next revision:
+- Lease claim atomically increments LeaseGeneration and issues an opaque LeaseToken.
+- Renew, profile mutation and release compare JobId + LeaseToken + LeaseGeneration + expected profile revision inside UpdateAsync.
+- A per-UserId queue serializes load, renew, reads requiring ordering, mutations, cache publication and release.
+- Cache publication is monotonic by committed ProfileRevision; stale completions cannot replace newer snapshots.
+- Reward grants, economy spends and platform receipts use separate idempotency namespaces with payload/definition fingerprints.
+- Shutdown freezes new work, drains bounded queues, attempts matching-token release, and surfaces unresolved durable release obligations; it must not report local cleanup as successful durable release.
+- ProfileSessionService owns player lifecycle orchestration; PlayerDataService owns the actual lease and durable mutation. There is one release path, not competing release owners.
+
+Do not select lease duration, queue deadlines, retry budgets, retention or compaction values without owner approval. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
