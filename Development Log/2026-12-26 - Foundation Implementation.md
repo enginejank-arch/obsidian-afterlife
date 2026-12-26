@@ -375,3 +375,7 @@ No implementation or tests were performed in this pass. Source files were read f
 - Expanded Roblox Discovery/TikTok strategy.
 - Updated moderation and player communication research for May 2027 platform-integrated chat.
 - Updated research index, project dashboard, and Future Ideas vault.
+### Further lifecycle review
+- MatchBackend LaunchRequested is ambiguous after a process crash: it cannot distinguish crash-before-TeleportAsync from uncertain call outcome. Existing in-memory bounded watcher does not survive process restart.
+- MatchService reward retry exhaustion fires RewardRecoveryExhausted but leaves pending outcome unresolved and stops phase progression; settlement needs a durable post-match recovery state.
+- Added STATIC-007 and STATIC-008 to the fresh static review; added dashboard blockers and deferred ideas.
