@@ -34,8 +34,8 @@ This is a proposal. It does not authorize source implementation or select owner-
 | MatchService | Match phase and terminal outcome authority |
 | MatchResultsService | Immutable result validation, finalization and durable result reference |
 | RewardService | Versioned reward calculation from the immutable result |
-| RewardOutboxRepository | Durable per-user grant obligations independent of live profile sessions |
-| RewardOutboxDispatcher | Retry/apply/acknowledge grant obligations |
+| MatchResultsRepository | Canonical per-MatchId Result + RewardPlan + GrantDeliveryLedger + ReturnLedger aggregate |
+| RewardService | Claims and applies GrantDeliveryLedger obligations through PlayerDataService |
 | PlayerDataService | Only writer of persistent player profile mutations |
 | PlayerProfileSessionService | Profile lease acquisition/release and readiness events |
 | ReturnToHubCoordinator | Per-player return transfer orchestration and recovery |
@@ -112,7 +112,7 @@ Construction order:
 
 Listener order:
 1. PlayerProfileSessionService.
-2. RewardOutboxDispatcher ProfileLoaded listener.
+2. RewardService grant-delivery ProfileLoaded listener.
 3. MatchRuntimeService readiness/departure listeners.
 4. MonetizationService.
 5. MatchArrivalService last.
