@@ -201,3 +201,8 @@ No reliance on PlayerRemoving listener order, one BindToClose callback completin
 - [ ] Verification separately authorized.
 
 **No source code was modified. No tests or playtests were run.**
+
+
+## Exact constructor and readiness follow-on
+
+See [[2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] for the exact source constructor matrix, missing module graph, startup subscription order, readiness gates and source/contract policy-shape mismatches. This supplements the lifecycle/result/reward/return model without changing owner policies.
