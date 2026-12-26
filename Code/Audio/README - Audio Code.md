@@ -15,6 +15,8 @@
 - [[Code/Audio/AudioCueScheduler.luau]] — cue scheduling prototype.
 - [[Code/Audio/AudioMixPolicy.luau]] — mix-priority and bus policy data.
 - [[Code/Audio/AudioAccessibilityMap.luau]] — semantic cue-to-accessibility equivalent mapping.
+- [[Code/Audio/AcousticMaterialProfiles.luau]] — reusable acoustic material profiles.
+- [[Code/Audio/AudioEventBudget.luau]] — event density/rate-budget definitions.
 - [[Code/Audio/SoundscapeManifest.luau]] — soundscape manifest data.
 
 ## Promotion blockers
