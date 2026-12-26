@@ -12,3 +12,4 @@ Always update the vault when something is accepted or denied
 Do not change the master rules yourself without talking to a human 
 Do not ever remove ideas 
 Always mark down developmental discoveries 
+
