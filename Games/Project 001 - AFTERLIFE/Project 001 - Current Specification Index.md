@@ -10,6 +10,8 @@
 - [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]]
 
 ## 2. Architecture, contracts and decisions
+- [[Games/Project 001 - AFTERLIFE/Decisions and Risks]] — project decision/risk navigation.
+- [[Games/Project 001 - AFTERLIFE/Adopted Shared Systems]] — per-game adoption record.
 - [[Architecture/README - Architecture]]
 - [[API Contracts/README - API Contracts]]
 - [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]]
