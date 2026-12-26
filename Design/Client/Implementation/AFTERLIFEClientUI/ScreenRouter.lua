@@ -4,6 +4,9 @@
 
 local LobbyScreen = require(script.Parent.Screens.LobbyScreen)
 local MatchHUD = require(script.Parent.Screens.MatchHUD)
+local RoleRevealScreen = require(script.Parent.Screens.RoleRevealScreen)
+local ObjectiveBoard = require(script.Parent.Screens.ObjectiveBoard)
+local InventoryScreen = require(script.Parent.Screens.InventoryScreen)
 
 local ScreenRouter = {}
 local activeRoot: Instance? = nil
@@ -16,8 +19,14 @@ function ScreenRouter.Mount(screenGui: ScreenGui, screenName: string, viewModel:
 
     if screenName == "Lobby" then
         activeRoot = LobbyScreen.Mount(screenGui, viewModel, actions)
+    elseif screenName == "RoleReveal" then
+        activeRoot = RoleRevealScreen.Mount(screenGui, viewModel, actions)
     elseif screenName == "MatchHUD" then
         activeRoot = MatchHUD.Mount(screenGui, viewModel)
+    elseif screenName == "ObjectiveBoard" then
+        activeRoot = ObjectiveBoard.Mount(screenGui, viewModel, actions)
+    elseif screenName == "Inventory" then
+        activeRoot = InventoryScreen.Mount(screenGui, viewModel, actions)
     else
         error("Unsupported AFTERLIFE screen: " .. tostring(screenName))
     end
