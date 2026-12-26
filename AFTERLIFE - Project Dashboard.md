@@ -944,3 +944,8 @@ Added [[Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact
 ## 2026-12-26 — Consolidated owner decision brief
 
 Added [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]. It consolidates 59 policy/scope/balance/monetization/retention/release decisions discovered during the design reconciliations. No choice has been approved or silently selected; all remain owner-pending.
+
+
+## 2026-12-26 — Creator sample gap closure, Batch 3
+
+Added [[Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]] and indexed it in Deep Research Navigation. It closes some Research/94/96 creator gaps for The Mimic, Pressure and Survive the Killer while keeping official page facts, secondary event listings and creator-reported claims separate.
