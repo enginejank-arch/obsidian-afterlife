@@ -63,7 +63,6 @@ A player leaving before grant completion does not cancel the durable grant. A se
 - QueueMatchRewards(finalizedResult) -> QueuedDurably | AlreadyQueued | Pending | Conflict | Unavailable
 - DispatchPendingGrants()
 - GetGrantStatus(matchId, userId, rewardDefinitionVersion)
-- GetGrantStatus(matchId, userId, rewardDefinitionVersion)
 - ReconcilePendingGrants()
 - GetRewardSummary(matchId)
 - Destroy()
