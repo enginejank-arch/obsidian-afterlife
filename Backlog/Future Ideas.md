@@ -328,3 +328,15 @@ Deferred design ideas only; no implementation or testing authorized.
 - **Exact lease and worker fencing:** Durable lease token/generation plus exact Player instance mapping for profile renew/release/mutation; worker tokens for profile loading.
 
 Deferred design ideas only; no implementation or testing authorized.
+
+
+## New ideas — research-to-product design mapping
+
+- **Two-threat learning grammar:** Distinct Warden and Disaster Controller fantasies with shared match language: role, pressure, preparation, objectives, escape, and result.
+- **Transparent survivor contribution vocabulary:** Explain teamwork, rescue/assist, and objective contribution without opaque farming incentives; reward amounts remain blocked on RewardPolicy.
+- **Privacy-safe match recap:** A result artifact with outcome, role, objectives, and next action; define data minimization, consent, and retention before share/export design.
+- **Mobile-first interaction specification:** Touch targets, camera clarity, scalable text, readable HUD, accessible audio alternatives, and low-bandwidth settings for both maps.
+- **Acquisition quality gate:** Defer creator/TikTok promotion until operational readiness and retention evidence; measure acquired cohort quality rather than raw views.
+- **Evidence validation queue:** Reconcile platform metric definitions, D7 wording, 2026 discovery instrumentation changes, audience mix, and current monetization eligibility before adopting targets.
+
+All are future design hypotheses, not approved features. No implementation or testing authorized.
