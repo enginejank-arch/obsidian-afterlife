@@ -123,3 +123,8 @@ Added [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evid
 ### P1 trusted interaction, hazard and communication contracts
 
 Updated the existing TrustedInteractionAdapter and MapHazardService ownership references, and added [[API Contracts/PingService - API Contract]]. ThreatService now routes environmental effects to MapHazardService, character effects to CombatService and structure damage to ShelterService. Generic item-use remains disabled until an approved item-effect owner exists.
+
+
+### Order 6 progress — exact gameplay transaction tuple reconciliation
+
+Created [[Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] and added proposed contract revisions for ResourceService, CraftingService, ShelterService, ObjectiveService and TrustedInteractionAdapter. The design standardizes Succeeded/AlreadyApplied/Rejected/Conflict/Pending/Unavailable, keeps OperationId in snapshots, corrects the BuildableKit placement handoff and makes objective progress depend on trusted server interactions or committed domain events. No source implementation or tests.
