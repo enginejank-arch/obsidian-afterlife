@@ -471,3 +471,12 @@ Findings:
 - Event and callback channels share a deferred closure and are not independently accounted.
 
 The design separates live lobby state, terminal in-memory projections, and durable MatchBackend transfer records; defines notification lifecycle/accounting invariants; and records three unresolved owner decisions: empty-lobby policy, closed-record retention, and shutdown notification drain/drop policy. Recommendations are explicitly unapproved. No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred. V1 remains incomplete, unverified, and not monetized.
+
+
+## Wave 28 — V1 runtime composition and release dependency design
+
+Re-read MatchPlaceBootstrap, MatchRuntimeService, MonetizationCatalog, and RewardService on game main. Created `04 - Research/45 - V1 Runtime Composition and Release Dependency Design.md`.
+
+The source-backed inventory confirms MatchPlaceBootstrap currently composes transfer admission, player data/profile sessions, and monetization receipt handling only. It does not construct MatchRuntimeService, MatchService, RoleHistoryStore, RoleService, MapLoader, ObjectiveService, or RewardService. MonetizationCatalog remains empty and RewardService still requires an unapproved RewardPolicy. Production map assets and approved platform IDs remain absent.
+
+Research/45 records a conceptual composition graph, dependency gates, integration risks, and staged sequencing. It is a design plan only; no implementation or testing was authorized or performed. V1 remains incomplete, not operationally verified, and not monetized.
