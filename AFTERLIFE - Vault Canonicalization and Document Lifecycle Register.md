@@ -82,15 +82,15 @@ The latest recursive wiki-link and ordinary Markdown destination scans covered t
 
 All 14 top-level domain entry points were reviewed for scope, canonical routing and lifecycle boundaries:
 
-- The three numbered legacy folders route readers to current portfolio, game-design and architecture homes; they remain compatibility/navigation layers, not parallel authorities.
-- Architecture and API Contracts have distinct responsibilities and remain explicitly Project 001-scoped.
-- Games has one project registry; Project 001 has separate specification, decisions/risks and shared-system adoption indexes.
-- Shared Systems remains conservative: SH-001–SH-003 are portfolio governance foundations; SH-004–SH-007 remain technical candidates, not promoted cross-game systems.
-- Art, Audio, Client Experience, Products and Code distinguish written specifications/prototypes from actual created, licensed, imported, integrated or runtime assets and code.
-- Research has a separate evidence hierarchy and navigation layer; public proxies, inference and hypotheses are not represented as private retention results or approved requirements.
-- Templates provide reusable document/adoption/governance structures without granting authority or approval.
+- **Legacy navigation:** [[01 - Project Overview/README - Project Overview]], [[02 - Game Design/README - Game Design]] and [[03 - Architecture/README - Architecture]] route readers to current portfolio, game-design and architecture homes. They remain compatibility/navigation layers, not parallel authorities.
+- **Architecture and contracts:** [[Architecture/README - Architecture]] and [[API Contracts/README - API Contracts]] have distinct responsibilities and remain explicitly Project 001-scoped.
+- **Game portfolio:** [[Games/README - Game Portfolio]], [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]], [[Games/Project 001 - AFTERLIFE/Decisions and Risks]] and [[Games/Project 001 - AFTERLIFE/Adopted Shared Systems]] provide separate project registry, specification, decision/risk and adoption routes.
+- **Shared systems:** [[Shared Systems/README - Shared Systems Registry]] remains conservative: SH-001–SH-003 are portfolio governance foundations; SH-004–SH-007 remain technical candidates, not promoted cross-game systems.
+- **Production domains:** [[Art/README - Art and Models]], [[Audio/README - Audio Design]], [[Design/Client/README - Client Experience]], [[Products/README - Products]] and [[Code/README - Code Vault]] distinguish written specifications/prototypes from actual created, licensed, imported, integrated or runtime assets and code.
+- **Research:** [[Research/00 - Research Authority and Evidence Map]], [[Research/00 - Deep Research Navigation]] and [[Research/00 - Research Library Index]] distinguish source evidence, public proxies, inference, hypotheses and navigation; they do not present private retention results or approved requirements.
+- **Reusable records:** [[Templates/README - Templates]] provides document/adoption/governance structures without granting authority or approval.
 
-**Disposition:** no folder moves, broad renames or deletions are justified by this entry-point review. Preserve legacy paths and provenance. The two current inventory and validation-status corrections are recorded in the dashboard and this register.
+**Disposition:** no folder moves, broad renames or deletions are justified by this entry-point review. Preserve legacy paths and provenance. The current inventory and validation-status corrections are recorded in the dashboard and this register.
 
 **Still open:** semantic authority and contradiction review across substantive documents; completeness/consistency of document metadata; external URL and asset provenance/reachability; research freshness; and all owner-only decisions. This entry-point review is not a claim that every statement in all 314 Markdown documents has been fact-checked.
 
