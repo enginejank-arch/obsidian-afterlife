@@ -437,3 +437,27 @@ Roblox's current onboarding and retention guidance supports a short, contextual 
 Retain acquisition source on first-play cohorts. Do not pool Home/Recommended for You traffic with friend, search, external, direct or paid acquisition when making discovery or causal claims. Use daily/weekly cohort maturity, sample size, timezone, numerator, denominator and version in every report.
 
 **Execution gate:** current project dashboard still prohibits tests, playtests, Studio execution, implementation and deployment. This refresh is documentation only; no live data collection is claimed.
+
+
+## Additional independent evidence — social coordination and match fairness (26 December 2026)
+
+### Friend-party play is not automatically a retention win
+A 2025 ICIS study using data from a commercial online multiplayer game found that teaming with friends could reduce performance and subsequent gameplay when coordination was difficult; engagement was higher where friend schedules and coordination were easier. This does not establish the same causal effect for AFTERLIFE, but it warns against treating party size or friend invites as a retention metric by themselves.
+
+**AFTERLIFE implication:** measure party formation, party queue wait, role composition, failed joins, late arrivals, friend rejoin, match completion and rematch separately. Compare party and solo cohorts while controlling for acquisition source, device and player tenure. Optimize coordination friction, not just party adoption.
+
+Source: https://aisel.aisnet.org/icis2025/hti/hti/33/
+
+### Match quality and churn
+A 2024 study of approximately six million matches and more than 262,000 players found churn increased when players were matched against stronger opponents in a competitive game. This is context-specific evidence, not a direct estimate for asymmetric horror.
+
+**AFTERLIFE implication:** report role-specific win/loss, counterplay success, early exits, rematch and party retention. Do not use overall win rate alone; perceived fairness, role imbalance and matchmaking friction may be hidden in aggregate metrics.
+
+Source: https://pmc.ncbi.nlm.nih.gov/articles/PMC10839887/
+
+### External Roblox benchmark interpretation
+GameAnalytics' 2026 report covers 500+ Roblox titles with at least 1M monthly active users during August 2025–July 2026. In that established-game sample, median game-level retention was D1 10.3%, D7 1.6%, D30 0.5%; D1 p25 was 8.4% and p99 22.2%; D7 p25 was 1.0% and p99 9.1%; D30 p25 was 0.3% and p99 4.7%. Median game-level session length was 9.8 minutes, p75 12.0 and p90 14.7.
+
+These are not new-game targets and not AFTERLIFE results. The report's sample is deliberately restricted to large established games; compare AFTERLIFE primarily against its own mature cohorts and Creator Hub's eligible similar-experience benchmarks.
+
+Source: https://www.gameanalytics.com/reports/2026-roblox-report
