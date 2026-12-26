@@ -348,3 +348,8 @@ A dated addendum is recorded in [[2026-12-26 Q3 Roblox Discovery and Cross-Devic
 **Design implication:** visual/audio products should be input-adaptive and hardware-tested, not merely labeled “mobile compatible.” Critical state and threat information must remain consistent through input/display changes and must never depend on stereo headphones or high-end rendering.
 
 **Retention implication:** add dated recommendation-measurement epochs and mutually exclusive RFY-organic versus non-RFY first-touch acquisition cohorts. Keep all platform-level data separate from AFTERLIFE telemetry. The game has no verified live retention outcomes in this research.
+
+
+## Six-file idea-bank inventory clarification
+
+This document's reference to four principal visual/audio libraries names the canonical Roblox visual/audio prompt banks and the AFTERLIFE-specific generated visual/audio concept banks. The full Research Authority and Evidence Map and Research Library Index also enumerate two additional, separately indexed research-generated distinct-concept files: [[Research/1,000 Distinct Visual Design Concepts - Research Generated]] and [[Research/1,000 Distinct Audio Design Concepts - Research Generated]]. The complete file-level inventory is six separate 1,000-entry files. The two additional files are not silently merged into the four principal libraries, and file-level separation does not establish item-level semantic uniqueness. Preserve all six; do not claim 6,000 unique ideas without an item-level comparison.
