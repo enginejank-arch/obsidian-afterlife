@@ -15,10 +15,10 @@
 6. [[02 - Game Design/README - Game Design]] — game modes, player loop, approved design direction.
 7. [[Architecture/README - Architecture]] — current detailed system architecture and handoffs.
 8. [[03 - Architecture/README - Architecture]] — legacy architecture notes and original art direction reference.
-8. [[API Contracts/README - API Contracts]] — service interfaces and contract documents.
-9. [[Products/README - Products]] — product portfolio, briefs, specifications, and experiments.
-10. [[Research/00 - Deep Research Navigation]] — research index and evidence navigation.
-11. [[Research/README - Trend Intelligence Vault]] — market/trend intelligence index.
+9. [[API Contracts/README - API Contracts]] — service interfaces and contract documents.
+10. [[Products/README - Products]] — product portfolio, briefs, specifications, and experiments.
+11. [[Research/00 - Deep Research Navigation]] — research index and evidence navigation.
+12. [[Research/README - Trend Intelligence Vault]] — market/trend intelligence index.
 
 ## Find material by job
 
