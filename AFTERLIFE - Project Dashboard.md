@@ -574,3 +574,12 @@ Reviewed current service inventory, logger injection points, transfer/reward/pro
 New findings OPS-001–OPS-007 cover fragmented recovery ownership, missing common correlation envelopes, absent alert/age policy, untrustworthy aggregate shutdown status, missing restricted operator recovery model, missing player support/purchase dispute workflows, and incomplete release/rollback ownership. The design specifies event taxonomy, privacy-safe metrics, durable recovery work items, operator audit, support operations, and release gates.
 
 No game source, telemetry, admin tools, dashboards, recovery queues, support systems, or release automation were implemented. No tests, Studio, runtime execution, publishing, deployment, or playtesting occurred. V1 remains incomplete and not monetized.
+
+
+## Wave 39 — V1 readiness dependency graph and release gate register
+
+Created `04 - Research/56 - V1 Readiness Dependency Graph, Critical Path, and Release Gate Register.md` and `API Contracts/AFTERLIFE V1 Readiness and Release Gate Contract.md`.
+
+Consolidated source-authored vs integrated status, current critical blockers, dependency order, owner decisions, and release gates across Waves 29–38. Explicitly records that Lobby foundation is partially integrated; MatchPlace gameplay is not integrated; content and client layers are incomplete; monetization is inactive; and production operations are design-only. Human playtesting remains gated until V1 is complete, operational, monetized, and explicitly authorized.
+
+No game source changed. No implementation, tests, Studio, runtime simulation, publishing, deployment, or playtesting occurred.
