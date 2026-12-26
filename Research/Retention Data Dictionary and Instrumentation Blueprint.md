@@ -158,3 +158,33 @@ GameAnalytics' *2026 Roblox Benchmark Report* (last updated 1 September 2026) an
 The report's prose states median D7 at 1.6%. Its percentile distributions are independently calculated per metric. The sample is deliberately restricted to large, established games and is not a universal Roblox target or a typical new-game baseline. Use Creator Hub's eligible similar-experience comparison when available, and compare AFTERLIFE to its own mature cohorts over time.
 
 Source: https://www.gameanalytics.com/reports/2026-roblox-report
+
+
+## 2026 benchmark and social-coordination update
+
+### Public external benchmark reference
+GameAnalytics' 2026 Roblox Benchmark Report analyzed 500+ Roblox titles with at least 1M monthly active users across August 2025–July 2026. Median game-level retention in this established-game sample was D1 10.3%, D7 1.6%, D30 0.5%. Reported ranges include D1 p25 8.4% to p99 22.2%, D7 p25 1.0% to p99 9.1%, and D30 p25 0.3% to p99 4.7%. Median session length was 9.8 minutes per game, with p75 12.0 and p90 14.7.
+
+**Use:** contextual reference only. The sample is large, established experiences, not typical new releases and not an AFTERLIFE target. Preserve the report date, sample definition and metric unit in every comparison. Prefer AFTERLIFE's own cohort trends and Roblox's eligible similar-experience benchmarks.
+
+Source: https://www.gameanalytics.com/reports/2026-roblox-report
+
+### Social and matchmaking variables to capture
+Party presence alone is insufficient. A 2025 ICIS study found that friend-team coordination difficulty could reduce performance and subsequent engagement in a commercial multiplayer game. A 2024 large-log study found churn increased when players were matched against stronger opponents in a competitive game. Both are contextual, not direct AFTERLIFE predictions.
+
+Add/derive these dimensions where privacy review permits:
+- solo_or_party; party_size; party_join_source; party_age_at_queue;
+- queue_wait_seconds; party_wait_seconds; role_composition; late_party_arrival;
+- party_join_success; party_rejoin_success; match_completion_by_party_status;
+- rematch_with_same_party; friend_coordination_failure_category;
+- role_specific_match_outcome; counterplay_success; early_exit_after_matchmaking;
+- perceived_fairness survey response only if an approved, optional survey exists.
+
+Do not collect raw chat or voice. Do not infer friend relationships beyond necessary platform-provided party context. Report sample sizes and uncertainty for party/solo comparisons; party players self-select and may differ before the match begins.
+
+Sources:
+- https://aisel.aisnet.org/icis2025/hti/hti/33/
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC10839887/
+
+### Metric integrity reminder
+Keep D1/D7/D30 as first-play cohort return metrics. Visits, concurrent users, session duration, party size, match wins, likes, favorites and video views are useful diagnostics or context, but none is a substitute for retention. D7/D30 cohorts must be fully mature before they are compared or declared improved.
