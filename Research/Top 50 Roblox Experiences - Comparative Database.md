@@ -342,3 +342,29 @@ See source Research/74 for per-title URLs, evidence dates, confidence labels and
 - Evade's official description separates cosmetic event battle-pass items from temporary in-match boosts and a Robux-linked gifting meter. Do not conflate those systems.
 - The Mimic and Survive the Killer creator audit remains incomplete.
 - The total title-level audit now covers 10 of 50; 40 remain.
+
+
+---
+
+# Dated title-level audit batch 3 — curated ranks 11–15 — 2026-12-26
+
+This batch covers the next five ranks in the curated comparative database. Piggy (rank 15) was already audited in batch 2/Research/74; this appendix cross-references it and adds four new title audits.
+
+| Rank | Title | Official page/update snapshot | Shop evidence snapshot | Creator evidence | Confidence caveat |
+|---:|---|---|---|---|---|
+| 11 | Jailbreak | Official page updated Dec 24; 8.1B+ visits; winter update Dec 22, Exotic Dealership robbery, limited Stardust, winter map | Secondary Dec 26: 7 passes on sale, 200–750 Robux; role/economy/vehicle convenience | asimo3089 Dec 19 trailer: 95K views; DatBrian Dec 22 guide: 37K | Shop secondary; active count varies; update tracker includes small fixes |
+| 12 | Royale High | Official page updated Dec 26; 10.4B+ visits; Frostberry Ridge and Glitterfrost seasonal realm | Secondary Dec 26: 8 passes on sale, 100–300 Robux; 35 products Dec 15 snapshot | Official channel teaser; Alyssa_Plays Dec 13–15 chest/update/farming videos | Linked creator video views not reliably captured; product snapshot dated |
+| 13 | Tower of Hell | Official page updated Dec 4; 29.6B+ visits; no-checkpoint randomized tower | Secondary Dec 26: 3 passes on sale, 120–480 Robux; temporary mutators/gears documented separately | Julia K Player Dec 24 speedrun, 563 views | Public event update log sparse; secondary mutator details |
+| 14 | BedWars | Official page updated Dec 23; 11.9B+ visits; Friday update promise, 10+ modes, Season 18 | Secondary Dec 24–26: 82 pass records, 49 on sale, 209 products; kit access is gameplay power | Insight Dec 4 winter update video: 18.9K views; Season 18 creator titles Dec 13–18 | Catalog is third-party; some content and creator metrics incomplete |
+| 15 | Piggy | Official page updated Dec 25; story/puzzle/escape and seasonal event | Secondary Dec 14: 8 passes, 33 products | ErnieC3 Dec 9 update guide: 164.8K views | Previously audited in Research/74; see batch 2 appendix |
+
+See source Research/75 for per-title URLs, dates, catalog details, creator examples and design implications. This is a five-rank batch, not a full Top 50 audit.
+
+## Batch 3 maintenance notes
+
+- The curated rank list is a cross-era comparative sample, not a single official live ranking. Preserve the rank source and do not silently substitute a current CCU chart.
+- Jailbreak and Royale High current event content is unusually rich in the Dec 26 seasonal snapshot; do not assume the same cadence outside holiday periods.
+- Tower of Hell's last Roblox update date (Dec 4) and its public event announcement history are distinct measures.
+- BedWars catalog pass counts differ by tracker and capture date; this appendix uses the Dec 24–26 snapshot with 82 records, 49 on sale.
+- Piggy's previous research is reused; do not double-count it as a newly audited title.
+- Public activity and video views do not reveal private retention or revenue.
