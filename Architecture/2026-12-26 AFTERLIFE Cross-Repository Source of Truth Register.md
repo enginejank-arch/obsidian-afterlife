@@ -209,3 +209,8 @@ Source Research/85 is the primary technical reconciliation baseline; source Rese
 - [ ] Any verification separately authorized.
 
 **No game source files were modified. No tests, playtests, Studio/runtime execution, publishing or deployment occurred.**
+
+
+## Order 2 progress — P0-A transfer persistence contract alignment
+
+Added [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] and proposed addenda to MatchBackend v1.2, MatchRecordRepository v1.1 and MatchArrivalService v1.1. The selected design direction preserves MatchBackend as the public facade and MatchRecordRepository as sole private writer; MatchArrivalService no longer depends directly on the repository. Phase A preserves legacy `AFTERLIFE_MatchTransfers_v1` / `L_<LobbyId>` compatibility. Owner approval remains pending; no source implementation or tests.
