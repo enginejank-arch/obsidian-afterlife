@@ -124,11 +124,11 @@ This is a coordinated multi-workstream research synthesis, not a claim that inde
 
 ## 8. Product pipeline status
 
-The existing [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] already contains 12 candidate proposals: 8 visual-forward and 4 audio-forward. This is the product destination for the strongest product-shaped concepts, not a live Roblox shop.
+The primary feature destination is [[AFTERLIFE Visual and Audio Product Portfolio]], which contains 8 visual and 4 audio feature packages with P0/P1 priorities, outcomes, scope and acceptance checks. These are concrete experience products, not automatically paid items.
 
-The shortlist is filtered for AFTERLIFE fit, clear cosmetic/presentation value, production scope, mobile/accessibility safety and absence of competitive advantage. The highest-ranked ideas in the raw audits are not automatically the best products: many are core UI feedback, movement, warning or navigation cues that must remain free and universal.
+A separate [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] contains 8 visual-forward and 4 audio-forward optional cosmetic/presentation proposals. It is a distinct monetization proposal layer, not the main feature portfolio and not a live Roblox shop.
 
-No product IDs, prices, uploaded assets, purchase grants, publication or monetization approval were created. The owner approval gates in the product catalog and economy contract remain in force.
+The highest-ranked raw ideas are not automatically products: many are core UI feedback, movement, warning or navigation cues that must remain free and universal. Both product layers require owner approval before implementation; the cosmetic catalog additionally requires explicit monetization approval. No product IDs, prices, uploaded assets, purchase grants or publication were created.
 
 ## 9. Source register
 
