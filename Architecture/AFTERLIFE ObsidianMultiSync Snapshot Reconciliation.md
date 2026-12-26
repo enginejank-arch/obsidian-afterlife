@@ -101,3 +101,8 @@ No files were deleted, renamed, moved or merged as part of this reconciliation. 
 A targeted check of the nine Wave 10 reconciliation documents found 191 wiki links and 11 Markdown links. Fourteen wiki-link targets were ambiguous by basename because both the canonical root and nested `obsidian-afterlife/` mirror contain the same note names. The sample included links to the dashboard, vault home, master rules, unified map, canonicalization register, vault-index audit and three P0 records. No missing target was confirmed in this nine-document sample. This is an ambiguity caused by the merged duplicate path space; do not rewrite links globally until the owner decides whether the nested mirror is part of the active vault.
 
 The 1,052 targeted wiki-link checks from Waves 4–9 predate this sync merge and do not certify the merged tree.
+
+
+## Post-PR53 current tree count
+
+After the reconciliation note was added, main @ `58e7aa8fa5c8cbffdc15dfc3900807525f91889e` contains 724 paths / 648 Markdown / 76 SVG. The canonical root is 367 files (329 Markdown/38 SVG, including nine root-level underscore aliases); the nested mirror remains 357 files (319 Markdown/38 SVG). The c953a62 merge commit inventory above remains the correct count for that historical commit.
