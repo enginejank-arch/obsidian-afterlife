@@ -316,3 +316,19 @@ Research status:
 - Future work: deduplicate and score idea banks by map, role, horror impact, creator readability, accessibility, performance and cost.
 
 **Execution boundary unchanged:** research and design documentation only. No tests, playtests, Studio execution, implementation or deployment performed.
+
+
+## 15. MatchPlace lifecycle and reward ownership design — 2026-12-26
+
+Latest cross-repository review confirms the game source head is `2cd70cd2c68debe2332c4e600618c37ca0ffa973` and contains 21 tracked Lua files (19 services, two bootstraps). The vault now contains [[MatchPlace Composition and Lifecycle Design]]. The game source repository now contains [Research/50 — MatchPlace Composition, Reward Lifecycle and Discovery Design](https://github.com/enginejank-arch/Afterlife/blob/main/Research/50%20-%20AFTERLIFE%20MatchPlace%20Composition%20Reward%20Lifecycle%20and%20Discovery%20Design.md).
+
+New static findings:
+- MatchPlaceBootstrap does not yet construct/start MatchRuntimeService, MatchService, RoleService, RoleHistoryStore, MapLoader, ObjectiveService or RewardService.
+- MatchService requires RewardPolicy and DisconnectPolicy, neither of which exists as a source module.
+- MatchRuntimeService and PlayerProfileSessionService both listen to PlayerRemoving. PlayerProfileSessionService releases the profile; MatchService may then issue rewards for the full roster. PlayerDataService reward grants require the user to remain in the loaded session map. This is a P0 departed-player reward durability conflict requiring an approved design.
+- Vault MatchRecordRepository contract assigns durable storage to MatchRecordRepository, but current MatchBackend source directly owns its DataStore and record transitions. One canonical persistence owner must be selected.
+- MapLoader and ObjectiveService already define a concrete map Instance/attribute schema; the versioned manifest must compile to that schema.
+
+Official Roblox Discovery evidence was refreshed: first-session play-through/bounce, D1/D2–7/D8–28 return behavior, per-user playtime, intentional co-play, qualified sessions and spend are relevant signals. Roblox Replay 2026 reports horror search up 24% year over year. These are product design inputs, not a success forecast.
+
+**Next P0:** reconcile MatchPlace bootstrap contracts, departed-player reward recovery, durable match-record ownership, MatchResults/ReturnToHub and shutdown/drain policy. No implementation or testing was performed.
