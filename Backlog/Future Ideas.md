@@ -463,3 +463,16 @@ See Research/40 and API Contracts/MapLoader - API Contract v1. These are deferre
 - [ ] Decide the durable recovery owner, terminal retention horizon, fairness priority semantics, and AI threat fallback.
 
 See Research/41 and API Contracts/RoleHistoryStore - API Contract v1. Design only; no source implementation or testing authorized.
+
+
+## Wave 25 — Transfer recovery and monotonicity ideas (deferred)
+
+- [ ] Introduce per-user retry ClaimToken, ClaimGeneration, and AttemptId with compare-and-swap ownership.
+- [ ] Separate dispatch-attempt observations from whole-transfer terminal state.
+- [ ] Enforce Completed and Arrived as monotonic terminal evidence in every durable transform.
+- [ ] Treat ambiguous TeleportAsync outcomes as reconciliation/manual-review states, not automatic relaunch permission.
+- [ ] Persist a restart-discoverable transfer recovery index and operator disposition trail.
+- [ ] Fence MatchBackend/MatchCoordinator/MatchArrivalService workers after every yield and before publishing or dispatching.
+- [ ] Make late failure callbacks idempotent diagnostics when verified arrival already exists.
+
+See Research/42 and MatchBackend Transfer Recovery API Contract v1. Deferred design only.
