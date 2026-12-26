@@ -1,37 +1,41 @@
 # Project 001 — Current Specification Index
 
-**Rule:** this is a navigation index, not a duplicate specification. Follow links to the canonical document for details.
+**Rule:** navigation only. This index does not duplicate the underlying specifications.
 
-## Game identity and player experience
+## 1. Identity, vision and player experience
+- [[Games/Project 001 - AFTERLIFE/README - Project 001]]
 - [[AFTERLIFE - Project Dashboard]]
 - [[01 - Project Overview/README - Project Overview]]
 - [[02 - Game Design/README - Game Design]]
+- [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]]
 
-## Architecture and service contracts
+## 2. Architecture, contracts and decisions
 - [[Architecture/README - Architecture]]
 - [[API Contracts/README - API Contracts]]
 - [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]]
 - [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
 
-## Production disciplines
+## 3. Production and content
 - [[AFTERLIFE - Creative Production & Code Index]]
 - [[Art/README - Art and Models]]
 - [[Audio/README - Audio Design]]
 - [[Design/Client/README - Client Experience]]
 - [[Products/README - Products]]
+- [[Products/Generated Asset Packs/README - Generated Asset Packs]]
 - [[Code/README - Code Vault]]
 
-## Research and evidence
+## 4. Research and evidence
 - [[Research/00 - Deep Research Navigation]]
 - [[Research/00 - Research Library Index]]
 - [[Research/README - Trend Intelligence Vault]]
+- [[Research/Sources and Research Method]]
 
-## Source implementation
+## 5. Implementation source
 - [Project 001 source repository](https://github.com/enginejank-arch/Afterlife)
-- [Project 001 prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes)
-- [Project 001 runtime source](https://github.com/enginejank-arch/Afterlife/tree/main/src)
+- [Runtime source](https://github.com/enginejank-arch/Afterlife/tree/main/src)
+- [Prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes)
+- [Prototype catalog](https://github.com/enginejank-arch/Afterlife/blob/main/prototypes/catalog.json)
 
-## Status rule
-
-Use the newest static source reconciliation and the current repository contents for committed-source claims. Use runtime-verified only when execution evidence is recorded. Dated architecture audits are evidence snapshots; the current canonical contracts and explicit owner decisions govern future design.
+## Status and authority
+Use the newest applicable static source reconciliation for committed-source claims. Runtime-verified requires recorded execution evidence. Legacy proposals and research do not override owner-approved current specifications. See [[AFTERLIFE - Unified Knowledge Map]] and [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]].

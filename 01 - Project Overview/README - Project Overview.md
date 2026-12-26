@@ -1,15 +1,14 @@
 # Project Overview — Project 001 Index
 
-This folder contains Project 001 — the game named AFTERLIFE. The wider AFTERLIFE portfolio and its multi-game rules are defined in [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]].
+This folder is the legacy Project 001 overview entry point. The canonical portfolio is [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]].
 
-## Canonical project navigation
-- [[Games/Project 001 - AFTERLIFE/README - Project 001]] — Project 001 home.
-- [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]] — ordered specification map.
-- [[AFTERLIFE - Project Dashboard]] — current status and development order.
-- [[AFTERLIFE - Unified Knowledge Map]] — truth and source boundaries.
+## Current navigation
+- [[Games/Project 001 - AFTERLIFE/README - Project 001]]
+- [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]]
+- [[AFTERLIFE - Project Dashboard]]
+- [[AFTERLIFE - Unified Knowledge Map]]
+- [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]]
 
-## Preserved overview
-- [[01 - Project Overview/Untitled]] — original project overview, retained as historical context. Its old status and checklist are not current; use the dashboard for current truth.
+The original overview has moved to [[Games/Project 001 - AFTERLIFE/Legacy/Project 001 - Early Project Overview]]. It is historical context only; its old status and checklist are not current.
 
-## Filing boundary
-Use this folder for Project 001 identity, goals, audience, platforms and high-level scope. Portfolio-wide governance belongs in the portfolio charter. Shared reusable specifications belong in Shared Systems. Detailed gameplay, architecture, contracts, production and research remain in their respective canonical subject indexes.
+**Filing boundary:** portfolio governance belongs at the vault root; reusable cross-game specifications belong in Shared Systems; Project 001 identity and game requirements belong in Project 001 specifications.

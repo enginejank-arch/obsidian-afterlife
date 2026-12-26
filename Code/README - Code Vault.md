@@ -1,25 +1,14 @@
-# Code Vault — Project 001 Prototype Index
+# Code Vault — Source Boundary and Prototype Index
 
-**Purpose:** executable prototypes and authored tooling preserved in the knowledge vault. This is not the live game source.
+**The vault is not the authoritative home for executable game source.** Project 001 code is maintained in [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife).
 
-## Portfolio boundary
-- Portfolio governance and specifications: [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]].
-- Project 001 source of truth for committed implementation: [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife).
-- Project 001 prototype intake: [source repository prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes).
+## Canonical code locations
+- [Project 001 runtime source](https://github.com/enginejank-arch/Afterlife/tree/main/src) — code mapped into the Roblox project.
+- [Project 001 prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes) — preserved experiments and draft modules, excluded from runtime unless explicitly integrated.
+- [Prototype catalog](https://github.com/enginejank-arch/Afterlife/blob/main/prototypes/catalog.json) — source paths, hashes and lifecycle state.
 
-The vault-side code folder preserves authored material and design context. The game-source repository contains the current code artifacts. A copy in either location is not evidence of runtime integration.
+## Vault boundary
+The former Lua/Luau copies in this folder duplicated the source repository's prototype library. They have been removed to avoid two competing copies. The source repository is the single code location; this vault retains design, requirements, contracts, review evidence and navigation.
 
-## Subsystems
-- [[Code/Audio/README - Audio Code]] — audio cue catalogs, soundscape manifests, directors, schedulers and controllers.
-- [[Code/Client/README - Client Code]] — client presentation code, UI, HUD and animation adapters.
-- Future portfolio-wide shared code requires an explicitly governed package/repository and versioning model; do not infer it from a folder name.
-
-## Filing and promotion rules
-1. Put code under the subsystem that owns its runtime responsibility.
-2. Keep specifications and rationale in the relevant design/architecture folders.
-3. Include status, intended execution side, dependencies, authority boundary and promotion blockers.
-4. Never infer source integration, tests, Studio execution, publication or deployment from a vault file.
-5. Promote prototypes only through review, source integration, tests and a documented adopter.
-6. Preserve prototypes and rejected ideas; supersede rather than silently delete.
-
-See [[AFTERLIFE - Creative Production & Code Index]] and [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]].
+## Promotion rule
+Prototype → review → approved integration plan → source change → tests → runtime verification → release approval. Never infer integration from a prototype's presence.
