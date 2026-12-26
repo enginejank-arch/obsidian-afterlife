@@ -136,3 +136,18 @@ The hard-coded five-second retry and Kick-only failure path are current source b
 ## Source reconciliation addendum — 2026-12-26
 
 P0-I confirms MatchPlaceBootstrap currently does not construct MatchRuntimeService or subscribe to MatchArrivalService.RosterCompleted. The runtime service therefore has no current bootstrap caller through the roster-completion path. A target RosterAdmissionCoordinator (or equivalent explicit lifecycle owner) must subscribe before arrival Start, validate one-time complete-roster context, wait for all profile sessions, hold players in non-interactive staging, then initialize the map/objective/role/runtime dependency graph with generation fencing and partial cleanup. Do not treat the existing MatchRuntimeService contract or module as operationally integrated merely because its source exists.
+
+
+## Source reconciliation addendum — 2026-12-26 (P0-J)
+
+Current source MatchRuntimeService ignores PlayerRemoving until _started, so a roster member leaving during profile wait can leave _allProfilesLoaded false indefinitely. Non-retryable initialization/start failures kick connected roster members without creating durable abort/return obligations. Destroy disconnects events but does not fence in-flight async work or delayed retry callbacks.
+
+Required contract alignment:
+- Introduce per-MatchId lifecycle generation and explicit states from AwaitingRoster through Terminal.
+- On every async continuation, revalidate generation, service lifetime, durable roster revision, connected player set and exact profile lease ownership before side effects.
+- Pre-start roster loss transitions to a durable owner-approved recovery/abort policy; never wait indefinitely or treat a Kick as lifecycle completion.
+- Initialization failure creates durable abort and per-player return obligations.
+- Shutdown cancels future callbacks, freezes new lifecycle work, and reconciles in-flight initialization before releasing dependencies.
+- Match activation occurs only after durable roster, all profile leases, map provenance and every required service readiness acknowledgement agree on MatchId/context revision.
+
+Do not choose partial-roster policy, retry budgets or abort deadlines without owner approval. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
