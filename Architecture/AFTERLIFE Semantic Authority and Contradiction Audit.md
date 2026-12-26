@@ -137,7 +137,7 @@ All edits preserve the original source observations and historical material.
 6. Obtain a complete live-vault inventory and verify synchronization (SA-023/024).
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Waves 1–6 findings (including residual RewardPolicy/RewardService ownership corrections) and the 94-document Research disposition ledger are recorded; the full 318-document semantic audit remains in progress. Merged main @ 6d460711c872ccaaa41f9da839f71c010ae8f39a is 356 files / 318 Markdown / 38 SVG / 94 Research Markdown. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
+**Current status:** Waves 1–6 findings (including residual RewardPolicy/RewardService ownership corrections) and the 94-document Research disposition ledger are recorded; the full 318-document semantic audit remains in progress. Merged main @ be6c47a4e3968d2530d9c366eb3d0edcc2374dfd is 356 files / 318 Markdown / 38 SVG / 94 Research Markdown. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
 
 
 ## 10. Wave 5 — Research and Products organization
