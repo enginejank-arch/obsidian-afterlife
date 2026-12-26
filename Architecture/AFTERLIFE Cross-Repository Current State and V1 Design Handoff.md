@@ -77,3 +77,18 @@ Current Creator Hub routing guidance supports TeleportAsync + ReservedServerId, 
 ## 8. Work performed
 
 Both repositories were inspected. This handoff and the companion game-repository research note record the current code inventory, integration blockers, platform evidence, design sequence and future ideas. No Lua source module was modified because the explicit no-implementation boundary remains in force and the missing systems depend on unresolved owner decisions. No tests or runtime actions were performed.
+
+
+---
+
+## 9. Latest MatchPlace lifecycle review — 2026-12-26
+
+The current source head is `2cd70cd2c68debe2332c4e600618c37ca0ffa973`. See [[MatchPlace Composition and Lifecycle Design]] for the complete dependency graph, event order and reward ownership analysis.
+
+New P0 source-level conflict: PlayerProfileSessionService releases a departing player's profile from PlayerRemoving, while MatchRuntimeService also routes PlayerRemoving into MatchService. MatchService may resolve a match and RewardService grants the full roster; PlayerDataService:_updateOwnedSession rejects a user whose session was released. The owner must approve durable departed-player grant recovery before implementation.
+
+A second ownership mismatch remains: MatchRecordRepository contract says it owns durable match records, while source MatchBackend currently owns the DataStore/key/update implementation. Exactly one canonical owner must be established.
+
+MapLoader's required folders and ObjectiveService's objective attributes/cycle validation are now recorded as the runtime target schema for future versioned map manifests. No map assets are currently present.
+
+No source modules were changed. No tests, Studio execution, playtests, publishing or deployment occurred.
