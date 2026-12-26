@@ -286,3 +286,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0-B role fairness persistence ownership — 26 December 2026
 - [[Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation]] — RoleService/RoleHistoryStore source alignment, two-key compare-and-commit and M_<MatchId> tombstone retention risk.
+
+
+## P0-B PlayerProfileSessionService lifecycle — 26 December 2026
+- [[API Contracts/PlayerProfileSessionService - API Contract]] — documents current immediate PlayerRemoving release and proposed queue/lease-coordinated departure handling.
