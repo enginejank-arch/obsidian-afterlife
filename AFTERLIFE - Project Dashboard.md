@@ -690,3 +690,13 @@ The original 1,000-item visual/audio banks and heuristic audits remain intact. A
 ## 54. P1 threat/combat effect ownership and exact tuples — 2026-12-26
 
 Added source [[90 - AFTERLIFE Threat Ability Combat Effect and Individual Escape Integration Contract]]. The design consolidates ThreatService ability lifecycle, server-generated effect envelopes, CombatService/SurvivorStateService tuples, individual EscapeCoordinator validation and identifies MapHazardService as a missing environmental-state owner. ThreatService must route effects and never directly mutate health, structure health, objective completion or participant state. No implementation/tests occurred.
+
+
+## Visual/audio product specification milestone — 2026-12-26
+
+Completed design documentation for the 12 visual/audio product candidates:
+- [[Products/AFTERLIFE Visual and Audio Product Specifications]] — detailed requirements, dependencies, acceptance criteria, telemetry and risk controls for V-01–V-08 and A-01–A-04.
+- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — 12 proposed experiments (E-01–E-12), each with hypothesis, variants, randomization unit, primary metric and guardrails.
+- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] now includes a product-to-retention crosswalk.
+
+**Status:** documentation milestone complete. No implementation, tests, playtests, Studio execution or deployment performed. The existing design-only restriction remains in force. Next execution requires explicit owner authorization and stable underlying gameplay contracts.
