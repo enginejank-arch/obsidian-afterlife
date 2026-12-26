@@ -700,3 +700,12 @@ Reviewed Research/18 - Comparable Data Appendix: Roblox annual DAU/hours table, 
 Created `04 - Research/37 - Cross-Platform Evidence Quality and Forecast Confidence Register.md`. It classifies evidence, maps quantitative claims to appropriate use, records unresolved source-audit items, defines forecast confidence discipline, and prevents platform-scale data from becoming an unsupported Afterlife forecast. No linked external pages were opened individually in this GitHub-only pass.
 
 Updated Research/22 and Research/33 inventory references to 43 files, plus the index, dashboard, future ideas, and development log. No tests, A/B tests, Studio, runtime simulations, telemetry rollout, human playtesting, publishing, or deployment occurred. No game source implementation was made. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 21 — MatchPlace composition and post-yield ownership fencing
+
+Re-read the current MatchPlace bootstrap and core match/profile modules at game main `d759c3cd0f2f83caf9a9fbe5eb24bd33a4d6c69b`. Created Research/38 with MATCH-005 (ResolveMatch can resume after Destroy and write through cleared `_match`) and DATA-007 (same-JobId reconnect can allow a delayed stale profile mutation to commit before local post-write ownership validation). The document also specifies a design-only MatchPlace dependency graph and correct startup/shutdown ownership sequence.
+
+Reconfirmed that MatchPlaceBootstrap only composes backend, profile data/session, arrival admission, and monetization. RoleHistoryStore, RoleService, MapLoader, ObjectiveService, RewardService, MatchService, and MatchRuntimeService are not constructed there. RewardPolicy and DisconnectPolicy remain unapproved dependencies. The full match lifecycle is therefore not integrated.
+
+Updated MatchService and PlayerDataService API contracts with the new findings, linked Research/38 in the research index, and updated the project dashboard and future ideas. No gameplay source code changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
