@@ -70,6 +70,10 @@ Five early Project 001 source documents were moved intact into [[Games/Project 0
 
 A topic is shared only when it has a stable reusable responsibility, versioned contract, configuration points, ownership/security boundaries, failure behavior, compatibility policy, verification evidence and at least one recorded adopter or explicit portfolio rationale. Record per-game Adopt, Configure, Extend, Decline or Candidate status in each game's adoption register. New games do not inherit Project 001 assumptions by default.
 
+## Latest structural audit
+
+See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] for the dated repository inventory, complete index-coverage results for Research/Architecture/API Contracts/Generated Asset Packs, selected navigation checks, corrections and remaining whole-vault validation work.
+
 ## Maintenance checklist
 
 1. Confirm scope and authority before editing.
