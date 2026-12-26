@@ -398,3 +398,14 @@ All are future design requirements. Research/16's 12 experiments remain blocked 
 - **Editorial canon/safety rules:** distinguish canon from theory; avoid private identifiers, hidden role information, fake scarcity, and unsupported feature claims.
 
 All are proposed editorial/product designs. No campaign, feature, test, or implementation is authorized.
+
+
+## New ideas — evidence quality and forecast controls
+
+- **Metric provenance tags:** Every number should carry source class, publication/retrieval date, denominator, geography, period, definition, and caveat.
+- **Platform-native measurement:** Never merge Roblox retention cohorts, YouTube video/channel analytics, and TikTok post/account analytics into a single synthetic retention score.
+- **Forecast confidence discipline:** Use platform-wide trends only as hypotheses; require separate Afterlife addressable-audience and cohort evidence before forecasting success or revenue.
+- **Conflict ledger:** Preserve conflicting source values and periods rather than selecting the most favorable number; reconcile only when definitions align.
+- **Third-party methodology review:** Treat Activate/Tubular, Stream Hatchet, and compiled TikTok MAU figures as estimates until coverage, taxonomy, and methodology are documented.
+
+All are research governance designs. No experiments or implementation authorized.
