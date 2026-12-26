@@ -246,3 +246,8 @@ Next authorized work: preserve all files; complete a normalized nested-mirror eq
 ## Post-PR53 inventory update
 
 At the post-PR53 inventory snapshot (`58e7aa8fa5c8cbffdc15dfc3900807525f91889e`), the tree contained 724 tracked paths / 648 Markdown / 76 SVG: canonical root 367 files (329 Markdown/38 SVG, including nine root-level underscore aliases) and nested mirror 357 files (319 Markdown/38 SVG). The reconciliation note itself accounts for the one added canonical-root Markdown document after the initial 723/647/76 merge snapshot. Do not treat the merged path count as unique content.
+
+
+## Post-PR54 inventory update
+
+At the post-PR54 snapshot (`b7ee9a568b8756fb1d7383835eaf9046f554dd16`), main contained 725 tracked paths / 649 Markdown / 76 SVG: canonical root 368 files (330 Markdown/38 SVG, including nine root-level aliases) and nested mirror 357 files (319 Markdown/38 SVG). The Wave 11 source-verification note is the 95th Research Markdown document; the disposition ledger now includes it as R-095. The 95/95 gate is document-level only.
