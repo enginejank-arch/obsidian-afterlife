@@ -57,3 +57,10 @@ This folder is the lookup point for service-level interfaces, invariants, owners
 5. When two contracts conflict, do not guess. Record the conflict in [[Architecture/Design Reconciliation and Owner Decisions]] and the [[AFTERLIFE - Unified Knowledge Map]].
 
 Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Knowledge Map]] · [[00 - Vault Home]]
+
+
+## P0-A transfer persistence contract reconciliation — 26 December 2026
+- [[MatchBackend - API Contract..]] — proposed 1.2 private repository/facade and Phase A/Phase B boundary.
+- [[MatchRecordRepository - API Contract]] — proposed 1.1 compatibility-preserving Phase A extraction and internal repository API.
+- [[MatchArrivalService - API Contract]] — proposed 1.1 facade-only dependency; no direct repository access.
+- [[../Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] — cross-contract reconciliation and unresolved owner decisions.
