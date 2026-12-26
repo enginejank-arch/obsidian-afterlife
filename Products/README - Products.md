@@ -13,6 +13,8 @@ This folder contains product proposals and production planning. A proposal, port
 
 ## Validation and evidence
 
+- [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]] — shared traceability contract linking evidence, player problem, product scope, metrics, guardrails and promotion gates.
+
 - [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — E-01–E-12 experiment designs linked to the promoted candidates.
 - [[Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]] — curation rationale and constraints.
 - [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — retention evidence, metric boundaries, and measurement requirements.
