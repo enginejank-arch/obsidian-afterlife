@@ -381,3 +381,10 @@ MatchArrivalService fires RosterCompleted inside HandlePlayerAdded before Start'
 Current MatchRuntimeService only handles PlayerRemoving after _started. A locked roster member leaving while profiles load leaves _allProfilesLoaded false indefinitely. It has no pre-start abort state, readiness deadline, durable abort result or return-to-hub action. Its async initialization task also needs cancellation/revalidation if roster membership changes or Destroy occurs.
 
 Research/86 recommends AbortLockedRoster as the conservative pre-start policy: freeze, persist AbortedPreStart, create per-player return obligations, do not silently reduce roster. Reconnect grace, timeout values and consolation policy remain owner decisions. No source implementation or testing occurred.
+
+
+---
+
+## Result/reward/return shutdown handoff — proposed revision 1.3 — 2026-12-26
+
+MatchPlace cleanup is not complete merely because MatchService phase timers reach Closed. Research/88 requires durable immutable Result + RewardPlan + per-player GrantDeliveryLedger + ReturnLedger before releasing match-owned resources. Shutdown coordinator preserves unresolved grants/returns; it must not require every profile grant to be Applied if PlanDurable obligations can be safely handed off.
