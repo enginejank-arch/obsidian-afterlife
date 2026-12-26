@@ -296,7 +296,7 @@ The target protocol requires:
 
 Legacy JobId-only locks require a controlled old-writer drain/compatibility barrier; new token-aware code cannot fence old writers that ignore LeaseToken. Exact lease, queue, retry, retention and shutdown values remain owner decisions.
 
-See [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]].
+See [[../Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]] for the current proposed profile/receipt/lease boundary.
 
 
 ---

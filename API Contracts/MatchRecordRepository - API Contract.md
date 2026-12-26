@@ -6,6 +6,8 @@ Version: 1.0
 Status: Proposed contract — implementation pending
 Depends on: Roblox DataStoreService
 
+**Current proposed boundary:** MatchRecordRepository is a private persistence dependency of MatchBackend. MatchCoordinator and MatchArrivalService call the MatchBackend facade and do not access this repository directly. The current source still has MatchBackend directly owning the DataStore; extraction is proposed, not implemented.
+
 ---
 
 1. Purpose
