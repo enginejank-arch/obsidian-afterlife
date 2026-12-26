@@ -357,3 +357,11 @@ See `04 - Research/31 - Receipt Grant Schema and Profile Ledger Integrity Static
 - [ ] Research quality: cross-check D7 definition, 2025 audience mix, 2026 discovery metric break, and monetization policy from primary sources before using as project targets.
 
 See `04 - Research/32 - Research-to-Product Hypothesis Matrix and Deferred Design Priorities.md`. All are proposed, unapproved design hypotheses.
+
+
+### Current repository inventory refresh — 2026-12-26
+- [ ] The game repository tree now contains 38 tracked files: README, two Rojo mappings, two server bootstraps, 19 server service modules, and 14 research documents. The old 24-file count is historical.
+- [ ] Research/13 synthesizes 2026 platform signals and competitor opportunities; its external URLs remain source-listed, not independently cross-checked in this pass.
+- [ ] Research/22 has a current inventory addendum. The research file count does not change the documented missing runtime integrations, map content, client UI, or gameplay systems.
+
+See Research/22 and Research/30. No source implementation or testing was performed.
