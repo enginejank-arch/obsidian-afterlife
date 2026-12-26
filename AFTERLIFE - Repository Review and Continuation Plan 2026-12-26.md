@@ -1011,3 +1011,14 @@ Added source Research/79 and the vault Top 50 database appendix for curated rank
 AFTERLIFE implications: no paid role capability, damage, health, escape, crafting speed, resource yield, objective speed, randomized ability odds, reroll tokens or exclusive team utility; seasonal quests remain optional; show shared and individual contribution; support solo players; keep cosmetics readable. Fan-made/unofficial IP status and changing Beesmas soft-launch details are explicitly caveated.
 
 **Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
+
+
+---
+
+## 2026-12-26 — Competitor Top 50 title-level audit batch 8
+
+Added source Research/80 and the vault Top 50 database appendix for curated ranks 36–40. New audits: The Forge, Phantom Forces, Escape Tsunami for Brainrots and Steal An Egg. Forsaken cross-references Research/73. Unique title-level coverage is now 35/50, with 15 remaining.
+
+AFTERLIFE implications: no paid survival/counterplay power; no paid crafting speed, quality, capacity or resource multipliers; weapons earned through progression; hazards readable; seasonal content optional; social conflict requires fair protection/recovery; no exclusive gameplay rewards gated behind bundle purchases. Phantom Forces is a contrast case for earned rank-based weapons and no known gamepasses.
+
+**Boundary:** research/design only; no implementation, testing, playtesting, Studio/runtime execution, publishing or deployment.
