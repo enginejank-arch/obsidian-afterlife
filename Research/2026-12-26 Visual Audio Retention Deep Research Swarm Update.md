@@ -270,4 +270,7 @@ Roblox's current documentation confirms first-play cohort measurement for D1, D7
 - Design for Roblox: https://create.roblox.com/docs/production/game-design/design-for-roblox
 
 These are platform implementation recommendations, not evidence that any particular AFTERLIFE visual/audio concept has improved retention. The 1,000-item libraries and ranked audits remain creative inventories/editorial heuristics, not experimentally validated popularity rankings. No private AFTERLIFE analytics or playtest results were available.
-undefined
+
+## Ranking integrity and product promotion re-audit — 26 December 2026
+
+See [[2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]] for the spot-check of templated P0 rankings, constraints-first promotion gates, core-feature versus cosmetic-product separation, and the retention data truth boundary. The existing 1,000-item libraries and historical audit scores remain intact.
