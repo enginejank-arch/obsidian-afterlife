@@ -95,3 +95,18 @@ The repository contains 24 tracked files: README, two Rojo project mappings, two
 - **GAMEPLAY-001:** Shared survivor gameplay systems, both threat ability kits, and client UI are absent from the tracked source tree.
 
 These identifiers are the dashboard references for the gaps described in the matrix above. They are source inventory findings, not test results.
+
+
+## Repository inventory refresh — 2026-12-26 (current branch reconciliation)
+
+The game repository has since advanced to `main` at `9733b942f10268550db2de0096c1ddced47c277f`. A fresh recursive Git tree reports **38 tracked files**, not the 24-file count in the original audit:
+
+- 1 README.
+- 2 Rojo project mappings.
+- 2 server bootstraps.
+- 19 server service modules.
+- 14 research documents (Research/00 through Research/13).
+
+The additional tracked files are research artifacts; they do not close the previously documented missing runtime/content integrations. The latest inspected game commit adds late-2026 source references to Research/08. The current Research/13 document synthesizes platform signals and competitor hypotheses, but its linked sources were not independently opened in this vault-only pass. No new client/UI source, map assets, objective manifests, or missing gameplay service modules were identified in the current tree listing.
+
+The original service-to-bootstrap and content dependency matrix remains applicable as a static inventory, with the important caveat that its file count and baseline SHA above are historical. Use the current tree for repository inventory and do not infer that 38 files means V1 completeness. No source file was edited by this audit.
