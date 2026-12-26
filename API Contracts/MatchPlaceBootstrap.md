@@ -331,3 +331,36 @@ Important correction to readiness coverage: MatchRuntimeService currently forwar
 Required startup: start PlayerProfileSessionService; start RewardOutboxDispatcher's ProfileLoaded consumer; start MatchRuntimeService's roster/profile/departure consumers; start MonetizationService after its dependencies; start MatchArrivalService last. The last arrival handler emits RosterCompleted before PlayerAdmitted for that player, so the later ProfileLoaded signal is expected to satisfy the final gate.
 
 Required shutdown: stop new actions/admission, preserve finalized result and durable grant obligations, drain receipts/returns, confirm outbox writes, then release profile leases and destroy dependencies in reverse order. Exact drain budget, startup fallback and roster-loss behavior remain owner decisions. No implementation or verification performed.
+
+
+---
+
+## Pre-start roster liveness and fallback addendum — proposed revision 1.3
+
+Current MatchRuntimeService listens to PlayerRemoving only after `_started` becomes true. If a locked roster member departs after RosterCompleted but before all profiles are loaded, the current readiness predicate can remain false indefinitely and no pre-start roster-loss transition is recorded.
+
+Required readiness states:
+- AwaitingRoster
+- RosterFinalized
+- LoadingProfiles
+- RosterLossPending
+- InitializingWorld
+- ReadyToStart
+- Starting
+- Active
+- Aborting
+- Returning
+- Closed
+- RecoveryRequired
+
+On any locked-roster departure before ReadyToStart:
+1. Record the exact departed UserId and phase/revision.
+2. Freeze automatic match start.
+3. Do not silently remove the player from the durable roster.
+4. Do not assign a new role or recompute rewards against a changed roster without a new durable roster revision.
+5. Enter the approved roster-loss policy: recommended conservative default is abort-to-return for the whole locked roster; a reduced-roster continuation requires an explicit repository-committed roster revision and revalidation of minimum/maximum player and role rules.
+6. Preserve profile/reward/return obligations for the departed participant.
+
+The current `_rejectRoster` behavior kicks connected members after non-retryable initialization failure. The future composition should prefer an explicit ReturnToHubCoordinator or reconnectable recovery state rather than dropping players without a safe destination. Exact player messaging and fallback destination remain owner policy.
+
+This is a liveness contract proposal, not an implemented state machine.
