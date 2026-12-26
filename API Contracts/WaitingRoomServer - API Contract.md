@@ -3,7 +3,7 @@ AFTERLIFE — WaitingRoomServer API Contract
 Module: WaitingRoomServer.lua
 System: Multiplayer Foundation
 Version: 1.0
-Status: Proposed contract — implementation pending
+Status: Source module exists on main; contract reconciliation in progress; static-reviewed in part; integration and operational behavior unverified.
 Depends on: LobbyService.lua, MatchCoordinator.lua, LobbyPolicy.lua
 
 ---
