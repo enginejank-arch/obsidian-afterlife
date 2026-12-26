@@ -296,3 +296,39 @@ No test should begin before the complete, operational build and the project's ow
 - [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]
 - [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]
 - [[AFTERLIFE - Unified Knowledge Map]]
+
+
+## 11. Peer-reviewed visual/audio research cross-check
+
+These studies add academic evidence beyond platform trend reporting. They inform design constraints, but are not AFTERLIFE-specific experiments and do not establish retention lift.
+
+### Visual attention and interface placement
+
+- **Preattentive Features in 3D Games: Detection Accuracy and Player Preference** (Jusufi & Andersson, 13 May 2026) studied motion, color and shape in controlled 3D game-like scenes. Motion and color were reliably detected within 250 ms in the first experiment; shape-based detection had lower accuracy and greater variability. Participants in a second interactive scenario favored color cues, especially glowing effects. **Design implication:** combine motion, color and shape redundantly; do not assume silhouette/shape alone always wins rapid detection. Preserve non-color alternatives and avoid glow clutter. Source: https://link.springer.com/article/10.1007/s42979-026-05015-3
+- **Maximizing Players' Anticipation by Applying the Proximity-Compatibility Principle** (Caroux, Le Bigot & Vibert, 2011) ran two experiments on information placement in a moving game scene. Results suggest UI information overlapping the visual anticipation zone can interfere with anticipation; placing information near, but not inside, that zone may reduce scanning and improve performance. **Design implication:** keep HUD panels and prompts out of the threat/aim/escape anticipation corridor. Source: https://doi.org/10.1177/0018720811400600
+
+### Audio experience, complexity and attention
+
+- **Sound and music in video games: A systematic review and meta-analysis** (Heikkilä, Danso & Luck, PLOS ONE, 27 Oct 2026) reviewed 14 studies, six contributing to a meta-analysis. Game audio was associated with more positive affective experience than silence (g = 0.48; 95% CI 0.22–0.74), but the authors describe the evidence as preliminary; quantitative engagement effects were not tested, and the incremental effect of music over game sound was uncertain. **Design implication:** prioritize clear, cohesive sound effects and atmosphere, but never claim audio alone raises retention. Source: https://doi.org/10.1371/journal.pone.0361519
+- **A study on the effects of environmental audio complexity on players' progression** (2026 thesis; audio-first game; eight participants across ten test levels) found that unclear/inconsistent audio, simultaneous sound onsets and insufficient spatial indicators increased cognitive load and hindered progression. Its small sample and audio-first context limit generalization. **Design implication:** cap simultaneous layers, make cue timing consistent and use spatial cues only when reliable. Source: https://uu.diva-portal.org/smash/get/diva2%3A2072341/FULLTEXT01.pdf
+- **Surround Sound Spreads Visual Attention and Increases Cognitive Effort** (Mendonça & Korshunova, Audio Mostly 2020) reported broader gaze distribution and greater cognitive effort with more immersive surround configurations; mono focused attention more narrowly on task-relevant areas in their study. **Design implication:** spatial immersion is not automatically better for competitive information. Match spatialization to task, device and threat readability; include mono checks. Source: https://doi.org/10.1145/3411109.3411118
+- **Impact of Visual and Sound Orchestration on Physiological Arousal and Tension in a Horror Game** (IEEE Transactions on Games, 2021) studied context changes in a horror-game adaptation and found that sequencing/arrangement of effects can produce emotional responses, with sound contributing to gradual build-up. **Design implication:** author escalation through sequence and contrast rather than continuously increasing loudness. Source: https://doi.org/10.1109/TG.2020.3006053
+
+### Synthesis for AFTERLIFE
+
+1. Visual cues should use redundant channels: motion + color + shape + placement + text/icon as appropriate. Do not rely on color alone or shape alone.
+2. Keep HUD and interaction UI near the relevant task, but outside the player's primary anticipation corridor.
+3. Limit simultaneous critical audio onsets. Prioritize one clear cue over multiple competing stingers.
+4. Spatial audio should depend on reliable device support and gameplay need; mono must preserve essential information.
+5. Horror tension is better authored through sequencing, contrast and meaningful state transitions than by continuously increasing loudness or visual effects.
+6. The 2026 meta-analysis supports positive affect from game audio relative to silence in studied conditions, but it does not prove higher D1/D7/D30 or causal engagement gains.
+7. Treat these findings as design constraints and prototype hypotheses. Validate with balanced device tests and mature cohorts.
+
+### Additional academic source register
+
+- Jusufi & Andersson (2026), *Preattentive Features in 3D Games*: https://link.springer.com/article/10.1007/s42979-026-05015-3
+- Caroux, Le Bigot & Vibert (2011), *Maximizing Players' Anticipation*: https://doi.org/10.1177/0018720811400600
+- Heikkilä, Danso & Luck (2026), *Sound and music in video games*: https://doi.org/10.1371/journal.pone.0361519
+- *Environmental audio complexity and players' progression* (2026): https://uu.diva-portal.org/smash/get/diva2%3A2072341/FULLTEXT01.pdf
+- Mendonça & Korshunova (2020), *Surround Sound Spreads Visual Attention*: https://doi.org/10.1145/3411109.3411118
+- *Impact of Visual and Sound Orchestration on Physiological Arousal and Tension in a Horror Game* (2021): https://doi.org/10.1109/TG.2020.3006053
