@@ -433,3 +433,22 @@ MatchService must not directly mutate service-owned tables to force readiness. A
 Results must be immutable once terminally committed. RewardService consumes the finalized result through its public API; MatchService does not directly grant persistent currency or paid entitlements.
 
 No source implementation or verification was performed.
+
+
+---
+
+## Combat and individual participant outcome source alignment — proposed revision 1.3
+
+Static source review shows the current MatchService maintains ActiveSurvivorCount as a mutable counter and decrements it on PlayerRemoving. Current ObjectiveService:GetOutcomeSnapshot returns only SurvivorEscapeComplete; it does not provide ActiveSurvivorCount or per-player escaped/eliminated state. The source therefore has no single participant-state owner.
+
+Required dependency:
+- Inject SurvivorStateService for roster-scoped Active/Downed/Escaped/Eliminated/Disconnected state.
+- Inject CombatService for health/damage/downed/revive/status effects.
+- MatchService queries one canonical participant outcome snapshot and derives terminal conditions; it does not duplicate active survivor counts.
+- ThreatService and map hazard adapters request effects through CombatService.
+- ObjectiveService only reports objective graph/extraction readiness.
+- EscapeCoordinator records individual escapes; the final objective completing does not itself award all survivors a win.
+
+The current source resolves SurvivorVictory when ObjectiveService reports FinalEscapeComplete. That must be reconciled with individual escape registration and the approved SurvivorVictoryPolicy before V1 integration.
+
+No numeric health/damage/revive values or one/all/threshold escape policy are approved here.
