@@ -3,10 +3,10 @@
 **Audit date:** 26 December 2026  
 **Vault baseline:** `enginejank-arch/obsidian-afterlife` · `main` @ `2f01c02f6d59c452d2858ce6d9ce13ee38796a13`  
 **Baseline inventory:** 352 tracked files / 314 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 10 root Markdown documents.  
-**Status:** Waves 1–4 completed as prioritized review passes; the full 315-document semantic audit remains in progress. This is not a completed semantic certification of every document in the current corpus.  
+**Status:** Waves 1–4 completed as prioritized review passes; the full 316-document semantic audit remains in progress. This is not a completed semantic certification of every document in the current corpus.  
 **Execution boundary:** Vault-only documentation. The Project 001 source repository remains read-only. No source edits, tests, Studio execution, playtests, publishing or deployment.
 
-**Current repository snapshot:** `main` @ `3d33a8ff91e28baceb4ddfc77f1df4076661d9fd` contains 353 tracked files: 315 Markdown documents and 38 SVG files. This is a Git-tracked inventory, not proof that the connected/local Obsidian vault has synchronized or that untracked settings, attachments or plugin state are represented. See SA-024.
+**Current repository snapshot:** `main` @ `3d33a8ff91e28baceb4ddfc77f1df4076661d9fd` contained 353 tracked files at Wave 4 start; this wave adds one Markdown workboard, bringing the branch snapshot to 354 tracked files: 316 Markdown documents and 38 SVG files. This is a Git-tracked inventory, not proof that the connected/local Obsidian vault has synchronized or that untracked settings, attachments or plugin state are represented. See SA-024.
 
 ## 1. Mission and review standard
 
@@ -104,7 +104,7 @@ All edits preserve the original source observations and historical material.
 | Games and legacy | 11 | Project home, specification/decision indexes and legacy player-count boundary reviewed | Complete per-document scope/status and supersession review |
 | Art / Audio / Code | 13 | Domain entry points plus two art specs, audio-controller prototype review and Code boundary reviewed | Verify every production item’s provenance, rights, asset existence and runtime status |
 | Templates | 5 | Knowledge template and filing standards reviewed | Check template consistency, mandatory/optional fields and examples |
-| Cross-cutting | All 315 | Authority and lifecycle spot-checks | Complete semantic overlap/contradiction matrix and metadata conformance ledger |
+| Cross-cutting | All 316 | Authority and lifecycle spot-checks | Complete semantic overlap/contradiction matrix and metadata conformance ledger |
 
 **Completion gate:** do not mark the 315-document semantic audit complete until every Markdown document has a recorded review disposition (reviewed/no issue, finding ID, historical, index/template, or explicitly out of scope), all findings have an owner/status, and a final cross-document reconciliation has been performed.
 
@@ -133,4 +133,4 @@ All edits preserve the original source observations and historical material.
 6. Obtain a complete live-vault inventory and verify synchronization (SA-023/024).
 7. Run final full-corpus structural validation and update the Dashboard only with verified counts and coverage.
 
-**Current status:** Waves 1–4 findings are recorded; the full 315-document semantic audit remains in progress. The current Git-tracked inventory is 353 files / 315 Markdown / 38 SVG. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
+**Current status:** Waves 1–4 findings are recorded; the full 316-document semantic audit remains in progress. The current Git-tracked inventory is 353 files / 315 Markdown / 38 SVG. Live Obsidian synchronization and untracked/native vault content remain unverified (SA-023/024). No owner policy, product, monetization or V1 scope decision has been approved by this audit.
