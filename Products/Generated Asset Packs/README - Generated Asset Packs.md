@@ -14,6 +14,7 @@
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Core Threat Readability and Warden Silhouette Asset Pack Batch 017]] — six P0/P1 visual/model specifications for Warden silhouette, threat-phase pose readability, telegraph punctuation, map composition, reduced-effects parity and cosmetic silhouette compatibility.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Cross-Modal Critical Cue Asset Kit Batch 018]] — six P0/P1 written asset families for visual cue grammar, HUD/caption pairing, VFX phase punctuation, audio handoff, accessibility parity and future cue validation.
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Floodwater Surface and Shoreline Transition Model Batch 020]] — seven proposed 3D model families for shoreline transitions, flooded street edges, static debris, vegetation, flood residue, water-surface breakup and drainage exteriors.
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Civic and Commercial Frontage Model Batch 021]] — seven proposed model families for modular street façades, awnings, blank signage, closed shutters, display shells, fixtures and weathered trim; map/owner approval pending.
 
 ## 3D model families
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Character Model Generation Batch 004]]
