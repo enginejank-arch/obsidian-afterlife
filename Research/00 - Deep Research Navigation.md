@@ -127,3 +127,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## HUD and client experience design — 26 December 2026
 - [[Design/Client/AFTERLIFE HUD Design System and Screen Concepts]] — six role/context-specific HUD concepts, shared visual/state grammar, mobile/gamepad/keyboard layouts, accessibility, server-snapshot contract, measurement plan and prototype sequence. Design proposal only; not implemented or tested.
+
+
+## HUD screen concept expansion — 26 December 2026
+- [[Design/Client/AFTERLIFE HUD Screen Concepts Expansion]] — eight additional HUD concepts covering lobby readiness, loading continuity, critical survivor state, spectating, multi-step objectives, connection recovery, accessibility settings and action-failure feedback. Proposal only; no implementation or tests.
