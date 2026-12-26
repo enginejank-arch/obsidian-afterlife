@@ -1,0 +1,149 @@
+# Player Retention Intelligence - Metrics and Playbook
+**Scope:** Roblox player retention, public signals, measurement, and design levers.
+
+## 1. What retention means
+Retention is the share of a new-player cohort that returns after a defined interval. Roblox Creator Hub defines D1, D7, and D30 retention using the cohort's first-play date:
+- **D1:** returned the following day.
+- **D7:** returned after one week.
+- **D30:** returned after 30 days.
+
+Retention is a cohort metric, not total visits, concurrent users, favorites, or average session time.
+
+## 2. The public/private data boundary
+
+| Signal | Publicly observable? | What it can tell us | What it cannot prove |
+|---|---|---|---|
+| Current concurrent users | Often yes | Current demand and time-of-day patterns | Cohort retention or satisfaction |
+| Peak concurrent users | Often yes | Maximum event/viral scale | Durable audience |
+| Total visits | Usually yes | Accumulated traffic | Unique players or return frequency |
+| Favorites / likes | Usually yes | Some degree of intent or approval | D1/D7/D30 |
+| Like-to-dislike ratio | Often yes | Broad sentiment proxy | Why players churn |
+| Update dates / changelog | Often yes | Live-ops cadence | Update effectiveness |
+| Search trends | Sometimes | Discovery intent | Actual play conversion |
+| YouTube/TikTok views | Yes, where public | Creator attention and cultural reach | Game retention |
+| D1 / D7 / D30 | Generally private to owner | Actual cohort return behavior | Cannot be inferred accurately from visits |
+| Average session time | Private dashboard metric | Depth of session engagement | Return behavior alone |
+| Payer conversion / ARPPU / LTV | Private dashboard metrics | Monetization quality | Not reliably inferred from shop prices |
+| Funnel completion | Private dashboard metric | Where players leave onboarding/progression | Requires analytics instrumentation |
+
+**Important:** Never label an estimated value as observed retention. Public proxies should be explicitly labeled as proxies.
+
+## 3. Roblox discovery signals
+Roblox's public Discovery documentation describes the Recommended for You system as prioritizing long-term player value. Publicly documented high-priority signals include:
+1. Play-through rate: whether users start after seeing the experience recommended.
+2. First-play bounce: whether new users leave after a very short session.
+3. Play days per user.
+4. Playtime per user.
+
+Other factors and their weighting can change. Do not attempt to game one metric. Improve the player experience and measure organic cohorts separately from paid, social, search, or other acquisition sources.
+
+## 4. Roblox Creator Analytics metrics to track
+
+| Metric | Definition / use | Diagnostic question |
+|---|---|---|
+| D1 / D7 / D30 retention | Cohort return rate | Are first-time players coming back? |
+| Average session time | Time per session | Is the session satisfying or confusingly long? |
+| Play-through rate | Click/impression to play | Does the title, icon, and promise convert? |
+| First-play bounce | Early exits | Does the first minute deliver the promise? |
+| Play days per user | Unique days active | Is there a reason to return across the week? |
+| Funnel completion | Step-to-step progression | Which onboarding or objective step loses players? |
+| Payer conversion | Share of users who pay | Is the offer valuable and well-timed? |
+| ARPPU | Average revenue per paying user | Are purchases valuable without being coercive? |
+| Revenue per user | Monetization across audience | Is the economy healthy at scale? |
+| Refunds / complaints | Trust and product quality | Is the offer clear and delivered correctly? |
+
+Roblox's Creator Hub says developers can use retention cohorts and recommends focusing D1 on the core loop, first-time user experience, and performance. For D30, it highlights an ending system, more content, and social mechanics. It gives a common cadence example of small updates every 2–4 weeks and larger feature updates every 2–3 months. This is guidance, not a universal law.
+
+## 5. Retention design levers
+
+### D1: First-session return
+- Show the actual game fantasy immediately.
+- Minimize lobby friction, loading, confusing menus, and forced tutorials.
+- Deliver a meaningful first success quickly.
+- Make the core loop obvious and satisfying.
+- Avoid early difficulty spikes, performance problems, and unclear controls.
+- End the first session with a clear next objective.
+
+### D7: Weekly return
+- Add a reason to return that is not merely a login chore.
+- Rotate optional challenges, maps, modifiers, or events.
+- Give groups a reason to coordinate.
+- Use visible progression and mastery goals.
+- Make updates understandable to returning players.
+- Avoid punishing missed days with unrecoverable progression.
+
+### D30: Long-term return
+- Provide an endgame after the main progression is complete.
+- Expand mastery, collection, creative projects, or competitive depth.
+- Add social systems: parties, trading, guilds, PvP, tournaments, leaderboards.
+- Keep a sustainable release rhythm.
+- Preserve fairness and catch-up routes.
+- Make old content remain useful where possible.
+
+## 6. Retention by core-loop family
+
+| Loop family | Primary return driver | Failure mode | Best diagnostic |
+|---|---|---|---|
+| Pet/item collection | Completion, rarity, trading, evolution | Grind without meaningful decisions | Collection completion and return cohorts |
+| Roleplay/social sandbox | Friends, identity, new social scenarios | Empty servers, no activities | Play days/user, party joins, friend return |
+| Round-based competitive | Skill mastery, rank, rematches | Imbalance, stale maps, toxic play | Match completion, rematch rate, D7 |
+| Horror/co-op survival | New threats, teamwork, discovery | Repetition, unfair deaths, long downtime | Run completion, group return, D7 |
+| Tycoon/building | Expansion, creativity, showcase | Slow early progress, repetitive chores | Progression funnel, project completion |
+| Fishing/exploration | Discovery, rare finds, completion index | Idle grind, unclear odds | Zone progression, collection completion |
+| Meme/social competition | Novelty, rivalry, clips, events | Trend decay, shallow loop | Return cohorts after viral acquisition |
+| Fashion/identity | Self-expression, themes, collection | Paywall fatigue, weak voting quality | Play days, outfit creation, repeat participation |
+
+## 7. Observable retention proxies for competitor research
+Use a proxy panel, not a fake retention score:
+- CCU stability across weekdays and weekends.
+- CCU after major update windows.
+- Peak-to-baseline decline after viral events.
+- Monthly visit trend and search interest.
+- Favorites gained relative to visit growth (directional only).
+- Update frequency and whether updates bring visible activity.
+- Creator coverage persistence, not just one viral clip.
+- Social features: parties, trading, groups, guilds, co-op roles, private servers.
+- Collection/progression depth visible to a new player.
+- Player sentiment from public comments and community discussions.
+
+Suggested classification:
+- **Durable signal:** activity remains meaningful months after the launch/update spike.
+- **Event signal:** activity repeatedly rises around scheduled events.
+- **Viral spike:** huge short-lived peak followed by steep decline.
+- **Creator-dependent:** activity appears tightly coupled to a few creator pushes.
+- **Socially durable:** recurring friend/group behavior is visible across time.
+
+## 8. Competitor retention evidence: examples
+- **Brookhaven:** long-running social sandbox; its persistent roleplay space and low-friction re-entry are plausible retention strengths. Roblox reported it led 2026 by total hours played.
+- **Adopt Me!:** long-running pet collection, trading, and event cycles are plausible repeat-play drivers; Roblox identified it as a durable favorite in 2026.
+- **Murder Mystery 2:** short repeatable rounds plus collection/trading support longevity; Roblox also identified it as a durable favorite.
+- **Blox Fruits:** long progression, mastery, collection, and PvP create long-term goals; it remained a top-five 2026 title by hours played.
+- **Grow a Garden / Steal a Brainrot:** strong 2025 viral scale demonstrates discovery power, while reported normalization after peak illustrates why peak CCU is not a retention metric.
+- **99 Nights in the Forest:** escalating co-op survival creates replayable run structures and group dependency; it was among top titles in 2026.
+
+These are design inferences from public patterns, not measured retention rates.
+
+## 9. A/B test and update evaluation template
+For every update:
+1. Write the hypothesis before shipping.
+2. Define the target cohort and acquisition source.
+3. Record baseline D1, D7, D30, session time, funnel completion, and performance.
+4. Change one major variable where possible.
+5. Compare like-for-like cohorts and account for seasonality.
+6. Check negative side effects: bounce, crashes, reports, refunds, sentiment, and economy inflation.
+7. Keep, revise, or roll back based on evidence.
+8. Document the result and the next experiment.
+
+### Experiment log
+| Date | Change | Hypothesis | Cohort | D1 | D7 | D30 | Session time | Funnel | Revenue/user | Decision |
+|---|---|---|---|---|---|---|---|---|---|---|
+| YYYY-MM-DD |  |  |  |  |  |  |  |  |  |  |
+
+## 10. Practical target setting
+Do not apply universal D1/D7/D30 benchmarks without genre, platform, acquisition source, and cohort context. Use Roblox Creator Analytics' similar-experience benchmarks when eligible (Roblox documents scorecards for experiences with 100+ DAU). Set targets against the game's own baseline and comparable cohorts. A small improvement that persists across cohorts is more meaningful than a single launch-day spike.
+
+## 11. Source links
+- Roblox Creator Hub: Retention — https://create.roblox.com/docs/production/analytics/retention
+- Roblox Creator Hub: Analytics — https://create.roblox.com/docs/production/analytics
+- Roblox Creator Hub: Discovery — https://create.roblox.com/docs/discovery
+- Roblox Creator Hub: Discovery FAQ — https://create.roblox.com/docs/discovery-faq
