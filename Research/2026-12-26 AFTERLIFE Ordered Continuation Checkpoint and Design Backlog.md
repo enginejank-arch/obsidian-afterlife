@@ -336,3 +336,8 @@ Added [[Architecture/2026-12-26 P0-F Lobby Configuration Map Vote and MapLoader 
 Added [[Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect Source Drift Audit]]. The full source review records the actual Lobby→Preparation→Active→Escalation→FinalObjective→Results→Returning→Closed graph, pre-phase map loading, required DisconnectPolicy dependency, reward-before-Results ordering, bounded reward retry exhaustion, immediate survivor disconnect decrement, threat disconnect policy failure, and different normal-close vs shutdown cleanup. It also defines the needed result-aggregate and participant-state separation. Owner policies remain pending; no source changes or tests.
 
 **Next ordered work:** reconcile the canonical MatchService contract with this source audit; align result/reward persistence and participant terminal-state ownership; then continue the remaining service-by-service source/API drift review and first-party competitor shop verification.
+
+
+## Progress update — MatchService contract reconciliation (2026-12-26)
+
+Updated [[API Contracts/MatchService - API Contract..]] with a source-reconciliation addendum: exact constructor dependencies, verified roster initialization tuple, actual phase graph, pre-phase map load, reward-before-Results legacy behavior, retry exhaustion, disconnect handling, normal-close versus shutdown cleanup, and the target immutable-result/return ownership split. The contract explicitly distinguishes observed source from target V1 requirements. Owner disconnect/reconnect policies remain Pending. No source code or tests.
