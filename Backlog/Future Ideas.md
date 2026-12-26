@@ -476,3 +476,18 @@ See Research/41 and API Contracts/RoleHistoryStore - API Contract v1. Design onl
 - [ ] Make late failure callbacks idempotent diagnostics when verified arrival already exists.
 
 See Research/42 and MatchBackend Transfer Recovery API Contract v1. Deferred design only.
+
+
+## Wave 26 — Shared gameplay domain ideas (deferred)
+
+- [ ] Define the PlayerCondition state machine for injury, incapacitation, rescue, elimination, and disconnect/rejoin.
+- [ ] Author a versioned match item catalog and capacity model with no persistent power advantage.
+- [ ] Define resource-node transactions with atomic node debit and inventory grant.
+- [ ] Define recipe schema, input reservation, craft completion, interruption, and refund/reconciliation semantics.
+- [ ] Specify shelter construction, integrity, repair, protection, and bounded structure budgets.
+- [ ] Design a server-owned Environment clock and map-specific phase/hazard schedule.
+- [ ] Define distinct Disaster Controller and Warden controller contracts with server-side authority.
+- [ ] Connect successful domain transactions to objective progress through idempotent reconciliation events.
+- [ ] Keep all temporary match state separate from persistent profiles and frozen reward settlement.
+
+See Research/43 and Shared Gameplay Domain API Contract v1. No implementation or testing authorized.
