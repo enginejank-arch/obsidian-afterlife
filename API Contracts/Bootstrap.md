@@ -308,3 +308,13 @@ Important: This contract documents the intended bootstrap architecture. It does 
 ---
 
 AFTERLIFE — Multiplayer Foundation
+
+---
+
+## MapVoteService and profile-session bootstrap dependency reconciliation — proposed revision 1.1
+
+**Status:** Proposed; owner approval pending.
+
+Current WaitingRoomBootstrap constructs MapVoteService and PlayerProfileSessionService in addition to LobbyService, PlayerDataService, MonetizationService, MatchBackend, MatchCoordinator and WaitingRoomServer. It passes Config.ReadinessPolicy to LobbyService, starts PlayerProfileSessionService before MonetizationService and starts WaitingRoomServer last. The API contract's expected dependency list must include MapVoteService and the profile/economy ownership boundary.
+
+MapVoteService is an in-memory lobby-domain service and is bootstrap-owned; WaitingRoomServer does not destroy it. Map voting is currently one initial lobby vote only. Public queue and private between-match voting are not implemented by this source path.
