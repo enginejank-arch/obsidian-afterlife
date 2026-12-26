@@ -67,3 +67,10 @@ MatchService reads the canonical participant snapshot and applies the approved S
 - Numeric interaction range and rate limits.
 
 No source implementation, tests, Studio/runtime execution, publishing or deployment occurred.
+
+
+---
+
+## Individual escape exactness — proposed revision 1.1 — 2026-12-26
+
+Source Research/90 defines AttemptEscape(player, extractionMarkerId, clientRequestId) -> status, escapeSnapshotOrNil, serverEscapeOperationIdOrReason. Validation includes exact Player, roster, Survivor role, Active participant state, phase, ExtractionReady, pinned MapId/MapVersion, server-owned marker, range/region/LOS, required conditions and cooldown. EscapeCoordinator generates EscapeOperationId; only SurvivorStateService commits Escaped. ObjectiveService remains at extraction readiness.
