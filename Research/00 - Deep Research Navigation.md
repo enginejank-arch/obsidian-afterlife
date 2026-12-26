@@ -224,3 +224,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0-E immutable result, reward plan and per-player return — 26 December 2026
 - [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] — source Research/88 unified aggregate reconciliation; Result + RewardPlan + GrantDeliveryLedger + ReturnLedger, profile-side replay and return transport gap. Design only.
+
+
+## P0-E exact result finalization and return transport — 26 December 2026
+- [[Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]] — exact MatchService finalization statuses, ResultId/fingerprint retry, ReturnTransferBackend and ReturnArrivalService contracts, and destination confirmation semantics.
