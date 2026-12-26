@@ -912,3 +912,8 @@ Added [[Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Cr
 ## 2026-12-26 — P1 client remote protocol exactness
 
 Added [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] and proposed Match Client and Remote Protocol contract revision 1.1. It separates client RequestId from server OperationId, defines response statuses and revision-bound snapshots, and maps recovery behavior across the existing 17 screen specifications. Client/shared source remains absent and unmodified.
+
+
+## 2026-12-26 — Competitor update and creator evidence refresh
+
+Added [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh]] and indexed it in [[Research/00 - Deep Research Navigation]]. It refreshes first-party Roblox page snapshots for 99 Nights, Forsaken, Dandy's World, Pressure and DOORS, plus one verified official Dandy's World devlog. It does not treat public activity or video metrics as retention, revenue or conversion.
