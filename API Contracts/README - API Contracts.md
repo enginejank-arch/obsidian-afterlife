@@ -160,3 +160,7 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 
 ## P0-B profile session lifecycle contract — 26 December 2026
 - [[PlayerProfileSessionService - API Contract]] — Lobby/Match profile load adapter, ProfileLoaded ordering, departure drain and coordinated lease release.
+
+
+## P0-D MatchRuntimeService lifecycle contract
+- [[MatchRuntimeService - API Contract]] — proposed 1.2 exact source lifecycle gap audit and target pre-start abort/return, generation cancellation and readiness semantics.
