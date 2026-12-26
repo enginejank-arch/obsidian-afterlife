@@ -601,3 +601,23 @@ Created `04 - Research/30 - Repository Research Library and Verification Gate Al
 Research governance: a source URL inventory is not completed research; claims need retrieval/read/cross-check/application status and metric/population/date caveats. Research/09 is a deferred testing/playtest framework, not permission to test now. Defined separate statuses for Designed, Source-authored, Static-reviewed, Integrated, Platform-configured, Operationally observed, Playtest-authorized, Verified, and Unverified.
 
 This pass inspected the GitHub research documents but did not open their external URLs. No tests, Studio, runtime simulation, human playtesting, publishing, or deployment occurred. Game source unchanged by this pass. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 13 — Receipt grant schema and profile ledger integrity static review
+
+Reviewed current game source on `main` at `f502567193b3e3d0cc9b56a9847e3ddc0237cb17`: MonetizationService, MonetizationCatalog, PlayerDataService, PlayerProfileSessionService, RoleHistoryStore, WaitingRoomBootstrap, and MatchPlaceBootstrap. Reviewed the corresponding vault API contracts and V1 operational/monetization gate.
+
+Created `04 - Research/31 - Receipt Grant Schema and Profile Ledger Integrity Static Review.md`.
+
+New findings:
+- DATA-006: profile normalization checks only that dynamic ledgers are tables and shallow-clones them. Reward/receipt paths later index entry fields without validating each entry's type/schema; malformed persisted values can throw inside UpdateAsync and repeatedly block profile mutations.
+- MON-004: product grant validation accepts unknown fields, while GrantPurchase applies Currency/Experience/CosmeticId but not Stats. A future Stats grant can be accepted by catalog validation but silently omitted during fulfillment. Current catalog is empty, so this is a pre-configuration design blocker, not an active SKU incident.
+- MON-005: ProcessReceipt's pcall exception path places the thrown error in the second return value, but the logger records the third value; unexpected grant exceptions lose their diagnostic detail.
+
+Deepened existing findings, not duplicate IDs:
+- MON-003: receipt replay checks PurchaseId/ProductId but not canonical grant fingerprint/catalog revision.
+- DATA-002/DATA-005: RenewSession lacks exact local profile-owner fencing before durable renewal and the persisted lease remains JobId-only.
+- SESSION-003: `_loading[userId]` remains a shared boolean vulnerable to an old worker clearing a successor worker's marker after reconnect.
+- ROLE-006: no independent durable enumerator/reconciler for abandoned Pending role-history records.
+
+Updated MonetizationService and PlayerDataService API contracts, research index, dashboard, future ideas backlog, and development log. Documentation/design only; game source unchanged. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
