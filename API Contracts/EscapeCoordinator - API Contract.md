@@ -74,3 +74,19 @@ No source implementation, tests, Studio/runtime execution, publishing or deploym
 ## Individual escape exactness — proposed revision 1.1 — 2026-12-26
 
 Source Research/90 defines AttemptEscape(player, extractionMarkerId, clientRequestId) -> status, escapeSnapshotOrNil, serverEscapeOperationIdOrReason. Validation includes exact Player, roster, Survivor role, Active participant state, phase, ExtractionReady, pinned MapId/MapVersion, server-owned marker, range/region/LOS, required conditions and cooldown. EscapeCoordinator generates EscapeOperationId; only SurvivorStateService commits Escaped. ObjectiveService remains at extraction readiness.
+
+
+---
+
+## Canonical individual escape tuple — proposed revision 1.2
+
+**Status:** Proposed; owner approval pending.
+
+- AttemptEscape(player, extractionMarkerId, clientRequestId) -> status, escapeSnapshotOrNil, reason.
+- GetEscapeStatus(matchId, userId, escapeOperationId) -> status, escapeSnapshotOrNil, reason.
+
+The snapshot contains server-generated EscapeOperationId; the third field is always reason/nil. Validation includes exact Player/roster, Survivor role, Active participant state, MatchId/MapId/MapVersion/PhaseRevision, ObjectiveService ExtractionReady, server-owned marker, server-derived region/range/LOS and approved prerequisites. EscapeCoordinator calls SurvivorStateService.MarkEscaped; it never mutates participant state directly.
+
+Same ID/same fingerprint returns original outcome; same ID/different marker/context returns Conflict. Pending/Unavailable reuses the same EscapeOperationId. Final objective completion does not mark any participant escaped.
+
+See [[../Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]].
