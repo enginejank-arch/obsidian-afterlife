@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" aria-labelledby="t d"><title id="t">AFTERLIFE Warden locomotion identity</title><desc id="d">Four looping motion studies distinguish Warden idle, patrol, search and pursuit through posture and cadence.</desc><style>
+.bg{fill:#11191f}.panel{fill:#1b272e;stroke:#4d5e64;stroke-width:2}.floor{stroke:#728287;stroke-width:2}.shape{fill:#9eaaa5;stroke:#e1e6dc;stroke-width:2;stroke-linejoin:round}.limb{stroke:#9eaaa5;stroke-width:11;stroke-linecap:round;fill:none}.accent{stroke:#d8bd87;stroke-width:2;fill:none;stroke-dasharray:4 6}.head{fill:#202b30;stroke:#e1e6dc;stroke-width:2}.heading{fill:#e2c58c;font:bold 14px sans-serif;letter-spacing:2px}.small{fill:#aab7b5;font:12px sans-serif}
+.idle{transform-origin:85px 250px;animation:idle 3s ease-in-out infinite}.patrol{transform-origin:265px 250px;animation:patrol 1.8s ease-in-out infinite}.search{transform-origin:445px 250px;animation:search 3s ease-in-out infinite}.chase{transform-origin:625px 250px;animation:chase .85s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes patrol{0%,100%{transform:translateX(-4px) rotate(-2deg)}50%{transform:translateX(4px) rotate(2deg)}}
+@keyframes search{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes chase{0%,100%{transform:translateX(-3px) skewX(-7deg)}50%{transform:translateX(5px) skewX(7deg)}}
+</style><rect class="bg" width="720" height="390"/><text class="heading" x="26" y="32">WARDEN • DISTINCT CADENCE AND SILHOUETTE</text>
+{# no-op}</svg>
