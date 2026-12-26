@@ -86,3 +86,28 @@ An idea moves from this vault into implementation only when its player-facing pu
 - **Transaction ledger compaction:** A safe way to bound profile size while preserving receipt/reward idempotency and auditability.
 
 These are deferred concepts, not approved V1 requirements. The current code establishes interfaces for several of them but does not imply the features are shipped.
+
+
+## Roblox discovery and TikTok growth ideas — later review
+
+- **AFTERLIFE clip library:** A consent-aware catalog of short vertical clips grouped by map, role, threat moment, teamwork, and update theme. Only use footage from real approved builds.
+- **Match-moment capture:** A future opt-in, privacy-reviewed way to flag a standout match moment for manual creator editing; never auto-capture private chat or expose player identifiers.
+- **Creator collaboration kit:** Approved logo, key art, map descriptions, role descriptions, capture guidelines, and accurate feature list for creators.
+- **Community creator program:** Transparent creator attribution and optional affiliate rewards, subject to platform rules, fraud controls, and budget approval.
+- **Map/role short-form series:** Repeatable TikTok concepts such as "one player controls the storm", "Warden vs survivors", and "last evacuation route" once those systems are genuinely playable.
+- **Creator feedback pipeline:** Collect public feedback themes from creator/community posts and route them into a product backlog without treating likes/views as proof of retention.
+- **Share-link attribution:** Distinct official Roblox share links for TikTok organic, TikTok paid, creator posts, and community channels; compare visits to first match and return cohorts.
+- **Update launch pack:** Each real game update ships with accurate Roblox thumbnails, short clips, patch notes, creator brief, and a clear in-game reason to return.
+- **Post-match share card:** Optional privacy-safe, non-sensitive match recap graphic suitable for manual sharing, with no player name or private statistics unless explicitly permitted.
+- **Manual publishing first:** Keep TikTok publishing human-reviewed in V1. Consider official Content Posting API automation only after current developer eligibility, app review, scopes, creator authorization, and moderation requirements are verified.
+
+## Roblox product metrics to design around
+
+- First-session play-through and bounce.
+- Day 1, Days 2–7, and Days 8–28 play days and playtime.
+- Intentional co-play and private-group rematches.
+- Qualified play sessions.
+- Spend days and Robux spent, while preserving non-pay-to-win fairness.
+- Match start success, complete roster arrival, match completion, reward settlement, and receipt grant reliability.
+
+These are design and research ideas, not promises about platform ranking or guaranteed growth.
