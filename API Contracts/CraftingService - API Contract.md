@@ -168,3 +168,37 @@ No tests or Studio execution are authorized or performed.
 - [ ] Production approval.
 
 AFTERLIFE — Crafting is a committed transaction, not a sequence of hopeful item edits.
+
+ 
+---
+
+## InventoryService transaction integration — proposed revision 1.1
+
+CraftingService owns recipe validation and craft orchestration. InventoryService owns the atomic item mutation.
+
+### V1 transaction rule
+
+For the initial V1 design, craft commit is one atomic inventory operation: all recipe inputs are removed and all outputs are added in the same `ApplyInventoryTransaction` call. No sequence of RemoveItem/AddItem calls is permitted.
+
+`BeginCraft` validates recipe, station, phase, role, ingredients, limits and request identity and returns a preview/operation record; it does not consume ingredients. `CommitCraft` revalidates eligibility and submits the entire input/output set using one stable OperationId. Client animation may play after the server confirms the commit; animation is not a transaction lock.
+
+If a later design requires timed crafting, it must introduce explicit InventoryService input reservation semantics, expiry, cancellation and crash recovery. Do not simulate reservations by subtracting ingredients early and assuming the later output will always commit.
+
+### Exact InventoryService call
+
+`ApplyInventoryTransaction(player, operationId, expectedRevision, recipeInputs, recipeOutputs, "CraftingService", {RecipeId, RecipeVersion, CatalogVersion})`
+
+On revision Conflict, refresh the inventory revision and retry the same OperationId and semantic recipe payload. On Pending/Unavailable, query the same operation status. Same key/different recipe version or input/output payload is Conflict.
+
+### Result and cancellation
+
+- Succeeded/AlreadyApplied: return the original craft result and safe inventory snapshot.
+- Rejected: no inventory change; the operation is terminal.
+- Conflict: refresh state; do not create a new OperationId for the same user action.
+- Pending/Unavailable: preserve the operation and reconcile.
+- Cancel before commit: no ingredients were consumed.
+- Cancel after commit: the craft remains committed; cancellation cannot retroactively revoke outputs.
+
+### World outputs
+
+A recipe that creates a shelter/buildable should create a server-defined BuildableKit item. ShelterService later consumes that kit during placement. Do not both consume raw recipe ingredients and separately charge the same kit cost during placement.
