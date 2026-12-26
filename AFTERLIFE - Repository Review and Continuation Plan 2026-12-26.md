@@ -1158,3 +1158,10 @@ Updated both map YAML drafts and Map Manifest architecture: IsFinalEscape is onl
 ## 2026-12-26 — Client screen-by-screen specifications
 
 Added Research/95, Design/Client/ScreenSpecifications.md and AssetRequirements.md; updated the vault client architecture handoff. Next: finish client navigation and accessibility acceptance matrix, then creator sampling and store-prompt evidence. No client implementation/assets/testing.
+
+
+---
+
+## 2026-12-26 — Creator discovery sample batch 2
+
+Added Research/96 and updated the vault Top 50 database. Continue toward a true top-20 YouTube long-form/Shorts/TikTok sample per direct title, with consistent date/view/like capture and channel-level deduplication. Prioritize Pressure, The Mimic and Survive the Killer evidence gaps. Repeat 7/30/90-day sampling remains open. No private metrics inferred.
