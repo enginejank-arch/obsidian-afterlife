@@ -495,3 +495,22 @@ Before implementation, approve one exact policy interface and update source/cont
 The current MatchService constructor also has no direct CombatService, ThreatService, InventoryService, ResourceService, CraftingService or ShelterService dependencies. Those systems must be integrated through explicit public APIs/readiness adapters, not by adding duplicate mutable state inside MatchService.
 
 Current source ResolveMatch calls legacy RewardService.AwardMatchRewards with a mutable MatchService snapshot. The immutable Result + RewardPlan + durable outbox flow in later contracts is a separate target design and is not implemented by the current method.
+
+
+---
+
+## Immutable result finalization source reconciliation — proposed revision 1.7
+
+**Status:** Proposed; owner approval pending.
+
+Current source ResolveMatch calls legacy AwardMatchRewards before committing Outcome/Results. The target contract is:
+- Freeze one terminal candidate and locked roster revision.
+- Call MatchResultsService.FinalizeResult(candidate, rewardDefinitionVersion).
+- Commit Match.Outcome and transition to Results only after Finalized/AlreadyFinalized.
+- Pending/Unavailable remains in a recoverable Finalizing state and retries the same ResultId/fingerprint.
+- Conflict/Invalid enters RecoveryRequired; never invent a new outcome or ResultId.
+- RewardService drains the durable GrantDeliveryLedger asynchronously after Result + RewardPlan is durable.
+
+Whether Finalizing is a public MatchService phase or an internal substate requires owner approval. MatchService remains the only phase/winner authority.
+
+See [[../Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]].
