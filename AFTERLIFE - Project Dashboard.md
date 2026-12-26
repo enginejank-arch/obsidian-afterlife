@@ -154,3 +154,25 @@ AFTERLIFE — The danger is controlled by another player.
 - [ ] No runtime verification performed; no tests were run or added.
 
 The current MatchPlace bootstrap starts transfer admission, profile sessions, and receipt processing only. It does not yet start the match gameplay runtime. See `04 - Research/12 - Current Static Review Findings.md`.
+
+## Latest review — 2026-12-26
+
+Review mode: GitHub-only static source/design review. No tests, implementation, Studio, runtime execution, publishing, or deployment.
+
+New review artifact: 04 - Research/14 - Fresh Static Architecture Review.md.
+
+### New static findings requiring source follow-up
+- [ ] PlayerDataService captures lease-check time before UpdateAsync; check current time inside each transform invocation.
+- [ ] MatchService marks Threat disconnect handled before disconnect policy succeeds; failed policy cannot naturally retry.
+- [ ] MatchRuntimeService in-flight startup worker can outlive Destroy; add lifecycle cancellation/generation semantics.
+- [ ] MatchService cleanup marks itself cleaned before durable role-history finalization succeeds; cleanup failures lack retry/visibility.
+- [ ] Receipt deferrals are fail-closed, but operator diagnosis and catalog activation controls need a design.
+
+### New platform requirements
+- [ ] Design for Roblox platform-integrated chat; May 2027 requirement, no custom player-to-player messaging outside TextChatService.
+- [ ] Never make gameplay depend on reading chat text; use pings and fixed callouts.
+- [ ] Custom thumbnail is required for Roblox Home recommendation impressions.
+- [ ] Separate TikTok/share-link acquisition cohorts from organic Roblox Home recommendation cohorts.
+- [ ] TikTok mobile SDKs are not Roblox Lua integrations; V1 content publishing remains manual and human-reviewed.
+
+Current implementation status is unchanged. This review updated research/design artifacts only; no game source behavior was changed.
