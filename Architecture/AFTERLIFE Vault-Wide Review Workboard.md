@@ -3,7 +3,7 @@
 **Status:** Active — full-vault review is not complete.  
 **Review date:** 2026-12-26  
 **Canonical vault repository snapshot:** enginejank-arch/obsidian-afterlife · main @ cd42e2f564b06ac8680cf1e908ca9d81e8cb0742  
-**Current verified repository inventory (main @ 6d460711c872ccaaa41f9da839f71c010ae8f39a):** 356 tracked files / 318 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 94 Research Markdown documents. This is a Git-tracked snapshot, not a live Obsidian inventory.  
+**Current verified repository inventory (main @ be6c47a4e3968d2530d9c366eb3d0edcc2374dfd):** 356 tracked files / 318 Markdown documents / 38 SVG files / 0 Lua or Luau files / 14 top-level folders / 94 Research Markdown documents. This is a Git-tracked snapshot, not a live Obsidian inventory.  
 **Execution mode:** multi-lens review register. This record does not claim that autonomous agents or independent human reviewers were launched.
 
 ## 1. Purpose
@@ -46,8 +46,9 @@ The complete live Obsidian vault remains the intended deliverable. Until a compl
 - Waves 1–3: prioritized governance/API, research evidence/scope and production/design review; findings SA-001–SA-018 recorded.
 - Wave 4: corrected RewardService calculation-versus-delivery ownership across RewardService, MatchPlaceBootstrap, PlayerDataService, MatchResults/ReturnToHub, P0-E, P0-K and the alternative outbox design; recorded SA-019–SA-027. The PlayerDataService amendment-numbering ambiguity remains open.
 - Wave 5: reconciled Research authority/navigation and Products lifecycle entry points; corrected SA-028 (navigation said four distinct libraries while its route list and authority/index enumerate six). All 94 current Research Markdown documents (92 baseline documents plus the Wave 5 review note and this ledger) were fetched and assigned document-level dispositions in [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]]. This completes only the Research document-level disposition gate; it does not complete claim-level verification or the full 318-document semantic audit.
-- Current master-rule update: the owner authorized an additive vault-first execution protocol. Existing rules and historical material were preserved.
+- Master-rule update: owner-authorized additive vault-first execution and evidence/reasoning/decision-traceability rules were merged in PRs #44 and #48; existing rules and historical material were preserved.
 - Wave 6: corrected residual RewardService calculation ownership in Match Gameplay Integration and Inventory/Progression reconciliation; recorded SA-029 and SA-030. No owner policy, reward values, implementation status or pending decisions changed.
+- Wave 6: corrected residual reward ownership references in Match Gameplay Integration and Inventory/Progression; recorded SA-029 and SA-030. No owner policy, reward values, implementation status or pending decisions changed.
 - Live-vault boundary: the repository changes do not prove the local Obsidian application has synchronized. See SA-023 and SA-024.
 
 ## 5. Mandatory final disposition labels
