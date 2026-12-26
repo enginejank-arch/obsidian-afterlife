@@ -122,3 +122,14 @@ Implemented in src/server/Services/MatchBackend.lua. The MatchPlace arrival adap
 - Define behavior for a match server that shuts down after partial arrival.
 - Ensure the lobby record and match transfer record have compatible retention.
 - Review the bounded retry values after operational telemetry is available.
+
+
+## Static review addendum — 2026-12-26 (research 23)
+
+RetryFailedPlayers currently claims a player with LeaseUntil + Attempt but no unique owner token. A yielding TeleportAsync can outlive the lease, allowing another process to claim the same player while the first worker is still active. Specify a durable retry claim token/generation, conditional side-effect/result ownership, and an explicit ambiguous-side-effect window. See `04 - Research/23 - Transfer Recovery and Lobby Commitment Static Review.md` (TRANSFER-002).
+
+LaunchTransfer persists `LaunchRequested` before TeleportAsync. ReconcileTransfer returns Pending for this state and the source has no durable claim lease, restart enumerator, or operator disposition. Specify safe arrival/platform reconciliation and an operator-visible unresolved state; never blindly relaunch an ambiguous teleport. See TRANSFER-003.
+
+TeleportInitFailed currently resolves the event against a process-local UserId mapping without an event-correlated operation ID. Define one active operation per player/destination, generation-conditional mapping, and treat uncorrelated notifications as diagnostic pending reconciliation. See TRANSFER-004.
+
+No source changes or tests were performed.
