@@ -296,6 +296,7 @@ The SVG files are tracked image assets, but their presence alone does not establ
 The complete current 314-document corpus has validation coverage through the combination of:
 - The recursive 306-document baseline wiki-link and ordinary Markdown destination scans.
 - Targeted revalidation of every document added or modified after that baseline, including the four new Project 001 governance/template documents, four normalized API contracts, four former-path compatibility stubs, and all changed landing pages/indexes/governance registers.
-- Final targeted checks of the audit, canonicalization register, dashboard and Vault Home after their latest edits.
+- Final targeted checks of the audit, canonicalization register, dashboard, Vault Home and current continuation checkpoint after the latest organization edits.
+- All 14 top-level domain entry points were reviewed for scope and canonical routing; the disposition and remaining semantic/lifecycle work are recorded in [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]].
 
 **Current-corpus result:** zero unresolved Obsidian wiki-link targets, zero ambiguous wiki-link targets and zero unresolved local ordinary Markdown destinations across the 314-document corpus, using the baseline-plus-delta validation method. This is not a claim that all external URLs or semantic statements have been verified.
