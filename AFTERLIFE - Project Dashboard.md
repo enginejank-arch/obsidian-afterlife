@@ -700,3 +700,8 @@ Completed design documentation for the 12 visual/audio product candidates:
 - [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] now includes a product-to-retention crosswalk.
 
 **Status:** documentation milestone complete. No implementation, tests, playtests, Studio execution or deployment performed. The existing design-only restriction remains in force. Next execution requires explicit owner authorization and stable underlying gameplay contracts.
+
+
+## 55. Versioned map manifest drafts — 2026-12-26
+
+Added source [[91 - AFTERLIFE Forgotten Valley and Hollow Forest Versioned Map Manifest Drafts]] and three source-side YAML design drafts under Design/Maps. Candidate objective IDs/dependencies, map regions, resource nodes, shelter zones, trusted interactions, extraction markers, threat ability IDs and shared item/recipe IDs are now explicit. Numeric values and asset references remain TBD. YAML files are design-only and not runtime-consumed.
