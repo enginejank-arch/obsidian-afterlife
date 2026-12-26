@@ -764,3 +764,14 @@ Refined findings:
 - ROLE-009: GetSnapshot retry continuations do not recheck service destruction after yielding.
 
 The design specifies crash-point recovery, durable record schema, token-fenced CAS transitions, retention, corruption repair, and shutdown behavior. No game source changed. No DataStore operations, tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, not fully integrated, operationally unverified, and not monetized.
+
+
+## Wave 25 — Transfer retry ownership and monotonic arrival design — 2026-12-26
+
+Reviewed MatchBackend (`d4d8e581b1ebe3cde596a06b159c9cc747c73732`), MatchCoordinator (`f920868092cd3fde3b323773463f258792b4d814`), and MatchArrivalService (`d1b75d94b0f9542351466e307cba886d647515c4`) on game main `f35faf6f6b5dda50278cda1ff324f2f659c45b1b`.
+
+Created Research/42 and API Contracts/MatchBackend Transfer Recovery - API Contract v1.
+
+New finding TRANSFER-007: TeleportAsync error handling can set overall State to Pending based only on matching StartToken, without checking whether the record has already reached Completed. Refined TRANSFER-002/003/006 and ARRIVAL-002: retry claims require unique token/generation; per-attempt dispatch outcomes must be separated from transfer state; Arrived/Completed evidence is monotonic; ambiguous TeleportAsync outcomes require reconciliation; recovery discovery must survive process restart; and delayed admission workers need post-yield generation checks.
+
+No source code changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
