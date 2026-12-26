@@ -746,3 +746,8 @@ Added source [[94 - AFTERLIFE Direct Horror Competitor 90-Day Update Timelines a
 ## Visual/audio/retention decision-grade research — 2026-12-26
 
 Added [[Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]]. This vault-only review converts the existing 8 visual + 4 audio feature packages into a dependency-aware sequence; defines one shared event contract for visual/audio/HUD semantics; adds product-level acceptance tests, cross-modal fairness risks, testable retention hypotheses and a privacy-conscious cohort/event intake model. The 7 visual + 4 audio cosmetic briefs remain proposal-only. No AFTERLIFE first-party retention values were supplied; D1/D7/D28/D30 and cohort sizes remain Not measured / not supplied. No implementation, assets, tests, playtests, experiments, Studio execution, monetization or deployment occurred.
+
+
+## 59. Map manifest extraction semantics correction — 2026-12-26
+
+Forgotten Valley and Hollow Forest YAML drafts now explicitly mark the final objective as extraction readiness only. Individual escape is owned by EscapeCoordinator and committed per UserId to SurvivorStateService. The current ObjectiveService's FinalEscapeComplete/SurvivorEscapeComplete boolean is a known source mismatch and cannot be treated as individual escape evidence. Both manifests remain design-only/runtimeReady=false.
