@@ -1,6 +1,6 @@
 # AFTERLIFE — Deep Trend Intelligence Addendum
 **Research cut-off:** 2026-12-26  
-**Coverage:** 2018–2026 (eight-year window)  
+**Coverage:** 2019–2026 (eight calendar years; 2018 is included only as baseline context)  
 **Repositories:** `enginejank-arch/obsidian-afterlife` and `enginejank-arch/Afterlife`  
 **Purpose:** Consolidate current platform evidence, design implications, retention measurement, and next research actions. This is a research supplement, not an implementation approval.
 
