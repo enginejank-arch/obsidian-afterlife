@@ -984,3 +984,16 @@ Updated [[API Contracts/ObjectiveService - API Contract..]] with exact source fi
 ## 2026-12-26 — MatchRuntimeService source/contract drift audit
 
 Updated [[API Contracts/MatchRuntimeService - API Contract]] revision 1.2 with exact current source behavior: pre-start roster departure can leave readiness waiting indefinitely, retries are hard-coded, permanent failure is Kick-only, partial initialization lacks coordinated cleanup and async startup lacks a final lifecycle-generation revalidation. No source changes or tests were performed.
+
+
+## Latest source/contract and research continuation — 26 December 2026
+
+Additional Vault-only work now includes:
+- MapVoteService, RoleHistoryStore and PlayerProfileSessionService API contracts.
+- Exact source audits for ObjectiveService and MatchRuntimeService.
+- A correction that role fairness history is stored by RoleHistoryStore, separate from PlayerDataService.
+- A correction that MatchResultsRepository is the single proposed V1 authority for immutable result, reward plan, grant delivery and return ledger; separate reward outbox is a future alternative.
+- Full map catalog ID crosswalk and cross-modal asset dependency matrix.
+- Additional competitor/creator research for The Mimic, Pressure, Survive the Killer and Rainbow Friends.
+
+The source repository remains unmodified. All implementation, verification, monetization and playtest gates remain closed under the current directive.
