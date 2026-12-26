@@ -78,3 +78,20 @@ Hard gates override scores: source conflict, fairness regression, privacy issue,
 - Production approved: owner approves release scope and gates.
 
 Current state after this note: 12 candidates are specification-ready; 0 newly approved for implementation; 0 newly built; 0 newly validated; 0 live experiments. Existing vault status and implementation truth remain authoritative.
+
+
+## Deep research swarm expansion — 26 December 2026
+
+The latest Creator Hub evidence pass is recorded in [[Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta]]. Add these specialist outputs to the existing lanes:
+
+- Visual systems + UX: contextual information budget, adaptive input prompts, responsive safe areas, dynamic text sizing and attention hierarchy.
+- Performance: streaming-aware landmark/LOD plan, low-end memory constraints, join-time risks and real-hardware validation criteria for a future authorized phase.
+- Audio systems: 2D bed + 3D spot-ambience architecture, semantic cue dictionary, priority mix/ducking, current Audio Objects API review and audio-off parity.
+- Retention intelligence: same-first-play cohort definitions, daily/weekly maturity, D1/D7/D30, DAU/MAU, acquisition-source separation and explicit unknown-data ledger.
+- Experiment design: instrument onboarding steps and first meaningful action; define primary metrics and guardrails before any future approved experiment.
+
+### Current authorization boundary
+
+The project dashboard's design-only restriction is controlling. All lanes may perform documentation review and source reconciliation only. No tests, static playtests, physical-device tests, Studio execution, implementation, agent deployment or live experiments are authorized by this workboard. Any proposed validation step remains dormant until the owner changes that instruction.
+
+The word “swarm” here describes parallel review lanes and independent deliverables, not a claim that autonomous agents or outside researchers were launched. All findings must be reconciled into one evidence ledger; duplicated sources and generated variants do not count as independent evidence.
