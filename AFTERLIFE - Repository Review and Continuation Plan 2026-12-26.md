@@ -689,3 +689,12 @@ Official platform research refreshed the design baseline: current Roblox Discove
 **Next continuation:** complete InventoryService atomic transaction design and persistent economy ownership mapping; reconcile MatchBackend/MatchRecordRepository/MatchArrivalService/ReturnToHub; define MatchPlace composition/event order and shutdown; author both map manifests/objective graphs and the missing gameplay/client designs; close owner decisions before source implementation.
 
 **Execution boundary:** no Lua modules changed, no tests/playtests/Studio/runtime execution, no publishing or deployment. The explicit no-implementation directive remains active. See [[AFTERLIFE Cross-Repository Current State and V1 Design Handoff]] and the game repository's Research/49.
+
+
+---
+
+## 18. Latest design artifact — gameplay transaction ownership
+
+[[Gameplay Transaction Ownership and Idempotency Design]] now defines a single cross-service transaction vocabulary for resource collection, crafting, shelter placement/repair, objective event ingestion, match rewards and purchase receipts. It explicitly prohibits sequential inventory mutations as a substitute for atomicity, requires stable IDs across retries, and distinguishes Pending/Unavailable from definitive Rejected. It also specifies a linked compensation obligation for uncertain or failed world placement after inventory commit.
+
+Next contract work: reconcile exact public tuples and state transitions across InventoryService, ResourceService, CraftingService, ShelterService and ObjectiveService. Do not author these missing runtime modules until owner decisions and contracts are stable.
