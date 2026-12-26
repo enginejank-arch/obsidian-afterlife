@@ -123,3 +123,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 
 - [Research/99 — Ordered V1 readiness gates and human playtest entry](https://github.com/enginejank-arch/Afterlife/blob/main/Research/99%20-%20AFTERLIFE%20Ordered%20V1%20Readiness%20Gates%20Dependency%20Register%20and%20Human%20Playtest%20Entry%20Criteria.md)
+
+
+## HUD and client experience design — 26 December 2026
+- [[Design/Client/AFTERLIFE HUD Design System and Screen Concepts]] — six role/context-specific HUD concepts, shared visual/state grammar, mobile/gamepad/keyboard layouts, accessibility, server-snapshot contract, measurement plan and prototype sequence. Design proposal only; not implemented or tested.
