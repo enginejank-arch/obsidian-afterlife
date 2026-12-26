@@ -4,7 +4,7 @@ Module: MatchBackend.lua
 System: Multiplayer Foundation
 Version: 1.1
 Status: Proposed contract — platform compatibility revision; implementation pending
-Depends on: Roblox TeleportService, MatchCoordinator.lua, DataStoreService, MemoryStoreService
+Depends on: Roblox TeleportService, MatchCoordinator.lua, MatchRecordRepository.lua, MemoryStoreService
 
 ---
 
@@ -81,7 +81,7 @@ Required dependencies:
 - "TeleportService"
 - "Players"
 - "HttpService"
-- "DataStoreService"
+- "MatchRecordRepository"
 
 Optional dependencies:
 
@@ -442,7 +442,7 @@ Requirements:
 
 MemoryStoreService may support short-lived locks, leases, queues or caches. Its entries expire and it must not be the only record of match completion.
 
-DataStoreService is the durable cross-server record layer. All durable state transitions require concurrency-safe semantics and explicit error handling.
+MatchRecordRepository is the durable cross-server record layer. All durable state transitions require concurrency-safe semantics and explicit error handling. MatchBackend must call repository APIs rather than writing directly to DataStoreService.
 
 The final storage keys, retention intervals, record-size budgets, and cleanup policy require a separately approved persistence specification.
 
@@ -484,6 +484,7 @@ The existing project test requirements remain release requirements, but no tests
 - [x] API contract documented.
 - [x] Current teleport API design specified.
 - [x] Durable versus ephemeral storage boundaries specified.
+- [x] MatchRecordRepository dependency specified.
 - [x] TeleportData trust boundary specified.
 - [x] Partial-arrival state represented in the contract.
 - [ ] Constructor implemented.
