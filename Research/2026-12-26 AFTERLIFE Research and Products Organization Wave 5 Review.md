@@ -116,3 +116,8 @@ The document-level disposition gate remains complete for all 94 current Research
 ## Post-Wave 11 disposition-ledger count
 
 The Research corpus now contains 95 Markdown documents: 92 baseline documents, the two Wave 5 artifacts (review note and disposition ledger), and the Wave 11 source-verification delta. The ledger now includes R-095 for the Wave 11 note. The 95/95 status is document-level classification only; claim-level source verification across the corpus remains in progress.
+
+
+## Post-Wave 11 ledger reconciliation
+
+The Wave 11 source-verification delta is the 95th Research Markdown document and has been added to the disposition ledger as R-095. The 95/95 count confirms document-level classification only; broader claim-level provenance, denominator, freshness and definition validation remains open.
