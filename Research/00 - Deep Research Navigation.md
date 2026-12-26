@@ -3,6 +3,7 @@
 **Canonical vault:** `enginejank-arch/obsidian-afterlife`
 
 ## Start here
+- [[AFTERLIFE Wave 1 Generated Asset Pack 03 - Map Kits and Character Performance]] — map-specific objective-aligned prop families for both maps, Warden pose readability, survivor outfit/condition modules and shared environment polish.
 - [[AFTERLIFE Wave 1 Generated Asset Pack 02 - Visual Identity and Environment Kit]] — seven written visual briefs for map skylines, Warden silhouette, survivor identity, landmarks, shelters, materials and gameplay composition.
 - [[AFTERLIFE Wave 1 Generated Asset Pack 01]] — first written production-asset batch: Warden attacks, survivor locomotion, Forgotten Valley disaster language, objective states and individual escape.
 - [[2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]] — evidence-to-product traceability, product scoring, retention intelligence, experiment operations and ten parallel research work packages.
