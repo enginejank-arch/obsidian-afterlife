@@ -60,3 +60,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[22 - Source to Runtime Integration and Content Dependency Matrix]] — two-place Rojo mapping, bootstrap integration matrix, map content requirements, gameplay module gaps, and V1 composition sequence.
 
 - [[23 - Transfer Recovery and Lobby Commitment Static Review]] — cross-process retry lease fencing, ambiguous LaunchRequested recovery, teleport failure attribution, and post-commit lobby departure policy.
+
+- [[24 - Match Initialization and Shutdown Fencing Static Review]] — stale initialization after Destroy, runtime startup cancellation, profile worker identity, and bounded shutdown lease-release reporting.
