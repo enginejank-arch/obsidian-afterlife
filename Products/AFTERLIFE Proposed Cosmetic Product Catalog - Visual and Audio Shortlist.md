@@ -234,8 +234,8 @@ Do not conclude that a product improves retention because purchasers return more
 - Roblox Accessibility: https://create.roblox.com/docs/accessibility
 - AFTERLIFE [[EconomyService and ReceiptHandler - API Contract]]
 - AFTERLIFE [[Roblox Platform Services and Production Architecture]]
-- AFTERLIFE [[Visual Design Research and AFTERLIFE Priority Index]]
-- AFTERLIFE [[Audio Design Research and AFTERLIFE Priority Index]]
+- AFTERLIFE [[Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]]
+- AFTERLIFE [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]
 
 ## 10. Open owner decisions
 

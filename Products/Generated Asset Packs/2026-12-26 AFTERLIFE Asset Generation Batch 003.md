@@ -124,5 +124,5 @@ This batch prioritizes assets that strengthen map identity and navigation while 
 ## Related sources
 - [[Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]]
 - [[Products/AFTERLIFE Visual and Audio Product Specifications]]
-- [[Design/Client/AssetRequirements]]
+- [[Design/Client/README - Client Experience]]
 - [[AFTERLIFE - Project Dashboard]]

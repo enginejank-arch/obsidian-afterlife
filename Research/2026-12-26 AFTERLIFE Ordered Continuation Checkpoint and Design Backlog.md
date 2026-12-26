@@ -231,10 +231,10 @@ Carry these into a concise owner-decision register. Do not resolve by assumption
 - [[Design Reconciliation and Owner Decisions]]
 - [[AFTERLIFE Combat State Individual Escape and Match Outcome Handoff]]
 - [[AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handoff]]
-- [[AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]]
+- [[Architecture/AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]]
 - [[AFTERLIFE MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff]]
 - [[Research/00 - Deep Research Navigation]]
-- [[Research/99 — Ordered V1 Readiness Gates and Human Playtest Entry Criteria]]
+- [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]]
 
 ## 6. Source references
 
@@ -340,7 +340,7 @@ Added [[Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect S
 
 ## Progress update — MatchService contract reconciliation (2026-12-26)
 
-Updated [[API Contracts/MatchService - API Contract..]] with a source-reconciliation addendum: exact constructor dependencies, verified roster initialization tuple, actual phase graph, pre-phase map load, reward-before-Results legacy behavior, retry exhaustion, disconnect handling, normal-close versus shutdown cleanup, and the target immutable-result/return ownership split. The contract explicitly distinguishes observed source from target V1 requirements. Owner disconnect/reconnect policies remain Pending. No source code or tests.
+Updated [[API Contracts/MatchService - API Contract.]] with a source-reconciliation addendum: exact constructor dependencies, verified roster initialization tuple, actual phase graph, pre-phase map load, reward-before-Results legacy behavior, retry exhaustion, disconnect handling, normal-close versus shutdown cleanup, and the target immutable-result/return ownership split. The contract explicitly distinguishes observed source from target V1 requirements. Owner disconnect/reconnect policies remain Pending. No source code or tests.
 
 
 ## Progress update — P0-H lobby and transfer recovery audit (2026-12-26)

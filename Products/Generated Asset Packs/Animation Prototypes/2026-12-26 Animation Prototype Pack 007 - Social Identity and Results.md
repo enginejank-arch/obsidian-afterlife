@@ -38,4 +38,4 @@ Prioritize a consolidated animation priority/blend map and state-to-presentation
 
 ## Evidence and status
 
-Derived from [[../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]] and [[../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]. Editorial ranking is a design hypothesis, not measured retention evidence. No Roblox Studio actions, source-code edits, tests, playtests, publishing, deployment, or runtime validation were performed.
+Derived from [[../../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]] and [[../../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]. Editorial ranking is a design hypothesis, not measured retention evidence. No Roblox Studio actions, source-code edits, tests, playtests, publishing, deployment, or runtime validation were performed.

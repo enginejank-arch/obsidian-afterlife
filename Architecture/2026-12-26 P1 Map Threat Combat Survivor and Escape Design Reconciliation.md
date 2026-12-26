@@ -245,4 +245,4 @@ See [[2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Recon
 
 ## ObjectiveService source audit cross-reference
 
-See [[../API Contracts/ObjectiveService - API Contract..]] revision 1.2 for current source trust/failure findings and the required changes to trusted progress, dependency failure propagation, ExtractionReady naming and MapVersion binding.
+See [[../API Contracts/ObjectiveService - API Contract.]] revision 1.2 for current source trust/failure findings and the required changes to trusted progress, dependency failure propagation, ExtractionReady naming and MapVersion binding.

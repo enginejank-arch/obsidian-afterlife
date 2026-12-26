@@ -16,7 +16,7 @@ All state schemaVersion 1, manifestStatus/catalogStatus design-only and runtimeR
 
 Canonical Vault references:
 - [[Map Manifest and Objective Graph Design]]
-- [[AFTERLIFE Map Resource, Item, Recipe and Shelter Catalog Handoff]]
+- [[Architecture/AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]]
 - [[API Contracts/MapManifestCompiler and Catalog Registry - API Contract]]
 - [[ResourceService - API Contract]]
 - [[InventoryService - API Contract]]
@@ -216,4 +216,4 @@ See [[../Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Defi
 
 ## ObjectiveService source audit cross-reference
 
-Objective graph compilation must preserve the current RequiredPlayers semantics (distinct contributors over the objective lifetime) until the owner approves a change, and must compile dependency failure propagation and ExtractionReady separately from individual escape. See [[../API Contracts/ObjectiveService - API Contract..]] revision 1.2.
+Objective graph compilation must preserve the current RequiredPlayers semantics (distinct contributors over the objective lifetime) until the owner approves a change, and must compile dependency failure propagation and ExtractionReady separately from individual escape. See [[../API Contracts/ObjectiveService - API Contract.]] revision 1.2.

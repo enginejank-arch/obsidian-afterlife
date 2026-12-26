@@ -28,4 +28,4 @@
 8. Promote only after owner approval and client architecture integration review.
 
 ## Truth status
-[[Code/Audio/AFTERLIFEAudioController.lua]] is a vault-side Luau prototype only. It is not in the Afterlife game source repository, not referenced by Rojo, not integrated, not tested and not runtime-verified.
+The preserved Luau prototype now lives at [prototypes/audio/AFTERLIFEAudioController.lua](https://github.com/enginejank-arch/Afterlife/blob/main/prototypes/audio/AFTERLIFEAudioController.lua). It is in the source repository's prototype library, not runtime source; it is not referenced by Rojo, not integrated, not tested and not runtime-verified.

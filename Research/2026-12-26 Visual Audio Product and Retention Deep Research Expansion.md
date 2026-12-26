@@ -290,7 +290,7 @@ No test should begin before the complete, operational build and the project's ow
 ## 10. Related vault notes
 
 - [[Research/00 - Deep Research Navigation]]
-- [[Research/Maximum Research Swarm Synthesis]]
+- [[Research/2026-12-26 Maximum Research Swarm Synthesis]]
 - [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
 - [[Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]]
 - [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]

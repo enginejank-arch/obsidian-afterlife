@@ -27,4 +27,4 @@ Rescue/assist paired motion, resource pickup/carry/drop, and shelter stress/repa
 
 ## Evidence
 
-Derived from [[../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]] and [[../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]. Editorial priority is not measured retention evidence. No Studio actions, code changes, tests, playtests, publishing or deployment were performed.
+Derived from [[../../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]] and [[../../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]. Editorial priority is not measured retention evidence. No Studio actions, code changes, tests, playtests, publishing or deployment were performed.

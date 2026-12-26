@@ -287,7 +287,7 @@ For each: paper/wireframe review → grayscale and phone-scale comprehension →
 This design extends, but does not supersede:
 - [[AFTERLIFE Client Experience Architecture and Accessibility Handoff]]
 - [[AFTERLIFE Visual and Audio Product Specifications]]
-- [[Visual Design Research and AFTERLIFE Priority Index]]
+- [[Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]]
 - [[AFTERLIFE - Project Dashboard]]
 - [[AFTERLIFE - Unified Knowledge Map]]
 - Research/92 client remote protocol and accessibility design.

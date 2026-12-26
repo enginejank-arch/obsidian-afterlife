@@ -40,4 +40,4 @@ Prioritize an animation priority/blend map and a per-state interruption matrix u
 
 ## Evidence and status
 
-This pack extends the earlier jump/vault/drop traversal study with distinct short-climb, squeeze-through and landing transition concepts. Related references: [[../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]] and [[../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]. Editorial priority is not measured player evidence. No Roblox Studio actions, code edits, tests, playtests, publishing, deployment, or runtime validation were performed.
+This pack extends the earlier jump/vault/drop traversal study with distinct short-climb, squeeze-through and landing transition concepts. Related references: [[../../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]] and [[../../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]. Editorial priority is not measured player evidence. No Roblox Studio actions, code edits, tests, playtests, publishing, deployment, or runtime validation were performed.
