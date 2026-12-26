@@ -180,3 +180,8 @@ Added [[Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconcil
 ### P0-B PlayerProfileSessionService contract
 
 Added [[API Contracts/PlayerProfileSessionService - API Contract]] and updated MatchPlaceBootstrap/PlayerDataService contract references. It records current PlayerAdded/PlayerAdmitted load behavior, ProfileLoaded subscription ordering, PlayerRemoving release and duplicate cleanup. The proposed lifecycle routes release through the per-user queue and ShutdownCoordinator.
+
+
+### ObjectiveService source/contract drift audit
+
+Updated [[API Contracts/ObjectiveService - API Contract..]] revision 1.2 with source findings: legacy UpdateProgress/CompleteObjective require trusted internal-only use, FailObjective lacks dependent failure propagation, RequiredPlayers counts distinct contributors over objective lifetime, FinalEscapeComplete is team extraction readiness not individual escape, and MapVersion is not pinned. P0-C/P1 map docs now link the audit.
