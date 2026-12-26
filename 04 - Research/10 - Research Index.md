@@ -102,3 +102,6 @@ The initial audit's statement that the game repository was empty describes the a
 
 - [[41 - Role-History Saga Ownership Recovery and Retention Design]] — unique claim-token/generation fencing, independent Pending-claim recovery, terminal retention, schema quarantine, and post-yield lifecycle fencing.
 - [[RoleHistoryStore - API Contract v1]] — proposed token-fenced two-key selection saga, recovery, and terminal-state API contract.
+
+- [[42 - Transfer Retry Ownership Monotonic Arrival and Ambiguous Dispatch Contract]] — per-user retry tokens/generations, monotonic Arrived/Completed states, ambiguous TeleportAsync outcomes, durable recovery discovery, and operator disposition.
+- [[MatchBackend Transfer Recovery - API Contract v1]] — current transfer operations and required state/ownership invariants.
