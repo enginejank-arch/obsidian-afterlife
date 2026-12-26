@@ -30,5 +30,5 @@ After the three P0 studies are reviewed, continue with objective interaction sta
 
 ## Evidence and status
 
-Source priorities: [[../../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]] and [[../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]].  
+Source priorities: [[../../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]] and [[../../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]].  
 These SVGs are newly authored concept source. No Roblox Studio actions, testing, game-source edits, publishing, deployment, or human playtesting were performed.
