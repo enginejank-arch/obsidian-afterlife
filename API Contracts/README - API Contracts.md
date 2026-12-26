@@ -51,7 +51,7 @@ Architecture explains service composition and lifecycle; this index points to th
 - [[API Contracts/MatchResults and ReturnToHub - API Contract]]
 - [[API Contracts/MatchResultsRepository - API Contract]]
 - [[API Contracts/RewardService - API Contract]]
-- [[API Contracts/RewardOutboxRepository and Dispatcher - API Contract]]
+- [[API Contracts/RewardOutboxRepository and Dispatcher - API Contract]] — future non-authoritative materialization only; MatchResultsRepository is the V1 durable grant authority.
 
 ## 6. Client, remotes and trust
 - [[API Contracts/Match Client and Remote Protocol - API Contract]]

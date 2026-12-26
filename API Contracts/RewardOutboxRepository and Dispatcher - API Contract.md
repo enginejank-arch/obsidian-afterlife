@@ -1,13 +1,14 @@
 # AFTERLIFE — RewardOutboxRepository and Dispatcher API Contract
 
 **Version:** 1.0  
-**Status:** Proposed contract — owner approval pending; implementation pending  
+**Status:** Future non-authoritative materialization alternative — not the V1 grant authority
+**V1 authority:** [[API Contracts/MatchResultsRepository - API Contract]] owns immutable Result, RewardPlan, GrantDeliveryLedger and ReturnLedger. This document must not be implemented as a competing obligation ledger.  
 **System:** Durable Match Rewards / Offline Participant Recovery  
 **Execution boundary:** Design only. No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
 ## 1. Purpose
 
-The reward outbox preserves match-earned reward obligations independently of a live Player instance or profile session. It prevents a participant who leaves before reward grant from losing the grant or leaving match finalization permanently incomplete.
+If future scale requires a separate dispatch queue, this document describes a subordinate materialization of obligations already committed to MatchResultsRepository. It may improve dispatch throughput or operational visibility, but it does not own the canonical grant obligation or determine whether a grant is owed.
 
 The outbox is a durable obligation ledger, not a profile store. PlayerDataService remains the only writer of persistent profile fields.
 
@@ -15,10 +16,10 @@ The outbox is a durable obligation ledger, not a profile store. PlayerDataServic
 
 - MatchResultsService freezes the immutable Result and RewardPlan.
 - RewardPolicy calculates server-owned grant envelopes from the finalized result and approved version.
-- RewardOutboxRepository owns durable grant obligations, claim/reconciliation state and outbox record revisions.
+- MatchResultsRepository owns the canonical durable grant obligation and status. An optional materialized queue may own only its own claim/dispatch cursor and delivery telemetry, with replay from MatchResultsRepository.
 - RewardOutboxDispatcher claims eligible obligations and applies them through PlayerDataService only when the current profile session is valid.
 - PlayerDataService owns profile-side grant mutation and GrantId/fingerprint tombstone.
-- RewardService orchestrates policy calculation and outbox creation; it does not directly mutate profile DataStore keys.
+- RewardService dispatches canonical MatchResultsRepository GrantDeliveryLedger entries and applies them through PlayerDataService; any materialized queue remains subordinate.
 - ReturnToHubCoordinator waits for a durable reward plan/reference, not necessarily for every offline grant to be applied, according to an owner-approved policy.
 
 ## 3. Durable grant envelope
@@ -101,7 +102,7 @@ Protocol:
 6. PlayerDataService atomically applies the profile delta and stores the GrantId/fingerprint tombstone in the same profile-key update.
 7. If profile result is Applied/AlreadyApplied, mark the outbox Applied.
 8. If profile write response is uncertain, query/replay the same GrantId/fingerprint under a valid profile lease.
-9. If profile commit succeeded but outbox acknowledgement failed, replay returns AlreadyApplied and dispatcher safely marks Applied.
+9. If profile commit succeeded but materialized-queue acknowledgement failed, replay reads the canonical GrantDeliveryLedger and profile tombstone, then safely reconciles the queue without creating a second obligation.
 10. If GrantId exists with a different fingerprint, mark Conflict and require recovery; never mutate the grant payload in place.
 
 A departed participant remains Pending until a future authorized profile session can apply the obligation.
