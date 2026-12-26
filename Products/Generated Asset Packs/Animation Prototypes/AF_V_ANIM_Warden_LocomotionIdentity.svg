@@ -1,9 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" aria-labelledby="t d"><title id="t">AFTERLIFE Warden locomotion identity</title><desc id="d">Four looping motion studies distinguish Warden idle, patrol, search and pursuit through posture and cadence.</desc><style>
-.bg{fill:#11191f}.panel{fill:#1b272e;stroke:#4d5e64;stroke-width:2}.floor{stroke:#728287;stroke-width:2}.shape{fill:#9eaaa5;stroke:#e1e6dc;stroke-width:2;stroke-linejoin:round}.limb{stroke:#9eaaa5;stroke-width:11;stroke-linecap:round;fill:none}.accent{stroke:#d8bd87;stroke-width:2;fill:none;stroke-dasharray:4 6}.head{fill:#202b30;stroke:#e1e6dc;stroke-width:2}.heading{fill:#e2c58c;font:bold 14px sans-serif;letter-spacing:2px}.small{fill:#aab7b5;font:12px sans-serif}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" aria-labelledby="t d"><title id="t">AFTERLIFE Warden locomotion identity</title><desc id="d">Four panels show Warden idle, patrol, search and pursuit using distinct silhouettes and cadence.</desc><style>
+.bg{fill:#11191f}.panel{fill:#1b272e;stroke:#4d5e64;stroke-width:2}.floor{stroke:#728287;stroke-width:2}.shape{fill:#9eaaa5;stroke:#e1e6dc;stroke-width:2;stroke-linejoin:round}.limb{stroke:#9eaaa5;stroke-width:11;stroke-linecap:round;fill:none}.head{fill:#202b30;stroke:#e1e6dc;stroke-width:2}.heading{fill:#e2c58c;font:bold 14px sans-serif;letter-spacing:2px}.small{fill:#aab7b5;font:12px sans-serif}
 .idle{transform-origin:85px 250px;animation:idle 3s ease-in-out infinite}.patrol{transform-origin:265px 250px;animation:patrol 1.8s ease-in-out infinite}.search{transform-origin:445px 250px;animation:search 3s ease-in-out infinite}.chase{transform-origin:625px 250px;animation:chase .85s ease-in-out infinite}
 @keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes patrol{0%,100%{transform:translateX(-4px) rotate(-2deg)}50%{transform:translateX(4px) rotate(2deg)}}
 @keyframes search{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
 @keyframes chase{0%,100%{transform:translateX(-3px) skewX(-7deg)}50%{transform:translateX(5px) skewX(7deg)}}
 </style><rect class="bg" width="720" height="390"/><text class="heading" x="26" y="32">WARDEN • DISTINCT CADENCE AND SILHOUETTE</text>
-{# no-op}</svg>
+<g><rect class="panel" x="18" y="52" width="164" height="285" rx="9"/><rect class="panel" x="194" y="52" width="164" height="285" rx="9"/><rect class="panel" x="370" y="52" width="164" height="285" rx="9"/><rect class="panel" x="546" y="52" width="156" height="285" rx="9"/></g>
+<g class="idle"><circle class="head" cx="85" cy="150" r="17"/><path class="shape" d="M67 170L103 170 116 245 85 265 54 245Z"/><path class="limb" d="M68 185L49 235M102 185L119 235M67 250L60 300M103 250L111 300"/></g>
+<g class="patrol"><circle class="head" cx="265" cy="150" r="17"/><path class="shape" d="M247 170L283 170 296 245 265 265 234 245Z"/><path class="limb" d="M249 185L226 220M281 185L304 230M247 250L229 292M283 250L301 292"/></g>
+<g class="search"><circle class="head" cx="445" cy="150" r="17"/><path class="shape" d="M427 170L463 170 476 245 445 265 414 245Z"/><path class="limb" d="M429 185L408 230M461 185L482 230M427 250L420 300M463 250L470 300"/></g>
+<g class="chase"><circle class="head" cx="625" cy="150" r="17"/><path class="shape" d="M607 170L643 170 656 245 625 265 594 245Z"/><path class="limb" d="M609 185L583 220M641 185L665 215M607 250L585 285M643 250L665 280"/></g>
+<path class="floor" d="M28 302H172M204 302H348M380 302H524M556 302H692"/>
+<text class="heading" x="43" y="80">IDLE</text><text class="heading" x="216" y="80">PATROL</text><text class="heading" x="391" y="80">SEARCH</text><text class="heading" x="566" y="80">PURSUIT</text>
+<text class="small" x="28" y="370">Locomotion pose does not grant speed, detection, target lock, collision or attack authority.</text></svg>
