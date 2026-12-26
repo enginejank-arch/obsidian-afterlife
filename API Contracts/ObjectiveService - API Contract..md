@@ -492,3 +492,14 @@ The final escape objective is only an extraction-system readiness fact:
 Required dependency failure behavior: current graph dependencies are AND prerequisites. If a required prerequisite fails, dependent required objectives fail with DependencyFailed rather than remaining Locked forever. Optional objectives must not gate the required escape chain.
 
 Current fixed interaction caps (256 per player/objective, 1,024 per objective) are not approved design limits. Replace them with an explicit bounded idempotency/replay policy or constrain objectives to discrete actions with a documented budget.
+
+
+---
+
+## Trusted world interaction and domain-event boundary — proposed revision 1.4 — 2026-12-26
+
+Source Research/89 and TrustedInteractionAdapter contract identify UpdateProgress as an internal progress mutation that lacks world proximity/line-of-sight/phase/map-instance proof. The new only-path contract is TrustedInteractionAdapter.HandleInteraction; it validates exact Player, active MapId/MapVersion, server-owned interaction instance, distance/LOS, role/state, phase, prerequisites and cooldown. It derives progress amount and ObjectiveId from the server map manifest.
+
+ObjectiveService accepts ApplyTrustedProgress(player, actionEnvelope) and IngestDomainEvent(eventEnvelope) only from registered server sources. Approved domain events: ResourceCollected, CraftCommitted, ShelterPlaced, ShelterRepaired and RescueCommitted. Every event is MatchId/MapVersion scoped and fingerprinted.
+
+Current 256-per-player and 1,024-per-objective interaction caps can block legitimate high-frequency progress; replace fixed caps as sole safety mechanism with action rate limits and unresolved-operation-aware retention. Individual escape remains owned by EscapeCoordinator/SurvivorStateService.
