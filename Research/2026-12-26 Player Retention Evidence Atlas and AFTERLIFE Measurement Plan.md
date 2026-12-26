@@ -409,3 +409,31 @@ The product portfolio now has 12 detailed specifications and 12 proposed experim
 - Calculate sample size from AFTERLIFE baseline rates and a pre-agreed smallest effect worth shipping. No sample size or success threshold is fabricated here.
 - For shared match state, randomize by match/server; for private UI, randomize by player; for parties, use party assignment when treatment consistency requires it.
 - The current project dashboard still prohibits testing, playtesting, Studio execution, implementation and deployment. These experiment definitions remain dormant until the owner explicitly authorizes a bounded test.
+
+
+## Official Creator Hub cohort refresh — 26 December 2026
+
+See [[Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta]] for the full source register and current evidence synthesis.
+
+Roblox's current retention documentation confirms that D1, D7 and D30 charts use the same first-play-date cohort basis. Its cohort table supports daily cohorts over 10 days and weekly cohorts over 10 weeks; newer cohort analysis also exposes cumulative 7D playtime per user and revenue/conversion measures where applicable. D7 and D30 remain unavailable until the cohort has matured. Roblox has also moved stickiness reporting toward DAU/MAU. Preserve the platform's definitions rather than inventing substitutes.
+
+### Current data availability ledger
+
+| Measure | AFTERLIFE status | Permitted interpretation |
+|---|---|---|
+| Actual D1 / D7 / D30 | **Unknown / not measured** | No eligible private cohort data was supplied. |
+| Daily / weekly new-user cohorts | **Not supplied** | Populate only from authorized Creator Hub analytics after launch and cohort maturity. |
+| 7D playtime per user | **Not supplied** | Do not infer from public CCU, visits or session-length anecdotes. |
+| DAU / MAU stickiness | **Unknown / not measured** | Requires actual experience analytics. |
+| Role/map/device/party retention splits | **Unknown / not measured** | Requires sufficiently large, privacy-safe cohorts. |
+| Competitor private retention | **Unknown unless published with auditable methodology** | Popularity proxies are not retention. |
+
+### First-session measurement refinement
+
+Roblox's current onboarding and retention guidance supports a short, contextual first-time experience, step-level funnel instrumentation, first meaningful action timing and diagnosing the largest drop-off. Its retention guidance recommends getting to the fun in five minutes or less. Treat that as platform guidance, not an AFTERLIFE measured target. Preserve both step completion and failure/abandonment events; report median and p90 time-to-first-action.
+
+### Acquisition and cohort separation
+
+Retain acquisition source on first-play cohorts. Do not pool Home/Recommended for You traffic with friend, search, external, direct or paid acquisition when making discovery or causal claims. Use daily/weekly cohort maturity, sample size, timezone, numerator, denominator and version in every report.
+
+**Execution gate:** current project dashboard still prohibits tests, playtests, Studio execution, implementation and deployment. This refresh is documentation only; no live data collection is claimed.
