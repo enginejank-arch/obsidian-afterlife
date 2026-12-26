@@ -60,8 +60,8 @@ P0 — Multiplayer foundation coherence:
 
 P0 — Match gameplay integration:
 - Finalize MatchService readiness protocol and domain dependency graph.
-- Author missing ResourceService, ThreatService, RewardService, ShelterService and CraftingService contracts (ResourceService, ThreatService and RewardService contracts now authored).
-- Define immutable match result and return-to-hub recovery.
+- Reconcile ResourceService, ThreatService and RewardService with the newly authored ShelterService, CraftingService, PlayerDataService and MatchResults/ReturnToHub contracts.
+- Define immutable match result and return-to-hub recovery (contract now authored; integration remains pending).
 - Author versioned map manifests and required-service declarations.
 
 P1 — Production system designs:
@@ -141,11 +141,11 @@ New integration work:
 - Research already includes 1,000 visual ideas, 1,000 audio ideas, 2019–2026 trend history, Top 50 competitor intelligence and player-retention intelligence. Expand with new evidence; do not duplicate counts.
 
 Next design milestone:
-1. Reconcile PlayerDataService and Bootstrap with durable receipt/reward ownership.
-2. Author ResourceService and ThreatService contracts.
-3. Author RewardService, ShelterService and CraftingService contracts.
-4. Complete exact map manifests and objective graphs.
-5. Resolve partial-roster and other owner-only policy decisions.
+1. Reconcile PlayerDataService, Bootstrap, EconomyService, ReceiptHandler and RewardService transaction ownership.
+2. Reconcile InventoryService atomic transaction API with CraftingService and ShelterService.
+3. Author exact map manifests, objective graphs, resource-node sets, shelter regions, recipe catalogs and threat ability catalogs.
+4. Reconcile MatchResults/ReturnToHub with MatchRecordRepository, MatchBackend and LobbyService.
+5. Resolve partial-roster/partial-return and other owner-only policy decisions.
 6. Continue dated competitor/shop/update/creator evidence collection.
 
 See:
@@ -164,3 +164,24 @@ See:
 ---
 
 AFTERLIFE — The danger is controlled by another player.
+
+
+---
+
+## 10. Continuation update — design and research expansion (2026-12-26)
+
+**Latest reviewed branch:** main  
+**Execution boundary:** Design and documentation only. No source implementation, tests, playtests, Studio execution or deployment.
+
+New proposed API contracts:
+- [[ShelterService - API Contract]] — match-local structure placement, damage, repair and protection.
+- [[CraftingService - API Contract]] — versioned recipes and idempotent atomic inventory transactions.
+- [[PlayerDataService - API Contract]] — sole profile owner, session locks, profile revisions, migration and durable profile mutations.
+- [[MatchResults and ReturnToHub - API Contract]] — canonical results, reward ordering, per-player return outcomes and recovery.
+
+New research:
+- [[2026-12-26 AFTERLIFE Platform Product and Systems Research]] — current official Roblox platform research covering discovery, horror demand, client/server security, DataStore and MemoryStore roles, reserved-server transfers, purchases, analytics and instance streaming.
+
+Repository review confirms the tree still contains no Lua/Luau source files and no Source Code directory. All service contracts remain proposals. This work expands design coverage; it does not establish an operational v1.
+
+**Next exact design tasks:** reconcile PlayerDataService with Bootstrap/EconomyService/ReceiptHandler/RewardService; add an atomic inventory transaction API to the InventoryService contract; reconcile MatchResults/ReturnToHub with MatchRecordRepository/MatchBackend/LobbyService; author both map manifests and objective graphs; author item/buildable/recipe/ability catalogs; preserve unresolved owner decisions.
