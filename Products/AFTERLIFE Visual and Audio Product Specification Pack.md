@@ -1,7 +1,7 @@
 # AFTERLIFE — Visual and Audio Product Specification Pack
 
 **Date:** 2026-12-26  
-**Status:** Implementation-ready design specifications; owner approval required before implementation.  
+**Status:** Historical detailed design pack; superseded as the current proposal authority by [[Products/AFTERLIFE Visual and Audio Product Specifications]]. Retained as a detailed supporting reference; no implementation, testing or release is authorized by this document.  
 **Scope:** The 12 existing candidates in the Visual and Audio Product Portfolio.  
 **Authority:** Existing approved AFTERLIFE design and architecture notes remain authoritative. This pack does not override them.
 

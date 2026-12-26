@@ -1,12 +1,10 @@
 # Architecture — Project 001 System Design Index
 
-**Scope:** Project 001 — the game named AFTERLIFE. This folder contains its current detailed technical architecture, integration records and source reconciliations. It is not automatically the portfolio-wide architecture for future games.
+**Scope:** Project 001 — the game named AFTERLIFE. These architecture notes, handoffs and source reconciliations are game-specific. They are not automatically the portfolio architecture for future games.
 
-Portfolio-wide reusable systems are cataloged in [[Shared Systems/README - Shared Systems Registry]]. Promote a design here only after extracting a genuinely reusable contract and recording its consumers.
+Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - Shared Systems Registry]]. Use [[API Contracts/README - API Contracts]] for service interfaces, [[AFTERLIFE - Unified Knowledge Map]] for authority/truth status and [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]] for the complete Project 001 specification route.
 
-Use [[API Contracts/README - API Contracts]] for exact service interfaces, [[AFTERLIFE - Unified Knowledge Map]] for truth status, and [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]] for the ordered Project 001 specification map.
-
-## Core architecture
+## Current design foundations
 - [[Architecture/Roblox Platform Services and Production Architecture]]
 - [[Architecture/MatchPlace Composition and Lifecycle Design]]
 - [[Architecture/Match Gameplay Integration and Readiness Contract]]
@@ -17,14 +15,45 @@ Use [[API Contracts/README - API Contracts]] for exact service interfaces, [[AFT
 - [[Architecture/Profile Lease Fencing Ordered Persistence and Shutdown Design]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
 
-## Source audits and cross-repository handoffs
+## Source-of-truth and owner-decision records
 - [[Architecture/2026-12-26 AFTERLIFE Static Source and Contract Reconciliation]]
-- [[Architecture/AFTERLIFE Cross-Repository Current State and V1 Design Handoff]]
-- [[Architecture/AFTERLIFE December 26 Source Re-Audit and V1 Design Handoff]]
 - [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]]
 - [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]
+- [[Architecture/AFTERLIFE Cross-Repository Current State and V1 Design Handoff]]
+- [[Architecture/AFTERLIFE December 26 Source Re-Audit and V1 Design Handoff]]
+- [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]]
 
-## Focused system handoffs
+## P0 source reconciliations — lifecycle, persistence and gameplay
+- [[Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction Reconciliation]]
+- [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]]
+- [[Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecycle Reconciliation]]
+- [[Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation]]
+- [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]]
+- [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]]
+- [[Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]]
+- [[Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation]]
+- [[Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]]
+- [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]]
+- [[Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]]
+- [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]]
+- [[Architecture/2026-12-26 P0-F Lobby Configuration Map Vote and MapLoader Source Drift Audit]]
+- [[Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect Source Drift Audit]]
+- [[Architecture/2026-12-26 P0-H Lobby Membership and Cross-Server Transfer Recovery Source Drift Audit]]
+- [[Architecture/2026-12-26 P0-I MatchPlace Bootstrap Event Wiring and Gameplay Admission Composition Audit]]
+- [[Architecture/2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]]
+- [[Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]]
+
+## P1/P2 design reconciliations
+- [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]]
+- [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]]
+- [[Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]]
+- [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation]]
+- [[Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations Reconciliation]]
+- [[Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]]
+- [[Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production Matrix]]
+- [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]]
+
+## Focused implementation handoffs
 - [[Architecture/AFTERLIFE Client Experience Architecture and Accessibility Handoff]]
 - [[Architecture/AFTERLIFE Combat State Individual Escape and Match Outcome Handoff]]
 - [[Architecture/AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handoff]]
@@ -35,10 +64,15 @@ Use [[API Contracts/README - API Contracts]] for exact service interfaces, [[AFT
 - [[Architecture/AFTERLIFE Resource Crafting Shelter Transaction Handoff]]
 - [[Architecture/AFTERLIFE Threat Ability Catalog and Counterplay Handoff]]
 
-## How to resolve conflicts
-- Use [[Architecture/Design Reconciliation and Owner Decisions]] for owner-only decisions.
-- Use [[AFTERLIFE - Unified Knowledge Map]] for authority and truth labels.
-- Contracts describe intended behavior; source audits describe static evidence. Neither establishes runtime behavior without execution evidence.
-- Dated P0/P1/P2 reconciliations are historical evidence snapshots. Use the newest applicable reconciliation and current contract for present design, while preserving older records.
+## How to interpret dated reconciliations
 
-Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[Games/Project 001 - AFTERLIFE/README - Project 001]] · [[API Contracts/README - API Contracts]]
+Dated P0/P1/P2 records are immutable evidence snapshots or proposed resolutions. They may be highly specific, but they do not approve owner-only choices or prove runtime behavior. For a current decision:
+1. Check the relevant owner-approved decision and current architecture foundation.
+2. Check the newest applicable source audit for committed-source facts.
+3. Check the matching API contract for intended service behavior.
+4. Resolve unresolved policy through [[Architecture/Design Reconciliation and Owner Decisions]].
+5. Preserve older audits as provenance; do not silently erase their findings.
+
+A static source reconciliation cannot claim a Studio run, test, playtest or deployment unless that evidence is explicitly recorded.
+
+Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[Games/Project 001 - AFTERLIFE/README - Project 001]] · [[API Contracts/README - API Contracts]] · [[Shared Systems/README - Shared Systems Registry]]

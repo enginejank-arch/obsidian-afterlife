@@ -105,6 +105,21 @@ This is the full topical inventory of research records. For a short decision-ori
 - [[Research/2026-12-26 AFTERLIFE Platform Product and Systems Research]]
 - [[Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications]]
 
+## 7. Additional dated evidence and research deliverables
+
+- [[Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern Audit Batch 2]]
+- [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh]]
+- [[Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]]
+- [[Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh]]
+- [[Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]]
+- [[Research/2026-12-26 Deep Research Swarm - Eight-Year Trends Visual Audio and Retention]]
+- [[Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]]
+- [[Research/AFTERLIFE Wave 1 Generated Asset Pack 01]]
+- [[Research/AFTERLIFE Wave 1 Generated Asset Pack 02 - Visual Identity and Environment Kit]]
+- [[Research/AFTERLIFE Wave 1 Generated Asset Pack 03 - Map Kits and Character Performance]]
+
+These are preserved as separate evidence refreshes, focused creator/competitor samples or first-wave production handoffs. Consult the newest applicable synthesis for current direction; retain each source for provenance rather than flattening distinct observations into one untraceable summary.
+
 ## Document precedence
 
 1. Owner-approved Project 001 decisions and current specifications.
