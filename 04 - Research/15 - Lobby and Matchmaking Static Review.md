@@ -147,4 +147,4 @@ This artifact records source observations and design requirements only. No sourc
 
 The current source contains MapVoteService.CancelVote(lobbyId), which can dispose a lobby's vote record, but the reviewed WaitingRoomServer/LobbyService lifecycle does not call it when the lobby closes. This narrows the correction: the cleanup primitive exists; lifecycle ownership and invocation are missing. A generation/serialization rule is still required to avoid racing cancellation against FinalizeVote.
 
-A source-aligned MapVoteService API contract was added at `API Contracts/MapVoteService - API Contract v1.md`.
+The existing canonical `API Contracts/MapVoteService - API Contract.md` was reconciled against current source; no duplicate contract is retained.
