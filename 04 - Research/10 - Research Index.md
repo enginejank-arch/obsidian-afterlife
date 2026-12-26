@@ -43,7 +43,7 @@ The initial audit's statement that the game repository was empty describes the a
 
 - [[15 - Lobby and Matchmaking Static Review]] — lobby/map-vote record retention, contract drift, coordinator teardown, and transfer retry-limit recovery.
 
-- [[MapVoteService - API Contract v1]] — current server-authoritative vote API, map selection, tie/no-vote behavior, and missing lobby-close cleanup hook.
+- [[MapVoteService - API Contract]] — current server-authoritative vote API, map selection, tie/no-vote behavior, and missing lobby-close cleanup hook.
 
 - [[16 - Configuration and Product Decision Static Review]] — provisional readiness, match timers, invite/rate limits, retry budgets, no-vote behavior, and place ID gates.
 
