@@ -837,3 +837,8 @@ Added [[Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Re
 ## 2026-12-26 — P0 gameplay transaction and trusted interaction continuation
 
 Added [[Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction Reconciliation]] and indexed it in [[Research/00 - Deep Research Navigation]] and [[Architecture/README - Architecture]]. This consolidates source Research/89 with the Vault InventoryService, ResourceService, CraftingService and ShelterService contracts, including atomic transactions, stable operation identities, trusted world interaction, objective event ingestion and manifest compilation. Missing gameplay modules remain missing; this is design reconciliation only.
+
+
+## 2026-12-26 — P0 MatchPlace/results/rewards/return synthesis
+
+Added [[Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecycle Reconciliation]] and indexed it in [[Research/00 - Deep Research Navigation]] and [[Architecture/README - Architecture]]. This consolidates composition/event order, readiness gates, pre-start roster loss, immutable results, durable participant reward outbox, individual escape and per-player return state. Owner policies remain pending. No source code, tests, Studio execution or playtests were performed.
