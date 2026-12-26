@@ -196,3 +196,25 @@ Recommended order: terminal outcome → immutable result finalized/persisted →
 QueuedDurably is not equivalent to Applied. A participant-facing summary must distinguish an owed/pending grant from a profile balance update. Return may proceed only when result and reward obligations are durably recoverable under the approved policy. A disconnected player is not dropped from the result roster or grant obligation. See [[Disconnected Reward Outbox and Profile Reconciliation Design]].
 
 MatchResultsService, ReturnToHubCoordinator and RewardOutboxRepository remain proposed modules; no source implementation or verification occurred. Owner approval remains required for partial return, fallback destination, retention and shutdown policies.
+
+
+---
+
+## Reward completeness and roster-loss result addendum — proposed revision 1.1
+
+A finalized result is based on the locked durable roster revision, not only players still connected at resolution time. Every roster member receives a participant outcome state, including disconnected, never-admitted, departed-before-start and departed-during-match categories where applicable.
+
+Reward obligations are derived from the immutable result and include all participants whose eligibility rules permit a grant. Disconnection changes delivery state, not whether the participant existed in the result.
+
+Required ordering:
+1. Freeze the authoritative roster/result inputs.
+2. Finalize immutable ResultId and ResultRevision.
+3. Create every eligible GrantId envelope with payload fingerprint.
+4. Confirm all envelopes are durably queued or preserve a recoverable partial queue state.
+5. Apply profile grants only through valid lease-owned sessions.
+6. Begin return under the approved policy without deleting pending rewards.
+7. Retain unresolved grant and return references for recovery.
+
+Pre-start roster loss freezes match start. Recommended conservative default is to abort and return the locked roster; a reduced-roster continuation requires a new durable roster revision before match initialization. Never silently drop a departed player from the result or reward obligation.
+
+A reward batch is not complete merely because connected participants were granted. QueuedDurably and Applied remain distinct statuses.
