@@ -66,3 +66,23 @@ Monetization guardrails: no paid combat advantage, no pay-to-win threat abilitie
 ## Promotion rule
 
 An idea moves from this vault into implementation only when its player-facing purpose, exploit surface, server ownership, data impact, monetization impact, accessibility impact, and dependencies are written down. Keep the idea here if it is not ready.
+
+
+## New ideas surfaced during foundation implementation
+
+- **Transfer recovery console:** A server-authorized operator view for pending/partial transfer records, including exact roster, arrival, failure, and retry status. Never expose StartToken or ReservedServerId to clients.
+- **Partial-arrival rescue:** Retry only confirmed non-arrived players into the same reserved server; never replay a full roster after a partial arrival.
+- **Profile session handoff:** A controlled lease handoff protocol between LobbyPlace and MatchPlace that reduces profile-lock wait during teleport.
+- **Profile migration registry:** Versioned, one-way migration modules with rollback notes and an operator-visible migration status.
+- **Purchase reconciliation dashboard:** Surface unknown ProductIds, NotProcessedYet age, PurchaseId grant status, and catalog mismatches without exposing receipt secrets.
+- **Entitlement reconciliation:** Periodically compare server-side gamepass ownership with applied cosmetic/perk entitlements.
+- **Progression seasons:** Optional seasonal cosmetic/achievement tracks that never reset essential account ownership or survival capability.
+- **Objective interaction adapters:** Reusable server-side distance, line-of-sight, tool, cooldown, and action-token validation before ObjectiveService receives progress.
+- **Map content validator:** An editor/CI utility that validates every map template's spawn markers, objective graph, resource markers, shelter zones, and required threat-specific objects before publishing.
+- **Map performance budgets:** Per-map budgets for parts, scripts, streaming regions, physics assemblies, and replicated effects.
+- **Threat disconnect recovery:** A documented grace/rejoin window and a no-duplicate role assignment rule before selecting AI fallback or ending the match.
+- **Reward anti-farming model:** Match participation, contribution, AFK, disconnect, and repeat-party signals that protect the economy without rewarding selfish play.
+- **Cosmetic entitlement portability:** A single server-owned entitlement catalog shared by lobby, match, and future social places.
+- **Transaction ledger compaction:** A safe way to bound profile size while preserving receipt/reward idempotency and auditability.
+
+These are deferred concepts, not approved V1 requirements. The current code establishes interfaces for several of them but does not imply the features are shipped.
