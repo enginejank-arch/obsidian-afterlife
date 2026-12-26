@@ -158,3 +158,8 @@ Additional P0 findings from direct source review:
 Official Discovery and Replay sources were refreshed. Long-term per-user return and value signals reinforce the need for first-session role clarity and intentional co-play; horror search interest is a platform-level trend only.
 
 No implementation, tests, Studio execution, playtests or deployment occurred.
+
+
+## 9. Gameplay transaction ownership follow-up — 2026-12-26
+
+[[Gameplay Transaction Ownership and Idempotency Design]] adds a cross-domain operation model covering node claims, atomic inventory changes, recipe crafting, shelter placement/repair, objective event ingestion and persistent reward/receipt separation. This is a design reconciliation layer; the individual contracts still need exact tuple/state alignment. No source implementation or verification occurred.
