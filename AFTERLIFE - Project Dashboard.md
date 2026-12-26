@@ -401,3 +401,8 @@ The next work remains design-only: close the P0 persistence and result/reward/re
 ## 22. Resource, crafting and shelter transaction integration
 
 [[Architecture/AFTERLIFE Resource Crafting Shelter Transaction Handoff]] records the aligned InventoryService transaction handoffs. ResourceService claims a node generation then grants once; CraftingService atomically commits inputs/outputs; ShelterService consumes one BuildableKit and uses linked compensation only after definitive failure. Updated ResourceService, CraftingService, ShelterService and InventoryService API contracts. Source companion: [Research/57](https://github.com/enginejank-arch/Afterlife/blob/main/Research/57%20-%20AFTERLIFE%20Resource%20Crafting%20Shelter%20Atomic%20Transaction%20Integration%20Design.md).
+
+
+## 23. Threat ability and counterplay design
+
+[[Architecture/AFTERLIFE Threat Ability Catalog and Counterplay Handoff]] and [[API Contracts/ThreatService - API Contract]] now include candidate DisasterController/Warden kits with readable telegraphs, counterplay, accessibility parity and anti-snowball rules. Source companion: [Research/58](https://github.com/enginejank-arch/Afterlife/blob/main/Research/58%20-%20AFTERLIFE%20Threat%20Ability%20Catalog%20and%20Counterplay%20Design.md). Numeric balance, effects and assets remain unapproved.
