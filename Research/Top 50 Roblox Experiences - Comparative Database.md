@@ -1,0 +1,93 @@
+# Top 50 Roblox Experiences - Comparative Database
+**Coverage:** 2019–2026  
+**Method:** Curated cross-era sample of influential, high-visibility experiences. It is not a single official all-time ranking. Titles are grouped by market learning value; the list includes historical hits and recent breakouts.
+
+## How to read the data
+- **Loop:** the repeatable player action sequence.
+- **Cadence:** broad public update pattern, not a guaranteed schedule.
+- **Monetization:** known or common visible patterns; exact catalog and conversion are often private.
+- **Social:** player-to-player interaction that strengthens the experience.
+- **Creator coverage:** typical video formats and why creators cover it.
+- **Retention signals:** observable design features that plausibly support return play. These are not private D1/D7/D30 data.
+
+| # | Experience | Core loop | Update cadence / live ops | Monetization pattern | Social mechanics | Creator coverage | Observable retention signals |
+|---:|---|---|---|---|---|---|---|
+| 1 | Adopt Me! | Hatch, raise, collect, trade pets; decorate homes | Frequent events, seasonal drops, balance/content updates | Paid currency/items, passes, premium convenience, limited cosmetics | Trading, family roleplay, friend visits | Pet reveals, trades, value guides, event openings | Collection gaps, pet aging, events, trading network |
+| 2 | Brookhaven RP | Spawn into a town, roleplay, explore, use homes/vehicles | Frequent content additions and themed updates | Game passes, premium roleplay items, vehicles/homes | Open social roleplay, groups, friend sessions | Roleplay stories, secrets, house tours | Persistent social sandbox, identity, low-friction re-entry |
+| 3 | Blox Fruits | Fight, quest, level, collect fruits, master builds | Major content updates with smaller balance/event changes | Game passes, repeatable products, boosts, spins | Trading, crews, PvP, bosses | Tier lists, fruit showcases, grinding guides | Long progression ladder, mastery, collection, social status |
+| 4 | Murder Mystery 2 | Round-based hidden-role deduction and survival | Periodic seasonal events, maps, items | Cosmetic/weapon crates, passes, trading economy | Friends play roles, trading, server social | Clutch rounds, trading, inventory showcases | Fast rounds, social deduction, collection |
+| 5 | Grow a Garden | Plant, wait, harvest, sell/reinvest, collect variants | Frequent event and item updates during peak lifecycle | Seeds/items, boosts, game passes or convenience products | Visiting gardens, trading/gifting, shared event play | Huge harvests, rare mutations, progress flex | Idle growth, timers, collection, social comparison |
+| 6 | Steal a Brainrot | Acquire characters, generate income, steal/defend, upgrade | Rapid live updates and creator-visible events | Game passes, products, boosts, limited content | Stealing, base raids, alliances, rivalry | Reactions, thefts, rare finds, admin events | Risk/reward, social conflict, collection, escalating income |
+| 7 | 99 Nights in the Forest | Gather, craft, build camp, survive nights, rescue objectives | Content updates, new threats/items, events | Passes, revives, boosts, optional convenience | Co-op roles, shared base, rescue teamwork | Survival runs, scary encounters, challenge videos | Night escalation, team dependency, unlocks, run variation |
+| 8 | DOORS | Explore rooms, solve encounters, survive entities | New floors, entities, modifiers, events | Revives, boosts, cosmetics or optional products | Co-op survival, shared reactions | Reactions, lore, entity guides, speedruns | Randomized encounters, mastery, lore, replay runs |
+| 9 | Dress to Impress | Theme prompt, style outfit, runway, vote | Frequent themed updates, codes, seasonal items | Game passes, VIP access, cosmetics, currency | Voting, social fashion, friend lobbies | Outfit challenges, codes, tier lists | Self-expression, rotating themes, collection, social feedback |
+| 10 | Fisch | Fish, sell, upgrade gear, discover species/areas | Frequent content drops and event rotations | Game passes, rods/boosts, convenience | Cooperative exploration, collection comparison | Rare catches, progression guides, secrets | Completion index, rare spawns, zones, upgrades |
+| 11 | Jailbreak | Rob, escape, pursue, earn cash, unlock vehicles | Regular seasonal/feature updates historically | Game passes, premium vehicles/cosmetics, products | Cops vs criminals, crews, races | Heists, escapes, vehicle showcases | Skill mastery, collection, seasonal progression |
+| 12 | Royale High | Roleplay, attend activities, earn currency, collect fashion | Seasonal realms, events, item rotations | Paid currency, passes, cosmetics | Roleplay, trading, friend groups | Outfit tours, trading, secrets | Fashion collection, seasonal items, identity |
+| 13 | Tower of Hell | Climb randomized obstacle tower under time pressure | Map/tower rotations and periodic changes | Cosmetic effects, skips/convenience | Race, spectate, compete with friends | Speedruns, fails, skill challenges | Mastery, short repeat attempts, social competition |
+| 14 | BedWars | Gather resources, defend bed, upgrade, eliminate teams | Frequent balance, maps, kits, modes, seasons | Kits, passes, cosmetics, products | Teams, parties, clans, ranked play | Clutches, strategies, kit tests | Ranked goals, skill mastery, team dependency |
+| 15 | Piggy | Solve puzzles, evade threat, unlock chapters/lore | Chapter releases and event content | Skins, traps, cosmetics, optional products | Co-op puzzle solving, role assignment | Lore theories, endings, walkthroughs | Narrative cliffhangers, collectibles, chapter completion |
+| 16 | MeepCity | Socialize, decorate home, collect pets, play minigames | Event and cosmetic updates, less rapid in later years | Currency, home/pet/cosmetic items | Parties, home visits, friend hangouts | Roleplay, house tours, nostalgia | Social graph, home identity, collections |
+| 17 | Welcome to Bloxburg | Work, earn, build, roleplay, decorate | Regular feature updates and seasonal content | Paid access historically; in-game currency and game passes | Neighborhood roleplay, build sharing | Build tutorials, house tours, speed builds | Creative projects, skill levels, home investment |
+| 18 | Work at a Pizza Place | Take a job, serve customers, earn, upgrade home | Occasional updates and long-lived stable loop | Game passes, home/furniture/currency items | Cooperative jobs, roleplay, house visits | Nostalgia, roleplay, challenge runs | Job rotation, home progression, social play |
+| 19 | Natural Disaster Survival | Survive a random environmental hazard | Low cadence, durable core loop | Survival-related products, cosmetics | Shared survival and spectator antics | Funny fails, survival challenges | Randomness, fast rounds, repeat attempts |
+| 20 | Arsenal | Fast arcade shooter rounds, earn cosmetics, improve skill | Frequent maps, modes, weapons, seasonal updates | Skins, passes, products, cosmetics | Teams, competition, leaderboards | Highlights, trick shots, skill clips | Skill mastery, short rounds, cosmetic chase |
+| 21 | RIVALS | Competitive FPS duels/teams, rank and improve | Frequent weapon/map/balance updates | Cosmetics, passes, products | Party queues, ranked competition | Aim clips, loadouts, challenge videos | Ranked ladder, skill improvement, repeat matches |
+| 22 | Blade Ball | Time a deflection, survive escalating speed, win | Frequent abilities, maps, events, seasonal updates | Ability access, cosmetics, passes, products | Competitive lobbies, friend duels | Clutches, reaction clips, ability showcases | Skill ceiling, short rounds, collection |
+| 23 | Evade | Run from threats, rescue teammates, survive rounds | New maps, threats, items, events | Cosmetics, boosts, products | Revives, team rescue, group chaos | Funny fails, chase clips, challenge runs | Co-op dependency, randomized threat, short rounds |
+| 24 | Rainbow Friends | Complete chapter objectives while avoiding monsters | Chapter/event releases | Skins, products, cosmetics | Co-op story play | Reactions, lore, character videos | Chapter progression, mystery, group reactions |
+| 25 | The Mimic | Explore horror chapters, solve puzzles, evade entities | Episodic chapters and seasonal content | Optional products, cosmetics/boosts | Co-op horror and shared discovery | Lore, jump scares, walkthroughs | Narrative, secrets, mastery, chapter releases |
+| 26 | The Strongest Battlegrounds | Fight in arena, master moves, win duels | Ability, map, animation and balance updates | Cosmetic/emote/kill effect products, private servers | Duels, friend lobbies, spectators | Combos, skill clips, character showcases | Skill mastery, social rivalry, new techniques |
+| 27 | Shindo Life | Spin abilities, train, quest, fight bosses/PvP | Major content and balance drops | Spins, boosts, passes, convenience | Clans, PvP, trading-like community exchange | Build guides, rare ability showcases | Random collection, power growth, mastery |
+| 28 | All Star Tower Defense | Place units, defend waves, summon/upgrade roster | Banner rotations, units, events, modes | Summons, currency, boosts, passes | Co-op raids, trading/community meta | Tier lists, team builds, update codes | Roster collection, power optimization, event cycles |
+| 29 | Tower Defense Simulator | Build towers, survive waves, unlock units | New towers, maps, modes, seasonal events | Passes, cosmetics, products, boosts | Co-op teams, strategy, leaderboards | Solo challenges, loadout guides | Difficulty ladder, unit collection, team coordination |
+| 30 | Pet Simulator X / 99 | Hatch pets, break objects, earn currency, unlock zones | Frequent eggs, worlds, events, trading changes | Eggs, boosts, passes, premium currency | Trading, collection flex, parties | Huge hatches, value lists, progression | Collection completion, rarity, upgrade treadmill |
+| 31 | Anime Adventures | Summon units, build teams, clear stages/waves | Banner and event rotations, new units/maps | Summons, boosts, passes | Co-op raids, team strategy | Tier lists, banner pulls, guides | Unit collection, team optimization, timed events |
+| 32 | Anime Defenders | Summon anime units, defend waves, evolve units | Frequent banners, units, modes, events | Summons, boosts, passes, convenience | Trading/community meta, co-op | Unit rankings, update showcases | Collection, evolution, event timers |
+| 33 | Blue Lock: Rivals | Play soccer roles, use abilities, score, improve build | New styles, abilities, balance, events | Spins, passes, cosmetics/products | Team matches, rivalries, clips | Build showcases, goals, tier lists | Competitive mastery, unlocks, social teams |
+| 34 | Fisch-adjacent fishing/collection titles | Explore, cast, collect species, upgrade tools | Seasonal fish, locations, quests | Rods, boosts, cosmetics | Collection comparison, cooperative discovery | Rare catches, secret guides | Completion index, rare encounters, zone unlocks |
+| 35 | Dandy's World | Co-op exploration, complete tasks, evade enemies, unlock characters | New characters, floors, events | Character/cosmetic products, optional boosts | Team roles, revive/help, friend groups | Lore, character tier lists, challenge runs | Run variety, character collection, escalating floors |
+| 36 | Forsaken | Asymmetric survival rounds, complete objectives, evade killer | Characters, maps, balance and event drops | Skins, cosmetics, optional products | Team coordination, killer/survivor rivalry | Gameplay reactions, tier lists, lore | Match variety, mastery, character collection |
+| 37 | The Forge | Mine, gather resources, craft gear, fight/progress | New zones, recipes, items, balance | Boosts, passes, convenience products | Trading/social progression | Crafting routes, rare drops, builds | Crafting goals, gear chase, resource loops |
+| 38 | Fisch / fishing simulator archetype | Cast, wait, catch, sell, upgrade, complete index | Regular species/zone/event additions in leading titles | Tools, boosts, convenience, cosmetics | Social discovery, catch flex | Rare fish hunts, progression | Collection completion, discovery, upgrade goals |
+| 39 | Escape Tsunami for Brainrots! | Run from hazard, collect meme units, upgrade base | Rapid event/item rotations | Passes, boosts, products | Racing, stealing/competition, group runs | Reaction clips, rare unit hunts | Escalating danger, collection, repeatable runs |
+| 40 | Steal An Egg | Collect/steal eggs, hatch, build collection/base | Frequent content drops and live events | Products, boosts, passes, limited collection | Stealing, defending, trading/competition | Rare egg reveals, raids, challenge clips | Collection, risk, social rivalry, live event return |
+| 41 | Pet Catchers / pet collector archetype | Capture, train, evolve, explore zones | New worlds, pets, events | Passes, boosts, eggs/items | Trading, co-op, collection flex | Rare pet showcases, guides | Completion goals, rarity, progression |
+| 42 | Murderers VS Sheriffs | Round-based role assignment, investigate, shoot/evade | Weapon/maps/seasonal content | Cosmetics, passes, products | Social deduction, teams, rivalry | Clutches, funny betrayals, role reactions | Fast rounds, role variation, social play |
+| 43 | Hypershot | Competitive FPS rounds, master weapons/maps | Balance and content updates | Cosmetics, passes, products | Parties, team competition | Aim clips, weapon guides | Skill ceiling, ranked goals, short matches |
+| 44 | +1 Speed / escape obby archetype | Repeat movement upgrades, clear obstacle stages | Frequent stage/boost additions in viral variants | Boosts, passes, skips, products | Race, compare progress, friend challenge | Fast progression, funny fails | Visible number growth, stage completion, social race |
+| 45 | Work at a Restaurant / restaurant tycoon archetype | Serve, manage, expand, decorate | New items, recipes, seasonal additions | Game passes, boosts, decor | Cooperative roles, visiting builds | Build tours, challenge runs | Business expansion, creative investment |
+| 46 | Theme Park Tycoon 2 | Build park, attract guests, earn, expand | Feature and item updates at measured cadence | Passes, decor, optional convenience | Visit/share parks, collaborative building | Build showcases, tutorials | Long creative projects, social recognition |
+| 47 | Build A Boat For Treasure | Build contraption, launch, survive, earn, improve | Occasional parts/events | Game passes, building parts, boosts | Collaborative building, races | Physics contraptions, challenge videos | Creative experimentation, unlocks, shared builds |
+| 48 | Mad City | Crime/heist, police pursuit, earn, unlock vehicles | Periodic seasons and feature updates | Passes, vehicles, cosmetics | Cops/criminals, crews, races | Heists, vehicle showcases, updates | Role choice, collection, competitive pursuits |
+| 49 | Epic Minigames | Rotate through quick minigames, score, unlock cosmetics | New minigames and seasonal content | Cosmetics, passes, products | Party play, leaderboards, spectating | Funny rounds, challenges | Variety, short rounds, social competition |
+| 50 | Survive the Killer! | Survive/escape killer, rescue, collect, unlock | Maps, killers, events, cosmetics | Skins, passes, boosts, products | Co-op rescue, killer/survivor roles | Clutch escapes, scary/funny moments | Role variety, collection, round replay |
+
+## Comparative patterns
+
+### Core loop families
+- **Collect → upgrade → unlock:** pets, anime units, fish, gear, eggs.
+- **Social sandbox → identity → roleplay:** Brookhaven, MeepCity, Royale High, Bloxburg.
+- **Round → skill → rank:** BedWars, Arsenal, RIVALS, Blade Ball.
+- **Explore → threat → survive → reveal:** DOORS, Piggy, The Mimic, 99 Nights.
+- **Build → earn → expand:** tycoons, parks, restaurants, homes.
+- **Meme hook → social conflict → collection:** Steal a Brainrot, Steal An Egg, related viral titles.
+
+### Cadence lessons
+- Fast-moving hits often use weekly or more frequent events during growth periods, but exact cadence varies.
+- Durable live services balance small tuning/content drops with larger seasonal or feature releases.
+- The sustainable target is not "update every day"; it is a predictable rhythm that the team can maintain without shipping broken content.
+
+### Monetization lessons
+- Strong recurring purchase categories: cosmetic identity, optional convenience, repeatable consumables, collection acceleration, private/social access, and seasonal content.
+- Game passes fit permanent one-time benefits; Developer Products fit repeat purchases.
+- Avoid selling competitive power that invalidates skill, teamwork, or earned progression.
+- Price and conversion data are not publicly available for most titles; do not reverse-engineer revenue from visible shop prices alone.
+
+### Social and creator lessons
+- Social features create retention when they change what players can do together, not merely when a friend list exists.
+- Trading increases social network value but requires scarcity clarity, anti-scam protections, and economic sinks.
+- Creator-friendly moments include reveals, near misses, reversals, rare drops, funny failures, team saves, and visible transformations.
+
+## Confidence and limitations
+The loop and genre are generally observable. Exact update frequency, shop inventory, creator coverage volume, and retention are dynamic and must be rechecked per title. This table is a strategic baseline, not a claim that every listed experience has the same current popularity or exact monetization catalog.
