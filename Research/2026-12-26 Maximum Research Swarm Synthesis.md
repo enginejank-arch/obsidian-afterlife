@@ -113,3 +113,10 @@ The retention atlas now includes a Roblox-native interpretation example (Creator
 A new official-source refresh documents Roblox's June 2026 expansion of Recommended for You measurement from 7 to 28 days, the published hierarchy of discovery signals, and the October 12, 2026 measurement-pipeline change. The retention plan now includes a platform measurement-break annotation, event taxonomy, diagnosis matrix and experiment discipline. See [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]].
 
 Research caution: do not equate session length with enjoyment, do not optimize for opaque algorithm weights at the expense of player trust, and do not treat platform-wide measurement changes as game-specific performance changes.
+
+
+## Productization workstream — visual/audio research promoted to proposals
+
+Created [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] in the Products folder. It promotes 8 visual-forward and 4 audio-forward product candidates from the research libraries into a product-shaped proposal layer, with selection rationale, asset briefs, QA gates, analytics requirements and catalog schema mapping.
+
+The proposal layer is deliberately not a live catalog: no Roblox product IDs, prices, grants, uploaded assets or publication were created. It preserves the proposed cosmetic-only/no-paid-competitive-advantage boundary and requires explicit owner approval before monetization or implementation.
