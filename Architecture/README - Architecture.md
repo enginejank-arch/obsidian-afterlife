@@ -59,3 +59,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P1 client, shared protocol, HUD and accessibility — 26 December 2026
 - [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] — screen/state architecture, shared remote protocol, HUD hierarchy, accessibility and audio/animation integration. Proposed design only.
+
+
+## P1 monetization, analytics, privacy and operations — 26 December 2026
+- [[Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations Reconciliation]] — product/receipt governance, analytics, retention, privacy and incident operations. Design proposal only.
