@@ -207,3 +207,20 @@ Roblox documents that a receipt callback can run on two servers concurrently and
 Roblox also documents BindReceiptHandler as an alternative to ProcessReceipt. Keep one logical receipt authority; do not register duplicate handlers for the same ProductId. Any migration must explicitly define filtered/catch-all routing and fallback behavior.
 
 Source: https://create.roblox.com/docs/reference/engine/classes/MarketplaceService and https://create.roblox.com/docs/production/monetization/passes
+
+
+---
+
+## Receipt fingerprint, profile queue and callback ownership reconciliation — proposed revision 1.1
+
+**Status:** Proposed; owner approval pending.
+
+Current source MonetizationService is the sole ProcessReceipt owner and conservatively returns NotProcessedYet until PlayerDataService.GrantPurchase reports success. Its profile receipt tombstone currently records PurchaseId/ProductId/GrantedAt only; it lacks CatalogVersion, GrantDefinitionVersion and canonical PayloadFingerprint.
+
+The target receipt envelope includes PurchaseId, ProductId, ProductKey, CatalogVersion, GrantDefinitionVersion, canonical GrantPayload/PayloadFingerprint, GrantStatus, timestamp and applied ProfileRevision. The grant and tombstone are committed in one PlayerDataService profile-key transaction under the current LeaseToken/LeaseGeneration and per-user FIFO queue.
+
+Same PurchaseId/same fingerprint returns AlreadyApplied. Same PurchaseId with changed ProductId/catalog/grant fingerprint returns Conflict and support recovery. ProcessReceipt returns PurchaseGranted only after durable benefit confirmation; unknown, pending, unavailable or uncertain outcomes remain NotProcessedYet.
+
+Use exactly one receipt registration model per server process. ProcessReceipt and BindReceiptHandler must not create duplicate grant paths for the same ProductId. The catalog remains empty until real Creator Hub IDs and approved grant definitions exist.
+
+See [[../Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation]].
