@@ -64,3 +64,5 @@ The initial audit's statement that the game repository was empty describes the a
 - [[24 - Match Initialization and Shutdown Fencing Static Review]] — stale initialization after Destroy, runtime startup cancellation, profile worker identity, and bounded shutdown lease-release reporting.
 
 - [[25 - Retry Lease Clock Semantics and Recovery Ownership Static Review]] — UpdateAsync retry-lease clock capture, per-user fencing token requirements, and transfer retry recovery semantics.
+
+- [[26 - Profile Worker and Role Selection Fencing Static Review]] — stale profile workers, JobId-only renew/release ownership, role-claim fencing, and two-key recovery reconciliation.
