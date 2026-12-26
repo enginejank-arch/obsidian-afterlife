@@ -349,3 +349,12 @@ Both map drafts pin candidate objective IDs/dependencies, regions, resources, sh
 ## Final objective vs individual escape semantics — 2026-12-26
 
 Research/91 manifests now explicitly mark the final objective as extraction readiness only. The legacy MapLoader/ObjectiveService IsFinalEscape attribute is a compatibility projection, not proof that any player escaped. Individual escape must be committed per UserId by EscapeCoordinator -> SurvivorStateService. The current source still exposes one FinalEscapeComplete/SurvivorEscapeComplete boolean; this is a known source/contract mismatch and both map YAML drafts remain runtimeReady=false until the source contract is reconciled.
+
+
+---
+
+## Map encounter beat sheets — Research/98 — 2026-12-26
+
+Source Design/Maps/ForgottenValley-EncounterFlow.md and HollowForest-EncounterFlow.md define phase-by-phase V1 encounter flow. Forgotten Valley: Restore Power + Clear Evacuation Route -> Restore Communications -> Stage Evacuation -> extraction readiness -> individual escapes. Hollow Forest: Discover Access -> Restore Facility -> Prepare Extraction -> Activate Extraction -> readiness -> individual escapes.
+
+Optional objectives do not gate escape. Each threat ability has a telegraph, counterplay and hard route-preservation constraint. Resource/shelter regions are assigned; all numeric tuning, coordinates, assets and extraction fiction remain TBD.
