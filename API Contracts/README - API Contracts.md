@@ -64,3 +64,11 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 - [[MatchRecordRepository - API Contract]] — proposed 1.1 compatibility-preserving Phase A extraction and internal repository API.
 - [[MatchArrivalService - API Contract]] — proposed 1.1 facade-only dependency; no direct repository access.
 - [[../Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] — cross-contract reconciliation and unresolved owner decisions.
+
+
+## P0-A exact transfer tuple addenda — 26 December 2026
+- [[MatchBackend - API Contract..]] — proposed 1.3 aggregate transfer and facade tuple semantics.
+- [[MatchCoordinator - API Contract]] — proposed 1.2 explicit handling of Partial, LaunchUnknown, FailedAll and RecoveryRequired.
+- [[MatchArrivalService - API Contract]] — proposed 1.2 attempt-scoped arrival envelope and separate roster/profile/runtime readiness milestones.
+- [[MatchRecordRepository - API Contract]] — proposed 1.2 monotonic per-player attempt/arrival transitions.
+- [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] — detailed source and API alignment.
