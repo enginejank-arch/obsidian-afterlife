@@ -278,3 +278,69 @@ Additional corrections:
 - Map manifests, exact map content hierarchy and MapLoader readiness acknowledgements remain to be authored.
 - MatchService's dependency and readiness interface to ObjectiveService, ResourceService, ThreatService, RewardService and return-to-hub coordination still needs reconciliation.
 - Partial-roster start/recovery policy remains an owner decision.
+
+
+---
+
+## 12. Continuation update — gameplay readiness and economy contract pass
+
+**Updated:** 2026-12-26  
+**Repository:** enginejank-arch/obsidian-afterlife, main  
+**Work performed:** Direct repository review and design-contract authoring only.
+
+### New artifacts
+
+- [[Match Gameplay Integration and Readiness Contract]] defines single-owner service boundaries, dependency direction, immutable match context, revision-bound readiness acknowledgements, match phase gates, resource/crafting/shelter/threat/objective invariants, failure recovery and future ideas.
+- [[EconomyService and ReceiptHandler - API Contract]] defines cosmetic-first monetization, catalog governance, a singleton receipt owner, durable PurchaseId idempotency, pass entitlement checks, currency ledger rules, analytics and support boundaries.
+
+### Repository findings
+
+- The repository has contracts for ObjectiveService and InventoryService.
+- The reviewed tree does not contain ResourceService, ThreatService, RewardService, ShelterService, CraftingService, EconomyService or a dedicated return-to-hub contract.
+- The Source Code directory is still absent from the reviewed repository tree. Contract documents are not implementation.
+- The research folder already contains large visual/audio idea libraries and 2019–2026 trend, competitor and retention material. Continue by adding sourced, dated evidence and AFTERLIFE-specific decisions rather than duplicating existing idea counts.
+
+### New technical decisions proposed, not owner-approved
+
+- MatchService remains the only match phase state-machine owner.
+- Domain services expose revision-bound readiness acknowledgements; a stale Ready response cannot unlock Preparation.
+- A shared immutable match context binds MatchId, TransferId, MapId/MapVersion, config version and roster revision.
+- Resource claims, inventory grants, crafting costs, shelter placement and reward grants require explicit idempotency/compensation boundaries.
+- Purchase receipts and match-earned rewards use separate idempotency namespaces.
+- V1 monetization should emphasize identity and expression, not competitive power.
+
+### Official Roblox documentation research added
+
+- Analytics and retention/engagement/monetization overview: https://create.roblox.com/docs/production/analytics
+- Monetization metrics: https://create.roblox.com/docs/production/analytics/monetization
+- Developer product receipt guidance: https://create.roblox.com/docs/production/monetization/developer-products
+- Passes: https://create.roblox.com/docs/production/monetization/passes
+- Subscriptions: https://create.roblox.com/docs/production/monetization/subscriptions
+- Server-side economy events: https://create.roblox.com/docs/production/analytics/economy-events
+- Durable data stores: https://create.roblox.com/docs/cloud-services/data-stores
+
+Creator Analytics distinguishes D1/D7/D30 retention, session time, payer conversion and ARPPU; Roblox economy events model currency sources and sinks. These are future instrumentation requirements, not current AFTERLIFE measurements. Public competitor activity remains a proxy and cannot be labeled private cohort retention.
+
+### Next design queue
+
+1. Reconcile PlayerDataService, Bootstrap and ReceiptHandler ownership.
+2. Author ResourceService and ThreatService contracts.
+3. Author RewardService, ShelterService and CraftingService contracts.
+4. Complete map manifests and objective graphs for both maps.
+5. Define match result persistence and return-to-hub recovery.
+6. Reconcile LobbyService/MatchRecordRepository identity and unresolved transfer policy.
+7. Continue dated catalog, update-history and creator-source collection.
+
+### Owner decisions still open
+
+- Closed lobby record retention.
+- Notification queue shutdown policy.
+- Confirmation of empty Open lobby closure.
+- Partial-roster wait/reduced-roster/recovery policy.
+- Durable match record retention and archival.
+- Actual PlaceIds and secure published-place configuration.
+- V1 product catalog, pricing, refunds and private-server scope.
+
+### Execution boundary
+
+No Lua source implementation, Studio execution, tests, playtests or deployment occurred. No operational or monetization readiness is claimed.
