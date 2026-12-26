@@ -5,11 +5,16 @@
 ## Identity
 - **ID:** {{DOMAIN-###}}
 - **Domain / subdomain:** {{Audio / UI / HUD / Animation / Model / Visual / System}}
-- **Status:** Idea / Research / Candidate / Specification / Prototype / Owner-approved / Integrated / Verified / Released
+- **Scope:** Project 001 / Shared-system candidate / Portfolio-wide / Other game
+- **Status:** Idea / Research / Candidate / Specification / Prototype / Owner-approved / Integrated / Verified / Released / Rejected / Superseded
+- **Version:** {{version or N/A}}
 - **Priority:** P0 / P1 / P2 / Unranked
 - **Created:** YYYY-MM-DD
+- **Last reviewed:** YYYY-MM-DD
+- **Owner / authority:** {{role or person}}
 - **Owner decision:** Pending / Approved / Rejected / Not requested
 - **Canonical folder:** {{path}}
+- **Supersedes / superseded by:** {{link or None}}
 
 ## Purpose
 - **Player problem or need:**
@@ -23,9 +28,11 @@
 - **Privacy and fairness:**
 - **Performance / platform constraints:**
 - **Asset provenance / license:**
+- **Shared-system adoption mode (if applicable):** Candidate / Adopt / Configure / Extend / Decline
 
 ## Acceptance criteria
-- [ ] Clear purpose and scope
+- [ ] Scope, status, authority and version recorded
+- [ ] Clear purpose and lifecycle stage
 - [ ] Dependencies and ownership recorded
 - [ ] Accessibility/fairness/privacy requirements recorded
 - [ ] Evidence and source links attached
@@ -35,8 +42,8 @@
 ## Evidence and links
 - **Research:**
 - **Design specification:**
-- **Code prototype:**
-- **Asset files:**
+- **Code prototype / source repository path:**
+- **Asset files and stable IDs:**
 - **Related IDs:**
 
 ## Open questions / blockers

@@ -37,7 +37,7 @@ Every new substantive document should declare scope, status, canonical subject, 
 - Art, audio, client experience, products and generated asset briefs retain domain indexes; these are Project 001-scoped unless explicitly promoted.
 - [[Shared Systems/README - Shared Systems Registry]] is the only registry for promoted cross-game systems.
 - [[Research/00 - Deep Research Navigation]] is the short research entry point; [[Research/00 - Research Library Index]] is the full topical inventory.
-- [[Templates/Production Item Template]] is the starting point for new production records.
+- [[Templates/README - Templates]] is the entry point for general knowledge and production-record templates.
 - [[Always follow this rule no matter what]] is a preserved owner-authored operating instruction. Do not delete or rewrite it; clarify conflicts through human review.
 
 ## Project 001 and source boundary
