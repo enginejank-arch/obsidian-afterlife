@@ -578,3 +578,14 @@ RecordArrival persists an attempt-scoped arrival envelope and returns Accepted/D
 TeleportInitFailed must be correlated with its TeleportOptions argument and exact per-player attempt identity. Stale events are diagnostic-only. A thrown TeleportAsync or failed DataStore response remains uncertain until durable evidence resolves it.
 
 See [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] for the full tuple proposal and source gaps.
+
+
+---
+
+## Source reconciliation addendum — 2026-12-26
+
+Current source stores one transfer record per LobbyId in AFTERLIFE_MatchTransfers_v1 (L_<LobbyId>) with schema Version=1, MatchId, StartToken, ReservedServerId, MapId, roster, arrivals, failures, retry leases and launch attempts. Launch claims Prepared/NotLaunched as LaunchRequested before TeleportAsync. ReconcileTransfer treats LaunchRequested as Pending; RetryFailedPlayers only accepts Launched/Pending. There is no lease/owner-generation protocol to recover a crashed LaunchRequested claimant safely. Do not reset this state on timeout alone because transport may already have occurred. This is a blocking recovery gap.
+
+Additional source gaps: no schema migration dispatch, MapVersion/content hash, immutable attempt history, durable retry owner fencing, global pending-record index, or explicit terminal per-player transfer states. TeleportInitFailed correlation is process-local through _activeByUserId. RetryLimitReached can leave other participants unresolved. A post-TeleportAsync persistence failure can also leave LaunchRequested ambiguous.
+
+Target design requires a safe transport invocation journal, durable startup reconciliation, per-player transfer ledger, owner/generation-fenced leases, and explicit partial/retry-exhaustion/operator-resolution policies. Preserve the current record schema until migration is approved; do not invent a timeout recovery.
