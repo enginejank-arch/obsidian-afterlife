@@ -632,3 +632,14 @@ Created `04 - Research/32 - Research-to-Product Hypothesis Matrix and Deferred D
 Mapped the repository's platform/trend/retention/monetization research into Afterlife-specific design hypotheses: shared learning grammar across two distinct threats, first-session clarity, transparent teamwork contribution, privacy-safe match recap, mobile-first accessibility, economy ledger separation, and acquisition quality gates. No mechanic, ability, reward, SKU, or feature is approved. External URLs in the research library were not opened or independently cross-checked in this pass; numeric claims remain source-listed/unverified.
 
 Vault updates are design documentation only. No game source changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Wave 15 — Current repository inventory and 2026 platform-signal reconciliation
+
+Refreshed the game repository tree through GitHub. Current `main` is `9733b942f10268550db2de0096c1ddced47c277f`; the latest inspected commit modifies only Research/08 source references. Recursive tree: 38 tracked files — README, two Rojo mappings, two bootstraps, 19 server service modules, and Research/00–13 (14 research documents).
+
+Reviewed Research/13 - 2026 Platform Signals and Competitive Opportunity Map.md. It translates 28-day retention, play-through/bounce, play days, intentional co-play, qualified sessions, Moments, creator tooling, adult audience, and TikTok discovery into product hypotheses and a competitor watchlist. Its links were not opened in this pass; treat its facts as source-listed and not independently cross-checked. All suggested experiments remain deferred under the no-testing directive.
+
+Updated Research/22's stale source count/baseline and Research/30's research-source register. This refresh does not change the source-to-runtime gap: no client UI, map assets/manifests, or missing core gameplay services appeared in the current tree. 38 files is not V1 completeness.
+
+No game source changed. No tests, Studio, runtime simulations, human playtesting, publishing, or deployment occurred. V1 remains incomplete, operationally unverified, and not monetized.
