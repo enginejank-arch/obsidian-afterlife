@@ -162,3 +162,66 @@ Preserve these as proposals for later evaluation; do not silently promote them i
 ---
 
 **Review outcome:** The project is in a substantial design and research phase. The next correct step is to close architecture and contract gaps, resolve the explicitly open human decisions, and then author source modules against the approved contracts when authorized. No tests or implementation were performed as part of this review.
+
+
+---
+
+## 11. Continuation update — platform research and contract reconciliation
+
+**Updated:** 2026-12-26  
+**Work performed:** Official Roblox documentation research and design-contract updates only.
+
+### Platform compatibility correction
+
+The prior MatchBackend 1.0 draft described the legacy reserved-server access-code flow. Roblox's current Creator Hub recommends server-generated ReservedServerId values with TeleportOptions and TeleportService:TeleportAsync(). The legacy ReserveServer/ReserveServerAsync and ReservedServerAccessCode APIs are deprecated.
+
+The contract has been revised to MatchBackend 1.1:
+- Use HttpService:GenerateGUID(false) to create ReservedServerId server-side.
+- Use TeleportOptions.ReservedServerId and TeleportAsync.
+- Keep routing metadata and start tokens server-side.
+- Treat TeleportData as untrusted correlation metadata, never authorization.
+- Validate destination arrivals against the server's own reserved-server identity and durable match/roster records.
+- Track transfer state per player and represent Partial arrival explicitly.
+- Use DataStoreService for durable match/transfer records; MemoryStoreService only for ephemeral coordination.
+- Use MessagingService only as best-effort notification, never as authoritative completion evidence.
+
+### Contract handoff correction
+
+Review exposed an interface mismatch in the prior contracts: WaitingRoomServer was required to call BeginTransfer with a preparedMatch, but MatchCoordinator's AcceptStart return contract did not actually return that preparedMatch.
+
+The contracts now align at version 1.1:
+- MatchCoordinator.AcceptStart returns a strict Accepted/Rejected/Pending status tuple.
+- Accepted includes a validated preparedMatch.
+- WaitingRoomServer may call BeginTransfer only after receiving Accepted plus a valid preparedMatch.
+- MatchCoordinator's transfer reconciliation includes Partial and cannot mark a partial roster as complete.
+- WaitingRoomServer remains the sole initial transfer invocation owner; it does not independently launch teleports or create reserved servers.
+
+### New architecture document
+
+See [[Roblox Platform Services and Production Architecture]] for the service responsibility matrix, transfer protocol, persistence boundaries, developer-product receipt design, fair monetization principles, analytics/observability, privacy boundaries and future ideas.
+
+### Official platform sources consulted
+
+- https://create.roblox.com/docs/projects/teleport
+- https://create.roblox.com/docs/projects/teleport-private-servers
+- https://create.roblox.com/docs/reference/engine/classes/TeleportService
+- https://create.roblox.com/docs/cloud-services/data-stores
+- https://create.roblox.com/docs/cloud-services/memory-stores
+- https://create.roblox.com/docs/cloud-services/data-stores-vs-memory-stores
+- https://create.roblox.com/docs/cloud-services/cross-server-messaging
+- https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing
+- https://create.roblox.com/docs/production/monetization/developer-products
+
+### Still unresolved
+
+- Closed lobby record retention.
+- Notification queue shutdown policy.
+- Confirmation of empty Open lobby closure.
+- Partial roster arrival policy: wait duration, reduced-roster start eligibility, failed-player recovery and source-lobby release.
+- Durable match/transfer record retention and archival policy.
+- Actual PlaceIds and published experience configuration.
+- Approved V1 monetization catalog, price policy and private-server scope.
+
+### Execution boundary
+
+No Roblox Lua implementation was authored, no Roblox Studio session was opened, no tests or playtests were run, and nothing was deployed. The API contracts and architecture documents remain proposed design artifacts. The code-search index did not return additional matches for the deprecated API names; this is not proof that no other stale references exist, so future contract review must continue by direct file inspection.
