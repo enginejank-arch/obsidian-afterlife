@@ -263,3 +263,14 @@ Design queue only. No source edits, tests, or runtime changes.
 - **Claimed-player disappearance handling:** Define the durable state and operator diagnostics when a player disconnects after claim but before TeleportAsync begins.
 
 These are design requirements only; no source implementation or testing is authorized by this review.
+
+
+## Profile-session and role-history recovery hardening — deferred design
+
+- **Player-bound profile worker token:** Bind every load worker to a unique generation and exact Player instance; stale workers cannot clear, publish, kick, or mutate a successor's state.
+- **Durable profile lease fencing:** Persist lease token/generation; compare exact ownership inside renew, release, and owned mutations. A stale release must never clear a successor lease.
+- **Role-selection claim fencing:** Give each MatchId Pending claim an attempt token/generation; every Retryable/Committed transition must compare the exact claim owner.
+- **Role-history saga reconciler:** Persist/query unresolved claim, user-history commit, and finalization phases. Add operator-visible conflict/quarantine states rather than relying only on a later AssignRoles retry.
+- **Selection tombstones:** Preserve duplicate-selection protection after local match cleanup through compact, verifiable durable records and an explicit retention policy.
+
+These remain design proposals pending authorization and platform-specific review; no source implementation is implied.
