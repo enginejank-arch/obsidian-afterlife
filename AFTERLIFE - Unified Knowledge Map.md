@@ -1,7 +1,7 @@
-# AFTERLIFE — Unified Portfolio Knowledge Map
+# Development Portfolio — Unified Knowledge Map
 
 **Purpose:** identify the canonical authority for every portfolio, game, system, production and evidence domain.  
-**Portfolio:** AFTERLIFE · **First game:** Project 001 — AFTERLIFE  
+**Portfolio:** Game Development Portfolio · **Current game:** Project 001 — Ruin Season (formerly Afterlife)  
 **Repositories:** `obsidian-afterlife` (knowledge) · `Afterlife` (Project 001 source)
 
 ## 1. Portfolio hierarchy
@@ -9,7 +9,8 @@
 - [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]] — portfolio purpose, scope, governance and multi-game operating model.
 - [[Games/README - Game Portfolio]] — registered games and project IDs.
 - [[Shared Systems/README - Shared Systems Registry]] — reusable systems, maturity and adoption.
-- [[AFTERLIFE - Project Dashboard]] — current portfolio and Project 001 status.
+- [[AFTERLIFE - Project Dashboard]] — current portfolio and Ruin Season status.
+- [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] — canonical naming, provenance and cross-project reuse rules.
 - [[00 - Vault Home]] — ordered navigation.
 
 ## 2. Authority rules
@@ -47,7 +48,7 @@ Current shared-system registry entries SH-001–SH-007 are governance foundation
 
 ## 4. Game portfolio
 
-### Project 001 — AFTERLIFE
+### Project 001 — Ruin Season (formerly Afterlife)
 - Project home: [[Games/Project 001 - AFTERLIFE/README - Project 001]].
 - Specification index: [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]].
 - Shared-system adoption: [[Games/Project 001 - AFTERLIFE/Adopted Shared Systems]].
@@ -79,7 +80,8 @@ Future projects are registered under [[Games/README - Game Portfolio]].
 
 ## 6. Production and code
 
-- [[AFTERLIFE - Creative Production & Code Index]] — production taxonomy and lifecycle.
+- [[AFTERLIFE - Creative Production & Code Index]] — legacy-named production taxonomy; current game references use Ruin Season.
+- [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] — reusable code, systems, design patterns, research, pipelines and lessons from Ruin Season and future projects.
 - [[Art/README - Art and Models]] — models and visual assets.
 - [[Audio/README - Audio Design]] — sound design.
 - [[Design/Client/README - Client Experience]] — UI/HUD and accessibility.
