@@ -224,3 +224,8 @@ Numeric limits and retention are owner decisions.
 - [ ] Verification separately authorized.
 
 **No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting occurred.**
+
+
+## ObjectiveService current source audit follow-on
+
+The updated [[../API Contracts/ObjectiveService - API Contract..]] records the actual source behavior: UpdateProgress is legacy internal-only, CompleteObjective has no interaction proof, FailObjective does not cascade dependency failure, RequiredPlayers counts distinct lifetime contributors, FinalEscapeComplete is team extraction readiness only, and MapVersion is not pinned. These are implementation gaps, not runtime-tested results.
