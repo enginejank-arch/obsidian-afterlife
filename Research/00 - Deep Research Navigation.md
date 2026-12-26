@@ -310,3 +310,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## P0-I MatchPlace bootstrap event wiring and gameplay composition — 26 December 2026
 - [[Architecture/2026-12-26 P0-I MatchPlace Bootstrap Event Wiring and Gameplay Admission Composition Audit]] — confirms no RosterCompleted subscriber and no gameplay runtime composition in current MatchPlaceBootstrap; includes target admission/profile/staging dependency order.
+
+
+## V1 blocking gate reconciliation — 26 December 2026
+- [[Research/2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]] — consolidated G0–G9 release gates, current source-tree evidence and the new P0-H transfer/P0-I gameplay handoff blockers.
