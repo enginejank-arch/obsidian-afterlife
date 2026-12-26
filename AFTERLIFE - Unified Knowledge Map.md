@@ -9,6 +9,7 @@
 > **Scope:** static repository inventory and document cross-reference. This map does not claim that code has been run or tested.
 
 ## Start here
+0. [[00 - Vault Home]] — single entry point and filing standards for the entire vault.
 
 1. [[AFTERLIFE - Project Dashboard]] — project vision, approved direction, priorities and current phase.
 2. [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]] — latest cross-repository status review and continuation queue.
