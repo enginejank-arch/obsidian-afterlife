@@ -306,3 +306,13 @@ Deferred design ideas only; no implementation or testing authorized.
 - **Admission lifecycle generation:** Invalidate all in-flight admission workers on service destruction and require exact Player identity before publishing admission outcomes.
 
 Deferred design ideas only; no implementation or testing authorized.
+
+
+## New ideas — research evidence governance
+
+- **Claim provenance ledger:** Track each material research claim with source URL, date, metric definition, population, geography, caveat, and retrieval/read/cross-check/application status.
+- **Benchmark cohort register:** Keep illustrative platform examples separate from actual category-matched experience benchmarks and internal targets.
+- **Deferred playtest package:** Preserve the Research/09 methodology as a future playtest plan, but do not execute it until the V1 gate and explicit user authorization.
+- **Evidence-backed release gates:** Require each V1 gate to link to a concrete artifact or observation; do not infer operational readiness from source-authored code or static review.
+
+Deferred design ideas only; no implementation or testing authorized.
