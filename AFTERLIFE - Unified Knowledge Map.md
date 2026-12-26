@@ -343,3 +343,10 @@ Current detailed static re-audit: [Research/83 — Source Static Re-Audit, V1 Re
 
 ## Product research
 - [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — research-selected product candidates promoted from visual/audio audits; proposals only.
+
+
+## Latest visual/audio product and evidence links
+
+- [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — primary destination for 8 visual and 4 audio feature packages promoted from the research banks/audits; proposals with acceptance checks, not approved implementation.
+- [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]] — December 2026 official Roblox Replay and Creator Hub cross-check, visual/audio design implications and retention evidence boundaries.
+- [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — separate cosmetic/presentation monetization proposal; not the feature portfolio and not approved/live.
