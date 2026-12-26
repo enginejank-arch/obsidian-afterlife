@@ -83,3 +83,7 @@ Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[API Contr
 
 ## P0-A exact transfer tuples and state machine — 26 December 2026
 - [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] — source-to-contract return-shape matrix, Partial/LaunchUnknown gaps, exact per-player retry eligibility and MatchPlace readiness event order. Proposed only.
+
+
+## P0-D MatchPlace exact composition and readiness — 26 December 2026
+- [[Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]] — exact existing constructor matrix, missing runtime graph, event subscription order, readiness gates, pre-start roster loss and shutdown ownership. Design only.
