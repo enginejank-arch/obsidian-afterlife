@@ -266,3 +266,7 @@ All documents are design/research artifacts. No source implementation, tests or 
 
 ## Creator sample gap closure — Batch 3, 26 December 2026
 - [[Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]] — adds dated samples for The Mimic, Pressure and Survive the Killer, including official page context and non-representative creator view/like snapshots.
+
+
+## Rainbow Friends update/creator evidence — 26 December 2026
+- [[Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh]] — first-party page snapshot, partial public CCU tracker, small community patch report and older verified creator sample; current 2026 creator sample remains Unknown.
