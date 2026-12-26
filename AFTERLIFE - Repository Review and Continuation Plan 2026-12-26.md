@@ -1137,3 +1137,10 @@ Added source Research/92, Design/Client/ClientArchitecture.md, Design/Client/Mat
 ## 2026-12-26 — Analytics, privacy and operations design
 
 Added Research/93 plus Design/Operations/AnalyticsEventSchema.yaml, FeatureFlagRegistry.yaml and IncidentRunbook.md. Roblox custom-event constraints are recorded (server-only, published game, 100 names, 3 fields, rate limit 120 + 20×CCU/min, 90-day roll-off). Next queue: full competitor evidence normalization and 90-day update/creator sampling; then complete remaining map/client/monetization owner decisions. No analytics or ops implementation/testing.
+
+
+---
+
+## 2026-12-26 — Direct horror competitor 90-day timelines and creator sample
+
+Added source Research/94 and vault Top 50 database appendix for ten direct competitors. Next research queue: fill creator gaps, collect top-20 YouTube/Shorts/TikTok samples, repeat 7/30/90-day capture and verify full in-game purchase prompts. Do not infer private retention/revenue. Continue map/client/operations design in parallel. No implementation/testing.
