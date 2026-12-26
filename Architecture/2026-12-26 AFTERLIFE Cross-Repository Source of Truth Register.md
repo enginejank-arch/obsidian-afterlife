@@ -244,3 +244,8 @@ Added [[Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transf
 ## P1 content catalog/compiler progress — 26 December 2026
 
 Added [[../API Contracts/MapManifestCompiler and Catalog Registry - API Contract]] and [[2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]]. The source YAML drafts are design-only/runtimeReady=false. Current MapLoader/ObjectiveService do not consume rich manifest fields or pin MapVersion. Candidate KIT_* identifiers mix inventory items and BuildableIds; ITEM_RESEARCH_SAMPLE/ITEM_NOISE_DECOY lack full definitions. Resource/recipe/buildable/threat schemas require additional catalog fields. No source or YAML changes were made.
+
+
+## Order 6 progress — exact gameplay transaction tuples
+
+Added [[2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] and proposed addenda to ResourceService, CraftingService, ShelterService, ObjectiveService and TrustedInteractionAdapter. The reconciliation normalizes mutation statuses, keeps server OperationId in safe snapshots, separates CraftOperationId from PlacementRequestId/KitConsumeOperationId, and restricts objective progress to trusted server actions/allowlisted domain events. These services remain absent from source.
