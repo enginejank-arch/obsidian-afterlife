@@ -3,6 +3,7 @@
 **Canonical vault:** `enginejank-arch/obsidian-afterlife`
 
 ## Start here
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Hazard and Threat Effect Model Generation Batch 008]] — eight design-only model/effect briefs for Valley hazards, Warden threat effects and shared hazard-state readability.
 - [[AFTERLIFE Wave 1 Generated Asset Pack 03 - Map Kits and Character Performance]] — map-specific objective-aligned prop families for both maps, Warden pose readability, survivor outfit/condition modules and shared environment polish.
 - [[AFTERLIFE Wave 1 Generated Asset Pack 02 - Visual Identity and Environment Kit]] — seven written visual briefs for map skylines, Warden silhouette, survivor identity, landmarks, shelters, materials and gameplay composition.
 - [[AFTERLIFE Wave 1 Generated Asset Pack 01]] — first written production-asset batch: Warden attacks, survivor locomotion, Forgotten Valley disaster language, objective states and individual escape.
