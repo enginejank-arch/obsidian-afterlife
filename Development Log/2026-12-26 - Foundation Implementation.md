@@ -532,3 +532,16 @@ Added `04 - Research/25 - Retry Lease Clock Semantics and Recovery Ownership Sta
 - Extended design requirements for per-user claim token/generation, post-yield conditional updates, arrival-dominant reconciliation, and claimed-player disconnect handling.
 
 Updated research index, dashboard, and Future Ideas. No game source files changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete, operationally unverified, and not monetized.
+
+
+## Profile worker and role selection fencing static review — 2026-12-26
+
+Reviewed PlayerDataService, PlayerProfileSessionService, RoleHistoryStore, and RoleService on the game repository main branch.
+
+Added `04 - Research/26 - Profile Worker and Role Selection Fencing Static Review.md`:
+- SESSION-003: profile worker ownership needs a per-generation token bound to the exact Player instance.
+- DATA-005: renew/release are fenced by JobId only; stale same-server operations can affect a successor session.
+- ROLE-005: Retryable match-selection claims can be reclaimed without a claim token, allowing stale workers to finalize or reset successor state.
+- ROLE-006: the two-key role-history saga has no independent durable reconciler for abandoned Pending phases.
+
+Updated research index, dashboard, and Future Ideas. No game source files changed. No tests, Studio, runtime execution, playtesting, deployment, or publishing occurred. V1 remains incomplete, operationally unverified, and not monetized.
