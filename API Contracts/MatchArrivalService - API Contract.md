@@ -335,3 +335,19 @@ No tests or playtests were performed during this design session.
 ---
 
 AFTERLIFE — MatchPlace Admission
+
+
+---
+
+## Consumer ordering and roster-completion event semantics — 2026-12-26
+
+Research/86 confirms MatchArrivalService fires RosterCompleted before PlayerAdmitted for the final arriving player. RosterCompleted means durable roster arrival completion only; it does not mean profiles are loaded. ProfileSessionService must be subscribed to PlayerAdmitted and MatchRuntimeService to RosterCompleted/ProfileLoaded before MatchArrivalService starts.
+
+Required behavior:
+- emit RosterCompleted once per MatchId and provide replayable roster state for late consumers;
+- duplicate admission calls are idempotent;
+- pending admission remains unadmitted until durable verification;
+- a roster member leaving before Active triggers explicit pre-start abort, not an indefinite wait;
+- no silent reduced roster.
+
+No implementation/testing performed.
