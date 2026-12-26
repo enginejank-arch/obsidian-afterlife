@@ -278,3 +278,10 @@ Status distinction: the design synthesis is authored, but owner decisions and fi
 Added [[Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction Reconciliation]] and indexed it in the Deep Research Navigation and Architecture README. This advances P0-C using source Research/89 and the canonical Vault contracts. It consolidates exact transaction ownership/status rules, ResourceService claims, atomic crafting, BuildableKit placement/compensation, trusted interaction validation, ObjectiveService domain-event ingestion and map manifest compilation requirements.
 
 Design status only: owner approval and final cross-contract revisions remain pending. No game source was changed and no tests, Studio execution or playtests were performed.
+
+
+## Progress update — P0-D and P0-E lifecycle synthesis (2026-12-26)
+
+Added [[Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecycle Reconciliation]] and indexed it in the Deep Research Navigation and Architecture README. It consolidates MatchPlace composition and event order, readiness, pre-start roster-loss handling, immutable results, participant-complete reward obligations, individual escape distinctions and per-player return recovery. Owner-only policies remain unresolved.
+
+P0-A through P0-E now have cross-contract design synthesis in the Vault. This does not mean V1 is implemented or operational: source implementation remains outside the current design-only directive, and all verification/playtesting remains prohibited in this phase.
