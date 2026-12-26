@@ -491,3 +491,8 @@ Audio/AFTERLIFEAudioController.lua is a vault-only Luau prototype, not in the ga
 ## Immutable result/reward/return durable authority — 26 December 2026
 
 [[API Contracts/MatchResultsRepository - API Contract]] is the proposed single durable owner of Result + RewardPlan + GrantDeliveryLedger + ReturnLedger per MatchId. [[API Contracts/RewardOutboxRepository and Dispatcher - API Contract]] is retained as a future alternative only, not a second V1 source of truth. Initial lobby-to-match transfer remains owned by MatchRecordRepository.
+
+
+## Result finalization and return transport — 26 December 2026
+
+[[API Contracts/MatchResultsRepository - API Contract]] owns the immutable result aggregate; [[API Contracts/ReturnTransferBackend - API Contract]] and [[API Contracts/ReturnArrivalService - API Contract]] define the proposed return transport and destination admission boundary. Current source has none of these modules; all remain design proposals.
