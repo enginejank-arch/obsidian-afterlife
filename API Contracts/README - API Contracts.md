@@ -116,3 +116,9 @@ Related: [[03 - Architecture/README - Architecture]] · [[AFTERLIFE - Unified Kn
 ## P1 client remote protocol exactness — 26 December 2026
 - [[Match Client and Remote Protocol - API Contract]] — proposed 1.1 RequestId/OperationId separation, exact response statuses, revision-bound snapshots and status recovery.
 - [[../Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] — source Research/92/95 and 17-screen state/asset crosswalk.
+
+
+## P1 trusted interaction, hazard and ping contracts — 26 December 2026
+- [[TrustedInteractionAdapter - API Contract]] — sole server validation boundary for client/world interactions.
+- [[MapHazardService - API Contract]] — sole environmental state owner; ThreatService orchestrates and routes effects.
+- [[PingService - API Contract]] — proposed voice-independent preset pings with role/privacy/rate controls.
