@@ -42,7 +42,7 @@ Art Direction Bible| 1.0| Approved
 - Project Overview
 - Game Design
 - Architecture
-- Source Code (not yet present in reviewed repository tree)
+- Source Code (separate repository: enginejank-arch/Afterlife; not stored in this vault repository)
 - API Contracts
 - Bug Tracking
 - Development Log
@@ -196,3 +196,35 @@ Repository review confirms the tree still contains no Lua/Luau source files and 
 - Next design focus: reconcile PlayerDataService/InventoryService/Bootstrap/EconomyService/ReceiptHandler ownership and transaction APIs; then complete map manifests/objective graphs and match result/return recovery.
 - Owner-only decisions remain open; see the dated Repository Review and Continuation Plan.
 - Execution boundary: no tests, playtests, Studio execution, deployment or runtime implementation.
+
+
+---
+
+## 11. Source repository reconciliation — 2026-12-26
+
+The source code lives in the separate private repository [[Afterlife]] (enginejank-arch/Afterlife), not inside this Obsidian vault repository. The source repository contains a committed server-side Luau foundation, two Rojo mappings, 19 service modules and two server bootstraps.
+
+Static repository review confirms:
+- No tracked src/client or src/shared tree.
+- No authored map assets in the declared project state.
+- MatchRuntimeService exists, but MatchPlaceBootstrap does not currently construct/start it.
+- MatchPlaceBootstrap currently starts arrival admission, profile sessions and monetization without composing MapLoader, RoleService, ObjectiveService, MatchService, RewardService and MatchRuntimeService.
+- MonetizationCatalog is intentionally empty; production PlaceIds are still zero sentinels in the current README.
+- Existing code is not equivalent to an operational V1 and has not been runtime-verified in this review.
+
+## 12. New V1 design checkpoint — 2026-12-26
+
+Added [[48 - AFTERLIFE V1 Completion Architecture Monetization and Release Gates]] to the source repository research vault and indexed it in Research/00.
+
+This design records:
+- V1 end-to-end completion definition.
+- MatchPlace composition-root ordering and readiness gates.
+- Trusted objective/action adapter boundary.
+- Match lifecycle and immutable result contract.
+- Both map content requirements.
+- Fair cosmetics-first monetization and durable receipt requirements.
+- Roblox 28-day discovery/retention implications.
+- Client architecture, analytics, operations and release gates.
+- Owner-controlled decisions and future ideas.
+
+**Execution boundary remains unchanged:** no tests, playtests, Roblox Studio execution, implementation, deployment or production operations during this phase. No Lua source was modified in this checkpoint. Human playtesting remains gated until a complete, operational and monetized V1 exists.
