@@ -259,3 +259,11 @@ See `04 - Research/20 - Match Outcome and Cleanup Integrity Static Review.md`. N
 - [ ] DATA-004: profile dynamic maps are shallow-cloned without schema/cardinality/size validation and idempotency ledgers have no bounded storage/retention design.
 
 See `04 - Research/21 - Profile Lease and Transaction Idempotency Static Review.md`. Source unchanged; no tests or runtime execution.
+
+
+### Source-to-runtime and content dependency matrix — 2026-12-26
+- [ ] RUNTIME-003: MatchPlace bootstrap currently constructs admission, profile, and receipt services only; it does not instantiate RoleHistoryStore, RoleService, MapLoader, ObjectiveService, RewardService, MatchService, or MatchRuntimeService.
+- [ ] CONTENT-001: no tracked map models/manifests, objective content, trusted world adapters, or resource/shelter content exist in the source tree; MapLoader's required ServerStorage structure is a contract, not supplied content.
+- [ ] GAMEPLAY-001: inventory, resources, crafting, construction, shelter, health/damage, rescue, day/night, Blackout, threat abilities, player homes, and client UI are not represented by tracked implementation modules.
+
+See `04 - Research/22 - Source to Runtime Integration and Content Dependency Matrix.md` for the two-place module matrix, map manifest requirements, dependency order, and owner decisions. This is static design inventory only.
