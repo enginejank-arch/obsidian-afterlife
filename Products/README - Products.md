@@ -33,6 +33,8 @@ This folder contains product proposals and production planning. A proposal, port
 
 - [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Extraction Preparation Equipment Model Batch 017]] — design-only sealed equipment cases, blank portable control-unit shell, cable/clamp dressing, protective transit frame and neutral interaction plinth; extraction fiction remains undecided.
 
+- [[Products/Generated Asset Packs/2026-12-26 AFTERLIFE Core Threat Readability and Warden Silhouette Asset Pack Batch 017]] — six design-only P0/P1 specifications for Warden silhouette, threat-phase pose readability, telegraph punctuation, gameplay composition, reduced-effects parity and cosmetic silhouette compatibility; no binary assets or Roblox imports created.
+
 ## Validation and evidence
 
 - [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]] — shared traceability contract linking evidence, player problem, product scope, metrics, guardrails and promotion gates.
