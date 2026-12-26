@@ -1,0 +1,110 @@
+# AFTERLIFE — Phase 1 Architecture Gap Analysis
+
+Date: 2026-12-26
+Research source: GitHub project vault and implementation repository only.
+Status: Active research; findings are not automatic design approvals.
+
+## Canonical project baseline
+
+The dashboard, MultiplayerConfig contract, LobbyPolicy contract, LobbyService contract, and asymmetric multiplayer specification converge on:
+
+- Roblox experience.
+- Asymmetric multiplayer survival horror.
+- 8 minimum / 10 preferred / 12 maximum players.
+- Exactly one player-controlled threat.
+- 7–11 survivors.
+- Two initial maps: The Forgotten Valley and The Hollow Forest.
+- Server-authoritative lobby, match, role, objective, reward, and persistence decisions.
+
+A legacy Game Design Document still says 5–9 players (4–8 survivors plus one threat). The more specific dashboard and multiplayer architecture/configuration documents consistently state 8–12. Implementation currently follows 8–12. The legacy 5–9 text should be corrected in a later design-document cleanup so it cannot silently re-enter code.
+
+## Architecture gaps discovered
+
+### 1. Lobby workflow is larger than LobbyService
+
+The approved architecture includes public matchmaking queue/placement, public map voting before match start, private parties and group continuity, private initial map voting, private next-map voting after a completed match, and keeping a private group together across return-to-hub.
+
+The current LobbyService contract only covers lobby membership, settings, readiness, invites, start locking, and transfer state. Do not overload LobbyService with every matchmaking feature.
+
+Recommended service boundaries for later approval:
+- MatchmakingService: public queue, lobby fill, eligibility, and placement.
+- PartyService: persistent party membership and private group continuity.
+- MapVoteService: server-authoritative vote windows, eligibility, tie resolution, and immutable result.
+- LobbyService: remains the sole owner of lobby records and membership.
+
+### 2. Match lifecycle contracts use different state vocabularies
+
+The foundation architecture describes:
+Lobby → Forming → Voting → Locking → AssigningRoles → LoadingMap → Preparing → Active → Resolving → Results → Returning → Lobby
+
+The MatchService contract describes:
+Lobby → Preparation → Active → Escalation → FinalObjective → Results → Returning
+
+These should not be flattened into one oversized state machine. Proposed separation:
+- Waiting Room orchestration owns Forming, Voting, Locking, AssigningRoles, and transfer initiation.
+- Match-place arrival/bootstrap owns arrival validation and map loading.
+- MatchService owns the in-match phases Preparation, Active, Escalation, FinalObjective, Results, and Returning.
+- Cross-place transfer records own the handoff and recovery state.
+
+This preserves a clean boundary between lobby orchestration and the match runtime.
+
+### 3. Threat fallback conflict
+
+The initial GDD says an AI threat should be available when no human threat is available. The asymmetric specification describes AI fallback as optional future work pending a final decision. V1 must not promise AI fallback until scope is approved. Human-controlled threat remains the primary documented experience.
+
+### 4. Map-specific rules remain incomplete
+
+- Blackout appears in the GDD as a shared dangerous event, but its exact timing, duration, counterplay, map variation, and V1 inclusion are unresolved.
+- Hollow Forest has broad escape and Warden hunting goals, but capture, incapacitation, rescue, and elimination rules are not finalized.
+- Forgotten Valley's disaster control limits, flood simulation, objective graph, and evacuation failure states need explicit specifications.
+- Warden movement, traversal permissions, attack telegraphs, energy economy, and trap placement need implementation-ready contracts.
+
+### 5. Persistence and economy are not optional production details
+
+The project requires persistent personal housing, progression, role history, cosmetics, and rewards. The transfer backend additionally requires durable records that survive a server process restart.
+
+Before V1 can be called operational:
+- Player profile schema and migrations must be versioned.
+- Currency grants and purchase grants must be idempotent.
+- Developer product receipts must be processed safely and reconciled.
+- Gamepass ownership must be checked server-side.
+- Reward calculation and reward delivery must be separate from match outcome evaluation.
+- DataStore failure behavior must not create duplicate purchases or silently discard earned rewards.
+- Cross-server transfer records must distinguish prepared, launched, arrived, completed, rejected, and uncertain states.
+
+### 6. Two-place deployment is a hard architectural dependency
+
+The architecture defines LobbyPlace and MatchPlace. Production MatchBackend cannot be completed until the actual published MatchPlace PlaceId is supplied. Never fabricate a PlaceId or treat a local placeholder as operational.
+
+MatchPlace must validate MatchId, expected reserved server, UserId, roster membership, and transfer association before admitting a player to the match.
+
+## Implementation alignment as of this research pass
+
+Game repository: https://github.com/enginejank-arch/Afterlife
+
+- LobbyPolicy.lua: central lobby limits and structural validation.
+- LobbyService.lua: initial in-memory lobby lifecycle and transfer state API.
+- MultiplayerConfig.lua: central values, provisional readiness and invitation settings, and an invalid PlaceId startup gate.
+- default.project.json: initial Rojo server mapping.
+
+Important: LobbyService's completion idempotency is process-local. It is not a substitute for MatchBackend's required durable transfer ledger. The LobbyService is not yet connected to a bootstrap, RemoteEvent adapter, reserved server backend, or match runtime.
+
+## Owner workflow constraints
+
+- No testing workflows are to be created or run.
+- Human playtesting is deferred until a complete, functional, operational, monetized V1 exists.
+- Code commits and document review must never be described as proof of runtime correctness.
+- Continue updating implementation code and recording deferred ideas in this vault.
+- GitHub is the exclusive research and project-development source for this workstream.
+
+## Next research and implementation queue
+
+1. Finish MultiplayerConfig integration and server bootstrap dependency contract.
+2. Implement MatchBackend with durable, idempotent preparation and transfer records.
+3. Implement MatchCoordinator using a guard claimed before every yielding operation and exact (lobbyId, startToken) identity.
+4. Implement WaitingRoomServer with strict payload schemas, server-derived identity, fixed client-safe error mapping, rate limits, and secret-safe snapshots.
+5. Implement MatchPlace arrival validation and MapLoader contract.
+6. Implement RoleService fair threat rotation and persistence strategy.
+7. Implement MatchService runtime lifecycle.
+8. Implement MapVoteService, MatchmakingService, and PartyService as separate systems.
+9. Specify receipt processing, economy ledger, progression migrations, and cosmetic monetization.
