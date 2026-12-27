@@ -329,3 +329,10 @@ This closes wiki-link resolution for the Research domain only. It does not estab
 - No additional current-facing authority contradiction was identified within this inspected sample. This is not a full-corpus semantic certification.
 
 **Next:** continue the authority/contradiction pass through the remaining current-facing Architecture, API Contracts, Design, Products, Code, Audio and Art domain indexes and canonical subject documents; then record only evidence-backed corrections. Preserve all historical aliases and unresolved owner decisions.
+
+
+### Post-checkpoint inventory delta — 27 December 2026
+
+A canonical Ruined Season legacy-source index was added at `Games/Project 001 - Ruined Season/Legacy/README - Legacy Source Documents.md` (commit `0142817073af`). It routes the preserved former project landing/specification pages to current authorities without replacing the historical source index. Its eight Obsidian links passed a repository-path existence spot check with zero obvious unresolved targets.
+
+The resulting complete recursive tree at `81e95aeb773131d69812961e2b43a34a2efd4823` contains **1,019 tracked files**: 883 Markdown, 76 SVG and 60 other. Root: **662 files** (564 Markdown, 38 SVG, 60 other). Nested mirror: **357 files** (319 Markdown, 38 SVG). The added legacy index changes the root inventory only; it does not change the 357-pair nested mirror comparison or its completed dispositions.
