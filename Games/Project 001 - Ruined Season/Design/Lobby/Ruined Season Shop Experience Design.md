@@ -232,3 +232,15 @@ The source increment also adds the `JunctionShopCounter` CollectionService tag c
 
 
 The source catalog now includes 18 stable internal planning entries aligned to the proposed V1 assortment: three Survivor outfits, one cosmetic variant for each of the five Threats, four emotes and six profile banners. Every entry is Draft-only, hidden from the player catalog, and has no Roblox product ID or price. For future one-time paid cosmetics, ShopService maps a pass only through an exact server GamePassCatalog CosmeticId and uses permanent `Owned` status, never trial `Active`, as ownership. Commerce remains disabled.
+
+
+## Physical Outfitter & Exchange area implementation — 27 December 2026
+
+A lobby-only physical area scaffold now exists on the stacked source branch [feature/ruined-season-junction-shop-area](https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-area), based on the current shop branch. `JunctionShopAreaService` is constructed by `WaitingRoomBootstrap` after `ShopService` starts. If an authored `Workspace.JunctionShopArea` or any existing `JunctionShopCounter` tagged counter is found, it is preserved and no duplicate storefront is generated. If neither exists, a lightweight open-front greybox storefront is generated, with an Outfitter & Exchange sign, accessible front approach, counter, lockers/display shelves and task lighting. Its counter receives the existing `JunctionShopCounter` tag, allowing ShopService to attach its existing server-validated proximity prompt and open the same shop panel.
+
+Placement precedence:
+1. A designer-authored BasePart tagged `JunctionShopAreaAnchor` places the storefront origin exactly at that transform.
+2. Otherwise, the service offsets from `JunctionLobbySpawn`, then the first SpawnLocation, then a Model named `Junction`.
+3. If no lobby anchor exists, it uses world origin as a temporary greybox fallback and emits a warning.
+
+The generated environment is deliberately separate from store catalog, products, pricing, entitlement, purchase and inventory logic; those remain with the store workstream. This is a functional greybox/source integration, not final environment art. The current project source has no authored Junction environment/greybox, so final placement must be reviewed against the real Operations Rotunda and adjusted with `JunctionShopAreaAnchor`. No Roblox Studio execution, crowd-flow review, mobile/gamepad test or runtime verification has been performed. The persistent Shop UI remains the non-blocking access path at full lobby occupancy.
