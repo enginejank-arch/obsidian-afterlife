@@ -300,6 +300,10 @@ Compare human-only, AI-questioner, AI-brainstormer, AI-coach, AI-editor, co-draf
 
 Use repeated tasks and multiple domains. Keep the model version, prompt scaffolding, interface, time budget, and evaluation criteria documented. Do not collapse the outcomes into a single score.
 
+## Additional research linkage: identity and personal voice
+
+The stage-based workflow should also be evaluated for its effect on the creator's evolving identity and expressive voice. See [[18 - Creative Identity, Personal Voice, and Distinctive Expression]] for the relevant constructs, empirical evidence, and proposed longitudinal tests.
+
 ## 8. Cross-references
 
 - [[07 - Human Preferences for AI Creativity]]
