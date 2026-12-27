@@ -763,3 +763,6 @@ The canonical root is the Obsidian vault representation and GitHub provides dire
 - Runtime source remains behind the approved two-player/scale-up and five-map design requirements. This documentation pass does not claim runtime implementation or testing.
 
 Migration record: [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]]. Current inventory and migration follow-through are recorded in this wave; full semantic link/anchor/attachment verification remains a separate audit gate.
+
+
+Current P0 execution record: [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]].
