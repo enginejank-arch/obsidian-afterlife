@@ -44,7 +44,7 @@ Survivors| At least 1; upper ratio TBD
 
 A forming lobby may contain fewer than 2 players.
 
-A match cannot start until at least 8 eligible players are present.
+A match cannot start until at least 2 eligible connected players are present: one Survivor and one human-controlled Threat Controller.
 
 ---
 
