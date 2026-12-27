@@ -99,11 +99,11 @@ The Project 001 register lists the following as **canonical decisions to carry f
 
 | Project baseline | Current documented position | Scope / transferability |
 |---|---|---|
-| Match roster | Minimum 8, preferred 10, maximum 12 | Ruined Season only; future games choose independently |
-| Role count | Exactly one player-controlled threat and 7–11 survivors | Ruined Season only |
-| Mode architecture | Two maps share one match foundation | Ruined Season only |
-| The Forgotten Valley | Player-controlled DisasterController | Ruined Season-only threat fantasy |
-| The Hollow Forest | Directly controlled Warden | Ruined Season-only threat fantasy |
+| Minimum match-start composition | One Survivor + one human-controlled controller (1v1) on every V1 map | Ruined Season only; approved by OD-064. This is a minimum support floor, not a maximum roster. |
+| Larger match population / role distribution | Maximum Survivors, larger lobby sizes, ratios and simultaneous controller count remain Pending under OD-060 | Ruined Season only; historical 5–9 and 8–12 proposals remain unapproved. |
+| V1 content architecture | Five dedicated map/threat combinations across two distinct pillars | Ruined Season only; approved by OD-063. |
+| Monster survival | Hollow Forest/Warden; Rookery Fairgrounds/Bellman; Ashglass Foundry/Breaker | Ruined Season-only threat fantasy; detailed new abilities remain proposals pending greybox validation. |
+| Disaster survival | Forgotten Valley/Tempest; Cinderline Ridge/Wildfire | Ruined Season-only environment-controller fantasy; controller runtime architecture and tuning remain to be implemented/validated. |
 | Authority model | Server-authoritative role assignment, gameplay state, objectives, resources, damage, inventory and rewards | Adaptable security/authority principle; exact modules and rules remain Ruined Season-specific |
 | Match ownership | MatchService is the sole match phase and winner owner | Adaptable separation-of-ownership pattern; the contract implementation is not yet runtime verified |
 | Lobby/match continuity | Public/private matchmaking, map vote and return continuity belong to the shared lobby/match architecture | Adaptable architecture concept; detailed policy remains project-specific and several return rules are pending |
@@ -116,7 +116,7 @@ The 5–9 player proposal and the 8–12 / exactly-one-threat proposal are both 
 
 ### Pending owner decisions
 
-The consolidated Project 001 owner-decision brief contains **62 decision IDs (OD-001 through OD-062)**. All 62 are currently Pending, with zero Approved and zero Rejected. OD-060 tracks match size, participant/team structure, role distribution and number of player-controlled threats. The decisions cover durable transfer-record ownership, profile leases, partial arrivals, shutdown, survivor/threat outcomes, escape, gameplay policy, monetization, analytics, asset budgets and release/playtest authorization.
+The consolidated Project 001 owner-decision brief contains **64 decision IDs (OD-001 through OD-064)**. Current status is **62 Pending / 2 Approved / 0 Rejected**. OD-063 approves the five-map/two-pillar V1 content scope. OD-064 approves the minimum start of one Survivor plus one human-controlled controller on every map. OD-060 remains Pending for larger population size, maximum role distribution and any additional simultaneous controller count. The remaining decisions cover durable transfer-record ownership, profile leases, partial arrivals, shutdown, survivor/threat outcomes, escape, gameplay policy, monetization, analytics, asset budgets and release/playtest authorization.
 
 **Canonical sources:**
 - [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]]
@@ -140,3 +140,14 @@ Project 001's shared-system register lists SH-001 through SH-003 as inherited po
 ## Project 001 decision-status amendment — 27 December 2026
 
 The previous summary incorrectly described the 5–9 proposal as superseded by an approved 8–12 / exactly-one-threat baseline. Current Project 001 authorities leave both proposals unresolved; OD-060 records the match-structure decision as Pending. The current owner register contains 62 Pending / 0 Approved / 0 Rejected. This correction preserves both historical proposals and does not select a format.
+
+
+### OD-063 / OD-064 — Project 001 V1 scope update (27 December 2026)
+
+- **OD-063 — Approved, Project 001 only:** five dedicated V1 map/threat combinations: three monster-survival maps (Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker) and two player-controlled disaster maps (Forgotten Valley/Tempest, Cinderline Ridge/Wildfire). The two pillars must remain mechanically distinct.
+- **OD-064 — Approved, Project 001 only:** every map supports a match beginning with exactly one Survivor and one human-controlled threat controller. Required objectives and counterplay must work with one Survivor.
+- **OD-060 — Pending:** maximum Survivor population, larger lobby composition, role ratio and additional simultaneous controller count remain unresolved. The historical 5–9 and 8–12 proposals are not approved.
+- Canonical details: [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]], [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]].
+- These are game-specific product decisions, not portfolio-wide defaults. A future game must make its own choices.
+
+**Current Project 001 decision status:** 62 Pending / 2 Approved / 0 Rejected.
