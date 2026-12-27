@@ -2,13 +2,10 @@
 -- RUINED_SEASON | MatchService
 -- Authoritative match phases, timers, outcome resolution, and disconnect routing.
 
+local MapCatalog = require(script.Parent.MapCatalog)
+
 local MatchService = {}
 MatchService.__index = MatchService
-
-local VALID_MAPS = table.freeze({
-	ForgottenValley = true,
-	HollowForest = true,
-})
 
 local VALID_OUTCOMES = table.freeze({
 	SurvivorVictory = true,
@@ -101,6 +98,16 @@ function MatchService:_snapshot()
 	return {
 		MatchId = match.MatchId,
 		MapId = match.MapId,
+		MapCatalogVersion = match.MapData and match.MapData.MapCatalogVersion,
+		MapVersion = match.MapData and match.MapData.MapVersion,
+		ContentRevision = match.MapData and match.MapData.ContentRevision,
+		ObjectiveGraphVersion = match.MapData and match.MapData.ObjectiveGraphVersion,
+		ItemCatalogVersion = match.MapData and match.MapData.ItemCatalogVersion,
+		ResourceNodeSetVersion = match.MapData and match.MapData.ResourceNodeSetVersion,
+		RecipeCatalogVersion = match.MapData and match.MapData.RecipeCatalogVersion,
+		ShelterRegionSetVersion = match.MapData and match.MapData.ShelterRegionSetVersion,
+		ThreatAbilityCatalogVersion = match.MapData and match.MapData.ThreatAbilityCatalogVersion,
+		AccessibilityProfileVersion = match.MapData and match.MapData.AccessibilityProfileVersion,
 		Phase = match.Phase,
 		PhaseStartedAt = match.PhaseStartedAt,
 		PhaseDeadline = match.PhaseDeadline,
@@ -118,7 +125,7 @@ function MatchService:InitializeMatch(matchRecord: any)
 	if typeof(matchRecord) ~= "table"
 		or typeof(matchRecord.MatchId) ~= "string"
 		or typeof(matchRecord.MapId) ~= "string"
-		or not VALID_MAPS[matchRecord.MapId]
+		or not MapCatalog.IsValid(matchRecord.MapId)
 		or matchRecord.State ~= "Completed"
 		or typeof(matchRecord.RosterUserIds) ~= "table"
 		or typeof(matchRecord.Roster) ~= "table" then
@@ -229,7 +236,7 @@ function MatchService:InitializeMatch(matchRecord: any)
 		ThreatUserId = threatUserId,
 		ActiveSurvivorCount = activeSurvivorCount,
 		DisconnectedUserIds = {},
-		MapData = mapData,
+		MapData = table.freeze(mapData),
 	}
 	return true, self:_snapshot(), nil
 end
