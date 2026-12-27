@@ -1255,3 +1255,20 @@ Indexed [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Re
 
 
 The Architecture inventory now explicitly includes the OD-060–OD-062 migration report and the 21-module runtime source audit; it lists 85 other records, excluding the README and the inventory itself.
+
+
+## Wave 134 — refreshed full-tree and ledger snapshot
+
+Latest complete recursive tree: **1,069 blobs** (root 712, historical mirror 357; not truncated).
+- Markdown: **924** (canonical root 605, mirror 319).
+- Non-Markdown: **145** (canonical root 107, mirror 38).
+- Tracked file inventory: **1,068 rows** (excludes the inventory file itself).
+- Markdown disposition ledger: **924 rows — 229 REVIEWED_BOUNDED / 695 NOT_REVIEWED**.
+- Non-Markdown disposition ledger: **144 rows — 30 REVIEWED_BOUNDED / 38 REVIEWED_PATH_REFERENCE_ONLY / 3 REVIEWED_HASH_ONLY / 73 NOT_REVIEWED**. It excludes itself; all 38 mirror SVGs are now included.
+- 42/42 canonical-root Markdown directories have direct README/index files. Index coverage is hierarchical: Research, asset packs, client design, Products, API Contracts and Architecture now have explicit secondary crosswalks/inventories; this is not a complete whole-vault link/anchor/embed scan.
+
+Mirror comparison: all 357 nested paths have same-relative-path root counterparts; only 3 are raw-byte identical and 354 differ. All 319 Markdown pairs differ at raw blob hash level; of 38 SVG pairs, 3 match and 35 differ. These are byte-level findings only; normalized text/visual/semantic differences remain unclassified. Preserve the mirror.
+
+Owner decisions: **0 Pending / 64 Approved / 0 Rejected** at final owner approval commit fe043ed289061c72db05f0d3275eed66f3290dfb. OD-060–OD-062 approvals and art/material migration are documented. Earlier 62/2 snapshots are historical.
+
+Ruined Season: all 21 runtime Lua/Luau modules were bounded-reviewed; 36 prototypes remain not runtime integrated. P0 blockers remain: 8-player runtime admission vs approved two-player minimum; two-map runtime allowlists vs five-map approval; incomplete MatchPlace gameplay composition; profile fencing and durable outcome/reward/return gaps. No source code or tests were changed.
