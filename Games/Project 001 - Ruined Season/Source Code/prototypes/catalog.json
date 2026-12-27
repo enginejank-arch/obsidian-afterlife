@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "repository": "enginejank-arch/Afterlife",
+  "source_repository": "enginejank-arch/obsidian-afterlife",
+  "migrated_at": "2026-12-26",
+  "lifecycle": "prototype_not_runtime_integrated",
+  "runtime_mapped": false,
+  "files": [
+    {
+      "path": "prototypes/audio/AFTERLIFEAudioController.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/AFTERLIFEAudioController.lua",
+      "source_blob_sha": "a0028d7052b8f235406fc5db59fc506a7263536a",
+      "size_bytes": 11223,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/AFTERLIFE_SoundDesignCatalog.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/AFTERLIFE_SoundDesignCatalog.lua",
+      "source_blob_sha": "977218ce655b9415cdbcf97801574d7a1b2b56c7",
+      "size_bytes": 12112,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/AcousticMaterialProfiles.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/AcousticMaterialProfiles.luau",
+      "source_blob_sha": "4e62d67e7a8487fe162413645758c9a21d91e949",
+      "size_bytes": 8623,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/AcousticZoneDirector.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/AcousticZoneDirector.lua",
+      "source_blob_sha": "4fe683eafbeaa00ef93b17ee069679e36bdf691b",
+      "size_bytes": 4437,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/AmbienceDensityBudget.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/AmbienceDensityBudget.luau",
+      "source_blob_sha": "8ced82cf640a58431c03c37ccc83972872352730",
+      "size_bytes": 6513,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/AudioAccessibilityMap.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/AudioAccessibilityMap.luau",
+      "source_blob_sha": "a90fc4363b44db67e4726b489b91044f68d48d42",
+      "size_bytes": 7582,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/AudioCueScheduler.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/AudioCueScheduler.luau",
+      "source_blob_sha": "753315b0fea125b4233242a8b6c7416004868ffd",
+      "size_bytes": 6363,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/AudioEventBudget.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/AudioEventBudget.luau",
+      "source_blob_sha": "6f8e1a2cd070793506fc443bc2c7a7c4d70d62a9",
+      "size_bytes": 8659,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/AudioMixPolicy.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/AudioMixPolicy.luau",
+      "source_blob_sha": "9120f6563d66401cb97e034d7815f545184159cc",
+      "size_bytes": 5822,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/AudioOcclusionDirector.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/AudioOcclusionDirector.lua",
+      "source_blob_sha": "122a7310e9bce2fba6049d089aabcca6f677e5ba",
+      "size_bytes": 6343,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/AudioVariationPool.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/AudioVariationPool.luau",
+      "source_blob_sha": "02bc2aebbb0c97f35f661c7c2430d6f16a7053db",
+      "size_bytes": 4124,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/AuthoredSilenceDirector.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/AuthoredSilenceDirector.luau",
+      "source_blob_sha": "ff4c6f979a5b0ce0bf0385d91d02e14f49ddc272",
+      "size_bytes": 6401,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/EnvironmentalMemoryDirector.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/EnvironmentalMemoryDirector.luau",
+      "source_blob_sha": "5db1c19444375ea014d106eb3a830e5e2591eba1",
+      "size_bytes": 10197,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/EnvironmentalSoundscape.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/EnvironmentalSoundscape.lua",
+      "source_blob_sha": "cfc955150ab48ed5c4d4a7e20623c8fce58e4a53",
+      "size_bytes": 7579,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/FootstepVariationSelector.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/FootstepVariationSelector.luau",
+      "source_blob_sha": "62be7c9590ea499574180f0c7ebfac44f7510c61",
+      "size_bytes": 5887,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/LowHealthCuePolicy.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/LowHealthCuePolicy.luau",
+      "source_blob_sha": "cf3f5d99383e13a3f9fa720d32587c4be5373176",
+      "size_bytes": 4570,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/MapSoundscapeState.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/MapSoundscapeState.luau",
+      "source_blob_sha": "33592d77770716d464270487961c01c669ae7bd7",
+      "size_bytes": 2971,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/ObjectiveAudioDirector.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/ObjectiveAudioDirector.lua",
+      "source_blob_sha": "c36bb6ca7ccd1c86f6d03dfcf3c3a5058836de76",
+      "size_bytes": 7431,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/ObjectiveMilestonePolicy.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/ObjectiveMilestonePolicy.luau",
+      "source_blob_sha": "4a752315e88f3e134b4b1f1a9f254c7064e6b80f",
+      "size_bytes": 5994,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/RadioDispatchPolicy.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/RadioDispatchPolicy.luau",
+      "source_blob_sha": "bb2fb484eacb02d0baf86bf31bba960f17d9b7b6",
+      "size_bytes": 5534,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/ShelterAcousticBlend.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/ShelterAcousticBlend.luau",
+      "source_blob_sha": "d3abe042357f6d94e9e6f27250ac8643bb74c8fa",
+      "size_bytes": 2426,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/SoundscapeManifest.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/SoundscapeManifest.luau",
+      "source_blob_sha": "3b1c6c0a2a6cf157f09d7b1fbdd2d80dc10714dc",
+      "size_bytes": 13610,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/SoundscapeTransitionPolicy.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/SoundscapeTransitionPolicy.luau",
+      "source_blob_sha": "c6caf8b822ee5062fec154bc56b4b40d3339ca14",
+      "size_bytes": 6523,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/SurfaceFootstepPolicy.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/SurfaceFootstepPolicy.luau",
+      "source_blob_sha": "bd78a145550bf52e6f7e3db09cd98bdbe7a1fc18",
+      "size_bytes": 3245,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/SurvivorBodyAudio.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/SurvivorBodyAudio.lua",
+      "source_blob_sha": "36ae330bca3c6eff1c265420a56f2d9de59bc97d",
+      "size_bytes": 10317,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/ThreatAudioDirector.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/ThreatAudioDirector.lua",
+      "source_blob_sha": "30980c2bc9413f4ecd097fc771a4f6053fbc3dbc",
+      "size_bytes": 7241,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/ThreatProximityCuePolicy.luau",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/ThreatProximityCuePolicy.luau",
+      "source_blob_sha": "f8003084b0cfaa8f092d103a011cc864e8e62c2b",
+      "size_bytes": 3822,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/audio/WardenSignatureAudio.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Audio/WardenSignatureAudio.lua",
+      "source_blob_sha": "9d8eaf0b63428b94c3d5dece03497bea24f6f9c5",
+      "size_bytes": 11128,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/client/ui/Components.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Client/UI/Components.lua",
+      "source_blob_sha": "7dbdb8016736471b2a85fe76fa80578e482c2915",
+      "size_bytes": 4591,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/client/ui/ScreenRouter.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Client/UI/ScreenRouter.lua",
+      "source_blob_sha": "cf5d7fbe9b8095e90b19b3d5c01e74eb18e7ad83",
+      "size_bytes": 1616,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/client/ui/screens/InventoryScreen.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Client/UI/Screens/InventoryScreen.lua",
+      "source_blob_sha": "e00a4773e350db13a705d6c0b3ee89d23a149163",
+      "size_bytes": 2393,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/client/ui/screens/LobbyScreen.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Client/UI/Screens/LobbyScreen.lua",
+      "source_blob_sha": "fa9097b99ee96a5f854e8c44e18b642d8fd6e90d",
+      "size_bytes": 2950,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/client/ui/screens/MatchHUD.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Client/UI/Screens/MatchHUD.lua",
+      "source_blob_sha": "73f99869e138de5e0696df34cb3c426abdfed81d",
+      "size_bytes": 4577,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/client/ui/screens/ObjectiveBoard.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Client/UI/Screens/ObjectiveBoard.lua",
+      "source_blob_sha": "78c2046c6017a198941cc10a2b82033587059a2d",
+      "size_bytes": 2422,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/client/ui/screens/RoleRevealScreen.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Client/UI/Screens/RoleRevealScreen.lua",
+      "source_blob_sha": "321f1df63e099e08adf8c83cb6e46abbca7cc20d",
+      "size_bytes": 2508,
+      "status": "prototype_not_runtime_integrated"
+    },
+    {
+      "path": "prototypes/client/ui/Theme.lua",
+      "source_repository": "enginejank-arch/obsidian-afterlife",
+      "source_path": "Code/Client/UI/Theme.lua",
+      "source_blob_sha": "7b88e4bb2f40e14b2ffd2b08200a4a93b7b804a2",
+      "size_bytes": 1334,
+      "status": "prototype_not_runtime_integrated"
+    }
+  ]
+}
