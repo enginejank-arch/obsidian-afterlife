@@ -879,3 +879,11 @@ SA-083 supersedes the title-authority conclusion in SA-072/SA-078 for audit purp
 ### Wave 38 limits
 
 The 19 top-level documents are not the complete 564-file canonical-root Markdown corpus. No claim is made that all 564 notes, all 41 contracts, all anchors, embeds, aliases, local attachments, backlinks or external URLs have been validated. The connected Library still exposes only 12 file artifacts and does not permit direct live-vault write/sync verification.
+
+
+### Finding SA-086 — MapVoteService stale delayed callback can finalize a replacement vote
+
+- **Severity:** P1 — lobby/vote integrity.
+- **Evidence:** source `MapVoteService:StartVote(lobbyId, durationSeconds)` replaces state after the prior vote is finalized and stores no VoteId/VoteRevision. `WaitingRoomServer` schedules `FinalizeVote(lobbyId)` after a delay without a captured generation. A late callback from the previous vote can therefore finalize the replacement vote before the replacement's own deadline. The proposed API contract already specifies generation-bound finalization, but the current source/caller tuple does not.
+- **Required direction:** per-vote server-owned VoteId/VoteRevision; delayed callback captures that exact generation; FinalizeVote checks ID/revision and no-ops/rejects stale callbacks; add deterministic delayed-timer ordering tests. Also test cancel/restart/destroy races.
+- **Disposition:** recorded. No runtime code or gameplay policy changed; fix awaits authorized implementation and tests.
