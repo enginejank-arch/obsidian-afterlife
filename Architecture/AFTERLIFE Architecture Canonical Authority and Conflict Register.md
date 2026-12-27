@@ -1,11 +1,11 @@
-# AFTERLIFE — Architecture Canonical Authority and Conflict Register
+# Ruined Season — Architecture Canonical Authority and Conflict Register
 
 **Date:** 26 December 2026  
-**Scope:** Project 001 — AFTERLIFE only  
+**Scope:** Project 001 — Ruined Season only  
 **Status:** Curated architecture navigation and conflict-resolution register; not an owner approval  
 **Vault:** `enginejank-arch/obsidian-afterlife`  
-**Read-only implementation evidence:** `enginejank-arch/Afterlife` · `main` @ `c3ead1ce57277879550c4d96e1f05c16aef8cee3`  
-**Design boundary:** Vault-only reconciliation. No game-source edits, tests, Studio execution, publishing, deployment or playtesting.
+**Historical import evidence:** enginejank-arch/Afterlife · main @ c3ead1ce57277879550c4d96e1f05c16aef8cee3. Current canonical source is [[Games/Project 001 - Ruined Season/Source Code/README]].  
+**Review boundary:** Static/documentary reconciliation. No tests, Studio execution, publishing, deployment or playtesting.
 
 ## 1. Why this register exists
 
@@ -18,7 +18,7 @@ Use this register to determine which document is the current canonical *proposed
 ## 2. Authority and reading order
 
 1. **Owner-approved decisions** override all proposals. Check [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] and [[Architecture/Design Reconciliation and Owner Decisions]].
-2. **Current implementation facts** come from the source repository at the commit above, not from an older audit's use of the word "current". The cross-repository register records exact files and implementation gaps.
+2. **Current implementation facts** come from the canonical vault Source Code folder; the imported snapshot commit above is provenance, not from an older audit's use of the word "current". The cross-repository register records exact files and implementation gaps.
 3. **Canonical proposed architecture** is the domain target identified below. It is the preferred design route for continued work, not an approval.
 4. **API contracts** define proposed module boundaries and tuples. Where a contract conflicts with this map, reconcile the conflict before implementation.
 5. **Dated source audits and handoffs** are evidence snapshots. Preserve them, but do not treat detail or document recency alone as authority.
@@ -108,3 +108,8 @@ When a later review changes a canonical proposal:
 6. Never claim runtime verification without test/Studio/playtest evidence.
 
 Related: [[Architecture/README - Architecture]] · [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] · [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] · [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]]
+
+
+## Owner authority addendum — 2026-12-26
+
+The owner has confirmed that the Obsidian vault is the single source of truth, including Project 001 source code. This register remains a historical architecture review and proposed-target map. Re-audit current implementation facts from [[Games/Project 001 - Ruined Season/Source Code/README]]. The former project repository is import provenance/optional derived export, not an authority. No proposed architecture or pending decision in this register becomes approved through this authority change.
