@@ -20,7 +20,7 @@ local function copyArray(source: {any}): {any}
 end
 
 local function copyGroup(group: any): any
-	return { GroupId = group.GroupId, UserIds = copyArray(group.UserIds) }
+	return { GroupId = group.GroupId, QueuedAt = group.QueuedAt, UserIds = copyArray(group.UserIds) }
 end
 
 local function groupAgeOrder(a: any, b: any): boolean
@@ -164,6 +164,7 @@ function MatchmakingAllocator.Plan(groups: any, openMatches: any, maximumPlayers
 		if #group.UserIds > maximumPlayers then
 			table.insert(plan.DeferredGroups, {
 				GroupId = group.GroupId,
+				QueuedAt = group.QueuedAt,
 				Reason = "GroupExceedsConfiguredMatchMaximum",
 				UserIds = copyArray(group.UserIds),
 			})
