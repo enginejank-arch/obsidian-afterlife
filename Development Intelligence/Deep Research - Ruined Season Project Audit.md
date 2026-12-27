@@ -375,3 +375,15 @@ Sources:
 - [Security and cheat mitigation tactics](https://create.roblox.com/docs/scripting/security/security-tactics)
 - [Server authority model](https://create.roblox.com/docs/projects/server-authority)
 - [Client-server runtime](https://create.roblox.com/docs/projects/client-server)
+
+
+## 5.5 External market and platform evidence delta
+
+The detailed dated source review is in [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]]. The most relevant additions are:
+- Roblox Replay (published 15 December 2026) places horror seventh among 2026 search queries (+24% YoY), reports about 18 new experiences tried and 26 total played per month on average, and more than 3B monthly hours played with friends. These are platform-level observations, not Ruined Season forecasts.
+- GameAnalytics' 2026 report covers 500+ experiences at 1M+ MAU; median D1/D7/D30 are 10.3%/1.6%/0.5%, while median per-game daily session length is 9.8 minutes. Device coverage (44% PC+mobile) comes from a different 17,000+ integration pool. These are selected mature-game benchmarks, not new-launch targets.
+- Current Roblox guidance reinforces server validation for remotes and world interactions, UpdateAsync constraints/budgets, non-secure teleport data, receipt concurrency/retry caveats, and the availability of native server matchmaking.
+- The project's custom host-led lobby and reserved-server flow may still be justified by party and asymmetric-role requirements, but the native/custom/hybrid choice should be evaluated against the approved player-party and match policies.
+- The next product research step is validated first-session/role-comprehension/threat-readability/co-play testing, not another large concept-bank expansion.
+
+No project-specific product decision, player count, monetization policy, match policy or runtime architecture is approved by this research update.
