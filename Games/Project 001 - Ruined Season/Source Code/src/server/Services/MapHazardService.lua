@@ -72,12 +72,16 @@ function MapHazardService:InitializeMatch(matchId: string, mapId: string, contro
 end
 
 function MapHazardService:GetControllerSnapshot(matchId: string, player: Player)
-	if self._destroyed or not controllerOwnsMatch(self._roles, player, matchId) then return nil, "ControllerNotAuthorized" end
+	if self._destroyed or typeof(player) ~= "Instance" or not player:IsA("Player")
+		or player.Parent ~= self._players or not controllerOwnsMatch(self._roles, player, matchId) then
+		return nil, "ControllerNotAuthorized"
+	end
 	local pressure = self._pressure[matchId]
 	if pressure == nil then return nil, "MatchNotInitialized" end
 	local context, reason = self._mapLoader:GetMapContext(matchId)
 	if context == nil then return nil, reason end
 	if context.ControllerMode ~= "EnvironmentController" then return nil, "WrongControllerMode" end
+	if self._isLiveMatch(matchId, context.MapVersion) ~= true then return nil, "MatchNotLive" end
 	local regions = {}
 	if context.HazardRegions then
 		for _, region in ipairs(context.HazardRegions:GetChildren()) do
