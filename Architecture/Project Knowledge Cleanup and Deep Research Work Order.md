@@ -109,7 +109,7 @@ No file is deleted until all are true:
 - **Mirror:** full 357-pair normalized comparison and inbound-link analysis are outstanding.
 - **Underscore snapshots:** exact duplicate mapping is recorded in prior work, but complete inbound-link review is outstanding.
 - **Compatibility stubs:** do not remove while backlinks/external references remain possible.
-- **Research:** item-level semantic deduplication, source freshness and claim-level evidence audit remain open.
+- **Research:** first text-level deduplication screen completed across all six 1,000-entry banks (3,000 visual entries, 3,000 audio entries; zero exact normalized matches and zero ≥0.80 trigram-Jaccard pairs within each modality). Semantic review, source freshness and claim-level evidence audit remain open.
 - **Engineering:** source/contract dependency matrix and runtime verification are incomplete; Studio/live test evidence is unavailable in this audit environment.
 
 Next: validate the rewritten Architecture index links; then inventory active authority conflicts and source/contract gaps before any bulk archival or deletion.
