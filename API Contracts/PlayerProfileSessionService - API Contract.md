@@ -180,10 +180,10 @@ No implementation or tests were performed.
 
 PlayerProfileSessionService remains the admission/loading lifecycle adapter. PlayerDataService remains the sole profile writer and exact lease-token release executor. ShutdownCoordinator owns global drain order and invokes this service's participant hook. BeginDeparture marks one exact Player instance as departing and preserves the per-UserId FIFO/lease-fencing rules; Destroy disconnects owned listeners and delegates drain/release rather than racing PlayerDataService.Destroy.
 
-This clarifies the existing BeginShutdown signature without renaming it or adding a second shutdown coordinator. Owner approval of retry/departure/shutdown values remains pending.
+This clarifies the existing BeginShutdown signature without renaming it or adding a second shutdown coordinator. High-level lifecycle/shutdown and disconnect/rejoin policy is approved under OD-008–OD-012, OD-018/019 and OD-022/023; exact retry/departure/grace values and participant tuples remain TBD.
 
 
-## Owner approval reconciliation — OD-008–OD-011 and OD-018–OD-019 — 27 December 2026
+## Owner approval reconciliation — OD-008–OD-012, OD-018/019 and OD-022/023 — 27 December 2026
 
-The approved lifecycle boundary is: PlayerProfileSessionService orchestrates player session lifecycle; PlayerDataService owns token/generation-fenced durable profile mutation and release through the per-UserId FIFO; legacy JobId-only writers are drained before fencing authority; and ShutdownCoordinator alone owns process-wide shutdown and BindToClose. This service participates in shutdown but does not own a competing global deadline or release path. Bounded queue/retry/shutdown values remain TBD under OD-010/OD-019. Exact constructor and participant tuple reconciliation remains required.
+The approved lifecycle boundary is: PlayerProfileSessionService orchestrates player session lifecycle; PlayerDataService owns token/generation-fenced durable profile mutation and release through the per-UserId FIFO; legacy JobId-only writers are drained before fencing authority; and ShutdownCoordinator alone owns process-wide shutdown and BindToClose. This service participates in shutdown but does not own a competing global deadline or release path. OD-022 approves Threat Controller grace then forfeit without AI replacement; OD-023 approves fresh server-verified Survivor MatchReconnect under a valid profile lease and makes terminal outcomes irreversible. Bounded queue/retry/shutdown and reconnect/grace values remain TBD under OD-010/OD-019/OD-022/OD-023. Exact constructor and participant tuple reconciliation remains required.
 
