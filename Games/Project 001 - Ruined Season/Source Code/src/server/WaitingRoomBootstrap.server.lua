@@ -1,5 +1,5 @@
 --!strict
--- RUINED_SEASON | WaitingRoomBootstrap
+-- AFTERLIFE | WaitingRoomBootstrap
 -- Owns exactly one instance of each Waiting Room service.
 
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -18,17 +18,16 @@ local PlayerDataServiceModule = require(Services:WaitForChild("PlayerDataService
 local ProfileSessionServiceModule = require(Services:WaitForChild("PlayerProfileSessionService"))
 local MonetizationServiceModule = require(Services:WaitForChild("MonetizationService"))
 local MonetizationCatalog = require(Services:WaitForChild("MonetizationCatalog"))
-local MatchRecordRepositoryModule = require(Services:WaitForChild("MatchRecordRepository"))
 local MatchBackendModule = require(Services:WaitForChild("MatchBackend"))
 local MatchCoordinatorModule = require(Services:WaitForChild("MatchCoordinator"))
 local WaitingRoomServerModule = require(Services:WaitForChild("WaitingRoomServer"))
 
-local runtimeLock = ServerScriptService:FindFirstChild("RUINED_SEASON_RUNTIME_LOCK")
+local runtimeLock = ServerScriptService:FindFirstChild("AFTERLIFE_RUNTIME_LOCK")
 if runtimeLock ~= nil then
-	error("RUINED_SEASON runtime is already initialized")
+	error("AFTERLIFE runtime is already initialized")
 end
 runtimeLock = Instance.new("Folder")
-runtimeLock.Name = "RUINED_SEASON_RUNTIME_LOCK"
+runtimeLock.Name = "AFTERLIFE_RUNTIME_LOCK"
 runtimeLock.Parent = ServerScriptService
 
 local owned = {}
@@ -54,7 +53,7 @@ end
 local ok, startupError = pcall(function()
 	local validConfig, configReason = Config.Validate(Config)
 	if not validConfig then
-		error("RUINED_SEASON configuration blocks startup: " .. tostring(configReason))
+		error("AFTERLIFE configuration blocks startup: " .. tostring(configReason))
 	end
 	if game.PlaceId ~= Config.LobbyPlaceId then
 		error("WaitingRoomBootstrap is running in the wrong PlaceId")
@@ -67,6 +66,8 @@ local ok, startupError = pcall(function()
 		WallClock = os.time,
 		InviteTtlSeconds = Config.InviteTtlSeconds,
 		ReadinessPolicy = Config.ReadinessPolicy,
+		SourcePlaceId = game.PlaceId,
+		SourceJobId = game.JobId,
 	})
 	table.insert(owned, lobbyService)
 
@@ -105,16 +106,11 @@ local ok, startupError = pcall(function()
 	local monetizationStarted, monetizationStartReason = monetizationService:Start()
 	if not monetizationStarted then error("Monetization service failed: " .. tostring(monetizationStartReason)) end
 
-	local matchRecordRepository = MatchRecordRepositoryModule.new({
-		DataStoreService = DataStoreService,
-	})
-	table.insert(owned, matchRecordRepository)
-
 	local backend = MatchBackendModule.new({
 		TeleportService = TeleportService,
 		Players = Players,
 		HttpService = HttpService,
-		MatchRecordRepository = matchRecordRepository,
+		DataStoreService = DataStoreService,
 		Config = Config,
 		Clock = os.time,
 	})
