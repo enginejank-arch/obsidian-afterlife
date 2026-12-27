@@ -274,3 +274,32 @@ GitHub implementation tracker: https://github.com/enginejank-arch/Afterlife/issu
 
 
 **Additional platform blocker identified:** current `MonetizationService:HasGamePass` calls `UserOwnsGamePassAsync`. Roblox's current Pass documentation states this may return true during a free trial. Permanent cosmetic grants must use `GetPassOwnershipAsync` and require `Owned == true`; `Active` without `Owned` is temporary access and must not be saved as permanent inventory. The architecture document now records this correction and evaluates `MarketplaceService:OpenShop(player)` as the native purchase/discovery overlay. See https://create.roblox.com/docs/production/monetization/passes and https://create.roblox.com/docs/production/monetization/shop.
+
+
+## Junction shop — first source implementation increment (27 December 2026)
+
+**Implementation branch:** https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-v1  
+**Draft pull request:** https://github.com/enginejank-arch/Afterlife/pull/5
+
+Source increment adds:
+- `src/server/Services/CosmeticCatalog.lua`: versioned category/catalog contract; items remain empty until approved assets, real Creator Hub IDs and immutable grants exist; `CommerceEnabled = false` hard gate.
+- `src/server/Services/ShopService.lua`: server-owned safe snapshots, profile-session gating, strict remote request schema, per-player rate limiting, owned/equipped snapshots, compatibility validation and equip/unequip operations.
+- `src/client/ShopController.client.lua`: persistent Shop entry, responsive category browser, owned inventory presentation and native Roblox Shop handoff, disabled until the server confirms active products and commerce is enabled.
+- `default.project.json`: maps client source to StarterPlayerScripts.
+- `WaitingRoomBootstrap.server.lua`: constructs and starts ShopService under bootstrap ownership.
+- `MonetizationService.lua`: separates permanent pass ownership (`GetPassOwnershipAsync().Owned`) from temporary trial access (`Active`); legacy `HasGamePass` now means permanent ownership only.
+
+**Static checks:** updated Rojo JSON parsed successfully; static source inspection confirms the shop remote/profile gate/rate limit/commerce hard gate/native Shop handoff/permanent pass API. GitHub Actions/status lookup returned no push workflow runs or commit checks. No Luau compiler, Studio, automated test, sandbox purchase or live runtime execution was available/performed.
+
+**Current status:**
+- Server catalog/snapshot/equip boundary: source implemented, static-reviewed only.
+- Client persistent shop panel: source implemented, static-reviewed only.
+- Platform Shop handoff: source implemented but disabled by hard gate.
+- Live catalog/products/grants/prices: intentionally absent.
+- Physical Outfitter & Exchange world model/proximity interaction: not implemented; no lobby environment assets exist in current source tree.
+- Item preview models/art: not implemented.
+- Receipt tombstone CatalogVersion/GrantDefinitionVersion/payload fingerprint: not implemented.
+- Profile acquisition-token fencing and per-user ordered mutation queue: not implemented (Research/65 and Research/72 remain governing blockers).
+- Purchase sandbox, pass trial start/expiry, runtime/device and published commerce verification: not run.
+
+This is a partial source implementation, not a completed shop or production-ready monetization. Keep PR #5 draft and commerce disabled until P0 receipt/profile integrity and runtime verification are complete.
