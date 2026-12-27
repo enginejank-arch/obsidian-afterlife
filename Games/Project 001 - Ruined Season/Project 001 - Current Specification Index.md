@@ -32,7 +32,11 @@
 - [[Research/00 - Research Authority and Evidence Map]]
 - [[Research/00 - Research Library Index]]
 
-## 5. Portfolio knowledge
+## 5. Implementation traceability
+- [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — requirement-to-source status, critical gaps and release gates.
+- [[Games/Project 001 - Ruined Season/Source Code/README]] — canonical code, runtime/prototype boundary and import provenance.
+
+## 6. Portfolio knowledge
 - [[Development Intelligence/README - Development Intelligence]]
 - [[Development Intelligence/Transferability and Lessons Library]]
 - [[Development Intelligence/Portfolio Decision Ledger]]
