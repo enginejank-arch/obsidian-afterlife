@@ -195,6 +195,6 @@ The original import table above remains immutable provenance. The following sour
 
 | Current canonical path | Blob SHA | Class / change |
 |---|---|---|
-| src/server/Services/MatchmakingAllocator.lua | ef05f5f1ac2365779225647e72f43c1bc0629596 | New pure group-aware roster planner; not wired to runtime |
+| src/server/Services/MatchmakingAllocator.lua | 8371bea3b3499428c16e62e019ba4a2fa2be164c | New pure group-aware roster planner; not wired to runtime |
 
 **Post-OD-065 inventory:** 59 Lua/Luau files (23 runtime modules, 36 prototypes), 3 JSON metadata files. The planner is source-present but not production-integrated; no runtime verification is implied.
