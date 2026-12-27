@@ -915,3 +915,8 @@ Twenty-nine canonical API contract titles and 12 current Project 001 architectur
 ## Wave 40 — terminology-migrated architecture and research link validation
 
 Nine current Project 001 architecture/design/research documents were checked against the canonical root tree: **18 wiki links**, 6 exact canonical-path matches and 12 unique-basename resolutions; zero unresolved or ambiguous targets. This confirms path navigation for the sampled documents after title/body migration. It does not certify all anchors, Markdown links, external URLs or the full 564-Markdown corpus.
+
+
+## Wave 41 — API contract body terminology and legacy identifier separation
+
+A body-text pass over the 41 canonical API contracts updated 18 current project-name phrases/taglines from AFTERLIFE to Ruined Season. Historical import repository references and persistent identifiers such as `AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1`, `AFTERLIFE_MatchTransfers_v1`, and the `AfterlifeMaps` folder path were intentionally preserved as compatibility/provenance identifiers. The historical AFTERLIFE Art Direction Bible is explicitly described as a legacy reference, not current Ruined Season approval. No API signatures, storage keys, schemas, source code or behavior changed.
