@@ -473,6 +473,10 @@ Adjudication should preserve unresolved disagreement. Do not resolve conflicts b
 - It does not establish legal authorship or copyright from psychological ownership.
 - It does not claim any experiment in this protocol has been run.
 
+## Additional research linkage: durable creative capability
+
+The capability-development and delayed-transfer framework is expanded in [[17 - Creative Capability Development, Skill Transfer, and Independence]]. That note separates assisted performance, learning, transfer, unaided retention, and authorship, and proposes a 12–16 week multi-domain experiment with delayed no-AI assessments. Use it when evaluating whether the human becomes more capable, not merely whether the AI-assisted artifact improves.
+
 ## Sources
 
 - Maier, Schneider & Feuerriegel (2026), CHI, human-led vs model-led co-creation: https://hcirxiv.org/2026.chi.900/
