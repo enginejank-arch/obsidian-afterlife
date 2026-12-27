@@ -280,3 +280,29 @@ The complete current Research root corpus and its historical archive have now re
 - The current root Research folder therefore contains 151 Markdown paths (96 substantive + 55 compatibility stubs); the separate historical archive contains 54 Markdown files (52 source notes plus two archive index/disposition documents).
 
 This closes wiki-link resolution for the Research domain only. It does not establish Markdown local-link, external URL, embed, attachment, citation freshness, semantic claim, metadata, or live Obsidian sync completeness. Preserve the 52-note historical archive as provenance; do not silently promote its old proposals to current requirements.
+
+
+## Current continuation refresh — 27 December 2026
+
+**Repository-backed baseline inspected:** vault `main` at `d6929d2cf635023307e1e4ca1fc06b6992bf49b3` (dashboard refresh immediately preceding this workboard update). The recursive tree is complete (`truncated=false`): **1,018 tracked files** comprising 882 Markdown, 76 SVG and 60 other files. Canonical root: **661 files** (563 Markdown, 38 SVG, 60 other). Preserved nested mirror: **357 files** (319 Markdown, 38 SVG).
+
+### Verified status
+
+- Root-level vault representation remains the owner-confirmed canonical working surface; GitHub is the synchronization/version-control channel.
+- Nested mirror comparison remains closed at the file-pair disposition level: 357/357 nested file paths have root counterparts; zero missing; 3 raw-identical and 354 raw-different pairs. All 354 differences have recorded dispositions in [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]]. Preserve all historical files and compatibility paths.
+- The Research root and Legacy Source Archive have completed document-level wiki-link resolution scans for their recorded corpus (96 substantive Research documents, 55 compatibility stubs and 54 archive Markdown files). This does not certify local Markdown destinations, embeds, external URLs, metadata or the rest of the vault.
+- The root README/index pass and Generated Asset Packs path checks are complete for their recorded baselines. The 54 pack documents and 38 SVG concept-source files are not proof of imported/approved production assets.
+- Six 1,000-entry audio/visual banks passed structural numbering and exact-text duplicate checks. Semantic novelty, claim-level evidence, player preference and retention effects remain unverified.
+- Ruined Season owner decisions remain 59 Pending / 0 Approved / 0 Rejected. No owner-only decision has been inferred or changed.
+
+### Next execution order
+
+1. Continue current-facing authority/contradiction review across root governance and architecture documents; classify legacy Afterlife references by provenance, compatibility, persistent identifier or stale current-facing language. Do not globally replace.
+2. Build the per-document frontmatter/metadata conformance and alias/backlink ledger for the 563-document canonical root corpus.
+3. Complete the recursive root-wide wiki-link, Markdown destination, embed and attachment-path scan against a stable tree, preserving the already-completed Research and index-domain evidence as scoped results.
+4. Continue asset lifecycle verification across all current pack and production registries: source file, binary existence, rights/provenance, editability, import, runtime integration, approval and owner.
+5. Continue claim-level research verification and API-contract caller/tuple/source crosswalks; retain uncertainty and source-window/denominator limits.
+6. Review reusable-system transferability without promoting Ruined Season-specific requirements into portfolio defaults.
+7. Record local Obsidian `.obsidian`, plugin, canvas, ignored/untracked-file and attachment inventory as blocked until direct live-vault evidence is available.
+
+**Boundary:** no local-only Obsidian state is inferred from GitHub. No source implementation, tests, Studio execution, playtests, publishing, deployment or release certification is claimed.
