@@ -40,10 +40,10 @@ This report is the detailed source/caller layer. The API inventory remains the d
 | API-05 | EscapeCoordinator | None | None | Design-only; individual escape ledger absent. |
 | API-06 | InventoryService | None | No production caller | Design-only; atomic inventory transaction owner absent. |
 | API-07 | InventoryService Atomic Transactions addendum | None | No production caller | Contract addendum only; no runtime transaction implementation. |
-| API-08 | LobbyPolicy | `LobbyPolicy.lua` | `LobbyService.lua` | Source implements validators and AllReady CanStart, but hardcodes legacy minimum 8 and capacity 8–12. Conflicts with OD-064's 1+1 minimum; OD-060 scale-up direction is approved; exact population parameters remain unspecified. |
-| API-09 | LobbyService | `LobbyService.lua` | `WaitingRoomServer.lua`, `MapVoteService.lua`, `MatchCoordinator.lua` | In-memory authoritative lobby service exists. Start is blocked below eight members by LobbyPolicy. Not a durable cross-server lobby; revision/token/invite/restart edge cases still require exact tests. |
+| API-08 | LobbyPolicy | `LobbyPolicy.lua` | `LobbyService.lua` | Source implements validators and AllReady CanStart, but hardcodes legacy minimum 8 and capacity 8–12; ValidateLobby also accepts only ForgottenValley/HollowForest. Conflicts with the approved 1+1 floor and five-map scope; OD-060 scale-up direction is approved but exact cap/ratios remain unspecified. |
+| API-09 | LobbyService | `LobbyService.lua` | `WaitingRoomServer.lua`, `MapVoteService.lua`, `MatchCoordinator.lua` | In-memory authoritative lobby service exists. Start is blocked below eight members by LobbyPolicy; SetMapSelection accepts only the two historical maps. Not a durable cross-server lobby; revision/token/invite/restart edge cases still require exact tests. |
 | API-10 | MapHazardService | None | None | Design-only; no hazard runtime service. |
-| API-11 | MapLoader | `MapLoader.lua` | No current MatchPlace bootstrap caller; intended MatchService dependency | Loader exists for two MapIds only. No MapVersion/catalog compiler; constructor and LoadMap tuple are narrower than target contract. |
+| API-11 | MapLoader | `MapLoader.lua` | No current MatchPlace bootstrap caller; intended MatchService dependency | Loader exists for two MapIds only and requires an embodied ThreatSpawn. No MapVersion/catalog compiler; constructor and LoadMap tuple are narrower than target contract. |
 | API-12 | MapManifestCompiler / Catalog Registry | None | None | Design-only; no compiler/registry runtime module. |
 | API-13 | MapVoteService | `MapVoteService.lua` | `WaitingRoomServer.lua` | Legacy signatures; only two MapIds; no VoteId/VoteRevision. Old timer is keyed by LobbyId; current EndsAt guard prevents early finalization, but strict generation isolation is absent. No-vote leaves MapId unset; random tie-break is not owner-approved. |
 | API-14 | Match Client / Remote Protocol | No production match client or shared remote protocol | `WaitingRoomServer.lua` creates lobby remotes only | Waiting-room adapter exists; match client/state protocol absent. Prototype UI is not runtime integration. |
@@ -71,9 +71,9 @@ This report is the detailed source/caller layer. The API inventory remains the d
 | API-36 | TrustedInteractionAdapter | None | No production caller | Design-only. ObjectiveService.UpdateProgress accepts caller-supplied amount/interaction ID; do not expose it directly to clients or treat it as trusted world proof. |
 | API-37 | WaitingRoomServer | `WaitingRoomServer.lua` | `WaitingRoomBootstrap.server.lua`; Roblox lobby remotes | Exists; constructor receives shared services. Start-map-vote path uses legacy vote signatures; start path consumes MatchCoordinator boolean/status mix. No production client UI is wired. |
 | API-38 | MatchBackend | `MatchBackend.lua` | `MatchCoordinator.lua`, `MatchArrivalService.lua` | Exists but is the direct DataStore writer, contrary to repository boundary. Legacy store/key/schema remain. LaunchRequested is ambiguous after crash; no safe durable launch-attempt journal/recovery index. |
-| API-39 | MatchService | `MatchService.lua` | No current bootstrap/runtime caller | Exists but requires missing RewardPolicy/DisconnectPolicy dependencies via RewardService and constructor. Uses two-map constraints and mutable snapshot reward path; no immutable result or individual return lifecycle. |
-| API-40 | ObjectiveService | `ObjectiveService.lua` | No current MatchPlace bootstrap caller; expected MatchService/TrustedInteractionAdapter | Exists but has no trusted interaction adapter, accepts progress amount, does not pin map/objective graph version, FailObjective does not cascade dependency failure, and FinalEscapeComplete is team-level not individual escape. |
-| API-41 | RoleService | `RoleService.lua` | No current MatchPlace bootstrap caller; expected MatchService | Exists and uses RoleHistoryStore, but not composed in MatchPlace. Role/disconnect/rejoin policy remains owner-dependent. |
+| API-39 | MatchService | `MatchService.lua` | No current bootstrap/runtime caller | Exists but requires missing RewardPolicy/DisconnectPolicy dependencies via RewardService and constructor. Uses two-map constraints and enforces the legacy 8–12 roster through MultiplayerConfig; mutable snapshot reward path; no immutable result or individual return lifecycle. |
+| API-40 | ObjectiveService | `ObjectiveService.lua` | No current MatchPlace bootstrap caller; expected MatchService/TrustedInteractionAdapter | Exists but validates only two MapIds, has no trusted interaction adapter, accepts progress amount, does not pin map/objective graph version, FailObjective does not cascade dependency failure, and FinalEscapeComplete is team-level not individual escape. |
+| API-41 | RoleService | `RoleService.lua` | No current MatchPlace bootstrap caller; expected MatchService | Exists and uses RoleHistoryStore, but maps only ForgottenValley→DisasterController and HollowForest→Warden and is not composed in MatchPlace. Role/disconnect/rejoin policy remains owner-dependent. |
 
 ## 2. Exact source-to-contract discrepancies
 
@@ -100,9 +100,12 @@ OD-063 approves:
 - AshglassFoundry / Breaker
 - CinderlineRidge / Wildfire
 
-Current source:
-- MapLoader registry contains only ForgottenValley and HollowForest.
-- MapVoteService vote counts and allowlist contain only those two.
+Current source accepts only ForgottenValley and HollowForest across the map-dependent runtime path:
+- LobbyPolicy.ValidateLobby and LobbyService.SetMapSelection reject other MapIds.
+- MapVoteService vote allowlist/counts enumerate only those two.
+- MatchService and ObjectiveService reject other MapIds.
+- MapLoader registry contains only those two.
+- RoleService maps only ForgottenValley→DisasterController and HollowForest→Warden.
 - MapLoader expects an embodied `ThreatSpawn` BasePart for every map, which cannot represent the approved environment-only Tempest/Wildfire controller mode.
 - MapLoader returns no MapVersion/content revision; LoadMap signature is `LoadMap(mapId, matchId)`.
 - LoadMap supports an `AfterlifeMaps` compatibility fallback; GetTemplate does not use the same fallback.
