@@ -9,13 +9,17 @@
 
 The recursive Git tree is complete (`truncated=false`) at the current main head. Latest inventory is maintained in [[2026-12-27 Vault Organization Continuation and Current Main Snapshot]].
 
-- Canonical root: 713 tracked files, 606 Markdown.
+- Canonical root: 714 tracked files, 607 Markdown.
 - Nested historical mirror: 357 files, 319 Markdown.
 - All 357 nested paths have canonical-root counterparts; blob comparison: 3 identical, 354 different, 0 missing.
 - 43 directories contain direct Markdown; all 43 now have a direct README/index.
 - Canonical root is the vault authority. Nested `obsidian-afterlife/` is a preserved historical mirror, not a second current source.
 
-This verifies tracked-tree structure and selected high-risk authority conflicts. It does not claim that every Markdown link, heading anchor, embed, frontmatter field, attachment reference or semantic statement across all 606 canonical Markdown files has been exhaustively checked.
+This verifies tracked-tree structure and selected high-risk authority conflicts. It does not claim that every Markdown link, heading anchor, embed, frontmatter field, attachment reference or semantic statement across all 607 canonical Markdown files has been exhaustively checked.
+
+### 1.1 Targeted link validation
+
+A static wiki-link target check was run across ten high-authority records: the owner register, decision ledger, portfolio dashboard, current vault snapshot, this P0 status report, P0-B, MatchBackend, MatchResultsRepository, ShutdownCoordinator and API Contracts README. **195 wiki-link occurrences were checked with zero unresolved targets.** This is targeted validation, not a full 607-document link/anchor/embed scan.
 
 ## 2. Owner-policy crosswalk completed
 
