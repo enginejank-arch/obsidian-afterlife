@@ -186,3 +186,8 @@ This clarifies the existing BeginShutdown signature without renaming it or addin
 ## Owner approval reconciliation — OD-008–OD-011 and OD-018–OD-019 — 27 December 2026
 
 The approved lifecycle boundary is: PlayerProfileSessionService orchestrates player session lifecycle; PlayerDataService owns token/generation-fenced durable profile mutation and release through the per-UserId FIFO; legacy JobId-only writers are drained before fencing authority; and ShutdownCoordinator alone owns process-wide shutdown and BindToClose. This service participates in shutdown but does not own a competing global deadline or release path. Bounded queue/retry/shutdown values remain TBD under OD-010/OD-019. Exact constructor and participant tuple reconciliation remains required.
+
+
+## OD policy crosswalk — approved profile lifecycle boundary — 27 December 2026
+
+OD-008–OD-011 and OD-018–OD-019 approve this lifecycle boundary: PlayerProfileSessionService orchestrates player session lifecycle; PlayerDataService owns token/generation-fenced durable profile mutation and release through the per-UserId FIFO; legacy JobId-only writers are drained before fencing authority; and ShutdownCoordinator alone owns process-wide shutdown and BindToClose. This service participates in shutdown but does not own a competing global deadline or release path. Bounded queue/retry/shutdown values remain TBD under OD-010/OD-019. Exact constructor and participant tuple reconciliation remains required.
