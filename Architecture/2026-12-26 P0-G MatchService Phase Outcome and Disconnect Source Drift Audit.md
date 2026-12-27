@@ -115,6 +115,6 @@ The prior owner-pending statement is superseded by approved OD-020–OD-023 and 
 - Individual Survivor escape is recorded separately; team victory uses the canonical participant snapshot and explicit team rule.
 - Survivor disconnect does not automatically mean escape or elimination; reconnect uses fresh server-verified MatchReconnect admission and a valid profile lease; terminal outcomes cannot be reversed.
 - Threat Controller disconnect receives a grace period, then explicit forfeit if the controller does not return; no automatic AI takeover in V1.
-- Downed/revive is included in V1 and requires a server-authoritative lifecycle, with exact mechanics and balance still to be designed.
+- OD-024/042 keep downed/revive optional and unapproved until a complete server-authoritative combat/revive state machine is designed; keep its UI hidden/disabled. It is not a V1 requirement.
 
 OD-060 separately approves the two-player start floor and scale-up beyond it. The current source's 8–12 guard, one-threat/N-1 assignment and existing disconnect behavior remain implementation facts, not compliance evidence. The exact source/API phase tuples and runtime lifecycle remain to be reconciled and tested.
