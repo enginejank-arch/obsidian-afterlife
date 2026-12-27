@@ -318,7 +318,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 294 | `Research/2026-12-26 AFTERLIFE Environmental Animation Cue Library Shelter Storm and Map Atmosphere.md` | Markdown | 13743 | 422 | `20a87061230d` | `0a2119ac8c8f` | Raw blob differs; normalize and inspect |
 | 295 | `Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System.md` | Markdown | 18781 | 390 | `d834152f04ec` | `eefaa7d18e58` | Raw blob differs; normalize and inspect |
 | 296 | `Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions.md` | Markdown | 11284 | 382 | `a46f1c45b0a1` | `5783643c716c` | Raw blob differs; normalize and inspect |
-| 297 | `Research/2026-12-26 AFTERLIFE Ordered Continuation Checkpoint and Design Backlog.md` | Markdown | 34128 | 386 | `45a1c82b6862` | `8acd30cef431` | Raw blob differs; normalize and inspect |
+| 297 | `Research/2026-12-26 AFTERLIFE Ordered Continuation Checkpoint and Design Backlog.md` | Markdown | 34128 | 386 | `45a1c82b6862` | `8acd30cef431` | Ruined Season canonical destination verified (~34k chars); root compatibility stub retained; nested historical deltas pending |
 | 298 | `Research/2026-12-26 AFTERLIFE Platform Product and Systems Research.md` | Markdown | 24215 | 386 | `7ec5be426864` | `172a013cc1fe` | Raw blob differs; normalize and inspect |
 | 299 | `Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh.md` | Markdown | 4453 | 414 | `8c055d19a371` | `65722705ec47` | Raw blob differs; normalize and inspect |
 | 300 | `Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta.md` | Markdown | 15102 | 360 | `c69b8eb436af` | `e540f6694aca` | Raw blob differs; normalize and inspect |
@@ -347,9 +347,9 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 323 | `Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan.md` | Markdown | 14127 | 13881 | `bb51bb7de75c` | `f51c904334bb` | Raw blob differs; normalize and inspect |
 | 324 | `Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan.md` | Markdown | 37624 | 390 | `48389f5d5f4b` | `49c4ba7a4313` | Ruined Season canonical destination verified (~37k chars); root compatibility stub retained; semantic/evidence delta review pending |
 | 325 | `Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta.md` | Markdown | 10159 | 10058 | `c98bd329c5d3` | `c66e85807dae` | Raw blob differs; normalize and inspect |
-| 326 | `Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies.md` | Markdown | 33093 | 32663 | `c9227973a025` | `6acc60dfc708` | Raw blob differs; normalize and inspect |
+| 326 | `Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies.md` | Markdown | 33093 | 32663 | `c9227973a025` | `6acc60dfc708` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 327 | `Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence.md` | Markdown | 16934 | 16740 | `ffff9647e97b` | `42e09437771d` | Raw blob differs; normalize and inspect |
-| 328 | `Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion.md` | Markdown | 31743 | 31388 | `4ec53d6d4a5b` | `c8fd7b0d518f` | Raw blob differs; normalize and inspect |
+| 328 | `Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion.md` | Markdown | 31743 | 31388 | `4ec53d6d4a5b` | `c8fd7b0d518f` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 329 | `Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit.md` | Markdown | 16199 | 15976 | `17c5d5448bf0` | `eb36871bacfc` | Raw blob differs; normalize and inspect |
 | 330 | `Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update.md` | Markdown | 27934 | 27653 | `a057ec2293db` | `56d43b945e31` | Raw blob differs; normalize and inspect |
 | 331 | `Research/2026-12-26 Visual Audio Retention Evidence Addendum.md` | Markdown | 12522 | 12363 | `c32f34bdfd55` | `df47c7dbcb17` | Raw blob differs; normalize and inspect |
@@ -359,7 +359,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 335 | `Research/AFTERLIFE Audio Design Audit - All 1000 Ranked.md` | Markdown | 306060 | 336 | `de6af51d224c` | `04c70521edc8` | Ruined Season canonical destination verified (~298k chars); root compatibility stub retained; full item-level equivalence pending |
 | 336 | `Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications.md` | Markdown | 1691 | 392 | `0d7a603eb429` | `4412e5824c52` | Raw blob differs; normalize and inspect |
 | 337 | `Research/AFTERLIFE Product Validation Swarm Workboard.md` | Markdown | 7846 | 332 | `a959167440cd` | `087e12c730a9` | Raw blob differs; normalize and inspect |
-| 338 | `Research/AFTERLIFE Research Corpus Document Disposition Ledger.md` | Markdown | 33026 | 376 | `95cdd1c8a1a2` | `19946e20c6eb` | Raw blob differs; normalize and inspect |
+| 338 | `Research/AFTERLIFE Research Corpus Document Disposition Ledger.md` | Markdown | 33026 | 376 | `95cdd1c8a1a2` | `19946e20c6eb` | Canonical portfolio ledger verified (~43k chars); root compatibility stub retained; historical wave-specific deltas pending |
 | 339 | `Research/AFTERLIFE Visual Audio Product Experiment Plan.md` | Markdown | 12603 | 336 | `e7354713f912` | `419bec4ac199` | Raw blob differs; normalize and inspect |
 | 340 | `Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan.md` | Markdown | 13520 | 370 | `b8f5a0642565` | `9583784a33f7` | Raw blob differs; normalize and inspect |
 | 341 | `Research/AFTERLIFE Visual Design Audit - All 1000 Ranked.md` | Markdown | 306126 | 338 | `ae49cc94a09c` | `e65ee3cd1a76` | Ruined Season canonical destination verified (~298k chars); root compatibility stub retained; full item-level equivalence pending |
@@ -449,3 +449,17 @@ Four more high-risk pairs were inspected.
 | `Products/AFTERLIFE Visual and Audio Product Specification Pack.md` | Root compatibility stub points to `Products/Ruined Season Visual and Audio Product Specification Pack.md`, independently verified at ~34k characters. | Preserve nested historical pack and root stub. Canonical destination retains detailed supporting pack status and links to the current proposal authority. |
 
 The two normalized-identical pairs differed only in raw Git blob representation, not text after BOM/line-ending normalization. The two stub pairs are confirmed to have canonical destinations. No files were moved, overwritten, normalized, archived or deleted.
+
+
+## Bounded content reconciliation wave 5 — 2026-12-26
+
+Four more raw-different pairs were inspected, and both canonical destinations for stubbed files were independently fetched.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `Research/2026-12-26 AFTERLIFE Ordered Continuation Checkpoint and Design Backlog.md` | Root stub points to `Research/2026-12-26 Ruined Season Ordered Continuation Checkpoint and Design Backlog.md`, verified at ~34k characters. | Preserve historical nested checkpoint and compatibility stub. Canonical destination carries ordered design backlog and execution boundaries; nested-only historical decisions still need review. |
+| `Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies.md` | Exact content equality after BOM/line-ending normalization (431 lines). | Fully reconciled at text level; no changes needed. |
+| `Research/AFTERLIFE Research Corpus Document Disposition Ledger.md` | Root stub points to `Research/Pure Obsidian Vault Intelligence Memory Research Corpus Document Disposition Ledger.md`, verified at ~43k characters. | Preserve historical nested ledger and compatibility stub. Canonical ledger documents 94 Research Markdown dispositions while explicitly leaving claim validation and full semantic audit in progress. Review historical deltas before closure. |
+| `Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion.md` | Exact content equality after BOM/line-ending normalization (356 lines). | Fully reconciled at text level; no changes needed. |
+
+No source files were changed, moved, overwritten, normalized, archived or deleted.
