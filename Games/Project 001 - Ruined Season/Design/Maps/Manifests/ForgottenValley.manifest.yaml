@@ -182,3 +182,27 @@ compatibility:
   currentRuntimePinsMapVersion: false
   currentEscapeIsPerPlayer: false
   manifestCompilerImplemented: false
+
+
+fallbackPaths:
+  - pathId: FV_POWER_REPAIR_FALLBACK
+    type: guaranteed-alternate-source
+    objectiveId: FV_RESTORE_POWER
+    sourceRegionId: FV_RESIDENTIAL_DISTRICT
+    requiredItemIds: [ITEM_ELECTRICAL_COMPONENT, ITEM_FUEL_CELL]
+    deterministic: true
+    quantityAndInteraction: TBD
+  - pathId: FV_COMMS_REPAIR_FALLBACK
+    type: guaranteed-alternate-source
+    objectiveId: FV_RESTORE_COMMS
+    sourceRegionId: FV_CIVIC_EMERGENCY_DISTRICT
+    requiredItemIds: [ITEM_ELECTRICAL_COMPONENT, ITEM_REPAIR_KIT]
+    deterministic: true
+    quantityAndInteraction: TBD
+  - pathId: FV_ROUTE_CLEAR_FALLBACK
+    type: alternate-server-authored-clearance-interaction
+    objectiveId: FV_CLEAR_EVAC_ROUTE
+    sourceRegionId: FV_MOUNTAIN_EVAC_ROUTE
+    requiredItemIds: [ITEM_REPAIR_KIT]
+    deterministic: true
+    quantityAndInteraction: TBD
