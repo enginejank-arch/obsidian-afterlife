@@ -474,3 +474,8 @@ The Portfolio Decision Ledger and Deep Research Project Audit were corrected: 5�
 
 
 SA-082 follow-through: MultiplayerConfig and RoleService proposed contracts, plus the P0 Lobby source audit, now explicitly label 8–12 / preferred-10 / one-threat values as provisional source/design assumptions pending OD-060. No runtime constants were changed.
+
+
+## Wave 37 — API contract title normalization — 27 December 2026
+
+Twenty-nine canonical API contract titles were updated from AFTERLIFE to Ruined Season; RoleHistoryStore was already corrected earlier. Other canonical titles already used Ruined Season or neutral service names. All five compatibility stubs and legacy DataStore identifiers were preserved. No API behavior or source code changed.
