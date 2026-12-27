@@ -1,4 +1,4 @@
-# AFTERLIFE — Maximum Research Swarm Review and Work Package Register
+# Ruined Season — Maximum Research Swarm Review and Work Package Register
 **Date:** 2026-12-26 | **Status:** Completed vault-only desk-research synthesis; next work packages proposed.  
 **Scope:** Existing Obsidian vault only. No web research, external repository assumptions, agent deployment, Studio, tests, playtests or implementation.
 
@@ -33,9 +33,10 @@ This review uses parallel analytical lenses over the existing vault corpus. It d
 These are existing assets and remain intact. Idea banks are creative libraries; audits are heuristic rankings. Neither is measured global preference data or proof of causal retention lift.
 
 ## 3. This cycle's additive outputs
-- [[2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]] — 25 prioritized visual and 25 audio directions grounded in approved game identity and constraints.
-- [[../Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — refined product-shaped presentation concepts, overlap control and exclusions.
-- [[2026-12-26 Player Retention Data Pack and Cohort Operating Model]] — consolidated metric definitions, benchmark caveats, player journey, event contract, dashboard and data intake template.
+- [[Research/2026-12-26 Ruined Season Visual and Audio Top-Candidate Curation]] — 25 prioritized visual and 25 audio directions grounded in approved game identity and constraints.
+- [[Products/Ruined Season Productization Addendum - Top Visual Audio Candidates]] — refined product-shaped presentation concepts, overlap control and exclusions.
+- [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]] — current canonical metric definitions, evidence boundaries and measurement plan.
+- [[Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model]] — earlier retained data-pack synthesis and provenance.
 
 Original libraries and ranking audits were not overwritten.
 
@@ -54,7 +55,7 @@ Original libraries and ranking audits were not overwritten.
 - **Hypothesis:** requires later experiment.
 - **Unknown/private:** unavailable in the reviewed vault.
 
-No actual AFTERLIFE retention rates, private competitor D1/D7/D30, LTV, causal purchase effect or fixed RFY weights are known.
+No actual Ruined Season retention rates, private competitor D1/D7/D30, LTV, causal purchase effect or fixed RFY weights are known.
 
 ## 6. Maximum work-package register
 
@@ -87,13 +88,13 @@ No actual AFTERLIFE retention rates, private competitor D1/D7/D30, LTV, causal p
 Cosmetic-only monetization approval; exact products and V1/later scope; IDs, entitlements, prices, cadence and refund/support policy; match timing and map/gameplay values; analytics retention/privacy/operator access; and when design-only restrictions are lifted. See [[../Architecture/Design Reconciliation and Owner Decisions]].
 
 ## 9. Navigation
-- [[00 - Deep Research Navigation]]
+- [[Research/00 - Deep Research Navigation]]
 - [[2026-12-26 Maximum Research Swarm Synthesis]]
-- [[2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]]
+- [[Research/2026-12-26 Ruined Season Visual and Audio Top-Candidate Curation]]
 - [[2026-12-26 Player Retention Data Pack and Cohort Operating Model]]
-- [[../Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]
-- [[../Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]]
-- [[../AFTERLIFE - Unified Knowledge Map]]
+- [[Products/Ruined Season Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]
+- [[Products/Ruined Season Productization Addendum - Top Visual Audio Candidates]]
+- [[Development Intelligence/Portfolio Knowledge Map]]
 
 
 ## Complete six-file source/concept bank inventory
@@ -101,8 +102,8 @@ Cosmetic-only monetization approval; exact products and V1/later scope; IDs, ent
 The four entries listed above as principal libraries are not the entire bank inventory. The six separately indexed files are:
 1. [[Research/1,000 Visual Design Ideas for Roblox Experiences]] — canonical Roblox-oriented visual prompts.
 2. [[Research/1,000 Audio Design Ideas for Roblox Experiences]] — canonical Roblox-oriented audio prompts.
-3. [[Research/1,000 Generated Visual Design Ideas for AFTERLIFE]] — AFTERLIFE-specific generated visual concepts.
-4. [[Research/1,000 Generated Audio Design Ideas for AFTERLIFE]] — AFTERLIFE-specific generated audio concepts.
+3. [[Research/1,000 Generated Visual Design Ideas for Ruined Season]] — Ruined Season-specific generated visual concepts.
+4. [[Research/1,000 Generated Audio Design Ideas for Ruined Season]] — Ruined Season-specific generated audio concepts.
 5. [[Research/1,000 Distinct Visual Design Concepts - Research Generated]] — separately indexed research-generated distinct visual concepts.
 6. [[Research/1,000 Distinct Audio Design Concepts - Research Generated]] — separately indexed research-generated distinct audio concepts.
 
