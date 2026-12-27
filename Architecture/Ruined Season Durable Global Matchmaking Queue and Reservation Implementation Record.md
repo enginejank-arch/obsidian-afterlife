@@ -114,7 +114,7 @@ GitHub Actions verification has passed on both the canonical Obsidian branch and
 
 Contract tests executed in the official Luau VM with deterministic service doubles: 5/5 policy, 7/7 repository/reservation/arrival/rebind, 1/1 worker, 1/1 dispatch, 6/6 frozen-role validation and 3/3 MatchService record-adapter cases (23/23 total). Canonical vault compiled 34 Luau files; derived runtime compiled 32. All three Rojo projects (Waiting Room, MatchPlace, isolated test project) built in both repositories.
 
-Evidence: [Canonical workflow run](https://github.com/enginejank-arch/obsidian-afterlife/actions/runs/52170199914) and [runtime mirror workflow run](https://github.com/enginejank-arch/Afterlife/actions/runs/52170417317).
+Evidence: [Canonical workflow run](https://github.com/enginejank-arch/obsidian-afterlife/actions/runs/52171168809) and [runtime mirror workflow run](https://github.com/enginejank-arch/Afterlife/actions/runs/52171284377).
 
 **Verification boundary:** Luau compilation, deterministic contract execution and all three Rojo builds are verified green in GitHub Actions. The deterministic tests use service doubles and do not emulate Roblox engine behavior. Roblox Studio/live DataStore, MessagingService, TeleportService, multi-server arrival, partial-transfer, source-server death and crash-recovery tests remain mandatory; CI green is not a substitute for those live tests.
 
