@@ -222,6 +222,6 @@ The canonical vault source branch `codex/rs-od065-canonical-source-sync-v3` incl
 
 **Party limitation:** QueueLobby currently treats the entire social lobby as one indivisible group. Party subgroups within a shared 1–24 social lobby are not modeled. This is a hard pre-public-matchmaking gap under OD-067.
 
-Derived source PR: https://github.com/enginejank-arch/Afterlife/pull/10 (draft, stacked on the latest shop-area branch). Canonical vault sync PR: https://github.com/enginejank-arch/obsidian-afterlife/pull/101 (draft).
+Derived source PR: https://github.com/enginejank-arch/Afterlife/pull/10 (draft, stacked on the latest shop-area branch). Canonical vault sync PR: https://github.com/enginejank-arch/obsidian-afterlife/pull/102 (draft).
 
 Still open: MessagingService polling/wake-up worker; compatible existing-Forming fill; composite M_<MatchId> repository and MatchBackend V2; per-player attempt/LaunchUnknown recovery; WaitingRoomServer/client queue actions; MatchPlace runtime composition; Luau/Studio/multi-server/restart/fault-injection tests.
