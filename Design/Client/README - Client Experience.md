@@ -36,3 +36,23 @@ Screens display confirmed state; they do not create gameplay authority. Every cr
 Portfolio-wide reusable UI/input/accessibility rules belong in [[Shared Systems/README - Shared Systems Registry]] only after deliberate promotion, versioning and compatibility review.
 
 Related: [[Development Intelligence/Creative Production and Code Index]] · [[API Contracts/README - API Contracts]] · [[Shared Systems/README - Shared Systems Registry]]
+
+
+## Legacy AFTERLIFE path compatibility
+
+The following ten direct-child files are compatibility stubs, not additional active UI/HUD specifications. They are intentionally retained for old links and route to the Ruined Season records:
+
+| Legacy path | Canonical destination |
+|---|---|
+| `AFTERLIFE Client Experience Authority and Screen-State Map` | [[Design/Client/Ruined Season Client Experience Authority and Screen-State Map]] |
+| `AFTERLIFE HUD Concepts - Field Intelligence and Moment-to-Moment Clarity` | [[Design/Client/Ruined Season HUD Concepts - Field Intelligence and Moment-to-Moment Clarity]] |
+| `AFTERLIFE HUD Concepts - Inventory and Interaction Clarity` | [[Design/Client/Ruined Season HUD Concepts - Inventory and Interaction Clarity]] |
+| `AFTERLIFE HUD Concepts - Match Closure and Session Continuity` | [[Design/Client/Ruined Season HUD Concepts - Match Closure and Session Continuity]] |
+| `AFTERLIFE HUD Concepts - Spatial Awareness and Decision Support` | [[Design/Client/Ruined Season HUD Concepts - Spatial Awareness and Decision Support]] |
+| `AFTERLIFE HUD Concepts - Survival Rhythm and Environmental Feedback` | [[Design/Client/Ruined Season HUD Concepts - Survival Rhythm and Environmental Feedback]] |
+| `AFTERLIFE HUD Concepts - Tactical Readability and Team Flow` | [[Design/Client/Ruined Season HUD Concepts - Tactical Readability and Team Flow]] |
+| `AFTERLIFE HUD Design System and Screen Concepts` | [[Design/Client/Ruined Season HUD Design System and Screen Concepts]] |
+| `AFTERLIFE HUD Screen Concepts Expansion` | [[Design/Client/Ruined Season HUD Screen Concepts Expansion]] |
+| `AFTERLIFE UI Design System and Screen Concepts` | [[Design/Client/Ruined Season UI Design System and Screen Concepts]] |
+
+Do not delete these aliases until inbound links, embeds, external references and live-vault dependencies are checked. Edit the Ruined Season destination records, not the stubs.
