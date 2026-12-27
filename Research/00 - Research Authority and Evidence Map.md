@@ -99,3 +99,7 @@ Evidence limits:
 - GameAnalytics performance medians are a 500+ game sample restricted to 1M+ MAU titles from Aug 2025–Jul 2026; its device coverage statistic uses a separate 17,000+ game integration pool.
 - Creator Hub pages define platform behavior/capabilities, not project approval or implementation correctness.
 - Ruined Season retention, player preference, fairness, acquisition and monetization outcomes remain unmeasured.
+
+
+## Competitive evidence supplement — 2026-12-26
+[[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] is a dated comparator study based on official Roblox listings/news and Roblox creator interviews. It separates direct 1-vs-all competitors from adjacent co-op survival/horror experiences, and labels proposed differentiation as testable hypotheses. Public experience descriptions and live server/listing fields do not provide private retention, player satisfaction, balance or monetization evidence.
