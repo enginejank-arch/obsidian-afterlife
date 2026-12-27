@@ -70,3 +70,24 @@ Do not collapse these layers:
 - No entries were deleted, merged or renumbered.
 - No design score was converted into a product requirement.
 - No implementation, asset creation, tests, Studio execution or player research was performed in this audit.
+
+
+## 7. First automated title/entry scan
+
+A deterministic line parser extracted exactly 1,000 numbered entries from each of the six banks.
+
+| Bank | Numbered entries | Unique normalized titles | Repeated title groups | Identical full entry lines |
+|---|---:|---:|---:|---:|
+| Generic audio | 1,000 | 944 | 52 | 0 |
+| Distinct audio | 1,000 | 1,000 | 0 | 0 |
+| Ruined Season audio | 1,000 | 1,000 | 0 | 0 |
+| Generic visual | 1,000 | 964 | 36 | 0 |
+| Distinct visual | 1,000 | 1,000 | 0 | 0 |
+| Ruined Season visual | 1,000 | 1,000 | 0 | 0 |
+
+The repeated titles in the generic banks are **not exact duplicate entries**: every repeated-title group has different full entry wording/treatment. Examples include the same target/outcome pair appearing under different design principles or treatment variants. Do not delete these based on title collisions. The practical defect is that title-only references are ambiguous; row identity must include the source file and four-digit entry number.
+
+Cross-bank exact normalized-title comparison found zero matches among the three audio banks and zero among the three visual banks. A preliminary title-token similarity screen also found no matches above its conservative threshold, but the naming grammars differ substantially (generic prompt grammar vs. production brief grammar vs. project-specific grammar). This is not a semantic similarity proof and does not close the cross-bank overlap audit.
+
+**Next level:** compare full entry text using a curated concept taxonomy and human review of nearest-neighbor clusters. Preserve all source wording and numbers; use stable composite IDs such as `AUD-GEN-0165`, `AUD-DIST-0001`, `AUD-RS-0001`, `VIS-GEN-0001`, `VIS-DIST-0001`, and `VIS-RS-0001` in the derived comparison ledger only. These are proposed ledger keys, not source identifier changes.
+
