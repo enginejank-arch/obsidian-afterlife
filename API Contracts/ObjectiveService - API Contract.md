@@ -559,3 +559,12 @@ Required contract alignment:
 - Emit immutable objective/escape evidence into the result builder; no client-originated event is sufficient proof.
 
 The trusted adapter, individual escape module and durable result integration are not present in current source. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+
+## OD-063 / OD-064 objective coverage requirement — 27 December 2026
+
+The canonical V1 objective scope covers all five approved MapIds: ForgottenValley, HollowForest, RookeryFairgrounds, AshglassFoundry and CinderlineRidge. Every map must support a match starting with exactly one Survivor and one human-controlled map Threat Controller. Every required objective, dependency chain, resource gate, shelter interaction and counterplay path must be completable by one Survivor; no required node may depend on simultaneous multi-player contribution.
+
+The current ObjectiveService source accepts only ForgottenValley/HollowForest. It reads each definition's RequiredPlayers attribute (default 1) and counts distinct contributors; it does not prove the objective graph is actually solo-completable. Map templates/manifests are not present as production runtime assets in the reviewed source tree. The five-map/solo requirement is approved design scope; source integration and authored map evidence remain unverified.
+
+For each versioned map manifest, validate that every required objective path is reachable and that any RequiredPlayers threshold is satisfiable by one Survivor. Optional cooperative bonuses may exist only when they do not block the required path. Do not change map objective definitions or source in this documentation reconciliation.
