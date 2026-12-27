@@ -3,7 +3,7 @@
 Audio implementation and prototype modules are stored in the canonical vault source folder: [[Games/Project 001 - Ruined Season/Source Code/README]].
 
 ## Prototype location
-- Audio prototypes: [[Games/Project 001 - Ruined Season/Source Code/prototypes/audio/]]
+- Audio prototypes: [[Games/Project 001 - Ruined Season/Source Code/prototypes/audio/README - Audio Prototype Index]]
 - Prototype catalog: [[Games/Project 001 - Ruined Season/Source Code/prototypes/catalog.json]]
 - Review: [[Audio/AFTERLIFE Audio Controller Prototype Review]]
 - Design authority: [[Audio/README - Audio Design]]
