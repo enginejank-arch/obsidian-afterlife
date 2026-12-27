@@ -1,4 +1,4 @@
-# AFTERLIFE — P2 Cross-Modal Asset Dependency and Production Matrix
+# Ruined Season — P2 Cross-Modal Asset Dependency and Production Matrix
 
 **Date:** 26 December 2026  
 **Status:** Production dependency design; proposed, owner approval pending  
