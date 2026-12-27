@@ -521,3 +521,6 @@ The physical Outfitter & Exchange may open the platform-native Roblox Shop overl
 ## Shop implementation status — 27 December 2026
 
 The first software slice is implemented on https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-v1 (draft PR https://github.com/enginejank-arch/Afterlife/pull/5): persistent Shop entry, client category/owned panel, server shop snapshot and equip/unequip boundary. The physical Outfitter & Exchange build and its in-world interaction remain blocked on lobby environment assets, which are absent from the current source repository. Commerce remains hard-disabled pending receipt/profile integrity and approved live products.
+
+
+The Outfitter & Exchange interaction contract is now represented in source by a `JunctionShopCounter` CollectionService tag. The server binds a proximity prompt to a tagged BasePart/Model and opens the shop panel after server-side distance and line-of-sight validation. The physical counter/environment model still needs to be built and tagged in the Junction greybox.
