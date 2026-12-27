@@ -12,7 +12,7 @@
 | MatchArrivalService.lua | V1/V2 admission against durable transfer records and reserved-server identity |
 | MatchBackend.lua | Public V1/V2 transfer facade, per-group composite dispatch, reserved-server routing and reconciliation; delegates durable reads/writes to MatchRecordRepository |
 | MatchRecordRepository.lua | Private sole DataStore writer for legacy L_ and V2 M_ records; per-key in-process FIFO |
-| MatchCoordinator.lua | Start authorization, transfer orchestration and recovery |
+| MatchCoordinator.lua | V1/V2 start authorization, composite source-lobby lifecycle and transfer reconciliation |
 | MatchmakingAllocator.lua | Pure group-aware roster planning; no reservation, transfer, or role ownership |
 | CompositeMatchTransfer.lua | Pure V2 composite transfer schema validation and monotonic state transitions; not yet wired |
 | MatchRuntimeService.lua | Match start after roster admission and profile readiness; not currently wired into MatchPlaceBootstrap |
