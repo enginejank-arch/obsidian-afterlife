@@ -19,6 +19,7 @@ end
 
 local function manifest(data: any)
 	data.Status = "DesignDraft"
+	data.ManifestComplete = false
 	data.RuntimeReady = false
 	data.SchemaVersion = 1
 	data.DraftRevision = 1
@@ -39,6 +40,8 @@ end
 local MANIFESTS = table.freeze({
 	HollowForest = manifest({
 		MapId = "HollowForest",
+		SourceManifestPath = "Games/Project 001 - Ruined Season/Design/Maps/Manifests/HollowForest.manifest.yaml",
+		SourceManifestBlobSha = "a6d4059ecf9b5eb8331521f5fba8c51edb5055b1",
 		DisplayName = "The Hollow Forest",
 		ThreatRole = "Warden",
 		ControllerMode = "EmbodiedHunter",
@@ -58,6 +61,8 @@ local MANIFESTS = table.freeze({
 	}),
 	ForgottenValley = manifest({
 		MapId = "ForgottenValley",
+		SourceManifestPath = "Games/Project 001 - Ruined Season/Design/Maps/Manifests/ForgottenValley.manifest.yaml",
+		SourceManifestBlobSha = "f5c917f2e5e8b19ca69f1a9b6ecbb93c8ca663c1",
 		DisplayName = "The Forgotten Valley",
 		ThreatRole = "Tempest",
 		ControllerMode = "EnvironmentController",
@@ -78,6 +83,8 @@ local MANIFESTS = table.freeze({
 	}),
 	RookeryFairgrounds = manifest({
 		MapId = "RookeryFairgrounds",
+		SourceManifestPath = "Games/Project 001 - Ruined Season/Design/Maps/Manifests/RookeryFairgrounds.manifest.yaml",
+		SourceManifestBlobSha = "ec953da01b2a29fac34508913e6a17ec62f4fb7d",
 		DisplayName = "Rookery Fairgrounds",
 		ThreatRole = "Bellman",
 		ControllerMode = "EmbodiedHunter",
@@ -97,6 +104,8 @@ local MANIFESTS = table.freeze({
 	}),
 	AshglassFoundry = manifest({
 		MapId = "AshglassFoundry",
+		SourceManifestPath = "Games/Project 001 - Ruined Season/Design/Maps/Manifests/AshglassFoundry.manifest.yaml",
+		SourceManifestBlobSha = "5cb2cee82061368d3f664404d5341d208321c239",
 		DisplayName = "Ashglass Foundry",
 		ThreatRole = "Breaker",
 		ControllerMode = "EmbodiedHunter",
@@ -116,6 +125,8 @@ local MANIFESTS = table.freeze({
 	}),
 	CinderlineRidge = manifest({
 		MapId = "CinderlineRidge",
+		SourceManifestPath = "Games/Project 001 - Ruined Season/Design/Maps/Manifests/CinderlineRidge.manifest.yaml",
+		SourceManifestBlobSha = "cfa0623cf78ca2f11b162b27ab4bdc3df887d3a2",
 		DisplayName = "Cinderline Ridge",
 		ThreatRole = "Wildfire",
 		ControllerMode = "EnvironmentController",
