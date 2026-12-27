@@ -43,7 +43,7 @@ The tracked source tree also contains 36 prototype Lua/Luau modules. The prototy
 
 ## 2. Confirmed P0 blockers
 
-### P0-A — OD-064 1v1 admission is not supported by current runtime
+### P0-A — OD-064 1v1 admission (original baseline; source floor subsequently updated)
 
 - `LobbyPolicy.lua:7` sets `MIN_PLAYERS = 8`; `CanStart` rejects a count below this threshold at line 157.
 - `MultiplayerConfig.lua:6–8` sets `MinimumPlayers = 8`, `PreferredPlayers = 10`, `MaximumPlayers = 12`; line 106 hard-validates those exact values.
@@ -131,3 +131,15 @@ The final owner register commit fe043ed289061c72db05f0d3275eed66f3290dfb explici
 ## Final owner approval provenance
 
 The final owner register commit fe043ed289061c72db05f0d3275eed66f3290dfb explicitly records OD-001 through OD-064 as Approved. OD-060/061/062 approvals are detailed in the register and corroborated by the OD-060–OD-062 migration report, approved Art Direction Bible and split material standards. Earlier 62/2 status statements are superseded historical snapshots. This does not change any source-level blocker or release gate.
+
+
+## Post-baseline source implementation update — 27 December 2026
+
+The canonical vault source changed after the static baseline above. The approved lobby admission floor is now represented in source:
+- `MultiplayerConfig.lua`: `MinimumPlayers = 2`; validation enforces the approved floor while checking provisional preferred/maximum values relationally.
+- `LobbyPolicy.lua`: `MIN_PLAYERS = 2`, `MIN_CAPACITY = 2`; limits now derive from MultiplayerConfig instead of duplicating constants.
+- Consumers confirmed by static inspection: LobbyService calls LobbyPolicy.CanStart; MatchBackend, MatchService and RoleService compare roster size against Config.MinimumPlayers/MaximumPlayers.
+
+Related API contracts and the implementation traceability matrix were updated. The original eight-player finding remains historical evidence of the pre-change state. This update does not close five-map support, full MatchPlace composition, profile fencing, durable results/rewards/returns or runtime readiness.
+
+**Verification boundary:** no Luau parser/type checker, automated tests, Studio session, live server, DataStore/TeleportService exercise or human playtest was run. This is a static source/documentation update only.
