@@ -310,5 +310,5 @@ Update current product-facing interpretation:
 - Discovery/onboarding must explain both pillars, not merely two map tiles.
 - Monster survival contains the Warden, Bellman and Breaker; disaster survival contains the Tempest and Wildfire.
 - A 1v1 start is a required supported configuration, not proof that the current 8–12-player lobby code has been migrated.
-- The maximum roster and role distribution beyond the minimum remain pending under OD-060.
+- OD-060 approves scale-up beyond the 1+1 floor; the exact maximum roster, Survivor/controller ratio, additional human-controller policy and scaling curve remain TBD.
 - The current five-map authority is [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]; the historic two-map descriptions remain initial design references only.
