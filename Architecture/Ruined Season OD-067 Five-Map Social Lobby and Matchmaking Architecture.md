@@ -384,6 +384,6 @@ The global queue source is synchronized across the canonical vault and derived r
 
 The arrival adapter emits a MatchService-compatible transfer-complete record; RoleService validates/applies frozen roles without a second Threat selection. EscapeCoordinator source is synchronized but not yet composed into MatchPlace.
 
-**Verification:** GitHub Actions passes on both branches: 23/23 deterministic Luau contract cases, 35 canonical/33 runtime Luau files compiled, and all three Rojo projects built. [Canonical run](https://github.com/enginejank-arch/obsidian-afterlife/actions/runs/52172782720) · [Runtime run](https://github.com/enginejank-arch/Afterlife/actions/runs/52172923959).
+**Verification:** GitHub Actions passes on both branches: 23/23 deterministic Luau contract cases, 35 canonical/33 runtime Luau files compiled, and all three Rojo projects built. [Canonical run](https://github.com/enginejank-arch/obsidian-afterlife/actions/runs/52173214438) · [Runtime run](https://github.com/enginejank-arch/Afterlife/actions/runs/52172923959).
 
 **Still open:** live Roblox multi-server DataStore/MessagingService/TeleportService tests; MatchService result-commit caller for CompleteReservation; MatchPlaceBootstrap full gameplay composition; RewardPolicy/DisconnectPolicy owner approvals; map templates and five-map readiness. MapCatalog currently marks all five V1 maps RuntimeReady=false, so map voting/start is fail-closed. Cross-server party reconstitution remains open; parties are never split.
