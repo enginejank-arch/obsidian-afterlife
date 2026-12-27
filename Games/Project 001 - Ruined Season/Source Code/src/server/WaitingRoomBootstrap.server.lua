@@ -162,6 +162,7 @@ local ok, startupError = pcall(function()
 		HttpService = HttpService,
 		SourceServerId = sourceServerId,
 		QueueIds = Config.MatchmakingQueueIds,
+		Config = Config,
 	})
 	table.insert(owned, queueAdmission)
 
