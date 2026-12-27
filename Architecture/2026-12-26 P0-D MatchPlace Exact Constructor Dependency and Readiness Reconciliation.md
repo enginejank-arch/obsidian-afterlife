@@ -1,7 +1,7 @@
 # Ruined Season — P0-D MatchPlace Exact Constructor, Dependency and Readiness Reconciliation
 
 **Date:** 26 December 2026  
-**Status:** Source-aligned composition design; proposed, owner approval pending  
+**Status:** High-level lifecycle principles approved under OD-005/OD-060/OD-064, OD-013–OD-019 and OD-022/OD-023; exact service lists, tuples, pre-Active abort choice and numeric parameters remain open  
 **Source baseline:** MatchPlaceBootstrap and current server service constructors on main  
 **Execution boundary:** Vault-only design/documentation. No game source edits, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
@@ -263,7 +263,8 @@ The current bootstrap's cleanup callback does not provide this full lifecycle.
 - [x] Consumer-before-producer order and final-arrival event order recorded.
 - [x] Readiness gates and pre-start roster-loss issue mapped.
 - [x] Failure cleanup/shutdown ownership proposed.
-- [ ] Owner approval of policies and service requirements.
+- [x] High-level roster, disconnect/rejoin, result/return and shutdown policies approved under OD-005/OD-013–OD-019/OD-022/OD-023/OD-060/OD-064.
+- [ ] Exact service lists/tuples, pre-Active abort choice, policy versions and numeric parameters.
 - [ ] MatchPlaceBootstrap/MatchRuntimeService/MatchService contracts reconciled.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
