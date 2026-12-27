@@ -228,3 +228,31 @@ NaN
 7. Direct live Obsidian inventory and sync verification for local-only files, ignored attachments, canvases, templates, plugins and `.obsidian` settings. This cannot be completed from the GitHub tree alone.
 
 The Obsidian vault remains the single source of truth. GitHub is the designated synchronization/version-control channel. This checkpoint updates repository-backed evidence only; it does not claim that the local Obsidian application or native state was inspected.
+
+
+## README, production-index and generated-asset audit checkpoint — 2026-12-26
+
+### Root navigation index pass
+
+- Current complete root tree: ca0b70ee186c1d18fe79443c42cb0b22c84d2556 (truncated=false), 661 root-level blobs and 563 root-level Markdown files.
+- Reviewed all 39 root-level README/index documents. The pass found 14 stale wiki-link occurrences across 9 index documents after earlier rename/canonicalization work. They were repaired to current canonical Development Intelligence or Ruined Season destinations; every affected index was re-fetched and rechecked with zero missing or ambiguous links.
+- Separately repaired two earlier stale Vault Home links; Vault Home was rechecked at 58/58 resolved.
+
+### Generated Asset Packs inventory and path integrity
+
+- The tracked Generated Asset Packs subtree contains 95 Markdown files: 54 canonical pack documents, 40 former AFTERLIFE-path compatibility stubs and the index.
+- All 40/40 compatibility stubs were independently fetched; each is a lightweight legacy redirect to an existing Ruined Season canonical pack.
+- The 54 canonical pack documents comprise 41 root-level pack briefs (including Asset Pack 001) and 13 animation-prototype pack notes. All 41 root-level briefs and all 13 animation notes have dated status metadata.
+- Repaired 17 stale wiki-link occurrences across 16 root-level pack briefs and 8 stale wiki-link occurrences across 4 animation-prototype notes. The affected files were re-fetched; their current wiki links resolve without missing or ambiguous targets.
+- Migrated the Asset Pack 001 project title and proposed AF_/AFTERLIFE naming examples to Ruined Season/RS_. Migrated all 13 animation-prototype pack-note titles and current-facing title references to Ruined Season.
+- The subtree contains 38 SVG concept-source files. All 38 are referenced exactly once by the 13 animation pack notes; zero are missing or orphaned. No other binary asset formats are tracked under this subtree. These SVGs are not rigged/imported Roblox animation clips, Roblox asset IDs or runtime integration evidence.
+- The historical AF_V_ANIM_ SVG filenames remain intentionally unchanged to preserve source paths and nested mirror provenance. They are not approved production keys or Roblox asset IDs. The RS_ animation-key pattern remains a proposal pending an explicit complete mapping/compatibility decision.
+- The mixed-scope Art/AFTERLIFE Shared Material Surface and Damage-State Library remains at its historical path by explicit instruction in the naming register; it mixes reusable material standards with Ruined Season-specific palettes and needs owner classification before renaming.
+
+### Metadata conformance follow-up
+
+- Initial header scan: all 41 root-level canonical pack briefs and all 13 animation notes have date/status metadata. Three root-level briefs use YAML frontmatter; the remaining records use inline Markdown metadata.
+- Explicit Scope is inconsistent in the opening identity block (9/41 root-level briefs and 4/13 animation notes). Three YAML records use project: Ruined Season, and Asset Pack 001 uses a Scope boundary line. Complete scope/authority/owner/next-action normalization remains a follow-up; no owner or approval values were invented.
+- Per-file rights/provenance, editable-source verification, technical acceptance, asset ownership and production approval remain open. No meshes, textures, audio recordings, Roblox imports, Studio runs, tests, playtests, publishing or deployment occurred.
+
+This checkpoint is repository-backed only. The live Obsidian vault, local-only files, plugin state, settings, canvases and sync behavior remain unverified. The Obsidian vault remains the single source of truth; GitHub is its synchronization/version-control surface.
