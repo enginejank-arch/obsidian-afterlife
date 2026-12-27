@@ -395,6 +395,7 @@ function MatchBackend:LaunchCompositeGroup(
 		if candidate.GroupId == groupId then group = candidate break end
 	end
 	if group == nil then return false, "GroupNotFound" end
+	if group.State ~= "Pending" then return false, "Pending" end
 	if group.SourceJobId ~= self._jobId or group.SourcePlaceId ~= self._placeId
 		or group.SourceJobId ~= sourceJobId or group.LobbyId ~= sourceSnapshot.Id
 		or group.StartToken ~= startToken
