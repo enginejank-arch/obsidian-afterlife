@@ -356,7 +356,7 @@ No GitHub Actions runs or commit status checks were returned. No Luau compiler, 
 The earlier increment-01 note above referenced `enginejank-arch/Afterlife` and its PR #6. That is the wrong repository for the authoritative vault/source workspace and must not be used as implementation evidence. The correct workspace is `enginejank-arch/obsidian-afterlife`; the Obsidian vault remains authoritative.
 
 **Working branch:** [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation)  
-**Head:** `d044ef0be5f567748b12213497f099f4bdb1e056`
+**Source implementation snapshot:** `d044ef0be5f567748b12213497f099f4bdb1e056`
 
 | Requirement | Implementation evidence | Status | Verification |
 |---|---|---|---|
@@ -382,4 +382,4 @@ The same working branch now additionally:
 - Pins MapVersion and ObjectiveGraphVersion into ObjectiveService state, verifies each required objective ID/dependency/type/RequiredPlayers against the versioned manifest, rejects unlisted objective definitions, and rejects missing required nodes.
 - Cross-checks the five canonical YAML manifests against the source catalogs; no missing objective IDs, threat ability IDs or named start/extraction marker IDs were found in the static text pass.
 
-**Current branch head:** `d044ef0be5f567748b12213497f099f4bdb1e056`. These are static source changes only. Map manifests remain draft and all version fields remain unresolved, so MapLoader correctly refuses activation. No Luau parser, automated tests, Roblox Studio, live server or multiplayer test was run.
+**Source implementation snapshot:** `d044ef0be5f567748b12213497f099f4bdb1e056`. These are static source changes only. Map manifests remain draft and all version fields remain unresolved, so MapLoader correctly refuses activation. No Luau parser, automated tests, Roblox Studio, live server or multiplayer test was run.
