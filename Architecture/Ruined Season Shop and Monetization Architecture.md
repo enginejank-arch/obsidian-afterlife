@@ -226,3 +226,14 @@ This is a source-level release blocker for permanent pass-backed cosmetics. The 
 ## Native Shop integration option
 
 Roblox exposes `MarketplaceService:OpenShop(player)` for opening the experience's personalized native Shop overlay. Evaluate this as the purchase/discovery surface launched from the physical storefront and persistent Shop navigation. The custom Junction panel remains responsible for curated lore/context, compatibility, preview, owned inventory and equip. Creator Hub Shop configuration must not be treated as a replacement for server-side receipt, entitlement and inventory validation. Reference: https://create.roblox.com/docs/production/monetization/shop.
+
+
+## Source implementation update — 27 December 2026
+
+First source increment is on https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-v1 and draft PR https://github.com/enginejank-arch/Afterlife/pull/5.
+
+Implemented: versioned `CosmeticCatalog` category contract (empty Items table, `CommerceEnabled=false`), server `ShopService` with profile gating/rate limiting/strict `ShopRequest` schemas/safe snapshots/compatibility-checked equip and unequip, client `ShopController` with persistent shop entry and category/owned views, StarterPlayerScripts mapping and WaitingRoom bootstrap wiring. MonetizationService now uses `GetPassOwnershipAsync` and distinguishes permanent Owned from temporary Active trial access.
+
+The platform-native `OpenShop` call is present in the client but cannot be invoked until the server returns `HasLiveProducts=true`; that result is additionally gated by `CosmeticCatalog.CommerceEnabled`, currently false. No products can be sold in this increment.
+
+Not implemented: real SKUs/grants/prices, final item assets/previews, physical shop model, receipt fingerprinting, profile acquisition-token fencing, ordered per-user persistence queue, Studio runtime execution, purchase sandbox tests or published verification. These are mandatory before enabling commerce. The current source remains a partial implementation and the pull request remains draft.
