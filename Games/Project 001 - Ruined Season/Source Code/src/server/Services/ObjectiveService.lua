@@ -3,6 +3,8 @@
 -- Server-owned objective graph and progress state. World interaction validation
 -- belongs to trusted map/gameplay adapters before they call UpdateProgress.
 
+local MapCatalog = require(script.Parent.MapCatalog)
+
 local ObjectiveService = {}
 ObjectiveService.__index = ObjectiveService
 
@@ -116,7 +118,7 @@ end
 
 function ObjectiveService:InitializeObjectives(mapId: string, matchId: string)
 	if self._destroyed then return false, "ServiceUnavailable" end
-	if typeof(mapId) ~= "string" or (mapId ~= "ForgottenValley" and mapId ~= "HollowForest")
+	if not MapCatalog.IsValid(mapId)
 		or typeof(matchId) ~= "string" or matchId == "" then
 		return false, "InvalidMatchIdentity"
 	end
