@@ -1,4 +1,4 @@
-# AFTERLIFE — Animation Prototype Pack 007: Cooperative and Traversal Motion
+# Ruined Season — Animation Prototype Pack 007: Cooperative and Traversal Motion
 
 **Created:** 26 December 2026  
 **Status:** Three original animated SVG concept studies saved to the Obsidian vault. Design-only; not rigged, imported, tested, approved, or runtime-verified.  
