@@ -43,7 +43,7 @@ The module must expose:
 - "MIN_PLAYERS = 2"
 - "PREFERRED_PLAYERS = 10" (provisional)
 - "MAX_PLAYERS = 12" (permanent owner-approved match maximum)
-- "MIN_CAPACITY = 2"
+- "MIN_CAPACITY = 1"
 - "MAX_CAPACITY = 24" (social lobby ceiling; match maximum is 12)
 
 These values must be centralized rather than duplicated across modules.
@@ -55,7 +55,7 @@ These values must be centralized rather than duplicated across modules.
 Only these settings are accepted:
 
 Field| Type| Rules
-Capacity| Number| Integer from 2 through the owner-approved social lobby maximum (24)
+Capacity| Number| Integer from 1 through the owner-approved social lobby maximum (24)
 Privacy| String| "Public" or "Private"
 
 Validation must reject:
