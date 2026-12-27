@@ -16,14 +16,9 @@
 | [[AFTERLIFE_-_Vault_Canonicalization_and_Document_Lifecycle_Register]] | [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]] | Older register snapshot; current register controls. |
 | [[Always_follow_this_rule_no_matter_what]] | [[Always follow this rule no matter what]] | Earlier rules snapshot; current rules file includes later restored provenance and updates. |
 
-## Exact duplicate repository-review snapshot pair
+## Exact duplicate repository-review snapshot — disposition
 
-These two root-level paths have the same Git blob SHA and byte-identical content:
-
-- [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]]
-- [[AFTERLIFE_-_Repository_Review_and_Continuation_Plan_2026-12-26]]
-
-Both remain preserved. Their historical report explicitly marks its continuation order as superseded. Use the current [[Development Intelligence/Deep Research - Ruined Season Project Audit Continuation 2026-12-27]] and the current organization workboard for present next actions.
+The underscore-named duplicate `AFTERLIFE_-_Repository_Review_and_Continuation_Plan_2026-12-26.md` was byte-identical (same Git blob SHA) to [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]]. It is removed on the cleanup branch after checking the tracked-vault references; the hyphenated historical copy is retained as the sole provenance record. Its continuation order is superseded. Use the current [[Development Intelligence/Deep Research - Ruined Season Project Audit Continuation 2026-12-27]] and the current organization workboard for present next actions.
 
 ## Preservation rules
 
