@@ -19,7 +19,7 @@
 |---|---|
 | LobbyPolicy.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | LobbyService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
-| PartyMatchmakingPolicy.lua | Pure atomic-party/public-match capacity and eligibility checks; no queue or persistence side effects. |
+| PartyMatchmakingPolicy.lua | Pure solo/party eligibility, candidate-tier ordering and valid one-Threat-plus-Survivor composition; no queue or persistence side effects. |
 | MapLoader.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MapVoteService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MatchArrivalService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
@@ -51,3 +51,8 @@ PartyMatchmakingPolicy.lua is the 23rd runtime-mapped server service module. It 
 ## OD-069 population-first policy update — 27 December 2026
 
 PartyMatchmakingPolicy now ranks eligible public candidates by two fixed tiers: active matches with explicit safe backfill first, then Forming/Open/Preparing matches. Provider order is preserved within each tier. This remains a pure eligibility/selection kernel; solo ticket orchestration, global queue persistence, candidate discovery, atomic claims, admission and teleport are not implemented.
+
+
+OD-069 composition helpers:
+- CanAcceptSolo validates a solo Survivor candidate.
+- BuildNewMatchComposition validates solo/party queue units and returns a valid 2–12 roster proposal with exactly one solo Threat and 1–11 Survivors. It preserves input order, keeps parties intact, rejects duplicate identities and returns no composition if either role is missing. It does not claim tickets, persist or launch matches.
