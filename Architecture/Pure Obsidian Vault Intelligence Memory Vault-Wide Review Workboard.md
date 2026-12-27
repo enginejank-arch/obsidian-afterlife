@@ -1119,3 +1119,12 @@ Important corrections captured:
 - Generic audio bank: 52 repeated normalized title groups; generic visual bank: 36. None of these groups has identical full entry lines; title collision is not duplicate content.
 - Competitor batches 73–82: 50 title headings, seven repeated/cross-reference entries, 43 normalized distinct names. The prior 44 count was corrected.
 - Six YAML files remain design-only; section-scoped list scan only, not complete YAML/schema validation.
+
+
+## Wave 115 — Markdown and non-Markdown disposition ledgers
+
+The Markdown ledger now records **59 bounded document reviews** with purpose-based retention states; 6 YAML entries were correctly excluded because that ledger contains Markdown only. The six YAML files are recorded in a separate non-Markdown ledger as `REVIEWED_BOUNDED` / `RETAIN_DESIGN_ONLY_SCHEMA`; this means fetched and section-scanned, not fully parsed or schema-validated.
+
+Created [[Architecture/2026-12-27 Non-Markdown Disposition Ledger.csv]] for all 106 non-Markdown files present immediately before its creation. It includes path, extension, size, blob SHA, review status, disposition and review note. Six map/catalog YAMLs have bounded-review status; source code, JSON and SVG files remain `NOT_REVIEWED` / `UNDECIDED` in this ledger. The two CSV audit artifacts themselves are included in this snapshot; the new non-Markdown ledger is not included in itself.
+
+The current tracked tree must be refreshed after this commit. Do not use the earlier file inventory as a live count; it is a timestamped snapshot.
