@@ -494,3 +494,37 @@ MapVoteService is a separate service and must have its own API contract. Waiting
 ## Dependency header reconciliation — proposed revision 1.3
 
 The dependency header now includes MapVoteService and PlayerProfileSessionService, matching the current constructor/source reconciliation. The adapter remains a proposed API contract; this does not certify the full lobby or match experience as production-ready.
+
+
+---
+
+## OD-069 public lobby social routing and unified queue amendment — proposed contract revision 1.2
+
+The public lobby is a social Waiting Room. It is not a match roster and not the global queue.
+
+### Additional client operations
+
+- JoinFriendLobby(friendUserId) — resolves the friend's current public lobby through a server-authoritative cross-server presence directory, verifies friend eligibility, and revalidates target lobby state/capacity before joining.
+- InviteFriendToPublicLobby(targetUserId) — issues a public lobby invitation through the authorized presence/invitation path. This is distinct from GrantPrivateInvite.
+- QueueSolo(roleIntent) — creates one solo queue ticket with role intent Survivor or ThreatController.
+- QueueParty(partyId, expectedPartyRevision) — queues the complete 2- or 3-member party as Survivors; never accepts a client-supplied roster.
+- GetQueueStatus(ticketId) — returns only the caller-authorized ticket/group status.
+- CancelQueue(ticketId, expectedRevision) — idempotently cancels before placement commitment.
+
+Party create/invite/join/leave operations delegate to PartyService. Lobby joining does not automatically create party membership.
+
+### Ownership and security
+
+- Cross-server friend presence and public invite routing belong to LobbyPresenceDirectory or an equivalent server-authoritative service, not process-local LobbyService tables.
+- The adapter derives caller UserId from the remote Player and validates friend relationship, target lobby privacy/state/capacity and ticket ownership server-side.
+- Queue operations delegate to PartyMatchmakingService. The adapter never selects candidates, creates rosters, assigns Threat or teleports.
+- A lobby of 13–24 players is not transferred or automatically split. Each solo or complete party explicitly queues.
+- Private lobby invitations remain subject to existing private invitation authorization and are not weakened by public invite support.
+
+### Public StartLobby deprecation
+
+The current StartLobby remote starts a host-authorized transfer using the entire lobby snapshot. That operation must not remain the public matchmaking action after OD-069 integration. Replace the public client entry with QueueSolo/QueueParty and a queue-status/cancel surface. MatchCoordinator/MatchBackend require a separate placement-driven contract before a ticket-assembled roster can be launched. Preserve the legacy LobbyId/StartToken store/key/schema until a separately approved migration; never use it as the global queue store.
+
+### Implementation status
+
+The current WaitingRoomServer source has no JoinFriendLobby, InviteFriendToPublicLobby, QueueSolo, QueueParty, GetQueueStatus or CancelQueue actions. Current public listing/join is same-server only; current invite path is private-lobby only. This amendment is a target contract, not evidence of runtime implementation.
