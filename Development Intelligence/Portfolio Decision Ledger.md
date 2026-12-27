@@ -153,17 +153,6 @@ The previous summary incorrectly described the 5–9 proposal as superseded by a
 **Historical Project 001 decision status at that review point:** 62 Pending / 2 Approved / 0 Rejected.
 
 
-### OD-060 through OD-062 — approval-claim provenance correction (27 December 2026)
-
-- **OD-060 — Pending, Project 001 only:** larger population sizes, maximum Survivors, Survivor-to-controller ratio, additional simultaneous human controllers and exact scaling rules remain unresolved. OD-064 already approves the 1 Survivor + 1 human controller minimum. Historical 5–9 and 8–12 proposals are not approved.
-- **OD-061 — Pending, Project 001 only:** current art-direction authority remains undecided. Adapting the historical AFTERLIFE Bible into a Ruined Season-specific bible is a proposal, not an approval.
-- **OD-062 — Pending:** ownership and scope of the mixed portfolio/game-specific material surface and damage-state library remain undecided. Splitting reusable standards from Ruined Season-specific palettes is a proposal, not an approval.
-
-These approvals are Ruined Season-specific where stated; they do not silently impose the game's palette or match structure on future projects. Remaining TBD values are parameters, not pending approval of the stated direction.
-
-**Current Project 001 decision status:** 62 Pending / 2 Approved / 0 Rejected.
-
-
 
 
 ### Current Project 001 owner approvals — 27 December 2026
