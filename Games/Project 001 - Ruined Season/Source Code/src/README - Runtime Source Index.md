@@ -38,5 +38,10 @@
 | RoleService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | WaitingRoomServer.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 
+| MapManifestCompiler.lua | Structural graph/catalog validation and runtime-readiness/version-pin projection gate; full YAML compiler remains incomplete. |
+| MapCatalog.lua | Shared five-map identity, threat role, pillar and controller-mode registry. |
+| MapManifestCatalog.lua | Draft five-map objective/region/spawn/extraction manifests; all version pins intentionally unresolved. |
+| ThreatAbilityCatalog.lua | Proposed 21 map-specific threat ability and counterplay definitions; no effect handlers. |
+
 ## Known composition gap
 MatchPlaceBootstrap currently does not instantiate MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService or RewardService. See [[Development Intelligence/Deep Research - Ruined Season Project Audit]].
