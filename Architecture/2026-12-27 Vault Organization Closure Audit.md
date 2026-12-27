@@ -375,3 +375,8 @@ Updated eight current-facing/retained handoff records to route readers to curren
 ## Wave 67 addendum — distinct historical source/vault checkpoint — 27 December 2026
 
 The hyphenated root-level 26 December source/vault checkpoint is a distinct blob from the underscore-named checkpoint. Added it as a separate historical snapshot entry in [[Architecture/Root-Level Historical Snapshot Index]] with current successor links. Both dated records remain unchanged.
+
+
+## Wave 68 addendum — Architecture folder link-path validation — 27 December 2026
+
+All 80 direct Architecture Markdown documents were fetched and scanned. Their 462 Obsidian wiki links resolve by exact path, relative path or unique basename, with zero missing or ambiguous targets. No ordinary local Markdown destinations were present in those 80 documents. This does not validate heading/block anchors, external URLs, semantic content or owner approval. Full-vault validation remains open.

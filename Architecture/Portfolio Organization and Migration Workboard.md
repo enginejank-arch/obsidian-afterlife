@@ -1725,3 +1725,11 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Confirmed they are distinct Git blobs and distinct historical snapshots, not a duplicate pair.
 - Added the hyphenated checkpoint as a separate related historical record with current successor links.
 - No checkpoint content or path was changed.
+
+
+## Wave 68 — complete Architecture folder wiki-link path scan — 27 December 2026
+
+- Fetched and scanned all **80 direct Architecture Markdown documents** in the current root tree.
+- Checked **462 Obsidian wiki links** with exact-path, relative-path and unique-basename resolution: **zero missing and zero ambiguous targets**.
+- Checked ordinary local Markdown destinations in those 80 documents: **zero local Markdown destinations present**; all external URLs were outside this path check.
+- This is a path-resolution scan, not a heading/block-anchor, external URL, semantic authority or content correctness certification.
