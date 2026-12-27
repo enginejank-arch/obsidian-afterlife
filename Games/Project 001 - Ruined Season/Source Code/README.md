@@ -74,7 +74,7 @@ The extraction is partial: MatchBackend still defines transform callbacks, and o
 **Canonical workspace:** [enginejank-arch/obsidian-afterlife](https://github.com/enginejank-arch/obsidian-afterlife) — this repository is the version-controlled Obsidian vault and executable-source workspace. The earlier note incorrectly pointed at the separate `enginejank-arch/Afterlife` repository; that repository and its PR #6 are not authoritative for this work.
 
 **Working branch:** [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation)  
-**Current branch head:** `c6420349a4a9796319f1d829c6c02d9a6ec99041`
+**Current branch head:** `d044ef0be5f567748b12213497f099f4bdb1e056`
 
 Implemented source changes:
 - Added `MapCatalog.lua` with all five OD-063 MapIds, exact threat-role pairing, pillar and controller mode.
@@ -83,7 +83,9 @@ Implemented source changes:
 - Added `MapManifestCatalog.lua` with the five proposed objective graphs, region IDs, solo requirement, spawn/start/protected-volume/extraction marker IDs. The catalog correctly retains `RuntimeReady=false`, `MapVersion=TBD` and `ObjectiveGraphVersion=TBD`.
 - Added `ThreatAbilityCatalog.lua` with the 21 proposed map-specific ability IDs, warning cues, counterplay and hard limits.
 - Reworked MapLoader to distinguish `EmbodiedHunter` from `EnvironmentController`. Hunter maps require their named ThreatSpawnMarkers entry; disaster maps require a named ControllerAnchor and server-authored HazardRegions. Both require authored survivor spawn candidates, protected volumes, objective/resource/shelter folders and the exact extraction marker.
-- MapLoader fails closed with `MapManifestNotRuntimeReady` until the manifest has approved, non-empty MapVersion and ObjectiveGraphVersion values and `RuntimeReady=true`. No arbitrary invisible monster/controller body is created.
+- MapLoader fails closed until all nine map/content/catalog version pins are approved, the manifest matches the shared map/threat/controller registry, `RuntimeReady=true`, and every named survivor spawn, threat start/controller anchor, protected volume, hazard region and extraction marker exists. No arbitrary invisible monster/controller body is created.
+- MatchService freezes the loaded map context and exposes its map/catalog version pins in match snapshots. ObjectiveService pins MapVersion/ObjectiveGraphVersion and rejects objective definitions that drift from the manifest graph or solo contributor requirement.
+- Static crosswalk inspection found no missing objective IDs, ability IDs or named start/extraction markers between the five canonical YAML manifests and the new source catalogs.
 
 **Still not implemented:** physical Roblox map models/geometry; runtime-ready numeric manifest/catalog versions; the manifest compiler and immutable MatchContext pinning; actual ThreatService/MapHazardService ability execution; trusted objective/resource/shelter interactions; per-player EscapeCoordinator; controller input UI; animation/audio/VFX assets; MatchPlace lifecycle composition; and full 1v1 gameplay tests.
 
