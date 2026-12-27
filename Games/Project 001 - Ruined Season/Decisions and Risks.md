@@ -6,6 +6,9 @@
 
 ## Canonical decision authorities
 
+0. [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] — scope and current authority map for every project domain.
+
+
 1. [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] — consolidated owner-only questions, alternatives and approval state.
 2. [[Architecture/Design Reconciliation and Owner Decisions]] — canonical decision history and unresolved design choices.
 3. [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — controlling proposed architecture per domain and explicit supersession/conflict routing.
@@ -27,6 +30,11 @@
 | Client, HUD and accessibility | [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] | Design-only; client/shared runtime tree missing |
 | Monetization, analytics, privacy and operations | [[Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations Reconciliation]] | Proposed; empty catalogs and no approved live IDs |
 | Release readiness | [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] | V1 not functional, operational or monetized; human playtest remains blocked |
+
+## Portfolio decision memory
+
+- [[Development Intelligence/Portfolio Decision Ledger]] records portfolio-wide accepted/denied decisions and links project-specific decision authorities without duplicating them.
+- [[Development Intelligence/Transferability and Lessons Library]] records lessons extracted from decisions with explicit transferability labels.
 
 ## Update protocol
 
