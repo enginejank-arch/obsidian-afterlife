@@ -101,7 +101,7 @@ Do not relabel these approved directions as pending decisions. Numeric values, r
 | API-40 | ObjectiveService | `ObjectiveService.lua` | No current MatchPlace bootstrap caller; expected MatchService/TrustedInteractionAdapter | Exists but validates only two MapIds, has no trusted interaction adapter, accepts progress amount, does not pin map/objective graph version, FailObjective does not cascade dependency failure, and FinalEscapeComplete is team-level not individual escape. |
 | API-41 | RoleService | `RoleService.lua` | No current MatchPlace bootstrap caller; expected MatchService | Exists and uses RoleHistoryStore, but maps only ForgottenValley→DisasterController and HollowForest→Warden and is not composed in MatchPlace. Role/disconnect/rejoin policy remains owner-dependent. |
 
-## 2. Exact source-to-contract discrepancies
+## 3. Exact source-to-contract discrepancies
 
 ### 2.1 Lobby population and approved minimum — P0
 
@@ -247,7 +247,7 @@ Disposition: P2 conditional replay/tombstone risk, not a reproduced fairness exp
 - Receipt handling waits for a live loaded profile and returns NotProcessedYet when the player is absent or the profile is unavailable. This is retryable but not an offline grant ledger.
 - ShutdownCoordinator is absent. Each bootstrap registers BindToClose independently. ProfileSessionService and PlayerDataService both attempt profile release; no global drain deadline or ordered shutdown participant graph exists.
 
-## 3. Constructor and caller alignment
+## 4. Constructor and caller alignment
 
 | Module | Current constructor/source dependency facts | Caller status |
 |---|---|---|
@@ -269,7 +269,7 @@ Disposition: P2 conditional replay/tombstone risk, not a reproduced fairness exp
 | RoleHistoryStore | Requires DataStoreService/clock/config | No bootstrap caller |
 | RewardService | Requires PlayerDataService and RewardPolicy | No bootstrap caller; RewardPolicy absent |
 
-## 3A. Source public method surface — implementation signatures
+## 4A. Source public method surface — implementation signatures
 
 This is the committed source method surface, not a claim that every method is contract-approved or called in production.
 
@@ -322,7 +322,7 @@ This is the committed source method surface, not a claim that every method is co
 - `PlayerProfileSessionService - API Contract` proposes ProfileLoadFailed/ProfileDepartureStarted/ProfileReleased and BeginDeparture/BeginShutdown; source exposes ProfileLoaded, Start, IsLoaded and Destroy only.
 - Several contract headers still say “implementation pending” even where a partial source module exists. Treat that phrase as contract approval/target status only when the body clearly distinguishes current source; do not use it as a source-presence fact.
 
-## 4. Dependency order and minimum safe integration sequence
+## 5. Dependency order and minimum safe integration sequence
 
 Do not wire all modules at once. The minimum safe sequence is:
 
@@ -336,7 +336,7 @@ Do not wire all modules at once. The minimum safe sequence is:
 8. **Reward/return:** commit immutable result and reward plan before per-player delivery; persist grant/return ledgers; recover departed players on rejoin.
 9. **Shutdown and verification:** one ShutdownCoordinator; deterministic unit/service tests, integration/fault-injection tests, then Studio two-place and multiplayer tests. No release claim until all gates are evidenced and owner-approved.
 
-## 5. Regression test requirements derived from source
+## 6. Regression test requirements derived from source
 
 These are test specifications, not claims that tests exist or have passed.
 
@@ -354,7 +354,7 @@ These are test specifications, not claims that tests exist or have passed.
 - **Objective solo path:** for each of five versioned maps, traverse every required objective dependency path with one Survivor; reject any required node whose RequiredPlayers exceeds one or whose resource/shelter gate is unreachable; optional co-op bonuses must not block completion.
 - **Shutdown:** one global deadline; stop new mutations; drain queues; persist pending obligations; release leases only after durable drain; idempotent repeated BindToClose/Destroy.
 
-## 6. Source file inventory and evidence hashes
+## 7. Source file inventory and evidence hashes
 
 All hashes below are Git blob SHAs from the reviewed source snapshot.
 
@@ -384,7 +384,7 @@ All hashes below are Git blob SHAs from the reviewed source snapshot.
 
 All 21 runtime Lua/Luau source hashes are recorded.
 
-## 7. Remaining work and closure criteria
+## 8. Remaining work and closure criteria
 
 This pass materially advances the source/API/caller crosswalk but does not close the entire project audit.
 
