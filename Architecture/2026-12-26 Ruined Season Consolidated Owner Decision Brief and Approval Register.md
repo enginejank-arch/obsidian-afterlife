@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-064 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
+**Status:** OD-001 through OD-065 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -202,8 +202,9 @@ The Project Owner explicitly approved OD-001 through OD-059 during the sequentia
 - OD-051 covers full-release analytics, including monetization and operational signals, with privacy/data minimization.
 - OD-060 through OD-062 are approved as detailed in Sections 10–11.
 - OD-063 and OD-064 remain approved as detailed above.
+- OD-065 approves whole-group match allocation, role assignment across group members, and active filling of compatible Forming matches; see Section 14.
 
-**Current decision count:** 0 Pending / 64 Approved / 0 Rejected.
+**Current decision count:** 0 Pending / 65 Approved / 0 Rejected.
 
 Remaining TBD values are parameters or implementation/design work, not pending approval of the stated directions. No source/runtime implementation, testing, deployment or human playtesting is authorized by these documentation approvals.
 
@@ -219,6 +220,7 @@ Remaining TBD values are parameters or implementation/design work, not pending a
 **Current execution evidence:**
 - [x] OD-060/OD-064 two-player admission floor implemented in canonical MultiplayerConfig/LobbyPolicy source.
 - [x] MatchRecordRepository Phase A adapter added and injected into both place bootstraps; legacy store/key/schema preserved.
+- [x] OD-065 pure group-aware roster planner and matching contract authored; multi-group reservation/transfer integration remains open.
 - [x] Related API contracts, source indexes, import delta, P0 status and traceability records updated.
 - [ ] Full P0 source/contract conformance completed.
 - [ ] Luau parsing/type validation and automated checks completed.
@@ -226,3 +228,16 @@ Remaining TBD values are parameters or implementation/design work, not pending a
 - [ ] Human playtest gate opened.
 
 This authorization does not convert an implementation commit into verified runtime behavior.
+
+
+## 14. OD-065 — group-integrity matchmaking and active match filling
+
+| ID | Approved decision | Exact approved scope | Remaining parameters / implementation boundary | Status |
+|---|---|---|---|---|
+| OD-065 | Whole-group match allocation with role-independent assignment | A queued group is indivisible across matches. Its members may be assigned to different objective roles after one complete match roster is committed. A full 12-player group must be able to form one match under the current configured 12-player technical ceiling; one member may be selected as Threat Controller and the other 11 as Survivors without invalidating the match. Matchmaking must prioritize filling compatible existing Forming matches using whole groups and solo players, then efficiently pack remaining whole groups into new matches. A group that cannot fit remains intact; it is never split. A valid 1 Survivor + 1 human Threat Controller match must not wait for the provisional preferred population. | The current 12-player ceiling remains provisional and is not declared the permanent maximum. OD-060's broader maximum, role ratio, additional-controller policy and scaling curve remain TBD. Multi-group reservation, durable composite transfer records, recovery and MatchPlace integration must be implemented without changing the existing single-LobbyId transfer schema in place or creating dual writers. | Approved |
+
+**Owner approval:** Project Owner, 27 December 2026 (explicit approval in the active conversation).  
+**Rationale:** Party continuity is a hard constraint, not a reason to abandon match-fill optimization. Objective-role assignment is independent from match allocation.  
+**Affected authorities:** MatchmakingAllocator, LobbyService, MatchCoordinator, MatchBackend, RoleService, MatchPlace admission, MultiplayerConfig and Implementation Traceability Matrix.  
+**Rejected behavior:** splitting a party to use leftover capacity; rejecting a full 12-player group because one member is assigned Threat; leaving compatible Forming slots unused while compatible whole groups/solo players are queued; waiting for PreferredPlayers after a valid 1+1 roster exists.  
+**Implementation status:** Pure planner source and contract authored. Atomic reservations, composite durable transfer, full runtime integration and all verification remain incomplete.
