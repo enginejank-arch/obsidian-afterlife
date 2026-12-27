@@ -81,3 +81,9 @@ For future broad organization prompts, use the [[Architecture/Portfolio Organiza
 - [[Development Intelligence/Future Game Design and Production Blueprint]] — reusable concept-to-release framework for every future project; adoption remains project-specific.
 - [[Games/Project 001 - Ruined Season/Design/Experience Loop, Match Rhythm and Replayability Proposal]] — proposed experience/match design expansion; no owner decisions changed.
 - [[Architecture/2026-12-27 Vault Organization Continuation and Current Main Snapshot]] — current main inventory and remaining organization gates.
+
+
+## Master organization and memory model
+
+- [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]] — primary retrieval map and rules for capturing, classifying, validating and maintaining durable portfolio intelligence.
+- Keep portfolio-wide lessons here; keep Ruined Season-specific design, decisions, contracts and source in the Project 001 authority chain. Preserve evidence and history without duplicating current specifications.
