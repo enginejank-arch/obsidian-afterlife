@@ -200,7 +200,7 @@ The contracts now align at version 1.1:
 
 ### New architecture document
 
-See [[Roblox Platform Services and Production Architecture]] for the service responsibility matrix, transfer protocol, persistence boundaries, developer-product receipt design, fair monetization principles, analytics/observability, privacy boundaries and future ideas.
+See [[Architecture/Roblox Platform Services and Production Architecture]] for the service responsibility matrix, transfer protocol, persistence boundaries, developer-product receipt design, fair monetization principles, analytics/observability, privacy boundaries and future ideas.
 
 ### Official platform sources consulted
 
@@ -231,7 +231,7 @@ No Roblox Lua implementation was authored, no Roblox Studio session was opened, 
 
 ### Destination admission design added
 
-A new [[MatchArrivalService - API Contract]] defines server-side destination admission:
+A new [[API Contracts/MatchArrivalService - API Contract]] defines server-side destination admission:
 - Read Player:GetJoinData() on the server.
 - Validate SourceGameId and approved SourcePlaceId.
 - Treat TeleportData as correlation metadata only, not authorization.
@@ -250,7 +250,7 @@ MatchArrivalService depends on MatchRecordRepository, whose exact key/index stra
 
 ### Durable repository contract added
 
-[[MatchRecordRepository - API Contract]] now defines the persistence boundary shared by MatchBackend and MatchArrivalService:
+[[API Contracts/MatchRecordRepository - API Contract]] now defines the persistence boundary shared by MatchBackend and MatchArrivalService:
 - A durable match record schema and version.
 - A source-side attempt index and destination-side MatchId lookup.
 - A recoverable staged-commit protocol because DataStore does not provide a transaction across multiple keys.
@@ -270,7 +270,7 @@ Further contract inspection found that the repository already had MatchService a
 Additional corrections:
 - Removed the circular dependency where RoleService listed MatchService as a dependency even though MatchService already depends on RoleService. RoleService now receives validated match context through its public API.
 - Updated MatchService to require an admitted, durably finalized roster before initialization and to use the phase sequence Lobby → LoadingMap → Preparation → Active → Escalation → FinalObjective → Results → Returning.
-- Added [[MapLoader - API Contract]] for the shared Forgotten Valley/Hollow Forest map lifecycle, server-side manifests, match-owned clones, readiness and cleanup.
+- Added [[API Contracts/MapLoader - API Contract]] for the shared Forgotten Valley/Hollow Forest map lifecycle, server-side manifests, match-owned clones, readiness and cleanup.
 - MatchPlaceBootstrap now constructs MatchRecordRepository, MatchArrivalService, RoleService, MapLoader and MatchService in dependency order, and holds players outside gameplay until transfer admission is finalized.
 
 ### Remaining design dependencies
@@ -292,8 +292,8 @@ Additional corrections:
 
 ### New artifacts
 
-- [[Match Gameplay Integration and Readiness Contract]] defines single-owner service boundaries, dependency direction, immutable match context, revision-bound readiness acknowledgements, match phase gates, resource/crafting/shelter/threat/objective invariants, failure recovery and future ideas.
-- [[EconomyService and ReceiptHandler - API Contract]] defines cosmetic-first monetization, catalog governance, a singleton receipt owner, durable PurchaseId idempotency, pass entitlement checks, currency ledger rules, analytics and support boundaries.
+- [[Architecture/Match Gameplay Integration and Readiness Contract]] defines single-owner service boundaries, dependency direction, immutable match context, revision-bound readiness acknowledgements, match phase gates, resource/crafting/shelter/threat/objective invariants, failure recovery and future ideas.
+- [[API Contracts/EconomyService and ReceiptHandler - API Contract]] defines cosmetic-first monetization, catalog governance, a singleton receipt owner, durable PurchaseId idempotency, pass entitlement checks, currency ledger rules, analytics and support boundaries.
 
 ### Repository findings
 
@@ -356,9 +356,9 @@ No Lua source implementation, Studio execution, tests, playtests or deployment o
 **Work performed:** Contract authoring and repository documentation only.
 
 New proposed contracts:
-- [[ResourceService - API Contract]] — authoritative resource-node lifecycle, server-validated collection, node claim revisions, InventoryService grant handoff and uncertain-operation reconciliation.
-- [[ThreatService - API Contract]] — DisasterController and Warden archetype boundary, server-authoritative ability activation, cooldown/target validation, readable telegraphs and effect-service ownership.
-- [[RewardService - API Contract]] — immutable match result input, versioned reward calculation, durable idempotency keys and recovery after player departure or server shutdown.
+- [[API Contracts/ResourceService - API Contract]] — authoritative resource-node lifecycle, server-validated collection, node claim revisions, InventoryService grant handoff and uncertain-operation reconciliation.
+- [[API Contracts/ThreatService - API Contract]] — DisasterController and Warden archetype boundary, server-authoritative ability activation, cooldown/target validation, readable telegraphs and effect-service ownership.
+- [[API Contracts/RewardService - API Contract]] — immutable match result input, versioned reward calculation, durable idempotency keys and recovery after player departure or server shutdown.
 
 The dashboard now links these contracts and records the remaining missing service designs: ShelterService, CraftingService, match result/return-to-hub integration and full PlayerDataService/EconomyService reconciliation.
 
@@ -377,11 +377,11 @@ No source modules were authored. No tests, Studio execution, playtests or deploy
 
 ### New design artifacts authored
 
-- [[ShelterService - API Contract]] — match-local shelter placement, structure state, damage, repair, protection calculation, idempotency and cleanup.
-- [[CraftingService - API Contract]] — versioned recipe schema, crafting operation state machine, atomic inventory transaction requirement and recovery.
-- [[PlayerDataService - API Contract]] — authoritative persistent profile ownership, session locking, revision fencing, idempotent profile transactions, schema migration and shutdown.
-- [[MatchResults and ReturnToHub - API Contract]] — canonical immutable result, reward sequencing, per-player return state and partial-return recovery.
-- [[2026-12-26 AFTERLIFE Platform Product and Systems Research]] — dated official Roblox evidence and product/system implications.
+- [[API Contracts/ShelterService - API Contract]] — match-local shelter placement, structure state, damage, repair, protection calculation, idempotency and cleanup.
+- [[API Contracts/CraftingService - API Contract]] — versioned recipe schema, crafting operation state machine, atomic inventory transaction requirement and recovery.
+- [[API Contracts/PlayerDataService - API Contract]] — authoritative persistent profile ownership, session locking, revision fencing, idempotent profile transactions, schema migration and shutdown.
+- [[API Contracts/MatchResults and ReturnToHub - API Contract]] — canonical immutable result, reward sequencing, per-player return state and partial-return recovery.
+- [[Research/2026-12-26 AFTERLIFE Platform Product and Systems Research]] — dated official Roblox evidence and product/system implications.
 
 ### Research conclusions
 
@@ -481,7 +481,7 @@ These ideas are additions for later evaluation only. Existing ideas and unresolv
 
 ### 13.6 Immediate next artifact — authored
 
-[[Inventory, Progression and Economy Ownership Reconciliation]] has now been authored. It compares the existing PlayerDataService, InventoryService, EconomyService, ReceiptHandler, RewardService, CraftingService, ResourceService and ShelterService contracts; identifies the missing atomic InventoryService transaction/idempotency surface, the PlayerDataService/EconomyService envelope mapping gap, the ReceiptHandler bootstrap lifecycle gap, and the already-existing MatchResults/ReturnToHub contract's integration work. It records proposed boundaries and owner decisions without approving them.
+[[Architecture/Inventory, Progression and Economy Ownership Reconciliation]] has now been authored. It compares the existing PlayerDataService, InventoryService, EconomyService, ReceiptHandler, RewardService, CraftingService, ResourceService and ShelterService contracts; identifies the missing atomic InventoryService transaction/idempotency surface, the PlayerDataService/EconomyService envelope mapping gap, the ReceiptHandler bootstrap lifecycle gap, and the already-existing MatchResults/ReturnToHub contract's integration work. It records proposed boundaries and owner decisions without approving them.
 
 The next design pass should reconcile InventoryService's atomic transaction API against its three match-local consumers, then map EconomyService's typed mutations to PlayerDataService's durable transaction envelope. Do not author Lua runtime modules, run tests, open Studio or deploy under the current no-implementation directive.
 
@@ -493,9 +493,9 @@ The next design pass should reconcile InventoryService's atomic transaction API 
 ## 15. Continuation update — inventory atomicity, map design and decision reconciliation (2026-12-26)
 
 New proposed artifacts:
-- [[InventoryService Atomic Transactions - Contract Addendum]] — idempotent all-or-nothing inventory transaction semantics and revision conflict handling.
-- [[Map Manifest and Objective Graph Design]] — first-pass Forgotten Valley and Hollow Forest objective chains, shared manifest schema, streaming/mobile content classification and unresolved content decisions.
-- [[Design Reconciliation and Owner Decisions]] — canonical architecture values, superseded older draft conflicts, owner-only policy list and persistent personal-housing gap.
+- [[API Contracts/InventoryService Atomic Transactions - Contract Addendum]] — idempotent all-or-nothing inventory transaction semantics and revision conflict handling.
+- [[Architecture/Map Manifest and Objective Graph Design]] — first-pass Forgotten Valley and Hollow Forest objective chains, shared manifest schema, streaming/mobile content classification and unresolved content decisions.
+- [[Architecture/Design Reconciliation and Owner Decisions]] — canonical architecture values, superseded older draft conflicts, owner-only policy list and persistent personal-housing gap.
 
 ### Important reconciliation findings
 
@@ -648,8 +648,8 @@ No source code was modified. No tests, playtests, Studio sessions, builds, deplo
 - Source baseline at review: `d8a0e177bc54890bbeb5e92f9f7dc16f40626100`.
 
 **New artifacts authored in the vault**
-- [[2026-12-26 AFTERLIFE Static Source and Contract Reconciliation]] — source inventory, bootstrap/readiness gaps, reward idempotency mismatch, durable-record ownership mismatch and next design sequence.
-- [[2026-12-26 AFTERLIFE Discovery and Receipt Evidence Refresh]] — official Roblox discovery, analytics and receipt-processing evidence with AFTERLIFE design implications.
+- [[Architecture/2026-12-26 AFTERLIFE Static Source and Contract Reconciliation]] — source inventory, bootstrap/readiness gaps, reward idempotency mismatch, durable-record ownership mismatch and next design sequence.
+- [[Research/2026-12-26 AFTERLIFE Discovery and Receipt Evidence Refresh]] — official Roblox discovery, analytics and receipt-processing evidence with AFTERLIFE design implications.
 
 **Fresh static findings**
 1. MatchPlaceBootstrap still does not construct/start MatchRuntimeService or the match gameplay dependency graph.
@@ -690,14 +690,14 @@ Official platform research refreshed the design baseline: current Roblox Discove
 
 **Next continuation:** complete InventoryService atomic transaction design and persistent economy ownership mapping; reconcile MatchBackend/MatchRecordRepository/MatchArrivalService/ReturnToHub; define MatchPlace composition/event order and shutdown; author both map manifests/objective graphs and the missing gameplay/client designs; close owner decisions before source implementation.
 
-**Execution boundary:** no Lua modules changed, no tests/playtests/Studio/runtime execution, no publishing or deployment. The explicit no-implementation directive remains active. See [[AFTERLIFE Cross-Repository Current State and V1 Design Handoff]] and the game repository's Research/49.
+**Execution boundary:** no Lua modules changed, no tests/playtests/Studio/runtime execution, no publishing or deployment. The explicit no-implementation directive remains active. See [[Architecture/AFTERLIFE Cross-Repository Current State and V1 Design Handoff]] and the game repository's Research/49.
 
 
 ---
 
 ## 18. Latest design artifact — gameplay transaction ownership
 
-[[Gameplay Transaction Ownership and Idempotency Design]] now defines a single cross-service transaction vocabulary for resource collection, crafting, shelter placement/repair, objective event ingestion, match rewards and purchase receipts. It explicitly prohibits sequential inventory mutations as a substitute for atomicity, requires stable IDs across retries, and distinguishes Pending/Unavailable from definitive Rejected. It also specifies a linked compensation obligation for uncertain or failed world placement after inventory commit.
+[[Architecture/Gameplay Transaction Ownership and Idempotency Design]] now defines a single cross-service transaction vocabulary for resource collection, crafting, shelter placement/repair, objective event ingestion, match rewards and purchase receipts. It explicitly prohibits sequential inventory mutations as a substitute for atomicity, requires stable IDs across retries, and distinguishes Pending/Unavailable from definitive Rejected. It also specifies a linked compensation obligation for uncertain or failed world placement after inventory commit.
 
 Next contract work: reconcile exact public tuples and state transitions across InventoryService, ResourceService, CraftingService, ShelterService and ObjectiveService. Do not author these missing runtime modules until owner decisions and contracts are stable.
 
@@ -708,7 +708,7 @@ Next contract work: reconcile exact public tuples and state transitions across I
 
 Latest verified heads after this update: vault `559aa5695d1552f090550990693df0684f912731`; game source `dd271be9c7de115bcbe3b589541a00ece764b47d`. Game-source compare from the prior checkpoint `591ec2adbf6d1880f5cb1466d41c02112cfcf832` shows documentation-only changes (README, Research/00, Research/49, Research/51); no Lua source paths changed.
 
-New artifacts: [[Disconnected Reward Outbox and Profile Reconciliation Design]] and source [Research/51](https://github.com/enginejank-arch/Afterlife/blob/main/Research/51%20-%20AFTERLIFE%20Durable%20Reward%20Outbox%20and%20MatchPlace%20Lifecycle%20Reconciliation.md). Related PlayerDataService, RewardService, MatchPlaceBootstrap, MatchResults/ReturnToHub, MatchRecordRepository and MatchPlace lifecycle documents now carry the addenda.
+New artifacts: [[Architecture/Disconnected Reward Outbox and Profile Reconciliation Design]] and source [Research/51](https://github.com/enginejank-arch/Afterlife/blob/main/Research/51%20-%20AFTERLIFE%20Durable%20Reward%20Outbox%20and%20MatchPlace%20Lifecycle%20Reconciliation.md). Related PlayerDataService, RewardService, MatchPlaceBootstrap, MatchResults/ReturnToHub, MatchRecordRepository and MatchPlace lifecycle documents now carry the addenda.
 
 New P0 findings: pre-start roster departure can strand MatchRuntimeService before profile readiness; MatchService currently passes a mutable snapshot rather than an immutable finalized result; duplicate reward transaction IDs do not compare grant payload fingerprints. Recommended design is a durable per-participant outbox, profile-side GrantId/fingerprint tombstone and session-fenced application through PlayerDataService. MatchBackend remains the proposed orchestration facade with MatchRecordRepository as the sole persistence owner.
 
@@ -721,7 +721,7 @@ Next: owner approval of the outbox/result/recovery model; finalize roster-loss/d
 
 A new static source review identified a P0 profile-integrity concern: current SessionLock uses JobId + ExpiresAt only, _updateOwnedSession checks an expiry timestamp captured before a yielding UpdateAsync, and ReleaseProfile clears the lock by JobId. There is no unique token per profile acquisition. Delayed work from an old Player instance can potentially collide with a new same-server acquisition for the same UserId. This is a static risk inference, not an executed race.
 
-New design artifact: [[Profile Lease Fencing Ordered Persistence and Shutdown Design]]; source companion [Research/52](https://github.com/enginejank-arch/Afterlife/blob/main/Research/52%20-%20AFTERLIFE%20Profile%20Lease%20Fencing%20Ordered%20Persistence%20and%20Shutdown%20Design.md).
+New design artifact: [[Architecture/Profile Lease Fencing Ordered Persistence and Shutdown Design]]; source companion [Research/52](https://github.com/enginejank-arch/Afterlife/blob/main/Research/52%20-%20AFTERLIFE%20Profile%20Lease%20Fencing%20Ordered%20Persistence%20and%20Shutdown%20Design.md).
 
 Proposed corrections: fresh per-acquisition LeaseToken/generation, token and current-expiry checks inside every UpdateAsync transform, token-aware release, per-user serialized queue covering all mutations/retries/cache publication, outbox tombstone replay-horizon policy, and one shutdown coordinator with a bounded drain below Roblox's 30-second BindToClose wait.
 
@@ -734,7 +734,7 @@ Current game source compare from previous checkpoint dd271be9c7de115bcbe3b589541
 
 ## 2026-12-26 — Fresh static source re-audit and V1 handoff
 
-Added [[AFTERLIFE December 26 Source Re-Audit and V1 Design Handoff]] in the vault and source [Research/54](https://github.com/enginejank-arch/Afterlife/blob/main/Research/54%20-%20AFTERLIFE%20December%2026%20Static%20Source%20Re-Audit%20Persistence%20Integrity%20and%20V1%20Research%20Update.md).
+Added [[Architecture/AFTERLIFE December 26 Source Re-Audit and V1 Design Handoff]] in the vault and source [Research/54](https://github.com/enginejank-arch/Afterlife/blob/main/Research/54%20-%20AFTERLIFE%20December%2026%20Static%20Source%20Re-Audit%20Persistence%20Integrity%20and%20V1%20Research%20Update.md).
 
 The re-audit confirms the acquisition-token lease gap in PlayerDataService, missing per-user ordered persistence queue, PlayerRemoving/profile-release versus match reward conflict, and incomplete MatchPlace composition root. It adds current Roblox DataStore retry/ordering and ProcessReceipt evidence, plus the December 2026 platform horror/co-play signals. These are source-derived risks and design implications, not executed failures or guaranteed market outcomes.
 
@@ -749,7 +749,7 @@ The re-audit confirms the acquisition-token lease gap in PlayerDataService, miss
 
 Updated the InventoryService main contract and atomic transaction addendum to reconcile the required ApplyInventoryTransaction/GetTransactionStatus API, canonical payload fingerprint, same-operation replay, all-or-nothing candidate commit, two-player transfer boundary, item-use handoff and dependent-service ledger retention.
 
-Added [[AFTERLIFE MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff]] and source [Research/55](https://github.com/enginejank-arch/Afterlife/blob/main/Research/55%20-%20AFTERLIFE%20MatchBackend%20Persistence%20Ownership%20Launch%20Recovery%20and%20Inventory%20Contract%20Reconciliation.md). Static source confirms MatchBackend currently owns the MatchTransfers DataStore, lobby key construction and UpdateAsync transitions, while its contract expects MatchRecordRepository. The proposed migration preserves MatchBackend as orchestration facade and makes MatchRecordRepository the sole durable writer, with a schema-compatible first extraction and no dual-write.
+Added [[Architecture/AFTERLIFE MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff]] and source [Research/55](https://github.com/enginejank-arch/Afterlife/blob/main/Research/55%20-%20AFTERLIFE%20MatchBackend%20Persistence%20Ownership%20Launch%20Recovery%20and%20Inventory%20Contract%20Reconciliation.md). Static source confirms MatchBackend currently owns the MatchTransfers DataStore, lobby key construction and UpdateAsync transitions, while its contract expects MatchRecordRepository. The proposed migration preserves MatchBackend as orchestration facade and makes MatchRecordRepository the sole durable writer, with a schema-compatible first extraction and no dual-write.
 
 TeleportAsync launch remains a distributed side effect that cannot be atomically committed with DataStore. Preserve Pending for uncertain invocation; do not claim exactly-once launch or relaunch on timeout alone.
 
@@ -760,9 +760,9 @@ TeleportAsync launch remains a distributed side effect that cannot be atomically
 
 ## 2026-12-26 — Objective adapter and map graph continuation
 
-Updated [[Map Manifest and Objective Graph Design]] with stable candidate objective IDs and dependency graphs for Forgotten Valley and Hollow Forest, plus the current ObjectiveService runtime attribute projection. Updated [[API Contracts/ObjectiveService - API Contract.]] to separate trusted world interaction authorization from objective state ownership.
+Updated [[Architecture/Map Manifest and Objective Graph Design]] with stable candidate objective IDs and dependency graphs for Forgotten Valley and Hollow Forest, plus the current ObjectiveService runtime attribute projection. Updated [[API Contracts/ObjectiveService - API Contract.]] to separate trusted world interaction authorization from objective state ownership.
 
-Added [[AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff]] and source [Research/56](https://github.com/enginejank-arch/Afterlife/blob/main/Research/56%20-%20AFTERLIFE%20ObjectiveService%20Source%20Alignment%20Trusted%20Interaction%20Adapter%20and%20Candidate%20Map%20Graphs.md). Static review found that current ObjectiveService exposes UpdateProgress but not the contract's InteractWithObjective, lacks phase/spatial/line-of-sight validation itself, and has fixed per-player/per-objective interaction-ledger ceilings. Candidate graphs remain unapproved content proposals; no map assets or Lua source were created.
+Added [[Architecture/AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff]] and source [Research/56](https://github.com/enginejank-arch/Afterlife/blob/main/Research/56%20-%20AFTERLIFE%20ObjectiveService%20Source%20Alignment%20Trusted%20Interaction%20Adapter%20and%20Candidate%20Map%20Graphs.md). Static review found that current ObjectiveService exposes UpdateProgress but not the contract's InteractWithObjective, lacks phase/spatial/line-of-sight validation itself, and has fixed per-player/per-objective interaction-ledger ceilings. Candidate graphs remain unapproved content proposals; no map assets or Lua source were created.
 
 **Boundary:** design/research only. No tests, Studio/runtime execution, publishing, deployment or human playtesting.
 
@@ -773,7 +773,7 @@ Added [[AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff]] a
 
 Updated InventoryService, ResourceService, CraftingService and ShelterService contracts to use one atomic inventory mutation boundary. ExpectedRevision is a concurrency precondition, not part of the semantic payload fingerprint. Resource collection uses node generations; craft commit consumes all inputs and grants all outputs at once; shelter placement consumes one BuildableKit and uses a linked compensation obligation only after definitive failure.
 
-Added [[AFTERLIFE Resource Crafting Shelter Transaction Handoff]] and source [Research/57](https://github.com/enginejank-arch/Afterlife/blob/main/Research/57%20-%20AFTERLIFE%20Resource%20Crafting%20Shelter%20Atomic%20Transaction%20Integration%20Design.md). All numeric catalogs, reservation TTLs and final public tuples remain design gates.
+Added [[Architecture/AFTERLIFE Resource Crafting Shelter Transaction Handoff]] and source [Research/57](https://github.com/enginejank-arch/Afterlife/blob/main/Research/57%20-%20AFTERLIFE%20Resource%20Crafting%20Shelter%20Atomic%20Transaction%20Integration%20Design.md). All numeric catalogs, reservation TTLs and final public tuples remain design gates.
 
 **Boundary:** no Lua source modules were authored or modified; no tests, Studio/runtime execution, publishing, deployment or human playtesting.
 
@@ -782,7 +782,7 @@ Added [[AFTERLIFE Resource Crafting Shelter Transaction Handoff]] and source [Re
 
 ## 2026-12-26 — Threat ability catalog and counterplay continuation
 
-Updated [[ThreatService - API Contract]] with candidate stable ability IDs for DisasterController and Warden, bounded threat resource policy, telegraph/recovery grammar, counterplay, spawn/objective/extraction exclusions, accessibility parity and no-pay-to-win constraints. Added [[AFTERLIFE Threat Ability Catalog and Counterplay Handoff]] and source [Research/58](https://github.com/enginejank-arch/Afterlife/blob/main/Research/58%20-%20AFTERLIFE%20Threat%20Ability%20Catalog%20and%20Counterplay%20Design.md).
+Updated [[API Contracts/ThreatService - API Contract]] with candidate stable ability IDs for DisasterController and Warden, bounded threat resource policy, telegraph/recovery grammar, counterplay, spawn/objective/extraction exclusions, accessibility parity and no-pay-to-win constraints. Added [[Architecture/AFTERLIFE Threat Ability Catalog and Counterplay Handoff]] and source [Research/58](https://github.com/enginejank-arch/Afterlife/blob/main/Research/58%20-%20AFTERLIFE%20Threat%20Ability%20Catalog%20and%20Counterplay%20Design.md).
 
 **Boundary:** ability content is proposed only; no ThreatService Lua implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting occurred.
 
@@ -791,7 +791,7 @@ Updated [[ThreatService - API Contract]] with candidate stable ability IDs for D
 
 ## 2026-12-26 — Immutable result, reward fingerprint and pre-start roster recovery
 
-Added [[AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handoff]] and source [Research/59](https://github.com/enginejank-arch/Afterlife/blob/main/Research/59%20-%20AFTERLIFE%20Immutable%20Results%20Reward%20Fingerprints%20and%20Pre-Start%20Roster%20Recovery.md). Updated RewardService, PlayerDataService, MatchPlaceBootstrap and MatchResults/ReturnToHub contracts.
+Added [[Architecture/AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handoff]] and source [Research/59](https://github.com/enginejank-arch/Afterlife/blob/main/Research/59%20-%20AFTERLIFE%20Immutable%20Results%20Reward%20Fingerprints%20and%20Pre-Start%20Roster%20Recovery.md). Updated RewardService, PlayerDataService, MatchPlaceBootstrap and MatchResults/ReturnToHub contracts.
 
 Static source review confirms RewardService currently grants from a mutable match snapshot; PlayerDataService reward tombstones do not compare grant payload fingerprints or RewardDefinitionVersion; departed participants can lose live-session access before grants apply; and MatchRuntimeService can wait indefinitely after a pre-start roster departure. The design now requires a versioned GrantId/fingerprint, durable participant outbox, lease-owned profile application and explicit pre-start roster-loss state.
 
@@ -802,9 +802,9 @@ Static source review confirms RewardService currently grants from a mutable matc
 
 ## 2026-12-26 — Client, monetization and operations design continuation
 
-Added [[AFTERLIFE Client Experience Architecture and Accessibility Handoff]] with source [Research/60](https://github.com/enginejank-arch/Afterlife/blob/main/Research/60%20-%20AFTERLIFE%20Client%20Experience%20Architecture%20and%20Accessibility%20Design.md). It defines the client composition root, screen flows, role reveal, HUD, input abstraction, camera/audio/animation and accessibility requirements.
+Added [[Architecture/AFTERLIFE Client Experience Architecture and Accessibility Handoff]] with source [Research/60](https://github.com/enginejank-arch/Afterlife/blob/main/Research/60%20-%20AFTERLIFE%20Client%20Experience%20Architecture%20and%20Accessibility%20Design.md). It defines the client composition root, screen flows, role reveal, HUD, input abstraction, camera/audio/animation and accessibility requirements.
 
-Updated [[EconomyService and ReceiptHandler - API Contract]] with PurchaseId payload fingerprints, immutable ProductId/grant-version mapping, one receipt authority, and permanent pass versus free-trial ownership semantics. Added [[AFTERLIFE Monetization Analytics Privacy and Operations Handoff]] and source [Research/61](https://github.com/enginejank-arch/Afterlife/blob/main/Research/61%20-%20AFTERLIFE%20Fair%20Monetization%20Operational%20Readiness%20Analytics%20and%20Privacy%20Design.md). It defines cosmetic-first policy, event dictionary, D1/D7/D30 funnel questions, privacy/retention classes, kill switches, support and rollback.
+Updated [[API Contracts/EconomyService and ReceiptHandler - API Contract]] with PurchaseId payload fingerprints, immutable ProductId/grant-version mapping, one receipt authority, and permanent pass versus free-trial ownership semantics. Added [[Architecture/AFTERLIFE Monetization Analytics Privacy and Operations Handoff]] and source [Research/61](https://github.com/enginejank-arch/Afterlife/blob/main/Research/61%20-%20AFTERLIFE%20Fair%20Monetization%20Operational%20Readiness%20Analytics%20and%20Privacy%20Design.md). It defines cosmetic-first policy, event dictionary, D1/D7/D30 funnel questions, privacy/retention classes, kill switches, support and rollback.
 
 **Boundary:** no client/server Lua implementation, tests, Studio/runtime execution, product creation, publishing, deployment or human playtesting.
 
@@ -822,7 +822,7 @@ Design implications: visible team contribution, voice-independent communication,
 
 ## 2026-12-26 — Map resource, item, recipe and shelter catalogs
 
-Added [[AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]] and source [Research/63](https://github.com/enginejank-arch/Afterlife/blob/main/Research/63%20-%20AFTERLIFE%20Map%20Resource%20Item%20Recipe%20and%20Shelter%20Catalog%20Design.md). It defines candidate shared item IDs, map-specific resource regions, recipe IDs, BuildableKits, objective dependencies and rules against paid/unique-random required resources. Quantities, stack/weight limits, yields, respawn, buildable footprints, durability and numeric balance remain pending.
+Added [[Architecture/AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]] and source [Research/63](https://github.com/enginejank-arch/Afterlife/blob/main/Research/63%20-%20AFTERLIFE%20Map%20Resource%20Item%20Recipe%20and%20Shelter%20Catalog%20Design.md). It defines candidate shared item IDs, map-specific resource regions, recipe IDs, BuildableKits, objective dependencies and rules against paid/unique-random required resources. Quantities, stack/weight limits, yields, respawn, buildable footprints, durability and numeric balance remain pending.
 
 **Boundary:** design only; no source modules, map assets, tests, Studio/runtime execution, publishing, deployment or human playtesting.
 
@@ -831,7 +831,7 @@ Added [[AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]] and sou
 
 ## 2026-12-26 — Combat state and individual escape ownership
 
-Added [[AFTERLIFE Combat State Individual Escape and Match Outcome Handoff]] and source [Research/64](https://github.com/enginejank-arch/Afterlife/blob/main/Research/64%20-%20AFTERLIFE%20Combat%20State%20Individual%20Escape%20and%20Match%20Outcome%20Ownership%20Audit.md). Updated ObjectiveService and MatchService contracts and created [[CombatService and SurvivorStateService - API Contract]]. Static review confirms ObjectiveService currently tracks final escape as a team boolean, MatchService resolves SurvivorVictory from that boolean and maintains its own ActiveSurvivorCount; no CombatService/SurvivorStateService/HealthService module was found. Individual escape, damage/downed/revive, elimination and disconnect/rejoin state now have explicit proposed owners.
+Added [[Architecture/AFTERLIFE Combat State Individual Escape and Match Outcome Handoff]] and source [Research/64](https://github.com/enginejank-arch/Afterlife/blob/main/Research/64%20-%20AFTERLIFE%20Combat%20State%20Individual%20Escape%20and%20Match%20Outcome%20Ownership%20Audit.md). Updated ObjectiveService and MatchService contracts and created [[API Contracts/CombatService and SurvivorStateService - API Contract]]. Static review confirms ObjectiveService currently tracks final escape as a team boolean, MatchService resolves SurvivorVictory from that boolean and maintains its own ActiveSurvivorCount; no CombatService/SurvivorStateService/HealthService module was found. Individual escape, damage/downed/revive, elimination and disconnect/rejoin state now have explicit proposed owners.
 
 **Boundary:** design only; no source implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting.
 
