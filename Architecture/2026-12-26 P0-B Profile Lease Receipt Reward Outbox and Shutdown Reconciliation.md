@@ -1,7 +1,7 @@
 # Ruined Season — P0-B Profile Lease, Receipt, Reward Outbox and Shutdown Reconciliation
 
 **Date:** 26 December 2026  
-**Status:** Historical P0-B synthesis; retained for source observations and design provenance. Its profile-lifecycle target is superseded by P0-J/P0-K, and its separate outbox model is superseded by P0-E's MatchResultsRepository aggregate. Owner approval remains pending.  
+**Status:** Historical P0-B synthesis; retained for source observations and design provenance. Its profile-lifecycle target is superseded by P0-J/P0-K, and its separate outbox model is superseded by P0-E's MatchResultsRepository aggregate. High-level lifecycle/shutdown policy is approved under OD-008–OD-012/OD-018/OD-019; numeric parameters and implementation remain open.  
 **Source baseline:** PlayerDataService, PlayerProfileSessionService, MonetizationService, RewardService and both bootstraps on main  
 **Execution boundary:** Vault-only design/documentation. No game source edits, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
