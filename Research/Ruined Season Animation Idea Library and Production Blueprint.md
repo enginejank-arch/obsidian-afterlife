@@ -287,7 +287,7 @@ This order intentionally prioritizes fairness and comprehension over decorative 
 This shortlist translates existing vault research into animation design proposals:
 - [[2026-12-26 Visual Design Research and Ruined Season Priority Index]] — readability, threat telegraphs, accessibility, mobile and performance priorities.
 - [[2019-2026 Cross-Platform Trends - Ruined Season Decision Brief]] — horror storytelling, avatar identity, co-play, creator formats and retention evidence boundaries.
-- [[Ruined Season - Unified Knowledge Map]] — mode identity, truth labels, authoritative system boundaries and current implementation gaps.
+- [[Development Intelligence/Portfolio Knowledge Map]] — mode identity, truth labels, authoritative system boundaries and current implementation gaps.
 - [[Ruined Season Combat State Individual Escape and Match Outcome Handoff]] — combat, survivor condition, individual escape and result ownership.
 - [[Ruined Season Threat Ability Catalog and Counterplay Handoff]] — threat ability and counterplay design.
 
