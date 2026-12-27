@@ -1391,3 +1391,10 @@ Verified outcomes across the 283 reviewed pairs:
 - **8 pairs** are intentional project-name/path migrations to Ruined Season canonical references across product, architecture, API, client, research and audio indexes.
 
 Wave 50 covered shared production/knowledge templates, audio design index, resource/crafting/shelter transaction handoff, and animation prototype packs 002/005. Four pairs normalized exactly; one canonical destination was independently verified; one Audio index terminology/path migration was confirmed.
+
+
+## Live mirror reconciliation count — wave 51 — 2026-12-26
+
+The current 357-row inventory records **300 of 354 raw-different pairs reviewed; 54 remain explicitly unclassified**. The three exact raw-blob matches remain unchanged. Wave 51 added five normalized-text-identical visual/animation records and one complete Ruined Season audio-index terminology/path migration. Animation studies remain visual proposals, not runtime or gameplay authority.
+
+The Obsidian vault remains authoritative; GitHub is the tracked synchronization/version-control surface. Local-only Obsidian state remains outside this GitHub audit. No autonomous agents, implementation, tests, Studio execution, playtests, experiments, publishing or deployment occurred.
