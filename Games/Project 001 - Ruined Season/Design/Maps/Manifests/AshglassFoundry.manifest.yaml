@@ -1,0 +1,167 @@
+schemaVersion: 1
+manifestStatus: design-only
+runtimeReady: false
+projectId: "001"
+projectTitle: "Ruined Season"
+mapId: AshglassFoundry
+displayName: "Ashglass Foundry"
+mapVersion: TBD
+contentRevision: TBD
+pillar: MonsterSurvival
+threatArchetypeId: BREAKER
+controllerMode: embodied-hunter
+objectiveGraphVersion: TBD
+itemCatalogVersion: TBD
+resourceNodeSetVersion: TBD
+recipeCatalogVersion: TBD
+shelterRegionSetVersion: TBD
+threatAbilityCatalogVersion: TBD
+accessibilityProfileVersion: TBD
+unresolvedRequiredValues:
+  - all version identifiers, geometry, route times, coordinates and spawn counts
+  - objective values, resource yields/respawn, recipe costs and shelter balance
+  - attack range/cooldown/damage/recovery, ambient hazard values and all assets/rights
+controller:
+  roleId: Threat
+  archetypeId: BREAKER
+  controlMode: WorldCharacter
+  startMarkerId: AF_BREAKER_START_FURNACE
+survivorSpawnCandidates:
+  - AF_SURVIVOR_SPAWN_RECEIVING_A
+  - AF_SURVIVOR_SPAWN_RECEIVING_B
+protectedVolumes:
+  - AF_SPAWN_PROTECTION_VOLUME
+  - AF_FIRST_OBJECTIVE_PROTECTION_VOLUME
+regions:
+  - AF_RECEIVING_YARD
+  - AF_FURNACE_HALL
+  - AF_CASTING_FLOOR
+  - AF_PUMP_COOLING_PLANT
+  - AF_MAINTENANCE_TUNNEL
+  - AF_CONTROL_LOFT
+  - AF_SHIPPING_BAY
+  - AF_BREAK_ROOM_SHELTER
+routes:
+  - routeId: AF_MAIN_ROUTE
+    from: AF_RECEIVING_YARD
+    to: AF_CONTROL_LOFT
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: AF_COOLING_BYPASS
+    from: AF_RECEIVING_YARD
+    to: AF_PUMP_COOLING_PLANT
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: AF_SHIPPING_MAIN
+    from: AF_CONTROL_LOFT
+    to: AF_SHIPPING_BAY
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: AF_SHIPPING_BYPASS
+    from: AF_MAINTENANCE_TUNNEL
+    to: AF_SHIPPING_BAY
+    required: true
+    travelTimeSeconds: TBD
+objectives:
+  required:
+    - objectiveId: AF_LOCATE_CONTROL_STATION
+      dependencies: []
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: []
+    - objectiveId: AF_STABILIZE_FURNACE
+      dependencies: [AF_LOCATE_CONTROL_STATION]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: [ITEM_ELECTRICAL_COMPONENT, ITEM_REPAIR_KIT]
+      fallbackPathId: AF_FURNACE_STABILIZE_FALLBACK
+    - objectiveId: AF_CLEAR_SHIPPING_ROUTE
+      dependencies: [AF_LOCATE_CONTROL_STATION]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: [ITEM_REPAIR_KIT, ITEM_METAL]
+      fallbackPathId: AF_ROUTE_CLEAR_FALLBACK
+    - objectiveId: AF_RELEASE_SHIPPING_GATE
+      dependencies: [AF_STABILIZE_FURNACE, AF_CLEAR_SHIPPING_ROUTE]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: []
+    - objectiveId: AF_EXTRACTION_READY
+      type: ExtractionReady
+      dependencies: [AF_RELEASE_SHIPPING_GATE]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      commitsIndividualEscape: false
+  optional:
+    - objectiveId: AF_RESTORE_SAFETY_LIGHTS
+      dependencies: [AF_LOCATE_CONTROL_STATION]
+      gatesExtraction: false
+    - objectiveId: AF_RECOVER_SHIFT_RECORDS
+      dependencies: []
+      gatesExtraction: false
+resources:
+  - resourceId: AF_RECEIVING_SALVAGE
+    regionId: AF_RECEIVING_YARD
+    itemIds: [ITEM_SCRAP, ITEM_METAL]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: AF_FURNACE_COMPONENT_CACHE
+    regionId: AF_FURNACE_HALL
+    itemIds: [ITEM_ELECTRICAL_COMPONENT, ITEM_FUEL_CELL]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: AF_PUMP_REPAIR_CACHE
+    regionId: AF_PUMP_COOLING_PLANT
+    itemIds: [ITEM_REPAIR_KIT, ITEM_METAL]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+shelterZones:
+  - zoneId: AF_BREAK_ROOM_SHELTER
+    regionId: AF_BREAK_ROOM_SHELTER
+    allowedBuildables: [BUILDABLE_REINFORCED_COVER, BUILDABLE_PORTABLE_WORKLIGHT]
+    footprint: TBD
+    structureLimit: TBD
+    excludesObjectivesAndRoutes: true
+extraction:
+  markerId: AF_EXTRACTION_MARKER_01
+  regionId: AF_SHIPPING_BAY
+  readinessObjectiveId: AF_EXTRACTION_READY
+  perPlayerValidation: required
+  physicalPresentation: TBD
+threatAbilities:
+  - abilityId: AF_GROUNDING_BLOW
+    telegraph: body-windup-and-impact-zone
+    counterplay: leave-marked-zone-or-use-cover
+    hardLimit: recovery-after-miss-no-stun-chain
+  - abilityId: AF_RIPPER_CHARGE
+    telegraph: shoulder-set-rev-and-attack-lane
+    counterplay: sidestep-break-sight-or-hard-cover
+    hardLimit: committed-line-with-recovery
+  - abilityId: AF_FORGE_LOCK
+    telegraph: warning-light-and-mechanical-sequence
+    counterplay: alternate-route-or-emergency-release
+    hardLimit: one-route-segment-only
+  - abilityId: AF_TEMPERED_HIDE
+    telegraph: visible-heat-shimmer-and-state-cue
+    counterplay: disengage-or-wait-out
+    hardLimit: resilience-trades-for-mobility-and-expires
+soloAcceptance:
+  minSurvivors: 1
+  minHumanControllers: 1
+  requiredObjectivesSequentiallyCompletable: true
+  simultaneousPlayersRequired: 1
+  aiThreatReplacement: false
+  optionalObjectivesGateExtraction: false
+assets:
+  mapModel: TBD
+  audioVisualCues: TBD
+  rightsAndApproval: TBD
+compatibility:
+  currentMapLoaderRecognizesMapId: false
+  currentObjectiveServiceSupportsTrustedInteraction: false
+  currentRuntimePinsMapVersion: false
+  currentEscapeIsPerPlayer: false
+  manifestCompilerImplemented: false
