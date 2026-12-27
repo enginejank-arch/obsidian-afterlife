@@ -411,7 +411,7 @@ No implementation or testing performed.
 
 ## Contract reconciliation addendum — Phase A extraction and private API (proposed 1.1)
 
-**Status:** Proposed clarification; owner approval pending.
+**Status:** Repository ownership/compatibility policy approved under OD-001/002; exact tuple and migration/recovery implementation remain open.
 
 MatchRecordRepository is a private persistence dependency of MatchBackend. It is not a public dependency of MatchCoordinator or MatchArrivalService.
 
@@ -447,7 +447,7 @@ No source module, tests or runtime verification are implied.
 
 ## Exact attempt/arrival transition addendum — proposed 1.2
 
-**Status:** Proposed; owner approval pending.
+**Status:** Repository ownership/attempt policy approved under OD-001–007; exact tuple/schema/source alignment remain open.
 
 The repository's internal transition results must preserve per-player attempt identity and monotonic arrival facts.
 
