@@ -274,3 +274,14 @@ GitHub implementation tracker: https://github.com/enginejank-arch/Afterlife/issu
 
 
 **Additional platform blocker identified:** current `MonetizationService:HasGamePass` calls `UserOwnsGamePassAsync`. Roblox's current Pass documentation states this may return true during a free trial. Permanent cosmetic grants must use `GetPassOwnershipAsync` and require `Owned == true`; `Active` without `Owned` is temporary access and must not be saved as permanent inventory. The architecture document now records this correction and evaluates `MarketplaceService:OpenShop(player)` as the native purchase/discovery overlay. See https://create.roblox.com/docs/production/monetization/passes and https://create.roblox.com/docs/production/monetization/shop.
+
+
+## Implementation branch update — 27 December 2026
+
+| Workstream | Canonical source changes on `codex/rs-matchmaking-matchplace-implementation-v2` | Current evidence | Remaining blockers |
+|---|---|---|---|
+| Social lobby / standard match population | `MultiplayerConfig.lua`, `LobbyPolicy.lua` | Separate configured bounds: social lobby 1–24; standard match 2–12; target 12; fill window 30 seconds. Lobby membership validation now uses the social capacity ceiling. | Queue formation and roster locking are not integrated; legacy StartLobby still operates on a whole-lobby snapshot. |
+| Party-preserving roster policy | `MatchmakingPolicy.lua`; `tests/MatchmakingPolicy.spec.lua` | Pure deterministic first-fit packing selects whole tickets only, never exceeds 12, launches a full roster immediately and permits underfilled launch after 30 seconds with at least 2. TestEZ cases authored. | No durable global queue, party membership service, cross-server reservation/fencing, dispatch outbox, recovery worker, role-eligibility validation or transfer integration. Tests not executed. |
+| MatchPlace pre-start roster loss | `MatchRuntimeService.lua` | Pre-start departure/missing-player guard, cancellation gate before StartMatch, `RosterInvalidated` event and startup status snapshot. | Bootstrap still does not construct/start runtime; durable abort result, return ledger/coordinator, policies and full readiness graph absent. Tests not executed. |
+
+**Verification status:** source edits are committed to the implementation branch only. No Luau parser, automated test execution, Roblox Studio session, live multiplayer run, publishing or deployment has been performed. No workstream is marked complete or runtime-verified.
