@@ -287,3 +287,26 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Lesson:** Make the title, icon, thumbnail, description, gameplay video, selected mode and first playable minutes agree. Validate what players expect before entry against what they understand and do after entry. Track the platform's defined RFY cohort separately from other acquisition sources, and use in-experience events to diagnose the first useful action, role comprehension and early friction.
 - **Receiving-project validation required:** repeat the expectation/comprehension test with the receiving game's audience, modes and device mix; do not inherit Ruined Season's two-mode content.
 - **Revisit trigger:** Roblox changes discovery signal definitions, or real cohort/player testing reveals a mismatch between the external promise and the in-game experience.
+
+
+### DI-LESSON-0006 — Keep embodied hunters distinct from environment controllers
+- **Status:** Proposed design principle; not playtest-validated.
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifact:** [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
+- **Date discovered:** 2026-12-27.
+- **Observation:** A product can share match lifecycle and Survivor systems while using two different threat-control fantasies: an embodied hunter who moves, senses and attacks, and an environment controller who issues bounded commands to world-hazard systems.
+- **Interpretation:** A shared role label does not imply shared embodiment, movement, input, targeting or effect ownership. Model controller mode explicitly in the match/map context.
+- **Transferability:** Adaptable pattern.
+- **Constraints:** Each receiving game must independently choose its role fantasy, trust boundary and runtime authority model.
+- **Receiving-project validation required:** Prototype both controller modes and test player comprehension, fairness, accessibility and runtime lifecycle before adopting the pattern.
+
+### DI-LESSON-0007 — Make the minimum-population path a first-class graph invariant
+- **Status:** Proposed design/validation pattern; Ruined Season test not yet run.
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifact:** Five-map V1 map specs, design-only manifests and 1v1 greybox test plan.
+- **Date discovered:** 2026-12-27.
+- **Observation:** Objective graphs that rely on simultaneous participants, distinct co-contributors, trade, split timers or multiple held interactions can fail even when their dependency graph is acyclic.
+- **Interpretation:** Validate a map against its minimum supported population as an explicit graph property. Sequential execution, deterministic supply recovery and non-blocking optional nodes are separate checks from DAG validity.
+- **Transferability:** Adaptable pattern.
+- **Constraints:** Population floor and objective semantics are project-specific. Do not copy Ruined Season's 1v1 rule into another game without owner approval.
+- **Receiving-project validation required:** Run dependency, resource-softlock, route-availability and disconnect tests with the smallest legal roster.
