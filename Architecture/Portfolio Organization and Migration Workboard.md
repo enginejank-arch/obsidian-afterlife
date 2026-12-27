@@ -285,3 +285,17 @@ Verified vault main head before this status update: 5c5b6b3221ab35df4fef177e46cf
 - Master rules: one additive future-organization section; no second amendment.
 
 Open gates: normalized reconciliation of all 357 root/nested pairs; complete non-Research root-note disposition after exact alias/stub classification; full root-wide links/embeds/frontmatter/asset validation; local Obsidian app and .obsidian inventory; Luau lint/tests/Studio/runtime/playtest verification.
+
+
+## Wave 19 — Final targeted navigation and governance taxonomy check
+
+Verified current main head before this workboard update: 621eeeff224f3f6c24ea2fffa2773a8f7bb43ea5.
+
+- Final current-state tree remains 825 tracked paths: 689 Markdown, 76 SVG, 60 other; root 468 files / nested historical mirror 357.
+- Project 001 remains 83 files / 23 Markdown; source folder 69 files including 57 Lua/Luau and three JSON.
+- Source verification remains 60/60 manifest rows matching, no missing/hash mismatch, all three JSON parse.
+- Research remains 98 paths / 98 ledger references / zero unassigned.
+- Owner decision brief remains 59 Pending / 0 Approved / 0 Rejected; the older draft is Superseded, not recorded as owner-denied.
+- Updated Development Intelligence knowledge classes to separate Rejected, Superseded and Deferred/Pending.
+- Final targeted link check: 9 recently edited pages / 184 wiki-link occurrences / zero unresolved.
+- Full root/mirror normalization, full root link/embed/metadata/asset scan, local Obsidian state inventory and runtime verification remain open.
