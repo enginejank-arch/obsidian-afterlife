@@ -286,6 +286,6 @@ Each plate must state the source event/phase, build or mock version, camera cont
 - [[Architecture/AFTERLIFE Client Experience Architecture and Accessibility Handoff]]
 - [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation]]
 - [[Products/Ruined Season Visual and Audio Product Specifications]]
-- [[Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard]]
+- [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Core Threat Readability and Warden Silhouette Asset Pack Batch 017]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
