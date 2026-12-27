@@ -214,3 +214,8 @@ Events must be server-authoritative where transactional. Analytics is not the ow
 ## Final design statement
 
 **The Junction shop is a permanent, atmospheric outfitter and identity exchange. It sells deterministic cosmetic expression across Survivors, all five Threat identities, social emotes and profile presentation. It is always accessible but never mandatory, and it never sells competitive power.**
+
+
+## Platform storefront integration note
+
+Where Roblox remains the shipping platform, evaluate the native `MarketplaceService:OpenShop(player)` overlay as the platform purchase/discovery surface launched from the physical Outfitter & Exchange and persistent Shop navigation. Keep the custom Junction experience layer for curated item presentation, compatibility, preview, owned inventory and equip. Do not maintain conflicting hard-coded prices. This is an integration recommendation pending source implementation and UX validation.
