@@ -307,6 +307,7 @@ Use repeated tasks and multiple domains. Keep the model version, prompt scaffold
 - [[09 - Provenance, Skill Formation, and Creative Labor]]
 - [[10 - Human-Directed Creative AI Experimental Program]]
 - [[14 - Cross-Provider Public Cloud Model Behavior and Creative Capability Audit]]
+- [[16 - Exploration, Convergence, Agency, and Creative Learning]]
 
 ## Sources
 
