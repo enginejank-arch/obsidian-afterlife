@@ -1,4 +1,4 @@
-# AFTERLIFE — ResourceService API Contract
+# Ruined Season — ResourceService API Contract
 
 **Version:** 1.0  
 **Status:** Proposed contract — implementation pending  
