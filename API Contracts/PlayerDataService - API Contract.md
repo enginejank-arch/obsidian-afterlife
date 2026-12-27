@@ -277,7 +277,7 @@ No implementation, testing or runtime execution performed.
 
 ## Source lease, ordered queue and grant fingerprint reconciliation — proposed revision 1.1
 
-**Status:** Proposed; owner approval pending.
+**Status:** Profile protocol approved under OD-008–012; exact lease/queue/retry/retention values and source alignment remain open.
 
 Current source PlayerDataService persists SessionLock.JobId + ExpiresAt only, captures time before yielding UpdateAsync, has no per-UserId FIFO queue, and uses reward/receipt tombstones without canonical payload fingerprints. The source also retries direct UpdateAsync requests with fixed waits.
 
