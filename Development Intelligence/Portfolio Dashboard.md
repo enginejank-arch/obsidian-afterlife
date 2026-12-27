@@ -667,3 +667,11 @@ The Transferability and Lessons Library contained seven later lesson headings re
 ## Wave 117 — integrity truth boundary
 
 The old 314/315-document index audit is explicitly historical. Current main has a later 917-Markdown corpus; no full-corpus link/anchor/embed/attachment/metadata scan has been completed. The mirror is byte-divergent (354/357 raw hashes differ), but semantic divergence remains unclassified pending normalized comparison. Preserve both trees.
+
+
+## Wave 122 — non-Markdown review status
+
+- Six YAML manifests/catalog: bounded static review; still design-only and not schema/runtime validated.
+- Three JSON metadata/project files: parse and import hash verification recorded in the source import manifest.
+- 38 SVG concept-source files: each referenced exactly once by the 13 animation prototype pack notes; path linkage only.
+- 57 Lua/Luau files: not individually reviewed in this pass; no source code changed.
