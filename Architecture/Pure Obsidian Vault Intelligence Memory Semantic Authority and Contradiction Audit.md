@@ -115,12 +115,12 @@ All edits preserve the original source observations and historical material.
 
 ## 8. Canonical navigation and evidence links
 
-- [[Ruined Season - Project Dashboard]] — current portfolio and V1 status.
-- [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] — full-vault workstreams and completion gates.
-- [[Ruined Season - Unified Knowledge Map]] — scoped authority hierarchy.
-- [[Ruined Season - Vault Canonicalization and Document Lifecycle Register]] — filing, preservation and lifecycle rules.
-- [[2026-12-26 Ruined Season Current Continuation Checkpoint — Source and Vault Reconciliation]] — dated source/Vault checkpoint.
-- [[2026-12-26 Ruined Season Vault Index Coverage and Integrity Audit]] — structural integrity evidence and limitations.
+- [[Development Intelligence/Portfolio Dashboard]] — current portfolio and V1 status.
+- [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] — full-vault workstreams and completion gates.
+- [[Development Intelligence/Portfolio Knowledge Map]] — scoped authority hierarchy.
+- [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]] — filing, preservation and lifecycle rules.
+- [[Research/2026-12-26 Ruined Season Ordered Continuation Checkpoint and Design Backlog]] — dated source/Vault checkpoint.
+- [[Development Intelligence/2026-12-26 Pure Obsidian Vault Intelligence Memory Vault Index Coverage and Integrity Audit]] — structural integrity evidence and limitations.
 - [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — Project 001 architecture precedence and supersession.
 - [[Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register]] — committed-source to contract traceability.
 - [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] — 59 pending owner decisions.
@@ -148,12 +148,12 @@ All edits preserve the original source observations and historical material.
 
 Wave 5 reviewed the Research Authority and Evidence Map, Deep Research Navigation, Research Library Index, Sources and Research Method, Products README, Product Authority and Asset Lifecycle Map, Generated Asset Packs index, Product Validation Swarm Workboard, Ranking Integrity/Product Promotion Re-Audit, and all 63 Products-domain Markdown documents for scope/lifecycle status. This was a document-level organization pass, not a full semantic or per-asset rights/content audit of all 63 Products documents or a claim-by-claim audit of all 92 Research documents. The 54 pack notes remain written specifications/concepts; 13 animation prototype notes describe editable SVG concept studies, but exact SVG file existence and per-asset provenance/import/runtime evidence remain unverified. No owner decisions, product approvals, monetization approvals, asset-existence claims or implementation status were changed.
 
-The research/product organization work is recorded in [[Research/2026-12-26 Ruined Season Research and Products Organization Wave 5 Review]].
+The research/product organization work is recorded in [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research and Products Organization Wave 5 Review]].
 
 
 ### Wave 5 pack-note coverage clarification
 
-All 54 unique Generated Asset Packs note links were individually fetched for a header/lifecycle sweep. This confirms the index's 54-note link count, not 54 finished assets. Thirteen Animation Prototype notes describe editable animated SVG concept studies saved in the vault; exact SVG-file existence, rights/provenance and Roblox import/runtime integration were not verified in this pass. The full per-asset lifecycle gate remains open. See [[Research/2026-12-26 Ruined Season Research and Products Organization Wave 5 Review]].
+All 54 unique Generated Asset Packs note links were individually fetched for a header/lifecycle sweep. This confirms the index's 54-note link count, not 54 finished assets. Thirteen Animation Prototype notes describe editable animated SVG concept studies saved in the vault; exact SVG-file existence, rights/provenance and Roblox import/runtime integration were not verified in this pass. The full per-asset lifecycle gate remains open. See [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research and Products Organization Wave 5 Review]].
 
 
 ### Wave 5 Research corpus disposition coverage
@@ -224,7 +224,7 @@ Post-merge validation note for SA-034: a targeted scan of nine Wave 10 root docu
 
 | ID | Severity | Finding | Evidence and assessment | Disposition |
 |---|---|---|---|---|
-| SA-036 | P2 — corrected in Wave 11 | Roblox Replay platform scale figures could be read as full-year 2026 totals | The 15 Dec 2026 Replay article reports 130M+ DAU and 90B+ platform hours with footnote 1 specifying **as of 30 Sep 2026**. Its search analysis uses Jan 1–Oct 31, 2026, with top-search analysis based on a 1% random sample. Q3 shareholder letter's 138M is average DAUs for Q3, a different measure. | Corrected the Research source ledger to state the exact cutoff and separate windows; recorded the distinction in [[Research/2026-12-26 Ruined Season Research Source Verification Delta Wave 11]]. No Ruined Season metric or decision was inferred. |
+| SA-036 | P2 — corrected in Wave 11 | Roblox Replay platform scale figures could be read as full-year 2026 totals | The 15 Dec 2026 Replay article reports 130M+ DAU and 90B+ platform hours with footnote 1 specifying **as of 30 Sep 2026**. Its search analysis uses Jan 1–Oct 31, 2026, with top-search analysis based on a 1% random sample. Q3 shareholder letter's 138M is average DAUs for Q3, a different measure. | Corrected the Research source ledger to state the exact cutoff and separate windows; recorded the distinction in [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research Source Verification Delta Wave 11]]. No Ruined Season metric or decision was inferred. |
 
 Wave 11 also verified Creator Hub D1/D7/D30 cohort definitions, Roblox's 28-day discovery signal description, the Q3 shareholder letter, GameAnalytics Roblox sample/denominator, Mobile/PC sample scope and the 12 Oct discovery-measurement discontinuity. Broader claim-by-claim review remains open.
 
