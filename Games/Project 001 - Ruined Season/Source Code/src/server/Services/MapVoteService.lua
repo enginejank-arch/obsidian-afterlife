@@ -2,13 +2,10 @@
 -- RUINED_SEASON | MapVoteService
 -- Server-authoritative map voting for public and private lobby flows.
 
+local MapCatalog = require(script.Parent.MapCatalog)
+
 local MapVoteService = {}
 MapVoteService.__index = MapVoteService
-
-local MAPS = table.freeze({
-	ForgottenValley = true,
-	HollowForest = true,
-})
 
 function MapVoteService.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
@@ -64,7 +61,7 @@ function MapVoteService:CastVote(player: any, lobbyId: string, mapId: string)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
 		return false, nil, "InvalidPlayer"
 	end
-	if not MAPS[mapId] then return false, nil, "InvalidMapId" end
+	if not MapCatalog.IsValid(mapId) then return false, nil, "InvalidMapId" end
 	local state = self._votes[lobbyId]
 	if state == nil or state.Finalized then return false, nil, "VoteNotActive" end
 	if self:_now() >= state.EndsAt then return false, nil, "VoteClosed" end
@@ -82,7 +79,7 @@ end
 function MapVoteService:GetVoteSnapshot(lobbyId: string)
 	local state = self._votes[lobbyId]
 	if state == nil then return nil, "VoteNotFound" end
-	local counts = { ForgottenValley = 0, HollowForest = 0 }
+	local counts = MapCatalog.GetVoteCounts()
 	for _, mapId in pairs(state.Votes) do
 		if counts[mapId] ~= nil then counts[mapId] += 1 end
 	end
@@ -118,15 +115,19 @@ function MapVoteService:FinalizeVote(lobbyId: string)
 		end
 	end
 	local candidates = {}
-	local highest = math.max(counts.ForgottenValley, counts.HollowForest)
+	local highest = 0
+	for _, count in pairs(counts) do
+		highest = math.max(highest, count)
+	end
 	if highest == 0 then
 		state.Finalized = true
 		state.FinalizedAt = self:_now()
 		state.SelectedMapId = nil
 		return false, nil, "NoVotes"
 	end
-	if counts.ForgottenValley == highest then table.insert(candidates, "ForgottenValley") end
-	if counts.HollowForest == highest then table.insert(candidates, "HollowForest") end
+	for mapId, count in pairs(counts) do
+		if count == highest then table.insert(candidates, mapId) end
+	end
 	table.sort(candidates)
 	local winner = candidates[self._random:NextInteger(1, #candidates)]
 
