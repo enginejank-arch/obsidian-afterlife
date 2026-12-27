@@ -1717,3 +1717,11 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Replaced stale links to the former AFTERLIFE owner-decision brief with the current Ruined Season Consolidated Owner Decision Brief in the Portfolio Decision Ledger, Transferability and Lessons Library, Research Archive disposition crosswalk, and Project 001 Adopted Shared Systems index.
 - Corrected the same former architecture-authority path in the historical source re-audit, static source reconciliation and MatchBackend handoff where those records explicitly route readers to the current authority.
 - Legacy stubs remain intact for historical links. No decision status, proposal content or implementation state changed.
+
+
+## Wave 67 — additional historical checkpoint provenance — 27 December 2026
+
+- Compared the root-level hyphenated 26 December source/vault checkpoint with the underscore-named checkpoint already in the Root-Level Historical Snapshot Index.
+- Confirmed they are distinct Git blobs and distinct historical snapshots, not a duplicate pair.
+- Added the hyphenated checkpoint as a separate related historical record with current successor links.
+- No checkpoint content or path was changed.
