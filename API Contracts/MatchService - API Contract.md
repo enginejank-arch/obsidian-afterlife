@@ -176,7 +176,7 @@ Requirements:
 4. Validate unique UserIds.
 5. Validate the map identifier.
 6. Call RoleService:AssignRoles(players, mapId, matchId).
-7. Validate the returned assignments contain exactly one map-appropriate threat and all remaining players as survivors.
+7. Validate the returned assignments satisfy the approved role-distribution policy. The 1+1 floor requires one Survivor and one human-controlled controller; larger-roster role counts remain unspecified until separately approved.
 8. Reject initialization if RoleService returns an incomplete, duplicate or conflicting assignment.
 9. Initialize match state and timers.
 10. Enter the Lobby phase.
