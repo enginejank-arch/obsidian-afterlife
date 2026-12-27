@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** Decision register prepared; no decisions approved by this document  
+**Status:** Current register includes owner-approved OD-063/OD-064; all other decisions retain their recorded approval states  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Execution boundary:** Vault-only documentation. No source implementation, tests, Studio/runtime execution, deployment or playtesting.
 
@@ -144,12 +144,12 @@ A decision approval does not automatically authorize implementation, testing, St
 
 | ID | Decision required | Recommended default (proposal only) | Alternative / consequence | Status |
 |---|---|---|---|---|
-| OD-060 | Match size, participant/team structure, role distribution and number of player-controlled threats | Defer selection until the owner confirms the core player fantasy and the smallest useful prototype compares viable structures; do not inherit the legacy 8–12 / one-threat proposal | Historical options include 5–9 players and 8–12 players / one threat; multi-threat or cooperative/PvE structures are also possible research options. Each changes matchmaking, maps, role design, balance, server composition and production scope | Pending |
+| OD-060 | Match size beyond the approved minimum, participant/team structure, larger role distribution and maximum number of player-controlled threats | Minimum 1 Survivor + 1 human controller is approved by OD-064 for every V1 map. Larger population sizes/ratios remain open; do not inherit legacy 5–9 or 8–12 proposals | Larger lobbies change matchmaking, maps, Survivor workload, balance, server composition and production scope; compare only after the 1v1 baseline is validated | Pending |
 
-OD-060 is a tracking entry only. It does not select a format, approve a player count, or authorize implementation.
+OD-060 remains open for population sizes and role distributions beyond the minimum. OD-064 approves only the 1 Survivor + 1 human controller floor for every V1 map. It does not approve a maximum population, simultaneous multi-threat matches, AI takeover or source implementation.
 
 
-**Current decision count:** 60 Pending / 0 Approved / 0 Rejected.
+**Current decision count:** 62 Pending / 2 Approved / 0 Rejected.
 
 ## 11. Newly identified owner decisions — art direction and mixed-scope material library
 
@@ -161,3 +161,23 @@ OD-060 is a tracking entry only. It does not select a format, approve a player c
 OD-061 and OD-062 are tracking entries only. Neither approves an art direction, adopts the legacy Bible, reclassifies the shared library, or authorizes asset production.
 
 **Current decision count:** 62 Pending / 0 Approved / 0 Rejected.
+
+
+## 12. Owner-approved V1 map scope and minimum match floor — 2026-12-27
+
+| ID | Approved decision | Exact approved scope | Rationale / boundary | Status |
+|---|---|---|---|---|
+| OD-063 | V1 map and threat content scope | Five dedicated map/threat combinations: three monster-survival maps (Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker) and two disaster-survival maps (Forgotten Valley/Tempest, Cinderline Ridge/Wildfire). The two pillars must remain mechanically distinct. | Explicit owner confirmation of the five-map proposal. This approves the scope/working roster for V1 design, not final lore, visual art direction, asset rights, coordinates, tuning or implementation. | Approved |
+| OD-064 | Minimum match-start composition | Every one of the five V1 map/threat combinations must be capable of starting a match with exactly one Survivor and one human-controlled threat controller (1v1). Required objectives and counterplay must work for one Survivor. | Explicit owner requirement. This is a hard minimum support requirement, not a maximum population or a complete team-size decision. No second Survivor, second threat or AI replacement may be silently required. | Approved |
+
+### OD-063 / OD-064 impact and implementation boundary
+
+- Update Project 001 design navigation and map authoring to represent all five map IDs.
+- Set RequiredPlayers=1 for required objective nodes in the design-only map manifests. No simultaneous multi-player objective gate is allowed.
+- Retain existing stable Forgotten Valley and Hollow Forest objective IDs unless a versioned migration is approved.
+- Add three new map templates, controller archetypes, objective graphs, resource/shelter definitions and accessibility cue inventories.
+- Implement a disaster-controller command role and anchor contract separately from an embodied monster spawn. The current MapLoader's ThreatSpawn assumption is not sufficient proof of support.
+- Keep larger match size, maximum Survivors, side ratio, multiple simultaneous threats, match duration and population scaling under OD-060 or their respective owner decisions.
+- Scope approval does not authorize source-code changes, tests, Roblox Studio execution, human playtesting, monetization, publishing or deployment.
+
+**Updated decision count:** 62 Pending / 2 Approved / 0 Rejected.
