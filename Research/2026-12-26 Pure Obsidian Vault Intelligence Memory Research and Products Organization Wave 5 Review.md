@@ -72,7 +72,7 @@ The navigation now states six and explicitly warns that separate files do not pr
 - [[Products/Generated Asset Packs/README - Generated Asset Packs]]
 - [[Research/Ruined Season Product Validation Swarm Workboard]]
 - [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]]
-- [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]]
+- [[Architecture/Pure Obsidian Vault Intelligence Memory Semantic Authority and Contradiction Audit]]
 - [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]]
 
 
@@ -98,7 +98,7 @@ A limited primary-source spot-check confirms three core methodological anchors u
 A further source check distinguishes two additional denominators:
 
 - Roblox's Q3 2026 shareholder letter reports **138M average DAUs** and **34B hours engaged** for Q3, and describes further RFY personalization including age-cohort data. These are quarter-specific platform figures, not full-year totals or Ruined Season forecasts. Source: https://s27.q4cdn.com/984876518/files/content_files/Q3-2026-Earnings-Shareholder-Letter.pdf
-- GameAnalytics' **2026 Roblox Benchmark Report**, last updated 1 September 2026, uses 500+ titles with at least 1M MAU for game-level benchmarks over August 2025–July 2026 (4.76B sessions); its median game-level D1/D7/D30 are 10.3% / 1.6% / 0.5%. Its device-coverage metric instead uses a separate pool of 17,000+ integrated Roblox games. Do not mix those denominators or treat the figures as new-game/AFTERLIFE targets. Source: https://www.gameanalytics.com/reports/2026-roblox-report
+- GameAnalytics' **2026 Roblox Benchmark Report**, last updated 1 September 2026, uses 500+ titles with at least 1M MAU for game-level benchmarks over August 2025–July 2026 (4.76B sessions); its median game-level D1/D7/D30 are 10.3% / 1.6% / 0.5%. Its device-coverage metric instead uses a separate pool of 17,000+ integrated Roblox games. Do not mix those denominators or treat the figures as new-game/Ruined Season targets. Source: https://www.gameanalytics.com/reports/2026-roblox-report
 
 Two further source checks sharpen the benchmark boundaries:
 
