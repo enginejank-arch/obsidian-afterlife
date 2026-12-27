@@ -133,18 +133,48 @@ run("frozen reservation validates roles and creates per-source-server outbox", f
 	expectEqual(#dispatches, 3, "one outbox per source server")
 end)
 
-run("dispatch claim and completion are fenced and idempotent", function()
+run("destination is immutable and only frozen-roster arrivals complete dispatch", function()
 	local lease = repository:Read("HollowForest").WorkerLease
+	local reservation = repository:Read("HollowForest").Reservations.RESERVATION_1
+	local destinationOk, destination = repository:SetReservationDestination(
+		"HollowForest", lease.OwnerId, lease.Fence, "RESERVATION_1",
+		{ ReservedServerId = "PRIVATE_SERVER_1", PlaceId = 12345 }
+	)
+	expectEqual(destinationOk, true, "destination committed")
+	expectEqual(destination.ReservedServerId, "PRIVATE_SERVER_1", "destination identity")
+	local conflict = repository:SetReservationDestination(
+		"HollowForest", lease.OwnerId, lease.Fence, "RESERVATION_1",
+		{ ReservedServerId = "PRIVATE_SERVER_2", PlaceId = 12345 }
+	)
+	expectEqual(conflict, false, "destination cannot be replaced")
 	local dispatches = repository:GetPendingDispatches("HollowForest")
 	local first = dispatches[1]
 	local claimed, claim = repository:ClaimDispatch("HollowForest", lease.OwnerId, lease.Fence, first.OutboxId, "ATTEMPT_1")
 	expectEqual(claimed, true, "dispatch claim")
-	local completed = repository:AcknowledgeDispatch("HollowForest", first.SourceServerId, first.OutboxId, "ATTEMPT_1", "TRANSFER_1")
-	expectEqual(completed, true, "dispatch completion")
-	local replay = repository:AcknowledgeDispatch("HollowForest", first.SourceServerId, first.OutboxId, "ATTEMPT_1", "TRANSFER_1")
-	expectEqual(replay, true, "duplicate acknowledgement is idempotent")
-	local stale = repository:AcknowledgeDispatch("HollowForest", first.SourceServerId, first.OutboxId, "STALE_ATTEMPT", "TRANSFER_2")
-	expectEqual(stale, false, "stale acknowledgement rejected")
+	local staleClaim = repository:ClaimDispatch("HollowForest", lease.OwnerId, lease.Fence, first.OutboxId, "ATTEMPT_2")
+	expectEqual(staleClaim, false, "active dispatch lease blocks duplicate claim")
+
+	local rosterComplete = false
+	for _, dispatch in ipairs(dispatches) do
+		if dispatch.OutboxId ~= first.OutboxId then
+			local ok, _ = repository:ClaimDispatch(
+				"HollowForest", lease.OwnerId, lease.Fence, dispatch.OutboxId, "ATTEMPT_" .. dispatch.TicketId
+			)
+			expectEqual(ok, true, "other party dispatch claim")
+		end
+		for _, userId in ipairs(dispatch.UserIds) do
+			local accepted, arrival = repository:RecordArrival(
+				"HollowForest", "RESERVATION_1", "MATCH_1", userId,
+				"PRIVATE_SERVER_1", dispatch.TicketId, dispatch.SourceServerId
+			)
+			expectEqual(accepted, true, "frozen roster arrival")
+			if arrival.RosterComplete then rosterComplete = true end
+		end
+	end
+	expectEqual(rosterComplete, true, "entire frozen roster arrived")
+	local finalReservation = repository:GetReservation("HollowForest", "RESERVATION_1")
+	expectEqual(finalReservation.State, "Arrived", "reservation arrival state")
+	expectEqual(#repository:GetPendingDispatches("HollowForest"), 0, "all party outboxes acknowledged by arrivals")
 end)
 
 
