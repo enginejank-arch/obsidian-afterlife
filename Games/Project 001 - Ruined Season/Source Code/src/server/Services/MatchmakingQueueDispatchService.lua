@@ -18,7 +18,7 @@ function Dispatch.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
 	assert(dependencies.Repository ~= nil, "RepositoryRequired")
 	assert(dependencies.MessagingService ~= nil, "MessagingServiceRequired")
-	assert(dependencies.TeleportService ~= nil, "TeleportServiceRequired")
+	assert(dependencies.Backend ~= nil, "MatchBackendRequired")
 	assert(dependencies.Players ~= nil, "PlayersRequired")
 	assert(dependencies.LobbyService ~= nil, "LobbyServiceRequired")
 	assert(dependencies.HttpService ~= nil, "HttpServiceRequired")
@@ -27,7 +27,7 @@ function Dispatch.new(dependencies: any)
 	local self = setmetatable({}, Dispatch)
 	self._repository = dependencies.Repository
 	self._messaging = dependencies.MessagingService
-	self._teleport = dependencies.TeleportService
+	self._backend = dependencies.Backend
 	self._players = dependencies.Players
 	self._lobbies = dependencies.LobbyService
 	self._http = dependencies.HttpService
@@ -92,18 +92,15 @@ function Dispatch:_handleDispatch(message: any)
 				if not marked then error(markReason or "PartyTransferLockFailed") end
 			end
 
-			local options = Instance.new("TeleportOptions")
-			options.ReservedServerId = reservation.ReservedServerId
-			options:SetTeleportData({
-				QueueId = queueId,
-				ReservationId = reservationId,
-				MatchId = reservation.MatchId,
-				TicketId = outbox.TicketId,
-				OutboxId = outbox.OutboxId,
-				AttemptId = attemptId,
-				SourceServerId = self._sourceServerId,
-			})
-			self._teleport:TeleportAsync(reservation.PlaceId, playersToTeleport, options)
+			local dispatched, dispatchReason = self._backend:DispatchQueueParty(
+				queueId,
+				reservation,
+				outbox,
+				playersToTeleport,
+				attemptId,
+				self._sourceServerId
+			)
+			if not dispatched then error(dispatchReason or "QueueTransferPending") end
 		end)
 		if not ok then
 			-- No acknowledgement is written here. MatchPlace arrival is the only
