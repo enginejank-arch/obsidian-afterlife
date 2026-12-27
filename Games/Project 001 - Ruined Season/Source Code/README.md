@@ -55,16 +55,16 @@ The imported and renamed source has been statically inspected. JSON project mapp
 
 ## OD-064 source implementation update — 27 December 2026
 
-The canonical runtime source now supports the approved two-player minimum at the shared configuration and lobby-policy layers. `MultiplayerConfig.MinimumPlayers` and `LobbyPolicy.MIN_PLAYERS/MIN_CAPACITY` are 2; LobbyPolicy derives its limits from MultiplayerConfig. Preferred size 12 and maximum 12 are approved; the match fill window is 30 seconds. Social lobby capacity is separately 1–24. See [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] and [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]].
+The canonical runtime source now supports the approved two-player minimum at the shared configuration and lobby-policy layers. `MultiplayerConfig.MinimumPlayers` and `LobbyPolicy.MIN_PLAYERS/MIN_CAPACITY` are 2; LobbyPolicy derives its limits from MultiplayerConfig. Preferred size 10 and maximum 12 remain provisional only. See [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] and [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]].
 
-This source change is included in the green Luau compile/contract/Rojo CI. It has not been run in Roblox Studio or validated in a live experience. The complete match admission path, five-map runtime, MatchPlace composition and P0 persistence/results/rewards/return systems remain incomplete.
+This change has not been parsed, tested, run in Roblox Studio or validated in a live experience. The complete match admission path, five-map runtime, MatchPlace composition and P0 persistence/results/rewards/return systems remain incomplete.
 
 
 ## Phase A transfer persistence source update — 27 December 2026
 
 A new runtime module, `src/server/Services/MatchRecordRepository.lua`, has been added. It is injected into MatchBackend by both WaitingRoomBootstrap and MatchPlaceBootstrap. MatchBackend no longer opens the transfer DataStore or performs direct GetAsync/UpdateAsync calls. The existing store name, key prefix and record schema remain unchanged.
 
-Current source inventory: 71 Lua/Luau files total (28 runtime modules, 36 prototypes and 7 test/runner files), plus 3 JSON metadata files. The 57-file original import baseline remains immutable provenance; the repository module is a later canonical addition.
+Current source inventory: 58 Lua/Luau files total (22 runtime modules and 36 prototypes), plus 3 JSON metadata files. The 57-file original import baseline remains immutable provenance; the repository module is a later canonical addition.
 
 The extraction is partial: MatchBackend still defines transform callbacks, and ordered retry, revision checks, unknown-write recovery and exact teleport-attempt correlation remain open. No tests, Luau parser, Studio or live platform verification was run.
 
@@ -79,20 +79,3 @@ A draft source implementation is under review in the derived GitHub repository:
 The increment adds `MapCatalog.lua` for the OD-063 five-map roster and routes RoleService threat-role resolution, MapVoteService map validation/tallies, and MapLoader's map-ID admission through that registry. The catalog explicitly marks every map `RuntimeReady = false`.
 
 This is only the first source foundation increment. It does not create map geometry/assets, three missing design manifests, threat ability systems, the Disaster Controller interface, the versioned manifest compiler, trusted objective interactions, or MatchPlace composition. MapLoader still has its legacy physical ThreatSpawn template requirement and is not yet compatible with the approved environmental-system controller mode. The upstream P0 profile/results/return/composition dependencies remain open. Static source inspection only; no Luau parser, automated tests, Roblox Studio or live runtime verification was performed. Do not mark any map complete or runtime-ready.
-
-
-## Durable matchmaking queue and transfer implementation — wave 3 (27 December 2026)
-
-The canonical runtime source now includes:
-- `MatchmakingQueueRepository.lua`: durable party tickets, worker fencing, atomic frozen reservations, immutable reserved-server destinations, per-user arrival ledger and arrival-confirmed per-party outbox completion.
-- `MatchmakingQueueAdmissionService.lua`: turns a locked social lobby into an idempotent map-scoped whole-party ticket; queued cancellation is revision-checked.
-- `MatchmakingQueueWorker.lua`: polling fallback, fenced worker ownership, fair human Threat selection through RoleService/RoleHistoryStore, reservation commit, destination binding and MessagingService wake-ups.
-- `MatchmakingQueueDispatchService.lua`: source-server topic subscriber, exact lobby token/party roster validation, partial-transfer reconciliation and whole-party dispatch through `MatchBackend:DispatchQueueParty` to one immutable ReservedServerId.
-- `MatchBackend:DispatchQueueParty`: the shared transfer facade validates the durable reservation/outbox/attempt and exact pending party before invoking TeleportAsync.
-- `MatchArrivalService.lua` and `MatchPlaceBootstrap.server.lua`: destination-side source verification and durable frozen-roster admission; roles, map and join order are applied from the reservation, never from client-supplied data.
-- `MatchmakingQueueRepository:CompleteReservation`: idempotent result-commit completion for fully arrived reservations, unlocking users for direct Results-to-Requeue. MatchService result-event wiring remains open.
-- Contract tests for repository arrival/destination semantics, worker reservation/role/outbox behavior, source-server whole-party dispatch, frozen role cardinality/map compatibility and MatchService record adaptation.
-
-The Waiting Room's StartLobby action now enqueues a party instead of launching a single-lobby match. Map-scoped queues currently use the two map IDs present in the existing MapVoteService and RoleService source. The five-map expansion is not silently included in this queue increment.
-
-**Verification:** GitHub Actions passed on both canonical and derived runtime branches. The canonical workflow compiled 34 Luau files; the runtime mirror compiled 32; both ran 23/23 deterministic Luau contract cases and built the Waiting Room, MatchPlace and isolated test Rojo projects. This is verified source/contract/build evidence, not live Roblox engine verification: DataStore, MessagingService, TeleportService, multi-server and crash-recovery tests remain open. MatchArrivalService now emits a MatchService-compatible record and MatchService consumes frozen roles without reselecting the Threat. MatchPlace gameplay composition after RosterCompleted remains a separate open gate because MatchPlaceBootstrap still lacks the complete gameplay graph and approved reward/disconnect policies. The current 128-ticket / 32-reservation / 64-outbox bounds are fail-closed guardrails, not final production scale/retention policy.

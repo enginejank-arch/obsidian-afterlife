@@ -546,6 +546,93 @@ Evidence:
 - Parent OD-065 stack: https://github.com/enginejank-arch/Afterlife/pull/10
 
 
+## Production lobby client implementation tranche — 27 December 2026
+
+**Status: first production client implementation tranche committed in draft PR #13; runtime verification remains open.**
+
+After the owner authorized implementation of the separately tracked lobby state/navigation prerequisite, the production branch `codex/rs-production-lobby-client-runtime` was created from the architecture PR #12 branch and draft implementation PR #13 was opened.
+
+Implemented in the active `src/client` Rojo mapping:
+- `AfterlifeClient.client.lua` composition root.
+- `LobbyRemoteGateway` for the deployed `LobbyRequest` RemoteFunction and `LobbyNotification` RemoteEvent.
+- `LobbySnapshotStore` with safe snapshot copying, lobby identity fencing, monotonic revision acceptance and subscription lifecycle.
+- `LobbyController`, `LobbyNavigationController`, `ScreenRouter` and a production lobby UI.
+- `ShopBridge` which fires the existing `PlayerGui.AfterlifeShop.OpenShopRequest` BindableEvent. The existing ShopController remains the only shop-panel owner.
+- Initial UI flows: public/private lobby creation, public discovery and join, private join by supplied lobby ID, readiness, leave, explicit snapshot refresh, host private invite grants by online UserId, and display of all five V1 destination identities.
+- Queue actions are not fabricated or exposed because WaitingRoomServer does not currently publish them and the sanitized snapshot does not contain queue fields.
+
+Source reconciliation corrected an earlier architecture note: the actual `LobbyService.copySnapshot` payload contains only `Id`, `HostUserId`, `Privacy`, `Capacity`, `MapId`, `State`, `Revision`, `Members`, `CreatedAt`, and `UpdatedAt`. Member rows contain `UserId`, `JoinOrder`, `JoinedAt`, and `Ready`. Internal queue fields are not part of the current client snapshot contract.
+
+A server-side fail-closed gate was added: `LobbyService:StartLobby` checks `MapCatalog.IsRuntimeReady` before locking the lobby, and `WaitingRoomServer` sanitizes/exposes `MapNotRuntimeReady`. All five current V1 MapCatalog entries are still `RuntimeReady=false`.
+
+Test source added and registered in `test.project.json`:
+- Eight snapshot-store tests covering initial acceptance, stale/equal revisions, foreign identity rejection, explicit identity change, malformed member rejection, public list sorting and identity-guarded clearing.
+- Five-map MapCatalog readiness baseline test.
+
+Static contract audit passed:
+- All 14 client-controller actions exactly match the current WaitingRoomServer allowlist.
+- Existing ShopController owns/creates the BindableEvent consumed by ShopBridge.
+- Production client files are included by the existing `src/client` Rojo mapping.
+- No queue action is exposed.
+- Map runtime-readiness gate and sanitized rejection reason are both present.
+
+**Open limitations:** the server protocol has no authenticated current-player-lobby lookup, so reconnect restoration is not implemented; queue status/actions are not exposed; map-vote UI and live readiness publication are incomplete; private invite delivery/friend discovery is not invented; and the client StartLobby method remains disabled pending a trusted readiness contract. The new tests have not been run; no Luau analyzer, Roblox Studio session, device/input verification, shop panel runtime check, multi-client test or 24-player crowd test is claimed.
+
+Evidence:
+- Architecture PR #12: https://github.com/enginejank-arch/Afterlife/pull/12
+- Implementation PR #13: https://github.com/enginejank-arch/Afterlife/pull/13
+- Tracking issue #11: https://github.com/enginejank-arch/Afterlife/issues/11
+- Parent shop/matchmaking implementation PR #10: https://github.com/enginejank-arch/Afterlife/pull/10
+
+
+## Lobby client follow-on protocol and map-vote integration — 27 December 2026
+
+The first PR #13 implementation tranche has been extended and the architecture/status documents in the implementation branch now reflect these changes:
+
+- Added authenticated WaitingRoomServer action `GetMyLobby`. It resolves the caller's current lobby from the authenticated Player and returns only that lobby snapshot, or a successful empty result when the caller is not in a lobby. The production client calls it on startup to restore lobby state after reconnect.
+- Added rate-limited `GetMapCatalog`, returning only MapId, DisplayName, Pillar, ThreatArchetypeId, ControllerMode and RuntimeReady. Manifest paths and server internals are not exposed.
+- Production lobby UI now consumes the server map catalog, supports map-vote start/cast/status refresh when a map is runtime-ready, and only exposes Start Match for a selected map that the server catalog reports ready.
+- MapVoteService rejects starting a vote when no V1 map is runtime-ready and rejects votes for non-ready maps.
+- LobbyService independently checks MapCatalog.IsRuntimeReady before locking a lobby for StartLobby.
+- The controller's supported action set now exactly matches all 16 WaitingRoomServer actions. Both new read actions have MultiplayerConfig rate limits.
+- Added a fail-closed map-vote assertion to the MapCatalog readiness self-test.
+
+Latest static audit: all 16 client actions match the server allowlist; the existing ShopController-owned BindableEvent is the bridge target; production files are under the active src/client mapping; no queue action is exposed; map vote/start readiness checks and sanitized error are present.
+
+All five V1 maps remain RuntimeReady=false in the current source baseline. Map voting and match launch are therefore intentionally unavailable until map runtime implementation and readiness are completed. Queue status/actions, party subgroup queueing and dispatch remain separate incomplete OD-065 work. Tests are authored/registered but not executed; no Luau analyzer, Studio session, device/input or crowd verification is claimed.
+
+Updated evidence:
+- Implementation PR #13: https://github.com/enginejank-arch/Afterlife/pull/13
+- Tracking issue #11: https://github.com/enginejank-arch/Afterlife/issues/11
+- Parent OD-065 PR #10: https://github.com/enginejank-arch/Afterlife/pull/10
+
+
+## Lobby snapshot identity race guard — 27 December 2026
+
+A final source pass identified a leave/rejoin race: a delayed notification from a prior lobby must not be able to repopulate an empty client store after the player has left. `LobbySnapshotStore:Apply` now rejects notifications when there is no established current lobby identity; only an explicit authenticated GetMyLobby/create/join/GetLobbySnapshot response may establish or switch identity. Added a ninth snapshot-store test for this condition.
+
+The implementation PR #13 and implementation status now report nine snapshot-store tests. Tests remain authored/registered but unexecuted in Studio.
+
+
+## Pre-restore notification reconciliation — 27 December 2026
+
+A second snapshot race guard now covers a notification arriving after the authenticated GetMyLobby request has begun but before its response returns. The store buffers such notifications by lobby ID and revision without making them current. When the authenticated restore response arrives, only a buffered snapshot for that same confirmed lobby can supersede the older response. Pending notifications are cleared on leave/no-lobby/identity change. This prevents both stale lobby resurrection and loss of a newer server revision during startup.
+
+The snapshot-store self-test suite now contains ten cases, including the pre-restore notification race. The implementation PR #13 and status document reflect the count. Runtime tests remain unexecuted.
+
+
+## Lobby snapshot structural validation hardening — 27 December 2026
+
+The snapshot store now validates structural invariants before caching server data: valid privacy/state/capacity, finite timestamps, integer user/member ordering fields, unique member UserIds, member count within capacity, and host/member consistency (including empty/transfer states). Added an eleventh snapshot-store test rejecting duplicate member identities. This complements revision/identity fencing and the pre-restore notification reconciliation buffer.
+
+PR #13 and its implementation status document now report eleven snapshot-store tests. They remain unexecuted; no Luau analyzer or Roblox Studio verification is claimed.
+
+
+## Shop bridge client contract test — 27 December 2026
+
+Added `tests/ShopBridgeTest.client.lua` and registered it in `test.project.json`. In an isolated test PlayerGui it creates the exact `AfterlifeShop.OpenShopRequest` BindableEvent contract, invokes ShopBridge, asserts the event fired, and asserts no duplicate AfterlifeShop panel was created. The test is source-authored and registered but not executed. It does not replace runtime verification with the actual ShopController.
+
+
 ### Durable global matchmaking queue — implementation wave 3
 
 | Component | Source | Current evidence | Remaining blockers |

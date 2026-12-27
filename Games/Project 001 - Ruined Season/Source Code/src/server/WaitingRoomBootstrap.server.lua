@@ -8,7 +8,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local HttpService = game:GetService("HttpService")
 local TeleportService = game:GetService("TeleportService")
 local DataStoreService = game:GetService("DataStoreService")
-local MessagingService = game:GetService("MessagingService")
 local MarketplaceService = game:GetService("MarketplaceService")
 
 local Services = script.Parent:WaitForChild("Services")
@@ -22,12 +21,6 @@ local MonetizationCatalog = require(Services:WaitForChild("MonetizationCatalog")
 local MatchRecordRepositoryModule = require(Services:WaitForChild("MatchRecordRepository"))
 local MatchBackendModule = require(Services:WaitForChild("MatchBackend"))
 local MatchCoordinatorModule = require(Services:WaitForChild("MatchCoordinator"))
-local QueueRepositoryModule = require(Services:WaitForChild("MatchmakingQueueRepository"))
-local RoleHistoryStoreModule = require(Services:WaitForChild("RoleHistoryStore"))
-local RoleServiceModule = require(Services:WaitForChild("RoleService"))
-local QueueAdmissionModule = require(Services:WaitForChild("MatchmakingQueueAdmissionService"))
-local QueueDispatchModule = require(Services:WaitForChild("MatchmakingQueueDispatchService"))
-local QueueWorkerModule = require(Services:WaitForChild("MatchmakingQueueWorker"))
 local WaitingRoomServerModule = require(Services:WaitForChild("WaitingRoomServer"))
 
 local runtimeLock = ServerScriptService:FindFirstChild("RUINED_SEASON_RUNTIME_LOCK")
@@ -135,73 +128,11 @@ local ok, startupError = pcall(function()
 	})
 	table.insert(owned, coordinator)
 
-	local sourceServerId = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(false)
-	local queueRepository = QueueRepositoryModule.new({
-		DataStoreService = DataStoreService,
-		Config = Config,
-		Clock = os.time,
-	})
-	table.insert(owned, queueRepository)
-
-	local roleHistoryStore = RoleHistoryStoreModule.new({
-		DataStoreService = DataStoreService,
-		Clock = os.time,
-	})
-	table.insert(owned, roleHistoryStore)
-	local roleService = RoleServiceModule.new({
-		Players = Players,
-		Config = Config,
-		HistoryStore = roleHistoryStore,
-		Clock = os.time,
-	})
-	table.insert(owned, roleService)
-
-	local queueAdmission = QueueAdmissionModule.new({
-		Repository = queueRepository,
-		LobbyService = lobbyService,
-		HttpService = HttpService,
-		SourceServerId = sourceServerId,
-		QueueIds = Config.MatchmakingQueueIds,
-		Config = Config,
-	})
-	table.insert(owned, queueAdmission)
-
-	local queueDispatch = QueueDispatchModule.new({
-		Repository = queueRepository,
-		MessagingService = MessagingService,
-		Backend = backend,
-		Players = Players,
-		LobbyService = lobbyService,
-		HttpService = HttpService,
-		Config = Config,
-		SourceServerId = sourceServerId,
-	})
-	table.insert(owned, queueDispatch)
-	local dispatchStarted, dispatchReason = queueDispatch:Start()
-	if not dispatchStarted then error("Queue dispatch subscriber failed: " .. tostring(dispatchReason)) end
-
-	local queueWorker = QueueWorkerModule.new({
-		Repository = queueRepository,
-		RoleService = roleService,
-		Players = Players,
-		MessagingService = MessagingService,
-		HttpService = HttpService,
-		Config = Config,
-		WorkerId = sourceServerId,
-		QueueIds = Config.MatchmakingQueueIds,
-		IntervalSeconds = Config.MatchmakingWorkerIntervalSeconds,
-		LeaseSeconds = Config.MatchmakingWorkerLeaseSeconds,
-	})
-	table.insert(owned, queueWorker)
-	local workerStarted, workerReason = queueWorker:Start()
-	if not workerStarted then error("Queue worker failed to start: " .. tostring(workerReason)) end
-
 	local adapter = WaitingRoomServerModule.new({
 		Players = Players,
 		ReplicatedStorage = ReplicatedStorage,
 		LobbyService = lobbyService,
 		MatchCoordinator = coordinator,
-		MatchmakingQueueService = queueAdmission,
 		MapVoteService = mapVoteService,
 		ProfileSessionService = profileSessionService,
 		Config = Config,

@@ -21,7 +21,6 @@ Architecture explains service composition and lifecycle; this index points to th
 - [[API Contracts/MatchArrivalService - API Contract]]
 - [[API Contracts/MatchPlaceBootstrap]]
 - [[API Contracts/MatchRecordRepository - API Contract]]
-- [[API Contracts/MatchmakingQueue Services - API Contract]]
 - [[API Contracts/ReturnTransferBackend - API Contract]]
 - [[API Contracts/ReturnArrivalService - API Contract]]
 - [[API Contracts/ShutdownCoordinator - API Contract]]

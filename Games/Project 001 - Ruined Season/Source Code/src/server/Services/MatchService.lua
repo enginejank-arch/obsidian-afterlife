@@ -166,27 +166,12 @@ function MatchService:InitializeMatch(matchRecord: any)
 		return false, nil, objectiveReason or "ObjectiveInitializationFailed"
 	end
 
-	local rolesAssigned, assignments, roleReason
-	if matchRecord.RoleAssignments ~= nil then
-		if typeof(self._roles.ApplyFrozenAssignments) ~= "function" then
-			self._objectives:ClearObjectives(matchRecord.MatchId)
-			self._mapLoader:DestroyMap(matchRecord.MatchId)
-			return false, nil, "FrozenRoleAssignmentUnsupported"
-		end
-		rolesAssigned, assignments, roleReason = self._roles:ApplyFrozenAssignments(
-			players,
-			matchRecord.MapId,
-			matchRecord.MatchId,
-			matchRecord.RoleAssignments
-		)
-	else
-		rolesAssigned, assignments, roleReason = self._roles:AssignRoles(
-			players,
-			matchRecord.MapId,
-			matchRecord.MatchId,
-			waitingSince
-		)
-	end
+	local rolesAssigned, assignments, roleReason = self._roles:AssignRoles(
+		players,
+		matchRecord.MapId,
+		matchRecord.MatchId,
+		waitingSince
+	)
 	if not rolesAssigned then
 		if typeof(self._objectives.ClearObjectives) == "function" then
 			self._objectives:ClearObjectives(matchRecord.MatchId)

@@ -56,3 +56,74 @@ Still required:
 - Monster and Disaster remain separate gameplay pillars.
 - Static source edits are not tests. No Studio execution, playtest, publish or deployment occurred during this wave.
 - Preserve the source branch until dependency and runtime verification are complete; do not merge on the basis of registration changes alone.
+
+
+## Implementation wave 2 — shared MatchPlace runtime and gameplay adapters
+
+**Branch:** `implementation/five-map-runtime-registration`  
+**Status:** Source implementation expanded; static source retrieval checks only. Not Studio-verified or playable yet.
+
+### Shared match/runtime work
+
+- Added `MapCatalog.lua` as the canonical five-pairing registry. MapLoader, MatchService, ObjectiveService and RoleService use it.
+- Corrected the standard match roster bounds to minimum 2, preferred 12, maximum 12. This enables the approved 1 Survivor + 1 Controller minimum while retaining the 12-player cap.
+- Added server-authoritative roster spawning from the map's ThreatSpawn and SurvivorSpawns. Spawn placement waits for a complete character rig and fails safely if there are too few Survivor spawn markers.
+- MatchPlace now constructs MapLoader, MapHazardService, WildfireSpreadService, RoleService, ObjectiveService, RewardService, MatchService, MonsterControllerService, DisasterControllerService, ObjectiveInteractionAdapter and EscapeCoordinator before opening arrival/admission.
+- MatchRuntimeService starts before MatchArrivalService; arrival starts last so roster events cannot race service construction.
+- RoleService publishes and clears `AfterlifeRole` and `AfterlifeThreatRole` player attributes.
+
+### Objective and extraction work
+
+- Added `ObjectiveInteractionAdapter.lua`: server-owned ProximityPrompt triggers validate player role, match phase, living character, distance and line of sight before generating a server interaction ID and calling ObjectiveService.
+- Generic objective progress and completion now reject FinalEscape nodes with `DedicatedEscapePathRequired`.
+- ObjectiveService now requires exactly one prerequisite-gated FinalEscape node, exposes ExtractionReady, propagates prerequisite failures to locked dependents, and records individual survivor escapes idempotently.
+- Added `EscapeCoordinator.lua`: each survivor's extraction prompt is independently validated; the team only earns SurvivorVictory after every admitted Survivor has an escape record.
+- Match snapshots now include extraction readiness and escaped user IDs. Disconnect handling does not count an already-escaped survivor as a new loss.
+
+### Monster effect implementation
+
+- Added `MonsterEffectCatalog.lua` and `MonsterControllerService.lua`.
+- Warden adapters include Root Snare movement slow, Pounce movement slow, Shadow Step character concealment, and coarse region activity hints for Scent Trace/Echo Howl.
+- Bellman adapters include server-played False Call audio and Resonance Pulse audio/visual nodes.
+- Breaker adapters include temporary breach of breakable obstacles and reinforced barriers.
+- All effects use server-owned definitions, warning stages, cooldowns, match/role validation, idempotent effect IDs and restoration on expiry/cleanup.
+- These adapters do not yet implement health damage, downed/revive, or elimination. Those still require CombatService/SurvivorStateService and owner-approved combat tuning.
+
+### Disaster simulation implementation
+
+- Added `MapHazardService.lua`: version-pinned regions, effect fingerprint validation, duplicate/conflict handling, replicated warning/active state, expiry and reversible cleanup.
+- Added `DisasterEffectCatalog.lua` and `DisasterControllerService.lua`.
+- Tempest effects include pressure-front wind visuals, rising/draining flood surface (map-authored rise parameters), power-light blackout and structural warning cues.
+- Wildfire effects include wind visuals, ignition, smoke and ember cues.
+- Added `WildfireSpreadService.lua`: deterministic spread over authored ConnectedRegions, gated by fuel, spread delay and FirebreakActive state. Burned regions cannot be reignited during that match.
+- Disaster and Monster clients still need their controller UI/input presentation to use the new RemoteEvents. No client-side implementation or asset binding has been added.
+
+### Required map-template contract
+
+MapLoader now requires every template in `ServerStorage/AfterlifeMaps` to provide:
+
+- `MapVersion` attribute.
+- `SurvivorSpawns`, `ThreatSpawn`, `ObjectiveDefinitions`, `ObjectivePoints`, `ExtractionPoints`, `ResourceSpawns`, `ShelterZones`, `HazardZones`, and `ThreatAbilityDefinitions`.
+
+Additional authored content/tuning required:
+
+- All regions need stable RegionId values and a RegionVolume.
+- Disaster regions need HazardWarnings plus the corresponding WindEffects, FloodSurface, PowerLights, StructuralWarnings, FuelNodes, SmokeEffects and EmberEffects nodes.
+- FloodSurface needs FloodRiseStuds and FloodRiseSeconds.
+- Cinderline regions need ConnectedRegions, FuelLoad and SpreadDelaySeconds; FirebreakActive is the survivor counterplay state.
+- ThreatAbilityDefinitions need AbilityId, EffectDefinitionId (except Warden intel abilities), CooldownSeconds, WarningSeconds, ActiveSeconds, AllowedPhases and AllowedRegionIds. Warden Pounce/Root Snare additionally need TargetWalkSpeed.
+- Monster effect regions need RootSnareTraps, HazardWarnings, ResonanceNodes, FalseCallSound, BreakableObstacles and ReinforcedBarriers as appropriate.
+
+### Remaining hard blockers
+
+1. **No five authored map templates are present in the source repository.** MapLoader now fails closed until the complete template contract is met. No production geometry or map art was fabricated.
+2. **RewardPolicy and DisconnectPolicy ModuleScripts are still absent.** MatchPlace explicitly requires these approved policies; it will not start admission with invented result/reward semantics.
+3. **Place IDs remain zero sentinels** in MultiplayerConfig and must be configured before MatchPlace startup validation passes.
+4. Ability and environmental tuning values remain map-authored inputs; none were invented in source defaults.
+5. No client UI/input scripts exist for the new monster/disaster RemoteEvents.
+6. CombatService, SurvivorStateService, damage/elimination, shelter damage, complete resource interactions and map-specific counterplay/objective assets remain unfinished.
+7. No Roblox Studio execution, automated Luau tests, multiplayer playtest, publish or deployment was performed.
+
+### Verification truth
+
+The feature branch files were fetched back after writes and checked for expected integration anchors. This is source-presence verification only; it is not syntax validation, unit testing, runtime validation or acceptance testing. Keep the branch unmerged until the missing policies, five map templates, client input, combat/participant services and Studio multiplayer tests are completed.

@@ -6,13 +6,15 @@ local Config = require(script.Parent.MultiplayerConfig)
 
 local LobbyPolicy = {}
 
--- Lobby capacity is social staging (1–24); standard match admission is 2–12.
--- Never reuse one set of bounds for both domains.
+-- Keep lobby limits sourced from the same configuration used by transfer,
+-- role assignment and MatchService. OD-060/OD-064 approve the two-player floor;
+-- the preferred size and maximum remain provisional until the population
+-- envelope is approved.
 LobbyPolicy.MIN_PLAYERS = Config.MinimumPlayers
 LobbyPolicy.PREFERRED_PLAYERS = Config.PreferredPlayers
 LobbyPolicy.MAX_PLAYERS = Config.MaximumPlayers
-LobbyPolicy.MIN_CAPACITY = Config.LobbyMinimumMembers
-LobbyPolicy.MAX_CAPACITY = Config.LobbyMaximumMembers
+LobbyPolicy.MIN_CAPACITY = Config.MinimumPlayers
+LobbyPolicy.MAX_CAPACITY = Config.MaximumPlayers
 LobbyPolicy.THREAT_COUNT = 1
 
 LobbyPolicy.STATES = table.freeze({
@@ -122,9 +124,7 @@ function LobbyPolicy.ValidateLobby(lobby: any): (boolean, string?)
 		end
 	end
 
-	-- Social membership may exceed one match's roster size. MatchmakingPolicy
-	-- forms separate frozen 2–12 player rosters from whole parties.
-	if count > lobby.Capacity or count > LobbyPolicy.MAX_CAPACITY then
+	if count > lobby.Capacity or count > LobbyPolicy.MAX_PLAYERS then
 		return false, "LobbyOverCapacity"
 	end
 	if count == 0 then
