@@ -132,3 +132,7 @@ Do not treat former-title language, platform snapshots, market estimates, featur
 - [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]], section 14, now records current Roblox chat/preset policy, content maturity disclosure and ProcessReceipt/BindReceiptHandler API semantics.
 - The current developer-product API exposes BindReceiptHandler, while the current Developer Products guide still explicitly directs use of ProcessReceipt. Preserve OD-050 as Pending; do not infer a migration or split grant authority.
 - No owner decision or release gate was approved in this wave.
+
+## Portfolio-wide synthesis — 27 December 2026
+
+- [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — synthesis linking asymmetry literature, map iteration, accessibility, telemetry/replay and current Ruined Season source/design gaps. Treat project-specific recommendations as hypotheses until tested and approved.
