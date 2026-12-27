@@ -1,13 +1,13 @@
 # Vault Basename Collision Register — 27 December 2026
 
-**Snapshot:** `main` at `0587cf6618a164c5e2213b592144c1cee1fef2d3`  
+**Snapshot:** `main` at `81f921a18fc3c79054ff2259e707802da5dabf4c`  
 **Scope:** canonical root-level tracked files only; nested historical mirror excluded.  
 **Status:** inventory complete for this snapshot; collision cleanup deferred pending backlinks and compatibility review.
 
 ## Result
 
-- Root-level files: 666.
-- Distinct extensionless basenames: 655.
+- Root-level files: 673.
+- Distinct extensionless basenames: 659.
 - Basename collision groups: 11.
 - Files in collision groups: 25.
 - These are filename collisions, not proof of duplicate content. Most are intentional legacy/compatibility paths or same-named documents in separate project scopes.
@@ -34,7 +34,7 @@
 
 1. Keep canonical and historical project paths distinct. A historical path is not an active authority merely because its basename matches.
 2. Preserve old paths as compatibility pages or archived snapshots until every inbound link, embed and external reference is reviewed.
-3. Use fully path-qualified wiki links for all 10 collision groups.
+3. Use fully path-qualified wiki links for all 11 collision groups.
 4. Do not rename, merge, or delete solely to reduce collision count.
 5. Re-run this inventory after migrations and include the exact commit and file count.
 6. A collision is resolved only when there is one canonical target or a documented intentional coexistence with unambiguous path-qualified links.
@@ -45,3 +45,8 @@
 - Distinguish references to current canonical docs from historical citations.
 - Validate heading/block anchors after any path change.
 - Update canonical indexes and compatibility stubs together.
+
+
+## Current baseline addendum — 27 December 2026
+
+The current verified main snapshot is `81f921a18fc3c79054ff2259e707802da5dabf4c`. It contains 673 root-level files (575 Markdown, 57 Lua/Luau, 3 JSON and 38 SVG), with 659 distinct extensionless basenames. The registered 11 collision groups / 25 files remain current. All 41 root directories containing direct Markdown have direct README/index files. Collision cleanup remains deferred pending backlink, semantic-authority and compatibility review.
