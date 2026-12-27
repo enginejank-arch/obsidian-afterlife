@@ -52,7 +52,8 @@ No client-provided GroupId, members, JobId, LobbyRevision, QueuedAt, StartToken,
 - Revalidate every selected group revision in ClaimAllocation.
 - Allocate whole groups only.
 - Fill existing compatible Forming matches before creating new matches.
-- Keep one-person groups waiting unless they can join a final roster with at least one other player.
+- Accept complete 1–24 member social lobby snapshots; one-person groups may wait unless they can join a final roster with at least one other player.
+- Defer any complete group larger than configured match capacity (currently 12 provisionally) intact, preserving original QueuedAt and membership.
 - Do not delay a valid 1+1 final roster for PreferredPlayers.
 
 ### Distributed reservation
@@ -78,6 +79,7 @@ No client-provided GroupId, members, JobId, LobbyRevision, QueuedAt, StartToken,
 - Group integrity is a hard constraint.
 - Role assignment is independent from group membership.
 - A 12-player group remains one match; RoleService may choose one Threat and eleven Survivors.
+- A 13–24 player social group may queue but is deferred intact under the current provisional 12-player match ceiling.
 - Groups of 3, 5, 6 or any other fitting size may share a match.
 - 3+5+4 may fill a 12-player roster when present in the same allocation pass.
 - 3+5+6 cannot fit one 12-player match and must be packed into separate matches.
