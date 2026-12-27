@@ -174,7 +174,7 @@ This preserves the 1v1 floor and the GDD's no-dependency principle without contr
 | MatchmakingQueueRepository | Durable cross-server solo/party tickets, claims, cancellation and queue recovery |
 | PartyMatchmakingPolicy | Pure eligibility, role, capacity and atomic-group checks; no I/O |
 | PartyMatchmakingService | Shared lobby/requeue orchestration, candidate tiers, queue composition, claims and retries |
-| MatchAdmissionService | Destination-side validation of committed placement and admission snapshot |
+| MatchPlacementService | New MatchId/PlacementId-based reserved-server preparation, transfer and reconciliation; separate from legacy LobbyId/StartToken transfer |\n| MatchAdmissionService | Destination-side validation of committed placement and admission snapshot |
 | MatchContinuationService | Per-player result choices and conversion of opted-in groups into fresh queue tickets |
 | MatchResultsRepository | Immutable result/reward plan and per-player return obligations; never owns matchmaking queue state |
 | MatchService / RoleService | Match roster lifecycle and exactly-one-Threat role enforcement |
@@ -267,3 +267,8 @@ The WaitingRoom client adapter must add server-validated friend join/public invi
 StartLobby must no longer be exposed as the public match queue action. The public path is QueueSolo/QueueParty → PartyMatchmakingService. The adapter must not create match rosters or perform matchmaking itself.
 
 The current source has not implemented this migration. LobbyPresenceDirectory, public friend invitations, queue remotes, client UI, global queue, placement coordinator and destination admission remain implementation work.
+
+
+## 15. Placement-driven launch contract
+
+[[API Contracts/MatchPlacementService - API Contract]] defines the new public matchmaking launch boundary. It is intentionally separate from the current host-driven MatchCoordinator path, which consumes a whole lobby snapshot and is keyed by LobbyId/StartToken. The new public queue must launch from an atomically claimed ticket composition with a fresh MatchId and PlacementId. Preserve the legacy MatchRecordRepository store/key/schema; do not reuse it as the queue or new placement aggregate.
