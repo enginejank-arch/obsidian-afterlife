@@ -77,6 +77,8 @@ function MatchBackend.new(dependencies: any)
 	self._config = dependencies.Config
 	self._logger = dependencies.Logger
 	self._repository = dependencies.MatchRecordRepository
+	self._jobId = dependencies.JobId or game.JobId
+	self._placeId = dependencies.PlaceId or game.PlaceId
 	self._inFlight = {}
 	self._activeByUserId = {}
 	self._destroyed = false
@@ -185,6 +187,11 @@ function MatchBackend:PrepareCompositeMatch(matchId: string, input: any)
 	if input.MaximumPlayers ~= self._config.MaximumPlayers then
 		return false, nil, "InvalidMaximumPlayers"
 	end
+	for _, group in ipairs(input.Groups) do
+		if typeof(group) ~= "table" or group.SourcePlaceId ~= self._config.LobbyPlaceId then
+			return false, nil, "InvalidSourcePlace"
+		end
+	end
 	if input.MapId ~= "ForgottenValley" and input.MapId ~= "HollowForest" then
 		return false, nil, "InvalidMapId"
 	end
@@ -276,7 +283,7 @@ function MatchBackend:MarkCompositeLaunchUnknown(matchId: string, groupId: strin
 		return if success then nextRecord else previous
 	end)
 	if updated == nil then return false, writeReason or "Pending" end
-	if transitionReason ~= nil then return false, transitionReason end
+	if transitionReason ~= nil and transitionReason ~= "AlreadyApplied" then return false, transitionReason end
 	return true, nil
 end
 
@@ -325,6 +332,9 @@ function MatchBackend:LaunchCompositeGroup(
 	sourceSnapshot: any
 )
 	if not self:_isAvailable() then return false, "BackendUnavailable" end
+	if self._placeId ~= self._config.LobbyPlaceId or sourceJobId ~= self._jobId then
+		return false, "WrongSourceServer"
+	end
 	if typeof(sourceSnapshot) ~= "table" or typeof(sourceSnapshot.Members) ~= "table"
 		or sourceSnapshot.State ~= "Transferring" then
 		return false, "InvalidSourceSnapshot"
@@ -339,7 +349,8 @@ function MatchBackend:LaunchCompositeGroup(
 		if candidate.GroupId == groupId then group = candidate break end
 	end
 	if group == nil then return false, "GroupNotFound" end
-	if group.SourceJobId ~= sourceJobId or group.LobbyId ~= sourceSnapshot.Id
+	if group.SourceJobId ~= self._jobId or group.SourcePlaceId ~= self._placeId
+		or group.SourceJobId ~= sourceJobId or group.LobbyId ~= sourceSnapshot.Id
 		or group.StartToken ~= startToken
 		or (sourceSnapshot.Revision ~= group.LobbyRevision
 			and sourceSnapshot.Revision ~= group.LobbyRevision + 1)
