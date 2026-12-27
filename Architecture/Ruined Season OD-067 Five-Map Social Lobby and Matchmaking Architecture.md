@@ -381,3 +381,7 @@ Stacked physical shop-area integration PR: https://github.com/enginejank-arch/Af
 ## Implementation status note — durable queue repository
 
 The source repository now has an initial DataStore-backed queue/reservation module with worker fencing, immutable selected-party roster snapshots and a per-source-server dispatch outbox. This does not yet implement the complete cross-server matchmaking flow. A worker, source-server dispatch subscriber, distributed transfer integration, MatchPlace role admission and restart recovery remain required. The canonical implementation/verification record is [[Architecture/Ruined Season Durable Global Matchmaking Queue and Reservation Implementation Record]].
+
+## Durable queue-to-transfer implementation update — 27 December 2026
+
+Wave 3 source now connects locked social-lobby parties to map-scoped durable queue tickets, a fenced polling worker, RoleHistoryStore-backed Threat selection, immutable reserved-server destination binding, per-source-server MessagingService wake-ups, whole-party dispatch, and MatchPlace arrival validation against the durable frozen roster. The queue worker currently uses the two map IDs supported by the current MapVoteService/RoleService source; five-map runtime queue expansion remains a separate integration gate. Roblox runtime verification and full MatchPlace gameplay composition remain open. See [[Architecture/Ruined Season Durable Global Matchmaking Queue and Reservation Implementation Record]].
