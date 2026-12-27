@@ -111,3 +111,8 @@ The tracked root tree was re-scanned after adding local entry points for the two
 - Four changed/new index documents were checked for Obsidian wiki-link path resolution: zero unresolved or ambiguous links.
 
 The index-coverage result is directory-level, not proof that every substantive Markdown document is individually linked from its index. Document-level index completeness and full-corpus link/embed validation remain open.
+
+
+## Wave 49 addendum — basename collision inventory — 27 December 2026
+
+A canonical root-level filename inventory identified **10 basename collision groups covering 21 files** among 666 tracked root-level files. The collision set is recorded in [[Architecture/2026-12-27 Vault Basename Collision Register]]. Most collisions involve historical compatibility pages, project-specific versus portfolio-wide indexes, or legacy Project 001 paths. These are not automatically duplicate content. Require path-qualified Obsidian links and preserve all paths until inbound-link and semantic authority review is complete.
