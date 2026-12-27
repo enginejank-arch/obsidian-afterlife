@@ -253,7 +253,3 @@ RewardPolicy remains a required but missing source dependency. Reward amounts, e
 
 OD-012–OD-014 approve the reward ownership boundary: durable reward obligations survive disconnect; grants are applied under a valid profile lease using atomic profile-side GrantId/fingerprint idempotency; one MatchResultsRepository aggregate owns immutable Result, immutable RewardPlan, GrantDeliveryLedger and ReturnLedger; and return processing need not wait for every reward to be Applied once Result, complete RewardPlan and return obligations are durable. RewardPolicy calculation remains distinct from RewardService delivery. Product grant definitions, exact reward eligibility/amounts and retention parameters remain to be specified; do not infer them from these architecture approvals.
 
-
-## OD policy crosswalk — approved reward ownership boundary — 27 December 2026
-
-OD-012–OD-014 approve the reward ownership boundary: durable reward obligations survive disconnect; grants are applied under a valid profile lease using atomic profile-side GrantId/fingerprint idempotency; one MatchResultsRepository aggregate owns immutable Result, immutable RewardPlan, GrantDeliveryLedger and ReturnLedger; and return processing need not wait for every reward to be Applied once Result, complete RewardPlan and return obligations are durable. RewardPolicy calculation remains distinct from RewardService delivery. Product grant definitions, exact reward eligibility/amounts and retention parameters remain to be specified; do not infer them from these architecture approvals.
