@@ -95,9 +95,9 @@ The global queue and frozen-roster transfer path are now implemented in source a
 - `EscapeCoordinator.lua`: server-side extraction coordinator source is synchronized but not yet composed into MatchPlace.
 - `tests/`: deterministic Luau contracts for policy, repository, worker, dispatch, frozen role validation and MatchService record adaptation.
 
-**GitHub verification:** canonical and derived branches pass official Luau compilation, 23/23 deterministic contract cases and all three Rojo builds (Waiting Room, MatchPlace and test project). The canonical source is configured to compile 35 Luau files; the runtime mirror 33 after `EscapeCoordinator.lua` was added. CI rerun is pending for this latest merge.
+**GitHub verification:** canonical and derived branches pass official Luau compilation, 23/23 deterministic contract cases and all three Rojo builds (Waiting Room, MatchPlace and test project). GitHub Actions passed after the latest merge: canonical source compiled 35 Luau files; runtime mirror compiled 33.
 
 **Not complete:** these are deterministic service-double tests, not live Roblox engine tests. MatchPlaceBootstrap still does not construct the full MatchRuntimeService/MatchService/MapLoader/ObjectiveService/EscapeCoordinator graph. RewardPolicy/DisconnectPolicy approvals, runtime map templates, full MatchService result-commit wiring to `CompleteReservation`, cross-server party reconstitution, and all-five-map runtime readiness remain open. The current MapCatalog marks all five V1 maps `RuntimeReady=false`, so map voting/start is fail-closed; the two legacy queue IDs are scaffolding, not playable map availability. See [[Architecture/Ruined Season Durable Global Matchmaking Queue and Reservation Implementation Record]] and [[API Contracts/MatchmakingQueue Services - API Contract]].
 
 
-The latest branch merge also reconciles the newest canonical traceability decisions and synchronizes `EscapeCoordinator.lua`; final post-merge canonical CI is being rerun before this branch is considered verified.
+The latest branch merge reconciles the newest canonical traceability decisions and synchronizes `EscapeCoordinator.lua`; the post-merge canonical CI run passed.
