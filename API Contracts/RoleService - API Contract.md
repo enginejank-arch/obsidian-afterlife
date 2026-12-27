@@ -33,29 +33,23 @@ Clients must never select or modify their own roles.
 
 The initial version supports:
 
-Threat
+Threat Controller
 
-Exactly one player per match.
+At least one human-controlled Threat Controller is required for the approved 1+1 minimum start on every V1 map. The number of controllers and Survivor/controller ratio for larger rosters are unspecified under OD-060; do not infer a maximum or additional-controller policy from current source.
 
-The threat role is map-dependent:
+Map-specific controller modes:
 
-- The Forgotten Valley: Disaster Controller.
-- The Hollow Forest: Warden.
+- Forgotten Valley / Tempest: EnvironmentController.
+- Hollow Forest / Warden: EmbodiedHunter.
+- Rookery Fairgrounds / Bellman: EmbodiedHunter.
+- Ashglass Foundry / Breaker: EmbodiedHunter.
+- Cinderline Ridge / Wildfire: EnvironmentController.
 
 Survivor
 
-All remaining eligible players.
+At least one Survivor is required for the approved 1+1 start. Additional participants receive roles according to the separately approved scale-up distribution; do not assume every additional player is a Survivor until that policy is approved.
 
-Expected match composition:
-
-Match size| Threats| Survivors
-8| 1| 7
-9| 1| 8
-10| 1| 9
-11| 1| 10
-12| 1| 11
-
-The service must reject invalid match sizes.
+Historical source/design composition (8–12 players, one threat) is not an approved V1 population envelope. The service must validate only approved population/role policy.
 
 ---
 
@@ -357,7 +351,7 @@ Ruined Season — Multiplayer Foundation
 
 **Status:** Proposed; owner approval pending.
 
-**Owner-decision boundary:** The 8–12 roster range and exactly-one-threat assignment described in this proposed contract reflect the current implementation/historical design assumptions only. They are not approved Ruined Season requirements. OD-060 leaves match size, participant/team structure, role distribution and player-controlled threat count Pending.
+**Owner-decision boundary:** The 8–12 roster range and exactly-one-threat assignment described in this proposed contract reflect current implementation/historical design assumptions only. OD-060 is approved: every V1 map must start with exactly one Survivor and one human-controlled Threat Controller and scale to larger populations. Maximum roster, role ratio and additional-controller policy remain unspecified; these legacy values are not approved limits.
 
 Current source RoleService.new requires dependencies.HistoryStore and delegates fairness to the separate RoleHistoryStore. It does not use PlayerDataService for role history. RoleHistoryStore owns AFTERLIFE_RoleHistory_v1 with per-user U_<UserId> and per-match M_<MatchId> records.
 
