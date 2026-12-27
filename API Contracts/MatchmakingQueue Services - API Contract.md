@@ -115,6 +115,7 @@ Required fields:
 
 ## Verification requirements
 
+- **Completed in GitHub Actions:** canonical vault and derived runtime workflows passed Luau compile, deterministic contract execution (14/14 cases) and all three Rojo project builds. See the implementation record for run links and file counts.
 - Luau compile for all runtime/test files.
 - Rojo build for Waiting Room, MatchPlace and isolated test project.
 - Execute repository, worker and dispatch contract tests in Roblox runtime.
