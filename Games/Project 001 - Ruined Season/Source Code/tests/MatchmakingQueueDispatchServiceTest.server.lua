@@ -102,3 +102,5 @@ if transfer.QueueId ~= "HollowForest" or transfer.Outbox.TicketId ~= "TICKET_A"
 end
 dispatch:Destroy()
 print("MatchmakingQueueDispatchService self-test: 1/1 passed")
+
+return true
