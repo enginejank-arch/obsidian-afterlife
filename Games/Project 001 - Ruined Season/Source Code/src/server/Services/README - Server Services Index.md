@@ -20,6 +20,11 @@
 | MonetizationService.lua | Developer-product receipt processing and gamepass checks |
 | MatchmakingPolicy.lua | Deterministic whole-group roster packing and 30-second fill decision |
 | MatchmakingQueueRepository.lua | Durable global queue ledger, worker fencing, two-phase group reservations and dispatch/unlock outboxes |
+| CatalogPublicationValidator.lua | Rejects unpublished/invalid cosmetic catalog records before shop startup |
+| CosmeticCatalog.lua | Versioned cosmetic catalog and public preview metadata |
+| JunctionShopAreaService.lua | Authored/generated Outfitter & Exchange area and counter binding |
+| PurchaseFingerprint.lua | Stable receipt fingerprint helper for idempotent purchase handling |
+| ShopService.lua | Server-authoritative shop catalog, preview, ownership, equip and purchase adapter |
 | MultiplayerConfig.lua | Centralized configuration and startup validation; separates 1–24 social and 2–12 match bounds |
 | ObjectiveService.lua | Server-owned objective graph and progress state |
 | PlayerDataService.lua | Persistent profile, session lock, reward and purchase mutation |
