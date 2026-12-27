@@ -130,8 +130,21 @@ A decision approval does not automatically authorize implementation, testing, St
 - [x] Owner-only choices separated from documented contracts.
 - [x] Numeric, policy, monetization and release decisions preserved as pending.
 - [ ] Owner approval of any decision.
+- [ ] OD-060 match size / participant structure / threat count.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
 - [ ] Human playtest gate explicitly opened.
 
 **No owner decisions were made by this register.**
+
+
+## 10. Newly identified owner decision — match structure
+
+| ID | Decision required | Recommended default (proposal only) | Alternative / consequence | Status |
+|---|---|---|---|---|
+| OD-060 | Match size, participant/team structure, role distribution and number of player-controlled threats | Defer selection until the owner confirms the core player fantasy and the smallest useful prototype compares viable structures; do not inherit the legacy 8–12 / one-threat proposal | Historical options include 5–9 players and 8–12 players / one threat; multi-threat or cooperative/PvE structures are also possible research options. Each changes matchmaking, maps, role design, balance, server composition and production scope | Pending |
+
+OD-060 is a tracking entry only. It does not select a format, approve a player count, or authorize implementation.
+
+
+**Current decision count:** 60 Pending / 0 Approved / 0 Rejected.
