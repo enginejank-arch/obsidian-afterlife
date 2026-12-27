@@ -397,7 +397,7 @@ MatchPlace cleanup is not complete merely because MatchService phase timers reac
 
 ## Exact source constructor and readiness reconciliation — proposed revision 1.4
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level lifecycle/result/return/shutdown policy approved under OD-005/013–019/022/023/060/064; exact constructor graph, pre-Active abort choice and tuple reconciliation remain open.
 
 The current MatchPlaceBootstrap constructs only MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService. The exact existing constructor matrix and proposed missing-service graph are documented in [[../Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation]].
 
@@ -418,7 +418,7 @@ Bootstrap must not construct an incomplete graph and then admit players. Require
 
 ## Profile/receipt/grant-delivery/shutdown ownership addendum — proposed revision 1.5
 
-**Status:** Proposed; owner approval pending.
+**Status:** Shutdown ownership approved under OD-018/019; exact participant list, constructor tuples and numeric budgets remain open.
 
 The MatchPlace bootstrap must construct one shared PlayerDataService/profile-session owner and exactly one receipt callback owner if this place supports purchases. RewardService grant dispatcher and MatchRuntimeService must subscribe to ProfileLoaded before MatchArrivalService starts. ProfileSessionService must not independently race shutdown lease release against pending queue operations.
 
@@ -431,7 +431,7 @@ See [[../API Contracts/ShutdownCoordinator - API Contract]] and [[../API Contrac
 
 ## Unified result/reward/return persistence owner — proposed revision 1.6
 
-**Status:** Proposed; owner approval pending.
+**Status:** MatchResultsRepository aggregate ownership approved under OD-013–017; exact constructors, method tuples and implementation remain open.
 
 Construct one shared MatchResultsRepository as the sole durable owner of the per-MatchId Result + RewardPlan + GrantDeliveryLedger + ReturnLedger aggregate. MatchResultsService, RewardService and ReturnToHubCoordinator receive the same repository instance through public methods. Do not construct a separate authoritative RewardOutboxRepository for the same grant facts in V1.
 
@@ -442,7 +442,7 @@ MatchRecordRepository remains separate and owns initial lobby-to-match transfer 
 
 ## Result and return destination services — proposed revision 1.7
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level per-player return and destination policy approved under OD-015–017; exact fallback destination, service tuples and implementation remain open.
 
 The complete MatchPlace graph must construct one MatchResultsRepository shared by MatchResultsService, RewardService and ReturnToHubCoordinator. It must also construct one ReturnTransferBackend transport adapter. LobbyPlace requires a separate ReturnArrivalService that validates return admission through the same MatchResultsRepository aggregate before LobbyService restores membership.
 
@@ -453,7 +453,7 @@ MatchRecordRepository remains the initial lobby-to-match transfer owner only. Ma
 
 ## Environmental, interaction and communication service graph — proposed revision 1.8
 
-**Status:** Proposed; owner approval pending.
+**Status:** Proposed service graph; module ownership, exact interfaces and runtime readiness remain design reconciliation items, not implemented source.
 
 The complete MatchPlace graph must include:
 - MapHazardService as the sole environmental state owner;
