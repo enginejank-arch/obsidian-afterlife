@@ -30,10 +30,10 @@ Project 001 inherits the portfolio's governance foundations. The registry's SH-0
 ## Canonical references
 
 - [[Shared Systems/README - Shared Systems Registry]]
-- [[Ruined Season - Portfolio Charter and Multi-Game Operating Model]]
-- [[Ruined Season - Unified Knowledge Map]]
-- [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]]
-- [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]]
+- [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]]
+- [[AFTERLIFE - Unified Knowledge Map]]
+- [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]]
+- [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]
 - [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
 
 ## Change history
