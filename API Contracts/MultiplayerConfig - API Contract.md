@@ -355,3 +355,28 @@ No production PlaceId, retry budget, lease duration, match timing or rate limit 
 ## OD-060 configuration implications — 27 December 2026
 
 Configuration must not enforce a minimum above two players for a V1 match. It must represent the one-Survivor/one-human-controller floor and leave room for an approved scale-up policy. Exact maximums, role ratios, additional controller count and balancing curves remain TBD. This owner decision does not validate the current config or authorize source changes; runtime enforcement and tests remain outstanding.
+
+
+---
+
+## OD-065 owner-approved lobby/match population amendment — 27 December 2026
+
+**Status:** Owner-approved; this section supersedes conflicting population values and examples earlier in this contract.
+
+The configuration must expose independent settings:
+
+| Field | Value | Meaning |
+|---|---:|---|
+| `LobbyMinimumPlayers` | 1 | Minimum lobby occupancy |
+| `LobbyMaximumPlayers` | 24 | Maximum waiting-room lobby capacity |
+| `MatchMinimumPlayers` | 2 | Minimum total players to start a match |
+| `MatchMaximumPlayers` | 24 | Maximum match roster inherited from the originating lobby ceiling |
+| `ThreatCount` | 1 | Minimum/initial human-controlled Monster or Disaster controller |
+
+Do not reuse one `MinimumPlayers` or `MaximumPlayers` field for both lobby and match validation.
+
+A one-player lobby is valid as a social waiting-room hub but cannot start a match. Match admission requires at least one Monster/Disaster controller and one Survivor. Larger match rosters may scale above two players up to the 24-player originating-lobby ceiling. Exact role ratios and additional threat-controller policy remain separate design questions.
+
+Configuration validation must enforce the approved fixed values and the relationship `MatchMaximumPlayers == LobbyMaximumPlayers`. Preferred size 10 is no longer a required or owner-approved setting and must not be used to constrain lobby or match admission.
+
+Readiness policy, rate limits, retry budgets, timing values and production PlaceIds are unaffected by OD-065.
