@@ -320,7 +320,7 @@ function CompositeMatchTransfer.MarkLaunchUnknown(record: any, groupId: string, 
 				local player = nextRecord.Players[tostring(userId)]
 				if player.State ~= "ArrivalVerified" then
 					allGroupArrived = false
-					player.State = "LaunchUnknown"
+					if player.State ~= "FailedDefinitive" then player.State = "LaunchUnknown" end
 				end
 			end
 			group.State = if allGroupArrived then "Completed" else "LaunchUnknown"
