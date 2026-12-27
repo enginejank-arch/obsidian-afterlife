@@ -1,7 +1,7 @@
 # Project Knowledge Cleanup and Deep Research Work Order
 
 **Scope:** Portfolio knowledge architecture and Project 001 — Ruined Season.  
-**Baseline:** `main` at `95c1df13b9f37199d96ed967f1d930af22b8f7a9`, 27 December 2026.  
+**Baseline:** `main` at `ad0638a20159d5533454f8d69479806d973bb8b3`, 27 December 2026.  
 **Execution branch:** `cleanup/redundancy-and-legacy-prune-2026-12-27-v3`.  
 **Status:** Active; first cleanup/research slice merged in PR #86 (`95c1df13b9f37199d96ed967f1d930af22b8f7a9`). No unique legacy source documents or compatibility paths deleted in this pass.
 
@@ -93,12 +93,14 @@ Retain a lesson only if it has: observed failure/risk, exact source or test evid
 These are static observations at the recorded source commit, not reproduced runtime failures:
 
 - `MatchPlaceBootstrap.server.lua` (blob `940c33e5…`) constructs MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService, then starts profile/monetization/arrival. It does not construct or start MatchRuntimeService, MatchService, MapLoader, ObjectiveService or RewardService. Match runtime composition is therefore a release-blocking integration gap.
-- `PlayerDataService.lua` (blob `dfcac69d…`) persists SessionLock as JobId + ExpiresAt. A local heartbeat generation fences local tasks only; owned writes, renewal and release compare JobId, not a per-acquisition token. `RenewSession` does not reject an expired ExpiresAt, and `LoadProfile`/owned-write paths capture `now` before the UpdateAsync/retry path. Same-process stale-acquisition fencing and expiry-at-mutation-time are not established.
+- `PlayerDataService.lua` (blob `dfcac69d…`) persists SessionLock as JobId + ExpiresAt. A local heartbeat generation fences local tasks only; owned writes, renewal and release compare JobId, not a per-acquisition token. `RenewSession` does not reject an expired ExpiresAt, and `LoadProfile`/owned-write paths capture `now` before the UpdateAsync/retry path. `RenewSession` can renew an expired lock while the JobId still matches; same-process stale-acquisition fencing and expiry-at-mutation-time are not established.
 - `WaitingRoomServer.lua` (blob `51a6fb9f…`) schedules `FinalizeVote(lobbyId)` after a delay; `MapVoteService.lua` (blob `9aaa33c2…`) stores one mutable vote state per LobbyId and has no VoteId/generation argument. `FinalizeVote` checks the current state's `EndsAt`, so an old callback cannot finalize a replacement vote early; it can invoke finalization only after that replacement is already expired. This is P2 generation-isolation hardening, not a reproduced premature-finalization defect.
 - `RewardService.lua` (blob `d472f88f…`) requires an injected RewardPolicy and delegates to `GrantRewardTransaction`; the path remains tied to a loaded owned profile session. No durable result/grant/return aggregate is composed in MatchPlace.
 - `MatchRuntimeService.lua` (blob `dd8a1c8c…`) handles PlayerRemoving only after `_started`; a roster member leaving while profiles are still loading can leave the match waiting without an explicit pre-start roster-loss transition.
 
 Preserve these findings as one concise set of actionable engineering lessons with regression tests; do not duplicate the same error narrative across multiple handoffs.
+
+**Audit correction — SA-086:** the earlier P1 claim that an old map-vote callback could finalize a replacement vote early was inaccurate. `FinalizeVote` checks the current state's `EndsAt`; the old callback can only invoke finalization after the replacement is already expired. The issue is P2 strict-generation isolation/source-contract mismatch, not a reproduced premature-finalization defect. The API inventory, vault-wide workboard, traceability matrix, dashboard, research continuation and lesson record were corrected accordingly.
 
 ## Deletion gate
 
