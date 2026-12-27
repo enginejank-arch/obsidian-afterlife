@@ -20,6 +20,7 @@ Development Intelligence is the portfolio's long-term learning system. It captur
 - [[Development Intelligence/Portfolio Knowledge Map]]
 - [[Development Intelligence/Creative Production and Code Index]]
 - [[Development Intelligence/Portfolio Decision Ledger]]
+- [[Templates/Portfolio Decision Record Template]] — standard record for every explicit accepted or denied decision.
 - [[Development Intelligence/Transferability and Lessons Library]]
 - [[Development Intelligence/Reusable Implementation Patterns Catalog]]
 - [[Development Intelligence/Future Game Opportunity Bank]]
