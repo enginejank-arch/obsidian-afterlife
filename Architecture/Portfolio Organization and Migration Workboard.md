@@ -1750,3 +1750,14 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Checked ordinary local Markdown destinations: **zero local destinations present** across the 113 documents.
 - Animation Prototype notes list 38 unique SVG filenames; the library index enumerates the 38 tracked SVG files. These remain concept/storyboard sources only.
 - Path checks do not validate heading/block anchors, external URLs, licensing, model/animation import, production approval or runtime integration.
+
+
+## Wave 72 — current root/nested mirror revalidation delta — 27 December 2026
+
+- Recompared all 357 nested/root path pairs against current main by Git blob SHA.
+- **357/357** nested paths and root counterparts still exist; **0 missing** on either side.
+- Raw equality remains **3 identical / 354 different**.
+- All **357 nested blob hashes are unchanged** from the original inventory snapshot.
+- **123 root counterparts changed** since the 26 December inventory snapshot; **234 remain unchanged**.
+- Added a row-numbered current-SHA revalidation register to [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]].
+- Original row dispositions were completed for the 26 December snapshot through Wave58. The 123 changed root rows now require refreshed semantic-delta review; no bulk merge, overwrite or deletion is authorized.
