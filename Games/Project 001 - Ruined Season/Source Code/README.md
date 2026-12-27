@@ -67,3 +67,15 @@ A new runtime module, `src/server/Services/MatchRecordRepository.lua`, has been 
 Current source inventory: 58 Lua/Luau files total (22 runtime modules and 36 prototypes), plus 3 JSON metadata files. The 57-file original import baseline remains immutable provenance; the repository module is a later canonical addition.
 
 The extraction is partial: MatchBackend still defines transform callbacks, and ordered retry, revision checks, unknown-write recovery and exact teleport-attempt correlation remain open. No tests, Luau parser, Studio or live platform verification was run.
+
+
+## Matchmaking implementation wave 1 — 27 December 2026
+
+On branch `codex/rs-matchmaking-matchplace-implementation-v2`:
+- Separated social-lobby bounds (1–24) from standard match bounds (2–12).
+- Set the standard match target/preferred population to 12 and the server-side fill window to 30 seconds.
+- Added `MatchmakingPolicy.lua` for deterministic whole-party roster packing, immediate full-roster launch eligibility and underfilled launch eligibility after the fill window.
+- Added TestEZ specifications for full launch, timeout launch, party deferral and whole-party inclusion. These tests are authored but have not been executed.
+- Hardened `MatchRuntimeService` so pre-start roster loss invalidates startup instead of silently shrinking the roster or waiting indefinitely.
+
+**Not complete:** durable global queue storage, cross-server reservation/fencing, dispatch outbox, queue worker/recovery, queue-generation integration, party service integration, matchmaking UI, MatchCoordinator/MatchBackend roster-lock integration, MatchPlace composition, durable abort/return handling, runtime testing and Studio verification. No completion or runtime-readiness claim is made.
