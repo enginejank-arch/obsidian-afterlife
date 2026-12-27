@@ -2,15 +2,19 @@
 -- RUINED_SEASON | LobbyPolicy
 -- Pure validation rules for the authoritative Waiting Room lobby service.
 
+local Config = require(script.Parent.MultiplayerConfig)
+
 local LobbyPolicy = {}
 
--- OD-060/OD-064 approve a two-player floor: one Survivor + one
--- human-controlled Threat Controller. Preferred/max values remain provisional.
-LobbyPolicy.MIN_PLAYERS = 2
-LobbyPolicy.PREFERRED_PLAYERS = 10 -- PROVISIONAL; final target remains TBD.
-LobbyPolicy.MAX_PLAYERS = 12 -- PROVISIONAL technical ceiling; final maximum remains TBD.
-LobbyPolicy.MIN_CAPACITY = 2
-LobbyPolicy.MAX_CAPACITY = 12
+-- Keep lobby limits sourced from the same configuration used by transfer,
+-- role assignment and MatchService. OD-060/OD-064 approve the two-player floor;
+-- the preferred size and maximum remain provisional until the population
+-- envelope is approved.
+LobbyPolicy.MIN_PLAYERS = Config.MinimumPlayers
+LobbyPolicy.PREFERRED_PLAYERS = Config.PreferredPlayers
+LobbyPolicy.MAX_PLAYERS = Config.MaximumPlayers
+LobbyPolicy.MIN_CAPACITY = Config.MinimumPlayers
+LobbyPolicy.MAX_CAPACITY = Config.MaximumPlayers
 LobbyPolicy.THREAT_COUNT = 1
 
 LobbyPolicy.STATES = table.freeze({
