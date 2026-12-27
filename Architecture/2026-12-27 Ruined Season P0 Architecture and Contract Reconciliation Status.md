@@ -114,3 +114,21 @@ This is a source-level change only. No Luau parsing, automated test, Roblox Stud
 The canonical source now contains MatchRecordRepository. WaitingRoomBootstrap and MatchPlaceBootstrap each construct it and inject it into MatchBackend. The repository preserves `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>` and the existing record shape. MatchBackend delegates durable reads/writes and no longer constructs the store/key or calls DataStoreService directly.
 
 The repository serializes reads/writes by LobbyId within each process. This is a Phase A adapter, not full P0-A closure: transform callbacks remain in MatchBackend; ordered retry, stable revision checks, exact attempt-scoped TeleportInitFailed correlation, LaunchUnknown recovery, Partial/FailedAll mapping and process-restart reconciliation remain open. No tests or live platform verification were run.
+
+
+## OD-065 group-integrity matchmaking update — 27 December 2026
+
+The Project Owner approved OD-065. The canonical source branch now contains a pure `MatchmakingAllocator.Plan(groups, openMatches, maximumPlayers)` planner and a dedicated API contract.
+
+The planner:
+- Treats each queued GroupId as an indivisible allocation unit.
+- Fills eligible Forming matches first, with queue-age ordering and best-fit placement.
+- Packs remaining whole groups into deterministic new match plans.
+- Defers an oversized group intact rather than splitting it.
+- Does not assign roles, reserve players, mutate lobbies, persist records or transfer players.
+
+The current RoleService source already selects one Threat from the full final roster and assigns all remaining players as Survivors using shared configuration. Its stale 8–12 API-contract minimum is being reconciled to the shared two-player minimum and provisional ceiling.
+
+**Critical integration gap:** current MatchBackend/MatchCoordinator transfer one locked LobbyId and one roster. Combining multiple independent parties in one match requires an explicit atomic reservation service and versioned composite transfer record with per-source-group identity/revision and per-player transfer state. Do not silently change the legacy single-LobbyId record or introduce dual writers. MatchPlace composition remains incomplete.
+
+**Verification:** planner source and contracts are committed on a feature branch only. No Luau parser/type checker, automated test, Roblox Studio, live server, teleport, DataStore or human playtest was run. OD-059 remains closed.
