@@ -197,18 +197,18 @@ At vault main head `04638004214baf5e7d3f828cd7d43f6ee0de7580` before the next da
 **Validation boundary:** these counts are Git-tracked vault representation counts. Untracked local Obsidian files/settings/attachments remain uninspected. A complete root link/embed/metadata scan is still open.
 
 
-## 4.3 Latest canonical-root snapshot
+## 4.4 Latest canonical-root snapshot
 
-At vault main head 57bac00c9601d4b49c1c2f9aacb0d02ac47718ce:
-- 817 tracked paths overall: 681 Markdown, 76 SVG, 60 other.
-- Root-level working representation: 460 files (362 Markdown, 38 SVG, 60 other).
+At vault main head db0ccbff560f46a0edb047ac86219cc631443a01:
+- 818 tracked paths overall: 682 Markdown, 76 SVG, 60 other.
+- Root-level working representation: 461 files (363 Markdown, 38 SVG, 60 other).
 - Nested historical mirror: 357 files (319 Markdown, 38 SVG).
-- All 357 nested paths have root counterparts. Raw blob comparison: 3 exact pairs and 354 different pairs. A normalized sample is mixed: some files differ only by line endings/whitespace; several authority, overview, design and checkpoint documents differ substantively.
-- The owner selected the root-level representation as the current canonical working surface. The nested mirror remains preserved and non-authoritative. No bulk overwrite, deletion or archival is authorized.
-- Current Research inventory: 98 Markdown paths, including 97 substantive research notes and the preserved legacy filename stub for the R-059 trend synthesis. All 98 paths have document-level dispositions/references; claim-level review remains open.
-- Four former portfolio-level AFTERLIFE paths are now compatibility stubs. Their canonical pages live in Development Intelligence: [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]], [[Development Intelligence/Portfolio Dashboard]], [[Development Intelligence/Portfolio Knowledge Map]] and [[Development Intelligence/Creative Production and Code Index]].
-- The former AFTERLIFE trend synthesis path is also a compatibility stub. Its current Ruined Season version is [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]].
-- The project folder blueprint for future games is [[Templates/Game Project Folder Blueprint]].
-- Ruined Season's latest project research is [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+- All 357 nested paths have root counterparts. Raw blob comparison remains 3 exact pairs and 354 different pairs. Normalized sample is mixed; no global overwrite or deletion is safe.
+- The owner selected the root-level representation as the current canonical working surface. The nested mirror remains preserved and non-authoritative.
+- Ruined Season project folder: 77 files (17 Markdown). Canonical source code remains in Source Code/ with 57 code files and three JSON mapping/catalog files; the animation naming standard now lives in Production/Animation.
+- Research: 98 Markdown paths, with 96 substantive notes and two legacy compatibility stubs (former trend synthesis and animation registry). All 98 have ledger references; R-018 now routes to the project Production/Animation page and R-097 is the current trend-synthesis note.
+- Four portfolio-wide pages have canonical homes in Development Intelligence; their former AFTERLIFE paths remain compatibility stubs.
+- Future project setup uses [[Templates/Game Project Folder Blueprint]].
+- Latest external project research: [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
 
-**Validation boundary:** these are Git-tracked vault representation counts. The full 357-pair normalized mirror comparison, 251 remaining non-Research root-note dispositions, full link/embed/metadata/asset scan and local-only Obsidian inventory are still open.
+**Validation boundary:** the full nested pairwise comparison, 252 remaining non-Research root-note dispositions, complete link/embed/metadata/asset scan and local-only Obsidian inventory are still open.
