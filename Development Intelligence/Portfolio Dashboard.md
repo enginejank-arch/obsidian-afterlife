@@ -426,3 +426,8 @@ Wave 26 art-authority follow-through: 25 current-facing Art/UI/Research/API/Prod
 ## Wave 27 — targeted authority and UI navigation validation — 27 December 2026
 
 Seven current authority documents passed 96/96 exact wiki-link path checks; seven architecture/project/research/product/client indexes passed 208/208; seven Art/UI/API/research documents passed 51/51 with exact or unique-basename resolution. Three stale HUD/UI links to old dashboard/knowledge-map names were corrected to the canonical Portfolio Dashboard and Portfolio Knowledge Map. Full-vault links, anchors, Markdown links, external URLs, embeds and attachments remain unverified.
+
+
+## Wave 28 — portfolio and Project 001 navigation validation — 27 December 2026
+
+Sixteen current indexes were checked against the canonical root tree: portfolio indexes 317/317 exact wiki-link targets; Project 001 subject indexes 96/96 exact targets. All 16 had top-level H1 titles. This is targeted path validation only; full-vault link/anchor/embed/attachment and local Obsidian checks remain open.
