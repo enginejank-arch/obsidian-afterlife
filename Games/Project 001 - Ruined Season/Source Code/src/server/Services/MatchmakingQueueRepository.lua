@@ -624,6 +624,58 @@ function Repository:ClaimDispatch(queueId: string, workerId: string, fence: numb
 	return true, record, nil
 end
 
+function Repository:RebindDispatchSource(queueId: string, workerId: string, fence: number, outboxId: string, expectedSourceServerId: string, newSourceServerId: string)
+	if not validId(workerId, 96) or not validId(outboxId, 256)
+		or not validId(expectedSourceServerId, 96) or not validId(newSourceServerId, 96) then
+		return false, "InvalidDispatchRebind"
+	end
+	local rebound = false
+	local result, reason = self:_update(queueId, function(previous, now)
+		rebound = false
+		local state = cloneState(previous)
+		local lease = state.WorkerLease
+		if lease.OwnerId ~= workerId or lease.Fence ~= fence or lease.LeaseUntil <= now then return state end
+		for _, item in ipairs(state.DispatchOutbox) do
+			if item.OutboxId == outboxId then
+				if item.SourceServerId == newSourceServerId and item.RecoveryDispatch == true then
+					rebound = true
+					return state
+				end
+				if item.SourceServerId ~= expectedSourceServerId
+					or (item.State ~= "Pending" and item.State ~= "Dispatching")
+					or (item.State == "Dispatching" and (item.LeaseUntil or 0) > now) then
+					return state
+				end
+				local reservation = state.Reservations[item.ReservationId]
+				if reservation == nil or (reservation.State ~= "DispatchReady"
+					and reservation.State ~= "Dispatched" and reservation.State ~= "Arriving") then
+					return state
+				end
+				item.PreviousSourceServerId = expectedSourceServerId
+				item.SourceServerId = newSourceServerId
+				item.RecoveryDispatch = true
+				item.State = "Pending"
+				item.AttemptId = nil
+				item.LeaseUntil = 0
+				item.WorkerFence = nil
+				for _, savedTicket in ipairs(reservation.SelectedTickets or {}) do
+					if savedTicket.TicketId == item.TicketId then
+						savedTicket.SourceServerId = newSourceServerId
+					end
+				end
+				reservation.Revision += 1
+				state.Revision += 1
+				state.UpdatedAt = now
+				rebound = true
+				return state
+			end
+		end
+		return state
+	end)
+	if result == nil then return false, reason end
+	return rebound, if rebound then nil else "DispatchRebindNotAllowed"
+end
+
 function Repository:CompleteDispatch(queueId: string, workerId: string, fence: number, outboxId: string, attemptId: string, transferId: string)
 	local completed = false
 	local result, reason = self:_update(queueId, function(previous, now)
