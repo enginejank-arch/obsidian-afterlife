@@ -383,3 +383,8 @@ Two authority conflicts remain open: SA-067, current design/product documents ci
 ## Wave 20 — Research evidence spot-check — 27 December 2026
 
 A targeted check of the research authority map, retention atlas, market delta and asymmetric-horror competitor study found no correction required in the sampled claims. Roblox's first-play cohort definitions and D1/D7/D30 maturity caveats, the D1/D2–7/D8–28 discovery signal windows, GameAnalytics' 2026 benchmark figures (10.3% / 1.6% / 0.5% median D1/D7/D30 for its large-game sample), and selected Forsaken / Violence District / Monster in the Mansion category examples matched cited sources. The research correctly states that Ruined Season-specific retention and experiment outcomes remain unknown. Full claim-to-source verification remains open; see the workboard.
+
+
+## Wave 21 — Navigation/index path audit — 27 December 2026
+
+A path-level wiki-link check covered 72 root navigation/authority documents. Current-facing indexes now have no unresolved wiki-link path targets in that sample. SA-070 corrected the Products authority map's stale animation registry route to the canonical Production/Animation registry. Ten unresolved references remain only in two historical audit/dashboard snapshots and were preserved rather than rewritten speculatively. Heading/block anchors, Markdown links, external URLs, embeds, all 564 root Markdown files and live Obsidian sync remain unverified. See the workboard.
