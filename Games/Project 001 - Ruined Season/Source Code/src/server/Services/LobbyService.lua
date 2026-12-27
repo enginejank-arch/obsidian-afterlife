@@ -506,6 +506,9 @@ function LobbyService:LockQueuedGroup(lobbyId: string, expectedRevision: number)
 	if lobby.MapId == nil then return false, nil, nil, "MapSelectionRequired" end
 	local canQueue, queueReason = LobbyPolicy.CanQueue(lobby, self._readinessPolicy, true)
 	if not canQueue then return false, nil, nil, queueReason end
+	if #lobby.Members > LobbyPolicy.MAX_MATCH_PLAYERS then
+		return false, nil, nil, "GroupExceedsMatchMaximum"
+	end
 	local token = self:_newToken()
 	lobby.State = "Locked"
 	lobby.StartToken = token
