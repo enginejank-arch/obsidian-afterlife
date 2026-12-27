@@ -84,14 +84,31 @@ function MatchBackend.new(dependencies: any)
 	local validConfig, configReason = self._config.Validate(self._config)
 	assert(validConfig, configReason or "InvalidConfig")
 
-	self._teleportConnection = self._teleport.TeleportInitFailed:Connect(function(player, teleportResult, errorMessage, placeId)
+	self._teleportConnection = self._teleport.TeleportInitFailed:Connect(function(player, teleportResult, errorMessage, placeId, teleportOptions)
 		if placeId ~= self._config.MatchPlaceId then return end
 		local active = self._activeByUserId[player.UserId]
-		if active ~= nil then
-			task.spawn(function()
+		if active == nil then return end
+		task.spawn(function()
+			if active.Composite == true then
+				local optionsOk, teleportData = pcall(function()
+					return teleportOptions:GetTeleportData()
+				end)
+				local attempts = optionsOk and typeof(teleportData) == "table"
+					and teleportData.PlayerTransferAttemptIds or nil
+				if typeof(teleportData) ~= "table"
+					or teleportData.MatchId ~= active.MatchId
+					or teleportData.GroupId ~= active.GroupId
+					or typeof(attempts) ~= "table"
+					or attempts[tostring(player.UserId)] ~= active.PlayerTransferAttemptId then
+					return
+				end
+				self:RecordCompositeDefinitiveFailure(
+					active.MatchId, active.GroupId, player.UserId, active.PlayerTransferAttemptId
+				)
+			else
 				self:_recordTeleportFailure(active.LobbyId, active.StartToken, player.UserId)
-			end)
-		end
+			end
+		end)
 	end)
 
 	return self
@@ -298,6 +315,104 @@ function MatchBackend:RecordCompositeArrival(
 		JoinedAt = rosterEntry.JoinedAt,
 		JoinOrder = rosterEntry.JoinOrder,
 	}
+end
+
+function MatchBackend:LaunchCompositeGroup(
+	matchId: string,
+	groupId: string,
+	sourceJobId: string,
+	startToken: string,
+	sourceSnapshot: any
+)
+	if not self:_isAvailable() then return false, "BackendUnavailable" end
+	if typeof(sourceSnapshot) ~= "table" or typeof(sourceSnapshot.Members) ~= "table"
+		or sourceSnapshot.State ~= "Transferring" then
+		return false, "InvalidSourceSnapshot"
+	end
+	local record, readReason = self:_readMatch(matchId)
+	if record == nil then return false, readReason or "Pending" end
+	local valid, validationReason = CompositeMatchTransfer.Validate(record, matchId)
+	if not valid then return false, validationReason end
+
+	local group = nil
+	for _, candidate in ipairs(record.Groups) do
+		if candidate.GroupId == groupId then group = candidate break end
+	end
+	if group == nil then return false, "GroupNotFound" end
+	if group.SourceJobId ~= sourceJobId or group.LobbyId ~= sourceSnapshot.Id
+		or group.StartToken ~= startToken
+		or (sourceSnapshot.Revision ~= group.LobbyRevision
+			and sourceSnapshot.Revision ~= group.LobbyRevision + 1)
+		or sourceSnapshot.MapId ~= record.MapId then
+		return false, "SourceSnapshotMismatch"
+	end
+
+	local expected = {}
+	for _, member in ipairs(group.Members) do expected[member.UserId] = member end
+	if #sourceSnapshot.Members ~= #group.UserIds then return false, "SourceRosterMismatch" end
+	local playersToMove = {}
+	local seen = {}
+	for _, member in ipairs(sourceSnapshot.Members) do
+		local original = expected[member.UserId]
+		if original == nil or seen[member.UserId]
+			or original.JoinOrder ~= member.JoinOrder
+			or original.JoinedAt ~= member.JoinedAt
+			or member.Ready ~= true then
+			return false, "SourceRosterMismatch"
+		end
+		seen[member.UserId] = true
+		local player = self._players:GetPlayerByUserId(member.UserId)
+		if player == nil or player.Parent ~= self._players then return false, "PlayerUnavailable" end
+		table.insert(playersToMove, player)
+	end
+	table.sort(playersToMove, function(a, b) return a.UserId < b.UserId end)
+
+	local launchAttemptId = self._http:GenerateGUID(false)
+	local transferAttemptIds = {}
+	for _, player in ipairs(playersToMove) do
+		transferAttemptIds[tostring(player.UserId)] = self._http:GenerateGUID(false)
+	end
+	local claimed, _, claimReason = self:ClaimCompositeGroup(
+		matchId, groupId, sourceJobId, launchAttemptId, transferAttemptIds
+	)
+	if not claimed then return false, claimReason or "Pending" end
+	if claimReason == "AlreadyApplied" then return false, "Pending" end
+
+	local options = Instance.new("TeleportOptions")
+	options.ReservedServerId = record.ReservedServerId
+	options:SetTeleportData({
+		MatchId = matchId,
+		AllocationId = record.AllocationId,
+		GroupId = groupId,
+		PlayerTransferAttemptIds = transferAttemptIds,
+	})
+	for _, player in ipairs(playersToMove) do
+		self._activeByUserId[player.UserId] = {
+			Composite = true,
+			MatchId = matchId,
+			GroupId = groupId,
+			LaunchAttemptId = launchAttemptId,
+			PlayerTransferAttemptId = transferAttemptIds[tostring(player.UserId)],
+		}
+	end
+
+	local teleportOk = pcall(function()
+		self._teleport:TeleportAsync(record.PlaceId, playersToMove, options)
+	end)
+	if not teleportOk then
+		self:MarkCompositeLaunchUnknown(matchId, groupId, launchAttemptId)
+		return false, "Pending"
+	end
+
+	local marked, _, markReason = self:MarkCompositeGroupLaunched(
+		matchId, groupId, launchAttemptId, transferAttemptIds
+	)
+	if not marked then
+		-- The call may already be in flight. Keep the durable claim and never
+		-- start a second group launch merely because the post-call write failed.
+		return true, "Pending"
+	end
+	return true, "Launched"
 end
 
 function MatchBackend:RecordCompositeDefinitiveFailure(
