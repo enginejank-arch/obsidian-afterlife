@@ -55,3 +55,16 @@ No implementation, automated tests, Studio execution, playtests, live experiment
 ## Historical source
 
 [[Research/Legacy Source Archive/99 - AFTERLIFE Ordered V1 Readiness Gates Dependency Register and Human Playtest Entry Criteria]] is retained as the original dated gate snapshot and provenance. It is not the current authority; use this gate summary and the current Implementation Traceability Matrix.
+
+
+## Owner decision update — OD-063 / OD-064 (27 December 2026)
+
+The owner register now records two approved Project 001 decisions:
+
+- **OD-063 — Approved:** five dedicated V1 map/threat combinations: Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker, Forgotten Valley/Tempest, and Cinderline Ridge/Wildfire. Three maps belong to the monster-survival pillar and two to the player-controlled disaster-survival pillar; those pillars remain mechanically distinct.
+- **OD-064 — Approved:** every V1 map must support a match beginning with exactly one Survivor and one human-controlled threat controller. Required objectives and counterplay must be viable for one Survivor.
+- **OD-060 — Pending:** larger match population, maximum Survivor count, role ratio and simultaneous controller count remain unresolved. Do not infer a maximum from legacy 5–9 or 8–12 proposals.
+
+The current owner register count is **62 Pending / 2 Approved / 0 Rejected**. These approvals establish content scope and minimum supported match composition only. They do not approve implementation, tests, Studio execution, human playtesting, monetization, publishing or deployment.
+
+**Impact on release gate:** G1 remains incomplete because other owner decisions and contract/policy reconciliations remain open. G2 and subsequent gates remain incomplete. G9 human playtest entry remains blocked. The five-map greybox and 1v1 validation plan is still proposed and unexecuted; see [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]].
