@@ -803,3 +803,14 @@ The Project 001 home and current source mappings were re-fetched. No runtime or 
 
 ### Wave 34 boundary
 No license file was created and no legal status was inferred. This was a filename-surface check, not a review of every source header, external asset, creator agreement or platform term.
+
+
+## Wave 35 — semantic authority audit navigation repair
+
+### Finding SA-081 — current semantic audit linked to obsolete project dashboard, knowledge map and governance records
+
+- **Severity:** P2 — current navigation integrity; corrected.
+- **Evidence:** the canonical semantic authority audit contained eight unresolved wiki-link occurrences across seven obsolete targets: former project dashboard, unified knowledge map, canonicalization register, continuation checkpoint, vault index audit, research/product organization review and research source-verification delta. It also linked to the former AFTERLIFE vault-wide workboard alias.
+- **Correction:** all links now route to the current Development Intelligence portfolio dashboard/map/canonicalization records, current Ruined Season continuation checkpoint, current Pure Obsidian Vault Intelligence Memory audit/research records and the current vault-wide workboard.
+- **Validation:** the semantic audit was re-fetched and all **20/20** wiki-link targets resolve by exact canonical path; zero unresolved/ambiguous targets remain in that document.
+- **Disposition:** corrected. The document's historical audit findings remain preserved; only its navigation destinations were updated.
