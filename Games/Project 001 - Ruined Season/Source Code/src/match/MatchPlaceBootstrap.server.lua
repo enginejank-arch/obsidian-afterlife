@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | MatchPlaceBootstrap
+-- RUINED_SEASON | MatchPlaceBootstrap
 -- Admits only players whose transfer is confirmed by the durable backend record.
 
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -9,8 +9,9 @@ local TeleportService = game:GetService("TeleportService")
 local DataStoreService = game:GetService("DataStoreService")
 local MarketplaceService = game:GetService("MarketplaceService")
 
-local Services = ServerScriptService:WaitForChild("AfterlifeServices")
+local Services = ServerScriptService:WaitForChild("RuinedSeasonServices")
 local Config = require(Services:WaitForChild("MultiplayerConfig"))
+local MatchRecordRepositoryModule = require(Services:WaitForChild("MatchRecordRepository"))
 local MatchBackendModule = require(Services:WaitForChild("MatchBackend"))
 local MatchArrivalServiceModule = require(Services:WaitForChild("MatchArrivalService"))
 local PlayerDataServiceModule = require(Services:WaitForChild("PlayerDataService"))
@@ -20,7 +21,7 @@ local MonetizationCatalog = require(Services:WaitForChild("MonetizationCatalog")
 
 local validConfig, configReason = Config.Validate(Config)
 if not validConfig then
-	error("AFTERLIFE MatchPlace configuration blocks startup: " .. tostring(configReason))
+	error("RUINED_SEASON MatchPlace configuration blocks startup: " .. tostring(configReason))
 end
 if game.PlaceId ~= Config.MatchPlaceId then
 	error("MatchPlaceBootstrap is running in the wrong PlaceId")
@@ -29,15 +30,16 @@ if game.PrivateServerId == "" or game.PrivateServerOwnerId ~= 0 then
 	error("MatchPlace requires a reserved server")
 end
 
-local runtimeLock = ServerScriptService:FindFirstChild("AFTERLIFE_MATCH_RUNTIME_LOCK")
+local runtimeLock = ServerScriptService:FindFirstChild("RUINED_SEASON_MATCH_RUNTIME_LOCK")
 if runtimeLock ~= nil then
-	error("AFTERLIFE MatchPlace runtime is already initialized")
+	error("RUINED_SEASON MatchPlace runtime is already initialized")
 end
 runtimeLock = Instance.new("Folder")
-runtimeLock.Name = "AFTERLIFE_MATCH_RUNTIME_LOCK"
+runtimeLock.Name = "RUINED_SEASON_MATCH_RUNTIME_LOCK"
 runtimeLock.Parent = ServerScriptService
 
 local backend = nil
+local matchRecordRepository = nil
 local playerDataService = nil
 local arrivalService = nil
 local profileSessionService = nil
@@ -49,22 +51,25 @@ local function cleanup()
 	if arrivalService then pcall(function() arrivalService:Destroy() end) end
 	if playerDataService then pcall(function() playerDataService:Destroy() end) end
 	if backend then pcall(function() backend:Destroy() end) end
+	if matchRecordRepository then pcall(function() matchRecordRepository:Destroy() end) end
 	if runtimeLock.Parent ~= nil then runtimeLock:Destroy() end
 end
 
 local ok, startupError = pcall(function()
+	matchRecordRepository = MatchRecordRepositoryModule.new({
+		DataStoreService = DataStoreService,
+	})
 	backend = MatchBackendModule.new({
 		TeleportService = TeleportService,
 		Players = Players,
 		HttpService = HttpService,
-		DataStoreService = DataStoreService,
+		MatchRecordRepository = matchRecordRepository,
 		Config = Config,
 		Clock = os.time,
 	})
 	playerDataService = PlayerDataServiceModule.new({
 		Players = Players,
 		DataStoreService = DataStoreService,
-		HttpService = HttpService,
 		Clock = os.time,
 	})
 	arrivalService = MatchArrivalServiceModule.new({
@@ -89,8 +94,6 @@ local ok, startupError = pcall(function()
 
 	monetizationService = MonetizationServiceModule.new({
 		MarketplaceService = MarketplaceService,
-		HttpService = HttpService,
-		CatalogVersion = MonetizationCatalog.Version,
 		Players = Players,
 		PlayerDataService = playerDataService,
 		ProfileSessionService = profileSessionService,
