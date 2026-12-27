@@ -77,7 +77,7 @@ Use UpdateAsync for read-modify-write operations that require concurrency protec
 
 Profile writes must compare expected revision/session generation and reject stale writes. DataStore timeout/exception is Pending/Unavailable, never proof of absence or failure. Keep a bounded retry queue per profile key; serialize operations for one key so older snapshots cannot overwrite newer mutations.
 
-Roblox's current player-data guidance demonstrates in-memory session data, periodic and final saves, session locking and atomic purchase handling. Its reference sample is explicitly not guaranteed production-ready; AFTERLIFE must treat it as design input, not a drop-in implementation.
+Roblox's current player-data guidance demonstrates in-memory session data, periodic and final saves, session locking and atomic purchase handling. Its reference sample is explicitly not guaranteed production-ready; Ruined Season must treat it as design input, not a drop-in implementation.
 
 ## 6. Idempotent profile transaction envelope
 
@@ -165,7 +165,7 @@ No tests or Studio execution are authorized or performed.
 - [ ] Implementation and verification authorized.
 - [ ] Production approval.
 
-AFTERLIFE — One profile owner. One current session. Every critical grant is recoverable.
+Ruined Season — One profile owner. One current session. Every critical grant is recoverable.
 
 
 ---
