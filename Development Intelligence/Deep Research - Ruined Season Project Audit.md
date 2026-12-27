@@ -79,7 +79,7 @@ The following are evidence-backed review principles, not blanket adoption decisi
 - Server-side validation and trust boundaries: **Directly reusable** as a general security principle, subject to platform/game-specific implementation.
 - Idempotent transaction and recovery design: **Adaptable pattern**; transaction ownership and persistence APIs differ by game.
 - Explicit lifecycle state machines and dependency composition: **Adaptable pattern**; state vocabulary must fit each game.
-- Ruined Season's two-map setting, threat roles, survival loop, named services and map/objective schemas: **Project-specific case study** or **not transferable without redesign**.
+- Ruined Season's five-map/two-pillar setting, threat roles, survival loop, named services and map/objective schemas: **Project-specific case study** or **not transferable without redesign**.
 - Existing audio/UI prototypes: **Project-specific case studies** until isolated dependencies, quality, accessibility, licensing and runtime suitability are reviewed.
 
 No candidate above is automatically accepted as a portfolio standard. Create individual lesson records only after source-level review and evidence capture.
@@ -160,13 +160,13 @@ Ruined Season is documented as a Roblox asymmetric multiplayer survival-horror e
 
 - **The Forgotten Valley:** survivors face a player-controlled environmental disaster, initially framed around storm/flooding. The documented survivor loop includes gathering resources, repairing infrastructure, constructing defenses, sheltering and completing evacuation objectives.
 - **The Hollow Forest:** survivors face a player-controlled creature, the Warden. The documented loop includes exploration, collecting materials/equipment, protecting shelter and completing escape objectives while avoiding the creature.
-- **Current source/design proposal:** one player-controlled threat versus a survivor team; fair threat-role rotation; server-owned gameplay state; shared lobby/match infrastructure; results and return to the hub. The participant structure and threat count are not owner-approved; OD-060 remains Pending.
+- **Current owner-approved minimum:** one Survivor plus one human-controlled controller on every V1 map (OD-064). The five-map roster is approved under OD-063. Larger Survivor counts, maximum population, role ratio and additional simultaneous controller count remain pending under OD-060. The shared lobby/match infrastructure, server-owned gameplay state, results and return-to-hub remain broader architecture work.
 - **Documented session flow:** Waiting Room → public/private lobby → map vote → roster/readiness lock → reserved MatchPlace transfer → arrival validation → role/map setup → preparation → active match → escalation/final objective → results/rewards → return/rematch.
 - **Additional design concepts:** day/night progression, Blackout event, temporary match shelters, persistent personal homes, inventory, resources, crafting, role-specific progression and AI threat fallback appear in early design material. Their current approval and V1 scope must be checked against the latest owner-decision register; do not assume they are all approved or implemented.
 
 ### Design-history conflict and current treatment
 
-The preserved initial GDD v1.0 proposes 5–9 total players, 4–8 survivors and AI threat fallback. Later multiplayer foundation v1.1 and asymmetric mechanics specifications describe 8–12 total players, one player-controlled threat and 7–11 survivors. These are competing historical proposals; neither is selected as current Ruined Season scope. The current Design Reconciliation register and Portfolio Dashboard leave both proposals unresolved, and OD-060 records match size, participant/team structure, role distribution and threat count as Pending.
+The preserved initial GDD v1.0 proposes 5–9 total players, 4–8 survivors and AI threat fallback. Later multiplayer foundation v1.1 and asymmetric mechanics specifications describe 8–12 total players, one player-controlled threat and 7–11 survivors. These remain competing historical proposals for a larger roster; neither is selected as the current V1 population envelope. OD-064 separately approves the minimum 1 Survivor + 1 human controller start on every map. OD-060 remains Pending for match size, participant/team structure, role distribution and controller count beyond that minimum.
 
 The later multiplayer foundation is stored under the AFTERLIFE Legacy path; its internal “approved” label is historical and does not establish current Ruined Season owner approval. OD-064 supersedes the old minimum population for the V1 design floor only; it does not validate 5–9 or 8–12 as a larger roster. Match timing, numeric map tuning, resources/shelters, AI fallback and several outcome policies remain unresolved or require owner approval.
 
@@ -523,3 +523,10 @@ OD-063 and OD-064 supersede the earlier two-map/minimum-roster statements in thi
 - Legacy LobbyPolicy/LobbyService and MatchService/MapLoader source still reflect a two-map and 8–12 capacity/role baseline. These are source facts, not proof of compliance with OD-063/OD-064. The runtime integration backlog records the required migrations.
 
 See [[Development Intelligence/Deep Research - Ruined Season Five-Map V1 Scope Expansion 2026-12-27]], [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
+
+
+## 13. Current owner-approved scope clarification — 2026-12-27
+
+This audit's original two-map and larger-lobby statements are historical. OD-063 approves five dedicated V1 map/threat combinations across monster survival and disaster survival. OD-064 approves one Survivor + one human-controlled controller as the minimum supported match start on each map. Neither decision approves a maximum Survivor population, larger team ratio, AI replacement, simultaneous multi-threat match or numerical balance.
+
+See the current Project 001 map portfolio and five-map runtime integration backlog for the authoritative scope and implementation gaps.
