@@ -19,8 +19,8 @@
 
 - [[Design/HUD System Design]] is an earlier broad HUD proposal. Preserve its unique layout and module ideas, but prefer the newer Client UI/HUD documents when wording or state coverage overlaps.
 - [[Design/Client/Implementation/AFTERLIFEClientUI/README]] is a historical source-pack handoff/index, not a runtime client tree.
-- [[Code/Client/README - Client Code]] documents the source-repository boundary and the current prototype lifecycle.
-- The prototypes/client/ui modules in the separate Ruined Season source repository remain prototypes; they are not a production src/client/src/shared implementation.
+- [[Code/Client/README - Client Code]] documents the canonical vault source-folder boundary and the current prototype lifecycle.
+- The prototypes/client/ui modules under the vault's canonical Ruined Season Source Code/prototypes folder remain prototypes; they are not a production src/client/src/shared implementation.
 
 ## 3. State and authority rules
 
@@ -33,7 +33,7 @@
 
 ## 4. Current implementation boundary
 
-The game source repository does not contain a production src/client or src/shared tree. The presence of screen concepts, UI component prototypes or a client source-pack handoff does not satisfy V1 client readiness.
+The canonical Ruined Season Source Code snapshot inside the Obsidian vault does not contain a production src/client or src/shared tree. The presence of screen concepts, UI component prototypes or a client source-pack handoff does not satisfy V1 client readiness.
 
 A future implementation must be separately authorized, use the approved remote protocol, preserve one server-authoritative source of truth, support mobile/controller/keyboard-mouse, and pass accessibility/performance and human-playtest gates before release.
 
