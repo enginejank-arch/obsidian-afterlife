@@ -141,4 +141,4 @@ This batch defines reusable asset families for established Ruined Season environ
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 010]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 011]]
 - [[Products/Ruined Season Visual and Audio Product Specifications]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
