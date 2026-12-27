@@ -76,9 +76,9 @@ No player is silently enrolled in continuation. A player who opts out is not ret
 ### Combining completed matches
 
 - Only players who independently opt into continuation are eligible.
-- Existing premade parties remain atomic; merging groups does not dissolve or split them.
+- Existing premade parties remain atomic; merging groups does not dissolve or split them. A party continues as a unit only if all members opt in. Partial opt-in requires explicit consent from opted-in member(s) to leave the party unit; otherwise the party does not continue as a partial group.
 - Candidate groups may combine only when the resulting roster can form a valid 2–12 player match.
-- A 5-player and a 3-player opted-in set may form an 8-player Survivor group, with one eligible solo Threat Controller assigned separately.
+- A 5-player and a 3-player opted-in set may form an 8-player Survivor cohort, with one eligible solo Threat Controller assigned separately. A continuation cohort is not itself a premade Party; intact party subgroups remain atomic within it.
 - Every new match receives a new MatchId, roster revision, fresh map/threat selection and fresh role assignment.
 - Old Threat roles do not carry over. Prior Threat Controllers may re-enter as Survivors or queue separately for a new solo Threat assignment.
 - If a valid one-Threat composition cannot be formed, keep the group queued or return it to the lobby according to the player's choice.
