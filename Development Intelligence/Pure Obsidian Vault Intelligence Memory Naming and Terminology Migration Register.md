@@ -100,4 +100,9 @@ This migration changes documentation and canonical vault paths only. Existing ow
 
 ## OD-062 cross-reference — mixed-scope material library
 
-The existing mixed-scope classification for `Art/AFTERLIFE Shared Material Surface and Damage-State Library.md` is now tracked as OD-062. Until owner classification, preserve its current path/title and existing references; do not silently convert it into a Ruined Season-only asset or a portfolio-wide standard. If approved, split reusable material rules from Ruined Season-specific palette/mapping content with an explicit migration and backlink plan.
+OD-062 is approved. The former mixed-scope source is retained at its original path as a compatibility/provenance index, while reusable standards live at [[Shared Systems/Material Surface and Damage-State Standards]] and Ruined Season-specific assignments live at [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The complete original source is preserved in [[Art/Archive/AFTERLIFE Shared Material Surface and Damage-State Library - Original Mixed-Scope Snapshot]]. Do not collapse the split or rewrite historical provenance.
+
+
+## OD-062 completed classification — 27 December 2026
+
+The owner approved the material-library split. The shared standards and Ruined Season-specific mapping are separate canonical records; the original mixed-scope file remains as a migration index and its original content is preserved in an archive snapshot. This supersedes earlier pending classification notes.
