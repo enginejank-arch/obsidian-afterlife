@@ -310,3 +310,50 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Transferability:** Adaptable pattern.
 - **Constraints:** Population floor and objective semantics are project-specific. Do not copy Ruined Season's 1v1 rule into another game without owner approval.
 - **Receiving-project validation required:** Run dependency, resource-softlock, route-availability and disconnect tests with the smallest legal roster.
+
+
+## New lessons from the 27 December 2026 Ruined Season static research pass
+
+These are constraint-bearing design/engineering lessons from static evidence and literature. They are not validated production standards. Each receiving project must independently test applicability.
+
+### DI-LESSON-0006 — A vertical slice must cross the whole player-visible lifecycle
+- **Status:** Observed project risk / proposed production principle.
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifacts:** [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]], [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]].
+- **Observation:** Broad design, source modules and contracts can coexist while the player-visible lifecycle remains unintegrated. Ruined Season's documented gaps span lobby, 1+1 admission, map loading, trusted interaction, match outcome, durable reward and return.
+- **Interpretation:** Feature-by-feature module completion is a weak proxy for product readiness. A thin end-to-end slice exposes ownership and integration failures earlier.
+- **Transferability:** Adaptable pattern.
+- **Receiving-project validation:** define a minimal player journey and prove each authority boundary, persistence transition, failure path and user-visible result in the target runtime.
+
+### DI-LESSON-0007 — Solo-valid objective graphs expose hidden multiplayer dependencies
+- **Status:** Observed design constraint; validation pending.
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifacts:** OD-064; [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]; five map specifications.
+- **Observation:** Every V1 map must support one Survivor and one human controller. Required objectives therefore must be sequentially completable by one Survivor, with deterministic recovery for mandatory resources and no simultaneous multi-actor gate.
+- **Transferability:** Adaptable pattern.
+- **Receiving-project validation:** test minimum-population graph reachability, resource availability, soft-lock recovery, failure propagation and larger-group optionality. Do not assume solo validity is appropriate for every game.
+
+### DI-LESSON-0008 — Critical information requires cross-modal semantic parity
+- **Status:** Literature-supported design principle; project proposal.
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifact:** [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]] and [[Research/2026-12-26 Ruined Season Visual Audio and Retention Decision-Grade Deep Dive]].
+- **Observation:** A threat state represented differently by sound, animation, VFX and UI can create unfair or contradictory player information. Audio-only or color-only critical cues exclude players and can break comprehension.
+- **Transferability:** Directly reusable principle; implementation adaptable.
+- **Evidence:** Asymmetric design literature and cross-platform accessibility research linked from [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]].
+- **Receiving-project validation:** define a semantic event once, map it to every channel, test muted/mono/low-graphics/small-screen conditions and compare player interpretation.
+
+### DI-LESSON-0009 — Gameplay telemetry should preserve event context and causal sequence
+- **Status:** Research-supported principle; project measurement design pending.
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifact:** [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]] and the 2025 provenance/replay research cited in [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]].
+- **Observation:** Aggregate counts show what happened frequently but often fail to explain the chain of player decisions and authoritative state changes preceding an outcome.
+- **Transferability:** Adaptable pattern.
+- **Receiving-project validation:** define privacy-safe event identity, actor role, build/content version, state transition, action result, failure reason and retention purpose; test whether the resulting records answer a concrete design question.
+
+### DI-LESSON-0010 — Controlled variation preserves replayability without sacrificing learnability
+- **Status:** Research/case-study-supported design principle; project proposal.
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifact:** [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]]; map portfolio; asymmetric horror research.
+- **Observation:** Map iteration and bounded procedural variation can create adaptation and replay while stable landmarks, consistent rules and validated routes preserve mastery.
+- **Transferability:** Adaptable pattern.
+- **Receiving-project validation:** vary only parameters with known safe bounds; keep core rules and threat tells stable; measure route diversity, comprehension and replay choice rather than assuming randomness improves retention.
