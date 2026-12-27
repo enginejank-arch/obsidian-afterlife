@@ -1,4 +1,4 @@
-# AFTERLIFE — Animation Prototype Pack 009: Locomotion Continuity and Warden Alert
+# Ruined Season — Animation Prototype Pack 009: Locomotion Continuity and Warden Alert
 
 **Created:** 26 December 2026  
 **Status:** Three original animated SVG motion studies saved to the vault. Design-only; not rigged, imported, tested, approved, or runtime-verified.  
@@ -38,10 +38,10 @@ The animation registry identifies survivor sprint continuity and Warden listenin
 
 ## Source references
 
-- [[../../../Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]]
-- [[../../../Research/2026-12-26 AFTERLIFE Animation Clip-Family Variants and Blend Compatibility Guide]]
-- [[../../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]
-- [[../../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]]
+- [[../../../Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard]]
+- [[../../../Research/2026-12-26 Ruined Season Animation Clip-Family Variants and Blend Compatibility Guide]]
+- [[../../../Research/Ruined Season Wave 1 Animation Specification Matrix]]
+- [[../../../Research/Ruined Season Animation Idea Library and Production Blueprint]]
 
 ## Evidence and status
 
