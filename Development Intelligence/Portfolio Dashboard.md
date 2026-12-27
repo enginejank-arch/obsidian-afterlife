@@ -471,3 +471,6 @@ The canonical semantic authority audit had eight unresolved wiki-link occurrence
 ## Wave 36 — match-structure authority reconciliation — 27 December 2026
 
 The Portfolio Decision Ledger and Deep Research Project Audit were corrected: 5–9 and 8–12 / one-threat are both historical proposals; OD-060 remains Pending. RoleHistoryStore and P0-G now distinguish source-level 8–12 / one-threat constraints from approved design scope. The semantic audit's historical SA-010 is amended. Current owner count remains 60 Pending / 0 Approved / 0 Rejected. No gameplay choice or source code changed.
+
+
+SA-082 follow-through: MultiplayerConfig and RoleService proposed contracts, plus the P0 Lobby source audit, now explicitly label 8–12 / preferred-10 / one-threat values as provisional source/design assumptions pending OD-060. No runtime constants were changed.
