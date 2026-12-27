@@ -65,7 +65,7 @@ function Admission:EnqueueLockedLobby(player: any, snapshot: any, startToken: st
 	}, nil
 end
 
-function Admission:CancelLobby(player: any, expectedRevision: number)
+function Admission:CancelLobby(player: any, expectedRevision: number?)
 	if self._destroyed then return false, nil, "ServiceUnavailable" end
 	local lobbyId = self._lobbies:GetPlayerLobbyId(player)
 	if lobbyId == nil then return false, nil, "NotInLobby" end
