@@ -319,3 +319,30 @@ Use primary provider documentation to establish what a provider says its model a
 - Artist-specific labor data through 2023 and broader exposure/wage data through 2026 use different samples, outcomes, and methods; interpret them as complementary, not directly contradictory.
 - Vendor-sponsored workforce research should be triangulated with independent labor-market evidence.
 - Accessibility studies with small samples establish design mechanisms and needs, not prevalence across disability groups.
+
+
+## 12. Human-directed creative AI experimental program — December 2026
+
+### Collaboration design and agency
+- Maier, Schneider & Feuerriegel (CHI 2026), randomized human-led vs model-led co-creation, N=486 plus independent validation N=640: https://hcirxiv.org/2026.chi.900/ ; https://mcml.ai/publications/msf26/ ; DOI https://doi.org/10.1145/3772318.3791185
+- Wang, Chen & Yang (2026), two experiments on AI art co-creation, N=600: https://doi.org/10.3389/fpsyg.2026.1986050
+
+### Human roles, diversity, and incentives
+- Li et al. (2026 preprint), Plan/Write/Review/Revise transmission chains, 333 participants and 427 stories: https://arxiv.org/abs/2610.37916
+- Jo & Raghavan (2026), preregistered randomized experiment on originality incentives in interactive AI writing: https://arxiv.org/abs/2604.03529
+
+### Baseline skill and creative performance
+- Zhu & Zou (2026), preregistered lab experiment, N=302, ChatGPT and creative-picture ideation: https://www.sciencedirect.com/science/article/pii/S0167268126000028 ; DOI https://doi.org/10.1016/j.jebo.2026.107414
+- Sun et al. (2025), randomized workplace field experiment on LLM assistance and metacognitive strategies: https://pubmed.ncbi.nlm.nih.gov/40522832/
+
+### Metacognitive scaffolding and transfer
+- Kewenig et al. (2026 preprint), randomized AI-assisted writing experiment, 297 workers and 594 essays: https://arxiv.org/abs/2610.30945 ; https://www.microsoft.com/en-us/research/publication/metacognitive-scaffolds-create-productive-friction-for-ai-assisted-knowledge-work/
+
+### Evidence interpretation
+- Human-led interaction findings are strong evidence for tested writing/ideation settings, not proof of a universal best interaction mode.
+- The 2026 transmission-chain and metacognitive-scaffolding studies are preprints; label their status in future summaries.
+- The 302-student creative-picture experiment reports a nonlinear relationship with baseline creative potential and no measured complementarity against ChatGPT alone; do not generalize to all domains.
+- The N=600 digital-art study measures perceived creativity and psychological states, not a universal objective creativity effect.
+- User-reported ease and helpfulness can diverge from objective performance and transfer.
+- The protocol's sample-size ranges are planning targets only. Confirmatory N requires simulation-based power analysis from pilot estimates and a preregistered smallest effect of practical interest.
+- The protocol has not been executed: no participant recruitment, human-subjects approval, model inference, or outcome data exist.
