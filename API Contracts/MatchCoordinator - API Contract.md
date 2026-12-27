@@ -569,3 +569,8 @@ Target contract must define durable recovery ownership, server-restart enumerati
 ## Owner approval reconciliation — OD-001, OD-004–OD-007 — 27 December 2026
 
 Owner-approved transfer policy: MatchCoordinator uses MatchBackend as its only public transfer persistence boundary; it never writes MatchRecordRepository directly. LaunchUnknown cannot trigger automatic duplicate group relaunch. The exact intended roster is preserved; missing arrival is not definitive failure; only a player with exact current PlayerTransferAttemptId and definitive retry-eligible failure may be retried; unresolved records survive for reconciliation. Coordinator restart/recovery and exact tuple/source conformance remain implementation-preparation gaps, not newly approved behavior.
+
+
+## OD policy crosswalk — approved transfer coordinator rules — 27 December 2026
+
+OD-001 and OD-004–OD-007 approve the transfer coordinator policy: MatchCoordinator uses MatchBackend as its only public transfer persistence boundary; it never writes MatchRecordRepository directly. LaunchUnknown cannot trigger automatic duplicate group relaunch. The exact intended roster is preserved; missing arrival is not definitive failure; only a player with exact current PlayerTransferAttemptId and definitive retry-eligible failure may be retried; unresolved records survive for reconciliation. Coordinator restart/recovery and exact tuple/source conformance remain implementation-preparation gaps, not newly approved behavior.
