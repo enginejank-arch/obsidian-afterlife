@@ -456,3 +456,8 @@ Eight portfolio governance, reusable-pattern, transferability and template docum
 ## Wave 33 — platform authority clarification — 27 December 2026
 
 The current Project 001 home declares **Platform: Roblox**, consistent with the canonical Roblox/Luau source and Rojo mappings. Older accessible Library brief/decision-log snapshots that say platform is undecided are stale historical records. Device support (OD-043), network topology, server deployment and performance budgets remain separate pending/verification items. No runtime configuration changed.
+
+
+## Wave 34 — rights and attribution readiness
+
+A recursive tracked-tree filename check found no LICENSE/COPYING/NOTICE/CREDITS/ATTRIBUTION/CONTRIBUTORS file in either canonical root or preserved nested mirror. This is an evidence gap, not a conclusion that content is unlicensed. Source authorship, third-party dependencies, asset creator/source, rights, prompts and derivative history remain to be documented before external distribution or monetization.
