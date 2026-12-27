@@ -138,3 +138,59 @@ The old five-argument form remains in the standalone Atomic Transactions addendu
 - The shorter dependency name `ProfileSessionService` appears in MatchRuntimeService/other source-aligned records while the canonical contract is `PlayerProfileSessionService`. Verify constructor injection resolves to the same instance; do not create a second session owner. This source alias check remains open.
 
 This is a proposed contract clarification, not evidence that the current source has token fencing, FIFO draining, one global shutdown coordinator or complete departed-player reward recovery.
+
+
+## Runtime source-presence crosswalk — Wave 18 — 27 December 2026
+
+**Inventory basis:** recursive tree enumeration of `Games/Project 001 - Ruined Season/Source Code/src/` found 21 Lua/Luau files: 19 service modules and two place bootstraps. The 36 files under `prototypes/` (28 audio and eight UI) are excluded from runtime-source presence. "Present" below means a source file exists; it does not imply that the full proposed contract is implemented or tested.
+
+| API ID | Contract | Runtime source presence | Static disposition |
+|---|---|---|---|
+| API-01 | Bootstrap | Two place bootstraps exist | Composition is partial; MatchPlace lacks the proposed full service graph and central shutdown. |
+| API-02 | CombatService / SurvivorStateService | Absent | Proposed only. |
+| API-03 | CraftingService | Absent | Proposed only. |
+| API-04 | EconomyService / ReceiptHandler | No equivalent module; MonetizationService/Catalog exist | Partial monetization adapter is not the proposed economy/receipt ownership model. |
+| API-05 | EscapeCoordinator | Absent | Proposed only. |
+| API-06 | InventoryService | Absent | Proposed only. |
+| API-07 | InventoryService transaction addendum | No source | Proposed addendum only. |
+| API-08 | LobbyPolicy | Present: `LobbyPolicy.lua` | `CanStart(lobby, readinessPolicy)` exists; AllReady is enforced while still marked provisional (SA-060). |
+| API-09 | LobbyService | Present: `LobbyService.lua` | Current in-memory lobby implementation; verify latest revision/token semantics against full contract. |
+| API-10 | MapHazardService | Absent | Proposed only. |
+| API-11 | MapLoader | Present: `MapLoader.lua` | Current `LoadMap(mapId, matchId)` and template-based loader; manifest/versioned projection remains unimplemented. |
+| API-12 | MapManifestCompiler / Catalog Registry | Absent | Proposed only. |
+| API-13 | MapVoteService | Present: `MapVoteService.lua` | Shorter signatures and vote lifecycle differ from proposed VoteId/revision contract (SA-059). |
+| API-14 | Match Client / Remote Protocol | No match client/remote implementation | WaitingRoomServer implements lobby remotes only; UI files are prototypes. |
+| API-15 | Match Outcome Policies | Absent | Proposed policy interfaces only. |
+| API-16 | MatchArrivalService | Present: `MatchArrivalService.lua` | Current LobbyId/MatchId arrival flow; no TransferId/ArrivalAttemptId in source and record lookup occurs after RecordArrival (SA-062). |
+| API-17 | MatchPlaceBootstrap | Present: `MatchPlaceBootstrap.server.lua` | Constructs admission/profile/monetization only; gameplay/runtime/result/return composition absent. |
+| API-18 | MatchRecordRepository | Absent | MatchBackend still directly owns transfer DataStore persistence. |
+| API-19 | MatchResults / ReturnToHub | MatchService present; MatchResultsService and ReturnToHubCoordinator absent | Proposed result and return orchestration not implemented. |
+| API-20 | MatchResultsRepository | Absent | Immutable result/reward/return aggregate remains proposed. |
+| API-21 | MatchRuntimeService | Present: `MatchRuntimeService.lua` | Module exists but is not constructed/started by MatchPlaceBootstrap. |
+| API-22 | MultiplayerConfig | Present: `MultiplayerConfig.lua` | Zero PlaceId sentinels intentionally prevent startup until configured; AllReady validation enforces provisional policy. |
+| API-23 | PingService | Absent | Proposed only. |
+| API-24 | PlayerDataService | Present: `PlayerDataService.lua` | Profile/session source exists; expanded ordered operation queue, grant fingerprint and centralized shutdown guarantees remain unverified/incomplete. |
+| API-25 | PlayerProfileSessionService | Present: `PlayerProfileSessionService.lua` | Profile orchestration exists; PlayerRemoving directly releases profiles and is not coordinated through ShutdownCoordinator. |
+| API-26 | ResourceService | Absent | Proposed only. |
+| API-27 | ReturnArrivalService | Absent | Proposed only. |
+| API-28 | ReturnTransferBackend | Absent | Proposed only. |
+| API-29 | RewardOutboxRepository / Dispatcher | Absent by design | Future non-authoritative alternative; not V1 grant authority. |
+| API-30 | RewardService | Present: `RewardService.lua` | Current mutable match snapshot/policy calculation and PlayerDataService writes diverge from immutable RewardPlan/ledger delivery. |
+| API-31 | RoleHistoryStore | Present: `RoleHistoryStore.lua` | Dedicated DataStore-backed role history source exists; verify all current retry/lease semantics separately. |
+| API-32 | ShelterService | Absent | Proposed only. |
+| API-33 | MatchCoordinator | Present: `MatchCoordinator.lua` | Current boolean success tuple conflicts with contract's Accepted/Rejected/Pending string status (SA-061). |
+| API-34 | ShutdownCoordinator | Absent | Both place bootstraps register independent BindToClose callbacks (SA-064). |
+| API-35 | ThreatService | Absent | Proposed only. |
+| API-36 | TrustedInteractionAdapter | Absent | ObjectiveService still exposes UpdateProgress directly; trusted boundary remains design-only (SA-065). |
+| API-37 | WaitingRoomServer | Present: `WaitingRoomServer.lua` | Current caller branches on boolean MatchCoordinator success and invokes legacy MapVoteService signatures. |
+| API-38 | MatchBackend | Present: `MatchBackend.lua` | Direct `AFTERLIFE_MatchTransfers_v1` persistence; no TransferId in current source; repository extraction and newer transfer identity remain proposed. |
+| API-39 | MatchService | Present: `MatchService.lua` | Match lifecycle module exists but is not composed in MatchPlace bootstrap. |
+| API-40 | ObjectiveService | Present: `ObjectiveService.lua` | Current UpdateProgress path has no trusted adapter or manifest/phase version enforcement. |
+| API-41 | RoleService | Present: `RoleService.lua` | Role assignment module exists and uses RoleHistoryStore; source presence does not imply full contract verification. |
+
+### Source-presence interpretation
+
+- **Present** is not equivalent to contract-complete, owner-approved, integrated, tested or deployed.
+- **Absent** means no matching runtime module was found in the enumerated `src/` tree. It does not mean the concept or a prototype is absent.
+- MonetizationService is not relabelled EconomyService/ReceiptHandler; prototype UI/audio modules are not treated as runtime services.
+- The source-presence matrix is a navigation and scope baseline. The remaining detailed crosswalk must compare every public method, constructor dependency, caller, tuple, state transition, idempotency key, persistence owner, retry path, failure state and cleanup behavior.
