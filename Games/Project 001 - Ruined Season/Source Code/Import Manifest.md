@@ -76,3 +76,21 @@ Original source README is preserved at [[Games/Project 001 - Ruined Season/Sourc
 
 ## Authority
 This manifest proves byte-level identity with the historical import snapshot. It does not prove runtime behavior, correctness, production readiness or approval. The vault remains authoritative; external repositories are derived exports/sync targets.
+
+
+## Current Ruined Season naming phase
+
+The initial import table above is intentionally immutable provenance. After that verified import, the vault applied a separate naming pass in commit `f00ea887a34f01900c861756383c3e1a2552b24e`:
+
+- Current code uses Ruined Season naming in module headers, runtime object names, attributes, remotes, runtime locks, Rojo mappings and prototype names.
+- The old prototype filenames `AFTERLIFEAudioController.lua` and `AFTERLIFE_SoundDesignCatalog.lua` are now `RuinedSeasonAudioController.lua` and `RuinedSeason_SoundDesignCatalog.lua`; the catalog preserves their original source paths.
+- `default.project.json` now names the project `RuinedSeason` and maps the server tree under `ServerScriptService.RuinedSeason`.
+- `match.project.json` now names the MatchPlace mapping `RuinedSeason-MatchPlace` and maps services under `ServerScriptService.RuinedSeasonServices`.
+- The current source hash set is the blob SHA set in the canonical Git tree at the current vault head; re-read the manifest and Git tree whenever the canonical source changes.
+
+### Deliberately preserved compatibility identifiers
+
+The three persisted DataStore names remain unchanged: `AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1` and `AFTERLIFE_MatchTransfers_v1`. These names identify existing persistent stores; changing them without data migration could strand profiles, role history or transfer state. The map loader prefers `RuinedSeasonMaps` but temporarily falls back to `AfterlifeMaps` until Studio place assets are migrated.
+
+### Validation boundary
+The current rename was reviewed by searching the 21 runtime source modules. The only remaining old-name runtime references are the three persisted DataStore keys and the map-folder compatibility fallback. Prototype code was renamed but is not runtime-integrated. The project JSON mappings and prototype catalog parse as valid JSON. Luau parsing, Roblox Studio and live runtime validation remain pending.
