@@ -425,3 +425,36 @@ At `c1d23c5511caec7cf404f35108e0995652d15037`, the 674 canonical-root blobs incl
 Main advanced to `b7699add92e518bc4e0e38c8a1855cd504602610`, which records API Contracts mirror revalidation and changes five root documents (Vault Home, pair inventory, closure audit, organization workboard and Portfolio Dashboard). All five were fetched at the new HEAD; 228 wiki-link occurrences were checked with zero unresolved or ambiguous targets, zero embeds/anchors/blocks, zero local Markdown destinations and zero YAML-frontmatter openers. The tree remains 1,104 entries / 1,031 blobs (674 root, 357 nested).
 
 The API mirror lane now has 39/123 changed root-side pairs revalidated; 84 remain across Architecture (32), Research (21), Products (19), numbered/root folders (5), and Art/Audio/Code/Design/Games/Shared Systems (7). This does not close the 84-row semantic queue or full-corpus integrity gates.
+
+
+## Waves 91–98 addendum — changed root/nested pair delta scan completed — 27 December 2026
+
+The remaining changed root-side pair queue was fetched and compared in bounded batches. Together with the prior API Contracts pass, all **123/123 changed root-side counterparts** have now had a root-versus-nested content-delta scan:
+
+| Domain | Changed pairs compared |
+|---|---:|
+| API Contracts | 39 |
+| Architecture | 32 |
+| Research | 21 |
+| Products | 19 |
+| Numbered/root folders | 5 |
+| Art/Audio/Code/Design/Games/Shared Systems | 7 |
+| **Total** | **123** |
+
+### Disposition patterns observed
+
+- API Contracts: 33/41 canonical contracts match after project-name normalization; six contain substantive current-root corrections, one minor wording difference and one formatting-only residual; compatibility stubs remain preserved.
+- Architecture: current-root changes include project identity/navigation, current source-authority routing, explicit Pending status for unapproved match-structure choices, removal of unsupported “approved two-map” wording, historical Art Direction Bible reference-only status, and expanded current V1 readiness blockers. Architecture 32/32 pairs compared.
+- Research: current-root changes update navigation and Ruined Season-specific design translation, preserve platform/competitor data as context rather than project outcomes, state that private retention is not measured, and correct the historical Art Direction Bible approval boundary. Research 21/21 pairs compared.
+- Products: 19/19 pairs compared, including 16 Markdown files and three SVG concept files. Changes primarily update project identity and canonical research/production routes; product/asset lifecycle distinctions remain explicit. SVG content is unchanged except for title/description identity labels.
+- Numbered/root folders: 5/5 pairs compared; current home/index routes and former-path redirects are preserved.
+- Art/Audio/Code/Design/Games/Shared Systems: 7/7 pairs compared; notable correction routes audio prototype/source authority into the canonical vault Source Code folder and keeps HUD proposal and shared-system promotion boundaries explicit.
+
+### Important scope distinction
+
+All 123 changed pair paths have been fetched and content-delta compared. This is not independent line-by-line semantic sign-off for every paragraph, and raw differences do not establish which side is correct. The comparison identifies the current-root corrections and remaining high-risk authority/evidence questions; historical nested content remains preserved. No nested content was copied, overwritten or deleted.
+
+
+## Current audit state after Wave 98
+
+The changed root/nested pair delta scan is complete (123/123 compared). The full organization audit is **not** complete. Still open: whole-corpus 576-document links/anchors/blocks/embeds/local destinations; document-class metadata conformance; claim-to-source freshness and denominators; asset provenance/rights; complete API/source/caller crosswalk; live Obsidian-native state and sync; and CI/lint/test/runtime/Studio/playtest evidence.
