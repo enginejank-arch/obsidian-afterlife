@@ -1,4 +1,4 @@
-AFTERLIFE — MatchCoordinator API Contract
+Ruined Season — MatchCoordinator API Contract
 
 Module: MatchCoordinator.lua
 System: Multiplayer Foundation
