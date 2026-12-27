@@ -115,7 +115,7 @@ Required fields:
 
 ## Verification requirements
 
-- **Completed in GitHub Actions:** canonical vault and derived runtime workflows passed Luau compile, deterministic contract execution (14/14 cases) and all three Rojo project builds. See the implementation record for run links and file counts.
+- **Completed in GitHub Actions:** canonical vault and derived runtime workflows passed Luau compile, deterministic contract execution (23/23 cases) and all three Rojo project builds. See the implementation record for run links and file counts.
 - Luau compile for all runtime/test files.
 - Rojo build for Waiting Room, MatchPlace and isolated test project.
 - Execute repository, worker and dispatch contract tests in Roblox runtime.
@@ -127,6 +127,6 @@ Required fields:
 - Current map allowlist has two entries, not all five V1 maps.
 - Parties larger than 12 are rejected. The current social-lobby model treats the lobby membership as one queue party; sub-party grouping inside a 24-player social hub is not implemented.
 - Source-server rebind requires all not-yet-arrived members to reconvene in one new server. Cross-server reconvening is not implemented.
-- MatchPlace currently records complete roster admission but does not yet compose the full gameplay runtime from RosterCompleted.
+- MatchArrivalService now emits a MatchService-compatible transfer-complete record and MatchService applies the frozen RoleAssignments without rerunning Threat selection. MatchPlaceBootstrap still does not construct the full MatchRuntimeService/MatchService gameplay graph from RosterCompleted; reward/disconnect policy and map-template gates remain open.
 - The 128-ticket / 32-reservation / 64-outbox limits are fail-closed prototype bounds, not production capacity or retention policy.
 - CI compile/build is not live Roblox runtime verification.
