@@ -224,3 +224,17 @@ All event consumers must subscribe before MatchArrivalService starts. MatchRunti
 - [ ] Verification separately authorized.
 
 **No source code, tests, Studio/runtime execution, publishing, deployment or playtesting occurred.**
+
+
+## Owner approval reconciliation — OD-001–OD-007 and OD-060 — 27 December 2026
+
+The policy decisions that were marked owner-pending in this draft have since been resolved at the policy level:
+
+- **OD-001/OD-002:** MatchBackend is the only public transfer-persistence facade; MatchRecordRepository is its private sole durable writer. Phase A preserves the existing `AFTERLIFE_MatchTransfers_v1` store, `L_<LobbyId>` key and existing record/caller behavior. No dual writer or unapproved migration.
+- **OD-004:** `LaunchUnknown` remains unresolved until exact attempt/arrival reconciliation; never automatically relaunch the whole group while the launch outcome is unknown.
+- **OD-005/OD-064:** preserve the exact intended roster; every map supports one Survivor plus one human-controlled Threat Controller. Missing arrivals do not authorize silent reduced-roster continuation.
+- **OD-006:** retry only the player whose exact current `PlayerTransferAttemptId` has definitive retry-eligible failure evidence; create a new player-attempt ID while retaining MatchId, TransferId and reserved destination. Missing arrival alone is not failure.
+- **OD-007:** preserve unresolved records until reconciliation; archive only verified terminal records under an explicit retention policy.
+- **OD-060:** scale beyond the 1+1 start floor. Maximum population, role ratio, additional human-controller policy and exact scaling curve remain TBD.
+
+Accordingly, the prior checkbox for owner approval of the policy direction is satisfied. The exact method/tuple spelling, facade return compatibility, contract-to-contract consistency and source conformance remain implementation-preparation work. Numeric retry limits, reconciliation horizons and retention values remain TBD under the approved bounded/configurable policy; do not infer values. Source implementation and verification are still separately gated.
