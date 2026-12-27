@@ -294,3 +294,10 @@ The owner has clarified that the **Obsidian vault is the single source of truth*
 - The owner-approved authority direction is vault → optional GitHub export, not project-repository → vault.
 
 See [[Games/Project 001 - Ruined Season/Source Code/README]], [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] and [[Architecture/Portfolio Organization and Migration Workboard]].
+
+
+## P0-A source implementation delta — 27 December 2026
+
+The former source/contract mismatch is partially resolved. The canonical source now has `MatchRecordRepository.lua`, injected by both WaitingRoomBootstrap and MatchPlaceBootstrap. MatchBackend remains the only public transfer facade and delegates reads/writes; the repository owns `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>`, GetAsync/UpdateAsync and same-LobbyId in-process FIFO serialization. The original table and C1/C2 findings above are historical pre-extraction evidence.
+
+Remaining contract/source gaps: MatchBackend still defines transform callbacks; repository named transition API, ordered retry, RecordRevision, exact attempt correlation, LaunchUnknown/partial recovery and process-restart reconciliation are incomplete. No tests or live runtime verification were performed.
