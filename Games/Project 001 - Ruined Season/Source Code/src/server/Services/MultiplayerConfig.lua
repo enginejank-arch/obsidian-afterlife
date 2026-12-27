@@ -5,10 +5,14 @@
 local Config = {
 	-- OD-060/OD-064: every V1 map must admit one Survivor + one human
 	-- Threat Controller. The larger population envelope remains provisional.
+	-- Social staging capacity and standard match capacity are separate contracts.
+	LobbyMinimumMembers = 1,
+	LobbyMaximumMembers = 24,
 	MinimumPlayers = 2,
-	PreferredPlayers = 10, -- PROVISIONAL legacy tuning target; not owner-approved.
-	MaximumPlayers = 12, -- PROVISIONAL technical ceiling; final maximum remains TBD.
+	PreferredPlayers = 12,
+	MaximumPlayers = 12,
 	ThreatCount = 1,
+	MatchmakingFillSeconds = 30,
 
 	-- PROVISIONAL: selected to make the initial lobby flow explicit.
 	-- Replace only through an approved design decision.
@@ -91,10 +95,13 @@ function Config.Validate(config: any?): (boolean, string?)
 	local value = config or Config
 	if typeof(value) ~= "table" then return false, "InvalidConfig" end
 	local numericFields = {
+		"LobbyMinimumMembers",
+		"LobbyMaximumMembers",
 		"MinimumPlayers",
 		"PreferredPlayers",
 		"MaximumPlayers",
 		"ThreatCount",
+		"MatchmakingFillSeconds",
 		"InviteTtlSeconds",
 		"LobbyPlaceId",
 		"MatchPlaceId",
@@ -107,16 +114,15 @@ function Config.Validate(config: any?): (boolean, string?)
 	end
 	-- The two-player floor is owner-approved. Preferred/max values are
 	-- configurable provisional bounds until OD-060's population envelope is closed.
-	if value.MinimumPlayers ~= 2 then
-		return false, "MinimumTwoPlayerMatchRequired"
+	if value.LobbyMinimumMembers ~= 1 or value.LobbyMaximumMembers ~= 24 then
+		return false, "InvalidLobbyCapacityBounds"
 	end
-	if value.MaximumPlayers < value.MinimumPlayers or value.MaximumPlayers % 1 ~= 0 then
-		return false, "InvalidMaximumPlayers"
+	if value.MinimumPlayers ~= 2 or value.MaximumPlayers ~= 12
+		or value.PreferredPlayers ~= 12 then
+		return false, "InvalidStandardMatchPopulation"
 	end
-	if value.PreferredPlayers < value.MinimumPlayers
-		or value.PreferredPlayers > value.MaximumPlayers
-		or value.PreferredPlayers % 1 ~= 0 then
-		return false, "InvalidPreferredPlayers"
+	if value.MatchmakingFillSeconds ~= 30 then
+		return false, "InvalidMatchmakingFillWindow"
 	end
 	if value.ThreatCount ~= 1 then return false, "InvalidThreatCount" end
 	if value.InviteTtlSeconds <= 0 then return false, "InvalidInviteTtl" end
