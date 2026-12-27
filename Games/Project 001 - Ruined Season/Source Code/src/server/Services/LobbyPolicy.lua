@@ -142,8 +142,8 @@ end
 
 -- Readiness is intentionally explicit. The design vault has not approved a
 -- readiness policy; callers must inject "AllReady" rather than inherit a guess.
-function LobbyPolicy.CanQueue(lobby: any, readinessPolicy: string?): (boolean, string?)
-	if typeof(lobby) ~= "table" or lobby.State ~= "Open" then
+function LobbyPolicy.CanQueue(lobby: any, readinessPolicy: string?, allowQueued: boolean?): (boolean, string?)
+	if typeof(lobby) ~= "table" or (lobby.State ~= "Open" and not (allowQueued == true and lobby.State == "Queued")) then
 		return false, "LobbyNotOpen"
 	end
 	if readinessPolicy ~= "AllReady" then return false, "ReadinessPolicyRequired" end
