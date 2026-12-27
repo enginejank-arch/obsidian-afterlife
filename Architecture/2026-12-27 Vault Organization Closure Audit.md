@@ -395,3 +395,33 @@ All 113 Products Markdown documents were fetched and scanned: 16 root, 83 Genera
 ## Wave 73 addendum — API Contracts mirror revalidation — 27 December 2026
 
 All 47 raw-different API Contracts pairs were compared. Of 41 canonical contracts, 33 match after project-name normalization, six have substantive current-root corrections, one has a minor wording difference and one a formatting-only difference. The six substantive updates align with OD-060/OD-061 pending boundaries, current vault source authority and the MapVoteService stale-callback finding. Four double-period paths and one old inventory path are compatibility stubs. The 39 changed API rows are now revalidated; 84 changed root-side rows remain. No nested mirror file was modified.
+
+
+
+## Waves 85–90 addendum — current organization execution — 27 December 2026
+
+### Wave 85 — root/nested mirror drift revalidation
+
+Complete recursive trees (`truncated=false`) compared the 26 December pair snapshot `2636e25cd056fae8374cdc1436a7d27d259307cb` with main at `c1d23c5511caec7cf404f35108e0995652d15037`: 357/357 nested paths have root counterparts; all nested mirror hashes are unchanged; 123 paired root blobs changed and 234 remain unchanged. Current raw equality is 3 identical / 354 different. The 123 changed root rows require semantic review; no nested content is to be restored or overwritten.
+
+### Wave 86 — changed-root navigation and syntax sample
+
+Fetched all 19 canonical-root Markdown files whose blob hashes changed relative to inventory tree `bd8960057dc9262d8dc0d8453eda94e471ecba26`. Across these files, 655 wiki-link occurrences resolved with zero unresolved or ambiguous targets. No embeds, heading anchors, block references or local Markdown destinations were detected in this sample; no YAML frontmatter openers were present. Explicit vault-root paths take precedence over basename fallback. This is not a whole-corpus pass.
+
+### Wave 87 — representative semantic mirror review
+
+Seven paired documents spanning Vault Home, API Contracts, Architecture/decision governance, Art, Products and Research were compared. Observed intentional root-side project identity/navigation changes, scope updates and correction of a historical match-structure approval claim to pending owner-decision status. Two sampled current-root paths had no same-path nested counterpart. This is a representative sample, not closure of the 123-row queue.
+
+### Wave 88 — template and metadata census
+
+The Knowledge Document Template defines inline identity fields for substantive knowledge/design/architecture/research/policy/decision documents; YAML frontmatter is not required. In the 19-document changed-root sample, 0/19 had YAML frontmatter; literal labels found were Scope 7/19, Status 11/19 and Authority 7/19. Other template fields were not found under exact spellings. The sample mixes navigation, governance, audit, handoff and substantive types; counts are a classification queue, not a universal failure. Classify document role and define type-specific minimum metadata before proposing edits.
+
+### Wave 89 — tracked Obsidian-native and asset inventory
+
+At `c1d23c5511caec7cf404f35108e0995652d15037`, the 674 canonical-root blobs included 576 Markdown, 3 JSON, 19 Luau, 38 Lua and 38 SVG files. No tracked `.obsidian/` paths, `.canvas` files or filename-matched license/attribution files were found. No tracked raster image, audio, video, PDF, ZIP, Blender, FBX, OBJ or Roblox model binaries were present. This is a Git-tracked inventory only; live Obsidian configuration, canvases, ignored/untracked files and attachments remain unverified. Missing license files are an evidence gap, not proof of unlicensed assets. SVGs remain concept artifacts.
+
+### Wave 90 — latest-main delta validation
+
+Main advanced to `b7699add92e518bc4e0e38c8a1855cd504602610`, which records API Contracts mirror revalidation and changes five root documents (Vault Home, pair inventory, closure audit, organization workboard and Portfolio Dashboard). All five were fetched at the new HEAD; 228 wiki-link occurrences were checked with zero unresolved or ambiguous targets, zero embeds/anchors/blocks, zero local Markdown destinations and zero YAML-frontmatter openers. The tree remains 1,104 entries / 1,031 blobs (674 root, 357 nested).
+
+The API mirror lane now has 39/123 changed root-side pairs revalidated; 84 remain across Architecture (32), Research (21), Products (19), numbered/root folders (5), and Art/Audio/Code/Design/Games/Shared Systems (7). This does not close the 84-row semantic queue or full-corpus integrity gates.
