@@ -1,0 +1,33 @@
+{
+  "name": "RuinedSeason-Tests",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "RuinedSeasonServices": {
+        "$path": "src/server/Services"
+      },
+      "Tests": {
+        "$className": "Folder",
+        "MatchmakingPolicyTest": {
+          "$path": "tests/MatchmakingPolicyTest.server.lua"
+        },
+        "MatchmakingQueueRepositoryTest": {
+          "$path": "tests/MatchmakingQueueRepositoryTest.server.lua"
+        },
+        "MatchmakingQueueWorkerTest": {
+          "$path": "tests/MatchmakingQueueWorkerTest.server.lua"
+        },
+        "MatchmakingQueueDispatchServiceTest": {
+          "$path": "tests/MatchmakingQueueDispatchServiceTest.server.lua"
+        },
+        "RoleServiceFrozenAssignmentsTest": {
+          "$path": "tests/RoleServiceFrozenAssignmentsTest.server.lua"
+        },
+        "MatchArrivalRecordAdapterTest": {
+          "$path": "tests/MatchArrivalRecordAdapterTest.server.lua"
+        }
+      }
+    }
+  }
+}
