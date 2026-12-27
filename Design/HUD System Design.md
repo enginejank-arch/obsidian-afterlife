@@ -1,4 +1,4 @@
-# AFTERLIFE — HUD System Design
+# Ruined Season — HUD System Design (Historical Proposal)
 
 > **Lifecycle:** Earlier broad HUD proposal retained as supporting context. For current screen/state authority use [[Design/Client/AFTERLIFE HUD Design System and Screen Concepts]] and [[Design/Client/AFTERLIFE HUD Screen Concepts Expansion]]; for overall UI grammar use [[Design/Client/AFTERLIFE UI Design System and Screen Concepts]].
 
