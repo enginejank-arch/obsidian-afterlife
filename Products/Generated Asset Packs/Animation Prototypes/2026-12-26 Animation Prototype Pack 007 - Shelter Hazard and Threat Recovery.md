@@ -1,4 +1,4 @@
-# AFTERLIFE — Animation Prototype Pack 007: Shelter, Hazard, and Threat Recovery
+# Ruined Season — Animation Prototype Pack 007: Shelter, Hazard, and Threat Recovery
 
 **Created:** 26 December 2026  
 **Status:** Three original animated SVG concept studies saved to the vault. Design-only; not rigged, imported, tested, approved, or runtime-verified.  
@@ -46,7 +46,7 @@ Rig targets, approved state keys, blend values, exact durations, and owners rema
 
 ## Evidence and limits
 
-Concept priorities derive from [[AFTERLIFE Animation Idea Library and Production Blueprint]], [[2026-12-26 AFTERLIFE Animation Failure-State and Interruption Atlas]], and [[2026-12-26 AFTERLIFE Animation Performance LOD and Crowd Readability Plan]]. The studies are editorial prototypes, not proven retention drivers. No runtime, rig, network, Studio, or human playtest evidence is claimed.
+Concept priorities derive from [[Ruined Season Animation Idea Library and Production Blueprint]], [[2026-12-26 Ruined Season Animation Failure-State and Interruption Atlas]], and [[2026-12-26 Ruined Season Animation Performance LOD and Crowd Readability Plan]]. The studies are editorial prototypes, not proven retention drivers. No runtime, rig, network, Studio, or human playtest evidence is claimed.
 
 ## Next vault work
 
