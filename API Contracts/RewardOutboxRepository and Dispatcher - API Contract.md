@@ -1,4 +1,4 @@
-# AFTERLIFE — RewardOutboxRepository and Dispatcher API Contract
+# Ruined Season — RewardOutboxRepository and Dispatcher API Contract
 
 **Version:** 1.0  
 **Status:** Future non-authoritative materialization alternative — not the V1 grant authority
