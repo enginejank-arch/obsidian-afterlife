@@ -2,7 +2,7 @@
 
 **Scope:** Project 001 — Ruined Season. These architecture notes, handoffs and source reconciliations are game-specific. They are not automatically the portfolio architecture for future games.
 
-Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - Shared Systems Registry]]. Use [[API Contracts/README - API Contracts]] for service interfaces, [[Ruined Season - Unified Knowledge Map]] for authority/truth status and [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] for the complete Project 001 specification route.
+Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - Shared Systems Registry]]. Use [[API Contracts/README - API Contracts]] for service interfaces, [[Development Intelligence/Portfolio Knowledge Map]] for authority/truth status and [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] for the complete Project 001 specification route.
 
 ## Canonical authority and conflict routing
 - [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]] — current proposed authority map, supersession register and cross-domain conflict resolutions.
@@ -82,4 +82,4 @@ Dated P0/P1/P2 records are immutable evidence snapshots or proposed resolutions.
 
 A static source reconciliation cannot claim a Studio run, test, playtest or deployment unless that evidence is explicitly recorded.
 
-Related: [[00 - Vault Home]] · [[Ruined Season - Project Dashboard]] · [[Games/Project 001 - Ruined Season/README - Project 001]] · [[API Contracts/README - API Contracts]] · [[Shared Systems/README - Shared Systems Registry]]
+Related: [[00 - Vault Home]] · [[Development Intelligence/Portfolio Dashboard]] · [[Games/Project 001 - Ruined Season/README - Project 001]] · [[API Contracts/README - API Contracts]] · [[Shared Systems/README - Shared Systems Registry]]
