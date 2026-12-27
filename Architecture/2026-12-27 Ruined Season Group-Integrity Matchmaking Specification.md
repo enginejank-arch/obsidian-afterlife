@@ -57,7 +57,7 @@ No optimization may violate a hard constraint. Group integrity does not cancel t
 Pure planner. Accepts trusted queued groups, eligible Forming matches and validated capacity. Produces a deterministic plan. It does not reserve, persist, transfer or assign roles.
 
 ### Reservation / Queue Orchestrator
-Revalidates group revision, membership, connectivity and match state; atomically reserves every member of selected groups; prevents double assignment; commits one idempotent allocation attempt. Partial group reservation is forbidden.
+Revalidates group revision, membership, connectivity and match state; atomically reserves every member of selected groups; prevents double assignment; commits one idempotent allocation attempt. Existing Forming match snapshots carry both UserIds and their committed GroupIds so group identity cannot be silently reused. Partial group reservation is forbidden.
 
 ### MatchBackend / MatchCoordinator
 Current transfer architecture is single-LobbyId. Multi-party allocation requires a versioned composite transfer record that retains every source group/lobby, source revision, GroupId, roster, and allocation identity. Preserve the legacy DataStore name/key/schema and avoid dual writers. Do not silently overload the current single-lobby record.
