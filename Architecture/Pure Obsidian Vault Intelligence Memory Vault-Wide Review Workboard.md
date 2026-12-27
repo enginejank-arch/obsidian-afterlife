@@ -1144,3 +1144,8 @@ Marked the 26 December Vault Index Coverage and Integrity Audit as a historical 
 Corrected mirror language across the research authority report, canonicalization register and ObsidianMultiSync reconciliation: 354/357 pairs differ at raw blob-hash level, but this does **not** prove semantic divergence. Differences may be line endings, BOM, whitespace, metadata or content. The separate 123 changed / 234 unchanged counts measure changes since an earlier snapshot and are not the same comparison axis. All 357 pairs remain preserved pending normalized comparison and dependency review.
 
 Current corpus-wide link/anchor/embed/attachment/metadata validation remains open. Targeted recent-document checks are not full-corpus closure.
+
+
+## Wave 118 — root-level snapshot classification
+
+Reviewed all 18 root-level Markdown paths. Current Vault Home and current master rules are preserved as current authorities; eight short paths are compatibility aliases; the remaining full historical documents are retained as dated snapshots or condensed archives. The complete path-by-path table is in [[Architecture/Root-Level Historical Snapshot Index]]. No root-level file was deleted, renamed or moved. Master rules were not edited.
