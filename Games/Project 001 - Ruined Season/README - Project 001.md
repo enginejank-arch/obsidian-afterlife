@@ -23,13 +23,14 @@ This is the canonical landing page for Ruined Season. The game is one independen
 ## Subject indexes
 - [[Games/Project 001 - Ruined Season/Design/README - Project 001 Design Index]]
 - [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] — five-map V1 scope, shared map requirements and individual map specifications
+- [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] — separate post-V1 threat/map candidates; does not expand V1
 - [[Games/Project 001 - Ruined Season/Architecture/README - Project 001 Architecture Index]]
 - [[Games/Project 001 - Ruined Season/API Contracts/README - Project 001 API Contract Index]]
 - [[Games/Project 001 - Ruined Season/Research/README - Project 001 Research Index]]
 - [[Games/Project 001 - Ruined Season/Production/README - Production Index]]
 
 ## Project boundary
-V1 content scope (OD-063) comprises five dedicated map/threat combinations: The Hollow Forest/Warden, Rookery Fairgrounds/Bellman and Ashglass Foundry/Breaker (monster survival); The Forgotten Valley/Tempest and Cinderline Ridge/Wildfire (disaster survival). Every map must support a match beginning with one Survivor and one human-controlled controller (OD-064). Larger match populations remain unresolved. See [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] for the current shared map contract. The project also covers the waiting room/lobby, resources, inventory, crafting, shelter, objectives, combat, individual escape, match results, rewards, progression, monetization, UI/HUD, audio, animation, art and operations.
+V1 content scope (OD-063) remains exactly five dedicated map/threat combinations: The Hollow Forest/Warden, Rookery Fairgrounds/Bellman and Ashglass Foundry/Breaker (Monster survival); The Forgotten Valley/Tempest and Cinderline Ridge/Wildfire (Disaster survival). Every map supports the 1 Survivor + 1 human Threat Controller minimum (OD-064). Standard matches are 2–12 participants with exactly one Threat Controller and 1–11 Survivors (OD-060); social Waiting Rooms are separately 1–24 members (OD-066). Whole-group integrity, intact 2/3-player parties and opt-in post-match continuation are governed by OD-065/067/068. See [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] for the V1 map contract and [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] for post-V1 candidates only. The project also covers the waiting room/lobby, resources, inventory, crafting, shelter, objectives, combat, individual escape, match results, rewards, progression, monetization, UI/HUD, audio, animation, art and operations.
 
 ## Source code
 The canonical source is [[Games/Project 001 - Ruined Season/Source Code/README]]. Runtime code and prototypes are separate. External repositories are derived export/sync targets, not authorities over the vault. Imported code is a static snapshot until tests and runtime evidence are recorded.
