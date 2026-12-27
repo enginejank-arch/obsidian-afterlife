@@ -1,4 +1,4 @@
-# AFTERLIFE — Creative Production & Code Index
+# Development Intelligence — Creative Production & Code Index
 
 **Scope:** portfolio-wide production taxonomy. Project-specific assets and prototypes remain game-scoped unless promoted to a shared pipeline or reusable asset standard.
 
@@ -9,10 +9,10 @@
 | Art and models | [[Art/README - Art and Models]] | Characters, creatures, environments, props, materials, VFX and model build specs |
 | Audio | [[Audio/README - Audio Design]] | Sound direction, cue grammar, adaptive soundscapes, accessibility |
 | Client experience | [[Design/Client/README - Client Experience]] | UI, HUD, screen states, navigation, input and accessibility |
-| Animation | [[Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]] | Clip families, state transitions, rig/asset standards and QA |
+| Animation | [[Research/2026-12-26 Development Intelligence Animation Asset Registry and Naming Standard]] | Clip families, state transitions, rig/asset standards and QA |
 | Products and asset packs | [[Products/README - Products]] | Product candidates, generated-asset briefs and validation |
-| Code prototypes | [[Code/README - Code Vault]] | Source-repository prototypes and lifecycle records; vault contains specifications and review indexes |
-| Game source | Project-specific source repository | Actual implementation, build configuration and tests |
+| Code prototypes | [[Code/README - Code Vault]] | Vault-held project prototypes, separated from runtime source and reusable patterns |
+| Game source | Project-specific Source Code folder inside the Obsidian vault | Canonical implementation, build configuration and tests |
 
 ## 2. Production lifecycle
 
@@ -36,14 +36,12 @@ Do not skip states. A written model brief is not a mesh; an animation storyboard
 - Shared assets require provenance, licensing, compatibility, performance budgets and explicit adoption.
 - A game may use a shared template and customize it through documented variants; do not force a universal style where the games need different identities.
 
-## 4. Code repository boundary
+## 4. Canonical code boundary
 
-- Knowledge/specifications: this vault.
-- Project 001 implementation: [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife).
-- Project 001 prototypes: [prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes).
-- Project 001 runtime source: [src](https://github.com/enginejank-arch/Afterlife/tree/main/src).
-
-Each future game declares its own source repository in its project home. Shared code should live in a genuinely shared package/repository only when ownership, versioning, deployment and consumer compatibility are defined.
+- Knowledge, specifications, decisions and canonical code: this Obsidian vault.
+- Project 001 implementation and prototypes: [[Games/Project 001 - Ruined Season/Source Code/README]].
+- External repositories: derived export/synchronization targets or historical import sources; they must not override vault code.
+- Each future game receives its own Source Code folder inside the vault. Shared code knowledge belongs in Development Intelligence; a shared implementation is created only when ownership, versioning, deployment and consumer compatibility are defined.
 
 ## 5. Required production metadata
 
@@ -55,4 +53,4 @@ Keep existing folder indexes as subject entry points. New portfolio-wide product
 
 
 ## Single code source
-The vault no longer stores duplicate Lua/Luau copies. Project 001 implementation and prototypes live in [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife). Vault code indexes link to the source repository; specifications and reviews remain here. Prototype presence is not runtime integration.
+The vault stores canonical Lua/Luau source for each project. Project 001 implementation and prototypes live in [[Games/Project 001 - Ruined Season/Source Code/README]]. External repositories are derived exports or historical snapshots. Prototype presence is not runtime integration.
