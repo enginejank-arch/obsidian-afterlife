@@ -35,16 +35,17 @@ It is the only module authorized to mutate lobby records.
 
 The service must follow the approved multiplayer configuration:
 
-Setting| Value
-Minimum players to start| 8
-Preferred match size| 10
-Maximum players| 12
-Threat players| 1
-Survivors| 7–11
+Setting| Approved target
+Minimum players to start| 2 (one Survivor + one human controller)
+Preferred match size| TBD
+Maximum players| TBD — scale-up required; no cap approved
+Minimum Survivors| 1
+Maximum Survivors| TBD
+Threat Controllers| At least 1 at match start; larger-roster count TBD
 
-A forming lobby may contain fewer than 8 players.
+A forming lobby may contain fewer than 2 players.
 
-A match cannot start until at least 8 eligible players are present.
+A match cannot start until at least two eligible players are present and the minimum role composition can be satisfied. Larger-roster role distribution must follow separately approved policy.
 
 ---
 
