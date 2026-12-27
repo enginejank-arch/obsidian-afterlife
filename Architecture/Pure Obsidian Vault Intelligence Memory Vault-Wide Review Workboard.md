@@ -509,3 +509,13 @@ The changed Code Audio index, Art model catalog and canonical Audio review were 
 - Findings SA-058–SA-065 are evidence records, not approvals. The full 41-document caller/tuple/source matrix, exact constructor and call-site crosswalk, return/retry semantics, and per-contract metadata review remain open.
 
 **Next:** resolve the canonical project-name discrepancy against the actual Obsidian vault; then complete the API caller/tuple matrix and design/product lifecycle review. Do not mark the audit complete until the full vault tree and local Obsidian state are available and checked.
+
+
+### Finding SA-066 — PlayerDataService does not satisfy the proposed fenced lease / ordered mutation protocol
+
+- **Severity:** P0 — persistent player-data integrity and recovery gap; no source change made.
+- **Evidence:** current `PlayerDataService.lua` persists `SessionLock.JobId + ExpiresAt` only. It has no durable LeaseToken or LeaseGeneration; `_updateOwnedSession` captures `now` before entering/yielding through UpdateAsync; no per-UserId FIFO command queue exists; `GrantRewardTransaction` recognizes an existing transaction by ID/type but does not compare a canonical grant fingerprint; `GrantPurchase` compares ProductId but not a canonical grant fingerprint. `ReleaseProfile` clears local profile/player maps even when durable release fails, and `Destroy` proceeds to clear local state after sequential release attempts without a coordinated drain.
+- **Contract evidence:** PlayerDataService revisions/addenda explicitly require JobId + unique LeaseToken + LeaseGeneration + AcquiredAt + ExpiresAt + ProtocolVersion, exact-session checks inside every mutation/renew/release, a per-UserId FIFO queue spanning all writes and cache publication, canonical fingerprints, and ShutdownCoordinator-owned drain/release.
+- **Risk:** an old same-server Player session/release can be confused with a later acquisition for the same UserId because durable ownership is identified only by JobId; a long-yielding UpdateAsync path can compare against a stale pre-call timestamp; an uncertain durable release can be locally forgotten; duplicate operation IDs with altered grant payloads are not consistently rejected as conflicts.
+- **Disposition:** the current source is materially behind the proposed contract. Do not treat profile lease fencing, ordered mutation, reward idempotency or shutdown release as complete. A controlled old-writer drain/compatibility barrier is required before deploying token-aware lease migration; no lease/queue/retry/deadline values were selected.
+
