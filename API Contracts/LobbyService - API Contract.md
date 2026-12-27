@@ -595,3 +595,18 @@ The current ReadinessPolicy is marked Provisional in MultiplayerConfig. It is no
 Current source implements in-memory lobby membership, host succession, invitations, readiness, map selection, StartToken locking, transfer marking and backend-confirmed completion. The contract must explicitly distinguish process-local CompleteTransfer idempotency from durable MatchBackend state. Most lobby mutations do not accept expected LobbyRevision; only CancelStart uses an exact expected revision. Invitations are keyed by target UserId, so a new invite replaces the prior invite; expiry cleanup is lazy. StartToken has no local expiry. PlayerRemoving during Transferring removes local membership while the durable frozen roster remains unchanged. Destroy is shutdown-only and does not reconstruct lobbies after process restart.
 
 Target contract follow-up: define optimistic concurrency for settings/readiness/map mutations, single-pending-invite semantics, stale token recovery, and local lobby loss after server restart. Do not claim lobby persistence exists.
+
+
+---
+
+## OD-064 minimum match-start requirement — 2026-12-27
+
+The source/contract behavior documented in earlier sections describes a legacy 8–12-player lobby policy. It remains an accurate description of the currently reviewed implementation, not the newly approved V1 product requirement.
+
+OD-064 requires every V1 map to support a match beginning with one Survivor and one human-controlled controller. Before runtime compliance can be claimed:
+- LobbyPolicy capacity/readiness and LobbyService start admission must accept the minimum 1+1 configuration.
+- MultiplayerConfig validation and any lobby UI/remote snapshots must express the revised population floor.
+- Match admission/transfer roster validation, RoleService assignment and MatchRuntime startup must accept one participant in each role without waiting for additional players.
+- Larger maximum population/role ratios remain unresolved under OD-060 and must not be guessed from legacy 8–12 constants.
+
+This contract addendum records the requirement and source delta; no LobbyPolicy/LobbyService source changes or tests were performed.
