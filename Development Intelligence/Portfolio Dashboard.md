@@ -16,9 +16,10 @@ The development portfolio is an expandable game-development portfolio and canoni
 
 ## 2. Project 001 — Ruined Season game identity
 
-Ruined Season (formerly Afterlife) is a Roblox asymmetric multiplayer survival-horror game. Its documented initial experiences are:
-- **The Forgotten Valley:** survivors face a player-controlled environmental disaster.
-- **The Hollow Forest:** survivors face a player-controlled monster, the Warden.
+Ruined Season (formerly Afterlife) is a Roblox asymmetric multiplayer survival-horror game. V1 contains five dedicated map/Threat combinations across two mechanically distinct pillars:
+- **Monster survival:** The Hollow Forest/Warden, Rookery Fairgrounds/Bellman and Ashglass Foundry/Breaker.
+- **Disaster survival:** The Forgotten Valley/Tempest and Cinderline Ridge/Wildfire.
+Every map must support a match starting with one Survivor and one human-controlled Threat Controller; OD-060 also requires scale-up to larger player populations, with maximum population and role distribution still to be specified.
 
 The shared experience emphasizes teamwork, readable counterplay, resource management, shelter/crafting, suspense and replayability. Exact player counts, match policies and win conditions are governed by current game specifications and owner decisions.
 
