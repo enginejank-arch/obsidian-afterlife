@@ -144,9 +144,9 @@ The vault's current design handoffs record important ownership gaps. These must 
 
 Related vault notes:
 - [[Ruined Season Animation Idea Library and Production Blueprint]]
-- [[Architecture/AFTERLIFE Combat State Individual Escape and Match Outcome Handoff]]
-- [[Architecture/AFTERLIFE Threat Ability Catalog and Counterplay Handoff]]
-- [[Architecture/AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff]]
+- [[Architecture/Ruined Season Combat State Individual Escape and Match Outcome Handoff]]
+- [[Architecture/Ruined Season Threat Ability Catalog and Counterplay Handoff]]
+- [[Architecture/Ruined Season Objective Interaction Adapter and Map Graph Design Handoff]]
 - [[API Contracts/ThreatService - API Contract]]
 - [[API Contracts/ObjectiveService - API Contract.]]
 
