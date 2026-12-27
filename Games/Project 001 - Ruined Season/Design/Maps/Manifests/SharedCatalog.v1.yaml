@@ -246,3 +246,76 @@ versionAndFairnessRules:
   - "One Survivor can acquire all required inputs sequentially in every map."
   - "Inventory ItemId, KitItemId, BuildableId and RecipeId are separate namespaces."
   - "A manifest with any unresolved required TBD value fails production compilation."
+
+
+additionalItemDefinitions:
+  - itemId: ITEM_CONCEALED_SHELTER_KIT
+    category: BuildableKit
+    status: candidate
+  - itemId: ITEM_NOISE_DAMPENING_SCREEN_KIT
+    category: BuildableKit
+    status: candidate
+  - itemId: ITEM_DECOY_EMITTER_KIT
+    category: BuildableKit
+    status: candidate
+  - itemId: ITEM_ROUTE_MARKER_KIT
+    category: BuildableKit
+    status: candidate
+  - itemId: ITEM_FLOOD_BARRIER_KIT
+    category: BuildableKit
+    status: candidate
+  - itemId: ITEM_REINFORCED_SHELTER_KIT
+    category: BuildableKit
+    status: candidate
+  - itemId: ITEM_SIGNAL_BEACON_KIT
+    category: BuildableKit
+    status: candidate
+  - itemId: ITEM_EMERGENCY_LIGHT_KIT
+    category: BuildableKit
+    status: candidate
+  - itemId: ITEM_DECOY_EMITTER_KIT
+    category: BuildableKit
+    status: candidate
+  - itemId: ITEM_HEAT_SHIELD_KIT
+    category: BuildableKit
+    status: proposed
+  - itemId: ITEM_REINFORCED_COVER_KIT
+    category: BuildableKit
+    status: proposed
+  - itemId: ITEM_FIREBREAK_BARRIER_KIT
+    category: BuildableKit
+    status: proposed
+  - itemId: ITEM_WATER_CACHE_KIT
+    category: BuildableKit
+    status: proposed
+  - itemId: ITEM_EMERGENCY_SHELTER_KIT
+    category: BuildableKit
+    status: proposed
+  - itemId: ITEM_ROUTE_BEACON_KIT
+    category: BuildableKit
+    status: proposed
+additionalRecipeDefinitions:
+  - recipeId: RECIPE_CONCEALED_SHELTER_KIT
+    outputItemId: ITEM_CONCEALED_SHELTER_KIT
+    inputs: TBD
+    status: candidate
+  - recipeId: RECIPE_NOISE_DAMPENING_SCREEN_KIT
+    outputItemId: ITEM_NOISE_DAMPENING_SCREEN_KIT
+    inputs: TBD
+    status: candidate
+  - recipeId: RECIPE_DECOY_EMITTER_KIT
+    outputItemId: ITEM_DECOY_EMITTER_KIT
+    inputs: TBD
+    status: candidate
+  - recipeId: RECIPE_ROUTE_MARKER_KIT
+    outputItemId: ITEM_ROUTE_MARKER_KIT
+    inputs: TBD
+    status: candidate
+  - recipeId: RECIPE_EMERGENCY_LIGHT_KIT
+    outputItemId: ITEM_EMERGENCY_LIGHT_KIT
+    inputs: TBD
+    status: candidate
+  - recipeId: RECIPE_REINFORCED_SHELTER_KIT
+    outputItemId: ITEM_REINFORCED_SHELTER_KIT
+    inputs: TBD
+    status: candidate
