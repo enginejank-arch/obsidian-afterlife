@@ -58,10 +58,10 @@ require = function(target)
 end
 
 local tests = {
-	"./MatchmakingPolicyTest .server",
-	"./MatchmakingQueueRepositoryTest .server",
-	"./MatchmakingQueueWorkerTest .server",
-	"./MatchmakingQueueDispatchServiceTest .server",
+	"./MatchmakingPolicyTest.server",
+	"./MatchmakingQueueRepositoryTest.server",
+	"./MatchmakingQueueWorkerTest.server",
+	"./MatchmakingQueueDispatchServiceTest.server",
 }
 for _, path in ipairs(tests) do
 	local ok, result = pcall(nativeRequire, path)
