@@ -130,3 +130,17 @@ All 94 current Research Markdown documents have document-level dispositions in [
 ## Wave 6 architecture ownership reconciliation
 
 SA-029 and SA-030 corrected the remaining stale RewardService-calculates-rewards wording in the broad Match Gameplay Integration contract and Inventory/Progression ownership table. Current target: RewardPolicy calculates the immutable RewardPlan during MatchResultsService finalization; MatchResultsRepository persists the immutable result aggregate and grant/return ledgers; RewardService delivers persisted grant obligations through PlayerDataService. No reward amounts, eligibility thresholds, or pending owner decisions were changed. See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]] and [[Architecture/AFTERLIFE Vault-Wide Review Workboard]].
+
+
+## Current owner-authority correction — 26 December 2026
+
+This document is retained as a historical dashboard snapshot and compatibility path. Its earlier statements that AFTERLIFE is the current project title or that `enginejank-arch/Afterlife` is the current source location are superseded.
+
+- **Current game title:** Ruined Season.
+- **Single source of truth:** the complete Obsidian vault.
+- **Canonical Project 001 source:** [[Games/Project 001 - Ruined Season/Source Code/README]] inside this vault.
+- **External repository:** `enginejank-arch/Afterlife` is the historical source-import baseline only; any future export is derived from the vault.
+- **Current dashboard:** [[Development Intelligence/Portfolio Dashboard]].
+- **Current project home:** [[Games/Project 001 - Ruined Season/README - Project 001]].
+
+Retain the preceding material for provenance. Do not use its former repository authority or project naming as current instructions.
