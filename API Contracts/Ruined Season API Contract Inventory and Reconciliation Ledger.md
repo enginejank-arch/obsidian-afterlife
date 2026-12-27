@@ -208,3 +208,8 @@ The 41 canonical API contract/addendum documents were checked for project-name c
 - **Contract:** `MapVoteService - API Contract.md` requires VoteId/VoteRevision and says stale delayed timers must not finalize a newer vote.
 - **Observed source:** StartVote stores no generation ID; WaitingRoomServer schedules a delayed callback that invokes FinalizeVote by LobbyId only. A new vote may replace the state after the old vote is finalized. If the old callback runs late, it can finalize the replacement vote early.
 - **Disposition:** P1 finding; contract describes the required direction, but source is not compliant. Add generation identity to the API, bind each timer to it, reject stale callbacks and test delayed callback ordering. No code change or owner policy decision made.
+
+
+## Wave 41 — API contract body terminology and legacy identifier separation
+
+A body-text pass over the 41 canonical API contracts updated 18 current project-name phrases/taglines from AFTERLIFE to Ruined Season. Historical import repository references and persistent identifiers such as `AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1`, `AFTERLIFE_MatchTransfers_v1`, and the `AfterlifeMaps` folder path were intentionally preserved as compatibility/provenance identifiers. The historical AFTERLIFE Art Direction Bible is explicitly described as a legacy reference, not current Ruined Season approval. No API signatures, storage keys, schemas, source code or behavior changed.
