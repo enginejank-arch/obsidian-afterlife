@@ -247,3 +247,8 @@ Canonical V1 handoff:
 6. Grant delivery state never changes the immutable result and does not block independent return-ledger progress.
 
 RewardPolicy remains a required but missing source dependency. Reward amounts, eligibility thresholds, disconnected-player policy and retention remain owner-pending. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+
+## Owner approval reconciliation — OD-012–OD-014 — 27 December 2026
+
+OD-012–OD-014 approve the reward ownership boundary: durable reward obligations survive disconnect; grants are applied under a valid profile lease using atomic profile-side GrantId/fingerprint idempotency; one MatchResultsRepository aggregate owns immutable Result, immutable RewardPlan, GrantDeliveryLedger and ReturnLedger; and return processing need not wait for every reward to be Applied once Result, complete RewardPlan and return obligations are durable. RewardPolicy calculation remains distinct from RewardService delivery. Product grant definitions, exact reward eligibility/amounts and retention parameters remain to be specified; do not infer them from these architecture approvals.
