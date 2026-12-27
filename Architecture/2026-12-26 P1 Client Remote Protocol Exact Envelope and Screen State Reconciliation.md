@@ -21,7 +21,7 @@ These remain design-only. Do not treat the presence of a contract or screen conc
 
 ## 2. Remote set and compatibility boundary
 
-Proposed ReplicatedStorage/AfterlifeRemotes:
+Proposed ReplicatedStorage/RuinedSeasonRemotes:
 - MatchIntent: RemoteEvent client → server.
 - MatchSnapshot: RemoteEvent server → client.
 - MatchNotification: RemoteEvent server → client; transient sanitized cues.
