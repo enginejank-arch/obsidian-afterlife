@@ -121,3 +121,16 @@ The ObsidianMultiSync merge introduced a nested `obsidian-afterlife/` folder con
 - `Always_follow_this_rule_no_matter_what.md` contains two additional truncated rule lines. They have been restored verbatim to the canonical master rules with provenance; no completion was inferred.
 
 Preserve all nine root-level files and the nested mirror. Do not delete, rename, move or merge them until the owner confirms the actual Obsidian vault root and whether the nested repository directory should be excluded from synchronization. See [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
+
+
+## Owner clarification: vault is the single source of truth
+
+**Owner direction, 2026-12-26:** the Obsidian vault is the single source of truth for portfolio knowledge, project requirements, decisions, canonical source code, research, assets and history. GitHub is the synchronization/version-control channel for the vault and may host derived exports. A successful update to the designated vault GitHub repository/branch is delivery proof for that sync path; GitHub is not an independent authority.
+
+### Canonical project source
+- Project 001 — Ruined Season canonical source code: [[Games/Project 001 - Ruined Season/Source Code/README]].
+- Runtime source and prototypes are stored in the vault under the project-specific Source Code folder.
+- The former enginejank-arch/Afterlife repository is the provenance source for the initial imported code snapshot and may be used as a derived export target. It must not override vault content.
+- Imported code snapshot provenance: source main commit c3ead1ce57277879550c4d96e1f05c16aef8cee3; 57 Lua/Luau files plus four supporting files.
+
+This owner clarification supersedes earlier sections of this register that identify an external project repository as canonical executable source. Historical records remain intact as evidence of the prior arrangement.
