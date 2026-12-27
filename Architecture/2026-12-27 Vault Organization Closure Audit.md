@@ -2,26 +2,26 @@
 
 **Status:** Active; structural baseline refreshed and one navigation defect corrected. **Vault organization is not yet certified complete.**
 **Authority:** canonical root of `enginejank-arch/obsidian-afterlife`, branch `main`.
-**Verified commit:** `cfc301765c2046011e96d36a306b93ce455be417`.
+**Latest verified main commit:** `81f921a18fc3c79054ff2259e707802da5dabf4c`.
 **Scope limitation:** GitHub-backed tracked tree only. Local Obsidian application state, ignored files, attachments excluded from Git, canvases, plugin configuration and sync exclusions were not inspected.
 
 ## 1. Current tracked inventory
 
 | Measure | Verified value |
 |---|---:|
-| Recursive tree entries | 1,093 |
-| Blob/file entries | 1,020 |
-| Root-level files | 663 |
+| Recursive tree entries | 1,103 |
+| Blob/file entries | 1,030 |
+| Root-level files | 673 |
 | Nested `obsidian-afterlife/` files | 357 |
 | Nested directory entries | 26 |
-| Root-level Markdown files | 565 |
+| Root-level Markdown files | 575 |
 | Root-level Lua files | 38 |
 | Root-level Luau files | 19 |
 | Root-level JSON files | 3 |
 | Root-level SVG files | 38 |
 | Root-level files without an extension | 47 |
 
-The tree contains 73 directory entries in total. Counts describe this exact commit and will change as the vault changes.
+The tree contains 73 directory entries in total (47 root-level and 26 nested-mirror directories). The 673 root-level files comprise 575 Markdown, 38 Lua, 19 Luau, 3 JSON and 38 SVG files. Counts describe this exact commit and will change as the vault changes.
 
 ## 2. Root/nested mirror reconciliation
 
@@ -65,7 +65,7 @@ The canonical [[00 - Vault Home]] reading order listed the canonicalization/life
 ## 6. Remaining closure work — ordered
 
 ### P0 — Complete the structural inventory
-1. Reconcile all 565 root Markdown files against canonical domain indexes; identify unindexed files and stale index entries.
+1. Reconcile all 575 root Markdown files against canonical domain indexes; identify unindexed files and stale index entries.
 2. Run a fresh whole-root Obsidian wiki-link scan, including aliases, headings and block anchors.
 3. Run a fresh ordinary Markdown local-path and embed scan for images, PDFs, audio, video and attachments.
 4. Validate YAML frontmatter, JSON manifests, templates, file/folder naming and case-sensitive path consistency.
@@ -94,9 +94,9 @@ The canonical [[00 - Vault Home]] reading order listed the canonicalization/life
 
 ## 8. Current disposition
 
-**Completed in this pass:** refreshed tracked inventory; verified 357/357 mirror path counterparts and existing pair dispositions; identified one exact duplicate-content pair for review; corrected the duplicate Vault Home reading-order entry; updated dashboard and workboard; created this audit record.
+**Completed to date (latest verified main 81f921a18fc3c79054ff2259e707802da5dabf4c):** structural directory index coverage is 41/41; all 357 nested mirror paths have root counterparts with recorded pair dispositions; one exact duplicate-content pair is classified and preserved; 11 root-level basename collision groups / 25 files are registered; compatibility indexes and domain navigation have been added across Architecture, API Contracts, Products, Generated Asset Packs, Games, Art, Audio and Design. Targeted link-path checks across the 24 high-priority documents examined in the current continuation found zero missing or ambiguous targets. The complete 575-document link/anchor/embed/attachment/metadata corpus scan has not been completed.
 
-**Still open:** all remaining P0–P2 closure work above. No files were deleted or moved in this pass.
+**Still open:** full-corpus link and anchor validation; Markdown and attachment reference validation; metadata/frontmatter and manifest consistency; semantic duplicate/authority review; asset rights/provenance and import-state validation; direct local Obsidian inspection and sync verification. No source assets or historical records were deleted or moved.
 
 
 ## Wave 48 addendum — index coverage correction — 27 December 2026
