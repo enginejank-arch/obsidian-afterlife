@@ -15,6 +15,11 @@ Source companion: [Research/62 — December 2026 Roblox Horror Competitor Snapsh
 
 ## Ruined Season implications
 
-Prioritize visible team contribution, voice-independent communication, readable threat telegraphs, party continuity, first-match onboarding and cosmetic expression. Differentiate with the two-map design rather than copying a single competitor loop.
+Prioritize visible team contribution, voice-independent communication, readable threat telegraphs, party continuity, first-match onboarding and cosmetic expression. Differentiate with the five-map/two-pillar design rather than copying a single competitor loop. OD-063 establishes three embodied hunter maps and two environment-controller maps; OD-064 makes 1v1 the minimum supported configuration. Balance and player preference remain unvalidated.
 
 Do not infer competitor D1/D7/D30 retention, payer conversion or revenue from visits, favorites or public concurrency. The Top 50 evidence audit remains incomplete.
+
+
+## Owner scope update — 2026-12-27
+
+This snapshot was written against the earlier two-map premise. OD-063 now approves five V1 map/threat combinations across monster and disaster survival. OD-064 requires one Survivor plus one human controller as the minimum start on every map. The older two-map references in this snapshot are historical context, not the current content roster. See [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]].
