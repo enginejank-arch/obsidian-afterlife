@@ -568,7 +568,7 @@ Important: This document defines the intended API. It does not claim that LobbyS
 
 ---
 
-AFTERLIFE — Multiplayer Foundation
+Ruined Season — Multiplayer Foundation
 
 ---
 
