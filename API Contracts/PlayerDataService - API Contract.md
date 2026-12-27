@@ -308,7 +308,7 @@ PlayerProfileSessionService is a lifecycle adapter only. It calls PlayerDataServ
 
 ## Source reconciliation addendum — 2026-12-26 (P0-J)
 
-Static source alignment: the current module uses JobId + ExpiresAt only, has no distributed LeaseToken/LeaseGeneration, no per-user FIFO command queue, and does not fence cache publication by committed revision. Reward/spend idempotency does not consistently compare canonical payload fingerprints. ReleaseProfile and Destroy can clear local state after a failed durable release.
+Static source alignment: the current module uses JobId + ExpiresAt only, has no distributed LeaseToken/LeaseGeneration, no per-user FIFO command queue, and does not fence cache publication by committed revision. `RenewSession` checks JobId but does not reject an expired ExpiresAt; `LoadProfile` and `_updateOwnedSession` capture `now` before the yielding UpdateAsync/retry path. Reward/spend idempotency does not consistently compare canonical payload fingerprints. ReleaseProfile and Destroy can clear local state after a failed durable release.
 
 Contract requirement for the next revision:
 - Lease claim atomically increments LeaseGeneration and issues an opaque LeaseToken.
