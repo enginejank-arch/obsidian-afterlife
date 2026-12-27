@@ -1,4 +1,4 @@
-# AFTERLIFE — ThreatService API Contract
+# Ruined Season — ThreatService API Contract
 
 **Version:** 1.0  
 **Status:** Proposed contract — implementation pending  
