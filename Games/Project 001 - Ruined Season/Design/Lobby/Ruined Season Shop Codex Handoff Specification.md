@@ -236,9 +236,9 @@ Codex must not merge, publish, enable commerce, create Creator Hub products, or 
 - The active ShopController now creates `PlayerGui.AfterlifeShop.OpenShopRequest`, a client-local BindableEvent. Lobby composition may fire it to open the existing panel; it carries no purchase or server authority.
 - The prototype LobbyScreen uses injected `actions.onShop` when available, otherwise it binds to that event if the shop controller is present. It does not create another shop panel.
 - `default.project.json` maps `ReplicatedStorage.ShopPreviewAssets` as the approved local preview asset folder.
-- Each optional 3D preview is a Model named by exact stable CosmeticId. The client clones it into a local ViewportFrame/WorldModel, removes Script/LocalScript descendants, anchors parts, disables collision/touch/query where available, and renders it with a local camera. The clone never enters Workspace or the player's character.
-- Preview priority: local 3D Model, then approved catalog image, then explicit unavailable placeholder.
-- This is static 3D preview, not character try-on. No approved preview models or compatible rig/accessory assets currently exist; character try-on remains blocked pending asset approval and attachment/cleanup QA.
+- Each optional preview is a Model or Accessory named by exact stable CosmeticId. The client clones it into a local ViewportFrame/WorldModel, removes scripts and interactive descendants, anchors parts, disables collision/touch/query where available, and renders it with a local camera. Model assets provide static 3D previews. Accessory assets may be attached to a sanitized clone of the local avatar only when the catalog declares Survivor compatibility and a matching Attachment exists. The live avatar is never changed.
+- Preview priority: eligible local Model/Accessory, then approved catalog image, then explicit unavailable placeholder.
+- Accessory try-on is preview-only and never equips or writes inventory/profile state. Full outfit replacement, Threat rig try-on, and emote animation preview are not implemented. No approved preview Models or Accessories currently exist.
 - The prototype LobbyScreen is still excluded from active Rojo runtime mappings and no production lobby composition root is present in the active runtime tree. The live persistent Shop button and physical counter remain active entry points. Do not claim production lobby ScreenRouter integration complete.
 - Source change commit on Afterlife integration branch: `3ad584664c6a16c340268a5546ef7bc6cf4ea017` (preview and navigation bridge), followed by prototype/project-map/documentation commits.
 
@@ -246,3 +246,8 @@ Codex must not merge, publish, enable commerce, create Creator Hub products, or 
 ### Preview asset authoring contract
 
 The detailed authoring and QA contract is maintained in Afterlife `Design/ShopPreviewAssetAuthoring.md`. It defines the `ReplicatedStorage.ShopPreviewAssets` folder, exact CosmeticId naming, supported Model and Accessory forms, rig/attachment requirements, safety boundaries, approval packet and QA checklist. The folder is mapped but currently contains no approved preview assets.
+
+
+### Preview capability correction — 27 December 2026
+
+The Afterlife implementation now includes local Survivor-compatible Accessory try-on in addition to static Model previews. The Accessory is applied only to a cloned local avatar after matching an Attachment; the live avatar and all server/profile state remain unchanged. This does not provide full outfit replacement or Threat rig try-on. The detailed canonical authoring and QA guide is [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]].
