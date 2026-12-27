@@ -116,14 +116,14 @@ Marks the store wrapper unavailable. It does not erase per-user history.
 
 RoleService constructor requires HistoryStore (not PlayerDataService) in current source.
 
-RoleService source currently validates exact connected Player instances, unique UserIds and an 8–12 roster-size bound. This is an observed implementation constraint, not an owner-approved participant count; OD-060 leaves match size, team/role distribution and threat count Pending.
+RoleService source currently validates exact connected Player instances, unique UserIds and an 8–12 roster-size bound. This is an observed implementation constraint, not an owner-approved participant count; OD-060 now approves the 1+1 minimum and scale-up direction. Maximum population, Survivor/controller ratio and additional-controller policy remain unspecified; legacy 8–12 and one-threat source values are not approved scale-up limits.
 - maps ForgottenValley to DisasterController and HollowForest to Warden;
 - ranks NeverThreat first, then oldest LastThreatAt, then longest WaitingSince;
 - uses Random to break equal-priority ties;
 - calls RoleHistoryStore.CommitSelection with expected per-user Version;
 - commits in-memory assignments only after persistent fairness selection succeeds.
 
-The exact map-specific role names and fairness policy still require owner approval even though they are committed source behavior. The one-player-controlled-threat selection model and 8–12 roster guard are also source-level constraints only; neither is an approved Ruined Season match-structure decision. OD-060 remains Pending.
+The exact map-specific role names and fairness policy still require owner approval even though they are committed source behavior. The one-player-controlled-threat selection model and 8–12 roster guard are also source-level constraints only; neither is an approved Ruined Season match-structure decision. OD-060 is Approved for the 1+1 floor and scale-up direction; exact population and role parameters remain TBD.
 
 ## 7. Concurrency and failure semantics
 
