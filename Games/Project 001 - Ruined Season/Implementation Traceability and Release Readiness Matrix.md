@@ -36,7 +36,11 @@ A document, prototype or code file does not prove integration. A source module d
 | Audio and UI experiments | 28 audio and 8 UI prototype modules under `prototypes/` | Prototype only | Review dependencies, event wiring, performance/accessibility and asset licensing; do not count as runtime implementation |
 | Analytics and live operations | Research and instrumentation specifications in vault | Design/research only | Implement first-party events, cohort definitions, incident/rollback/privacy/operations procedures and verify in a live test environment |
 
-## Critical architecture findings
+## Detailed source/API/caller evidence
+
+See [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]] for the 41-contract/21-runtime-file mapping, caller graph, constructor alignment, source-level gaps and regression-test requirements. This matrix remains the concise feature/release view; the crosswalk is the detailed static evidence view.
+
+
 
 ### 1. MatchPlace is not composed end-to-end
 The MatchPlace bootstrap currently creates backend, profile, monetization and arrival services. It does not create the match gameplay dependency graph. The existing MatchRuntimeService requires MatchArrivalService, ProfileSessionService and MatchService, but is not wired into the bootstrap. As a result, durable arrival admission and profile load do not demonstrate that the match is initialized or started.
