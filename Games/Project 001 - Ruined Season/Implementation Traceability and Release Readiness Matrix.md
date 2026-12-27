@@ -335,3 +335,14 @@ No Luau parser, automated test suite, Roblox Studio session, live server, playte
 The source catalog now contains 18 stable internal Draft CosmeticIds aligned to the proposed assortment (3 Survivor outfits, 5 Threat variants, 4 emotes, 6 profile banners). All are `Status = Draft`, have no platform product IDs and are omitted from player snapshots. `CommerceEnabled=false` remains a hard gate.
 
 ShopService now maps a cosmetic to a permanent pass only when the server GamePassCatalog entry names the exact same CosmeticId. It derives ownership through `GetPassOwnershipAsync().Owned`; temporary `Active` trial access is never treated as owned. A profile equip mutation may accept a verified external entitlement only after this server-side check. No live pass or product is configured.
+
+
+## Implementation branch update — 27 December 2026
+
+| Workstream | Canonical source changes on `codex/rs-matchmaking-matchplace-implementation-v4` | Current evidence | Remaining blockers |
+|---|---|---|---|
+| Social lobby / standard match population | `MultiplayerConfig.lua`, `LobbyPolicy.lua` | Separate configured bounds: social lobby 1–24; standard match 2–12; target 12; fill window 30 seconds. Lobby membership validation now uses the social capacity ceiling. | Queue formation and roster locking are not integrated; legacy StartLobby still operates on a whole-lobby snapshot. |
+| Party-preserving roster policy | `MatchmakingPolicy.lua`; `tests/MatchmakingPolicyTest.server.lua` and `test.project.json` | Pure deterministic first-fit packing selects whole tickets only, never exceeds 12, launches a full roster immediately and permits underfilled launch after 30 seconds with at least 2. isolated executable self-tests authored. | No durable global queue, party membership service, cross-server reservation/fencing, dispatch outbox, recovery worker, role-eligibility validation or transfer integration. Tests not executed. |
+| MatchPlace pre-start roster loss | `MatchRuntimeService.lua` | Pre-start departure/missing-player guard, cancellation gate before StartMatch, `RosterInvalidated` event and startup status snapshot. | Bootstrap still does not construct/start runtime; durable abort result, return ledger/coordinator, policies and full readiness graph absent. Tests not executed. |
+
+**Verification status:** source edits are committed to the implementation branch only. No Luau parser, automated test execution, Roblox Studio session, live multiplayer run, publishing or deployment has been performed. No workstream is marked complete or runtime-verified.
