@@ -1605,3 +1605,12 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Created [[Products/Generated Asset Packs/Legacy Compatibility Index]] with all 40 old-path → canonical-path pairs. Canonical destinations were generated from the current tree and checked for exact path existence.
 - Updated [[Products/Generated Asset Packs/README - Generated Asset Packs]] to surface the compatibility index.
 - No pack content, SVG source, licensing state, asset ID or runtime status changed. All legacy paths remain preserved.
+
+
+## Wave 54 — Products legacy-path index — 27 December 2026
+
+- Reconciled the Products root folder: **112 Markdown documents** across the Products home, canonical product authorities, generated asset packs and compatibility paths.
+- Identified **seven former AFTERLIFE product/production compatibility stubs** outside the Generated Asset Packs subfolder. Their canonical Ruined Season counterparts all exist in the tracked tree.
+- Created [[Products/Legacy Compatibility Index]] and linked it from [[Products/README - Products]].
+- The separate Generated Asset Packs folder retains its own 40-entry legacy compatibility index.
+- No product specification, proposal, asset brief, SVG, license state, monetization state or asset integration state was changed.
