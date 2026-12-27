@@ -1,4 +1,4 @@
-# AFTERLIFE — InventoryService Atomic Transaction Addendum
+# Ruined Season — InventoryService Atomic Transaction Addendum
 
 **Applies to:** InventoryService API Contract 1.0  
 **Proposed revision:** 1.1  
