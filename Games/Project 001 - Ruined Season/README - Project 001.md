@@ -55,3 +55,9 @@ Ruined Season may contribute lessons to [[Development Intelligence/Transferabili
 - [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]] — portfolio and project filing rules, authority hierarchy, preservation rules and completion criteria.
 - [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] — controlling map of each subject's current authority and staged migration state.
 - Root-level subject domains still contain canonical working material for some areas. Migrate only in bounded, validated waves; do not copy or move a subject merely to make the folder look complete.
+
+## Latest deep research and design expansion
+
+- [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — portfolio and Ruined Season research synthesis.
+- [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]] — creative expansion proposal, not approved specification.
+- [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Operating System and Research Standards]] — portfolio intelligence capture, evidence and reuse rules.
