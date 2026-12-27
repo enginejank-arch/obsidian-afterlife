@@ -86,3 +86,12 @@ OD-065 requires one Monster or Disaster threat controller plus at least one Surv
 ## OD-066 multiplayer population bounds
 
 Waiting-room lobbies accept 1–24 players. A single match accepts 2–12 players. Each match has exactly one human-controlled Monster or Disaster threat controller and assigns every other participant as a Survivor; the maximum composition is 1 threat + 11 Survivors. Do not use lobby maximum as match maximum. OD-066 supersedes OD-065's inferred 24-player match ceiling.
+
+
+## OD-067/OD-068 party matchmaking and session continuity — 27 December 2026
+
+The canonical source now includes the pure, side-effect-free PartyMatchmakingPolicy.lua kernel. It validates party rosters, public/backfill candidate state, unique UserIds, Threat consistency, whole-party capacity and reserved Threat capacity for forming matches. Candidate selection preserves the queue order supplied by its caller and does not invent MMR, region, map or paid-priority policy.
+
+Source inventory after this addition: 59 Lua/Luau files total (23 runtime modules and 36 prototypes), plus 3 JSON metadata files.
+
+**Not implemented by this policy kernel:** PartyService, durable cross-server queue repository, PartyMatchmakingService, atomic placement claims, MatchAdmissionService, live active-match backfill, MatchContinuationService, or MatchResultsRepository integration. These remain explicit implementation work. No Luau parser, unit tests, Studio session or live multi-server verification was run.
