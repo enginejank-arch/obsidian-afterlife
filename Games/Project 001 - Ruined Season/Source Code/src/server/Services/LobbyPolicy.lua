@@ -4,10 +4,12 @@
 
 local LobbyPolicy = {}
 
-LobbyPolicy.MIN_PLAYERS = 8
-LobbyPolicy.PREFERRED_PLAYERS = 10
-LobbyPolicy.MAX_PLAYERS = 12
-LobbyPolicy.MIN_CAPACITY = 8
+-- OD-060/OD-064 approve a two-player floor: one Survivor + one
+-- human-controlled Threat Controller. Preferred/max values remain provisional.
+LobbyPolicy.MIN_PLAYERS = 2
+LobbyPolicy.PREFERRED_PLAYERS = 10 -- PROVISIONAL; final target remains TBD.
+LobbyPolicy.MAX_PLAYERS = 12 -- PROVISIONAL technical ceiling; final maximum remains TBD.
+LobbyPolicy.MIN_CAPACITY = 2
 LobbyPolicy.MAX_CAPACITY = 12
 LobbyPolicy.THREAT_COUNT = 1
 
