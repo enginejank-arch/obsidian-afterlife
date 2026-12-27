@@ -1,0 +1,248 @@
+schemaVersion: 1
+catalogStatus: design-only
+runtimeReady: false
+catalogId: RS_V1_SHARED_MAP_CATALOG
+catalogVersion: TBD
+sourceAuthority: "Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio.md"
+unresolvedRequiredValues:
+  - catalog version and definition versions
+  - all item stack limits, weights, inventory caps, metadata schemas and use effects
+  - recipe input quantities, outputs, craft timing, caps and stations
+  - resource counts, yield, respawn, claim and interaction profiles
+  - buildable footprints, health, placement bounds, repair costs, protection profiles and limits
+  - approved map-specific item ownership and all asset/provenance/rights references
+identifierRules:
+  ItemId: "Inventory definition only"
+  KitItemId: "Inventory item consumed to place one structure"
+  BuildableId: "World structure definition only"
+  RecipeId: "Atomic recipe that produces ItemId or KitItemId"
+  ResourceId: "Server-owned resource node definition"
+  AbilityId: "Server-owned controller ability definition"
+  noIdentifierOverload: true
+sharedItems:
+  - itemId: ITEM_WOOD
+    category: Material
+    status: candidate
+  - itemId: ITEM_SCRAP
+    category: Material
+    status: candidate
+  - itemId: ITEM_METAL
+    category: Material
+    status: candidate
+  - itemId: ITEM_CLOTH
+    category: Material
+    status: candidate
+  - itemId: ITEM_FOOD
+    category: Supply
+    status: candidate
+  - itemId: ITEM_MEDICAL_SUPPLY
+    category: Supply
+    status: candidate
+  - itemId: ITEM_ELECTRICAL_COMPONENT
+    category: Material
+    status: candidate
+  - itemId: ITEM_FUEL_CELL
+    category: Supply
+    status: candidate
+  - itemId: ITEM_REPAIR_KIT
+    category: Tool
+    status: candidate
+  - itemId: ITEM_FIELD_MEDKIT
+    category: Consumable
+    status: candidate
+  - itemId: ITEM_BACKUP_BATTERY
+    category: Utility
+    status: candidate
+mapSpecificItems:
+  - itemId: ITEM_RESEARCH_SAMPLE
+    mapId: HollowForest
+    category: Collectible
+    status: proposed
+    gatesExtraction: false
+  - itemId: ITEM_NOISE_DECOY
+    mapId: HollowForest
+    category: Utility
+    status: proposed
+    unresolved: "Separate this consumable from any placeable decoy-emitter kit."
+  - itemId: ITEM_FACILITY_COMPONENT
+    mapId: HollowForest
+    category: Material
+    status: proposed
+    unresolved: "Resolve the older KIT_FACILITY_COMPONENT category collision before content lock."
+  - itemId: ITEM_PORTABLE_WORKLIGHT_KIT
+    mapId: RookeryFairgrounds
+    category: BuildableKit
+    status: proposed
+  - itemId: ITEM_NOISE_MASKING_KIT
+    mapId: RookeryFairgrounds
+    category: BuildableKit
+    status: proposed
+  - itemId: ITEM_HEAT_SHIELD_KIT
+    mapId: AshglassFoundry
+    category: BuildableKit
+    status: proposed
+  - itemId: ITEM_REINFORCED_COVER_KIT
+    mapId: AshglassFoundry
+    category: BuildableKit
+    status: proposed
+  - itemId: ITEM_WATER_CANISTER
+    mapId: CinderlineRidge
+    category: Supply
+    status: proposed
+  - itemId: ITEM_FIRE_SUPPRESSION_KIT
+    mapId: CinderlineRidge
+    category: Tool
+    status: proposed
+buildables:
+  - buildableId: BUILDABLE_CONCEALED_SHELTER
+    kitItemId: ITEM_CONCEALED_SHELTER_KIT
+    recipeId: RECIPE_CONCEALED_SHELTER_KIT
+    allowedMaps: [HollowForest]
+    status: candidate
+  - buildableId: BUILDABLE_NOISE_DAMPENING_SCREEN
+    kitItemId: ITEM_NOISE_DAMPENING_SCREEN_KIT
+    recipeId: RECIPE_NOISE_DAMPENING_SCREEN_KIT
+    allowedMaps: [HollowForest]
+    status: candidate
+  - buildableId: BUILDABLE_DECOY_EMITTER
+    kitItemId: ITEM_DECOY_EMITTER_KIT
+    recipeId: RECIPE_DECOY_EMITTER_KIT
+    allowedMaps: [HollowForest]
+    status: candidate
+  - buildableId: BUILDABLE_ROUTE_MARKER
+    kitItemId: ITEM_ROUTE_MARKER_KIT
+    recipeId: RECIPE_ROUTE_MARKER_KIT
+    allowedMaps: [HollowForest]
+    status: candidate
+  - buildableId: BUILDABLE_FLOOD_BARRIER
+    kitItemId: ITEM_FLOOD_BARRIER_KIT
+    recipeId: RECIPE_FLOOD_BARRIER_KIT
+    allowedMaps: [ForgottenValley]
+    status: candidate
+  - buildableId: BUILDABLE_REINFORCED_SHELTER
+    kitItemId: ITEM_REINFORCED_SHELTER_KIT
+    recipeId: RECIPE_REINFORCED_SHELTER_KIT
+    allowedMaps: [ForgottenValley]
+    status: candidate
+  - buildableId: BUILDABLE_SIGNAL_BEACON
+    kitItemId: ITEM_SIGNAL_BEACON_KIT
+    recipeId: RECIPE_SIGNAL_BEACON_KIT
+    allowedMaps: [ForgottenValley]
+    status: candidate
+  - buildableId: BUILDABLE_EMERGENCY_LIGHT
+    kitItemId: ITEM_EMERGENCY_LIGHT_KIT
+    recipeId: RECIPE_EMERGENCY_LIGHT_KIT
+    allowedMaps: [ForgottenValley]
+    status: candidate
+  - buildableId: BUILDABLE_PORTABLE_WORKLIGHT
+    kitItemId: ITEM_PORTABLE_WORKLIGHT_KIT
+    recipeId: RECIPE_PORTABLE_WORKLIGHT_KIT
+    allowedMaps: [RookeryFairgrounds]
+    status: proposed
+  - buildableId: BUILDABLE_NOISE_MASKING_SCREEN
+    kitItemId: ITEM_NOISE_MASKING_KIT
+    recipeId: RECIPE_NOISE_MASKING_KIT
+    allowedMaps: [RookeryFairgrounds]
+    status: proposed
+  - buildableId: BUILDABLE_HEAT_SHIELD_BARRIER
+    kitItemId: ITEM_HEAT_SHIELD_KIT
+    recipeId: RECIPE_HEAT_SHIELD_KIT
+    allowedMaps: [AshglassFoundry]
+    status: proposed
+  - buildableId: BUILDABLE_REINFORCED_COVER
+    kitItemId: ITEM_REINFORCED_COVER_KIT
+    recipeId: RECIPE_REINFORCED_COVER_KIT
+    allowedMaps: [AshglassFoundry]
+    status: proposed
+  - buildableId: BUILDABLE_FIREBREAK_BARRIER
+    kitItemId: ITEM_FIREBREAK_BARRIER_KIT
+    recipeId: RECIPE_FIREBREAK_BARRIER_KIT
+    allowedMaps: [CinderlineRidge]
+    status: proposed
+  - buildableId: BUILDABLE_WATER_CACHE
+    kitItemId: ITEM_WATER_CACHE_KIT
+    recipeId: RECIPE_WATER_CACHE_KIT
+    allowedMaps: [CinderlineRidge]
+    status: proposed
+  - buildableId: BUILDABLE_EMERGENCY_SHELTER
+    kitItemId: ITEM_EMERGENCY_SHELTER_KIT
+    recipeId: RECIPE_EMERGENCY_SHELTER_KIT
+    allowedMaps: [CinderlineRidge]
+    status: proposed
+  - buildableId: BUILDABLE_ROUTE_BEACON
+    kitItemId: ITEM_ROUTE_BEACON_KIT
+    recipeId: RECIPE_ROUTE_BEACON_KIT
+    allowedMaps: [CinderlineRidge]
+    status: proposed
+recipes:
+  - recipeId: RECIPE_REPAIR_KIT
+    outputItemId: ITEM_REPAIR_KIT
+    inputs: TBD
+    status: candidate
+  - recipeId: RECIPE_FIELD_MEDKIT
+    outputItemId: ITEM_FIELD_MEDKIT
+    inputs: TBD
+    status: candidate
+  - recipeId: RECIPE_BACKUP_BATTERY
+    outputItemId: ITEM_BACKUP_BATTERY
+    inputs: TBD
+    status: candidate
+  - recipeId: RECIPE_FLOOD_BARRIER_KIT
+    outputItemId: ITEM_FLOOD_BARRIER_KIT
+    inputs: TBD
+    status: candidate
+  - recipeId: RECIPE_SIGNAL_BEACON_KIT
+    outputItemId: ITEM_SIGNAL_BEACON_KIT
+    inputs: TBD
+    status: candidate
+  - recipeId: RECIPE_NOISE_DECOY
+    outputItemId: ITEM_NOISE_DECOY
+    inputs: TBD
+    status: candidate
+  - recipeId: RECIPE_PORTABLE_WORKLIGHT_KIT
+    outputItemId: ITEM_PORTABLE_WORKLIGHT_KIT
+    inputs: TBD
+    status: proposed
+  - recipeId: RECIPE_NOISE_MASKING_KIT
+    outputItemId: ITEM_NOISE_MASKING_KIT
+    inputs: TBD
+    status: proposed
+  - recipeId: RECIPE_HEAT_SHIELD_KIT
+    outputItemId: ITEM_HEAT_SHIELD_KIT
+    inputs: TBD
+    status: proposed
+  - recipeId: RECIPE_REINFORCED_COVER_KIT
+    outputItemId: ITEM_REINFORCED_COVER_KIT
+    inputs: TBD
+    status: proposed
+  - recipeId: RECIPE_FIREBREAK_BARRIER_KIT
+    outputItemId: ITEM_FIREBREAK_BARRIER_KIT
+    inputs: TBD
+    status: proposed
+  - recipeId: RECIPE_WATER_CACHE_KIT
+    outputItemId: ITEM_WATER_CACHE_KIT
+    inputs: TBD
+    status: proposed
+  - recipeId: RECIPE_EMERGENCY_SHELTER_KIT
+    outputItemId: ITEM_EMERGENCY_SHELTER_KIT
+    inputs: TBD
+  - recipeId: RECIPE_ROUTE_BEACON_KIT
+    outputItemId: ITEM_ROUTE_BEACON_KIT
+    inputs: TBD
+resourceFamilies:
+  - resourceId: RESOURCE_BASIC_SALVAGE
+    outputItemIds: [ITEM_WOOD, ITEM_SCRAP, ITEM_METAL, ITEM_CLOTH]
+    status: candidate
+  - resourceId: RESOURCE_SURVIVAL_SUPPLIES
+    outputItemIds: [ITEM_FOOD, ITEM_MEDICAL_SUPPLY]
+    status: candidate
+  - resourceId: RESOURCE_UTILITY_PARTS
+    outputItemIds: [ITEM_ELECTRICAL_COMPONENT, ITEM_FUEL_CELL]
+    status: candidate
+versionAndFairnessRules:
+  - "All catalogs are immutable for the lifetime of a prepared match."
+  - "All required resources have deterministic fallback acquisition; no unique random drop gates extraction."
+  - "No paid item, cosmetic or purchase is required for any objective, survival counterplay or threat action."
+  - "One Survivor can acquire all required inputs sequentially in every map."
+  - "Inventory ItemId, KitItemId, BuildableId and RecipeId are separate namespaces."
+  - "A manifest with any unresolved required TBD value fails production compilation."
