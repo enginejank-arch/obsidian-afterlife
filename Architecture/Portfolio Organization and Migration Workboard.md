@@ -1277,3 +1277,18 @@ Next: continue the remaining 101 pairs, then complete nested-only delta rescue, 
 The current 357-row inventory records **259 of 354 raw-different pairs reviewed; 95 remain explicitly unclassified**. The three exact raw-blob matches are unchanged. This count is derived from the current inventory status column. Wave 45 added three normalized-text-equal pairs, two independently verified compatibility-stub destinations, and one intentional Ruined Season terminology/path alignment in the trend-intelligence landing page. The nested AFTERLIFE historical copy remains preserved.
 
 The work remains a documentation and provenance reconciliation only. The local Obsidian vault is authoritative; GitHub is a tracked mirror and does not expose local-only files, untracked changes, plugins, attachments or native Obsidian state. No autonomous agents, game implementation, tests, Studio execution, playtests, experiments, publishing or deployment occurred.
+
+
+## Root / nested reconciliation progress — forty-six waves — 2026-12-26
+
+The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] now records **259 of 354 raw-different pairs inspected**, leaving **95 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 259 reviewed pairs:
+- **113 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **4 pairs** have strict ordered root supersets preserving every nested line and adding 17, 33, 31 and 22 root-only lines respectively; no nested-only text was found.
+- **130 pairs** have root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **3 pairs** contain deliberate root-only authority/source wording corrections; the remaining content matches.
+- **4 pairs** (Research Authority and Evidence Map; Research Library Index; Vault Home; Deep Research Navigation) are substantive root revisions with current names/paths, source verification, historical archive navigation, portfolio governance and project-specific research routes. Their nested snapshots remain preserved.
+- **5 pairs** (Generated Asset Packs index; Architecture index; Design Reconciliation and Owner Decisions; API Contracts index; Research/Trend Intelligence index) are intentional project-name/path migrations to Ruined Season canonical references.
+
+Wave 46 covered Match Client/Remote Protocol, two animation prototype packs, Rainbow Friends creator research, the Project 001 Decisions and Risks index, and the trend-intelligence index. Three pairs normalized exactly; two canonical destinations were independently verified; one index terminology/path migration was confirmed.
