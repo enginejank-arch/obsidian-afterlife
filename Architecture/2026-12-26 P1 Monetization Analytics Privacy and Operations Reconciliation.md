@@ -199,3 +199,34 @@ Future ideas:
 - [ ] Verification separately authorized.
 
 **No products, IDs, prices, source code or tests were created. No publication or deployment occurred.**
+
+
+## Wave 22 — current receipt, chat, preset and content-rating policy reconciliation (26 December 2026)
+
+### Receipt registration: one governed route
+
+The current Creator Hub API exposes MarketplaceService.ProcessReceipt and MarketplaceService:BindReceiptHandler(). The MarketplaceService reference describes BindReceiptHandler as an alternative for developer-product receipts and supports filtered product handlers plus a catch-all. A matching bound handler takes precedence; an unmatched developer-product receipt falls through to ProcessReceipt. The Developer Products guide still instructs creators to use ProcessReceipt, validate the receipt and acknowledge only after the benefit is granted.
+
+**Current Ruined Season code:** MonetizationService owns one ProcessReceipt callback. MonetizationCatalog is empty. No production product/pass IDs or grant values exist. The current code does not need a registration migration merely because the API exposes BindReceiptHandler.
+
+**Required design gate:** retain one logical receipt owner and one explicit registration/governance path. If BindReceiptHandler is ever selected, define filtered product ownership and fallback behavior so a product cannot be granted by two authorities. All paths must converge on the same durable PurchaseId/product/grant fingerprint and PlayerDataService commit. Unavailable or unknown outcomes remain unacknowledged and retryable. OD-050 remains Pending.
+
+### Chat and gameplay communication
+
+Any feature enabling player-to-player back-and-forth text in under 60 seconds is chat and must use TextChatService. This includes radio, direct/team messages and custom messaging UI. A finite fixed preset list for gameplay intent is a narrower, non-chat design only if it does not simulate free-form conversation.
+
+For any custom preset system, the current Roblox requirements include filtering preset strings through TextService, a 10-second send rate limit, no more than 12 displayed presets per Universe, distinct/labelled system-preset UI, and restrictions against open-ended, encoded or socially exploratory messages. Editable player text visible to others must be filtered and limited to one submission per minute per player; it must not support reply chains outside TextChatService.
+
+**Project boundary:** preset pings in older research remain a product candidate, not an approved feature. Roblox Quick Words is the preferred platform-native option to evaluate before custom implementation. No custom chat, radio text, player-authored ping or moderation tool is currently implemented in the production source.
+
+### Content maturity and horror safety gate
+
+The current Creator Hub content-rating guidance defines Roblox maturity levels and regional IARC ratings. The questionnaire is based on the most mature content players can encounter and its frequency, not just the stated genre. For Ruined Season, final review must account for scary vs horrifying elements and frequency, violence against humans and non-humans/monsters, realism, intensity, character reactions, and whether violence is directly shown, inferred or referenced. Actual content rating cannot be pre-approved from a concept document.
+
+**Required gate:** after the actual map, animation, audio, UI, violence/effect and marketing content exists, complete the current Content Ratings Questionnaire, compare IARC and Roblox descriptors, and update the questionnaire when material content changes. Do not claim a particular maturity level in advance.
+
+### Evidence and release boundary
+
+Official sources: [MarketplaceService API](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService), [Developer Products](https://create.roblox.com/docs/production/monetization/developer-products), [Chat system guidelines](https://create.roblox.com/docs/chat/guidelines), [Preset system guidelines](https://create.roblox.com/docs/chat/preset-system-guidelines), [Content ratings](https://create.roblox.com/docs/production/promotion/content-ratings).
+
+No purchase receipt, custom chat/preset, content rating questionnaire, privacy review or live operation was tested. This update changes no owner approval, product catalog, communication feature or release status.

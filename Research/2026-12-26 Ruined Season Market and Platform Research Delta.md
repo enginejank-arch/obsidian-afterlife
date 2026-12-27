@@ -322,3 +322,62 @@ When the experience is operational and its analytics are implemented, use two co
 4. [Roblox Creator Hub — Discovery FAQ](https://create.roblox.com/docs/discovery-faq) — explicit RFY cohort/source semantics, later returns, signal behavior, and metadata guidance.
 5. [Roblox Creator Hub — Retention](https://create.roblox.com/docs/production/analytics/retention) — cohort and retention definitions.
 6. [GameAnalytics — 2026 Roblox Benchmark Report, updated 1 September 2026](https://www.gameanalytics.com/reports/2026-roblox-report) — selected established-game benchmark sample; not a Ruined Season target.
+
+
+## 14. Current Roblox communication, content-maturity and receipt API refresh — 26 December 2026
+
+This is a current platform-policy reference for future implementation and release review. It does not approve a chat feature, product catalog, content rating or implementation migration.
+
+### 14.1 Player communication surfaces
+
+Roblox defines chat as any feature that allows players to hold a back-and-forth conversation in under 60 seconds. Player-to-player chat surfaces of that kind must use TextChatService, including chat windows/bubbles, team messages, DMs, custom chat, radios, phones and other message UIs. Do not create an alternate rapid text-chat route outside the platform service.
+
+Roblox treats a fixed, finite gameplay-intent preset list differently from chat. A coordination wheel can remain a product candidate only when it is not a slow-motion free-text channel or a way to encode arbitrary messages. Current preset-system guidance also requires:
+- presets are fixed, curated, context-relevant and complete statements of immediate gameplay intent;
+- no questions, social probing, real-world contact/identity references, coded alphabets/numbers or sequencing that enables arbitrary conversation;
+- the UI is visually distinct from native free-form chat and labels presets as system presets when shown in chat;
+- all preset content is passed through TextService:FilterStringAsync();
+- at least a 10-second rate limit per send;
+- 12 or fewer displayed presets for the Universe;
+- avoid terminal punctuation so preset text is not confused with ordinary chat.
+
+Player-editable text visible to others (for example names, signs or bulletin-board text) is not chat only when it is filtered and rate-limited to at least one minute per player, with no reply/conversation feature. A separate free-form reply surface would be chat and must follow TextChatService rules.
+
+**Ruined Season application:** the archive's preset-ping suggestion remains a candidate, not an approved system. Prefer Roblox Quick Words or a finite mode-specific tactical set. Do not design free text, radio DMs, player-written pings or a custom chat surface into V1 without a separate policy and implementation review.
+
+Sources: [Roblox — Chat system guidelines](https://create.roblox.com/docs/chat/guidelines); [Roblox — Preset system guidelines](https://create.roblox.com/docs/chat/preset-system-guidelines); [Roblox — TextChatService](https://create.roblox.com/docs/chat).
+
+### 14.2 Content maturity and horror disclosure
+
+The current Creator Hub content-ratings page describes a Roblox content maturity rating plus, in supported regions, an IARC regional rating. Roblox-specific maturity bands are Minimal, Mild, Moderate, Content May Vary and Restricted. Their access implications differ; for example, Moderate is eligible for Roblox Select and standard Roblox, Content May Vary is for age-checked users 16+, and Restricted is for age-verified users 18+. These are platform access labels, not design targets or predictions for this game.
+
+The questionnaire asks about both what exists and how often it occurs. For horror specifically, Roblox distinguishes scary elements (frightening but not disturbing) from horrifying elements (unsettling or disturbing) and asks whether they occur not often, often or very often. Violence disclosure covers humans and non-humans, including monsters, as well as intensity, frequency, realism, character reactions and whether violence is directly shown, inferred or merely referenced.
+
+Ruined Season is a horror concept, but no rating should be pre-assigned from the genre name or this research. When actual maps, animations, sound, character reactions, effects and marketing assets exist, review the most mature/extreme content players can encounter and answer the current Creator Hub questionnaire from the shipped build. Re-submit when material content changes. Incorrect ratings can limit access and trigger moderation consequences; absence of required ratings can restrict playability.
+
+Sources: [Roblox Creator Hub — Content ratings](https://create.roblox.com/docs/production/promotion/content-ratings); [Roblox Support — Content Maturity Ratings](https://en.help.roblox.com/hc/en-us/articles/8862768451604-Content-Maturity-Ratings).
+
+### 14.3 Developer-product receipt registration: current API options
+
+The current MarketplaceService API reference exposes both the legacy ProcessReceipt callback and BindReceiptHandler(). The reference describes BindReceiptHandler as an alternative for developer-product receipts (and a handler path for Robux transfers): filtered handlers can claim selected product IDs, and a catch-all can handle remaining products. A matching bound handler takes precedence; unmatched developer-product receipts fall through to ProcessReceipt.
+
+At the same time, the current Developer Products guide still explicitly instructs creators to use ProcessReceipt, validate the user/product/receipt and acknowledge only after the benefit is granted. The current Ruined Season MonetizationService uses one ProcessReceipt callback and the catalog remains empty.
+
+**Decision:** do not switch the current source to BindReceiptHandler merely because the API exists. Keep the present one-owner receipt path until OD-050 and the monetization/API contracts are reviewed. Never create overlapping handlers that can both believe they own the same product or grant. Whichever registration surface is chosen must route to the same durable purchase identity, single profile writer, and idempotent grant confirmation. Unknown/unavailable outcomes remain unacknowledged and retryable.
+
+Sources: [MarketplaceService API reference](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService); [Developer Products](https://create.roblox.com/docs/production/monetization/developer-products); [ReceiptType](https://create.roblox.com/docs/reference/engine/enums/ReceiptType).
+
+### 14.4 Persistence retry and unknown-outcome requirements
+
+Current Roblox DataStore best practices explicitly recommend processing retries in order for each key, exponential backoff with jitter for transient failures, and treating a failed call as potentially committed when its outcome is unknown. UpdateAsync() is recommended when mutations depend on the current value or multiple servers may update the same key. Its callback must not yield; transforms must be safe to re-evaluate.
+
+This supports the P0-K per-UserId queue and stable operation/fingerprint design. It does not itself create the queue, lease fence, reward ledger or shutdown coordinator in Ruined Season. The current PlayerDataService retry path is fixed-attempt and has no encompassing per-user FIFO; this remains a source/design gap, not a platform guarantee.
+
+Source: [Roblox Creator Hub — Data store best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices).
+
+### 14.5 Current project verification boundary
+
+- No production chat/preset system exists in the tracked runtime.
+- No content-rating questionnaire has been submitted for Ruined Season; no rating is asserted here.
+- Current ProcessReceipt implementation remains source-present; no developer product IDs or grants are approved.
+- No live purchase test, content-rating review, Studio test, live telemetry or player test was performed.

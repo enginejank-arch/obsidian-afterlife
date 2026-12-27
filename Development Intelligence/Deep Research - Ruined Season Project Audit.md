@@ -469,3 +469,46 @@ The [[Research/Legacy Source Archive/README - Legacy Source Research Archive]] n
 This is a preservation and reconciliation input, not a new requirements baseline. The 52 files were initially copied with exact blob matches to the historical source commit; one note's old cross-repository links were subsequently normalized to in-vault paths. The archived notes remain subject to semantic comparison against current canonical contracts, code, specifications and the 98 current-corpus research records. Historical proposals do not approve mechanics, role ratios, monetization, release criteria or owner decisions.
 
 **Current audit precedence:** use the current Ruined Season project specification, owner decision register, current API/architecture contracts, canonical vault source and implementation traceability matrix. Promote only still-valid findings with current evidence and explicit traceability. Preserve the archive unchanged except for documented navigation repair.
+
+
+## 5.9 Current vault source re-audit and platform-policy delta — 26 December 2026
+
+**Authority:** the source inspected below is the canonical Obsidian vault code. The former game repository is historical import provenance only. This is static source reading; no code was changed or executed.
+
+### 5.9.1 Exact source re-audit
+
+| Source module | Current source fact | Consequence |
+|---|---|---|
+| MatchPlaceBootstrap.server.lua | Constructs MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService. It never requires, constructs or starts MatchRuntimeService or the MatchService/gameplay graph. | Roster arrival is not a composed running match. The existing MatchRuntimeService module is not live simply because it exists in the source tree. |
+| MatchRuntimeService.lua | Exists and subscribes to RosterCompleted, ProfileLoaded and PlayerRemoving only when Start is called. PlayerRemoving is acted on only after _started. | A roster member leaving before all profiles load can leave readiness unresolved. No durable abort/return owner is wired. |
+| PlayerDataService.lua | Durable SessionLock contains JobId and ExpiresAt, not an acquisition LeaseToken/LeaseGeneration. | A JobId match cannot distinguish successive acquisitions in one server. |
+| PlayerDataService local session generation | The process-local generation cancels/stops a heartbeat loop; it is not persisted and is not checked by every durable mutation. | It is not a distributed fencing token and cannot protect a delayed release/mutation against a replacement acquisition from the same JobId. |
+| PlayerDataService update path | Each call may issue UpdateAsync with fixed three attempts; no per-UserId FIFO spans load, renew, purchases, rewards, spend, release and cache publication. The owned-session check captures time before the yielding request and compares JobId/expiry. | Same-key ordering, current lease proof, uncertain writes and stale cache publication remain P0 design gaps. ReleaseProfile clears local maps even when durable release returns failure. |
+| RewardService.lua | Constructor requires injected RewardPolicy, but no RewardPolicy module is present or constructed by MatchPlace bootstrap. AwardMatchRewards consumes a mutable match snapshot and requires the profile writer to have a loaded session. | RewardService is not a durable immutable-result pipeline; departed participants cannot be reliably granted after profile release. |
+| MatchService.lua | ResolveMatch asks RewardService to award the roster before setting Outcome and entering Results. Retries live in MatchService process memory. | A transient grant failure can block Results; immutable Result + RewardPlan + GrantDeliveryLedger must be committed independently under the P0-E proposal. |
+| MatchBackend.lua | Directly owns the persisted AFTERLIFE_MatchTransfers_v1 store and L_ LobbyId key prefix. | MatchRecordRepository remains a proposed extraction, not current source. No dual writer or key migration is authorized. |
+| MapVoteService.lua | Vote state and finalize/cancel APIs are keyed by LobbyId; there is no VoteId/VoteRevision. | A stale delayed finalize callback can target a later vote for a reused LobbyId. |
+| ObjectiveService.lua | Validates player membership, roster, state, role, positive amount and interaction dedupe/capacity. UpdateProgress still accepts caller-supplied progress amount and has no server-authored world-interaction proof. | A trusted map/prompt/target/range/line-of-sight/cooldown adapter remains missing. Final escape is still one match-level boolean, not individual escape outcomes. |
+
+### 5.9.2 Current P0 alignment
+
+1. **Profile ownership:** P0-K remains the canonical target for LeaseToken + LeaseGeneration, exact-token renew/mutate/release, a per-UserId FIFO and one coordinated shutdown path. Current source does not implement this target.
+2. **Transfer ownership:** P0-A remains the proposal for MatchBackend facade plus one MatchRecordRepository writer. OD-001/OD-002 and related migration choices remain Pending.
+3. **Results/rewards/returns:** P0-E is the current proposal for one MatchResultsRepository aggregate per MatchId containing immutable Result, RewardPlan, GrantDeliveryLedger and ReturnLedger. Do not revive the old standalone RewardOutboxRepository as a second V1 authority.
+4. **MatchPlace composition:** P0-I/P0-D govern consumer-before-producer wiring and the readiness barrier. MatchRuntimeService must be constructed and started before MatchArrivalService starts, but the exact graph and failure/abort policies are not owner-approved.
+5. **Gameplay authority:** P0-C/P1 threat-combat-map contracts govern trusted interaction, objective event ingestion, individual participant state and manifest mapping. These systems are not implemented by ObjectiveService alone.
+
+### 5.9.3 Platform-policy update
+
+Roblox's current documentation confirms:
+- DataStore retry calls should be ordered per key; transient failures use bounded exponential backoff with jitter; an error response can leave the backend write outcome unknown; UpdateAsync is the multi-writer read-modify-write tool and callbacks cannot yield.
+- Player-to-player back-and-forth text in under 60 seconds must use TextChatService. Fixed gameplay-intent preset phrases are a limited alternative, not a way to recreate free-form chat; Roblox's preset rules require filtered, finite, clearly labeled presets, a 10-second send rate limit and no more than 12 presets.
+- Editable player text visible to others must be filtered and rate-limited to at least one minute per player, and cannot support reply chains outside TextChatService.
+- Content-rating answers must reflect the most mature content players can encounter and its frequency. Fear, including horror intensity/frequency, and violence against humans/non-humans (including monsters) must be disclosed accurately.
+- MarketplaceService documents both ProcessReceipt and BindReceiptHandler. Developer Products guidance still explicitly directs creators to ProcessReceipt; BindReceiptHandler is an alternative with filtered/catch-all handling, precedence and fallback behavior. The current source remains on ProcessReceipt. OD-050 still governs whether and how to standardize this path; no migration is made by this research.
+
+Sources are linked in [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]], section 14.
+
+### 5.9.4 Truth boundary
+
+The source review is static. No Lua/Luau parser, automated tests, Studio, multiplayer session, purchase receipt, data-store outage simulation, content-rating questionnaire, chat flow or live analytics were exercised. Source module presence is not system composition or runtime proof. These findings change no owner approval or release status.

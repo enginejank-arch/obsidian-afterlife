@@ -148,3 +148,36 @@ The prior P0-I audit established that MatchPlaceBootstrap does not construct/sta
 A committed module is not a complete system. A contract is not an implementation. A source comment describing a trusted adapter does not prove the adapter exists or is wired. Prototype UI under prototypes/ does not satisfy the production client/shared gate. No owner-pending values, retry budgets, retention periods, default maps, partial-roster policies or reward amounts are inferred here.
 
 **No source files were changed. No tests were run. No Roblox runtime or Studio was opened.**
+
+
+## Wave 22 — exact canonical-source verification and current platform delta (26 December 2026)
+
+**Source authority:** current Obsidian vault main. This re-audit directly read the listed current source modules. SHA values identify the exact file versions inspected.
+
+| Source file | Inspected blob | Verified finding |
+|---|---|---|
+| MatchPlaceBootstrap.server.lua | 940c33e579655c1f602a98cd12929d4b19565867 | Starts profile sessions, monetization and MatchArrivalService. Does not require/construct/start MatchRuntimeService or gameplay composition. |
+| MatchRuntimeService.lua | dd8a1c8cdf4312284e18d777a975d5afee447f35 | Exists but is not wired. It subscribes to RosterCompleted/ProfileLoaded/PlayerRemoving only after Start; it ignores departure until started, so a pre-start roster loss can stall the all-profile barrier. |
+| PlayerDataService.lua | dfcac69df3d765d624b9a0d96ccda846fe5b915a | Persistent lock is JobId + ExpiresAt only. Local _sessionGenerations fences a heartbeat task only, not durable profile acquisition. No per-user FIFO exists. |
+| RewardService.lua | d472f88f557b58d79ad6f863903b107574960c65 | Constructor requires RewardPolicy; no policy module is composed. Grant path is profile-session-bound and no durable grant ledger exists. |
+| MatchService.lua | 294a0ab1fcab44f2bc8966bda5167477b90d3715 | ResolveMatch waits for AwardMatchRewards before committing Outcome/Results; reward retries remain transient in-memory MatchService state. |
+| MatchBackend.lua | 76788d32d525e57dc4b440de0b41021de952f658 | Directly owns DataStore AFTERLIFE_MatchTransfers_v1, key prefix L_. Proposed MatchRecordRepository is not in source. |
+| MapVoteService.lua | 9aaa33c24dfeabdad090dcf8f0dccce2945bb1f3 | Vote state is LobbyId-keyed; no VoteId/generation is carried into delayed finalization. |
+| ObjectiveService.lua | 82d2e6594124277d888cd7130ea29b4910585563 | Validates roster/role/state/replay IDs but accepts caller-supplied progress amount and lacks a trusted world-interaction adapter; final escape is match-level boolean. |
+
+### Confirmed source-to-contract status
+
+- P0-I/P0-D: MatchRuntimeService exists as a module, but the bootstrap does not compose it. Readiness/event ordering is **not implemented**.
+- P0-K: local heartbeat generation exists, but it is not a persistent fencing token. LeaseToken + Generation and ordered per-user command processing are **not implemented**.
+- P0-E: immutable Result/RewardPlan + grant/return ledger are **not implemented**. Standalone outbox is not the current P0-E V1 proposal.
+- P0-A: MatchBackend remains the actual sole transfer writer in source; repository extraction is **proposed/pending**, not committed.
+- P0-C: Inventory/Resource/Crafting/Shelter/trusted interaction modules are **absent**.
+- P1 Threat/Combat/SurvivorState/Escape: required modules are **absent**; ObjectiveService alone does not prove player-level combat/escape.
+
+### Official platform API changes checked
+
+- MarketplaceService:BindReceiptHandler() is present in the current Creator Hub API alongside ProcessReceipt. Current Developer Products instructions still direct receipt handling through ProcessReceipt. BindReceiptHandler can handle filtered DeveloperProduct IDs or a catch-all, takes precedence for matching product IDs, and lets unmatched products fall through to ProcessReceipt. Current source still uses one ProcessReceipt callback. Keep that path until OD-050 and API contracts are resolved; do not double-register or split grant ownership.
+- Roblox recommends ordered per-key retries, bounded exponential backoff with jitter, handling unknown write outcomes, and UpdateAsync for concurrent read-modify-write; its callback cannot yield.
+- Current chat/content-maturity rules are documented in [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]], section 14.
+
+**Decision status:** no owner choice is changed. OD-001–OD-059 remain as recorded in the owner decision register; recommended defaults remain Pending. No source implementation or testing was performed.

@@ -123,3 +123,12 @@ The [[Research/Legacy Source Archive/README - Legacy Source Research Archive]] n
 At import time, all 52 archived document blobs matched the historical source commit exactly. One archived note subsequently had two internal links normalized to in-vault archive paths; its research content was not rewritten. The 52 documents remain a separate historical corpus, pending semantic comparison with the 98 current-corpus Research Markdown records.
 
 Do not treat former-title language, platform snapshots, market estimates, feature proposals, technical recommendations or release criteria in these notes as current facts or approvals. Before reuse, compare them with current official Roblox documentation, the current Ruined Season specification, owner decision register, canonical vault source code and release matrix. The archive is a preservation layer, not a source of current product truth.
+
+
+## Wave 22 — source and platform-policy refresh (26 December 2026)
+
+- [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] is the document-level disposition map for all 52 recovered notes 49–100. It distinguishes current P0/P1 successor, historical evidence, pending proposals and prototype-only records. It does not claim line-level semantic deduplication.
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]], section 5.9, and [[Architecture/2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]], Wave 22, contain exact current vault source evidence for MatchPlace composition, JobId-only profile lock, missing queue/fingerprint/immutable result pipeline, vote identity and trusted objective interaction.
+- [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]], section 14, now records current Roblox chat/preset policy, content maturity disclosure and ProcessReceipt/BindReceiptHandler API semantics.
+- The current developer-product API exposes BindReceiptHandler, while the current Developer Products guide still explicitly directs use of ProcessReceipt. Preserve OD-050 as Pending; do not infer a migration or split grant authority.
+- No owner decision or release gate was approved in this wave.
