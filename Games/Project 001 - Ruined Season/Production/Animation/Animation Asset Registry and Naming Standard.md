@@ -242,3 +242,79 @@ This canonical Project 001 production record uses the current game name and a pr
 ## Legacy vector source filename boundary — 2026-12-26
 
 The 38 existing editable SVG concept-source files retain the historical AF_V_ANIM_ filename prefix. Their filenames are not Roblox asset IDs or approved production animation keys. The RS_<ROLE>_<SUBJECT>_<ACTION>_<VARIANT>_<REV> convention in this document remains a proposal, not an owner-approved rename map. Preserve the existing source paths and nested historical mirror until a complete mapping, compatibility strategy and owner decision cover all 38 SVGs and their 13 pack-note references.
+
+
+## Vector concept-source inventory and provenance — 26 December 2026
+
+The tracked root contains **38 editable SVG concept-source files** under `Products/Generated Asset Packs/Animation Prototypes/`, plus **13 Markdown prototype-pack notes**. These are storyboards/pose/transition/telegraph/interaction concept sources, not imported Roblox animation assets, rigged models, runtime clips or approved gameplay state machines.
+
+All 38 SVG root/nested pairs were text-compared:
+- **35** are normalized-text-identical after BOM/line-ending normalization.
+- **3** are exact raw-blob matches.
+- No semantic SVG delta was detected.
+- All 38 retain the historical `AF_V_ANIM_` filename prefix. The SVG visible titles also retain legacy AFTERLIFE branding. The current registry's proposed `RS_` convention is not owner-approved.
+
+**Preservation rule:** do not rename these 38 paths or rewrite their visible labels until the owner approves one complete mapping that covers all 38 SVGs and all 13 pack-note references, with a backlink/compatibility plan. The historical prefix is provenance, not a production asset ID. No animation IDs, rigged animation assets or Studio imports are verified.
+
+### SVG file inventory
+
+| Root source file | Bytes | Root blob SHA prefix | Root/nested comparison |
+|---|---:|---|---|
+| `AF_V_ANIM_CosmeticIdle_BreathingVariations.svg` | 1397 B | c983c84734a3 | Normalized text match |
+| `AF_V_ANIM_DisasterAftermath_EnvironmentRecovery.svg` | 1992 B | ef7e3ef1b60a | Normalized text match |
+| `AF_V_ANIM_ForgottenValley_DisasterWarning.svg` | 2042 B | 94e50e8f5134 | Normalized text match |
+| `AF_V_ANIM_HazardWarningCycle_Environmental.svg` | 2163 B | a7804777ce47 | Normalized text match |
+| `AF_V_ANIM_HazardWarning_Clearance.svg` | 1754 B | 290f353154a3 | Normalized text match |
+| `AF_V_ANIM_HollowForest_AmbientEntity_Behaviors.svg` | 2244 B | 3f7b98643bdb | Normalized text match |
+| `AF_V_ANIM_IndividualEscape_Sequence.svg` | 1764 B | c4247c33f150 | Normalized text match |
+| `AF_V_ANIM_Lobby_GroupReady_Pose.svg` | 2784 B | 64e66fc3c757 | Normalized text match |
+| `AF_V_ANIM_MatchResult_ReturnPresentation.svg` | 1415 B | abd47c439581 | Normalized text match |
+| `AF_V_ANIM_ObjectiveInteraction_States.svg` | 2163 B | 77c5ce9fa759 | Normalized text match |
+| `AF_V_ANIM_Objective_Interaction_ContactEntry.svg` | 1417 B | bc6e8c6c65b8 | Exact raw match |
+| `AF_V_ANIM_Objective_Interaction_InterruptExit.svg` | 1505 B | b8f1338b70a9 | Exact raw match |
+| `AF_V_ANIM_Objective_Interaction_Loop.svg` | 1418 B | cf43b3badb4b | Exact raw match |
+| `AF_V_ANIM_RescueAssist_PairedMotion.svg` | 2037 B | 14fc022342b7 | Normalized text match |
+| `AF_V_ANIM_RescueAssist_PairedReachRise.svg` | 1941 B | ae32edf434b3 | Normalized text match |
+| `AF_V_ANIM_ResourceCarry_HandoffLift.svg` | 1708 B | 61a8652bc0b6 | Normalized text match |
+| `AF_V_ANIM_ResourceGathering_Inspect_Collect.svg` | 1921 B | 8a78ba7eebee | Normalized text match |
+| `AF_V_ANIM_ResourcePickup_Carry_Drop.svg` | 1800 B | 2a5456a54fb5 | Normalized text match |
+| `AF_V_ANIM_RoleReveal_MatchStart_Staging.svg` | 2006 B | 665554fbc081 | Normalized text match |
+| `AF_V_ANIM_ShelterStress_RepairStates.svg` | 1868 B | 242e64d85af0 | Normalized text match |
+| `AF_V_ANIM_Shelter_Stress_Repair_Failure.svg` | 1660 B | 92ad2b96f8bf | Normalized text match |
+| `AF_V_ANIM_SocialEmote_GroupAcknowledgement.svg` | 1660 B | e31949e905b0 | Normalized text match |
+| `AF_V_ANIM_SurvivorCondition_Locomotion.svg` | 2267 B | 6695129ca523 | Normalized text match |
+| `AF_V_ANIM_SurvivorTraversal_ObstacleVault.svg` | 1521 B | 17504faa5d51 | Normalized text match |
+| `AF_V_ANIM_SurvivorTraversal_Transitions.svg` | 3114 B | 808df97867d8 | Normalized text match |
+| `AF_V_ANIM_Survivor_ControlledDrop_Landing.svg` | 1458 B | 76f56d1673b6 | Normalized text match |
+| `AF_V_ANIM_Survivor_DirectionalTransition.svg` | 1272 B | 68e4519dd24e | Normalized text match |
+| `AF_V_ANIM_Survivor_LobbyBreathing_Idle.svg` | 2136 B | 24866313a966 | Normalized text match |
+| `AF_V_ANIM_Survivor_LobbyEmote_Wave.svg` | 2279 B | 67a2b98d565b | Normalized text match |
+| `AF_V_ANIM_Survivor_ShortClimb_Transition.svg` | 1298 B | e1cb7d01ffdf | Normalized text match |
+| `AF_V_ANIM_Survivor_SprintStart_Stop.svg` | 1509 B | 815645862b67 | Normalized text match |
+| `AF_V_ANIM_Survivor_SqueezeThrough_Transition.svg` | 1565 B | 02ccf3aa8b1f | Normalized text match |
+| `AF_V_ANIM_ThreatRecovery_Vulnerability.svg` | 3252 B | ad15422aed32 | Normalized text match |
+| `AF_V_ANIM_WardenLunge_Telegraph.svg` | 2244 B | 87d31d2fa6ab | Normalized text match |
+| `AF_V_ANIM_WardenSweep_AreaThreat_Telegraph.svg` | 3337 B | f9d9705009b4 | Normalized text match |
+| `AF_V_ANIM_WardenThreatRecovery_Interrupted.svg` | 2358 B | d36b95f6fba2 | Normalized text match |
+| `AF_V_ANIM_Warden_Listening_AlertStillness.svg` | 1761 B | 04615bd4336b | Normalized text match |
+| `AF_V_ANIM_Warden_LocomotionIdentity.svg` | 3109 B | c52f279b3a75 | Normalized text match |
+
+### Pack-note inventory
+
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 001 - Gameplay Readability.md`
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 002 - Interaction and Escape.md`
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 003 - Cooperative and Shelter Motion.md`
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 004 - Traversal and Warden.md`
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 005 - Combat and Match Presentation.md`
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 006 - Aftermath and Ambient World.md`
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Cooperative and Traversal.md`
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Lobby Idles and Social Poses.md`
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Shelter Hazard and Threat Recovery.md`
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Social Identity and Results.md`
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 008 - Survivor Traversal Extensions.md`
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 009 - Locomotion Continuity and Warden Alert.md`
+- `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 010 - Objective Interaction Continuity.md`
+
+### Tracked asset-format boundary
+
+The complete tracked tree contains Markdown, Lua, Luau, JSON and SVG files only. No tracked PNG/JPG/WebP, WAV/OGG/MP3, FBX/BLEND/OBJ/GLB, RBXM/RBXMX, MP4/MOV or other binary production asset was found. Asset batches elsewhere in the vault are written specifications, not finished 3D/audio content. Local-only Obsidian attachments and untracked assets remain unverified.
