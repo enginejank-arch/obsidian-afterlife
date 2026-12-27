@@ -299,3 +299,17 @@ No decision above is silently selected on the owner's behalf.
 ## Exact tuple follow-on
 
 See [[2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] for the detailed public result tuple proposal, current source return shapes, explicit Partial/LaunchUnknown state distinction, exact retry eligibility, arrival envelopes and MatchPlace event-order requirements. The current source is not yet aligned; no implementation was performed.
+
+
+## Canonical Phase A source implementation update — 27 December 2026
+
+The approved facade/repository boundary is now partially implemented in canonical source:
+- Added `src/server/Services/MatchRecordRepository.lua` as a private dependency of MatchBackend.
+- Both WaitingRoomBootstrap and MatchPlaceBootstrap construct/inject one repository instance and destroy it after MatchBackend.
+- MatchRecordRepository owns `AFTERLIFE_MatchTransfers_v1`, the `L_<LobbyId>` key builder, GetAsync/UpdateAsync and same-LobbyId in-process FIFO serialization.
+- MatchBackend no longer requires DataStoreService, constructs durable keys or calls DataStore directly. Public MatchBackend caller methods remain unchanged.
+- Existing store name, key prefix and record schema are preserved; no dual-write or Phase B migration was introduced.
+
+**Not yet complete:** MatchBackend still defines and passes UpdateAsync transform callbacks; repository named transition methods, ordered retry, stable RecordRevision, deterministic transform relocation, exact TeleportOptions attempt correlation, LaunchUnknown/Partial/FailedAll semantics and process-restart recovery remain open. The adapter's private constructor currently requires DataStoreService only; the broader proposed Config/Clock/metrics contract needs a separate source/contract reconciliation.
+
+No Luau parser, tests, Studio session, live DataStore/TeleportService exercise or playtest was run.
