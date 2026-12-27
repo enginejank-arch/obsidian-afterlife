@@ -339,7 +339,7 @@ Ruined Season — Multiplayer Foundation
 
 **Status:** Proposed; owner approval pending.
 
-**Owner-decision boundary:** The 8–12 player bounds, preferred 10-player size and exactly-one-threat rule below are proposed/source-aligned assumptions only. They are not approved Ruined Season requirements. OD-060 leaves match size, participant/team structure, role distribution and player-controlled threat count Pending.
+**Owner-decision boundary:** The legacy 8–12 bounds and preferred 10-player size remain unapproved historical/source values. OD-060 is approved: every V1 map must support exactly one Survivor plus one human-controlled Threat Controller at match start, and match population must scale up with more players. Maximum population, role ratio, additional human-controller policy and exact scaling rules remain unspecified; do not treat legacy config constants as approved bounds.
 
 Current source includes ReadinessPolicy="AllReady" and ReadinessPolicyStatus="Provisional", zero LobbyPlaceId/MatchPlaceId sentinels, provisional MatchTimings, RewardRecovery, TransferRecovery and RateLimits. Config.Validate rejects zero/equal PlaceIds and invalid ranges. These values are committed source configuration but are not production-approved policy.
 
@@ -350,3 +350,8 @@ The contract and dashboard must distinguish:
 - production-configured value.
 
 No production PlaceId, retry budget, lease duration, match timing or rate limit may be inferred from the current provisional constants. Actual PlaceIds must come from the published Roblox experience configuration.
+
+
+## OD-060 configuration implications — 27 December 2026
+
+Configuration must not enforce a minimum above two players for a V1 match. It must represent the one-Survivor/one-human-controller floor and leave room for an approved scale-up policy. Exact maximums, role ratios, additional controller count and balancing curves remain TBD. This owner decision does not validate the current config or authorize source changes; runtime enforcement and tests remain outstanding.
