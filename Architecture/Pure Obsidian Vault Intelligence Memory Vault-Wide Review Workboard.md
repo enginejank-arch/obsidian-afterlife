@@ -519,3 +519,41 @@ The changed Code Audio index, Art model catalog and canonical Audio review were 
 - **Risk:** an old same-server Player session/release can be confused with a later acquisition for the same UserId because durable ownership is identified only by JobId; a long-yielding UpdateAsync path can compare against a stale pre-call timestamp; an uncertain durable release can be locally forgotten; duplicate operation IDs with altered grant payloads are not consistently rejected as conflicts.
 - **Disposition:** the current source is materially behind the proposed contract. Do not treat profile lease fencing, ordered mutation, reward idempotency or shutdown release as complete. A controlled old-writer drain/compatibility barrier is required before deploying token-aware lease migration; no lease/queue/retry/deadline values were selected.
 
+
+
+## Design, product and asset lifecycle reconciliation — Wave 19 — 27 December 2026
+
+**Scope inspected:** current Ruined Season Client Experience authority map, UI/HUD design systems and screen expansion, Products authority/lifecycle map, portfolio/specifications, optional cosmetic catalog/addendum, Wave 2 briefs, Art and Audio indexes, 3D model catalog and Wave A/Wave B sheets, generated asset-pack index, visual/audio experiment plan, current owner-decision register and preserved legacy Art Direction Bible.
+
+### Finding SA-067 — current design/product documents overstate the authority status of the Art Direction Bible
+
+- **Severity:** P1 — authority/provenance clarification required; no design content changed.
+- **Evidence:** current Ruined Season HUD, Products and Research documents repeatedly cite an "approved Ruined Season Art Direction Bible." The only tracked approved Bible is `Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0.md`; its own title/project status identifies AFTERLIFE, and the moved pointer `03 - Architecture/Untitled 1.md` explicitly calls it foundational historical art direction. No current Ruined Season-specific Bible file or explicit adoption/reissue record was found in the tracked tree.
+- **Disposition:** preserve the approved AFTERLIFE Bible as historical foundation and usable visual reference. Do not silently re-title it or claim a current Ruined Season art-direction approval without an explicit adoption/reissue record. Current UI/art proposals remain proposals; a controlled current-facing art-direction adoption record is needed before using "approved Ruined Season Bible" as unqualified authority.
+
+### Finding SA-068 — owner decision status conflicts between accessible Obsidian records and GitHub design authority
+
+- **Severity:** P0 — source-of-truth conflict; no owner decision changed.
+- **Evidence:** accessible Obsidian Library `RUIN_SEASON_DECISION_LOG.md` RS-D003 states player count, teams, role structure, match loop, objectives, engine, platform, networking and related scope are not decided. The GitHub `Architecture/Design Reconciliation and Owner Decisions.md` and preserved `Games/Project 001 - AFTERLIFE/Legacy/Multiplayer Foundation Architecture v1.1.md` present 8–12 players / exactly one player-controlled threat as a canonical or approved design direction.
+- **Disposition:** the Obsidian Library is the declared source of truth, but the accessible Library currently exposes only 12 files and does not expose the cited later owner-decision register or the full vault tree. Therefore the 8–12 / one-threat values cannot be promoted to confirmed canon on GitHub evidence alone. Retain the GitHub material as a recorded proposal/legacy-approved design snapshot pending reconciliation with the actual current Obsidian decision register. Do not rewrite RS-D003 or approve the values by inference.
+
+### Design/client review results
+
+- The current Client Experience authority map explicitly states that screen concepts, UI prototypes and historical handoff packs are not production UI.
+- The tracked runtime tree has no `src/client` or `src/shared` implementation. The eight UI Lua/Luau files are under `prototypes/client/ui/`; they are not production client modules.
+- HUD/UI specifications consistently require server-authoritative state, safe snapshots, pending/rejected distinction, stale-revision handling, hidden-information protection, non-audio equivalents, mobile-safe presentation and accessibility. The documents consistently label themselves as proposals/design-only.
+- Downed/revive/spectator/recovery screens are explicitly conditional on approved mechanics; the design docs do not authorize those mechanics.
+
+### Product and asset lifecycle validation
+
+- The Product Portfolio contains **8 visual + 4 audio** experience-quality packages; these are not automatically paid products.
+- Wave 2 contains **11 written briefs** (7 visual + 4 audio) selected from the optional cosmetic proposal pool; it is not a live catalog.
+- The current recursive tree contains **95 Markdown files** under `Products/Generated Asset Packs/`: 54 canonical written pack documents, 40 preserved AFTERLIFE-path compatibility stubs and one index.
+- The same subtree contains **38 SVG concept-source files** referenced by the 13 animation prototype notes. These are editable vector concept sources, not rigged Roblox animation clips or uploaded/runtime animation assets.
+- The 3D model catalog and Wave A/Wave B sheets are written specifications only; no binary meshes, textures, Roblox instances, uploads or runtime imports are established by these documents.
+- Product catalogs, productization addenda and Wave 2 briefs consistently prohibit inferring product IDs, prices, entitlements, purchase grants or V1 monetization approval. MonetizationCatalog remains empty in current source.
+- Art and Audio indexes correctly distinguish written specifications from actual generated/commissioned/licensed assets, imported assets and runtime integration. SoundId placeholders are not recordings.
+
+### Wave 19 disposition
+
+The inspected Design and Products documents are internally consistent about their proposal-only lifecycle boundaries. SA-067 and SA-068 are authority/provenance conflicts, not authorization to rewrite design or monetization. No product, asset, player-count, role, mechanic, Art Direction or monetization decision was approved. Per-document metadata, source/asset provenance, rights, external-link freshness and full vault navigation remain open.
