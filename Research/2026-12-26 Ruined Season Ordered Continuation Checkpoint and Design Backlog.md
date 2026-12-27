@@ -14,7 +14,7 @@ Ruined Season remains a Roblox asymmetric multiplayer survival-horror project wi
 - The Forgotten Valley — player-controlled environmental disaster.
 - The Hollow Forest — player-controlled monster.
 
-Historical design/source targets include 8 minimum / 10 preferred / 12 maximum players, one threat and 7–11 Survivors. These are not approved V1 population requirements. OD-064 now approves one Survivor + one human controller as the minimum supported start for each map; OD-060 remains pending for larger populations and role distribution. The current lobby source still enforces legacy 8–12 admission and must be migrated before the 1v1 requirement is runtime-supported.
+Historical design/source targets include 8 minimum / 10 preferred / 12 maximum players, one threat and 7–11 Survivors. These are not approved V1 population requirements. OD-064 now approves one Survivor + one human controller as the minimum supported start for each map; At the time of this checkpoint OD-060 remained pending; its subsequent approval requires scale-up beyond the 1+1 floor, with exact maximum and role distribution still TBD. The current lobby source still enforces legacy 8–12 admission and must be migrated before the 1v1 requirement is runtime-supported.
 
 **Important scope correction:** the current owner directive recorded in the Dashboard and the latest project governance is design/documentation only. The separate game source repository is inspected as evidence, but not modified in this phase. Do not infer authorization to implement from a request to continue the backlog.
 
