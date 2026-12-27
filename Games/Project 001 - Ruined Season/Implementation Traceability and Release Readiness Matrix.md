@@ -1,4 +1,4 @@
-| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Source updated: minimum start population is 2; current preferred size 10 and ceiling 12 are explicitly provisional | **Partially aligned with OD-060/OD-064:** LobbyPolicy and MultiplayerConfig now admit the approved 1 Survivor + 1 human Threat Controller floor. Full MatchBackend → MatchArrivalService → MatchRuntime/MatchService admission, role assignment and runtime behavior remain unverified; final maximum/ratio remain TBD. |# Ruined Season — Implementation Traceability and Release Readiness Matrix
+| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Source updated: 2-player minimum, permanent 12-player maximum, exactly 1 Threat Controller + 1–11 Survivors; preferred size 10 remains provisional | **Partially aligned with OD-060/OD-064:** LobbyPolicy and MultiplayerConfig now admit the approved 1 Survivor + 1 human Threat Controller floor. Full MatchBackend → MatchArrivalService → MatchRuntime/MatchService admission, role assignment and runtime behavior remain unverified; preferred matchmaking population remains TBD. |# Ruined Season — Implementation Traceability and Release Readiness Matrix
 
 **Project:** 001 — Ruined Season  
 **Scope:** current vault-canonical source snapshot and its matching contracts/design indexes  
@@ -313,10 +313,10 @@ The local queue actions are host-authorized and rate-limited. Internal queued sn
 |---|---|---|---|
 | Social lobby supports 1–24 players | MultiplayerConfig, LobbyPolicy, LobbyService | Separate LobbyMinimumPlayers/LobbyMaximumPlayers config; capacity validation and settings use 1–24 | Automated create/join/settings tests and UI range validation |
 | Match still requires at least 2 | MultiplayerConfig, LobbyPolicy, RoleService | Match MinimumPlayers remains 2; CanStart rejects one-player matches | End-to-end 1+1 MatchPlace test |
-| Match maximum remains provisional 12 | MultiplayerConfig, LobbyPolicy, MatchBackend | MatchMaximumPlayers remains separate; CanStart/LockQueuedGroup reject >12 | Owner-approved permanent match maximum still TBD under OD-060 |
+| Match maximum is permanent 12 under OD-060 | MultiplayerConfig, LobbyPolicy, MatchBackend | MatchMaximumPlayers=12; CanStart/LockQueuedGroup reject >12 | Permanent 12-player maximum is owner-approved under OD-060 |
 | Oversized queued group stays intact | MatchmakingAllocator, LobbyService | Planner defers group > match maximum; LockQueuedGroup rejects >12 without splitting | Durable queue persistence and defer/retry tests for 13–24 groups |
 
-**Truth label:** 1–24 social lobby versus provisional 2–12 match separation is source-present; global queue and runtime verification remain incomplete.
+**Truth label:** 1–24 social lobby versus approved 2–12 match bounds and 1–24 social lobby separation are source-present; global queue and runtime verification remain incomplete.
 
 
 ## OD-066 — 1–24 social lobby capacity versus match roster capacity
