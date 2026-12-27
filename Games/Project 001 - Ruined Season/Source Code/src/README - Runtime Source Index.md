@@ -46,3 +46,8 @@ MatchPlaceBootstrap currently does not instantiate MatchRuntimeService, MatchSer
 ## OD-067 runtime source addition — 27 December 2026
 
 PartyMatchmakingPolicy.lua is the 23rd runtime-mapped server service module. It is a pure policy kernel only. No PartyService, durable queue repository, PartyMatchmakingService, MatchAdmissionService or MatchContinuationService runtime module is present. Source presence is not integration or runtime proof.
+
+
+## OD-069 population-first policy update — 27 December 2026
+
+PartyMatchmakingPolicy now ranks eligible public candidates by two fixed tiers: active matches with explicit safe backfill first, then Forming/Open/Preparing matches. Provider order is preserved within each tier. This remains a pure eligibility/selection kernel; solo ticket orchestration, global queue persistence, candidate discovery, atomic claims, admission and teleport are not implemented.
