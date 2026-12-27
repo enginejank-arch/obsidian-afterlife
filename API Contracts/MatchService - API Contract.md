@@ -582,3 +582,8 @@ Threat disconnect outcome, survivor disconnect/reconnect grace, AI fallback, int
 MatchPlaceBootstrap must construct and subscribe the profile-session, reward-dispatch and runtime lifecycle consumers before MatchArrivalService starts. MatchService may initialize only after verified roster admission, profile readiness and a validated immutable map/content context. Result persistence and return transport are separate dependencies, not responsibilities inferred from this module's current timer phases.
 
 **Status:** Source behavior documented; target V1 integration and owner approvals remain pending. No source code or tests changed.
+
+
+## OD policy crosswalk — approved match outcome and result boundary — 27 December 2026
+
+OD-013–OD-014 and OD-020–OD-023/OD-042 approve the match outcome boundaries: individual Survivor escape is separately recorded; team victory is evaluated from the canonical participant snapshot under an explicit team rule; disconnect does not automatically imply escape or elimination; Survivor rejoin requires fresh server-verified admission and a valid lease; Threat Controller disconnect follows grace then explicit forfeit without automatic AI replacement; and downed/revive is in V1 with a server-authoritative lifecycle. Result + complete RewardPlan + per-player return obligations are durably owned by MatchResultsRepository; return can proceed without waiting for every grant to apply. Exact phase/API tuple and downed/revive mechanics remain contract/design work.
