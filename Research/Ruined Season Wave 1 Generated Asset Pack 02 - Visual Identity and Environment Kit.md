@@ -261,3 +261,15 @@ P0/P1 are proposed work order labels only; they do not override owner approval o
 **Code changed:** no.  
 **Testing / Studio / runtime / playtesting / publishing / deployment:** not performed.  
 **Project status:** Ruined Season remains incomplete, not operational and not monetized.
+
+
+---
+
+## V1 five-map art coverage addendum — 2026-12-27
+
+VIS-01's two-map skyline pair remains a useful initial reference for the existing Forgotten Valley and Hollow Forest concept material. It does not cover the owner-approved five-map V1 scope (OD-063). The three added environments require separate concept passes:
+- **Rookery Fairgrounds:** readable carnival silhouette, midway loop, high-contrast attraction landmarks, mirror/lure visual grammar and safe objective signage.
+- **Ashglass Foundry:** furnace stack silhouette, foundry hall/yard hierarchy, hard-cover islands, warm industrial light versus cool shadow, attack-lane readability.
+- **Cinderline Ridge:** ridgeline silhouette, ranger station, quarry/creek bypass, water/firebreak landmarks, visible wind and smoke direction.
+
+These are candidate art direction notes, not approved production assets. OD-061 still governs final art-direction authority. Preserve the original two-map compositions and their provenance.
