@@ -857,3 +857,25 @@ The 41 canonical API contract/addendum documents were checked for project-name c
 ### Wave 37 disposition
 
 SA-083 supersedes the title-authority conclusion in SA-072/SA-078 for audit purposes. It does not rename the project or reverse a decision in Obsidian. The current authoritative action is to inspect the live Obsidian root and reconcile the title and decision records there before making further GitHub mirror changes.
+
+
+## Wave 38 — top-level navigation, duplicate mirror paths and structural metadata — 27 December 2026
+
+### Finding SA-084 — preserved nested mirror created 79 ambiguous links in three top-level historical records
+
+- **Scope:** all 19 Markdown files located directly at the repository root; 328 Obsidian wiki-link occurrences and 42 Markdown-link occurrences.
+- **Initial result:** 249 wiki-links resolved to exact paths; 79 bare-basename links were ambiguous because the same note existed in both the canonical root hierarchy and the preserved `obsidian-afterlife/` mirror. No target was genuinely missing. All 42 Markdown links were external URLs; no local Markdown destination was present in this sample.
+- **Affected files:** `AFTERLIFE - Repository Review and Continuation Plan 2026-12-26.md` (38), `AFTERLIFE_-_Project_Dashboard.md` (3), and `AFTERLIFE_-_Repository_Review_and_Continuation_Plan_2026-12-26.md` (38).
+- **Correction:** rewrote only those 79 link destinations to explicit canonical-root paths. Historical prose, content and filenames were preserved.
+- **Validation:** re-fetched all three changed files; 118/118 wiki-links in the three-file sample now resolve by exact canonical path, with zero ambiguous or missing targets. Combined with the other 210 previously exact links, the 19-file root-level sample now has 328/328 path-resolved wiki-links.
+- **Disposition:** corrected. This is path-level validation, not heading/block-anchor, alias, embed, attachment or live Obsidian resolution testing.
+
+### Finding SA-085 — top-level structural metadata is inconsistent but mostly intentional legacy material
+
+- **Scope:** the same 19 top-level Markdown records.
+- **Observed:** 0 documents use YAML frontmatter; 4 do not contain an H1 heading; 1 H1 title is duplicated across the hyphenated and underscore-named repository-review records. The four no-H1 files are two continuation checkpoint snapshots and the two preserved “Always follow this rule” files. The two rule files contain owner-authored imperative rules and provenance/recovery text; they were not modified because the owner explicitly prohibits changing master rules without human discussion.
+- **Disposition:** preserve. Do not add frontmatter or headings to owner rules or historical snapshots without checking the live Obsidian versions and the owner's preservation rules. The duplicated repository-review title is retained as a historical alias/snapshot pair pending a deliberate lifecycle decision.
+
+### Wave 38 limits
+
+The 19 top-level documents are not the complete 564-file canonical-root Markdown corpus. No claim is made that all 564 notes, all 41 contracts, all anchors, embeds, aliases, local attachments, backlinks or external URLs have been validated. The connected Library still exposes only 12 file artifacts and does not permit direct live-vault write/sync verification.
