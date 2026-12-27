@@ -49,3 +49,10 @@
 ## Status and authority
 Ruin Season-specific truth stays in this project area. Cross-project reusable knowledge belongs in the Development Intelligence Vault and must carry transferability labels.
 Use the newest applicable static source reconciliation for committed-source claims. Runtime-verified requires recorded execution evidence. Legacy proposals and research do not override owner-approved current specifications. See [[AFTERLIFE - Unified Knowledge Map]] and [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]].
+
+
+## Current authority correction
+
+This index is preserved as a previous-project specification map. Its former `AFTERLIFE` project paths and external source-repository links are historical. The official current title is **Ruined Season**. The Obsidian vault is the single source of truth, including canonical implementation. The former `enginejank-arch/Afterlife` repository is the historical import source only.
+
+For current work, use [[Games/Project 001 - Ruined Season/README - Project 001]], [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]], [[Games/Project 001 - Ruined Season/Source Code/VAULT SOURCE AUTHORITY]] and [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]].
