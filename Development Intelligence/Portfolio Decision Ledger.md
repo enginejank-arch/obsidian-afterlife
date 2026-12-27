@@ -164,3 +164,8 @@ The Project Owner explicitly approved OD-001 through OD-059 in the sequential de
 - **OD-063 / OD-064 — Approved:** five-map/two-pillar V1 scope and one-Survivor/one-human-controller minimum support on every map.
 
 These are Project 001 decisions, not portfolio-wide game-design defaults. Current owner register status: **0 Pending / 64 Approved / 0 Rejected**. Remaining TBD values are parameters or implementation work, not pending approval of the stated directions.
+
+
+### Owner approval provenance update — 27 December 2026
+
+The current canonical owner register is at commit fe043ed289061c72db05f0d3275eed66f3290dfb, authored by repository owner enginejank-arch with the message “Finalize owner approval register OD-001–OD-064 and OD-060–OD-062 migration”. It records 0 Pending / 64 Approved / 0 Rejected. The 62 Pending / 2 Approved status above is explicitly a historical review-time snapshot, superseded by this later owner approval. OD-060 through OD-062 are approved as detailed in the current owner register; OD-063/OD-064 remain approved.
