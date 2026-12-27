@@ -29,3 +29,12 @@
 
 ## Ownership warning
 The table is a navigation aid, not an approval map. See [[API Contracts/README - API Contracts]], [[Architecture/README - Architecture]] and [[Development Intelligence/Deep Research - Ruined Season Project Audit]] for contracts, gaps and current design status.
+
+
+## Durable matchmaking queue implementation
+
+| Module | Primary responsibility |
+|---|---|
+| MatchmakingQueueRepository.lua | DataStore-backed party tickets, worker lease fencing, frozen match reservations, per-source-server dispatch outbox, acknowledgement and guarded rollback |
+
+The repository is not yet wired into a queue worker or transfer subscriber. See [[Architecture/Ruined Season Durable Global Matchmaking Queue and Reservation Implementation Record]] for the implementation boundary and remaining integration work.
