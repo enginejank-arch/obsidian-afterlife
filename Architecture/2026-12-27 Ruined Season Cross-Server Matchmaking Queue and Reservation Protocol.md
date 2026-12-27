@@ -1,7 +1,7 @@
 # Ruined Season — Cross-Server Matchmaking Queue and Reservation Protocol
 
 **Date:** 27 December 2026  
-**Authority:** OD-065  
+**Authority:** OD-065 and OD-066  
 **Status:** Architecture target; implementation split into #94, #95 and #96  
 **Canonical source:** Obsidian vault in `enginejank-arch/obsidian-afterlife`
 
