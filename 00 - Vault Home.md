@@ -41,6 +41,8 @@
 | Accepted/denied decision record template | [[Templates/Portfolio Decision Record Template]] |
 | Shared systems and adoption | [[Shared Systems/README - Shared Systems Registry]] |
 | Project 001 design and requirements | [[Games/Project 001 - Ruined Season/Design/README - Project 001 Design Index]] · [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] |
+| Project 001 approved five-map V1 scope | [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] |
+| Project 001 map/runtime implementation backlog | [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] |
 | Implementation traceability and release gates | [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] |
 | Project 001 shared-system adoption | [[Games/Project 001 - Ruined Season/Adopted Shared Systems]] |
 | Project 001 decisions and risks | [[Games/Project 001 - Ruined Season/Decisions and Risks]] |
