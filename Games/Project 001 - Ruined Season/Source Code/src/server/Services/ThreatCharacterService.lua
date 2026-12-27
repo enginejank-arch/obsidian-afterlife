@@ -5,6 +5,7 @@
 -- Rigs must be approved, server-owned Models under ServerStorage.
 
 local MapCatalog = require(script.Parent.MapCatalog)
+local ThreatRigFactory = require(script.Parent.ThreatRigFactory)
 
 local ThreatCharacterService = {}
 ThreatCharacterService.__index = ThreatCharacterService
@@ -64,6 +65,11 @@ function ThreatCharacterService:SpawnForMatch(matchId: string, controller: Playe
 	end
 
 	local rigFolder = self._serverStorage:FindFirstChild(self._rigFolderName)
+	if rigFolder == nil then
+		local built, buildReason = ThreatRigFactory.EnsureTemplates(self._serverStorage)
+		if not built then return false, nil, buildReason or "ThreatRigFolderMissing" end
+		rigFolder = self._serverStorage:FindFirstChild(self._rigFolderName)
+	end
 	if rigFolder == nil or not rigFolder:IsA("Folder") then return false, nil, "ThreatRigFolderMissing" end
 	local template = rigFolder:FindFirstChild(context.ThreatRole)
 	if template == nil or not validRig(template) then return false, nil, "ThreatRigTemplateMissing" end
@@ -71,7 +77,11 @@ function ThreatCharacterService:SpawnForMatch(matchId: string, controller: Playe
 	local character = template:Clone()
 	if not validRig(character) then character:Destroy() return false, nil, "InvalidThreatRig" end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	local root = character:FindFirstChild("HumanoidRootPart") :: BasePart
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if humanoid == nil or root == nil or not root:IsA("BasePart") then
+		character:Destroy()
+		return false, nil, "InvalidThreatRig"
+	end
 	character.Name = "RUINED_SEASON_THREAT_" .. context.ThreatRole .. "_" .. tostring(controller.UserId)
 	character:SetAttribute("MatchId", matchId)
 	character:SetAttribute("MapId", context.MapId)
