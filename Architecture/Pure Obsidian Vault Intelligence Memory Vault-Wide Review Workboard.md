@@ -1210,3 +1210,12 @@ Created [[Architecture/Architecture Record Inventory and Navigation]] listing al
 ## Owner-authority reconciliation — 27 December 2026
 
 The previously recorded limitation about OD-060 through OD-062 not yet being reconciled is superseded by the owner's explicit approvals and this repository migration. Current Project 001 status: **0 Pending / 64 Approved / 0 Rejected**. The current governing art authority is [[Art/Ruined Season Art Direction Bible]]. Material standards are split between [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The historical AFTERLIFE Bible and mixed-scope material document remain preserved for provenance/compatibility. No claim is made that this repository write verifies a local Obsidian sync client or untracked local files.
+
+
+## Wave 128 — owner-decision provenance correction
+
+Reconciled a conflicting 0 Pending / 64 Approved assertion in the consolidated owner register and Portfolio Decision Ledger. The claim that OD-001–062 were approved lacks the required per-decision approval provenance and conflicts with the earlier consistent owner status records. It is now explicitly preserved as an unverified document assertion, not an approval event.
+
+Current reconciled status: **62 Pending / 2 Approved / 0 Rejected**. OD-063 and OD-064 remain the only approved decisions. OD-060 (larger population/role scaling), OD-061 (art direction authority) and OD-062 (shared material library classification) remain Pending. No owner decisions were approved, rejected or revoked by this documentation correction.
+
+The source review confirms the OD-064 1+1 minimum is still blocked in runtime: LobbyPolicy.MIN_PLAYERS=8, MultiplayerConfig.MinimumPlayers=8, and LobbyService.StartLobby rejects fewer than eight members. Track this as a P0 admission blocker until the complete lobby-to-MatchPlace path is revised and verified under separate authorization.
