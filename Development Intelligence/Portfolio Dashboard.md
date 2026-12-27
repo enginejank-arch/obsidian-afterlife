@@ -351,3 +351,8 @@ The cross-domain index/authority pass inspected the Architecture, API Contracts,
 Finding SA-053 corrected the Ruined Season Game Design index to point directly to the canonical [[Development Intelligence/Portfolio Dashboard]] instead of routing through the preserved [[AFTERLIFE - Project Dashboard]] compatibility stub. The stub remains intact.
 
 The review workboard remains the detailed execution authority: [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]]. Remaining gates include file-level semantic dispositions, API caller/tuple/source reconciliation, metadata conformance, full root-wide link/embed validation, asset provenance/lifecycle, research claim verification, reusable-system transferability and direct local Obsidian state/sync evidence. No owner decisions or implementation/release states were changed.
+
+
+## API contract inventory checkpoint — Wave 16 — 27 December 2026
+
+Finding SA-054 corrected the API Contracts inventory arithmetic: 48 Markdown paths comprise 41 canonical service contracts/addenda, one canonical inventory ledger, five preserved compatibility stubs and one index. A bounded source/contract sample confirmed that MatchRecordRepository extraction and the immutable result/reward/return aggregate remain proposed, not implemented. The current MatchBackend and RewardService source gaps are recorded in their source-reconciliation documents and remain subject to owner approval. The full 41-document caller/tuple/source crosswalk remains open; see [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
