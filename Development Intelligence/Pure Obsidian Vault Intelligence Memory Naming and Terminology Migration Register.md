@@ -96,3 +96,8 @@ This migration changes documentation and canonical vault paths only. Existing ow
 - Updated the three SVG concept-source title labels that still said AFTERLIFE to Ruined Season.
 - Preserved all 38 legacy `AF_V_ANIM_*.svg` source filenames. They are concept-source filenames, not runtime animation IDs. New authored keys should use RS_; no automatic file/key mapping, asset ID, upload or integration is implied.
 - No runtime animation asset or gameplay authority was created.
+
+
+## OD-062 cross-reference — mixed-scope material library
+
+The existing mixed-scope classification for `Art/AFTERLIFE Shared Material Surface and Damage-State Library.md` is now tracked as OD-062. Until owner classification, preserve its current path/title and existing references; do not silently convert it into a Ruined Season-only asset or a portfolio-wide standard. If approved, split reusable material rules from Ruined Season-specific palette/mapping content with an explicit migration and backlink plan.
