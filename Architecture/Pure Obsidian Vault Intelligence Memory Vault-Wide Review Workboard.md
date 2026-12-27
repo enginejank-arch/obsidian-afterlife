@@ -373,3 +373,28 @@ The nine inspected indexes contain **245 Obsidian wiki-link occurrences**. A cur
 - No source implementation, tests, Studio execution, playtests, publishing, deployment or release certification is claimed.
 
 **Next:** continue with canonical subject documents behind these indexes, prioritizing architecture/API contract caller-and-tuple reconciliation, then design/product lifecycle consistency, followed by Code/Audio/Art provenance and per-document metadata. Record file-level dispositions and exact evidence before closing any lane.
+
+
+## API contract inventory reconciliation — Wave 16 — 27 December 2026
+
+### Finding SA-054 — incomplete category arithmetic in API contract inventory
+
+- **Severity:** P2 — corrected.
+- **Evidence:** the recursive root tree contains 48 Markdown paths under `API Contracts/`. The inventory ledger listed 41 canonical contracts/addenda, five compatibility stubs and one index, which accounted for only 47 paths because it omitted the canonical inventory ledger itself.
+- **Correction:** the ledger now explicitly enumerates 41 canonical service contracts/addenda, one canonical inventory/reconciliation ledger, five compatibility stubs and one API index. The categories total 48. The ledger is not counted as a service contract.
+- **Validation:** the API Contracts root-tree enumeration returned 48 Markdown paths; the revised ledger was re-fetched after commit.
+
+### Bounded contract/source reconciliation sample
+
+The following contract and source records were inspected: MatchArrivalService, MatchBackend, MatchRecordRepository, MatchResultsRepository, RewardService, PlayerDataService, PlayerProfileSessionService and ShutdownCoordinator, alongside the current static source reconciliation, P0-E and P0-K.
+
+- MatchArrivalService calls the MatchBackend facade for arrival recording; the contract addendum correctly rejects direct repository access.
+- MatchBackend source still constructs and mutates the legacy `AFTERLIFE_MatchTransfers_v1` DataStore directly. The proposed MatchRecordRepository extraction is not implemented; the contract and architecture records already classify this as a source/contract gap requiring an owner-approved migration, not a completed implementation.
+- MatchResultsRepository and its immutable Result + RewardPlan + GrantDeliveryLedger + ReturnLedger aggregate remain proposed and unimplemented.
+- Current RewardService source still calculates grants from a mutable match snapshot and writes PlayerDataService transactions. The P0-E/P0-K proposed lifecycle instead persists an immutable RewardPlan first and has RewardService deliver ledger obligations. The source gap and pending owner approval remain explicit.
+- PlayerDataService and PlayerProfileSessionService remain current source modules with lease/session behavior; proposed fencing, ordered mutation, grant fingerprint and shutdown lifecycle requirements must not be presented as implemented.
+- No source changes or owner decisions were made in this review.
+
+**Disposition:** the inspected sample is internally consistent about the distinction between current source and proposed target architecture. The important gaps are already recorded in the relevant contracts and P0 reconciliations; this bounded pass does not close the complete caller/tuple/source crosswalk.
+
+**Next:** continue contract-by-contract caller, constructor, exact return tuple, state invariant, retry/failure, persistence ownership and source-call-site verification across all 41 canonical contract/addendum documents. Retain the four double-period stubs and the former inventory compatibility stub.
