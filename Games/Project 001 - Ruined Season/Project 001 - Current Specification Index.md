@@ -92,3 +92,5 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - [[Architecture/Ruined Season Shop and Monetization Architecture]] — catalog, entitlement, receipt and commerce boundaries.
 - [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Catalog Proposal]] — draft SKU planning only; no approved sale items.
 - [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]] — reconciled implementation contract, Codex boundaries and acceptance criteria.
+
+- [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]] — local Model preview and Survivor Accessory try-on asset contract and QA.
