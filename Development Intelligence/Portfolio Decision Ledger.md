@@ -169,3 +169,8 @@ These are Project 001 decisions, not portfolio-wide game-design defaults. Curren
 ### Owner approval provenance update — 27 December 2026
 
 The current canonical owner register is at commit fe043ed289061c72db05f0d3275eed66f3290dfb, authored by repository owner enginejank-arch with the message “Finalize owner approval register OD-001–OD-064 and OD-060–OD-062 migration”. It records 0 Pending / 64 Approved / 0 Rejected. The 62 Pending / 2 Approved status above is explicitly a historical review-time snapshot, superseded by this later owner approval. OD-060 through OD-062 are approved as detailed in the current owner register; OD-063/OD-064 remain approved.
+
+
+## Final owner approval status — 27 December 2026
+
+The canonical owner register's final approval commit is fe043ed289061c72db05f0d3275eed66f3290dfb (repository owner enginejank-arch). It records **0 Pending / 64 Approved / 0 Rejected**. OD-060, OD-061 and OD-062 are approved as detailed in the owner register and OD-060–OD-062 Vault Migration Report; OD-063/064 remain approved. Earlier 62/2 counts in this record are historical snapshots and are superseded. Source implementation, verification and release gates remain separate.
