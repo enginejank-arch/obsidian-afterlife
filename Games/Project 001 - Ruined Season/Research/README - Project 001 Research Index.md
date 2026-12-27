@@ -1,0 +1,22 @@
+# Ruined Season — Research Index
+
+**Scope:** Project 001-specific market interpretation, competitor study, player validation hypotheses, gameplay research, technical platform research and analytics plans.  
+**Authority:** dated source evidence remains in the Research corpus; project-specific interpretation and tests are linked here. This page is navigation only.
+
+## Current project research
+- [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] — current Roblox market/platform and technical-source update.
+- [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] — direct and adjacent competitors, community-friction signals and differentiator hypotheses.
+- [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]] — long-window cross-platform trend translation.
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]] — source, design, platform and product audit.
+
+## Portfolio research methods and indexes
+- [[Research/00 - Deep Research Navigation]]
+- [[Research/00 - Research Authority and Evidence Map]]
+- [[Research/00 - Research Library Index]]
+- [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] — document-level dispositions for the current root Research inventory.
+
+## Validation boundary
+Public platform and competitor metrics are not Ruined Season telemetry. Public community posts are self-selected anecdotal evidence. Research hypotheses do not approve requirements. No actual Ruined Season player preference, retention, acquisition, balance or monetization outcome is measured yet.
+
+## Migration note
+The root Research corpus remains the canonical evidence source. Move only project-specific interpretation and project-owned studies into this folder; keep broad platform sources, cross-game methodology and portfolio research linked from Development Intelligence.
