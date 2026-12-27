@@ -578,6 +578,46 @@ function Repository:GetReservation(queueId: string, reservationId: string)
 	return reservation, nil
 end
 
+function Repository:CompleteReservation(queueId: string, reservationId: string, matchId: string, resultCommitId: string)
+	if not validId(reservationId, 96) or not validId(matchId, 96) or not validId(resultCommitId, 128) then
+		return false, nil, "InvalidCompletionIdentity"
+	end
+	local completed = false
+	local saved = nil
+	local result, reason = self:_update(queueId, function(previous, now)
+		completed = false
+		saved = nil
+		local state = cloneState(previous)
+		local reservation = state.Reservations[reservationId]
+		if reservation == nil or reservation.MatchId ~= matchId then return state end
+		if reservation.State == "Completed" then
+			saved = reservation
+			completed = reservation.ResultCommitId == resultCommitId
+			return state
+		end
+		if reservation.State ~= "Arrived" then return state end
+		for _, member in ipairs(reservation.Roster or {}) do
+			if reservation.Arrivals[tostring(member.UserId)] ~= true then return state end
+		end
+		reservation.State = "Completed"
+		reservation.ResultCommitId = resultCommitId
+		reservation.CompletedAt = now
+		reservation.Revision += 1
+		state.Revision += 1
+		state.UpdatedAt = now
+		saved = reservation
+		completed = true
+		return state
+	end)
+	if result == nil then return false, nil, reason end
+	if not completed then
+		local latest = result.Reservations[reservationId]
+		if latest ~= nil and latest.State == "Completed" then return false, latest, "CompletionConflict" end
+		return false, latest, "ReservationNotReady"
+	end
+	return true, saved, nil
+end
+
 function Repository:GetPendingDispatches(queueId: string)
 	local state, reason = self:Read(queueId)
 	if state == nil then return nil, reason end
