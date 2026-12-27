@@ -272,7 +272,7 @@ function WaitingRoomServer:_handle(player: any, request: any)
 				or request.ExpectedRevision < 1 then
 				return response(false, nil, "InvalidRequest")
 			end
-			local success, snapshot, reason = self._queueAdmission:CancelLobby(player)
+			local success, snapshot, reason = self._queueAdmission:CancelLobby(player, request.ExpectedRevision)
 			return response(success, snapshot, reason)
 		end
 		return response(false, nil, "InvalidRequest")
