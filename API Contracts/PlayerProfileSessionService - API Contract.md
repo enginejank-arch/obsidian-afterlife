@@ -1,7 +1,7 @@
 # Ruined Season — PlayerProfileSessionService API Contract
 
 **Version:** 1.0  
-**Status:** Proposed contract aligned to committed source; owner approval pending  
+**Status:** High-level lifecycle/shutdown policy approved under OD-008–012, OD-018/019 and OD-022/023; exact values, tuple reconciliation and implementation remain open  
 **System:** Player Profile Admission / Session Lifecycle  
 **Execution boundary:** Design only. No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
