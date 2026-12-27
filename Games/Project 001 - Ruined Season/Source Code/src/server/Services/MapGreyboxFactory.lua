@@ -118,7 +118,7 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 	local objectiveMarkers = folder(model, "ObjectiveMarkers")
 	for index, node in ipairs(manifest.RequiredObjectives) do
 		local position = Vector3.new(-150 + index * 62, 2, if index % 2 == 0 then 48 else -42)
-		if node.ObjectiveType == "FinalEscape" then position = Vector3.new(175, 2, 92) end
+		if node.ObjectiveType == "FinalEscape" then position = Vector3.new(118, 2, 42) end
 		local objectiveMarker = marker(objectiveMarkers, "OBJECTIVE_MARKER_" .. node.ObjectiveId, position, Vector3.new(5, 2, 5), Color3.fromRGB(245, 195, 90))
 		objectiveMarker:SetAttribute("ObjectiveId", node.ObjectiveId)
 		objectiveMarker:SetAttribute("MarkerStatus", "GreyboxInteraction")
