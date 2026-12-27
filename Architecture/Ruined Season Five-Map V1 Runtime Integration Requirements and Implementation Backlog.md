@@ -208,3 +208,11 @@ No tests, Studio/runtime execution, asset import, publishing or playtesting were
 See [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]]. This is a separate social-lobby/matchmaking workstream and must be reconciled with the existing five-map runtime backlog. Social lobby capacity is 1–24; standard match capacity is 2–12, with exactly one human Threat Controller and 1–11 Survivors. Matchmaking targets 12 players over an approximately 30-second fill window, launches a valid full roster immediately, and may launch a valid underfilled roster when the window expires. Party integrity is mandatory. The five stable MapIds must be served by one shared catalog and validated consistently through voting, reservation, arrival, role context, map loading and objectives.
 
 **Execution boundary:** Architecture only. No source modules, client UI, Studio/runtime tests, publishing or deployment were changed/performed in this documentation pass. 
+
+## Global matchmaking queue implementation update — 27 December 2026
+
+The durable queue-to-transfer implementation is now present and synchronized on branch `codex/rs-durable-matchmaking-queue-v5`. It persists party tickets, fences workers, freezes 2–12 player whole-party rosters with exactly one Threat, reserves an immutable MatchPlace destination, dispatches by source-server outbox, validates arrivals against the reservation and adapts the frozen roster into the MatchService input shape. `CompleteReservation` is idempotent after a durable result commit and unlocks direct requeue; its MatchService result caller remains open.
+
+GitHub Actions passes 23/23 deterministic Luau contract cases, compiles 35 canonical/33 runtime files and builds Waiting Room, MatchPlace and test Rojo projects in both repositories. This is source/contract/build verification, not live Roblox engine verification.
+
+Remaining: live multi-server tests, source-party reconstitution across multiple new servers, MatchPlace full gameplay composition, RewardPolicy/DisconnectPolicy approval, result-commit integration, map templates and five-map RuntimeReady. Current MapCatalog marks all five maps RuntimeReady=false; do not mark map runtime or #95/#96 complete.
