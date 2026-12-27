@@ -126,7 +126,7 @@ Canonical P0-B/P0-E continuation: [[Architecture/2026-12-26 P0-K Canonical Profi
 
 ## Vault integrity update
 - The five original `Untitled` Project 001 documents are preserved under [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]] with descriptive filenames; old paths are navigation stubs.
-- Conflicting early player-count proposals (5–9 and 8–12) are explicitly unresolved and require owner decision; neither is treated as approved.
+- Historical larger-population proposals (5–9 and 8–12) remain unapproved under OD-060. OD-064 now approves one Survivor + one human controller as the minimum supported match start on every V1 map.
 - Historical duplicate-cleanup record: an earlier organization pass removed 61 redundant Lua/Luau copies. That cleanup did not make an external repository authoritative. Current canonical code lives in [[Games/Project 001 - Ruined Season/Source Code/README]] inside this vault; `enginejank-arch/Afterlife` is the historical import baseline. The 36 prototype modules remain isolated under `prototypes/` and are not runtime-integrated.
 - See [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for filing, authority and redundancy rules.
 
@@ -238,7 +238,7 @@ The root remains canonical by owner direction. GitHub main is the sync/version-c
 
 **Source verification:** the 60-row manifest (57 Lua/Luau plus three JSON files) was previously checked against the current vault tree with zero missing entries and zero hash mismatches; all three JSON files parsed. The manifest is the source integrity record. No new code was changed in this wave.
 
-**Portfolio knowledge records:** Development Intelligence contains 4 owner-approved portfolio decisions, 10 reusable implementation-pattern records and 26 lessons after this wave. Project 001's separate owner decision register remains 62 Pending, 0 Approved and 0 Rejected.
+**Portfolio knowledge records:** Development Intelligence contains 4 owner-approved portfolio decisions, 10 reusable implementation-pattern records and 26 lessons after this wave. Project 001's separate owner decision register currently contains 64 decisions: 62 Pending, 2 Approved (OD-063/OD-064) and 0 Rejected.
 
 **Navigation evidence:** the previous targeted validation recorded 42 page-check passes across 772 wiki-link occurrences with zero unresolved targets. This remains targeted evidence, not a full current-vault recursive scan.
 
@@ -531,7 +531,7 @@ The animation registry's fixed prefix is now RS (not the contradictory AL entry)
 
 ## Wave 44 — art authority owner decisions
 
-OD-061 now tracks Ruined Season art-direction authority; OD-062 tracks mixed-scope material library ownership. Both are Pending, bringing the current owner register to 62 Pending / 0 Approved / 0 Rejected. Neither entry adopts the legacy Bible, classifies the material library or authorizes production.
+OD-061 now tracks Ruined Season art-direction authority; OD-062 tracks mixed-scope material library ownership. Both are Pending at that recorded review point. Subsequent owner approvals OD-063/OD-064 establish the five-map V1 content scope and the 1 Survivor + 1 controller minimum floor, bringing the current owner register to 62 Pending / 2 Approved / 0 Rejected. Neither approval adopts the legacy Art Direction Bible, classifies the material library or authorizes source/runtime implementation.
 
 
 ## Wave 45 — canonical API contract navigation validation
@@ -572,3 +572,18 @@ The current main tree at `078f4156367cb0b482ae4467dc980c869fe6053c` contains all
 ## API Contracts mirror revalidation — 27 December 2026
 
 All 47 raw-different API Contracts root/nested pairs were compared after project-name normalization. Thirty-three of 41 canonical contracts match after name normalization; six contain substantive current-root corrections aligned with OD-060/OD-061, source authority and stale MapVote callback findings; one has a minor wording difference and one a formatting-only difference. Four double-period paths and the former AFTERLIFE inventory path are compatibility stubs. Of the 123 root-side changes since the original snapshot, 39 API rows are now revalidated and 84 remain. See [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]].
+
+
+---
+
+## OD-063 / OD-064 latest Project 001 status — 27 December 2026
+
+The current Project 001 V1 baseline is five dedicated map/threat combinations across two distinct survival pillars:
+- Monster survival: Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker.
+- Disaster survival: Forgotten Valley/Tempest, Cinderline Ridge/Wildfire.
+
+Every map must support a match beginning with one Survivor and one human-controlled controller. All required objectives and counterplay must be viable for the one Survivor. Larger match populations, maximum Survivor count, role ratios and any additional simultaneous controller count remain Pending under OD-060.
+
+**Current owner register:** 62 Pending / 2 Approved / 0 Rejected (64 decisions).
+
+Canonical map scope: [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]. Canonical source/runtime gaps: [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]]. The five map manifests are design-only; the existing lobby source still enforces an eight-player minimum and source map services still recognize only two maps. No runtime compliance or playtest result is implied.
