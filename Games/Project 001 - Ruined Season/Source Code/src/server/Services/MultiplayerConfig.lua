@@ -3,9 +3,8 @@
 -- Central server-only configuration. Values marked PROVISIONAL require owner review.
 
 local Config = {
-	-- OD-060/OD-064: every V1 map must admit one Survivor + one human
-	-- Threat Controller. The larger population envelope remains provisional.
-	-- Social staging capacity and standard match capacity are separate contracts.
+	-- OD-060/OD-066: approved social-lobby and standard-match capacity contracts.
+	-- Every match has exactly one human Threat Controller and 1–11 Survivors.
 	LobbyMinimumMembers = 1,
 	LobbyMaximumMembers = 24,
 	MinimumPlayers = 2,
@@ -106,11 +105,8 @@ function Config.Validate(config: any?): (boolean, string?)
 		"MinimumPlayers",
 		"PreferredPlayers",
 		"MaximumPlayers",
-		"LobbyMinimumMembers",
-		"LobbyMaximumMembers",
 		"MatchmakingFillSeconds",
 		"ThreatCount",
-		"MatchmakingFillSeconds",
 		"InviteTtlSeconds",
 		"LobbyPlaceId",
 		"MatchPlaceId",
@@ -121,8 +117,7 @@ function Config.Validate(config: any?): (boolean, string?)
 			return false, "InvalidConfig:" .. field
 		end
 	end
-	-- The two-player floor is owner-approved. Preferred/max values are
-	-- configurable provisional bounds until OD-060's population envelope is closed.
+	-- OD-060/OD-066 are fixed owner-approved capacity contracts.
 	if value.LobbyMinimumMembers ~= 1 or value.LobbyMaximumMembers ~= 24 then
 		return false, "InvalidLobbyCapacityBounds"
 	end
