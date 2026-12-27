@@ -169,7 +169,7 @@ This is a proposed contract clarification, not evidence that the current source 
 | API-21 | MatchRuntimeService | Present: `MatchRuntimeService.lua` | Module exists but is not constructed/started by MatchPlaceBootstrap. |
 | API-22 | MultiplayerConfig | Present: `MultiplayerConfig.lua` | Zero PlaceId sentinels intentionally prevent startup until configured; AllReady validation enforces provisional policy. |
 | API-23 | PingService | Absent | Proposed only. |
-| API-24 | PlayerDataService | Present: `PlayerDataService.lua` | Profile/session source exists; expanded ordered operation queue, grant fingerprint and centralized shutdown guarantees remain unverified/incomplete. |
+| API-24 | PlayerDataService | Present: `PlayerDataService.lua` | P0 source gap: durable lock is JobId + ExpiresAt only (no LeaseToken/LeaseGeneration); timestamp captured before yielding UpdateAsync; no per-UserId FIFO queue; reward/purchase tombstones lack canonical payload fingerprints; ReleaseProfile/Destroy clear local state even if durable release fails (SA-066). |
 | API-25 | PlayerProfileSessionService | Present: `PlayerProfileSessionService.lua` | Profile orchestration exists; PlayerRemoving directly releases profiles and is not coordinated through ShutdownCoordinator. |
 | API-26 | ResourceService | Absent | Proposed only. |
 | API-27 | ReturnArrivalService | Absent | Proposed only. |
