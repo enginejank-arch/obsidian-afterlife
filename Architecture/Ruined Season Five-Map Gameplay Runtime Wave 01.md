@@ -44,6 +44,10 @@ Adds a server-side orchestration boundary for the 13 catalogued embodied-hunter 
 
 The effect owner, combat/condition/trail/noise/route adapters, threat character rigs, ability remotes and MatchPlace composition are not delivered by this wave. The service is not yet constructed by MatchPlaceBootstrap.
 
+### ThreatRigFactory.lua and ThreatCharacterService.lua
+
+Adds provisional R6 greybox rigs for Warden, Bellman and Breaker with role-specific silhouettes. ThreatCharacterService validates the exact MatchId assignment, embodied-hunter mode, live phase and pinned MapVersion, then assigns the server-owned rig to the selected controller's Player.Character. Disaster Controllers are rejected by this physical-character path. These are blockout rigs, not final art or animation-ready production assets; the service is not yet wired into MatchPlaceBootstrap.
+
 ### MapHazardService.lua
 
 Adds the Tempest/Wildfire controller-state lifecycle:
@@ -63,6 +67,7 @@ This is the control/state foundation only. It does not yet simulate physical wea
 | Five stable map/threat identities | Source implemented in preceding PR #99; static only |
 | Five generated greybox template definitions | Source implemented in this wave; not executed in Studio |
 | MapLoader greybox provisioning | Source implemented; fail-closed manifest gate retained |
+| Three provisional embodied monster rigs and exact-match spawn service | Source implemented; templates are greybox-only and service is not wired |
 | 13 embodied threat ability admission lifecycles | Source foundation; effect owner absent and unwired |
 | 8 disaster hazard controller lifecycles | Source foundation; physical hazard simulation absent and unwired |
 | Full YAML/catalog compiler and all version pins | Outstanding |
@@ -88,3 +93,10 @@ This is the control/state foundation only. It does not yet simulate physical wea
 ## Verification statement
 
 This wave was committed to a feature branch. Source inspection only. No Luau parser/type checker, automated test runner, Roblox Studio session, live server, multi-client test, publish or deployment was run. The five generated greyboxes and the two controller services must not be described as five playable maps or completed monsters/disasters.
+
+
+### Additional embodied-threat follow-up
+
+- ThreatRigFactory generates provisional R6 rigs only. Replace them with approved Warden, Bellman and Breaker production rigs, then author locomotion/attack/recovery animations, collision and hitbox profiles, audio/VFX and accessibility cues.
+- ThreatCharacterService exists as a server module but requires the MatchPlace composition owner to construct it after map load, role assignment and live-phase transition, and to despawn it on match cleanup/disconnect.
+- Assigning Player.Character is the initial embodied-control route; verify camera, input, network ownership, respawn suppression, Humanoid state, death and disconnect behavior in Roblox Studio before enabling it.
