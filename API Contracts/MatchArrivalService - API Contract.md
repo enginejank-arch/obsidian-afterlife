@@ -357,7 +357,7 @@ No implementation/testing performed.
 
 ## Contract reconciliation addendum — MatchBackend facade boundary (proposed 1.1)
 
-**Status:** Proposed clarification; owner approval pending.
+**Status:** Roster/attempt policy approved under OD-005–007 and OD-060/064; exact arrival event tuple and source alignment remain open.
 
 MatchArrivalService depends on the public MatchBackend facade, not directly on MatchRecordRepository.
 
@@ -375,7 +375,7 @@ This addendum supersedes the original direct repository dependency line and any 
 
 ## Arrival envelope and readiness milestone addendum — proposed 1.2
 
-**Status:** Proposed; owner approval pending.
+**Status:** Roster/attempt policy approved under OD-005–007 and OD-060/064; exact arrival event tuple and source alignment remain open.
 
 A durable arrival is an immutable per-player fact scoped to MatchId + TransferId + UserId + ArrivalAttemptId. Its envelope records the actual destination reserved-server identity, destination PlaceId, approved source PlaceId, arrival timestamp and durable RecordRevision. Duplicate identical arrival returns the original Accepted result; a conflicting identity is rejected. ArrivalVerified cannot be removed by a later failure event.
 
