@@ -1,4 +1,4 @@
-# AFTERLIFE — Animation Prototype Pack 002: Interaction and Escape
+# Ruined Season — Animation Prototype Pack 002: Interaction and Escape
 
 **Created:** 26 December 2026  
 **Status:** Original animated SVG studies saved; design-only, not rigged, imported, tested, approved, or runtime-verified.  
@@ -27,4 +27,4 @@ Rescue/assist paired motion, resource pickup/carry/drop, and shelter stress/repa
 
 ## Evidence
 
-Derived from [[../../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]] and [[../../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]. Editorial priority is not measured retention evidence. No Studio actions, code changes, tests, playtests, publishing or deployment were performed.
+Derived from [[../../../Research/Ruined Season Animation Idea Library and Production Blueprint]] and [[../../../Research/Ruined Season Wave 1 Animation Specification Matrix]]. Editorial priority is not measured retention evidence. No Studio actions, code changes, tests, playtests, publishing or deployment were performed.
