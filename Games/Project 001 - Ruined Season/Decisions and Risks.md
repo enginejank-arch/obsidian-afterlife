@@ -56,3 +56,12 @@
 | Date | Change | Authority |
 |---|---|---|
 | 2026-12-26 | Initial navigation index; consolidates links to existing decision and risk authorities without duplicating their contents | Existing architecture and portfolio governance records |
+
+
+## Owner decision status update — 27 December 2026
+
+OD-060, OD-061 and OD-062 are approved and migrated into the canonical project authority. Current owner register status is **0 Pending / 64 Approved / 0 Rejected**.
+
+- OD-060: two-player start (one Survivor + one human-controlled map Threat Controller) on every map, with scaling to larger populations. Exact maximum, role ratio, additional human-controller support and scaling rules remain open parameters; AI takeover and multi-threat play are not implied.
+- OD-061: [[Art/Ruined Season Art Direction Bible]] is the adapted governing art authority; historical AFTERLIFE source retained for provenance.
+- OD-062: [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]] are the split canonical material records.
