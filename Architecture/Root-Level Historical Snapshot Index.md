@@ -1,0 +1,34 @@
+# Root-Level Historical Snapshot Index
+
+**Purpose:** distinguish preserved underscore-era root snapshots from current canonical authorities.  
+**Status:** provenance/navigation index only. The original files remain unchanged.
+
+## Historical snapshot → current authority or successor
+
+| Preserved path | Current authority / successor | Disposition |
+|---|---|---|
+| [[00_-_Vault_Home]] | [[00 - Vault Home]] | Older navigation snapshot; use the canonical Vault Home. |
+| [[2026-12-26_AFTERLIFE_Current_Continuation_Checkpoint__Source_and_Vault_Reconciliation]] | [[Development Intelligence/Deep Research - Ruined Season Project Audit Continuation 2026-12-27]] and [[Architecture/2026-12-27 Vault Organization Closure Audit]] | Dated source/vault checkpoint; retain as historical evidence, not current status. |
+| [[AFTERLIFE_-_Creative_Production__Code_Index]] | [[Development Intelligence/Creative Production and Code Index]] | Older portfolio production/code index; current vault source boundary supersedes its earlier source-repository wording. |
+| [[AFTERLIFE_-_Portfolio_Charter_and_Multi-Game_Operating_Model]] | [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]] | Older charter snapshot; current charter controls. |
+| [[AFTERLIFE_-_Project_Dashboard]] | [[Development Intelligence/Portfolio Dashboard]] | Superseded dashboard snapshot; use current dashboard for project state. |
+| [[AFTERLIFE_-_Unified_Knowledge_Map]] | [[Development Intelligence/Portfolio Knowledge Map]] | Older knowledge map; current portfolio knowledge map controls. |
+| [[AFTERLIFE_-_Vault_Canonicalization_and_Document_Lifecycle_Register]] | [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]] | Older register snapshot; current register controls. |
+| [[Always_follow_this_rule_no_matter_what]] | [[Always follow this rule no matter what]] | Earlier rules snapshot; current rules file includes later restored provenance and updates. |
+
+## Exact duplicate repository-review snapshot pair
+
+These two root-level paths have the same Git blob SHA and byte-identical content:
+
+- [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]]
+- [[AFTERLIFE_-_Repository_Review_and_Continuation_Plan_2026-12-26]]
+
+Both remain preserved. Their historical report explicitly marks its continuation order as superseded. Use the current [[Development Intelligence/Deep Research - Ruined Season Project Audit Continuation 2026-12-27]] and the current organization workboard for present next actions.
+
+## Preservation rules
+
+- These records are historical snapshots, not current authorities or compatibility stubs unless a row explicitly says so.
+- Do not overwrite, rename or delete them as part of cosmetic cleanup.
+- Current-facing content belongs in the canonical destination shown above.
+- The nested `obsidian-afterlife/` mirror is a separate preserved historical snapshot; see [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]].
+- The current local Obsidian vault remains uninspected; this index classifies only tracked GitHub paths.
