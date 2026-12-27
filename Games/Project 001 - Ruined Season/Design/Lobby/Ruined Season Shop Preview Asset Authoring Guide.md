@@ -1,0 +1,69 @@
+# Ruined Season Shop Preview Asset Authoring Guide
+
+**Status:** Implementation contract; no preview assets approved  
+**Runtime folder:** `ReplicatedStorage.ShopPreviewAssets`  
+**Asset key:** exact stable `CosmeticId`
+
+## Purpose
+
+Define safe, deterministic client-only preview assets for the Junction Outfitter & Exchange. This guide does not approve any cosmetic concept, model, texture, accessory, animation, or sale listing.
+
+## Supported asset forms
+
+Each direct child of `ReplicatedStorage.ShopPreviewAssets` must be named with the exact catalog `CosmeticId`.
+
+### Model — static 3D preview
+
+Use a `Model` for a complete static presentation, including Threat silhouettes, outfit mannequins, profile props, or cosmetics that cannot safely attach to the player's current avatar.
+
+- Include only approved geometry, textures/materials and visual components.
+- Include a sensible pivot and nonzero bounding box.
+- Do not include scripts, LocalScripts, tools, remotes, prompts, click detectors, gameplay hitboxes or runtime controllers.
+- Keep authored scale/bounds reasonable for camera framing.
+- Do not imply gameplay capability or power that the cosmetic does not grant.
+
+### Accessory — local Survivor avatar try-on
+
+Use an `Accessory` only for a wearable item intended for a Survivor-compatible avatar. The client clones the local character, requires a Humanoid and Handle Attachment, requires a matching Attachment on the cloned avatar, attaches a cloned Accessory, and renders the result in a local ViewportFrame.
+
+- Catalog entry must explicitly declare `Compatibility.Survivor = true`.
+- Handle must contain the correct named Attachment for supported rig(s).
+- Test every supported rig, including R6/R15 if both are intended.
+- Use a clean Handle with correct attachment orientation and bounds.
+- No scripts, animation controllers, prompts, click detectors or gameplay logic.
+- If character cloning or attachment matching fails, use the image/placeholder fallback; never force attachment.
+
+Accessory try-on is preview-only. It never equips the item or writes inventory/profile state. Full clothing/outfit replacement, Threat rig try-on and emote animation playback are not implemented.
+
+## Client safety boundary
+
+ShopController clones assets into a local `ViewportFrame` / `WorldModel`, removes scripts and interactive descendants, anchors preview geometry, disables collision/touch/query where available, and uses a local camera. Preview assets must never be parented to `Workspace`, attached to the live character, or sent to the server.
+
+## Fallback order
+
+1. Local Model or eligible Accessory keyed by CosmeticId.
+2. Approved catalog preview image and AltText.
+3. Explicit unavailable placeholder.
+
+A missing asset does not justify exposing a Draft listing or blocking the shop panel.
+
+## Approval packet
+
+Record CosmeticId, display name, owner/provenance/license, asset type, supported rig(s), scale/pivot, compatibility/slot, gameplay-neutrality review, preview image/AltText, localization/accessibility, performance budget, Studio evidence, reviewer and version/hash.
+
+## QA
+
+- [ ] Exact CosmeticId asset key.
+- [ ] Catalog item approved for public presentation; Draft remains hidden.
+- [ ] No scripts, remotes, prompts, click detectors, tools or gameplay logic.
+- [ ] Camera framing works on desktop/mobile.
+- [ ] Attachment names/orientation match each supported rig.
+- [ ] Missing/incompatible assets fall back safely.
+- [ ] Try-on never mutates live character, profile, inventory or equipped state.
+- [ ] Close/switch/refresh/respawn clean up preview clones.
+- [ ] Preview clone never enters Workspace or replicates.
+- [ ] Studio tests cover R6/R15, no character, malformed asset and mobile cases.
+
+## Current state
+
+The runtime folder is mapped but contains no approved Model or Accessory assets. All 18 planning catalog entries remain Draft and hidden. This guide is an authoring contract, not proof of final assets or production QA.
