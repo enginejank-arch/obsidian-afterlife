@@ -587,7 +587,7 @@ Every map must support a match beginning with one Survivor and one human-control
 
 **Current owner register:** 62 Pending / 2 Approved / 0 Rejected (64 decisions).
 
-Canonical map scope: [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]. Canonical source/runtime gaps: [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]]. The five map manifests are design-only; the existing lobby source still enforces an eight-player minimum and source map services still recognize only two maps. No runtime compliance or playtest result is implied.
+Canonical map scope: [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]. Canonical source/runtime gaps: [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]]. The five map manifests are design-only; the lobby source now supports the approved two-player floor, but source map services still recognize only two maps. No runtime compliance or playtest result is implied.
 
 
 ## Obsidian authority and owner-decision update — 27 December 2026
@@ -596,7 +596,7 @@ The earlier SA-083 note recorded a limitation of the partial Library view availa
 
 Current Project 001 owner decision status is **62 Pending / 2 Approved / 0 Rejected**. OD-063 approves the five-map/two-pillar V1 content roster; OD-064 approves the one-Survivor/one-human-controller minimum start for all five maps. OD-060 remains pending for population beyond the minimum. This supersedes the earlier audit statements that no gameplay choice or minimum match structure had been approved.
 
-The canonical design authority is [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]. Runtime support is not yet present: the current lobby source enforces eight-player minimum admission and the map-related source allowlists still contain only the first two maps. No source/runtime test is implied.
+The canonical design authority is [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]. Runtime support is not yet present: the lobby source now supports the approved two-player floor, while map-related source allowlists still contain only the first two maps. No source/runtime test is implied.
 
 
 ## Current organization and design status — 27 December 2026
@@ -734,7 +734,7 @@ The implementation gap remains: runtime still enforces an 8-player minimum and t
 
 ## Wave 132 — final owner decision state
 
-The canonical owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb records **0 Pending / 64 Approved / 0 Rejected**. OD-060 through OD-064 are approved, including the two-player start floor/scale-up, Art Direction Bible, material standards split, five-map scope and 1+1 minimum. Earlier 62/2 figures are historical snapshots. Runtime still does not implement the approved requirements; the 8-player minimum, two-map allowlists and incomplete MatchPlace composition remain blockers.
+The canonical owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb records **0 Pending / 64 Approved / 0 Rejected**. OD-060 through OD-064 are approved, including the two-player start floor/scale-up, Art Direction Bible, material standards split, five-map scope and 1+1 minimum. Earlier 62/2 figures are historical snapshots. The lobby admission floor is now implemented at the shared policy/config layer; two-map allowlists and incomplete MatchPlace composition remain blockers.
 
 
 ## Wave 134 — refreshed repository and review status
@@ -766,3 +766,8 @@ Migration record: [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Mi
 
 
 Current P0 execution record: [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]].
+
+
+## Latest source status — 27 December 2026
+
+The canonical vault source now implements OD-060/OD-064's approved 1+1 minimum in MultiplayerConfig and LobbyPolicy. The lobby limits derive from the shared config. Preferred size 10 and ceiling 12 remain provisional, not approved population policy. This is not full 1v1 runtime certification: five-map allowlists/content, complete MatchPlace composition, transfer/admission readiness, profile fencing, immutable results, reward delivery and return ledgers remain open. No parser, automated test, Studio/live runtime or playtest evidence was generated.
