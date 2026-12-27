@@ -126,3 +126,8 @@ The 36 Lua/Luau prototypes are explicitly not runtime integrated. The tracked tr
 ## Owner decision provenance update
 
 The final owner register commit fe043ed289061c72db05f0d3275eed66f3290dfb explicitly records OD-001 through OD-064 as Approved. OD-060/061/062 approvals are documented in the canonical register and supported by the approved art-direction and material-standard migration records. Earlier 62/2 status statements are superseded historical snapshots. This does not change any source-level blocker or release gate.
+
+
+## Final owner approval provenance
+
+The final owner register commit fe043ed289061c72db05f0d3275eed66f3290dfb explicitly records OD-001 through OD-064 as Approved. OD-060/061/062 approvals are detailed in the register and corroborated by the OD-060–OD-062 migration report, approved Art Direction Bible and split material standards. Earlier 62/2 status statements are superseded historical snapshots. This does not change any source-level blocker or release gate.
