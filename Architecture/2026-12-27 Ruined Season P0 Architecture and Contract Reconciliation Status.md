@@ -142,3 +142,8 @@ MultiplayerConfig now has separate 1–24 lobby capacity and 2–12 provisional 
 ## OD-066 capacity reconciliation — 27 December 2026
 
 The source now distinguishes social waiting-room capacity (1–24, owner-approved) from match roster capacity (minimum 2, maximum 12 provisional). LobbyService can create and queue a 1–24 player social group. CanStart still requires 2 and rejects above the provisional match ceiling. LockQueuedGroup refuses oversized groups; MatchmakingAllocator defers them intact. This does not approve a permanent 12-player match maximum. Global queue/outbox and MatchPlace runtime remain incomplete.
+
+
+## Latest owner-decision and execution status — OD-065/OD-066 — 27 December 2026
+
+The canonical owner register now records OD-001 through OD-066 as Approved (0 Pending / 66 Approved / 0 Rejected). OD-065 approves whole-group matchmaking and role independence. OD-066 approves social waiting-room capacity 1–24 separately from match admission (minimum 2; current maximum 12 remains provisional). Source changes for local queue APIs and composite transfer are present on the feature branch. Durable global queue/outbox, two-phase cross-server reservations, MatchPlace gameplay composition, parser/type validation, automated tests and live multi-server verification remain incomplete. PR #93 remains a draft; no deployment or human playtesting is authorized.
