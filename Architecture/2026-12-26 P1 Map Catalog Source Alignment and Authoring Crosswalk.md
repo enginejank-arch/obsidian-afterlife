@@ -16,7 +16,7 @@ All state schemaVersion 1, manifestStatus/catalogStatus design-only and runtimeR
 
 Canonical Vault references:
 - [[Map Manifest and Objective Graph Design]]
-- [[Architecture/AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]]
+- [[Architecture/Ruined Season Map Resource Item Recipe and Shelter Catalog Handoff]]
 - [[API Contracts/MapManifestCompiler and Catalog Registry - API Contract]]
 - [[ResourceService - API Contract]]
 - [[InventoryService - API Contract]]
@@ -211,7 +211,7 @@ No source files, YAML drafts, map assets or tests were changed.
 
 ## Full candidate ID crosswalk
 
-See [[../Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions]] for the full item/recipe/resource/shelter/threat/objective/interaction/extraction matrix. The source YAML remains design-only/runtimeReady=false.
+See [[../Research/2026-12-26 Ruined Season Map Catalog Crosswalk Table and Open Definitions]] for the full item/recipe/resource/shelter/threat/objective/interaction/extraction matrix. The source YAML remains design-only/runtimeReady=false.
 
 
 ## ObjectiveService source audit cross-reference
