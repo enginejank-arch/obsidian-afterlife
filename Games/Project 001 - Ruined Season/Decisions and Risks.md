@@ -81,3 +81,13 @@ OD-060, OD-061 and OD-062 are approved and migrated into the canonical project a
 ## Current approval and implementation distinction
 
 Owner approvals: **0 Pending / 68 Approved / 0 Rejected**. This is a policy count, not an implementation count. The canonical main source remains behind the latest lobby/match contract in several areas; see the current implementation traceability addendum and open issues #95 and #96.
+
+
+## OD-065 implementation progress — 27 December 2026
+
+- The approved 68-decision register is unchanged; this source tranche creates no new owner decision and does not approve OD-069.
+- Canonical source branch: `codex/rs-od065-canonical-source-sync-v2`.
+- Derived source implementation PR: https://github.com/enginejank-arch/Afterlife/pull/8 (draft).
+- The five V1 map identities and separate 1–24 social / 2–12 match capacity are now represented in source. The durable queue repository and two-phase group reservation foundation are present.
+- End-to-end matchmaking remains incomplete until the worker, existing-Forming fill, composite transfer writer, dispatch adapter and runtime recovery are implemented and tested. Issue #95 remains open; MatchPlace composition #96 remains separate.
+- The Extra Threat & Map Expansion Register remains post-V1 only. Its candidates are not active MapIds, destinations, shop SKUs or V1 dependencies.
