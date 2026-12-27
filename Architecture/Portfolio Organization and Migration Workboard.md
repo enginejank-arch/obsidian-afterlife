@@ -1049,3 +1049,21 @@ Wave 38 covered Bootstrap, MatchService phase/disconnect, reward outbox/dispatch
 No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
 
 Next: continue the remaining 143 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
+
+
+## Root / nested reconciliation progress — thirty-eight waves — 2026-12-26
+
+A fresh read of the root/nested ledger confirms **211 of 354 raw-different pairs inspected**, leaving **143 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged. The ledger has 357 pair rows and its recursive tree snapshot remains complete.
+
+Verified cumulative outcomes across the 211 reviewed pairs:
+- **90 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **3 pairs** have strict ordered root supersets preserving every nested line and adding 17, 33 and 31 root-only lines respectively; no nested-only text was found.
+- **113 pairs** have root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **3 pairs** contain deliberate root-only authority/source wording corrections.
+- **2 pairs** are substantive root revisions: the Research Authority and Evidence Map and the Research Library Index.
+
+Wave 38 covered Bootstrap and MatchService/reward-outbox contracts, competitor monetization research, reusable animation performance guidance and asset batch 003. Three pairs normalized exactly and three canonical destinations were independently verified. Contracts match at text level after normalization; competitor and animation research remain reusable Development Intelligence; project asset proposals remain design-only.
+
+No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
+
+Next: continue the remaining 143 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
