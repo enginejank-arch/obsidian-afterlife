@@ -184,6 +184,41 @@ Interpretation: agency is not simply “human has final approval.” A creator c
 
 Source: https://doi.org/10.1080/10400419.2025.2587803
 
+## 8A. Collective diversity: individual gains can create a population-level cost
+
+Doshi and Hauser (2024), *Generative AI enhances individual creativity but reduces the collective diversity of novel content*, conducted an online short-story experiment. Access to AI ideas increased average story novelty and usefulness, with especially large benefits for less-creative participants. However, AI-assisted stories were more similar to each other than human-only stories. The multi-idea condition let participants branch from several AI starting points, which improved the individual output but did not remove the collective-similarity concern.
+
+Moon, Green, and Kushlev (2025), *Homogenizing effect of large language models (LLMs) on creative diversity*, report three preregistered studies analyzing 2,200 college-admissions essays. Each additional human-written essay contributed more new ideas to the pool than each additional GPT-4 essay. The diversity gap widened as more essays were considered and remained despite prompt and parameter modifications.
+
+A 2026 systematic review and three-level meta-analysis by Zheng et al. reports a small but statistically significant homogenization effect across 19 studies and 61 effect sizes. The effect was task-sensitive, stronger in semantically constrained ideation than in minimally constrained divergent-thinking tasks. The authors also suggest possible persistence beyond individual co-creative episodes; this should be interpreted in light of the underlying study heterogeneity.
+
+These findings do not mean every AI-assisted work is generic. They identify a scale problem: the same model suggestions can improve one person's result while nudging many creators toward overlapping conceptual neighborhoods.
+
+**Design implication:** evaluate both individual creativity and collective diversity. Offer genuinely different conceptual starting points, encourage creators to contribute independent ideas before seeing AI suggestions, preserve human-specific references and experiences, and avoid using one model's default aesthetic as the implicit standard for an entire project or community.
+
+Sources:
+- Doshi & Hauser (2024): https://doi.org/10.1126/sciadv.adn5290
+- Moon, Green & Kushlev (2025): https://doi.org/10.1016/j.chbah.2025.100207
+- Zheng et al. (2026), systematic review and meta-analysis: https://doi.org/10.1080/0144929X.2026.2726451
+
+## 8B. Co-creation is not the same as editing AI output
+
+McGuire, De Cremer, and Van de Cruys (2024), *Establishing the importance of co-creation and self-efficacy in creative collaboration with artificial intelligence*, report two experiments in poetry writing. In the first, participants who wrote independently were more creative than those who received an AI-generated poem and used sophisticated editing tools on it. In the second, the creativity deficit dissipated when participants co-created with AI rather than merely editing its output. The authors identify creative self-efficacy as an important mechanism.
+
+This reinforces a critical process distinction:
+- **Editor of AI output:** the human is positioned downstream of an already-formed artifact.
+- **Co-creator:** the human's own ideas and decisions help shape the artifact while it is still becoming.
+
+The result is domain- and interface-specific, but it supports designing interactions that invite human contribution before and during generation, not only after it.
+
+Source: https://doi.org/10.1038/s41598-024-69423-2
+
+Luan et al. (2025), *Augmented Learning for Joint Creativity in Human-AI Co-Creation*, report three studies. They find that repeated collaboration does not automatically produce augmented learning or greater joint creativity. Their analysis identifies declining idea co-development—feedback exchange and iterative refinement—as a reason for this failure. Explicit instruction and guidance in idea co-development improved joint creativity over time in their third study.
+
+Interpretation: repeated exposure to AI is not the same as learning to collaborate creatively. A user can become more practiced at accepting outputs without becoming better at developing ideas. The workflow needs substantive back-and-forth: the human contributes, AI responds, the human interprets and transforms, and the next AI contribution incorporates that transformation.
+
+Source: https://doi.org/10.5465/AMPROC.2025.227bp
+
 ## 9. A process architecture: adaptive creative collaboration
 
 The following is a proposed design synthesis, not a validated universal algorithm.
