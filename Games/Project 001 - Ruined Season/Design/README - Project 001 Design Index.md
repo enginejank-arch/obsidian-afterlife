@@ -35,3 +35,8 @@ Current research:
 
 ## Migration note
 The root-level Game Design and Project Overview subject documents remain canonical until their controlled migration wave is complete. This project index avoids duplicate specifications.
+
+
+## Proposed experience design
+- [[Games/Project 001 - Ruined Season/Design/Experience Loop, Match Rhythm and Replayability Proposal]] — match journey, decision rhythm, Survivor/controller decision economies, map encounter grammar, optional objectives, replayability and validation questions. Proposed only; exact win conditions, player counts, durations, progression and economy remain with their canonical authorities.
+- [[Development Intelligence/Future Game Design and Production Blueprint]] — portfolio-wide design and production method; not a Project 001 requirement.
