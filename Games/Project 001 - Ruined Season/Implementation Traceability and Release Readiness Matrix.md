@@ -444,3 +444,15 @@ Source branch: https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-
 - [ ] Verify touch, gamepad, keyboard/mouse and shop prompt behavior in Studio.
 
 The generated greybox is source-implemented but not runtime-verified. The current repository does not include the final Junction environment; the default spawn-relative placement is provisional. Store items/catalog/prices/purchases remain owned by the parallel store workstream and were not modified by this change.
+
+
+## Lobby Shop navigation source increment — 27 December 2026
+
+- [x] Add a first-class Shop navigation action to the LobbyScreen composition prototype.
+- [x] Inject the destination through `actions.onShop`; keep shop authority and panel ownership in the existing ShopController.
+- [x] Preserve the existing persistent StarterPlayerScripts Shop entry and physical counter-to-same-panel path.
+- [ ] Add an active production lobby composition root and wire `actions.onShop` to the existing ShopController panel.
+- [ ] Verify one Shop panel instance, touch/gamepad/keyboard navigation, close/back behavior and the physical counter path in Roblox Studio.
+- [ ] Validate navigation and physical-counter reachability with the 24-player social-lobby occupancy target.
+
+The source prototype is implemented, but `prototypes/` is excluded from active Rojo mappings and no runtime host currently supplies the callback. Do not mark lobby navigation end-to-end complete. The store/catalog owner boundary is unchanged. No Luau parser, automated tests or Studio runtime verification were performed.
