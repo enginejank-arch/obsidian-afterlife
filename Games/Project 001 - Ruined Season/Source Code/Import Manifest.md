@@ -189,3 +189,24 @@ The original import table above remains immutable provenance. The following sour
 **Current source inventory after this delta:** 58 Lua/Luau files (22 runtime modules, 36 prototypes), 3 JSON metadata files. The 57/57 import-hash statement above refers only to the original import baseline; the new repository is a canonical post-import addition.
 
 **Verification boundary:** blob hashes are current for the listed delta at the time of this update. They do not establish Luau syntax validity, runtime correctness, Roblox Studio integration or production readiness.
+
+
+## Canonical source additions — five-map runtime increment 01
+
+These files are post-import canonical additions/changes in the Obsidian vault source workspace. The original 57-file import hash baseline above remains immutable provenance.
+
+| Current source path | Purpose |
+|---|---|
+| `src/server/Services/MapCatalog.lua` | Shared five-map identity, threat-role and controller-mode registry. |
+| `src/server/Services/MapManifestCatalog.lua` | Draft objective/region/spawn/protected-volume/extraction manifests for all five maps; version fields remain TBD. |
+| `src/server/Services/ThreatAbilityCatalog.lua` | Proposed 21 ability definitions with telegraph, counterplay and hard-limit contracts. |
+| `src/server/Services/MapLoader.lua` | Controller-mode-aware template validation, named marker checks and runtime-ready/version-pin gate. |
+| `src/server/Services/MapVoteService.lua` | Five-map vote counts and deterministic tie candidate selection. |
+| `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua` | Shared catalog validation for selected map IDs. |
+| `src/server/Services/MatchService.lua` | Immutable map context and version pins in match snapshots. |
+| `src/server/Services/ObjectiveService.lua` | Manifest graph conformance, solo requirement and objective version pinning. |
+| `src/server/Services/RoleService.lua` | Five map-specific human threat-role resolution. |
+
+**Working branch:** `feature/ruined-season-five-map-runtime-foundation`  
+**Branch head at this update:** `d044ef0be5f567748b12213497f099f4bdb1e056`  
+**Verification:** static GitHub reads and crosswalk checks only; no Luau parser, automated tests, Roblox Studio or live multiplayer verification.
