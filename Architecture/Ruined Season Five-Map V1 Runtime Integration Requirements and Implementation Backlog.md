@@ -1,0 +1,151 @@
+# Ruined Season — Five-Map V1 Runtime Integration Requirements and Backlog
+
+**Date:** 2026-12-27  
+**Status:** Architecture / implementation handoff; proposal only  
+**Authority:** Project 001 current specification, OD-063 and OD-064, canonical Source Code folder  
+**Execution boundary:** Requirements documentation only. No Luau source changes, automated tests, Roblox Studio/runtime execution or deployment in this work pass.
+
+## 1. Executive assessment
+
+The five-map scope is now documented in the canonical Obsidian vault. It is not yet a runtime scope.
+
+Static inspection of canonical source establishes:
+- MapLoader currently whitelists ForgottenValley and HollowForest only.
+- MapLoader requires survivor spawn markers, one ThreatSpawn BasePart, ObjectiveDefinitions, ResourceSpawns and ShelterZones.
+- ObjectiveService only initializes the two current MapIds.
+- Current MapContext does not carry/pin MapVersion or ObjectiveGraphVersion.
+- ObjectiveService.UpdateProgress accepts progress amounts supplied by its caller and does not perform trusted world-instance/range/line-of-sight/phase validation itself.
+- RequiredPlayers counts distinct contributors accumulated during the objective lifetime.
+- FinalEscapeComplete is a team-level objective flag, not a per-player escape ledger.
+- The rich MapManifestCompiler exists as a proposed contract only; it does not consume the new manifests.
+- The controller-only Tempest/Wildfire role does not map cleanly to the present embodied ThreatSpawn assumption.
+
+The five-map documents must not be used to imply the current game can already load or play five maps.
+
+## 2. P0 — preserve the 1v1 requirement end-to-end
+
+### P0.1 Match admission and role context
+- Define match participant schema with exactly one Survivor and one player-controlled controller as the minimum valid configuration.
+- Validate roles and match policy at lobby readiness, transfer, destination admission and MatchRuntime start.
+- Do not wait for a second Survivor or controller.
+- Do not substitute AI for a disconnected human controller unless a future owner decision explicitly adds it.
+- Keep larger roster support configurable but unresolved; do not bake an assumed maximum into MapLoader or catalog.
+- For Disaster Controller, define role data/control permissions independently from a physical monster character.
+
+### P0.2 Objective graph and solo semantics
+- Compile required nodes with RequiredPlayers=1.
+- Preserve the current meaning of RequiredPlayers (distinct lifetime contributors) until a versioned source/contract migration is approved.
+- Reject simultaneous multi-actor requirements on required nodes.
+- Validate objective DAG, dependencies, reachable terminal readiness node and failure propagation.
+- Optional nodes must remain non-blocking.
+- Add a dependency/fallback check for each required resource input so no single depleted node can soft-lock the one Survivor.
+
+### P0.3 Trusted interaction boundary
+- Client supplies intent and opaque request nonce only.
+- Server resolves the stable objective/marker ID from the pinned map context.
+- Validate player identity/admission, role, phase, server-owned world target, range, line-of-sight, cooldown, item requirements, rate limit and interaction generation.
+- Server derives progress amount and OperationId; client cannot supply progress, success, item counts, extraction result or target Instance.
+- ProximityPrompt/ClickDetector/DragDetector events require server validation. Client-controlled prompt properties are not trustworthy.
+
+### P0.4 Extraction and individual outcomes
+- Rename the conceptual final node to ExtractionReady, not "player escaped".
+- Build per-UserId escape transition through EscapeCoordinator/SurvivorStateService.
+- Prevent one Survivor's escape from rewriting another participant's state.
+- Resolve no-survivor, no-controller, disconnect and deadline outcomes through explicit approved policy.
+
+## 3. P1 — map loading and versioned content
+
+### P1.1 Map catalog registration
+Required MapIds:
+- HollowForest
+- ForgottenValley
+- RookeryFairgrounds
+- AshglassFoundry
+- CinderlineRidge
+
+Add one immutable map catalog entry per MapId, with approved display-name key, pillar, archetype, template key and manifest/catalog versions. The source whitelist and contracts must change together.
+
+### P1.2 Versioned manifest compiler
+- Validate manifest schema, stable IDs, cross-references and graph dependencies.
+- Fail closed on any unresolved required TBD.
+- Validate MapVersion, ContentRevision, ObjectiveGraphVersion, ItemCatalogVersion, ResourceNodeSetVersion, RecipeCatalogVersion, ShelterRegionSetVersion, ThreatAbilityCatalogVersion and MatchConfigVersion.
+- Compile to the existing MapLoader folder/attribute representation only through an explicit compatibility projection.
+- Pin the result into MatchContext and final result.
+- Never hot-swap a running match's manifest/catalog.
+
+### P1.3 Map template contract
+Each server-owned map template must include:
+- Survivor spawn candidate folder with one or more valid BaseParts;
+- monster ThreatSpawn marker OR environment-controller anchor/context (two controller runtime modes must be supported explicitly);
+- ObjectiveDefinitions;
+- ResourceSpawns;
+- ShelterZones;
+- server-only interaction markers and extraction markers;
+- protected spawn/first-action/objective/extraction volumes;
+- stable landmark/region/route IDs.
+
+Map clone replication must exclude private server marker definitions, hidden threat state and server-only resource metadata.
+
+## 4. P1 — threat and environment architecture
+
+### Monster controllers
+- Warden, Bellman and Breaker each have versioned, map-allowlisted abilities.
+- Every ability has telegraph, active state, recovery/expiry, target rules, server cost/cooldown, effect owner and accessibility equivalents.
+- ThreatService orchestrates the action but routes character health/effects through CombatService and does not mutate objectives or match outcomes directly.
+
+### Disaster controllers
+- Tempest and Wildfire use a server-owned controller UI/command context.
+- Controller intents are validated for role, match, phase, map version, eligible region, cooldown/budget and effect envelope.
+- MapHazardService owns weather/fire/water/smoke/lighting/route hazard state and cleanup.
+- Effects cannot create arbitrary client-selected geometry or permanently block critical paths.
+- Character effects, shelter damage and objective progress go through their owning services.
+- The controller is not assumed to have a physical character body or weapon.
+
+## 5. P2 — shared content catalog and assets
+
+- Resolve ItemId / KitItemId / BuildableId / RecipeId as separate namespaces.
+- Complete candidate definitions for all map-specific resource items and buildable kits.
+- Every mandatory recipe output and resource output must resolve to a catalog item.
+- Every kit item maps to exactly one BuildableId; every BuildableId has one placement definition and server-authoritative footprint validation.
+- Complete resource region/node identities, fallback routes, yields and respawn policies.
+- Complete shelter zone footprints, structure health, repair policy, route/objective exclusions and threat-interaction tags.
+- Author five map models/geometry, marker volumes, landmarks, objective props, resource props, shelter props, extraction presentations, threat models and animation/audio/VFX.
+- Keep provenance, license, author/source, approval and derivative history for all production assets.
+
+## 6. Streaming, security and accessibility requirements
+
+Roblox Instance Streaming can dynamically load/unload Workspace content to reduce join time, memory and network replication. Build maps as regionally streamable content; do not assume clients always retain distant Instances. Use Atomic grouping only when a set must arrive together, and avoid broad Persistent models that remain resident. All gameplay-critical state and IDs remain server-owned.
+
+Every client-triggered interaction and remote must be validated server-side. Do not trust client-side MaxActivationDistance, RequiresLineOfSight, Enabled, position, action amount, target or timing. Rate-limit all relevant actions.
+
+Every critical warning has at least:
+- directional/positional visual cue;
+- text/caption/accessible status description;
+- audio cue where audio is available;
+- reduced-effects equivalent preserving meaning and timing;
+- contrast and color-independent shape/motion treatment.
+
+Support semantic input actions across touch, gamepad and keyboard/mouse.
+
+## 7. Ordered implementation backlog
+
+| Priority | Work package | Exit condition | Depends on |
+|---|---|---|---|
+| P0 | OD-064 minimum participant/role admission design | Start/admission contract explicitly accepts 1+1 and doesn't require a second Survivor | Owner-approved scope |
+| P0 | Controller role separation | Embodied monster and controller-only disaster modes represented without ambiguous ThreatSpawn behavior | MatchContext/RoleService contract |
+| P0 | Objective trusted interaction + solo DAG | One Survivor can progress all required nodes; client cannot forge progress | TrustedInteractionAdapter |
+| P0 | Individual escape/outcome | Extraction readiness and per-user escape are separate, durable states | EscapeCoordinator/SurvivorStateService/result contract |
+| P1 | Five-map registry and loader | All five MapIds have validated templates and server contexts | Manifest compiler |
+| P1 | Manifest/catalog compiler | Five manifests compile deterministically with zero required TBD | Content catalogs + geometry/markers |
+| P1 | MapHazardService + Disaster Controller | Tempest and Wildfire actions are bounded, warned and counterable | Role/controller contract |
+| P1 | Monster ability implementations | Warden, Bellman and Breaker abilities route through authoritative effect owners | ThreatService/CombatService |
+| P2 | Five full map templates | Each map's routes, regions, resources, shelters, extraction and streaming are authored | Map designs + approved assets |
+| P2 | Client map HUD/telegraph and accessible controller UI | Essential instructions and cues work across input/device modes | Client architecture |
+| P2 | Greybox and technical validation | Every map meets 1v1 test plan with recorded build/version/results | All required gameplay systems |
+| Release gate | Owner-approved testing and operational verification | Gate evidence accepted; no unresolved blocker represented as complete | Separate authorization |
+
+## 8. Stop conditions
+
+Do not promote a map to runtimeReady while required values are TBD, an item/buildable cross-reference is unresolved, geometry/route validation is absent, map version is not pinned, or a required objective is not solo-completable.
+
+Do not claim V1 playable, tested, operational or released merely because design files, contracts or source modules exist. The canonical V1 release-readiness authority controls that status.
