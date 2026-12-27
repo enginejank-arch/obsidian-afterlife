@@ -2,7 +2,7 @@
 **Batch:** 011  
 **Date:** 2026-12-26  
 **Status:** Vault-only model and surface design specifications; proposed, pending owner approval.  
-**Parent references:** [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]], [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]], [[Art/Ruined Season Wave A Individual Model Design Sheets]], [[Art/Ruined Season Wave B Supporting Model Design Sheets]]  
+**Parent references:** [[Art/Ruined Season Shared Material Surface and Damage-State Library]], [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]], [[Art/Ruined Season Wave A Individual Model Design Sheets]], [[Art/Ruined Season Wave B Supporting Model Design Sheets]]  
 **Scope:** Reusable static decal families, surface-aging variants, and character-versus-environment readability review assets for Forgotten Valley and Hollow Forest.
 
 > This batch defines model, material and texture-art direction only. It does not create texture files, meshes, material instances, Roblox assets, scripts, runtime behavior or production approval. Exact texture dimensions, PBR values, color codes, shader settings, LODs, geometry budgets and device budgets remain TBD.
