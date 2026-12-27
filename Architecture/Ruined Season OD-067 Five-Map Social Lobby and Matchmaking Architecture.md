@@ -384,4 +384,4 @@ Wave 3 source now connects locked social-lobby parties to map-scoped durable que
 
 ### Queue implementation verification update — 27 December 2026
 
-The durable queue-to-transfer source now passes GitHub Actions on both the canonical Obsidian branch and derived runtime branch: 14/14 deterministic Luau contract cases, all source files compiled, and all three Waiting Room/MatchPlace/test Rojo projects built. This verifies the source contracts and project mappings, not live Roblox engine behavior. Studio multi-server DataStore/MessagingService/TeleportService, 1v1/12-player, disconnect and crash-recovery validation remain open.
+The durable queue-to-transfer source now passes GitHub Actions on both the canonical Obsidian branch and derived runtime branch: 23/23 deterministic Luau contract cases, all source files compiled, and all three Waiting Room/MatchPlace/test Rojo projects built. This verifies the source contracts and project mappings, not live Roblox engine behavior. Studio multi-server DataStore/MessagingService/TeleportService, 1v1/12-player, disconnect and crash-recovery validation remain open.
