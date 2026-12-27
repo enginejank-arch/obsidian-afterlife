@@ -246,7 +246,7 @@ Official Roblox sources reviewed on 2026-12-26:
 
 Latest source branch head after the research index commit: `2cd70cd2c68debe2332c4e600618c37ca0ffa973` (`docs: index cross-repository V1 readiness research`). The prior source-head value in the opening metadata is superseded by this section.
 
-New companion design: [Research/50 — MatchPlace Composition, Reward Lifecycle and Discovery Design](https://github.com/enginejank-arch/Afterlife/blob/main/Research/50%20-%20AFTERLIFE%20MatchPlace%20Composition%20Reward%20Lifecycle%20and%20Discovery%20Design.md).
+New companion design: [[Research/Legacy Source Archive/50 - AFTERLIFE MatchPlace Composition Reward Lifecycle and Discovery Design|Research/50 — MatchPlace Composition, Reward Lifecycle and Discovery Design]].
 
 Critical newly documented P0 issue: profile release on PlayerRemoving can race with MatchRuntimeService match-disconnect handling and full-roster RewardService grants. PlayerDataService's reward mutation requires an active loaded profile session. A departed participant can therefore leave reward resolution pending. Define an idempotent durable grant recovery model before wiring the runtime.
 
@@ -266,7 +266,7 @@ New static findings:
 - MatchService currently passes a mutable snapshot to RewardService, while MatchResults/ReturnToHub requires RewardService to consume a finalized immutable result.
 - PlayerDataService duplicate reward transaction handling checks transaction type but not the canonical payload fingerprint; a reused ID with a changed grant must be Conflict, not success.
 - PlayerDataService has no explicit per-user serialized mutation queue across concurrent callers. Current Roblox player-data guidance recommends ordered per-key request processing and jittered retry discipline.
-- The current source has a real durable reward/profile ownership conflict for disconnected participants. See [Research/51](Research/51%20-%20AFTERLIFE%20Durable%20Reward%20Outbox%20and%20MatchPlace%20Lifecycle%20Reconciliation.md) for the proposed outbox protocol.
+- The current source has a real durable reward/profile ownership conflict for disconnected participants. See [[Research/Legacy Source Archive/51 - AFTERLIFE Durable Reward Outbox and MatchPlace Lifecycle Reconciliation|Research/51]] for the proposed outbox protocol.
 
 Recommended design for owner approval: RewardService writes immutable per-user grant obligations to a separate durable outbox; PlayerDataService remains the only profile writer and applies each grant only under its current profile lease; the dispatcher acknowledges the outbox only after profile persistence is confirmed. This is a two-key replay protocol, not a cross-key atomic transaction. MatchBackend remains the orchestration facade while MatchRecordRepository is proposed as its single private persistence owner; no dual writers are allowed.
 
