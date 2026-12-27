@@ -43,6 +43,8 @@
 | MapGreyboxFactory.lua | Server-authored, map-distinct five-map greybox templates with spawn, objective, shelter, extraction, protected-volume and disaster-region markers; not final art. |
 | MapHazardService.lua | Match-bound Tempest/Wildfire forecast, pressure, cooldown, bounded region-state and expiry lifecycle. Requires a live-match validator; damage/world simulation remains delegated. |
 | ThreatAbilityService.lua | Match-bound Warden/Bellman/Breaker ability admission, energy/cooldown/recovery and effect-owner contract. Requires a live-match validator and authoritative effect owner. |
+| ThreatRigFactory.lua | Generates provisional R6 greybox rigs for Warden, Bellman and Breaker; production meshes and animation assets remain outstanding. |
+| ThreatCharacterService.lua | Validates exact controller assignment and live match, clones the map's embodied hunter rig, assigns it as the controller's character and keeps network ownership server-side. |
 | MapManifestCatalog.lua | Draft five-map objective/region/spawn/extraction manifests; all version pins intentionally unresolved. |
 | ThreatAbilityCatalog.lua | Proposed 21 map-specific threat ability and counterplay definitions; no effect handlers. |
 
@@ -57,3 +59,12 @@ MatchPlaceBootstrap currently does not instantiate MatchRuntimeService, MatchSer
 - `ThreatAbilityService.lua` adds per-match controller ownership, live-phase validation, map/threat allowlisting, energy, cooldown, recovery and an injected authoritative effect-owner boundary for the 13 proposed monster abilities. No combat effect is claimed until the effect owner is implemented and wired.
 - `MapHazardService.lua` adds Tempest/Wildfire per-match pressure, forecast warning, region allowlisting, cooldown, expiry and cleanup for the eight proposed disaster actions. It mutates only server-authored hazard-region state; physical water/fire/weather, damage, route changes and objective consequences remain unimplemented.
 - Neither service is wired into MatchPlace yet. The MatchPlace composition gap, trusted interaction adapter, individual extraction ledger and operational verification remain explicit blockers. These modules must not be treated as a completed playable match.
+
+
+### Embodied threat rig follow-up
+
+`ThreatRigFactory.lua` generates distinct provisional R6 greybox rigs for Warden, Bellman and Breaker when the configured ServerStorage rig folder is absent. Each rig has a Humanoid, standard R6 body-part names/joints, a role-specific silhouette treatment and `ProductionArtApproved=false`.
+
+`ThreatCharacterService.lua` validates the exact MatchId role assignment, embodied-hunter map mode, live match and MapVersion before spawning the role's rig at the server-authored ThreatSpawn. It assigns the rig to the controller's Player.Character and sets server network ownership for all unanchored rig parts. Disaster Controllers are explicitly rejected by this physical-character path.
+
+The rig templates are blockout assets, not final monster models. The service is not yet constructed by MatchPlaceBootstrap; animation, ability effect ownership, collision tuning, controller UI, disconnect policy and Studio playtesting remain open.
