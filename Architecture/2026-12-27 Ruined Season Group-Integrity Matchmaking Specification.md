@@ -15,7 +15,7 @@ The matchmaking system must satisfy all of the following:
 3. A full group of 12 must be allowed to form one match under the current configured 12-player technical ceiling. One member may be selected as Threat Controller; the other 11 become Survivors. The Controller assignment must not invalidate the match or split the group.
 4. Compatible whole groups and solo players must be used to fill existing Forming matches.
 5. If a whole group cannot fit an existing Forming match, keep the group intact and allocate it to a new match when the configured capacity permits.
-6. After existing-match fill opportunities are considered, pack remaining whole groups into new matches efficiently.
+6. After existing-match fill opportunities are considered, pack remaining whole groups into new matches using deterministic first-fit-decreasing ordering to reduce unused capacity. This is a heuristic, not a guarantee of globally optimal bin packing.
 7. A valid two-player composition (one Survivor and one human Threat Controller) must not wait for the provisional preferred size.
 8. An oversized group remains queued intact; it is never silently reduced or fragmented.
 
