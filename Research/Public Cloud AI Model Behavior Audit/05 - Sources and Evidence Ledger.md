@@ -346,3 +346,31 @@ Use primary provider documentation to establish what a provider says its model a
 - User-reported ease and helpfulness can diverge from objective performance and transfer.
 - The protocol's sample-size ranges are planning targets only. Confirmatory N requires simulation-based power analysis from pilot estimates and a preregistered smallest effect of practical interest.
 - The protocol has not been executed: no participant recruitment, human-subjects approval, model inference, or outcome data exist.
+
+
+## 13. Observed engagement, creative persistence, and career ladders — December 2026
+
+### Observed audience behavior and disclosure
+- Carney, Riveros & Tully (2026), *Journal of Consumer Research*, TikTok engagement data and eight preregistered experiments; disclosure effect mediated in part by parasocial connection and perceived creator effort: https://doi.org/10.1093/jcr/ucag013 ; https://researchbox.org/4288
+- Patil & Rice (2026), *Journal of Business Research*, eight studies on AI disclosure in digital advertising, engagement, perceived effort and product quality: https://doi.org/10.1016/j.jbusres.2026.116354
+- *Beyond the label itself* (2026), 3×2 e-commerce disclosure experiment; product type moderates pathways through authenticity, aesthetic appeal, and social presence: https://doi.org/10.3389/fcomp.2026.1860932
+
+### Skill persistence and creative experience
+- *Creative scar without generative AI* (2026), natural experiment across 419,344 academic papers and seven-day lab study with 3,593 ideas/427 solutions across 18 tasks: https://doi.org/10.1016/j.techsoc.2025.103087
+- *If ChatGPT can do it, where is my creativity?* (2025), creative writing task performance and subjective experience: https://doi.org/10.1016/j.chbah.2025.100140
+
+### Labor markets and entry-level work
+- Makridis (2025), artist-specific labor-market analysis: https://www.ifo.de/en/cesifo/publications/2025/working-paper/labor-market-effect-generative-artificial-intelligence-artists
+- Hosseini & Lichtinger (2026 revision), working paper on junior employment and AI adoption: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5425555
+- OECD Employment Outlook 2026, early-career evidence review and U.S. junior-posting analysis: https://www.oecd.org/en/publications/oecd-employment-outlook-2026_7e710f54-en/full-report/component-5.html
+- Lakens meta-check of wage and hiring claims: https://lakens.github.io/socarxiv_metacheck/rb2ej_v1/
+- Adobe Labs (June 2026), creative labor redistribution study: https://www.adobe.com/ai/research/202606/ai-is-redistributing-creative-work.html
+
+### Evidence interpretation
+- TikTok policy-period engagement is observational; preregistered experiments strengthen mechanism evidence but do not make the policy event itself randomized.
+- Engagement changes may arise from parasocial connection and perceived creator effort, not only content quality or generalized AI dislike.
+- Advertising and e-commerce results are context-dependent; direct and indirect effects can have opposite signs.
+- Creative-withdrawal studies raise a skill-transfer concern, but do not establish permanent loss across all users or domains.
+- Artist-specific short-run wage evidence and broader junior-hiring evidence measure different populations and outcomes.
+- OECD describes early-career labor evidence as mixed; pandemic and macroeconomic sensitivity complicate attribution.
+- The junior career-ladder mechanism is plausible but remains an open empirical question in creative occupations specifically.
