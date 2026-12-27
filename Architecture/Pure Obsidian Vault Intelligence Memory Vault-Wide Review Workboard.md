@@ -200,3 +200,31 @@ NaN
 - **SA-046–SA-049:** corrected current-facing client, API-contract and architecture audit language to identify the canonical vault Source Code folder. The P0-H audit heading now uses Ruined Season; the external Afterlife repository is historical import provenance only.
 
 - **SA-050–SA-051:** corrected the Architecture Canonical Authority register and historical Cross-Repository Current State handoff so current source facts resolve to the vault Source Code folder and current static reconciliation, while external repository details remain import provenance.
+
+
+## Latest verified full-vault review checkpoint — 2026-12-26
+
+### Root/nested mirror classification closed
+
+- Latest complete recursive Git tree: `de39208a6ff89712e905b252312741b83b54d53b` (`truncated=false`), 1018 blobs total; 661 root-level and 357 nested-mirror blobs.
+- All 357/357 nested relative paths have root counterparts; zero missing; 3 exact raw-blob matches and 354 raw-different pairs.
+- All 354 raw-different pairs now have recorded dispositions: 180 normalized-text-identical; 5 strict ordered root supersets; 143 compatibility stubs with independently verified canonical destinations; 3 root-only authority corrections; 11 terminology/path migrations; 11 substantive root revisions; 1 split-scope divergence rescued into the project-specific Ruined Season research route.
+- Three restored navigation routes resolve 37/37, 13/13 and 48/48 links. Additional current-authority route checks resolve: Vault Home 58/58 (after repairing two stale canonical links), Development Intelligence README 19/19, Portfolio Dashboard 48/48, Portfolio Charter 4/4, Ruined Season project home 21/21, Current Specification Index 32/32, and P0-H/P0-I blocker note 2/2.
+
+### Current owner / V1 boundary refresh
+
+- The current consolidated Ruined Season owner-decision brief still records **59 Pending decisions** (OD-001 through OD-059); no approval or rejection is inferred or changed.
+- P0-H/P0-I and P0-J findings remain design/static-source evidence. MatchPlace composition, transfer/admission, profile lease fencing, durable reward delivery, trusted objective interactions, map provenance and vote identity remain blockers in the reviewed source baseline.
+- Ruined Season V1 remains non-functional, non-operational and non-monetized in the latest recorded audit. No implementation, tests, Studio execution, playtests, experiments, publishing or deployment were performed or authorized by this documentation pass.
+
+### Remaining completion gates
+
+1. Full recursive wikilink, Markdown destination, embed, alias and attachment-path scan across the entire current root tree (the checks above are targeted, not a corpus-wide scan).
+2. Per-document frontmatter/metadata conformance ledger and duplicate/alias/backlink analysis.
+3. Asset/binary existence, provenance, licensing, import/runtime and approval audit across the 54 generated asset packs and production indexes.
+4. Claim-level research verification, denominator/freshness audit and entry-level comparison of the six distinct 1,000-entry idea/concept banks.
+5. Complete API-contract caller/tuple/source crosswalk and current architecture/owner-decision reconciliation.
+6. Reusable-system transferability and promotion review, preserving Ruined Season-only requirements inside its project boundary.
+7. Direct live Obsidian inventory and sync verification for local-only files, ignored attachments, canvases, templates, plugins and `.obsidian` settings. This cannot be completed from the GitHub tree alone.
+
+The Obsidian vault remains the single source of truth. GitHub is the designated synchronization/version-control channel. This checkpoint updates repository-backed evidence only; it does not claim that the local Obsidian application or native state was inspected.
