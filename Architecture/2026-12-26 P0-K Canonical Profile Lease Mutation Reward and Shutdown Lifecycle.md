@@ -2,7 +2,7 @@
 
 **Date:** 26 December 2026  
 **Status:** Design reconciliation proposal; no implementation  
-**Authority:** Source repository remains read-only. Owner-only policy choices remain open.
+**Authority:** Canonical Ruined Season source inside the Obsidian vault remains read-only during this design-only pass. Owner-only policy choices remain open.
 
 ## 1. Purpose
 
