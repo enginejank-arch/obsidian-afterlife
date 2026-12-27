@@ -1,6 +1,6 @@
 # Art & Model Production Index — Project 001
 
-**Scope:** AFTERLIFE characters, threats, props, equipment, landmarks, environments, materials, visual identity and asset build specifications. These are Project 001 production records, not portfolio-wide art standards.
+**Scope:** Ruined Season characters, threats, props, equipment, landmarks, environments, materials, visual identity and asset build specifications. These are Ruined Season production records, not portfolio-wide art standards.
 
 ## Canonical specifications
 - [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]]
