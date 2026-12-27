@@ -342,3 +342,12 @@ The latest root README/index pass reviewed all 39 index documents and repaired 1
 **Owner-decision boundary:** the Ruined Season decision register remains 59 Pending / 0 Approved / 0 Rejected. No decision is inferred or changed.
 
 **Execution boundary:** this refresh is repository-backed documentation and inventory work. It does not claim direct inspection of local Obsidian native state, runtime execution, tests, Studio verification, playtesting, deployment or release readiness.
+
+
+## Vault-wide audit continuation — Wave 15 — 27 December 2026
+
+The cross-domain index/authority pass inspected the Architecture, API Contracts, Game Design, Products, Code, Audio, Art, Research Authority and Development Intelligence indexes. The nine indexes contained 245 Obsidian wiki-link occurrences; a current recursive repository-tree path check found zero unresolved targets. This is a bounded path-existence check, not a full semantic, heading-anchor, embed, external-URL, attachment or live-Obsidian certification.
+
+Finding SA-053 corrected the Ruined Season Game Design index to point directly to the canonical [[Development Intelligence/Portfolio Dashboard]] instead of routing through the preserved [[AFTERLIFE - Project Dashboard]] compatibility stub. The stub remains intact.
+
+The review workboard remains the detailed execution authority: [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]]. Remaining gates include file-level semantic dispositions, API caller/tuple/source reconciliation, metadata conformance, full root-wide link/embed validation, asset provenance/lifecycle, research claim verification, reusable-system transferability and direct local Obsidian state/sync evidence. No owner decisions or implementation/release states were changed.
