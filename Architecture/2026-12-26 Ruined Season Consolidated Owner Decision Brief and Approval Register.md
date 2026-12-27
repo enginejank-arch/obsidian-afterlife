@@ -145,7 +145,6 @@ A decision approval does not automatically authorize source implementation, test
 |---|---|---|---|---|
 | OD-060 | Minimum match start and scale-up | Every V1 map must support a match starting with exactly two players: one Survivor and one human-controlled Threat Controller representing that map's monster or disaster. Matches must scale up to support more players. | Permanent maximum is 12 total players: exactly 1 human-controlled Threat Controller and 1–11 Survivors. The standard V1 roster does not support additional human Threat Controllers. The only remaining OD-060 population parameter is the preferred matchmaking target below the 12-player cap; it may never delay a valid 1 Survivor + 1 Threat Controller start. | Approved |
 
-**Owner approval:** Project Owner, 27 December 2026.  
 **Owner approval:** Project Owner, 27 December 2026 (explicit approval in the active conversation).  
 **Supersession:** This replaces the earlier recommendation to defer larger match sizes and closes the permanent maximum and role-composition questions. Preferred matchmaking population remains open; it cannot become a start gate.  
 **Implementation boundary:** Documentation approval only; no matchmaking, runtime, map, objective or balance implementation is authorized by this decision alone.
