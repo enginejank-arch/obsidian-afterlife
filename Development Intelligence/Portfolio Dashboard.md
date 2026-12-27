@@ -361,3 +361,10 @@ Finding SA-054 corrected the API Contracts inventory arithmetic: 48 Markdown pat
 ## Art and audio review checkpoint — Wave 17 — 27 December 2026
 
 Wave 17 corrected two legacy navigation routes and clarified audio source authority. The Code Audio index now points directly to the canonical Ruined Season audio prototype review; the Art model catalog now points to current Ruined Season architecture handoffs. The canonical audio review distinguishes the historical external AFTERLIFE controller from the current vault-side RuinedSeasonAudioController prototype and records additional static blockers. The 28 audio modules remain prototypes, not runtime-integrated code; sound IDs remain placeholders. Model sheets remain written proposals, not binary or approved assets. See [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] for findings SA-055–SA-057.
+
+
+## Wave 18 — API contract/source crosswalk — 27 December 2026
+
+The 41 canonical API contract/addendum documents and the 21 runtime Lua/Luau files (19 service modules plus two place bootstraps) were enumerated and statically cross-checked. Findings SA-058–SA-065 are recorded in the [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
+
+Key results: the accessible Obsidian Library snapshot contains 13 file artifacts and is not a complete mirror of the 1,019-file GitHub tree; the canonical name differs between the Library's Ruin Season decision and the current Ruined Season context; MapVoteService signatures, MatchCoordinator acceptance tuples, readiness-policy approval status and arrival TransferId identity do not align across contract/source; MatchRuntimeService, trusted interaction and coordinated shutdown are not integrated. MatchBackend still directly owns legacy transfer persistence and RewardService still follows the mutable-snapshot flow. No runtime code or owner decision was changed. The API matrix, local Obsidian inspection and full-vault reconciliation remain open.
