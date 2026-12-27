@@ -155,3 +155,8 @@ The Products root contains 112 Markdown documents. Seven former AFTERLIFE-named 
 ## Wave 55 addendum — correction to directory index coverage — 27 December 2026
 
 A stricter direct-child check found that the earlier Wave 48 scan counted descendant README files as indexes for their parent directories. Corrected baseline: 41 canonical directories contain direct Markdown files; 40 had direct README/index files, and `Design/` did not. Added [[Design/README - Design Index]] for `Design/HUD System Design.md` and the Client Experience index. After this addition, 41/41 Markdown-bearing canonical directories have a direct README/index. This corrects the earlier Wave 48 overstatement; it does not certify document-level listing completeness or whole-vault links/embeds.
+
+
+## Wave 56 addendum — Games legacy path and provenance classification — 27 December 2026
+
+The former Project 001 subtree contains four compatibility stubs and five original historical source documents plus their legacy-source index. The four stubs now map to canonical Ruined Season destinations in [[Games/Legacy Project 001 Compatibility Index]]. The five original source documents remain at the old path as preserved historical records; they do not have same-relative-path current counterparts and were not moved or renamed. No history or source was deleted.
