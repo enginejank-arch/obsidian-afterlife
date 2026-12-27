@@ -138,3 +138,16 @@ This does not establish that untracked local files, attachments, Canvas document
 - Root-level underscore snapshots/aliases remain preserved unless an explicit document lifecycle disposition authorizes a change.
 - Never overwrite root documents with nested content based only on timestamps, filenames or line-ending differences.
 - Any content not present in the root but found during future comparison must be rescued into the canonical root before archival.
+
+
+## 11. Later canonical-root verification snapshot — 2026-12-26
+
+A later tree inspection at vault main head `9d594278439859298fc112b21a2cdcf85a0f10d9` found:
+
+| Snapshot | Total tracked | Markdown | SVG | Other |
+|---|---:|---:|---:|---:|
+| Root-level current representation | 452 | 354 | 38 | 60 |
+| Nested historical mirror | 357 | 319 | 38 | 0 |
+| Complete tree | 809 | 673 | 76 | 60 |
+
+All 357 nested paths have a root-level counterpart. Raw blob comparisons still show only 3 exact matches and 354 different hashes. No normalized line-ending comparison or semantic conflict resolution has been completed. Preserve the nested mirror and all root files; the root-level representation is the designated current working surface for the owner-authorized vault sync path.
