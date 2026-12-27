@@ -78,7 +78,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Status:** Observed risk; corrective design remains proposed, not implemented.
 - **Origin project:** Ruined Season, Project 001.
 - **Origin artifact:** Source Code/src/server/Services/PlayerDataService.lua.
-- **Observation:** Current profile session locks identify the owning JobId and expiry, but not a unique acquisition token/fence. Release and owned-session updates compare JobId. A process identity alone cannot distinguish stale and newer acquisitions within the same process.
+- **Observation:** Current profile session locks identify JobId and ExpiresAt, but not a unique acquisition token/fence. Release and owned-session updates compare JobId. `RenewSession` checks JobId but does not reject an expired ExpiresAt; `LoadProfile` and owned-session writes capture `now` before the UpdateAsync/retry path, so a delayed callback can evaluate lease validity against stale time. A process identity alone cannot distinguish stale and newer acquisitions within the same process.
 - **Evidence:** Static source review; see [[Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]].
 - **Transferability:** Adaptable pattern.
 - **Lesson:** Design leases with per-acquisition fencing and serialized per-entity mutations. Do not copy the current JobId-only lock as a portfolio default.
