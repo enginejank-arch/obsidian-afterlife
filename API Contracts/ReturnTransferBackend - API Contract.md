@@ -118,7 +118,3 @@ No implementation or tests were performed.
 
 OD-015–OD-017 approve a separate return orchestration/transport boundary and independent per-player ReturnLedger progress. Prefer the original lobby when valid and authorized; otherwise use only an explicit approved fallback. Never silently move a private party into a public lobby or silently merge parties. One participant's return must not indefinitely block another's. Exact fallback destination, party restoration mechanics, retry/grace budgets and transport tuple details remain TBD; this adapter must not become a second owner of the durable return ledger.
 
-
-## OD policy crosswalk — approved return transport boundary — 27 December 2026
-
-OD-015–OD-017 approve a separate return orchestration/transport boundary and independent per-player ReturnLedger progress. Prefer the original lobby when valid and authorized; otherwise use only an explicit approved fallback. Never silently move a private party into a public lobby or silently merge parties. One participant's return must not indefinitely block another's. Exact fallback destination, party restoration mechanics, retry/grace budgets and transport tuple details remain TBD; this adapter must not become a second owner of the durable return ledger.
