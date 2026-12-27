@@ -82,3 +82,9 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - [[API Contracts/PartyService - API Contract]]
 - [[API Contracts/PartyMatchmakingService - API Contract]]
 - [[API Contracts/MatchContinuationService - API Contract]]
+
+
+## Unified social lobby and matchmaking — OD-069
+
+- [[Architecture/Ruined Season Unified Social Lobby and Population-First Matchmaking]] — friend/social Waiting Room, solo Survivor/Threat queue, party plus random-player fill, one global queue, direct Results→Requeue and population-first candidate priority.
+- [[API Contracts/PartyMatchmakingService - API Contract]] — unified queue contract v1.1.
