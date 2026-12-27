@@ -19,7 +19,7 @@
 ## Newly recorded V1 scope decisions
 - OD-063 approves the five-map/two-pillar V1 content scope.
 - OD-064 requires every map to start and complete from one Survivor + one human controller (1v1).
-- OD-060 remains open for larger match populations, maximum Survivors, role ratios and any additional simultaneous controller count.
+- OD-060 is approved for a two-player minimum start and scale-up direction. Maximum Survivors, role ratios, additional simultaneous controllers and exact scaling remain TBD parameters; historical 5–9 and 8–12 proposals are not approved limits.
 - [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] is the canonical V1 map authoring entry point.
 
 ## Risk domains to monitor
