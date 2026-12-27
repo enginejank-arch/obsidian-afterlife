@@ -246,4 +246,4 @@ GEN-025-D's original two-panel Forgotten Valley/Hollow Forest pairing remains a 
 4. Ashglass Foundry — furnace stack, casting floor and industrial cover landmarks.
 5. Cinderline Ridge — ridge road, quarry bypass, water tank/creek, firebreak and lookout.
 
-Preserve the original two-panel deliverable. The five-map revision is a new candidate artwork requirement subject to OD-061 art-direction approval and asset provenance review.
+Preserve the original two-panel deliverable. The five-map revision is a candidate artwork requirement governed by the approved [[Art/Ruined Season Art Direction Bible]] (OD-061), with asset provenance and per-asset acceptance review still required.
