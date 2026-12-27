@@ -1,4 +1,4 @@
-# AFTERLIFE — P1 Monetization, Analytics, Privacy and Operations Reconciliation
+# Ruined Season — P1 Monetization, Analytics, Privacy and Operations Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Policy/operations design synthesis; proposed, owner approval pending  
@@ -104,9 +104,9 @@ Use proper first-play-date cohorts for D1/D7/D30. Keep the following separate:
 - purchase conversion and revenue;
 - cosmetic equip/use.
 
-Public CCU, visits, favorites, likes, creator coverage, video views and total platform hours are not AFTERLIFE retention or revenue. Purchasers may already be more engaged; buyer/non-buyer retention differences are observational, not causal. Any future experiment requires a pre-registered primary metric, guardrails, sample-size approach, stopping rule and observation window. Never optimize session length by adding confusion, waiting, coercive streaks or artificial friction.
+Public CCU, visits, favorites, likes, creator coverage, video views and total platform hours are not Ruined Season retention or revenue. Purchasers may already be more engaged; buyer/non-buyer retention differences are observational, not causal. Any future experiment requires a pre-registered primary metric, guardrails, sample-size approach, stopping rule and observation window. Never optimize session length by adding confusion, waiting, coercive streaks or artificial friction.
 
-Actual AFTERLIFE D1/D7/D30, conversion, ARPDAU/ARPPU, LTV and satisfaction remain Unknown/private until real project telemetry exists.
+Actual Ruined Season D1/D7/D30, conversion, ARPDAU/ARPPU, LTV and satisfaction remain Unknown/private until real project telemetry exists.
 
 ## 7. Privacy, support and operations
 
