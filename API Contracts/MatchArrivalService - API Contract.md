@@ -400,7 +400,7 @@ Current source validates PlaceId, SourcePlaceId, SourceGameId, PrivateServerId, 
 Target contract must require pre-Start event subscription, one-time roster-completion semantics, admission generation/idempotency and non-interactive staging until the verified roster and profiles are ready.
 
 
-## Owner approval reconciliation — OD-001, OD-005, OD-007, OD-023, OD-064 — 27 December 2026
+## Owner approval reconciliation — OD-001, OD-005–OD-007, OD-023, OD-060, OD-064 — 27 December 2026
 
-Owner-approved boundary: MatchArrivalService uses MatchBackend facade methods and does not access MatchRecordRepository directly. Admission must preserve the exact intended roster and the 1 Survivor + 1 human-controlled Threat Controller minimum; missing roster members do not authorize reduced-roster start. Unresolved transfer records remain durable. Survivor rejoin requires fresh server-verified MatchReconnect admission and a valid profile lease; terminal outcomes cannot be reversed. Exact event tuple, schema/version and staging/readiness details remain contract work.
+Owner-approved boundary: MatchArrivalService uses MatchBackend facade methods and does not access MatchRecordRepository directly. Admission must preserve the exact intended roster and the 1 Survivor + 1 human-controlled Threat Controller minimum on every V1 map, with scale-up beyond that floor; missing roster members do not authorize reduced-roster start or retry by absence alone. Only the exact current PlayerTransferAttemptId with definitive retry-eligible failure evidence may be retried. Unresolved transfer records remain durable. Survivor rejoin requires fresh server-verified MatchReconnect admission and a valid profile lease; terminal outcomes cannot be reversed. Exact event tuple, schema/version and staging/readiness details remain contract work.
 
