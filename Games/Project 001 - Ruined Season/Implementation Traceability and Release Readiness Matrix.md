@@ -303,3 +303,14 @@ Source increment adds:
 - Purchase sandbox, pass trial start/expiry, runtime/device and published commerce verification: not run.
 
 This is a partial source implementation, not a completed shop or production-ready monetization. Keep PR #5 draft and commerce disabled until P0 receipt/profile integrity and runtime verification are complete.
+
+
+## Implementation branch update — 27 December 2026
+
+| Workstream | Canonical source changes on `codex/rs-matchmaking-matchplace-implementation-v3` | Current evidence | Remaining blockers |
+|---|---|---|---|
+| Social lobby / standard match population | `MultiplayerConfig.lua`, `LobbyPolicy.lua` | Separate configured bounds: social lobby 1–24; standard match 2–12; target 12; fill window 30 seconds. Lobby membership validation now uses the social capacity ceiling. | Queue formation and roster locking are not integrated; legacy StartLobby still operates on a whole-lobby snapshot. |
+| Party-preserving roster policy | `MatchmakingPolicy.lua`; `tests/MatchmakingPolicyTest.server.lua` and `test.project.json` | Pure deterministic first-fit packing selects whole tickets only, never exceeds 12, launches a full roster immediately and permits underfilled launch after 30 seconds with at least 2. isolated executable self-tests authored. | No durable global queue, party membership service, cross-server reservation/fencing, dispatch outbox, recovery worker, role-eligibility validation or transfer integration. Tests not executed. |
+| MatchPlace pre-start roster loss | `MatchRuntimeService.lua` | Pre-start departure/missing-player guard, cancellation gate before StartMatch, `RosterInvalidated` event and startup status snapshot. | Bootstrap still does not construct/start runtime; durable abort result, return ledger/coordinator, policies and full readiness graph absent. Tests not executed. |
+
+**Verification status:** source edits are committed to the implementation branch only. No Luau parser, automated test execution, Roblox Studio session, live multiplayer run, publishing or deployment has been performed. No workstream is marked complete or runtime-verified.
