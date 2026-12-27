@@ -446,6 +446,12 @@ function MatchBackend:RecordCompositeDefinitiveFailure(
 	if transitionReason ~= nil and transitionReason ~= "ArrivalWins" then
 		return false, transitionReason
 	end
+	local active = self._activeByUserId[userId]
+	if active ~= nil and active.Composite == true
+		and active.MatchId == matchId and active.GroupId == groupId
+		and active.PlayerTransferAttemptId == transferAttemptId then
+		self._activeByUserId[userId] = nil
+	end
 	return true, nil
 end
 
