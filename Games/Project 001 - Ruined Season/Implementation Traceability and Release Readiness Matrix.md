@@ -337,6 +337,20 @@ The source catalog now contains 18 stable internal Draft CosmeticIds aligned to 
 ShopService now maps a cosmetic to a permanent pass only when the server GamePassCatalog entry names the exact same CosmeticId. It derives ownership through `GetPassOwnershipAsync().Owned`; temporary `Active` trial access is never treated as owned. A profile equip mutation may accept a verified external entitlement only after this server-side check. No live pass or product is configured.
 
 
+### Latest implementation head — 27 December 2026
+
+The shop branch has advanced to commit https://github.com/enginejank-arch/Afterlife/commit/b11574e082f60d3dc7bfd1a4a79fb8ea60483151 and compares as 23 commits ahead of main with 8 changed files. The catalog now contains 18 Draft-only CosmeticIds (not 18 active products). ShopService validates exact pass-to-CosmeticId mappings, checks permanent pass ownership, and only accepts a verified pass entitlement for equip after server validation. PlayerDataService's optional entitlement flag is internal and only supplied by ShopService after the ownership check. The CommerceEnabled hard gate remains false.
+
+GitHub Actions and commit status lookup for this head returned no runs/checks. No Luau compiler, Studio, sandbox purchase or runtime execution was available. PR #5 remains draft.
+
+
+### Final source snapshot for this implementation pass — 27 December 2026
+
+Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/d1c8f416796127318338b14375dd4bc9a55de763. The branch compares 25 commits ahead of main with 8 changed files. The client refreshes its owned snapshot after a successful game-pass purchase prompt. The tagged counter prompt enforces server-configured range and line of sight. Static checks confirmed the Rojo client mapping, 18 Draft-only catalog entries, commerce hard gate, server remote/profile/rate-limit controls, compatibility validation, exact pass-to-cosmetic mapping, permanent pass ownership and bootstrap wiring.
+
+No GitHub Actions runs or commit status checks were returned. No Luau compiler, Studio runtime, purchase sandbox or published verification was performed. PR #5 remains draft; no merge or commerce enablement is authorized by this status note.
+
+
 ## Implementation branch update — 27 December 2026
 
 | Workstream | Canonical source changes on `codex/rs-matchmaking-matchplace-implementation-v4` | Current evidence | Remaining blockers |
