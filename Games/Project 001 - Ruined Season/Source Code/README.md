@@ -95,3 +95,10 @@ The canonical source now includes the pure, side-effect-free PartyMatchmakingPol
 Source inventory after this addition: 59 Lua/Luau files total (23 runtime modules and 36 prototypes), plus 3 JSON metadata files.
 
 **Not implemented by this policy kernel:** PartyService, durable cross-server queue repository, PartyMatchmakingService, atomic placement claims, MatchAdmissionService, live active-match backfill, MatchContinuationService, or MatchResultsRepository integration. These remain explicit implementation work. No Luau parser, unit tests, Studio session or live multi-server verification was run.
+
+
+## OD-069 unified queue policy update — 27 December 2026
+
+PartyMatchmakingPolicy now applies the approved population-first candidate tier order: existing Active public matches with explicit BackfillOpen first, then compatible Forming/Open/Preparing public matches. It preserves provider order within each tier and does not add MMR, map, region or paid-priority policy.
+
+This is still a pure policy kernel, not the global queue. Solo/party ticket persistence, public-lobby queue UI, friend join/invite integration, random Survivor cohort assembly, Threat ticket assignment, atomic cross-server claims, MatchAdmissionService, direct Results-to-Requeue integration and safe active backfill remain unimplemented. No Luau parser, automated tests, Studio session or live multi-server verification was run.
