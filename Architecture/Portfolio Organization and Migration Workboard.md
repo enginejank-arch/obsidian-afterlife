@@ -1614,3 +1614,13 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Created [[Products/Legacy Compatibility Index]] and linked it from [[Products/README - Products]].
 - The separate Generated Asset Packs folder retains its own 40-entry legacy compatibility index.
 - No product specification, proposal, asset brief, SVG, license state, monetization state or asset integration state was changed.
+
+
+## Wave 55 — direct-child directory index audit correction and Design index — 27 December 2026
+
+- Re-ran the directory-index audit using **direct-child** README detection rather than allowing a descendant README to count for its parent.
+- The corrected baseline had **41 canonical directories with direct Markdown files**; 40 had a direct README/index and `Design/` did not.
+- The prior Wave 48 statement that all Markdown-bearing directories were indexed was too broad because it counted nested README files. This correction supersedes that statement.
+- `Design/` contains the direct document `HUD System Design.md`, a historical proposal that explicitly routes current authority to `Design/Client/`.
+- Added [[Design/README - Design Index]] to index the historical HUD proposal and the canonical Client Experience index.
+- After this addition, all **41/41** canonical directories with direct Markdown files have a direct README/index. This is directory-level index coverage, not proof every document in every directory is directly listed.
