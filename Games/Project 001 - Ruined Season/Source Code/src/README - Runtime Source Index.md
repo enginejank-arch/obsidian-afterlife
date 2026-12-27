@@ -40,8 +40,20 @@
 
 | MapManifestCompiler.lua | Structural graph/catalog validation and runtime-readiness/version-pin projection gate; full YAML compiler remains incomplete. |
 | MapCatalog.lua | Shared five-map identity, threat role, pillar and controller-mode registry. |
+| MapGreyboxFactory.lua | Server-authored, map-distinct five-map greybox templates with spawn, objective, shelter, extraction, protected-volume and disaster-region markers; not final art. |
+| MapHazardService.lua | Match-bound Tempest/Wildfire forecast, pressure, cooldown, bounded region-state and expiry lifecycle. Requires a live-match validator; damage/world simulation remains delegated. |
+| ThreatAbilityService.lua | Match-bound Warden/Bellman/Breaker ability admission, energy/cooldown/recovery and effect-owner contract. Requires a live-match validator and authoritative effect owner. |
 | MapManifestCatalog.lua | Draft five-map objective/region/spawn/extraction manifests; all version pins intentionally unresolved. |
 | ThreatAbilityCatalog.lua | Proposed 21 map-specific threat ability and counterplay definitions; no effect handlers. |
 
 ## Known composition gap
 MatchPlaceBootstrap currently does not instantiate MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService or RewardService. See [[Development Intelligence/Deep Research - Ruined Season Project Audit]].
+
+
+## Five-map gameplay runtime wave 01 — source additions
+
+- `MapGreyboxFactory.lua` can generate a distinct server-owned greybox template for each of the five catalog entries. It authors stable spawn, objective, resource placeholder, shelter, extraction, protected-volume, threat-start or disaster-anchor/hazard-region markers. Geometry is intentionally provisional and marked `ProductionArtApproved=false`.
+- `MapLoader.GetTemplate` now provisions the five greybox templates when the configured template root or an individual map template is absent. This does not bypass the manifest compiler: `LoadMap` continues to fail closed while any required version pin, manifest-complete flag or RuntimeReady gate is unresolved.
+- `ThreatAbilityService.lua` adds per-match controller ownership, live-phase validation, map/threat allowlisting, energy, cooldown, recovery and an injected authoritative effect-owner boundary for the 13 proposed monster abilities. No combat effect is claimed until the effect owner is implemented and wired.
+- `MapHazardService.lua` adds Tempest/Wildfire per-match pressure, forecast warning, region allowlisting, cooldown, expiry and cleanup for the eight proposed disaster actions. It mutates only server-authored hazard-region state; physical water/fire/weather, damage, route changes and objective consequences remain unimplemented.
+- Neither service is wired into MatchPlace yet. The MatchPlace composition gap, trusted interaction adapter, individual extraction ledger and operational verification remain explicit blockers. These modules must not be treated as a completed playable match.
