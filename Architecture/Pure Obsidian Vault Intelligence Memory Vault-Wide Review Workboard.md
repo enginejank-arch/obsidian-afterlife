@@ -1240,3 +1240,10 @@ The canonical owner register has been restored to the final repository-owner app
 Wave 128's contrary 62 Pending / 2 Approved reconciliation was based on a stale earlier snapshot and is superseded. The repository owner approval record and the corresponding Art Bible/material migration documents are the current evidence. This correction does not authorize runtime implementation, tests, Studio execution, monetization verification, publishing, deployment or human playtesting.
 
 The P0 source findings remain unchanged: the code still enforces an 8-player minimum and two-map allowlists, and MatchPlace composition remains incomplete.
+
+
+## Wave 132 — final owner approval state restored
+
+The final owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb (repository owner enginejank-arch, 27 December 2026) records **0 Pending / 64 Approved / 0 Rejected**. It explicitly approves OD-060 (two-player minimum and scale-up direction), OD-061 (Ruined Season Art Direction Bible), OD-062 (shared material standard split), OD-063 (five-map/two-pillar scope) and OD-064 (1 Survivor + 1 human controller minimum). The Art Bible and OD-060–OD-062 migration report corroborate these approvals.
+
+Wave 128's contrary 62 Pending / 2 Approved status correction was based on a stale earlier snapshot and is superseded. Earlier counts remain in historical workboard entries with their review-time context. The P0 source blockers remain unchanged; approval does not equal implementation or release readiness.
