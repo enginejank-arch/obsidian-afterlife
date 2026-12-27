@@ -1,9 +1,9 @@
 # Ruined Season — Five-Map V1 Runtime Integration Requirements and Backlog
 
 **Date:** 2026-12-27  
-**Status:** Partial source implementation synchronized to canonical vault branch; end-to-end runtime remains incomplete  
+**Status:** Partial source implementation synchronized to canonical vault branch; party grouping is implemented, end-to-end matchmaking and map runtime remain incomplete  
 **Authority:** Project 001 current specification, OD-063 and OD-064, canonical Source Code folder  
-**Execution boundary:** Source modules and test harnesses are present in the canonical vault branch. Tests are authored but not executed; no Luau parser/type-check, Roblox Studio/runtime execution, live multiplayer test, publishing or deployment is claimed.
+**Execution boundary:** Source modules and contract-test harnesses are present in the canonical vault branch. Tests are authored but not executed; no Luau parser/type-check, Roblox Studio/runtime execution, live multiplayer test, publishing or deployment is claimed.
 
 ## 1. Executive assessment
 
@@ -12,7 +12,7 @@ The five-map scope is now documented in the canonical Obsidian vault. It is not 
 Static inspection of canonical source establishes:
 - MapLoader, MatchService and ObjectiveService currently whitelist/initialize only ForgottenValley and HollowForest.
 - MapVoteService also has a fixed two-map allowlist.
-- LobbyPolicy and MultiplayerConfig now separate the 1–24 social-lobby capacity from the 2–12 match roster and use the approved 12-player target / 30-second fill policy. Queue worker, party grouping, dispatch and MatchPlace runtime remain incomplete.
+- LobbyPolicy and MultiplayerConfig separate the 1–24 social-lobby capacity from the 2–12 match roster and use the approved 12-player target / 30-second fill policy. PartyService now creates 2–3 Survivor-only groups and independent solo queue groups; the lobby itself is never queued as one group. Queue worker, party grouping, dispatch and MatchPlace runtime remain incomplete.
 - MapLoader still requires authored server-owned map templates and valid spawn/objective/resource/shelter content; MapCatalog identity alone is not runtime readiness.
 - Current MapContext does not carry/pin MapVersion or ObjectiveGraphVersion.
 - ObjectiveService.UpdateProgress accepts progress amounts supplied by its caller and does not perform trusted world-instance/range/line-of-sight/phase validation itself.
@@ -214,14 +214,14 @@ See [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Ar
 The canonical vault source branch `codex/rs-od065-canonical-source-sync-v3` includes:
 - Five-map V1 MapCatalog; all five RuntimeReady flags remain false.
 - 1–24 social Waiting Room and 2–12 match bounds, one human Controller, 1–11 Survivors, 12-player target and 30-second fill.
-- LobbyService local whole-lobby queue snapshot and revision-fenced lock/release methods.
-- Deterministic best-fit whole-group MatchmakingPolicy.
+- PartyService party/solo group snapshots, party generation/revision, exact-member lock/unlock, invalidation on departure/readiness/map changes. LobbyService remains social-only.
+- Deterministic best-fit party/solo MatchmakingPolicy with solo-only Controller candidate requirement.
 - Durable Q_GLOBAL MatchmakingQueueRepository with worker fencing, two-phase lock acknowledgements, abort/unlock and per-group dispatch outboxes.
 - Latest Outfitter & Exchange source and project mapping.
 - Studio contract-test sources and a separate test.project.json.
 
-**Party limitation:** QueueLobby currently treats the entire social lobby as one indivisible group. Party subgroups within a shared 1–24 social lobby are not modeled. This is a hard pre-public-matchmaking gap under OD-067.
+**Remaining blocker:** PartyService and party-aware queue policy/repository contracts are implemented, but no durable worker currently consumes PartyService groups. Queue UI/actions remain withheld. The legacy whole-lobby StartLobby action is blocked.
 
 Derived source PR: https://github.com/enginejank-arch/Afterlife/pull/10 (draft, stacked on the latest shop-area branch). Canonical vault sync PR: https://github.com/enginejank-arch/obsidian-afterlife/pull/102 (draft).
 
-Still open: MessagingService polling/wake-up worker; compatible existing-Forming fill; composite M_<MatchId> repository and MatchBackend V2; per-player attempt/LaunchUnknown recovery; WaitingRoomServer/client queue actions; MatchPlace runtime composition; Luau/Studio/multi-server/restart/fault-injection tests.
+Still open: durable MatchmakingQueueService/worker composition; MessagingService polling/wake-up; compatible existing-Forming fill; composite M_<MatchId> repository and MatchBackend V2; per-player attempt/LaunchUnknown recovery; client party/queue presentation; complete MatchPlace runtime composition; authored map templates/objectives/threat systems; Luau/Studio/multi-server/restart/fault-injection tests.
