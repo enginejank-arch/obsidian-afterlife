@@ -1,4 +1,4 @@
-# AFTERLIFE — MatchResults and ReturnToHub API Contract
+# Ruined Season — MatchResults and ReturnToHub API Contract
 
 **Modules:** MatchResultsService.lua (proposed), ReturnToHubCoordinator.lua (proposed)  
 **System:** Match Lifecycle / Results / Transfer Recovery  
