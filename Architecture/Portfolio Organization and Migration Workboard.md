@@ -1733,3 +1733,11 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Checked **462 Obsidian wiki links** with exact-path, relative-path and unique-basename resolution: **zero missing and zero ambiguous targets**.
 - Checked ordinary local Markdown destinations in those 80 documents: **zero local Markdown destinations present**; all external URLs were outside this path check.
 - This is a path-resolution scan, not a heading/block-anchor, external URL, semantic authority or content correctness certification.
+
+
+## Wave 69 — complete Design folder wiki-link path scan — 27 December 2026
+
+- Fetched and scanned all **24 Design Markdown documents** across the root Design index and Client Experience subtree.
+- Checked **71 Obsidian wiki links** with exact-path, relative-path and unique-basename resolution: **zero missing and zero ambiguous targets**.
+- Checked ordinary local Markdown destinations: **zero local destinations present** in the 24 documents.
+- This is path-resolution evidence only; heading/block anchors, external URLs, semantic content and accessibility behavior require separate validation.
