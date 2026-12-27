@@ -427,13 +427,23 @@ The imported notes are retained verbatim except for the single link-only normali
 
 ### Current verified inventory after crosswalk creation
 
-Measured from vault main tree `c1711bd6239ca5b817a22e86886794006cfbede9`:
+Measured from vault main tree `bed226deb189841c292cbad230d0817a7bc19788`:
 
 - **879 tracked paths**: 743 Markdown, 76 SVG, 60 other.
 - **Root working representation**: 522 paths (424 Markdown, 38 SVG, 60 other).
 - **Nested historical mirror**: 357 paths (319 Markdown, 38 SVG).
 - **Research folder**: 152 Markdown paths = 98 current-corpus records + 52 archived historical notes + 2 archive index/crosswalk pages.
 - All 357 nested paths remain present; no nested item was deleted or overwritten.
+
+### Post-write path validation
+
+Validated at main head `bed226deb189841c292cbad230d0817a7bc19788`:
+
+- 13 changed authority/navigation pages checked.
+- 645 Obsidian wiki-link occurrences scanned; **0 unresolved or ambiguous targets**.
+- The 52-row archive disposition crosswalk resolves all 52 archive note paths.
+- No embeds or local Markdown relative links were present in this selected set.
+- This is path-resolution validation for these pages, not a full anchor/block-reference, YAML/frontmatter, alias, external-URL, asset-content or local Obsidian configuration audit.
 
 ### Owner decision and release boundary
 
