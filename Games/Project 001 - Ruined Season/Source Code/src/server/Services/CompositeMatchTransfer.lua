@@ -389,7 +389,10 @@ end
 function CompositeMatchTransfer.RecordDefinitiveFailure(record: any, groupId: string, userId: number, transferAttemptId: string, now: number)
 	local valid, reason = CompositeMatchTransfer.Validate(record)
 	if not valid then return false, nil, reason end
-	if not integer(now) then return false, nil, "InvalidTimestamp" end
+	if not textValue(groupId, 64) or not integer(userId) or userId <= 0
+		or not textValue(transferAttemptId, 128) or not integer(now) then
+		return false, nil, "InvalidFailure"
+	end
 	local nextRecord = copyRecord(record)
 	local player = nextRecord.Players[tostring(userId)]
 	if player == nil or player.GroupId ~= groupId then return false, nil, "RosterMismatch" end
