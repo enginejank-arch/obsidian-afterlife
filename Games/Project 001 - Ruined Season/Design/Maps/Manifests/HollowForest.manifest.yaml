@@ -183,3 +183,20 @@ compatibility:
   currentRuntimePinsMapVersion: false
   currentEscapeIsPerPlayer: false
   manifestCompilerImplemented: false
+
+
+fallbackPaths:
+  - pathId: HF_FACILITY_REPAIR_FALLBACK
+    type: guaranteed-alternate-source
+    objectiveId: HF_RESTORE_FACILITY
+    sourceRegionId: HF_FACILITY_EXTERIOR
+    requiredItemIds: [ITEM_FACILITY_COMPONENT, ITEM_ELECTRICAL_COMPONENT]
+    deterministic: true
+    quantityAndInteraction: TBD
+  - pathId: HF_EXTRACTION_PREP_FALLBACK
+    type: guaranteed-alternate-source
+    objectiveId: HF_PREPARE_EXTRACTION
+    sourceRegionId: HF_FACILITY_INTERIOR
+    requiredItemIds: [ITEM_REPAIR_KIT]
+    deterministic: true
+    quantityAndInteraction: TBD
