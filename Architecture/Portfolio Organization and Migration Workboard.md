@@ -1514,3 +1514,7 @@ Eight Art/Product/Production authority pages passed 145 wiki-link checks: 140 ex
 
 ### Wave 31 — source/API navigation validation — 27 December 2026
 Eight source/API/traceability authority documents passed 79 wiki-link checks: 78 exact paths, one unique-basename resolution and zero unresolved/ambiguous targets. This is not runtime verification.
+
+
+### Wave 32 — Development Intelligence and template navigation validation — 27 December 2026
+Eight Development Intelligence and template documents passed 123/123 exact wiki-link path checks. This does not certify the quality or transferability of every entry.
