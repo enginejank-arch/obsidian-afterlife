@@ -513,3 +513,6 @@ The shop is a catalog/purchase surface, not inventory authority. PlayerDataServi
 **Companion documents:** [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Experience Design]], [[Architecture/Ruined Season Shop and Monetization Architecture]], [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Catalog Proposal]].
 
 **Status:** shop experience and architecture documents created; catalog is a proposal only. No live product IDs, prices, final cosmetic assets, shop UI, purchase implementation or runtime verification are claimed.
+
+
+The physical Outfitter & Exchange may open the platform-native Roblox Shop overlay in addition to the custom Junction shop panel. The custom panel remains the designed player-facing layer for previews, compatibility and owned/equipped cosmetics; platform purchase prompts/Shop remain native. This is a proposed integration option, not implemented behavior.
