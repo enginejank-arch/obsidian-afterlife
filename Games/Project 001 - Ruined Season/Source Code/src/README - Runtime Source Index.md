@@ -14,11 +14,11 @@
 - match.project.json — MatchPlace mapping.
 - Both mappings use current Ruined Season identifiers: `default.project.json` maps `ServerScriptService.RuinedSeason`; `match.project.json` names `RuinedSeason-MatchPlace` and maps services under `ServerScriptService.RuinedSeasonServices`. The three AFTERLIFE DataStore names and the `AfterlifeMaps` folder fallback are separate persistence/content compatibility exceptions, not current project mappings.
 
-## Client runtime modules\n- src/client/ShopController.client.lua — Outfitter & Exchange catalog, detail/preview and purchase prompt UI; server owns grants and ownership.\n\n## Service modules
+## Client runtime modules\n- src/client/ShopController.client.lua — Outfitter & Exchange catalog, detail/preview and purchase prompt UI; server owns grants and ownership.\n\n## Party and social group runtime\n- src/server/Services/PartyService.lua — 2–3-member Survivor-only parties, independent solo groups, party invites, group snapshots and lock/unlock fencing.\n\n## Service modules
 | File | Responsibility |
 |---|---|
 | LobbyPolicy.lua | 1–24 social and 2–12 match bounds; five-map identity validation. |
-| LobbyService.lua | Lobby lifecycle, queue snapshots and revision-fenced whole-lobby locks; party subgroup adapter not implemented. |
+| LobbyService.lua | 1–24 social lobby membership/readiness/invites/map selection; no whole-lobby queue or match start. |
 | MapCatalog.lua | Five V1 MapIds and controller pairing; all RuntimeReady=false. |\n| MapLoader.lua | Server-owned map template loading; authored templates still required. |
 | MapVoteService.lua | Five-map catalog-backed vote validation; tie/no-vote hardening remains open. |
 | MatchArrivalService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
@@ -29,7 +29,7 @@
 | MatchService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | CatalogPublicationValidator.lua | Shop catalog publication validation. |\n| CosmeticCatalog.lua | Versioned cosmetic catalog; no live catalog approval. |\n| JunctionShopAreaService.lua | Junction Outfitter & Exchange area/counter lifecycle. |\n| MonetizationCatalog.lua | Empty/disabled commerce catalog pending approved IDs/grants. |\n| PurchaseFingerprint.lua | Receipt idempotency fingerprint helper. |
 | MonetizationService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
-| MatchmakingPolicy.lua | Best-fit whole-group 2–12 packing and 30-second fill policy. |\n| MatchmakingQueueRepository.lua | Durable global queue and two-phase reservation/outbox; worker integration pending. |\n| MultiplayerConfig.lua | 1–24 social, 2–12 match, 12-player target and 30-second fill. |
+| PartyService.lua | Party/solo group snapshots, group generation/revision, lock/unlock; queue admission blocked until maps are runtime-ready. |\n| MatchmakingPolicy.lua | Best-fit party/solo 2–12 packing, solo-only Controller candidate, 30-second fill. |\n| MatchmakingQueueRepository.lua | Durable global queue with party metadata and two-phase reservation/outbox; worker integration pending. |\n| MultiplayerConfig.lua | 1–24 social, 2–12 match, 12-player target and 30-second fill. |
 | ObjectiveService.lua | Objective graph/progress and five-map identity checks; trusted interaction adapter remains missing. |
 | PlayerDataService.lua | Profile, session, reward and purchase mutation. |\n| ShopService.lua | Server-authoritative storefront catalog, ownership, equip and purchase adapters. |
 | PlayerProfileSessionService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
