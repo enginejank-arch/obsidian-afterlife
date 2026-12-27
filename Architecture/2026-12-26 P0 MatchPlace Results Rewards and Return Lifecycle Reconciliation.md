@@ -1,4 +1,4 @@
-# AFTERLIFE — P0 MatchPlace, Results, Rewards and Return Lifecycle Reconciliation
+# Ruined Season — P0 MatchPlace, Results, Rewards and Return Lifecycle Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Cross-contract lifecycle synthesis; proposed, owner approval pending  
