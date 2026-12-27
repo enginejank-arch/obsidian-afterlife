@@ -130,3 +130,5 @@ for _, item in ipairs(published) do
 end
 worker:Destroy()
 print("MatchmakingQueueWorker self-test: 1/1 passed")
+
+return true
