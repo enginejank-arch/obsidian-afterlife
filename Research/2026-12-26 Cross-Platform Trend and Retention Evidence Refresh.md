@@ -45,7 +45,7 @@ Evidence labels: **Verified** = platform/company source; **Observed** = publicly
 4. Use original/licensed sound and game-owned visual signatures. Do not build around an unlicensed trending song.
 
 ## Ruined Season design translation
-Apply trends to the approved two-map premise: The Forgotten Valley and The Hollow Forest. Do not dilute the asymmetric survival-horror identity.
+Apply trends to the owner-approved five-map/two-pillar V1 scope: Hollow Forest/Warden, Rookery Fairgrounds/Bellman and Ashglass Foundry/Breaker for monster survival; Forgotten Valley/Tempest and Cinderline Ridge/Wildfire for disaster survival. Do not dilute the asymmetric survival-horror identity.
 
 ### Visual priorities
 1. Readable threat silhouette at distance and on low graphics settings.
@@ -149,3 +149,8 @@ Every future claim should record: claim; metric; numerator; denominator; geograp
 - [[1,000 Visual Design Ideas for Roblox Experiences]]
 - [[1,000 Audio Design Ideas for Roblox Experiences]]
 - [[2026 Research Expansion - Visual, Audio, Creator and Retention Signals]]
+
+
+## Scope update — 2026-12-27
+
+The two-map premise in this dated research was superseded by owner approvals OD-063/OD-064. The first two maps remain initial visual/design anchors, but the current V1 scope is five dedicated map/threat combinations and every map must support 1 Survivor + 1 human controller. Numeric population beyond that floor remains pending under OD-060.
