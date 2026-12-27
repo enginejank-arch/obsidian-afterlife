@@ -4,6 +4,7 @@
 -- contract for embodied hunters versus environment-only disaster controllers.
 
 local MapCatalog = require(script.Parent.MapCatalog)
+local MapManifestCatalog = require(script.Parent.MapManifestCatalog)
 
 local MapLoader = {}
 MapLoader.__index = MapLoader
@@ -67,6 +68,12 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	if self._destroyed then return false, nil, "ServiceUnavailable" end
 	local definition = MapCatalog.Get(mapId)
 	if definition == nil then return false, nil, "InvalidMap" end
+	local manifest = MapManifestCatalog.Get(mapId)
+	if manifest == nil or manifest.RuntimeReady ~= true
+		or typeof(manifest.MapVersion) ~= "string" or manifest.MapVersion == ""
+		or typeof(manifest.ObjectiveGraphVersion) ~= "string" or manifest.ObjectiveGraphVersion == "" then
+		return false, nil, "MapManifestNotRuntimeReady"
+	end
 	local suffix = safeMatchSuffix(matchId)
 	if suffix == nil then return false, nil, "InvalidMatchId" end
 	if self._loaded[matchId] ~= nil then return false, nil, "MapAlreadyLoaded" end
@@ -124,7 +131,10 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	local context = {
 		MatchId = matchId,
 		MapId = mapId,
-		MapVersion = definition.CatalogVersion,
+		MapCatalogVersion = definition.CatalogVersion,
+		MapVersion = manifest.MapVersion,
+		ObjectiveGraphVersion = manifest.ObjectiveGraphVersion,
+		Manifest = manifest,
 		ThreatRole = definition.ThreatRole,
 		Pillar = definition.Pillar,
 		ControllerMode = definition.ControllerMode,
