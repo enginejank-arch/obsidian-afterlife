@@ -1,6 +1,6 @@
 # Shared Systems — Registry and Adoption Catalog
 
-This is the portfolio-wide entry point for reusable systems, standards and contracts within the **Development Intelligence Vault**. The current game project is **Ruin Season** (formerly Afterlife). The catalog is intentionally conservative: a topic is not a shared system merely because more than one game might eventually need it.
+This is the portfolio-wide entry point for reusable systems, standards and contracts within the **Development Intelligence**. The current game project is **Ruined Season** (formerly Afterlife). The catalog is intentionally conservative: a topic is not a shared system merely because more than one game might eventually need it.
 
 ## Registry
 
@@ -16,7 +16,7 @@ This is the portfolio-wide entry point for reusable systems, standards and contr
 
 ## Development Intelligence Vault
 
-[[Development Intelligence/Official Project Rename and Development Intelligence Policy]] governs extraction of reusable code, systems, mechanics, research, production workflows and lessons from Ruin Season and future projects. Preserve project provenance and classify each item as directly reusable, adaptable pattern, project-specific case study, or not transferable without redesign.
+[[Development Intelligence/README - Development Intelligence]] and [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] govern extraction of reusable code, systems, mechanics, research, production workflows and lessons from Ruined Season and future projects. Preserve project provenance and classify each item as directly reusable, adaptable pattern, project-specific case study, or not transferable without redesign.
 
 ## What qualifies as shared
 
@@ -40,7 +40,7 @@ Project 001's detailed architecture and API contracts are authoritative for Proj
 
 ## Project adoption records
 
-- Project 001 — [[Games/Project 001 - AFTERLIFE/Adopted Shared Systems]] records inherited governance applicability and keeps SH-004–SH-007 as candidates.
+- Project 001 — [[Games/Project 001 - Ruined Season/Adopted Shared Systems]] records inherited governance applicability and keeps SH-004–SH-007 as candidates.
 - Every future game maintains its own adoption register using [[Templates/Game Shared-System Adoption Register Template]].
 - Adoption registers record game-specific decisions; this portfolio registry remains authoritative for system IDs, maturity and canonical specifications.
 
