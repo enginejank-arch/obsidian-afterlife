@@ -157,7 +157,7 @@ Do not choose partial-roster policy, retry budgets or abort deadlines without ow
 
 ## Canonical source implementation delta — 27 December 2026
 
-Implemented on `codex/rs-matchmaking-matchplace-implementation-v2`:
+Implemented on `codex/rs-matchmaking-matchplace-implementation-v3`:
 - MatchRuntimeService subscribes to PlayerRemoving as an always-on consumer, intended to be started before MatchArrivalService.
 - Departures observed before RosterCompleted are retained and reconciled against the frozen roster when RosterCompleted arrives.
 - A departure or missing roster Player before Active invalidates startup; MatchRuntimeService does not silently shrink the roster or proceed to InitializeMatch/StartMatch.
