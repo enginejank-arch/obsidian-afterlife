@@ -69,3 +69,8 @@ Ruined Season may contribute lessons to [[Development Intelligence/Transferabili
 - [[Art/Ruined Season Art Direction Bible]] — governing Ruined Season visual identity and art-production constraints (OD-061, approved 27 December 2026).
 - [[Art/Ruined Season Material Palette and Damage-State Mapping]] — five-map material and surface mapping.
 - [[Shared Systems/Material Surface and Damage-State Standards]] — reusable portfolio-wide material standards.
+
+
+## Shop and matchmaking source synchronization
+
+The canonical source now includes the Outfitter & Exchange storefront/controller and Junction shop-area implementation, plus the partial OD-065 durable queue/map foundation. See [[Games/Project 001 - Ruined Season/Source Code/Matchmaking Implementation Status]] and [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]]. Commerce remains disabled; matchmaking is not operational end-to-end.
