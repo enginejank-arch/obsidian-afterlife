@@ -390,3 +390,8 @@ All 24 Design Markdown documents were fetched and scanned. Their 71 Obsidian wik
 ## Wave 70 addendum — Products folder link-path validation — 27 December 2026
 
 All 113 Products Markdown documents were fetched and scanned: 16 root, 83 Generated Asset Packs and 14 Animation Prototypes. Their 581 Obsidian wiki links resolve by exact path, relative path or unique basename, with zero missing or ambiguous targets. No ordinary local Markdown destinations were present. The 38 SVG concept files are listed by 13 pack notes and the animation library index; they remain design-only and unlicensed/unimported status is not changed by this inventory. Full-corpus anchor, metadata, rights and semantic review remains open.
+
+
+## Wave 73 addendum — API Contracts mirror revalidation — 27 December 2026
+
+All 47 raw-different API Contracts pairs were compared. Of 41 canonical contracts, 33 match after project-name normalization, six have substantive current-root corrections, one has a minor wording difference and one a formatting-only difference. The six substantive updates align with OD-060/OD-061 pending boundaries, current vault source authority and the MapVoteService stale-callback finding. Four double-period paths and one old inventory path are compatibility stubs. The 39 changed API rows are now revalidated; 84 changed root-side rows remain. No nested mirror file was modified.

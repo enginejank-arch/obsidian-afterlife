@@ -1750,3 +1750,13 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Checked ordinary local Markdown destinations: **zero local destinations present** across the 113 documents.
 - Animation Prototype notes list 38 unique SVG filenames; the library index enumerates the 38 tracked SVG files. These remain concept/storyboard sources only.
 - Path checks do not validate heading/block anchors, external URLs, licensing, model/animation import, production approval or runtime integration.
+
+
+## Wave 73 — API Contracts mirror revalidation — 27 December 2026
+
+- Revalidated all 47 raw-different API Contracts root/nested pairs.
+- Of 41 canonical contracts: 33 match after project-name normalization; six have substantive current-root corrections; one has a minor capitalization/wording difference; one has a formatting-only residual.
+- The six substantive root corrections preserve current OD-060/OD-061 pending boundaries, correct source authority, and record MapVoteService stale-callback implementation drift.
+- Four double-period paths and one former AFTERLIFE inventory path are compatibility stubs; API README has a current navigation revision.
+- This closes 39 of the 123 changed root-side mirror rows; 84 remain for revalidation. Eight API pairs with unchanged root SHAs were also checked.
+- No nested mirror file was modified.
