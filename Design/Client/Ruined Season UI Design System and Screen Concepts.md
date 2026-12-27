@@ -321,7 +321,7 @@ Open decisions are intentionally not guessed here: exact color values, type scal
 - [[Ruined Season Visual and Audio Product Portfolio]]
 - [[Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0]]
 - [[2026-12-26 Ruined Season Visual Audio and Retention Decision-Grade Deep Dive]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
 
 
 ## Remote protocol source alignment — 26 December 2026
