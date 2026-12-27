@@ -11,6 +11,9 @@
         "$className": "Folder",
         "MatchmakingPolicyTest": {
           "$path": "tests/MatchmakingPolicyTest.server.lua"
+        },
+        "MatchmakingQueueRepositoryTest": {
+          "$path": "tests/MatchmakingQueueRepositoryTest.server.lua"
         }
       }
     }
