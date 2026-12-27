@@ -137,7 +137,7 @@ These are implementation observations, not proof of correctness or portfolio-wid
 
 ## 3.2 Project design and authority questions
 
-The existing design/source corpus contains proposals and implementation constraints around one player-controlled threat, 7–11 survivors, two map concepts and server-owned gameplay state. These are not all owner-approved simply because they appear in a canonical design register or committed source. OD-060 keeps match size, participant/team structure, role distribution and player-controlled threat count Pending. Treat the one-threat / 8–12 source model as a preserved proposal and current implementation constraint, not approved scope. Other unresolved choices include exact match timing, objective graphs, map thresholds, resource quantities, shelter values, AI threat fallback, PlaceIds and asset hierarchy.
+The historical design/source corpus includes a one-threat / 7–11 Survivor and 8–12 total-player proposal, plus the original two-map concept. Those values are not owner-approved policy. As of 27 December 2026, OD-063 approves five dedicated map/threat combinations across two pillars, and OD-064 approves one Survivor + one human-controlled controller as the minimum supported match start on every map. OD-060 remains Pending for larger match populations, maximum role distribution and any additional simultaneous controller count. The current source still contains legacy 8–12 admission/capacity behavior; this is an implementation constraint to revise, not the approved V1 minimum. Other unresolved choices include match timing, numeric map tuning, resource quantities, shelter values, AI threat fallback, PlaceIds and asset hierarchy.
 
 ## 3.3 Architecture implications for the next engineering pass
 
@@ -168,7 +168,7 @@ Ruined Season is documented as a Roblox asymmetric multiplayer survival-horror e
 
 The preserved initial GDD v1.0 proposes 5–9 total players, 4–8 survivors and AI threat fallback. Later multiplayer foundation v1.1 and asymmetric mechanics specifications describe 8–12 total players, one player-controlled threat and 7–11 survivors. These are competing historical proposals; neither is selected as current Ruined Season scope. The current Design Reconciliation register and Portfolio Dashboard leave both proposals unresolved, and OD-060 records match size, participant/team structure, role distribution and threat count as Pending.
 
-The later multiplayer foundation is stored under the AFTERLIFE Legacy path; its internal “approved” label is historical and does not establish current Ruined Season owner approval. Do not treat 5–9 as superseded or 8–12 / one-threat as approved. Exact match timing, map objective graphs, resource/shelter values, AI fallback and several outcome rules also remain unresolved or require owner approval.
+The later multiplayer foundation is stored under the AFTERLIFE Legacy path; its internal “approved” label is historical and does not establish current Ruined Season owner approval. OD-064 supersedes the old minimum population for the V1 design floor only; it does not validate 5–9 or 8–12 as a larger roster. Match timing, numeric map tuning, resources/shelters, AI fallback and several outcome policies remain unresolved or require owner approval.
 
 ### Production and content maturity
 
@@ -393,7 +393,7 @@ No project-specific product decision, player count, monetization policy, match p
 
 The latest comparator study is [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]. Its main conclusion is that 1-vs-all horror is an existing Roblox category. Official listings for Forsaken and Violence District describe survivor teams opposing a killer; Roblox has also presented Monster in the Mansion as an asymmetrical survival-horror title for its winter 2026 slate.
 
-The most promising Ruined Season differentiation hypothesis is its two threat fantasies: a player-controlled environmental disaster in The Forgotten Valley and the Warden in The Hollow Forest. This is a positioning hypothesis only. Test player comprehension, mode distinction, perceived fairness, solo/party experience and rematch choice before treating it as a product advantage.
+The V1 differentiation hypothesis is a five-map/two-pillar portfolio: three embodied monster hunters (Warden, Bellman, Breaker) and two player-controlled environmental systems (Tempest, Wildfire). Each pillar must offer a distinct player promise and distinct Survivor decision grammar. This is positioning/design intent, not validated market advantage. Test player comprehension, mode distinction, perceived fairness, solo experience and rematch choice before treating it as a product advantage.
 
 The Roblox creator spotlight for 99 Nights in the Forest provides a useful production lesson: a small team can learn quickly through bounded iteration, update rituals and uncoached player observation. The creators specifically described the challenge of balancing casual and highly optimized play styles. This supports a validation method, not copying the game's survival loop or release cadence.
 
@@ -421,7 +421,7 @@ Roblox's Replay article was published 15 December 2026. Its headline platform-sc
 
 ### 5.7.2 Product hypotheses and validation
 
-**Hypothesis A — the two threat fantasies can be understood as distinct experiences.** The Forgotten Valley's environmental-disaster controller and The Hollow Forest's Warden fantasy are meaningfully different player promises. Validate comprehension and player preference separately for each mode; do not infer differentiation from the concept description alone.
+**Hypothesis A — the two survival pillars can be understood as distinct experiences.** Monster survival uses embodied hunting, pursuit, attack commitment and recovery; disaster survival uses forecasting, environmental pressure, infrastructure restoration and route management. Validate the distinction across all five maps, including the Warden/Bellman/Breaker and Tempest/Wildfire, rather than assuming it from the concept description.
 
 **Hypothesis B — first-session clarity protects the discovery promise.** The selected mode, player role, immediate objective, available counterplay and first useful action should be understandable without developer coaching. Validate the path from discovery presentation to mode selection, join, role assignment, first objective and first threat interaction.
 
@@ -512,3 +512,14 @@ Sources are linked in [[Research/2026-12-26 Ruined Season Market and Platform Re
 ### 5.9.4 Truth boundary
 
 The source review is static. No Lua/Luau parser, automated tests, Studio, multiplayer session, purchase receipt, data-store outage simulation, content-rating questionnaire, chat flow or live analytics were exercised. Source module presence is not system composition or runtime proof. These findings change no owner approval or release status.
+
+
+## 12. Owner-approved five-map scope update — 2026-12-27
+
+OD-063 and OD-064 supersede the earlier two-map/minimum-roster statements in this historical audit:
+- Five V1 map/threat combinations are approved for content scope: Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker, Forgotten Valley/Tempest and Cinderline Ridge/Wildfire.
+- Every map must support one Survivor versus one human-controlled controller. Required objectives and counterplay must work with one Survivor.
+- Larger team sizes, maximum Survivor count, role ratios and additional simultaneous threat controllers remain pending under OD-060.
+- Legacy LobbyPolicy/LobbyService and MatchService/MapLoader source still reflect a two-map and 8–12 capacity/role baseline. These are source facts, not proof of compliance with OD-063/OD-064. The runtime integration backlog records the required migrations.
+
+See [[Development Intelligence/Deep Research - Ruined Season Five-Map V1 Scope Expansion 2026-12-27]], [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
