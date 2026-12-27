@@ -194,3 +194,48 @@ The earlier archive's public benchmark calculations are secondary analyses of re
 ## 8. Source quality rule
 
 Use primary provider documentation to establish what a provider says its model and policies are. Use independent studies to evaluate observed effects. Use user reports to discover lived-experience themes. Do not let any one source class substitute for another.
+
+
+## 9. Human preferences for AI creativity — focused evidence register
+
+### Audience attitudes and public culture
+- Creative Australia, 2025 National Arts Participation Survey, public attitudes toward AI and creativity: https://www.stateofculture.gov.au/spotlight/public-perceptions-towards-ai-and-creativity
+- European Commission, Special Eurobarometer 562 (2025): https://europa.eu/eurobarometer/surveys/detail/3364
+- Culture Action Europe, State of Culture Report (2026), discussion of AI-generated culture, authenticity, and audience preference: https://cultureactioneurope.org/wp-content/uploads/2026/10/State-of-Culture-Report_2026_Culture-Action-Europe.pdf
+- Luminate 2026 audience-attitude results, secondary report: https://www.musicbusinessworldwide.com/us-consumers-are-more-wary-than-willing-to-engage-with-ai-in-entertainment-content-luminate-study-finds/
+
+### Disclosure, authenticity, and attribution
+- Raj, Berg & Seamans (2026), 16 preregistered experiments, N=27,491, *Journal of Experimental Psychology: General*: https://pubmed.ncbi.nlm.nih.gov/41505277/ ; DOI https://doi.org/10.1037/xge0001889
+- Raj, Berg & Seamans (2023), *Art-ificial Intelligence: The Effect of AI Disclosure on Evaluations of Creative Content*: https://arxiv.org/abs/2303.06217
+- Horton, White & Iyengar (2025), *Scientific Reports*, “Bias against AI art can enhance perceptions of human creativity”: https://www.nature.com/articles/s41598-025-02162-6
+- Chen, Zhu & Zheng (2026 preprint), “Beauty Is Human: When People Love AI-Generated Art, They Think a Human Made It”: https://arxiv.org/abs/2610.38113
+
+### Music and medium-specific effects
+- Edelblum & Poe (2026), *Psychology & Marketing*, “Liking Without Endorsing: Consumer Dilemmas in Responses to AI-Generated Music”: https://onlinelibrary.wiley.com/doi/10.1002/mar.70170
+
+### Creator experience, consent, rights, and agency
+- Adobe Labs (June 2026), survey of nearly 2,000 creatives: https://www.adobe.com/ai/research/202606/how-creatives-are-thinking-about-ai.html
+- Adobe Creators’ Toolkit Report 2026, survey of 16,000+ social-first creators in eight countries: https://news.adobe.com/news/2026/06/creators-toolkit-report-2026
+- Australian Society of Authors, 2025 authors/illustrators survey: https://www.asauthors.org.au/news/2025-survey-results-ai-creators-want-consent-compensation-and-credit/
+- Rafner et al. (2025), two small think-aloud studies (n=6 and n=7), creative agency in image generation and writing: https://www.tandfonline.com/doi/full/10.1080/10400419.2025.2587803
+- Sun, Fernandez Cruz & Kim (2025), interviews with 18 creative professionals: https://stars.library.ucf.edu/hmc/vol11/iss1/8/
+- South Korean webtoon consumer-resistance study (2026), survey of 500+ users: https://journals.sagepub.com/doi/10.1177/21582440261504086
+
+### Commercial versus noncommercial content
+- Lee et al. (2026), *Journal of Consumer Behaviour*, survey of 281 U.S. adults, same image framed as commercial advertisement or noncommercial artwork: https://onlinelibrary.wiley.com/doi/10.1002/cb.70145
+- DOI: https://doi.org/10.1002/cb.70145
+
+### Cultural diversity and homogenization
+- 2026 systematic review and three-level meta-analysis (19 studies, 61 effect sizes): https://www.tandfonline.com/doi/full/10.1080/0144929X.2026.2726451
+
+### Human/AI collaboration design
+- 2026 human/GenAI collaboration study: https://pmc.ncbi.nlm.nih.gov/articles/PMC13749458/
+
+### Evidence interpretation rules
+- Large preregistered experiments should carry more weight for causal disclosure effects than unsystematic user comments.
+- Advocacy-group creator surveys are evidence about the surveyed constituency, not the entire population.
+- Corporate-sponsored creator surveys are informative but should be interpreted with sponsor and sample definitions visible.
+- Small qualitative HCI studies reveal mechanisms and design failure modes, not population prevalence.
+- Preprints are provisional; label them explicitly.
+- Stated preference, actual consumption, repeat engagement, sharing, willingness to pay, and creator welfare are separate outcomes.
+- Avoid a universal “public likes/dislikes AI art” claim. Segment by medium, task, commercial intent, audience, creator status, provenance, and degree of human agency.
