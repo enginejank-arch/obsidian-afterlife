@@ -188,3 +188,18 @@ This is a targeted source spot-check, not a full external-source audit. The W4 s
 ### Wave 11 source verification delta
 
 Primary-source checks confirm the Replay footnote's 30 Sep 2026 cutoff for 130M+ DAU and 90B+ hours; the article's search analysis uses Jan 1–Oct 31, 2026 and a 1% random sample for top search results. The Q3 letter's 138M figure is average DAUs for Q3, not the same measure as Replay's as-of figure. The source comparison and caveats are recorded in [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]].
+
+
+## 8. New document-level dispositions — 2026-12-26
+
+The root Research inventory has since grown from the previously dispositioned corpus. Two new current research notes are assigned the next stable document IDs:
+
+| ID | Document | Primary disposition | Scope and limits |
+|---|---|---|---|
+| R-095 | [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] | Reviewed — finding SA-037 | Current market/platform source research. Public Roblox Replay data, GameAnalytics selected benchmarks and Creator Hub guidance are contextual evidence, not Ruined Season private telemetry, design approval or a forecast. Dynamic claims require rechecking before future decisions. |
+| R-096 | [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] | Reviewed — finding SA-038 | Dated competitor structure and positioning hypotheses. Official public experience descriptions/editorial sources support category observations; they do not establish competitor balance/sentiment, market share or Ruined Season differentiation. All hypotheses require target-player testing. |
+
+### Current inventory reconciliation
+
+At vault root tree head `a29c5db0b5eed3d95713726992164915e075fe91`, the Research folder contains 97 Markdown documents. The ledger references the existing corpus plus R-095 and R-096; the latest path-to-ledger comparison should be repeated after each newly created Research note. Document-level disposition is not a claim that every source claim, entry, URL, asset, benchmark or idea-bank item has been individually verified.
+
