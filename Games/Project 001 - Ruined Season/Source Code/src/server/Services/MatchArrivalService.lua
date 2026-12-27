@@ -93,6 +93,8 @@ function MatchArrivalService:HandlePlayerAdded(player: any)
 		player:SetAttribute("RuinedSeasonThreatRole", entry.ThreatRole)
 		player:SetAttribute("RuinedSeasonMapId", result.Reservation.MapId)
 		player:SetAttribute("RuinedSeasonMatchId", result.Reservation.MatchId)
+		player:SetAttribute("RuinedSeasonQueueId", transferData.QueueId)
+		player:SetAttribute("RuinedSeasonReservationId", transferData.ReservationId)
 		if result.PartyCompleted then
 			local outbox = result.Outbox
 			local completion = {
