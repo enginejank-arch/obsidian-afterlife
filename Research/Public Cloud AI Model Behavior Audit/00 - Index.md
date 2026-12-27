@@ -72,3 +72,12 @@ The prior collection [[AI Systems Behavior and Evaluation]] contains deeper anal
 ## Status
 
 Living research snapshot. Recheck model catalogs, system cards, provider terms, and deployment availability before making procurement or safety decisions.
+
+
+## December 26, 2026 research expansion
+
+The expanded comparison in note 14 distinguishes model makers from cloud hosts, API products, routing, moderation, and tools. It also replaces anthropomorphic claims about model "likes" and "dislikes" with measurable behavioral tendencies. The main design conclusion remains human-directed creative amplification with constraint-preserving judgment.
+
+New primary catalog and policy sources include the OpenAI API model catalog, Anthropic model overview and system-card index, Google DeepMind model-card index, xAI Grok 4.20 system card, Mistral model catalog and usage policy, DeepSeek safety documentation, Alibaba Model Studio releases, Cohere model catalog and usage policy, AWS Nova responsible-use guidance, Microsoft Foundry model overview, IBM Granite 4.1, NVIDIA Nemotron, and OpenRouter host/provider directory.
+
+New independent research includes AGC-Bench, Agents Are Systems Not Models, long-horizon tool-agent reliability, and the 16-experiment AI creative-writing disclosure study. These sources are added to the evidence ledger with scope and caveats.
