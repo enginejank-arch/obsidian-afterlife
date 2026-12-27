@@ -404,3 +404,10 @@ The current implementation branch now contains source changes for the Research/6
 - Receipt tombstones include ProductId, ProductKey, CatalogVersion, GrantDefinitionVersion, PayloadFingerprint, GrantedAt and AppliedProfileRevision. Replayed PurchaseIds with mismatched metadata or legacy tombstones lacking fingerprints are conflicts, never a second grant.
 
 **Remaining blockers:** no real Creator Hub products/pass IDs or prices; no legacy receipt reconciliation/support process; no RewardTransaction payload fingerprint or durable reward outbox; no approved RewardPolicy; no Luau compiler/Studio/runtime/purchase sandbox verification. Schema-v2 profiles cannot be read by old schema-v1 code, so deployment requires a controlled server drain/rollout barrier and compatible rollback plan. Commerce remains disabled.
+
+
+### Synchronized implementation branch status — 27 December 2026
+
+Latest source head: https://github.com/enginejank-arch/Afterlife/commit/9f640288d8b893ff70296a8880b66c822585f646. The shop branch is now up to date with main (61 commits ahead, 0 behind); draft PR #5 reports mergeable=true. The shop panel now distinguishes Owned, For Sale and Earnable entries. The profile/receipt source implementation is present, but no Luau compiler, Studio, automated test, purchase sandbox or live transaction has been run. Commerce remains disabled.
+
+Deployment remains gated: schema-v2 profile data cannot be read by schema-v1 code. Drain old servers before publishing and retain a schema-v2-compatible rollback path. Legacy receipt tombstones without fingerprints require explicit support reconciliation; RewardTransaction fingerprints/outbox and approved RewardPolicy remain outstanding.
