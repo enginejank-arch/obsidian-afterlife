@@ -226,3 +226,6 @@ Where Roblox remains the shipping platform, evaluate the native `MarketplaceServ
 A first source implementation increment now exists on https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-v1 (draft PR https://github.com/enginejank-arch/Afterlife/pull/5): persistent lobby Shop entry, responsive category browser, owned-item view, server-backed shop snapshots, and server-side equip/unequip validation. The client can hand off to Roblox's native Shop overlay only after approved live products exist and the server commerce hard gate is enabled.
 
 The physical Outfitter & Exchange environment, counter/proximity interaction, product thumbnails/3D preview, approved item definitions, product IDs/prices and live purchase flows are not implemented. The catalog remains empty and commerce is explicitly disabled. No Studio, device, purchase-sandbox or live verification is claimed.
+
+
+The source increment also adds the `JunctionShopCounter` CollectionService tag contract. When the physical counter BasePart or Model is added to the Junction greybox and tagged, the server attaches a ProximityPrompt and opens the same client shop panel after validating distance and line of sight. The interaction adapter exists; the actual environment model and tag placement do not yet exist.
