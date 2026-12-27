@@ -216,3 +216,8 @@ The earlier pending-state summary is a historical snapshot and is superseded by 
 - OD-062: approved separation of [[Shared Systems/Material Surface and Damage-State Standards]] from [[Art/Ruined Season Material Palette and Damage-State Mapping]].
 
 Earlier 5–9 and 8–12 match proposals remain unapproved historical alternatives. These approvals do not authorize source implementation, testing, asset production or release.
+
+
+## Final owner-decision state — 27 December 2026
+
+The earlier statements in this research continuation that OD-060/OD-061/OD-062 were pending are historical snapshots and are superseded. The current owner register records **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves a two-player 1+1 start floor and scale-up; OD-061 approves the adapted Ruined Season Art Direction Bible; OD-062 approves the split between reusable material standards and Ruined Season-specific mapping. Exact scaling parameters and implementation work remain outstanding. No approval implies runtime completion or playtest authorization.
