@@ -357,3 +357,8 @@ These are constraint-bearing design/engineering lessons from static evidence and
 - **Observation:** Map iteration and bounded procedural variation can create adaptation and replay while stable landmarks, consistent rules and validated routes preserve mastery.
 - **Transferability:** Adaptable pattern.
 - **Receiving-project validation:** vary only parameters with known safe bounds; keep core rules and threat tells stable; measure route diversity, comprehension and replay choice rather than assuming randomness improves retention.
+
+
+## Project 001 owner-decision status correction — 27 December 2026
+
+The current Project 001 owner register is **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves a two-player minimum and scaling to larger populations, while leaving exact population and role distribution parameters open. OD-061 establishes [[Art/Ruined Season Art Direction Bible]] as the adapted game-specific visual authority. OD-062 separates reusable material standards from Ruined Season-specific mapping. These remain Project 001 decisions, not portfolio defaults; future games must adopt or adapt shared standards deliberately.
