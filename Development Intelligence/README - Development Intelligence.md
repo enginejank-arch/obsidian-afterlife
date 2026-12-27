@@ -41,7 +41,9 @@ Development Intelligence is the portfolio's long-term learning system. It captur
 | Adaptable pattern | Principle transfers, implementation needs change | Reusable as a pattern |
 | Project case study | Useful example whose context matters | Learning only |
 | Project-specific | Depends on Ruined Season's design or architecture | Ruined Season only |
-| Rejected / superseded | Not selected, replaced or disallowed | Historical; never erase |
+| Rejected | Explicitly denied by an authorized decision-maker with rationale | Historical; preserve the denied option and reason |
+| Superseded | Replaced by a later decision/version, not necessarily denied | Historical; preserve the older version and superseding link |
+| Deferred / pending | Not yet decided or postponed | No adoption or implementation authority |
 
 ## Promotion gate
 No project artifact becomes a portfolio standard merely because it exists, is detailed, or worked once. Promotion requires:
