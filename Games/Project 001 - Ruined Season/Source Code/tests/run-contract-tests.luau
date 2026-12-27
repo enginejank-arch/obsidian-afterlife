@@ -4,10 +4,10 @@
 
 local nativeRequire = require
 local modulePaths = {
-	MatchmakingPolicy = "../src/server/Services/MatchmakingPolicy.lua",
-	MatchmakingQueueRepository = "../src/server/Services/MatchmakingQueueRepository.lua",
-	MatchmakingQueueWorker = "../src/server/Services/MatchmakingQueueWorker.lua",
-	MatchmakingQueueDispatchService = "../src/server/Services/MatchmakingQueueDispatchService.lua",
+	MatchmakingPolicy = "../src/server/Services/MatchmakingPolicy",
+	MatchmakingQueueRepository = "../src/server/Services/MatchmakingQueueRepository",
+	MatchmakingQueueWorker = "../src/server/Services/MatchmakingQueueWorker",
+	MatchmakingQueueDispatchService = "../src/server/Services/MatchmakingQueueDispatchService",
 }
 local serviceFolder = {}
 local moduleObjects = {}
@@ -58,10 +58,10 @@ require = function(target)
 end
 
 local tests = {
-	"./MatchmakingPolicyTest.server.lua",
-	"./MatchmakingQueueRepositoryTest.server.lua",
-	"./MatchmakingQueueWorkerTest.server.lua",
-	"./MatchmakingQueueDispatchServiceTest.server.lua",
+	"./MatchmakingPolicyTest .server",
+	"./MatchmakingQueueRepositoryTest .server",
+	"./MatchmakingQueueWorkerTest .server",
+	"./MatchmakingQueueDispatchServiceTest .server",
 }
 for _, path in ipairs(tests) do
 	local ok, result = pcall(nativeRequire, path)
