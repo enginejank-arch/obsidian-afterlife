@@ -466,3 +466,8 @@ A recursive tracked-tree filename check found no LICENSE/COPYING/NOTICE/CREDITS/
 ## Wave 35 — semantic audit navigation repair — 27 December 2026
 
 The canonical semantic authority audit had eight unresolved wiki-link occurrences to seven obsolete destinations and one stale workboard alias. All were redirected to current portfolio, governance, research and project continuation authorities. The audit now passes 20/20 exact canonical wiki-link path checks.
+
+
+## Wave 36 — match-structure authority reconciliation — 27 December 2026
+
+The Portfolio Decision Ledger and Deep Research Project Audit were corrected: 5–9 and 8–12 / one-threat are both historical proposals; OD-060 remains Pending. RoleHistoryStore and P0-G now distinguish source-level 8–12 / one-threat constraints from approved design scope. The semantic audit's historical SA-010 is amended. Current owner count remains 60 Pending / 0 Approved / 0 Rejected. No gameplay choice or source code changed.
