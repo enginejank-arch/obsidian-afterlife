@@ -24,6 +24,7 @@ local CLIENT_REASONS = table.freeze({
 	MatchmakingQueued = true,
 	MatchmakingPending = true,
 	InvalidPartySize = true,
+	PartyExceedsMatchCapacity = true,
 	QueueAdmissionPending = true,
 	StartPending = true,
 	TransferPending = true,
