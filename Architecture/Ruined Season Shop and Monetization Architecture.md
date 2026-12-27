@@ -237,3 +237,10 @@ Implemented: versioned `CosmeticCatalog` category contract (empty Items table, `
 The platform-native `OpenShop` call is present in the client but cannot be invoked until the server returns `HasLiveProducts=true`; that result is additionally gated by `CosmeticCatalog.CommerceEnabled`, currently false. No products can be sold in this increment.
 
 Not implemented: real SKUs/grants/prices, final item assets/previews, physical shop model, receipt fingerprinting, profile acquisition-token fencing, ordered per-user persistence queue, Studio runtime execution, purchase sandbox tests or published verification. These are mandatory before enabling commerce. The current source remains a partial implementation and the pull request remains draft.
+
+
+## In-world counter interaction adapter
+
+The lobby source now includes a CollectionService tag contract: `JunctionShopCounter`. The server ShopService binds a ProximityPrompt to tagged BaseParts or Models, validates profile readiness, HumanoidRootPart, server-side distance and line of sight, then sends a server-to-client `ShopOpen` event. The persistent Shop navigation and physical counter share one client panel. This adapter does not generate the counter model; the greybox/environment must add and tag the actual Outfitter & Exchange counter. No tagged world object exists in the current repository source baseline.
+
+Source: https://github.com/enginejank-arch/Afterlife/pull/5 (draft).
