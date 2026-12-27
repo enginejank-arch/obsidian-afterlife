@@ -64,3 +64,12 @@ The latest observed main commit at review start was f740d6a102a91f5d6e8b5052d2fb
 - No code, runtime, tests, Studio sessions, playtests, publishing or deployment were changed or performed.
 
 **Bottom line:** Naming migration is complete. Vault governance and source authority have been tightened. Full semantic review, mirror reconciliation, live-Obsidian inventory, metadata conformance, complete link/embed validation, claim-level research verification and asset provenance remain open.
+
+## Additional source-authority and client-boundary corrections — Wave 13
+
+- **SA-046 — Client/source-boundary terminology drift (corrected):** the current Client Experience authority map described UI prototypes as residing in a separate Ruined Season source repository and described missing client runtime relative to an external repository. It now correctly points to the vault's canonical Source Code/prototypes folder and states that the vault source snapshot lacks production src/client and src/shared layers.
+- **SA-047 — API/source-audit terminology drift (corrected):** the MatchRecordRepository contract and static source reconciliation now identify the canonical vault Source Code snapshot as the inspected source, not an external repository.
+- **SA-048 — P0-H source audit title and authority (corrected):** its current-facing heading now uses Ruined Season and its source boundary identifies the vault folder; the former repository is retained as import provenance only.
+- **SA-049 — P0-K source-read-only wording (corrected):** the authority line now applies the design-only read-only restriction to canonical vault source.
+
+Static source verification: the canonical MatchPlaceBootstrap file at Games/Project 001 - Ruined Season/Source Code/src/match/MatchPlaceBootstrap.server.lua (blob 940c33e579655c1f602a98cd12929d4b19565867) does not reference MatchRuntimeService, MatchService or MapLoader. This confirms the documented composition gap at the file-content level only; it is not runtime evidence.
