@@ -1,7 +1,7 @@
 # Retention Data Dictionary and Instrumentation Blueprint
 **Compiled:** 2026-12-26  
 **Purpose:** Define the data required to measure actual player retention for a Roblox experience.  
-**Important:** No private AFTERLIFE player telemetry was supplied in this research session. This document is an instrumentation specification and public benchmark reference, not a claim that the game's actual retention has been measured.
+**Important:** No private Ruined Season player telemetry was supplied in this research session. This document is an instrumentation specification and public benchmark reference, not a claim that the game's actual retention has been measured.
 
 ## 1. Executive model
 Retention is the return behavior of a defined player cohort. Never substitute visits, peak concurrent users, average session length, favorites, likes, video views, or social impressions for cohort retention.
@@ -141,7 +141,7 @@ Roblox's June 2026 discovery update uses a 28-day horizon and separates day 1, d
 - GameAnalytics 2026 Roblox Benchmark Report: https://www.gameanalytics.com/reports/2026-roblox-report
 - Newzoo 2026 games market trends: https://new.newzoo.com/articles/games-market-2026-trends
 
-## 9. Missing data for actual AFTERLIFE measurement
+## 9. Missing data for actual Ruined Season measurement
 To populate this document with the game's actual data, export Roblox Creator Analytics cohort retention, acquisition, engagement and performance data after the experience has enough traffic. This session has no access to the game's private Creator Analytics dashboard or raw player event stream. Do not fabricate D1/D7/D28/D30 values.
 
 
@@ -155,7 +155,7 @@ GameAnalytics' *2026 Roblox Benchmark Report* (last updated 1 September 2026) an
 | D7 retention | 1.0% | 1.6% | Not stated here | Not stated here | 9.1% |
 | D30 retention | 0.3% | 0.5% | Not stated here | Not stated here | 4.7% |
 
-The report's prose states median D7 at 1.6%. Its percentile distributions are independently calculated per metric. The sample is deliberately restricted to large, established games and is not a universal Roblox target or a typical new-game baseline. Use Creator Hub's eligible similar-experience comparison when available, and compare AFTERLIFE to its own mature cohorts over time.
+The report's prose states median D7 at 1.6%. Its percentile distributions are independently calculated per metric. The sample is deliberately restricted to large, established games and is not a universal Roblox target or a typical new-game baseline. Use Creator Hub's eligible similar-experience comparison when available, and compare Ruined Season to its own mature cohorts over time.
 
 Source: https://www.gameanalytics.com/reports/2026-roblox-report
 
@@ -165,12 +165,12 @@ Source: https://www.gameanalytics.com/reports/2026-roblox-report
 ### Public external benchmark reference
 GameAnalytics' 2026 Roblox Benchmark Report analyzed 500+ Roblox titles with at least 1M monthly active users across August 2025–July 2026. Median game-level retention in this established-game sample was D1 10.3%, D7 1.6%, D30 0.5%. Reported ranges include D1 p25 8.4% to p99 22.2%, D7 p25 1.0% to p99 9.1%, and D30 p25 0.3% to p99 4.7%. Median session length was 9.8 minutes per game, with p75 12.0 and p90 14.7.
 
-**Use:** contextual reference only. The sample is large, established experiences, not typical new releases and not an AFTERLIFE target. Preserve the report date, sample definition and metric unit in every comparison. Prefer AFTERLIFE's own cohort trends and Roblox's eligible similar-experience benchmarks.
+**Use:** contextual reference only. The sample is large, established experiences, not typical new releases and not an Ruined Season target. Preserve the report date, sample definition and metric unit in every comparison. Prefer Ruined Season's own cohort trends and Roblox's eligible similar-experience benchmarks.
 
 Source: https://www.gameanalytics.com/reports/2026-roblox-report
 
 ### Social and matchmaking variables to capture
-Party presence alone is insufficient. A 2025 ICIS study found that friend-team coordination difficulty could reduce performance and subsequent engagement in a commercial multiplayer game. A 2024 large-log study found churn increased when players were matched against stronger opponents in a competitive game. Both are contextual, not direct AFTERLIFE predictions.
+Party presence alone is insufficient. A 2025 ICIS study found that friend-team coordination difficulty could reduce performance and subsequent engagement in a commercial multiplayer game. A 2024 large-log study found churn increased when players were matched against stronger opponents in a competitive game. Both are contextual, not direct Ruined Season predictions.
 
 Add/derive these dimensions where privacy review permits:
 - solo_or_party; party_size; party_join_source; party_age_at_queue;
