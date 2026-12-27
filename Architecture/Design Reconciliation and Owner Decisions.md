@@ -64,11 +64,11 @@ PlayerDataService is proposed as the single profile owner. EconomyService, Recei
 
 ### 3.3 Inventory transaction boundary
 
-Crafting and shelter construction need an all-or-nothing multi-item operation. See [[InventoryService Atomic Transactions - Contract Addendum]]. The main InventoryService contract and all consumers still require reconciliation.
+Crafting and shelter construction need an all-or-nothing multi-item operation. See [[API Contracts/InventoryService Atomic Transactions - Contract Addendum]]. The main InventoryService contract and all consumers still require reconciliation.
 
 ### 3.4 Map content manifests
 
-See [[Map Manifest and Objective Graph Design]]. The first-pass objective chains are proposals. Exact markers, graph edges, map assets and balance values remain unapproved.
+See [[Architecture/Map Manifest and Objective Graph Design]]. The first-pass objective chains are proposals. Exact markers, graph edges, map assets and balance values remain unapproved.
 
 ## 4. Proposed V1 scope discipline
 
