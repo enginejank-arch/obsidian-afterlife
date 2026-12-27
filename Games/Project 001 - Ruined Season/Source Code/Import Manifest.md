@@ -205,6 +205,8 @@ The original import table above remains immutable provenance. The following sour
 | Current canonical path | Blob SHA | Class / change |
 |---|---|---|
 | src/server/Services/MatchRecordRepository.lua | 4ef42cba3565bff27bb3564fad6a5fa84f8e3dbd | Adds private MatchId-keyed M_ access in the same legacy DataStore/repository; legacy L_ records unchanged |
-| src/server/Services/CompositeMatchTransfer.lua | 3553e368a8452d34414cfa0f0bb2a58b510fa938 | Pure V2 composite transfer schema validation and monotonic state helpers; not yet wired to MatchBackend |
+| src/server/Services/CompositeMatchTransfer.lua | 593ac0d4dd4730b57e192b3e5def1b59ba1c719f | Pure V2 schema, group/member validation and monotonic state helpers |
+| src/server/Services/MatchBackend.lua | 09a5a27ffdc464b6e009e7af033db03c32daecba | V2 composite facade and per-source-group dispatch method |
+| src/server/Services/MatchArrivalService.lua | 1716fe5cc4f230338b34616f1e2ea1852d5449c4 | V2 composite arrival/admission branch |
 
-**Current inventory:** 60 Lua/Luau files (24 runtime modules, 36 prototypes), 3 JSON metadata files. The composite module is a source artifact; no runtime integration or verification is implied.
+**Current inventory:** 60 Lua/Luau files (24 runtime modules, 36 prototypes), 3 JSON metadata files. Source hashes describe this feature branch. Queue orchestration, MatchCoordinator composite lifecycle and MatchPlace runtime composition are not complete. No runtime verification is implied.
