@@ -166,7 +166,8 @@ No second BindToClose callback is registered by this service.
 - [x] Consumer-before-producer startup ordering specified.
 - [x] PlayerRemoving/profile release conflict recorded.
 - [x] Duplicate cleanup and lease fencing dependencies recorded.
-- [ ] Owner approval of retry/departure/shutdown policies.
+- [x] High-level lifecycle/shutdown policy approved under OD-008–012, OD-018/019 and OD-022/023.
+- [ ] Exact retry/departure/grace values, receipt support per place and participant tuple reconciliation.
 - [ ] PlayerDataService/ShutdownCoordinator contract alignment.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
@@ -180,7 +181,7 @@ No implementation or tests were performed.
 
 PlayerProfileSessionService remains the admission/loading lifecycle adapter. PlayerDataService remains the sole profile writer and exact lease-token release executor. ShutdownCoordinator owns global drain order and invokes this service's participant hook. BeginDeparture marks one exact Player instance as departing and preserves the per-UserId FIFO/lease-fencing rules; Destroy disconnects owned listeners and delegates drain/release rather than racing PlayerDataService.Destroy.
 
-This clarifies the existing BeginShutdown signature without renaming it or adding a second shutdown coordinator. Owner approval of retry/departure/shutdown values remains pending.
+This clarifies the existing BeginShutdown signature without renaming it or adding a second shutdown coordinator. High-level lifecycle/shutdown policy is approved under OD-008–012 and OD-018/019; exact retry/departure/grace values and participant tuples remain TBD.
 
 
 ## Owner-approved lifecycle and shutdown boundary — OD-008–OD-012, OD-018/019, OD-022/023 — 27 December 2026
