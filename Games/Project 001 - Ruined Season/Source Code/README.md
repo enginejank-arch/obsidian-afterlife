@@ -74,7 +74,7 @@ The extraction is partial: MatchBackend still defines transform callbacks, and o
 **Canonical workspace:** [enginejank-arch/obsidian-afterlife](https://github.com/enginejank-arch/obsidian-afterlife) — this repository is the version-controlled Obsidian vault and executable-source workspace. The earlier note incorrectly pointed at the separate `enginejank-arch/Afterlife` repository; that repository and its PR #6 are not authoritative for this work.
 
 **Working branch:** [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation)  
-**Current branch head:** `d044ef0be5f567748b12213497f099f4bdb1e056`
+**Source implementation snapshot:** `d044ef0be5f567748b12213497f099f4bdb1e056`
 
 Implemented source changes:
 - Added `MapCatalog.lua` with all five OD-063 MapIds, exact threat-role pairing, pillar and controller mode.
@@ -90,3 +90,6 @@ Implemented source changes:
 **Still not implemented:** physical Roblox map models/geometry; runtime-ready numeric manifest/catalog versions; the manifest compiler and immutable MatchContext pinning; actual ThreatService/MapHazardService ability execution; trusted objective/resource/shelter interactions; per-player EscapeCoordinator; controller input UI; animation/audio/VFX assets; MatchPlace lifecycle composition; and full 1v1 gameplay tests.
 
 **Verification:** GitHub source reads and static text-level checks only. No Luau parser, automated test suite, Roblox Studio, live server, multiplayer playtest, asset import, publish or deployment was performed. The branch is not merged. No map or threat is complete or runtime-ready.
+
+
+The five-map increment adds three source modules after the Phase A inventory: current source inventory is 61 Lua/Luau files (25 runtime/source modules and 36 prototypes), plus 3 JSON metadata files. This count is a repository inventory, not a readiness claim.
