@@ -155,14 +155,26 @@ function Repository:EnqueueParty(queueId: string, ticket: any)
 		State = "Queued",
 	}
 	local allowed = false
+	local alreadyReservedId = nil
 	local result, reason = self:_update(queueId, function(previous, timestamp)
 		allowed = false
+		alreadyReservedId = nil
 		local state = cloneState(previous)
 		for _, existing in ipairs(state.Tickets) do
 			if existing.TicketId == proposed.TicketId then
+				local sameMembers = #existing.Members == #proposed.Members
+				if sameMembers then
+					for index, member in ipairs(existing.Members) do
+						if member.UserId ~= proposed.Members[index].UserId or member.JoinedAt ~= proposed.Members[index].JoinedAt then
+							sameMembers = false
+							break
+						end
+					end
+				end
 				allowed = existing.PartyId == proposed.PartyId
 					and existing.PartyRevision == proposed.PartyRevision
 					and existing.SourceServerId == proposed.SourceServerId
+					and sameMembers
 				return state
 			end
 		end
@@ -204,6 +216,9 @@ function Repository:EnqueueParty(queueId: string, ticket: any)
 			end
 		end
 		return false, nil, "PlayerAlreadyQueuedOrCapacityReached"
+	end
+	if alreadyReservedId ~= nil then
+		return true, { TicketId = proposed.TicketId, State = "Reserved", ReservationId = alreadyReservedId }, nil
 	end
 	return true, proposed, nil
 end
@@ -320,6 +335,9 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 		local roleCount = { Threat = 0, Survivor = 0 }
 		local assignmentCount = 0
 		local roleByUser = reservation.RoleAssignments
+		local suppliedAssignmentCount = 0
+		for _ in pairs(roleByUser) do suppliedAssignmentCount += 1 end
+		if suppliedAssignmentCount ~= #packed.Roster then return state end
 		local frozenRoster = {}
 		local rosterUsers = {}
 		for index, member in ipairs(packed.Roster) do
@@ -346,7 +364,9 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 			or #frozenRoster < self._config.MinimumPlayers
 			or #frozenRoster > self._config.MaximumPlayers then return state end
 		for index, member in ipairs(reservation.Roster) do
-			if member.UserId ~= frozenRoster[index].UserId then return state end
+			local frozen = frozenRoster[index]
+			if member.UserId ~= frozen.UserId or member.PartyId ~= frozen.PartyId
+				or member.TicketId ~= frozen.TicketId then return state end
 		end
 		local record = {
 			SchemaVersion = 1,
