@@ -494,3 +494,18 @@ MapVoteService is a separate service and must have its own API contract. Waiting
 ## Dependency header reconciliation — proposed revision 1.3
 
 The dependency header now includes MapVoteService and PlayerProfileSessionService, matching the current constructor/source reconciliation. The adapter remains a proposed API contract; this does not certify the full lobby or match experience as production-ready.
+
+
+## OD-065 queue action source update — 27 December 2026
+
+WaitingRoomServer exposes strict client actions `QueueLobby` and `UnqueueLobby` with empty payload schemas, profile-session checks, per-action rate limits, host authorization delegated to LobbyService and safe error mapping. It does not expose internal `GetQueuedSnapshots`, `LockQueuedGroup` or `ReleaseQueuedGroup` to clients. Queue state changes are delivered through the existing LobbyChanged notification path. Runtime client UI wiring and global queue worker remain outstanding.
+
+
+## OD-065 queue request implementation update — 27 December 2026
+
+Strict remote actions `QueueLobby` and `UnqueueLobby` have empty payloads and are protected by profile-loaded checks, rate limits and LobbyService host authorization. The internal queue snapshot/reservation APIs are not exposed to clients. Queue state is returned through normal safe lobby snapshots/notifications. UI caller wiring remains outstanding.
+
+
+## OD-066 error mapping — 27 December 2026
+
+The strict adapter maps MatchOverCapacity and GroupExceedsMatchMaximum as safe client-visible domain reasons. QueueLobby remains allowed for a 13–24 player social group; it is not a match-start authorization. Internal reservation remains server-only.

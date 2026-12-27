@@ -1,4 +1,4 @@
-| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Source updated: minimum start population is 2; current preferred size 10 and ceiling 12 are explicitly provisional | **Partially aligned with OD-060/OD-064:** LobbyPolicy and MultiplayerConfig now admit the approved 1 Survivor + 1 human Threat Controller floor. Full MatchBackend → MatchArrivalService → MatchRuntime/MatchService admission, role assignment and runtime behavior remain unverified; final maximum/ratio remain TBD. |# Ruined Season — Implementation Traceability and Release Readiness Matrix
+| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Source updated: 2-player minimum, permanent 12-player maximum, exactly 1 Threat Controller + 1–11 Survivors; preferred size 10 remains provisional | **Partially aligned with OD-060/OD-064:** LobbyPolicy and MultiplayerConfig now admit the approved 1 Survivor + 1 human Threat Controller floor. Full MatchBackend → MatchArrivalService → MatchRuntime/MatchService admission, role assignment and runtime behavior remain unverified; preferred matchmaking population remains TBD. |# Ruined Season — Implementation Traceability and Release Readiness Matrix
 
 **Project:** 001 — Ruined Season  
 **Scope:** current vault-canonical source snapshot and its matching contracts/design indexes  
@@ -18,7 +18,7 @@ A document, prototype or code file does not prove integration. A source module d
 
 | Domain | Vault source evidence | Current status | Main gap / next proof |
 |---|---|---|---|
-| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Source updated: minimum start population is 2; current preferred size 10 and ceiling 12 are explicitly provisional | **Partially aligned with OD-060/OD-064:** LobbyPolicy and MultiplayerConfig now admit the approved 1 Survivor + 1 human Threat Controller floor. Full MatchBackend → MatchArrivalService → MatchRuntime/MatchService admission, role assignment and runtime behavior remain unverified; final maximum/ratio remain TBD. |
+| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Source updated: match minimum 2, permanent maximum 12, exactly 1 Threat Controller + 1–11 Survivors; preferred population 10 remains provisional | **Partially aligned with OD-060/OD-064:** LobbyPolicy and MultiplayerConfig now admit the approved 1 Survivor + 1 human Threat Controller floor. Full MatchBackend → MatchArrivalService → MatchRuntime/MatchService admission, role assignment and runtime behavior remain unverified; preferred matchmaking population remains TBD. |
 | Waiting-room client boundary | `WaitingRoomServer.lua`, `WaitingRoomBootstrap.server.lua` | Present; action allowlist, schema checks, rate limiting and server-side delegation | Client UI/remotes are not integrated; exercise all negative authorization/rate-limit cases |
 | Map voting | `MapVoteService.lua` | Present; server-side vote membership and finalization; legacy allowlist has two maps | Expand the allowlist to all five approved V1 MapIds in the same authorized change as MatchService/MapLoader/ObjectiveService; retain VoteId/generation, tie/no-vote and disconnect tests. |
 | Match transfer backend | `MatchBackend.lua`, `MatchRecordRepository.lua`, `MatchCoordinator.lua` | Partial; Phase A repository adapter now owns the legacy DataStore/key and same-LobbyId in-process FIFO; MatchBackend remains the public facade | MatchBackend no longer performs direct DataStore calls. Transform callbacks remain in MatchBackend; exact attempt correlation, ordered retry, RecordRevision, LaunchUnknown recovery, restart reconciliation and full fault verification remain open. |
@@ -219,7 +219,7 @@ This independently confirms the existing OD-064 P0 admission blocker and OD-063 
 
 ## Owner approval status update — 27 December 2026
 
-The final canonical owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb records **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves a two-player minimum start and scale-up direction; OD-061 establishes the Ruined Season Art Direction Bible; OD-062 establishes the split between shared standards and Ruined Season material mapping; OD-063/064 approve five-map scope and the 1+1 minimum. Earlier 62/2 counts are historical. These approvals do not imply source implementation or verification.
+The canonical owner register now records **0 Pending / 66 Approved / 0 Rejected**. OD-060 fixes the permanent 12-player match maximum and exactly one Threat Controller plus 1–11 Survivors; preferred matchmaking population remains provisional. OD-061 establishes the Ruined Season Art Direction Bible; OD-062 establishes the split between shared standards and Ruined Season material mapping; OD-063/064 approve five-map scope and the 1+1 minimum; OD-065/066 approve group integrity and 1–24 social lobby capacity. These approvals do not imply runtime verification.
 
 
 ## Final owner approval state — 27 December 2026
@@ -234,7 +234,7 @@ The canonical source now implements the approved two-player admission floor in:
 - `src/server/Services/LobbyPolicy.lua`: `MIN_PLAYERS = 2`, `MIN_CAPACITY = 2`; lobby capacity and start readiness accept the 1+1 minimum.
 - Existing consumers `LobbyService`, `MatchBackend`, `MatchService` and `RoleService` consume these shared configuration/policy values; their full end-to-end path has not yet been runtime-verified.
 
-The existing preferred size of 10 and maximum/technical ceiling of 12 are explicitly provisional source values only. They are not approved population requirements. OD-060's final maximum, Survivor/controller ratio, additional human-controller policy and scaling curve remain TBD.
+Historical source snapshot only: at that point preferred size 10 and maximum 12 were provisional. Superseded by the latest OD-060 approval: permanent maximum 12, exactly one Threat Controller and 1–11 Survivors; preferred matchmaking population remains provisional.
 
 **Verification boundary:** source and contract text were updated in the vault. No Luau parser, automated tests, Roblox Studio session, live server, teleport/DataStore exercise or human playtest was run. The historical blocker notes above describe the pre-change source state and are superseded for the minimum lobby-admission constants only. Five-map runtime support, MatchPlace composition, profile/result/reward/return integrity and release readiness remain open.
 
@@ -244,3 +244,88 @@ The existing preferred size of 10 and maximum/technical ceiling of 12 are explic
 The canonical source added `MatchRecordRepository.lua`, injected from both place bootstraps. It preserves the existing `AFTERLIFE_MatchTransfers_v1` / `L_<LobbyId>` storage contract and provides same-LobbyId in-process FIFO serialization. MatchBackend delegates reads/writes and no longer calls DataStoreService directly.
 
 Remaining gaps: repository-owned named transition operations, transform relocation, ordered retry, RecordRevision, exact transfer-attempt correlation, LaunchUnknown and partial-arrival recovery, process restart reconciliation, and runtime verification. This is partial P0-A implementation, not release readiness.
+
+
+## OD-065 — group-integrity matchmaking traceability addendum
+
+| Requirement | Source / contract | Current evidence | Remaining gate |
+|---|---|---|---|
+| Whole queued groups remain in one match | `MatchmakingAllocator.lua`; MatchmakingAllocator API Contract | Pure planner source present on feature branch; GroupId is allocated atomically in the plan | Atomic reservations, stale revision checks, concurrent conflict handling and queue service integration |
+| Existing Forming matches are actively filled | `MatchmakingAllocator.lua` | Oldest eligible groups are considered first; best-fit existing match is selected | Automated deterministic and property tests; queue orchestration |
+| New matches pack remaining whole groups | `MatchmakingAllocator.lua` | Deterministic first-fit-decreasing group packing | Automated packing/edge-case tests; server reservation |
+| Full group of 12 starts with one Threat | RoleService source + RoleService contract + OD-065 | Current RoleService selects one member from the full roster; permanent owner-approved maximum is 12; exact role composition is 1 Threat + 11 Survivors at full size | Match transfer, RoleService integration, map/controller readiness and MatchPlace startup |
+| Multi-party transfer preserves source groups | MatchCoordinator / MatchBackend composite transfer target | Current implementation is single-LobbyId; gap explicitly documented | Versioned durable composite schema, repository ownership, retries, process recovery and migration plan |
+
+**Truth label:** planner source present; integration partial/missing; no test or runtime verification. Do not mark OD-065 end-to-end complete until every gate above is closed.
+
+
+## OD-065 V2 composite transfer source traceability — 27 December 2026
+
+| Requirement | Source | Current evidence | Remaining gate |
+|---|---|---|---|
+| Additive durable composite record without changing V1 | `MatchRecordRepository.lua`, `CompositeMatchTransfer.lua` | `M_<MatchId>` methods share the existing store/repository; V1 `L_<LobbyId>` path retained | Automated compatibility and concurrent UpdateAsync tests |
+| Composite schema validates disjoint party membership | `CompositeMatchTransfer.lua` | Exact group/member/user mapping, unique roster, revision and attempt state validation authored | Luau parse/type checks and property tests |
+| MatchBackend is the only durable facade | `MatchBackend.lua` | V2 prepare/claim/launch-state/arrival/failure/read methods added | Full facade conformance tests and queue integration |
+| Source server dispatches only its own group | `MatchBackend.lua:LaunchCompositeGroup` | Validates source job, lobby snapshot, revision, ready membership and connected players; persists claims before teleport | Queue/orchestrator calls, MessagingService outbox, Studio multi-server tests |
+| Composite arrivals use exact per-player attempt | `MatchArrivalService.lua`, `MatchBackend.lua` | Destination reads per-player attempt map and validates durable composite record | TeleportInitFailed exact-options correlation tests, actual reserved-server tests |
+| Source lobby completion follows composite completion | `MatchCoordinator.lua` target | Not implemented | Composite reconcile watcher and idempotent per-source LobbyService completion |
+| Gameplay starts after full roster + profile readiness | `MatchRuntimeService.lua`, MatchPlace bootstrap | Existing MatchRuntimeService exists but is not composed by MatchPlaceBootstrap | Compose RoleService/MatchService/map/controller barriers and verify 1+1 and 12-player case |
+
+**Truth label:** composite persistence/facade/dispatch/arrival source partial; global queue, coordinator lifecycle and MatchPlace runtime remain missing. No parser, automated tests, Studio or live platform validation performed.
+
+
+## OD-065 local queue source traceability — 27 December 2026
+
+| Requirement | Source | Current evidence | Remaining gate |
+|---|---|---|---|
+| Explicit party queue opt-in | `LobbyService.QueueLobby`; `WaitingRoomServer.QueueLobby` | Host-only queue action with selected map, all-ready members and at least one connected player | Client UI wiring; automated authorization/readiness tests |
+| Solo players can wait without starting alone | `LobbyPolicy.CanQueue` | Queue minimum is one; `CanStart` still requires configured minimum two | Queue allocator and 1+1 integration tests |
+| Queue age and membership stable while queued | `LobbyService` | Queued state blocks ordinary membership/settings/readiness changes; departure invalidates snapshot | Durable queue ledger and cross-server stale revision tests |
+| Local group reservation is revision-fenced | `LobbyService.LockQueuedGroup` / `ReleaseQueuedGroup` | Expected revision, complete ready snapshot, server StartToken; release preserves queue age | Durable two-phase allocation claim/ack, race tests |
+| Composite transfer V2 | Repository, CompositeMatchTransfer, MatchBackend, MatchArrivalService | Source modules authored; exact attempt and source-server checks | Queue worker/outbox, MatchCoordinator composite completion, MatchPlace runtime |
+
+**Truth label:** local queue/reservation API and composite transfer facade are source-present; global distributed matchmaking and runtime verification remain incomplete.
+
+
+## OD-065 composite coordinator and queue API traceability — 27 December 2026
+
+| Requirement | Source | Current evidence | Remaining gate |
+|---|---|---|---|
+| Explicit party queue action | LobbyService, WaitingRoomServer, LobbyPolicy | Host-only QueueLobby/UnqueueLobby; one-player queue eligibility; rate-limited strict remotes | Client UI wiring and automated tests |
+| Revision-fenced local group reservation | LobbyService | LockQueuedGroup validates exact revision and full ready membership; StartToken remains server-only | Durable cross-server reservation claim/ack and release reconciliation |
+| V2 composite durable state | MatchRecordRepository, CompositeMatchTransfer | M_ namespace in existing sole writer; exact group/member/attempt validation | Concurrent DataStore tests and parser/type checks |
+| Source-group transfer | MatchBackend | Source JobId/place/snapshot/member validation; per-player attempt claims; TeleportAsync to shared ReservedServerId | Queue/outbox dispatch worker and live multi-server tests |
+| Destination composite arrival | MatchArrivalService, MatchBackend | Exact player attempt map, MatchId/GroupId and actual reserved-server validation | Actual teleport/arrival race tests |
+| Source lobby completion | MatchCoordinator | Composite reconciliation watcher completes local lobby only on whole-record Completed | Worker restart/recovery and multi-source integration |
+| 12-player threat assignment | RoleService + MatchPlace runtime | Existing RoleService selects one threat from final roster | MatchPlace runtime composition; exact 12-player test |
+
+**Truth label:** local queue API and V2 composite persistence/dispatch/admission source are partial; global queue worker/outbox and MatchPlace gameplay composition remain blockers. No runtime verification.
+
+
+## OD-065 final static source review notes — 27 December 2026
+
+The local queue actions are host-authorized and rate-limited. Internal queued snapshot, group-lock and reservation-release APIs are not exposed through remotes. MatchCoordinator checks the actual source JobId/PlaceId before it changes a source lobby to Transferring. MatchBackend checks the same source identity again, exact lobby token/revision, map and complete ready member snapshot before dispatch. These are source-level guards only; no parser, automated tests or Roblox execution has verified them.
+
+
+## OD-066 social lobby capacity traceability — 27 December 2026
+
+| Requirement | Source | Current evidence | Remaining gate |
+|---|---|---|---|
+| Social lobby supports 1–24 players | MultiplayerConfig, LobbyPolicy, LobbyService | Separate LobbyMinimumPlayers/LobbyMaximumPlayers config; capacity validation and settings use 1–24 | Automated create/join/settings tests and UI range validation |
+| Match still requires at least 2 | MultiplayerConfig, LobbyPolicy, RoleService | Match MinimumPlayers remains 2; CanStart rejects one-player matches | End-to-end 1+1 MatchPlace test |
+| Match maximum is permanent 12 under OD-060 | MultiplayerConfig, LobbyPolicy, MatchBackend | MatchMaximumPlayers=12; CanStart/LockQueuedGroup reject >12 | Permanent 12-player maximum is owner-approved under OD-060 |
+| Oversized queued group stays intact | MatchmakingAllocator, LobbyService | Planner defers group > match maximum; LockQueuedGroup rejects >12 without splitting | Durable queue persistence and defer/retry tests for 13–24 groups |
+
+**Truth label:** 1–24 social lobby versus approved 2–12 match bounds and 1–24 social lobby separation are source-present; global queue and runtime verification remain incomplete.
+
+
+## OD-066 — 1–24 social lobby capacity versus match roster capacity
+
+| Requirement | Source | Current evidence | Remaining gate |
+|---|---|---|---|
+| Lobby can stage 1–24 members | MultiplayerConfig, LobbyPolicy, LobbyService | Separate LobbyMinimumPlayers=1/LobbyMaximumPlayers=24; create/settings/join validation consumes lobby bounds | Automated create/join/settings and client UI range tests |
+| Solo can queue but cannot start alone | LobbyPolicy, LobbyService, WaitingRoomServer | QueueLobby accepts one ready member; CanStart still requires two | End-to-end 1+1 MatchPlace test |
+| Match maximum is permanent 12 under OD-060 | MultiplayerConfig, LobbyPolicy, MatchBackend | Match MaximumPlayers=12 is permanent; StartLobby and LockQueuedGroup reject >12 | Permanent 12-player maximum and 1 Threat + 1–11 Survivors composition are approved under OD-060 |
+| 13–24 player party is never split | MatchmakingAllocator, LobbyService | Planner defers oversized group intact; local reservation refuses groups above match max | Durable global queue persistence and defer/retry tests |
+
+**Truth label:** OD-066 source separation authored; global queue and runtime verification incomplete.

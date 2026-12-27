@@ -490,3 +490,10 @@ The repository acquires the existing `AFTERLIFE_MatchTransfers_v1` DataStore, co
 This is deliberately a compatibility extraction, not implementation of the full proposed attempt-index/MatchId record model. The existing schema/key/caller behavior is retained; no second store, dual-write, or destructive migration was introduced.
 
 **Known gaps:** MatchBackend still supplies transformation callbacks; repository does not yet own named state-transition methods, RecordRevision, retry/backoff, attempt-specific teleport correlation or unknown-write recovery. The current local FIFO does not replace cross-server UpdateAsync atomicity and is not a shutdown drain coordinator. No tests, parser, Studio or live platform execution were run.
+
+
+## OD-065 additive composite-key source update — 27 December 2026
+
+The same private repository now exposes `ReadMatch(matchId)` and `UpdateMatch(matchId, transform)` using `M_<MatchId>` in the existing `AFTERLIFE_MatchTransfers_v1` store. These methods share the same per-physical-key in-process FIFO implementation as the legacy `Read(lobbyId)` / `Update(lobbyId, transform)` methods. The legacy `L_<LobbyId>` key and record shape are unchanged. MatchBackend validates and consumes the V2 methods; no other module receives the repository.
+
+This additive namespace does not by itself implement a global queue, source-server reservation protocol, or durable cross-server outbox. DataStore UpdateAsync remains the cross-server atomic boundary. No parser, tests, Studio or live platform validation were run.

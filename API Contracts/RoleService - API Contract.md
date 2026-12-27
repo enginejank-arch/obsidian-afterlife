@@ -2,8 +2,8 @@ Ruined Season — RoleService API Contract
 
 Module: RoleService.lua
 System: Multiplayer Foundation
-Version: 1.0
-Status: Proposed contract — implementation pending
+Version: 1.1
+Status: OD-060/OD-065 role composition recorded; integration and verification pending
 Depends on: MultiplayerConfig.lua, RoleHistoryStore.lua
 
 ---
@@ -49,13 +49,10 @@ All remaining eligible players.
 Expected match composition:
 
 Match size| Threats| Survivors
-8| 1| 7
-9| 1| 8
-10| 1| 9
-11| 1| 10
+2| 1| 1
 12| 1| 11
 
-The service must reject invalid match sizes.
+The authoritative supported range is Config.MinimumPlayers through Config.MaximumPlayers: 2–12 total players. OD-060 fixes exactly one Threat Controller and 1–11 Survivors; the 12-player maximum is permanent and owner-approved.
 
 ---
 
@@ -136,13 +133,15 @@ Requirements:
 1. Validate the player collection.
 2. Validate unique UserIds.
 3. Validate that every player is eligible and connected.
-4. Validate the match size is between 8 and 12.
+4. Validate the match size is between Config.MinimumPlayers and Config.MaximumPlayers.
 5. Validate the map identifier.
 6. Select exactly one threat.
 7. Assign every remaining player as a survivor.
-8. Validate the final assignments.
-9. Commit the assignments atomically.
-10. Record the assignment history.
+8. Treat GroupId as match-allocation metadata only; group members may receive different objective roles. The complete final match roster is the threat-selection candidate set.
+9. Validate the final assignments.
+10. Commit the assignments atomically.
+11. Record the assignment history.
+
 
 The service must not partially finalize an invalid assignment.
 
@@ -307,11 +306,10 @@ Internal errors must not be exposed directly to clients.
 
 Test at minimum:
 
-- Eight-player assignment.
-- Ten-player assignment.
-- Twelve-player assignment.
-- Seven-player rejection.
-- Thirteen-player rejection.
+- Two-player assignment (one Threat, one Survivor).
+- Twelve-player assignment under the current configured ceiling (one Threat, eleven Survivors).
+- Configured minimum and maximum boundary validation.
+- Below-configured-minimum and above-configured-maximum rejection.
 - Exactly one threat.
 - Correct survivor count.
 - Duplicate UserId rejection.
@@ -353,11 +351,11 @@ Ruined Season — Multiplayer Foundation
 
 ---
 
-## Dedicated role-history store source reconciliation — proposed revision 1.1
+## Dedicated role-history store source reconciliation — revision 1.2
 
-**Status:** Proposed; owner approval pending.
+**Status:** Source-reconciled; automated and runtime verification pending.
 
-**Owner-decision boundary:** The 8–12 roster range and exactly-one-threat assignment described in this proposed contract reflect the current implementation/historical design assumptions only. They are not approved Ruined Season requirements. OD-060 leaves match size, participant/team structure, role distribution and player-controlled threat count Pending.
+**Owner-decision boundary:** OD-060/OD-064 approve the two-player minimum and scale-up direction. The final maximum, Survivor/controller ratio and additional-controller policy remain TBD. Current source configuration's 12-player ceiling is provisional. OD-065 confirms that a complete 12-player group may form one match under that configured ceiling and that one member may be selected as Threat without invalidating group allocation.
 
 Current source RoleService.new requires dependencies.HistoryStore and delegates fairness to the separate RoleHistoryStore. It does not use PlayerDataService for role history. RoleHistoryStore owns AFTERLIFE_RoleHistory_v1 with per-user U_<UserId> and per-match M_<MatchId> records.
 

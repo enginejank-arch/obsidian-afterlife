@@ -3,6 +3,8 @@
 -- Durable reserved-match preparation and transfer reconciliation.
 -- Uses ReservedServerId + TeleportAsync; legacy access codes are intentionally omitted.
 
+local CompositeMatchTransfer = require(script.Parent.CompositeMatchTransfer)
+
 local MatchBackend = {}
 MatchBackend.__index = MatchBackend
 
@@ -63,6 +65,8 @@ function MatchBackend.new(dependencies: any)
 	assert(typeof(dependencies.MatchRecordRepository) == "table", "MatchRecordRepositoryRequired")
 	assert(typeof(dependencies.MatchRecordRepository.Read) == "function", "MatchRecordRepositoryReadRequired")
 	assert(typeof(dependencies.MatchRecordRepository.Update) == "function", "MatchRecordRepositoryUpdateRequired")
+	assert(typeof(dependencies.MatchRecordRepository.ReadMatch) == "function", "MatchRecordRepositoryReadMatchRequired")
+	assert(typeof(dependencies.MatchRecordRepository.UpdateMatch) == "function", "MatchRecordRepositoryUpdateMatchRequired")
 	assert(typeof(dependencies.Config) == "table", "ConfigRequired")
 
 	local self = setmetatable({}, MatchBackend)
@@ -73,6 +77,8 @@ function MatchBackend.new(dependencies: any)
 	self._config = dependencies.Config
 	self._logger = dependencies.Logger
 	self._repository = dependencies.MatchRecordRepository
+	self._jobId = dependencies.JobId or game.JobId
+	self._placeId = dependencies.PlaceId or game.PlaceId
 	self._inFlight = {}
 	self._activeByUserId = {}
 	self._destroyed = false
@@ -80,14 +86,31 @@ function MatchBackend.new(dependencies: any)
 	local validConfig, configReason = self._config.Validate(self._config)
 	assert(validConfig, configReason or "InvalidConfig")
 
-	self._teleportConnection = self._teleport.TeleportInitFailed:Connect(function(player, teleportResult, errorMessage, placeId)
+	self._teleportConnection = self._teleport.TeleportInitFailed:Connect(function(player, teleportResult, errorMessage, placeId, teleportOptions)
 		if placeId ~= self._config.MatchPlaceId then return end
 		local active = self._activeByUserId[player.UserId]
-		if active ~= nil then
-			task.spawn(function()
+		if active == nil then return end
+		task.spawn(function()
+			if active.Composite == true then
+				local optionsOk, teleportData = pcall(function()
+					return teleportOptions:GetTeleportData()
+				end)
+				local attempts = optionsOk and typeof(teleportData) == "table"
+					and teleportData.PlayerTransferAttemptIds or nil
+				if typeof(teleportData) ~= "table"
+					or teleportData.MatchId ~= active.MatchId
+					or teleportData.GroupId ~= active.GroupId
+					or typeof(attempts) ~= "table"
+					or attempts[tostring(player.UserId)] ~= active.PlayerTransferAttemptId then
+					return
+				end
+				self:RecordCompositeDefinitiveFailure(
+					active.MatchId, active.GroupId, player.UserId, active.PlayerTransferAttemptId
+				)
+			else
 				self:_recordTeleportFailure(active.LobbyId, active.StartToken, player.UserId)
-			end)
-		end
+			end
+		end)
 	end)
 
 	return self
@@ -115,6 +138,399 @@ end
 
 function MatchBackend:_write(lobbyId: string, transform: (any) -> any)
 	return self._repository:Update(lobbyId, transform)
+end
+
+function MatchBackend:_readMatch(matchId: string)
+	return self._repository:ReadMatch(matchId)
+end
+
+function MatchBackend:_writeMatch(matchId: string, transform: (any) -> any)
+	return self._repository:UpdateMatch(matchId, transform)
+end
+
+local function sameArray(a: any, b: any, fields: {string}?): boolean
+	if typeof(a) ~= "table" or typeof(b) ~= "table" or #a ~= #b then return false end
+	for index, left in ipairs(a) do
+		local right = b[index]
+		if fields == nil then
+			if left ~= right then return false end
+		else
+			if typeof(left) ~= "table" or typeof(right) ~= "table" then return false end
+			for _, field in ipairs(fields) do
+				if left[field] ~= right[field] then return false end
+			end
+		end
+	end
+	return true
+end
+
+local function sameCompositeAllocation(stored: any, proposed: any): boolean
+	if stored.MatchId ~= proposed.MatchId or stored.AllocationId ~= proposed.AllocationId
+		or stored.PlaceId ~= proposed.PlaceId or stored.MapId ~= proposed.MapId
+		or stored.MaximumPlayers ~= proposed.MaximumPlayers
+		or not sameArray(stored.RosterUserIds, proposed.RosterUserIds)
+		or not sameArray(stored.Roster, proposed.Roster, { "UserId", "GroupId", "JoinOrder", "JoinedAt" })
+		or #stored.Groups ~= #proposed.Groups then
+		return false
+	end
+	local groupFields = {
+		"GroupId", "LobbyId", "LobbyRevision", "StartToken",
+		"SourceJobId", "SourcePlaceId",
+	}
+	for index, group in ipairs(stored.Groups) do
+		local candidate = proposed.Groups[index]
+		if candidate == nil then return false end
+		for _, field in ipairs(groupFields) do
+			if group[field] ~= candidate[field] then return false end
+		end
+		if not sameArray(group.UserIds, candidate.UserIds)
+			or not sameArray(group.Members, candidate.Members, { "UserId", "JoinOrder", "JoinedAt", "Ready" }) then
+			return false
+		end
+	end
+	return true
+end
+
+local function compositePrepared(record: any): any
+	local groups = {}
+	for _, group in ipairs(record.Groups) do
+		table.insert(groups, {
+			GroupId = group.GroupId,
+			LobbyId = group.LobbyId,
+			LobbyRevision = group.LobbyRevision,
+			StartToken = group.StartToken,
+			SourceJobId = group.SourceJobId,
+			SourcePlaceId = group.SourcePlaceId,
+			UserIds = copyArray(group.UserIds),
+		})
+	end
+	return {
+		Version = 2,
+		MatchId = record.MatchId,
+		AllocationId = record.AllocationId,
+		PlaceId = record.PlaceId,
+		ReservedServerId = record.ReservedServerId,
+		MapId = record.MapId,
+		RosterUserIds = copyArray(record.RosterUserIds),
+		Roster = copyRoster(record.Roster),
+		Groups = groups,
+	}
+end
+
+-- V2 composite preparation is additive. It never reads, rewrites or migrates
+-- the legacy L_<LobbyId> records.
+function MatchBackend:PrepareCompositeMatch(matchId: string, input: any)
+	if not self:_isAvailable() then return false, nil, "BackendUnavailable" end
+	if typeof(matchId) ~= "string" or matchId == "" or #matchId > 48
+		or typeof(input) ~= "table" or typeof(input.AllocationId) ~= "string"
+		or input.AllocationId == "" or typeof(input.MapId) ~= "string"
+		or typeof(input.Groups) ~= "table" then
+		return false, nil, "InvalidCompositeRequest"
+	end
+	if input.MaximumPlayers ~= self._config.MaximumPlayers then
+		return false, nil, "InvalidMaximumPlayers"
+	end
+	for _, group in ipairs(input.Groups) do
+		if typeof(group) ~= "table" or group.SourcePlaceId ~= self._config.LobbyPlaceId then
+			return false, nil, "InvalidSourcePlace"
+		end
+	end
+	if typeof(input.MapId) ~= "string" or input.MapId == "" or #input.MapId > 64 then
+		return false, nil, "InvalidMapId"
+	end
+
+	local created, proposed, createReason = CompositeMatchTransfer.Create({
+		MatchId = matchId,
+		AllocationId = input.AllocationId,
+		PlaceId = self._config.MatchPlaceId,
+		ReservedServerId = self._http:GenerateGUID(false),
+		MapId = input.MapId,
+		MaximumPlayers = self._config.MaximumPlayers,
+		Groups = input.Groups,
+		CreatedAt = self:_now(),
+	})
+	if not created then return false, nil, createReason end
+
+	local stored, writeReason = self:_writeMatch(matchId, function(previous)
+		if previous == nil then return proposed end
+		if previous.Version == 2 and previous.Schema == "CompositeMatchTransfer"
+			and previous.MatchId == matchId and previous.AllocationId == input.AllocationId then
+			return previous
+		end
+		return previous
+	end)
+	if stored == nil then return false, nil, writeReason or "Pending" end
+	local valid, validationReason = CompositeMatchTransfer.Validate(stored, matchId)
+	if not valid or stored.AllocationId ~= input.AllocationId then
+		return false, nil, validationReason or "AllocationConflict"
+	end
+	if not sameCompositeAllocation(stored, proposed) then
+		return false, nil, "AllocationPayloadConflict"
+	end
+	return true, compositePrepared(stored), nil
+end
+
+function MatchBackend:ClaimCompositeGroup(
+	matchId: string,
+	groupId: string,
+	sourceJobId: string,
+	launchAttemptId: string,
+	transferAttemptIds: {[string]: string}
+)
+	if not self:_isAvailable() then return false, nil, "BackendUnavailable" end
+	local transitionReason = nil
+	local updated, writeReason = self:_writeMatch(matchId, function(previous)
+		if previous == nil then transitionReason = "MatchNotFound" return previous end
+		local success, nextRecord, reason = CompositeMatchTransfer.ClaimGroup(
+			previous, groupId, sourceJobId, launchAttemptId, transferAttemptIds, self:_now()
+		)
+		transitionReason = reason
+		return if success then nextRecord else previous
+	end)
+	if updated == nil then return false, nil, writeReason or "Pending" end
+	if transitionReason ~= nil and transitionReason ~= "AlreadyApplied" then
+		return false, nil, transitionReason
+	end
+	return true, compositePrepared(updated), nil
+end
+
+function MatchBackend:MarkCompositeGroupLaunched(
+	matchId: string,
+	groupId: string,
+	launchAttemptId: string,
+	transferAttemptIds: {[string]: string}
+)
+	if not self:_isAvailable() then return false, nil, "BackendUnavailable" end
+	local transitionReason = nil
+	local updated, writeReason = self:_writeMatch(matchId, function(previous)
+		if previous == nil then transitionReason = "MatchNotFound" return previous end
+		local success, nextRecord, reason = CompositeMatchTransfer.MarkGroupLaunched(
+			previous, groupId, launchAttemptId, transferAttemptIds, self:_now()
+		)
+		transitionReason = reason
+		return if success then nextRecord else previous
+	end)
+	if updated == nil then return false, nil, writeReason or "Pending" end
+	if transitionReason ~= nil and transitionReason ~= "AlreadyApplied" then
+		return false, nil, transitionReason
+	end
+	return true, compositePrepared(updated), nil
+end
+
+function MatchBackend:MarkCompositeLaunchUnknown(matchId: string, groupId: string, launchAttemptId: string)
+	if not self:_isAvailable() then return false, "BackendUnavailable" end
+	local transitionReason = nil
+	local updated, writeReason = self:_writeMatch(matchId, function(previous)
+		if previous == nil then transitionReason = "MatchNotFound" return previous end
+		local success, nextRecord, reason = CompositeMatchTransfer.MarkLaunchUnknown(
+			previous, groupId, launchAttemptId, self:_now()
+		)
+		transitionReason = reason
+		return if success then nextRecord else previous
+	end)
+	if updated == nil then return false, writeReason or "Pending" end
+	if transitionReason ~= nil and transitionReason ~= "AlreadyApplied" then return false, transitionReason end
+	return true, nil
+end
+
+function MatchBackend:RecordCompositeArrival(
+	matchId: string,
+	groupId: string,
+	player: any,
+	privateServerId: string,
+	transferAttemptId: string
+)
+	if not self:_isAvailable() then return false, "BackendUnavailable" end
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
+		return false, "InvalidPlayer"
+	end
+	local transitionReason = nil
+	local updated, writeReason = self:_writeMatch(matchId, function(previous)
+		if previous == nil then transitionReason = "MatchNotFound" return previous end
+		local success, nextRecord, reason = CompositeMatchTransfer.RecordArrival(
+			previous, matchId, groupId, player.UserId, privateServerId, transferAttemptId, self:_now()
+		)
+		transitionReason = reason
+		return if success then nextRecord else previous
+	end)
+	if updated == nil then return false, writeReason or "Pending" end
+	if transitionReason ~= nil and transitionReason ~= "AlreadyApplied" then
+		return false, transitionReason
+	end
+	local rosterEntry = nil
+	for _, entry in ipairs(updated.Roster) do
+		if entry.UserId == player.UserId then rosterEntry = entry break end
+	end
+	if rosterEntry == nil then return false, "RosterMismatch" end
+	self._activeByUserId[player.UserId] = nil
+	return true, {
+		Status = updated.State == "Completed" and "Completed" or "Arrived",
+		JoinedAt = rosterEntry.JoinedAt,
+		JoinOrder = rosterEntry.JoinOrder,
+	}
+end
+
+function MatchBackend:LaunchCompositeGroup(
+	matchId: string,
+	groupId: string,
+	sourceJobId: string,
+	startToken: string,
+	sourceSnapshot: any
+)
+	if not self:_isAvailable() then return false, "BackendUnavailable" end
+	if self._placeId ~= self._config.LobbyPlaceId or sourceJobId ~= self._jobId then
+		return false, "WrongSourceServer"
+	end
+	if typeof(sourceSnapshot) ~= "table" or typeof(sourceSnapshot.Members) ~= "table"
+		or sourceSnapshot.State ~= "Transferring" then
+		return false, "InvalidSourceSnapshot"
+	end
+	local record, readReason = self:_readMatch(matchId)
+	if record == nil then return false, readReason or "Pending" end
+	local valid, validationReason = CompositeMatchTransfer.Validate(record, matchId)
+	if not valid then return false, validationReason end
+
+	local group = nil
+	for _, candidate in ipairs(record.Groups) do
+		if candidate.GroupId == groupId then group = candidate break end
+	end
+	if group == nil then return false, "GroupNotFound" end
+	if group.State ~= "Pending" then return false, "Pending" end
+	if group.SourceJobId ~= self._jobId or group.SourcePlaceId ~= self._placeId
+		or group.SourceJobId ~= sourceJobId or group.LobbyId ~= sourceSnapshot.Id
+		or group.StartToken ~= startToken
+		or (sourceSnapshot.Revision ~= group.LobbyRevision
+			and sourceSnapshot.Revision ~= group.LobbyRevision + 1)
+		or sourceSnapshot.MapId ~= record.MapId then
+		return false, "SourceSnapshotMismatch"
+	end
+
+	local expected = {}
+	for _, member in ipairs(group.Members) do expected[member.UserId] = member end
+	if #sourceSnapshot.Members ~= #group.UserIds then return false, "SourceRosterMismatch" end
+	local playersToMove = {}
+	local seen = {}
+	for _, member in ipairs(sourceSnapshot.Members) do
+		local original = expected[member.UserId]
+		if original == nil or seen[member.UserId]
+			or original.JoinOrder ~= member.JoinOrder
+			or original.JoinedAt ~= member.JoinedAt
+			or member.Ready ~= true then
+			return false, "SourceRosterMismatch"
+		end
+		seen[member.UserId] = true
+		local player = self._players:GetPlayerByUserId(member.UserId)
+		if player == nil or player.Parent ~= self._players then return false, "PlayerUnavailable" end
+		table.insert(playersToMove, player)
+	end
+	table.sort(playersToMove, function(a, b) return a.UserId < b.UserId end)
+
+	local launchAttemptId = self._http:GenerateGUID(false)
+	local transferAttemptIds = {}
+	for _, player in ipairs(playersToMove) do
+		transferAttemptIds[tostring(player.UserId)] = self._http:GenerateGUID(false)
+	end
+	local claimed, _, claimReason = self:ClaimCompositeGroup(
+		matchId, groupId, sourceJobId, launchAttemptId, transferAttemptIds
+	)
+	if not claimed then return false, claimReason or "Pending" end
+	if claimReason == "AlreadyApplied" then return false, "Pending" end
+
+	local options = Instance.new("TeleportOptions")
+	options.ReservedServerId = record.ReservedServerId
+	options:SetTeleportData({
+		MatchId = matchId,
+		AllocationId = record.AllocationId,
+		GroupId = groupId,
+		PlayerTransferAttemptIds = transferAttemptIds,
+	})
+	for _, player in ipairs(playersToMove) do
+		self._activeByUserId[player.UserId] = {
+			Composite = true,
+			MatchId = matchId,
+			GroupId = groupId,
+			LaunchAttemptId = launchAttemptId,
+			PlayerTransferAttemptId = transferAttemptIds[tostring(player.UserId)],
+		}
+	end
+
+	local teleportOk = pcall(function()
+		self._teleport:TeleportAsync(record.PlaceId, playersToMove, options)
+	end)
+	if not teleportOk then
+		self:MarkCompositeLaunchUnknown(matchId, groupId, launchAttemptId)
+		return false, "Pending"
+	end
+
+	local marked, _, markReason = self:MarkCompositeGroupLaunched(
+		matchId, groupId, launchAttemptId, transferAttemptIds
+	)
+	if not marked then
+		-- The call may already be in flight. Keep the durable claim and never
+		-- start a second group launch merely because the post-call write failed.
+		return true, "Pending"
+	end
+	return true, "Launched"
+end
+
+function MatchBackend:RecordCompositeDefinitiveFailure(
+	matchId: string,
+	groupId: string,
+	userId: number,
+	transferAttemptId: string
+)
+	if not self:_isAvailable() then return false, "BackendUnavailable" end
+	local transitionReason = nil
+	local updated, writeReason = self:_writeMatch(matchId, function(previous)
+		if previous == nil then transitionReason = "MatchNotFound" return previous end
+		local success, nextRecord, reason = CompositeMatchTransfer.RecordDefinitiveFailure(
+			previous, groupId, userId, transferAttemptId, self:_now()
+		)
+		transitionReason = reason
+		return if success then nextRecord else previous
+	end)
+	if updated == nil then return false, writeReason or "Pending" end
+	if transitionReason ~= nil and transitionReason ~= "ArrivalWins" and transitionReason ~= "AlreadyApplied" then
+		return false, transitionReason
+	end
+	local active = self._activeByUserId[userId]
+	if active ~= nil and active.Composite == true
+		and active.MatchId == matchId and active.GroupId == groupId
+		and active.PlayerTransferAttemptId == transferAttemptId then
+		self._activeByUserId[userId] = nil
+	end
+	return true, nil
+end
+
+function MatchBackend:ReconcileCompositeTransfer(matchId: string)
+	if not self:_isAvailable() then return "Pending", nil, "BackendUnavailable" end
+	if typeof(matchId) ~= "string" or matchId == "" then return "Pending", nil, "InvalidMatchId" end
+	local record, reason = self:_readMatch(matchId)
+	if record == nil then return "Pending", nil, reason or "RecordUnavailable" end
+	local valid, validationReason = CompositeMatchTransfer.Validate(record, matchId)
+	if not valid then return "Pending", nil, validationReason or "MalformedCompositeRecord" end
+	local groups = {}
+	for _, group in ipairs(record.Groups) do
+		table.insert(groups, {
+			GroupId = group.GroupId,
+			LobbyId = group.LobbyId,
+			SourceJobId = group.SourceJobId,
+			State = group.State,
+		})
+	end
+	return record.State, {
+		MatchId = record.MatchId,
+		AllocationId = record.AllocationId,
+		RecordRevision = record.RecordRevision,
+		Groups = groups,
+	}, nil
+end
+
+function MatchBackend:GetCompositeMatchRecord(matchId: string, privateServerId: string)
+	if not self:_isAvailable() then return nil, "BackendUnavailable" end
+	local record, reason = self:_readMatch(matchId)
+	if record == nil then return nil, reason or "MatchNotFound" end
+	return CompositeMatchTransfer.ToAdmissionSnapshot(record, privateServerId)
 end
 
 function MatchBackend:_validateSnapshot(snapshot: any): (boolean, string?, {number}?, {any}?)

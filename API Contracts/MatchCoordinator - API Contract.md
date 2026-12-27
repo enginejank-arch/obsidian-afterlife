@@ -574,3 +574,24 @@ Owner-approved transfer policy: MatchCoordinator uses MatchBackend as its only p
 ## OD policy crosswalk — approved transfer coordinator rules — 27 December 2026
 
 OD-001 and OD-004–OD-007 approve the transfer coordinator policy: MatchCoordinator uses MatchBackend as its only public transfer persistence boundary; it never writes MatchRecordRepository directly. LaunchUnknown cannot trigger automatic duplicate group relaunch. The exact intended roster is preserved; missing arrival is not definitive failure; only a player with exact current PlayerTransferAttemptId and definitive retry-eligible failure may be retried; unresolved records survive for reconciliation. Coordinator restart/recovery and exact tuple/source conformance remain implementation-preparation gaps, not newly approved behavior.
+
+
+---
+
+## OD-065 group-aware matchmaking integration boundary — 27 December 2026
+
+MatchCoordinator remains the single-lobby transfer coordinator until a versioned composite transfer design is implemented. The new MatchmakingAllocator plans whole-group rosters, but it does not mutate LobbyService, reserve players, create durable records, or transfer players.
+
+Multi-group match plans must not be passed to the current MatchBackend single-LobbyId / single-start-token record by inference. Before multi-party integration, define and migrate a versioned composite record that preserves each source lobby/group ID, source revision, complete roster, allocation attempt identity, and exact per-player transfer state while preserving the legacy store/key/schema and avoiding dual writers. MatchCoordinator consumes only a fully committed authoritative allocation snapshot through its public transfer facade. It does not own group membership or role assignment.
+
+A 12-player group is transferred as one roster under the current configured 12-player technical ceiling. RoleService may select one of its members as Threat; this must not alter the committed group roster. Composite transfer integration, recovery, and MatchPlace admission remain incomplete.
+
+
+## OD-065 composite transfer source update — 27 December 2026
+
+MatchCoordinator now exposes `BeginCompositeTransfer(matchId, groupId, sourceJobId, lobbyId, startToken)` for a source-server queue/outbox worker. It validates the exact local StartToken, moves the source lobby from Locked to Transferring, delegates group teleport to MatchBackend, and runs a bounded reconciliation watcher. The source lobby is closed only after MatchBackend reports the entire composite roster Completed. LaunchUnknown/Partial/Dispatching remain unresolved; the coordinator does not blindly relaunch a group. The durable queue/outbox worker that calls this method is still missing.
+
+
+## OD-065 composite coordinator source correction — 27 December 2026
+
+`BeginCompositeTransfer` is now fenced to the current LobbyPlace and actual source JobId before mutating local lobby state. It reconciles an already-completed composite record before any dispatch attempt, moves only the matching locked lobby to Transferring, delegates exact group dispatch to MatchBackend, and runs a bounded watcher. The watcher closes the source lobby only after the complete M_ roster is Completed. Unknown/partial outcomes remain pending; no full-party relaunch occurs from the watcher.

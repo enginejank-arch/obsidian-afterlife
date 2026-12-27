@@ -42,6 +42,7 @@ local function copySnapshot(lobby: any): any
 		Members = members,
 		CreatedAt = lobby.CreatedAt,
 		UpdatedAt = lobby.UpdatedAt,
+		QueuedAt = lobby.QueuedAt,
 	}
 end
 
@@ -242,6 +243,8 @@ function LobbyService:CreateLobby(player: any, settings: any)
 		},
 		CreatedAt = now,
 		UpdatedAt = now,
+		QueuedAt = nil,
+		QueueReservation = false,
 		StartToken = nil,
 	}
 	self._lobbies[lobbyId] = lobby
@@ -302,11 +305,18 @@ function LobbyService:LeaveLobby(player: any)
 	if lobby.State == "Closed" then return false, nil, "LobbyNotOpen" end
 
 	local wasLocked = lobby.State == "Locked"
+	local wasQueued = lobby.State == "Queued"
 	self:_removeMember(lobby, player.UserId)
 	if wasLocked then
 		-- A departure invalidates the frozen start attempt before transfer commitment.
 		lobby.State = "Open"
 		lobby.StartToken = nil
+		if lobby.QueueReservation then lobby.QueuedAt = nil end
+		lobby.QueueReservation = false
+	elseif wasQueued then
+		-- A queued party membership change invalidates its complete group snapshot.
+		lobby.State = "Open"
+		lobby.QueuedAt = nil
 	end
 	local count = 0
 	for _ in pairs(lobby.Members) do count += 1 end
@@ -343,11 +353,17 @@ function LobbyService:PlayerRemoving(player: any)
 	end
 
 	local wasLocked = lobby.State == "Locked"
+	local wasQueued = lobby.State == "Queued"
 	self:_removeMember(lobby, userId)
 	if wasLocked then
 		-- The roster changed before transfer commitment; invalidate this attempt.
 		lobby.State = "Open"
 		lobby.StartToken = nil
+		if lobby.QueueReservation then lobby.QueuedAt = nil end
+		lobby.QueueReservation = false
+	elseif wasQueued then
+		lobby.State = "Open"
+		lobby.QueuedAt = nil
 	end
 	local count = 0
 	for _ in pairs(lobby.Members) do count += 1 end
@@ -433,6 +449,92 @@ function LobbyService:SetMapSelection(lobbyId: string, mapId: string)
 	return true, copySnapshot(lobby), nil
 end
 
+function LobbyService:QueueLobby(player: any)
+	if not self:_isAvailable() then return false, nil, "ServiceUnavailable" end
+	local lobby, reason = self:_getLobbyForPlayer(player)
+	if lobby == nil then return false, nil, reason end
+	if lobby.HostUserId ~= player.UserId then return false, nil, "NotHost" end
+	if lobby.MapId == nil then return false, nil, "MapSelectionRequired" end
+	local canQueue, queueReason = LobbyPolicy.CanQueue(lobby, self._readinessPolicy)
+	if not canQueue then return false, nil, queueReason end
+	lobby.State = "Queued"
+	lobby.QueuedAt = self._wallClock()
+	lobby.QueueReservation = false
+	self:_touch(lobby)
+	self:_publish("Queued", lobby)
+	return true, copySnapshot(lobby), nil
+end
+
+function LobbyService:UnqueueLobby(player: any)
+	if not self:_isAvailable() then return false, nil, "ServiceUnavailable" end
+	local lobby, reason = self:_getLobbyForPlayer(player)
+	if lobby == nil then return false, nil, reason end
+	if lobby.HostUserId ~= player.UserId then return false, nil, "NotHost" end
+	if lobby.State ~= "Queued" then return false, nil, "LobbyNotQueued" end
+	lobby.State = "Open"
+	lobby.QueuedAt = nil
+	lobby.QueueReservation = false
+	self:_touch(lobby)
+	self:_publish("Unqueued", lobby)
+	return true, copySnapshot(lobby), nil
+end
+
+function LobbyService:GetQueuedSnapshots()
+	if not self:_isAvailable() then return false, nil, "ServiceUnavailable" end
+	local snapshots = {}
+	for _, lobby in pairs(self._lobbies) do
+		if lobby.State == "Queued" then table.insert(snapshots, copySnapshot(lobby)) end
+	end
+	table.sort(snapshots, function(a, b)
+		if a.QueuedAt == b.QueuedAt then return a.Id < b.Id end
+		return a.QueuedAt < b.QueuedAt
+	end)
+	return true, snapshots, nil
+end
+
+-- Server-only queue orchestrator API. The caller must first hold a durable
+-- allocation claim for this exact lobby revision.
+function LobbyService:LockQueuedGroup(lobbyId: string, expectedRevision: number)
+	if not self:_isAvailable() then return false, nil, nil, "ServiceUnavailable" end
+	if typeof(lobbyId) ~= "string" or lobbyId == "" then return false, nil, nil, "InvalidLobbyId" end
+	local lobby = self._lobbies[lobbyId]
+	if lobby == nil then return false, nil, nil, "LobbyNotFound" end
+	if lobby.State ~= "Queued" then return false, nil, nil, "LobbyNotQueued" end
+	if not isInteger(expectedRevision) or lobby.Revision ~= expectedRevision then
+		return false, nil, nil, "StaleRevision"
+	end
+	if lobby.MapId == nil then return false, nil, nil, "MapSelectionRequired" end
+	local canQueue, queueReason = LobbyPolicy.CanQueue(lobby, self._readinessPolicy, true)
+	if not canQueue then return false, nil, nil, queueReason end
+	local groupSize = 0
+	for _ in pairs(lobby.Members) do groupSize += 1 end
+	if groupSize > LobbyPolicy.MAX_MATCH_PLAYERS then
+		return false, nil, nil, "GroupExceedsMatchMaximum"
+	end
+	local token = self:_newToken()
+	lobby.State = "Locked"
+	lobby.StartToken = token
+	lobby.QueueReservation = true
+	self:_touch(lobby)
+	self:_publish("GroupReserved", lobby)
+	return true, copySnapshot(lobby), token, nil
+end
+
+function LobbyService:ReleaseQueuedGroup(lobbyId: string, startToken: string)
+	if not self:_isAvailable() then return false, nil, "ServiceUnavailable" end
+	local lobby = self._lobbies[lobbyId]
+	if lobby == nil then return false, nil, "LobbyNotFound" end
+	if lobby.State ~= "Locked" or lobby.StartToken ~= startToken then
+		return false, nil, "ReservationMismatch"
+	end
+	lobby.State = "Queued"
+	lobby.StartToken = nil
+	lobby.QueueReservation = false
+	self:_touch(lobby)
+	self:_publish("GroupReservationReleased", lobby)
+	return true, copySnapshot(lobby), nil
+end
+
 function LobbyService:StartLobby(player: any)
 	if not self:_isAvailable() then return false, nil, nil, "ServiceUnavailable" end
 	local lobby, reason = self:_getLobbyForPlayer(player)
@@ -453,6 +555,8 @@ function LobbyService:StartLobby(player: any)
 	local token = self:_newToken()
 	lobby.State = "Locked"
 	lobby.StartToken = token
+	lobby.QueueReservation = false
+	lobby.QueuedAt = nil
 	self:_touch(lobby)
 	self:_publish("Locked", lobby)
 	return true, copySnapshot(lobby), token, nil
@@ -467,8 +571,14 @@ function LobbyService:CancelStart(player: any, expectedRevision: number)
 	if typeof(expectedRevision) ~= "number" or expectedRevision ~= lobby.Revision then
 		return false, nil, "StaleRevision"
 	end
-	lobby.State = "Open"
+	if lobby.QueueReservation then
+		lobby.State = "Queued"
+	else
+		lobby.State = "Open"
+		lobby.QueuedAt = nil
+	end
 	lobby.StartToken = nil
+	lobby.QueueReservation = false
 	self:_touch(lobby)
 	self:_publish("StartCancelled", lobby)
 	return true, copySnapshot(lobby), nil
@@ -518,6 +628,8 @@ function LobbyService:CompleteTransfer(lobbyId: string, startToken: string, back
 	if lobby.State ~= "Transferring" then return false, nil, "LobbyNotTransferring" end
 	lobby.State = "Closed"
 	lobby.StartToken = nil
+	lobby.QueuedAt = nil
+	lobby.QueueReservation = false
 	for userId in pairs(lobby.Members) do
 		self._playerToLobby[userId] = nil
 	end

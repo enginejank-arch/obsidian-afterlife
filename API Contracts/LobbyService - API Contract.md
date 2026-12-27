@@ -317,7 +317,7 @@ Requirements:
 - Caller is the current host.
 - Lobby is Open.
 - At least 2 eligible connected players are present, forming one Survivor + one human-controlled Threat Controller.
-- Player count does not exceed configured capacity or the current provisional technical ceiling of 12; the final maximum remains TBD.
+- Social lobby membership does not exceed its configured 1–24 capacity. Match start separately enforces the provisional 12-player match maximum.
 - All required readiness conditions are satisfied.
 - The roster is validated and frozen.
 - A new revision is committed.
@@ -534,7 +534,7 @@ Test at minimum:
 - Empty Open lobby closure.
 - Empty Transferring lobby preservation.
 - Minimum 2-player (1 Survivor + 1 human Threat Controller) start floor.
-- Maximum 12-player enforcement.
+- Maximum 12-player enforcement applies only to match admission/reservation, not social lobby membership.
 - Concurrent start rejection.
 - Secret token isolation.
 - Stale cancellation rejection.
@@ -615,3 +615,18 @@ This contract addendum records the requirement and source delta; no LobbyPolicy/
 ## OD-060 owner requirement amendment — 27 December 2026
 
 Every V1 map must support an initial match composition of exactly one Survivor and one human-controlled map Threat Controller (two players). Matchmaking/lobby composition must be designed to scale up to larger player populations. The maximum population, Survivor-to-controller ratio, additional human-controller policy and exact scaling rules are not yet specified; do not infer them from legacy 8–12 constants. No AI takeover or simultaneous multi-threat requirement is implied. The source admission floor is now aligned; full contract conformance and runtime/Studio verification remain unverified.
+
+
+## OD-065 local queue/reservation source update — 27 December 2026
+
+LobbyService now exposes server-authoritative `QueueLobby(player)`, `UnqueueLobby(player)`, `GetQueuedSnapshots()`, `LockQueuedGroup(lobbyId, expectedRevision)` and `ReleaseQueuedGroup(lobbyId, startToken)`. Queue eligibility requires an explicit host action, selected map, AllReady readiness and at least one connected member; this permits a solo player to wait as a one-person group without allowing a one-player match to start. Group locking is revision-fenced and creates a server-only StartToken. Membership/readiness/settings mutations remain blocked while Queued/Locked. A membership departure invalidates the queued snapshot and queue age; reservation release preserves original queue age. These APIs are local to one LobbyService instance and do not themselves provide cross-server reservation or global queue durability.
+
+
+## OD-065 queue API implementation update — 27 December 2026
+
+Source now implements explicit host-only `QueueLobby` and `UnqueueLobby`, internal `GetQueuedSnapshots`, revision-fenced `LockQueuedGroup` and token-fenced `ReleaseQueuedGroup`. One ready player may queue as a one-person group; match start remains two-player minimum. Queued membership/settings/readiness are frozen. A departure invalidates the complete queued group snapshot. Reservation release preserves original QueuedAt; stale revisions are rejected. WaitingRoomServer exposes only QueueLobby/UnqueueLobby to clients; internal lock/snapshot APIs are not remote-exposed.
+
+
+## OD-066 lobby/match capacity separation — 27 December 2026
+
+LobbyService settings/capacity support the owner-approved 1–24 social lobby range. QueueLobby accepts complete groups up to 24, including a one-player solo group. StartLobby remains a match-start path and rejects rosters above the current configured match maximum. LockQueuedGroup counts the full dictionary-backed member set and refuses a group above the current match maximum; the allocator defers such groups intact instead of reserving or splitting them. The global queue must preserve these deferred groups and their original age.

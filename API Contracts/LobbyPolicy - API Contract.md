@@ -3,7 +3,7 @@ Ruined Season — LobbyPolicy API Contract
 Module: LobbyPolicy.lua
 System: Multiplayer Foundation
 Version: 1.0
-Status: OD-060/OD-064 floor implemented in source; provisional upper envelope and runtime verification remain open
+Status: OD-060 permanent 12-player maximum and single-controller composition recorded; runtime verification remains open
 
 ---
 
@@ -21,18 +21,18 @@ It does not create lobbies, teleport players, assign threat roles, or manage mat
 
 Setting| Value
 Minimum players required to start| 2 (one Survivor + one human Threat Controller)
-Preferred match size| 10 (provisional)
-Maximum lobby capacity| 12 (provisional technical ceiling; final maximum TBD)
-Threat players per match| 1 (current runtime behavior; additional-controller policy TBD)
-Survivor players per match| At least 1; upper ratio TBD
+Preferred match size| 10 (provisional; never a start gate)
+Maximum social lobby capacity| 24 (owner-approved; distinct from match maximum)
+Threat players per match| Exactly 1 (OD-060)
+Survivor players per match| 1–11 (OD-060; 12 total maximum)
 
 Important distinctions:
 
 - A lobby may contain fewer than 2 players while forming.
 - A lobby must be able to start a V1 match with exactly 2 eligible players: one Survivor and one human-controlled Threat Controller.
 - A lobby cannot exceed its configured capacity.
-- The source currently retains a provisional 12-player ceiling; final maximum and role ratios remain TBD.
-- Current runtime assigns one Threat Controller after the roster is locked; additional-controller policy remains TBD.
+- The match roster has a permanent 12-player maximum: exactly one Threat Controller and up to 11 Survivors; social lobby capacity is separately 1–24.
+- Standard V1 runtime assigns exactly one Threat Controller after the roster is locked.
 
 ---
 
@@ -42,9 +42,9 @@ The module must expose:
 
 - "MIN_PLAYERS = 2"
 - "PREFERRED_PLAYERS = 10" (provisional)
-- "MAX_PLAYERS = 12" (provisional technical ceiling)
-- "MIN_CAPACITY = 2"
-- "MAX_CAPACITY = 12" (provisional technical ceiling)
+- "MAX_PLAYERS = 12" (permanent owner-approved match maximum)
+- "MIN_CAPACITY = 1"
+- "MAX_CAPACITY = 24" (social lobby ceiling; match maximum is 12)
 
 These values must be centralized rather than duplicated across modules.
 
@@ -55,7 +55,7 @@ These values must be centralized rather than duplicated across modules.
 Only these settings are accepted:
 
 Field| Type| Rules
-Capacity| Number| Integer from 2 through the configured provisional ceiling (currently 12)
+Capacity| Number| Integer from 1 through the owner-approved social lobby maximum (24)
 Privacy| String| "Public" or "Private"
 
 Validation must reject:
@@ -64,7 +64,7 @@ Validation must reject:
 - Unknown fields.
 - Invalid data types.
 - Fractional capacities.
-- Capacities below 2 or above the configured provisional ceiling.
+- Capacities below 1 or above the owner-approved social lobby maximum.
 - Unsupported privacy values.
 - Malformed settings tables.
 
@@ -101,7 +101,7 @@ Returns:
 
 "ValidateCapacity(capacity)"
 
-Checks that capacity is an integer between 2 and the configured provisional ceiling.
+Checks that social lobby capacity is an integer between 1 and the owner-approved lobby maximum of 24.
 
 Returns:
 
@@ -196,7 +196,7 @@ Before approval, test:
 
 - Capacity 2: accepted.
 - Capacity 10: accepted (provisional).
-- Capacity 12: accepted (provisional ceiling).
+- Capacity 12: accepted (within the owner-approved 1–24 social lobby range).
 - Capacity 1: rejected.
 - Capacity 13: rejected.
 - Fractional capacity: rejected.
@@ -237,3 +237,33 @@ Ruined Season — Multiplayer Foundation
 Current source signature is LobbyPolicy.CanStart(lobby, readinessPolicy), not CanStart(lobby). The readinessPolicy argument is required and currently accepts only "AllReady"; nil/unknown policy returns ReadinessPolicyRequired. All members must be ready and connected, the roster must meet the minimum and not exceed capacity, and the host must be valid.
 
 MultiplayerConfig currently marks ReadinessPolicyStatus="Provisional". The implementation passes ReadinessPolicy from config, but this is not owner approval. The contract must preserve the provisional status until the owner explicitly approves AllReady or an alternative.
+
+
+## OD-065 queue-versus-start source update — 27 December 2026
+
+LobbyPolicy now distinguishes `CanQueue(lobby, readinessPolicy, allowQueued?)` from `CanStart(lobby, readinessPolicy, allowQueued?)`. Queue eligibility permits one ready, connected player with a selected map; match start continues to enforce the shared two-player minimum. The `Queued` lifecycle state is recognized. The preferred matchmaking target remains provisional; the permanent 12-player match maximum and one-controller composition are owner-approved under OD-060.
+
+
+## OD-065 queue eligibility source update — 27 December 2026
+
+`CanQueue` is separate from `CanStart`: queue requires one or more ready, connected members, valid host, selected map at LobbyService boundary, and capacity compliance; it does not authorize a one-player match. `CanStart` continues to require the configured two-player minimum. Queued is a valid lobby lifecycle state.
+
+
+## OD-065 defensive queue/start validation correction — 27 December 2026
+
+Both CanQueue and CanStart now fail closed on malformed Members tables or invalid capacity values. CanQueue remains separate from CanStart and permits a single connected ready member to wait; CanStart retains the configured two-player minimum.
+
+
+## OD-066 lobby/match capacity separation — 27 December 2026
+
+- Lobby capacity validation: 1–24 players.
+- Queue eligibility: 1–24 ready/connected members; a solo player may wait but cannot start a match alone.
+- Match start: minimum 2 and no more than the permanent owner-approved match maximum (12).
+- A queued group larger than match maximum remains intact and is deferred; local group reservation rejects it with GroupExceedsMatchMaximum.
+
+This separates social staging from match admission. The 12-player ceiling is provisional, not a permanent product decision.
+
+
+## OD-060 owner composition amendment — 27 December 2026
+
+The permanent standard V1 match maximum is 12 total players. Every standard match has exactly one human Threat Controller and 1–11 Survivors. Additional human Threat Controllers are not supported in this standard composition. The preferred matchmaking population remains provisional and must never delay a valid 1 Survivor + 1 Threat Controller start. Social lobby capacity remains independently 1–24.

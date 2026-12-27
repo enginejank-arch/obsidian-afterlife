@@ -64,12 +64,43 @@ function MatchArrivalService:HandlePlayerAdded(player: any)
 		return false, "UntrustedTeleportSource"
 	end
 	local transferData = joinData.TeleportData
-	if typeof(transferData.LobbyId) ~= "string" or typeof(transferData.MatchId) ~= "string" then
+	if typeof(transferData.MatchId) ~= "string" then return false, "InvalidTransferData" end
+	local isComposite = typeof(transferData.GroupId) == "string"
+		and typeof(transferData.PlayerTransferAttemptIds) == "table"
+	if not isComposite and typeof(transferData.LobbyId) ~= "string" then
 		return false, "InvalidTransferData"
 	end
 
 	-- TeleportData is only a lookup hint. MatchBackend verifies the durable
-	-- roster, MatchId, and actual reserved-server identity before admitting.
+	-- roster, group, exact player attempt and actual reserved-server identity.
+	if isComposite then
+		local transferAttemptId = transferData.PlayerTransferAttemptIds[tostring(player.UserId)]
+		if typeof(transferAttemptId) ~= "string" or transferAttemptId == "" then
+			return false, "InvalidTransferData"
+		end
+		local accepted, result = self._backend:RecordCompositeArrival(
+			transferData.MatchId,
+			transferData.GroupId,
+			player,
+			self._privateServerId,
+			transferAttemptId
+		)
+		if not accepted then return false, result or "Pending" end
+		if typeof(result) == "table" then
+			player:SetAttribute("RuinedSeasonLobbyJoinedAt", result.JoinedAt)
+			player:SetAttribute("RuinedSeasonLobbyJoinOrder", result.JoinOrder)
+			if result.Status == "Completed" then
+				local matchRecord, recordReason = self._backend:GetCompositeMatchRecord(
+					transferData.MatchId,
+					self._privateServerId
+				)
+				if matchRecord == nil then return false, recordReason or "Pending" end
+				self.RosterCompleted:Fire(matchRecord)
+			end
+		end
+		return true, result
+	end
+
 	local lastReason = "Pending"
 	for attempt = 1, self._retryAttempts do
 		local accepted, result = self._backend:RecordArrival(

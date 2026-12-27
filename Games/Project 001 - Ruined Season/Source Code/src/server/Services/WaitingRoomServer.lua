@@ -15,6 +15,9 @@ local CLIENT_REASONS = table.freeze({
 	LobbyFull = true,
 	NotHost = true,
 	LobbyNotOpen = true,
+	LobbyNotQueued = true,
+	MatchOverCapacity = true,
+	GroupExceedsMatchMaximum = true,
 	InvalidSettings = true,
 	InvalidCapacity = true,
 	InvalidPrivacy = true,
@@ -155,6 +158,8 @@ function WaitingRoomServer:_handle(player: any, request: any)
 		GetMapVote = { Action = true },
 		GetPublicLobbies = { Action = true },
 		GetLobbySnapshot = { Action = true, LobbyId = true },
+		QueueLobby = { Action = true },
+		UnqueueLobby = { Action = true },
 		StartLobby = { Action = true },
 		CancelStart = { Action = true, ExpectedRevision = true },
 	}
@@ -243,6 +248,12 @@ function WaitingRoomServer:_handle(player: any, request: any)
 				return response(false, nil, "LobbyNotOpen")
 			end
 			return response(true, snapshot, nil)
+		elseif action == "QueueLobby" then
+			local success, snapshot, reason = self._lobbies:QueueLobby(player)
+			return response(success, snapshot, reason)
+		elseif action == "UnqueueLobby" then
+			local success, snapshot, reason = self._lobbies:UnqueueLobby(player)
+			return response(success, snapshot, reason)
 		elseif action == "StartLobby" then
 			local lobbyId = self._lobbies:GetPlayerLobbyId(player)
 			if lobbyId == nil then return response(false, nil, "NotInLobby") end

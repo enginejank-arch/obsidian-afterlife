@@ -1,19 +1,24 @@
 --!strict
 -- RUINED_SEASON | MatchRecordRepository
--- Private durable writer for MatchBackend. Phase A preserves the legacy
--- AFTERLIFE_MatchTransfers_v1 store, L_<LobbyId> key and record shape.
+-- Private durable writer for MatchBackend. Legacy Phase A records retain
+-- AFTERLIFE_MatchTransfers_v1 and L_<LobbyId>; composite V2 attempts use M_<MatchId>.
+-- Both namespaces share one DataStore and one repository writer. No dual writer.
 
 local MatchRecordRepository = {}
 MatchRecordRepository.__index = MatchRecordRepository
 
 local STORE_NAME = "AFTERLIFE_MatchTransfers_v1"
 
-local function isValidLobbyId(lobbyId: any): boolean
-	return typeof(lobbyId) == "string" and lobbyId ~= "" and #lobbyId <= 48
+local function isValidIdentity(value: any): boolean
+	return typeof(value) == "string" and value ~= "" and #value <= 48
 end
 
-local function recordKey(lobbyId: string): string
+local function lobbyRecordKey(lobbyId: string): string
 	return "L_" .. lobbyId
+end
+
+local function matchRecordKey(matchId: string): string
+	return "M_" .. matchId
 end
 
 function MatchRecordRepository.new(dependencies: any)
@@ -27,14 +32,15 @@ function MatchRecordRepository.new(dependencies: any)
 	return self
 end
 
--- Serialize all reads and writes for a LobbyId in this server process. DataStore
--- UpdateAsync remains the cross-server atomic boundary. A waiter inherits the
--- queue's ownership when the previous operation signals it.
-function MatchRecordRepository:_withLobbyQueue(lobbyId: string, callback: (string) -> (any, string?))
+-- Serialize operations per physical DataStore key in this server process.
+-- UpdateAsync remains the cross-server atomic boundary. Different source
+-- lobbies may safely update one shared composite MatchId record in order.
+function MatchRecordRepository:_withKeyQueue(key: string, callback: (string) -> (any, string?))
 	if self._destroyed then return nil, "Unavailable" end
-	if not isValidLobbyId(lobbyId) then return nil, "InvalidLobbyId" end
+	if typeof(key) ~= "string" or key == "" or #key > 64 then
+		return nil, "InvalidRecordKey"
+	end
 
-	local key = recordKey(lobbyId)
 	local queue = self._queues[key]
 	if queue == nil then
 		queue = { Waiters = {} }
@@ -69,6 +75,18 @@ function MatchRecordRepository:_withLobbyQueue(lobbyId: string, callback: (strin
 	return result, reason
 end
 
+-- Compatibility wrapper: preserve the exact legacy L_<LobbyId> key.
+function MatchRecordRepository:_withLobbyQueue(lobbyId: string, callback: (string) -> (any, string?))
+	if not isValidIdentity(lobbyId) then return nil, "InvalidLobbyId" end
+	return self:_withKeyQueue(lobbyRecordKey(lobbyId), callback)
+end
+
+-- New V2 composite key namespace. This is not a second writer or DataStore.
+function MatchRecordRepository:_withMatchQueue(matchId: string, callback: (string) -> (any, string?))
+	if not isValidIdentity(matchId) then return nil, "InvalidMatchId" end
+	return self:_withKeyQueue(matchRecordKey(matchId), callback)
+end
+
 -- Private Phase A adapter API used only by MatchBackend.
 function MatchRecordRepository:Read(lobbyId: string)
 	return self:_withLobbyQueue(lobbyId, function(key)
@@ -83,6 +101,29 @@ end
 function MatchRecordRepository:Update(lobbyId: string, transform: (any) -> any)
 	if typeof(transform) ~= "function" then return nil, "InvalidTransform" end
 	return self:_withLobbyQueue(lobbyId, function(key)
+		local ok, result = pcall(function()
+			return self._store:UpdateAsync(key, transform)
+		end)
+		if not ok then return nil, "Pending" end
+		return result, nil
+	end)
+end
+
+-- Private V2 adapter API used only by MatchBackend. The record is keyed by
+-- MatchId so every source server contributes to the same composite aggregate.
+function MatchRecordRepository:ReadMatch(matchId: string)
+	return self:_withMatchQueue(matchId, function(key)
+		local ok, result = pcall(function()
+			return self._store:GetAsync(key)
+		end)
+		if not ok then return nil, "Pending" end
+		return result, nil
+	end)
+end
+
+function MatchRecordRepository:UpdateMatch(matchId: string, transform: (any) -> any)
+	if typeof(transform) ~= "function" then return nil, "InvalidTransform" end
+	return self:_withMatchQueue(matchId, function(key)
 		local ok, result = pcall(function()
 			return self._store:UpdateAsync(key, transform)
 		end)

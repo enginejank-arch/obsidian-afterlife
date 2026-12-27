@@ -2,7 +2,7 @@
 
 **Date:** 27 December 2026  
 **Status:** Owner-policy crosswalk updated; exact API contract/source reconciliation remains in progress.  
-**Authority:** Canonical Project 001 owner register (OD-001–OD-064), direct GitHub access to the canonical Obsidian vault root.  
+**Authority:** Canonical Project 001 owner register (OD-001–OD-066), direct GitHub access to the canonical Obsidian vault root.  
 **Scope:** P0 persistence, transfer, profile lifecycle, result/reward/return, MatchPlace composition, and match admission.
 
 ## 1. Current vault integrity snapshot
@@ -23,7 +23,7 @@ A static wiki-link target check was run across ten high-authority records: the o
 
 ## 2. Owner-policy crosswalk completed
 
-The current owner register is **0 Pending / 64 Approved / 0 Rejected**.
+The current owner register is **0 Pending / 66 Approved / 0 Rejected**.
 
 The following P0 architecture documents now contain explicit crosswalks to their owner-approved policy decisions:
 
@@ -114,3 +114,36 @@ This is a source-level change only. No Luau parsing, automated test, Roblox Stud
 The canonical source now contains MatchRecordRepository. WaitingRoomBootstrap and MatchPlaceBootstrap each construct it and inject it into MatchBackend. The repository preserves `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>` and the existing record shape. MatchBackend delegates durable reads/writes and no longer constructs the store/key or calls DataStoreService directly.
 
 The repository serializes reads/writes by LobbyId within each process. This is a Phase A adapter, not full P0-A closure: transform callbacks remain in MatchBackend; ordered retry, stable revision checks, exact attempt-scoped TeleportInitFailed correlation, LaunchUnknown recovery, Partial/FailedAll mapping and process-restart reconciliation remain open. No tests or live platform verification were run.
+
+
+## OD-065 group-integrity matchmaking update — 27 December 2026
+
+The Project Owner approved OD-065. The canonical source branch now contains a pure `MatchmakingAllocator.Plan(groups, openMatches, maximumPlayers)` planner and a dedicated API contract.
+
+The planner:
+- Treats each queued GroupId as an indivisible allocation unit.
+- Fills eligible Forming matches first, with queue-age ordering and best-fit placement.
+- Packs remaining whole groups into deterministic new match plans.
+- Defers an oversized group intact rather than splitting it.
+- Does not assign roles, reserve players, mutate lobbies, persist records or transfer players.
+
+The current RoleService source already selects one Threat from the full final roster and assigns all remaining players as Survivors using shared configuration. Its stale 8–12 API-contract minimum is being reconciled to the shared two-player minimum and provisional ceiling.
+
+**Critical integration gap:** current MatchBackend/MatchCoordinator transfer one locked LobbyId and one roster. Combining multiple independent parties in one match requires an explicit atomic reservation service and versioned composite transfer record with per-source-group identity/revision and per-player transfer state. Do not silently change the legacy single-LobbyId record or introduce dual writers. MatchPlace composition remains incomplete.
+
+**Verification:** planner source and contracts are committed on a feature branch only. No Luau parser/type checker, automated test, Roblox Studio, live server, teleport, DataStore or human playtest was run. OD-059 remains closed.
+
+
+## OD-066 capacity separation update — 27 December 2026
+
+MultiplayerConfig now has separate 1–24 lobby capacity and 2–12 provisional match roster fields. LobbyPolicy validates 1–24 social groups, permits a solo to queue, requires at least two to start, and rejects match starts above the provisional 12-player maximum. LobbyService accepts 1–24 group snapshots for queueing but refuses to lock a group larger than current match capacity; MatchmakingAllocator defers it intact. This is not an approval of a permanent 12-player match maximum.
+
+
+## OD-066 capacity reconciliation — 27 December 2026
+
+The source now distinguishes social waiting-room capacity (1–24, owner-approved) from match roster capacity (minimum 2, maximum 12 provisional). LobbyService can create and queue a 1–24 player social group. CanStart still requires 2 and rejects above the provisional match ceiling. LockQueuedGroup refuses oversized groups; MatchmakingAllocator defers them intact. This does not approve a permanent 12-player match maximum. Global queue/outbox and MatchPlace runtime remain incomplete.
+
+
+## Latest owner-decision and execution status — OD-065/OD-066 — 27 December 2026
+
+The canonical owner register now records OD-001 through OD-066 as Approved (0 Pending / 66 Approved / 0 Rejected). OD-065 approves whole-group matchmaking and role independence. OD-066 approves social waiting-room capacity 1–24 separately from match admission (minimum 2; current maximum 12 remains provisional). Source changes for local queue APIs and composite transfer are present on the feature branch. Durable global queue/outbox, two-phase cross-server reservations, MatchPlace gameplay composition, parser/type validation, automated tests and live multi-server verification remain incomplete. PR #93 remains a draft; no deployment or human playtesting is authorized.

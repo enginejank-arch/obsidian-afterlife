@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-064 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
+**Status:** OD-001 through OD-066 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -130,7 +130,7 @@ A decision approval does not automatically authorize implementation, testing, St
 - [x] Owner-only choices separated from documented contracts.
 - [x] Numeric and implementation parameters that remain unspecified are explicitly marked TBD.
 - [x] Owner approval recorded for OD-001 through OD-064.
-- [x] OD-060 two-player minimum and scale-up direction approved; exact population envelope remains a documented parameter to resolve.
+- [x] OD-060 approved: 12-player maximum, exactly one Threat Controller and up to 11 Survivors; preferred matchmaking target remains TBD.
 - [x] OD-061 Ruined Season Art Direction Bible adapted and established as governing authority.
 - [x] OD-062 reusable material standards separated from Ruined Season-specific palette/mapping.
 - [ ] Source implementation separately authorized.
@@ -143,10 +143,10 @@ A decision approval does not automatically authorize source implementation, test
 
 | ID | Approved decision | Exact approved scope | Remaining parameters | Status |
 |---|---|---|---|---|
-| OD-060 | Minimum match start and scale-up | Every V1 map must support a match starting with exactly two players: one Survivor and one human-controlled Threat Controller representing that map's monster or disaster. Matches must scale up to support more players. | Maximum population, Survivor-to-controller ratio, whether additional human Threat Controllers are supported, and exact scaling/balance rules remain unspecified and must be reconciled before being treated as requirements. No AI takeover or multi-threat requirement is implied. | Approved |
+| OD-060 | Minimum match start and scale-up | Every V1 map must support a match starting with exactly two players: one Survivor and one human-controlled Threat Controller representing that map's monster or disaster. Matches must scale up to support more players. | Permanent maximum is 12 total players: exactly 1 human-controlled Threat Controller and 1–11 Survivors. The standard V1 roster does not support additional human Threat Controllers. The preferred matchmaking target is a full 12-player roster. Use an approximately 30-second fill window; if 12 players arrive sooner, start immediately. If fewer than 12 are available when the window expires, start with the available valid roster of at least 2 players (1 Threat Controller + at least 1 Survivor). If only 2 players are playing, start 1v1 rather than waiting indefinitely. The 30-second window is an approximate target, not a hard delay after the roster fills. | Approved |
 
-**Owner approval:** Project Owner, 27 December 2026.  
-**Supersession:** This replaces the earlier recommendation to defer larger match sizes. It does not approve the historical 5–9 or 8–12 roster proposals as limits or targets.  
+**Owner approval:** Project Owner, 27 December 2026 (explicit approval in the active conversation).  
+**Supersession:** This replaces the earlier recommendation to defer larger match sizes and closes the permanent maximum and role-composition questions. Matchmaking targets a full 12-player roster using an approximately 30-second fill window. If 12 arrive sooner, start immediately; otherwise, when the window expires, start any available valid roster of at least 2, including 1v1. Never wait indefinitely.  
 **Implementation boundary:** Documentation approval only; no matchmaking, runtime, map, objective or balance implementation is authorized by this decision alone.
 
 ## 11. OD-061 / OD-062 — approved art-direction and material-library migration
@@ -189,7 +189,7 @@ These decisions approve documentation authority and classification. They do not 
 - Retain stable Forgotten Valley and Hollow Forest objective IDs unless a versioned migration is approved.
 - The three added maps require their own map templates, controller archetypes, objective graphs, resource/shelter definitions and accessibility cue inventories.
 - Disaster-controller command/anchor architecture remains distinct from an embodied monster spawn.
-- OD-060 governs scale-up direction; its maximum population, ratios and additional-controller rules remain TBD.
+- OD-060 now fixes the permanent maximum at 12 total players: one Threat Controller and up to 11 Survivors. Preferred matchmaking population remains a tuning parameter.
 - Scope approval does not authorize source-code changes, tests, Roblox Studio execution, human playtesting, monetization, publishing or deployment.
 
 ## 13. Consolidated owner approval record — 27 December 2026
@@ -202,15 +202,16 @@ The Project Owner explicitly approved OD-001 through OD-059 during the sequentia
 - OD-051 covers full-release analytics, including monetization and operational signals, with privacy/data minimization.
 - OD-060 through OD-062 are approved as detailed in Sections 10–11.
 - OD-063 and OD-064 remain approved as detailed above.
+- OD-065 approves whole-group match allocation, role assignment across group members, and active filling of compatible Forming matches; see Section 14.
 
-**Current decision count:** 0 Pending / 64 Approved / 0 Rejected.
+**Current decision count:** 0 Pending / 66 Approved / 0 Rejected.
 
 Remaining TBD values are parameters or implementation/design work, not pending approval of the stated directions. No source/runtime implementation, testing, deployment or human playtesting is authorized by these documentation approvals.
 
 
 ## 13. Separate source implementation authorization — 27 December 2026
 
-**Owner authorization:** The Project Owner explicitly authorized continuing from the approved baseline into implementation of already-approved requirements. This authorization is separate from OD-001–OD-064 policy approval and applies only to changes that implement those approved decisions without inventing unresolved values.
+**Owner authorization:** The Project Owner explicitly authorized continuing from the approved baseline into implementation of already-approved requirements. This authorization is separate from OD-001–OD-066 policy approval and applies only to changes that implement those approved decisions without inventing unresolved values.
 
 **Authorized scope:** canonical vault source edits; corresponding API-contract, traceability, implementation-status and source-manifest updates; static inspection and evidence reconciliation. Source changes must preserve historical storage identifiers/schemas unless an approved migration expressly changes them, and must record partial/incomplete status honestly.
 
@@ -219,6 +220,8 @@ Remaining TBD values are parameters or implementation/design work, not pending a
 **Current execution evidence:**
 - [x] OD-060/OD-064 two-player admission floor implemented in canonical MultiplayerConfig/LobbyPolicy source.
 - [x] MatchRecordRepository Phase A adapter added and injected into both place bootstraps; legacy store/key/schema preserved.
+- [x] OD-065 group-aware matchmaking planner and composite transfer source tranche authored; global queue and MatchPlace runtime integration remain open.
+- [x] OD-066 lobby/social capacity separated from match roster capacity in MultiplayerConfig and LobbyPolicy.
 - [x] Related API contracts, source indexes, import delta, P0 status and traceability records updated.
 - [ ] Full P0 source/contract conformance completed.
 - [ ] Luau parsing/type validation and automated checks completed.
@@ -226,3 +229,29 @@ Remaining TBD values are parameters or implementation/design work, not pending a
 - [ ] Human playtest gate opened.
 
 This authorization does not convert an implementation commit into verified runtime behavior.
+
+
+## 14. OD-065 — group-integrity matchmaking and active match filling
+
+| ID | Approved decision | Exact approved scope | Remaining parameters / implementation boundary | Status |
+|---|---|---|---|---|
+| OD-065 | Whole-group match allocation with role-independent assignment | A queued group is indivisible across matches. Its members may be assigned to different objective roles after one complete match roster is committed. A full 12-player group must be able to form one match under the current configured 12-player technical ceiling; one member may be selected as Threat Controller and the other 11 as Survivors without invalidating the match. Matchmaking must prioritize filling compatible existing Forming matches using whole groups and solo players, then efficiently pack remaining whole groups into new matches. A group that cannot fit remains intact; it is never split. A valid 1 Survivor + 1 human Threat Controller match must not wait for the provisional preferred population. | The 12-player maximum is now permanent and owner-approved under OD-060. Every standard match has exactly one human Threat Controller and up to 11 Survivors. Matchmaking targets 12 players with an approximately 30-second fill window; if fewer are available at expiry, start any valid roster of at least 2, including 1v1. Multi-group reservation, durable composite transfer records, recovery and MatchPlace integration must be implemented without changing the existing single-LobbyId transfer schema in place or creating dual writers. | Approved |
+
+**Owner approval:** Project Owner, 27 December 2026 (explicit approval in the active conversation).  
+**Rationale:** Party continuity is a hard constraint, not a reason to abandon match-fill optimization. Objective-role assignment is independent from match allocation.  
+**Affected authorities:** MatchmakingAllocator, LobbyService, MatchCoordinator, MatchBackend, RoleService, MatchPlace admission, MultiplayerConfig and Implementation Traceability Matrix.  
+**Rejected behavior:** splitting a party to use leftover capacity; rejecting a full 12-player group because one member is assigned Threat; leaving compatible Forming slots unused while compatible whole groups/solo players are queued; waiting for PreferredPlayers after a valid 1+1 roster exists.  
+**Implementation status:** Pure planner source and contract authored. Atomic reservations, composite durable transfer, full runtime integration and all verification remain incomplete.
+
+
+## 15. OD-066 — waiting-room lobby capacity versus match capacity
+
+| ID | Approved decision | Exact approved scope | Remaining parameters / implementation boundary | Status |
+|---|---|---|---|---|
+| OD-066 | Separate social lobby capacity from match roster capacity | Waiting-room/social staging lobbies support a minimum of 1 player and a maximum of 24 players. A lobby is a social staging area where players group with friends and meet other players before entering a public match. Match start still requires at least 2 total players: one human Threat Controller and at least one Survivor. The permanent 12-player match maximum is owner-approved under OD-060, with exactly one human Threat Controller and up to 11 Survivors. A queued group larger than 12 remains intact and is deferred; it must never be split across matches. | Matchmaking targets 12 players with an approximately 30-second fill window; if fewer are available at expiry, start any valid roster of at least 2, including 1v1. The permanent role composition is exactly 1 Threat Controller + 1–11 Survivors, with a 12-player total cap. Lobby capacity does not imply that a 13–24 player group can start a 12-player match. Such a group can remain in the social lobby/queue until a compatible approved match capacity exists. | Approved |
+
+**Owner clarification:** Project Owner, 27 December 2026 (explicit multiplayer owner clarification in the active conversation history).  
+**Rationale:** Social staging and match admission serve different purposes. A large party must be allowed to gather without forcing the match roster to exceed its configured ceiling or fragmenting the party.  
+**Affected authorities:** MultiplayerConfig, LobbyPolicy, LobbyService, WaitingRoomServer, MatchmakingAllocator, MatchmakingQueueRepository, MatchmakingQueueService, MatchBackend and Implementation Traceability Matrix.  
+**Rejected behavior:** setting lobby capacity equal to match capacity; rejecting a social lobby because it exceeds the current match ceiling; splitting an oversized queued party into multiple matches; treating a one-player lobby as a startable match.  
+**Implementation status:** Config and LobbyPolicy separation authored; local queue allows 1–24 player groups; allocator defers groups larger than the configured match maximum. Automated and runtime verification remain incomplete.
