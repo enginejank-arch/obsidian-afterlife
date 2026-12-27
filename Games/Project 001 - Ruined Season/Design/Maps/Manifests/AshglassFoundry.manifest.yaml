@@ -165,3 +165,20 @@ compatibility:
   currentRuntimePinsMapVersion: false
   currentEscapeIsPerPlayer: false
   manifestCompilerImplemented: false
+
+
+fallbackPaths:
+  - pathId: AF_FURNACE_STABILIZE_FALLBACK
+    type: guaranteed-alternate-source
+    objectiveId: AF_STABILIZE_FURNACE
+    sourceRegionId: AF_PUMP_COOLING_PLANT
+    requiredItemIds: [ITEM_ELECTRICAL_COMPONENT, ITEM_REPAIR_KIT]
+    deterministic: true
+    quantityAndInteraction: TBD
+  - pathId: AF_ROUTE_CLEAR_FALLBACK
+    type: alternate-server-authored-clearance-interaction
+    objectiveId: AF_CLEAR_SHIPPING_ROUTE
+    sourceRegionId: AF_MAINTENANCE_TUNNEL
+    requiredItemIds: [ITEM_REPAIR_KIT, ITEM_METAL]
+    deterministic: true
+    quantityAndInteraction: TBD
