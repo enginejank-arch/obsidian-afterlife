@@ -1490,3 +1490,7 @@ This closes the root/nested pair classification and the three checked navigation
 
 ### Remaining gates
 The full 564-Markdown canonical-root content/metadata/link/embed audit remains open. Local Obsidian configuration, plugin state, canvases, ignored/untracked attachments and direct sync status remain unverified. No runtime code, test pipeline, Studio execution, playtest, publishing or deployment was performed. No independent agents were deployed; the work used bounded review lanes with a single canonical writer.
+
+
+### Art-direction follow-through — 27 December 2026
+The Wave 26 provenance correction was propagated to 25 current-facing Art/UI/Research/API/Product/Asset documents, including the Art index. The legacy AFTERLIFE v1.0 Bible remains preserved as historical reference; no Ruined Season art-direction approval was created. A GitHub content search still returns preserved mirror/history records and stale search-index matches, so search-result count is not a count of current unresolved files. The current root-facing references were individually inspected and corrected where they asserted current approval.
