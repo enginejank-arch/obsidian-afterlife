@@ -48,9 +48,15 @@ function ThreatAbilityService.new(dependencies: any)
 	return self
 end
 
+local function controllerOwnsMatch(roleService: any, player: Player, matchId: string): boolean
+	local assignments = roleService:GetAssignments(matchId)
+	local assignment = assignments and assignments[player.UserId]
+	return assignment ~= nil and assignment.Role == "Threat"
+end
+
 function ThreatAbilityService:InitializeMatch(matchId: string, mapId: string, controller: Player)
 	if self._destroyed or typeof(controller) ~= "Instance" or not controller:IsA("Player")
-		or controller.Parent ~= self._players or not self._roles:IsThreat(controller) then return false, "ControllerNotAuthorized" end
+		or controller.Parent ~= self._players or not controllerOwnsMatch(self._roles, controller, matchId) then return false, "ControllerNotAuthorized" end
 	local definition = MapCatalog.Get(mapId)
 	if definition == nil or definition.ControllerMode ~= "EmbodiedHunter" then return false, "NotEmbodiedHunterMap" end
 	local context, reason = self._mapLoader:GetMapContext(matchId)
