@@ -132,3 +132,8 @@ The current RoleService source already selects one Threat from the full final ro
 **Critical integration gap:** current MatchBackend/MatchCoordinator transfer one locked LobbyId and one roster. Combining multiple independent parties in one match requires an explicit atomic reservation service and versioned composite transfer record with per-source-group identity/revision and per-player transfer state. Do not silently change the legacy single-LobbyId record or introduce dual writers. MatchPlace composition remains incomplete.
 
 **Verification:** planner source and contracts are committed on a feature branch only. No Luau parser/type checker, automated test, Roblox Studio, live server, teleport, DataStore or human playtest was run. OD-059 remains closed.
+
+
+## OD-066 capacity separation update — 27 December 2026
+
+MultiplayerConfig now has separate 1–24 lobby capacity and 2–12 provisional match roster fields. LobbyPolicy validates 1–24 social groups, permits a solo to queue, requires at least two to start, and rejects match starts above the provisional 12-player maximum. LobbyService accepts 1–24 group snapshots for queueing but refuses to lock a group larger than current match capacity; MatchmakingAllocator defers it intact. This is not an approval of a permanent 12-player match maximum.
