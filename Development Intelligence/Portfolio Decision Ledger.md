@@ -114,9 +114,9 @@ The Project 001 register lists the following as **canonical decisions to carry f
 
 The 5–9 player proposal and the 8–12 / exactly-one-threat proposal remain preserved historical alternatives. OD-064 now approves a different requirement: every V1 map must support one Survivor plus one human controller. OD-060 remains Pending only for the larger population envelope, role distribution beyond the minimum and any additional simultaneous controller count. The 5–9 and 8–12 proposals are not relabelled “owner denied” because no explicit owner-denial event or rationale was recorded.
 
-### Pending owner decisions
+### Owner decision status
 
-The consolidated Project 001 owner-decision brief contains **64 decision IDs (OD-001 through OD-064)**. Current status is **62 Pending / 2 Approved / 0 Rejected**. OD-063 approves the five-map/two-pillar V1 content scope. OD-064 approves the minimum start of one Survivor plus one human-controlled controller on every map. OD-060 remains Pending for larger population size, maximum role distribution and any additional simultaneous controller count. The remaining decisions cover durable transfer-record ownership, profile leases, partial arrivals, shutdown, survivor/threat outcomes, escape, gameplay policy, monetization, analytics, asset budgets and release/playtest authorization.
+The consolidated Project 001 owner-decision brief contains **64 decision IDs (OD-001 through OD-064)**. Current status is **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves a two-player minimum (one Survivor plus one human-controlled Threat Controller) and requires scaling to larger populations; maximum population, role ratio and additional-controller policy remain parameters to define. OD-061 approves the adapted Ruined Season Art Direction Bible as governing authority. OD-062 approves separation of reusable material standards from Ruined Season-specific palette/mapping. OD-063/OD-064 approve the five-map/two-pillar V1 scope and the one-Survivor/one-controller minimum on every map.
 
 **Canonical sources:**
 - [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]]
@@ -150,4 +150,15 @@ The previous summary incorrectly described the 5–9 proposal as superseded by a
 - Canonical details: [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]], [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]].
 - These are game-specific product decisions, not portfolio-wide defaults. A future game must make its own choices.
 
-**Current Project 001 decision status:** 62 Pending / 2 Approved / 0 Rejected.
+**Current Project 001 decision status:** 0 Pending / 64 Approved / 0 Rejected.
+
+
+### OD-060 through OD-062 — Project 001 owner approvals (27 December 2026)
+
+- **OD-060 — Approved, Project 001 only:** every map supports a match starting with exactly two players: one Survivor and one human-controlled Threat Controller (monster or disaster). The match must scale up with more players. Maximum population, Survivor-to-controller ratio, additional human Threat Controller support and exact scaling rules remain unspecified. This does not imply AI takeover or multi-threat play.
+- **OD-061 — Approved, Project 001 only:** adapt the historical AFTERLIFE Art Direction Bible into the governing Ruined Season Art Direction Bible, preserving useful foundations and provenance while revising game-specific direction. [[Art/Ruined Season Art Direction Bible]] is canonical; the old source remains historical.
+- **OD-062 — Approved:** separate reusable portfolio-wide material surface/damage-state standards from Ruined Season-specific palette and mapping. Canonical records: [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The former mixed-scope file remains a compatibility/provenance index.
+
+These approvals are Ruined Season-specific where stated; they do not silently impose the game's palette or match structure on future projects. Remaining TBD values are parameters, not pending approval of the stated direction.
+
+**Current Project 001 decision status:** 0 Pending / 64 Approved / 0 Rejected.
