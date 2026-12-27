@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
-<title id="title">AFTERLIFE — Warden lunge telegraph</title><desc id="desc">A stylized Warden silhouette compresses, commits into a lunge, then recovers. Illustrative timing only.</desc>
+<title id="title">Ruined Season — Warden lunge telegraph</title><desc id="desc">A stylized Warden silhouette compresses, commits into a lunge, then recovers. Illustrative timing only.</desc>
 <style>
 .bg{fill:#10151b}.ground{stroke:#52616a;stroke-width:2}.figure{fill:#c5d0ce;stroke:#e3ece7;stroke-width:3;stroke-linejoin:round}.shadow{fill:#070a0d;opacity:.7}.tell{fill:none;stroke:#e4b66a;stroke-width:4;stroke-linecap:round;stroke-dasharray:8 9;opacity:0;animation:warn 3.6s infinite}.body{transform-box:fill-box;transform-origin:50% 90%;animation:body 3.6s infinite}.arm{transform-box:fill-box;transform-origin:15% 15%;animation:arm 3.6s infinite}.phase{font: bold 14px sans-serif;fill:#e4b66a;letter-spacing:2px}
 @keyframes warn{0%,8%,66%,100%{opacity:0}12%,27%{opacity:1}30%,62%{opacity:.25}}
