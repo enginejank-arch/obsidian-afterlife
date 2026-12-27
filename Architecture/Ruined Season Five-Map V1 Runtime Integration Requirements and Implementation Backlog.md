@@ -208,3 +208,11 @@ No tests, Studio/runtime execution, asset import, publishing or playtesting were
 See [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]]. This is a separate social-lobby/matchmaking workstream and must be reconciled with the existing five-map runtime backlog. Social lobby capacity is 1–24; standard match capacity is 2–12, with exactly one human Threat Controller and 1–11 Survivors. Matchmaking targets 12 players over an approximately 30-second fill window, launches a valid full roster immediately, and may launch a valid underfilled roster when the window expires. Party integrity is mandatory. The five stable MapIds must be served by one shared catalog and validated consistently through voting, reservation, arrival, role context, map loading and objectives.
 
 **Execution boundary:** Architecture only. No source modules, client UI, Studio/runtime tests, publishing or deployment were changed/performed in this documentation pass. 
+
+## Source implementation increment 01 — 27 December 2026
+
+A working source branch now exists in the authoritative vault repository: [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation), head `c6420349a4a9796319f1d829c6c02d9a6ec99041`.
+
+Implemented: shared five-map catalog; five-map LobbyPolicy/LobbyService/MapVoteService/MatchService/ObjectiveService/RoleService validation; all-five map vote tally/tie resolution; five proposed objective/region manifests; 21 proposed threat ability/counterplay records; and a MapLoader split between embodied hunter starts and controller-only disaster anchors with HazardRegions. MapLoader rejects all manifests until runtime readiness and version pins are explicitly supplied.
+
+Still required: validate exact marker/folder projections against the final MapLoader contract; implement MapManifestCompiler and immutable MatchContext; author and import all five actual map models; add trusted interaction/resource/shelter adapters; implement ThreatService and MapHazardService effect ownership; implement individual extraction; wire controller UI and MatchPlace lifecycle; then run parser, automated, Studio and real 1v1 tests. No runtime-ready claim is made.
