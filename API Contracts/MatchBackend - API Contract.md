@@ -589,3 +589,8 @@ Current source stores one transfer record per LobbyId in AFTERLIFE_MatchTransfer
 Additional source gaps: no schema migration dispatch, MapVersion/content hash, immutable attempt history, durable retry owner fencing, global pending-record index, or explicit terminal per-player transfer states. TeleportInitFailed correlation is process-local through _activeByUserId. RetryLimitReached can leave other participants unresolved. A post-TeleportAsync persistence failure can also leave LaunchRequested ambiguous.
 
 Target design requires a safe transport invocation journal, durable startup reconciliation, per-player transfer ledger, owner/generation-fenced leases, and explicit partial/retry-exhaustion/operator-resolution policies. Preserve the current record schema until migration is approved; do not invent a timeout recovery.
+
+
+## Owner-approved transfer policy — OD-001–OD-007 — 27 December 2026
+
+MatchBackend is the sole public transfer-persistence facade; MatchRecordRepository is its private sole durable writer. Phase A preserves the existing AFTERLIFE_MatchTransfers_v1 store, L_<LobbyId> key and caller behavior, with no dual writer or unapproved migration. LaunchUnknown is never NotLaunched without authoritative evidence; duplicate whole-group relaunch is prohibited. Preserve the exact intended roster; retry only the exact current PlayerTransferAttemptId with definitive eligible failure evidence; retain unresolved records. Exact facade tuples, schema migration and source implementation remain open. Numeric retry/retention values remain TBD.
