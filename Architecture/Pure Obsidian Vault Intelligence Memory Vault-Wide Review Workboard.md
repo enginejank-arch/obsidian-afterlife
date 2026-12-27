@@ -1154,3 +1154,8 @@ Reviewed all 18 root-level Markdown paths. Current Vault Home and current master
 ## Wave 119 — client design index alias coverage
 
 Reviewed all ten unlinked AFTERLIFE-named direct children in Design/Client. All ten are explicit compatibility stubs routing to the corresponding Ruined Season client/HUD documents. Added the crosswalk to [[Design/Client/README - Client Experience]] so the folder index accounts for all 20 direct children (10 current Ruined Season documents + 10 preserved aliases). No files deleted or moved.
+
+
+## Wave 120 — Products index alias coverage
+
+Reviewed all seven unlinked AFTERLIFE-named direct children in Products. All seven are compatibility stubs routing to corresponding Ruined Season product records. Added a crosswalk to [[Products/README - Products]] so the index accounts for all 15 direct children (8 current/authority documents + 7 preserved aliases). The current Project 001 Source Code README and import manifest are separate source authority/provenance records; the old imported source README remains historical. No product or source files were changed.
