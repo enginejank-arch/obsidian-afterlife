@@ -516,3 +516,8 @@ The shop is a catalog/purchase surface, not inventory authority. PlayerDataServi
 
 
 The physical Outfitter & Exchange may open the platform-native Roblox Shop overlay in addition to the custom Junction shop panel. The custom panel remains the designed player-facing layer for previews, compatibility and owned/equipped cosmetics; platform purchase prompts/Shop remain native. This is a proposed integration option, not implemented behavior.
+
+
+## Shop implementation status — 27 December 2026
+
+The first software slice is implemented on https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-v1 (draft PR https://github.com/enginejank-arch/Afterlife/pull/5): persistent Shop entry, client category/owned panel, server shop snapshot and equip/unequip boundary. The physical Outfitter & Exchange build and its in-world interaction remain blocked on lobby environment assets, which are absent from the current source repository. Commerce remains hard-disabled pending receipt/profile integrity and approved live products.
