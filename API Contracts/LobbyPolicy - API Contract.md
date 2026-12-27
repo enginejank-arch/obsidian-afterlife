@@ -3,7 +3,7 @@ Ruined Season — LobbyPolicy API Contract
 Module: LobbyPolicy.lua
 System: Multiplayer Foundation
 Version: 1.0
-Status: Proposed contract — implementation pending
+Status: OD-060/OD-064 floor implemented in source; provisional upper envelope and runtime verification remain open
 
 ---
 
@@ -20,19 +20,19 @@ It does not create lobbies, teleport players, assign threat roles, or manage mat
 2. Player Configuration
 
 Setting| Value
-Minimum players required to start| 8
-Preferred match size| 10
-Maximum lobby capacity| 12
-Threat players per match| 1
-Survivor players per match| 7–11
+Minimum players required to start| 2 (one Survivor + one human Threat Controller)
+Preferred match size| 10 (provisional)
+Maximum lobby capacity| 12 (provisional technical ceiling; final maximum TBD)
+Threat players per match| 1 (current runtime behavior; additional-controller policy TBD)
+Survivor players per match| At least 1; upper ratio TBD
 
 Important distinctions:
 
-- A lobby may contain fewer than 8 players while forming.
-- A lobby cannot start a match with fewer than 8 players.
+- A lobby may contain fewer than 2 players while forming.
+- A lobby must be able to start a V1 match with exactly 2 eligible players: one Survivor and one human-controlled Threat Controller.
 - A lobby cannot exceed its configured capacity.
-- Capacity must never exceed 12.
-- Exactly one threat is assigned after the roster is locked.
+- The source currently retains a provisional 12-player ceiling; final maximum and role ratios remain TBD.
+- Current runtime assigns one Threat Controller after the roster is locked; additional-controller policy remains TBD.
 
 ---
 
@@ -40,11 +40,11 @@ Important distinctions:
 
 The module must expose:
 
-- "MIN_PLAYERS = 8"
-- "PREFERRED_PLAYERS = 10"
-- "MAX_PLAYERS = 12"
-- "MIN_CAPACITY = 8"
-- "MAX_CAPACITY = 12"
+- "MIN_PLAYERS = 2"
+- "PREFERRED_PLAYERS = 10" (provisional)
+- "MAX_PLAYERS = 12" (provisional technical ceiling)
+- "MIN_CAPACITY = 2"
+- "MAX_CAPACITY = 12" (provisional technical ceiling)
 
 These values must be centralized rather than duplicated across modules.
 
@@ -55,7 +55,7 @@ These values must be centralized rather than duplicated across modules.
 Only these settings are accepted:
 
 Field| Type| Rules
-Capacity| Number| Integer from 8 through 12
+Capacity| Number| Integer from 2 through the configured provisional ceiling (currently 12)
 Privacy| String| "Public" or "Private"
 
 Validation must reject:
@@ -64,7 +64,7 @@ Validation must reject:
 - Unknown fields.
 - Invalid data types.
 - Fractional capacities.
-- Capacities below 8 or above 12.
+- Capacities below 2 or above the configured provisional ceiling.
 - Unsupported privacy values.
 - Malformed settings tables.
 
@@ -101,7 +101,7 @@ Returns:
 
 "ValidateCapacity(capacity)"
 
-Checks that capacity is an integer between 8 and 12.
+Checks that capacity is an integer between 2 and the configured provisional ceiling.
 
 Returns:
 
@@ -148,7 +148,7 @@ Checks:
 
 - Lobby exists.
 - Lobby state is Open.
-- Player count is at least 8.
+- Player count is at least 2 and includes one Survivor plus one human-controlled Threat Controller.
 - Player count does not exceed capacity.
 - Player count does not exceed 12.
 - Host is a current member.
@@ -194,10 +194,10 @@ It should remain a small, independently testable rules module.
 
 Before approval, test:
 
-- Capacity 8: accepted.
-- Capacity 10: accepted.
-- Capacity 12: accepted.
-- Capacity 7: rejected.
+- Capacity 2: accepted.
+- Capacity 10: accepted (provisional).
+- Capacity 12: accepted (provisional ceiling).
+- Capacity 1: rejected.
 - Capacity 13: rejected.
 - Fractional capacity: rejected.
 - Public privacy: accepted.
@@ -205,7 +205,7 @@ Before approval, test:
 - Unsupported privacy: rejected.
 - Unknown settings field: rejected.
 - Open lobby with 7 players: cannot start.
-- Open lobby with 8 players: may start if all other conditions pass.
+- Open lobby with exactly 2 eligible players (one Survivor + one human Threat Controller): may start if all other conditions pass.
 - Lobby exceeding capacity: rejected.
 - Invalid host membership: rejected.
 - Empty Open lobby: rejected.
