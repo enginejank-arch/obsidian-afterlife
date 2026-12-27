@@ -507,3 +507,8 @@ A temporary move of the shared material/damage-state library was reverted after 
 ## Wave 39 — naming migration follow-through — 27 December 2026
 
 Canonical API contract titles and current Project 001 architecture/design/research titles were normalized to Ruined Season. Legacy compatibility stubs, source provenance and persistent AFTERLIFE DataStore identifiers remain unchanged. The mixed-scope material library remains deferred pending ownership classification. No runtime code or gameplay policy changed.
+
+
+## Wave 40 — migrated architecture/research navigation validation
+
+Nine terminology-migrated Project 001 architecture/design/research documents passed 18 wiki-link checks: 6 exact paths, 12 unique-basename resolutions and zero unresolved/ambiguous targets. Full-corpus links, anchors, external URLs and local Obsidian structures remain open.
