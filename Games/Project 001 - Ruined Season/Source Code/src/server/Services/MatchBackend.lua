@@ -490,7 +490,7 @@ function MatchBackend:RecordCompositeDefinitiveFailure(
 		return if success then nextRecord else previous
 	end)
 	if updated == nil then return false, writeReason or "Pending" end
-	if transitionReason ~= nil and transitionReason ~= "ArrivalWins" then
+	if transitionReason ~= nil and transitionReason ~= "ArrivalWins" and transitionReason ~= "AlreadyApplied" then
 		return false, transitionReason
 	end
 	local active = self._activeByUserId[userId]
