@@ -701,9 +701,9 @@ The owner has now approved OD-001 through OD-064. Current Project 001 decision s
 **Documentation migration completed in this update:** owner register, portfolio decision crosswalk, dashboard, art index, adapted Art Direction Bible, shared material standards, Ruined Season material mapping and legacy compatibility index. Existing visual/product briefs are being reconciled to cite the new governing authority; their individual concepts remain proposals unless separately approved. No art assets, runtime code, tests, Studio execution, deployment or human playtesting were performed.
 
 
-## Wave 128 — owner-decision and 1v1 source status
+## Wave 128 — historical owner-decision and 1v1 source status (superseded 27 December 2026)
 
-Current reconciled owner status: **62 Pending / 2 Approved / 0 Rejected**. OD-063/OD-064 are the only approved decisions; OD-060/061/062 remain pending. A conflicting 0/64 amendment has been marked unverified, not adopted as approval evidence.
+At the time of this source review, the owner register snapshot showed **62 Pending / 2 Approved / 0 Rejected**. The subsequent explicit owner approvals of OD-001 through OD-064 supersede that approval-status statement; the runtime source findings below remain a separate implementation audit.
 
 Runtime source review confirms the 1+1 requirement is not implemented: LobbyPolicy.MIN_PLAYERS=8, MultiplayerConfig.MinimumPlayers=8, and LobbyService.StartLobby requires at least eight members. This is a P0 admission blocker. No source code was modified.
 
@@ -711,3 +711,15 @@ Runtime source review confirms the 1+1 requirement is not implemented: LobbyPoli
 ## Wave 130 — runtime source audit
 
 All 21 tracked runtime Lua/Luau modules were fetched and statically reviewed at bounded level. See [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]]. OD-064 1+1 and OD-063 five-map requirements remain blocked in runtime. MatchPlace composition, profile lease fencing, durable match records, results/rewards/returns remain incomplete. Monetization receipt code exists, but catalog remains empty. No code or tests changed.
+
+
+## Wave 129 — final owner-decision and art-authority reconciliation — 27 December 2026
+
+The latest owner decision state is **0 Pending / 64 Approved / 0 Rejected**. This is the current status and supersedes the historical pending counts in Waves 44, 128 and earlier snapshots.
+
+- OD-060 approves the exact two-player start floor (one Survivor and one human-controlled map Threat Controller) and requires scaling to larger populations. Maximum population, Survivor/controller ratio, additional human-controller policy and exact scaling rules remain unspecified; AI takeover and multi-threat play are not implied.
+- OD-061 approves [[Art/Ruined Season Art Direction Bible]] as the governing visual authority, adapted from the preserved historical AFTERLIFE Bible.
+- OD-062 approves the split between [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The former mixed-scope path remains a compatibility/provenance index.
+- The Art README, Shared Systems README, owner register, decision ledger, design reconciliation, decisions/risks, backlog, release-readiness record, API configuration/lobby contracts and affected visual/product briefs now reference the updated authority and requirements.
+
+The implementation finding in Wave 128 remains valid as of that audit: the source baseline still enforced an 8-player minimum and did not implement the approved two-player start. No runtime source changes or tests were made in this documentation migration. V1 remains incomplete, not release-ready, and human playtesting remains closed.
