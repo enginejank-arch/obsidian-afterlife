@@ -40,3 +40,8 @@ The root-level Game Design and Project Overview subject documents remain canonic
 ## Proposed experience design
 - [[Games/Project 001 - Ruined Season/Design/Experience Loop, Match Rhythm and Replayability Proposal]] — match journey, decision rhythm, Survivor/controller decision economies, map encounter grammar, optional objectives, replayability and validation questions. Proposed only; exact win conditions, player counts, durations, progression and economy remain with their canonical authorities.
 - [[Development Intelligence/Future Game Design and Production Blueprint]] — portfolio-wide design and production method; not a Project 001 requirement.
+
+## Experience expansion proposal
+
+- [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]] — proposed player journey, distinct five-map threat grammar, controller fairness, solo-valid objectives, replayability, progression, social/creator affordances, accessibility and test hypotheses. Proposal only; owner decisions remain controlling.
+- [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — supporting market, design, telemetry and technical-readiness synthesis.
