@@ -1,7 +1,7 @@
 # Ruined Season — December 26 Source Re-Audit and V1 Design Handoff
 
 **Date:** 2026-12-26  
-**Lifecycle:** Historical checkpoint; its recorded heads are not current. Use [[Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register]] and [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] for current baselines and architecture authority.  
+**Lifecycle:** Historical checkpoint; its recorded heads are not current. Use [[Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register]] and [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]] for current baselines and architecture authority.  
 **Repositories:** `enginejank-arch/obsidian-afterlife` and `enginejank-arch/Afterlife`  
 **Mode:** GitHub-backed Obsidian vault and static source review.  
 **Boundary:** No tests, implementation, Studio/runtime execution, publishing, deployment or human playtesting.
