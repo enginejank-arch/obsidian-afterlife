@@ -68,3 +68,11 @@ Ruined Season may contribute lessons to [[Development Intelligence/Transferabili
 - [[Art/Ruined Season Art Direction Bible]] — governing Ruined Season visual identity and art-production constraints (OD-061, approved 27 December 2026).
 - [[Art/Ruined Season Material Palette and Damage-State Mapping]] — five-map material and surface mapping.
 - [[Shared Systems/Material Surface and Damage-State Standards]] — reusable portfolio-wide material standards.
+
+
+## Multiplayer social and continuation requirements
+
+- [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]] — owner-approved OD-067/OD-068 party queue, public-match fill/backfill and post-match continuation design.
+- [[API Contracts/PartyService - API Contract]] — party membership and placement freeze.
+- [[API Contracts/PartyMatchmakingService - API Contract]] — durable cross-server queue and atomic match placement.
+- [[API Contracts/MatchContinuationService - API Contract]] — per-player rematch and regrouping choices.

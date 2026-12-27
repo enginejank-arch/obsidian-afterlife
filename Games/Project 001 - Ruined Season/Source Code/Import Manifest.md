@@ -189,3 +189,14 @@ The original import table above remains immutable provenance. The following sour
 **Current source inventory after this delta:** 58 Lua/Luau files (22 runtime modules, 36 prototypes), 3 JSON metadata files. The 57/57 import-hash statement above refers only to the original import baseline; the new repository is a canonical post-import addition.
 
 **Verification boundary:** blob hashes are current for the listed delta at the time of this update. They do not establish Luau syntax validity, runtime correctness, Roblox Studio integration or production readiness.
+
+
+## Post-baseline canonical source delta — OD-067 — 27 December 2026
+
+| Current canonical path | Blob SHA | Class / change |
+|---|---|---|
+| src/server/Services/PartyMatchmakingPolicy.lua | 5b56a4061770182484afe50a48a6f1b582e5b798 | New runtime-mapped pure policy kernel; atomic party and public-match capacity eligibility |
+
+**Current source inventory after this delta:** 59 Lua/Luau files (23 runtime modules, 36 prototypes), 3 JSON metadata files. This module is a post-import addition and has no historical import hash.
+
+**Verification boundary:** the blob SHA records source identity only. Luau parser/type validation, automated tests, PartyMatchmakingService integration, cross-server queue tests, Roblox Studio and live multi-server verification remain outstanding.

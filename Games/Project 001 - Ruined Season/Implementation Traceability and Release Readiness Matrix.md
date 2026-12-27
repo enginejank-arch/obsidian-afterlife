@@ -269,3 +269,23 @@ Automated tests, Luau parsing/type validation, end-to-end lobby-to-match integra
 | Exactly one Monster or Disaster controller | RoleService and map threat-role mapping | Existing assignment model; end-to-end verification open | Static inspection |
 | All other match players are Survivors | RoleService | Existing assignment model; boundary tests open | Static inspection |
 | Maximum composition 1 threat + 11 Survivors | MatchMaximumPlayers=12 plus single-threat role assignment | Requirements aligned in source branch | Automated tests and Studio verification outstanding |
+
+
+## OD-067/OD-068 party matchmaking and session continuity traceability — 27 December 2026
+
+| Requirement | Canonical artifact/source | Status | Verification |
+|---|---|---|---|
+| Party size 2–3, atomic membership | PartyService contract; Party-Aware Matchmaking design | Contracted; runtime PartyService absent | Design/static inspection |
+| Whole-party public-match fill | PartyMatchmakingPolicy.lua | Pure eligibility kernel authored | Static inspection only |
+| 3-player party fills 9/12 match | PartyMatchmakingPolicy.CanAcceptParty | Expected by policy; automated boundary test not run | Static inspection only |
+| Party does not split when capacity is insufficient | PartyMatchmakingPolicy.lua and PartyMatchmakingService contract | Policy rejects PartyDoesNotFit; durable queue behavior pending | Static inspection only |
+| Active public-match backfill | PartyMatchmakingService and MatchAdmissionService contracts | Not implemented; BackfillOpen must remain false until phase policy exists | Not runtime-verified |
+| Cross-server durable queue and atomic claims | PartyMatchmakingService contract | Not implemented | Not tested |
+| Per-player post-match continuation choices | MatchContinuationService contract | Not implemented | Not tested |
+| 5+3 opted-in cohort regrouping | MatchContinuationService contract and architecture design | Designed; orchestration not implemented | Not tested |
+| Fresh Threat assignment and new MatchId | MatchContinuationService / RoleService integration requirement | Contracted; integration pending | Not tested |
+| Independent original result/reward/return obligations | MatchResultsRepository | Existing P0-E implementation gap remains | Not tested |
+
+**Source branch:** feat/od-067-party-matchmaking-continuity-2026-12-27.
+
+The pure policy kernel is not a matchmaking service. Full acceptance requires durable cross-server party/queue/placement ownership, atomic roster claims, admission and backfill integration, continuation orchestration, and tests. No production-readiness claim is made.

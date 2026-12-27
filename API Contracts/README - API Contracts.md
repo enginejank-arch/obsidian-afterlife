@@ -12,6 +12,9 @@ Architecture explains service composition and lifecycle; this index points to th
 - [[API Contracts/WaitingRoomServer - API Contract]]
 - [[API Contracts/MapVoteService - API Contract]]
 - [[API Contracts/PingService - API Contract]]
+- [[API Contracts/PartyService - API Contract]]
+- [[API Contracts/PartyMatchmakingPolicy - API Contract]]
+- [[API Contracts/PartyMatchmakingService - API Contract]]
 
 ## 2. Match admission, runtime and transfer
 - [[API Contracts/MatchCoordinator - API Contract]]
@@ -51,6 +54,7 @@ Architecture explains service composition and lifecycle; this index points to th
 - [[API Contracts/MatchResults and ReturnToHub - API Contract]]
 - [[API Contracts/MatchResultsRepository - API Contract]]
 - [[API Contracts/RewardService - API Contract]]
+- [[API Contracts/MatchContinuationService - API Contract]]
 - [[API Contracts/RewardOutboxRepository and Dispatcher - API Contract]] — future non-authoritative materialization only; MatchResultsRepository is the V1 durable grant authority.
 
 ## 6. Client, remotes and trust
@@ -81,7 +85,7 @@ API contracts are part of the Obsidian knowledge vault, not a substitute for the
 
 ## Canonical inventory and compatibility paths
 
-- [[API Contracts/Ruined Season API Contract Inventory and Reconciliation Ledger]] is the document-level register for all 41 canonical contracts and addenda in this folder.
+- [[API Contracts/Ruined Season API Contract Inventory and Reconciliation Ledger]] is the document-level register for all 45 canonical contracts and addenda in this folder.
 - [[API Contracts/Legacy Compatibility Index]] lists the five former AFTERLIFE/double-period paths and their canonical contract destinations.
 - Four legacy double-period filenames are moved compatibility stubs only: `MatchBackend - API Contract..md`, `MatchService - API Contract..md`, `ObjectiveService - API Contract..md` and `RoleService - API Contract..md`. They preserve backlinks; edit the canonical filenames linked above, not the stubs.
 

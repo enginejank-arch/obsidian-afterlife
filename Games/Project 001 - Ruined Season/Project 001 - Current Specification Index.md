@@ -74,3 +74,11 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - [[Art/Ruined Season Art Direction Bible]] — current governing visual authority (OD-061).
 - [[Art/Ruined Season Material Palette and Damage-State Mapping]] — Ruined Season five-map palette/material mapping (OD-062).
 - [[Shared Systems/Material Surface and Damage-State Standards]] — reusable shared standards (OD-062).
+
+
+## Multiplayer social flow and replayability
+
+- [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]] — OD-067/OD-068 public lobby, 2–3 player parties, public-match fill/backfill and post-match continuation requirements.
+- [[API Contracts/PartyService - API Contract]]
+- [[API Contracts/PartyMatchmakingService - API Contract]]
+- [[API Contracts/MatchContinuationService - API Contract]]

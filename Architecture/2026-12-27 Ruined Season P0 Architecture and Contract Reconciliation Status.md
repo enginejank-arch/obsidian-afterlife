@@ -2,7 +2,7 @@
 
 **Date:** 27 December 2026  
 **Status:** Owner-policy crosswalk updated; exact API contract/source reconciliation remains in progress.  
-**Authority:** Canonical Project 001 owner register (OD-001–OD-064), direct GitHub access to the canonical Obsidian vault root.  
+**Authority:** Canonical Project 001 owner register (OD-001–OD-068), direct GitHub access to the canonical Obsidian vault root.  
 **Scope:** P0 persistence, transfer, profile lifecycle, result/reward/return, MatchPlace composition, and match admission.
 
 ## 1. Current vault integrity snapshot
@@ -135,3 +135,22 @@ This supersedes earlier status text that described a two-player lobby minimum or
 ## OD-066 population correction — 27 December 2026
 
 The Project Owner has corrected the match ceiling: lobby occupancy remains 1–24, but match admission is 2–12. Every match contains exactly one human-controlled Monster or Disaster threat controller; all remaining participants are Survivors. The maximum composition is 1 threat + 11 Survivors. This supersedes OD-065's inferred MatchMaximumPlayers=24. Canonical MultiplayerConfig now sets MatchMaximumPlayers=12 independently from LobbyMaximumPlayers=24. Static source inspection only; end-to-end role/roster tests remain required.
+
+
+## OD-067/OD-068 party matchmaking and continuation reconciliation — 27 December 2026
+
+The owner has approved atomic 2–3 player parties, public-match fill/backfill when the complete party fits, and explicit per-player post-match continuation/regrouping.
+
+A pure PartyMatchmakingPolicy.lua module has been added on branch feat/od-067-party-matchmaking-continuity-2026-12-27. It is not a global matchmaking implementation. Remaining architecture dependencies are:
+
+1. PartyService with server-authoritative party membership, invitations, revisioning and placement freeze.
+2. Durable cross-server MatchmakingQueueRepository and atomic ticket/roster claims.
+3. PartyMatchmakingService for public candidate discovery, complete-party placement, cancellation and reconciliation.
+4. MatchAdmissionService for immutable placement-token validation and safe Survivor-only backfill.
+5. MatchContinuationService for independent opt-in choices, intact-party continuation, explicit regrouping, fresh role assignment and new MatchIds.
+6. P0-E integration so immutable result/reward/return obligations are finalized and durable before continuation decisions.
+7. End-to-end multi-server race, disconnect, teleport ambiguity, role and return tests.
+
+**Critical safety rule:** do not enable Active-match backfill until the phase policy, late-join state snapshot, privacy boundary, objective/reward accounting and server-authoritative roster mutation are implemented and tested. The policy kernel requires BackfillOpen=true; production source must keep this false for Active matches until that integration exists.
+
+**Verification boundary:** static source inspection only. No Luau parser, automated tests, Roblox Studio, live DataStore/TeleportService or multi-server verification has run.

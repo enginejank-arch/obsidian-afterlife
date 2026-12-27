@@ -65,3 +65,12 @@ OD-060, OD-061 and OD-062 are approved and migrated into the canonical project a
 - OD-060: two-player start (one Survivor + one human-controlled map Threat Controller) on every map, with scaling to larger populations. Exact maximum, role ratio, additional human-controller support and scaling rules remain open parameters; AI takeover and multi-threat play are not implied.
 - OD-061: [[Art/Ruined Season Art Direction Bible]] is the adapted governing art authority; historical AFTERLIFE source retained for provenance.
 - OD-062: [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]] are the split canonical material records.
+
+
+## Owner decision status update — OD-067/OD-068 — 27 December 2026
+
+Current owner register status is **0 Pending / 68 Approved / 0 Rejected**.
+
+- OD-067: friends can queue as atomic parties of 2 or 3 and join Public matches only when the complete party fits; a three-player party can fill a 9/12 match. Active-match backfill is Survivor-only and requires an explicit server-authored phase gate.
+- OD-068: players independently choose rematch, continuation with new players, combined queue, return to public lobby or leave. Opted-in groups can recombine into a fresh match with new role assignment and a new MatchId; premade parties are not silently split or dissolved.
+- See [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]] for the controlling design and implementation boundaries.
