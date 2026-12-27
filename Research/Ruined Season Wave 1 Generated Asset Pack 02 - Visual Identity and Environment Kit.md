@@ -2,7 +2,7 @@
 
 **Created:** 26 December 2026  
 **Status:** Vault-authored visual production briefs; proposals, not owner-approved additions or implemented assets.  
-**Authority:** historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established); visual top-candidate curation; existing map, objective, threat and client contracts.  
+**Authority:** Ruined Season Art Direction Bible v1.0 (governing visual authority under OD-061); visual top-candidate curation; existing map, objective, threat and client contracts.  
 **Scope:** Distinct map identity, Warden silhouette, survivor visual language, navigation landmarks and shelter decompression.
 
 > [!important] Boundary
@@ -247,7 +247,7 @@ P0/P1 are proposed work order labels only; they do not override owner approval o
 
 ## 11. Related vault records
 
-- [[03 - Architecture/Untitled 1]] — pointer to the historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established).
+- [[03 - Architecture/Untitled 1]] — pointer to the Ruined Season Art Direction Bible v1.0 (governing visual authority under OD-061).
 - [[2026-12-26 Ruined Season Visual and Audio Top-Candidate Curation]] — V01–V25 candidate selection and fairness gates.
 - [[Ruined Season Wave 1 Generated Asset Pack 01]] — animation, disaster, objective and escape briefs.
 - [[Ruined Season Threat Ability Catalog and Counterplay Handoff]].
