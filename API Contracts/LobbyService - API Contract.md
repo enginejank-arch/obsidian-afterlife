@@ -1,4 +1,4 @@
-AFTERLIFE — LobbyService API Contract
+Ruined Season — LobbyService API Contract
 
 Module: LobbyService.lua
 System: Multiplayer Foundation
