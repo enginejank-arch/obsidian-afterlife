@@ -650,3 +650,10 @@ The canonical design authority is [[Games/Project 001 - Ruined Season/Design/Map
 - Current complete tree: 1,136 entries / 1,061 blobs; canonical root 704 files / 598 Markdown; nested historical mirror 357 files / 319 Markdown.
 - Created [[Architecture/2026-12-27 Vault Tracked File Inventory.csv]] (1,059 pre-artifact snapshot rows) and [[Architecture/2026-12-27 Markdown Disposition Ledger.csv]] (917 Markdown rows, all explicitly NOT_REVIEWED / UNDECIDED).
 - This converts the remaining corpus review into a trackable per-file process. It does not claim semantic review or cleanup completion.
+
+
+## Wave 115 — disposition tracking
+
+- Markdown disposition ledger: 917 rows; 59 bounded-reviewed, remaining rows unreviewed/undecided at the last ledger update.
+- Non-Markdown disposition ledger: 106 rows at its pre-creation snapshot; six YAML files bounded-reviewed, code/JSON/SVG and the CSV audit artifacts not individually reviewed.
+- See [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] for scope and limits. Ledgers are tracking artifacts, not proof of complete semantic review.
