@@ -226,7 +226,7 @@ Do not invent a new global palette. Final color, roughness, emission and texture
 - [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
 - [[Art/Ruined Season Wave A Individual Model Design Sheets]]
 - [[Art/Ruined Season Wave B Supporting Model Design Sheets]]
-- [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
+- [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Forgotten Valley Emergency Infrastructure and Evacuation Route Model Batch 013]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Interior Modular Prop and Hardware Model Generation Batch 010]]
 - [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]]
