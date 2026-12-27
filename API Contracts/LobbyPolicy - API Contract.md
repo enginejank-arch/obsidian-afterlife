@@ -237,3 +237,42 @@ Ruined Season — Multiplayer Foundation
 Current source signature is LobbyPolicy.CanStart(lobby, readinessPolicy), not CanStart(lobby). The readinessPolicy argument is required and currently accepts only "AllReady"; nil/unknown policy returns ReadinessPolicyRequired. All members must be ready and connected, the roster must meet the minimum and not exceed capacity, and the host must be valid.
 
 MultiplayerConfig currently marks ReadinessPolicyStatus="Provisional". The implementation passes ReadinessPolicy from config, but this is not owner approval. The contract must preserve the provisional status until the owner explicitly approves AllReady or an alternative.
+
+
+---
+
+## OD-065 owner-approved population amendment — 27 December 2026
+
+**Status:** Owner-approved; this section supersedes conflicting population values and examples earlier in this contract.
+
+LobbyPolicy must distinguish waiting-room occupancy from match-start eligibility.
+
+### Lobby occupancy
+
+- `MIN_LOBBY_PLAYERS = 1`
+- `MAX_LOBBY_PLAYERS = 24`
+- `MIN_CAPACITY = 1`
+- `MAX_CAPACITY = 24`
+
+A lobby is a social waiting-room hub. One player may create and occupy it while waiting for friends or other public players. A one-player lobby is structurally valid and may remain Open.
+
+### Match admission
+
+- `MIN_MATCH_PLAYERS = 2`
+- `MAX_MATCH_PLAYERS = 24` (inherited from the maximum originating lobby roster)
+- A match must have at least one Monster or Disaster threat controller and at least one Survivor.
+- One-player lobbies cannot start a match.
+- `CanStart` must use the match minimum, not the lobby occupancy minimum.
+- The roster cannot exceed either the lobby's configured capacity or the 24-player match ceiling.
+
+### Required boundary tests
+
+- Lobby capacity 1: accepted.
+- Lobby capacity 24: accepted.
+- Lobby capacity 0 or 25: rejected.
+- Open lobby with one valid member: structurally valid, cannot start.
+- Open lobby with two eligible members: may start only when role assignment can provide one threat controller and one Survivor and all other start conditions pass.
+- Match roster with fewer than 2 or more than 24: rejected.
+- Lobby roster above its configured capacity: rejected.
+
+The current readiness-policy behavior remains independently provisional; OD-065 does not approve or change readiness policy.
