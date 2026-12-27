@@ -199,3 +199,12 @@ This is a proposed contract clarification, not evidence that the current source 
 ## Wave 37 — canonical API contract title normalization — 27 December 2026
 
 The 41 canonical API contract/addendum documents were checked for project-name consistency. **29 current contract titles** that still began with “AFTERLIFE” were retitled to “Ruined Season”; RoleHistoryStore had already been retitled during the OD-060 source-constraint correction. The remaining canonical contract docs already use Ruined Season or neutral service titles and were left unchanged. All five compatibility stubs (four former double-period paths and the former AFTERLIFE inventory path) remain untouched. Persistent AFTERLIFE DataStore names and other legacy runtime identifiers remain unchanged as compatibility/provenance identifiers. No API behavior or source code changed.
+
+
+## SA-086 — MapVoteService stale timer can finalize a later vote generation
+
+- **Severity:** P1 — lobby integrity / incorrect vote finalization.
+- **Source:** `Games/Project 001 - Ruined Season/Source Code/src/server/Services/MapVoteService.lua` and `WaitingRoomServer.lua`.
+- **Contract:** `MapVoteService - API Contract.md` requires VoteId/VoteRevision and says stale delayed timers must not finalize a newer vote.
+- **Observed source:** StartVote stores no generation ID; WaitingRoomServer schedules a delayed callback that invokes FinalizeVote by LobbyId only. A new vote may replace the state after the old vote is finalized. If the old callback runs late, it can finalize the replacement vote early.
+- **Disposition:** P1 finding; contract describes the required direction, but source is not compliant. Add generation identity to the API, bind each timer to it, reject stale callbacks and test delayed callback ordering. No code change or owner policy decision made.
