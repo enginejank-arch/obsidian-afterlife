@@ -969,3 +969,8 @@ Added [[Development Intelligence/Deep Research - Ruined Season Project Audit Con
 ## Wave 45 — full canonical API contract wiki-link path check
 
 All **41 canonical API contract/addendum documents** were fetched and scanned against the canonical root tree. Their 57 wiki links resolve: 1 exact canonical path and 56 unique-basename resolutions; **zero unresolved or ambiguous targets**. The five compatibility stubs and historical AFTERLIFE inventory alias were not counted as canonical contracts. This is wiki-link path validation only; it does not validate heading/block anchors, Markdown links, external URLs, API semantics, caller signatures or runtime implementation.
+
+
+## Wave 46 — newly surfaced continuation report validation
+
+The current `Development Intelligence/Deep Research - Ruined Season Project Audit Continuation 2026-12-27.md` was inspected. It correctly records 62 pending owner decisions, the current title and source-authority boundaries, and the major P0/P1 runtime gaps. Two incorrect references to SA-083 were corrected to SA-058 (Library visibility boundary) and SA-078 (title authority); SA-083 remains art-direction/material-library governance. The report's seven wiki links all resolve by exact canonical path. Its claims remain documentary/static and do not imply Studio or playtest validation.
