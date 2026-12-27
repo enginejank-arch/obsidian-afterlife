@@ -501,6 +501,30 @@ function MatchBackend:RecordCompositeDefinitiveFailure(
 	return true, nil
 end
 
+function MatchBackend:ReconcileCompositeTransfer(matchId: string)
+	if not self:_isAvailable() then return "Pending", nil, "BackendUnavailable" end
+	if typeof(matchId) ~= "string" or matchId == "" then return "Pending", nil, "InvalidMatchId" end
+	local record, reason = self:_readMatch(matchId)
+	if record == nil then return "Pending", nil, reason or "RecordUnavailable" end
+	local valid, validationReason = CompositeMatchTransfer.Validate(record, matchId)
+	if not valid then return "Pending", nil, validationReason or "MalformedCompositeRecord" end
+	local groups = {}
+	for _, group in ipairs(record.Groups) do
+		table.insert(groups, {
+			GroupId = group.GroupId,
+			LobbyId = group.LobbyId,
+			SourceJobId = group.SourceJobId,
+			State = group.State,
+		})
+	end
+	return record.State, {
+		MatchId = record.MatchId,
+		AllocationId = record.AllocationId,
+		RecordRevision = record.RecordRevision,
+		Groups = groups,
+	}, nil
+end
+
 function MatchBackend:GetCompositeMatchRecord(matchId: string, privateServerId: string)
 	if not self:_isAvailable() then return nil, "BackendUnavailable" end
 	local record, reason = self:_readMatch(matchId)
