@@ -420,3 +420,10 @@ ShopController now has an item detail/preview surface. ShopService forwards only
 Pass purchase completion is now observed on the server. ShopService listens to server-side `PromptGamePassPurchaseFinished`, independently checks `GetPassOwnershipAsync().Owned`, and only then sends `ShopRefresh`. The client does not treat prompt completion as proof of ownership. Roblox documents `MarketplaceService:OpenShop` as requiring `PromptExternalPurchase`; the current StarterPlayerScripts LocalScript is outside a sandboxed container. If script sandboxing is enabled later, the capability must be explicitly granted and Studio-verified.
 
 Latest source branch status should be refreshed against PR #5 before release; no runtime verification is claimed.
+
+
+### Latest shop source head — 27 December 2026
+
+Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/d80d3344b214c071e60790317c44502246df877d. Branch compares 71 commits ahead of main, 0 behind; draft PR #5 reports mergeable=true. The current source includes a client item-detail/preview surface with server-filtered preview metadata, plus server-authoritative pass purchase refresh after `GetPassOwnershipAsync().Owned`. Roblox documents `OpenShop` as requiring `PromptExternalPurchase`; current LocalScript is unsandboxed. No sandbox capability configuration is currently needed, but any future sandboxing change must explicitly grant and verify this capability.
+
+No final preview assets or live products exist. Commerce remains disabled. No runtime, Studio, sandbox-purchase or automated test evidence exists.
