@@ -153,7 +153,7 @@ Priority must consider:
 
 The system must:
 
-- Assign exactly one threat.
+- Assign the human-controlled Threat Controller required for the 1+1 minimum; larger-roster controller count follows the separately approved role policy.
 - Assign all remaining players as survivors.
 - Remove disconnected players before finalization.
 - Prevent duplicate role assignment.
