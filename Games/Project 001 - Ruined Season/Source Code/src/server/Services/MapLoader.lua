@@ -77,9 +77,26 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	if definition == nil then return false, nil, "InvalidMap" end
 	local manifest = MapManifestCatalog.Get(mapId)
 	if manifest == nil or manifest.RuntimeReady ~= true
-		or typeof(manifest.MapVersion) ~= "string" or manifest.MapVersion == ""
-		or typeof(manifest.ObjectiveGraphVersion) ~= "string" or manifest.ObjectiveGraphVersion == "" then
-		return false, nil, "MapManifestNotRuntimeReady"
+		or manifest.MapId ~= mapId
+		or manifest.ThreatRole ~= definition.ThreatRole
+		or manifest.ControllerMode ~= definition.ControllerMode then
+		return false, nil, "MapManifestCatalogMismatch"
+	end
+	for _, versionField in ipairs({
+		"MapVersion",
+		"ContentRevision",
+		"ObjectiveGraphVersion",
+		"ItemCatalogVersion",
+		"ResourceNodeSetVersion",
+		"RecipeCatalogVersion",
+		"ShelterRegionSetVersion",
+		"ThreatAbilityCatalogVersion",
+		"AccessibilityProfileVersion",
+	}) do
+		local version = manifest[versionField]
+		if typeof(version) ~= "string" or version == "" then
+			return false, nil, "MapManifestNotRuntimeReady"
+		end
 	end
 	local suffix = safeMatchSuffix(matchId)
 	if suffix == nil then return false, nil, "InvalidMatchId" end
@@ -163,7 +180,14 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		MapId = mapId,
 		MapCatalogVersion = definition.CatalogVersion,
 		MapVersion = manifest.MapVersion,
+		ContentRevision = manifest.ContentRevision,
 		ObjectiveGraphVersion = manifest.ObjectiveGraphVersion,
+		ItemCatalogVersion = manifest.ItemCatalogVersion,
+		ResourceNodeSetVersion = manifest.ResourceNodeSetVersion,
+		RecipeCatalogVersion = manifest.RecipeCatalogVersion,
+		ShelterRegionSetVersion = manifest.ShelterRegionSetVersion,
+		ThreatAbilityCatalogVersion = manifest.ThreatAbilityCatalogVersion,
+		AccessibilityProfileVersion = manifest.AccessibilityProfileVersion,
 		ThreatRole = definition.ThreatRole,
 		Pillar = definition.Pillar,
 		ControllerMode = definition.ControllerMode,
