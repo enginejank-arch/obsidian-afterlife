@@ -19,7 +19,7 @@ It does not own local lobby membership, party membership, match results/rewards,
 - GetTicket(ticketId) — returns caller-authorized ticket state.
 - FindCandidates(ticketId) — discovers compatible public matches and returns candidates in the mandatory population-first tier order below.
 - ClaimPlacement(ticketId, matchId, expectedTicketRevision, expectedMatchRevision) — atomically claims the complete unit, role and capacity.
-- AssembleQueuedMatch(candidateTicketIds) — creates a new match only from exactly one solo ThreatController ticket plus at least one Survivor ticket/group, with no more than 12 total players.
+- AssembleQueuedMatch(candidateTicketIds) — service-level operation; creates a new match only from exactly one solo ThreatController ticket plus at least one Survivor ticket/group, with no more than 12 total players. It must call the pure PartyMatchmakingPolicy.BuildNewMatchComposition helper and must not commit tickets until the placement transaction is durable.
 - ReconcilePlacement(placementId) — resolves uncertain writes and teleport/admission outcomes by stable operation identity.
 - CompletePlacement(placementId, admittedUserIds) — confirms complete party admission or records recoverable whole-party failure; partial party admission is never success.
 - ReleasePlacement(placementId, reason) — releases stale claims only after authoritative reconciliation.
@@ -95,3 +95,14 @@ Test:
 - old Threat role is not inherited and old result/reward records remain immutable.
 
 No operational queue service, end-to-end test, Luau parser, Studio or live multi-server verification is implied by this contract.
+
+
+## Pure queue composition policy
+
+PartyMatchmakingPolicy exposes:
+- CanAcceptSolo(match, userId) — validates a solo Survivor against an existing public match's available Survivor capacity.
+- GetCandidatePriorityTier(match) — active safe-backfill tier 1; Forming/Open/Preparing tier 2.
+- FindFirstCompatibleMatch(matches, group) — searches tier 1 before tier 2 and preserves provider order within each tier.
+- BuildNewMatchComposition(queueUnits) — validates Solo and Party ticket units, chooses the first eligible solo Threat ticket in provider order, includes complete Survivor units in provider order up to 11 Survivor places, rejects duplicate ticket/user identities and refuses to produce a roster without both roles.
+
+BuildNewMatchComposition is a pure proposal/eligibility function. It does not claim tickets, persist a MatchId, create a reserved server, transfer players or resolve queue fairness. Any group that does not fit remains unselected and queued.
