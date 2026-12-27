@@ -1,15 +1,15 @@
 # Development Portfolio — Unified Knowledge Map
 
 **Purpose:** identify the canonical authority for every portfolio, game, system, production and evidence domain.  
-**Portfolio:** Game Development Portfolio · **Current game:** Project 001 — Ruin Season (formerly Afterlife)  
-**Repositories:** `obsidian-afterlife` (knowledge) · `Afterlife` (Project 001 source)
+**Portfolio:** Game Development Portfolio · **Current game:** Project 001 — Ruined Season (formerly Afterlife)  
+**Authority:** Obsidian vault (knowledge and canonical code) · GitHub vault repository (synchronization/version control)
 
 ## 1. Portfolio hierarchy
 
 - [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]] — portfolio purpose, scope, governance and multi-game operating model.
 - [[Games/README - Game Portfolio]] — registered games and project IDs.
 - [[Shared Systems/README - Shared Systems Registry]] — reusable systems, maturity and adoption.
-- [[AFTERLIFE - Project Dashboard]] — current portfolio and Ruin Season status.
+- [[AFTERLIFE - Project Dashboard]] — current portfolio and Ruined Season status.
 - [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] — canonical naming, provenance and cross-project reuse rules.
 - [[00 - Vault Home]] — ordered navigation.
 
@@ -20,7 +20,7 @@ Use the following precedence:
 2. Portfolio charter for portfolio-wide matters.
 3. Current approved game/system specification.
 4. Canonical system contract and architecture.
-5. Current committed source for implementation presence.
+5. Canonical source code in the Obsidian vault for implementation presence.
 6. Static audits for source/contract reconciliation.
 7. Research, proposals and historical documents as supporting evidence.
 
@@ -48,16 +48,16 @@ Current shared-system registry entries SH-001–SH-007 are governance foundation
 
 ## 4. Game portfolio
 
-### Project 001 — Ruin Season (formerly Afterlife)
-- Project home: [[Games/Project 001 - AFTERLIFE/README - Project 001]].
-- Specification index: [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]].
-- Shared-system adoption: [[Games/Project 001 - AFTERLIFE/Adopted Shared Systems]].
-- Decisions and risks: [[Games/Project 001 - AFTERLIFE/Decisions and Risks]].
+### Project 001 — Ruined Season (formerly Afterlife)
+- Project home: [[Games/Project 001 - Ruined Season/README - Project 001]].
+- Specification index: [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]].
+- Shared-system adoption: [[Games/Project 001 - Ruined Season/Adopted Shared Systems]].
+- Decisions and risks: [[Games/Project 001 - Ruined Season/Decisions and Risks]].
 - Game design: [[02 - Game Design/README - Game Design]].
 - Technical architecture: [[Architecture/README - Architecture]].
 - API contracts: [[API Contracts/README - API Contracts]].
 - Owner decisions: [[Architecture/Design Reconciliation and Owner Decisions]].
-- Source: [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife).
+- Source: [[Games/Project 001 - Ruined Season/Source Code/README]] (canonical vault source).
 - Status: V1 incomplete; consult dashboard and latest source reconciliation.
 
 Future projects are registered under [[Games/README - Game Portfolio]].
@@ -66,7 +66,7 @@ Future projects are registered under [[Games/README - Game Portfolio]].
 
 | Domain | Canonical vault home | Source boundary |
 |---|---|---|
-| Lobby, matchmaking, match lifecycle, transfer | [[Architecture/README - Architecture]], [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] and [[API Contracts/README - API Contracts]] | Project 001 `src/` |
+| Lobby, matchmaking, match lifecycle, transfer | [[Architecture/README - Architecture]], [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] and [[API Contracts/README - API Contracts]] | [[Games/Project 001 - Ruined Season/Source Code/src/]] |
 | Persistence, profile leases, records, rewards | Architecture and API contract indexes | Project 001 `src/` |
 | Inventory, resources, crafting, shelter | API Contracts and current gameplay architecture | Implementation gaps remain |
 | Combat, survivor state, threat, objectives, escape | API Contracts and game design | Implementation gaps remain |
@@ -80,14 +80,14 @@ Future projects are registered under [[Games/README - Game Portfolio]].
 
 ## 6. Production and code
 
-- [[AFTERLIFE - Creative Production & Code Index]] — legacy-named production taxonomy; current game references use Ruin Season.
-- [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] — reusable code, systems, design patterns, research, pipelines and lessons from Ruin Season and future projects.
+- [[AFTERLIFE - Creative Production & Code Index]] — legacy-named production taxonomy; current game references use Ruined Season.
+- [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] — reusable code, systems, design patterns, research, pipelines and lessons from Ruined Season and future projects.
 - [[Art/README - Art and Models]] — models and visual assets.
 - [[Audio/README - Audio Design]] — sound design.
 - [[Design/Client/README - Client Experience]] — UI/HUD and accessibility.
 - [[Products/README - Products]] — candidate products and asset briefs.
-- [[Code/README - Code Vault]] — source-repository implementation/prototype boundary and vault-side code indexes.
-- [Project 001 source](https://github.com/enginejank-arch/Afterlife) — committed implementation.
+- [[Code/README - Code Vault]] — vault-authoritative project code and reusable-code boundary.
+- [[Games/Project 001 - Ruined Season/Source Code/README]] — canonical implementation and prototype source.
 
 ## 7. Research and evidence
 
@@ -121,7 +121,7 @@ When two documents disagree:
 ## Vault canonicalization
 - [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] governs lifecycle labels, filing, duplication and historical preservation.
 - [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]] identifies preserved initial documents and unresolved conflicts.
-- Vault-side Lua/Luau duplicates were removed; [Project 001 runtime source](https://github.com/enginejank-arch/Afterlife/tree/main/src) and [prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes) remain the source locations.
+- The canonical Lua/Luau source has been restored inside the vault at [[Games/Project 001 - Ruined Season/Source Code/README]]. The former game repository is retained as import provenance/derived export target.
 
 
 ## ObsidianMultiSync snapshot and vault-root authority
