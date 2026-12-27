@@ -1,8 +1,7 @@
 --!strict
 -- MatchmakingQueueWorker contract test with deterministic service doubles.
 
-local ServerScriptService = game:GetService("ServerScriptService")
-local WorkerModule = require(ServerScriptService:WaitForChild("RuinedSeasonServices"):WaitForChild("MatchmakingQueueWorker"))
+local WorkerModule = require("../src/server/Services/MatchmakingQueueWorker")
 
 local now = 130
 local tickets = {
