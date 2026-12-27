@@ -1,0 +1,336 @@
+--!strict
+-- RUINED_SEASON | CompositeMatchTransfer
+-- Pure V2 composite transfer schema and monotonic state helpers.
+-- All persistence is owned by MatchRecordRepository through MatchBackend.
+
+local CompositeMatchTransfer = {}
+
+local MATCH_STATES = table.freeze({
+	Prepared = true, Dispatching = true, Partial = true, LaunchUnknown = true,
+	Completed = true, RecoveryRequired = true, Cancelled = true,
+})
+local GROUP_STATES = table.freeze({
+	Pending = true, Claimed = true, Launched = true, LaunchUnknown = true,
+	Completed = true, Failed = true,
+})
+local PLAYER_STATES = table.freeze({
+	Pending = true, TransferClaimed = true, LaunchUnknown = true,
+	ArrivalVerified = true, FailedDefinitive = true,
+})
+
+local function integer(value: any): boolean
+	return typeof(value) == "number" and value == value
+		and value ~= math.huge and value ~= -math.huge and value % 1 == 0
+end
+
+local function textValue(value: any, maxLength: number): boolean
+	return typeof(value) == "string" and value ~= "" and #value <= maxLength
+end
+
+local function copyArray(source: {any}): {any}
+	local result = {}
+	for _, value in ipairs(source) do
+		if typeof(value) == "table" then
+			local item = {}
+			for key, nested in pairs(value) do item[key] = nested end
+			table.insert(result, item)
+		else
+			table.insert(result, value)
+		end
+	end
+	return result
+end
+
+local function copyRecord(record: any): any
+	local result = table.clone(record)
+	result.Groups = copyArray(record.Groups)
+	result.Roster = copyArray(record.Roster)
+	result.RosterUserIds = copyArray(record.RosterUserIds)
+	result.Players = {}
+	for key, player in pairs(record.Players) do
+		local nextPlayer = {}
+		for field, value in pairs(player) do nextPlayer[field] = value end
+		result.Players[key] = nextPlayer
+	end
+	return result
+end
+
+local function indexGroups(groups: any)
+	if typeof(groups) ~= "table" or #groups < 1 then return nil, "InvalidGroups" end
+	local groupIds, userToGroup, roster = {}, {}, {}
+	for _, group in ipairs(groups) do
+		if typeof(group) ~= "table"
+			or not textValue(group.GroupId, 64)
+			or not textValue(group.LobbyId, 48)
+			or not integer(group.LobbyRevision) or group.LobbyRevision < 1
+			or not textValue(group.StartToken, 128) or #group.StartToken < 16
+			or not textValue(group.SourceJobId, 128)
+			or not integer(group.SourcePlaceId) or group.SourcePlaceId <= 0
+			or typeof(group.UserIds) ~= "table" or #group.UserIds < 1 then
+			return nil, "InvalidGroup"
+		end
+		if groupIds[group.GroupId] then return nil, "DuplicateGroupId" end
+		groupIds[group.GroupId] = true
+		local localUsers = {}
+		for _, userId in ipairs(group.UserIds) do
+			if not integer(userId) or userId <= 0 then return nil, "InvalidUserId" end
+			if localUsers[userId] or userToGroup[userId] ~= nil then return nil, "DuplicateUserId" end
+			localUsers[userId] = true
+			userToGroup[userId] = group.GroupId
+			table.insert(roster, userId)
+		end
+	end
+	table.sort(roster)
+	return { UserToGroup = userToGroup, RosterUserIds = roster }, nil
+end
+
+function CompositeMatchTransfer.Create(input: any)
+	if typeof(input) ~= "table"
+		or not textValue(input.MatchId, 48)
+		or not textValue(input.AllocationId, 128)
+		or not integer(input.PlaceId) or input.PlaceId <= 0
+		or not textValue(input.ReservedServerId, 128)
+		or not textValue(input.MapId, 64)
+		or not integer(input.MaximumPlayers) or input.MaximumPlayers < 2
+		or not integer(input.CreatedAt) or input.CreatedAt <= 0 then
+		return false, nil, "InvalidCompositeIdentity"
+	end
+	local indexed, reason = indexGroups(input.Groups)
+	if indexed == nil then return false, nil, reason end
+	local roster = indexed.RosterUserIds
+	if #roster < 2 or #roster > input.MaximumPlayers then return false, nil, "InvalidRosterSize" end
+
+	local groups, players, rosterEntries = {}, {}, {}
+	for _, source in ipairs(input.Groups) do
+		local group = {
+			GroupId = source.GroupId, LobbyId = source.LobbyId,
+			LobbyRevision = source.LobbyRevision, StartToken = source.StartToken,
+			SourceJobId = source.SourceJobId, SourcePlaceId = source.SourcePlaceId,
+			UserIds = copyArray(source.UserIds), State = "Pending",
+			LaunchAttemptId = nil, UpdatedAt = input.CreatedAt,
+		}
+		table.insert(groups, group)
+		for _, userId in ipairs(source.UserIds) do
+			players[tostring(userId)] = {
+				UserId = userId, GroupId = source.GroupId, State = "Pending",
+				PlayerTransferAttemptId = nil, RetryAttempts = 0, ArrivalAt = nil,
+			}
+		end
+	end
+	for _, userId in ipairs(roster) do
+		table.insert(rosterEntries, { UserId = userId, GroupId = indexed.UserToGroup[userId] })
+	end
+	table.sort(groups, function(a, b) return a.GroupId < b.GroupId end)
+	return true, {
+		Version = 2, Schema = "CompositeMatchTransfer",
+		MatchId = input.MatchId, AllocationId = input.AllocationId,
+		PlaceId = input.PlaceId, ReservedServerId = input.ReservedServerId,
+		MapId = input.MapId, MaximumPlayers = input.MaximumPlayers,
+		RosterUserIds = roster, Roster = rosterEntries,
+		Groups = groups, Players = players, State = "Prepared",
+		RecordRevision = 1, CreatedAt = input.CreatedAt, UpdatedAt = input.CreatedAt,
+	}, nil
+end
+
+function CompositeMatchTransfer.Validate(record: any, expectedMatchId: string?, expectedPrivateServerId: string?)
+	if typeof(record) ~= "table" or record.Version ~= 2
+		or record.Schema ~= "CompositeMatchTransfer"
+		or not textValue(record.MatchId, 48)
+		or (expectedMatchId ~= nil and record.MatchId ~= expectedMatchId)
+		or not textValue(record.AllocationId, 128)
+		or not integer(record.PlaceId) or record.PlaceId <= 0
+		or not textValue(record.ReservedServerId, 128)
+		or (expectedPrivateServerId ~= nil and record.ReservedServerId ~= expectedPrivateServerId)
+		or not textValue(record.MapId, 64)
+		or not integer(record.MaximumPlayers) or record.MaximumPlayers < 2
+		or not integer(record.RecordRevision) or record.RecordRevision < 1
+		or not MATCH_STATES[record.State]
+		or not integer(record.CreatedAt) or not integer(record.UpdatedAt)
+		or typeof(record.RosterUserIds) ~= "table"
+		or typeof(record.Roster) ~= "table" or typeof(record.Players) ~= "table" then
+		return false, "InvalidCompositeRecord"
+	end
+	local indexed, reason = indexGroups(record.Groups)
+	if indexed == nil then return false, reason end
+	local roster = indexed.RosterUserIds
+	if #roster < 2 or #roster > record.MaximumPlayers
+		or #record.RosterUserIds ~= #roster or #record.Roster ~= #roster then
+		return false, "RosterMismatch"
+	end
+	for index, userId in ipairs(roster) do
+		local entry = record.Roster[index]
+		local player = record.Players[tostring(userId)]
+		if record.RosterUserIds[index] ~= userId
+			or typeof(entry) ~= "table" or entry.UserId ~= userId
+			or entry.GroupId ~= indexed.UserToGroup[userId]
+			or typeof(player) ~= "table" or player.UserId ~= userId
+			or player.GroupId ~= indexed.UserToGroup[userId]
+			or not PLAYER_STATES[player.State]
+			or not integer(player.RetryAttempts) or player.RetryAttempts < 0 then
+			return false, "RosterMismatch"
+		end
+	end
+	for _, group in ipairs(record.Groups) do
+		if not GROUP_STATES[group.State] then return false, "InvalidGroupState" end
+	end
+	return true, nil
+end
+
+function CompositeMatchTransfer.ClaimGroup(record: any, groupId: string, sourceJobId: string, launchAttemptId: string, now: number)
+	local valid, reason = CompositeMatchTransfer.Validate(record)
+	if not valid then return false, nil, reason end
+	if not textValue(groupId, 64) or not textValue(sourceJobId, 128)
+		or not textValue(launchAttemptId, 128) or not integer(now) then
+		return false, nil, "InvalidClaim"
+	end
+	local nextRecord = copyRecord(record)
+	for _, group in ipairs(nextRecord.Groups) do
+		if group.GroupId == groupId then
+			if group.SourceJobId ~= sourceJobId then return false, nil, "SourceServerMismatch" end
+			if group.State == "Claimed" and group.LaunchAttemptId == launchAttemptId then
+				return true, record, "AlreadyApplied"
+			end
+			if group.State ~= "Pending" then return false, nil, "GroupAlreadyDispatched" end
+			group.State = "Claimed"
+			group.LaunchAttemptId = launchAttemptId
+			group.UpdatedAt = now
+			nextRecord.State = "Dispatching"
+			nextRecord.RecordRevision += 1
+			nextRecord.UpdatedAt = now
+			return true, nextRecord, nil
+		end
+	end
+	return false, nil, "GroupNotFound"
+end
+
+function CompositeMatchTransfer.MarkGroupLaunched(record: any, groupId: string, launchAttemptId: string, transferAttemptIds: {[string]: string}, now: number)
+	local valid, reason = CompositeMatchTransfer.Validate(record)
+	if not valid then return false, nil, reason end
+	if not textValue(launchAttemptId, 128) or typeof(transferAttemptIds) ~= "table" or not integer(now) then
+		return false, nil, "InvalidLaunch"
+	end
+	local nextRecord = copyRecord(record)
+	for _, group in ipairs(nextRecord.Groups) do
+		if group.GroupId == groupId then
+			if group.State == "Launched" and group.LaunchAttemptId == launchAttemptId then
+				return true, record, "AlreadyApplied"
+			end
+			if group.State ~= "Claimed" or group.LaunchAttemptId ~= launchAttemptId then
+				return false, nil, "LaunchAttemptConflict"
+			end
+			for _, userId in ipairs(group.UserIds) do
+				local key = tostring(userId)
+				local attemptId = transferAttemptIds[key]
+				if not textValue(attemptId, 128) then return false, nil, "MissingPlayerTransferAttemptId" end
+				local player = nextRecord.Players[key]
+				if player.State ~= "ArrivalVerified" then
+					player.State = "TransferClaimed"
+					player.PlayerTransferAttemptId = attemptId
+				end
+			end
+			group.State = "Launched"
+			group.UpdatedAt = now
+			nextRecord.State = "Dispatching"
+			nextRecord.RecordRevision += 1
+			nextRecord.UpdatedAt = now
+			return true, nextRecord, nil
+		end
+	end
+	return false, nil, "GroupNotFound"
+end
+
+function CompositeMatchTransfer.MarkLaunchUnknown(record: any, groupId: string, launchAttemptId: string, now: number)
+	local valid, reason = CompositeMatchTransfer.Validate(record)
+	if not valid then return false, nil, reason end
+	if not integer(now) then return false, nil, "InvalidTimestamp" end
+	local nextRecord = copyRecord(record)
+	for _, group in ipairs(nextRecord.Groups) do
+		if group.GroupId == groupId then
+			if group.LaunchAttemptId ~= launchAttemptId
+				or (group.State ~= "Claimed" and group.State ~= "Launched") then
+				return false, nil, "LaunchAttemptConflict"
+			end
+			group.State = "LaunchUnknown"
+			group.UpdatedAt = now
+			for _, userId in ipairs(group.UserIds) do
+				local player = nextRecord.Players[tostring(userId)]
+				if player.State ~= "ArrivalVerified" then player.State = "LaunchUnknown" end
+			end
+			nextRecord.State = "LaunchUnknown"
+			nextRecord.RecordRevision += 1
+			nextRecord.UpdatedAt = now
+			return true, nextRecord, nil
+		end
+	end
+	return false, nil, "GroupNotFound"
+end
+
+function CompositeMatchTransfer.RecordArrival(record: any, matchId: string, groupId: string, userId: number, privateServerId: string, transferAttemptId: string, now: number)
+	local valid, reason = CompositeMatchTransfer.Validate(record, matchId, privateServerId)
+	if not valid then return false, nil, reason end
+	if not textValue(groupId, 64) or not integer(userId) or userId <= 0
+		or not textValue(transferAttemptId, 128) or not integer(now) then
+		return false, nil, "InvalidArrival"
+	end
+	local nextRecord = copyRecord(record)
+	local player = nextRecord.Players[tostring(userId)]
+	if player == nil or player.GroupId ~= groupId then return false, nil, "RosterMismatch" end
+	if player.State == "ArrivalVerified" then
+		if player.PlayerTransferAttemptId == transferAttemptId then return true, record, "AlreadyApplied" end
+		return false, nil, "ArrivalAttemptConflict"
+	end
+	if player.PlayerTransferAttemptId ~= transferAttemptId then return false, nil, "StaleTransferAttempt" end
+	player.State = "ArrivalVerified"
+	player.ArrivalAt = now
+	local allArrived = true
+	for _, rosterUserId in ipairs(nextRecord.RosterUserIds) do
+		if nextRecord.Players[tostring(rosterUserId)].State ~= "ArrivalVerified" then
+			allArrived = false
+			break
+		end
+	end
+	if allArrived then
+		nextRecord.State = "Completed"
+		for _, group in ipairs(nextRecord.Groups) do group.State = "Completed" end
+	else
+		nextRecord.State = "Partial"
+	end
+	nextRecord.RecordRevision += 1
+	nextRecord.UpdatedAt = now
+	return true, nextRecord, nil
+end
+
+function CompositeMatchTransfer.RecordDefinitiveFailure(record: any, groupId: string, userId: number, transferAttemptId: string, now: number)
+	local valid, reason = CompositeMatchTransfer.Validate(record)
+	if not valid then return false, nil, reason end
+	if not integer(now) then return false, nil, "InvalidTimestamp" end
+	local nextRecord = copyRecord(record)
+	local player = nextRecord.Players[tostring(userId)]
+	if player == nil or player.GroupId ~= groupId then return false, nil, "RosterMismatch" end
+	if player.State == "ArrivalVerified" then return true, record, "ArrivalWins" end
+	if player.PlayerTransferAttemptId ~= transferAttemptId then return false, nil, "StaleTransferAttempt" end
+	player.State = "FailedDefinitive"
+	nextRecord.State = "Partial"
+	nextRecord.RecordRevision += 1
+	nextRecord.UpdatedAt = now
+	return true, nextRecord, nil
+end
+
+function CompositeMatchTransfer.ToAdmissionSnapshot(record: any, privateServerId: string)
+	local valid, reason = CompositeMatchTransfer.Validate(record, nil, privateServerId)
+	if not valid then return nil, reason end
+	if record.State ~= "Completed" then return nil, "RosterNotComplete" end
+	return {
+		MatchId = record.MatchId, MapId = record.MapId, PlaceId = record.PlaceId,
+		RosterUserIds = copyArray(record.RosterUserIds), Roster = copyArray(record.Roster),
+		Groups = (function()
+			local groups = {}
+			for _, group in ipairs(record.Groups) do
+				table.insert(groups, { GroupId = group.GroupId, LobbyId = group.LobbyId, UserIds = copyArray(group.UserIds) })
+			end
+			return groups
+		end)(),
+	}, nil
+end
+
+return table.freeze(CompositeMatchTransfer)
