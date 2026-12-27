@@ -170,3 +170,10 @@ This design intentionally does not resolve these values.
 Current source does not implement the lease fencing, queue, grant ledger, lifecycle generations or shutdown coordinator described here. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] and the source-aligned addenda in the PlayerDataService and RewardService API contracts.
 
 **No source code changed. No tests, runtime execution, Studio, playtesting or deployment were performed.**
+
+
+## Owner approval reconciliation — 27 December 2026
+
+The canonical lifecycle principles in this design are owner-approved under OD-008–OD-012 and OD-018–OD-019: acquisition-scoped LeaseToken + LeaseGeneration fencing; legacy writer drain before token authority; one FIFO mutation queue per UserId; durable, idempotent reward application under a valid lease; one process-wide ShutdownCoordinator and BindToClose owner; and bounded/configurable drain budgets that never convert unresolved work into success.
+
+The earlier “owner decisions that remain open” list is now a parameter/operations worklist, not a list of unapproved architecture principles. Lease duration, heartbeat cadence, queue capacity, concurrency, retry/backoff budgets, retention/compaction, recovery/operator procedures and shutdown deadlines must be selected from measured operational targets before production. Reward eligibility/timing remains governed by the approved immutable result/reward plan and disconnected-participant obligation policy. This update does not authorize source changes or tests.
