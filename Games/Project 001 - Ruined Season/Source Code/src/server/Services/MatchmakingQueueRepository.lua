@@ -32,15 +32,16 @@ end
 local function copyMembers(source: any)
 	if typeof(source) ~= "table" then return nil end
 	local result = {}
-	local seen = {}
+	local seenUsers, seenOrders = {}, {}
 	for _, member in ipairs(source) do
 		if typeof(member) ~= "table" or not isInteger(member.UserId) or member.UserId <= 0
 			or not isInteger(member.JoinOrder) or member.JoinOrder < 1
 			or not isInteger(member.JoinedAt) or member.JoinedAt <= 0
-			or seen[member.UserId] then
+			or seenUsers[member.UserId] or seenOrders[member.JoinOrder] then
 			return nil
 		end
-		seen[member.UserId] = true
+		seenUsers[member.UserId] = true
+		seenOrders[member.JoinOrder] = true
 		table.insert(result, {
 			UserId = member.UserId,
 			JoinOrder = member.JoinOrder,
@@ -52,9 +53,7 @@ local function copyMembers(source: any)
 		if a.JoinOrder == b.JoinOrder then return a.UserId < b.UserId end
 		return a.JoinOrder < b.JoinOrder
 	end)
-	for index, member in ipairs(result) do
-		if member.JoinOrder ~= index then return nil end
-	end
+
 	return result
 end
 
@@ -622,36 +621,25 @@ function Repository:AbortReservation(workerId: string, fence: number, reservatio
 		if reservation == nil then return state end
 		if reservation.State == "Aborting" or reservation.State == "Aborted" then aborted = true return state end
 		if reservation.State ~= "Reserving" then return state end
-		local requiredUnlocks = 0
-		for _, group in ipairs(reservation.SelectedGroups) do
-			if reservation.LockAcks[group.GroupId] ~= nil then requiredUnlocks += 1 end
-		end
+		local requiredUnlocks = #reservation.SelectedGroups
 		if #state.UnlockOutbox + requiredUnlocks > MAX_UNLOCK_OUTBOX then return state end
 		for _, group in ipairs(reservation.SelectedGroups) do
 			local ack = reservation.LockAcks[group.GroupId]
-			if ack ~= nil then
-				local unlock = {
-					UnlockId = "U_" .. reservationId .. "_" .. group.GroupId,
-					ReservationId = reservationId,
-					GroupId = group.GroupId,
-					LobbyId = group.LobbyId,
-					SourceJobId = group.SourceJobId,
-					StartToken = ack.StartToken,
-					State = "Pending",
-					CreatedAt = now,
-				}
-				table.insert(state.UnlockOutbox, unlock)
-				table.insert(unlocks, table.clone(unlock))
-			else
-				table.insert(state.Groups, cloneGroup(group))
-			end
+			local unlock = {
+				UnlockId = "U_" .. reservationId .. "_" .. group.GroupId,
+				ReservationId = reservationId,
+				GroupId = group.GroupId,
+				LobbyId = group.LobbyId,
+				SourceJobId = group.SourceJobId,
+				ExpectedLobbyRevision = group.LobbyRevision,
+				StartToken = if ack ~= nil then ack.StartToken else nil,
+				State = "Pending",
+				CreatedAt = now,
+			}
+			table.insert(state.UnlockOutbox, unlock)
+			table.insert(unlocks, table.clone(unlock))
 		end
-		table.sort(state.Groups, function(a, b)
-			if a.QueuedAt == b.QueuedAt then return a.GroupId < b.GroupId end
-			return a.QueuedAt < b.QueuedAt
-		end)
-		reservation.State = if requiredUnlocks > 0 then "Aborting" else "Aborted"
-		if requiredUnlocks == 0 then reservation.AbortedAt = now end
+		reservation.State = "Aborting"
 		reservation.AbortReason = reasonCode
 		reservation.Revision += 1
 		state.Revision += 1
@@ -763,7 +751,8 @@ function Repository:GetPendingUnlocks()
 end
 
 function Repository:AcknowledgeUnlock(sourceJobId: string, unlockId: string, startToken: string, unlockedRevision: number, shouldRequeue: boolean)
-	if not validId(sourceJobId) or not validId(unlockId) or not validId(startToken)
+	if not validId(sourceJobId) or not validId(unlockId)
+		or (startToken ~= "" and not validId(startToken))
 		or not isInteger(unlockedRevision) or unlockedRevision < 1 or typeof(shouldRequeue) ~= "boolean" then
 		return false, "InvalidUnlockAcknowledgement"
 	end
@@ -773,7 +762,9 @@ function Repository:AcknowledgeUnlock(sourceJobId: string, unlockId: string, sta
 		local state = cloneState(previous)
 		for _, item in ipairs(state.UnlockOutbox) do
 			if item.UnlockId == unlockId then
-				if item.SourceJobId == sourceJobId and item.StartToken == startToken then
+				if item.SourceJobId == sourceJobId
+					and (item.StartToken == nil or item.StartToken == startToken)
+					and unlockedRevision >= (item.ExpectedLobbyRevision or 0) then
 					if item.State == "Completed" then
 						acked = item.UnlockedRevision == unlockedRevision
 						return state
