@@ -3,6 +3,7 @@
 Use the template that matches the artifact being authored. Templates establish required metadata; they do not grant approval or change authority.
 
 ## Templates
+- [[Templates/Game Project Folder Blueprint]] — repeatable project folder, source-code and authority boundary for every new game.
 - [[Templates/Knowledge Document Template]] — general research, design, architecture, policy, decision and system documents.
 - [[Templates/Production Item Template]] — individual art, audio, UI, animation, model, product and production items.
 - [[Templates/Game Shared-System Adoption Register Template]] — per-game adoption, version pins and exceptions.
