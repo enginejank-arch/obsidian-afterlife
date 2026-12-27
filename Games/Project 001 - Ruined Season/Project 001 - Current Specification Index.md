@@ -44,11 +44,11 @@
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — requirement-to-source status, critical gaps and release gates.
 - [[Games/Project 001 - Ruined Season/Source Code/README]] — canonical code, runtime/prototype boundary and import provenance.
 
-## 8. Portfolio knowledge
+## 7. Portfolio knowledge
 - [[Development Intelligence/Portfolio Decision Ledger]] — portfolio-level accepted/denied decisions and links to project authorities.
 - [[Development Intelligence/README - Development Intelligence]]
 - [[Development Intelligence/Transferability and Lessons Library]]
-- [[Development Intelligence/Portfolio Decision Ledger]]
+ 
 
 ## Authority note
 Ruined Season-specific requirements remain project-scoped. Portfolio-wide standards and reusable lessons live in Development Intelligence. The vault is authoritative for code and project truth; GitHub is a sync/export channel. Static source presence is not runtime verification.
