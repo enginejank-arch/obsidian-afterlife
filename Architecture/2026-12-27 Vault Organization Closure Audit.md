@@ -135,3 +135,8 @@ These checks are scoped. They do not substitute for full-corpus Markdown destina
 ## Wave 51 addendum — Architecture index coverage — 27 December 2026
 
 The Architecture folder's 78 existing Markdown files were reconciled against its canonical README. The 26 paths not previously linked consisted of the README itself, 18 legacy compatibility stubs, and seven vault/organization governance records. Added a legacy compatibility index for the 18 stubs and linked all seven governance records from the Architecture README. The resulting folder-level index covers all current Architecture documents, with the 18 historical paths explicitly separated from current authority. No files were removed or moved.
+
+
+## Wave 52 addendum — API Contracts index coverage — 27 December 2026
+
+The API Contracts folder contains 48 Markdown documents: 41 canonical contracts/addenda, five compatibility stubs, the canonical README and the canonical inventory ledger. The four double-period stubs and former AFTERLIFE inventory path are now indexed through [[API Contracts/Legacy Compatibility Index]], linked from the canonical API README. All five stubs remain preserved. No API signature, source code or runtime behavior changed.
