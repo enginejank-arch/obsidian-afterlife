@@ -476,7 +476,7 @@ Important: This document defines the intended API and responsibilities. It does 
 
 ---
 
-AFTERLIFE — Multiplayer Foundation
+Ruined Season — Multiplayer Foundation
 
 ---
 
