@@ -350,7 +350,7 @@ Ruined Season — Multiplayer Foundation
 
 ## Dedicated role-history store source reconciliation — proposed revision 1.1
 
-**Status:** Proposed; owner approval pending.
+**Status:** Map/population scope approved under OD-060/063/064; larger-roster role distribution and fairness algorithm remain unspecified; source mapping and implementation remain incomplete.
 
 **Owner-decision boundary:** The 8–12 roster range and exactly-one-threat assignment described in this proposed contract reflect current implementation/historical design assumptions only. OD-060 is approved: every V1 map must start with exactly one Survivor and one human-controlled Threat Controller and scale to larger populations. Maximum roster, role ratio and additional-controller policy remain unspecified; these legacy values are not approved limits.
 
