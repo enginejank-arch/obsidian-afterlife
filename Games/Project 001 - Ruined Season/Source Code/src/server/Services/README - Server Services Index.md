@@ -7,6 +7,7 @@
 |---|---|
 | LobbyPolicy.lua | Lobby capacity, privacy, settings and start validation |
 | LobbyService.lua | In-memory lobby membership, invitations, readiness and state transitions |
+| MatchmakingPolicy.lua | Pure deterministic 2–12 player roster packing; preserves whole parties and applies the 30-second fill rule |
 | MapLoader.lua | Server-owned map template loading and cleanup |
 | MapVoteService.lua | Server-authoritative map votes and tie resolution |
 | MatchArrivalService.lua | Admission against durable transfer records and reserved-server identity |
