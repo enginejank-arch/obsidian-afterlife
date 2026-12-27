@@ -1,7 +1,7 @@
 # AFTERLIFE — ObsidianMultiSync Snapshot Reconciliation
 
 **Review date:** 26 December 2026  
-**Status:** Active — vault-root and sync-exclusion decision required  
+**Status:** Active — root working authority selected by owner; nested mirror preserved; local sync inventory open  
 **Finding:** SA-034 (P1 open), SA-035 (P2 corrected)  
 **Repository:** `enginejank-arch/obsidian-afterlife`
 
@@ -152,3 +152,13 @@ A later tree inspection at vault main head `9d594278439859298fc112b21a2cdcf85a0f
 
 All 357 nested paths have a root-level counterpart. Raw blob comparisons still show only 3 exact matches and 354 different hashes. No normalized line-ending comparison or semantic conflict resolution has been completed. Preserve the nested mirror and all root files; the root-level representation is the designated current working surface for the owner-authorized vault sync path.
 NaN
+
+## 13. Wave 12 owner clarification — 2026-12-26
+
+The owner has confirmed the Obsidian vault is the sole source of truth and accepts an update to the correct GitHub vault target as proof that the configured synchronization path worked. The root-level current representation on main is the designated working surface. This supersedes the earlier open question asking the owner to choose between root and nested as current authority.
+
+The nested obsidian-afterlife tree remains preserved because its 357 relative paths have root counterparts but the normalized sample contains both exact-after-normalization pairs and substantive differences. No archive/deletion action is authorized by this clarification.
+
+Latest tree inspected at a29c5db0b5eed3d95713726992164915e075fe91: 812 files total, root 455, nested 357; 676 Markdown and 76 SVG overall. Root has 357 Markdown paths, including nine underscore aliases/snapshots; nested has 319 Markdown paths. Raw blob pairs remain 3 equal / 354 different. A current sample shows content differences beyond line endings, so the nested mirror is not classified as an exact duplicate.
+
+Remaining unknown: local Obsidian-only state, ignored/untracked attachments, canvases, .obsidian configuration, plugin state and live sync exclusions. These are not visible in the repository snapshot and remain a separate evidence gate.
