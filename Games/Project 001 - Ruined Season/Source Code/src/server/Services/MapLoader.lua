@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | MapLoader
+-- RUINED_SEASON | MapLoader
 -- Clones server-authored map templates into the match server.
 
 local MapLoader = {}
@@ -33,7 +33,7 @@ function MapLoader.new(dependencies: any)
 	local self = setmetatable({}, MapLoader)
 	self._serverStorage = dependencies.ServerStorage
 	self._workspace = dependencies.Workspace
-	self._templateFolderName = dependencies.TemplateFolderName or "AfterlifeMaps"
+	self._templateFolderName = dependencies.TemplateFolderName or "RuinedSeasonMaps"
 	self._loaded = {}
 	self._destroyed = false
 	return self
@@ -48,6 +48,10 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	if self._loaded[matchId] ~= nil then return false, nil, "MapAlreadyLoaded" end
 
 	local templates = self._serverStorage:FindFirstChild(self._templateFolderName)
+	if templates == nil and self._templateFolderName == "RuinedSeasonMaps" then
+		-- Compatibility fallback for pre-rename Studio place assets; migrate to RuinedSeasonMaps.
+		templates = self._serverStorage:FindFirstChild("AfterlifeMaps")
+	end
 	if templates == nil or not templates:IsA("Folder") then
 		return false, nil, "MapTemplatesMissing"
 	end
@@ -71,7 +75,7 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	end
 
 	local clone = template:Clone()
-	clone.Name = "AFTERLIFE_ACTIVE_MAP_" .. suffix
+	clone.Name = "RUINED_SEASON_ACTIVE_MAP_" .. suffix
 	for _, serverOnlyName in ipairs({
 		"SurvivorSpawns",
 		"ThreatSpawn",
