@@ -1214,3 +1214,18 @@ Wave 43 covered InventoryService atomic transaction addendum, role-history persi
 No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
 
 Next: continue the remaining 113 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
+
+
+## Root / nested reconciliation progress — forty-four waves — 2026-12-26
+
+The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] now records **247 of 354 raw-different pairs inspected**, leaving **107 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 247 reviewed pairs:
+- **103 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **4 pairs** have strict ordered root supersets preserving every nested line and adding 17, 33, 31 and 22 root-only lines respectively; no nested-only text was found.
+- **125 pairs** have root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **3 pairs** contain deliberate root-only authority/source wording corrections; the remaining content matches.
+- **3 pairs** (Research Authority and Evidence Map; Research Library Index; Vault Home) are substantive root revisions with current names/paths, source verification, historical archive navigation, portfolio governance, project isolation and vault/source-code authority. Their nested snapshots remain preserved.
+- **3 pairs** (Generated Asset Packs index; Architecture index; Design Reconciliation and Owner Decisions; API Contracts index) are intentional project-name/path migrations to Ruined Season canonical references. 
+
+Wave 44 covered LobbyPolicy, ReturnTransferBackend and TrustedInteractionAdapter contracts, historical MatchBackend handoff, API Contracts index, and Vault Home. Three pairs normalized exactly; one canonical destination was independently verified; one terminology/path migration and one substantive knowledge-home expansion were reviewed. The Vault Home reinforces that the Obsidian vault is the authority and GitHub is a synchronization/version-control channel, while local-only Obsidian state remains unverified from the tracked tree.
