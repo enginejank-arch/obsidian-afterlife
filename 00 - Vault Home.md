@@ -3,7 +3,7 @@
 > **The canonical knowledge source for the complete game-development portfolio.** This vault holds portfolio governance, shared-system specifications, game-specific truth, production standards, research evidence, and historical decisions. It is designed to grow indefinitely without making any one game the boundary of the whole project.
 
 **Canonical vault:** `enginejank-arch/obsidian-afterlife` · `main`  
-**Current game:** Project 001 — Ruin Season (formerly Afterlife)  
+**Current game:** Project 001 — Ruined Season (formerly Afterlife)  
 **Model:** one portfolio, shared systems, independently scoped games.
 
 ## Read in order
@@ -14,8 +14,8 @@
 4. [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]]
 5. [[Games/README - Game Portfolio]]
 6. [[Shared Systems/README - Shared Systems Registry]]
-7. [[Games/Project 001 - AFTERLIFE/README - Project 001]] — Ruin Season (legacy folder path retained pending safe migration)
-8. [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]]
+7. [[Games/Project 001 - Ruined Season/README - Project 001]] — Ruined Season (legacy folder path retained pending safe migration)
+8. [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
 9. [[AFTERLIFE - Creative Production & Code Index]]
 10. [[Research/00 - Deep Research Navigation]]
 11. [[Always follow this rule no matter what]]
@@ -29,9 +29,9 @@
 | Current status and priorities | [[AFTERLIFE - Project Dashboard]] |
 | Game registry | [[Games/README - Game Portfolio]] |
 | Shared systems and adoption | [[Shared Systems/README - Shared Systems Registry]] |
-| Project 001 design and requirements | [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]] |
-| Project 001 shared-system adoption | [[Games/Project 001 - AFTERLIFE/Adopted Shared Systems]] |
-| Project 001 decisions and risks | [[Games/Project 001 - AFTERLIFE/Decisions and Risks]] |
+| Project 001 design and requirements | [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] |
+| Project 001 shared-system adoption | [[Games/Project 001 - Ruined Season/Adopted Shared Systems]] |
+| Project 001 decisions and risks | [[Games/Project 001 - Ruined Season/Decisions and Risks]] |
 | Architecture authority and source reconciliation | [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] |
 | Research evidence and synthesis authority | [[Research/00 - Research Authority and Evidence Map]] |
 | Product and asset lifecycle authority | [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] |
@@ -40,15 +40,15 @@
 | Art, audio, client, code and asset production | [[AFTERLIFE - Creative Production & Code Index]] |
 | Research and evidence | [[Research/00 - Deep Research Navigation]] |
 | Decisions and unresolved conflicts | [[Architecture/Design Reconciliation and Owner Decisions]] |
-| Reusable development intelligence | [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] |
-| Code implementation | [Ruin Season source repository (legacy repository name)](https://github.com/enginejank-arch/Afterlife) |
+| Reusable development intelligence | [[Development Intelligence/README - Development Intelligence]] · [[Development Intelligence/Transferability and Lessons Library]] |
+| Code implementation | [[Games/Project 001 - Ruined Season/Source Code/README]] |
 
 ## Authority order
 1. Explicit owner instruction or owner-approved decision.
 2. Portfolio charter for portfolio-wide scope and governance.
 3. Current approved specification for the affected game or shared system.
 4. Relevant versioned system/API contract and architecture.
-5. Current committed source for implementation presence.
+5. Canonical project source code stored inside the Obsidian vault.
 6. Static audits and runtime evidence, with each label used precisely.
 7. Research, proposals, drafts, generated concepts and historical records.
 
@@ -57,9 +57,9 @@
 A specification does not prove implementation. A committed file does not prove it runs. A prototype does not prove production readiness. Research does not grant approval.
 
 ## Repository boundaries
-- `obsidian-afterlife`: canonical knowledge, specifications, decisions, research and production records.
-- `Afterlife`: Project 001 Roblox/Luau implementation and prototype library.
-- Future games may have separate source repositories, each linked from their game home and adopting shared-system versions explicitly.
+- The Obsidian vault: canonical authority for knowledge, specifications, decisions, research, assets and source code.
+- GitHub: synchronization/version-control channel for the vault and derived exports.
+- Any external project repository: derived export or historical import source, never an authority that overrides the vault.
 
 ## Maintenance
 Use [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for filing, lifecycle and redundancy rules. Preserve useful history; remove duplicate authority, not provenance.
@@ -68,7 +68,7 @@ Use [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for f
 - [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] — live workstreams, coverage gates, blockers and completion criteria for the full vault.
 
 ### Vault-first execution rule
-The complete Obsidian vault—not merely its GitHub repository activity—is the deliverable. Use the official Ruin Season identity and Development Intelligence policy for all future filing and task work. Follow [[Always follow this rule no matter what]] before every substantial task. Verify which Obsidian vault copy is live and synchronized; inspect and update all relevant vault surfaces and dependencies; validate Obsidian links/assets/navigation; and report exactly what was changed and whether it reached the live vault. A branch, commit, or open PR alone never counts as completion. If the live vault cannot be accessed or sync cannot be verified, state that limitation and leave the work explicitly pending.
+The complete Obsidian vault—not merely its GitHub repository activity—is the deliverable. Use the official Ruined Season identity and Development Intelligence policy for all future filing and task work. Follow [[Always follow this rule no matter what]] before every substantial task. Verify which Obsidian vault copy is live and synchronized; inspect and update all relevant vault surfaces and dependencies; validate Obsidian links/assets/navigation; and report exactly what was changed and whether it reached the live vault. A branch, commit, or open PR alone never counts as completion. If the live vault cannot be accessed or sync cannot be verified, state that limitation and leave the work explicitly pending.
 
 
 ## Current vault synchronization review
