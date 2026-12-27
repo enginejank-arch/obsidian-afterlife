@@ -103,3 +103,14 @@ Evidence limits:
 
 ## Competitive evidence supplement — 2026-12-26
 [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] is a dated comparator study based on official Roblox listings/news and Roblox creator interviews. It separates direct 1-vs-all competitors from adjacent co-op survival/horror experiences, and labels proposed differentiation as testable hypotheses. Public experience descriptions and live server/listing fields do not provide private retention, player satisfaction, balance or monetization evidence.
+
+
+## Wave 20 — current discovery methodology and dated competitor checks (26 December 2026)
+
+The latest project-specific platform supplement is [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]]. Its Roblox Replay claims preserve the article's publication date, Jan 1–Oct 31 search window, 1% random sample for top search results, Sep 30 platform-scale as-of date, and survey population. Do not restate these as full-year or whole-population measurements.
+
+The current discovery documentation distinguishes organic Home Recommended for You from other acquisition surfaces. PTR and first-play bounce refer to first-session users acquired organically through Home RFY; D1, D2–7 and D8–28 measure later behavior of that original cohort. Search, sponsored, friend/social and other acquisition sources must remain separately identified. Use the Creator Hub's live definitions rather than copying metrics from older seven-day discovery plans.
+
+The official listing refresh is linked from [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]. The current descriptions reinforce that survivor-versus-killer objectives and timer/escape loops are established category conventions. The live listing's temporary server state is not a market signal. The two Ruined Season threat fantasies remain unvalidated hypotheses.
+
+**Evidence boundary:** no private Creator Analytics, Ruined Season live telemetry, operational build, playtest or player study was available. Research and hypotheses do not approve requirements.
