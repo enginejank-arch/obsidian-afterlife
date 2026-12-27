@@ -31,6 +31,8 @@
 - [[Research/00 - Deep Research Navigation]]
 - [[Research/00 - Research Authority and Evidence Map]]
 - [[Research/00 - Research Library Index]]
+- [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]]
+- [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]
 
 ## 5. Implementation traceability
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — requirement-to-source status, critical gaps and release gates.
