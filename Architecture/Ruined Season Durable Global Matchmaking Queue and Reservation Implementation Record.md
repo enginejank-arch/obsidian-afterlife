@@ -61,7 +61,7 @@ The first implementation uses conservative per-queue limits: 128 queued tickets,
 
 - Source files and test harness were committed to the canonical vault branch and synchronized to the derived runtime repository branch.
 - The test project JSON was updated to include the repository contract test.
-- The repository contract test covers idempotent ticket enqueue, duplicate-user rejection, worker fencing, frozen-roster role validation, per-source-server outbox creation and dispatch acknowledgement.
+- The repository contract test covers idempotent ticket enqueue, duplicate-user rejection, worker fencing, 12-player frozen-roster role validation, per-source-server outbox creation, exact-attempt acknowledgement, and whole-party rollback/idempotency.
 - JSON project mapping validation and static source review are still required after the final sync.
 - The Luau test harness has **not** been executed in Roblox Studio or an equivalent Roblox runtime. No passing runtime test result is claimed.
 - No live MessagingService, DataStore contention, cross-server teleport, reserved-server arrival or crash-recovery test has been run.
