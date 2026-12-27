@@ -602,3 +602,39 @@ No research claim correction was required in this bounded sample. The cited rete
 - Unqualified links in current Research priority indexes and the current Portfolio Dashboard were resolved to unique existing basenames; they are not broken links.
 
 **Disposition:** current navigation path integrity is clean within the 72-document sample. Full-vault validation remains open for all 564 root Markdown files, 383 nested mirror entries, heading/block anchors, aliases, external links, embeds and attachments. The local Obsidian application and sync state remain unverified.
+
+
+## Wave 22 — canonical vault authority and decision-register reconciliation — 27 December 2026
+
+**Scope:** Re-read the current root-level vault home, Project 001 README, current specification/design/architecture indexes, owner decision register, project dashboard, accessible Obsidian Library artifacts, and the legacy multiplayer design sources. Rechecked the complete recursive Git tree and the source of the match-size / threat-count assertions.
+
+### Finding SA-071 — match-size and threat-count approval is internally contradictory; owner decision remains open
+
+- **Severity:** P0 — project-scope authority conflict; no gameplay decision changed.
+- **Conflicting records:**
+  - `Architecture/Design Reconciliation and Owner Decisions.md` says 8–12 players / exactly one player-controlled threat are the newer approved architecture and marks the conflict canonicalized.
+  - `02 - Game Design/README - Game Design.md` explicitly says the historical 5–9 and 8–12 proposals are both preserved and neither is silently promoted to current approved scope; it directs resolution through the owner decision register.
+  - `Development Intelligence/Portfolio Dashboard.md` likewise says both player-count proposals remain unresolved.
+  - The current consolidated Project 001 owner decision register has OD-001–OD-059 all Pending, 0 Approved and 0 Rejected; no explicit owner approval for match size / participant structure / threat count was found.
+  - The 8–12 / one-threat architecture source is `Games/Project 001 - AFTERLIFE/Legacy/Multiplayer Foundation Architecture v1.1.md`, whose path and project identity mark it as preserved legacy material. Its historical internal “Approved design direction” label does not, by itself, establish current Ruined Season owner approval.
+  - `Architecture/Design Reconciliation and Owner Decisions.md` cites a “latest Ruined Season Project Dashboard, Multiplayer Foundation Architecture and Asymmetric Multiplayer Specification” as its authority, but the matching current Ruined Season documents are not present under those titles; the located Multiplayer Foundation Architecture and Asymmetric Multiplayer specification are in the AFTERLIFE Legacy folder.
+- **Disposition:** the 5–9 and 8–12 counts, team/role distribution and number of player-controlled threats remain unresolved owner decisions. Treat 8–12 / one-threat as a preserved historical proposal, not an approved Ruined Season requirement. The Design Reconciliation page has been corrected to remove the unsupported approval claim, and OD-060 records the missing owner decision as Pending. No design or code was changed.
+
+### Finding SA-072 — accessible Library project-name artifact is an older subset, not the current canonical root
+
+- **Severity:** P2 — stale snapshot / authority clarification.
+- **Evidence:** the accessible Library still exposes `Ruin_Season_Project_Brief.md` and `RUIN_SEASON_DECISION_LOG.md`, which identify “Ruin Season.” The current root vault home (`00 - Vault Home.md`) and current Project 001 README explicitly identify the official title as “Ruined Season,” and the vault home states that the owner-selected root-level representation on `main` is the current working surface and that GitHub is its sync/version-control channel.
+- **Disposition:** use the current root-level vault authority and official title **Ruined Season**. Preserve the older Library artifacts as historical/stale accessible snapshots; do not overwrite or delete them based on this partial Library view. The accessible Library contains only 12 file artifacts and does not expose the full root vault or local-only Obsidian state.
+
+### Current tree inventory confirmation
+
+At the verified `main` tree snapshot before these documentation corrections: 1,019 tracked blobs; canonical root 662 files (564 Markdown, 38 SVG, 60 other); preserved nested historical mirror 357 files (319 Markdown, 38 SVG). The recursive tree has 1,092 entries including directory entries. The 883 Markdown total includes the 319 nested mirror copies; it is not 883 unique canonical-root notes. The root-level canonical representation remains the authority selected by the owner. Mirror preservation and local Obsidian configuration/attachments remain separate gates.
+
+### Wave 22 disposition
+
+- SA-071 is corrected in the current design authority and registered as OD-060 Pending.
+- SA-072 resolves the title question in favor of the current root-level vault authority, Ruined Season; older Library artifacts remain preserved.
+- Project 001 decision register now has 60 Pending / 0 Approved / 0 Rejected.
+- No player-count, role, mechanic, art, monetization, implementation, test or release decision was approved.
+- No runtime source code was changed.
+- Full root-wide content/metadata/link/embed audit, local Obsidian state and sync verification remain open.
