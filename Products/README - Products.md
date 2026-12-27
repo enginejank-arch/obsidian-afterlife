@@ -39,3 +39,20 @@ Project 001 proposals remain game-scoped. Promote a reusable pipeline or standar
 ## Organization review record
 
 See [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research and Products Organization Wave 5 Review]] for the research/product authority cross-check, corrected six-bank count, and remaining per-document review work. The full Products corpus and all 54 written asset-pack records have not yet received individual dispositions.
+
+
+## Legacy AFTERLIFE product-path compatibility
+
+The seven AFTERLIFE-named direct-child records are compatibility stubs, not separate active product specifications. They route to current Ruined Season records and remain to preserve backlinks:
+
+| Legacy path | Canonical destination |
+|---|---|
+| `2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs` | [[Products/2026-12-26 Ruined Season Productization Wave 2 Visual Audio Concept Briefs]] |
+| `AFTERLIFE Product Authority and Asset Lifecycle Map` | [[Products/Ruined Season Product Authority and Asset Lifecycle Map]] |
+| `AFTERLIFE Productization Addendum - Top Visual Audio Candidates` | [[Products/Ruined Season Productization Addendum - Top Visual Audio Candidates]] |
+| `AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist` | [[Products/Ruined Season Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] |
+| `AFTERLIFE Visual and Audio Product Portfolio` | [[Products/Ruined Season Visual and Audio Product Portfolio]] |
+| `AFTERLIFE Visual and Audio Product Specification Pack` | [[Products/Ruined Season Visual and Audio Product Specification Pack]] |
+| `AFTERLIFE Visual and Audio Product Specifications` | [[Products/Ruined Season Visual and Audio Product Specifications]] |
+
+Edit the Ruined Season destination, not the compatibility stub. Do not retire these paths until backlinks, embeds, external references and live-vault dependencies are checked.
