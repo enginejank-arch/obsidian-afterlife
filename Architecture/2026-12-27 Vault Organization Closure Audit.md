@@ -145,3 +145,8 @@ The API Contracts folder contains 48 Markdown documents: 41 canonical contracts/
 ## Wave 53 addendum — Generated Asset Packs index coverage — 27 December 2026
 
 The Generated Asset Packs folder contains 96 Markdown documents. Its current index linked 55 documents directly; the remaining 41 paths were the README itself and 40 former AFTERLIFE compatibility stubs. The existing asset index had already recorded all 40 stubs as redirects to canonical Ruined Season packs. Added [[Products/Generated Asset Packs/Legacy Compatibility Index]] with all 40 path pairs and linked it from the canonical pack index. All 40 canonical destinations exist in the current tracked tree. No legacy file or asset was deleted or moved.
+
+
+## Wave 54 addendum — Products root compatibility coverage — 27 December 2026
+
+The Products root contains 112 Markdown documents. Seven former AFTERLIFE-named product/production paths outside Generated Asset Packs were identified as compatibility stubs. Added [[Products/Legacy Compatibility Index]] and linked it from the Products README. All seven canonical Ruined Season destination paths exist. Generated Asset Packs retains a separate 40-path compatibility index. No content, product approval, rights or runtime status changed.
