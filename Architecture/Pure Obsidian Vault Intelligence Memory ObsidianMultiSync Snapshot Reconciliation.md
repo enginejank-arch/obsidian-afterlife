@@ -231,3 +231,12 @@ At main head 5c5b6b3221ab35df4fef177e46cfd26599bd2d60:
 - Owner-selected root remains the canonical working surface. The nested mirror is preserved and remains non-authoritative; no delete or bulk overwrite performed.
 - Owner accepts successful update to the correct vault GitHub repository/branch as proof of the configured sync path.
 - Local-only Obsidian settings/plugins/canvases/attachments remain uninspected.
+
+
+## 19. Fresh complete root/nested path and blob inventory — 2026-12-26
+
+A complete recursive tree inspection at pre-ledger main head `2636e25cd056fae8374cdc1436a7d27d259307cb` returned `truncated=false` and 1,016 blobs: 659 root-level files plus 357 nested mirror files. Every nested relative path has a root counterpart (357/357); there are no missing root paths. Raw blob comparison: 3 exact matches and 354 differences.
+
+The full 357-row path, file-type, byte-size and abbreviated blob-SHA inventory is [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]]. This establishes exact path coverage and raw-hash status only. It does not classify the 354 differences as line-ending-only or substantive. Earlier samples are mixed, so every differing pair remains pending normalized comparison and content disposition. Preserve all files; no copy, overwrite, move, archive or deletion was performed.
+
+The inventory file was committed to main at `68c3c673d6d7288ccb9da197f2374581c5d861a8`. Remaining: normalized pairwise comparison; rescue unique nested content with provenance; root-wide links/embeds/aliases/frontmatter/asset checks; and live Obsidian inventory where accessible.
