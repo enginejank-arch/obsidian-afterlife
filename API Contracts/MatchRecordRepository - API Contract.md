@@ -3,10 +3,10 @@ Ruined Season — MatchRecordRepository API Contract
 Module: MatchRecordRepository.lua
 System: Shared durable match records
 Version: 1.0
-Status: Proposed contract — implementation pending
+Status: Phase A private adapter implemented; full target contract and runtime verification pending
 Depends on: Roblox DataStoreService
 
-**Current proposed boundary:** MatchRecordRepository is a private persistence dependency of MatchBackend. MatchCoordinator and MatchArrivalService call the MatchBackend facade and do not access this repository directly. The current source still has MatchBackend directly owning the DataStore; extraction is proposed, not implemented.
+**Current source boundary:** MatchRecordRepository is a private persistence dependency of MatchBackend. Both bootstraps construct/inject it; MatchCoordinator and MatchArrivalService call the MatchBackend facade and do not access this repository directly. The repository now owns the legacy transfer store, L_<LobbyId> key, GetAsync/UpdateAsync calls and same-LobbyId in-process FIFO. Full repository-owned transform semantics and retry/revision recovery remain incomplete.
 
 ---
 
@@ -347,7 +347,10 @@ No tests were run during this design-only session.
 - [x] MatchBackend dependency updated to this contract.
 - [x] MatchArrivalService has no direct MatchRecordRepository dependency; it calls MatchBackend facade methods.
 - [x] Repository GetMatchForArrival/RecordArrival methods are internal to MatchBackend.
-- [ ] Repository Lua module authored.
+- [x] Phase A MatchRecordRepository Lua adapter authored and injected into both place bootstraps.
+- [x] Existing store/key/schema preserved; MatchBackend no longer calls DataStoreService directly.
+- [x] Same-LobbyId read/write FIFO added within each server process.
+- [ ] Full repository operation API, transform ownership, ordered retry and revision/recovery semantics completed.
 - [ ] Verification completed.
 - [ ] Approved for production.
 
@@ -474,3 +477,16 @@ OD-001–OD-007 approve the ownership and safety principles for this repository:
 ## OD policy crosswalk — approved repository boundary — 27 December 2026
 
 OD-001–OD-007 approve the ownership and safety principles: MatchRecordRepository is MatchBackend's private sole durable writer; Phase A preserves the existing store/key/schema and caller behavior; no dual writer or unapproved migration; LaunchUnknown remains unresolved until exact attempt/arrival reconciliation; only exact current player attempts with definitive eligible failure may be retried; and unresolved records are retained until verified terminal reconciliation. This does not authorize direct repository access by MatchCoordinator or MatchArrivalService, nor does it approve an exact new schema/API tuple beyond compatibility requirements. Contract signatures and source alignment remain open.
+
+
+## Canonical source Phase A implementation addendum — 27 December 2026
+
+**Implemented source adapter:** `MatchRecordRepository.lua` is now a private MatchBackend dependency. Its current private Phase A API is:
+- `Read(lobbyId) -> record, reason`
+- `Update(lobbyId, transform) -> record, reason`
+
+The repository acquires the existing `AFTERLIFE_MatchTransfers_v1` DataStore, constructs `L_<LobbyId>`, serializes reads/writes for that key within the process, and owns the actual GetAsync/UpdateAsync calls. WaitingRoomBootstrap and MatchPlaceBootstrap each construct and destroy the repository around MatchBackend. No other module receives repository access.
+
+This is deliberately a compatibility extraction, not implementation of the full proposed attempt-index/MatchId record model. The existing schema/key/caller behavior is retained; no second store, dual-write, or destructive migration was introduced.
+
+**Known gaps:** MatchBackend still supplies transformation callbacks; repository does not yet own named state-transition methods, RecordRevision, retry/backoff, attempt-specific teleport correlation or unknown-write recovery. The current local FIFO does not replace cross-server UpdateAsync atomicity and is not a shutdown drain coordinator. No tests, parser, Studio or live platform execution were run.
