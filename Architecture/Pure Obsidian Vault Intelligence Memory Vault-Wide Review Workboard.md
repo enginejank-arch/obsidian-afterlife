@@ -1219,3 +1219,10 @@ Reconciled a conflicting 0 Pending / 64 Approved assertion in the consolidated o
 Current reconciled status: **62 Pending / 2 Approved / 0 Rejected**. OD-063 and OD-064 remain the only approved decisions. OD-060 (larger population/role scaling), OD-061 (art direction authority) and OD-062 (shared material library classification) remain Pending. No owner decisions were approved, rejected or revoked by this documentation correction.
 
 The source review confirms the OD-064 1+1 minimum is still blocked in runtime: LobbyPolicy.MIN_PLAYERS=8, MultiplayerConfig.MinimumPlayers=8, and LobbyService.StartLobby rejects fewer than eight members. Track this as a P0 admission blocker until the complete lobby-to-MatchPlace path is revised and verified under separate authorization.
+
+
+## Wave 129 — confirmed source admission blockers
+
+Fresh static line-level review confirms OD-064 1v1 and OD-063 five-map scope are blocked in seven runtime modules: LobbyPolicy, MultiplayerConfig, LobbyService, MatchService, MapVoteService, MapLoader and ObjectiveService. Lobby minimum is hard-coded to 8, config validator enforces 8/10/12, LobbyService delegates to CanStart, and five-map registries still contain only ForgottenValley/HollowForest. See the updated V1 release gate, Implementation Traceability Matrix and Five-Map Runtime Integration Backlog for exact line references and required cross-module change order. No source code or tests were changed.
+
+Owner status remains 62 Pending / 2 Approved / 0 Rejected; the 0/64 claim is marked unverified. OD-063/064 are approved design requirements; implementation and testing are not authorized by those decisions.
