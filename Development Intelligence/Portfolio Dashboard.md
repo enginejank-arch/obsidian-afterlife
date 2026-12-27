@@ -527,3 +527,8 @@ Nineteen additional current Project 001 architecture/P0/P1/P2 reconciliation tit
 ## Wave 43 — animation naming consistency
 
 The animation registry's fixed prefix is now RS (not the contradictory AL entry), aligned with the RS_ key pattern. The Cross-Platform Trend and Retention Evidence Refresh now uses Ruined Season project wording; three SVG concept-source labels were corrected. All 38 AF_V_ANIM source filenames remain preserved as legacy concept-source filenames, not runtime asset IDs. No upload or integration occurred.
+
+
+## Wave 44 — art authority owner decisions
+
+OD-061 now tracks Ruined Season art-direction authority; OD-062 tracks mixed-scope material library ownership. Both are Pending, bringing the current owner register to 62 Pending / 0 Approved / 0 Rejected. Neither entry adopts the legacy Bible, classifies the material library or authorizes production.
