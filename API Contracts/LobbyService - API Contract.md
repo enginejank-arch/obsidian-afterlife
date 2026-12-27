@@ -35,16 +35,17 @@ It is the only module authorized to mutate lobby records.
 
 The service must follow the approved multiplayer configuration:
 
-Setting| Value
-Minimum players to start| 8
-Preferred match size| 10
-Maximum players| 12
-Threat players| 1
-Survivors| 7–11
+Setting| Approved target
+Minimum players to start| 2 (one Survivor + one human controller)
+Preferred match size| TBD
+Maximum players| TBD — scale-up required; no numeric cap approved
+Minimum Survivors| 1
+Maximum Survivors| TBD
+Threat Controllers| At least 1 at match start; larger-roster count TBD
 
-A forming lobby may contain fewer than 8 players.
+A forming lobby may contain fewer than 2 players.
 
-A match cannot start until at least 8 eligible players are present.
+A match cannot start until at least two eligible players are present and the approved minimum role composition can be satisfied.
 
 ---
 
@@ -607,7 +608,7 @@ OD-064 requires every V1 map to support a match beginning with one Survivor and 
 - LobbyPolicy capacity/readiness and LobbyService start admission must accept the minimum 1+1 configuration.
 - MultiplayerConfig validation and any lobby UI/remote snapshots must express the revised population floor.
 - Match admission/transfer roster validation, RoleService assignment and MatchRuntime startup must accept one participant in each role without waiting for additional players.
-- Larger maximum population/role ratios remain unresolved under OD-060 and must not be guessed from legacy 8–12 constants.
+- OD-060 approves scale-up beyond the two-player minimum. Maximum population, Survivor/controller ratio and additional-controller policy remain unspecified and must not be guessed from legacy 8–12 constants.
 
 This contract addendum records the requirement and source delta; no LobbyPolicy/LobbyService source changes or tests were performed.
 
