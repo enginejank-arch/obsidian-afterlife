@@ -12,7 +12,7 @@
 ## Rojo mappings
 - default.project.json — Waiting Room/server source mapping.
 - match.project.json — MatchPlace mapping.
-- Both mappings retain legacy internal identifiers pending a dependency-safe rename audit.
+- Both mappings use current Ruined Season identifiers: `default.project.json` maps `ServerScriptService.RuinedSeason`; `match.project.json` names `RuinedSeason-MatchPlace` and maps services under `ServerScriptService.RuinedSeasonServices`. The three AFTERLIFE DataStore names and the `AfterlifeMaps` folder fallback are separate persistence/content compatibility exceptions, not current project mappings.
 
 ## Service modules
 | File | Responsibility |
