@@ -111,12 +111,13 @@ local function buildRig(name: string, spec: any): Model
 	return model
 end
 
-function ThreatRigFactory.EnsureTemplates(serverStorage: Instance): (boolean, string?)
+function ThreatRigFactory.EnsureTemplates(serverStorage: Instance, folderName: string?): (boolean, string?)
 	if typeof(serverStorage) ~= "Instance" then return false, "InvalidServerStorage" end
-	local folder = serverStorage:FindFirstChild("RuinedSeasonThreats")
+	local safeFolderName = if typeof(folderName) == "string" and #folderName > 0 and #folderName <= 64 then folderName else "RuinedSeasonThreats"
+	local folder = serverStorage:FindFirstChild(safeFolderName)
 	if folder == nil then
 		folder = Instance.new("Folder")
-		folder.Name = "RuinedSeasonThreats"
+		folder.Name = safeFolderName
 		folder.Parent = serverStorage
 	end
 	if not folder:IsA("Folder") then return false, "InvalidThreatRigFolder" end
