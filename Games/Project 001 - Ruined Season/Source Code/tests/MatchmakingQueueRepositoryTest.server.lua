@@ -289,6 +289,6 @@ run("expired dispatch can be rebound to a reconvened whole party under a new wor
 end)
 
 repository:Destroy()
-print(string.format("MatchmakingQueueRepository self-test: %d/8 passed", passed))
+print(string.format("MatchmakingQueueRepository self-test: %d/7 passed", passed))
 
 return true
