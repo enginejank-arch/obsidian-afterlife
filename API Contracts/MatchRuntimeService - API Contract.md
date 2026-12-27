@@ -62,7 +62,7 @@ Active loss -> ActiveDisconnected -> canonical SurvivorState/DisconnectPolicy st
 
 ## 6. Pre-start roster policy
 
-Recommended default: AbortLockedRoster. Any departure, profile failure or readiness deadline expiry before Active freezes startup and aborts the entire locked roster. Do not silently shrink the roster. Reduced-roster continuation requires a new durable roster revision and owner approval. Reconnect grace is not assumed; it requires exact MatchId/reserved server/roster proof and a fresh profile lease.
+Unapproved candidate policy: AbortLockedRoster. If selected by an explicit owner decision, any departure, profile failure or readiness deadline expiry before Active freezes startup and aborts the entire locked roster. Do not silently shrink the roster. A reduced-roster continuation is not approved by OD-005. Reconnect grace is not assumed; it requires exact MatchId/reserved server/roster proof and a fresh profile lease.
 
 Abort writes an immutable AbortedPreStart result and per-player return obligations. It does not grant normal win/loss rewards. Consolation reward and exact deadlines require owner approval.
 
@@ -117,7 +117,7 @@ Every yielding initialization stage revalidates exact roster Player instances, p
 
 ## Exact current source lifecycle gap audit — proposed revision 1.2
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level roster/disconnect/rejoin/shutdown policy approved under OD-005/018/019/022/023/060/064; exact pre-Active abort choice, timing, interface tuple and implementation remain open.
 
 Static source inspection of MatchRuntimeService.lua confirms:
 - Current constructor requires only Players, MatchArrivalService, ProfileSessionService and MatchService. It does not receive MatchResultsRepository/MatchResultsService, ReturnToHubCoordinator, ShutdownCoordinator, MapLoader, RoleService, ObjectiveService or other gameplay dependencies directly.
