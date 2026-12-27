@@ -313,7 +313,10 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 		local ticketLookup = {}
 		for _, ticket in ipairs(state.Tickets) do ticketLookup[ticket.TicketId] = ticket end
 		local selectedTickets = {}
+		local selectedIdSet = {}
 		for _, ticketId in ipairs(reservation.SelectedTicketIds) do
+			if selectedIdSet[ticketId] then return state end
+			selectedIdSet[ticketId] = true
 			local ticket = ticketLookup[ticketId]
 			if ticket == nil or ticket.State ~= "Queued" then return state end
 			table.insert(selectedTickets, ticket)
@@ -366,7 +369,8 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 		for index, member in ipairs(reservation.Roster) do
 			local frozen = frozenRoster[index]
 			if member.UserId ~= frozen.UserId or member.PartyId ~= frozen.PartyId
-				or member.TicketId ~= frozen.TicketId then return state end
+				or member.TicketId ~= frozen.TicketId or member.JoinedAt ~= frozen.JoinedAt
+				or member.JoinOrder ~= frozen.JoinOrder then return state end
 		end
 		local record = {
 			SchemaVersion = 1,
@@ -446,6 +450,8 @@ function Repository:GetPendingDispatches(queueId: string)
 end
 
 function Repository:ClaimDispatch(queueId: string, workerId: string, fence: number, outboxId: string, attemptId: string)
+	if not validId(workerId, 96) or not validId(outboxId, 256) or not validId(attemptId, 96)
+		or not isInteger(fence) or fence < 1 then return false, nil, "InvalidDispatchClaim" end
 	local claimed = false
 	local record = nil
 	local result, reason = self:_update(queueId, function(previous, now)
@@ -559,6 +565,10 @@ function Repository:AcknowledgeDispatch(queueId: string, sourceServerId: string,
 end
 
 function Repository:ReleaseReservation(queueId: string, workerId: string, fence: number, reservationId: string, reasonCode: string)
+	if not validId(workerId, 96) or not validId(reservationId, 96)
+		or typeof(reasonCode) ~= "string" or #reasonCode < 1 or #reasonCode > 96 then
+		return false, "InvalidReservationRelease"
+	end
 	local released = false
 	local result, reason = self:_update(queueId, function(previous, now)
 		released = false
