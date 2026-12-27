@@ -735,3 +735,14 @@ The implementation gap remains: runtime still enforces an 8-player minimum and t
 ## Wave 132 — final owner decision state
 
 The canonical owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb records **0 Pending / 64 Approved / 0 Rejected**. OD-060 through OD-064 are approved, including the two-player start floor/scale-up, Art Direction Bible, material standards split, five-map scope and 1+1 minimum. Earlier 62/2 figures are historical snapshots. Runtime still does not implement the approved requirements; the 8-player minimum, two-map allowlists and incomplete MatchPlace composition remain blockers.
+
+
+## Wave 134 — refreshed repository and review status
+
+- Complete tracked tree: 1,069 blobs (712 canonical root, 357 historical mirror).
+- Markdown: 924 (605 root, 319 mirror); disposition ledger 924 rows, 229 bounded-reviewed / 695 not reviewed.
+- Non-Markdown: 145 (107 root, 38 mirror); ledger 144 rows excluding itself: 30 bounded-reviewed, 38 path-reference-only, 3 hash-only, 73 not reviewed.
+- Inventory snapshot: 1,068 rows excluding itself.
+- Mirror: 354/357 raw blob hashes differ; all 319 Markdown mirror pairs differ, and 35/38 SVG pairs differ. Semantic differences remain unclassified.
+- Owner register: 0 Pending / 64 Approved / 0 Rejected; OD-060–OD-062 approved and migrated.
+- Ruined Season source: 21 runtime modules bounded-reviewed; 36 prototypes remain not runtime integrated. P0 1v1, five-map, MatchPlace composition, persistence fencing and outcome/reward/return gaps remain. V1 is not release-ready.
