@@ -163,3 +163,7 @@ MatchPlace starts only after full roster admission and profile/map/controller re
 - [[../API Contracts/CompositeMatchTransfer - API Contract]] defines the V2 M_<MatchId> transfer record.
 
 Implementation work is tracked in GitHub #94 (umbrella), #95 (global queue/outbox) and #96 (MatchPlace runtime composition).
+
+## OD-066 capacity boundary
+
+Queue entries may represent social lobbies of 1–24 players. The allocator receives the separate configured match maximum (currently 12 provisionally). A queued group larger than that maximum is retained intact in DeferredGroups, with original queue age and membership. It is not reserved or split. Match start still requires at least two players. This separation is owner-approved under OD-066.
