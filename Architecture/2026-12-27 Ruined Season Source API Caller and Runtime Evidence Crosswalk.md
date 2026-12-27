@@ -325,6 +325,18 @@ This is the committed source method surface, not a claim that every method is co
 - `PlayerProfileSessionService - API Contract` proposes ProfileLoadFailed/ProfileDepartureStarted/ProfileReleased and BeginDeparture/BeginShutdown; source exposes ProfileLoaded, Start, IsLoaded and Destroy only.
 - Several contract headers still say “implementation pending” even where a partial source module exists. Treat that phrase as contract approval/target status only when the body clearly distinguishes current source; do not use it as a source-presence fact.
 
+## 4B. Additional method-signature parity checks
+
+These checks compare committed source declarations with the canonical contract method surfaces. They establish static signature alignment only; they do not establish runtime correctness.
+
+| Module | Source signature result | Contract result |
+|---|---|---|
+| LobbyPolicy | `ValidateCapacity(capacity)`, `ValidatePrivacy(privacy)`, `ValidateSettings(settings)`, `ValidateLobby(lobby)`, `CanStart(lobby, readinessPolicy)` | Method names/parameter order aligned after the contract was corrected to include readinessPolicy. Source behavior remains nonconformant: min 8/capacity 8–12, two-map allowlist and provisional AllReady. |
+| RoleService | `AssignRoles(players, mapId, matchId, waitingSinceByUserId?)`, `GetPlayerRole(playerOrUserId)`, `GetAssignments(matchId)`, `IsThreat(playerOrUserId)`, `IsSurvivor(playerOrUserId)`, `ClearAssignments(matchId)`, `GetAssignmentHistory(userId)`, `FinalizeMatch(matchId)`, `Destroy()` | Parameter order and result tuple (`success, assignments, reason`) align. Contract now documents the optional waiting-time map. Source still supports only two maps, fixed one-threat and legacy size bounds. |
+| RoleHistoryStore | `GetSnapshot(candidateUserIds)`, `GetMatchSelection(matchId)`, `CommitSelection(expectedVersion, selectedUserId, matchId, assignedAt)`, `GetHistory(userId)`, `ClearMatchSelection(matchId)`, `Destroy()` | Contract now lists Destroy. Core method shapes align; ClearMatchSelection currently removes the match tombstone and creates the conditional replay risk described in §3.11. |
+| MultiplayerConfig | `Validate(config?) -> (boolean, reason?)` | The contract described validation behavior but omitted the callable method. A source public API signature is now documented. Its current defaults still enforce legacy 8–12/one-threat and must not be treated as approved target values. |
+
+The remaining exact-tuple discrepancies are listed in §3. Do not collapse source signatures and target contracts into one presumed interface when a compatibility adapter is required.
 ## 5. Dependency order and minimum safe integration sequence
 
 Do not wire all modules at once. The minimum safe sequence is:
