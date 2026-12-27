@@ -292,3 +292,18 @@ Current source RoleService uses a separate RoleHistoryStore backed by AFTERLIFE_
 ## PlayerProfileSessionService lifecycle contract follow-on
 
 Added [[../API Contracts/PlayerProfileSessionService - API Contract]]. It records current Lobby/Match profile load behavior, consumer-before-producer event ordering, hard-coded retry values, immediate PlayerRemoving release and duplicate Destroy release. The target delegates exact lease release through PlayerDataService's FIFO queue and ShutdownCoordinator; it does not hold departed profiles open for future reward delivery because MatchResultsRepository preserves offline grants.
+
+
+## Owner approval reconciliation — OD-008–OD-012 and OD-018–OD-019 — 27 December 2026
+
+The owner has approved the architecture and policy boundaries previously listed as pending:
+
+- **OD-008:** each successful profile acquisition receives an opaque LeaseToken and monotonically increasing LeaseGeneration; renewal, mutation and release verify both.
+- **OD-009:** drain legacy JobId-only writers before token fencing becomes authoritative; do not run old and new writer protocols concurrently for one profile.
+- **OD-010:** lease, queue, retry and backoff values are bounded/configurable and must be set from operational targets/evidence; numeric production values are not yet selected.
+- **OD-011:** one FIFO mutation queue per UserId covers all profile mutation categories; retries remain inside the queued operation and use stable operation identity/fingerprints.
+- **OD-012:** durable reward obligations survive disconnect; profile grant and stable GrantId/fingerprint commit atomically under a valid lease.
+- **OD-018:** one process-wide ShutdownCoordinator owns shutdown and the sole BindToClose registration; participants cannot race independent shutdown paths.
+- **OD-019:** shutdown/drain budgets are bounded and configurable with headroom; deadline expiry never turns unresolved work into success.
+
+The old owner-approval checkbox for these architecture directions is superseded as approved. Remaining open items are parameter selection, receipt/refund support windows, retention/compaction values, exact per-place receipt surface, final product/grant definitions and complete contract tuple reconciliation. These are not reasons to weaken the approved ownership/fencing/ordering guarantees. Runtime implementation and verification remain separately gated.
