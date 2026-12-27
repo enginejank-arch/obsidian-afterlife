@@ -57,16 +57,17 @@ Preferred match size 10 remains a provisional matchmaking target and must never 
 
 Allowed lobby capacities:
 
-- Minimum: 2 (approved 1 Survivor + 1 human Threat Controller floor)
-- Preferred: 10 (provisional)
-- Maximum: 24 (owner-approved social lobby ceiling); match maximum is separately fixed at 12
+- Minimum: 1 (social lobby may exist with one player)
+- Preferred: 10 (provisional matchmaking target; not a lobby capacity requirement)
+- Maximum: 24 (owner-approved social lobby ceiling)
+- Match roster: 2–12 total players, exactly 1 Threat Controller + 1–11 Survivors
 
 Capacity must be an integer.
 
 Reject:
 
-- Values below 2.
-- Values above the owner-approved social lobby ceiling of 24.
+- Lobby capacities below 1.
+- Lobby capacities above the owner-approved social lobby ceiling of 24.
 - Fractional numbers.
 - Strings.
 - NaN.
