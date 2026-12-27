@@ -359,12 +359,11 @@ function LobbyService:PlayerRemoving(player: any)
 		-- The roster changed before transfer commitment; invalidate this attempt.
 		lobby.State = "Open"
 		lobby.StartToken = nil
+		if lobby.QueueReservation then lobby.QueuedAt = nil end
+		lobby.QueueReservation = false
 	elseif wasQueued then
 		lobby.State = "Open"
 		lobby.QueuedAt = nil
-	elseif wasLocked and lobby.QueueReservation then
-		lobby.QueuedAt = nil
-		lobby.QueueReservation = false
 	end
 	local count = 0
 	for _ in pairs(lobby.Members) do count += 1 end
