@@ -995,3 +995,21 @@ Wave 36 covered the cross-modal asset dependency matrix, year-end platform trend
 No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
 
 Next: continue the remaining 155 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
+
+
+## Root / nested reconciliation progress — thirty-seven waves — 2026-12-26
+
+The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] now records **205 of 354 raw-different pairs inspected**, leaving **149 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 205 reviewed pairs:
+- **87 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **3 pairs** have strict ordered root supersets preserving every nested line and adding 17, 33 and 31 root-only lines respectively; no nested-only text was found.
+- **110 pairs** have root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **3 pairs** contain deliberate root-only authority/source wording corrections; the remaining content matches.
+- **2 pairs** (Research Authority and Evidence Map; Research Library Index) are substantive root revisions with current names/paths, source verification and historical archive navigation. Their nested snapshots remain preserved.
+
+Wave 37 covered the research library index, Q3 Roblox discovery/cross-device evidence, MatchRuntimeService, interior/access/survivor asset specifications, and the P0-H/P0-I V1 blocking gate. Two pairs normalized exactly; two canonical destinations were independently verified; one authority wording correction and one substantive navigation-index revision were reviewed. Root correctly specifies the Obsidian-vault Ruined Season source as canonical and read-only.
+
+No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
+
+Next: continue the remaining 149 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
