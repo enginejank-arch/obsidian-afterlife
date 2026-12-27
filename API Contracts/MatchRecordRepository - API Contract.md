@@ -1,4 +1,4 @@
-AFTERLIFE — MatchRecordRepository API Contract
+Ruined Season — MatchRecordRepository API Contract
 
 Module: MatchRecordRepository.lua
 System: Shared durable match records
