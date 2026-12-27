@@ -1709,3 +1709,11 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Corrected the API Contract Index's owner-decision link from the former AFTERLIFE register path to the current Ruined Season Consolidated Owner Decision Brief and Approval Register.
 - The legacy paths remain preserved in [[Architecture/Legacy Compatibility Index]] for backlink/history compatibility.
 - This is a navigation/authority-routing correction only; no owner decision, architecture proposal or contract approval changed.
+
+
+## Wave 66 — current owner/architecture authority link normalization — 27 December 2026
+
+- Replaced stale links to the former AFTERLIFE architecture authority path with the canonical Ruined Season architecture authority in three project/architecture records and the Project 001 Decisions and Risks index.
+- Replaced stale links to the former AFTERLIFE owner-decision brief with the current Ruined Season Consolidated Owner Decision Brief in the Portfolio Decision Ledger, Transferability and Lessons Library, Research Archive disposition crosswalk, and Project 001 Adopted Shared Systems index.
+- Corrected the same former architecture-authority path in the historical source re-audit, static source reconciliation and MatchBackend handoff where those records explicitly route readers to the current authority.
+- Legacy stubs remain intact for historical links. No decision status, proposal content or implementation state changed.
