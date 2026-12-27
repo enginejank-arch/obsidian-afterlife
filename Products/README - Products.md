@@ -3,19 +3,19 @@
 **Scope:** Ruined Season product proposals, production planning, written asset briefs and validation. This is not a live store catalog and is not a portfolio-wide product standard.
 
 ## Product authority and type separation
-- [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] — separates feature packages, cosmetic proposals, production briefs, written asset packs and actual integrated assets.
+- [[Products/Ruined Season Product Authority and Asset Lifecycle Map]] — separates feature packages, cosmetic proposals, production briefs, written asset packs and actual integrated assets.
 
 ## Current product authority and candidate portfolio
-- [[Products/AFTERLIFE Visual and Audio Product Portfolio]] — curated set of 8 visual and 4 audio candidate packages.
-- [[Products/AFTERLIFE Visual and Audio Product Specifications]] — current detailed specifications, dependencies, acceptance criteria, risks and telemetry.
-- [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — proposal catalog and fairness/approval boundaries.
-- [[Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — refinements and overlap notes.
-- [[Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]] — production briefs and QA criteria.
+- [[Products/Ruined Season Visual and Audio Product Portfolio]] — curated set of 8 visual and 4 audio candidate packages.
+- [[Products/Ruined Season Visual and Audio Product Specifications]] — current detailed specifications, dependencies, acceptance criteria, risks and telemetry.
+- [[Products/Ruined Season Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] — proposal catalog and fairness/approval boundaries.
+- [[Products/Ruined Season Productization Addendum - Top Visual Audio Candidates]] — refinements and overlap notes.
+- [[Products/2026-12-26 Ruined Season Productization Wave 2 Visual Audio Concept Briefs]] — production briefs and QA criteria.
 
 ## Historical / supporting specifications
-- [[Products/AFTERLIFE Visual and Audio Product Specification Pack]] — retained detailed supporting pack; not the current authority. Where wording or status differs, use the newer current specifications and owner decisions.
-- [[Research/AFTERLIFE Product Validation Swarm Workboard]] — validation workstream tracking.
-- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] — hypotheses, metrics and experiment design.
+- [[Products/Ruined Season Visual and Audio Product Specification Pack]] — retained detailed supporting pack; not the current authority. Where wording or status differs, use the newer current specifications and owner decisions.
+- [[Research/Ruined Season Product Validation Swarm Workboard]] — validation workstream tracking.
+- [[Research/Ruined Season Visual Audio Product Experiment Plan]] — hypotheses, metrics and experiment design.
 
 ## Feature packages versus monetization candidates
 
@@ -35,4 +35,4 @@ Project 001 proposals remain game-scoped. Promote a reusable pipeline or standar
 
 ## Organization review record
 
-See [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] for the research/product authority cross-check, corrected six-bank count, and remaining per-document review work. The full Products corpus and all 54 written asset-pack records have not yet received individual dispositions.
+See [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research and Products Organization Wave 5 Review]] for the research/product authority cross-check, corrected six-bank count, and remaining per-document review work. The full Products corpus and all 54 written asset-pack records have not yet received individual dispositions.

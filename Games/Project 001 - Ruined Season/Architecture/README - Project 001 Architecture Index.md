@@ -5,10 +5,10 @@
 
 ## Canonical architecture authorities
 - [[Architecture/README - Architecture]] — Project 001 architecture entry point.
-- [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — domain authority and contradiction register.
+- [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]] — domain authority and contradiction register.
 - [[Architecture/Design Reconciliation and Owner Decisions]] — unresolved owner decisions and status.
-- [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] — owner-only pending decisions.
-- [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — historical source audit with owner authority addendum.
+- [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] — owner-only pending decisions.
+- [[Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register]] — historical source audit with owner authority addendum.
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]] — current static architecture and platform research.
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — requirement/source/gap traceability.
 

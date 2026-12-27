@@ -1,4 +1,4 @@
-# Research Library — Master Index
+# Pure Obsidian Vault Intelligence Memory — Research Library Index
 
 This is the full topical inventory of research records. For a short decision-oriented reading route, use [[Research/00 - Deep Research Navigation]]. For source quality and methodology, use [[Research/Sources and Research Method]].
 
@@ -18,29 +18,29 @@ For canonical reading order, evidence ownership, current synthesis and supersede
 - [[Research/README - Trend Intelligence Vault]]
 - [[Research/2026-12-26 Maximum Research Swarm Review and Work Package Register]]
 - [[Research/2026-12-26 Maximum Research Swarm Synthesis]]
-- [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Evidence-to-Product Intelligence System]]
 
 ## 2. Idea inventories, audits and curated priorities
 - [[Research/1,000 Visual Design Ideas for Roblox Experiences]]
 - [[Research/1,000 Audio Design Ideas for Roblox Experiences]]
-- [[Research/1,000 Generated Visual Design Ideas for AFTERLIFE]]
-- [[Research/1,000 Generated Audio Design Ideas for AFTERLIFE]]
+- [[Research/1,000 Generated Visual Design Ideas for Ruined Season]]
+- [[Research/1,000 Generated Audio Design Ideas for Ruined Season]]
 - [[Research/1,000 Distinct Visual Design Concepts - Research Generated]]
 - [[Research/1,000 Distinct Audio Design Concepts - Research Generated]]
-- [[Research/AFTERLIFE Visual Design Audit - All 1000 Ranked]]
-- [[Research/AFTERLIFE Audio Design Audit - All 1000 Ranked]]
-- [[Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]]
-- [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]
-- [[Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]]
+- [[Research/Ruined Season Visual Design Audit - All 1000 Ranked]]
+- [[Research/Ruined Season Audio Design Audit - All 1000 Ranked]]
+- [[Research/2026-12-26 Visual Design Research and Ruined Season Priority Index]]
+- [[Research/2026-12-26 Audio Design Research and Ruined Season Priority Index]]
+- [[Research/2026-12-26 Ruined Season Visual and Audio Top-Candidate Curation]]
 
 ## 3. Evidence, trends, competitors and creators
 - [[Research/2019-2026 Platform Trend History]]
 - [[Research/2019-2026 Roblox YouTube TikTok Trend Intelligence]]
 - [[Research/2018-2026 Cross-Platform Trend Dataset - Concise]]
-- [[Research/2019-2026 Cross-Platform Trends - AFTERLIFE Decision Brief]]
+- [[Research/2019-2026 Cross-Platform Trends - Ruined Season Decision Brief]]
 - [[Research/2026-12-26 Cross-Platform Trend Deep Research - 2019 to 2026]]
 - [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]]
-- [[Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]]
+- [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]]
 - [[Research/2026-12-26 Eight-Year Research Audit and Evidence Addendum]]
 - [[Research/2026-12-26 Deep Trend Intelligence Addendum]]
 - [[Research/2026 Year-End Platform Trend and Retention Update]]
@@ -53,72 +53,72 @@ For canonical reading order, evidence ownership, current synthesis and supersede
 - [[Research/2026-12-26 Current Market Signals and Top 50 Audit Sprint]]
 - [[Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies]]
 - [[Research/2026-12-26 Creator Economy and Cross-Platform Attention Dataset]]
-- [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]]
-- [[Research/2026-12-26 AFTERLIFE Discovery and Receipt Evidence Refresh]]
-- [[Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications]]
-- [[Research/AFTERLIFE Asymmetric Horror and Co-op Survival Community Friction]]
+- [[Research/2026-12-26 Ruined Season Replay and Creator Hub Research Delta]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Discovery and Receipt Evidence Refresh]]
+- [[Research/Ruined Season December 2026 Horror Competitor Snapshot and Design Implications]]
+- [[Research/Pure Obsidian Vault Intelligence Memory Asymmetric Horror and Co-op Survival Community Friction]]
 
 ## 4. Retention, analytics and experimentation
 - [[Research/Player Retention Intelligence - Metrics and Playbook]]
 - [[Research/Retention Data Dictionary and Instrumentation Blueprint]]
-- [[Research/2019-2026 Roblox Retention Benchmarks and AFTERLIFE Measurement]]
-- [[Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]]
+- [[Research/2019-2026 Roblox Retention Benchmarks and Ruined Season Measurement]]
+- [[Research/2026-12-26 Player Retention Data and Ruined Season Instrumentation Plan]]
 - [[Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]]
 - [[Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model]]
-- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
-- [[Research/AFTERLIFE Product Validation Swarm Workboard]]
-- [[Research/AFTERLIFE Visual Audio Product Experiment Plan]]
-- [[Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan]]
+- [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]]
+- [[Research/Ruined Season Product Validation Swarm Workboard]]
+- [[Research/Ruined Season Visual Audio Product Experiment Plan]]
+- [[Research/Ruined Season Visual Audio Validation and Retention Experiment Plan]]
 
 ## 5. Visual/audio production research and animation
 - [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]]
 - [[Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update]]
 - [[Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence]]
-- [[Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta]]
+- [[Research/2026-12-26 Ruined Season Visual Audio Retention Deep Research Delta]]
 - [[Research/2026-12-26 Visual Audio Retention Evidence Addendum]]
 - [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]]
-- [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]
-- [[Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]]
-- [[Research/AFTERLIFE Animation Idea Library and Production Blueprint]]
-- [[Research/AFTERLIFE Wave 1 Animation Specification Matrix]]
-- [[Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]]
-- [[Research/2026-12-26 AFTERLIFE Animation Clip-Family Variants and Blend Compatibility Guide]]
-- [[Research/2026-12-26 AFTERLIFE Animation Contact Choreography Atlas]]
-- [[Research/2026-12-26 AFTERLIFE Animation Failure-State and Interruption Atlas]]
-- [[Research/2026-12-26 AFTERLIFE Animation Framing and Screen-Readability Review Standard]]
-- [[Research/2026-12-26 AFTERLIFE Animation Layering Priority and Interruption Design Standard]]
-- [[Research/2026-12-26 AFTERLIFE Animation Performance LOD and Crowd Readability Plan]]
-- [[Research/2026-12-26 AFTERLIFE Animation Polish Pass and Secondary Motion Standards]]
-- [[Research/2026-12-26 AFTERLIFE Animation Production Wave 2]]
-- [[Research/2026-12-26 AFTERLIFE Animation QA Capture Protocol and Scenario Matrix]]
-- [[Research/2026-12-26 AFTERLIFE Animation Storyboard Deck Six High-Impact Sequences]]
-- [[Research/2026-12-26 AFTERLIFE Animation Timing Rhythm and Transition Design Guide]]
-- [[Research/2026-12-26 AFTERLIFE Character Acting Library Nonverbal Beats and Emotional Readability]]
-- [[Research/2026-12-26 AFTERLIFE Character Locomotion Pose and Transition Library]]
-- [[Research/2026-12-26 AFTERLIFE Character Motion Language and Pose Design Bible]]
-- [[Research/2026-12-26 AFTERLIFE Environmental Animation Cue Library Shelter Storm and Map Atmosphere]]
-- [[Research/2026-12-26 AFTERLIFE Signature Animation Moments and Reusable Clip Catalog]]
-- [[Research/2026-12-26 AFTERLIFE Warden Threat Silhouette and Telegraph Readability Atlas]]
+- [[Research/2026-12-26 Audio Design Research and Ruined Season Priority Index]]
+- [[Research/2026-12-26 Visual Design Research and Ruined Season Priority Index]]
+- [[Research/Ruined Season Animation Idea Library and Production Blueprint]]
+- [[Research/Ruined Season Wave 1 Animation Specification Matrix]]
+- [[Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Clip-Family Variants and Blend Compatibility Guide]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Contact Choreography Atlas]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Failure-State and Interruption Atlas]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Framing and Screen-Readability Review Standard]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Layering Priority and Interruption Design Standard]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Performance LOD and Crowd Readability Plan]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Polish Pass and Secondary Motion Standards]]
+- [[Research/2026-12-26 Ruined Season Animation Production Wave 2]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation QA Capture Protocol and Scenario Matrix]]
+- [[Research/2026-12-26 Ruined Season Animation Storyboard Deck Six High-Impact Sequences]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Timing Rhythm and Transition Design Guide]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Character Acting Library Nonverbal Beats and Emotional Readability]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Character Locomotion Pose and Transition Library]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Character Motion Language and Pose Design Bible]]
+- [[Research/2026-12-26 Ruined Season Environmental Animation Cue Library Shelter Storm and Map Atmosphere]]
+- [[Research/2026-12-26 Ruined Season Signature Animation Moments and Reusable Clip Catalog]]
+- [[Research/2026-12-26 Ruined Season Warden Threat Silhouette and Telegraph Readability Atlas]]
 
 ## 6. Project-specific synthesis and open work
-- [[Research/2026-12-26 AFTERLIFE Ordered Continuation Checkpoint and Design Backlog]]
-- [[Research/2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]]
-- [[Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions]]
-- [[Research/2026-12-26 AFTERLIFE Platform Product and Systems Research]]
-- [[Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications]]
+- [[Research/2026-12-26 Ruined Season Ordered Continuation Checkpoint and Design Backlog]]
+- [[Research/2026-12-26 Ruined Season V1 Blocking Gate Reconciliation P0-H P0-I]]
+- [[Research/2026-12-26 Ruined Season Map Catalog Crosswalk Table and Open Definitions]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Platform Product and Systems Research]]
+- [[Research/Ruined Season December 2026 Horror Competitor Snapshot and Design Implications]]
 
 ## 7. Additional dated evidence and research deliverables
 
-- [[Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern Audit Batch 2]]
-- [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh]]
-- [[Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]]
-- [[Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh]]
-- [[Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Competitor Shop and Monetization Pattern Audit Batch 2]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Competitor Update Cadence and Creator Evidence Refresh]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Creator Sample Gap Closure Batch 3]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Rainbow Friends Update and Creator Evidence Refresh]]
+- [[Research/2026-12-26 Ruined Season Visual Audio and Retention Decision-Grade Deep Dive]]
 - [[Research/2026-12-26 Deep Research Swarm - Eight-Year Trends Visual Audio and Retention]]
 - [[Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]]
-- [[Research/AFTERLIFE Wave 1 Generated Asset Pack 01]]
-- [[Research/AFTERLIFE Wave 1 Generated Asset Pack 02 - Visual Identity and Environment Kit]]
-- [[Research/AFTERLIFE Wave 1 Generated Asset Pack 03 - Map Kits and Character Performance]]
+- [[Research/Ruined Season Wave 1 Generated Asset Pack 01]]
+- [[Research/Ruined Season Wave 1 Generated Asset Pack 02 - Visual Identity and Environment Kit]]
+- [[Research/Ruined Season Wave 1 Generated Asset Pack 03 - Map Kits and Character Performance]]
 
 These are preserved as separate evidence refreshes, focused creator/competitor samples or first-wave production handoffs. Consult the newest applicable synthesis for current direction; retain each source for provenance rather than flattening distinct observations into one untraceable summary.
 
@@ -131,18 +131,18 @@ These are preserved as separate evidence refreshes, focused creator/competitor s
 5. Older dated snapshots for historical context.
 6. Idea banks and concept packs for inspiration only.
 
-Related: [[Research/00 - Deep Research Navigation]] · [[Research/README - Trend Intelligence Vault]] · [[AFTERLIFE - Unified Knowledge Map]]
+Related: [[Research/00 - Deep Research Navigation]] · [[Research/README - Trend Intelligence Vault]] · [[Ruined Season - Unified Knowledge Map]]
 
 
 ## Research corpus organization and disposition
 
-- [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] — document-level disposition register for the 98 current-corpus Research Markdown records; the separate 52-note historical source import is indexed in [[Research/Legacy Source Archive/README - Legacy Source Research Archive]].
-- [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] — Wave 5 authority/index reconciliation and product/asset lifecycle review.
+- [[Research/Pure Obsidian Vault Intelligence Memory Research Corpus Document Disposition Ledger]] — document-level disposition register for the 98 current-corpus Research Markdown records; the separate 52-note historical source import is indexed in [[Research/Legacy Source Archive/README - Legacy Source Research Archive]].
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research and Products Organization Wave 5 Review]] — Wave 5 authority/index reconciliation and product/asset lifecycle review.
 
 
 ## Source verification follow-up
 
-See [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]] for verified source dates, measurement windows, cohort definitions and denominator boundaries across Roblox Replay, Roblox discovery, Creator Hub retention and GameAnalytics reports.
+See [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research Source Verification Delta Wave 11]] for verified source dates, measurement windows, cohort definitions and denominator boundaries across Roblox Replay, Roblox discovery, Creator Hub retention and GameAnalytics reports.
 
 
 ## Historical source archive — Wave 21

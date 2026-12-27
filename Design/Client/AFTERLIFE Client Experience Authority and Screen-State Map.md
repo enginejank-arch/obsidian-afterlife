@@ -1,40 +1,5 @@
-# AFTERLIFE — Client Experience Authority and Screen-State Map
+# Legacy path — AFTERLIFE Client Experience Authority and Screen-State Map
 
-**Date:** 26 December 2026  
-**Scope:** Project 001 client experience design only  
-**Status:** Navigation and authority map; not implementation approval or runtime evidence.
+This compatibility stub preserves existing Obsidian backlinks. The canonical record is [[Design/Client/Ruined Season Client Experience Authority and Screen-State Map]].
 
-## 1. Design layers
-
-| Layer | Canonical document | Responsibility |
-|---|---|---|
-| Overall UI grammar and screen concepts | [[Design/Client/AFTERLIFE UI Design System and Screen Concepts]] | Visual language, hierarchy, fairness, accessibility and broad screen concepts across lobby, match and results. |
-| Core in-match HUD | [[Design/Client/AFTERLIFE HUD Design System and Screen Concepts]] | Foundational HUD layout, survivor/threat variants, objective interaction and critical state clarity. |
-| Expanded screen/state coverage | [[Design/Client/AFTERLIFE HUD Screen Concepts Expansion]] | Lobby/ready, match entry/loading, downed/rescue, spectator, objective detail, connection/recovery, settings and action-failure states. |
-| Server/client protocol and safe snapshots | [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] | Request/response envelopes, revisioned snapshots, remote ownership and screen-state contracts. |
-| HUD accessibility and shared component design | [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] | Cross-screen information parity, input support, accessibility and component behavior. |
-| Focused HUD concepts | Six focused HUD concept notes listed in [[Design/Client/README - Client Experience]] | Detailed scenario-specific treatments; they refine the core system and do not define independent screen authorities. |
-
-## 2. Supporting and historical material
-
-- [[Design/HUD System Design]] is an earlier broad HUD proposal. Preserve its unique layout and module ideas, but prefer the newer Client UI/HUD documents when wording or state coverage overlaps.
-- [[Design/Client/Implementation/AFTERLIFEClientUI/README]] is a historical source-pack handoff/index, not a runtime client tree.
-- [[Code/Client/README - Client Code]] documents the source-repository boundary and the current prototype lifecycle.
-- The prototypes/client/ui modules in the separate AFTERLIFE source repository remain prototypes; they are not a production src/client/src/shared implementation.
-
-## 3. State and authority rules
-
-- The server owns gameplay state, outcomes, inventory, objective completion, damage, escape, rewards and entitlement decisions.
-- Client intent is a request, never proof that an action succeeded. Render success only from validated server snapshots/events.
-- Screen state must be derived from the canonical protocol and match lifecycle, not from local guesses or animation markers.
-- Critical threat, hazard, objective, health and interaction information must not depend on color, audio or one input device alone.
-- HUD expansion must not reveal hidden opponent locations, private state, or server-only transfer information.
-- Visual design proposals and concept sheets are not UI assets, source modules or verified behavior.
-
-## 4. Current implementation boundary
-
-The game source repository does not contain a production src/client or src/shared tree. The presence of screen concepts, UI component prototypes or a client source-pack handoff does not satisfy V1 client readiness.
-
-A future implementation must be separately authorized, use the approved remote protocol, preserve one server-authoritative source of truth, support mobile/controller/keyboard-mouse, and pass accessibility/performance and human-playtest gates before release.
-
-Related: [[Design/Client/README - Client Experience]] · [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] · [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] · [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]]
+The former path remains only for link compatibility. The current document is maintained at the canonical path above.

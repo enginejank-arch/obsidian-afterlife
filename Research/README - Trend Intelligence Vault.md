@@ -1,4 +1,4 @@
-# Roblox Trend Intelligence — Evidence Landing Page
+# Pure Obsidian Vault Intelligence Memory — Research and Trend Intelligence Vault
 
 **Research window:** 2019–2026, with a 2018 baseline where available.  
 **Forward horizon:** 2027–2030 hypotheses.  
@@ -10,11 +10,11 @@ This page is the market-intelligence entry point, not the full research index. U
 
 1. [[Research/Sources and Research Method]] — source hierarchy, definitions and caveats.
 2. [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]] — evidence register across platforms.
-3. [[Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] — design implications and boundaries.
+3. [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]] — design implications and boundaries.
 4. [[Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies]] — competitor, update, shop and creator signals.
 5. [[Research/2026-12-26 Creator Economy and Cross-Platform Attention Dataset]] — creator/distribution context.
-6. [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]] — latest AFTERLIFE-specific interpretation of Roblox Replay/Creator Hub evidence.
-7. [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] — retention definitions and measurement plan.
+6. [[Research/2026-12-26 Ruined Season Replay and Creator Hub Research Delta]] — latest Ruined Season-specific interpretation of Roblox Replay/Creator Hub evidence.
+7. [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]] — retention definitions and measurement plan.
 
 ## Evidence categories
 
@@ -22,7 +22,7 @@ This page is the market-intelligence entry point, not the full research index. U
 - **Observed/public proxy:** publicly visible activity, catalog, update, creator or platform data; not private retention.
 - **Inference:** interpretation from multiple observations.
 - **Hypothesis:** a design or product claim requiring a test.
-- **Unknown/private:** not available from public evidence or not yet measured for AFTERLIFE.
+- **Unknown/private:** not available from public evidence or not yet measured for Ruined Season.
 
 Every quantitative claim should retain its source, publication date, measurement window, geography, denominator, definition and first-party/third-party status where available.
 
@@ -33,9 +33,9 @@ Every quantitative claim should retain its source, publication date, measurement
 - Public competitor activity does not reveal private retention, LTV, conversion or cohort behavior.
 - Platform discovery documentation does not expose fixed algorithm weights or guarantee a ranking outcome.
 - Trend correlation does not prove that a specific mechanic, art treatment or audio treatment caused a game's success.
-- Research recommendations do not approve AFTERLIFE design changes, production, monetization or release.
+- Research recommendations do not approve Ruined Season design changes, production, monetization or release.
 
-## AFTERLIFE translation boundary
+## Ruined Season translation boundary
 
 Use evidence to generate and prioritize hypotheses, then validate through approved prototypes, representative device testing and actual player cohorts. Preserve accessibility, fair counterplay, privacy, sustainable production cost and the approved game identity as constraints. Do not turn platform popularity into pressure to copy a competitor.
 
@@ -43,9 +43,9 @@ Use evidence to generate and prioritize hypotheses, then validate through approv
 
 The full corpus—including the 1,000-item visual/audio banks, generated concept libraries, heuristic audits, animation production research, retention plans, competitor snapshots and dated evidence refreshes—is listed in [[Research/00 - Research Library Index]].
 
-Related: [[Research/00 - Deep Research Navigation]] · [[Research/Sources and Research Method]] · [[AFTERLIFE - Unified Knowledge Map]]
+Related: [[Research/00 - Deep Research Navigation]] · [[Research/Sources and Research Method]] · [[Ruined Season - Unified Knowledge Map]]
 
 
 ## Corpus disposition
 
-For a per-document retention/lifecycle register, see [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]]. It covers the 92 pre-existing Research Markdown documents and distinguishes source banks, heuristic audits, evidence records, proposals and templates without deleting or merging content.
+For a per-document retention/lifecycle register, see [[Research/Pure Obsidian Vault Intelligence Memory Research Corpus Document Disposition Ledger]]. It covers the 92 pre-existing Research Markdown documents and distinguishes source banks, heuristic audits, evidence records, proposals and templates without deleting or merging content.

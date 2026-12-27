@@ -1,11 +1,14 @@
-# Development Intelligence — Portfolio Knowledge Authority
+# Pure Obsidian Vault Intelligence Memory
+
+**Canonical umbrella:** reusable systems, shared tools, generic code, research, evidence, methods and cross-project learning.  
+**Naming policy:** [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Naming and Terminology Migration Register]].
 
 **Authority:** canonical portfolio-wide knowledge domain inside the Obsidian vault.  
 **Scope:** every current and future game, shared system, production discipline and development workflow.  
 **Current project focus:** [[Games/Project 001 - Ruined Season/README - Project 001]].
 
 ## Purpose
-Development Intelligence is the portfolio's long-term learning system. It captures what the portfolio discovers, accepts, rejects, builds, tests, measures and learns. It is not a second home for any one game's requirements.
+Pure Obsidian Vault Intelligence Memory is the portfolio's long-term learning system. It captures what the portfolio discovers, accepts, rejects, builds, tests, measures and learns. It is not a second home for any one game's requirements.
 
 ## Authority boundaries
 - The **Obsidian vault** is the single source of truth for portfolio knowledge, requirements, canonical code, decisions, research, evidence and history.

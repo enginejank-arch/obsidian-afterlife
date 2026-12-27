@@ -1,21 +1,21 @@
-# Client Experience Design Index — Project 001
+# Ruined Season — Client Experience Index
 
 **Scope:** Ruined Season UI, HUD, interaction, navigation, input, accessibility and presentation behavior. These are game-specific designs, not shared UI standards for future games.
 
 ## Canonical authority map
-- [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]] — scope and lifecycle of UI/HUD documents, remote contracts and implementation handoffs.
+- [[Design/Client/Ruined Season Client Experience Authority and Screen-State Map]] — scope and lifecycle of UI/HUD documents, remote contracts and implementation handoffs.
 
 ## Canonical specifications
-- [[Design/Client/AFTERLIFE UI Design System and Screen Concepts]] — UI grammar and screen concepts.
-- [[Design/Client/AFTERLIFE HUD Design System and Screen Concepts]] — core in-match HUD system and six foundational HUD concepts.
-- [[Design/Client/AFTERLIFE HUD Screen Concepts Expansion]] — extends the HUD state set with lobby, loading, downed, spectator, settings and failure/recovery screens.
+- [[Design/Client/Ruined Season UI Design System and Screen Concepts]] — UI grammar and screen concepts.
+- [[Design/Client/Ruined Season HUD Design System and Screen Concepts]] — core in-match HUD system and six foundational HUD concepts.
+- [[Design/Client/Ruined Season HUD Screen Concepts Expansion]] — extends the HUD state set with lobby, loading, downed, spectator, settings and failure/recovery screens.
 
-- [[Design/Client/AFTERLIFE HUD Concepts - Field Intelligence and Moment-to-Moment Clarity]]
-- [[Design/Client/AFTERLIFE HUD Concepts - Tactical Readability and Team Flow]]
-- [[Design/Client/AFTERLIFE HUD Concepts - Spatial Awareness and Decision Support]]
-- [[Design/Client/AFTERLIFE HUD Concepts - Survival Rhythm and Environmental Feedback]]
-- [[Design/Client/AFTERLIFE HUD Concepts - Inventory and Interaction Clarity]]
-- [[Design/Client/AFTERLIFE HUD Concepts - Match Closure and Session Continuity]]
+- [[Design/Client/Ruined Season HUD Concepts - Field Intelligence and Moment-to-Moment Clarity]]
+- [[Design/Client/Ruined Season HUD Concepts - Tactical Readability and Team Flow]]
+- [[Design/Client/Ruined Season HUD Concepts - Spatial Awareness and Decision Support]]
+- [[Design/Client/Ruined Season HUD Concepts - Survival Rhythm and Environmental Feedback]]
+- [[Design/Client/Ruined Season HUD Concepts - Inventory and Interaction Clarity]]
+- [[Design/Client/Ruined Season HUD Concepts - Match Closure and Session Continuity]]
 - [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]]
 - [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]]
 - [[Code/Client/README - Client Code]] — executable source lives in [[Games/Project 001 - Ruined Season/Source Code/README]].
@@ -35,4 +35,4 @@ Screens display confirmed state; they do not create gameplay authority. Every cr
 
 Portfolio-wide reusable UI/input/accessibility rules belong in [[Shared Systems/README - Shared Systems Registry]] only after deliberate promotion, versioning and compatibility review.
 
-Related: [[AFTERLIFE - Creative Production & Code Index]] · [[API Contracts/README - API Contracts]] · [[Shared Systems/README - Shared Systems Registry]]
+Related: [[Ruined Season - Creative Production & Code Index]] · [[API Contracts/README - API Contracts]] · [[Shared Systems/README - Shared Systems Registry]]

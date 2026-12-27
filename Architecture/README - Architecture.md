@@ -1,13 +1,13 @@
-# Ruined Season — Architecture and System Design Index
+# Ruined Season — Architecture Index
 
 **Scope:** Project 001 — Ruined Season. These architecture notes, handoffs and source reconciliations are game-specific. These architecture notes, handoffs and source reconciliations are game-specific. They are not automatically the portfolio architecture for future games.
 
-Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - Shared Systems Registry]]. Use [[API Contracts/README - API Contracts]] for service interfaces, [[AFTERLIFE - Unified Knowledge Map]] for authority/truth status and [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] for the complete Project 001 specification route.
+Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - Shared Systems Registry]]. Use [[API Contracts/README - API Contracts]] for service interfaces, [[Ruined Season - Unified Knowledge Map]] for authority/truth status and [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] for the complete Project 001 specification route.
 
 ## Canonical authority and conflict routing
-- [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — current proposed authority map, supersession register and cross-domain conflict resolutions.
-- [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — current vault source evidence and implementation-status matrix.
-- [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]] — cross-domain semantic findings, corrections and remaining document-review queue.
+- [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]] — current proposed authority map, supersession register and cross-domain conflict resolutions.
+- [[Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register]] — current vault source evidence and implementation-status matrix.
+- [[Architecture/Pure Obsidian Vault Intelligence Memory Semantic Authority and Contradiction Audit]] — cross-domain semantic findings, corrections and remaining document-review queue.
 
 ## Current design foundations
 - [[Architecture/Roblox Platform Services and Production Architecture]]
@@ -21,11 +21,11 @@ Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - 
 - [[Architecture/Design Reconciliation and Owner Decisions]]
 
 ## Source-of-truth and owner-decision records
-- [[Architecture/2026-12-26 AFTERLIFE Static Source and Contract Reconciliation]]
-- [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]]
-- [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]
-- [[Architecture/AFTERLIFE Cross-Repository Current State and V1 Design Handoff]]
-- [[Architecture/AFTERLIFE December 26 Source Re-Audit and V1 Design Handoff]]
+- [[Architecture/2026-12-26 Ruined Season Static Source and Contract Reconciliation]]
+- [[Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register]]
+- [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]]
+- [[Architecture/Ruined Season Cross-Repository Current State and V1 Design Handoff]]
+- [[Architecture/Ruined Season December 26 Source Re-Audit and V1 Design Handoff]]
 - [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]]
 
 ## P0 source reconciliations — lifecycle, persistence and gameplay
@@ -59,19 +59,19 @@ Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - 
 - [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]]
 
 ## Focused implementation handoffs
-- [[Architecture/AFTERLIFE Client Experience Architecture and Accessibility Handoff]]
-- [[Architecture/AFTERLIFE Combat State Individual Escape and Match Outcome Handoff]]
-- [[Architecture/AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handoff]]
-- [[Architecture/AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]]
-- [[Architecture/AFTERLIFE MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff]]
-- [[Architecture/AFTERLIFE Monetization Analytics Privacy and Operations Handoff]]
-- [[Architecture/AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff]]
-- [[Architecture/AFTERLIFE Resource Crafting Shelter Transaction Handoff]]
-- [[Architecture/AFTERLIFE Threat Ability Catalog and Counterplay Handoff]]
+- [[Architecture/Ruined Season Client Experience Architecture and Accessibility Handoff]]
+- [[Architecture/Ruined Season Combat State Individual Escape and Match Outcome Handoff]]
+- [[Architecture/Ruined Season Immutable Result Reward Fingerprint and Roster Recovery Handoff]]
+- [[Architecture/Ruined Season Map Resource Item Recipe and Shelter Catalog Handoff]]
+- [[Architecture/Ruined Season MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff]]
+- [[Architecture/Ruined Season Monetization Analytics Privacy and Operations Handoff]]
+- [[Architecture/Ruined Season Objective Interaction Adapter and Map Graph Design Handoff]]
+- [[Architecture/Ruined Season Resource Crafting Shelter Transaction Handoff]]
+- [[Architecture/Ruined Season Threat Ability Catalog and Counterplay Handoff]]
 
 ## How to interpret dated reconciliations
 
-For cross-document conflicts and explicit supersession, follow [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]]. It identifies the current proposed target per domain; it does not convert proposals into owner-approved decisions.
+For cross-document conflicts and explicit supersession, follow [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]]. It identifies the current proposed target per domain; it does not convert proposals into owner-approved decisions.
 
 Dated P0/P1/P2 records are immutable evidence snapshots or proposed resolutions. They may be highly specific, but they do not approve owner-only choices or prove runtime behavior. For a current decision:
 1. Check the relevant owner-approved decision and current architecture foundation.
@@ -82,4 +82,4 @@ Dated P0/P1/P2 records are immutable evidence snapshots or proposed resolutions.
 
 A static source reconciliation cannot claim a Studio run, test, playtest or deployment unless that evidence is explicitly recorded.
 
-Related: [[00 - Vault Home]] · [[AFTERLIFE - Project Dashboard]] · [[Games/Project 001 - AFTERLIFE/README - Project 001]] · [[API Contracts/README - API Contracts]] · [[Shared Systems/README - Shared Systems Registry]]
+Related: [[00 - Vault Home]] · [[Ruined Season - Project Dashboard]] · [[Games/Project 001 - Ruined Season/README - Project 001]] · [[API Contracts/README - API Contracts]] · [[Shared Systems/README - Shared Systems Registry]]

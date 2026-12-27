@@ -1,6 +1,7 @@
 # Development Portfolio — Unified Knowledge Map
 
 **Purpose:** identify the canonical authority for every portfolio, game, system, production and evidence domain.  
+**Portfolio knowledge system:** Pure Obsidian Vault Intelligence Memory, organized under `Development Intelligence/`.  
 **Portfolio:** Game Development Portfolio · **Current game:** Project 001 — Ruined Season (formerly Afterlife)  
 **Authority:** Obsidian vault (knowledge and canonical code) · GitHub vault repository (synchronization/version control)
 
@@ -66,16 +67,16 @@ Future projects are registered under [[Games/README - Game Portfolio]].
 
 | Domain | Canonical vault home | Source boundary |
 |---|---|---|
-| Lobby, matchmaking, match lifecycle, transfer | [[Architecture/README - Architecture]], [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] and [[API Contracts/README - API Contracts]] | [[Games/Project 001 - Ruined Season/Source Code/src/README - Runtime Source Index]] |
+| Lobby, matchmaking, match lifecycle, transfer | [[Architecture/README - Architecture]], [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]] and [[API Contracts/README - API Contracts]] | [[Games/Project 001 - Ruined Season/Source Code/src/README - Runtime Source Index]] |
 | Persistence, profile leases, records, rewards | Architecture and API contract indexes | [[Games/Project 001 - Ruined Season/Source Code/src/README - Runtime Source Index]] |
 | Inventory, resources, crafting, shelter | API Contracts and current gameplay architecture | Implementation gaps remain |
 | Combat, survivor state, threat, objectives, escape | API Contracts and game design | Implementation gaps remain |
 | Results, reward delivery, return | API Contracts and lifecycle architecture | Implementation gaps remain |
-| Client, HUD, input, accessibility | [[Design/Client/README - Client Experience]] and [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]] | Prototype/design only unless integrated |
+| Client, HUD, input, accessibility | [[Design/Client/README - Client Experience]] and [[Design/Client/Ruined Season Client Experience Authority and Screen-State Map]] | Prototype/design only unless integrated |
 | Maps, manifests, hazards and objective graphs | Architecture and asset catalogs | Authored runtime map assets incomplete |
 | Art and models | [[Art/README - Art and Models]] | Written specifications are not generated meshes |
 | Audio | [[Audio/README - Audio Design]] and [[Code/Audio/README - Audio Code]] | Prototype code remains distinct from runtime |
-| Products and monetization | [[Products/README - Products]], [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] and economy contracts | Empty catalogs/IDs in reviewed baseline |
+| Products and monetization | [[Products/README - Products]], [[Products/Ruined Season Product Authority and Asset Lifecycle Map]] and economy contracts | Empty catalogs/IDs in reviewed baseline |
 | Research and analytics | [[Research/00 - Deep Research Navigation]] and [[Research/00 - Research Authority and Evidence Map]] | Hypotheses are not measured private outcomes |
 
 ## 6. Production and code
@@ -104,7 +105,7 @@ Dated audits, checkpoints, reconciliations and research snapshots are preserved 
 
 ## 9. Vault-wide review and completion
 
-- [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] is the canonical workstream and completion-gate register for full-vault semantic, metadata, evidence, structural and live-Obsidian review.
+- [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] is the canonical workstream and completion-gate register for full-vault semantic, metadata, evidence, structural and live-Obsidian review.
 - A Git-tracked inventory is not proof that local Obsidian settings, attachments, canvases or synchronization are represented. Report repository and live-vault state separately.
 
 ## 10. Conflict resolution
@@ -119,11 +120,11 @@ When two documents disagree:
 
 
 ## Vault canonicalization
-- [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] governs lifecycle labels, filing, duplication and historical preservation.
-- [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]] identifies preserved initial documents and unresolved conflicts.
+- [[Ruined Season - Vault Canonicalization and Document Lifecycle Register]] governs lifecycle labels, filing, duplication and historical preservation.
+- [[Games/Project 001 - Ruined Season/Legacy/README - Legacy Source Documents]] identifies preserved initial documents and unresolved conflicts.
 - The canonical Lua/Luau source has been restored inside the vault at [[Games/Project 001 - Ruined Season/Source Code/README]]. The former game repository is retained as import provenance/derived export target.
 
 
 ## ObsidianMultiSync snapshot and vault-root authority
 
-[[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]] records the merge snapshot, nested repository mirror, root-level underscore aliases, recovered master-rule lines and the owner decision required before any deletion or sync exclusion.
+[[Architecture/Pure Obsidian Vault Intelligence Memory ObsidianMultiSync Snapshot Reconciliation]] records the merge snapshot, nested repository mirror, root-level underscore aliases, recovered master-rule lines and the owner decision required before any deletion or sync exclusion.

@@ -1,8 +1,10 @@
-# Development Intelligence Vault — Knowledge Home
+# Pure Obsidian Vault Intelligence Memory — Knowledge Home
 
 > **The canonical knowledge source for the complete game-development portfolio.** This vault holds portfolio governance, shared-system specifications, game-specific truth, production standards, research evidence, and historical decisions. It is designed to grow indefinitely without making any one game the boundary of the whole project.
 
 **Canonical vault:** `enginejank-arch/obsidian-afterlife` · `main`  
+**Portfolio knowledge system:** Pure Obsidian Vault Intelligence Memory  
+**Naming policy and migration:** [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Naming and Terminology Migration Register]]  
 **Current game:** Project 001 — Ruined Season (formerly Afterlife)  
 **Model:** one portfolio, shared systems, independently scoped games.
 
@@ -12,7 +14,7 @@
 2. [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]]
 3. [[Development Intelligence/Portfolio Dashboard]]
 4. [[Development Intelligence/Portfolio Knowledge Map]]
-5. [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]]
+5. [[Ruined Season - Vault Canonicalization and Document Lifecycle Register]]
 6. [[Games/README - Game Portfolio]]
 7. [[Shared Systems/README - Shared Systems Registry]]
 8. [[Games/Project 001 - Ruined Season/README - Project 001]] — canonical project folder
@@ -44,12 +46,12 @@
 | Project 001 decisions and risks | [[Games/Project 001 - Ruined Season/Decisions and Risks]] |
 | Project 001 subject authority and migration map | [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] |
 | Project 001 production index | [[Games/Project 001 - Ruined Season/Production/README - Production Index]] |
-| Architecture authority and source reconciliation | [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] |
+| Architecture authority and source reconciliation | [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]] |
 | Research evidence and synthesis authority | [[Research/00 - Research Authority and Evidence Map]] |
 | Current Ruined Season market/platform research | [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] |
 | Ruined Season asymmetric horror competitive landscape | [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] |
-| Product and asset lifecycle authority | [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] |
-| Client UI/HUD state authority | [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]] |
+| Product and asset lifecycle authority | [[Products/Ruined Season Product Authority and Asset Lifecycle Map]] |
+| Client UI/HUD state authority | [[Design/Client/Ruined Season Client Experience Authority and Screen-State Map]] |
 | Project 001 architecture and APIs | [[Games/Project 001 - Ruined Season/Architecture/README - Project 001 Architecture Index]] · [[Games/Project 001 - Ruined Season/API Contracts/README - Project 001 API Contract Index]] |
 | Project 001 production and assets | [[Games/Project 001 - Ruined Season/Production/README - Production Index]] |
 | Portfolio-wide production and reusable code taxonomy | [[Development Intelligence/Creative Production and Code Index]] |
@@ -77,10 +79,10 @@ A specification does not prove implementation. A committed file does not prove i
 - Any external project repository: derived export or historical import source, never an authority that overrides the vault.
 
 ## Maintenance
-Use [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for filing, lifecycle and redundancy rules. Use [[Architecture/Portfolio Organization and Migration Workboard]] for large-scale organization and migration prompts. Preserve useful history; remove duplicate authority, not provenance.
-- [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] — latest tracked-file inventory, index coverage and outstanding integrity work. Do not silently promote Project 001 assumptions into portfolio-wide rules.
+Use [[Ruined Season - Vault Canonicalization and Document Lifecycle Register]] for filing, lifecycle and redundancy rules. Use [[Architecture/Portfolio Organization and Migration Workboard]] for large-scale organization and migration prompts. Preserve useful history; remove duplicate authority, not provenance.
+- [[2026-12-26 Ruined Season Vault Index Coverage and Integrity Audit]] — latest tracked-file inventory, index coverage and outstanding integrity work. Do not silently promote Project 001 assumptions into portfolio-wide rules.
 
-- [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] — live workstreams, coverage gates, blockers and completion criteria for the full vault.
+- [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] — live workstreams, coverage gates, blockers and completion criteria for the full vault.
 
 ### Vault-first execution rule
 The Obsidian vault is the single source of truth and the deliverable. Use the official Ruined Season identity and Development Intelligence policy for all future filing and task work. Follow [[Always follow this rule no matter what]] before every substantial task. The owner has confirmed the root-level vault representation on the designated GitHub vault repository/branch as the current working surface; a successful update to that correct repository/branch is accepted as proof that the configured synchronization path worked. GitHub is the synchronization/version-control channel, not a competing authority. Separately report any local-only Obsidian content, ignored attachments, canvases, plugin settings or .obsidian configuration that was not visible in the tracked vault tree.

@@ -2,7 +2,7 @@
 
 **Scope:** service interfaces, invariants, ownership boundaries, data shapes and failure behavior for Project 001 — Ruined Season. These contracts are not portfolio-wide contracts unless separately promoted and versioned in [[Shared Systems/README - Shared Systems Registry]].
 
-Architecture explains service composition and lifecycle; this index points to the service-level contracts. Use [[AFTERLIFE - Unified Knowledge Map]] for authority and truth labels.
+Architecture explains service composition and lifecycle; this index points to the service-level contracts. Use [[Ruined Season - Unified Knowledge Map]] for authority and truth labels.
 
 ## 1. Bootstrap, configuration and lobby
 - [[API Contracts/Bootstrap]]
@@ -71,15 +71,15 @@ Architecture explains service composition and lifecycle; this index points to th
 
 Dated P0/P1/P2 audits and handoffs live in [[Architecture/README - Architecture]]. They are evidence snapshots and decision proposals, not automatic overrides of a later owner-approved specification.
 
-Related: [[Architecture/README - Architecture]] · [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] · [[AFTERLIFE - Unified Knowledge Map]] · [[00 - Vault Home]]
+Related: [[Architecture/README - Architecture]] · [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] · [[Ruined Season - Unified Knowledge Map]] · [[00 - Vault Home]]
 
 
 ## Vault-wide boundary
 
-API contracts are part of the Obsidian knowledge vault, not a substitute for the complete vault. Contract changes must update affected architecture records, dependency maps, dashboards and decision registers. A GitHub write does not prove that the live Obsidian vault synchronized. Follow [[Always follow this rule no matter what]] and track cross-contract review in [[Architecture/AFTERLIFE Vault-Wide Review Workboard]]. A contract describes intended behavior; it does not prove source integration or runtime behavior.
+API contracts are part of the Obsidian knowledge vault, not a substitute for the complete vault. Contract changes must update affected architecture records, dependency maps, dashboards and decision registers. A GitHub write does not prove that the live Obsidian vault synchronized. Follow [[Always follow this rule no matter what]] and track cross-contract review in [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]]. A contract describes intended behavior; it does not prove source integration or runtime behavior.
 
 
 ## Canonical inventory and compatibility paths
 
-- [[API Contracts/AFTERLIFE API Contract Inventory and Reconciliation Ledger]] is the document-level register for all 41 canonical contracts and addenda in this folder.
+- [[API Contracts/Ruined Season API Contract Inventory and Reconciliation Ledger]] is the document-level register for all 41 canonical contracts and addenda in this folder.
 - Four legacy double-period filenames are moved compatibility stubs only: `MatchBackend - API Contract..md`, `MatchService - API Contract..md`, `ObjectiveService - API Contract..md` and `RoleService - API Contract..md`. They preserve backlinks; edit the canonical filenames linked above, not the stubs.

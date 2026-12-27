@@ -1,14 +1,14 @@
-# Shared Systems — Registry and Adoption Catalog
+# Pure Obsidian Vault Intelligence Memory — Shared Systems Registry
 
-This is the portfolio-wide entry point for reusable systems, standards and contracts within the **Development Intelligence**. The current game project is **Ruined Season** (formerly Afterlife). The catalog is intentionally conservative: a topic is not a shared system merely because more than one game might eventually need it.
+This is the portfolio-wide entry point for reusable systems, standards and contracts within **Pure Obsidian Vault Intelligence Memory**. The current game project is **Ruined Season** (formerly Afterlife). The catalog is intentionally conservative: a topic is not a shared system merely because more than one game might eventually need it.
 
 ## Registry
 
 | System ID | System domain | Canonical specification | Maturity | Adoption |
 |---|---|---|---|---|
-| SH-001 | Portfolio project and game registry | [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]] | Specified governance model | Portfolio-wide |
-| SH-002 | Truth labels, documentation authority and change control | [[AFTERLIFE - Unified Knowledge Map]] | Specified governance model | Portfolio-wide |
-| SH-003 | Production taxonomy and code lifecycle | [[AFTERLIFE - Creative Production & Code Index]] | Specified governance model | Portfolio-wide |
+| SH-001 | Portfolio project and game registry | [[Ruined Season - Portfolio Charter and Multi-Game Operating Model]] | Specified governance model | Portfolio-wide |
+| SH-002 | Truth labels, documentation authority and change control | [[Ruined Season - Unified Knowledge Map]] | Specified governance model | Portfolio-wide |
+| SH-003 | Production taxonomy and code lifecycle | [[Ruined Season - Creative Production & Code Index]] | Specified governance model | Portfolio-wide |
 | SH-004 | Shared Roblox/platform foundations | Not yet promoted; candidate material exists in Project 001 architecture | Candidate | None |
 | SH-005 | Cross-game identity/profile and persistence | Not yet promoted; Project 001 contracts remain game-scoped | Candidate | None |
 | SH-006 | Cross-game UI/input/accessibility foundations | Not yet promoted; Project 001 design remains game-scoped | Candidate | None |

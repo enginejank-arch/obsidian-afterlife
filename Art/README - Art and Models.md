@@ -3,12 +3,12 @@
 **Scope:** Ruined Season characters, threats, props, equipment, landmarks, environments, materials, visual identity and asset build specifications. These are Ruined Season production records, not portfolio-wide art standards.
 
 ## Canonical specifications
-- [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]]
+- [[Products/Ruined Season Product Authority and Asset Lifecycle Map]]
 
-- [[Art/AFTERLIFE 3D Model Asset Catalog and Build Specifications]]
+- [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
 - [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
-- [[Art/AFTERLIFE Wave A Individual Model Design Sheets]]
-- [[Art/AFTERLIFE Wave B Supporting Model Design Sheets]]
+- [[Art/Ruined Season Wave A Individual Model Design Sheets]]
+- [[Art/Ruined Season Wave B Supporting Model Design Sheets]]
 - [[Products/README - Products]]
 - [[Products/Generated Asset Packs/README - Generated Asset Packs]]
 
@@ -31,4 +31,4 @@ Stable asset ID; owning game or shared system; model family; gameplay/readabilit
 
 Concept → approved brief → generated/created source asset → reviewed asset → imported asset → runtime-integrated asset. Record the actual file/asset identifier at each transition. All current vault entries are written specifications unless a separate asset and provenance record proves otherwise. Do not claim a model was generated or imported based on a written brief.
 
-Related: [[AFTERLIFE - Creative Production & Code Index]] · [[Products/README - Products]] · [[Research/00 - Deep Research Navigation]]
+Related: [[Ruined Season - Creative Production & Code Index]] · [[Products/README - Products]] · [[Research/00 - Deep Research Navigation]]

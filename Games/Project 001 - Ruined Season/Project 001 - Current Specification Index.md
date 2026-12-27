@@ -9,14 +9,14 @@
 - [[Games/Project 001 - Ruined Season/README - Project 001]]
 - [[Games/Project 001 - Ruined Season/Design/README - Project 001 Design Index]]
 - [[01 - Project Overview/README - Project Overview]]
-- [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]]
+- [[Games/Project 001 - Ruined Season/Legacy/README - Legacy Source Documents]]
 
 ## 2. Architecture, contracts and decisions
 - [[Games/Project 001 - Ruined Season/Decisions and Risks]]
 - [[Games/Project 001 - Ruined Season/Adopted Shared Systems]]
 - [[Games/Project 001 - Ruined Season/Architecture/README - Project 001 Architecture Index]]
 - [[Games/Project 001 - Ruined Season/API Contracts/README - Project 001 API Contract Index]]
-- [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]]
+- [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
 
 ## 3. Production and source

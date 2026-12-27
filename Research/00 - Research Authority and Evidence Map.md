@@ -1,7 +1,7 @@
-# Research Authority and Evidence Map
+# Pure Obsidian Vault Intelligence Memory — Research Authority and Evidence Map
 
 **Date:** 26 December 2026  
-**Scope:** Research corpus in the Development Intelligence vault. Ruined Season design translation is project-specific; platform evidence may inform other portfolio games.  
+**Scope:** Research corpus in Pure Obsidian Vault Intelligence Memory. Ruined Season design translation is project-specific; platform evidence may inform other portfolio games.  
 **Status:** Research navigation and lifecycle register; not owner approval, product approval or measured game results.
 
 ## 1. Purpose
@@ -13,9 +13,9 @@ The Research folder contains raw evidence registers, broad syntheses, dated refr
 1. **Source/method record:** [[Research/Sources and Research Method]] defines source quality, provenance and evidence labels.
 2. **Primary or reproducible evidence:** official Roblox/Creator Hub, YouTube, TikTok, platform and named third-party source records, each with date and scope.
 3. **Evidence ledgers/atlases:** curated records that preserve values, definitions, timestamps, caveats and source links.
-4. **Synthesis:** interpretation and AFTERLIFE design implications. Synthesis does not upgrade an inference into a fact.
+4. **Synthesis:** interpretation and Ruined Season design implications. Synthesis does not upgrade an inference into a fact.
 5. **Hypothesis/product proposal:** a proposed mechanic, asset, product or test; not an approved requirement.
-6. **Measured AFTERLIFE result:** only valid first-party telemetry or an authorized experiment with mature cohorts can establish this. No such retention result is present in this corpus.
+6. **Measured Ruined Season result:** only valid first-party telemetry or an authorized experiment with mature cohorts can establish this. No such retention result is present in this corpus.
 
 Do not combine public visits, CCU, favorites, views or social reach into a private retention estimate. Do not claim a causal uplift without a controlled, sufficiently powered test. Creative audit scores are editorial triage, not measured player preference.
 
@@ -25,30 +25,30 @@ Do not combine public visits, CCU, favorites, views or social reach into a priva
 |---|---|---|---|
 | Research method and evidence labels | [[Research/Sources and Research Method]] | [[Research/README - Trend Intelligence Vault]] | Cite the original source, retrieval date, scope and confidence. |
 | Cross-platform trend evidence | [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]] | [[Research/2018-2026 Cross-Platform Trend Dataset - Concise]], [[Research/2026-12-26 Creator Economy and Cross-Platform Attention Dataset]] | Atlas is the evidence route; the concise dataset is a quick-reference digest, not an independent second measurement. |
-| Ruined Season trend translation | [[Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] | [[Research/2026-12-26 Maximum Research Swarm Synthesis]], [[Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]] | Design implications are inferences/hypotheses, not owner-approved requirements. |
-| Current Roblox discovery/receipt/platform guidance | [[Research/2026-12-26 AFTERLIFE Discovery and Receipt Evidence Refresh]] | [[Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]], [[Research/2026 Year-End Platform Trend and Retention Update]] | Dated official-source deltas; re-check external docs before implementation or policy decisions. |
-| Competitor baseline | [[Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies]] | [[Research/Top 50 Roblox Experiences - Comparative Database]], [[Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications]] | Top 50 intelligence file is a dated baseline/specification; it explicitly records gaps and does not claim all 50 shops/creator samples are complete. |
-| Competitor update/creator deltas | [[Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh]] | [[Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern Audit Batch 2]], [[Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3]] | Small dated samples; not a complete creator census or causal acquisition measurement. |
-| Retention definitions and measurement design | [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] | [[Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model]] | Canonical metric definitions and game-specific measurement design; Ruined Season retention remains Not measured. |
-| Public platform data ledger | [[Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]] | [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] | Platform data is not AFTERLIFE telemetry. |
+| Ruined Season trend translation | [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]] | [[Research/2026-12-26 Maximum Research Swarm Synthesis]], [[Research/2026-12-26 Ruined Season Visual Audio and Retention Decision-Grade Deep Dive]] | Design implications are inferences/hypotheses, not owner-approved requirements. |
+| Current Roblox discovery/receipt/platform guidance | [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Discovery and Receipt Evidence Refresh]] | [[Research/2026-12-26 Ruined Season Replay and Creator Hub Research Delta]], [[Research/2026 Year-End Platform Trend and Retention Update]] | Dated official-source deltas; re-check external docs before implementation or policy decisions. |
+| Competitor baseline | [[Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies]] | [[Research/Top 50 Roblox Experiences - Comparative Database]], [[Research/Ruined Season December 2026 Horror Competitor Snapshot and Design Implications]] | Top 50 intelligence file is a dated baseline/specification; it explicitly records gaps and does not claim all 50 shops/creator samples are complete. |
+| Competitor update/creator deltas | [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Competitor Update Cadence and Creator Evidence Refresh]] | [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Competitor Shop and Monetization Pattern Audit Batch 2]], [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Creator Sample Gap Closure Batch 3]] | Small dated samples; not a complete creator census or causal acquisition measurement. |
+| Retention definitions and measurement design | [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]] | [[Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model]] | Canonical metric definitions and game-specific measurement design; Ruined Season retention remains Not measured. |
+| Public platform data ledger | [[Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]] | [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]] | Platform data is not Ruined Season telemetry. |
 | Event/data dictionary | [[Research/Retention Data Dictionary and Instrumentation Blueprint]] | [[Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model]] | Schema proposal only; no instrumentation is implemented by the document. |
-| Visual/audio concept inventories | [[Research/1,000 Visual Design Ideas for Roblox Experiences]], [[Research/1,000 Audio Design Ideas for Roblox Experiences]], [[Research/1,000 Generated Visual Design Ideas for AFTERLIFE]], [[Research/1,000 Generated Audio Design Ideas for AFTERLIFE]], [[Research/1,000 Distinct Visual Design Concepts - Research Generated]], [[Research/1,000 Distinct Audio Design Concepts - Research Generated]] | [[Research/AFTERLIFE Visual Design Audit - All 1000 Ranked]], [[Research/AFTERLIFE Audio Design Audit - All 1000 Ranked]] | Preserve each bank. Audit scores are heuristic; no bank is a measured global top list or player-preference ranking. |
-| Visual/audio candidate promotion | [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]] | [[Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]], [[Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]] | Constraints-first promotion; the 8 visual + 4 audio feature portfolio and separate 11 cosmetic briefs remain proposals, not live products. |
-| Visual/audio experiment test cards | [[Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan]] | [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] | Detailed test cards are the test-plan authority; no experiment is approved or run. |
-| Animation production concepts | [[Research/AFTERLIFE Animation Idea Library and Production Blueprint]] | [[Research/AFTERLIFE Wave 1 Animation Specification Matrix]] | Concept inventory versus prioritized Wave 1 specifications; neither creates assets or IDs. |
-| Animation asset identity and QA | [[Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]] and [[Research/2026-12-26 AFTERLIFE Animation QA Capture Protocol and Scenario Matrix]] | Animation clip-family, interruption, timing, readability and performance standards | Naming/QA standards are proposed; asset uploads, runtime verification and gameplay authority remain separate. |
-| Product/validation work coordination | [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]] | [[Research/AFTERLIFE Product Validation Swarm Workboard]] | Pipeline/workboard only; no independent agents, live experiments or product approvals are implied. |
-| Portfolio future-game exploration | [[Research/100 Future Roblox Game and Growth Opportunities]] | [[Games/README - Game Portfolio]] | Portfolio-level opportunity hypotheses; not AFTERLIFE requirements and not approved future games. |
+| Visual/audio concept inventories | [[Research/1,000 Visual Design Ideas for Roblox Experiences]], [[Research/1,000 Audio Design Ideas for Roblox Experiences]], [[Research/1,000 Generated Visual Design Ideas for Ruined Season]], [[Research/1,000 Generated Audio Design Ideas for Ruined Season]], [[Research/1,000 Distinct Visual Design Concepts - Research Generated]], [[Research/1,000 Distinct Audio Design Concepts - Research Generated]] | [[Research/Ruined Season Visual Design Audit - All 1000 Ranked]], [[Research/Ruined Season Audio Design Audit - All 1000 Ranked]] | Preserve each bank. Audit scores are heuristic; no bank is a measured global top list or player-preference ranking. |
+| Visual/audio candidate promotion | [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]] | [[Research/2026-12-26 Ruined Season Visual and Audio Top-Candidate Curation]], [[Research/2026-12-26 Ruined Season Visual Audio and Retention Decision-Grade Deep Dive]] | Constraints-first promotion; the 8 visual + 4 audio feature portfolio and separate 11 cosmetic briefs remain proposals, not live products. |
+| Visual/audio experiment test cards | [[Research/Ruined Season Visual Audio Validation and Retention Experiment Plan]] | [[Research/Ruined Season Visual Audio Product Experiment Plan]] | Detailed test cards are the test-plan authority; no experiment is approved or run. |
+| Animation production concepts | [[Research/Ruined Season Animation Idea Library and Production Blueprint]] | [[Research/Ruined Season Wave 1 Animation Specification Matrix]] | Concept inventory versus prioritized Wave 1 specifications; neither creates assets or IDs. |
+| Animation asset identity and QA | [[Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard]] and [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation QA Capture Protocol and Scenario Matrix]] | Animation clip-family, interruption, timing, readability and performance standards | Naming/QA standards are proposed; asset uploads, runtime verification and gameplay authority remain separate. |
+| Product/validation work coordination | [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Evidence-to-Product Intelligence System]] | [[Research/Ruined Season Product Validation Swarm Workboard]] | Pipeline/workboard only; no independent agents, live experiments or product approvals are implied. |
+| Portfolio future-game exploration | [[Research/100 Future Roblox Game and Growth Opportunities]] | [[Games/README - Game Portfolio]] | Portfolio-level opportunity hypotheses; not Ruined Season requirements and not approved future games. |
 
 ## 4. Historical/supporting documents
 
 | Document | Lifecycle treatment |
 |---|---|
 | [[Research/2019-2026 Platform Trend History]] | Historical narrative baseline; use the Eight-Year Trend Atlas for current evidence. |
-| [[Research/2019-2026 Cross-Platform Trends - AFTERLIFE Decision Brief]] | Earlier decision brief; use the Eight-Year Trend Synthesis plus latest official-source deltas. |
+| [[Research/2019-2026 Cross-Platform Trends - Ruined Season Decision Brief]] | Earlier decision brief; use the Eight-Year Trend Synthesis plus latest official-source deltas. |
 | [[Research/Player Retention Intelligence - Metrics and Playbook]] | Supporting historical playbook; use the Retention Evidence Atlas for current definitions and measurement design. |
-| [[Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]] | Earlier instrumentation synthesis; use the Evidence Atlas and Data Dictionary as current authorities. |
-| [[Research/AFTERLIFE Visual Audio Product Experiment Plan]] | Compact E-01–E-12 summary; detailed EXP-V01–EXP-V08 and EXP-A01–EXP-A04 cards live in the Validation and Retention Experiment Plan. |
+| [[Research/2026-12-26 Player Retention Data and Ruined Season Instrumentation Plan]] | Earlier instrumentation synthesis; use the Evidence Atlas and Data Dictionary as current authorities. |
+| [[Research/Ruined Season Visual Audio Product Experiment Plan]] | Compact E-01–E-12 summary; detailed EXP-V01–EXP-V08 and EXP-A01–EXP-A04 cards live in the Validation and Retention Experiment Plan. |
 | [[Research/2026-12-26 Current Market Signals and Top 50 Audit Sprint]] | Dated sprint snapshot; current refreshes are separate dated deltas and should not be overwritten into this record. |
 | [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] | Earlier broad synthesis; use the Decision-Grade Deep Dive and Ranking Integrity Re-Audit for current promotion decisions. |
 
@@ -65,29 +65,29 @@ Historical documents retain their unique observations and provenance. Do not del
 
 ## 6. Current truth boundaries
 
-- No verified AFTERLIFE D1/D7/D28/D30 telemetry is present; status is **Not measured**, not zero.
+- No verified Ruined Season D1/D7/D28/D30 telemetry is present; status is **Not measured**, not zero.
 - No experiment in the visual/audio validation plans has been authorized or run.
-- Public competitor activity and creator reach are context, not AFTERLIFE retention or conversion.
+- Public competitor activity and creator reach are context, not Ruined Season retention or conversion.
 - The six 1,000-entry visual/audio libraries are retained as separate creative inventories; exact-title checks do not establish absence of semantic similarity.
 - The future-game opportunity bank is portfolio exploration, not Project 001 scope.
 
-Related: [[Research/00 - Research Library Index]] · [[Research/00 - Deep Research Navigation]] · [[Research/Sources and Research Method]] · [[Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System]]
+Related: [[Research/00 - Research Library Index]] · [[Research/00 - Deep Research Navigation]] · [[Research/Sources and Research Method]] · [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Evidence-to-Product Intelligence System]]
 
 ## Wave 5 organization record
 
-The six distinct 1,000-entry visual/audio source and concept banks are enumerated above. The four-versus-six navigation contradiction is corrected in [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] and recorded as SA-028 in the semantic audit. This is a file-count reconciliation, not an item-level uniqueness certification.
+The six distinct 1,000-entry visual/audio source and concept banks are enumerated above. The four-versus-six navigation contradiction is corrected in [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research and Products Organization Wave 5 Review]] and recorded as SA-028 in the semantic audit. This is a file-count reconciliation, not an item-level uniqueness certification.
 
 
 ## Research document disposition ledger
 
-Use [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] for the document-level disposition of all 94 current Research Markdown records (92 baseline documents plus the two Wave 5 review artifacts, including the ledger itself). It distinguishes authority, source/concept banks, heuristic audits, market/competitor observations, retention specifications, design proposals and templates. The ledger does not replace claim-level source verification, item-level uniqueness checks or full-vault semantic review.
+Use [[Research/Pure Obsidian Vault Intelligence Memory Research Corpus Document Disposition Ledger]] for the document-level disposition of all 94 current Research Markdown records (92 baseline documents plus the two Wave 5 review artifacts, including the ledger itself). It distinguishes authority, source/concept banks, heuristic audits, market/competitor observations, retention specifications, design proposals and templates. The ledger does not replace claim-level source verification, item-level uniqueness checks or full-vault semantic review.
 
 **Bank-count note:** six files are separately indexed: four principal canonical/AFTERLIFE-specific libraries plus two additional research-generated distinct-concept collections. File-level separation is not item-level uniqueness evidence.
 
 
 ## Wave 11 source verification
 
-The current primary-source time-window and denominator check is recorded in [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]]. In particular, keep Roblox Replay's 30 Sep point-in-time DAU/hour figures separate from Q3 average DAU/hour totals, and keep GameAnalytics' 1M+ MAU game sample separate from its 17,000+ integrated-game device-usage pool.
+The current primary-source time-window and denominator check is recorded in [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research Source Verification Delta Wave 11]]. In particular, keep Roblox Replay's 30 Sep point-in-time DAU/hour figures separate from Q3 average DAU/hour totals, and keep GameAnalytics' 1M+ MAU game sample separate from its 17,000+ integrated-game device-usage pool.
 
 
 ## Current research delta — Ruined Season (26 December 2026)

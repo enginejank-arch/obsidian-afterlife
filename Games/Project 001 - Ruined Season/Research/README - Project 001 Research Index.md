@@ -13,7 +13,7 @@
 - [[Research/00 - Deep Research Navigation]]
 - [[Research/00 - Research Authority and Evidence Map]]
 - [[Research/00 - Research Library Index]]
-- [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] — document-level dispositions for the current root Research inventory.
+- [[Research/Pure Obsidian Vault Intelligence Memory Research Corpus Document Disposition Ledger]] — document-level dispositions for the current root Research inventory.
 
 ## Validation boundary
 Public platform and competitor metrics are not Ruined Season telemetry. Public community posts are self-selected anecdotal evidence. Research hypotheses do not approve requirements. No actual Ruined Season player preference, retention, acquisition, balance or monetization outcome is measured yet.

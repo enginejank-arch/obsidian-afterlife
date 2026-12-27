@@ -138,7 +138,7 @@ All 94 current Research Markdown documents have document-level dispositions in [
 
 ## Wave 6 architecture ownership reconciliation
 
-SA-029 and SA-030 corrected the remaining stale RewardService-calculates-rewards wording in the broad Match Gameplay Integration contract and Inventory/Progression ownership table. Current target: RewardPolicy calculates the immutable RewardPlan during MatchResultsService finalization; MatchResultsRepository persists the immutable result aggregate and grant/return ledgers; RewardService delivers persisted grant obligations through PlayerDataService. No reward amounts, eligibility thresholds, or pending owner decisions were changed. See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]] and [[Architecture/AFTERLIFE Vault-Wide Review Workboard]].
+SA-029 and SA-030 corrected the remaining stale RewardService-calculates-rewards wording in the broad Match Gameplay Integration contract and Inventory/Progression ownership table. Current target: RewardPolicy calculates the immutable RewardPlan during MatchResultsService finalization; MatchResultsRepository persists the immutable result aggregate and grant/return ledgers; RewardService delivers persisted grant obligations through PlayerDataService. No reward amounts, eligibility thresholds, or pending owner decisions were changed. See [[Architecture/Pure Obsidian Vault Intelligence Memory Semantic Authority and Contradiction Audit]] and [[Architecture/AFTERLIFE Vault-Wide Review Workboard]].
 
 
 ## Wave 7 API contract organization
@@ -160,7 +160,7 @@ SA-033 clarifies that PlayerProfileSessionService.BeginShutdown is a participant
 
 The current GitHub tree contains 724 paths (648 Markdown/76 SVG): a 367-file canonical root (including nine root-level underscore aliases and the Wave 10 reconciliation note) plus a 357-file nested `obsidian-afterlife/` mirror. Five representative nested files normalize to exact canonical content after CRLF/LF normalization; full mirror equivalence is not certified. Seven root-level underscore files exactly match canonical counterparts; the root dashboard is stale; the root master-rule file carried two extra truncated lines, now restored verbatim to the canonical master rules.
 
-SA-034 remains open pending human confirmation of the actual vault root and whether the nested repository folder should be excluded from synchronization. No files were deleted, renamed or merged. The full recursive scan was interrupted by the tree change and must be rerun after root/mirror classification. A sync commit exists, but local Obsidian app state and full sync completeness remain unverified. See [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
+SA-034 remains open pending human confirmation of the actual vault root and whether the nested repository folder should be excluded from synchronization. No files were deleted, renamed or merged. The full recursive scan was interrupted by the tree change and must be rerun after root/mirror classification. A sync commit exists, but local Obsidian app state and full sync completeness remain unverified. See [[Architecture/Pure Obsidian Vault Intelligence Memory ObsidianMultiSync Snapshot Reconciliation]].
 
 
 **Post-merge link warning:** A targeted check of nine Wave 10 documents found 14 ambiguous basename links; a later eight-document Wave 11 sample found 15 ambiguous basename links across 342 wiki links and nine Markdown links, with zero missing targets. The nested repository mirror contains notes with the same names as canonical-root notes. Do not mass-rewrite links until the owner confirms whether the nested mirror belongs inside the live vault or should be excluded from sync.
@@ -182,7 +182,7 @@ At vault main head `9d594278439859298fc112b21a2cdcf85a0f10d9`:
 - Development Intelligence now has a portfolio home, decision ledger, transferability/lessons library, future-game opportunity bank, reusable implementation-pattern catalog, project deep-research audit and migration workboard.
 - A targeted 19-page navigation check found no broken wiki-link targets. A full 673-Markdown root scan remains open.
 
-Historical snapshot counts in Section 4 are preserved as dated audit history. Current root/nested inventory and remaining reconciliation gates are recorded in [[Architecture/Portfolio Organization and Migration Workboard]] and [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
+Historical snapshot counts in Section 4 are preserved as dated audit history. Current root/nested inventory and remaining reconciliation gates are recorded in [[Architecture/Portfolio Organization and Migration Workboard]] and [[Architecture/Pure Obsidian Vault Intelligence Memory ObsidianMultiSync Snapshot Reconciliation]].
 
 ## 4.1 Current vault integrity and organization snapshot
 
@@ -288,3 +288,11 @@ This scan checks path resolution for wiki-links, embeds and local Markdown links
 - [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] maps the 52 historical source-research notes to current authorities without deleting or promoting the old material.
 - Current Roblox chat, preset, content-maturity, receipt-registration and DataStore retry guidance is linked from the active Market and Platform Research Delta, section 14.
 - No source implementation, owner decision, product, content rating or release status changed. See [[Architecture/Portfolio Organization and Migration Workboard]] Wave 22 for the full work record and remaining gates.
+
+
+## Naming authority
+
+- Current game: **Ruined Season**.
+- General-purpose knowledge, reusable systems, shared tools, methods and cross-project research: **Pure Obsidian Vault Intelligence Memory**.
+- The `Development Intelligence/` directory remains the stable folder location for this knowledge system; it does not override the canonical umbrella name.
+- Current naming migration record: [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Naming and Terminology Migration Register]].

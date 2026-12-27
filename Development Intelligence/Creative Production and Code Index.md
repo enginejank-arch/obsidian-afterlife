@@ -1,4 +1,4 @@
-# Development Intelligence — Creative Production & Code Index
+# Pure Obsidian Vault Intelligence Memory — Creative Production and Code Index
 
 **Scope:** portfolio-wide production taxonomy. Project-specific assets and prototypes remain game-scoped unless promoted to a shared pipeline or reusable asset standard.
 

@@ -1,10 +1,10 @@
-# Official Project Rename and Development Intelligence Policy
+# Pure Obsidian Vault Intelligence Memory and Ruined Season Naming Policy
 
 **Decision status:** Owner-directed and canonical  
 **Effective date:** 2026-12-26  
 **Current game name:** **Ruined Season**  
 **Former name:** Afterlife (historical provenance only)  
-**Portfolio knowledge authority:** **Development Intelligence**  
+**Portfolio knowledge authority:** **Pure Obsidian Vault Intelligence Memory**  
 **Canonical authority:** the complete Obsidian vault
 
 ## 1. Official identity
@@ -12,8 +12,8 @@ Project 001 is officially named **Ruined Season**. The spelling â€œRuin Seasonâ€
 
 Current-facing references to the game must use Ruined Season, including project dashboards, game indexes, design briefs, architecture records, source-code documentation, asset specifications and game-specific research.
 
-## 2. Development Intelligence
-Development Intelligence is the portfolio-wide learning and knowledge domain. It contains:
+## 2. Pure Obsidian Vault Intelligence Memory
+Pure Obsidian Vault Intelligence Memory is the portfolio-wide learning and knowledge domain, organized in the `Development Intelligence/` vault folder for stable navigation. It contains:
 - reusable code knowledge, modules, algorithms and implementation patterns;
 - system architectures, service boundaries, API contracts and data models;
 - gameplay, interaction, UX, UI and accessibility patterns;
@@ -28,7 +28,7 @@ It is not a second game and does not inherit Ruined Season-specific requirements
 - The Obsidian vault is the single source of truth for portfolio rules, requirements, canonical project code, decisions, research, assets and history.
 - GitHub is a synchronization/version-control channel for the vault and may host derived project exports. It is not a competing source of truth.
 - Ruined Season project records own Ruined Season-specific design, architecture, implementation, assets, requirements, decisions and history.
-- Development Intelligence owns portfolio-wide knowledge, reusable patterns, research methods, standards and lessons.
+- Pure Obsidian Vault Intelligence Memory owns portfolio-wide knowledge, reusable patterns, research methods, standards and lessons.
 - Every future game owns its own requirements and implementation. It must explicitly adopt, adapt or decline relevant intelligence.
 
 ## 4. Provenance and transferability
@@ -44,7 +44,7 @@ Preserve original artifacts and licensing/attribution constraints. Prototype sta
 
 ## 5. Project and intelligence authority
 - Ruined Season-specific requirements stay in Ruined Season.
-- Cross-project knowledge stays in Development Intelligence.
+- Cross-project knowledge stays in Pure Obsidian Vault Intelligence Memory.
 - A reusable candidate is not globally approved because it originated in Ruined Season.
 - Promotion requires evidence, scope, constraints, ownership, versioning, a documented decision and a receiving-project adoption path.
 - Future games are free to reject or replace inherited patterns.
@@ -70,7 +70,7 @@ Canonical executable source is stored in each game's Source Code folder inside t
 ## 9. Canonical summary
 **Current game:** Ruined Season  
 **Former game name:** Afterlife (historical provenance only)  
-**Portfolio knowledge domain:** Development Intelligence  
+**Portfolio knowledge domain:** Pure Obsidian Vault Intelligence Memory  
 **Single source of truth:** Obsidian vault  
 **GitHub role:** synchronization/version control and derived export channel  
 **Core rule:** preserve everything useful, extract transferable knowledge with provenance, and never confuse a reusable lesson with a universally reusable implementation.
