@@ -1031,3 +1031,21 @@ Wave 37 covered the Research Library Index, asset batch 013, Q3 Roblox discovery
 No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
 
 Next: continue the remaining 149 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
+
+
+## Root / nested reconciliation progress — thirty-eight waves — 2026-12-26
+
+The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] now records **211 of 354 raw-different pairs inspected**, leaving **143 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 211 reviewed pairs:
+- **90 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **3 pairs** have strict ordered root supersets preserving every nested line and adding 17, 33 and 31 root-only lines respectively; no nested-only text was found.
+- **113 pairs** have root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **3 pairs** contain deliberate root-only authority/source wording corrections; the remaining content matches.
+- **2 pairs** (Research Authority and Evidence Map; Research Library Index) are substantive root revisions with current names/paths, source verification and historical archive navigation. Their nested snapshots remain preserved.
+
+Wave 38 covered Bootstrap, MatchService phase/disconnect, reward outbox/dispatcher contracts, competitor shop/monetization research, animation performance/LOD guidance and asset batch 003. Three pairs normalized exactly; three canonical destinations were independently verified. Competitor and reusable animation records remain in Development Intelligence; asset briefs remain in Ruined Season.
+
+No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
+
+Next: continue the remaining 143 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
