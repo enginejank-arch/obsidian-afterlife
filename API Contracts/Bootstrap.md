@@ -313,7 +313,7 @@ Ruined Season — Multiplayer Foundation
 
 ## MapVoteService and profile-session bootstrap dependency reconciliation — proposed revision 1.1
 
-**Status:** Proposed; owner approval pending.
+**Status:** Static source dependency reconciliation; MapVoteService/profile-session ownership is established in source, while tie/no-vote and readiness policy values remain unspecified.
 
 Current WaitingRoomBootstrap constructs MapVoteService and PlayerProfileSessionService in addition to LobbyService, PlayerDataService, MonetizationService, MatchBackend, MatchCoordinator and WaitingRoomServer. It passes Config.ReadinessPolicy to LobbyService, starts PlayerProfileSessionService before MonetizationService and starts WaitingRoomServer last. The API contract's expected dependency list must include MapVoteService and the profile/economy ownership boundary.
 
