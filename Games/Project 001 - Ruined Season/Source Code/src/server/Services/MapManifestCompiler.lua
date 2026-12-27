@@ -191,6 +191,7 @@ function MapManifestCompiler:CompileRuntimeProjection(mapId: string)
 	if catalogStatus ~= "Valid" then return catalogStatus, nil, catalogReason end
 
 	local manifest = self._manifestCatalog.Get(mapId)
+	if manifest.ManifestComplete ~= true then return "Pending", nil, "ManifestProjectionIncomplete" end
 	if manifest.RuntimeReady ~= true then return "Pending", nil, "ManifestNotRuntimeReady" end
 	local definition = self._mapCatalog.Get(mapId)
 	local projection = {
