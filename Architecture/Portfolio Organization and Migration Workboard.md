@@ -547,3 +547,20 @@ Verified outcomes across the 43 reviewed pairs:
 Wave 10 included MatchService and ObjectiveService contracts, a generated 3D asset proposal, and the MatchRecordRepository source-boundary wording. The generated asset destination remains proposal-only and pending owner approval. No source code, game assets, implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; bounded parallel inspection lanes used a single canonical writer.
 
 Next: continue the remaining 311 pairs, prioritizing substantial content differences and asset/specification batches; then finish nested-only delta rescue, complete links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
+
+
+## Root / nested reconciliation progress — eleven waves — 2026-12-26
+
+The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] now records **49 of 354 raw-different pairs inspected**, leaving **305 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 49 reviewed pairs:
+- **24 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **1 pair** has a root text version that strictly contains all nested content plus 17 later lines; no nested-only text was found.
+- **23 pairs** are root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **1 pair** has one intentional root-only line updating the source-of-truth description; the remaining 466 lines match.
+
+Wave 11 covered four gameplay/persistence architecture and HUD design records with exact normalized equality, plus two Ruined Season generated asset specification packs whose canonical destinations were independently verified. Both asset packs remain proposal-only and pending owner review; no production assets were created.
+
+No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; bounded parallel inspection lanes used a single canonical writer.
+
+Next: continue the remaining 305 pairs, prioritizing asset/specification packs and material content differences; then finish nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
