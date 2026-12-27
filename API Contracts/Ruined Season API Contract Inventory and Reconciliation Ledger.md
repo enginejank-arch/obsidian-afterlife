@@ -142,6 +142,10 @@ This is a proposed contract clarification, not evidence that the current source 
 
 ## Runtime source-presence crosswalk — Wave 18 — 27 December 2026
 
+The focused follow-up [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]] reconciles the 41 API IDs against all 21 current runtime Lua/Luau files, exact bootstrap construction, major public caller paths, source/contract mismatches and regression requirements. It is a static source snapshot at `f9c8b79321d40b816c5e8368363622ad9a67e218`; it does not imply tests or Studio verification.
+
+
+
 **Inventory basis:** recursive tree enumeration of `Games/Project 001 - Ruined Season/Source Code/src/` found 21 Lua/Luau files: 19 service modules and two place bootstraps. The 36 files under `prototypes/` (28 audio and eight UI) are excluded from runtime-source presence. "Present" below means a source file exists; it does not imply that the full proposed contract is implemented or tested.
 
 | API ID | Contract | Runtime source presence | Static disposition |
