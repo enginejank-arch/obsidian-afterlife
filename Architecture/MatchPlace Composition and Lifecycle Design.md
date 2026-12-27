@@ -325,3 +325,14 @@ A critical event-order fact is now recorded: MatchArrivalService fires RosterCom
 MatchRuntimeService currently handles PlayerRemoving only after _started. A locked-roster departure during profile loading can leave _allProfilesLoaded false indefinitely. The recommended conservative policy is RosterLossPending and abort-to-return; reduced-roster continuation requires a new durable roster revision.
 
 Source Research/67 provides the full composition graph, consumer-before-producer start order, immutable result/grant/return sequence and one shutdown coordinator design.
+
+
+---
+
+## OD-063 / OD-064 V1 map and minimum-roster update — 2026-12-27
+
+The prior discovery/onboarding wording referred to a two-map asymmetric fantasy. OD-063 now approves five dedicated map/threat combinations across two pillars: three embodied hunters and two environment controllers. Discovery metadata, onboarding and match previews must explain both pillar fantasies and identify the selected map/controller accurately.
+
+OD-064 requires every map to support one Survivor + one human-controlled controller. This changes lobby capacity, role assignment, MatchPlace admission, objective graph assumptions, map loading, UI readiness and disconnect/outcome behavior. The current lobby source still enforces an eight-player minimum and current map services recognize only two maps; this is a product/source mismatch, not a completed implementation.
+
+See [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
