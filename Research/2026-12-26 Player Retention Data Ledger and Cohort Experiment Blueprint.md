@@ -1,23 +1,23 @@
 # 2026-12-26 — Player Retention Data Ledger and Cohort Experiment Blueprint
 
-**Status:** public platform data + measurement design. No private AFTERLIFE telemetry supplied.  
+**Status:** public platform data + measurement design. No private Ruined Season telemetry supplied.  
 **Purpose:** make the vault's retention knowledge auditable and prevent public popularity proxies from being mislabeled as retention.
 
 ## 1. Verified public Roblox data ledger
 
 | Publication / period | Metric | Value | Geography / scope | What it means | What it does NOT mean |
 |---|---|---:|---|---|---|
-| Roblox Replay, 15 Dec 2026 | Daily active users | 130M+ | Roblox platform | Platform scale in 2026 | AFTERLIFE DAU or retention |
+| Roblox Replay, 15 Dec 2026 | Daily active users | 130M+ | Roblox platform | Platform scale in 2026 | Ruined Season DAU or retention |
 | Roblox Replay, 15 Dec 2026 | Hours engaged | 90B+ | Roblox platform | Platform-wide annual engagement measure as reported | Average session length or D1/D7/D30 |
 | Roblox Replay, 15 Dec 2026 | Daily avatar updates | 476M | Roblox platform | Scale of avatar expression activity | Cosmetic purchase conversion |
-| Roblox Replay, 15 Dec 2026 | Horror search rank | 7th most searched | Roblox platform, 2026 | Horror category interest | Guaranteed demand for AFTERLIFE |
+| Roblox Replay, 15 Dec 2026 | Horror search rank | 7th most searched | Roblox platform, 2026 | Horror category interest | Guaranteed demand for Ruined Season |
 | Roblox Replay, 15 Dec 2026 | Horror search growth | +24% YoY | Roblox platform, compared with 2025 | Search-interest growth | Retention lift caused by horror visuals/audio |
 | Creator Hub Analytics | Similar-game benchmark eligibility | 100+ DAU | Individual experience analytics | Similar-game scorecards become available at threshold | A universal retention target |
 | Creator Hub Analytics | Benchmark presentation | 50th–90th percentile range | Comparable-game cohort | Contextual comparison | Ranking algorithm weights |
 | Recommended For You update, 15 Jun 2026 | Measurement horizon | 7 days → 28 days | Home recommendation system | Longer-term return behavior is valued | A fixed public formula for all discovery |
 | Creator Hub Retention | D1/D7/D30 | Cohort return rates | First-play-date cohorts | Return on the corresponding day after first play | Raw visits, CCU or session duration |
 
-**Source note:** Roblox Replay values are first-party platform reporting. Creator Hub definitions are first-party documentation. Do not transfer platform totals into an AFTERLIFE forecast.
+**Source note:** Roblox Replay values are first-party platform reporting. Creator Hub definitions are first-party documentation. Do not transfer platform totals into an Ruined Season forecast.
 
 ## 2. Retention metric definitions
 
@@ -93,7 +93,7 @@ Do not create tiny segments that expose individuals. Aggregate and apply privacy
 7. Do not improve session length by adding confusion, waiting, coercive streaks or artificial friction.
 8. Report uncertainty and sample size; a directional result is not a statistically established win.
 
-## 8. AFTERLIFE event schema minimum
+## 8. Ruined Season event schema minimum
 
 Every event should include schema_version, event_time, pseudonymous user/session IDs, experience_version, place, device_class, acquisition_source when available and experiment_variant when applicable.
 
@@ -135,7 +135,7 @@ Do not log chat content or unnecessary personal data. Keep purchase and receipt 
 ## 10. Data status
 
 **Verified:** public platform facts and official metric definitions cited above.  
-**Unknown/private:** AFTERLIFE D1/D7/D30, actual bounce, match completion, co-play, role retention, conversion, LTV and player satisfaction.  
+**Unknown/private:** Ruined Season D1/D7/D30, actual bounce, match completion, co-play, role retention, conversion, LTV and player satisfaction.  
 **Not run:** all experiment rows in this file.  
 **Next action:** once the experience has eligible live cohorts, export Creator Hub cohort data and populate the template without inventing missing values.
 
@@ -148,9 +148,9 @@ Current Roblox Creator Hub guidance confirms that retention is measured using fi
 
 Roblox's analytics dashboard provides similar-game benchmark ranges and percentile tiers. These are context for comparison, not guaranteed targets or direct discovery-algorithm scores. Record the benchmark date and comparison cohort. Segment by platform, age group, country/language, acquisition source, role/team, party status and queue wait where the available analytics and privacy rules permit.
 
-Use controlled experiments with one primary metric, guardrails, defined audience, duration and stopping rule. Do not claim a D7/D30 lift until cohorts mature. Roblox Experiments documents D1/D7, playtime and revenue-related metrics; for AFTERLIFE, non-monetary guardrails should include crash/error rates, first-session completion, queue abandonment, role-specific outcomes and accessibility regressions.
+Use controlled experiments with one primary metric, guardrails, defined audience, duration and stopping rule. Do not claim a D7/D30 lift until cohorts mature. Roblox Experiments documents D1/D7, playtime and revenue-related metrics; for Ruined Season, non-monetary guardrails should include crash/error rates, first-session completion, queue abandonment, role-specific outcomes and accessibility regressions.
 
-**No AFTERLIFE private retention data was supplied.** Do not fill D1/D7/D30 values with platform-wide numbers, public popularity signals, CCU, total hours or estimates. Keep actual project values blank until Creator Hub analytics or instrumented cohort data exists.
+**No Ruined Season private retention data was supplied.** Do not fill D1/D7/D30 values with platform-wide numbers, public popularity signals, CCU, total hours or estimates. Keep actual project values blank until Creator Hub analytics or instrumented cohort data exists.
 
 ### Current official sources
 - Retention cohorts and D1/D7/D30: https://create.roblox.com/docs/production/analytics/retention
