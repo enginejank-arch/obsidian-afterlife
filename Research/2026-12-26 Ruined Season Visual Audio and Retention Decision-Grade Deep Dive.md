@@ -2,7 +2,7 @@
 
 **Date:** 26 December 2026  
 **Status:** Design/research only. No owner approval, implementation, Studio execution, playtest, experiment, publishing or deployment.  
-**Scope:** Vault-only synthesis of the historical AFTERLIFE Art Direction Bible v1.0 (not confirmed as current Ruined Season approval), 12-feature visual/audio portfolio, cosmetic proposal briefs, ranking-integrity re-audit, retention evidence atlas, current project dashboard and existing trend intelligence.  
+**Scope:** Vault-only synthesis of the Ruined Season Art Direction Bible v1.0 (governing visual authority under OD-061; adapted from the historical AFTERLIFE source), 12-feature visual/audio portfolio, cosmetic proposal briefs, ranking-integrity re-audit, retention evidence atlas, current project dashboard and existing trend intelligence.  
 **Purpose:** Convert accumulated ideation into a decision-grade product sequence, explicit readiness gaps, testable hypotheses and an honest player-retention data operating model.
 
 ---
@@ -271,7 +271,7 @@ No source code changes, asset generation, Studio execution, tests, playtests, ex
 
 ## 11. Source trail
 
-- [[03 - Architecture/Untitled 1]] — pointer to the historical AFTERLIFE Art Direction Bible v1.0; not a current Ruined Season approval.
+- [[Art/Ruined Season Art Direction Bible]] — current governing visual authority under OD-061; the legacy AFTERLIFE Bible is preserved as provenance.
 - [[../Products/Ruined Season Visual and Audio Product Portfolio]] — 8 visual + 4 audio core feature packages.
 - [[../Products/2026-12-26 Ruined Season Productization Wave 2 Visual Audio Concept Briefs]] — 7 visual + 4 audio proposal briefs.
 - [[2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]] — heuristic-rank limitations, constraints-first gates and evidence grades.
