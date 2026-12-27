@@ -104,7 +104,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 080 | `Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation.md` | Markdown | 18228 | 17979 | `c429ab951a46` | `a6634ed32e88` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 081 | `Architecture/2026-12-26 P0-F Lobby Configuration Map Vote and MapLoader Source Drift Audit.md` | Markdown | 10882 | 10762 | `a90aad6859af` | `09b4f313eccb` | Raw blob differs; normalize and inspect |
 | 082 | `Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect Source Drift Audit.md` | Markdown | 9931 | 9822 | `c1ccedb7ede1` | `f18c5bbb8e22` | Raw blob differs; normalize and inspect |
-| 083 | `Architecture/2026-12-26 P0-H Lobby Membership and Cross-Server Transfer Recovery Source Drift Audit.md` | Markdown | 14093 | 14078 | `96e78744254c` | `b5074ce73007` | Raw blob differs; normalize and inspect |
+| 083 | `Architecture/2026-12-26 P0-H Lobby Membership and Cross-Server Transfer Recovery Source Drift Audit.md` | Markdown | 14093 | 14078 | `96e78744254c` | `b5074ce73007` | Root has three deliberate authority/title/provenance line updates; all remaining 139 lines match nested. Root correctly names vault-held Ruined Season source code as canonical and historical external repo as provenance |
 | 084 | `Architecture/2026-12-26 P0-I MatchPlace Bootstrap Event Wiring and Gameplay Admission Composition Audit.md` | Markdown | 7989 | 7888 | `fa6a092f9bc7` | `644d76dc8eca` | Raw blob differs; normalize and inspect |
 | 085 | `Architecture/2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit.md` | Markdown | 17685 | 21571 | `a13d022797a6` | `07ad10a64de9` | Root strict ordered superset: all 151 nested lines retained in order plus 33 root-only lines with current source-blob findings; no nested-only content |
 | 086 | `Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle.md` | Markdown | 10087 | 9983 | `1776be001232` | `b6d80b5569f8` | Raw blob differs; normalize and inspect |
@@ -133,7 +133,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 109 | `Architecture/AFTERLIFE Vault-Wide Review Workboard.md` | Markdown | 14626 | 348 | `af8a097f5581` | `a0b8a04a3ac9` | Development Intelligence canonical destination verified (~26.7k chars); root compatibility stub retained; canonical workboard explicitly says full-vault review remains incomplete |
 | 110 | `Architecture/Design Reconciliation and Owner Decisions.md` | Markdown | 6272 | 6182 | `b8f31f461546` | `577ac22c9f06` | Raw blob differs; normalize and inspect |
 | 111 | `Architecture/Disconnected Reward Outbox and Profile Reconciliation Design.md` | Markdown | 13228 | 13044 | `0251a06479b0` | `8cadcaadb5e4` | Raw blob differs; normalize and inspect |
-| 112 | `Architecture/Gameplay Transaction Ownership and Idempotency Design.md` | Markdown | 14023 | 13816 | `b6fef06f483b` | `ef6d9bf10f5e` | Raw blob differs; normalize and inspect |
+| 112 | `Architecture/Gameplay Transaction Ownership and Idempotency Design.md` | Markdown | 14023 | 13816 | `b6fef06f483b` | `ef6d9bf10f5e` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 113 | `Architecture/Inventory, Progression and Economy Ownership Reconciliation.md` | Markdown | 18960 | 18720 | `001ff844ac47` | `9429a70b43f9` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 114 | `Architecture/Map Manifest and Objective Graph Design.md` | Markdown | 24144 | 23779 | `85d2c9c040da` | `2d30f6623a8b` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 115 | `Architecture/Match Gameplay Integration and Readiness Contract.md` | Markdown | 20721 | 20455 | `eeef93435b90` | `52a974c9f28b` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
@@ -330,10 +330,10 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 306 | `Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation.md` | Markdown | 10703 | 364 | `881e52acf386` | `9686edb95158` | Raw blob differs; normalize and inspect |
 | 307 | `Research/2026-12-26 AFTERLIFE Warden Threat Silhouette and Telegraph Readability Atlas.md` | Markdown | 9560 | 398 | `487da2b7a4a0` | `a666d6a5d045` | Raw blob differs; normalize and inspect |
 | 308 | `Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index.md` | Markdown | 10813 | 366 | `0e73163f826f` | `29377129f2f2` | Raw blob differs; normalize and inspect |
-| 309 | `Research/2026-12-26 Creator Economy and Cross-Platform Attention Dataset.md` | Markdown | 13887 | 13707 | `0e4ccfd05db3` | `dac43afd69f9` | Raw blob differs; normalize and inspect |
+| 309 | `Research/2026-12-26 Creator Economy and Cross-Platform Attention Dataset.md` | Markdown | 13887 | 13707 | `0e4ccfd05db3` | `dac43afd69f9` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 310 | `Research/2026-12-26 Cross-Platform Trend Deep Research - 2019 to 2026.md` | Markdown | 15750 | 15619 | `75906287561c` | `14f8357a42f9` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
-| 311 | `Research/2026-12-26 Cross-Platform Trend and Retention Evidence Refresh.md` | Markdown | 13955 | 13804 | `2913ae8d4c50` | `ac253c471a83` | Raw blob differs; normalize and inspect |
-| 312 | `Research/2026-12-26 Current Market Signals and Top 50 Audit Sprint.md` | Markdown | 14128 | 13979 | `fdf153de9436` | `ac37a1d18b07` | Raw blob differs; normalize and inspect |
+| 311 | `Research/2026-12-26 Cross-Platform Trend and Retention Evidence Refresh.md` | Markdown | 13955 | 13804 | `2913ae8d4c50` | `ac253c471a83` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
+| 312 | `Research/2026-12-26 Current Market Signals and Top 50 Audit Sprint.md` | Markdown | 14128 | 13979 | `fdf153de9436` | `ac37a1d18b07` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 313 | `Research/2026-12-26 Deep Research Swarm - Eight-Year Trends Visual Audio and Retention.md` | Markdown | 24672 | 24366 | `6c94fc65e3c1` | `bf5a73d8cf01` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 314 | `Research/2026-12-26 Deep Trend Intelligence Addendum.md` | Markdown | 19834 | 19614 | `578753d5a1f8` | `b4f757eafcfd` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 315 | `Research/2026-12-26 Eight-Year Research Audit and Evidence Addendum.md` | Markdown | 11366 | 11234 | `c8d68747c4cb` | `4884dddb753e` | Raw blob differs; normalize and inspect |
@@ -344,7 +344,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 320 | `Research/2026-12-26 Platform Trend Deep Dive - Roblox Breakout Volatility and Creator Distribution.md` | Markdown | 14921 | 14722 | `4e28a931ed3a` | `fbf575418350` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 321 | `Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint.md` | Markdown | 12973 | 12813 | `d8e2cc0c16bb` | `98e79fe53a34` | Raw blob differs; normalize and inspect |
 | 322 | `Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model.md` | Markdown | 13217 | 13052 | `5880c9e32d45` | `b6724baf4e04` | Raw blob differs; normalize and inspect |
-| 323 | `Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan.md` | Markdown | 14127 | 13881 | `bb51bb7de75c` | `f51c904334bb` | Raw blob differs; normalize and inspect |
+| 323 | `Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan.md` | Markdown | 14127 | 13881 | `bb51bb7de75c` | `f51c904334bb` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 324 | `Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan.md` | Markdown | 37624 | 390 | `48389f5d5f4b` | `49c4ba7a4313` | Ruined Season canonical destination verified (~37k chars); root compatibility stub retained; semantic/evidence delta review pending |
 | 325 | `Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta.md` | Markdown | 10159 | 10058 | `c98bd329c5d3` | `c66e85807dae` | Raw blob differs; normalize and inspect |
 | 326 | `Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies.md` | Markdown | 33093 | 32663 | `c9227973a025` | `6acc60dfc708` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
@@ -737,3 +737,19 @@ Six more raw-different pairs were inspected.
 | `Art/AFTERLIFE 3D Model Asset Catalog and Build Specifications.md` | Ruined Season canonical destination independently verified at ~14.1k characters. | Preserve historical path and compatibility stub; proposed assets are not approved production requirements. |
 
 Three pairs are normalized-text-identical and three canonical destinations were independently verified. No source material was deleted, moved, overwritten, normalized or archived.
+
+
+## Bounded content reconciliation wave 23 — 2026-12-26
+
+Six more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `Research/2026-12-26 Current Market Signals and Top 50 Audit Sprint.md` | Exact equality after BOM/line-ending normalization (150 lines). | Fully reconciled at text level. |
+| `Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan.md` | Exact equality after BOM/line-ending normalization (247 lines). | Fully reconciled at text level. |
+| `Architecture/2026-12-26 P0-H Lobby Membership and Cross-Server Transfer Recovery Source Drift Audit.md` | Root contains three deliberate line updates; the other 139 lines match the nested document. | Preserve root. It correctly identifies vault-held Ruined Season source code as canonical and the former external repository as historical import provenance. This is an authority correction, not lost gameplay content. |
+| `Architecture/Gameplay Transaction Ownership and Idempotency Design.md` | Exact equality after BOM/line-ending normalization (208 lines). | Fully reconciled at text level. |
+| `Research/2026-12-26 Cross-Platform Trend and Retention Evidence Refresh.md` | Exact equality after BOM/line-ending normalization (152 lines). | Fully reconciled at text level. |
+| `Research/2026-12-26 Creator Economy and Cross-Platform Attention Dataset.md` | Exact equality after BOM/line-ending normalization (181 lines). | Fully reconciled at text level. |
+
+Five pairs are normalized-text-identical. One additional source-authority correction was confirmed and retained in root; no nested-only gameplay or research content was detected in that pair. No files were moved, overwritten, normalized, archived or deleted.
