@@ -142,7 +142,7 @@ Weathering is purely visual. It never communicates ownership, health, availabili
 - [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
 - [[Art/Ruined Season Wave A Individual Model Design Sheets]]
 - [[Art/Ruined Season Wave B Supporting Model Design Sheets]]
-- [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
+- [[Art/Ruined Season Shared Material Surface and Damage-State Library]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Resource Crafting and Survivor Equipment Model Generation Batch 007]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Ranger Station and Research Outpost Interior Dressing Model Batch 020]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
