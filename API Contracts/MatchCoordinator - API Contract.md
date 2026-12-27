@@ -590,3 +590,8 @@ A 12-player group is transferred as one roster under the current configured 12-p
 ## OD-065 composite transfer source update — 27 December 2026
 
 MatchCoordinator now exposes `BeginCompositeTransfer(matchId, groupId, sourceJobId, lobbyId, startToken)` for a source-server queue/outbox worker. It validates the exact local StartToken, moves the source lobby from Locked to Transferring, delegates group teleport to MatchBackend, and runs a bounded reconciliation watcher. The source lobby is closed only after MatchBackend reports the entire composite roster Completed. LaunchUnknown/Partial/Dispatching remain unresolved; the coordinator does not blindly relaunch a group. The durable queue/outbox worker that calls this method is still missing.
+
+
+## OD-065 composite coordinator source correction — 27 December 2026
+
+`BeginCompositeTransfer` is now fenced to the current LobbyPlace and actual source JobId before mutating local lobby state. It reconciles an already-completed composite record before any dispatch attempt, moves only the matching locked lobby to Transferring, delegates exact group dispatch to MatchBackend, and runs a bounded watcher. The watcher closes the source lobby only after the complete M_ roster is Completed. Unknown/partial outcomes remain pending; no full-party relaunch occurs from the watcher.
