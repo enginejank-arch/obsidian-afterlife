@@ -68,3 +68,14 @@ The owner register now records two approved Project 001 decisions:
 The current owner register count is **62 Pending / 2 Approved / 0 Rejected**. These approvals establish content scope and minimum supported match composition only. They do not approve implementation, tests, Studio execution, human playtesting, monetization, publishing or deployment.
 
 **Impact on release gate:** G1 remains incomplete because other owner decisions and contract/policy reconciliations remain open. G2 and subsequent gates remain incomplete. G9 human playtest entry remains blocked. The five-map greybox and 1v1 validation plan is still proposed and unexecuted; see [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]].
+
+
+## Owner-decision authority refresh — 27 December 2026
+
+The canonical Project 001 owner register now records **0 Pending / 64 Approved / 0 Rejected**. This supersedes the earlier review-time statement that OD-001 through OD-062 were pending.
+
+- OD-060 is approved: every V1 map supports a match starting with exactly one Survivor and one human-controlled Threat Controller, and the match scales up with more players. Maximum population, role ratio and additional human-controller policy remain unresolved parameters; no AI takeover or multi-threat requirement is implied.
+- OD-061 is approved: [[Art/Ruined Season Art Direction Bible]] is the governing visual authority, adapted from the preserved historical AFTERLIFE Bible.
+- OD-062 is approved: shared reusable material standards and Ruined Season-specific palette/mapping are separated.
+
+This updates documentation authority only. Readiness gates, runtime implementation, tests, monetization verification and playtest authorization remain independently evidence-gated.
