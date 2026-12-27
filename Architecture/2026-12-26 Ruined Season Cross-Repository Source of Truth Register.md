@@ -63,8 +63,8 @@ For canonical architecture proposals and supersession decisions, use [[Architect
 | Lobby state/membership | `src/server/Services/LobbyService.lua` | LobbyService API Contract | Committed server module | Keep lobby state in LobbyService; never move lobby ownership into MatchBackend/repository. |
 | Map voting | `src/server/Services/MapVoteService.lua` | Map voting design/architecture | Committed server module | Final public/private voting and party continuity policy remain unresolved. |
 | Match start coordination | `src/server/Services/MatchCoordinator.lua` | MatchCoordinator API Contract v1.1 | Committed server module | Reconcile caller signatures and uncertainty status with MatchBackend facade. |
-| Match preparation/transfer facade | `src/server/Services/MatchBackend.lua` | MatchBackend API Contract v1.1; source Research/85 | Committed, but directly owns DataStore today | Contract expects injected MatchRecordRepository; source still opens store and performs direct reads/UpdateAsync. Extract behind repository without dual writers. |
-| Durable match/transfer records | Currently MatchBackend's `AFTERLIFE_MatchTransfers_v1`, key `L_<LobbyId>` | MatchRecordRepository API Contract v1.0; source Research/85 | No MatchRecordRepository source module | Critical source/contract mismatch. Repository is proposed sole writer; preserve current key/schema for Phase A extraction. |
+| Match preparation/transfer facade | `src/server/Services/MatchBackend.lua` | MatchBackend API Contract; source Research/85 | Committed public facade; now receives injected MatchRecordRepository and no longer performs direct DataStore operations | Transform callbacks remain in MatchBackend; exact attempt correlation, retry/revision/unknown recovery and restart reconciliation remain open. |
+| Durable match/transfer records | `MatchRecordRepository.lua` owns `AFTERLIFE_MatchTransfers_v1`, key `L_<LobbyId>` | MatchRecordRepository API Contract; source Research/85 | Phase A adapter present; same-LobbyId in-process FIFO | Preserves existing key/schema; full repository transition API, transform ownership, ordered retry, RecordRevision and restart recovery remain incomplete. |
 | Destination admission | `src/server/Services/MatchArrivalService.lua` | MatchArrivalService API Contract v1.0; MatchPlace composition design | Committed server module | Vault contract declares repository dependency, while Research/85 recommends preserving MatchBackend as public facade for arrival writes. Resolve one path; never allow two writers. |
 | Transfer orchestration | `src/server/Services/MatchCoordinator.lua` + MatchBackend | MatchCoordinator API Contract v1.1; source Research/85 | Committed | Need durable attempt correlation and safe launch uncertainty; do not automatically replay ambiguous full-group launch. |
 | Role history/assignment | `RoleHistoryStore.lua`, `RoleService.lua` | RoleService contract | Committed server modules | Role policy and disconnect/rejoin semantics need final approval; MatchPlace does not currently compose them. |
@@ -126,10 +126,10 @@ Source Research/83 records 123 tracked entries at its audit point. Source README
 
 ## 5. High-priority cross-contract conflicts
 
-### C1 — MatchBackend vs MatchRecordRepository ownership
-- Source: MatchBackend directly constructs `AFTERLIFE_MatchTransfers_v1`, builds `L_<LobbyId>` and owns GetAsync/UpdateAsync.
-- Vault: MatchBackend v1.1 requires MatchRecordRepository; repository v1.0 declares itself the sole durable writer.
-- Decision proposal: preserve MatchBackend facade; repository privately owns store/key/schema/transform/revision/queue/retry/archive. Phase A preserves current key and record shape.
+### C1 — MatchBackend vs MatchRecordRepository ownership (historical pre-extraction finding)
+- Historical source baseline: MatchBackend directly constructed `AFTERLIFE_MatchTransfers_v1`, built `L_<LobbyId>` and owned GetAsync/UpdateAsync.
+- Current source: MatchRecordRepository owns store/key/GetAsync/UpdateAsync and a per-LobbyId in-process FIFO; MatchBackend delegates reads/writes and remains the public facade.
+- Remaining source gap: MatchBackend still supplies transform callbacks; repository-owned transitions, retry/revision and unknown-write recovery remain incomplete.
 - Owner approval: pending.
 
 ### C2 — MatchArrivalService repository access vs facade-only boundary
@@ -157,7 +157,7 @@ Source Research/83 records 123 tracked entries at its audit point. Source README
 - Owner input required.
 
 ### C6 — Contract/source version skew
-- Vault MatchBackend v1.1 requires repository injection; current source does not.
+- Vault MatchBackend contract requires repository injection; current source now injects it from both place bootstraps.
 - Vault MatchRecordRepository v1.0 has no matching source implementation.
 - MatchArrivalService contract dependency and Research/85 facade boundary need reconciliation.
 - Record exact contract revisions and a compatibility migration before any future implementation.
@@ -178,7 +178,7 @@ Use these labels in every register and dashboard:
 
 ### Design/reconciliation status
 - Order 1 — source-of-truth register: complete as a Vault artifact.
-- Order 2 — MatchBackend/MatchRecordRepository and exact transfer tuples: design reconciliation complete; owner approval pending.
+- Order 2 — MatchBackend/MatchRecordRepository and exact transfer tuples: ownership policy approved; Phase A adapter implemented; exact tuple/source conformance remains open.
 - Order 3 — MatchPlace constructor/readiness: design reconciliation complete; owner approval pending.
 - Order 4 — profile lease/receipt/reward/shutdown: design reconciliation complete; budgets and owner approval pending.
 - Order 5 — immutable result/reward/return aggregate and exact tuples: design reconciliation complete; destination/party policy pending.
@@ -225,12 +225,12 @@ The project owner has not approved the proposed policies in this register. No so
 
 ## Order 2 progress — P0-A transfer persistence contract alignment
 
-Added [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] and proposed addenda to MatchBackend v1.2, MatchRecordRepository v1.1 and MatchArrivalService v1.1. The selected design direction preserves MatchBackend as the public facade and MatchRecordRepository as sole private writer; MatchArrivalService no longer depends directly on the repository. Phase A preserves legacy `AFTERLIFE_MatchTransfers_v1` / `L_<LobbyId>` compatibility. Owner approval remains pending; no source implementation or tests.
+Added [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] and proposed addenda to MatchBackend v1.2, MatchRecordRepository v1.1 and MatchArrivalService v1.1. The selected design direction preserves MatchBackend as the public facade and MatchRecordRepository as sole private writer; MatchArrivalService no longer depends directly on the repository. Phase A preserves legacy `AFTERLIFE_MatchTransfers_v1` / `L_<LobbyId>` compatibility. OD-001–OD-007 were subsequently approved. Phase A source extraction is now implemented; no tests or live runtime verification were performed.
 
 
 ## Order 2 progress — exact transfer tuples and lifecycle
 
-Added [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] and proposed addenda to MatchBackend v1.3, MatchCoordinator v1.2, MatchArrivalService v1.2 and MatchRecordRepository v1.2. Static review confirmed the current source ReconcileTransfer does not return Partial, per-player arrival is a boolean without attempt identity, and RetryFailedPlayers accepts aggregate Pending. The proposal makes LaunchUnknown distinct, requires exact per-player failure evidence for retry and separates roster/profile/runtime readiness. Owner approval pending.
+Added [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] and proposed addenda to MatchBackend v1.3, MatchCoordinator v1.2, MatchArrivalService v1.2 and MatchRecordRepository v1.2. Static review confirmed the current source ReconcileTransfer does not return Partial, per-player arrival is a boolean without attempt identity, and RetryFailedPlayers accepts aggregate Pending. The proposal makes LaunchUnknown distinct, requires exact per-player failure evidence for retry and separates roster/profile/runtime readiness. Owner policy approved; exact API tuple/source conformance and runtime verification remain open.
 
 
 ## Order 3 progress — MatchPlace constructor and readiness reconciliation
