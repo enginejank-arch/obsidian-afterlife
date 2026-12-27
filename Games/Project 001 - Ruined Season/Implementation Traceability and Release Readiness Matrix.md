@@ -210,3 +210,8 @@ Current main source re-read confirms these exact blockers:
 - `ObjectiveService.lua:119` validates only those two map IDs.
 
 This independently confirms the existing OD-064 P0 admission blocker and OD-063 five-map runtime blocker. The full change must be coordinated across LobbyPolicy, MultiplayerConfig, LobbyService, MapVoteService, MatchService, MapLoader, ObjectiveService, role context and MatchPlace composition. The source code is unchanged; this is static review only.
+
+
+## Runtime source audit reference — 27 December 2026
+
+[[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]] is the consolidated bounded review of all 21 tracked runtime Lua/Luau modules. It records exact P0 evidence for 1v1 admission, five-map allowlists, incomplete MatchPlace composition, profile lease fencing, MatchBackend record ownership and the outcome/reward/return pipeline. It also distinguishes the implemented ProcessReceipt foundation from the intentionally empty monetization catalog. Static review only; no code or tests changed.
