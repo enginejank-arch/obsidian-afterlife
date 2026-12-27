@@ -244,3 +244,6 @@ Placement precedence:
 3. If no lobby anchor exists, it uses world origin as a temporary greybox fallback and emits a warning.
 
 The generated environment is deliberately separate from store catalog, products, pricing, entitlement, purchase and inventory logic; those remain with the store workstream. This is a functional greybox/source integration, not final environment art. The current project source has no authored Junction environment/greybox, so final placement must be reviewed against the real Operations Rotunda and adjusted with `JunctionShopAreaAnchor`. No Roblox Studio execution, crowd-flow review, mobile/gamepad test or runtime verification has been performed. The persistent Shop UI remains the non-blocking access path at full lobby occupancy.
+
+
+Stacked lobby-area integration PR: https://github.com/enginejank-arch/Afterlife/pull/7 (draft; mergeable; runtime verification outstanding).
