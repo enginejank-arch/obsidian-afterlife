@@ -103,7 +103,3 @@ No implementation or tests were performed.
 
 ReturnArrivalService is the destination admission boundary for the distinct return transport flow. OD-015–OD-017 approve durable per-player return obligations, independent progress, original valid/authorized lobby preference, explicit fallback only, no silent public-lobby transfer and no silent party merge. Destination arrival must be server-verified before lobby restoration. Exact fallback and retry policy values remain unspecified; do not invent them.
 
-
-## OD policy crosswalk — approved return admission rules — 27 December 2026
-
-ReturnArrivalService is the destination admission boundary for the distinct return transport flow. OD-015–OD-017 approve durable per-player return obligations, independent progress, original valid/authorized lobby preference, explicit fallback only, no silent public-lobby transfer and no silent party merge. Destination arrival must be server-verified before lobby restoration. Exact fallback and retry policy values remain unspecified; do not invent them.
