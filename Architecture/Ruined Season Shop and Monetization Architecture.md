@@ -277,3 +277,10 @@ The current shop branch implements the Research/65 and Research/72 source requir
 - Receipt tombstones persist ProductId, ProductKey, CatalogVersion, GrantDefinitionVersion, PayloadFingerprint, GrantedAt and AppliedProfileRevision. A repeated PurchaseId with changed metadata, or an old tombstone without a fingerprint, is rejected as a conflict.
 
 This is source implementation only. Legacy receipt conflicts need an operational reconciliation path. Reward transaction fingerprints/outbox remain separate and the RewardPolicy is unapproved. Schema-v2 data is incompatible with old schema-v1 servers; deploy only behind a controlled server-drain/rollout barrier. No Luau analysis, Studio execution, purchase sandbox or live transaction has been performed. MonetizationCatalog remains empty and commerce remains disabled.
+
+
+### Synchronized branch status — 27 December 2026
+
+Latest source head: https://github.com/enginejank-arch/Afterlife/commit/9f640288d8b893ff70296a8880b66c822585f646. Branch is synchronized with main (61 ahead, 0 behind); draft PR #5 reports mergeable=true. Shop items now expose truthful Owned, For Sale and Earnable availability states. The source profile lease and receipt fingerprint increments are present, but remain unverified at runtime. No Luau analysis, Studio execution, automated tests, purchase sandbox or published transactions have been run. Commerce remains disabled.
+
+Before release: drain schema-v1 servers before schema-v2 profile writes, establish schema-v2 rollback, reconcile legacy receipt tombstones without fingerprints, complete support/refund/revocation policy, finish physical storefront and final item assets/previews, and execute purchase sandbox/device verification. Reward transaction fingerprints/outbox and approved RewardPolicy remain separate work.
