@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-066 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
+**Status:** OD-001 through OD-068 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -203,7 +203,7 @@ The Project Owner explicitly approved OD-001 through OD-059 during the sequentia
 - OD-060 through OD-062 are approved as detailed in Sections 10–11.
 - OD-063 and OD-064 remain approved as detailed above.
 
-**Current decision count:** 0 Pending / 66 Approved / 0 Rejected.
+**Current decision count:** 0 Pending / 68 Approved / 0 Rejected.
 
 Remaining TBD values are parameters or implementation/design work, not pending approval of the stated directions. No source/runtime implementation, testing, deployment or human playtesting is authorized by these documentation approvals.
 
@@ -274,3 +274,53 @@ The canonical source must use distinct configuration fields for lobby occupancy 
 OD-066 supersedes OD-065's inferred 24-player match maximum and any statement that match maximum is inherited directly from lobby capacity. OD-065 remains authoritative for the 1–24 social lobby envelope and the 2-player match-start floor.
 
 **Current decision count:** 0 Pending / 66 Approved / 0 Rejected.
+
+
+---
+
+## 16. OD-067 — atomic friend parties and public-match fill/backfill — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-067 | Party-aware public matchmaking | Players may queue with friends as an atomic party of 2 or 3. Parties are never silently split. A party may fill a Public match only when the entire party fits within its remaining Survivor capacity. A three-player party may join a 9/12 match and fill it to 12/12; it may not join a match with only two slots. Public matches below 12 may accept complete parties while the server marks them joinable/backfill-open. Match population remains 2–12 with exactly one Threat Controller and all other players Survivors. | Approved |
+
+### Binding interpretation
+
+- Party sizes 2 and 3 are supported V1 premade groups.
+- Party membership and placement are server-authoritative and revisioned.
+- Parties are placed together as Survivor groups; a party is not split across Threat and Survivor roles.
+- A Threat Controller is selected from a solo-eligible queue or is already assigned to the target match.
+- A forming match without a Threat Controller reserves one of its 12 slots for that controller.
+- A public match at 9/12 can accept a 3-player party and become 12/12. A public match at 10/12 cannot accept that party; it remains intact in queue.
+- Active-match backfill is permitted only when the authoritative match phase explicitly enables BackfillOpen. Active backfill is Survivor-only and requires exactly one existing Threat Controller.
+- A match that is full, private, finalizing, closed, locked or not explicitly backfill-open is not a candidate.
+- Queue candidate priority, numeric timeouts, MMR, region routing and phase cutoffs are not approved by OD-067 and must not be invented.
+- The global queue/placement authority must be durable and cross-server. LobbyService's process-local lobby state is not a global matchmaking queue.
+
+### Supersession and compatibility
+
+OD-067 resolves the earlier OD-066 open statement that no automatic party grouping behavior was implied: party-aware placement is now approved within the exact 2/3-player and 12-player constraints. It does not authorize automatic splitting of 13–24 player Waiting Room lobbies, party sizes above 3, or more than one Threat Controller.
+
+## 17. OD-068 — opt-in post-match continuation and regrouping — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-068 | Per-player continuation, rematch, regrouping and lobby return | After a match is finalized, each player may opt into a rematch with the same group, continue while filling with new players, join an explicitly combined queue with opted-in players from other completed matches, return to the public lobby, or leave. Players from completed matches may be recombined into a new valid 2–12 player match; e.g. five and three opted-in participants may form an eight-player Survivor cohort plus one separately selected solo Threat Controller. Existing premade parties remain intact unless their members explicitly agree to leave that party unit. Every new match receives fresh role assignment and a new MatchId. | Approved |
+
+### Binding interpretation
+
+- The original match result, reward plan and per-player return obligations are finalized/durable before continuation is acted upon.
+- Every participant's choice is recorded independently; no player is silently enrolled.
+- One player's opt-out, disconnect, return failure or teleport failure does not block other players.
+- Existing premade parties remain atomic. A party continues as one unit only when all members opt in. A partial opt-in can proceed only after the opted-in member(s) explicitly consent to leave the party unit; otherwise the party does not continue as a partial group.
+- A continuation cohort is distinct from a premade Party and may contain multiple intact parties plus solo players.
+- A five-player opted-in cohort and a three-player opted-in cohort may form eight Survivor participants. A separate solo Threat Controller must be assigned for the new match.
+- Old Threat roles do not carry forward. Every new match gets a fresh map/threat selection, role assignment, roster revision and MatchId.
+- If a valid composition cannot be formed, keep the opted-in group queued or honor its return-to-lobby/leave choice.
+- A new match is not a continuation of the old result aggregate. The original MatchResultsRepository record and its reward/return obligations remain immutable and independently recoverable.
+
+### Supersession and compatibility
+
+OD-068 authorizes explicit opt-in regrouping across completed matches while preserving OD-013–OD-017's rule that parties are not silently merged or dissolved. It does not authorize automatic continuation, silent party dissolution, result reuse, or role inheritance.
+
+**Current decision count:** 0 Pending / 68 Approved / 0 Rejected.
