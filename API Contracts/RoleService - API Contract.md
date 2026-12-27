@@ -357,6 +357,8 @@ AFTERLIFE — Multiplayer Foundation
 
 **Status:** Proposed; owner approval pending.
 
+**Owner-decision boundary:** The 8–12 roster range and exactly-one-threat assignment described in this proposed contract reflect the current implementation/historical design assumptions only. They are not approved Ruined Season requirements. OD-060 leaves match size, participant/team structure, role distribution and player-controlled threat count Pending.
+
 Current source RoleService.new requires dependencies.HistoryStore and delegates fairness to the separate RoleHistoryStore. It does not use PlayerDataService for role history. RoleHistoryStore owns AFTERLIFE_RoleHistory_v1 with per-user U_<UserId> and per-match M_<MatchId> records.
 
 RoleService and RoleHistoryStore are separate from PlayerDataService's profile/receipt/reward ownership. Do not fold role fairness history into PlayerDataService unless an explicit schema migration and owner approval are recorded. See [[RoleHistoryStore - API Contract]] and [[../Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation]].
