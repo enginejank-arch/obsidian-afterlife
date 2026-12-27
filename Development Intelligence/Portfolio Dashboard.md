@@ -209,7 +209,7 @@ At vault main head 5c5b6b3221ab35df4fef177e46cfd26599bd2d60:
 - Project 001: 83 files / 23 Markdown, including its Subject Authority Crosswalk and local Design, Architecture, API Contracts, Research, Production and Source Code indexes.
 - Source Code: 57 Lua/Luau files (21 runtime, 36 prototypes), 3 JSON and 9 support/documentation files. 60 manifest rows; zero missing or hash mismatch; all three JSON parse.
 - Research: 98 Markdown paths, 96 substantive notes plus two compatibility stubs. All 98 have ledger references.
-- Development Intelligence: 4 owner-approved portfolio decisions, 25 lessons, 10 implementation-pattern records. Project 001 OD-001 to OD-059 remains 59 Pending / 0 Approved / 0 Rejected.
+- Development Intelligence: 4 owner-approved portfolio decisions, 25 lessons, 10 implementation-pattern records. Project 001 OD-001 to OD-059 remains 60 Pending / 0 Approved / 0 Rejected.
 - Targeted navigation checks: 42 page-check passes / 772 wiki-link occurrences / zero unresolved. Full vault scan remains open.
 
 The root remains canonical by owner direction. GitHub main is the sync/version-control channel; local-only Obsidian data, settings and attachments are separately uninspected.
@@ -277,7 +277,7 @@ This scan checks path resolution for wiki-links, embeds and local Markdown links
 
 - All 357 paths in the nested historical mirror remain present; raw hash comparison from the prior snapshot remains 3 identical / 354 different. No mirror file was deleted or overwritten.
 - The 60-row source manifest remains the code/JSON integrity record; no code changed in this archival wave.
-- Development Intelligence still contains 4 owner-approved portfolio decisions, 10 implementation patterns and 26 lessons. Project 001's owner decision register remains 59 Pending / 0 Approved / 0 Rejected.
+- Development Intelligence still contains 4 owner-approved portfolio decisions, 10 implementation patterns and 26 lessons. Project 001's owner decision register remains 60 Pending / 0 Approved / 0 Rejected.
 - Local-only Obsidian state, `.obsidian`, untracked attachments and canvases remain uninspected.
 - Luau lint/tests, Studio composition, multiplayer playtests, live telemetry, monetization verification, release and deployment remain unverified.
 
@@ -339,7 +339,7 @@ The latest root README/index pass reviewed all 39 index documents and repaired 1
 6. Reusable-system transferability and promotion review; Ruined Season-only requirements remain inside the project boundary.
 7. Direct local Obsidian inventory for `.obsidian`, plugins, canvases, ignored/untracked files, attachments and sync exclusions. This remains unavailable from the repository tree alone.
 
-**Owner-decision boundary:** the Ruined Season decision register remains 59 Pending / 0 Approved / 0 Rejected. No decision is inferred or changed.
+**Owner-decision boundary:** the Ruined Season decision register remains 60 Pending / 0 Approved / 0 Rejected. No decision is inferred or changed.
 
 **Execution boundary:** this refresh is repository-backed documentation and inventory work. It does not claim direct inspection of local Obsidian native state, runtime execution, tests, Studio verification, playtesting, deployment or release readiness.
 
@@ -377,7 +377,7 @@ Wave 18 follow-on: SA-066 identifies a P0 PlayerDataService source gap. Durable 
 
 The current design and product documents consistently separate proposals from approved implementation, paid products, uploaded assets and runtime integration. Inventory verification found 8 visual + 4 audio feature packages, 11 Wave 2 written briefs, 54 canonical asset-pack documents, 40 preserved legacy stubs and 38 SVG animation concept-source files. No production client/shared tree, final meshes, recordings, imported Roblox assets or monetization approvals are established by these records.
 
-Two authority conflicts remain open: SA-067, current design/product documents cite an approved Ruined Season Art Direction Bible but the only tracked approved Bible is the historical AFTERLIFE v1.0; SA-068, the accessible Obsidian decision log says player count/role structure are undecided while GitHub records 8–12 players and one threat as an approved direction. Since Obsidian is authoritative and only a 12-file Library snapshot is accessible, the GitHub values are not promoted to canon without the full current Obsidian decision register. See [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
+Authority findings SA-067 and SA-071 remain open: current design/product documents cite an approved Ruined Season Art Direction Bible but the only tracked approved Bible is the historical AFTERLIFE v1.0; match size and threat count are contradictory inside the current root vault. The 5–9 and 8–12 proposals remain unresolved, and OD-060 is now Pending. SA-072 confirms the current root vault title is Ruined Season; older Library snapshots saying Ruin Season are not the current authority. See [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
 
 
 ## Wave 20 — Research evidence spot-check — 27 December 2026
@@ -388,3 +388,8 @@ A targeted check of the research authority map, retention atlas, market delta an
 ## Wave 21 — Navigation/index path audit — 27 December 2026
 
 A path-level wiki-link check covered 72 root navigation/authority documents. Current-facing indexes now have no unresolved wiki-link path targets in that sample. SA-070 corrected the Products authority map's stale animation registry route to the canonical Production/Animation registry. Ten unresolved references remain only in two historical audit/dashboard snapshots and were preserved rather than rewritten speculatively. Heading/block anchors, Markdown links, external URLs, embeds, all 564 root Markdown files and live Obsidian sync remain unverified. See the workboard.
+
+
+## Wave 22 — vault authority and owner-decision reconciliation — 27 December 2026
+
+The current root vault home and Project 001 README confirm the official title **Ruined Season**; older Library artifacts saying “Ruin Season” are a partial stale snapshot, preserved without overwrite (SA-072). The match-size / threat-count authority was contradictory: one design register promoted 8–12 / one threat as approved, while the Game Design README and Portfolio Dashboard explicitly leave both 5–9 and 8–12 unresolved. The cited “approved” multiplayer source is in the AFTERLIFE Legacy folder. The design register was corrected to remove the unsupported approval claim and OD-060 was added as Pending. Project 001 owner decisions now total 60 Pending / 0 Approved / 0 Rejected. No gameplay choice or implementation was approved. See the vault-wide workboard for SA-071–SA-072.
