@@ -118,7 +118,7 @@ Add a practical layer of recognizable, reusable assets that make the two environ
 **Acceptance checks:** Smooth level transition; mono fold-down; low-volume critical-cue check; no pumping; equivalent gameplay information when ambience is disabled.
 
 ## Shared production gates
-1. Confirm all briefs against the historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), asset requirements, and current owner decisions before implementation.
+1. Confirm all briefs against the Ruined Season Art Direction Bible v1.0 (governing visual authority under OD-061), asset requirements, and current owner decisions before implementation.
 2. Props remain non-interactive unless explicitly approved and registered as gameplay interactions.
 3. Preserve route, actor, threat, objective, and hazard readability at mobile scale and low graphics settings.
 4. Accessibility variants must preserve equivalent gameplay information and must not create competitive advantage.
