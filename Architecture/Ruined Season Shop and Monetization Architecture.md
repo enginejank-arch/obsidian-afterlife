@@ -305,3 +305,10 @@ No final preview assets, product IDs, prices or active SKUs exist. Commerce rema
 The implementation handoff is [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]]. The current Afterlife stacked branch `feature/ruined-season-junction-shop-area-sync` includes the shop and purchase-integrity foundation plus physical shop-area integration. This updates the historical source baseline above; it does not erase the documented runtime and operational gaps.
 
 The V1 GDD still treats monetization policy and whether V1 includes a store as an open decision. The architecture's cosmetic-only direct-purchase recommendation is not itself owner approval. Keep `CommerceEnabled = false`, `DeveloperProducts = {}`, and `GamePasses = {}` until that decision is explicitly closed and complete SKU packets are approved. Source implementation and static inspection are not Luau, Studio, sandbox, or release verification.
+
+
+## Local preview and navigation bridge implementation update — 27 December 2026
+
+The Afterlife active shop controller now exposes a client-local `OpenShopRequest` BindableEvent for future lobby composition. It opens the existing panel only and conveys no server or purchase authority. The prototype LobbyScreen can use the event, but is not mapped into active runtime and no production lobby composition root currently exists.
+
+Static local 3D previews are supported through Models in `ReplicatedStorage.ShopPreviewAssets`, keyed by CosmeticId. The client clones and sanitizes each Model inside a local ViewportFrame/WorldModel; it never enters Workspace or mutates the player's avatar. This is a preview surface, not character try-on. No preview models or compatible rig/accessory assets are approved. All asset and runtime QA gates remain in force.
