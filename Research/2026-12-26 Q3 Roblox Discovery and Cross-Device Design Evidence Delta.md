@@ -1,13 +1,13 @@
 # 2026-12-26 — Q3 Roblox Discovery and Cross-Device Design Evidence Delta
 
 **Status:** Public-source research update and design implications; not a production approval.  
-**Project:** AFTERLIFE, Roblox asymmetric multiplayer survival horror.
+**Project:** Ruined Season, Roblox asymmetric multiplayer survival horror.
 
 ## 1. Executive delta
 
-1. Roblox's Q3 2026 shareholder letter says its Home recommendation system was further personalized in Q3, including age-cohort data in algorithm weighting, after the Q2 shift toward long-term retention. The letter reports 138 million DAUs and says the changes improved platform retention and monetization in the quarter. This is platform-level reporting, not an AFTERLIFE forecast.
+1. Roblox's Q3 2026 shareholder letter says its Home recommendation system was further personalized in Q3, including age-cohort data in algorithm weighting, after the Q2 shift toward long-term retention. The letter reports 138 million DAUs and says the changes improved platform retention and monetization in the quarter. This is platform-level reporting, not an Ruined Season forecast.
 2. Roblox's August 2026 creator announcement says Home recommendations now better recognize long-term retention together with sustainable monetization. Roblox's own FAQ explains that RFY ranking signals are based on users who organically joined from the RFY Home sort. Do not mix RFY-acquired cohorts with search, friends, paid ads, external social or other acquisition sources when diagnosing RFY performance.
-3. GameAnalytics' 2026 Roblox report adds cross-device and session context: among its broad pool of 17,000+ integrated Roblox games, 44.00% of players used both PC and mobile over the measured period, 40.76% PC only and 11.55% mobile only. In its separate 500+ games with 1M+ MAU sample, median game session length was 9.8 minutes and median sessions per player per day was 1.56. These are different populations/units and are not AFTERLIFE targets.
+3. GameAnalytics' 2026 Roblox report adds cross-device and session context: among its broad pool of 17,000+ integrated Roblox games, 44.00% of players used both PC and mobile over the measured period, 40.76% PC only and 11.55% mobile only. In its separate 500+ games with 1M+ MAU sample, median game session length was 9.8 minutes and median sessions per player per day was 1.56. These are different populations/units and are not Ruined Season targets.
 4. Roblox's current adaptive-design and hardware-testing guidance reinforces a visual/audio product requirement: adapt to changing input type, screen size and orientation; verify real phone touch targets; and test audio on phone speakers as well as headphones.
 
 ## 2. Verified public evidence
@@ -31,7 +31,7 @@ Roblox's Discovery FAQ states that the key RFY signals are based on users who or
 GameAnalytics' 2026 Roblox Benchmark Report (updated 1 September 2026) covers:
 - **Player/device mix:** full GameAnalytics pool of 17,000+ integrated Roblox games. 44.00% of players used both PC and mobile during the measured period; 40.76% PC only; 11.55% mobile only; console combinations accounted for 3.69%. This is player-level device coverage across the period, not the percentage of sessions on each device.
 - **Game-level session length and frequency:** separate sample of 500+ titles with at least 1M MAU, observed August 2025–July 2026. Median session length 9.8 minutes; median 1.56 sessions per player per day.
-- **Retention:** same large-established-title sample reports median D1 10.3%, D7 1.6%, D30 0.5%. These are context for large established games, not a new-game benchmark or AFTERLIFE target.
+- **Retention:** same large-established-title sample reports median D1 10.3%, D7 1.6%, D30 0.5%. These are context for large established games, not a new-game benchmark or Ruined Season target.
 
 Source: https://www.gameanalytics.com/reports/2026-roblox-report
 
@@ -59,7 +59,7 @@ Roblox sources:
 
 Roblox hardware-testing source: https://create.roblox.com/docs/performance-optimization/test-on-hardware
 
-## 5. AFTERLIFE product portfolio crosswalk
+## 5. Ruined Season product portfolio crosswalk
 
 | Product family | New requirement | Validation |
 |---|---|---|
@@ -87,9 +87,9 @@ Privacy boundary: do not infer age, collect birth dates, or create sensitive dem
 
 - Public Roblox platform retention/monetization improvements do not establish that any particular visual/audio design caused those changes.
 - GameAnalytics' benchmark population is selected for 1M+ MAU and its device mix comes from a different, broader pool.
-- The 9.8-minute median is not a required session length for AFTERLIFE.
+- The 9.8-minute median is not a required session length for Ruined Season.
 - The RFY system's public signal ordering is not a permanent formula or a guarantee of impressions.
-- No AFTERLIFE player counts, D1/D7/D28/D30, retention lift, churn, LTV or conversion are available in this research. The correct state remains **Not measured** until mature first-party cohorts exist.
+- No Ruined Season player counts, D1/D7/D28/D30, retention lift, churn, LTV or conversion are available in this research. The correct state remains **Not measured** until mature first-party cohorts exist.
 
 ## 8. Sources
 
