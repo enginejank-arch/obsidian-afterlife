@@ -1,7 +1,7 @@
 # Ruined Season — MapVoteService API Contract
 
 **Version:** 1.0  
-**Status:** Proposed contract — owner approval pending; implementation pending  
+**Status:** Five-map registry and 1+1 start scope approved under OD-060/063/064; tie/no-vote/context semantics remain unspecified; implementation pending  
 **System:** Lobby Map Selection / Public and Private Voting  
 **Execution boundary:** Design only. No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
@@ -174,7 +174,7 @@ If additional contexts are approved, each must define:
 - [x] VoteId/VoteRevision and stale delayed timer protection specified.
 - [x] Host/member eligibility and tie/no-vote behavior specified.
 - [x] Rejoin semantics and context scope recorded.
-- [ ] Owner approval of voting policies.
+- [ ] Specify tie/no-vote behavior and public/private vote contexts; no default map or tie policy is approved.
 - [ ] WaitingRoomServer/LobbyService/MapVoteService contracts aligned.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
