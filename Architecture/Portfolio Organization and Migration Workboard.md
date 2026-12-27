@@ -1195,3 +1195,22 @@ Wave 42 covered the HUD survival-rhythm concepts, product-validation workboard, 
 No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
 
 Next: continue the remaining 119 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
+
+
+## Root / nested reconciliation progress — forty-three waves — 2026-12-26
+
+The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] now records **241 of 354 raw-different pairs inspected**, leaving **113 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 241 reviewed pairs:
+- **103 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **4 pairs** have strict ordered root supersets preserving every nested line and adding 17, 33, 31 and 22 root-only lines respectively; no nested-only text was found.
+- **126 pairs** have root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **3 pairs** contain deliberate root-only authority/source wording corrections; the remaining content matches.
+- **2 pairs** (Research Authority and Evidence Map; Research Library Index) are substantive root revisions with current names/paths, source verification and historical archive navigation. Their nested snapshots remain preserved.
+- **3 pairs** (Generated Asset Packs index; Architecture index; Design Reconciliation and Owner Decisions) are intentional project-name/path migrations to Ruined Season canonical references.
+
+Wave 43 covered InventoryService atomic transaction addendum, role-history persistence, PingService, productization concept addendum, historical source re-audit/V1 handoff, and design/owner-decision reconciliation. Three pairs normalized exactly; two canonical destinations were independently verified; one project-name migration changed only the title and authority sentence.
+
+No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
+
+Next: continue the remaining 113 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
