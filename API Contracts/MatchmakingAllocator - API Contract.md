@@ -177,3 +177,14 @@ The planner source is not yet wired into the runtime. This contract does not cla
 ## OD-066 capacity separation — 27 December 2026
 
 The allocator maximum is the configured match maximum, not the social lobby maximum. A LobbyService queue snapshot may contain up to 24 members. If its complete group exceeds the configured match maximum (currently 12 provisionally), the allocator returns it intact in DeferredGroups with original queue age and membership. It must not split the group into multiple match plans. Solo groups of size one remain eligible to fill existing Forming capacity; final match minimum remains two.
+
+
+## OD-066 oversized social group scenarios
+
+| Scenario | Expected planner result |
+|---|---|
+| 1-player social lobby | Keep as a one-member queued group; may fill an existing Forming match; cannot start a one-player match |
+| 12-player group; current match maximum 12 | Allocate as one match; RoleService may select 1 Threat + 11 Survivors |
+| 13-player group; current match maximum 12 | Defer whole group with original QueuedAt and UserIds |
+| 24-player social lobby; current match maximum 12 | Defer whole group with original QueuedAt and UserIds; never split into two matches |
+| 13–24 player group after future approved match maximum increases | Re-evaluate against the newly configured match maximum; preserve same GroupId and membership |
