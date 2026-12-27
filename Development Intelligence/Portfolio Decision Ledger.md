@@ -114,9 +114,9 @@ The Project 001 register lists the following as **canonical decisions to carry f
 
 The 5–9 player proposal and the 8–12 / exactly-one-threat proposal remain preserved historical alternatives. OD-064 now approves a different requirement: every V1 map must support one Survivor plus one human controller. OD-060 remains Pending only for the larger population envelope, role distribution beyond the minimum and any additional simultaneous controller count. The 5–9 and 8–12 proposals are not relabelled “owner denied” because no explicit owner-denial event or rationale was recorded.
 
-### Owner decision status
+### Owner decision status (historical snapshot; superseded by the 27 December owner approvals)
 
-The consolidated Project 001 owner-decision brief contains 64 decision IDs (OD-001 through OD-064). Current reconciled status is **62 Pending / 2 Approved / 0 Rejected**. Only OD-063 and OD-064 are approved. OD-060 (larger population/role distribution), OD-061 (art-direction authority) and OD-062 (shared material library scope/ownership) remain Pending. An earlier 0/64 approval assertion is unverified and is not adopted as owner evidence.
+The consolidated Project 001 owner-decision brief contains 64 decision IDs (OD-001 through OD-064). At that earlier review point the status was **62 Pending / 2 Approved / 0 Rejected**. The subsequent owner approvals recorded on 27 December 2026 supersede that snapshot.
 
 **Canonical sources:**
 - [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]]
@@ -150,7 +150,7 @@ The previous summary incorrectly described the 5–9 proposal as superseded by a
 - Canonical details: [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]], [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]].
 - These are game-specific product decisions, not portfolio-wide defaults. A future game must make its own choices.
 
-**Current Project 001 decision status:** 62 Pending / 2 Approved / 0 Rejected.
+**Historical Project 001 decision status at that review point:** 62 Pending / 2 Approved / 0 Rejected.
 
 
 ### OD-060 through OD-062 — approval-claim provenance correction (27 December 2026)
@@ -164,6 +164,14 @@ These approvals are Ruined Season-specific where stated; they do not silently im
 **Current Project 001 decision status:** 62 Pending / 2 Approved / 0 Rejected.
 
 
-### Decision register provenance correction — 27 December 2026
 
-A later owner-register amendment asserted 0 Pending / 64 Approved and claimed OD-001 through OD-062 had been approved. That conflicts with the previously consistent status records and lacks the approval evidence required by the register's own protocol. The amendment is preserved in the consolidated register as an unverified document assertion, not an approval event. Until direct approval provenance is recorded, use **62 Pending / 2 Approved / 0 Rejected**. OD-063/OD-064 are the only approved decisions; OD-060/061/062 remain pending.
+
+### Current Project 001 owner approvals — 27 December 2026
+
+The Project Owner explicitly approved OD-001 through OD-059 in the sequential decision review, with later clarifications incorporated into the applicable entries. OD-060 through OD-062 were also explicitly approved:
+- **OD-060 — Approved:** every V1 map must support a match starting with exactly one Survivor and one human-controlled Threat Controller (two players), and the match must scale up with more players. Maximum population, role ratio, additional human-controller support and exact scaling rules remain unspecified. No AI takeover or multi-threat requirement is implied.
+- **OD-061 — Approved:** adapt the historical AFTERLIFE Art Direction Bible into [[Art/Ruined Season Art Direction Bible]], the governing Ruined Season visual authority.
+- **OD-062 — Approved:** separate reusable standards into [[Shared Systems/Material Surface and Damage-State Standards]] and Ruined Season-specific mapping into [[Art/Ruined Season Material Palette and Damage-State Mapping]]. Retain the former mixed-scope path as a compatibility/provenance index.
+- **OD-063 / OD-064 — Approved:** five-map/two-pillar V1 scope and one-Survivor/one-human-controller minimum support on every map.
+
+These are Project 001 decisions, not portfolio-wide game-design defaults. Current owner register status: **0 Pending / 64 Approved / 0 Rejected**. Remaining TBD values are parameters or implementation work, not pending approval of the stated directions.
