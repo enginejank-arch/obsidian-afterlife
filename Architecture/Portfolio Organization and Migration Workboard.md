@@ -1328,3 +1328,22 @@ The Obsidian vault remains authoritative; GitHub is the tracked synchronization/
 The current 357-row inventory records **277 of 354 raw-different pairs reviewed; 77 remain explicitly unclassified**. The three exact raw-blob matches remain unchanged. Wave 48 added five normalized-text-identical historical/design records and one complete Ruined Season client-index terminology/path migration. Visual/animation studies remain design-only and do not authorize runtime implementation.
 
 The Obsidian vault remains authoritative; GitHub is the tracked synchronization/version-control surface. Local-only Obsidian state remains outside this GitHub audit. No autonomous agents, implementation, tests, Studio execution, playtests, experiments, publishing or deployment occurred.
+
+
+## Root / nested reconciliation progress — forty-eight waves — 2026-12-26
+
+The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] now records **271 of 354 raw-different pairs inspected**, leaving **83 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 271 reviewed pairs:
+- **116 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **4 pairs** have strict ordered root supersets preserving every nested line and adding 17, 33, 31 and 22 root-only lines respectively; no nested-only text was found.
+- **136 pairs** have root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **3 pairs** contain deliberate root-only authority/source wording corrections; the remaining content matches.
+- **5 pairs** (Research Authority and Evidence Map; Research Library Index; Vault Home; Deep Research Navigation; Shared Systems Registry) are substantive root revisions with current names/paths, source verification, historical archive navigation, portfolio governance, project-specific research routes and explicit transferability guidance. Their nested snapshots remain preserved.
+- **7 pairs** (Generated Asset Packs index; Architecture index; Design Reconciliation and Owner Decisions; API Contracts index; Research/Trend Intelligence index; Products index; Client Experience index) are intentional project-name/path migrations to Ruined Season canonical references.
+
+Wave 48 covered the Shared Systems Registry, two animation prototype packs, the Project 001 landing-page compatibility stub, monetization/privacy/operations handoff, and Client Experience index. Two pairs normalized exactly; two canonical destinations were independently verified; one terminology migration and one substantive Shared Systems registry revision were reviewed.
+
+No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
+
+Next: continue the remaining 83 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
