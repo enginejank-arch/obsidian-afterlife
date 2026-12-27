@@ -232,7 +232,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 208 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 004 - Traversal and Warden.md` | Markdown | 1729 | 1700 | `04743f160442` | `641562d9cf64` | Raw blob differs; normalize and inspect |
 | 209 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 005 - Combat and Match Presentation.md` | Markdown | 1925 | 1898 | `10d6da98d447` | `695e100bf529` | Raw blob differs; normalize and inspect |
 | 210 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 006 - Aftermath and Ambient World.md` | Markdown | 1883 | 1854 | `d65b7ea79a9b` | `19f50f0e0933` | Raw blob differs; normalize and inspect |
-| 211 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Cooperative and Traversal.md` | Markdown | 2611 | 2570 | `b27bf117d921` | `cb3da268dc4c` | Raw blob differs; normalize and inspect |
+| 211 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Cooperative and Traversal.md` | Markdown | 2611 | 2570 | `b27bf117d921` | `cb3da268dc4c` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 212 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Lobby Idles and Social Poses.md` | Markdown | 4265 | 4204 | `c7b1a8eff379` | `d103cb8ce941` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 213 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Shelter Hazard and Threat Recovery.md` | Markdown | 4160 | 4107 | `ad50b9d349db` | `4dbf05898b70` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 214 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Social Identity and Results.md` | Markdown | 2934 | 2893 | `0b5b86915942` | `2314147287bd` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected. Social/results motion studies remain design-only. |
@@ -1275,3 +1275,19 @@ Reviewed six additional raw-different pairs (inventory rows 033, 102, 105, 154, 
 - Three root compatibility stubs have independently verified Ruined Season canonical destinations: Objective Interaction Adapter and Map Graph Design Handoff; Map Resource, Item, Recipe and Shelter Catalog Handoff; and Project 001 Current Specification Index. The first two retain all 41/35 historical lines respectively, with only project-title/completion wording updated in the objective handoff. The current specification index is a reorganized 55-line navigation surface linking current subject authorities, design, architecture, production/source, research, implementation traceability and portfolio records; its older index remains preserved as historical source.
 
 No source code, implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. Candidate catalog values, map graph designs and animation studies remain proposals/design-only. No autonomous agents were deployed; parallel comparison reads used one canonical ledger writer.
+
+
+## Bounded content reconciliation wave 49 — 2026-12-26
+
+Six more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `Architecture/AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff.md` | Ruined Season canonical destination independently verified at ~2.8k characters. | Preserve historical path and compatibility stub; static design handoff only. |
+| `API Contracts/Match Outcome Policies - API Contract.md` | Exact equality after BOM/line-ending normalization (27 lines). | Fully reconciled at text level. |
+| `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 001 - Gameplay Readability.md` | Exact equality after BOM/line-ending normalization (35 lines). | Fully reconciled at text level. |
+| `Architecture/AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff.md` | Ruined Season canonical destination independently verified at ~2.6k characters. | Preserve historical path and compatibility stub; V1 catalog remains a candidate with quantities/balance pending. |
+| `Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index.md` | Ruined Season canonical destination independently verified at ~3.1k characters. | Preserve historical path and compatibility stub; historical index preserved in project Legacy. |
+| `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Cooperative and Traversal.md` | Exact equality after BOM/line-ending normalization (42 lines). | Fully reconciled at text level. |
+
+Three pairs are normalized-text-identical and three canonical destinations were independently verified. V1 catalog quantities/balance remain pending; this documentation reconciliation does not approve gameplay or content changes.
