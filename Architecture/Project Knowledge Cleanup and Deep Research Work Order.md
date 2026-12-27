@@ -1,9 +1,9 @@
 # Project Knowledge Cleanup and Deep Research Work Order
 
 **Scope:** Portfolio knowledge architecture and Project 001 — Ruined Season.  
-**Baseline:** `main` at `f37c47e80b3d80502a942b3e267482b871b7489a`, 27 December 2026.  
+**Baseline:** `main` at `95c1df13b9f37199d96ed967f1d930af22b8f7a9`, 27 December 2026.  
 **Execution branch:** `cleanup/redundancy-and-legacy-prune-2026-12-27-v3`.  
-**Status:** Active; first navigation consolidation committed on this branch. No legacy source documents or compatibility paths deleted in this pass.
+**Status:** Active; first cleanup/research slice merged in PR #86 (`95c1df13b9f37199d96ed967f1d930af22b8f7a9`). No unique legacy source documents or compatibility paths deleted in this pass.
 
 ## Objective
 
@@ -75,6 +75,8 @@ Retain a lesson only if it has: observed failure/risk, exact source or test evid
 5. Apply metadata templates by document type. Do not bulk-add frontmatter to indexes, code, data catalogs or immutable evidence snapshots without a schema decision.
 
 ## Initial cleanup executed
+
+**Merged:** [PR #86](https://github.com/enginejank-arch/obsidian-afterlife/pull/86) — squash commit `95c1df13b9f37199d96ed967f1d930af22b8f7a9`.
 
 - Replaced the long Architecture landing-page inventory with a short canonical reading route, architecture foundations, evidence archive pointers and explicit authority/change rules. All 26 wiki-link targets in the revised index resolve against the branch tree.
 - Removed `AFTERLIFE_-_Repository_Review_and_Continuation_Plan_2026-12-26.md` after confirming it had the same blob SHA and byte-identical content as the retained hyphenated historical file. Updated the historical snapshot index; the only explicit wiki-link to the deleted path was removed. Historical audit mentions remain as dated provenance.
