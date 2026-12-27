@@ -131,8 +131,8 @@ A decision approval does not automatically authorize implementation, testing, St
 - [x] Numeric, policy, monetization and release decisions preserved as pending.
 - [x] Owner approval recorded for OD-001 through OD-064.
 - [x] OD-060 two-player minimum and scale-up direction approved; exact population envelope remains a documented parameter to resolve.
-- [x] OD-061 historical AFTERLIFE Bible adapted as the governing Ruined Season Art Bible.
-- [x] OD-062 reusable standards separated from Ruined Season-specific material palettes/mappings.
+- [ ] OD-061 Ruined Season art-direction authority — Pending; the proposed adaptation of the historical AFTERLIFE Bible is not approved.
+- [ ] OD-062 shared material library scope/ownership — Pending; the proposed separation remains unapproved.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
 - [ ] Human playtest gate explicitly opened.
@@ -140,15 +140,15 @@ A decision approval does not automatically authorize implementation, testing, St
 **Owner approvals are recorded below and in the dated approval amendments.**
 
 
-## 10. OD-060 — approved minimum match composition and population scaling
+## 10. OD-060 — pending larger population and role distribution
 
-| ID | Approved decision | Exact approved scope | Remaining parameters | Status |
+| ID | Decision required | Recommended default (proposal only) | Alternative / consequence | Status |
 |---|---|---|---|---|
-| OD-060 | Minimum start and population scaling | Every V1 map must support a match starting with exactly two players: one Survivor and one human-controlled Threat Controller representing that map's monster or disaster. The match must scale up to support more players. | Maximum population, Survivor-to-controller ratio, whether additional human Threat Controllers are supported, and exact scaling/balance rules remain unspecified and must be reconciled before they are treated as requirements. No AI takeover or multi-threat requirement is implied. | Approved |
+| OD-060 | Match size beyond the approved minimum, larger population scaling, Survivor-to-controller ratio and maximum simultaneous human controllers | OD-064 already approves the hard minimum of exactly one Survivor plus one human-controlled Threat Controller on every V1 map. Keep larger populations and ratios undecided until the 1v1 baseline is validated. | Larger lobbies change matchmaking, maps, Survivor workload, server composition, role balance and production scope. Do not inherit historical 5–9 or 8–12 proposals as requirements. | Pending |
 
-**Owner approval:** 27 December 2026.  
-**Supersession:** This replaces the earlier recommendation to defer larger match sizes. It does not silently approve historical 5–9 or 8–12 roster proposals.  
-**Implementation boundary:** Documentation approval only; no matchmaking, runtime, map, objective or balance implementation is authorized by this decision alone.
+OD-060 does not change OD-064's approved 1+1 minimum. It concerns only larger populations, role distribution and any additional simultaneous controllers. No maximum, scaling curve, AI takeover or multi-threat requirement is approved.
+
+**Implementation boundary:** OD-060 remains pending. The 1+1 requirement is approved by OD-064, but no source implementation, tests, Studio execution, publishing or deployment is authorized by that approval.
 
 ## 11. Newly identified owner decisions — art direction and mixed-scope material library
 
@@ -159,7 +159,7 @@ A decision approval does not automatically authorize implementation, testing, St
 
 OD-061 and OD-062 are tracking entries only. Neither approves an art direction, adopts the legacy Bible, reclassifies the shared library, or authorizes asset production.
 
-**Current decision count:** 0 Pending / 64 Approved / 0 Rejected.
+**Current decision count:** 62 Pending / 2 Approved / 0 Rejected.
 
 
 ## 12. Owner-approved V1 map scope and minimum match floor — 2026-12-27
@@ -179,9 +179,15 @@ OD-061 and OD-062 are tracking entries only. Neither approves an art direction, 
 - Keep larger match size, maximum Survivors, side ratio, multiple simultaneous threats, match duration and population scaling under OD-060 or their respective owner decisions.
 - Scope approval does not authorize source-code changes, tests, Roblox Studio execution, human playtesting, monetization, publishing or deployment.
 
-**Updated decision count:** 0 Pending / 64 Approved / 0 Rejected.
+**Updated decision count:** 62 Pending / 2 Approved / 0 Rejected.
 
 
-## 13. Owner approval amendment — 27 December 2026
+## 13. Unverified approval amendment — preserved for audit, not current authority
 
-The owner explicitly approved OD-001 through OD-059 in the sequential decision review, with later clarifications incorporated into OD-024, OD-042, OD-044, OD-048, OD-049 and OD-051. The owner then approved OD-060 through OD-062 as recorded in Sections 10–11. OD-063 and OD-064 were previously approved and remain unchanged. **Current register: 0 Pending / 64 Approved / 0 Rejected.** Remaining TBD values are implementation/design parameters, not a reversal of the approved direction. No source/runtime implementation, testing, deployment or human playtesting is authorized by these documentation approvals.
+An earlier amendment asserted that OD-001 through OD-062 had all been owner-approved and changed the register to 0 Pending / 64 Approved. That assertion conflicts with the prior decision register, Portfolio Decision Ledger, Decisions and Risks record, and V1 Release Readiness record. It also lacks the decision-by-decision approval evidence required by Section 8 (approver identity/role, exact approved wording, date/time, scope/version and affected records).
+
+The earlier assertion is therefore **not accepted as a current owner approval record**. It is preserved here as provenance of a conflicting document update, not as an approval event. No owner decision is being rejected or revoked by this correction.
+
+**Current reconciled status:** OD-001 through OD-062 remain Pending; OD-063 and OD-064 remain Approved; 0 Rejected. **Current register: 62 Pending / 2 Approved / 0 Rejected.**
+
+OD-060 remains pending for population sizes and role distributions beyond the OD-064 minimum. OD-061 remains pending for art-direction authority. OD-062 remains pending for shared material library classification. No source/runtime implementation, testing, deployment or human playtesting is authorized by documentation approval alone.
