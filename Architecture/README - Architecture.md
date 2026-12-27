@@ -58,3 +58,8 @@ Related: [[00 - Vault Home]] · [[Development Intelligence/Portfolio Dashboard]]
 
 
 - [[Architecture/2026-12-27 Non-Markdown Disposition Ledger.csv]] — all non-Markdown tracked files, with six YAML manifests/catalog entries marked bounded-reviewed and all code/JSON/SVG rows still unreviewed.
+
+
+## Complete direct-child inventory
+
+The directory contains a large dated and historical record set. Use [[Architecture/Architecture Record Inventory and Navigation]] for a path-qualified inventory of all direct-child Markdown records. The curated links above remain the decision-oriented entry points; the full inventory does not imply every record is current authority.
