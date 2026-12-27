@@ -262,3 +262,12 @@ This resolves the root-versus-nested authority choice for current work. It does 
 The market/competitor research findings are recorded in this audit. Public horror search demand and 1-vs-all competitor examples are category context, not Ruined Season demand, private performance or proof of a differentiation advantage. The two threat fantasies remain a testable positioning hypothesis, not an owner-approved product decision.
 
 **Remaining gates:** the 251 non-Research root notes, nine aliases/snapshots, full metadata/link/embed/asset review, normalized reconciliation of all 357 nested pairs, and local Obsidian inventory remain open. No historical copies were deleted.
+
+
+## 19. Wave 13 — Current-facing trend synthesis rename
+
+| ID | Severity | Finding | Evidence and assessment | Disposition |
+|---|---|---|---|---|
+| SA-039 | P2 — corrected | A current project research navigation link used the Ruined Season title before a canonical note existed, while the underlying source filename still used the former game name | The note is a dated 2019–2026 cross-platform trend synthesis. Its body translated trends to the former Project 001 identity. This created an unresolved current-facing link and inconsistent project naming. | Created [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]] with current-facing project name, retained the former path as a compatibility stub, updated navigation, and recorded provenance. The original pre-rename content remains in Git history. |
+ 
+The project-facing note remains a research synthesis, not an approved design, not measured player preference, and not implementation evidence. The 2019–2026 historical observations and source windows were retained.
