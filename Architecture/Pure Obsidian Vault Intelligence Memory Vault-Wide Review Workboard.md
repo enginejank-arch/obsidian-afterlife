@@ -759,3 +759,8 @@ The third check initially found three stale HUD/UI links to the former “Ruined
 - Eight Project 001 subject indexes (Architecture, API Contracts, Design, Research, Production, Subject Authority Crosswalk, Decisions/Risks, Adopted Shared Systems): **96/96** wiki links resolved by exact canonical path; no unresolved or ambiguous targets.
 - All 16 documents have a top-level H1 title. This check did not test YAML/frontmatter because these index documents use inline metadata profiles.
 - These checks supplement, but do not replace, the full 564-Markdown canonical-root audit. Markdown links, heading/block anchors, external URLs, embeds, attachment paths and Obsidian-native structures remain open.
+
+
+## Wave 29 — research authority and evidence navigation validation — 27 December 2026
+
+Eight current research authority/navigation documents were checked against the canonical root tree: **149 wiki links total**; 137 exact canonical-path matches and 12 unique-basename matches; zero unresolved or ambiguous targets. All eight documents have top-level H1 titles. This verifies path resolution only; it does not validate claim accuracy, source freshness, external URL reachability, evidence interpretation or the complete Research corpus.
