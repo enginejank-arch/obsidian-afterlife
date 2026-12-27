@@ -9,15 +9,15 @@
 ## Read in order
 0. [[Development Intelligence/README - Development Intelligence]] — portfolio-wide learning and knowledge authority.
 1. [[Development Intelligence/Official Project Rename and Development Intelligence Policy]]
-2. [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]]
-3. [[AFTERLIFE - Project Dashboard]]
-4. [[AFTERLIFE - Unified Knowledge Map]]
+2. [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]]
+3. [[Development Intelligence/Portfolio Dashboard]]
+4. [[Development Intelligence/Portfolio Knowledge Map]]
 5. [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]]
 6. [[Games/README - Game Portfolio]]
 7. [[Shared Systems/README - Shared Systems Registry]]
 8. [[Games/Project 001 - Ruined Season/README - Project 001]] — canonical project folder
 9. [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
-10. [[AFTERLIFE - Creative Production & Code Index]]
+10. [[Development Intelligence/Creative Production and Code Index]]
 11. [[Research/00 - Deep Research Navigation]]
 12. [[Always follow this rule no matter what]]
 13. [[Templates/README - Templates]]
@@ -26,14 +26,14 @@
 
 | Need | Canonical entry |
 |---|---|
-| Portfolio scope and governance | [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]] |
+| Portfolio scope and governance | [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]] |
 | Development Intelligence | [[Development Intelligence/README - Development Intelligence]] |
 | Organization and migration workboard | [[Architecture/Portfolio Organization and Migration Workboard]] |
 | Accepted/denied portfolio decisions | [[Development Intelligence/Portfolio Decision Ledger]] |
 | Reusable lessons and transferability | [[Development Intelligence/Transferability and Lessons Library]] |
 | Reusable implementation patterns | [[Development Intelligence/Reusable Implementation Patterns Catalog]] |
 | Future game opportunities | [[Development Intelligence/Future Game Opportunity Bank]] |
-| Current status and priorities | [[AFTERLIFE - Project Dashboard]] |
+| Current status and priorities | [[Development Intelligence/Portfolio Dashboard]] |
 | Game registry | [[Games/README - Game Portfolio]] |
 | New project structure | [[Templates/Game Project Folder Blueprint]] |
 | Shared systems and adoption | [[Shared Systems/README - Shared Systems Registry]] |
@@ -48,7 +48,7 @@
 | Product and asset lifecycle authority | [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] |
 | Client UI/HUD state authority | [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]] |
 | Project 001 architecture and APIs | [[Architecture/README - Architecture]] · [[API Contracts/README - API Contracts]] |
-| Art, audio, client, code and asset production | [[AFTERLIFE - Creative Production & Code Index]] |
+| Art, audio, client, code and asset production | [[Development Intelligence/Creative Production and Code Index]] |
 | Research and evidence | [[Research/00 - Deep Research Navigation]] |
 | Decisions and unresolved conflicts | [[Architecture/Design Reconciliation and Owner Decisions]] |
 | Reusable development intelligence | [[Development Intelligence/README - Development Intelligence]] · [[Development Intelligence/Transferability and Lessons Library]] |
