@@ -1565,3 +1565,14 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Created [[Architecture/2026-12-27 Vault Basename Collision Register]] with every colliding path and a path-qualified-link policy.
 - The groups are primarily legacy Project 001 path compatibility, old placeholder/redirect pages, and overlapping index names in distinct scopes. They are not assumed to be duplicate content.
 - No files were renamed, moved, overwritten or deleted. Full inbound-link/alias/embed review remains open.
+
+
+## Wave 50 — verified-domain coverage reconciliation — 27 December 2026
+
+- Current main snapshot: `2f2a7e2461bafaea5053f40384180e930d76deb3`, **1,024 blobs** (667 root-level; 357 nested-mirror) and **569 root Markdown files**.
+- Research domain: the disposition ledger records a complete document-level wiki-link pass across 96 substantive current-root documents, 55 compatibility stubs and 54 Legacy Source Archive documents (205 Markdown paths total), with zero missing/ambiguous wiki-link targets. This is Research-only and does not validate local Markdown destinations, embeds, external URLs, claim freshness or semantics.
+- API Contracts: all 41 canonical contracts/addenda were fetched and their 57 wiki links resolved; five compatibility stubs are separately retained. Method/caller/source-semantic reconciliation remains open.
+- Generated animation assets: 13 pack notes and 38 SVG files are indexed; the existing asset index records every SVG referenced exactly once. Rights/provenance and runtime asset acceptance remain open.
+- Directory indexes: all 47 canonical root directories were checked; all 44 directories containing Markdown have a README/index. Zero Markdown-bearing directories remain unindexed.
+- Filename collisions: 10 basename collision groups / 21 files are registered. Path-qualified links are required; the files remain preserved.
+- **Remaining whole-vault closure:** Architecture, Games, Products, Design, Art, Audio, Code and remaining root records need document-level disposition and/or full link/embed/metadata/attachment validation as applicable. Local Obsidian-native state remains unverified.
