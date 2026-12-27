@@ -62,6 +62,7 @@ Use [[Research/00 - Research Library Index]] for every retained research record.
 
 
 ## Latest project-specific external research — 26 December 2026
+- [[Games/Project 001 - Ruined Season/Research/00 - Deep Research Navigation]] — project-specific research decision route; kept separate from this portfolio-wide Development Intelligence navigation.
 - [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] — Roblox Replay market signals, current horror/survival landscape, GameAnalytics benchmarks, platform security/persistence/teleport/receipt/matchmaking requirements and Project 001 test hypotheses.
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]] — integrated static engineering/platform audit and source gaps.
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — requirement-to-source coverage and release gates.
