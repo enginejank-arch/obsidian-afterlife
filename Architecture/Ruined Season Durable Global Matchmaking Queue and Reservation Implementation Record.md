@@ -96,7 +96,7 @@ Tests/build:
 | Source server receives duplicate/stale message | Exact current outbox attempt is required; stale messages are ignored |
 | TeleportAsync errors or some players fail | No outbox acknowledgement; worker retries same reserved destination after dispatch lease expiry |
 | Some party members have arrived | Arrival ledger excludes them; only remaining party members are sent together |
-| Source server dies | Durable reservation/outbox remain; source-party reconstitution or rejoin recovery remains an explicit follow-up, not an automatic shrink |
+| Source server dies | Durable reservation/outbox remain. If every not-yet-arrived party member reconvenes in one new source server, a fenced worker rebinds the outbox to that JobId and marks it as a recovery dispatch; the new server validates the frozen ticket and dispatches without the old in-memory lobby. If members are split across multiple new servers, the party remains pending; cross-server party reconstitution is still open. |
 | MatchPlace DataStore read/write fails | Admission returns Pending and retries; no unverified player enters gameplay |
 | Duplicate arrival | Durable arrival write is idempotent; completed party acknowledgement is replay-safe |
 
@@ -117,8 +117,9 @@ Contract test scripts are registered for repository arrivals/destination immutab
 1. Run and repair the GitHub Actions compile/build workflow.
 2. Execute the repository, worker and dispatch contract tests in Roblox runtime.
 3. Run multi-server tests with live DataStore, MessagingService and TeleportService, including duplicate messages, publish outage, TeleportInitFailed, partial arrival, source server shutdown and worker takeover.
-4. Compose a durable MatchPlace RosterCompleted consumer and complete profile-readiness/gameplay startup graph. The current MatchPlace bootstrap still does not initialize MatchRuntimeService, MatchService, MapLoader, ObjectiveService or full gameplay services.
-5. Add source-server restart recovery/reconstitution for parties whose original lobby server no longer exists; never split or silently shrink those parties.
+4. Implement multi-server source-party reconstitution for members who reconnect to different new source servers.
+5. Compose a durable MatchPlace RosterCompleted consumer and complete profile-readiness/gameplay startup graph. The current MatchPlace bootstrap still does not initialize MatchRuntimeService, MatchService, MapLoader, ObjectiveService or full gameplay services.
+6. Never split or silently shrink parties whose source server no longer exists; all-member reconvening recovery is implemented, cross-server reconvening remains open.
 6. Extend queue IDs and threat-role mappings to all five approved V1 map/threat pairs only when their runtime map manifests and controllers are ready.
 7. Define queue record/outbox archival, retention and capacity through load tests before production traffic.
 
