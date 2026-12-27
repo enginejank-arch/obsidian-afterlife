@@ -152,6 +152,15 @@ run("destination is immutable and only frozen-roster arrivals complete dispatch"
 	expectEqual(claimed, true, "dispatch claim")
 	local staleClaim = repository:ClaimDispatch("HollowForest", lease.OwnerId, lease.Fence, first.OutboxId, "ATTEMPT_2")
 	expectEqual(staleClaim, false, "active dispatch lease blocks duplicate claim")
+	local prematureCompletion = repository:CompleteReservation(
+		"HollowForest", "RESERVATION_1", "MATCH_1", "RESULT_TOO_EARLY"
+	)
+	expectEqual(prematureCompletion, false, "reservation cannot complete before all arrivals")
+	local prematureRequeue = repository:EnqueueParty(
+		"HollowForest",
+		party("TICKET_REQUEUE", "PARTY_REQUEUE", "JOB_REQUEUE", reservation.Roster[1].UserId, 1)
+	)
+	expectEqual(prematureRequeue, false, "active match participants cannot requeue before result commit")
 
 	local rosterComplete = false
 	for _, dispatch in ipairs(dispatches) do
