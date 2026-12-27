@@ -373,3 +373,6 @@ Implementation tracker: https://github.com/enginejank-arch/Afterlife/issues/4. T
 The lobby source branch now adds `JunctionShopAreaService`, wired after `ShopService` startup in `WaitingRoomBootstrap`. It preserves an authored `Workspace.JunctionShopArea` or an already tagged `JunctionShopCounter`; otherwise it generates a lightweight open-front Outfitter & Exchange greybox and tags its counter for the existing ShopService prompt adapter. A designer-authored `JunctionShopAreaAnchor` BasePart is the exact placement override. Without it, placement is derived from the lobby spawn/SpawnLocation with a conservative offset (or a warned world-origin fallback if the project has no lobby spawn object).
 
 This implements the physical shop-area scaffold only. It does not implement or modify the store catalog, items, prices, purchase logic or entitlement behavior. Final positioning/crowd-flow/art review remains gated on the actual Junction greybox. Source branch: https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-area-sync. No Studio/runtime/device verification is claimed.
+
+
+Stacked physical shop-area integration PR: https://github.com/enginejank-arch/Afterlife/pull/7 (draft; mergeable; based on the current store/shop source branch).
