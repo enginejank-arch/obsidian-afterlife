@@ -184,7 +184,7 @@ A disconnected participant remains Pending until a future valid profile owner ca
 
 ## Legacy source API versus immutable-result contract reconciliation — proposed revision 1.4
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level reward/result policy approved under OD-012–014; exact tuple, definition values and implementation remain open.
 
 Current source RewardService.new requires PlayerDataService and RewardPolicy and exposes AwardMatchRewards(matchId, outcome, matchSnapshot). It calculates grants from a mutable live MatchService snapshot and writes profile grants through PlayerDataService.
 
@@ -197,7 +197,7 @@ The future API must accept only a finalized immutable Result + RewardPlan and mu
 
 ## Durable reward outbox handoff — proposed revision 1.5
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level reward/result policy approved under OD-012–014; exact tuple, definition values and implementation remain open.
 
 RewardService must create durable per-player grant obligations from the immutable finalized Result + RewardPlan. It must not rely on the live Player or profile session remaining present until grant completion.
 
@@ -216,7 +216,7 @@ The current source AwardMatchRewards mutable-snapshot method is legacy and does 
 
 ## Unified aggregate authority correction — proposed revision 1.6
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level reward/result policy approved under OD-012–014; exact tuple, definition values and implementation remain open.
 
 The V1 durable authority for result, reward plan, grant delivery and per-player return is MatchResultsRepository's per-MatchId aggregate. RewardService claims and updates GrantDeliveryLedger through MatchResultsRepository; it does not write a separate authoritative RewardOutboxRepository. The separately drafted RewardOutboxRepository contract is an alternative/future materialization only and must not become a competing source of truth.
 
@@ -227,7 +227,7 @@ See [[../API Contracts/MatchResultsRepository - API Contract]] and [[../Architec
 
 ## RewardPolicy calculation vs RewardService delivery boundary — proposed revision 1.7
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level reward/result policy approved under OD-012–014; exact tuple, definition values and implementation remain open.
 
 RewardPolicy is a pure versioned calculator invoked during MatchResultsService result finalization to build the immutable RewardPlan. RewardService does not recalculate from mutable MatchService snapshots and does not own the immutable plan. RewardService owns delivery only: claim GrantDeliveryLedger entries from MatchResultsRepository, apply through PlayerDataService under a valid lease, then mark Applied after profile-side GrantId/fingerprint confirmation.
 
