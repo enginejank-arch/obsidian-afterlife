@@ -101,7 +101,7 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		threatSpawn = marker
 	elseif definition.ControllerMode == "EnvironmentController" then
 		local anchor = template:FindFirstChild("ControllerAnchor")
-		local regions = findFolder(template, "ControllerRegions")
+		local regions = findFolder(template, "HazardRegions")
 		if anchor == nil or not anchor:IsA("BasePart")
 			or regions == nil or countBaseParts(regions) < 1 then
 			return false, nil, "EnvironmentControllerContextMissing"
@@ -118,7 +118,7 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		"SurvivorSpawns",
 		"ThreatSpawn",
 		"ControllerAnchor",
-		"ControllerRegions",
+		"HazardRegions",
 		"ObjectiveDefinitions",
 		"ResourceSpawns",
 		"ShelterZones",
@@ -142,7 +142,7 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		SurvivorSpawns = survivorSpawns,
 		ThreatSpawn = threatSpawn,
 		ControllerAnchor = controllerAnchor,
-		ControllerRegions = controllerRegions,
+		HazardRegions = controllerRegions,
 		ObjectiveDefinitions = objectiveDefinitions,
 		ResourceSpawns = resourceSpawns,
 		ShelterZones = shelterZones,
