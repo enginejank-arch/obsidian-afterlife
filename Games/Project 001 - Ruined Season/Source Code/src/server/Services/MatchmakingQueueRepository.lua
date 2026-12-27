@@ -5,7 +5,7 @@
 -- All queue mutations, worker fencing, frozen reservations and dispatch outbox
 -- transitions are serialized through one UpdateAsync key per QueueKey.
 
-local MatchmakingPolicy = require(script.Parent.MatchmakingPolicy)
+local MatchmakingPolicy = if script ~= nil then require(script.Parent.MatchmakingPolicy) else require("./MatchmakingPolicy")
 
 local Repository = {}
 Repository.__index = Repository
