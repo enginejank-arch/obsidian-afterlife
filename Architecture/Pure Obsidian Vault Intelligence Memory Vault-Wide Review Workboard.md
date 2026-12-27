@@ -975,3 +975,15 @@ All **41 canonical API contract/addendum documents** were fetched and scanned ag
 ## Wave 46 — newly surfaced continuation report validation
 
 The current `Development Intelligence/Deep Research - Ruined Season Project Audit Continuation 2026-12-27.md` was inspected. It correctly records 62 pending owner decisions, the current title and source-authority boundaries, and the major P0/P1 runtime gaps. Two incorrect references to SA-083 were corrected to SA-058 (Library visibility boundary) and SA-078 (title authority); SA-083 remains art-direction/material-library governance. The report's seven wiki links all resolve by exact canonical path. Its claims remain documentary/static and do not imply Studio or playtest validation.
+
+
+## Wave 70 — fresh structural baseline and full-corpus audit coordination — 27 December 2026
+
+- Re-fetched the recursive canonical-root Git tree at `355424fbe098f7c7caee8c19612cef1ad013355e`: 1,104 tree entries / 1,031 blobs; 674 root files and 357 nested-mirror files; 576 root Markdown documents.
+- Independently checked direct-child index presence: all 41 canonical directories containing Markdown have at least one direct README/index. This is not yet per-document index coverage.
+- Preserved the one exact duplicate Markdown blob pair and the registered basename collisions; no path/content mutations were made during inventory.
+- Opened [GitHub issue #79](https://github.com/enginejank-arch/obsidian-afterlife/issues/79) with nine parallel review lanes and explicit closure criteria.
+- Commit status is pending with zero status checks. No CI result is claimed.
+- Full 576-document content parsing, anchors/blocks, embeds, local attachments, metadata conformance and semantic review remain outstanding. Live Obsidian-native inventory remains blocked on an actual vault export/application view.
+
+**Disposition:** structural baseline refreshed; full-corpus and live-vault closure still open. Do not mark W9/W10/W11 complete based on directory-level index presence or targeted samples.
