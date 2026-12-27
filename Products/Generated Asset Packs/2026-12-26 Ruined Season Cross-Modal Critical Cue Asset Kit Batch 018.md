@@ -283,7 +283,7 @@ Each plate must state the source event/phase, build or mock version, camera cont
 
 - [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]]
 - [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]]
-- [[Architecture/AFTERLIFE Client Experience Architecture and Accessibility Handoff]]
+- [[Architecture/Ruined Season Client Experience Architecture and Accessibility Handoff]]
 - [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation]]
 - [[Products/Ruined Season Visual and Audio Product Specifications]]
 - [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]
