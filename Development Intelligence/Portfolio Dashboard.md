@@ -411,3 +411,10 @@ SA-075 corrected two unqualified links in the Design Reconciliation register tha
 ## Wave 25 — reusable-intelligence preservation check — 27 December 2026
 
 The PlayerDataService lease-fencing and MatchPlace composition findings are already represented in Development Intelligence as DI-IMP-0009 / DI-LESSON-0004 and DI-IMP-0010 / DI-LESSON-0007. Disconnected reward recovery is represented by DI-LESSON-0005. These entries retain Ruined Season provenance and distinguish proposed corrections from implemented behavior. No duplicate intelligence notes were added or promoted to shared runtime systems.
+
+
+## Wave 26 — current authority, decision count and art-direction provenance — 27 December 2026
+
+The owner-directed naming policy and accepted DI-DEC-0002 confirm **Ruined Season** as Project 001's official title; the accessible Library's “Ruin Season” records are older snapshots. OD-060 is now Pending, bringing the owner register to 60 Pending / 0 Approved / 0 Rejected. The V1 release gate and current governance summaries were refreshed.
+
+SA-076 records that the only tracked approved Art Direction Bible is historical AFTERLIFE v1.0, not a current Ruined Season approval. The Art index, HUD design system, visual/audio research and related product briefs now qualify it as historical reference only. No current visual direction was approved. Full-vault scan and local Obsidian state/sync checks remain open.
