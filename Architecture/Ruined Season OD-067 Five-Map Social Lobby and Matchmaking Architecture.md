@@ -345,3 +345,8 @@ This is a static source snapshot, not a test report. The Obsidian vault remains 
 ## 15. Completion truth
 
 This document establishes the target architecture and acceptance criteria. It does not mean the lobby UI, physical hub, five-map catalog, party integrity, matchmaking queue, transfer path, maps, or tests are implemented. Mark each phase complete only with source diff plus relevant automated/Studio/runtime evidence.
+
+
+## Execution tracking
+
+Implementation issue: https://github.com/enginejank-arch/Afterlife/issues/3 — Implement OD-067: five-map social lobby, party integrity and 30-second matchmaking. The issue tracks source reconciliation, shared catalog, matchmaking/party services, client UI and required verification evidence. It remains open; no source implementation or runtime verification is claimed by this architecture commit.
