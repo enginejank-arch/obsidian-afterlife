@@ -31,23 +31,21 @@ All dependent server modules must use the same approved configuration values.
 
 2. Player Configuration
 
-Setting| Value
-MinimumPlayers| 8
-PreferredPlayers| 10
-MaximumPlayers| 12
-MinimumSurvivors| 7
-MaximumSurvivors| 11
-ThreatCount| 1
+Setting| Approved target
+MinimumPlayers| 2
+PreferredPlayers| TBD
+MaximumPlayers| TBD — scale-up required; no numeric cap approved
+MinimumSurvivors| 1
+MaximumSurvivors| TBD
+MinimumThreatControllers| 1
+MaximumThreatControllers| TBD
 
 Rules:
 
-- Every match has exactly one player-controlled threat.
-- Remaining players are survivors.
-- A match cannot start with fewer than 8 players.
-- A match cannot exceed 12 players.
-- Preferred match size is 10 players.
-
-The configuration must never permit more than one threat in the initial multiplayer version.
+- Every V1 map must support exactly one Survivor plus one human-controlled Threat Controller at match start.
+- Matchmaking and match configuration must scale to larger populations.
+- Maximum population, Survivor/controller ratio and additional-controller policy remain unspecified; do not infer them from historical 8–12 / one-threat values.
+- Preferred match size is not approved and must remain configurable/unset until selected.
 
 ---
 
@@ -55,16 +53,16 @@ The configuration must never permit more than one threat in the initial multipla
 
 Allowed lobby capacities:
 
-- Minimum: 8
-- Preferred: 10
-- Maximum: 12
+- Minimum: 2 (one Survivor + one human controller).
+- Preferred: TBD; no preferred size approved.
+- Maximum: TBD; scale-up is required but no numeric cap approved.
 
 Capacity must be an integer.
 
 Reject:
 
-- Values below 8.
-- Values above 12.
+- Values below 2.
+- Values above a separately approved/configured maximum; do not inherit 12 from historical source values.
 - Fractional numbers.
 - Strings.
 - NaN.
@@ -116,9 +114,9 @@ A Transferring lobby must never automatically reopen because of a timeout or unc
 
 The start policy must define whether all connected lobby members must be Ready before starting.
 
-The current LobbyPolicy contract references readiness, but the exact readiness rule remains a pending decision.
+The current source config uses `ReadinessPolicy="AllReady"` with `ReadinessPolicyStatus="Provisional"`. The exact readiness rule remains TBD/unapproved; it is not an approved product decision merely because it is present in source.
 
-Do not silently assume a readiness policy in implementation.
+Do not silently assume AllReady or another readiness policy in implementation until explicitly accepted.
 
 The selected rule must be documented and tested before matchmaking release.
 
