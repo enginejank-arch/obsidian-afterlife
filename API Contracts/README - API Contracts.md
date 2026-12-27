@@ -84,3 +84,8 @@ API contracts are part of the Obsidian knowledge vault, not a substitute for the
 - [[API Contracts/Ruined Season API Contract Inventory and Reconciliation Ledger]] is the document-level register for all 41 canonical contracts and addenda in this folder.
 - [[API Contracts/Legacy Compatibility Index]] lists the five former AFTERLIFE/double-period paths and their canonical contract destinations.
 - Four legacy double-period filenames are moved compatibility stubs only: `MatchBackend - API Contract..md`, `MatchService - API Contract..md`, `ObjectiveService - API Contract..md` and `RoleService - API Contract..md`. They preserve backlinks; edit the canonical filenames linked above, not the stubs.
+
+
+## Current cross-contract reconciliation
+
+- [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] — ordered P0 producer/consumer contract closure, owner-policy crosswalk and remaining source gaps.
