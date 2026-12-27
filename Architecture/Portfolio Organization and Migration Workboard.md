@@ -1158,3 +1158,21 @@ Wave 41 covered RoleHistoryStore, MultiplayerConfig, initial game design v1.0, M
 No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
 
 Next: continue the remaining 125 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
+
+
+## Root / nested reconciliation progress — forty-one waves — 2026-12-26
+
+The root/nested ledger records **229 of 354 raw-different pairs inspected**, leaving **125 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified cumulative outcomes across the 229 reviewed pairs:
+- **100 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **4 pairs** have strict ordered root supersets preserving every nested line and adding 17, 33, 31 and 22 root-only lines respectively; no nested-only text was found.
+- **119 pairs** have root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **3 pairs** contain deliberate root-only authority/source wording corrections.
+- **3 pairs** are substantive/current-facing root revisions: the Research Authority and Evidence Map, Research Library Index and Generated Asset Packs index. The asset index retains its 81-line structure while updating its title and 42 project-specific paths to current Ruined Season names.
+
+Wave 41 covered RoleHistoryStore and MultiplayerConfig contracts, the initial legacy game design specification, the generated asset pack index, a HUD spatial-awareness concept and the P0-I MatchPlace admission composition audit. Four pairs normalized exactly; one canonical HUD destination was independently verified; one index was reconciled as a current-name/path refresh. Legacy design records remain historical provenance, not implementation approval.
+
+No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
+
+Next: continue the remaining 125 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
