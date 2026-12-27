@@ -150,3 +150,15 @@ Related API contracts and the implementation traceability matrix were updated. T
 The canonical source now includes `MatchRecordRepository.lua`; both place bootstraps construct/inject it. MatchBackend no longer obtains the transfer DataStore, constructs `L_<LobbyId>`, or invokes GetAsync/UpdateAsync directly. The repository owns those operations and serializes same-LobbyId reads/writes in each process. The legacy store/key/schema and public MatchBackend facade are preserved.
 
 This does not close P0-A. MatchBackend still supplies transform callbacks; named repository transition methods, ordered retry, RecordRevision, exact TeleportOptions attempt correlation, monotonic per-player transfer state, LaunchUnknown recovery, partial-arrival handling and restart reconciliation remain incomplete. No parser, tests, Studio or live DataStore/TeleportService validation was run.
+
+## OD-065 source delta — 27 December 2026
+
+The owner-approved population model now has separate lobby and match configuration fields. The canonical source branch updates MultiplayerConfig, LobbyPolicy, MatchBackend, MatchService and RoleService. The prior 12-player ceiling and two-player lobby minimum were implementation/documentation artifacts and are superseded.
+
+Static inspection confirms:
+- Lobby capacity validation uses the 1–24 lobby envelope.
+- Lobby structural validation allows a one-player Open lobby.
+- LobbyPolicy.CanStart checks the two-player match minimum and 24-player maximum.
+- MatchBackend, MatchService and RoleService consume MatchMinimumPlayers/MatchMaximumPlayers.
+
+This is source inspection only. No Luau parser/type checker, automated tests, Roblox Studio run or live multiplayer test has been executed.
