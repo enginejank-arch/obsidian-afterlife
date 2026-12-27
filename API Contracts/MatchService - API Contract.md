@@ -172,11 +172,11 @@ Requirements:
 
 1. Validate match data and durable transfer-completion confirmation.
 2. Validate that every roster Player is connected and was admitted by MatchArrivalService.
-3. Validate roster size is between 8 and 12.
+3. Validate the approved minimum composition: at least one Survivor and one human-controlled map Threat Controller. For larger rosters, apply only a separately approved role-distribution policy; do not treat legacy 8–12 bounds as approved.
 4. Validate unique UserIds.
 5. Validate the map identifier.
 6. Call RoleService:AssignRoles(players, mapId, matchId).
-7. Validate the returned assignments contain exactly one map-appropriate threat and all remaining players as survivors.
+7. Validate the returned assignments satisfy the approved role-distribution policy. The 1+1 floor requires one Survivor and one human-controlled controller; larger-roster role counts remain unspecified until separately approved.
 8. Reject initialization if RoleService returns an incomplete, duplicate or conflicting assignment.
 9. Initialize match state and timers.
 10. Enter the Lobby phase.
