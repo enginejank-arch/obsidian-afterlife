@@ -216,3 +216,26 @@ Latest inspected main head before this workboard update: a29c5db0b5eed3d95713726
 - Preserved its former AFTERLIFE filename as a compatibility stub; its pre-rename content remains in Git history.
 - Added SA-039 and R-097; the Research folder now has 98 Markdown paths: 97 substantive notes and one compatibility stub.
 - Revalidated the research navigation batch: 12 pages / 193 wiki links / zero unresolved targets. Together with the first core-page batch, 23 core pages / 419 links / zero unresolved targets. These are targeted checks only.
+
+
+## Wave 14 — Canonical portfolio-page organization and latest verification
+
+Four portfolio-wide pages were moved to their proper Development Intelligence homes:
+- Portfolio Charter and Multi-Game Operating Model
+- Portfolio Dashboard
+- Portfolio Knowledge Map
+- Creative Production and Code Index
+
+The former AFTERLIFE-named paths remain compatibility stubs; all prior content is present in the new canonical page or Git history. Current primary navigation now points to Development Intelligence. The older current-facing trend synthesis also has a Ruined Season-named canonical page with its former path preserved as a stub.
+
+**Latest inspected main head:** 57bac00c9601d4b49c1c2f9aacb0d02ac47718ce.
+- Total: 817 tracked paths / 681 Markdown / 76 SVG.
+- Root: 460 files / 362 Markdown / 38 SVG / 60 other.
+- Nested historical mirror: 357 files / 319 Markdown / 38 SVG.
+- Pairwise relative-path coverage: all 357 nested paths have root counterparts; 3 raw blob-equal / 354 different.
+- Source manifest: 60 code/JSON rows, zero missing files, zero hash mismatches; all 3 JSON files parse.
+- Research: 98 Markdown paths; 97 substantive notes plus one old-name compatibility stub. All 98 have a disposition reference.
+- Development Intelligence now has the canonical portfolio charter, dashboard, knowledge map and production/code taxonomy, plus the decision ledger, lessons, implementation pattern catalog, future game opportunity bank and deep project audit.
+- Targeted navigation checks: 23 pages / 419 wiki links / zero unresolved targets (one issue in the Research navigation sample was fixed and the affected 12-page batch rechecked at zero unresolved).
+
+The remaining Project 001 subject-domain migration is staged, not complete: existing Architecture, API Contracts, Research, Products, Art, Audio and Client Design records remain at their current canonical paths until each bounded group can be moved with compatibility links and validation.
