@@ -3,7 +3,7 @@ Ruined Season — MultiplayerConfig API Contract
 Module: MultiplayerConfig.lua
 System: Multiplayer Foundation
 Version: 1.0
-Status: Source floor updated for OD-060/OD-064; broader population envelope remains provisional and runtime-unverified
+Status: OD-060 match maximum and single-controller composition recorded; preferred population remains provisional; runtime-unverified
 
 ---
 
@@ -36,20 +36,20 @@ LobbyMinimumPlayers| 1 (owner-approved social lobby floor)
 LobbyMaximumPlayers| 24 (owner-approved social lobby ceiling)
 MinimumPlayers| 2 (owner-approved match floor)
 PreferredPlayers| 10 (provisional; not owner-approved)
-MaximumPlayers| 12 (provisional match technical ceiling; final maximum TBD)
+MaximumPlayers| 12 (permanent owner-approved total match maximum)
 MinimumSurvivors| 1 (owner-approved floor)
-MaximumSurvivors| TBD
-ThreatCount| 1 (current runtime behavior; additional-controller policy TBD)
+MaximumSurvivors| 11 (OD-060)
+ThreatCount| 1 (exactly one human Threat Controller per standard match)
 
 Rules:
 
 - The minimum valid V1 composition is exactly one Survivor and one human-controlled Threat Controller.
-- The current runtime assigns one Threat Controller and assigns remaining roster members as Survivors; additional-controller policy remains TBD.
+- Every standard match has exactly one human Threat Controller; all remaining players (1–11) are Survivors. Additional human Threat Controllers are not supported in the standard V1 composition.
 - A V1 match must be able to start with exactly two players.
-- The source retains a provisional 12-player technical ceiling; the approved maximum and role ratio remain TBD.
+- The permanent match maximum is 12 total players: exactly one Threat Controller and up to 11 Survivors.
 - Preferred match size 10 is a provisional legacy tuning target, not an owner-approved requirement.
 
-Do not treat the provisional ceiling, preferred size or current one-controller implementation as final population policy.
+Preferred match size 10 remains a provisional matchmaking target and must never delay a valid 1 Survivor + 1 Threat Controller start.
 
 ---
 
@@ -59,14 +59,14 @@ Allowed lobby capacities:
 
 - Minimum: 2 (approved 1 Survivor + 1 human Threat Controller floor)
 - Preferred: 10 (provisional)
-- Maximum: 12 (provisional technical ceiling; final maximum TBD)
+- Maximum: 24 (owner-approved social lobby ceiling); match maximum is separately fixed at 12
 
 Capacity must be an integer.
 
 Reject:
 
 - Values below 2.
-- Values above the configured provisional technical ceiling.
+- Values above the owner-approved social lobby ceiling of 24.
 - Fractional numbers.
 - Strings.
 - NaN.
@@ -135,8 +135,8 @@ Matchmaking must support:
 - Public map voting.
 - Private group map voting.
 - Authoritative roster locking.
-- One threat assignment.
-- At least one Survivor; upper population and role ratio remain TBD.
+- Exactly one human Threat Controller assignment.
+- Exactly one Threat Controller and 1–11 Survivors; 12 total players maximum.
 - Reserved match servers.
 
 The system must not assign roles on the client.
