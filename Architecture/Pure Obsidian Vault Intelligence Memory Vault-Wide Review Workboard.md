@@ -1226,3 +1226,8 @@ The source review confirms the OD-064 1+1 minimum is still blocked in runtime: L
 Fresh static line-level review confirms OD-064 1v1 and OD-063 five-map scope are blocked in seven runtime modules: LobbyPolicy, MultiplayerConfig, LobbyService, MatchService, MapVoteService, MapLoader and ObjectiveService. Lobby minimum is hard-coded to 8, config validator enforces 8/10/12, LobbyService delegates to CanStart, and five-map registries still contain only ForgottenValley/HollowForest. See the updated V1 release gate, Implementation Traceability Matrix and Five-Map Runtime Integration Backlog for exact line references and required cross-module change order. No source code or tests were changed.
 
 Owner status remains 62 Pending / 2 Approved / 0 Rejected; the 0/64 claim is marked unverified. OD-063/064 are approved design requirements; implementation and testing are not authorized by those decisions.
+
+
+## Wave 130 — complete runtime module static review
+
+Fetched all 21 tracked runtime Lua/Luau modules. Consolidated findings in [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]]. Confirmed P0 blockers: 8-player minimum conflicts with OD-064; seven runtime services still restrict map IDs to two; MatchPlace bootstrap does not construct/start the gameplay runtime graph; profile lease fencing and durable match/result/reward/return ownership remain incomplete. Positive findings and evidence boundaries are recorded separately. The 36 prototype modules remain not runtime integrated. No source code or tests were changed.
