@@ -479,6 +479,73 @@ Afterlife branch `feature/ruined-season-junction-shop-area-sync` now exposes the
 The detailed preview asset packet and QA contract is [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]]. Current implementation commit for the accessory try-on path: `ae5827c9ab39e1df6075ca12bfd6d9d0bc4d4a71`, with follow-up compatibility and sanitation hardening in later commits on the same branch.
 
 
+## Production lobby shop-bridge integration audit — 27 December 2026
+
+**Outcome: blocked by the production lobby composition dependency; no replacement lobby state/navigation architecture was created.**
+
+- Rechecked canonical Obsidian main and the current Afterlife shop-area branch. The shop branch's active Rojo tree contains `src/client/ShopController.client.lua`, but no production lobby UI/composition root. Its existing `PlayerGui.AfterlifeShop.OpenShopRequest` BindableEvent remains the correct client-local integration seam; the shop controller remains the sole owner of the shop panel.
+- Located Afterlife PR #1 / `feature/client-lobby-ui-v1`, which adds `src/client/AfterlifeClient.client.lua` and maps it through Rojo. It is still a draft PR, not canonical main or part of the shop-area branch. Its current UI source hardcodes a 10-slot lobby creation request and exposes only Forgotten Valley/Hollow Forest vote choices, so it is not reconciled with the approved 1–24 social-lobby and five-map V1 requirements in this vault.
+- Do not copy or merge that draft client root into the shop branch as if it were production-ready, and do not create a second router, lobby state store, or replacement screen architecture. Do not change ShopController/catalog/purchase ownership to compensate.
+- Once the production lobby client root is reconciled with the canonical lobby/party/map/queue contracts and accepted into the active runtime branch, its existing composition should inject a shop action that fires `PlayerGui.AfterlifeShop.OpenShopRequest`. The action must remain optional and must not alter lobby state, matchmaking, map selection, or server authority.
+
+**Evidence:** Afterlife shop branch `feature/ruined-season-junction-shop-area-sync`; draft PR #1 https://github.com/enginejank-arch/Afterlife/pull/1; lobby architecture issue #3 https://github.com/enginejank-arch/Afterlife/issues/3; existing shop bridge source in `src/client/ShopController.client.lua`. No Luau parser, automated test, Studio session, device test, or runtime verification was performed in this audit.
+
+
+## Latest lobby composition / shop bridge dependency refresh — 27 December 2026
+
+**Status: still blocked on the production client composition architecture; no production lobby integration is claimed.**
+
+Re-audited the latest shop-compatible implementation stack, Afterlife draft PR #10 (`codex/rs-od065-queue-shop-integration-v3`), rather than relying only on the earlier shop-area branch snapshot:
+
+- PR #10 is stacked on the latest Junction shop-area branch and preserves the existing ShopController and shop-area services. Its active `src/client` tree still has no production lobby state adapter, navigation host, LobbyScreen mount, or client composition root; the LobbyScreen and ScreenRouter remain under `prototypes/` and excluded from active Rojo mappings.
+- The server-side lobby and matchmaking work does not create a client navigation architecture. `LobbyService`, `MapVoteService`, and `WaitingRoomServer` remain server-owned and are not substitutes for the missing client composition layer.
+- The shop bridge remains ready and unchanged: `PlayerGui.AfterlifeShop.OpenShopRequest` is a client-local BindableEvent owned/listened to by the existing ShopController. The prototype LobbyScreen's `actions.onShop` callback is the intended dependency-injection seam.
+- PR #1 remains unsuitable as the production root: it hardcodes a 10-slot lobby creation request and only two map-vote choices, and its monolithic UI/request/state handling is not reconciled with the canonical 1–24 social-lobby, five-map, party-aware navigation and state contracts.
+
+**Next valid implementation dependency:** establish/reconcile the canonical production client state/snapshot adapter and navigation/composition host, then mount the existing LobbyScreen and inject `actions.onShop = function() shopRequest:Fire() end` from that root. Do not introduce another shop panel, duplicate catalog/commerce logic, or a parallel lobby state store/router. Keep the lobby/shop integration gate open until the production root consumes the seam and Roblox Studio/device verification is recorded.
+
+**Evidence:** Afterlife PR #10 https://github.com/enginejank-arch/Afterlife/pull/10; PR #1 https://github.com/enginejank-arch/Afterlife/pull/1; issue #3 https://github.com/enginejank-arch/Afterlife/issues/3; canonical OD-067 architecture and current source branch audit. No Luau parser, automated test, Roblox Studio session, device test, or runtime verification was performed in this refresh.
+
+
+## Client composition contract re-audit — 27 December 2026
+
+Re-audited the actual source contracts while attempting the production lobby/shop integration:
+
+- `ReplicatedStorage.AfterlifeRemotes.LobbyRequest` is a RemoteFunction and `LobbyNotification` is a RemoteEvent. `WaitingRoomServer` exposes the existing strict action protocol: CreateLobby, JoinLobby, JoinPrivateLobby, LeaveLobby, UpdateLobbySettings, SetReady, GrantPrivateInvite, StartMapVote, CastMapVote, GetMapVote, GetPublicLobbies, GetLobbySnapshot, StartLobby and CancelStart. Responses are sanitized `{Success, Snapshot, Reason}` envelopes; notifications carry revisioned snapshots.
+- The authoritative LobbyService snapshot includes Id, HostUserId, Privacy, Capacity, MapId, State, Revision, Members, CreatedAt, UpdatedAt, QueueStatus and QueueQueuedAt. Member snapshots include UserId, JoinOrder, JoinedAt and Ready. The production client must treat these as server-owned and revision-fence incoming notifications.
+- The current MapCatalog contains all five stable V1 MapIds, but every entry has `RuntimeReady = false`. A client destination portfolio must distinguish known design identity from runtime availability and must not imply that any map is launchable solely because it is catalogued.
+- The existing prototype LobbyScreen is presentation-only and accepts `actions.onShop`, but its current view model only renders a limited lobby summary. The prototype ScreenRouter owns a module-local mounted root but does not acquire state, subscribe to authoritative notifications, or define the missing client navigation/state lifecycle.
+- PR #1 remains a draft monolithic LocalScript, not an accepted production architecture. It hardcodes a 10-member lobby creation request and only two map vote choices. PR #10's active Rojo runtime tree still maps only `src/client/ShopController.client.lua`; prototype lobby screens/router remain excluded.
+
+**Implementation outcome:** no production client root, state store, router, or replacement navigation architecture was created in this pass. That is intentional: the milestone explicitly prohibits inventing a replacement for the missing canonical lobby state/navigation architecture. The shop bridge itself is already implemented and unchanged. The missing dependency is an owner-approved production client state/navigation/composition contract that consumes the existing server protocol and five-map catalog with truthful runtime-readiness handling.
+
+**Next authorized implementation sequence:** accept/reconcile the production client state and navigation contract; implement its state adapter against the existing LobbyRequest/LobbyNotification protocol with monotonic revision fencing; mount the existing presentation through the single composition root; inject `actions.onShop` to fire the existing client-local `AfterlifeShop.OpenShopRequest` BindableEvent; then verify the single panel lifecycle, navigation, physical counter path, matchmaking independence, touch/gamepad/keyboard behavior and 24-member lobby occupancy in Roblox Studio.
+
+**Verification boundary:** this is a source/documentation audit only. No Luau parser, automated test, Studio session, device test, 24-player crowd test or runtime integration was performed.
+
+## Production lobby client state/navigation architecture prerequisite — 27 December 2026
+
+**Status: architecture authored and separately tracked; production implementation not yet started.**
+
+The owner authorized authoring the missing production lobby client state/navigation architecture as a separate prerequisite rather than silently embedding a replacement architecture inside the shop bridge milestone.
+
+- Afterlife PR #12 adds `Design/ProductionLobbyClientStateAndNavigationArchitecture.md` on a branch based on the latest shop-compatible OD-065 stack (PR #10 head `439c7fb2f019e30a091d5f4602d55e4c1e8663e6`).
+- Afterlife issue #11 tracks review, implementation, tests and Studio verification.
+- The proposal defines a single production composition root; a remote gateway for the existing LobbyRequest RemoteFunction and LobbyNotification RemoteEvent; one revision/identity-fenced snapshot store; a controller; one navigation lifecycle; injected screen view models/actions; and a ShopBridge that fires the existing client-local `PlayerGui.AfterlifeShop.OpenShopRequest` BindableEvent.
+- ShopController remains the only shop-panel owner. No store/catalog/purchase code was changed.
+- The architecture preserves server authority and explicitly prohibits client-authored membership, readiness, map availability, queue timing, roles, match roster or start authorization.
+- All five stable map identities remain displayable, but current MapCatalog entries remain `RuntimeReady=false`; the UI must not imply playability.
+- PR #10 explicitly records that WaitingRoomServer/client queue actions are not wired. Queue controls therefore remain disabled until the server adapter publishes the accepted action and payload contract.
+- The proposal records unresolved vote, party, role, host-migration, disconnect and transfer policies as open dependencies rather than inventing them.
+
+**Current gate:** PR #12 is draft and architecture-only. No production client source modules, Rojo mapping, automated tests, Luau checks, Roblox Studio session, device verification or end-to-end shop navigation have been added or run. Review/accept the architecture, then implement the gateway/store/controller/router/composition root and inject the existing shop bridge. The lobby/shop milestone remains open until implementation and runtime evidence exist.
+
+Evidence:
+- Architecture PR: https://github.com/enginejank-arch/Afterlife/pull/12
+- Tracking issue: https://github.com/enginejank-arch/Afterlife/issues/11
+- Parent OD-065 stack: https://github.com/enginejank-arch/Afterlife/pull/10
+
+
 ### Durable global matchmaking queue — implementation wave 3
 
 | Component | Source | Current evidence | Remaining blockers |
@@ -487,6 +554,6 @@ The detailed preview asset packet and QA contract is [[Games/Project 001 - Ruine
 | Queue orchestration | `MatchmakingQueueWorker.lua`, `MatchmakingQueueAdmissionService.lua` | WaitingRoom StartLobby creates idempotent map-scoped whole-party tickets (parties above 12 are rejected, never split); worker polls with a fenced lease, applies RoleHistoryStore fairness, commits roster, binds destination and publishes per-source-server wake-ups. Queued cancellation is revision checked. | Five-map queue IDs remain gated by current two-map MapVoteService/RoleService source; role selection + reservation cross-store saga needs crash/consistency test coverage. |
 | Source dispatch | `MatchmakingQueueDispatchService.lua` | Source-server topic subscriber validates private lobby start token and exact remaining party roster; delegates to MatchBackend:DispatchQueueParty, which validates durable reservation/outbox/attempt and exact frozen ticket membership before teleporting all pending party members together; does not acknowledge on TeleportAsync return. Expired dispatches can be rebound under a new worker fence if all pending members reconvene in one new source server. | MessagingService outage/replay tests, TeleportInitFailed and partial arrival tests, and source-party recovery when members reconnect across multiple new servers. |
 | Destination admission | `MatchArrivalService.lua`, `MatchPlaceBootstrap.server.lua` | Verifies trusted source place/game, durable reservation, exact user/ticket membership and reserved-server identity; sets role/map/join-order attributes from frozen record; acknowledges party only after all ticket members arrive. | Full MatchPlace RosterCompleted consumer/gameplay composition, profile readiness gate, complete 12-player and 1v1 Studio tests, reconnect/late arrival/duplicate arrival tests. |
-| Verification | `test.project.json` and repository/worker/dispatch contract tests; GitHub Actions compile/build workflow | Luau compilation and three Rojo project builds are configured to run on the implementation branch. | Workflow result must be green; contract scripts must execute in Roblox runtime; live DataStore/MessagingService/TeleportService multi-server fault tests remain mandatory. |
+| Verification | `test.project.json` and repository/worker/dispatch contract tests; GitHub Actions compile/build workflow | Both GitHub Actions workflows pass: canonical vault compiled 32 Luau files; derived runtime compiled 30; both executed 14/14 deterministic contract cases (5 policy, 7 repository, 1 worker, 1 dispatch) and built all three Rojo projects (Waiting Room, MatchPlace, test). | Roblox Studio/live multi-server DataStore, MessagingService, TeleportService and crash-recovery tests remain mandatory. |
 
 **Status:** integrated source implementation, not Roblox-runtime verified. Do not mark #95 or #96 complete. The 128-ticket / 32-reservation / 64-outbox per-queue limits remain fail-closed guardrails, not final production scale or retention policy.
