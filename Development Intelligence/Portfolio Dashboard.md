@@ -730,3 +730,8 @@ The implementation finding in Wave 128 remains valid as of that audit: the sourc
 The latest canonical owner register is commit fe043ed289061c72db05f0d3275eed66f3290dfb (repository owner enginejank-arch, 27 December 2026). It records **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves the two-player minimum and scale-up direction; OD-061 approves the Ruined Season Art Direction Bible; OD-062 approves the split between shared reusable standards and Ruined Season-specific mapping; OD-063/064 remain approved. Earlier 62 Pending / 2 Approved figures are historical review-time snapshots, superseded by this final approval record.
 
 The implementation gap remains: runtime still enforces an 8-player minimum and two-map allowlists, and MatchPlace composition is incomplete. Owner approval does not equal implementation or release readiness.
+
+
+## Wave 132 — final owner decision state
+
+The canonical owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb records **0 Pending / 64 Approved / 0 Rejected**. OD-060 through OD-064 are approved, including the two-player start floor/scale-up, Art Direction Bible, material standards split, five-map scope and 1+1 minimum. Earlier 62/2 figures are historical snapshots. Runtime still does not implement the approved requirements; the 8-player minimum, two-map allowlists and incomplete MatchPlace composition remain blockers.
