@@ -81,7 +81,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 057 | `API Contracts/RoleHistoryStore - API Contract.md` | Markdown | 8673 | 8487 | `f757b1051001` | `e884b0eac99e` | Raw blob differs; normalize and inspect |
 | 058 | `API Contracts/RoleService - API Contract..md` | Markdown | 260 | 256 | `318332cd4d84` | `ba0acc6a352f` | Raw blob differs; normalize and inspect |
 | 059 | `API Contracts/RoleService - API Contract.md` | Markdown | 9116 | 8754 | `e2d4a7a300c1` | `dc9361af1dce` | Raw blob differs; normalize and inspect |
-| 060 | `API Contracts/ShelterService - API Contract.md` | Markdown | 18917 | 18643 | `a5ee36e0692c` | `490ab834e7e7` | Raw blob differs; normalize and inspect |
+| 060 | `API Contracts/ShelterService - API Contract.md` | Markdown | 18917 | 18643 | `a5ee36e0692c` | `490ab834e7e7` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 061 | `API Contracts/ShutdownCoordinator - API Contract.md` | Markdown | 9077 | 8906 | `5d303d430a04` | `523368bbe0e6` | Raw blob differs; normalize and inspect |
 | 062 | `API Contracts/ThreatService - API Contract.md` | Markdown | 16989 | 16726 | `c77fd023b13d` | `a44479d53a9c` | Raw blob differs; normalize and inspect |
 | 063 | `API Contracts/TrustedInteractionAdapter - API Contract.md` | Markdown | 5393 | 5324 | `ab09b8617fdd` | `999edc8b64b4` | Raw blob differs; normalize and inspect |
@@ -95,7 +95,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 071 | `Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecycle Reconciliation.md` | Markdown | 14755 | 14544 | `f108159a1831` | `8d70c0dec951` | Raw blob differs; normalize and inspect |
 | 072 | `Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation.md` | Markdown | 21348 | 21070 | `9f3109183ad1` | `ab518dd14c60` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 073 | `Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation.md` | Markdown | 13688 | 13462 | `7034a0a3fcbc` | `ce219587d02d` | Raw blob differs; normalize and inspect |
-| 074 | `Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation.md` | Markdown | 18631 | 18330 | `58b32380b029` | `a6f0258e52d5` | Raw blob differs; normalize and inspect |
+| 074 | `Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation.md` | Markdown | 18631 | 18330 | `58b32380b029` | `a6f0258e52d5` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 075 | `Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation.md` | Markdown | 19549 | 19255 | `3199ed225411` | `0352678e4453` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 076 | `Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation.md` | Markdown | 6210 | 6111 | `8e4ac352db78` | `7094863798f5` | Raw blob differs; normalize and inspect |
 | 077 | `Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation.md` | Markdown | 16243 | 16012 | `ab63a726b3f6` | `44ebac3c165c` | Raw blob differs; normalize and inspect |
@@ -188,7 +188,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 164 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Character Model Generation Batch 004.md` | Markdown | 10743 | 386 | `a28be0fb33a5` | `617ea220091f` | Raw blob differs; normalize and inspect |
 | 165 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Door Gate Hatch, Map Edge Silhouette and Survivor Identity Prop Model Batch 012.md` | Markdown | 22157 | 472 | `93a5d1348308` | `b0ebbde9556e` | Ruined Season canonical destination verified (~22k chars); root compatibility stub retained; historical design proposal preserved |
 | 166 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environment Landmark Model Generation Batch 005.md` | Markdown | 11232 | 408 | `20ac3590b7cb` | `16797c40a4ec` | Raw blob differs; normalize and inspect |
-| 167 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Hazard and Threat Effect Model Generation Batch 008.md` | Markdown | 18716 | 444 | `1ec728d7e90d` | `3cc106c540a5` | Raw blob differs; normalize and inspect |
+| 167 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Hazard and Threat Effect Model Generation Batch 008.md` | Markdown | 18716 | 444 | `1ec728d7e90d` | `3cc106c540a5` | Ruined Season canonical destination verified (~18.4k chars); root compatibility stub retained; design-only asset specifications |
 | 168 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Storytelling Route Framing and Interaction Affordance Model Generation Batch 009.md` | Markdown | 17797 | 502 | `7929a8bdf592` | `022a34378c3f` | Raw blob differs; normalize and inspect |
 | 169 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Civic and Commercial Frontage Model Batch 021.md` | Markdown | 12411 | 438 | `cf7a63cc6b4c` | `fed326680a39` | Raw blob differs; normalize and inspect |
 | 170 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Emergency Infrastructure and Evacuation Route Model Batch 013.md` | Markdown | 16190 | 470 | `c848a535b969` | `7b188c5fd501` | Raw blob differs; normalize and inspect |
@@ -316,7 +316,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 292 | `Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3.md` | Markdown | 8772 | 380 | `af670d742962` | `9d8fe60a4c61` | Raw blob differs; normalize and inspect |
 | 293 | `Research/2026-12-26 AFTERLIFE Discovery and Receipt Evidence Refresh.md` | Markdown | 6701 | 388 | `6b7de0b6f8f3` | `bcc606323bb2` | Raw blob differs; normalize and inspect |
 | 294 | `Research/2026-12-26 AFTERLIFE Environmental Animation Cue Library Shelter Storm and Map Atmosphere.md` | Markdown | 13743 | 422 | `20a87061230d` | `0a2119ac8c8f` | Raw blob differs; normalize and inspect |
-| 295 | `Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System.md` | Markdown | 18781 | 390 | `d834152f04ec` | `eefaa7d18e58` | Raw blob differs; normalize and inspect |
+| 295 | `Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System.md` | Markdown | 18781 | 390 | `d834152f04ec` | `eefaa7d18e58` | Development Intelligence canonical destination verified (~18.5k chars); root compatibility stub retained; proposal/approval boundaries preserved |
 | 296 | `Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions.md` | Markdown | 11284 | 382 | `a46f1c45b0a1` | `5783643c716c` | Raw blob differs; normalize and inspect |
 | 297 | `Research/2026-12-26 AFTERLIFE Ordered Continuation Checkpoint and Design Backlog.md` | Markdown | 34128 | 386 | `45a1c82b6862` | `8acd30cef431` | Ruined Season canonical destination verified (~34k chars); root compatibility stub retained; nested historical deltas pending |
 | 298 | `Research/2026-12-26 AFTERLIFE Platform Product and Systems Research.md` | Markdown | 24215 | 386 | `7ec5be426864` | `172a013cc1fe` | Development Intelligence canonical destination verified (~24k chars); root compatibility stub retained; nested deltas pending |
@@ -340,7 +340,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 316 | `Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026.md` | Markdown | 15342 | 15190 | `027ea5aa2386` | `16248bc72a6a` | Raw blob differs; normalize and inspect |
 | 317 | `Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation.md` | Markdown | 17139 | 400 | `98c7a5e58408` | `4864bbd0eff5` | Raw blob differs; normalize and inspect |
 | 318 | `Research/2026-12-26 Maximum Research Swarm Review and Work Package Register.md` | Markdown | 9403 | 9294 | `fedcd0c14a0c` | `15506792b986` | Raw blob differs; normalize and inspect |
-| 319 | `Research/2026-12-26 Maximum Research Swarm Synthesis.md` | Markdown | 18496 | 18288 | `0eda91dc3a7d` | `3f52985b8446` | Raw blob differs; normalize and inspect |
+| 319 | `Research/2026-12-26 Maximum Research Swarm Synthesis.md` | Markdown | 18496 | 18288 | `0eda91dc3a7d` | `3f52985b8446` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 320 | `Research/2026-12-26 Platform Trend Deep Dive - Roblox Breakout Volatility and Creator Distribution.md` | Markdown | 14921 | 14722 | `4e28a931ed3a` | `fbf575418350` | Raw blob differs; normalize and inspect |
 | 321 | `Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint.md` | Markdown | 12973 | 12813 | `d8e2cc0c16bb` | `98e79fe53a34` | Raw blob differs; normalize and inspect |
 | 322 | `Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model.md` | Markdown | 13217 | 13052 | `5880c9e32d45` | `b6724baf4e04` | Raw blob differs; normalize and inspect |
@@ -354,7 +354,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 330 | `Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update.md` | Markdown | 27934 | 27653 | `a057ec2293db` | `56d43b945e31` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 331 | `Research/2026-12-26 Visual Audio Retention Evidence Addendum.md` | Markdown | 12522 | 12363 | `c32f34bdfd55` | `df47c7dbcb17` | Raw blob differs; normalize and inspect |
 | 332 | `Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index.md` | Markdown | 11765 | 368 | `1b6162d6925d` | `408db048325c` | Raw blob differs; normalize and inspect |
-| 333 | `Research/AFTERLIFE Animation Idea Library and Production Blueprint.md` | Markdown | 18697 | 358 | `dd851c221925` | `9adfb25c3c64` | Raw blob differs; normalize and inspect |
+| 333 | `Research/AFTERLIFE Animation Idea Library and Production Blueprint.md` | Markdown | 18697 | 358 | `dd851c221925` | `9adfb25c3c64` | Ruined Season canonical destination verified (~18.4k chars); root compatibility stub retained; proposed animation research |
 | 334 | `Research/AFTERLIFE Asymmetric Horror and Co-op Survival Community Friction.md` | Markdown | 10543 | 400 | `a4e759412dd8` | `c12075fd39b1` | Raw blob differs; normalize and inspect |
 | 335 | `Research/AFTERLIFE Audio Design Audit - All 1000 Ranked.md` | Markdown | 306060 | 336 | `de6af51d224c` | `04c70521edc8` | Ruined Season canonical destination verified (~298k chars); root compatibility stub retained; full item-level equivalence pending |
 | 336 | `Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications.md` | Markdown | 1691 | 392 | `0d7a603eb429` | `4412e5824c52` | Raw blob differs; normalize and inspect |
@@ -577,3 +577,19 @@ Six more raw-different pairs were inspected.
 | `Architecture/Inventory, Progression and Economy Ownership Reconciliation.md` | Exact equality after BOM/line-ending normalization (241 lines). | Fully reconciled at text level. |
 
 No source files were moved, overwritten, normalized, archived or deleted.
+
+
+## Bounded content reconciliation wave 13 — 2026-12-26
+
+Six more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `API Contracts/ShelterService - API Contract.md` | Exact equality after BOM/line-ending normalization (275 lines). | Fully reconciled at text level. |
+| `Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System.md` | Development Intelligence canonical destination independently verified at ~18.5k characters. | Preserve historical research and compatibility stub. Destination retains evidence-to-product workflow and owner-approval gates. |
+| `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Hazard and Threat Effect Model Generation Batch 008.md` | Ruined Season canonical destination independently verified at ~18.4k characters. | Preserve historical proposal and compatibility stub. Destination remains design-only; no sculpting, animation, import, approval or publishing. |
+| `Research/AFTERLIFE Animation Idea Library and Production Blueprint.md` | Ruined Season canonical destination independently verified at ~18.4k characters. | Preserve historical research and compatibility stub. Destination remains proposed, not approved, implemented, tested or runtime-verified. |
+| `Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation.md` | Exact equality after BOM/line-ending normalization (302 lines). | Fully reconciled at text level. |
+| `Research/2026-12-26 Maximum Research Swarm Synthesis.md` | Exact equality after BOM/line-ending normalization (209 lines). | Fully reconciled at text level. |
+
+Three normalized-equal pairs and three canonical destinations were verified. No source files were moved, overwritten, normalized, archived or deleted.
