@@ -1,5 +1,5 @@
 --!strict
--- RUINED_SEASON | WaitingRoomBootstrap
+-- AFTERLIFE | WaitingRoomBootstrap
 -- Owns exactly one instance of each Waiting Room service.
 
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -9,6 +9,7 @@ local HttpService = game:GetService("HttpService")
 local TeleportService = game:GetService("TeleportService")
 local DataStoreService = game:GetService("DataStoreService")
 local MarketplaceService = game:GetService("MarketplaceService")
+local CollectionService = game:GetService("CollectionService")
 
 local Services = script.Parent:WaitForChild("Services")
 local Config = require(Services:WaitForChild("MultiplayerConfig"))
@@ -18,17 +19,20 @@ local PlayerDataServiceModule = require(Services:WaitForChild("PlayerDataService
 local ProfileSessionServiceModule = require(Services:WaitForChild("PlayerProfileSessionService"))
 local MonetizationServiceModule = require(Services:WaitForChild("MonetizationService"))
 local MonetizationCatalog = require(Services:WaitForChild("MonetizationCatalog"))
-local MatchRecordRepositoryModule = require(Services:WaitForChild("MatchRecordRepository"))
+local CosmeticCatalog = require(Services:WaitForChild("CosmeticCatalog"))
+local CatalogPublicationValidator = require(Services:WaitForChild("CatalogPublicationValidator"))
+local ShopServiceModule = require(Services:WaitForChild("ShopService"))
+local JunctionShopAreaServiceModule = require(Services:WaitForChild("JunctionShopAreaService"))
 local MatchBackendModule = require(Services:WaitForChild("MatchBackend"))
 local MatchCoordinatorModule = require(Services:WaitForChild("MatchCoordinator"))
 local WaitingRoomServerModule = require(Services:WaitForChild("WaitingRoomServer"))
 
-local runtimeLock = ServerScriptService:FindFirstChild("RUINED_SEASON_RUNTIME_LOCK")
+local runtimeLock = ServerScriptService:FindFirstChild("AFTERLIFE_RUNTIME_LOCK")
 if runtimeLock ~= nil then
-	error("RUINED_SEASON runtime is already initialized")
+	error("AFTERLIFE runtime is already initialized")
 end
 runtimeLock = Instance.new("Folder")
-runtimeLock.Name = "RUINED_SEASON_RUNTIME_LOCK"
+runtimeLock.Name = "AFTERLIFE_RUNTIME_LOCK"
 runtimeLock.Parent = ServerScriptService
 
 local owned = {}
@@ -54,10 +58,18 @@ end
 local ok, startupError = pcall(function()
 	local validConfig, configReason = Config.Validate(Config)
 	if not validConfig then
-		error("RUINED_SEASON configuration blocks startup: " .. tostring(configReason))
+		error("AFTERLIFE configuration blocks startup: " .. tostring(configReason))
 	end
 	if game.PlaceId ~= Config.LobbyPlaceId then
 		error("WaitingRoomBootstrap is running in the wrong PlaceId")
+	end
+
+	local validCatalog, catalogReason = CatalogPublicationValidator.Validate(
+		CosmeticCatalog,
+		MonetizationCatalog.GamePasses
+	)
+	if not validCatalog then
+		error("Cosmetic catalog blocks startup: " .. tostring(catalogReason))
 	end
 
 	lobbyService = LobbyServiceModule.new({
@@ -67,6 +79,8 @@ local ok, startupError = pcall(function()
 		WallClock = os.time,
 		InviteTtlSeconds = Config.InviteTtlSeconds,
 		ReadinessPolicy = Config.ReadinessPolicy,
+		SourcePlaceId = game.PlaceId,
+		SourceJobId = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(false),
 	})
 	table.insert(owned, lobbyService)
 
@@ -80,6 +94,7 @@ local ok, startupError = pcall(function()
 	local playerDataService = PlayerDataServiceModule.new({
 		Players = Players,
 		DataStoreService = DataStoreService,
+		HttpService = HttpService,
 		Clock = os.time,
 	})
 	table.insert(owned, playerDataService)
@@ -95,6 +110,8 @@ local ok, startupError = pcall(function()
 
 	local monetizationService = MonetizationServiceModule.new({
 		MarketplaceService = MarketplaceService,
+		HttpService = HttpService,
+		CatalogVersion = MonetizationCatalog.Version,
 		Players = Players,
 		PlayerDataService = playerDataService,
 		ProfileSessionService = profileSessionService,
@@ -105,16 +122,36 @@ local ok, startupError = pcall(function()
 	local monetizationStarted, monetizationStartReason = monetizationService:Start()
 	if not monetizationStarted then error("Monetization service failed: " .. tostring(monetizationStartReason)) end
 
-	local matchRecordRepository = MatchRecordRepositoryModule.new({
-		DataStoreService = DataStoreService,
+	local shopService = ShopServiceModule.new({
+		Players = Players,
+		ReplicatedStorage = ReplicatedStorage,
+		CollectionService = CollectionService,
+		PlayerDataService = playerDataService,
+		ProfileSessionService = profileSessionService,
+		MonetizationService = monetizationService,
+		GamePassCatalog = MonetizationCatalog.GamePasses,
+		CommerceEnabled = MonetizationCatalog.CommerceEnabled,
+		CosmeticCatalog = CosmeticCatalog,
+		Clock = os.clock,
 	})
-	table.insert(owned, matchRecordRepository)
+	table.insert(owned, shopService)
+	local shopStarted, shopStartReason = shopService:Start()
+	if not shopStarted then error("Shop service failed: " .. tostring(shopStartReason)) end
+
+	-- Start ShopService first so its tag listener binds the generated counter immediately.
+	local shopAreaService = JunctionShopAreaServiceModule.new({
+		Workspace = workspace,
+		CollectionService = CollectionService,
+	})
+	table.insert(owned, shopAreaService)
+	local shopAreaStarted, shopAreaStartReason = shopAreaService:Start()
+	if not shopAreaStarted then error("Junction shop area failed: " .. tostring(shopAreaStartReason)) end
 
 	local backend = MatchBackendModule.new({
 		TeleportService = TeleportService,
 		Players = Players,
 		HttpService = HttpService,
-		MatchRecordRepository = matchRecordRepository,
+		DataStoreService = DataStoreService,
 		Config = Config,
 		Clock = os.time,
 	})
