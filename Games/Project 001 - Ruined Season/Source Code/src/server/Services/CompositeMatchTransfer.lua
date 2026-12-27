@@ -55,6 +55,25 @@ local function copyRecord(record: any): any
 	return result
 end
 
+local function deriveMatchState(record: any): string
+	local allArrived = true
+	local hasUnknown = false
+	local hasPartialFact = false
+	local hasDispatch = false
+	for _, userId in ipairs(record.RosterUserIds) do
+		local player = record.Players[tostring(userId)]
+		if player.State ~= "ArrivalVerified" then allArrived = false end
+		if player.State == "LaunchUnknown" then hasUnknown = true end
+		if player.State == "ArrivalVerified" or player.State == "FailedDefinitive" then hasPartialFact = true end
+		if player.State == "TransferClaimed" then hasDispatch = true end
+	end
+	if allArrived then return "Completed" end
+	if hasUnknown then return "LaunchUnknown" end
+	if hasPartialFact then return "Partial" end
+	if hasDispatch then return "Dispatching" end
+	return "Prepared"
+end
+
 local function indexGroups(groups: any)
 	if typeof(groups) ~= "table" or #groups < 1 then return nil, "InvalidGroups" end
 	local groupIds, userToGroup, roster = {}, {}, {}
@@ -226,7 +245,7 @@ function CompositeMatchTransfer.ClaimGroup(record: any, groupId: string, sourceJ
 			group.State = "Claimed"
 			group.LaunchAttemptId = launchAttemptId
 			group.UpdatedAt = now
-			nextRecord.State = "Dispatching"
+			nextRecord.State = deriveMatchState(nextRecord)
 			nextRecord.RecordRevision += 1
 			nextRecord.UpdatedAt = now
 			return true, nextRecord, nil
@@ -262,7 +281,7 @@ function CompositeMatchTransfer.MarkGroupLaunched(record: any, groupId: string, 
 			end
 			group.State = "Launched"
 			group.UpdatedAt = now
-			nextRecord.State = "Dispatching"
+			nextRecord.State = deriveMatchState(nextRecord)
 			nextRecord.RecordRevision += 1
 			nextRecord.UpdatedAt = now
 			return true, nextRecord, nil
@@ -322,11 +341,9 @@ function CompositeMatchTransfer.RecordArrival(record: any, matchId: string, grou
 		end
 	end
 	if allArrived then
-		nextRecord.State = "Completed"
 		for _, group in ipairs(nextRecord.Groups) do group.State = "Completed" end
-	else
-		nextRecord.State = "Partial"
 	end
+	nextRecord.State = deriveMatchState(nextRecord)
 	nextRecord.RecordRevision += 1
 	nextRecord.UpdatedAt = now
 	return true, nextRecord, nil
@@ -342,7 +359,7 @@ function CompositeMatchTransfer.RecordDefinitiveFailure(record: any, groupId: st
 	if player.State == "ArrivalVerified" then return true, record, "ArrivalWins" end
 	if player.PlayerTransferAttemptId ~= transferAttemptId then return false, nil, "StaleTransferAttempt" end
 	player.State = "FailedDefinitive"
-	nextRecord.State = "Partial"
+	nextRecord.State = deriveMatchState(nextRecord)
 	nextRecord.RecordRevision += 1
 	nextRecord.UpdatedAt = now
 	return true, nextRecord, nil
