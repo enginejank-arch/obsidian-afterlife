@@ -1135,3 +1135,12 @@ The current tracked tree must be refreshed after this commit. Do not use the ear
 A full heading-ID scan of [[Development Intelligence/Transferability and Lessons Library]] found 33 lesson records but only 26 unique IDs. Seven later additions had reused IDs DI-LESSON-0006 through DI-LESSON-0010, colliding with established lessons. The later additions are now assigned unique sequential IDs DI-LESSON-0027 through DI-LESSON-0033. A post-update scan confirms 33 headings / 33 unique IDs / zero duplicate IDs.
 
 Existing cross-document references to DI-LESSON-0007 in the dashboard and workboard refer to the original bootstrap-composition lesson and remain correct. The seven later additions had no discovered external ID references requiring migration. GitHub code search results may lag the current branch; the repaired file itself was fetched and checked after the commit.
+
+
+## Wave 117 — historical validation and mirror semantics corrected
+
+Marked the 26 December Vault Index Coverage and Integrity Audit as a historical snapshot. Its 314/315-document zero-unresolved result is not current-corpus validation. Current verified tree before the Wave 117 updates: 1,136 entries / 1,061 blobs; root 704 files / 598 Markdown; nested mirror 357 files / 319 Markdown; 917 Markdown total.
+
+Corrected mirror language across the research authority report, canonicalization register and ObsidianMultiSync reconciliation: 354/357 pairs differ at raw blob-hash level, but this does **not** prove semantic divergence. Differences may be line endings, BOM, whitespace, metadata or content. The separate 123 changed / 234 unchanged counts measure changes since an earlier snapshot and are not the same comparison axis. All 357 pairs remain preserved pending normalized comparison and dependency review.
+
+Current corpus-wide link/anchor/embed/attachment/metadata validation remains open. Targeted recent-document checks are not full-corpus closure.
