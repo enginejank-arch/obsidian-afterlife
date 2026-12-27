@@ -6,7 +6,9 @@
 
 1. [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]] — controlling proposed architecture by domain, conflict resolutions and supersession map. Canonical does not mean owner-approved or implemented.
 2. [[Architecture/Design Reconciliation and Owner Decisions]] — unresolved policy and owner-only choices.
-3. [[Architecture/2026-12-26 Ruined Season Static Source and Contract Reconciliation]] — committed-source facts and implementation gaps at its recorded baseline.
+3. [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]] — bounded executive source audit across all 21 runtime files.
+4. [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]] — detailed 41-contract/21-source-file caller, constructor, lifecycle and regression crosswalk.
+5. [[Architecture/2026-12-26 Ruined Season Static Source and Contract Reconciliation]] — earlier committed-source facts and implementation gaps at its recorded baseline.
 4. [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] — current product/design specification route.
 5. [[API Contracts/README - API Contracts]] — service boundaries, signatures, invariants and failure behavior.
 
