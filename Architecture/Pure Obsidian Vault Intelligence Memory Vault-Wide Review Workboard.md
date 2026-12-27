@@ -1046,3 +1046,12 @@ Static lexical crosswalk completed for all 19 canonical server service modules. 
 ## Wave 107 — SVG concept asset metadata
 
 All 38 tracked SVGs were fetched. All contain title and description elements; none contain embedded metadata or explicit license/copyright markers. Three contain source/provenance/prompt wording. Rights, author/source, creation method, approval, import and runtime state remain unverified; add per-asset provenance/rights records before distribution or production use.
+
+
+## Master map linkage and current-main snapshot — 27 December 2026
+
+Use [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]] as the primary filing/retrieval map. It consolidates the portfolio-intelligence / project-truth / evidence-history boundaries, lifecycle vocabulary, metadata proposal, memory capture rules, preservation policy and completion definition.
+
+The latest verified main snapshot for this continuation is `61a4ea9eeb18d642455293f1cba4d2fba10f0111`: 1,126 recursive entries / 1,051 blobs; 694 canonical-root files (590 Markdown) and 357 nested historical-mirror files. The recursive tree is complete. Direct index presence is 42/42 directories containing direct Markdown; path-level coverage remains unproven. Earlier inventory figures in this workboard are historical snapshots and must not be treated as current.
+
+The full review remains open. The GitHub-backed tracked tree does not expose local Obsidian settings, ignored files, plugin state, canvases, untracked attachments or device-level sync receipts.
