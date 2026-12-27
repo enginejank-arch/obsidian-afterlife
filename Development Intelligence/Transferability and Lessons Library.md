@@ -106,3 +106,31 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Evidence:** Static source review; [[Development Intelligence/Deep Research - Ruined Season Project Audit]].
 - **Transferability:** Project-specific case study with an adaptable engineering lesson.
 - **Lesson:** Track the full composition root and dependency graph; do not infer runtime integration from module presence.
+
+
+### DI-LESSON-0008 — Public popularity proxies are not retention
+- **Status:** Research-method lesson.
+- **Origin project:** Ruined Season research corpus.
+- **Origin artifact:** Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan.
+- **Observation:** Visits, peak CCU, favorites, likes, video views and session length do not substitute for cohort return behavior.
+- **Evidence:** Existing vault retention atlas; [Roblox retention analytics](https://create.roblox.com/docs/production/analytics/retention).
+- **Transferability:** Directly reusable research principle.
+- **Lesson:** Define cohorts, denominators, maturity windows and event semantics before evaluating retention or claiming a causal uplift.
+
+### DI-LESSON-0009 — Creative rankings are triage, not player preference
+- **Status:** Research-method lesson.
+- **Origin project:** Ruined Season research corpus.
+- **Origin artifact:** Visual/audio idea banks and ranked audits linked from [[Research/00 - Deep Research Navigation]].
+- **Observation:** The corpus contains broad prompt banks and heuristic-ranked creative concepts, but the scores are editorial prioritization, not user-tested preference or measured retention impact.
+- **Evidence:** [[Research/2026-12-26 Maximum Research Swarm Synthesis]].
+- **Transferability:** Directly reusable research principle.
+- **Lesson:** Treat generated ideas as candidates. Validate with target players, device constraints, accessibility review and explicit production criteria before promotion.
+
+### DI-LESSON-0010 — Preserve project boundaries while reusing methods
+- **Status:** Owner-directed portfolio rule.
+- **Origin project:** Development Intelligence portfolio migration.
+- **Origin artifact:** [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] and [[Development Intelligence/README - Development Intelligence]].
+- **Observation:** A multi-game portfolio can reuse methods, patterns and evidence without inheriting one game's mechanics, architecture, art direction or requirements.
+- **Evidence:** Owner-approved [[Development Intelligence/Portfolio Decision Ledger]] entries and the master rules.
+- **Transferability:** Directly reusable portfolio governance principle.
+- **Lesson:** Transfer the validated principle, not the source project's entire implementation or assumptions. The receiving game must make an explicit adoption/adaptation/decline decision.
