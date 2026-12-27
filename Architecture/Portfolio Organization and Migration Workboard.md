@@ -1760,3 +1760,21 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Four double-period paths and one former AFTERLIFE inventory path are compatibility stubs; API README has a current navigation revision.
 - This closes 39 of the 123 changed root-side mirror rows; 84 remain for revalidation. Eight API pairs with unchanged root SHAs were also checked.
 - No nested mirror file was modified.
+
+
+## Master organization map and current-main continuation — 27 December 2026
+
+Primary retrieval and filing authority: [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]].
+
+Latest verified main snapshot before this continuation: `61a4ea9eeb18d642455293f1cba4d2fba10f0111`; 1,126 recursive tree entries / 1,051 blobs; 694 canonical-root files (590 Markdown) and 357 preserved nested historical-mirror files. The recursive tree is complete. The 42/42 direct-index count establishes directory-level README presence only, not path-level child coverage.
+
+The master map now defines the three-layer knowledge model (portfolio intelligence, Ruined Season project truth, evidence/history), canonical folder responsibilities, authority/status vocabulary, lifecycle and metadata expectations, memory capture/retrieval rules, preservation policy and ordered closure gates. This is a navigation/governance addition; no bulk moves, deletions, source changes, owner decisions or runtime claims were made.
+
+Next execution order:
+1. Produce a disposition ledger for all canonical-root files.
+2. Validate path-level index coverage and current-main links, anchors, embeds, Markdown references and local attachments.
+3. Reconcile root/mirror differences and classify exact/semantic duplicates without deleting either side.
+4. Validate metadata by document class and reconcile authority collisions.
+5. Migrate Ruined Season subject domains only in bounded, backlink-validated batches.
+6. Complete asset rights/provenance and source/API/caller/runtime evidence.
+7. Reconcile a complete live Obsidian inventory and sync receipt.
