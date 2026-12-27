@@ -22,6 +22,8 @@ function MatchCoordinator.new(dependencies: any)
 	self._backend = dependencies.Backend
 	self._players = dependencies.Players
 	self._config = dependencies.Config
+	self._jobId = dependencies.JobId or game.JobId
+	self._placeId = dependencies.PlaceId or game.PlaceId
 	self._logger = dependencies.Logger
 	self._accepting = {}
 	self._inFlight = {}
@@ -359,6 +361,9 @@ function MatchCoordinator:BeginCompositeTransfer(
 		or typeof(sourceJobId) ~= "string" or typeof(lobbyId) ~= "string"
 		or typeof(startToken) ~= "string" then
 		return false, "InvalidCompositeTransferRequest"
+	end
+	if self._placeId ~= self._config.LobbyPlaceId or sourceJobId ~= self._jobId then
+		return false, "WrongSourceServer"
 	end
 	local key = matchId .. ":" .. operationKey(lobbyId, startToken)
 	if self._inFlight[key] then return false, "Pending" end
