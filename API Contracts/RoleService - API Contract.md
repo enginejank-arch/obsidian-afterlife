@@ -130,9 +130,9 @@ Requirements:
 1. Validate the player collection.
 2. Validate unique UserIds.
 3. Validate that every player is eligible and connected.
-4. Validate the match size is between 8 and 12.
+4. Validate the approved 1+1 minimum and any separately approved scale-up population/role policy; reject only explicitly approved bounds.
 5. Validate the map identifier.
-6. Select exactly one threat.
+6. Select the human-controlled Threat Controller required for the 1+1 minimum; for larger rosters, apply only the separately approved controller-count/role distribution.
 7. Assign every remaining player as a survivor.
 8. Validate the final assignments.
 9. Commit the assignments atomically.
@@ -306,7 +306,8 @@ Test at minimum:
 - Twelve-player assignment.
 - Seven-player rejection.
 - Thirteen-player rejection.
-- Exactly one threat.
+- At least one human-controlled Threat Controller for the 1+1 minimum.
+- Larger-roster controller count and Survivor ratio follow the approved policy and remain unspecified until set.
 - Correct survivor count.
 - Duplicate UserId rejection.
 - Disconnected player rejection.
