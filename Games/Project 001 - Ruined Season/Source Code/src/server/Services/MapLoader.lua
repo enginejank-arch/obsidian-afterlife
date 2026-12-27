@@ -42,6 +42,7 @@ end
 function MapLoader:LoadMap(mapId: string, matchId: string)
 	if self._destroyed then return false, nil, "ServiceUnavailable" end
 	if not MapCatalog.IsKnown(mapId) then return false, nil, "InvalidMap" end
+	if not MapCatalog.IsRuntimeReady(mapId) then return false, nil, "MapNotRuntimeReady" end
 	local suffix = safeMatchSuffix(matchId)
 	if suffix == nil then return false, nil, "InvalidMatchId" end
 	if self._loaded[matchId] ~= nil then return false, nil, "MapAlreadyLoaded" end
@@ -98,6 +99,7 @@ end
 function MapLoader:GetTemplate(mapId: string)
 	if self._destroyed then return nil, "ServiceUnavailable" end
 	if not MapCatalog.IsKnown(mapId) then return nil, "InvalidMap" end
+	if not MapCatalog.IsRuntimeReady(mapId) then return nil, "MapNotRuntimeReady" end
 	local templates = self._serverStorage:FindFirstChild(self._templateFolderName)
 	if templates == nil or not templates:IsA("Folder") then return nil, "MapTemplatesMissing" end
 	local template = templates:FindFirstChild(mapId)
