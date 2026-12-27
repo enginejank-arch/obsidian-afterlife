@@ -294,3 +294,16 @@ See [[../API Contracts/PlayerProfileSessionService - API Contract]]. The adapter
 ## MatchRuntimeService source audit cross-reference
 
 See [[../API Contracts/MatchRuntimeService - API Contract]] revision 1.2 for exact current source gaps: pre-start PlayerRemoving is not handled, retries are hard-coded at five seconds, permanent failure is Kick-only, Destroy does not invalidate a lifecycle generation or clean partial initialization, and async startup does not revalidate before Active commit. These are static findings, not runtime-tested failures.
+
+
+## Owner approval reconciliation — 27 December 2026
+
+The following lifecycle principles are owner-approved and supersede the earlier blanket “owner approval of policies” status:
+
+- **OD-005/OD-060/OD-064:** MatchPlace admission must accept the exact two-player floor (one Survivor + one human-controlled map Threat Controller), preserve the intended roster, and support scale-up beyond that floor. A reduced roster is not silently permitted. Exact maximum and role scaling remain TBD.
+- **OD-022:** a Threat Controller disconnect receives a grace period, then an explicit forfeit if the controller does not return; no automatic AI replacement in V1.
+- **OD-023:** a Survivor may rejoin only through fresh server-verified MatchReconnect admission and a valid profile lease; terminal outcomes cannot be reversed.
+- **OD-013/OD-014/OD-015/OD-017:** result/reward/return recovery uses the single MatchResultsRepository aggregate and independent per-player return obligations; pending rewards do not strand other returns.
+- **OD-018/OD-019:** ShutdownCoordinator is the single shutdown owner, with bounded/configurable drain budgets and unresolved work preserved.
+
+Still open are exact required/optional service lists per map, concrete policy interfaces/version governance, constructor signatures, exact pre-Active reconnect/grace parameters, receipt surfaces per place and numeric operational budgets. These are contract/parameter reconciliation items, not grounds to reverse the approved policy boundaries. No source implementation or verification is implied.
