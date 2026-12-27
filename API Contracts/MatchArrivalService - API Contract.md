@@ -10,7 +10,7 @@ Depends on: MatchBackend.lua, Players
 
 1. Purpose
 
-"MatchArrivalService" is the server-side admission authority for players arriving at a reserved AFTERLIFE match server.
+"MatchArrivalService" is the server-side admission authority for players arriving at a reserved Ruined Season match server.
 
 It is responsible for:
 
@@ -334,7 +334,7 @@ No tests or playtests were performed during this design session.
 
 ---
 
-AFTERLIFE — MatchPlace Admission
+Ruined Season — MatchPlace Admission
 
 
 ---
