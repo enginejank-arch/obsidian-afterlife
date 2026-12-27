@@ -112,3 +112,10 @@ Exact tuple encoding must be normalized with ReturnToHubCoordinator before imple
 - [ ] Verification separately authorized.
 
 No implementation or tests were performed.
+
+
+## Owner-approved return policy — OD-015–OD-017 — 27 December 2026
+
+The owner approved distinct per-player return transport and durable ReturnLedger ownership in MatchResultsRepository. Prefer the original lobby when it remains valid and authorized; use only an explicit approved fallback, never silently move a private party into a public lobby. Return obligations progress independently per participant while preserving party identity; one participant's failure must not indefinitely block another, and no silent party merge is permitted. Unknown transport outcomes remain Pending/RecoveryRequired and cannot be treated as failure or completion.
+
+Exact fallback destination, private lobby recreation, retry count/horizon, grace values and player-facing recovery messaging remain parameters/policy details to reconcile. No transport source or runtime verification is implied.
