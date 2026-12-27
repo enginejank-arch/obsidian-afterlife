@@ -105,7 +105,10 @@ function PartyMatchmakingPolicy.GetAvailableSurvivorSlots(match: any): (number?,
 	-- slots for the single required controller. Premade parties are Survivor
 	-- units and never consume or replace that reserved role.
 	local reservedThreatSlot = if threatCount == 0 then 1 else 0
-	return math.max(0, MAX_MATCH_PLAYERS - count - reservedThreatSlot), nil
+	if count + reservedThreatSlot > MAX_MATCH_PLAYERS then
+		return nil, "MatchRosterExceedsCapacity"
+	end
+	return MAX_MATCH_PLAYERS - count - reservedThreatSlot, nil
 end
 
 function PartyMatchmakingPolicy.CanAcceptParty(match: any, party: any): (boolean, string?, number?)
