@@ -537,3 +537,8 @@ See [[Development Intelligence/Deep Research - Ruined Season Five-Map V1 Scope E
 This audit's original two-map and larger-lobby statements are historical. OD-063 approves five dedicated V1 map/threat combinations across monster survival and disaster survival. OD-064 approves one Survivor + one human-controlled controller as the minimum supported match start on each map. Neither decision approves a maximum Survivor population, larger team ratio, AI replacement, simultaneous multi-threat match or numerical balance.
 
 See the current Project 001 map portfolio and five-map runtime integration backlog for the authoritative scope and implementation gaps.
+
+
+## 14. Final owner-decision correction — 27 December 2026
+
+The earlier statements in this audit that OD-060 was Pending are historical and superseded. The current canonical owner register is **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves the two-player 1+1 start floor and scale-up beyond it; exact maximum population, role ratio, additional human-controller policy and scaling curve remain TBD. OD-061 establishes [[Art/Ruined Season Art Direction Bible]] as governing authority. OD-062 establishes [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]] as separate authorities. The source's legacy 8–12 bounds and two-map implementation remain runtime blockers, not approved design policy.
