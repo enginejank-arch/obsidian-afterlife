@@ -78,6 +78,7 @@ Retain a lesson only if it has: observed failure/risk, exact source or test evid
 
 - Replaced the long Architecture landing-page inventory with a short canonical reading route, architecture foundations, evidence archive pointers and explicit authority/change rules. All 26 wiki-link targets in the revised index resolve against the branch tree.
 - Removed `AFTERLIFE_-_Repository_Review_and_Continuation_Plan_2026-12-26.md` after confirming it had the same blob SHA and byte-identical content as the retained hyphenated historical file. Updated the historical snapshot index; the only explicit wiki-link to the deleted path was removed. Historical audit mentions remain as dated provenance.
+- Condensed the retained 1,261-line `AFTERLIFE - Repository Review and Continuation Plan 2026-12-26.md` from 105,269 bytes to a 4,532-byte archive pointer with current successor links and only the enduring historical findings. Its previous full version remains in Git history. This removes obsolete chronological status and stale work-order repetition while retaining the path for backlinks.
 - No source modules, unique legacy source documents or compatibility stubs were deleted.
 - Files: `Architecture/README - Architecture.md`; `Architecture/Root-Level Historical Snapshot Index.md`.
 
