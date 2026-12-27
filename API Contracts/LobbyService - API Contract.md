@@ -620,3 +620,8 @@ Every V1 map must support an initial match composition of exactly one Survivor a
 ## OD-065 local queue/reservation source update — 27 December 2026
 
 LobbyService now exposes server-authoritative `QueueLobby(player)`, `UnqueueLobby(player)`, `GetQueuedSnapshots()`, `LockQueuedGroup(lobbyId, expectedRevision)` and `ReleaseQueuedGroup(lobbyId, startToken)`. Queue eligibility requires an explicit host action, selected map, AllReady readiness and at least one connected member; this permits a solo player to wait as a one-person group without allowing a one-player match to start. Group locking is revision-fenced and creates a server-only StartToken. Membership/readiness/settings mutations remain blocked while Queued/Locked. A membership departure invalidates the queued snapshot and queue age; reservation release preserves original queue age. These APIs are local to one LobbyService instance and do not themselves provide cross-server reservation or global queue durability.
+
+
+## OD-065 queue API implementation update — 27 December 2026
+
+Source now implements explicit host-only `QueueLobby` and `UnqueueLobby`, internal `GetQueuedSnapshots`, revision-fenced `LockQueuedGroup` and token-fenced `ReleaseQueuedGroup`. One ready player may queue as a one-person group; match start remains two-player minimum. Queued membership/settings/readiness are frozen. A departure invalidates the complete queued group snapshot. Reservation release preserves original QueuedAt; stale revisions are rejected. WaitingRoomServer exposes only QueueLobby/UnqueueLobby to clients; internal lock/snapshot APIs are not remote-exposed.
