@@ -1188,3 +1188,15 @@ The current Research Library Index links all 95 substantive direct-child records
 
 Also reconciled crosswalk-backed aliases: 18 Architecture legacy paths, 40 Generated Asset Packs legacy paths, five API Contract legacy/double-period paths, and five API Contract legacy/double-period paths and three Project 001 AFTERLIFE folder paths. These aliases remain preserved; no deletion or rename is authorized. Crosswalk/index documents themselves are recorded as bounded-reviewed navigation authorities.
 
+
+
+## Wave 125 — ledger coverage snapshot
+
+Latest disposition ledger counts after compatibility reconciliation:
+- Markdown: 917 rows; 215 `REVIEWED_BOUNDED`, 702 `NOT_REVIEWED`.
+- Non-Markdown: 106 rows; 9 `REVIEWED_BOUNDED`, 38 `REVIEWED_PATH_REFERENCE_ONLY`, 59 `NOT_REVIEWED`.
+- Combined tracking rows: 1,023 (the two ledger files are tracking artifacts and excluded from their own ledgers where necessary).
+
+The reviewed Markdown rows include 55 Research aliases, 18 Architecture aliases, 40 Generated Asset Packs aliases, five API contract aliases, three Project 001 AFTERLIFE aliases, root-level path classifications, Project 001 navigation/specification indexes, selected research banks and audits, and governance records. These are bounded document/alias reviews, not sentence-level semantic validation of all contents.
+
+Next priority: continue current root Markdown review in source/contract/production/research clusters; separately perform full anchor/block/embed/attachment checks and normalized root/mirror comparison. Do not mark the corpus complete while 702 Markdown and 59 non-Markdown rows remain unreviewed.
