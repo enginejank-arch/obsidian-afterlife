@@ -1,4 +1,4 @@
-# AFTERLIFE — P1 Map, Threat, Combat, Survivor and Escape Design Reconciliation
+# Ruined Season — P1 Map, Threat, Combat, Survivor and Escape Design Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Cross-repository content/runtime design synthesis; proposed, owner approval pending  
