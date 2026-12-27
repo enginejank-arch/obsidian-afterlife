@@ -229,3 +229,6 @@ The physical Outfitter & Exchange environment, counter/proximity interaction, pr
 
 
 The source increment also adds the `JunctionShopCounter` CollectionService tag contract. When the physical counter BasePart or Model is added to the Junction greybox and tagged, the server attaches a ProximityPrompt and opens the same client shop panel after validating distance and line of sight. The interaction adapter exists; the actual environment model and tag placement do not yet exist.
+
+
+The source catalog now includes 18 stable internal planning entries aligned to the proposed V1 assortment: three Survivor outfits, one cosmetic variant for each of the five Threats, four emotes and six profile banners. Every entry is Draft-only, hidden from the player catalog, and has no Roblox product ID or price. For future one-time paid cosmetics, ShopService maps a pass only through an exact server GamePassCatalog CosmeticId and uses permanent `Owned` status, never trial `Active`, as ownership. Commerce remains disabled.
