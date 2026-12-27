@@ -1,5 +1,5 @@
 --!strict
--- OD-065/066 durable queue repository contract tests.
+-- OD-065/066/067 durable party queue repository contract tests.
 -- Run with test.project.json in Roblox Studio; no production DataStore is touched.
 
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -43,10 +43,15 @@ end
 local function group(groupId: string, lobbyId: string, jobId: string, userId: number, size: number, mapId: string?)
 	local members = {}
 	for index = 1, size do
-		table.insert(members, { UserId = userId + index - 1, JoinOrder = index, JoinedAt = now + index })
+		table.insert(members, { UserId = userId + index - 1, JoinOrder = index * 2, JoinedAt = now + index })
 	end
+	local kind = if size == 1 then "Solo" else "Party"
 	return {
 		GroupId = groupId,
+		GroupKind = kind,
+		GroupGeneration = 1,
+		GroupRevision = 2,
+		RoleEligibility = if kind == "Solo" then "ControllerOrSurvivor" else "SurvivorOnly",
 		LobbyId = lobbyId,
 		LobbyRevision = 4,
 		MapId = mapId or "HollowForest",
@@ -56,22 +61,50 @@ local function group(groupId: string, lobbyId: string, jobId: string, userId: nu
 		Members = members,
 	}
 end
+local function lockAck(groupRecord: any, token: string)
+	return {
+		SourceJobId = groupRecord.SourceJobId,
+		StartToken = token,
+		ExpectedLobbyRevision = groupRecord.LobbyRevision,
+		LockedLobbyRevision = groupRecord.LobbyRevision + 1,
+		ExpectedGroupRevision = groupRecord.GroupRevision,
+		LockedGroupRevision = groupRecord.GroupRevision + 1,
+		GroupGeneration = groupRecord.GroupGeneration,
+		Members = groupRecord.Members,
+	}
+end
+local function rosterEntry(groupRecord: any, member: any)
+	return {
+		UserId = member.UserId,
+		GroupId = groupRecord.GroupId,
+		GroupKind = groupRecord.GroupKind,
+		GroupGeneration = groupRecord.GroupGeneration,
+		RoleEligibility = groupRecord.RoleEligibility,
+		JoinOrder = member.JoinOrder,
+		JoinedAt = member.JoinedAt,
+	}
+end
 
-run("social group queue accepts a full 24-member party", function()
-	local ok = repository:EnqueueGroup(group("GROUP_24", "LOBBY_24", "JOB_24", 2000, 24, "RookeryFairgrounds"))
-	expect(ok, true, "24-member enqueue")
+run("party and solo queue groups are stored independently from their social lobby", function()
+	local party = group("PARTY_ABC", "LOBBY_SHARED", "JOB_PARTY", 2000, 3, "HollowForest")
+	local solo = group("SOLO_2003", "LOBBY_SHARED", "JOB_SOLO", 2003, 1, "HollowForest")
+	expect(repository:EnqueueGroup(party), true, "party enqueue")
+	expect(repository:EnqueueGroup(solo), true, "solo enqueue")
+	local queued = repository:GetQueuedGroups()
+	expect(#queued, 2, "two independent groups")
+	expect(queued[1].LobbyId, "LOBBY_SHARED", "social lobby identity")
+	expect(queued[1].GroupId ~= queued[1].LobbyId, true, "party id differs from lobby id")
 end)
 
-run("social group queue rejects more than 24 members", function()
-	local oversized = group("GROUP_25", "LOBBY_25", "JOB_25", 3000, 24, "RookeryFairgrounds")
-	table.insert(oversized.Members, { UserId = 3024, JoinOrder = 25, JoinedAt = now + 25 })
-	local ok, _, reason = repository:EnqueueGroup(oversized)
-	expect(ok, false, "25-member enqueue")
-	expect(reason, "InvalidQueueGroup", "25-member rejection")
+run("social lobby cannot be enqueued as a 24-member matchmaking group", function()
+	local invalid = group("LOBBY_24", "LOBBY_24", "JOB_24", 3000, 24, "RookeryFairgrounds")
+	local ok, _, reason = repository:EnqueueGroup(invalid)
+	expect(ok, false, "24-member social lobby enqueue")
+	expect(reason, "InvalidQueueGroup", "social lobby rejection")
 end)
 
-run("duplicate users cannot be queued in another group", function()
-	local ok, _, reason = repository:EnqueueGroup(group("GROUP_DUP", "LOBBY_DUP", "JOB_DUP", 2000, 1, "AshglassFoundry"))
+run("duplicate users cannot be queued in another party or solo group", function()
+	local ok, _, reason = repository:EnqueueGroup(group("SOLO_DUP", "LOBBY_DUP", "JOB_DUP", 2000, 1, "AshglassFoundry"))
 	expect(ok, false, "duplicate user enqueue")
 	expect(reason, "GroupAlreadyQueuedOrReservedOrCapacityReached", "duplicate reason")
 end)
@@ -92,14 +125,14 @@ run("worker lease fencing rejects a stale worker", function()
 end)
 
 run("reservation cannot commit before every source group lock is acknowledged", function()
-	local g1 = group("GROUP_A", "LOBBY_A", "JOB_A", 4001, 1)
-	local g2 = group("GROUP_B", "LOBBY_B", "JOB_B", 4002, 1)
-	expect(repository:EnqueueGroup(g1), true, "enqueue group A")
-	expect(repository:EnqueueGroup(g2), true, "enqueue group B")
+	local g1 = group("SOLO_A", "LOBBY_A", "JOB_A", 4001, 1)
+	local g2 = group("SOLO_B", "LOBBY_B", "JOB_B", 4002, 1)
+	expect(repository:EnqueueGroup(g1), true, "enqueue solo A")
+	expect(repository:EnqueueGroup(g2), true, "enqueue solo B")
 	local lease = repository:Read().WorkerLease
 	local begun, reservation = repository:BeginReservation(lease.OwnerId, lease.Fence, {
 		ReservationId = "RES_1", MatchId = "MATCH_1", MapId = "HollowForest",
-		GroupIds = { "GROUP_A", "GROUP_B" },
+		GroupIds = { "SOLO_A", "SOLO_B" },
 	})
 	expect(begun, true, "begin reservation")
 	local premature, _, prematureReason = repository:CommitReservation(
@@ -109,37 +142,30 @@ run("reservation cannot commit before every source group lock is acknowledged", 
 	expect(prematureReason, "ReservationNotReadyOrInvalidRoster", "premature reason")
 end)
 
-run("exact group lock acknowledgements permit a valid 1v1 commit", function()
+run("exact group locks and frozen party metadata permit a valid 1v1 commit", function()
 	local oldLease = repository:Read().WorkerLease
 	local reservation = repository:Read().Reservations.RES_1
 	local a = reservation.SelectedGroups[1]
 	local b = reservation.SelectedGroups[2]
-	local ackA = repository:AcknowledgeGroupLock(oldLease.OwnerId, oldLease.Fence, "RES_1", a.GroupId, {
-		SourceJobId = a.SourceJobId, StartToken = "TOKEN_A",
-		ExpectedLobbyRevision = a.LobbyRevision, LockedRevision = a.LobbyRevision + 1,
-		Members = a.Members,
-	})
-	expect(ackA, true, "ack group A")
+	local ackA = repository:AcknowledgeGroupLock(oldLease.OwnerId, oldLease.Fence, "RES_1", a.GroupId, lockAck(a, "TOKEN_A"))
+	expect(ackA, true, "ack solo A")
 	now += 31
 	local takeover, newLease = repository:AcquireWorkerLease("WORKER_D", 30)
 	expect(takeover, true, "replacement worker lease")
 	local pendingLocks = repository:GetPendingLockRequests(newLease.OwnerId, newLease.Fence)
 	expect(#pendingLocks, 1, "only unacknowledged group lock is replayed")
 	expect(pendingLocks[1].GroupId, b.GroupId, "pending group identity")
-	local ackB = repository:AcknowledgeGroupLock(newLease.OwnerId, newLease.Fence, "RES_1", b.GroupId, {
-		SourceJobId = b.SourceJobId, StartToken = "TOKEN_B",
-		ExpectedLobbyRevision = b.LobbyRevision, LockedRevision = b.LobbyRevision + 1,
-		Members = b.Members,
-	})
-	expect(ackB, true, "ack group B after worker restart")
+	local ackB = repository:AcknowledgeGroupLock(newLease.OwnerId, newLease.Fence, "RES_1", b.GroupId, lockAck(b, "TOKEN_B"))
+	expect(ackB, true, "ack solo B after worker restart")
 	local roster = {
-		{ UserId = a.Members[1].UserId, GroupId = a.GroupId, JoinOrder = 1, JoinedAt = a.Members[1].JoinedAt },
-		{ UserId = b.Members[1].UserId, GroupId = b.GroupId, JoinOrder = 1, JoinedAt = b.Members[1].JoinedAt },
+		rosterEntry(a, a.Members[1]),
+		rosterEntry(b, b.Members[1]),
 	}
 	local committed, saved = repository:CommitReservation(newLease.OwnerId, newLease.Fence, "RES_1", roster)
 	expect(committed, true, "commit reservation")
 	expect(saved.State, "Committed", "committed state")
-	local outbox = repository:GetPendingDispatches(lease.OwnerId, lease.Fence)
+	expect(saved.Roster[1].RoleEligibility, "ControllerOrSurvivor", "solo role eligibility persisted")
+	local outbox = repository:GetPendingDispatches(newLease.OwnerId, newLease.Fence)
 	expect(#outbox, 2, "one dispatch per source group")
 end)
 
@@ -147,7 +173,7 @@ run("dispatch acknowledgements are source-job and attempt fenced", function()
 	local lease = repository:Read().WorkerLease
 	local outbox = repository:GetPendingDispatches(lease.OwnerId, lease.Fence)
 	local item = outbox[1]
-	local claimed, claim = repository:ClaimDispatch(lease.OwnerId, lease.Fence, item.OutboxId, "ATTEMPT_A", 30)
+	local claimed = repository:ClaimDispatch(lease.OwnerId, lease.Fence, item.OutboxId, "ATTEMPT_A", 30)
 	expect(claimed, true, "dispatch claim")
 	local wrongSource = repository:AcknowledgeDispatch("OTHER_JOB", item.OutboxId, "ATTEMPT_A", "TRANSFER_A")
 	expect(wrongSource, false, "wrong source rejected")
@@ -157,36 +183,45 @@ run("dispatch acknowledgements are source-job and attempt fenced", function()
 	expect(replay, true, "idempotent acknowledgement")
 end)
 
-run("abort restores whole groups and emits exact unlock work", function()
-	local g = group("GROUP_ABORT", "LOBBY_ABORT", "JOB_ABORT", 5001, 2, "ForgottenValley")
-	expect(repository:EnqueueGroup(g), true, "enqueue abort group")
+run("abort creates unlock work for every selected group including an unacknowledged lock", function()
+	local party = group("PARTY_ABORT", "LOBBY_ABORT", "JOB_PARTY_ABORT", 5001, 2, "ForgottenValley")
+	local solo = group("SOLO_ABORT", "LOBBY_ABORT", "JOB_SOLO_ABORT", 5003, 1, "ForgottenValley")
+	expect(repository:EnqueueGroup(party), true, "enqueue abort party")
+	expect(repository:EnqueueGroup(solo), true, "enqueue abort solo")
 	local lease = repository:Read().WorkerLease
 	local begun, reservation = repository:BeginReservation(lease.OwnerId, lease.Fence, {
 		ReservationId = "RES_ABORT", MatchId = "MATCH_ABORT", MapId = "ForgottenValley",
-		GroupIds = { "GROUP_ABORT" },
+		GroupIds = { "PARTY_ABORT", "SOLO_ABORT" },
 	})
 	expect(begun, true, "begin abort reservation")
-	local savedGroup = reservation.SelectedGroups[1]
-	expect(repository:AcknowledgeGroupLock(lease.OwnerId, lease.Fence, "RES_ABORT", "GROUP_ABORT", {
-		SourceJobId = savedGroup.SourceJobId, StartToken = "TOKEN_ABORT",
-		ExpectedLobbyRevision = savedGroup.LobbyRevision, LockedRevision = savedGroup.LobbyRevision + 1,
-		Members = savedGroup.Members,
-	}), true, "ack abort lock")
+	local savedParty = reservation.SelectedGroups[1]
+	expect(repository:AcknowledgeGroupLock(lease.OwnerId, lease.Fence, "RES_ABORT", "PARTY_ABORT", lockAck(savedParty, "TOKEN_ABORT")), true, "ack party lock")
 	local aborted, unlocks = repository:AbortReservation(lease.OwnerId, lease.Fence, "RES_ABORT", "SourceRevisionConflict")
 	expect(aborted, true, "abort reservation")
-	expect(#unlocks, 1, "unlock outbox")
+	expect(#unlocks, 2, "unlock outbox includes both selected groups")
 	local queuedBeforeUnlock = repository:GetQueuedGroups()
 	local presentBeforeUnlock = false
 	for _, candidate in ipairs(queuedBeforeUnlock) do
-		if candidate.GroupId == "GROUP_ABORT" then presentBeforeUnlock = true end
+		if candidate.GroupId == "PARTY_ABORT" or candidate.GroupId == "SOLO_ABORT" then presentBeforeUnlock = true end
 	end
-	expect(presentBeforeUnlock, false, "group withheld until source unlock")
-	expect(repository:AcknowledgeUnlock("JOB_ABORT", unlocks[1].UnlockId, "TOKEN_ABORT", savedGroup.LobbyRevision + 2, true), true, "unlock ack")
+	expect(presentBeforeUnlock, false, "groups withheld until source unlock")
+	local partyUnlock = unlocks[1]
+	local soloUnlock = unlocks[2]
+	expect(repository:AcknowledgeUnlock("JOB_PARTY_ABORT", partyUnlock.UnlockId, "TOKEN_ABORT",
+		savedParty.LobbyRevision + 1, savedParty.GroupRevision + 1, savedParty.GroupGeneration, true), true, "party unlock ack")
+	local savedSolo = reservation.SelectedGroups[2]
+	expect(repository:AcknowledgeUnlock("JOB_SOLO_ABORT", soloUnlock.UnlockId, "",
+		savedSolo.LobbyRevision, savedSolo.GroupRevision, savedSolo.GroupGeneration, true), true, "unacknowledged solo no-op unlock ack")
 	local queuedAfterUnlock = repository:GetQueuedGroups()
-	local restored = nil
-	for _, candidate in ipairs(queuedAfterUnlock) do if candidate.GroupId == "GROUP_ABORT" then restored = candidate end end
-	expect(restored ~= nil, true, "group restored")
-	expect(restored.QueuedAt, g.QueuedAt, "queue age preserved")
+	local restoredParty, restoredSolo = nil, nil
+	for _, candidate in ipairs(queuedAfterUnlock) do
+		if candidate.GroupId == "PARTY_ABORT" then restoredParty = candidate end
+		if candidate.GroupId == "SOLO_ABORT" then restoredSolo = candidate end
+	end
+	expect(restoredParty ~= nil, true, "party restored")
+	expect(restoredSolo ~= nil, true, "solo restored")
+	expect(restoredParty.QueuedAt, party.QueuedAt, "party queue age preserved")
+	expect(restoredSolo.QueuedAt, solo.QueuedAt, "solo queue age preserved")
 end)
 
 repository:Destroy()
