@@ -33,6 +33,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/luau"/*
           echo "$RUNNER_TEMP/luau" >> "$GITHUB_PATH"
           test -x "$RUNNER_TEMP/luau/luau-compile"
+          test -x "$RUNNER_TEMP/luau/luau"
 
       - name: Install Rojo
         shell: bash
@@ -54,6 +55,11 @@ jobs:
           done < <(find src tests -type f -name '*.lua' -print0)
           test "$count" -gt 0
           echo "Compiled $count Luau files."
+
+      - name: Execute deterministic matchmaking contract tests in Luau VM
+        shell: bash
+        run: |
+          luau tests/run-contract-tests.luau
 
       - name: Build Waiting Room, MatchPlace and test Rojo projects
         shell: bash
