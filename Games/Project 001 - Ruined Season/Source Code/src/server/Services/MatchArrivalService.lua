@@ -74,7 +74,7 @@ function MatchArrivalService:HandlePlayerAdded(player: any)
 			or typeof(transferData.SourceServerId) ~= "string" then
 			return false, "InvalidQueueTransferData"
 		end
-		local accepted, result = self._queueRepository:RecordArrival(
+		local accepted, result, arrivalReason = self._queueRepository:RecordArrival(
 			transferData.QueueId,
 			transferData.ReservationId,
 			transferData.MatchId,
@@ -84,7 +84,7 @@ function MatchArrivalService:HandlePlayerAdded(player: any)
 			transferData.SourceServerId
 		)
 		if not accepted then
-			return false, if result == "PersistencePending" then "Pending" else (result or "QueueAdmissionRejected")
+			return false, if arrivalReason == "PersistencePending" then "Pending" else (arrivalReason or "QueueAdmissionRejected")
 		end
 		local entry = result.RosterEntry
 		player:SetAttribute("RuinedSeasonLobbyJoinedAt", entry.JoinedAt)
