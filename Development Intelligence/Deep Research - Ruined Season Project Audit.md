@@ -396,3 +396,67 @@ The latest comparator study is [[Research/2026-12-26 Ruined Season Asymmetric Ho
 The most promising Ruined Season differentiation hypothesis is its two threat fantasies: a player-controlled environmental disaster in The Forgotten Valley and the Warden in The Hollow Forest. This is a positioning hypothesis only. Test player comprehension, mode distinction, perceived fairness, solo/party experience and rematch choice before treating it as a product advantage.
 
 The Roblox creator spotlight for 99 Nights in the Forest provides a useful production lesson: a small team can learn quickly through bounded iteration, update rituals and uncoached player observation. The creators specifically described the challenge of balancing casual and highly optimized play styles. This supports a validation method, not copying the game's survival loop or release cadence.
+
+
+## 5.7 Integrated Wave 20 market, discovery and competitor implications — 26 December 2026
+
+The current evidence is consolidated in:
+- [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] — Roblox Replay methodology, current Home Recommended for You (RFY) semantics, cohort separation and project measurement plan.
+- [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] — official Roblox listing spot-check and testable positioning hypotheses.
+- [[Research/00 - Research Authority and Evidence Map]] — authority, dates, evidence classes and limits.
+- [[Development Intelligence/Transferability and Lessons Library]] — transferable lesson DI-LESSON-0026.
+
+### 5.7.1 Evidence that is useful, with its boundaries
+
+| Evidence | What it supports | What it does not prove |
+|---|---|---|
+| Roblox's 2026 Replay reports horror as the seventh-most-searched query, up 24% year over year. Search analysis covers Jan 1–Oct 31, 2026 and top-search analysis uses a 1% random sample. | Horror is visible in Roblox-wide search behavior during the measured window. | Ruined Season demand, market share, likely CCU, acquisition cost or commercial success. |
+| Replay reports roughly 18 new games tried and 26 total games played per player each month across four or more genres. | A crowded choice environment makes an accurate promise and clear first session important hypotheses. | That every player behaves this way or that short sessions alone cause churn. |
+| Replay reports more than 3B monthly hours played with friends. | Co-play is a substantial platform behavior worth designing and testing. | Ruined Season party conversion, friend retention or solo viability. |
+| June 2026 Roblox discovery update and current Creator Hub docs describe PTR, first-play bounce, and D1 / D2–7 / D8–28 signals for organic Home RFY users. | A clear measurement model for organic Home acquisition and subsequent cohort behavior. | A project ranking target, a guarantee of distribution, or equivalent behavior for ads/search/friend sources. |
+| Official Forsaken and Violence District descriptions show existing survivor-versus-killer objectives, timer/escape loops and limited counterplay. | The basic 1-vs-all structure is an established category convention. | Their private satisfaction, fairness, retention, balance or current active population. |
+| The current Forsaken and Violence District page captures rendered “There are currently no running experiences.” | A dated observation about those page renders only. | A market signal, shutdown claim, or reliable activity/CCU estimate. |
+
+Roblox's Replay article was published 15 December 2026. Its headline platform-scale DAU/hour figure is footnoted as of 30 September 2026; search activity covers 1 January–31 October 2026; the 83% U.S. Gen Z socializing statement comes from a separately described survey, not the entire Roblox population. The article's AI-tool usage figure is observational and is not causal evidence of success. Preserve these source windows whenever the statistics are reused.
+
+### 5.7.2 Product hypotheses and validation
+
+**Hypothesis A — the two threat fantasies can be understood as distinct experiences.** The Forgotten Valley's environmental-disaster controller and The Hollow Forest's Warden fantasy are meaningfully different player promises. Validate comprehension and player preference separately for each mode; do not infer differentiation from the concept description alone.
+
+**Hypothesis B — first-session clarity protects the discovery promise.** The selected mode, player role, immediate objective, available counterplay and first useful action should be understandable without developer coaching. Validate the path from discovery presentation to mode selection, join, role assignment, first objective and first threat interaction.
+
+**Hypothesis C — co-play value depends on working lifecycle systems.** Party invite/join, host continuity, mixed-experience roles, disconnect/rejoin and post-match continuation must work in the actual runtime before co-play can be claimed as a product strength.
+
+**Hypothesis D — accessibility is part of readable counterplay.** Gameplay-critical threat warnings and objective information need audio-independent alternatives, readable visual cues, reduced-motion options and touch/controller parity. A competitor's flashing/audio warning is a risk signal to examine, not a style reference to copy.
+
+For future uncoached tests:
+1. Before joining, ask what the player expects from the selected mode and what role they think they may play.
+2. During the first session, observe the first wrong interpretation, stalled decision, failed interaction, threat read and self-correction.
+3. At the end of a complete match, ask what decision mattered, what felt unfair/confusing and whether they would replay the same or other mode.
+4. Analyze the two modes, player roles, party sizes, device/input and network conditions separately where the sample supports it.
+
+These are proposed methods, not completed tests. No numerical target or product requirement is created by this audit.
+
+### 5.7.3 Current measurement truth
+
+- Private Creator Analytics for Ruined Season: **not available in this review**.
+- Live acquisition source mix and RFY cohort metrics: **not measured**.
+- First-play bounce, first meaningful action and role/mode comprehension: **not measured**.
+- Mode preference, perceived fairness, co-play and rematch intent: **not measured**.
+- Retention, monetization and cohort outcomes: **not measured**.
+
+When the game is operational, preserve the RFY cohort boundary. PTR and first-play bounce refer to first-session users organically acquired from Home RFY. D1, D2–7 and D8–28 track that original acquired cohort's later behavior, even if users return through another surface. Search, ads, social/external and friend/private-server acquisition must remain distinct in the project's analytics interpretation.
+
+### 5.7.4 Build priority remains engineering-first
+
+The market evidence does not change the current P0 sequence:
+1. Close the profile lease fencing and per-user ordered persistence design.
+2. Establish one durable match/transfer/result persistence owner.
+3. Resolve departure, immutable result and disconnected-player reward delivery.
+4. Compose and fault-test the entire MatchPlace runtime lifecycle.
+5. Implement and validate a complete map/objective/gameplay vertical slice with trusted interaction adapters.
+6. Complete client/shared runtime, accessibility and device/network behavior.
+7. Instrument analytics only once event semantics and server-authoritative outcomes are defined.
+8. Conduct uncoached tests and mature cohort analysis before positioning or retention claims.
+
+**Authority:** this section is a research synthesis and validation plan. It does not alter the approved specification, set player count/role ratios, approve mechanics, authorize spending, create live monetization IDs, or approve release.
