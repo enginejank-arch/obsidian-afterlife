@@ -8,7 +8,7 @@
 
 ## 1. Executive synthesis
 
-The existing Top 50 competitor audit already covers all 50 ranked positions across Research/73–82 (44 distinct experiences because six entries repeat). Research/94 and Research/96 already provide ten-title update timelines and two ten-title creator discovery samples. This refresh adds a small dated evidence delta rather than duplicating those baselines.
+The ten archived competitor batches (Research/73–82) contain 50 title sections across the ranked positions, but seven are explicit repeat/cross-reference entries; a section-heading normalization finds 43 distinct experience names. The Top 50 file remains a baseline and collection schema, not proof of full shop/update/creator coverage. Research/94 and Research/96 already provide ten-title update timelines and two ten-title creator discovery samples. This refresh adds a small dated evidence delta rather than duplicating those baselines.
 
 Fresh first-party Roblox page snapshots show:
 - 99 Nights in the Forest updated 25 December 2026; its official description centers cooperative camp-building and survival.
