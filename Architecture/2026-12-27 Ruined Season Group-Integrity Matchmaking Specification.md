@@ -121,3 +121,8 @@ The canonical feature branch now contains:
 - A MatchArrivalService composite branch using exact per-player attempt correlation and durable MatchBackend admission.
 
 **Remaining hard blockers:** no durable global queue/allocation ledger or outbox; no MessagingService source-server dispatch worker/reconciliation; no MatchCoordinator lifecycle that closes every source lobby only after composite completion; no full MatchPlace runtime composition (existing MatchRuntimeService/RoleService/MatchService are not yet composed); no automated tests, Luau parser/type check, Studio or live multi-server verification. V1 single-lobby transfer remains unchanged.
+
+
+## OD-065 local queue implementation update — 27 December 2026
+
+The feature branch now adds explicit host queue/unqueue actions to LobbyService and WaitingRoomServer. Queue eligibility allows a single ready player to wait as a one-person group, while the existing match-start policy continues to require at least two players. Queued groups expose ordered server snapshots and can be locked only against an exact LobbyRevision; release preserves the original queue age. Any membership departure invalidates the queued group snapshot. This is only the local source-server half of reservation; the durable global queue and cross-server two-phase acknowledgement protocol remain open under #95.
