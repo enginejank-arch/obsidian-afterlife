@@ -710,7 +710,7 @@ SA-073 is corrected in the runtime source index. SA-074 is recorded as an open v
 
 - **Severity:** P1 — production-direction approval/provenance gap.
 - **Evidence:** the only tracked Bible explicitly marked approved is `Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0.md`, whose title/project identify AFTERLIFE. `03 - Architecture/Untitled 1.md` points to it and calls it foundational historical art direction. No Ruined Season-specific reissue, adoption decision or approval record was located in the reviewed authority set.
-- **Correction:** `Art/README - Art and Models.md` now states the correct status. The HUD design system, visual/audio deep dive and top-candidate curation were qualified to cite the legacy Bible as a historical reference only. Their design proposals are not thereby approved.
+- **Correction:** `Art/README - Art and Models.md` now states the correct status. The HUD design system, visual/audio deep dive, top-candidate curation, Maximum Research Swarm synthesis/review, Visual and Audio Product Specifications, Generated Asset Pack 02 and Productization Addendum were qualified to cite the legacy Bible as a historical reference only. Their design proposals are not thereby approved.
 - **Disposition:** current Ruined Season art direction remains an owner decision / approval gap. Do not claim an approved Ruined Season Art Direction Bible until the owner explicitly adopts or reissues one.
 
 ### Finding SA-077 — release-readiness and intelligence records retained stale owner-decision count
