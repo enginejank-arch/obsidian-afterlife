@@ -259,5 +259,5 @@ No numerical loudness, duration, emitter count, sample rate, compression, concur
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Cross-Modal Critical Cue Asset Kit Batch 018]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Weather Phase Visual Transition Asset Batch 022]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Warm Shelter and Cold Exterior Lighting Asset Batch 023]]
-- [[Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard]]
+- [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
