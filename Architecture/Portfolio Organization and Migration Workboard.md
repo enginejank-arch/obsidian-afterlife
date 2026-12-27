@@ -1633,3 +1633,11 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Separately classified **five preserved historical source documents** plus their legacy-source index. These intentionally remain at the historical AFTERLIFE path; they are not renamed into the current project folder.
 - Created [[Games/Legacy Project 001 Compatibility Index]] and linked it from [[Games/README - Game Portfolio]].
 - No historical source record or compatibility path was moved, overwritten or deleted.
+
+
+## Wave 57 — early numbered-folder redirect indexing — 27 December 2026
+
+- Inspected the five `Untitled*.md` records in `01 - Project Overview/`, `02 - Game Design/` and `03 - Architecture/`.
+- Confirmed they are moved-path redirects to five original historical documents now preserved under `Games/Project 001 - AFTERLIFE/Legacy/`; they are not current specifications.
+- Updated each folder README to expose its local redirect paths while retaining links to the historical source records and current authorities.
+- No historical source content was moved, rewritten or deleted.
