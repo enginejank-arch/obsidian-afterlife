@@ -90,7 +90,7 @@ Canonical vault source branch: `codex/rs-od065-canonical-source-sync-v3`. The cu
 - MatchmakingPolicy deterministic best-fit whole-group packing and MatchmakingQueueRepository durable Q_GLOBAL reservation/dispatch/unlock ledger.
 - Studio contract test sources and a separate `test.project.json`.
 
-**Party limitation:** the current queue adapter snapshots the entire social lobby as one indivisible group. It does not yet model 2/3-player party subgroups inside a shared 1–24 lobby. This is a pre-public-matchmaking blocker under OD-067, not a change to the approved party-integrity requirement.
+**Party boundary:** PartyService now models 2–3-member Survivor-only parties and independent solo groups inside a shared 1–24 lobby. The durable global worker and queue orchestration are not yet composed, so no public queue action is exposed.
 
 ## Outfitter & Exchange source synchronization — 27 December 2026
 
@@ -101,3 +101,10 @@ Commerce remains disabled. No real product/pass IDs or grants are approved. No S
 See [[Games/Project 001 - Ruined Season/Source Code/Matchmaking Implementation Status]], [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] and the current source handoff PRs:
 - https://github.com/enginejank-arch/Afterlife/pull/10
 - https://github.com/enginejank-arch/obsidian-afterlife/pull/102
+
+
+## Party and role eligibility source additions
+
+`PartyService.lua` now owns party creation/invites/joins/leaves, 2–3-member party generation, solo queue groups, party-specific queue snapshots and group lock/unlock fencing. The social LobbyService remains a separate 1–24 gathering space. WaitingRoomServer exposes party management actions, but queue actions are withheld until the durable worker is implemented. MatchmakingPolicy and MatchmakingQueueRepository preserve Party/Solo kind, group generation/revision and SurvivorOnly/ControllerOrSurvivor eligibility. MatchService/RoleService enforce that parties cannot supply the Threat Controller.
+
+The legacy whole-lobby `StartLobby` action is blocked with `PartyQueueRequired`. Every V1 map remains `RuntimeReady=false`; party queue admission, MapLoader, ObjectiveService, MatchBackend and MatchService fail closed until the map has authored runtime assets.
