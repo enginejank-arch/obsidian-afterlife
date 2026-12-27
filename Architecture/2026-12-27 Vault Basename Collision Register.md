@@ -1,6 +1,6 @@
 # Vault Basename Collision Register — 27 December 2026
 
-**Snapshot:** `main` at `62eaea75328c137567b4a49637e4921fb0cad4a4`  
+**Snapshot:** `main` at `0587cf6618a164c5e2213b592144c1cee1fef2d3`  
 **Scope:** canonical root-level tracked files only; nested historical mirror excluded.  
 **Status:** inventory complete for this snapshot; collision cleanup deferred pending backlinks and compatibility review.
 
@@ -8,8 +8,8 @@
 
 - Root-level files: 666.
 - Distinct extensionless basenames: 655.
-- Basename collision groups: 10.
-- Files in collision groups: 21.
+- Basename collision groups: 11.
+- Files in collision groups: 25.
 - These are filename collisions, not proof of duplicate content. Most are intentional legacy/compatibility paths or same-named documents in separate project scopes.
 - Obsidian links to these subjects must be path-qualified. Do not rely on basename-only links while a collision exists.
 
@@ -27,6 +27,8 @@
 | `README - Project 001` | `Games/Project 001 - AFTERLIFE/README - Project 001.md`<br>`Games/Project 001 - Ruined Season/README - Project 001.md` | Path-qualified links required; preserve current and legacy paths until backlink audit. |
 | `Untitled` | `01 - Project Overview/Untitled.md`<br>`02 - Game Design/Untitled.md`<br>`03 - Architecture/Untitled.md` | Path-qualified links required; preserve current and legacy paths until backlink audit. |
 | `Untitled 1` | `02 - Game Design/Untitled 1.md`<br>`03 - Architecture/Untitled 1.md` | Path-qualified links required; preserve current and legacy paths until backlink audit. |
+
+| `Legacy Compatibility Index` | `Architecture/Legacy Compatibility Index.md`<br>`API Contracts/Legacy Compatibility Index.md`<br>`Products/Legacy Compatibility Index.md`<br>`Products/Generated Asset Packs/Legacy Compatibility Index.md` | Domain-specific indexes; retain path-qualified links. |
 
 ## Resolution policy
 
