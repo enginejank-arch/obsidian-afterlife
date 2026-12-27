@@ -354,6 +354,7 @@ function CompositeMatchTransfer.RecordArrival(record: any, matchId: string, grou
 		if player.PlayerTransferAttemptId == transferAttemptId then return true, record, "AlreadyApplied" end
 		return false, nil, "ArrivalAttemptConflict"
 	end
+	if player.State == "FailedDefinitive" then return false, nil, "AttemptAlreadyFailed" end
 	if player.PlayerTransferAttemptId ~= transferAttemptId then return false, nil, "StaleTransferAttempt" end
 	player.State = "ArrivalVerified"
 	player.ArrivalAt = now
@@ -398,6 +399,7 @@ function CompositeMatchTransfer.RecordDefinitiveFailure(record: any, groupId: st
 	if player == nil or player.GroupId ~= groupId then return false, nil, "RosterMismatch" end
 	if player.State == "ArrivalVerified" then return true, record, "ArrivalWins" end
 	if player.PlayerTransferAttemptId ~= transferAttemptId then return false, nil, "StaleTransferAttempt" end
+	if player.State == "FailedDefinitive" then return true, record, "AlreadyApplied" end
 	player.State = "FailedDefinitive"
 	nextRecord.State = deriveMatchState(nextRecord)
 	nextRecord.RecordRevision += 1
