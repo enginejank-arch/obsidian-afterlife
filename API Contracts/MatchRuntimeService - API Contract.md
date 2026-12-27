@@ -151,3 +151,10 @@ Required contract alignment:
 - Match activation occurs only after durable roster, all profile leases, map provenance and every required service readiness acknowledgement agree on MatchId/context revision.
 
 Do not choose partial-roster policy, retry budgets or abort deadlines without owner approval. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+
+## Owner-approved roster, disconnect/rejoin and shutdown policy — OD-005/018/019/022/023/060/064 — 27 December 2026
+
+The owner-approved boundaries require preservation of the exact locked roster (no silent reduced-roster continuation), the 1+1 minimum on every V1 map and scale-up beyond it. A Threat Controller disconnect receives a grace period followed by explicit forfeit if not returned; no automatic AI replacement is allowed in V1. Survivor rejoin requires fresh server-verified MatchReconnect and a valid profile lease; terminal outcomes cannot be reversed. Shutdown is coordinated by the single ShutdownCoordinator with bounded/configurable drain budgets.
+
+The source still lacks lifecycle generation fencing, pre-start roster-loss handling, durable abort/result/return obligations, post-yield revalidation and ordered shutdown integration. Exact pre-Active abort state transition, reconnect/grace durations and numeric retry/drain budgets remain to be reconciled. No source implementation or verification is implied.
