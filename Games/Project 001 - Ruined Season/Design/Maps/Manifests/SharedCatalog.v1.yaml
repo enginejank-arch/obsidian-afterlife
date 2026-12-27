@@ -273,9 +273,6 @@ additionalItemDefinitions:
   - itemId: ITEM_EMERGENCY_LIGHT_KIT
     category: BuildableKit
     status: candidate
-  - itemId: ITEM_DECOY_EMITTER_KIT
-    category: BuildableKit
-    status: candidate
   - itemId: ITEM_HEAT_SHIELD_KIT
     category: BuildableKit
     status: proposed
@@ -319,3 +316,34 @@ additionalRecipeDefinitions:
     outputItemId: ITEM_REINFORCED_SHELTER_KIT
     inputs: TBD
     status: candidate
+
+controllerArchetypes:
+  - archetypeId: WARDEN
+    pillar: MonsterSurvival
+    controllerMode: embodied-hunter
+    mapId: HollowForest
+    status: candidate
+  - archetypeId: BELLMAN
+    pillar: MonsterSurvival
+    controllerMode: embodied-hunter
+    mapId: RookeryFairgrounds
+    status: proposed
+  - archetypeId: BREAKER
+    pillar: MonsterSurvival
+    controllerMode: embodied-hunter
+    mapId: AshglassFoundry
+    status: proposed
+  - archetypeId: TEMPEST
+    pillar: DisasterSurvival
+    controllerMode: environment-controller
+    mapId: ForgottenValley
+    requiresEmbodiedCharacter: false
+    effectOwner: MapHazardService
+    status: candidate
+  - archetypeId: WILDFIRE
+    pillar: DisasterSurvival
+    controllerMode: environment-controller
+    mapId: CinderlineRidge
+    requiresEmbodiedCharacter: false
+    effectOwner: MapHazardService
+    status: proposed
