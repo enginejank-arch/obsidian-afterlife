@@ -20,7 +20,7 @@ The Obsidian vault is the single source of truth. Edit canonical code here first
 - Source branch: `main`.
 - Source commit: `c3ead1ce57277879550c4d96e1f05c16aef8cee3`.
 - Imported baseline: 57 Lua/Luau files plus four supporting files.
-- Runtime files: 22 (after the Phase A MatchRecordRepository addition).
+- Runtime files: 25 (after the Phase A MatchRecordRepository and OD-065 queue/catalog additions).
 - Prototype files: 36.
 - All 57 imported code files and three JSON metadata files matched their original Git blob hashes before the rename pass. The original README is also preserved and hash-matched.
 - The subsequent Ruined Season rename is recorded as a separate vault commit; it does not alter the historical import baseline.
@@ -79,3 +79,16 @@ A draft source implementation is under review in the derived GitHub repository:
 The increment adds `MapCatalog.lua` for the OD-063 five-map roster and routes RoleService threat-role resolution, MapVoteService map validation/tallies, and MapLoader's map-ID admission through that registry. The catalog explicitly marks every map `RuntimeReady = false`.
 
 This is only the first source foundation increment. It does not create map geometry/assets, three missing design manifests, threat ability systems, the Disaster Controller interface, the versioned manifest compiler, trusted objective interactions, or MatchPlace composition. MapLoader still has its legacy physical ThreatSpawn template requirement and is not yet compatible with the approved environmental-system controller mode. The upstream P0 profile/results/return/composition dependencies remain open. Static source inspection only; no Luau parser, automated tests, Roblox Studio or live runtime verification was performed. Do not mark any map complete or runtime-ready.
+
+
+## OD-065/066 source implementation tranche — 27 December 2026
+
+The canonical vault source branch `codex/rs-od065-canonical-source-sync-v2` now contains the synchronized source implementation tranche corresponding to [Afterlife source PR #8](https://github.com/enginejank-arch/Afterlife/pull/8).
+
+- The five V1 MapIds now share `MapCatalog`; all entries explicitly remain `RuntimeReady=false`.
+- Social Waiting Room capacity is 1–24, separate from 2–12 match capacity and the 30-second matchmaking fill policy.
+- `LobbyService` now has local whole-group queue snapshots, revision-fenced group locks and unlock recovery methods.
+- `MatchmakingPolicy` and `MatchmakingQueueRepository` add deterministic group packing and a durable two-phase reservation/outbox foundation.
+- Two Studio contract test suites and `test.project.json` are included.
+
+**Status:** source implementation is partial and not yet operational end-to-end. The MessagingService worker, existing-Forming fill, composite `M_<MatchId>` writer, MatchBackend V2 group dispatch, WaitingRoomServer/client queue wiring and MatchPlace integration remain open. Tests are authored but not executed. No Luau parser, Roblox Studio, multi-server, publish or live runtime verification is claimed.
