@@ -486,7 +486,7 @@ MatchService must not wait for profile balance application before result durabil
 
 ## MatchPlace constructor and policy-shape source reconciliation — proposed revision 1.6
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level result/return/disconnect policy approved under OD-012–017/022/023/060/064; exact tuple and parameter reconciliation remains open.
 
 Current source MatchService.new requires Players, Config, RoleService, MapLoader, ObjectiveService, RewardService and a DisconnectPolicy function. Later contract revisions describe versioned DisconnectPolicy and SurvivorVictoryPolicy objects. The function and object shapes are incompatible and must not be mixed or silently adapted.
 
@@ -501,7 +501,7 @@ Current source ResolveMatch calls legacy RewardService.AwardMatchRewards with a 
 
 ## Immutable result finalization source reconciliation — proposed revision 1.7
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level result/return/disconnect policy approved under OD-012–017/022/023/060/064; exact tuple and parameter reconciliation remains open.
 
 Current source ResolveMatch calls legacy AwardMatchRewards before committing Outcome/Results. The target contract is:
 - Freeze one terminal candidate and locked roster revision.
@@ -520,7 +520,7 @@ See [[../Architecture/2026-12-26 P0-E Exact Result Finalization and Return Trans
 
 ## Canonical participant outcome and policy input — proposed revision 1.8
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level result/return/disconnect policy approved under OD-012–017/022/023/060/064; exact tuple and parameter reconciliation remains open.
 
 MatchService must consume SurvivorStateService.GetOutcomeSnapshot as the canonical roster participant state. It must not maintain a duplicate ActiveSurvivorCount or infer all survivor escapes from ObjectiveService.FinalEscapeComplete.
 
@@ -575,13 +575,13 @@ Target V1 contract: commit one immutable result and versioned reward plan throug
 
 ### Owner-pending policies
 
-Threat disconnect outcome, survivor disconnect/reconnect grace, AI fallback, interrupted-match classification, participant reward eligibility, result retention and return retry policy remain Pending. This contract does not choose those values or policies.
+OD-022 approves Threat Controller grace followed by explicit forfeit with no automatic AI replacement. OD-023 approves fresh server-verified Survivor MatchReconnect under a valid profile lease and forbids reversal of terminal outcomes. OD-012–017 approve durable reward/result/return ownership and independent per-player returns. Interrupted-match classification, exact reward eligibility/amounts, result retention, fallback destination and numeric retry/grace values remain unspecified.
 
 ### Required dependency order
 
 MatchPlaceBootstrap must construct and subscribe the profile-session, reward-dispatch and runtime lifecycle consumers before MatchArrivalService starts. MatchService may initialize only after verified roster admission, profile readiness and a validated immutable map/content context. Result persistence and return transport are separate dependencies, not responsibilities inferred from this module's current timer phases.
 
-**Status:** Source behavior documented; target V1 integration and owner approvals remain pending. No source code or tests changed.
+**Status:** Source behavior documented; high-level policy approved under OD-012–017/022/023/060/064. Target V1 integration, exact tuple/parameter reconciliation and verification remain outstanding. No source code or tests changed.
 
 
 ## Owner-approved result, return and participant policy — OD-012–OD-017, OD-022/023, OD-060/064 — 27 December 2026
