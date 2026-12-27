@@ -311,6 +311,6 @@ Still open are exact required/optional service lists per map, concrete policy in
 
 ## Source implementation progress — 27 December 2026
 
-A first MatchRuntimeService source change is now present on `codex/rs-matchmaking-matchplace-implementation-v2`: pre-start departures are tracked, a frozen roster is invalidated if a member departs or is absent, and the runtime blocks initialization/Active rather than waiting indefinitely or silently shrinking the roster. A departure during a yielding initialization is checked again before StartMatch; partial MatchService state is destroyed if the roster has become invalid. The service exposes a `RosterInvalidated` event and `GetStartupStatus()` for the future abort/return owner.
+A first MatchRuntimeService source change is now present on `codex/rs-matchmaking-matchplace-implementation-v3`: pre-start departures are tracked, a frozen roster is invalidated if a member departs or is absent, and the runtime blocks initialization/Active rather than waiting indefinitely or silently shrinking the roster. A departure during a yielding initialization is checked again before StartMatch; partial MatchService state is destroyed if the roster has become invalid. The service exposes a `RosterInvalidated` event and `GetStartupStatus()` for the future abort/return owner.
 
 The MatchPlace bootstrap is still not wired to MatchRuntimeService or the gameplay graph. No durable abort/return implementation, policy approval, tests, Studio execution or runtime verification has occurred. This does not close P0-D.
