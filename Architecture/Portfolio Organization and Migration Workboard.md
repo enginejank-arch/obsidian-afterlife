@@ -1530,3 +1530,16 @@ No tracked license/notice/credits manifest filename was found in the canonical r
 
 ### Wave 35 — semantic audit navigation repair — 27 December 2026
 The semantic authority audit's eight unresolved wiki-link occurrences across seven obsolete targets, plus a stale workboard alias, were corrected to current canonical destinations. The audit now passes 20/20 exact wiki-link path checks.
+
+
+## Wave 47 — current tree inventory and navigation correction — 27 December 2026
+
+- Re-read the canonical root tree at `cfc301765c2046011e96d36a306b93ce455be417`.
+- Current tree: **1,093 tree entries**, comprising **1,020 blobs** and 73 tree/directory entries. Blob split: **663 root-level files** and **357 files in the nested `obsidian-afterlife/` mirror**; the nested mirror contains 26 directory entries.
+- Root Markdown corpus: **565 files**.
+- Rechecked nested/root mirror path coverage: **357/357** nested files have a root counterpart; **3** raw blob matches and **354** raw blob differences. Existing 357-pair ledger remains the correct file-pair count. No files were moved, overwritten, archived or deleted.
+- Root-level exact Markdown blob-SHA scan found one exact duplicate-content pair: `AFTERLIFE - Repository Review and Continuation Plan 2026-12-26.md` and `AFTERLIFE_-_Repository_Review_and_Continuation_Plan_2026-12-26.md`. Both are retained pending backlink/provenance classification; exact equality alone does not authorize deletion.
+- Corrected the canonical Vault Home reading order to remove a repeated lifecycle-register entry.
+- Updated the Vault Home and Portfolio Dashboard inventory snapshots and added a dated organization closure audit.
+- **Not completed by this wave:** whole-corpus wiki-link/Markdown-link/embed/attachment validation, semantic duplicate review, metadata/YAML audit, asset/rights audit, research claim audit, complete index-coverage recheck, and local Obsidian-native inventory/sync verification.
+- This is a repository-tree and navigation correction only. It does not claim the complete vault is organized or the live Obsidian application is verified.

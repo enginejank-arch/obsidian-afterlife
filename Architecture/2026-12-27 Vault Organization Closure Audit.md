@@ -1,0 +1,99 @@
+# Vault Organization Closure Audit — 27 December 2026
+
+**Status:** Active; structural baseline refreshed and one navigation defect corrected. **Vault organization is not yet certified complete.**
+**Authority:** canonical root of `enginejank-arch/obsidian-afterlife`, branch `main`.
+**Verified commit:** `cfc301765c2046011e96d36a306b93ce455be417`.
+**Scope limitation:** GitHub-backed tracked tree only. Local Obsidian application state, ignored files, attachments excluded from Git, canvases, plugin configuration and sync exclusions were not inspected.
+
+## 1. Current tracked inventory
+
+| Measure | Verified value |
+|---|---:|
+| Recursive tree entries | 1,093 |
+| Blob/file entries | 1,020 |
+| Root-level files | 663 |
+| Nested `obsidian-afterlife/` files | 357 |
+| Nested directory entries | 26 |
+| Root-level Markdown files | 565 |
+| Root-level Lua files | 38 |
+| Root-level Luau files | 19 |
+| Root-level JSON files | 3 |
+| Root-level SVG files | 38 |
+| Root-level files without an extension | 47 |
+
+The tree contains 73 directory entries in total. Counts describe this exact commit and will change as the vault changes.
+
+## 2. Root/nested mirror reconciliation
+
+- Root is the designated canonical representation; `obsidian-afterlife/` remains a preserved, non-authoritative historical mirror.
+- All **357/357** nested file paths have a root-level counterpart.
+- **3** pairs have identical raw blob hashes; **354** have different raw hashes.
+- The 354 differing pairs have recorded dispositions in [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]]. A raw hash difference is not itself proof of semantic conflict.
+- No nested file was deleted, moved, overwritten or automatically merged.
+- The mirror is not to be removed until a separate archive decision and backlink/sync review are complete.
+
+## 3. Duplicate-content check
+
+A root-level Markdown blob-SHA comparison found one exact duplicate-content group:
+
+- `AFTERLIFE - Repository Review and Continuation Plan 2026-12-26.md`
+- `AFTERLIFE_-_Repository_Review_and_Continuation_Plan_2026-12-26.md`
+
+Both remain preserved. Before either is redirected or removed, inspect its link/backlink use, determine whether one is a compatibility artifact or historical snapshot, and record the disposition. Exact equality does not establish that either path is unused.
+
+The existing [[Architecture/Pure Obsidian Vault Intelligence Memory ObsidianMultiSync Snapshot Reconciliation]] already classifies the underscore-named file as an exact-blob alias/snapshot to preserve. The similarly named hyphenated file is the content-bearing root record. Preserve both paths; do not delete either. The older underscore path remains available for compatibility/provenance. This check detects byte-identical Markdown files only. It does not detect semantic duplicates, duplicate attachments, or equivalent content with different frontmatter/formatting.
+
+## 4. Navigation correction completed
+
+The canonical [[00 - Vault Home]] reading order listed the canonicalization/lifecycle register twice. The duplicate entry was removed and the sequence renumbered. No destination or substantive document was removed.
+
+## 5. Structural assessment
+
+| Domain | Current assessment | Remaining evidence needed |
+|---|---|---|
+| Portfolio / game hierarchy | Established | Verify all domain indexes still cover the current corpus |
+| Canonical naming | Substantially migrated | Review remaining legacy names and classify each as provenance, compatibility, or stale active content |
+| Root/nested mirror | Path-complete and disposition ledger exists | No merge/deletion until all historical provenance and backlinks are checked |
+| Duplicate content | One exact duplicate pair detected | Semantic duplicate and attachment review |
+| Vault Home | Reading-order duplication corrected | Full link/anchor/embed validation |
+| Dashboard / workboard | Updated with current inventory | Cross-check all linked registers and dates |
+| Research / architecture / contracts | Domain indexes exist | Full corpus index-coverage and semantic authority review |
+| Assets / products | Lifecycle distinctions documented | Verify binaries, licenses, provenance, import and runtime states |
+| Source code | Canonical project source folder exists | Reconcile complete live vault and runtime/QA inventory; GitHub visibility alone is insufficient |
+| Local Obsidian state | Unknown | Direct local-vault, ignored-file, canvas, plugin and sync verification |
+
+## 6. Remaining closure work — ordered
+
+### P0 — Complete the structural inventory
+1. Reconcile all 565 root Markdown files against canonical domain indexes; identify unindexed files and stale index entries.
+2. Run a fresh whole-root Obsidian wiki-link scan, including aliases, headings and block anchors.
+3. Run a fresh ordinary Markdown local-path and embed scan for images, PDFs, audio, video and attachments.
+4. Validate YAML frontmatter, JSON manifests, templates, file/folder naming and case-sensitive path consistency.
+5. Inspect the exact duplicate pair and classify without deleting.
+
+### P1 — Semantic organization
+6. Review likely duplicate/overlapping authorities by subject, not just filename.
+7. Confirm every active subject has one canonical authority and that historical/proposal documents point to it.
+8. Check all legacy AFTERLIFE names and underscore-era root snapshots for correct lifecycle labels and compatibility destinations.
+9. Reconcile Research, Architecture, API Contracts, Products, Art, Audio, Design, Code and each registered game's index against actual content.
+10. Check attachment references, asset provenance, licensing and lifecycle status without recreating or overwriting assets.
+
+### P2 — Operational vault verification
+11. Inspect the actual Obsidian vault, including `.obsidian`, plugins, canvases, attachments and ignored files, when direct access is available.
+12. Verify the configured Git sync target and conflict policy from the live vault.
+13. Perform a final clean-tree scan and publish a dated closure report with counts, exceptions, evidence and remaining owner decisions.
+
+## 7. Preservation and authority constraints
+
+- Do not delete ideas, rejected decisions, historical evidence, unique research, source code or assets to improve appearance.
+- Do not treat the nested mirror as current authority or silently discard it.
+- Do not globally rename persistent identifiers, runtime paths, DataStore keys, asset IDs or historical repository references.
+- Do not promote proposals into owner-approved policy.
+- Do not claim local Obsidian completion from GitHub repository activity.
+- Record every future migration with source path, destination, reason, backlink impact, content-preservation evidence and validation result.
+
+## 8. Current disposition
+
+**Completed in this pass:** refreshed tracked inventory; verified 357/357 mirror path counterparts and existing pair dispositions; identified one exact duplicate-content pair for review; corrected the duplicate Vault Home reading-order entry; updated dashboard and workboard; created this audit record.
+
+**Still open:** all remaining P0–P2 closure work above. No files were deleted or moved in this pass.

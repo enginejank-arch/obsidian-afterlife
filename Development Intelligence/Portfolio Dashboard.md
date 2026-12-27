@@ -2,7 +2,7 @@
 
 > **Portfolio source of truth:** [[00 - Vault Home]] · [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]]  
 > **Project 001:** Ruined Season · [[Games/Project 001 - Ruined Season/README - Project 001]]  
-> **Last structural review:** 2026-12-26
+> **Last structural review:** 2026-12-27
 
 ## 1. Portfolio identity
 
@@ -41,7 +41,7 @@ The vault source folder contains runtime code and a separate prototype library. 
 
 ## 4. Vault organization and integrity
 
-**Current status:** the root-level vault representation is the current working authority, as directed by the owner. The nested `obsidian-afterlife/` copy is preserved as a non-authoritative historical mirror. All 357 file pairs have recorded dispositions; no mirror content is deleted, moved or overwritten. The full vault audit remains open for root-wide link/embed/metadata/asset validation, research claim verification, API/source crosswalks, transferability review and local Obsidian inventory. See the current continuation note at the end of this dashboard and [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
+**Current status:** the root-level vault representation is the current working authority, as directed by the owner. The nested `obsidian-afterlife/` copy is preserved as a non-authoritative historical mirror. All 357 file pairs have recorded dispositions; no mirror content is deleted, moved or overwritten. The full vault audit remains open for root-wide link/embed/metadata/asset validation, research claim verification, API/source crosswalks, transferability review and local Obsidian inventory. At `cfc301765c2046011e96d36a306b93ce455be417`, the tracked tree contains 1,020 blobs: 663 root-level and 357 nested-mirror files, plus 26 nested directory entries. All 357 mirror file paths have root counterparts (3 exact blob matches; 354 different blobs). The root contains 565 Markdown files. See [[Architecture/2026-12-27 Vault Organization Closure Audit]], the current continuation note and [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
 
 - **Source authority:** canonical Ruined Season runtime and prototype code lives inside [[Games/Project 001 - Ruined Season/Source Code/README]]. The external `enginejank-arch/Afterlife` repository is the historical import baseline, not the current code authority.
 - **Portfolio boundary:** Ruined Season owns its game-specific requirements and implementation. Development Intelligence owns cross-project methods, lessons and patterns. Future games must adopt, adapt or decline each candidate rather than inherit Ruined Season's design by default.

@@ -9,20 +9,20 @@
 **Model:** one portfolio, shared systems, independently scoped games.
 
 ## Read in order
-0. [[Development Intelligence/README - Development Intelligence]] — portfolio-wide learning and knowledge authority.
-1. [[Development Intelligence/Official Project Rename and Development Intelligence Policy]]
-2. [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]]
-3. [[Development Intelligence/Portfolio Dashboard]]
-4. [[Development Intelligence/Portfolio Knowledge Map]] · [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]]
-5. [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]]
-6. [[Games/README - Game Portfolio]]
-7. [[Shared Systems/README - Shared Systems Registry]]
-8. [[Games/Project 001 - Ruined Season/README - Project 001]] — canonical project folder
-9. [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
-10. [[Development Intelligence/Creative Production and Code Index]]
-11. [[Research/00 - Deep Research Navigation]]
-12. [[Always follow this rule no matter what]]
-13. [[Templates/README - Templates]]
+1. [[Development Intelligence/README - Development Intelligence]] — portfolio-wide learning and knowledge authority.
+2. [[Development Intelligence/Official Project Rename and Development Intelligence Policy]]
+3. [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]]
+4. [[Development Intelligence/Portfolio Dashboard]]
+5. [[Development Intelligence/Portfolio Knowledge Map]]
+6. [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]]
+7. [[Games/README - Game Portfolio]]
+8. [[Shared Systems/README - Shared Systems Registry]]
+9. [[Games/Project 001 - Ruined Season/README - Project 001]] — canonical project folder
+10. [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
+11. [[Development Intelligence/Creative Production and Code Index]]
+12. [[Research/00 - Deep Research Navigation]]
+13. [[Always follow this rule no matter what]]
+14. [[Templates/README - Templates]]
 
 ## Navigate by purpose
 
