@@ -30,3 +30,10 @@ Every gameplay-relevant cue needs a semantic event ID, intent, priority, cooldow
 Concept → authored cue specification → recorded/created asset → mix and accessibility review → imported asset → runtime event integration → verified playback. A written cue brief is not a recording or runtime implementation.
 
 Related: [[Development Intelligence/Creative Production and Code Index]] · [[Research/00 - Research Library Index]] · [[Products/README - Products]]
+
+
+## Legacy compatibility path
+
+- [[Audio/AFTERLIFE Audio Controller Prototype Review]] → [[Audio/Ruined Season Audio Controller Prototype Review]]
+
+The old path is a compatibility redirect. The canonical review is the Ruined Season document above; it remains a prototype/source review, not proof of a production audio runtime.

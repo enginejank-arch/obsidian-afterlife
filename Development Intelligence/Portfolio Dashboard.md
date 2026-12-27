@@ -552,3 +552,8 @@ The Architecture folder index now links its current architecture authorities and
 ## Design organization status — 27 December 2026
 
 The root `Design/` folder now has its own index, separating the historical broad HUD proposal from the current Client Experience index and screen-state authorities. See [[Design/README - Design Index]].
+
+
+## Domain navigation reconciliation — 27 December 2026
+
+Art, Audio and Development Intelligence domain indexes now expose their current legacy redirects and governance records. The mixed-scope Art material library remains intentionally deferred pending owner classification.

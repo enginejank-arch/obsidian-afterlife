@@ -1641,3 +1641,13 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Confirmed they are moved-path redirects to five original historical documents now preserved under `Games/Project 001 - AFTERLIFE/Legacy/`; they are not current specifications.
 - Updated each folder README to expose its local redirect paths while retaining links to the historical source records and current authorities.
 - No historical source content was moved, rewritten or deleted.
+
+
+## Wave 58 — Art, Audio and Development Intelligence navigation reconciliation — 27 December 2026
+
+- Identified three Art legacy redirects and one Audio legacy redirect that were not exposed by their domain READMEs.
+- Updated the Art README with all three former-path → canonical-path pairs.
+- Preserved the mixed-scope `Art/AFTERLIFE Shared Material Surface and Damage-State Library.md` as a non-redirect, owner-classification-pending record.
+- Updated the Audio README with its former-path redirect.
+- Updated the Development Intelligence README to surface four governance/audit documents and the current deep-research continuation.
+- No art/audio source, design authority, owner decision, rights status or runtime implementation was changed.
