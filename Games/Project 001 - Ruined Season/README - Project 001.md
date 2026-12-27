@@ -12,8 +12,8 @@ This is the canonical landing page for Ruined Season. The game is one independen
 
 ## Read in order
 1. [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
-2. [[AFTERLIFE - Project Dashboard]] (legacy filename; current project identity is Ruined Season)
-3. [[AFTERLIFE - Unified Knowledge Map]] (legacy filename; portfolio map)
+2. [[Development Intelligence/Portfolio Dashboard]] (legacy filename; current project identity is Ruined Season)
+3. [[Development Intelligence/Portfolio Knowledge Map]] (legacy filename; portfolio map)
 4. [[02 - Game Design/README - Game Design]]
 5. [[Architecture/README - Architecture]]
 6. [[API Contracts/README - API Contracts]]
