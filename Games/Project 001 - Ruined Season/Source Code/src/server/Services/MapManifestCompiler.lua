@@ -21,6 +21,7 @@ local VERSION_FIELDS = table.freeze({
 	"ShelterRegionSetVersion",
 	"ThreatAbilityCatalogVersion",
 	"AccessibilityProfileVersion",
+	"MatchConfigVersion",
 })
 
 local OBJECTIVE_TYPES = table.freeze({
