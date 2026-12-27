@@ -64,7 +64,7 @@ Validation must reject:
 - Unknown fields.
 - Invalid data types.
 - Fractional capacities.
-- Capacities below 2 or above the owner-approved social lobby maximum.
+- Capacities below 1 or above the owner-approved social lobby maximum.
 - Unsupported privacy values.
 - Malformed settings tables.
 
@@ -196,7 +196,7 @@ Before approval, test:
 
 - Capacity 2: accepted.
 - Capacity 10: accepted (provisional).
-- Capacity 12: accepted (provisional ceiling).
+- Capacity 12: accepted (within the owner-approved 1–24 social lobby range).
 - Capacity 1: rejected.
 - Capacity 13: rejected.
 - Fractional capacity: rejected.
@@ -241,7 +241,7 @@ MultiplayerConfig currently marks ReadinessPolicyStatus="Provisional". The imple
 
 ## OD-065 queue-versus-start source update — 27 December 2026
 
-LobbyPolicy now distinguishes `CanQueue(lobby, readinessPolicy, allowQueued?)` from `CanStart(lobby, readinessPolicy, allowQueued?)`. Queue eligibility permits one ready, connected player with a selected map; match start continues to enforce the shared two-player minimum. The `Queued` lifecycle state is recognized. The preferred size and maximum remain provisional; no additional population ceiling is approved.
+LobbyPolicy now distinguishes `CanQueue(lobby, readinessPolicy, allowQueued?)` from `CanStart(lobby, readinessPolicy, allowQueued?)`. Queue eligibility permits one ready, connected player with a selected map; match start continues to enforce the shared two-player minimum. The `Queued` lifecycle state is recognized. The preferred matchmaking target remains provisional; the permanent 12-player match maximum and one-controller composition are owner-approved under OD-060.
 
 
 ## OD-065 queue eligibility source update — 27 December 2026
@@ -258,7 +258,12 @@ Both CanQueue and CanStart now fail closed on malformed Members tables or invali
 
 - Lobby capacity validation: 1–24 players.
 - Queue eligibility: 1–24 ready/connected members; a solo player may wait but cannot start a match alone.
-- Match start: minimum 2 and no more than the current provisional match maximum (12).
+- Match start: minimum 2 and no more than the permanent owner-approved match maximum (12).
 - A queued group larger than match maximum remains intact and is deferred; local group reservation rejects it with GroupExceedsMatchMaximum.
 
 This separates social staging from match admission. The 12-player ceiling is provisional, not a permanent product decision.
+
+
+## OD-060 owner composition amendment — 27 December 2026
+
+The permanent standard V1 match maximum is 12 total players. Every standard match has exactly one human Threat Controller and 1–11 Survivors. Additional human Threat Controllers are not supported in this standard composition. The preferred matchmaking population remains provisional and must never delay a valid 1 Survivor + 1 Threat Controller start. Social lobby capacity remains independently 1–24.
