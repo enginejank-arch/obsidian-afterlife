@@ -25,6 +25,7 @@
 - Immutable reserved-server destination binding; once set, the destination cannot be replaced.
 - Durable per-source-server outbox entries for every selected party.
 - Arrival ledger keyed by user ID; each arrival must match reservation, MatchId, reserved server identity, ticket and source server.
+- `CompleteReservation` marks a fully Arrived reservation Completed only after a durable result commit ID is supplied. Completion is idempotent and unlocks those users for a new queue ticket, preserving direct Results-to-Requeue.
 - A party outbox is completed only when every member of that ticket has been durably admitted. The reservation reaches Arrived only when the full frozen roster is admitted.
 - Rollback remains limited to pre-dispatch Reserved records. A reservation with a destination is not silently rolled back or requeued.
 
@@ -101,6 +102,7 @@ Tests/build:
 | Source server dies | Durable reservation/outbox remain. If every not-yet-arrived party member reconvenes in one new source server, a fenced worker rebinds the outbox to that JobId and marks it as a recovery dispatch; the new server validates the frozen ticket and dispatches without the old in-memory lobby. If members are split across multiple new servers, the party remains pending; cross-server party reconstitution is still open. |
 | MatchPlace DataStore read/write fails | Admission returns Pending and retries; no unverified player enters gameplay |
 | Duplicate arrival | Durable arrival write is idempotent; completed party acknowledgement is replay-safe |
+| Match result committed | MatchService/result lifecycle must call CompleteReservation with the durable result commit ID; only then can the roster be queued again |
 
 ## Automated and runtime verification
 
@@ -121,7 +123,8 @@ Evidence: [Canonical workflow run](https://github.com/enginejank-arch/obsidian-a
 1. Execute the deterministic contract suite in Roblox Studio in addition to the already-green Luau VM suite.
 2. Run multi-server tests with live DataStore, MessagingService and TeleportService, including duplicate messages, publish outage, TeleportInitFailed, partial arrival, source server shutdown and worker takeover.
 4. Implement multi-server source-party reconstitution for members who reconnect to different new source servers.
-5. Compose the MatchPlace RosterCompleted consumer and full profile-readiness/gameplay startup graph. The reservation-to-MatchService record adapter and frozen-role application are implemented, but MatchPlaceBootstrap still does not construct MatchRuntimeService, MatchService, MapLoader, ObjectiveService or full gameplay services. RewardPolicy/DisconnectPolicy approvals and runtime map templates are still missing.
+5. Connect the durable MatchService result-commit event to CompleteReservation so direct Results-to-Requeue is live; the repository method is implemented but the result lifecycle is not wired.
+6. Compose the MatchPlace RosterCompleted consumer and full profile-readiness/gameplay startup graph. The reservation-to-MatchService record adapter and frozen-role application are implemented, but MatchPlaceBootstrap still does not construct MatchRuntimeService, MatchService, MapLoader, ObjectiveService or full gameplay services. RewardPolicy/DisconnectPolicy approvals and runtime map templates are still missing.
 6. Never split or silently shrink parties whose source server no longer exists; all-member reconvening recovery is implemented, cross-server reconvening remains open.
 7. Extend queue IDs and threat-role mappings to all five approved V1 map/threat pairs only when their runtime map manifests and controllers are ready; the current MapCatalog marks all five RuntimeReady=false and queue allowlist remains two maps.
 8. Define queue record/outbox archival, retention and capacity through load tests before production traffic.
