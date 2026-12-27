@@ -1251,3 +1251,22 @@ The current root/nested inventory contains 357 ledger rows: 3 exact raw-blob mat
 The current ledger also verifies the Ruined Season client-experience architecture destination for its legacy compatibility stub. The target remains design-only and states that client source is absent. Four additional API/art-direction/research-method pairs were normalized-text identical after BOM and line-ending normalization.
 
 The Obsidian vault remains the designated source of truth. GitHub is only the tracked synchronization/version-control surface; local-only vault content, plugin state, attachments and untracked files have not been inspected. No autonomous agents, implementation, tests, Studio execution, playtests, live experiments, publishing or deployment were performed.
+
+
+## Root / nested reconciliation progress — forty-five waves — 2026-12-26
+
+The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] now records **253 of 354 raw-different pairs inspected**, leaving **101 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 253 reviewed pairs:
+- **110 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **4 pairs** have strict ordered root supersets preserving every nested line and adding 17, 33, 31 and 22 root-only lines respectively; no nested-only text was found.
+- **128 pairs** have root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **3 pairs** contain deliberate root-only authority/source wording corrections; the remaining content matches.
+- **4 pairs** (Research Authority and Evidence Map; Research Library Index; Vault Home; Deep Research Navigation) are substantive root revisions with current names/paths, source verification, historical archive navigation, portfolio governance and project-specific research routes. Their nested snapshots remain preserved.
+- **4 pairs** (Generated Asset Packs index; Architecture index; Design Reconciliation and Owner Decisions; API Contracts index) are intentional project-name/path migrations to Ruined Season canonical references.
+
+Wave 45 covered Art Direction Bible v1.0, EscapeCoordinator, Sources and Research Method, ReturnArrivalService, the client/accessibility handoff and Deep Research Navigation. Four pairs normalized exactly; one canonical destination was independently verified; one substantive navigation revision was reviewed.
+
+No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
+
+Next: continue the remaining 101 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
