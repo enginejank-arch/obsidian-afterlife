@@ -87,7 +87,8 @@ The canonical runtime source now includes:
 - `MatchmakingQueueRepository.lua`: durable party tickets, worker fencing, atomic frozen reservations, immutable reserved-server destinations, per-user arrival ledger and arrival-confirmed per-party outbox completion.
 - `MatchmakingQueueAdmissionService.lua`: turns a locked social lobby into an idempotent map-scoped whole-party ticket; queued cancellation is revision-checked.
 - `MatchmakingQueueWorker.lua`: polling fallback, fenced worker ownership, fair human Threat selection through RoleService/RoleHistoryStore, reservation commit, destination binding and MessagingService wake-ups.
-- `MatchmakingQueueDispatchService.lua`: source-server topic subscriber, exact lobby token/party roster validation, partial-transfer reconciliation and whole-party TeleportAsync to one immutable ReservedServerId.
+- `MatchmakingQueueDispatchService.lua`: source-server topic subscriber, exact lobby token/party roster validation, partial-transfer reconciliation and whole-party dispatch through `MatchBackend:DispatchQueueParty` to one immutable ReservedServerId.
+- `MatchBackend:DispatchQueueParty`: the shared transfer facade validates the durable reservation/outbox/attempt and exact pending party before invoking TeleportAsync.
 - `MatchArrivalService.lua` and `MatchPlaceBootstrap.server.lua`: destination-side source verification and durable frozen-roster admission; roles, map and join order are applied from the reservation, never from client-supplied data.
 - Contract tests for repository arrival/destination semantics, worker reservation/role/outbox behavior and source-server whole-party dispatch.
 
