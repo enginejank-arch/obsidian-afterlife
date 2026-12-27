@@ -398,3 +398,8 @@ The current root vault home and Project 001 README confirm the official title **
 ## Wave 23 — source-index and verification-pipeline check — 27 December 2026
 
 SA-073 corrected the runtime source index: both Rojo mappings already use Ruined Season identifiers; only persistent AFTERLIFE DataStore keys and the temporary AfterlifeMaps fallback remain as compatibility exceptions. SA-074 records that the repository has no tracked test/spec/fixture paths and no GitHub Actions workflow files. JSON mapping and source-manifest checks do not prove Luau syntax or runtime correctness. A repeatable lint, unit, integration, fault-injection and Studio verification pipeline remains a release gate. No runtime source or test dependencies were added.
+
+
+## Wave 24 — source integrity revalidation — 27 December 2026
+
+The canonical post-rename Import Manifest was compared with the current recursive tree: **60/60 source/mapping/catalog hashes match, with zero missing paths or mismatches**. All three JSON files parse successfully. The historical import hash table remains separate from the current canonical hash table. No test/spec/fixture paths or GitHub Actions workflows are tracked; Luau syntax, automated behavior, Studio integration and multiplayer execution remain unverified. No code changed.
