@@ -95,3 +95,37 @@ MapLoader expects authored templates with survivor spawns, threat spawn, objecti
 - [[Development Intelligence/Transferability and Lessons Library]]
 - [[Architecture/Portfolio Organization and Migration Workboard]]
 
+
+
+## Acquisition, first-session and player-evidence gate — Wave 20 (26 December 2026)
+
+**Status: Not measured.** The project has no verified live acquisition cohort, Creator Analytics, first-session telemetry, uncoached player test or mature retention data in this vault review.
+
+### Traceability
+
+| Evidence / requirement area | Current source of truth | Current state | Required verification |
+|---|---|---|---|
+| Discovery promise and mode presentation | [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]]; current mode specifications | Proposed presentation/validation principles; no measured comprehension | Compare pre-join expectation with selected mode, actual role and first-play reality. |
+| Organic Home RFY acquisition | Roblox Creator Analytics after launch; Roblox Discovery definitions linked in the market research | No private analytics inspected; no RFY cohort data | Track impressions, plays, PTR and first-play bounce for organic RFY users only. Keep other sources distinct. |
+| Early session clarity | Project event schema to be approved and implemented | First meaningful action, role/mode comprehension and stalled-decision events not verified | Observe uncoached first session from join through first objective and threat interaction. |
+| Longitudinal retention | Creator Analytics and mature acquisition cohorts | D1/D2–7/D8–28 not measured | Report cohort maturity; do not treat immature windows as zero. |
+| Co-play and party continuity | Approved party/transfer/match lifecycle contracts | Not runtime-verified | Test invite/join, host departure, mixed-skill party, disconnect/rejoin and return flow. |
+| Fairness and accessibility | Role/threat/gameplay contracts and client accessibility specs | No validated playtest evidence | Segment role, mode, device/input and network where sample size supports it; verify audio-independent cues, motion controls and input parity. |
+
+### Platform metric semantics
+
+The current Roblox Recommended for You model uses multiple signals. PTR and first-play bounce refer to the first session for users who organically joined through Home RFY. The documented first-play bounce bands are under 60 seconds and 61–180 seconds. D1, D2–7 and D8–28 measure later behavior of the originally RFY-acquired cohort; those players may subsequently return through Continue or another surface. Search, sponsored, friend/social and other sources are distinct acquisition cohorts.
+
+These platform definitions are not targets or guarantees. No success threshold is set by this matrix. A longer session is not automatically a better experience; the goal is accurate expectations, useful play, fairness and player value.
+
+### Release gate
+
+Before a discovery/retention claim is made, the project must have:
+1. Accurate title/icon/thumbnail/description/gameplay presentation for the selected mode.
+2. A complete, functioning first-session route and understandable role/objective/counterplay.
+3. Server-defined event semantics and a privacy-reviewed analytics plan.
+4. Separately identified acquisition cohorts and mature observation windows.
+5. Uncoached player evidence for both threat fantasies, multiple roles, devices and network conditions.
+6. A documented correction loop when observed friction disagrees with the intended design.
+
+This section creates no new owner-approved feature, numerical target, monetization decision or release authorization. See [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Development Intelligence/Deep Research - Ruined Season Project Audit]] for the evidence and interpretation.
