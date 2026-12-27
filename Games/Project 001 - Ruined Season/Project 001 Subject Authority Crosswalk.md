@@ -49,5 +49,5 @@
 
 - [[Games/Project 001 - Ruined Season/README - Project 001]]
 - [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
-- [[Development Intelligence/Portfolio Organization and Migration Workboard]]
+- [[Architecture/Portfolio Organization and Migration Workboard]]
 - [[Templates/Game Project Folder Blueprint]]
