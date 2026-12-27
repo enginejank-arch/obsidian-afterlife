@@ -208,9 +208,9 @@ The original import table above remains immutable provenance. The following sour
 | src/server/Services/CompositeMatchTransfer.lua | 6652ef7380528071927deec3910a9d0b4089cc7f | Pure V2 composite schema, exact group/member validation and monotonic state helpers |
 | src/server/Services/MatchBackend.lua | a01ed37201ab2432db75569fae77925530d45f27 | V2 facade, source-fenced group dispatch, exact attempt correlation and reconciliation |
 | src/server/Services/MatchArrivalService.lua | 1716fe5cc4f230338b34616f1e2ea1852d5449c4 | Composite arrival/admission path |
-| src/server/Services/MatchCoordinator.lua | 00d849c71b3af34d5d502d82f5f471ad163760f0 | Composite source-lobby lifecycle and bounded reconciliation watcher |
+| src/server/Services/MatchCoordinator.lua | b953a7a4853f03a948bfd71481d03474e5e32733 | Composite source-lobby lifecycle and bounded reconciliation watcher |
 | src/server/Services/LobbyService.lua | c94840d65913ddf8223feefc67aa3831fe7bf320 | Explicit queue/unqueue, queued snapshots, revision-fenced local reservation/release |
-| src/server/Services/LobbyPolicy.lua | 49d9001ffb2fa95e81f61e042a29db9f67e6a010 | Solo-capable queue eligibility separate from two-player match start |
+| src/server/Services/LobbyPolicy.lua | 8db35c8df3a7be1269ce9e9612a972bd0822e827 | Solo-capable queue eligibility separate from two-player match start |
 | src/server/Services/WaitingRoomServer.lua | 5861ee6c6ead6d58fba0d0a53e08642a918d5c0c | Strict QueueLobby/UnqueueLobby client actions |
 | src/server/Services/MultiplayerConfig.lua | f0d52579a14f18eaa706b4c11133bac0f5670e98 | Provisional queue action rate limits |
 
