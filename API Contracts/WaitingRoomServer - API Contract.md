@@ -1,4 +1,4 @@
-AFTERLIFE — WaitingRoomServer API Contract
+Ruined Season — WaitingRoomServer API Contract
 
 Module: WaitingRoomServer.lua
 System: Multiplayer Foundation
