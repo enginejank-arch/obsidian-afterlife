@@ -238,7 +238,7 @@ The root remains canonical by owner direction. GitHub main is the sync/version-c
 
 **Source verification:** the 60-row manifest (57 Lua/Luau plus three JSON files) was previously checked against the current vault tree with zero missing entries and zero hash mismatches; all three JSON files parsed. The manifest is the source integrity record. No new code was changed in this wave.
 
-**Portfolio knowledge records:** Development Intelligence contains 4 owner-approved portfolio decisions, 10 reusable implementation-pattern records and 26 lessons after this wave. Project 001's separate owner decision register remains 59 Pending, 0 Approved and 0 Rejected.
+**Portfolio knowledge records:** Development Intelligence contains 4 owner-approved portfolio decisions, 10 reusable implementation-pattern records and 26 lessons after this wave. Project 001's separate owner decision register remains 60 Pending, 0 Approved and 0 Rejected.
 
 **Navigation evidence:** the previous targeted validation recorded 42 page-check passes across 772 wiki-link occurrences with zero unresolved targets. This remains targeted evidence, not a full current-vault recursive scan.
 
