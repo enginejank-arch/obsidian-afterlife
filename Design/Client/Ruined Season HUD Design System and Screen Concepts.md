@@ -288,8 +288,8 @@ This design extends, but does not supersede:
 - [[Ruined Season Client Experience Architecture and Accessibility Handoff]]
 - [[Ruined Season Visual and Audio Product Specifications]]
 - [[Research/2026-12-26 Visual Design Research and Ruined Season Priority Index]]
-- [[Ruined Season - Project Dashboard]]
-- [[Ruined Season - Unified Knowledge Map]]
+- [[Development Intelligence/Portfolio Dashboard]]
+- [[Development Intelligence/Portfolio Knowledge Map]]
 - Research/92 client remote protocol and accessibility design.
 - Research/95 screen-by-screen client UX state dependencies and asset requirements.
 
