@@ -1,0 +1,53 @@
+# Development Intelligence — Portfolio Knowledge Authority
+
+**Authority:** canonical portfolio-wide knowledge domain inside the Obsidian vault.  
+**Scope:** every current and future game, shared system, production discipline and development workflow.  
+**Current project focus:** [[Games/Project 001 - Ruined Season/README - Project 001]].
+
+## Purpose
+Development Intelligence is the portfolio's long-term learning system. It captures what the portfolio discovers, accepts, rejects, builds, tests, measures and learns. It is not a second home for any one game's requirements.
+
+## Authority boundaries
+- The **Obsidian vault** is the single source of truth for portfolio knowledge, requirements, canonical code, decisions, research, evidence and history.
+- GitHub is the vault's synchronization/version-control channel and may host derived exports. A successful update to the designated vault repository is delivery evidence for that sync path, not a separate authority.
+- **Ruined Season** owns its game-specific requirements, design, architecture, implementation and project history.
+- **Development Intelligence** owns cross-project knowledge, reusable patterns, evidence methods, standards and lessons.
+- A future game owns its own requirements and implementation. It may adopt, adapt or decline portfolio intelligence.
+
+## Core navigation
+- [[Development Intelligence/Portfolio Decision Ledger]]
+- [[Development Intelligence/Transferability and Lessons Library]]
+- [[Development Intelligence/Future Game Opportunity Bank]]
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]]
+- [[Architecture/Portfolio Organization and Migration Workboard]]
+- [[Games/README - Game Portfolio]]
+- [[Shared Systems/README - Shared Systems Registry]]
+
+## Knowledge classes
+| Class | Meaning | Default scope |
+|---|---|---|
+| Portfolio standard | Explicitly approved rule intended for multiple projects | Portfolio-wide |
+| Shared-system candidate | Reusable capability under evaluation | Candidate, not mandatory |
+| Directly reusable | Evidence supports reuse with little change | Reusable with stated constraints |
+| Adaptable pattern | Principle transfers, implementation needs change | Reusable as a pattern |
+| Project case study | Useful example whose context matters | Learning only |
+| Project-specific | Depends on Ruined Season's design or architecture | Ruined Season only |
+| Rejected / superseded | Not selected, replaced or disallowed | Historical; never erase |
+
+## Promotion gate
+No project artifact becomes a portfolio standard merely because it exists, is detailed, or worked once. Promotion requires:
+1. A real second-project use case or clear portfolio-wide rationale.
+2. Provenance, evidence, scope, constraints and known failure modes.
+3. Security, privacy, performance, platform and licensing review where relevant.
+4. An explicit decision and owner/approver record.
+5. Versioning, ownership and adoption/decline semantics.
+6. A path to validate the promoted item independently.
+
+## Decision integrity
+Accepted and denied decisions are both durable knowledge. Record the question, alternatives, outcome, rationale, evidence, approver, date, scope, consequences and reconsideration trigger. A rejected idea remains discoverable and must not be reintroduced as if it were new.
+
+## Transfer rule
+Ruined Season may teach the portfolio. Ruined Season does not define the portfolio. Before applying any lesson to another game, classify it as directly reusable, adaptable, case study or not transferable without redesign. The receiving project makes its own adoption decision.
+
+## Organization rule
+For future broad organization prompts, use the [[Architecture/Portfolio Organization and Migration Workboard]] workflow: inspect the complete relevant vault surface, map authorities and dependencies, plan workstreams, research in parallel where useful, make one coordinated canonical edit pass, preserve history, validate links and content, then verify the designated GitHub sync path. Do not claim the live Obsidian application was inspected unless it was directly accessible.
