@@ -543,3 +543,10 @@ The current inventory and ordered remaining closure work are maintained in [[Arc
 ## Post-master-map snapshot — 27 December 2026
 
 The master organization map is now [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]]. After the navigation updates, the latest verified inventory refresh recorded 1,127 recursive tree entries / 1,052 blobs: 695 canonical-root files (591 Markdown) and 357 preserved nested historical-mirror files. The recursive tree response was complete. There are 42 non-root directories containing direct Markdown, and all 42 have a direct README/index; the root is governed by [[00 - Vault Home]]. This supersedes the older inventory table above for current structural counts. It does not close path-level index coverage, full-corpus link/anchor/embed/attachment validation, semantic authority/metadata review, root/mirror delta reconciliation, asset rights/provenance, source/API/runtime verification or live Obsidian reconciliation.
+
+
+## Current owner-decision and art-authority correction — 27 December 2026
+
+Earlier waves in this audit describe OD-060/OD-061/OD-062 as pending at their review-time snapshots. Those statements are historical and superseded. The current owner register is **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves a two-player start floor and scale-up direction; OD-061 establishes [[Art/Ruined Season Art Direction Bible]]; OD-062 separates [[Shared Systems/Material Surface and Damage-State Standards]] from [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The complete migration is documented in [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]].
+
+The GitHub repository is the authorized direct vault delivery path under DI-DEC-0001. This correction does not claim that every non-repository Obsidian application setting or external attachment source is represented in GitHub. The full-corpus link/anchor/embed/attachment/metadata and semantic audit remains a separate workstream.
