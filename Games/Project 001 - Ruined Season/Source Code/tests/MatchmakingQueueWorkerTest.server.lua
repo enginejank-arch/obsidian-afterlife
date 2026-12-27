@@ -73,6 +73,9 @@ function repository:ClaimDispatch(_queueId, _workerId, _fence, outboxId, attempt
 	return false, nil, "DispatchNotClaimable"
 end
 
+local players = {}
+function players:GetPlayerByUserId(_userId) return nil end
+
 local roleService = {}
 function roleService:SelectThreatUserId(userIds, _mapId, _matchId, _waitingSince)
 	return userIds[1], "Warden", nil
@@ -92,6 +95,7 @@ end
 local worker = WorkerModule.new({
 	Repository = repository,
 	RoleService = roleService,
+	Players = players,
 	MessagingService = messaging,
 	HttpService = http,
 	Config = {
