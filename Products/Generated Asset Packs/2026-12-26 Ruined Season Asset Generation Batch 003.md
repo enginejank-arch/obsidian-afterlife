@@ -125,4 +125,4 @@ This batch prioritizes assets that strengthen map identity and navigation while 
 - [[Research/2026-12-26 Ruined Season Visual and Audio Top-Candidate Curation]]
 - [[Products/Ruined Season Visual and Audio Product Specifications]]
 - [[Design/Client/README - Client Experience]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
