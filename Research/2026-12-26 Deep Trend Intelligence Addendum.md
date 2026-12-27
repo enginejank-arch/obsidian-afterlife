@@ -1,4 +1,4 @@
-# AFTERLIFE — Deep Trend Intelligence Addendum
+# Ruined Season — Deep Trend Intelligence Addendum
 **Research cut-off:** 2026-12-26  
 **Coverage:** 2019–2026 (eight calendar years; 2018 is included only as baseline context)  
 **Repositories:** `enginejank-arch/obsidian-afterlife` and `enginejank-arch/Afterlife`  
