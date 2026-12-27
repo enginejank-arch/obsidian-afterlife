@@ -16,7 +16,7 @@ The strongest product concept is two asymmetric survival-horror modes sharing a 
 - **The Forgotten Valley:** survivors contend with a player-controlled environmental-disaster threat, initially framed around storm/flood pressure. The candidate survivor loop combines resource collection, infrastructure repair, defenses/shelter and evacuation objectives.
 - **The Hollow Forest:** survivors contend with a player-controlled creature, the Warden. The candidate loop combines exploration, material/equipment collection, shelter protection and escape objectives.
 
-This is a promising differentiation hypothesis, not a validated advantage. The Roblox 1-vs-all horror category already exists. Player count, team composition, threat count, exact win conditions, objective graphs, timing, balance and other material policies remain owner decisions. The current owner register has **62 Pending / 0 Approved / 0 Rejected**.
+This remains a differentiation hypothesis, not a validated market advantage. On 27 December 2026, OD-063 approved five map/threat combinations across two distinct pillars and OD-064 approved one Survivor + one human controller as the minimum supported match start on every map. Larger population, role ratios beyond the minimum, maximum threat count, exact timing and numerical balance remain unresolved. The current owner register has **62 Pending / 2 Approved / 0 Rejected**.
 
 The immediate project risk is not a lack of ideas. It is the gap between the breadth of the proposed experience and the currently integrated runtime: profile persistence, transfer ownership, MatchPlace composition, durable outcomes/rewards, trusted interactions, gameplay transactions, map content, production client/shared code and release verification remain incomplete.
 
@@ -44,7 +44,7 @@ The current consolidated owner register records OD-001 through OD-062 as pending
 
 High-impact pending groups include:
 
-1. Match size, participant/team structure and player-controlled threat count (OD-060). Historical 5–9 and 8–12 / one-threat designs are competing proposals; neither is approved.
+1. Larger match size and participant/team structure beyond the minimum (OD-060). OD-064 now approves a minimum of one Survivor + one human controller for every V1 map. Historical 5–9 and 8–12 proposals remain unapproved alternatives for larger populations; OD-063/064 do not select a maximum roster or additional threat count.
 2. Art-direction authority for Ruined Season (OD-061). The historical AFTERLIFE v1.0 Art Direction Bible is not automatically current Ruined Season approval.
 3. Scope and ownership of the mixed reusable/game-specific material surface/damage-state library (OD-062).
 4. Profile lease fencing, persistence ordering, migration compatibility, durable transfer/result/reward/return ownership and shutdown.
@@ -177,7 +177,7 @@ These external sources corroborate engineering constraints; they do not approve 
 |---|---|---|
 | Project identity and authority | Current root vault authorities identify Ruined Season; accessible Library subset remains incomplete (SA-058 visibility boundary; current title confirmed by SA-078). | Verify local Obsidian root/sync and reconcile any local-only canonical records. |
 | Root/nested mirror | 357 path pairs have dispositions; 3 exact raw matches, 354 raw-different, zero unclassified. | Preserve history; do not treat pair classification as semantic completeness. |
-| Owner decisions | OD-001–OD-062: 62 Pending / 0 Approved / 0 Rejected. | Obtain explicit owner approvals; none inferred here. |
+| Owner decisions | OD-001–OD-064: 62 Pending / 2 Approved / 0 Rejected. OD-063/064 approve five-map content scope and the 1v1 minimum floor. | OD-060 and all other pending decisions still require their own owner approvals. |
 | API/contracts | 41 canonical contracts, 5 compatibility stubs; document-level index is complete. | Complete per-method/constructor/caller/tuple/invariant/retry/source crosswalk. |
 | Research | Research document-level dispositions and targeted source spot-checks exist. | Complete claim-level provenance, freshness, denominator, uniqueness and evidence-grade review. |
 | Products/assets | 54 pack notes and 38 SVG concept files inventoried. | Per-asset source/binary/rights/import/runtime/approval ledger and complete rights/credits review. |
@@ -194,3 +194,14 @@ No source implementation, owner decision, asset approval, policy value, test, pl
 **Overall status: ACTIVE — PROJECT AUDIT AND V1 READINESS REVIEW NOT COMPLETE.**
 
 Next authoritative route: [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]], with this continuation as the current project research supplement.
+
+
+## 11. Owner scope update — 2026-12-27
+
+This research continuation originally reported a 62-Pending decision register before the owner approved OD-063/OD-064. The current status is **62 Pending / 2 Approved / 0 Rejected**.
+
+- OD-063 approves the five-map V1 roster: Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker, Forgotten Valley/Tempest and Cinderline Ridge/Wildfire.
+- OD-064 requires every map to start with one Survivor and one human-controlled controller and to keep every required objective/counterplay path viable for one Survivor.
+- OD-060 remains pending for larger match sizes, maximum Survivor population and role distribution beyond the minimum.
+
+See [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]], [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] and the canonical owner register. The five-map specs are design-only; source/runtime support remains incomplete.
