@@ -108,6 +108,7 @@ function MatchService:_snapshot()
 		ShelterRegionSetVersion = match.MapData and match.MapData.ShelterRegionSetVersion,
 		ThreatAbilityCatalogVersion = match.MapData and match.MapData.ThreatAbilityCatalogVersion,
 		AccessibilityProfileVersion = match.MapData and match.MapData.AccessibilityProfileVersion,
+		MatchConfigVersion = match.MapData and match.MapData.MatchConfigVersion,
 		Phase = match.Phase,
 		PhaseStartedAt = match.PhaseStartedAt,
 		PhaseDeadline = match.PhaseDeadline,
