@@ -486,7 +486,7 @@ MatchService must not wait for profile balance application before result durabil
 
 ## MatchPlace constructor and policy-shape source reconciliation — proposed revision 1.6
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level policy approved under OD-020–OD-024 and OD-012–OD-017; exact interface/phase tuple remains open.
 
 Current source MatchService.new requires Players, Config, RoleService, MapLoader, ObjectiveService, RewardService and a DisconnectPolicy function. Later contract revisions describe versioned DisconnectPolicy and SurvivorVictoryPolicy objects. The function and object shapes are incompatible and must not be mixed or silently adapted.
 
@@ -524,7 +524,7 @@ See [[../Architecture/2026-12-26 P0-E Exact Result Finalization and Return Trans
 
 MatchService must consume SurvivorStateService.GetOutcomeSnapshot as the canonical roster participant state. It must not maintain a duplicate ActiveSurvivorCount or infer all survivor escapes from ObjectiveService.FinalEscapeComplete.
 
-SurvivorVictoryPolicy.Evaluate(snapshot, policyVersion) and DisconnectPolicy.Evaluate(snapshot, disconnectEvent, policyVersion) are explicit versioned dependencies. Pending disconnect/infrastructure recovery blocks result finalization. Exact AtLeastOneEscaped/threshold/forfeit semantics remain owner decisions.
+SurvivorVictoryPolicy.Evaluate(snapshot, policyVersion) and DisconnectPolicy.Evaluate(snapshot, disconnectEvent, policyVersion) are explicit versioned dependencies. Pending disconnect/infrastructure recovery blocks result finalization. OD-020/021 approve separate individual escape and canonical participant-snapshot team evaluation; disconnected Survivors remain Pending rather than automatically Escaped/Eliminated. OD-022/023 approve Threat Controller grace/forfeit and fresh Survivor MatchReconnect. Exact team threshold/deadline values remain TBD.
 
 See [[../Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]].
 
@@ -581,9 +581,9 @@ OD-022/023 approve Threat Controller grace followed by explicit forfeit with no 
 
 MatchPlaceBootstrap must construct and subscribe the profile-session, reward-dispatch and runtime lifecycle consumers before MatchArrivalService starts. MatchService may initialize only after verified roster admission, profile readiness and a validated immutable map/content context. Result persistence and return transport are separate dependencies, not responsibilities inferred from this module's current timer phases.
 
-**Status:** Source behavior documented; high-level policy approved under OD-012–017/020–023/042/060/064. Target V1 integration, exact tuple/parameter reconciliation and verification remain outstanding. No source code or tests changed.
+**Status:** Source behavior documented; high-level policy approved under OD-012–017/020–024/042/060/064. Target V1 integration, exact tuple/parameter reconciliation and verification remain outstanding. No source code or tests changed.
 
 
 ## OD policy crosswalk — approved match outcome and result boundary — 27 December 2026
 
-OD-013–OD-014 and OD-020–OD-023/OD-042 approve the match outcome boundaries: individual Survivor escape is separately recorded; team victory is evaluated from the canonical participant snapshot under an explicit team rule; disconnect does not automatically imply escape or elimination; Survivor rejoin requires fresh server-verified admission and a valid lease; Threat Controller disconnect follows grace then explicit forfeit without automatic AI replacement; and downed/revive is in V1 with a server-authoritative lifecycle. Result + complete RewardPlan + per-player return obligations are durably owned by MatchResultsRepository; return can proceed without waiting for every grant to apply. Exact phase/API tuple and downed/revive mechanics remain contract/design work.
+OD-013–OD-014 and OD-020–OD-023/OD-042 approve the match outcome boundaries: individual Survivor escape is separately recorded; team victory is evaluated from the canonical participant snapshot under an explicit team rule; disconnect does not automatically imply escape or elimination; Survivor rejoin requires fresh server-verified admission and a valid lease; Threat Controller disconnect follows grace then explicit forfeit without automatic AI replacement; OD-024/042 keep downed/revive optional/unapproved until a full state machine is designed and keep its UI hidden/disabled. Result + complete RewardPlan + per-player return obligations are durably owned by MatchResultsRepository; return can proceed without waiting for every grant to apply. Exact phase/API tuple and participant deadline values remain contract/design work; downed/revive is not a V1 requirement and remains deferred.
