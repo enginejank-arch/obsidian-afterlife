@@ -307,3 +307,10 @@ The following lifecycle principles are owner-approved and supersede the earlier 
 - **OD-018/OD-019:** ShutdownCoordinator is the single shutdown owner, with bounded/configurable drain budgets and unresolved work preserved.
 
 Still open are exact required/optional service lists per map, concrete policy interfaces/version governance, constructor signatures, exact pre-Active reconnect/grace parameters, receipt surfaces per place and numeric operational budgets. These are contract/parameter reconciliation items, not grounds to reverse the approved policy boundaries. No source implementation or verification is implied.
+
+
+## Source implementation progress — 27 December 2026
+
+A first MatchRuntimeService source change is now present on `codex/rs-matchmaking-matchplace-implementation-v4`: pre-start departures are tracked, a frozen roster is invalidated if a member departs or is absent, and the runtime blocks initialization/Active rather than waiting indefinitely or silently shrinking the roster. A departure during a yielding initialization is checked again before StartMatch; partial MatchService state is destroyed if the roster has become invalid. The service exposes a `RosterInvalidated` event and `GetStartupStatus()` for the future abort/return owner.
+
+The MatchPlace bootstrap is still not wired to MatchRuntimeService or the gameplay graph. No durable abort/return implementation, policy approval, tests, Studio execution or runtime verification has occurred. This does not close P0-D.
