@@ -36,13 +36,13 @@ It is the only module authorized to mutate lobby records.
 The service must follow the approved multiplayer configuration:
 
 Setting| Value
-Minimum players to start| 8
-Preferred match size| 10
-Maximum players| 12
+Minimum players to start| 2 (one Survivor + one human Threat Controller)
+Preferred match size| 10 (provisional)
+Maximum players| 12 (provisional technical ceiling; final maximum TBD)
 Threat players| 1
-Survivors| 7–11
+Survivors| At least 1; upper ratio TBD
 
-A forming lobby may contain fewer than 8 players.
+A forming lobby may contain fewer than 2 players.
 
 A match cannot start until at least 8 eligible players are present.
 
@@ -316,8 +316,8 @@ Requirements:
 - Caller is connected.
 - Caller is the current host.
 - Lobby is Open.
-- At least 8 eligible connected players are present.
-- Player count does not exceed capacity or 12.
+- At least 2 eligible connected players are present, forming one Survivor + one human-controlled Threat Controller.
+- Player count does not exceed configured capacity or the current provisional technical ceiling of 12; the final maximum remains TBD.
 - All required readiness conditions are satisfied.
 - The roster is validated and frozen.
 - A new revision is committed.
@@ -533,7 +533,7 @@ Test at minimum:
 - Deterministic host succession.
 - Empty Open lobby closure.
 - Empty Transferring lobby preservation.
-- Minimum 8-player start requirement.
+- Minimum 2-player (1 Survivor + 1 human Threat Controller) start floor.
 - Maximum 12-player enforcement.
 - Concurrent start rejection.
 - Secret token isolation.
@@ -581,7 +581,7 @@ Current LobbyService constructor accepts ReadinessPolicy and validates it as nil
 - MapId is already selected;
 - LobbyPolicy.CanStart(lobby, injected ReadinessPolicy) succeeds;
 - all roster Player instances are connected;
-- at least eight players are ready.
+- at least two eligible players are ready, including one Survivor and one human-controlled Threat Controller.
 
 The source returns StartToken to the server-side caller only. WaitingRoomServer must never return it to the client.
 
@@ -601,7 +601,7 @@ Target contract follow-up: define optimistic concurrency for settings/readiness/
 
 ## OD-064 minimum match-start requirement — 2026-12-27
 
-The source/contract behavior documented in earlier sections describes a legacy 8–12-player lobby policy. It remains an accurate description of the currently reviewed implementation, not the newly approved V1 product requirement.
+The earlier 8–12 values are historical source/contract behavior and are not approved V1 bounds. MultiplayerConfig and LobbyPolicy now implement the approved two-player floor, which LobbyService consumes. The 10-player preferred size and 12-player ceiling remain provisional, not owner-approved.
 
 OD-064 requires every V1 map to support a match beginning with one Survivor and one human-controlled controller. Before runtime compliance can be claimed:
 - LobbyPolicy capacity/readiness and LobbyService start admission must accept the minimum 1+1 configuration.
@@ -614,4 +614,4 @@ This contract addendum records the requirement and source delta; no LobbyPolicy/
 
 ## OD-060 owner requirement amendment — 27 December 2026
 
-Every V1 map must support an initial match composition of exactly one Survivor and one human-controlled map Threat Controller (two players). Matchmaking/lobby composition must be designed to scale up to larger player populations. The maximum population, Survivor-to-controller ratio, additional human-controller policy and exact scaling rules are not yet specified; do not infer them from legacy 8–12 constants. No AI takeover or simultaneous multi-threat requirement is implied. This is a design requirement update; runtime contract/source conformance and tests remain unverified.
+Every V1 map must support an initial match composition of exactly one Survivor and one human-controlled map Threat Controller (two players). Matchmaking/lobby composition must be designed to scale up to larger player populations. The maximum population, Survivor-to-controller ratio, additional human-controller policy and exact scaling rules are not yet specified; do not infer them from legacy 8–12 constants. No AI takeover or simultaneous multi-threat requirement is implied. The source admission floor is now aligned; full contract conformance and runtime/Studio verification remain unverified.
