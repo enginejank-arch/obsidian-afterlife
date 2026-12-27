@@ -39,6 +39,7 @@ A provider's usage policy is not a complete behavioral description of a model. A
 6. [[07 - Human Preferences for AI Creativity]] — audience/creator research on authenticity, disclosure, agency, rights, labor, and medium-specific acceptance.
 7. [[08 - Human Preferences by Creative Domain]] — games, fandom, film/TV, music/voice, accessibility, education, creative labor, and cross-cultural evidence.
 8. [[09 - Provenance, Skill Formation, and Creative Labor]] — disclosure mechanisms, creative skill transfer, cognitive offloading, labor-market distribution, accessibility, and falsifiable research hypotheses.
+9. [[10 - Human-Directed Creative AI Experimental Program]] — staged randomized trials, provenance experiments, skill-transfer tests, diversity incentives, measurement, power strategy, and preregistration protocol.
 
 ## Executive findings
 
