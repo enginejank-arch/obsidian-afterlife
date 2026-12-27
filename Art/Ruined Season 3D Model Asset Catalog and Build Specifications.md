@@ -222,6 +222,6 @@ These values must not be silently guessed or treated as approved. Align future a
 
 - [[Research/2026-12-26 Ruined Season Visual and Audio Top-Candidate Curation]]
 - [[Architecture/Map Manifest and Objective Graph Design]]
-- [[Architecture/AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]]
+- [[Architecture/Ruined Season Map Resource Item Recipe and Shelter Catalog Handoff]]
 - [[Architecture/AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
