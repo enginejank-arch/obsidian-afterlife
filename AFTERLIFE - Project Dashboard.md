@@ -49,6 +49,10 @@ The vault source folder contains runtime code and a separate prototype library. 
 - Semantic authority: Waves 1–10 findings are recorded; all 94 current Research Markdown documents have document-level dispositions, while the full semantic audit remains in progress. SA-029/SA-030 corrected residual reward ownership wording; SA-031 reconciled API dependency headers; SA-032 aligned inventory transaction consumers; SA-033 clarified profile-session shutdown participation; SA-034/SA-035 recorded the sync merge and recovered master-rule lines. Current merged vault Git-tracked inventory is 724 paths / 648 Markdown / 76 SVG: canonical root 367 files / 329 Markdown / 38 SVG, nested mirror 357 files / 319 Markdown / 38 SVG, plus nine root-level aliases within the canonical-root count. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
 - External URL/asset reachability, factual freshness, complete per-document semantic review and live Obsidian inventory/sync remain open; structural path/link integrity is validated for the 315-document pre-Wave-4 baseline plus the 54 per-wave changed-file checks across Waves 4–9; a fresh full scan of the classified 648-path tree remains open.
 
+## Implementation evidence
+- [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] tracks current runtime source presence, missing systems, architecture gaps and release gates.
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]] records the static engineering and current platform-documentation review.
+
 ## 5. Project 001 development order
 
 1. **P0 — source and architecture truth:** maintain the source-to-contract register; resolve owner decisions; establish exact system ownership and constructor dependencies.
