@@ -271,3 +271,5 @@ end)
 
 repository:Destroy()
 print(string.format("MatchmakingQueueRepository self-test: %d/7 passed", passed))
+
+return true
