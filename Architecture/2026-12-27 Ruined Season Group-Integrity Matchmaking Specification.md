@@ -12,7 +12,7 @@ The matchmaking system must satisfy all of the following:
 
 1. A queued group is an indivisible allocation unit across matches.
 2. Group members may receive different objective roles after the group has been committed to one match.
-3. A full group of 12 must be allowed to form one match under the current configured 12-player technical ceiling. One member may be selected as Threat Controller; the other 11 become Survivors. The Controller assignment must not invalidate the match or split the group.
+3. A full group of 12 must be allowed to form one match under the permanent owner-approved 12-player maximum. One member may be selected as Threat Controller; the other 11 become Survivors. The Controller assignment must not invalidate the match or split the group.
 4. Compatible whole groups and solo players must be used to fill existing Forming matches.
 5. If a whole group cannot fit an existing Forming match, keep the group intact and allocate it to a new match when the configured capacity permits.
 6. After existing-match fill opportunities are considered, pack remaining whole groups into new matches using deterministic first-fit-decreasing ordering to reduce unused capacity. This is a heuristic, not a guarantee of globally optimal bin packing.
@@ -70,7 +70,7 @@ Validate the composite transfer record, exact roster and group membership, conne
 
 ## 5. Capacity boundary
 
-A 12-player group must be supported by the current configured 12-player technical ceiling for this explicit scenario. This is not a declaration that 12 is the final maximum population. OD-060 still leaves the broader maximum, role ratio, additional human-controller policy and scaling curve to be resolved. No value above the current configured ceiling may be inferred.
+A 12-player group must be supported by the permanent owner-approved 12-player maximum for this explicit scenario. OD-060 now makes 12 the permanent maximum. Every standard match has exactly one human Threat Controller and 1–11 Survivors; no additional human Threat Controllers are supported in the standard V1 composition. Preferred matchmaking population remains a tuning parameter and must not delay a valid 1+1 start.
 
 ## 6. Runtime and contract audit
 
