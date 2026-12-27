@@ -1,0 +1,185 @@
+schemaVersion: 1
+manifestStatus: design-only
+runtimeReady: false
+projectId: "001"
+projectTitle: "Ruined Season"
+mapId: HollowForest
+displayName: "The Hollow Forest"
+mapVersion: TBD
+contentRevision: TBD
+pillar: MonsterSurvival
+threatArchetypeId: WARDEN
+controllerMode: embodied-hunter
+objectiveGraphVersion: TBD
+itemCatalogVersion: TBD
+resourceNodeSetVersion: TBD
+recipeCatalogVersion: TBD
+shelterRegionSetVersion: TBD
+threatAbilityCatalogVersion: TBD
+accessibilityProfileVersion: TBD
+unresolvedRequiredValues:
+  - mapVersion and all catalog versions
+  - coordinates, map dimensions, travel times, spawn candidate counts
+  - progress values, resource counts/yields/respawn, item quantities and recipe costs
+  - shelter footprints, health, limits, threat cooldowns/ranges/damage and ability durations
+  - authored models, animation/audio/VFX IDs, final extraction fiction and licensing/approval
+controller:
+  roleId: Threat
+  archetypeId: WARDEN
+  startMarkerId: HF_WARDEN_START_DEN
+  controlMode: WorldCharacter
+survivorSpawnCandidates:
+  - HF_SURVIVOR_SPAWN_EDGE_A
+  - HF_SURVIVOR_SPAWN_EDGE_B
+protectedVolumes:
+  - HF_SPAWN_PROTECTION_VOLUME
+  - HF_FIRST_OBJECTIVE_PROTECTION_VOLUME
+regions:
+  - HF_FOREST_EDGE
+  - HF_DEEP_WOODLAND
+  - HF_FACILITY_EXTERIOR
+  - HF_FACILITY_INTERIOR
+  - HF_UNDERGROUND_FACILITY
+  - HF_SHELTER_CLEARINGS
+  - HF_EXTRACTION_CORRIDOR
+routes:
+  - routeId: HF_MAIN_ROUTE
+    from: HF_FOREST_EDGE
+    to: HF_FACILITY_EXTERIOR
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: HF_FACILITY_APPROACH
+    from: HF_FACILITY_EXTERIOR
+    to: HF_FACILITY_INTERIOR
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: HF_EXTRACTION_MAIN
+    from: HF_FACILITY_INTERIOR
+    to: HF_EXTRACTION_CORRIDOR
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: HF_EXTRACTION_ALTERNATE
+    from: HF_FACILITY_EXTERIOR
+    to: HF_EXTRACTION_CORRIDOR
+    required: true
+    travelTimeSeconds: TBD
+objectives:
+  required:
+    - objectiveId: HF_DISCOVER_ACCESS
+      dependencies: []
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: []
+    - objectiveId: HF_RESTORE_FACILITY
+      dependencies: [HF_DISCOVER_ACCESS]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: [ITEM_FACILITY_COMPONENT, ITEM_ELECTRICAL_COMPONENT]
+      fallbackPathId: HF_FACILITY_REPAIR_FALLBACK
+    - objectiveId: HF_PREPARE_EXTRACTION
+      dependencies: [HF_RESTORE_FACILITY]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: [ITEM_REPAIR_KIT]
+      fallbackPathId: HF_EXTRACTION_PREP_FALLBACK
+    - objectiveId: HF_ACTIVATE_EXTRACTION
+      dependencies: [HF_PREPARE_EXTRACTION]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: []
+    - objectiveId: HF_FINAL_ESCAPE
+      type: ExtractionReady
+      dependencies: [HF_ACTIVATE_EXTRACTION]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      commitsIndividualEscape: false
+  optional:
+    - objectiveId: HF_RECOVER_RESEARCH
+      dependencies: []
+      gatesExtraction: false
+    - objectiveId: HF_ESTABLISH_SAFE_ROUTE
+      dependencies: [HF_DISCOVER_ACCESS]
+      gatesExtraction: false
+resources:
+  - resourceId: HF_WOOD_CACHE
+    regionId: HF_FOREST_EDGE
+    itemId: ITEM_WOOD
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: HF_DECOY_MATERIAL_CACHE
+    regionId: HF_DEEP_WOODLAND
+    itemId: ITEM_SCRAP
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: HF_FACILITY_COMPONENT_CACHE
+    regionId: HF_FACILITY_EXTERIOR
+    itemId: ITEM_FACILITY_COMPONENT
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: HF_ELECTRICAL_CACHE
+    regionId: HF_FACILITY_INTERIOR
+    itemId: ITEM_ELECTRICAL_COMPONENT
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+shelterZones:
+  - zoneId: HF_SHELTER_CLEARING_A
+    regionId: HF_SHELTER_CLEARINGS
+    allowedBuildables: [BUILDABLE_CONCEALED_SHELTER, BUILDABLE_NOISE_DAMPENING_SCREEN]
+    footprint: TBD
+    structureLimit: TBD
+    excludesObjectivesAndRoutes: true
+  - zoneId: HF_SHELTER_CLEARING_B
+    regionId: HF_FOREST_EDGE
+    allowedBuildables: [BUILDABLE_CONCEALED_SHELTER]
+    footprint: TBD
+    structureLimit: TBD
+    excludesObjectivesAndRoutes: true
+extraction:
+  markerId: HF_EXTRACTION_MARKER_01
+  regionId: HF_EXTRACTION_CORRIDOR
+  readinessObjectiveId: HF_FINAL_ESCAPE
+  perPlayerValidation: required
+  physicalPresentation: TBD
+threatAbilities:
+  - abilityId: HF_SCENT_TRACE
+    telegraph: sector-warning
+    counterplay: break-route-predictability-or-decoy
+    hardLimit: no-exact-persistent-tracking
+  - abilityId: HF_POUNCE
+    telegraph: windup-and-lane
+    counterplay: sidestep-cover-recovery-punish
+    hardLimit: committed-attack-with-recovery
+  - abilityId: HF_ROOT_SNARE
+    telegraph: ground-disturbance
+    counterplay: spot-disarm-reroute
+    hardLimit: protected-volumes-excluded
+  - abilityId: HF_ECHO_HOWL
+    telegraph: directional-audio-and-visual
+    counterplay: quiet-reposition-or-decoy
+    hardLimit: coarse-temporary-sector-only
+  - abilityId: HF_SHADOW_STEP
+    telegraph: entry-and-exit-cue
+    counterplay: track-exit-and-punish-recovery
+    hardLimit: no-attack-while-concealed
+soloAcceptance:
+  minSurvivors: 1
+  minHumanControllers: 1
+  requiredObjectivesSequentiallyCompletable: true
+  simultaneousPlayersRequired: 1
+  aiThreatReplacement: false
+  optionalObjectivesGateExtraction: false
+assets:
+  mapModel: TBD
+  audioVisualCues: TBD
+  rightsAndApproval: TBD
+compatibility:
+  expectedTemplateFolder: RuinedSeasonMaps
+  currentMapLoaderRecognizesMapId: true
+  currentObjectiveServiceSupportsTrustedInteraction: false
+  currentRuntimePinsMapVersion: false
+  currentEscapeIsPerPlayer: false
+  manifestCompilerImplemented: false
