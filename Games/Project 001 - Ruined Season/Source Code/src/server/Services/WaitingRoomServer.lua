@@ -10,6 +10,18 @@ local CLIENT_REASONS = table.freeze({
 	InvalidPlayer = true,
 	ProfileLoading = true,
 	AlreadyInLobby = true,
+	AlreadyInParty = true,
+	NotInParty = true,
+	PartyNotFound = true,
+	PartyFull = true,
+	PartyNotLeader = true,
+	PartyLocked = true,
+	PartyInviteRequired = true,
+	PartyInviteExpired = true,
+	PartySizeInvalid = true,
+	PartyMemberNotInLobby = true,
+	TargetNotInLobby = true,
+	PartyQueueRequired = true,
 	NotInLobby = true,
 	LobbyNotFound = true,
 	LobbyFull = true,
@@ -67,6 +79,7 @@ function WaitingRoomServer.new(dependencies: any)
 	assert(dependencies.Players ~= nil, "PlayersRequired")
 	assert(dependencies.ReplicatedStorage ~= nil, "ReplicatedStorageRequired")
 	assert(dependencies.LobbyService ~= nil, "LobbyServiceRequired")
+	assert(dependencies.PartyService ~= nil, "PartyServiceRequired")
 	assert(dependencies.MatchCoordinator ~= nil, "MatchCoordinatorRequired")
 	assert(dependencies.MapVoteService ~= nil, "MapVoteServiceRequired")
 	assert(dependencies.ProfileSessionService ~= nil, "ProfileSessionServiceRequired")
@@ -76,6 +89,7 @@ function WaitingRoomServer.new(dependencies: any)
 	self._players = dependencies.Players
 	self._replicatedStorage = dependencies.ReplicatedStorage
 	self._lobbies = dependencies.LobbyService
+	self._parties = dependencies.PartyService
 	self._coordinator = dependencies.MatchCoordinator
 	self._mapVotes = dependencies.MapVoteService
 	self._profileSessions = dependencies.ProfileSessionService
@@ -144,6 +158,12 @@ function WaitingRoomServer:_handle(player: any, request: any)
 	local action = request.Action
 	local allowedFields = {
 		CreateLobby = { Action = true, Settings = true },
+		CreateParty = { Action = true },
+		InvitePartyMember = { Action = true, TargetUserId = true },
+		JoinParty = { Action = true, PartyId = true, InviteToken = true },
+		LeaveParty = { Action = true },
+		GetPartySnapshot = { Action = true },
+		GetLobbyPartySnapshot = { Action = true },
 		JoinLobby = { Action = true, LobbyId = true },
 		JoinPrivateLobby = { Action = true, LobbyId = true },
 		LeaveLobby = { Action = true },
@@ -170,6 +190,40 @@ function WaitingRoomServer:_handle(player: any, request: any)
 		if action == "CreateLobby" then
 			local success, snapshot, reason = self._lobbies:CreateLobby(player, request.Settings)
 			return response(success, snapshot, reason)
+		elseif action == "CreateParty" then
+			local success, snapshot, reason = self._parties:CreateParty(player)
+			return response(success, snapshot, reason)
+		elseif action == "InvitePartyMember" then
+			if typeof(request.TargetUserId) ~= "number"
+				or request.TargetUserId % 1 ~= 0 or request.TargetUserId <= 0 then
+				return response(false, nil, "InvalidRequest")
+			end
+			local target = self._players:GetPlayerByUserId(request.TargetUserId)
+			if target == nil then return response(false, nil, "InvalidTargetPlayer") end
+			local success, result, reason = self._parties:InvitePartyMember(player, target)
+			if success and result ~= nil and self._notificationRemote ~= nil then
+				self._notificationRemote:FireClient(target, { Type = "PartyInvite", Invite = result.Invite })
+			end
+			return response(success, result, reason)
+		elseif action == "JoinParty" then
+			if typeof(request.PartyId) ~= "string" or #request.PartyId > 96
+				or typeof(request.InviteToken) ~= "string" or #request.InviteToken > 96 then
+				return response(false, nil, "InvalidRequest")
+			end
+			local success, snapshot, reason = self._parties:JoinParty(player, request.PartyId, request.InviteToken)
+			return response(success, snapshot, reason)
+		elseif action == "LeaveParty" then
+			local success, snapshot, reason = self._parties:LeaveParty(player)
+			return response(success, snapshot, reason)
+		elseif action == "GetPartySnapshot" then
+			local snapshot, reason = self._parties:GetPartySnapshot(player)
+			if snapshot == nil and reason == nil then reason = "NotInParty" end
+			return response(snapshot ~= nil, snapshot, reason)
+		elseif action == "GetLobbyPartySnapshot" then
+			local lobbyId = self._lobbies:GetPlayerLobbyId(player)
+			if lobbyId == nil then return response(false, nil, "NotInLobby") end
+			local snapshot, reason = self._parties:GetLobbySnapshot(lobbyId)
+			return response(snapshot ~= nil, snapshot, reason)
 		elseif action == "JoinLobby" then
 			if typeof(request.LobbyId) ~= "string" or #request.LobbyId > 48 then
 				return response(false, nil, "InvalidLobbyId")
@@ -244,34 +298,9 @@ function WaitingRoomServer:_handle(player: any, request: any)
 			end
 			return response(true, snapshot, nil)
 		elseif action == "StartLobby" then
-			local lobbyId = self._lobbies:GetPlayerLobbyId(player)
-			if lobbyId == nil then return response(false, nil, "NotInLobby") end
-			local success, lockedSnapshot, startToken, startReason = self._lobbies:StartLobby(player)
-			if not success then return response(false, nil, startReason) end
-
-			local accepted, prepared, acceptReason = self._coordinator:AcceptStart(
-				player,
-				lockedSnapshot,
-				startToken
-			)
-			if accepted == true then
-				local transferStarted, transferStatus = self._coordinator:BeginTransfer(
-					lobbyId,
-					startToken,
-					prepared,
-					lockedSnapshot
-				)
-				if transferStarted and transferStatus == "Completed" then
-					return response(true, nil, nil)
-				end
-				return response(true, lockedSnapshot, "TransferPending")
-			elseif accepted == "Pending" then
-				return response(true, lockedSnapshot, "StartPending")
-			end
-
-			local cancelled = self._lobbies:CancelStart(player, lockedSnapshot.Revision)
-			if not cancelled then return response(true, lockedSnapshot, "StartPending") end
-			return response(false, nil, acceptReason or "StartRejected")
+			-- A 1–24 member social lobby is not a match roster. The party-aware
+			-- allocator must construct a 2–12 roster before any transfer begins.
+			return response(false, nil, "PartyQueueRequired")
 		elseif action == "CancelStart" then
 			if typeof(request.ExpectedRevision) ~= "number"
 				or request.ExpectedRevision % 1 ~= 0
@@ -330,7 +359,24 @@ function WaitingRoomServer:Start()
 			self:_notifyMembers(changeType, snapshot)
 		end)
 	end))
+	table.insert(self._connections, self._parties.PartyChanged.Event:Connect(function(changeType, lobbyId, partyLobbySnapshot, partySnapshot)
+		task.defer(function()
+			local lobby = self._lobbies:GetSnapshot(lobbyId)
+			if lobby == nil or self._notificationRemote == nil then return end
+			for _, member in ipairs(lobby.Members) do
+				local target = self._players:GetPlayerByUserId(member.UserId)
+				if target ~= nil then
+					self._notificationRemote:FireClient(target, {
+						Type = changeType,
+						PartyLobbySnapshot = partyLobbySnapshot,
+						PartySnapshot = partySnapshot,
+					})
+				end
+			end
+		end)
+	end))
 	table.insert(self._connections, self._players.PlayerRemoving:Connect(function(player)
+		self._parties:PlayerRemoving(player)
 		self._lobbies:PlayerRemoving(player)
 		self._rateBuckets[player.UserId] = nil
 	end))
