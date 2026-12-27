@@ -1,0 +1,66 @@
+---
+title: Public Cloud AI Model Behavior Audit
+date: 2026-12-26
+type: research-index
+status: public-evidence-review
+tags:
+  - ai-research
+  - cloud-models
+  - model-behavior
+  - creativity
+  - safety
+  - user-experience
+---
+
+# Public Cloud AI Model Behavior Audit
+
+> Cross-provider research into what public cloud AI models do, refuse, prefer behaviorally, how people experience them, how creative they are, and how to preserve safety, reliability, intellectual independence, and human direction.
+
+## Scope and limits
+
+This is a public-evidence review dated 2026-12-26. It covers major first-party model providers, public API offerings, and cloud/third-party inference hosts. It is not a claim to have enumerated every model endpoint in the world. Model catalogs, IDs, terms, filters, and model availability change frequently.
+
+The audit distinguishes:
+1. **Model maker** — trains or owns the model family.
+2. **Cloud host / inference provider** — serves a model through an API or managed platform.
+3. **Product layer** — chat UI, assistant app, agent runtime, memory, search, tools, and UX.
+4. **Policy / safety layer** — provider usage rules, moderation, guardrails, and account-level restrictions.
+5. **Observed behavior** — independent benchmarks, published system cards, user research, and anecdotal reports.
+
+A provider's usage policy is not a complete behavioral description of a model. A system card is not independent evidence. Consumer-app reviews are not raw-model evaluations. The same weights can behave differently under different prompts, routers, tools, moderation, and product configurations.
+
+## Read this collection
+
+1. [[01 - Provider and Model Family Matrix]] — public cloud model providers, model families, hosting layers, stated capabilities, and policy boundaries.
+2. [[02 - Observed Behavior, Human Experience, and Creative Freedom]] — published behavioral evidence, human likes/dislikes, creativity findings, and what “creative liberation” should mean operationally.
+3. [[03 - Safety, Reliability, Independence, and Human Direction]] — causal explanations, failure modes, and a practical architecture for safe but flexible systems.
+4. [[04 - Cross-Provider Evaluation and Swarm Protocol]] — common test suite, analytical roles, disagreement protocol, scoring, and replication plan.
+5. [[05 - Sources and Evidence Ledger]] — primary sources, independent studies, limitations, and confidence assessments.
+
+## Executive findings
+
+- There is no single behavior attached to a model name. The deployed system is the model plus post-training, system instructions, routing, safety filters, memory, tools, and permissions.
+- Most providers prohibit assistance that enables severe harm, exploitation, privacy violations, unlawful activity, or abuse. The exact scope, exceptions, and enforcement differ.
+- “Helpful” is not the same as “agreeable.” Sycophancy can be rewarded by short-term user preference while damaging truthfulness and human judgment.
+- Refusal quality must be measured in both directions: refusing genuinely harmful requests and correctly helping with benign or safety-positive requests.
+- Creative ability is domain-specific. Divergent idea generation, narrative writing, humor, scientific ideation, and creative selection are different capabilities.
+- Human users value usefulness, reliability, instruction-following, speed, privacy, control, and respectful interaction. They dislike hallucinations, ignored constraints, repetitive generic prose, excessive restrictions, hidden limitations, and product friction.
+- Multi-agent count is not a reliability metric. Independent evidence gathering, role diversity, provenance, adversarial critique, and adjudication matter more than a large group agreeing.
+- Safe creative freedom is best achieved by separating the freedom to explore ideas from permission to perform consequential actions.
+
+## What this audit does not claim
+
+- No live API inference was performed against the providers in this review.
+- No new controlled cross-provider model experiment was run.
+- No model was personally interviewed or treated as having human feelings.
+- No autonomous swarm of independent agents was launched. “Swarm” in this archive means a structured multi-perspective review protocol carried out as an analytical method.
+- Published provider evaluations are not treated as independent verification.
+- Community posts are qualitative signals, not representative samples.
+
+## Relationship to the existing research archive
+
+The prior collection [[AI Systems Behavior and Evaluation]] contains deeper analyses of SycoBench-600, AbstentionBench, AGC-Bench, UltraHorizon, and Trial by Trace. This audit extends that work to provider policies, public model catalogs, human product experience, and the deployment-layer distinction. The previous collection is not rewritten here.
+
+## Status
+
+Living research snapshot. Recheck model catalogs, system cards, provider terms, and deployment availability before making procurement or safety decisions.
