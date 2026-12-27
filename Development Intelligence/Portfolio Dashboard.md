@@ -371,3 +371,10 @@ Key results: the accessible Obsidian Library snapshot contains 12 file artifacts
 
 
 Wave 18 follow-on: SA-066 identifies a P0 PlayerDataService source gap. Durable profile ownership currently uses JobId + ExpiresAt without LeaseToken/LeaseGeneration; operations are not serialized through a per-UserId FIFO queue; grant/purchase idempotency does not consistently compare canonical payload fingerprints; and local release state is cleared even when durable release fails. The contract already specifies the safer target protocol, but migration requires an old-writer compatibility barrier and explicit owner-approved parameters. No source changes were made.
+
+
+## Wave 19 — Design, Products and asset lifecycle — 27 December 2026
+
+The current design and product documents consistently separate proposals from approved implementation, paid products, uploaded assets and runtime integration. Inventory verification found 8 visual + 4 audio feature packages, 11 Wave 2 written briefs, 54 canonical asset-pack documents, 40 preserved legacy stubs and 38 SVG animation concept-source files. No production client/shared tree, final meshes, recordings, imported Roblox assets or monetization approvals are established by these records.
+
+Two authority conflicts remain open: SA-067, current design/product documents cite an approved Ruined Season Art Direction Bible but the only tracked approved Bible is the historical AFTERLIFE v1.0; SA-068, the accessible Obsidian decision log says player count/role structure are undecided while GitHub records 8–12 players and one threat as an approved direction. Since Obsidian is authoritative and only a 12-file Library snapshot is accessible, the GitHub values are not promoted to canon without the full current Obsidian decision register. See [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
