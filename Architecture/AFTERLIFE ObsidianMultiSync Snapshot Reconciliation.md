@@ -162,3 +162,24 @@ The nested obsidian-afterlife tree remains preserved because its 357 relative pa
 Latest tree inspected at a29c5db0b5eed3d95713726992164915e075fe91: 812 files total, root 455, nested 357; 676 Markdown and 76 SVG overall. Root has 357 Markdown paths, including nine underscore aliases/snapshots; nested has 319 Markdown paths. Raw blob pairs remain 3 equal / 354 different. A current sample shows content differences beyond line endings, so the nested mirror is not classified as an exact duplicate.
 
 Remaining unknown: local Obsidian-only state, ignored/untracked attachments, canvases, .obsidian configuration, plugin state and live sync exclusions. These are not visible in the repository snapshot and remain a separate evidence gate.
+
+
+## 14. Wave 14 canonical portfolio-page moves and current tree
+
+The four current portfolio-level pages now have canonical homes under Development Intelligence:
+- Portfolio Charter and Multi-Game Operating Model
+- Portfolio Dashboard
+- Portfolio Knowledge Map
+- Creative Production and Code Index
+
+Their former AFTERLIFE-named paths remain compatibility stubs. The current-facing 2019–2026 trend synthesis also has a Ruined Season-named current page; the old path remains a compatibility stub. No historical content was deleted; the moved content is available under the new paths and the pre-migration version remains in Git history.
+
+At main head 57bac00c9601d4b49c1c2f9aacb0d02ac47718ce:
+- 817 tracked paths: 681 Markdown, 76 SVG, 60 other.
+- Root: 460 files (362 Markdown, 38 SVG, 60 other).
+- Nested historical mirror: 357 files (319 Markdown, 38 SVG).
+- 357 nested/root relative path pairs, 3 raw blob matches and 354 raw blob differences.
+- Root has selected canonical authority; nested remains preserved, not a competing source of truth.
+- Research folder has 98 Markdown paths, comprising 97 current substantive research notes and one legacy R-059 path stub.
+
+The normalized pairwise mirror comparison remains sampled only. The latest root counts include the four newly created canonical portfolio pages and the new Ruined Season trend synthesis page. The moved legacy paths are stubs, so raw hash differences for those pairs are expected. No deletion or bulk sync exclusion has been performed.
