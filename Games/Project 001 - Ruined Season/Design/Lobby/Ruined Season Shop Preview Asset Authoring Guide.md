@@ -73,3 +73,9 @@ The runtime folder is mapped but contains no approved Model or Accessory assets.
 ### Runtime attachment verification
 
 The current client implementation validates that the Accessory Handle is a BasePart and that a same-named Attachment exists on the cloned avatar. It calls `Humanoid:AddAccessory()` on the clone, verifies that the accessory is parented to the clone and has an Accessory Weld, and attempts `Humanoid:BuildRigFromAttachments()` if the client-side weld is missing. If a valid weld still cannot be confirmed, the preview clone is destroyed and the image/placeholder fallback is used. This is a defensive runtime path; Studio testing on each approved rig remains mandatory.
+
+
+## Roblox API references
+
+- [Humanoid:AddAccessory](https://create.roblox.com/docs/reference/engine/classes/Humanoid#AddAccessory) — attachment matching and the client-side weld caveat; the implementation verifies the resulting weld and attempts `BuildRigFromAttachments()` on the clone when necessary.
+- [WorldModel](https://create.roblox.com/docs/reference/engine/classes/WorldModel) — local ViewportFrame character/model presentation and lifecycle considerations.
