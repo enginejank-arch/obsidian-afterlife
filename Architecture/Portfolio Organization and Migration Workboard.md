@@ -1229,3 +1229,16 @@ Verified outcomes across the 247 reviewed pairs:
 - **3 pairs** (Generated Asset Packs index; Architecture index; Design Reconciliation and Owner Decisions; API Contracts index) are intentional project-name/path migrations to Ruined Season canonical references. 
 
 Wave 44 covered LobbyPolicy, ReturnTransferBackend and TrustedInteractionAdapter contracts, historical MatchBackend handoff, API Contracts index, and Vault Home. Three pairs normalized exactly; one canonical destination was independently verified; one terminology/path migration and one substantive knowledge-home expansion were reviewed. The Vault Home reinforces that the Obsidian vault is the authority and GitHub is a synchronization/version-control channel, while local-only Obsidian state remains unverified from the tracked tree.
+
+
+## Reconciliation count correction — 2026-12-26
+
+The preceding forty-four-wave summary carried forward the wave-42 category counts instead of adding waves 43 and 44. The verified cumulative totals are **247 of 354 raw-different pairs inspected; 107 remain**:
+- **106** normalized-text-identical pairs.
+- **4** strict ordered root supersets (17, 33, 31 and 22 additional root lines; all nested lines preserved).
+- **127** compatibility stubs with independently verified canonical destinations.
+- **3** authority/source wording corrections.
+- **3** substantive root revisions (Research Authority and Evidence Map, Research Library Index, Vault Home).
+- **4** intentional terminology/path migrations (Generated Asset Packs index, Architecture index, Design Reconciliation and Owner Decisions, API Contracts index).
+
+The category totals sum to 247. The prior paragraph's counts of 103 / 125 / 3 / 2 / 3 are superseded by this corrected cumulative breakdown.
