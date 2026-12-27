@@ -451,3 +451,8 @@ Eight source/API/traceability authority documents passed 79 wiki-link checks: 78
 ## Wave 32 — Development Intelligence navigation validation — 27 December 2026
 
 Eight portfolio governance, reusable-pattern, transferability and template documents passed 123/123 exact wiki-link path checks with zero unresolved/ambiguous targets. Adoption suitability and evidence quality remain separate reviews.
+
+
+## Wave 33 — platform authority clarification — 27 December 2026
+
+The current Project 001 home declares **Platform: Roblox**, consistent with the canonical Roblox/Luau source and Rojo mappings. Older accessible Library brief/decision-log snapshots that say platform is undecided are stale historical records. Device support (OD-043), network topology, server deployment and performance budgets remain separate pending/verification items. No runtime configuration changed.
