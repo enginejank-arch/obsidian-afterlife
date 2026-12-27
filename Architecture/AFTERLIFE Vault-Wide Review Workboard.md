@@ -161,11 +161,22 @@ The market/competitor research findings are recorded in this audit. Public horro
 
 - The Research domain currently has 98 Markdown paths: 96 substantive notes and two compatibility stubs. All 98 have ledger references, no unassigned path.
 - Development Intelligence records 4 owner-approved portfolio decisions, 24 evidence-linked lessons and 10 reusable implementation-pattern candidates.
-- Project 001 has 78 files in its current folder; Source Code has 69, including 57 Lua/Luau and three JSON files; Production has a production index and animation registry.
-- Current tree head 86638438f0b5a3061436251d05e12f0c26c7f483: 819 paths / 683 Markdown / 76 SVG; root 462 / 364 Markdown / 38 SVG / 60 other; nested mirror 357 / 319 Markdown / 38 SVG.
+- Project 001 has 83 files in its current folder (23 Markdown); Source Code has 69, including 57 Lua/Luau and three JSON files; local indexes now exist for Design, Architecture, API Contracts, Research, Production and Source Code, with a Subject Authority Crosswalk.
+- Current tree head 5c5b6b3221ab35df4fef177e46cfd26599bd2d60: 825 paths / 689 Markdown / 76 SVG; root 468 / 370 Markdown / 38 SVG / 60 other; nested mirror 357 / 319 Markdown / 38 SVG.
 - The 60-row current code/JSON manifest matches the root tree with zero missing or mismatching rows; all three JSON documents parse.
 - Targeted current navigation checks: 28 core pages / 454 wiki links / zero unresolved; three additional updated pages / 30 links / zero unresolved.
 - Full semantic disposition of non-Research notes, complete root/nested normalization, complete link/embed/metadata/asset validation and local Obsidian inventory remain open.
 
 
 NaN
+
+
+## Wave 18 status — 2026-12-26
+
+- Latest inspected tree: 825 paths / 689 Markdown / 76 SVG / 60 other; root 468 / 370 Markdown / 38 SVG / 60 other; nested mirror 357 / 319 Markdown / 38 SVG.
+- Project 001: 83 files / 23 Markdown, including subject authority crosswalk and local Design, Architecture, API Contracts, Research and Production indexes.
+- Source manifest: 60 code/JSON rows, zero missing, zero hash mismatch. 57 code files, 21 runtime / 36 prototypes. All three JSON files parse.
+- Research: 98 paths, 96 substantive notes and two compatibility stubs; all 98 have ledger references.
+- Development Intelligence: 4 portfolio decisions, 25 lessons, 10 implementation patterns; the owner Project 001 decision brief has 59 Pending / 0 Approved / 0 Rejected entries.
+- Future-game blueprint now requires a subject authority crosswalk; decision template preserves explicit status and authority.
+- Targeted validation: 42 page-check passes / 772 wiki-link occurrences / zero unresolved. Full root scan remains open.
