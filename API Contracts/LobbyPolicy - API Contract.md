@@ -276,3 +276,8 @@ A lobby is a social waiting-room hub. One player may create and occupy it while 
 - Lobby roster above its configured capacity: rejected.
 
 The current readiness-policy behavior remains independently provisional; OD-065 does not approve or change readiness policy.
+
+
+## OD-066 owner-approved match ceiling amendment — 27 December 2026
+
+Lobby capacity remains 1–24. Match start requires 2–12 eligible players. The match ceiling is independent of lobby capacity. A lobby can have 13–24 members, but a single match may contain no more than 12. Exactly one player receives the map's Monster or Disaster threat role; all other match participants are Survivors. At 12 players the composition is 1 threat + 11 Survivors. Do not treat 24-player lobby capacity as authorization to transfer a 24-player match roster.
