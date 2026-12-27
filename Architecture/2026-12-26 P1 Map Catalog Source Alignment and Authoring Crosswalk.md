@@ -1,4 +1,4 @@
-# AFTERLIFE — P1 Map Catalog Source Alignment and Authoring Crosswalk
+# Ruined Season — P1 Map Catalog Source Alignment and Authoring Crosswalk
 
 **Date:** 26 December 2026  
 **Status:** Static source/design reconciliation; proposed, owner/content approval pending  
