@@ -779,3 +779,15 @@ Eight source/API/traceability authority documents were checked against the canon
 ## Wave 32 — Development Intelligence and project-template navigation validation — 27 December 2026
 
 Eight Development Intelligence governance, reusable-pattern, transferability, portfolio and template documents were checked against the canonical root tree: **123/123** wiki links resolved by exact canonical path; zero unresolved or ambiguous targets. All eight documents have top-level H1 titles. This verifies navigation only, not whether every pattern has sufficient evidence or is appropriate for adoption by a receiving project.
+
+
+## Wave 33 — platform authority reconciliation — 27 December 2026
+
+### Finding SA-079 — accessible Library snapshot retains a stale “platform undecided” statement
+
+- **Severity:** P2 — stale project-context snapshot; current scope clarified.
+- **Evidence:** the accessible Library's `RUIN_SEASON_DECISION_LOG.md` RS-D003 and `Ruin_Season_Project_Brief.md` state that platform/engine are undecided. The current Project 001 canonical home explicitly states **Platform: Roblox**; current canonical source and Rojo project mappings are Roblox/Luau/Studio artifacts.
+- **Disposition:** Roblox is the current declared platform in the canonical project home. Preserve the older Library artifacts as historical snapshots; do not rewrite them from this partial view. This does not settle target device support (OD-043 remains Pending), network topology, server deployment, performance budgets, or production Studio configuration. Do not claim those decisions are complete.
+
+### Wave 33 validation
+The Project 001 home and current source mappings were re-fetched. No runtime or project configuration was changed. This is an authority/status clarification only.
