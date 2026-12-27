@@ -3,7 +3,7 @@
 **Date:** 26 December 2026  
 **Status:** Vault-only model specification; proposed and pending owner review.  
 **Destination:** Obsidian vault → Products / Generated Asset Packs  
-**Selection basis:** The queued next work in [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]], the historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]], Wave 1 Map Kits and Character Performance, and existing map/objective model batches 004–009.  
+**Selection basis:** The queued next work in [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]], the Ruined Season Art Direction Bible v1.0 (governing visual authority under OD-061), [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]], Wave 1 Map Kits and Character Performance, and existing map/objective model batches 004–009.  
 **Execution boundary:** Documentation only. No mesh files, textures, Roblox instances, scripts, runtime behavior, Studio work, tests, imports or production approval created.
 
 ## 1. Selection rationale
