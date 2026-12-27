@@ -5,7 +5,7 @@
 **Portfolio knowledge:** [[Development Intelligence/README - Development Intelligence]].
 
 ## Folder map
-- `src/` — runtime-mapped server implementation.
+- `src/server/` — runtime-mapped server implementation.\n- `src/client/` — production client UI/runtime modules, including the shop controller.
 - `prototypes/` — experimental modules, not runtime-integrated by default.
 - `default.project.json` and `match.project.json` — separate LobbyPlace and MatchPlace project mappings, both using Ruined Season identifiers.
 - `prototypes/catalog.json` — prototype lifecycle and provenance catalog.
@@ -20,7 +20,7 @@ The Obsidian vault is the single source of truth. Edit canonical code here first
 - Source branch: `main`.
 - Source commit: `c3ead1ce57277879550c4d96e1f05c16aef8cee3`.
 - Imported baseline: 57 Lua/Luau files plus four supporting files.
-- Runtime files: 25 (after the Phase A MatchRecordRepository and OD-065 queue/catalog additions).
+- Runtime files: 31 (after the Phase A MatchRecordRepository, OD-065 queue/catalog additions and current shop runtime additions).
 - Prototype files: 36.
 - All 57 imported code files and three JSON metadata files matched their original Git blob hashes before the rename pass. The original README is also preserved and hash-matched.
 - The subsequent Ruined Season rename is recorded as a separate vault commit; it does not alter the historical import baseline.
@@ -92,3 +92,17 @@ The canonical vault source branch `codex/rs-od065-canonical-source-sync-v2` now 
 - Two Studio contract test suites and `test.project.json` are included.
 
 **Status:** source implementation is partial and not yet operational end-to-end. The MessagingService worker, existing-Forming fill, composite `M_<MatchId>` writer, MatchBackend V2 group dispatch, WaitingRoomServer/client queue wiring and MatchPlace integration remain open. Tests are authored but not executed. No Luau parser, Roblox Studio, multi-server, publish or live runtime verification is claimed.
+
+
+## Shop and Junction integration synchronization — 27 December 2026
+
+The current source snapshot now includes the Outfitter & Exchange implementation synchronized from the latest shop-area integration branch:
+- `src/client/ShopController.client.lua` — client shop catalog, detail/preview and purchase prompt UI.
+- `ShopService.lua`, `CosmeticCatalog.lua`, `CatalogPublicationValidator.lua` — server-authoritative shop catalog, ownership/equip and publication validation.
+- `JunctionShopAreaService.lua` — generated/authored Junction shop-area and counter binding.
+- `PurchaseFingerprint.lua` — receipt idempotency fingerprint helper.
+- `MonetizationService.lua`, `MonetizationCatalog.lua`, `PlayerDataService.lua` — synchronized current purchase/receipt/profile source.
+
+The LobbyPlace project mapping now includes the production ShopController. The WaitingRoomBootstrap retains shop and shop-area startup ordering while also injecting source PlaceId/JobId for queue snapshots.
+
+Commerce remains disabled with no approved live product/pass IDs or grants. No Studio purchase, ownership, receipt or multiplayer test is claimed. See the Shop Implementation Status and Junction Shop Area Implementation Status records in the source repository.
