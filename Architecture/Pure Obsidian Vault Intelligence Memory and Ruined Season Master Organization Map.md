@@ -108,7 +108,7 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 source: <source URLs, repository/ref, or originating vault note>
 related:
-  - "[[Canonical Related Note]]"
+  - "<related-note-path>"
 ---
 ```
 
@@ -214,3 +214,8 @@ The directory-index count proves an index exists in each relevant directory; it 
 The vault is organized only when every tracked canonical document and asset has a recorded disposition; each subject has one clear authority; indexes and links are validated; metadata and provenance are classified; historical material is safely preserved; Ruined Season's design/architecture/source/production status is accurately represented; and the live Obsidian state is reconciled with the repository sync target.
 
 Until those gates are evidenced, the correct status is **organized in progress**, not complete.
+
+
+## Post-organization navigation snapshot
+
+After the master map and navigation updates, the verified `main` head is `f9c96ca189a2c58e6382da648a0f68c140db54f2`. Its complete recursive tree contains 1,127 entries / 1,052 blobs: 695 canonical-root files (591 Markdown) and 357 preserved nested historical-mirror files. There are 42 non-root directories containing direct Markdown, and all 42 have a direct README/index. The root itself contains Markdown but is governed by [[00 - Vault Home]] rather than a nested README. This is structural presence evidence only; path-level child enumeration and semantic validation remain open.
