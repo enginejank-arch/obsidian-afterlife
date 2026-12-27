@@ -195,3 +195,6 @@ NaN
 - Review record: [[Architecture/2026-12-26 Ruined Season Vault Integrity Review Wave 13]].
 
 **Execution boundary:** documentation/source reconciliation only. No autonomous agents, implementation, Studio execution, tests, playtests, publishing or deployment were performed.
+
+
+- **SA-046–SA-049:** corrected current-facing client, API-contract and architecture audit language to identify the canonical vault Source Code folder. The P0-H audit heading now uses Ruined Season; the external Afterlife repository is historical import provenance only.
