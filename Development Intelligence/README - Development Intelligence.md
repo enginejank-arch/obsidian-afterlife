@@ -102,3 +102,8 @@ For future broad organization prompts, use the [[Architecture/Portfolio Organiza
 ## Research authority reconciliation
 
 - [[Development Intelligence/Research Authority Reconciliation - First Deep Comparison 2026-12-27]] — bounded comparison of audio/visual compatibility aliases, retention responsibilities, competitor evidence layers, animation production handoffs, and the canonical-root versus historical-mirror divergence. No destructive cleanup was performed.
+
+
+## Compatibility and manifest validation
+
+- [[Development Intelligence/Research Authority Reconciliation - First Deep Comparison 2026-12-27]] — now includes 19 verified legacy compatibility stubs, the six-file YAML inventory, scoped identifier checks and the 38-SVG / 13-pack-note linkage result. Compatibility stubs remain intentionally preserved; YAMLs remain design-only.
