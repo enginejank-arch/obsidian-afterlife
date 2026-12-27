@@ -180,4 +180,9 @@ OD-063 approves a five-map V1 content roster across two survival pillars. OD-064
 
 This source audit's MIN_PLAYERS=8, PREFERRED_PLAYERS=10, MAX_PLAYERS=12, THREAT_COUNT=1, fixed map vote allowlist and LobbyService CanStart minimum are observations of the legacy implementation, not compliant V1 policy. The owner-approved minimum now supersedes the old minimum population requirement. Source changes are required across LobbyPolicy, LobbyService, MultiplayerConfig, MapVoteService, MatchService, RoleService, MatchRuntimeService, MapLoader and ObjectiveService before 1v1 support can be claimed.
 
-The five-map scope and solo validation plan are linked in [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]]. OD-060 remains pending for larger population limits and ratios.
+The five-map scope and solo validation plan are linked in [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]]. OD-060 is approved for scale-up beyond the two-player minimum. Maximum population, Survivor/controller ratio, additional human-controller policy and exact scaling curve remain TBD.
+
+
+## OD-060 owner approval reconciliation — 27 December 2026
+
+The earlier pending statement is superseded. OD-060 approves the two-player minimum and requires the match to scale up for larger populations. Existing source values MIN_PLAYERS=8, PREFERRED_PLAYERS=10, MAX_PLAYERS=12 and one-threat constraints remain observed legacy implementation values, not approved limits. The LobbyPolicy/LobbyService/MultiplayerConfig/MapVoteService/MatchService/RoleService/MatchRuntimeService/MapLoader/ObjectiveService migration must implement the 1+1 floor and an evidence-backed scale-up envelope. Maximum population, role ratio, additional human-controller support and scaling curve remain TBD. No runtime change or test is implied.
