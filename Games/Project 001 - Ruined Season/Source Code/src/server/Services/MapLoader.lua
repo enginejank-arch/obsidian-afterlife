@@ -160,7 +160,7 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		if serverOnlyChild ~= nil then serverOnlyChild:Destroy() end
 	end
 	if controllerAnchor ~= nil then
-		local anchorCopy = clone:FindFirstChild(manifest.ControllerAnchorMarkerId)
+		local anchorCopy = clone:FindFirstChild(projection.ControllerAnchorMarkerId)
 		if anchorCopy ~= nil then anchorCopy:Destroy() end
 	end
 	clone.Parent = self._workspace
