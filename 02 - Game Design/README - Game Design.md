@@ -4,7 +4,7 @@ This is the Ruined Season player-experience design entry point. The portfolio-le
 
 ## Current authority
 - [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
-- [[AFTERLIFE - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
 - [[API Contracts/README - API Contracts]]
 
