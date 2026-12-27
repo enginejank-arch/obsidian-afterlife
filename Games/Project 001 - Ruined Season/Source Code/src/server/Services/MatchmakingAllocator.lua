@@ -19,6 +19,10 @@ local function copyArray(source: {any}): {any}
 	return result
 end
 
+local function copyGroup(group: any): any
+	return { GroupId = group.GroupId, UserIds = copyArray(group.UserIds) }
+end
+
 local function groupAgeOrder(a: any, b: any): boolean
 	if a.QueuedAt ~= b.QueuedAt then return a.QueuedAt < b.QueuedAt end
 	return a.GroupId < b.GroupId
@@ -88,35 +92,43 @@ local function validateOpenMatches(
 			or not isInteger(match.Capacity)
 			or match.Capacity < 2
 			or match.Capacity > maximumPlayers
-			or typeof(match.UserIds) ~= "table"
-			or typeof(match.GroupIds) ~= "table" then
+			or typeof(match.Groups) ~= "table" then
 			return false, "InvalidOpenMatch"
 		end
 		if seenMatches[match.MatchId] then return false, "DuplicateMatchId" end
 		seenMatches[match.MatchId] = true
-		if #match.UserIds > match.Capacity then return false, "OpenMatchOverCapacity" end
 
-		local roster = copyArray(match.UserIds)
-		for _, userId in ipairs(roster) do
-			if not isInteger(userId) or userId <= 0 then return false, "InvalidUserId" end
-			if seenUsers[userId] then return false, "DuplicateUserId" end
-			seenUsers[userId] = true
+		local groups = {}
+		local roster = {}
+		for _, group in ipairs(match.Groups) do
+			if typeof(group) ~= "table"
+				or typeof(group.GroupId) ~= "string"
+				or group.GroupId == ""
+				or typeof(group.UserIds) ~= "table"
+				or #group.UserIds < 1 then
+				return false, "InvalidOpenMatch"
+			end
+			if seenGroups[group.GroupId] then return false, "DuplicateGroupId" end
+			seenGroups[group.GroupId] = true
+
+			local userIds = copyArray(group.UserIds)
+			for _, userId in ipairs(userIds) do
+				if not isInteger(userId) or userId <= 0 then return false, "InvalidUserId" end
+				if seenUsers[userId] then return false, "DuplicateUserId" end
+				seenUsers[userId] = true
+				table.insert(roster, userId)
+			end
+			table.sort(userIds)
+			table.insert(groups, { GroupId = group.GroupId, UserIds = userIds })
 		end
+		if #roster > match.Capacity then return false, "OpenMatchOverCapacity" end
 		table.sort(roster)
-
-		local groupIds = copyArray(match.GroupIds)
-		for _, groupId in ipairs(groupIds) do
-			if typeof(groupId) ~= "string" or groupId == "" then return false, "InvalidOpenMatch" end
-			if seenGroups[groupId] then return false, "DuplicateGroupId" end
-			seenGroups[groupId] = true
-		end
-		table.sort(groupIds)
-
+		table.sort(groups, function(a, b) return a.GroupId < b.GroupId end)
 		table.insert(copied, {
 			MatchId = match.MatchId,
 			Capacity = match.Capacity,
+			Groups = groups,
 			UserIds = roster,
-			GroupIds = groupIds,
 		})
 	end
 	return true, copied
@@ -183,34 +195,29 @@ function MatchmakingAllocator.Plan(groups: any, openMatches: any, maximumPlayers
 		if chosen ~= nil then
 			local match = chosen.Match
 			for _, userId in ipairs(group.UserIds) do table.insert(match.UserIds, userId) end
-			table.insert(match.GroupIds, group.GroupId)
+			table.insert(match.Groups, copyGroup(group))
 			table.sort(match.UserIds)
-			table.sort(match.GroupIds)
+			table.sort(match.Groups, function(a, b) return a.GroupId < b.GroupId end)
 			placed[group.GroupId] = true
 			addedGroupsByMatch[match.MatchId] = addedGroupsByMatch[match.MatchId] or {}
-			table.insert(addedGroupsByMatch[match.MatchId], group.GroupId)
+			table.insert(addedGroupsByMatch[match.MatchId], copyGroup(group))
 		end
 	end
 
 	table.sort(open, function(a, b) return a.MatchId < b.MatchId end)
 	for _, match in ipairs(open) do
-		local addedGroupIds = addedGroupsByMatch[match.MatchId]
-		if addedGroupIds ~= nil then
-			table.sort(addedGroupIds)
+		local addedGroups = addedGroupsByMatch[match.MatchId]
+		if addedGroups ~= nil then
+			table.sort(addedGroups, function(a, b) return a.GroupId < b.GroupId end)
 			local addedUserIds = {}
-			for _, group in ipairs(eligible) do
-				for _, groupId in ipairs(addedGroupIds) do
-					if group.GroupId == groupId then
-						for _, userId in ipairs(group.UserIds) do table.insert(addedUserIds, userId) end
-						break
-					end
-				end
+			for _, group in ipairs(addedGroups) do
+				for _, userId in ipairs(group.UserIds) do table.insert(addedUserIds, userId) end
 			end
 			table.sort(addedUserIds)
 			table.insert(plan.ExistingMatchAssignments, {
 				MatchId = match.MatchId,
-				AddedGroupIds = copyArray(addedGroupIds),
-				FinalGroupIds = copyArray(match.GroupIds),
+				AddedGroups = addedGroups,
+				FinalGroups = match.Groups,
 				AddedUserIds = addedUserIds,
 				FinalUserIds = copyArray(match.UserIds),
 			})
@@ -233,9 +240,10 @@ function MatchmakingAllocator.Plan(groups: any, openMatches: any, maximumPlayers
 			end
 		end
 		if chosen == nil then
-			chosen = { GroupIds = {}, UserIds = {} }
+			chosen = { Groups = {}, GroupIds = {}, UserIds = {} }
 			table.insert(plan.NewMatchPlans, chosen)
 		end
+		table.insert(chosen.Groups, copyGroup(group))
 		table.insert(chosen.GroupIds, group.GroupId)
 		for _, userId in ipairs(group.UserIds) do table.insert(chosen.UserIds, userId) end
 	end
@@ -243,6 +251,7 @@ function MatchmakingAllocator.Plan(groups: any, openMatches: any, maximumPlayers
 	for _, newMatch in ipairs(plan.NewMatchPlans) do
 		table.sort(newMatch.GroupIds)
 		table.sort(newMatch.UserIds)
+		table.sort(newMatch.Groups, function(a, b) return a.GroupId < b.GroupId end)
 	end
 	table.sort(plan.DeferredGroups, function(a, b) return a.GroupId < b.GroupId end)
 
