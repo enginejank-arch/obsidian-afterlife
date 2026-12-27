@@ -1012,3 +1012,8 @@ Latest verified main at this checkpoint: `b7699add92e518bc4e0e38c8a1855cd5046026
 The scan identified current-root identity/navigation updates and substantive corrections to authority, Pending owner-decision boundaries, research evidence limitations, product/asset lifecycle and canonical source routing. It does not constitute independent line-by-line sign-off for every paragraph or justify restoring historical mirror content. No nested content was copied or overwritten.
 
 **Remaining audit gates:** whole-corpus 576-document links, anchors, block references, embeds and local Markdown destinations; metadata conformance by document class; research source freshness/claim mapping; asset rights/provenance; complete source/API/caller/implementation crosswalk; live Obsidian configuration/canvas/attachment/sync inventory; and CI/lint/test/runtime/Studio/playtest evidence. Full vault certification remains blocked.
+
+
+## Wave 99 — live Obsidian access boundary
+
+No direct Obsidian vault connector surfaced in the current plugin-directory search. GitHub tree inspection cannot verify live `.obsidian/` settings, plugins, canvases, ignored/untracked files, attachment storage or device sync. The remaining native-state gate requires a current live Afterlife vault export/inventory that includes those structures and relevant sync/exclusion settings. Do not mark this gate complete from GitHub synchronization assumptions alone.
