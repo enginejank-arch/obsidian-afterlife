@@ -398,3 +398,39 @@ The following contract and source records were inspected: MatchArrivalService, M
 **Disposition:** the inspected sample is internally consistent about the distinction between current source and proposed target architecture. The important gaps are already recorded in the relevant contracts and P0 reconciliations; this bounded pass does not close the complete caller/tuple/source crosswalk.
 
 **Next:** continue contract-by-contract caller, constructor, exact return tuple, state invariant, retry/failure, persistence ownership and source-call-site verification across all 41 canonical contract/addendum documents. Retain the four double-period stubs and the former inventory compatibility stub.
+
+
+## Art and audio source-authority review — Wave 17 — 27 December 2026
+
+### Finding SA-055 — audio code index routed through a legacy compatibility stub
+
+- **Severity:** P2 — corrected.
+- **Evidence:** `Code/Audio/README - Audio Code.md` linked to `Audio/AFTERLIFE Audio Controller Prototype Review`, which is a compatibility stub.
+- **Correction:** the index now links directly to `Audio/Ruined Season Audio Controller Prototype Review`. The compatibility stub remains intact.
+
+### Finding SA-056 — audio prototype review did not identify the current canonical vault prototype
+
+- **Severity:** P1 — corrected in documentation; prototype blockers remain open.
+- **Evidence:** the canonical review described the former external `enginejank-arch/Afterlife` prototype as the canonical code path, while the current vault source contains `Games/Project 001 - Ruined Season/Source Code/prototypes/audio/RuinedSeasonAudioController.lua`. The vault is the source of truth; the external repository is historical import provenance/derived export.
+- **Correction:** the review now distinguishes the historical external controller from the current vault prototype and records the exact current vault source blob inspected.
+- **New current-prototype findings:** all sound IDs remain placeholders; Master volume does not affect the Critical group; overlapping critical duck timers can restore ambience prematurely; threat distance inputs are exact and need privacy-safe coarse authorization; numeric/options validation is incomplete; one Sound per cue does not provide polyphony; Destroy leaves SoundGroups and does not cancel delayed/tween work.
+- **Promotion boundary:** these are static prototype findings only. No implementation, recordings, integration, tests or runtime playback are claimed.
+
+### Finding SA-057 — Art catalog linked to two legacy architecture handoff stubs
+
+- **Severity:** P2 — corrected.
+- **Evidence:** the 3D Model Asset Catalog linked to the former AFTERLIFE map-resource and objective-interaction handoff paths. Both paths exist as compatibility stubs and redirect to current Ruined Season handoffs.
+- **Correction:** both links now point directly to the canonical Ruined Season handoff documents. The historical stubs remain unchanged.
+
+### Art and audio lifecycle review
+
+- The 3D model catalog and Wave A/Wave B sheets are proposed written specifications, not binary models, approved production requirements or imported Roblox assets.
+- The audio prototype index lists 28 Lua/Luau modules. They remain prototype-only and outside runtime/Rojo.
+- The historical audio controller review and the current vault prototype are now explicitly distinguished. Neither establishes the existence of licensed recordings or verified playback.
+- No numeric art budgets, final asset selections, owner approvals, product IDs or monetization requirements were invented.
+
+### Validation
+
+The changed Code Audio index, Art model catalog and canonical Audio review were re-fetched after their commits. Their updated destinations exist in the recursive root tree. Full per-asset rights/provenance, source/binary completeness, metadata, runtime integration and local Obsidian validation remain open.
+
+**Next:** continue the file-level Art/Audio provenance and metadata ledger, then return to the 41-document API caller/tuple/source crosswalk and full root-wide structural validation.
