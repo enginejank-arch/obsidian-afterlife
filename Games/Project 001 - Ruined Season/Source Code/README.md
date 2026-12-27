@@ -79,3 +79,15 @@ A draft source implementation is under review in the derived GitHub repository:
 The increment adds `MapCatalog.lua` for the OD-063 five-map roster and routes RoleService threat-role resolution, MapVoteService map validation/tallies, and MapLoader's map-ID admission through that registry. The catalog explicitly marks every map `RuntimeReady = false`.
 
 This is only the first source foundation increment. It does not create map geometry/assets, three missing design manifests, threat ability systems, the Disaster Controller interface, the versioned manifest compiler, trusted objective interactions, or MatchPlace composition. MapLoader still has its legacy physical ThreatSpawn template requirement and is not yet compatible with the approved environmental-system controller mode. The upstream P0 profile/results/return/composition dependencies remain open. Static source inspection only; no Luau parser, automated tests, Roblox Studio or live runtime verification was performed. Do not mark any map complete or runtime-ready.
+
+
+## Durable matchmaking queue implementation wave 2 — 27 December 2026
+
+Canonical runtime source includes `MatchmakingQueueRepository.lua`:
+- Durable party-ticket enqueue/cancel and duplicate-user protection.
+- Fenced worker leases and atomic frozen-roster reservations.
+- Exactly one `Threat` plus at least one `Survivor` role validation.
+- Per-source-server dispatch outbox, exact-attempt acknowledgement and guarded whole-party rollback.
+- Repository contract tests registered in `test.project.json`.
+
+The repository and test harness are synchronized to the derived runtime branch. This is partial implementation only: no queue worker, MessagingService dispatch subscriber, distributed MatchBackend/MatchCoordinator transfer path, or MatchArrivalService role validation is wired. Tests are authored but not executed in Roblox Studio or an equivalent Roblox runtime. The per-queue 128-ticket / 32-reservation / 64-outbox bounds fail closed and are not final scale or retention policy. See [[Architecture/Ruined Season Durable Global Matchmaking Queue and Reservation Implementation Record]].
