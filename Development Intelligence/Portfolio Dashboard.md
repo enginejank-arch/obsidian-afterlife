@@ -356,3 +356,8 @@ The review workboard remains the detailed execution authority: [[Architecture/Pu
 ## API contract inventory checkpoint — Wave 16 — 27 December 2026
 
 Finding SA-054 corrected the API Contracts inventory arithmetic: 48 Markdown paths comprise 41 canonical service contracts/addenda, one canonical inventory ledger, five preserved compatibility stubs and one index. A bounded source/contract sample confirmed that MatchRecordRepository extraction and the immutable result/reward/return aggregate remain proposed, not implemented. The current MatchBackend and RewardService source gaps are recorded in their source-reconciliation documents and remain subject to owner approval. The full 41-document caller/tuple/source crosswalk remains open; see [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
+
+
+## Art and audio review checkpoint — Wave 17 — 27 December 2026
+
+Wave 17 corrected two legacy navigation routes and clarified audio source authority. The Code Audio index now points directly to the canonical Ruined Season audio prototype review; the Art model catalog now points to current Ruined Season architecture handoffs. The canonical audio review distinguishes the historical external AFTERLIFE controller from the current vault-side RuinedSeasonAudioController prototype and records additional static blockers. The 28 audio modules remain prototypes, not runtime-integrated code; sound IDs remain placeholders. Model sheets remain written proposals, not binary or approved assets. See [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] for findings SA-055–SA-057.
