@@ -200,13 +200,17 @@ The original import table above remains immutable provenance. The following sour
 **Post-OD-065 inventory:** 59 Lua/Luau files (23 runtime modules, 36 prototypes), 3 JSON metadata files. The planner is source-present but not production-integrated; no runtime verification is implied.
 
 
-## OD-065 composite transfer source delta — 27 December 2026
+## OD-065 composite and local queue source delta — 27 December 2026
 
 | Current canonical path | Blob SHA | Class / change |
 |---|---|---|
-| src/server/Services/MatchRecordRepository.lua | 4ef42cba3565bff27bb3564fad6a5fa84f8e3dbd | Adds private MatchId-keyed M_ access in the same legacy DataStore/repository; legacy L_ records unchanged |
-| src/server/Services/CompositeMatchTransfer.lua | 593ac0d4dd4730b57e192b3e5def1b59ba1c719f | Pure V2 schema, group/member validation and monotonic state helpers |
-| src/server/Services/MatchBackend.lua | 09a5a27ffdc464b6e009e7af033db03c32daecba | V2 composite facade and per-source-group dispatch method |
-| src/server/Services/MatchArrivalService.lua | 1716fe5cc4f230338b34616f1e2ea1852d5449c4 | V2 composite arrival/admission branch |
+| src/server/Services/MatchRecordRepository.lua | 4ef42cba3565bff27bb3564fad6a5fa84f8e3dbd | Additive private MatchId M_ access in the existing sole repository |
+| src/server/Services/CompositeMatchTransfer.lua | 277b4cb86b447ec756e4713a84d75dcc1c53ebd0 | Pure V2 composite schema, exact group/member validation and monotonic transition helpers |
+| src/server/Services/MatchBackend.lua | 9707e6283ab013949519e01484aac2dfa0c0df89 | V2 facade, per-group dispatch, source JobId fencing and exact TeleportInitFailed attempt correlation |
+| src/server/Services/MatchArrivalService.lua | 1716fe5cc4f230338b34616f1e2ea1852d5449c4 | Composite arrival/admission path |
+| src/server/Services/LobbyService.lua | c94840d65913ddf8223feefc67aa3831fe7bf320 | Explicit queue/unqueue, queued snapshots, revision-fenced local reservation and release |
+| src/server/Services/LobbyPolicy.lua | 49d9001ffb2fa95e81f61e042a29db9f67e6a010 | Solo-capable queue eligibility separated from two-player match start |
+| src/server/Services/WaitingRoomServer.lua | 5861ee6c6ead6d58fba0d0a53e08642a918d5c0c | Strict QueueLobby/UnqueueLobby client actions |
+| src/server/Services/MultiplayerConfig.lua | f0d52579a14f18eaa706b4c11133bac0f5670e98 | Provisional QueueLobby/UnqueueLobby rate limits |
 
-**Current inventory:** 60 Lua/Luau files (24 runtime modules, 36 prototypes), 3 JSON metadata files. Source hashes describe this feature branch. Queue orchestration, MatchCoordinator composite lifecycle and MatchPlace runtime composition are not complete. No runtime verification is implied.
+**Current inventory:** 60 Lua/Luau files (24 runtime modules, 36 prototypes), 3 JSON metadata files. Source files are authored on this feature branch. The durable global queue, cross-server reservation/outbox, coordinator completion and MatchPlace gameplay composition remain incomplete. No runtime verification is implied.
