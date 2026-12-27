@@ -1,0 +1,30 @@
+# Ruined Season — Architecture Index
+
+**Scope:** Project 001 runtime composition, multiplayer lifecycle, persistence, gameplay services, data ownership, security and release architecture.  
+**Authority:** owner-approved decisions first; current source facts from the project Source Code folder; current proposed design from the architecture authority and contracts. This page is navigation only.
+
+## Canonical architecture authorities
+- [[Architecture/README - Architecture]] — Project 001 architecture entry point.
+- [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — domain authority and contradiction register.
+- [[Architecture/Design Reconciliation and Owner Decisions]] — unresolved owner decisions and status.
+- [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] — owner-only pending decisions.
+- [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — historical source audit with owner authority addendum.
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]] — current static architecture and platform research.
+- [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — requirement/source/gap traceability.
+
+## Critical architectural areas
+1. Lobby creation, membership, readiness and map-vote lifecycle.
+2. Match transfer, reserved-server admission and full composition root.
+3. Player data lease fencing, ordered mutations, receipt and reward delivery.
+4. Role fairness history and match lifecycle.
+5. Trusted objective/world interaction and atomic inventory/resource/crafting/shelter transactions.
+6. Threat, combat, survivor state, individual escape and immutable match outcome.
+7. Authored map content, manifests, objective graphs and catalogs.
+8. Client/shared protocols, HUD, accessibility and performance.
+9. Monetization, analytics, privacy, operations and release/rollback.
+
+## Truth boundary
+Existing source code is not proof of the complete proposed architecture. The MatchPlace runtime is not yet composed end-to-end; tests and Studio verification remain unperformed. The Implementation Traceability Matrix is the current gap/readiness authority.
+
+## Migration note
+Root-level Architecture records remain canonical during Phase 1. Move bounded groups only after link/backlink, contract dependency and source-evidence checks.
