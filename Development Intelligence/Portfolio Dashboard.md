@@ -643,3 +643,10 @@ The canonical design authority is [[Games/Project 001 - Ruined Season/Design/Map
 - Six YAML files: five map manifests plus SharedCatalog; all visibly design-only and `runtimeReady: false`. Section-scoped definition-array scan found no repeated IDs in the checked lists, but full YAML parse/schema/reference validation is still open.
 - 38 SVG concept sources and 13 pack notes: the animation registry reports exact one-to-one filename references. Not finished production assets or runtime proof.
 - See [[Development Intelligence/Research Authority Reconciliation - First Deep Comparison 2026-12-27]].
+
+
+## Wave 113 — full-corpus tracking artifacts
+
+- Current complete tree: 1,136 entries / 1,061 blobs; canonical root 704 files / 598 Markdown; nested historical mirror 357 files / 319 Markdown.
+- Created [[Architecture/2026-12-27 Vault Tracked File Inventory.csv]] (1,059 pre-artifact snapshot rows) and [[Architecture/2026-12-27 Markdown Disposition Ledger.csv]] (917 Markdown rows, all explicitly NOT_REVIEWED / UNDECIDED).
+- This converts the remaining corpus review into a trackable per-file process. It does not claim semantic review or cleanup completion.
