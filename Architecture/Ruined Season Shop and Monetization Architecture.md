@@ -312,3 +312,10 @@ The V1 GDD still treats monetization policy and whether V1 includes a store as a
 The Afterlife active shop controller now exposes a client-local `OpenShopRequest` BindableEvent for future lobby composition. It opens the existing panel only and conveys no server or purchase authority. The prototype LobbyScreen can use the event, but is not mapped into active runtime and no production lobby composition root currently exists.
 
 Static local 3D previews are supported through Models in `ReplicatedStorage.ShopPreviewAssets`, keyed by CosmeticId. The client clones and sanitizes each Model inside a local ViewportFrame/WorldModel; it never enters Workspace or mutates the player's avatar. This is a preview surface, not character try-on. No preview models or compatible rig/accessory assets are approved. All asset and runtime QA gates remain in force.
+
+
+## Accessory preview/try-on update — 27 December 2026
+
+The current Afterlife client also supports local Survivor-compatible Accessory try-on. It operates on a sanitized clone of the local avatar, requires a matching named Attachment, calls `Humanoid:AddAccessory()`, verifies an Accessory Weld, and attempts `Humanoid:BuildRigFromAttachments()` on the clone if the client-side weld is missing. A failed attachment falls back safely. This is a preview-only local clone and never changes the live avatar, inventory, profile or match state.
+
+This does not provide full outfit replacement, Threat rig try-on, or emote animation preview. No preview Models or Accessories are approved/supplied. The canonical asset and QA contract is [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]].
