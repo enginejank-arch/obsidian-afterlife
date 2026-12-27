@@ -310,3 +310,21 @@ This is a partial source implementation, not a completed shop or production-read
 The server `ShopService` now discovers CollectionService-tagged `JunctionShopCounter` BaseParts or Models and binds an Outfitter & Exchange ProximityPrompt. Trigger handling validates player/profile state, character root, server-measured interaction distance and raycast line of sight before firing `ShopOpen` to that player. The client listens for `ShopOpen` and opens the same shop panel used by the persistent navigation button. The actual Junction counter model and tag placement remain outstanding because no lobby environment asset is present in the repository.
 
 Latest source head at this update: https://github.com/enginejank-arch/Afterlife/commit/e29449b409451147b9b12a9b7dd1726ed5094c69. PR #5 remains draft.
+
+
+## Five-map runtime foundation — increment 01 (27 December 2026)
+
+| Requirement | Source evidence | Status | Verification |
+|---|---|---|---|
+| Single V1 map/threat identity registry | `src/server/Services/MapCatalog.lua` in Afterlife PR #6 | Partial source implementation | Static inspection only |
+| Five-map threat-role mapping | `RoleService.lua` resolves roles through MapCatalog | Partial source implementation | Static inspection only |
+| Five-map lobby map voting | `MapVoteService.lua` validates and tallies all five catalog IDs | Partial source implementation | Static inspection only |
+| Five-map MapLoader ID allowlist | `MapLoader.lua` uses MapCatalog for known IDs | Partial source implementation; template/controller contract incomplete | Static inspection only |
+
+**Source branch:** https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-five-map-runtime-foundation  
+**Draft PR:** https://github.com/enginejank-arch/Afterlife/pull/6  
+**Source head:** `818efd2540407264c1ca4db4ba198bafa9c0cd9a`
+
+**Not complete:** physical map assets/templates; Rookery Fairgrounds, Ashglass Foundry and Cinderline Ridge manifests; versioned manifest compiler; Disaster Controller interface without a physical monster spawn; unique threat abilities and server authority; objective world adapters; MatchPlace composition and upstream P0 profile/results/return work; 1v1 gameplay validation; runtime/Studio verification. Existing MapLoader still expects a physical `ThreatSpawn` BasePart for every map, so this increment does not make Disaster maps loadable. All five catalog entries remain `RuntimeReady = false`.
+
+No Luau parser, automated test suite, Roblox Studio session, live server, playtest, publish or deployment was performed. This is an incremental source change under draft review, not a completed map implementation.
