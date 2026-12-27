@@ -365,3 +365,8 @@ The 60-row current-canonical source import manifest was compared to the current 
 ## Wave 65 addendum — canonical authority routing — 27 December 2026
 
 Three current-facing documents were found to route readers through an old AFTERLIFE architecture compatibility stub rather than the current Ruined Season architecture authority. Corrected the Project 001 API Contract Index, Project 001 Subject Authority Crosswalk and Semantic Authority Audit. The API Contract Index now also points to the current Ruined Season owner-decision register. Legacy paths remain preserved; no proposal was approved and no source/contract content changed.
+
+
+## Wave 66 addendum — owner and architecture authority link normalization — 27 December 2026
+
+Updated eight current-facing/retained handoff records to route readers to current Ruined Season authority documents instead of former AFTERLIFE compatibility paths. Historical documents retain their original content except for these navigation references; old paths remain available as stubs. No owner decision or implementation status changed.
