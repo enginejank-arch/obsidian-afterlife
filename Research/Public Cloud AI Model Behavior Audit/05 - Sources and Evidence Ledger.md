@@ -439,3 +439,113 @@ Use primary provider documentation to establish what a provider says its model a
 - Multi-agent consensus is not evidence of correctness; preserve claim-level disagreement and independent verification.
 - Provider announcements are first-party claims and require independent replication.
 - All four research papers in this section are recent preprints; acceptance status where reported does not replace independent replication.
+
+
+## 16. December 26, 2026 — provider catalogs, policies, and new independent research
+
+### OpenAI
+- Current API model catalog: https://developers.openai.com/api/docs/models
+- Model Spec repository: https://github.com/openai/model_spec
+- **Use:** current API family snapshot and distinction between general, specialized, multimodal, realtime, and tool-enabled models.
+- **Caveat:** catalog metadata is provider documentation; product routing and API snapshots are not interchangeable.
+
+### Anthropic
+- Current model overview: https://platform.claude.com/docs/en/models/overview
+- System-card index: https://www.anthropic.com/system-cards
+- **Use:** current public lineup and dated system-card releases.
+- **Caveat:** catalog and system-card timelines may differ; inspect exact model IDs and access surfaces.
+
+### Google DeepMind
+- Gemini 4 Argon model card: https://deepmind.google/models/model-cards/gemini-4-argon/
+- Model-card index: https://deepmind.google/models/model-cards/
+- Gemini overview: https://deepmind.google/models/gemini/
+- **Use:** known limitations, provider-reported safety results, refusal tone and unjustified-refusal evaluations, frontier-risk assessments.
+- **Caveat:** all model-card results are provider-reported and may use revised evaluation sets; do not compare percentages across versions unless the provider says the methods are comparable.
+
+### xAI
+- Grok 4.20 system card: https://data.x.ai/2026-04-07-grok-4-20-model-card.pdf
+- **Use:** intended uses, single-/multi-agent modes, risk-axis evaluations.
+- **Caveat:** provider-authored system card; independent replication required.
+
+### Mistral
+- Model catalog: https://docs.mistral.ai/models
+- Usage policy (effective June 11, 2026): https://legal.mistral.ai/terms/usage-policy/
+- AI output marking: https://help.mistral.ai/en/articles/935457-how-does-mistral-mark-ai-generated-content
+- **Use:** current generalist and speech model catalog; policy scope distinction between hosted products and self-hosted/open models; output marking availability.
+- **Caveat:** deployment mode changes which terms and controls apply.
+
+### DeepSeek
+- Model Content Safety: https://api-docs.deepseek.com/guides/safety/
+- **Use:** optional input/output safety_check and refusal handling.
+- **Caveat:** DeepSeek explicitly says the feature does not replace service-provider content-safety review.
+
+### Alibaba Cloud / Qwen
+- Model Studio new releases: https://www.alibabacloud.com/help/en/model-studio/newly-released-models
+- Model Studio release updates: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/newly-released-models
+- Qwen3 repository: https://github.com/QwenLM/Qwen3
+- **Use:** current Qwen family and regional deployment-scope differences; reasoning, multimodal, GUI and tool-use capabilities.
+- **Caveat:** distinguish global and regional endpoints, preview versions, aliases, and fixed snapshots.
+
+### Cohere
+- Model overview: https://cohere.com/models-overview
+- Model documentation: https://docs.cohere.com/docs/models
+- Usage policy updated December 9, 2026: https://docs.cohere.com/docs/usage-policy/
+- **Use:** Command A+ and Command A Vision model descriptions; customer AI-disclosure and high-risk human-review requirements.
+- **Caveat:** provider capability descriptions are not independent benchmark results.
+
+### Amazon AWS
+- Nova responsible use: https://docs.aws.amazon.com/nova/latest/nova2-userguide/responsible-use.html
+- Nova portfolio: https://aws.amazon.com/nova/
+- **Use:** shared-responsibility framing, risk categories, human oversight, output verification, and customer data statements.
+- **Caveat:** AWS recommendations do not replace independent application-specific testing.
+
+### Microsoft
+- Foundry models overview: https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview
+- **Use:** distinction between models sold by Azure and third-party models; explicit statement that model review does not guarantee risk mitigation.
+- **Caveat:** catalog entries and responsibility differ by hosting/sales arrangement.
+
+### IBM
+- Granite 4.1 family: https://research.ibm.com/blog/granite-4-1-ai-foundation-models
+- **Use:** language, vision, speech, embedding, and Guardian model portfolio.
+- **Caveat:** portfolio availability does not prove a guardian model is enabled in each deployment.
+
+### NVIDIA
+- Nemotron model family: https://developer.nvidia.com/topics/ai/Nemotron
+- **Use:** open weights, training data/recipes, agentic and specialist models, cloud and self-hosting availability.
+- **Caveat:** transparency of weights/data is distinct from end-to-end application safety.
+
+### Aggregators and inference hosts
+- OpenRouter provider directory: https://openrouter.ai/providers
+- OpenRouter platform: https://openrouter.ai/
+- **Use:** host-level routing, region, retention, and provider-selection dimensions.
+- **Caveat:** host metadata can change; verify terms for the exact provider route rather than treating aggregator claims as model-maker policy.
+
+### Independent creativity benchmark
+- Beaty et al., *AGC-Bench: Measuring Artificial General Creativity* (2026): https://arxiv.org/abs/2607.01152
+- **Use:** cross-domain creativity evaluation across brainstorming, problem solving, STEM, narrative, figurative language, and humor; domain-specific capability differences.
+- **Caveat:** arXiv preprint and benchmark results; not equivalent to cultural value, professional authorship, or real-world creative impact.
+
+### Agent-system evaluation
+- Wiedmann et al., *Agents Are Systems, Not Models: Rethinking Agentic Evaluation* (2026): https://arxiv.org/abs/2610.01618
+- **Use:** configuration sensitivity, run-to-run variability, value of task information, and difference between prompted and tool-enabled verification.
+- **Caveat:** four scientific tasks and a particular coding-agent setup; avoid generalizing exact variance to every agent workflow.
+
+### Long-horizon reliability
+- Jung, Hoang & Tanaka (2026), *Long-Horizon Reliability of Tool-Using Language Model Agents*: https://doi.org/10.59342/ajaics.v16n1.16104
+- **Use:** error accumulation, task-length effects, verification and rollback interventions.
+- **Caveat:** 180 simulated enterprise tasks; reported success rates are benchmark-specific.
+
+### Human creative evaluation
+- Raj, Berg & Seamans (2026), *The artificial intelligence disclosure penalty: Humans persistently devalue AI-generated creative writing*: https://doi.org/10.1037/xge0001889
+- PubMed record: https://pubmed.ncbi.nlm.nih.gov/41505277/
+- **Use:** 16 preregistered experiments, N=27,491; attribution and perceived-authenticity effects.
+- **Caveat:** attribution changes evaluations; this does not prove an objective quality deficit in AI-assisted work.
+
+## 17. Updated synthesis and confidence notes
+
+- **High confidence:** provider policies, model catalogs, and product/host layers are distinct and must be audited separately.
+- **High confidence:** public provider documentation cannot establish independent real-world behavioral reliability.
+- **Moderate confidence:** creative capability varies by domain and prompting; benchmark measurement is improving but remains incomplete.
+- **Moderate confidence:** users' acceptance depends on provenance, context, agency, and commercial purpose, with meaningful differences across media and populations.
+- **Moderate confidence:** long-horizon tool reliability benefits from verification, checkpoints, and rollback in tested environments.
+- **Low confidence without further direct testing:** any global claim that a named provider is more honest, more creative, safer, more agreeable, or more independent than another across all products and tasks.
