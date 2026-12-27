@@ -345,7 +345,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 321 | `Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint.md` | Markdown | 12973 | 12813 | `d8e2cc0c16bb` | `98e79fe53a34` | Raw blob differs; normalize and inspect |
 | 322 | `Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model.md` | Markdown | 13217 | 13052 | `5880c9e32d45` | `b6724baf4e04` | Raw blob differs; normalize and inspect |
 | 323 | `Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan.md` | Markdown | 14127 | 13881 | `bb51bb7de75c` | `f51c904334bb` | Raw blob differs; normalize and inspect |
-| 324 | `Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan.md` | Markdown | 37624 | 390 | `48389f5d5f4b` | `49c4ba7a4313` | Raw blob differs; normalize and inspect |
+| 324 | `Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan.md` | Markdown | 37624 | 390 | `48389f5d5f4b` | `49c4ba7a4313` | Ruined Season canonical destination verified (~37k chars); root compatibility stub retained; semantic/evidence delta review pending |
 | 325 | `Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta.md` | Markdown | 10159 | 10058 | `c98bd329c5d3` | `c66e85807dae` | Raw blob differs; normalize and inspect |
 | 326 | `Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies.md` | Markdown | 33093 | 32663 | `c9227973a025` | `6acc60dfc708` | Raw blob differs; normalize and inspect |
 | 327 | `Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence.md` | Markdown | 16934 | 16740 | `ffff9647e97b` | `42e09437771d` | Raw blob differs; normalize and inspect |
@@ -356,13 +356,13 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 332 | `Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index.md` | Markdown | 11765 | 368 | `1b6162d6925d` | `408db048325c` | Raw blob differs; normalize and inspect |
 | 333 | `Research/AFTERLIFE Animation Idea Library and Production Blueprint.md` | Markdown | 18697 | 358 | `dd851c221925` | `9adfb25c3c64` | Raw blob differs; normalize and inspect |
 | 334 | `Research/AFTERLIFE Asymmetric Horror and Co-op Survival Community Friction.md` | Markdown | 10543 | 400 | `a4e759412dd8` | `c12075fd39b1` | Raw blob differs; normalize and inspect |
-| 335 | `Research/AFTERLIFE Audio Design Audit - All 1000 Ranked.md` | Markdown | 306060 | 336 | `de6af51d224c` | `04c70521edc8` | Raw blob differs; normalize and inspect |
+| 335 | `Research/AFTERLIFE Audio Design Audit - All 1000 Ranked.md` | Markdown | 306060 | 336 | `de6af51d224c` | `04c70521edc8` | Ruined Season canonical destination verified (~298k chars); root compatibility stub retained; full item-level equivalence pending |
 | 336 | `Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications.md` | Markdown | 1691 | 392 | `0d7a603eb429` | `4412e5824c52` | Raw blob differs; normalize and inspect |
 | 337 | `Research/AFTERLIFE Product Validation Swarm Workboard.md` | Markdown | 7846 | 332 | `a959167440cd` | `087e12c730a9` | Raw blob differs; normalize and inspect |
 | 338 | `Research/AFTERLIFE Research Corpus Document Disposition Ledger.md` | Markdown | 33026 | 376 | `95cdd1c8a1a2` | `19946e20c6eb` | Raw blob differs; normalize and inspect |
 | 339 | `Research/AFTERLIFE Visual Audio Product Experiment Plan.md` | Markdown | 12603 | 336 | `e7354713f912` | `419bec4ac199` | Raw blob differs; normalize and inspect |
 | 340 | `Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan.md` | Markdown | 13520 | 370 | `b8f5a0642565` | `9583784a33f7` | Raw blob differs; normalize and inspect |
-| 341 | `Research/AFTERLIFE Visual Design Audit - All 1000 Ranked.md` | Markdown | 306126 | 338 | `ae49cc94a09c` | `e65ee3cd1a76` | Raw blob differs; normalize and inspect |
+| 341 | `Research/AFTERLIFE Visual Design Audit - All 1000 Ranked.md` | Markdown | 306126 | 338 | `ae49cc94a09c` | `e65ee3cd1a76` | Ruined Season canonical destination verified (~298k chars); root compatibility stub retained; full item-level equivalence pending |
 | 342 | `Research/AFTERLIFE Wave 1 Animation Specification Matrix.md` | Markdown | 14654 | 338 | `fdcf23c65c7d` | `79940b51a8f6` | Raw blob differs; normalize and inspect |
 | 343 | `Research/AFTERLIFE Wave 1 Generated Asset Pack 01.md` | Markdown | 16305 | 324 | `4e99520fbf37` | `aeefd3d6c083` | Raw blob differs; normalize and inspect |
 | 344 | `Research/AFTERLIFE Wave 1 Generated Asset Pack 02 - Visual Identity and Environment Kit.md` | Markdown | 16009 | 400 | `d7b87879fa50` | `43b73dda63fd` | Raw blob differs; normalize and inspect |
@@ -422,3 +422,16 @@ Four additional high-risk pairs were inspected. Root stubs were read, nested blo
 | `Research/1,000 Generated Visual Design Ideas for AFTERLIFE.md` | `Research/1,000 Generated Visual Design Ideas for Ruined Season.md` | Destination exists at approximately 409k characters, with the 1,000-concept bank structure and Ruined Season title. The root stub explicitly routes to it. Keep historical mirror; full entry-level equivalence and any changed concept details remain unverified. |
 
 **Important preservation finding:** at least two very large historical research banks have matching-size canonical Ruined Season destinations. The short root files are compatibility stubs, not evidence that the large banks were discarded. No files were moved, overwritten, normalized, archived or deleted.
+
+
+## Bounded content reconciliation wave 3 — 2026-12-26
+
+Three additional large research pairs were inspected using exact nested/root Git blobs, their root stubs, and independently fetched canonical Ruined Season destinations.
+
+| Relative path | Verified canonical destination | Finding / disposition |
+|---|---|---|
+| `Research/AFTERLIFE Audio Design Audit - All 1000 Ranked.md` | `Research/Ruined Season Audio Design Audit - All 1000 Ranked.md` | Destination exists (~298k characters), explicitly audits all 1,000 entries, and preserves scoring rubric, priority tiers, guardrails and evidence boundary. Keep historical mirror and compatibility stub; item-by-item equivalence remains pending. |
+| `Research/AFTERLIFE Visual Design Audit - All 1000 Ranked.md` | `Research/Ruined Season Visual Design Audit - All 1000 Ranked.md` | Destination exists (~298k characters), explicitly audits all 1,000 entries, and preserves scoring rubric, priority tiers, guardrails and evidence boundary. Keep historical mirror and compatibility stub; item-by-item equivalence remains pending. |
+| `Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan.md` | `Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan.md` | Destination exists (~37k characters), with the retention evidence atlas, official metric definitions, event taxonomy, cohort breakdowns and dashboard sections updated for Ruined Season. Keep historical mirror and compatibility stub; semantic/evidence delta review remains pending. |
+
+The canonical research audits explicitly distinguish editorial triage from user testing or measured audience preference. The retention plan explicitly states that no private Ruined Season telemetry was supplied. These are important evidence boundaries and must remain intact. No files were moved, overwritten, normalized, archived or deleted.
