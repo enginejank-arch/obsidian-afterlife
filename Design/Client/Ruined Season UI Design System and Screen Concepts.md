@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-26  
 **Status:** Design proposal for owner review; not implementation authorization.  
-**Authority:** This document translates the existing vault's historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), Client Experience Architecture, visual/audio product specifications, and screen-state design into a coherent UI direction. It does not add or approve gameplay rules.
+**Authority:** This document translates the existing vault's Ruined Season Art Direction Bible v1.0 (governing visual authority under OD-061), Client Experience Architecture, visual/audio product specifications, and screen-state design into a coherent UI direction. It does not add or approve gameplay rules.
 
 > **Execution boundary:** Design documentation only. No client source, assets, tests, playtests, Studio/runtime execution, publishing, or deployment are created or authorized by this document.
 
@@ -319,7 +319,7 @@ Open decisions are intentionally not guessed here: exact color values, type scal
 - [[Ruined Season Visual and Audio Product Specifications]]
 - [[Ruined Season Visual and Audio Product Specification Pack]]
 - [[Ruined Season Visual and Audio Product Portfolio]]
-- [[Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0]]
+- [[Art/Ruined Season Art Direction Bible]]
 - [[2026-12-26 Ruined Season Visual Audio and Retention Decision-Grade Deep Dive]]
 - [[Development Intelligence/Portfolio Dashboard]]
 
