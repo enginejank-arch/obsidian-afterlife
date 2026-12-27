@@ -1,4 +1,4 @@
-# AFTERLIFE — Design Reconciliation and Owner Decisions Register
+# Ruined Season — Design Reconciliation and Owner Decisions Register
 
 **Date:** 2026-12-26  
 **Status:** Working design register — approved decisions distinguished from proposals  
@@ -8,7 +8,7 @@
 
 ## 1. Canonical decisions to carry forward
 
-The latest Project Dashboard, Multiplayer Foundation Architecture and Asymmetric Multiplayer Specification are the current authority for the following:
+The latest Ruined Season Project Dashboard, Multiplayer Foundation Architecture and Asymmetric Multiplayer Specification are the current authority for the following:
 
 - Match size: minimum 8, preferred 10, maximum 12.
 - Exactly one player-controlled threat and 7–11 survivors.
