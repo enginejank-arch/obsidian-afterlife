@@ -3,7 +3,7 @@ Ruined Season — MapLoader API Contract
 Module: MapLoader.lua
 System: MatchPlace map lifecycle
 Version: 1.0
-Status: Proposed contract — implementation pending
+Status: Proposed five-map V1 contract — implementation pending
 Depends on: ServerStorage, Workspace, Config
 
 ---
@@ -12,12 +12,15 @@ Depends on: ServerStorage, Workspace, Config
 
 "MapLoader" owns the server-side loading, validation, activation and cleanup of Ruined Season match maps.
 
-The initial shared match framework supports:
+The owner-approved V1 scope (OD-063) contains five dedicated map/threat combinations:
 
-- The Forgotten Valley.
-- The Hollow Forest.
+- The Forgotten Valley — Tempest disaster controller.
+- The Hollow Forest — Warden embodied hunter.
+- Rookery Fairgrounds — Bellman embodied hunter.
+- Ashglass Foundry — Breaker embodied hunter.
+- Cinderline Ridge — Wildfire disaster controller.
 
-MapLoader loads the approved map package for a validated MatchId and returns a server-only map context to MatchService and map-specific gameplay services.
+The canonical source implementation currently recognizes only ForgottenValley and HollowForest. This contract's five-map registry is the target design; it does not claim the other three MapIds or controller-only disaster runtime are implemented. MapLoader loads an approved map package for a validated MatchId and returns a server-only, version-pinned map context to MatchService and map-specific gameplay services.
 
 It does not own match phases, role assignment, objectives, resource logic, threat abilities, player inventory or victory conditions.
 
@@ -86,19 +89,39 @@ Requirements:
 
 4. Approved Map Registry
 
-The initial registry must contain:
+The V1 target registry must contain:
 
-"TheForgottenValley"
-- Display name: The Forgotten Valley
-- Theme: abandoned mountain town, catastrophic storm and flooding.
-- Threat archetype: DisasterController.
-- Required map-specific systems: environmental hazard zones, infrastructure objectives, shelter/defense areas and evacuation route.
+**ForgottenValley**
+- Display name: The Forgotten Valley.
+- Pillar: Disaster survival.
+- Threat archetype: TEMPEST; controller mode: environment-controller, not embodied-hunter.
+- Required systems: storm/flood/power/structural hazard regions, infrastructure objectives, shelters, alternate high-ground route and individual extraction marker.
 
-"TheHollowForest"
-- Display name: The Hollow Forest
-- Theme: dangerous forest and player-controlled monster.
-- Threat archetype: Warden.
-- Required map-specific systems: monster navigation space, environmental traps, resource areas, shelter/protection locations and escape route.
+**HollowForest**
+- Display name: The Hollow Forest.
+- Pillar: Monster survival.
+- Threat archetype: WARDEN; controller mode: embodied-hunter.
+- Required systems: sensory pursuit, traps, forest/facility navigation, resource areas, shelter/protection locations and extraction route.
+
+**RookeryFairgrounds**
+- Display name: Rookery Fairgrounds.
+- Pillar: Monster survival.
+- Threat archetype: BELLMAN; controller mode: embodied-hunter.
+- Required systems: sound/mirror misdirection, verifiable cue grammar, attraction/service routes, resources and extraction marker.
+
+**AshglassFoundry**
+- Display name: Ashglass Foundry.
+- Pillar: Monster survival.
+- Threat archetype: BREAKER; controller mode: embodied-hunter.
+- Required systems: committed attack lanes, heavy-attack telegraphs/recovery, industrial traversal, resources and extraction marker.
+
+**CinderlineRidge**
+- Display name: Cinderline Ridge.
+- Pillar: Disaster survival.
+- Threat archetype: WILDFIRE; controller mode: environment-controller, not embodied-hunter.
+- Required systems: wind/fireline/smoke/spot-fire hazard regions, water/suppression resources, firebreak and evacuation-route objectives, shelter and extraction marker.
+
+The map-specific specifications and design-only manifests are indexed at [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]. All five must support OD-064 minimum start composition: one Survivor and one human-controlled controller.
 
 The exact map asset hierarchy, spawn coordinates, objective identifiers, hazard volumes and required asset IDs must be defined in versioned map manifests. Do not invent production asset IDs or map coordinates.
 
@@ -319,3 +342,18 @@ Required contract alignment:
 - Manifest YAML is a design source until a build/import pipeline explicitly turns it into validated runtime assets; it is not itself a runtime template.
 
 No runtime map template binaries or authored map assets are present in the reviewed source tree. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+
+---
+
+## V1 scope reconciliation addendum — 2026-12-27
+
+OD-063 approves the five-map V1 target registry described above. OD-064 requires every map to admit one Survivor plus one human-controlled controller as the minimum supported match. Larger participant caps and team ratios remain pending under OD-060.
+
+The target runtime contract must model two controller modes explicitly:
+- **EmbodiedHunter** for Warden, Bellman and Breaker. A server-owned hunter character is spawned and registered through the map context.
+- **EnvironmentController** for Tempest and Wildfire. The player receives a controller-only input context and server-owned ControllerAnchor/region set; the map must not require a monster body or a melee ThreatSpawn character.
+
+Do not solve this difference by silently creating an invisible humanoid or by granting DisasterController combat actions. The current MapLoader and RoleService implementation do not yet implement this two-mode contract. The current MapLoader source whitelist and ObjectiveService map-ID validation still allow only ForgottenValley and HollowForest.
+
+The five versioned map manifests and SharedCatalog remain design-only. MapVersion/catalog pinning, controller mode, trusted interaction validation, individual escape, and match-context integration require separately authorized source implementation and verification. No implementation or Studio/runtime verification is claimed by this contract addendum.
