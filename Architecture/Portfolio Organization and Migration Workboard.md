@@ -1103,3 +1103,21 @@ Wave 39 covered threat silhouette/telegraph design, two HUD concept records, the
 No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
 
 Next: continue the remaining 137 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
+
+
+## Root / nested reconciliation progress — forty waves — 2026-12-26
+
+The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] now records **223 of 354 raw-different pairs inspected**, leaving **131 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 223 reviewed pairs:
+- **96 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **4 pairs** have strict ordered root supersets preserving every nested line and adding 17, 33, 31 and 22 root-only lines respectively; no nested-only text was found.
+- **118 pairs** have root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **3 pairs** contain deliberate root-only authority/source wording corrections; the remaining content matches.
+- **2 pairs** (Research Authority and Evidence Map; Research Library Index) are substantive root revisions with current names/paths, source verification and historical archive navigation. Their nested snapshots remain preserved.
+
+Wave 40 covered ShutdownCoordinator, MapVoteService, platform trend history, multiplayer foundation architecture, Creator Sample Gap Closure, and the master operating-rules file. Four pairs normalized exactly; one strict ordered superset preserved all nested master-rule lines while adding explicitly provenance-labelled recovered fragments and a new portfolio-structure section; one canonical destination was verified. The recovered source text is explicitly truncated and was not reconstructed.
+
+No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
+
+Next: continue the remaining 131 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
