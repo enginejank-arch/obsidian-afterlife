@@ -5,6 +5,7 @@
 **Official title:** Ruined Season
 
 ## 1. Identity and game design
+- [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] — current subject ownership and staged migration map.
 - [[Games/Project 001 - Ruined Season/README - Project 001]]
 - [[Games/Project 001 - Ruined Season/Design/README - Project 001 Design Index]]
 - [[01 - Project Overview/README - Project Overview]]
@@ -44,6 +45,7 @@
 - [[Games/Project 001 - Ruined Season/Source Code/README]] — canonical code, runtime/prototype boundary and import provenance.
 
 ## 8. Portfolio knowledge
+- [[Development Intelligence/Portfolio Decision Ledger]] — portfolio-level accepted/denied decisions and links to project authorities.
 - [[Development Intelligence/README - Development Intelligence]]
 - [[Development Intelligence/Transferability and Lessons Library]]
 - [[Development Intelligence/Portfolio Decision Ledger]]
