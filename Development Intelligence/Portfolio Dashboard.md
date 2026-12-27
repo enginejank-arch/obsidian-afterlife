@@ -41,14 +41,15 @@ The vault source folder contains runtime code and a separate prototype library. 
 
 ## 4. Vault organization and integrity
 
-- Last verified Vault inventory snapshot (commit 58e7aa8fa5c8cbffdc15dfc3900807525f91889e; subsequent commits changed document contents only): 724 tracked paths / 648 Markdown / 76 SVG in the merged GitHub tree, including a 367-file canonical root (329 Markdown/38 SVG; nine root-level underscore aliases/snapshots) and a 357-file nested `obsidian-afterlife/` mirror (319 Markdown/38 SVG); do not treat these as unique documents.
-- The 315-document pre-Wave-4 corpus has structural validation coverage through recursive 306-document baseline scans and targeted revalidation of later changes. Targeted changed-file checks: Wave 4 15 files/227 wiki links; Wave 5 15/437; Wave 6 4/45; Wave 7 7/146; Wave 8 7/105; Wave 9 6/92. Across these six waves, 1,052 wiki-link checks produced zero broken or ambiguous targets. The pre-sync 319-document canonical-root scan was interrupted after 64 paths by the ObsidianMultiSync merge. The current merged tree has 648 Markdown paths (320 canonical-root docs, 319 nested mirror docs and nine root-level aliases); a complete scan is pending root/mirror classification.
-- Research and generated asset pack indexes cover their complete document collections.
-- Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
-- Four API contract files now have normalized canonical filenames; their former double-period paths remain compatibility stubs. Five `Untitled` paths are also retained compatibility stubs with active backlinks. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]].
-- Semantic authority: Waves 1–10 findings are recorded; all 94 current Research Markdown documents have document-level dispositions, while the full semantic audit remains in progress. SA-029/SA-030 corrected residual reward ownership wording; SA-031 reconciled API dependency headers; SA-032 aligned inventory transaction consumers; SA-033 clarified profile-session shutdown participation; SA-034/SA-035 recorded the sync merge and recovered master-rule lines. Current merged vault Git-tracked inventory is 724 paths / 648 Markdown / 76 SVG: canonical root 367 files / 329 Markdown / 38 SVG, nested mirror 357 files / 319 Markdown / 38 SVG, plus nine root-level aliases within the canonical-root count. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
-- External URL/asset reachability, factual freshness, complete per-document semantic review and live Obsidian inventory/sync remain open; structural path/link integrity is validated for the 315-document pre-Wave-4 baseline plus the 54 per-wave changed-file checks across Waves 4–9; a fresh full scan of the classified 648-path tree remains open.
+**Current status:** the root-level vault representation is the current working authority, as directed by the owner. The nested `obsidian-afterlife/` copy is preserved as a non-authoritative historical snapshot pending pairwise reconciliation. Current counts and verification boundaries are recorded in [[Architecture/Portfolio Organization and Migration Workboard]] and the dated snapshot in subsection 4.8.
 
+- **Source authority:** canonical Ruined Season runtime and prototype code lives inside [[Games/Project 001 - Ruined Season/Source Code/README]]. The external `enginejank-arch/Afterlife` repository is the historical import baseline, not the current code authority.
+- **Portfolio boundary:** Ruined Season owns its game-specific requirements and implementation. Development Intelligence owns cross-project methods, lessons and patterns. Future games must adopt, adapt or decline each candidate rather than inherit Ruined Season's design by default.
+- **Research integrity:** all 98 root Research Markdown paths have document-level entries in the Research disposition ledger. Claim-level fact checks, freshness, concept-level uniqueness and full semantic review remain separate work.
+- **Navigation integrity:** prior targeted checks passed, but they are not a substitute for a full recursive scan of current root Markdown, embeds, frontmatter, assets and aliases.
+- **Local-vault boundary:** the connected local Obsidian application, untracked files, `.obsidian` configuration, canvases and attachment inventory are not established by the GitHub-backed tree alone.
+
+Earlier inventory and scan figures in subsections 4.1 and 4.7 are dated historical snapshots. Use subsection 4.8 for the latest verified inventory.
 ## Implementation evidence
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] tracks current runtime source presence, missing systems, architecture gaps and release gates.
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]] records the static engineering and current platform-documentation review.
@@ -126,7 +127,7 @@ Canonical P0-B/P0-E continuation: [[2026-12-26 P0-K Canonical Profile Lease Muta
 ## Vault integrity update
 - The five original `Untitled` Project 001 documents are preserved under [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]] with descriptive filenames; old paths are navigation stubs.
 - Conflicting early player-count proposals (5–9 and 8–12) are explicitly unresolved and require owner decision; neither is treated as approved.
-- 61 duplicate Lua/Luau copies have been removed from the vault. The Project 001 source repository remains the sole code location; its 36 prototype modules remain in `prototypes/` and are not thereby runtime-integrated.
+- Historical duplicate-cleanup record: an earlier organization pass removed 61 redundant Lua/Luau copies. That cleanup did not make an external repository authoritative. Current canonical code lives in [[Games/Project 001 - Ruined Season/Source Code/README]] inside this vault; `enginejank-arch/Afterlife` is the historical import baseline. The 36 prototype modules remain isolated under `prototypes/` and are not runtime-integrated.
 - See [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for filing, authority and redundancy rules.
 
 
@@ -212,3 +213,33 @@ At vault main head 5c5b6b3221ab35df4fef177e46cfd26599bd2d60:
 - Targeted navigation checks: 42 page-check passes / 772 wiki-link occurrences / zero unresolved. Full vault scan remains open.
 
 The root remains canonical by owner direction. GitHub main is the sync/version-control channel; local-only Obsidian data, settings and attachments are separately uninspected.
+
+
+## 4.8 Current vault-tree verification — 26 December 2026
+
+**Measured from vault `main` immediately before this update:** `4b4edfc43f1bebf2a3dcaaea73f18f37d766f7be`. This wave changes documentation only and does not add or remove paths.
+
+| Surface | Verified inventory |
+|---|---:|
+| Total tracked paths | 825 |
+| Markdown | 689 |
+| SVG | 76 |
+| Other tracked files | 60 |
+| Root working representation | 468 files: 370 Markdown, 38 SVG, 60 other |
+| Nested historical mirror | 357 files: 319 Markdown, 38 SVG |
+| Ruined Season Project 001 folder | 83 files, 23 Markdown |
+| Project 001 Source Code folder | 69 files |
+| Project 001 executable/prototype source | 57 Lua/Luau: 38 `.lua`, 19 `.luau` |
+| Project 001 JSON metadata | 3 |
+| Project 001 source support/documentation | 9 |
+| Research Markdown paths | 98 |
+
+**Mirror relationship:** all 357 nested paths have root-level counterparts. Raw blob comparison shows 3 identical pairs and 354 different pairs. This is not a semantic comparison: line endings, formatting and substantive divergence may all contribute. No nested content was deleted, overwritten or promoted in this pass.
+
+**Source verification:** the 60-row manifest (57 Lua/Luau plus three JSON files) was previously checked against the current vault tree with zero missing entries and zero hash mismatches; all three JSON files parsed. The manifest is the source integrity record. No new code was changed in this wave.
+
+**Portfolio knowledge records:** Development Intelligence contains 4 owner-approved portfolio decisions, 10 reusable implementation-pattern records and 26 lessons after this wave. Project 001's separate owner decision register remains 59 Pending, 0 Approved and 0 Rejected.
+
+**Navigation evidence:** the previous targeted validation recorded 42 page-check passes across 772 wiki-link occurrences with zero unresolved targets. This remains targeted evidence, not a full current-vault recursive scan.
+
+**Still open:** normalized/content-level reconciliation of all 357 root/nested pairs; full root-wide Markdown link, wiki-link, embed, alias, frontmatter and asset validation; local Obsidian/untracked-content inventory; Luau linting and tests; Studio integration, multiplayer playtests, telemetry, release and deployment verification.
