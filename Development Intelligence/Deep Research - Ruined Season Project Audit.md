@@ -156,11 +156,18 @@ The historical design/source corpus includes a one-threat / 7–11 Survivor and 
 
 ### Core experience (documented design direction)
 
-Ruined Season is documented as a Roblox asymmetric multiplayer survival-horror experience with two initial map concepts sharing a common multiplayer foundation:
+Ruined Season is documented as a Roblox asymmetric multiplayer survival-horror experience with five dedicated V1 map/threat combinations sharing one match foundation across two mechanically distinct survival pillars:
 
-- **The Forgotten Valley:** survivors face a player-controlled environmental disaster, initially framed around storm/flooding. The documented survivor loop includes gathering resources, repairing infrastructure, constructing defenses, sheltering and completing evacuation objectives.
-- **The Hollow Forest:** survivors face a player-controlled creature, the Warden. The documented loop includes exploration, collecting materials/equipment, protecting shelter and completing escape objectives while avoiding the creature.
-- **Current owner-approved minimum:** one Survivor plus one human-controlled controller on every V1 map (OD-064). The five-map roster is approved under OD-063. Larger Survivor counts, maximum population, role ratio and additional simultaneous controller count remain pending under OD-060. The shared lobby/match infrastructure, server-owned gameplay state, results and return-to-hub remain broader architecture work.
+**Monster survival — embodied hunters**
+- **The Hollow Forest / Warden:** sensory pursuit, route prediction, discoverable traps, forest/facility exploration and extraction.
+- **Rookery Fairgrounds / Bellman:** sound and mirror misdirection, verifiable cues, attraction/service routes and rescue-signal extraction.
+- **Ashglass Foundry / Breaker:** committed heavy attacks, attack-lane reads, industrial cover and shipping-route extraction.
+
+**Disaster survival — player-controlled environmental systems**
+- **The Forgotten Valley / Tempest:** storm, flooding, power and structural pressure; restore services and evacuate via a high-ground route.
+- **Cinderline Ridge / Wildfire:** wind, spot fires, smoke and fireline pressure; restore water, establish a firebreak and evacuate.
+
+The player fantasy, threat kits, map objectives and timings beyond the scope baseline remain proposals pending greybox/player validation. **OD-063** approves the five-map/two-pillar content scope; **OD-064** approves one Survivor plus one human-controlled controller as the minimum supported match start on every map. Larger Survivor counts, maximum population, role ratio and additional simultaneous controller count remain pending under **OD-060**. Shared lobby/match infrastructure, server-owned gameplay state, results and return-to-hub remain broader architecture work.
 - **Documented session flow:** Waiting Room → public/private lobby → map vote → roster/readiness lock → reserved MatchPlace transfer → arrival validation → role/map setup → preparation → active match → escalation/final objective → results/rewards → return/rematch.
 - **Additional design concepts:** day/night progression, Blackout event, temporary match shelters, persistent personal homes, inventory, resources, crafting, role-specific progression and AI threat fallback appear in early design material. Their current approval and V1 scope must be checked against the latest owner-decision register; do not assume they are all approved or implemented.
 
