@@ -314,3 +314,64 @@ The current Ruined Season code snapshot has been renamed within the canonical va
 
 No Luau syntax check, automated tests, Roblox Studio execution, teleport test, receipt replay test, live gameplay session or release verification was performed after the rename.
 
+
+
+## 5.4 Precision notes from current Creator Hub verification — 2026-12-26
+
+This addendum sharpens the operational caveats after checking the current reference pages directly.
+
+### UpdateAsync and per-key mutation ordering
+Roblox documents that:
+- The UpdateAsync transform callback cannot yield.
+- UpdateAsync counts against both read and write request budgets.
+- The transform function may be called more than once while the engine attempts to save a value or until the callback cancels the write.
+- UpdateAsync is safer than SetAsync when multiple servers may mutate the same key, but it is slower and uses both request budgets.
+
+Ruined Season should keep transform callbacks deterministic, bounded and free of side effects that would become unsafe if repeated. A per-user serial queue remains a useful design requirement because lease checks alone do not order concurrent local writes/cache publication. Roblox's player data/purchasing example describes a per-key request queue with retries/backoff as one reference implementation pattern; it is guidance, not a mandate to adopt that exact wrapper.
+
+Sources:
+- [Data stores](https://create.roblox.com/docs/cloud-services/data-stores)
+- [GlobalDataStore:UpdateAsync](https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore)
+- [Implement player data and purchasing systems](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing)
+
+### MemoryStore and retry semantics
+MemoryStore is explicitly temporary, high-throughput, low-latency storage. Items expire, and TTL/quota behavior must be part of the design. A MemoryStoreQueue consumer can process the same item more than once if a DataStore update or queue removal fails; this reinforces the need for idempotent consumers and durable acknowledgements.
+
+Sources:
+- [Memory stores](https://create.roblox.com/docs/cloud-services/memory-stores)
+- [MemoryStoreQueue](https://create.roblox.com/docs/reference/engine/classes/MemoryStoreQueue)
+- [Choose between cloud services](https://create.roblox.com/docs/cloud-services/data-stores-vs-memory-stores)
+
+### Developer-product receipt behavior
+The current MarketplaceService reference states that ProcessReceipt should be assigned once in a single server-side Script and should handle all developer products. Unresolved receipts are invoked when a player joins or successfully initiates another purchase; there is no time-based retry mechanism. A purchase's callback can run on two different servers at the same time if a player changes servers before the first call returns. Even after PurchaseGranted is returned, backend recording may still fail and the receipt can remain unresolved.
+
+Implication for Ruined Season:
+- The existing one-owner MonetizationService pattern is a good starting boundary.
+- Grants must be durable and idempotent by PurchaseId across servers, not just within one in-memory process.
+- Do not treat a local successful grant call as proof Roblox has acknowledged the receipt.
+- Add tests for concurrent same-PurchaseId callbacks, player departure, rejoin, DataStore throttling, profile lease loss and a successful grant whose acknowledgement remains unresolved.
+
+Source:
+- [MarketplaceService — ProcessReceipt](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService)
+
+### Discovery measurement boundaries
+Roblox currently describes Recommended for You as two stages: retrieval and ranking. Ranking signals are based on users who organically joined from Recommended for You. Other acquisition channels such as ads, search, friends and social sharing can help a game enter consideration, but their acquired users are not included in the RFY ranking cohort. The published key signals include play-through rate, first-play bounce rate, play days per user and playtime per user, with intentional co-play, qualified sessions and spend signals also relevant. Roblox notes that the signal set and relative influence can change.
+
+Implication for Ruined Season:
+- Instrument acquisition source before launch.
+- Separate RFY organic cohorts from paid, friend, search, notification and creator/social acquisition.
+- Do not claim that all-source D1/D7/D30 directly measures RFY performance.
+- Preserve both broad product-health cohort retention and RFY-only discovery cohorts.
+
+Sources:
+- [Discovery](https://create.roblox.com/docs/discovery)
+- [Discovery FAQ](https://create.roblox.com/docs/discovery-faq)
+- [Retention analytics](https://create.roblox.com/docs/production/analytics/retention)
+
+### Server authority is not identical to a server-only input loop
+Roblox distinguishes the broad security rule that the server owns game rules and critical state from its Server Authority netcode model. The latter also uses client prediction, reconciliation, rollback and resimulation to compensate for latency. Ruined Season should keep gameplay decisions authoritative and remote inputs untrusted, but any later adoption of the engine Server Authority feature needs a separate movement/combat latency, prediction and rollback design. Do not equate "server-authoritative" with "clients wait for a round trip before every action."
+
+Sources:
+- [Security and cheat mitigation tactics](https://create.roblox.com/docs/scripting/security/security-tactics)
+- [Server authority model](https://create.roblox.com/docs/projects/server-authority)
+- [Client-server runtime](https://create.roblox.com/docs/projects/client-server)
