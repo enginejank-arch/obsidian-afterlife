@@ -38,8 +38,8 @@ The animation registry identifies survivor sprint continuity and Warden listenin
 
 ## Source references
 
-- [[../../../Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard]]
-- [[../../../Research/2026-12-26 Ruined Season Animation Clip-Family Variants and Blend Compatibility Guide]]
+- [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Clip-Family Variants and Blend Compatibility Guide]]
 - [[../../../Research/Ruined Season Wave 1 Animation Specification Matrix]]
 - [[../../../Research/Ruined Season Animation Idea Library and Production Blueprint]]
 
