@@ -35,6 +35,7 @@
 | Future game opportunities | [[Development Intelligence/Future Game Opportunity Bank]] |
 | Current status and priorities | [[AFTERLIFE - Project Dashboard]] |
 | Game registry | [[Games/README - Game Portfolio]] |
+| New project structure | [[Templates/Game Project Folder Blueprint]] |
 | Shared systems and adoption | [[Shared Systems/README - Shared Systems Registry]] |
 | Project 001 design and requirements | [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] |
 | Implementation traceability and release gates | [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] |
@@ -43,6 +44,7 @@
 | Architecture authority and source reconciliation | [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] |
 | Research evidence and synthesis authority | [[Research/00 - Research Authority and Evidence Map]] |
 | Current Ruined Season market/platform research | [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] |
+| Ruined Season asymmetric horror competitive landscape | [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] |
 | Product and asset lifecycle authority | [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] |
 | Client UI/HUD state authority | [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]] |
 | Project 001 architecture and APIs | [[Architecture/README - Architecture]] · [[API Contracts/README - API Contracts]] |
