@@ -172,3 +172,8 @@ No client may submit authoritative GroupId, membership, queue age, match capacit
 - [ ] Roblox Studio/live multiplayer verification.
 
 The planner source is not yet wired into the runtime. This contract does not claim production matchmaking is complete.
+
+
+## OD-066 capacity separation — 27 December 2026
+
+The allocator maximum is the configured match maximum, not the social lobby maximum. A LobbyService queue snapshot may contain up to 24 members. If its complete group exceeds the configured match maximum (currently 12 provisionally), the allocator returns it intact in DeferredGroups with original queue age and membership. It must not split the group into multiple match plans. Solo groups of size one remain eligible to fill existing Forming capacity; final match minimum remains two.
