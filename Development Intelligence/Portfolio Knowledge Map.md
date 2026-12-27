@@ -121,7 +121,7 @@ When two documents disagree:
 
 
 ## Vault canonicalization
-- [[Ruined Season - Vault Canonicalization and Document Lifecycle Register]] governs lifecycle labels, filing, duplication and historical preservation.
+- [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]] governs lifecycle labels, filing, duplication and historical preservation.
 - [[Games/Project 001 - Ruined Season/Legacy/README - Legacy Source Documents]] identifies preserved initial documents and unresolved conflicts.
 - The canonical Lua/Luau source has been restored inside the vault at [[Games/Project 001 - Ruined Season/Source Code/README]]. The former game repository is retained as import provenance/derived export target.
 
