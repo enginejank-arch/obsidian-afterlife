@@ -59,3 +59,11 @@ The corpus contains six distinct 1,000-entry files: canonical Roblox-oriented vi
 ## Full inventory
 
 Use [[Research/00 - Research Library Index]] for every retained research record. See [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] for the Wave 5 count reconciliation and remaining review boundaries. Older dated snapshots remain available for historical comparison; this page intentionally stays short and decision-oriented.
+
+
+## Latest project-specific external research — 26 December 2026
+- [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] — Roblox Replay market signals, current horror/survival landscape, GameAnalytics benchmarks, platform security/persistence/teleport/receipt/matchmaking requirements and Project 001 test hypotheses.
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]] — integrated static engineering/platform audit and source gaps.
+- [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — requirement-to-source coverage and release gates.
+
+**Evidence boundary:** platform trends and competitor examples are context, not evidence of Ruined Season demand or performance. No private game telemetry or player testing is present.
