@@ -3,7 +3,7 @@ Ruined Season — RoleService API Contract
 Module: RoleService.lua
 System: Multiplayer Foundation
 Version: 1.1
-Status: Source present; OD-065 role-boundary reconciliation added; integration and verification pending
+Status: OD-060/OD-065 role composition recorded; integration and verification pending
 Depends on: MultiplayerConfig.lua, RoleHistoryStore.lua
 
 ---
@@ -52,7 +52,7 @@ Match size| Threats| Survivors
 2| 1| 1
 12| 1| 11
 
-The authoritative supported range is Config.MinimumPlayers through Config.MaximumPlayers. The current source configuration has a two-player minimum and a provisional 12-player technical ceiling; the final maximum remains TBD under OD-060.
+The authoritative supported range is Config.MinimumPlayers through Config.MaximumPlayers: 2–12 total players. OD-060 fixes exactly one Threat Controller and 1–11 Survivors; the 12-player maximum is permanent and owner-approved.
 
 ---
 
