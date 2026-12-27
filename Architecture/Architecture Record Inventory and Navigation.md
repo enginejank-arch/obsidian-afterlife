@@ -1,7 +1,7 @@
 # Architecture Record Inventory and Navigation
 
 **Generated:** 27 December 2026  
-**Scope:** Direct-child Markdown records in Architecture/ at the generation snapshot (refreshed 27 December 2026).  
+**Scope:** Direct-child Architecture Markdown records, excluding this inventory and the Architecture README.  
 **Purpose:** Complete path-level navigation for a large architecture directory; this is not a semantic authority audit.
 
 ## How to use
@@ -15,7 +15,8 @@
 
 ## Directory snapshot
 
-- Direct-child Markdown records at generation: 87.
+- Total direct-child Markdown files at generation: 87 (including the README and this inventory).
+- Other direct-child records listed here: 85 (excluding the README and this inventory).
 - Grouping is based on path/title patterns only; a record can be relevant to more than one workstream.
 - No file was moved, renamed or deleted to create this index.
 
@@ -119,3 +120,8 @@
 ## Newly added owner-decision migration record
 
 - [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]] — final documentation migration for the approved OD-060/061/062 decisions, canonical Art Direction Bible, reusable material standards and project-specific mapping. The report confirms the owner register at 0 Pending / 64 Approved / 0 Rejected and records the implementation/verification boundaries.
+
+
+## Runtime source audit
+
+- [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]] — bounded static review of all 21 runtime Lua/Luau modules and the P0/P1 implementation blockers.
