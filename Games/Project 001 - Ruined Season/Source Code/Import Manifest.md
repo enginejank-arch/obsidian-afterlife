@@ -210,3 +210,6 @@ These files are post-import canonical additions/changes in the Obsidian vault so
 **Working branch:** `feature/ruined-season-five-map-runtime-foundation`  
 **Branch head at this update:** `d044ef0be5f567748b12213497f099f4bdb1e056`  
 **Verification:** static GitHub reads and crosswalk checks only; no Luau parser, automated tests, Roblox Studio or live multiplayer verification.
+
+
+**Current post-increment inventory:** 61 Lua/Luau files (25 runtime/source modules and 36 prototypes), plus 3 JSON metadata files. This includes the three new map/threat support modules; it does not imply that their runtime behavior has been executed.
