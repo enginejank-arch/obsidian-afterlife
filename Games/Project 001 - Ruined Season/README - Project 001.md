@@ -48,3 +48,10 @@ Ruined Season may contribute lessons to [[Development Intelligence/Transferabili
 ## Project registers
 - [[Games/Project 001 - Ruined Season/Adopted Shared Systems]]
 - [[Games/Project 001 - Ruined Season/Decisions and Risks]]
+
+
+## Master project organization
+
+- [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]] — portfolio and project filing rules, authority hierarchy, preservation rules and completion criteria.
+- [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] — controlling map of each subject's current authority and staged migration state.
+- Root-level subject domains still contain canonical working material for some areas. Migrate only in bounded, validated waves; do not copy or move a subject merely to make the folder look complete.
