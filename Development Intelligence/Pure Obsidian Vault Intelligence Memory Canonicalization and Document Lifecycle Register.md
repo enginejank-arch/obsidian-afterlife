@@ -135,3 +135,8 @@ Preserve all nine root-level files and the nested mirror. Do not delete, rename,
 - Imported code snapshot provenance: source main commit c3ead1ce57277879550c4d96e1f05c16aef8cee3; 57 Lua/Luau files plus four supporting files.
 
 This owner clarification supersedes earlier sections of this register that identify an external project repository as canonical executable source. Historical records remain intact as evidence of the prior arrangement.
+
+
+## Historical root snapshot navigation
+
+See [[Architecture/Root-Level Historical Snapshot Index]] for the nine underscore-era root snapshots, their current authorities/successors, and the exact duplicate repository-review pair. Historical files remain preserved and are not current authorities.
