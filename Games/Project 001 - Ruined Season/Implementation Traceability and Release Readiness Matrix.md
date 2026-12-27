@@ -18,7 +18,7 @@ A document, prototype or code file does not prove integration. A source module d
 
 | Domain | Vault source evidence | Current status | Main gap / next proof |
 |---|---|---|---|
-| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Source updated: minimum start population is 2; current preferred size 10 and ceiling 12 are explicitly provisional | **Partially aligned with OD-060/OD-064:** LobbyPolicy and MultiplayerConfig now admit the approved 1 Survivor + 1 human Threat Controller floor. Full MatchBackend → MatchArrivalService → MatchRuntime/MatchService admission, role assignment and runtime behavior remain unverified; final maximum/ratio remain TBD. |
+| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Source updated: match minimum 2, permanent maximum 12, exactly 1 Threat Controller + 1–11 Survivors; preferred population 10 remains provisional | **Partially aligned with OD-060/OD-064:** LobbyPolicy and MultiplayerConfig now admit the approved 1 Survivor + 1 human Threat Controller floor. Full MatchBackend → MatchArrivalService → MatchRuntime/MatchService admission, role assignment and runtime behavior remain unverified; preferred matchmaking population remains TBD. |
 | Waiting-room client boundary | `WaitingRoomServer.lua`, `WaitingRoomBootstrap.server.lua` | Present; action allowlist, schema checks, rate limiting and server-side delegation | Client UI/remotes are not integrated; exercise all negative authorization/rate-limit cases |
 | Map voting | `MapVoteService.lua` | Present; server-side vote membership and finalization; legacy allowlist has two maps | Expand the allowlist to all five approved V1 MapIds in the same authorized change as MatchService/MapLoader/ObjectiveService; retain VoteId/generation, tie/no-vote and disconnect tests. |
 | Match transfer backend | `MatchBackend.lua`, `MatchRecordRepository.lua`, `MatchCoordinator.lua` | Partial; Phase A repository adapter now owns the legacy DataStore/key and same-LobbyId in-process FIFO; MatchBackend remains the public facade | MatchBackend no longer performs direct DataStore calls. Transform callbacks remain in MatchBackend; exact attempt correlation, ordered retry, RecordRevision, LaunchUnknown recovery, restart reconciliation and full fault verification remain open. |
@@ -219,7 +219,7 @@ This independently confirms the existing OD-064 P0 admission blocker and OD-063 
 
 ## Owner approval status update — 27 December 2026
 
-The final canonical owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb records **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves a two-player minimum start and scale-up direction; OD-061 establishes the Ruined Season Art Direction Bible; OD-062 establishes the split between shared standards and Ruined Season material mapping; OD-063/064 approve five-map scope and the 1+1 minimum. Earlier 62/2 counts are historical. These approvals do not imply source implementation or verification.
+The canonical owner register now records **0 Pending / 66 Approved / 0 Rejected**. OD-060 fixes the permanent 12-player match maximum and exactly one Threat Controller plus 1–11 Survivors; preferred matchmaking population remains provisional. OD-061 establishes the Ruined Season Art Direction Bible; OD-062 establishes the split between shared standards and Ruined Season material mapping; OD-063/064 approve five-map scope and the 1+1 minimum; OD-065/066 approve group integrity and 1–24 social lobby capacity. These approvals do not imply runtime verification.
 
 
 ## Final owner approval state — 27 December 2026
@@ -325,7 +325,7 @@ The local queue actions are host-authorized and rate-limited. Internal queued sn
 |---|---|---|---|
 | Lobby can stage 1–24 members | MultiplayerConfig, LobbyPolicy, LobbyService | Separate LobbyMinimumPlayers=1/LobbyMaximumPlayers=24; create/settings/join validation consumes lobby bounds | Automated create/join/settings and client UI range tests |
 | Solo can queue but cannot start alone | LobbyPolicy, LobbyService, WaitingRoomServer | QueueLobby accepts one ready member; CanStart still requires two | End-to-end 1+1 MatchPlace test |
-| Match ceiling remains provisional 12 | MultiplayerConfig, LobbyPolicy, MatchBackend | Match MaximumPlayers remains 12 provisional; StartLobby and LockQueuedGroup reject >12 | Permanent match maximum remains TBD under OD-060 |
+| Match maximum is permanent 12 under OD-060 | MultiplayerConfig, LobbyPolicy, MatchBackend | Match MaximumPlayers=12 is permanent; StartLobby and LockQueuedGroup reject >12 | Permanent 12-player maximum and 1 Threat + 1–11 Survivors composition are approved under OD-060 |
 | 13–24 player party is never split | MatchmakingAllocator, LobbyService | Planner defers oversized group intact; local reservation refuses groups above match max | Durable global queue persistence and defer/retry tests |
 
 **Truth label:** OD-066 source separation authored; global queue and runtime verification incomplete.
