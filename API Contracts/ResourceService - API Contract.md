@@ -98,7 +98,7 @@ No testing or implementation was performed.
 - [ ] Implementation and verification authorized.
 - [ ] Production approval.
 
-AFTERLIFE — A resource node can be claimed once, and its item is granted once.
+Ruined Season — A resource node can be claimed once, and its item is granted once.
 
  
 ---
