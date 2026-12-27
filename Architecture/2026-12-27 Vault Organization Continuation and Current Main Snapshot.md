@@ -94,3 +94,14 @@ Organization can be certified only when:
 ## Evidence boundary
 
 This report was produced from the GitHub-backed tracked tree at the commit above. No direct Obsidian connector or local application session was available. No local settings, plugins, canvases, ignored files, device sync, Roblox Studio session, playtest, build, runtime test, asset import or deployment was inspected or performed.
+
+
+## Post-expansion tracked-tree check — 27 December 2026
+
+After the three new documentation files and six navigation/status updates were committed, the tracked tree was re-read at `e8c4c50bb5d22afd0d82af6ff8274a40f4b98c3b` (the commit immediately preceding this addendum). It contains **1,126 tree entries / 1,051 blobs**, of which **694 are canonical-root files** and 357 are nested historical-mirror files. The canonical root now contains **590 Markdown files**. A fresh direct-folder check found **42 directories with direct Markdown and 42/42 direct README/index files**. No directory-level index gap was detected by that check.
+
+The current owner-decision register was also re-read: **OD-063 and OD-064 are Approved; 62 other decisions remain Pending; 0 are Rejected.** OD-063 approves the five-map/threat content scope; OD-064 approves the minimum one Survivor plus one human controller start condition for each map. These approvals do not approve exact map mechanics, larger population sizes, final art/lore, balance values, assets or implementation.
+
+The ten principal new/updated documents were fetched at the post-expansion main snapshot and checked for internal wiki-link targets. The new future-game blueprint, match-experience proposal, organization continuation, Vault Home, Development Intelligence index, Portfolio Dashboard, Project 001 design index, Project 001 specification index, organization closure audit and SharedCatalog were all present. The checked Markdown documents had no unresolved internal wiki-link targets under the lightweight path check. This is not a substitute for a whole-corpus parser pass, heading/block anchor validation, embed/attachment checks or semantic review.
+
+**Latest write:** this addendum itself is a repository documentation update. Re-fetch the branch head for the final commit identifier; the snapshot values above describe the tree before this addendum and are not a claim that the live Obsidian application was inspected.
