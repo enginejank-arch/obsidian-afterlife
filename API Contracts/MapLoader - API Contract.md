@@ -10,7 +10,7 @@ Depends on: ServerStorage, Workspace, Config
 
 1. Purpose
 
-"MapLoader" owns the server-side loading, validation, activation and cleanup of AFTERLIFE match maps.
+"MapLoader" owns the server-side loading, validation, activation and cleanup of Ruined Season match maps.
 
 The initial shared match framework supports:
 
@@ -276,7 +276,7 @@ No tests or playtests were performed during this design-only session.
 
 ---
 
-AFTERLIFE — Map Loading and Lifecycle
+Ruined Season — Map Loading and Lifecycle
 
 
 ---
