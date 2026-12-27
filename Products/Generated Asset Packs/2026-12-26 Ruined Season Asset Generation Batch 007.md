@@ -140,4 +140,4 @@ This batch develops presentation systems that connect environmental art, player 
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 005]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 006]]
 - [[Products/Ruined Season Visual and Audio Product Specifications]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
