@@ -43,7 +43,7 @@ Use evidence to generate and prioritize hypotheses, then validate through approv
 
 The full corpus—including the 1,000-item visual/audio banks, generated concept libraries, heuristic audits, animation production research, retention plans, competitor snapshots and dated evidence refreshes—is listed in [[Research/00 - Research Library Index]].
 
-Related: [[Research/00 - Deep Research Navigation]] · [[Research/Sources and Research Method]] · [[Ruined Season - Unified Knowledge Map]]
+Related: [[Research/00 - Deep Research Navigation]] · [[Research/Sources and Research Method]] · [[Development Intelligence/Portfolio Knowledge Map]]
 
 
 ## Corpus disposition
