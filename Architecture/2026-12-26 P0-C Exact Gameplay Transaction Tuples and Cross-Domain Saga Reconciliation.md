@@ -1,4 +1,4 @@
-# AFTERLIFE — P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation
+# Ruined Season — P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Proposed exact contract reconciliation; owner approval pending  
