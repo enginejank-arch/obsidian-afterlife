@@ -1,4 +1,4 @@
-AFTERLIFE — InventoryService API Contract
+Ruined Season — InventoryService API Contract
 
 Module: InventoryService.lua
 System: Survivor Gameplay
