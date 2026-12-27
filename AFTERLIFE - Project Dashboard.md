@@ -1,22 +1,22 @@
 # Development Portfolio and Project Dashboard
 
 > **Portfolio source of truth:** [[00 - Vault Home]] · [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]]  
-> **Project 001:** Ruin Season · [[Games/Project 001 - AFTERLIFE/README - Project 001]]  
+> **Project 001:** Ruined Season · [[Games/Project 001 - Ruined Season/README - Project 001]]  
 > **Last structural review:** 2026-12-26
 
 ## 1. Portfolio identity
 
-The development portfolio is an expandable game-development portfolio and canonical knowledge source. The official name of Project 001 is **Ruin Season** (formerly Afterlife). The portfolio can contain indefinitely many games and shared systems.
+The development portfolio is an expandable game-development portfolio and canonical knowledge source. The official name of Project 001 is **Ruined Season** (formerly Afterlife). The portfolio can contain indefinitely many games and shared systems.
 
-- **Project 001 / Goal 001:** Ruin Season (formerly Afterlife).
+- **Project 001 / Goal 001:** Ruined Season (formerly Afterlife).
 - **Additional games:** none registered yet.
 - **Shared systems:** registry established; promotion and per-game adoption are deliberate, versioned steps.
 - **Knowledge vault:** `enginejank-arch/obsidian-afterlife`.
-- **Project 001 source:** `enginejank-arch/Afterlife`.
+- **Project 001 canonical source:** [[Games/Project 001 - Ruined Season/Source Code/README]].
 
-## 2. Project 001 — Ruin Season game identity
+## 2. Project 001 — Ruined Season game identity
 
-Ruin Season (formerly Afterlife) is a Roblox asymmetric multiplayer survival-horror game. Its documented initial experiences are:
+Ruined Season (formerly Afterlife) is a Roblox asymmetric multiplayer survival-horror game. Its documented initial experiences are:
 - **The Forgotten Valley:** survivors face a player-controlled environmental disaster.
 - **The Hollow Forest:** survivors face a player-controlled monster, the Warden.
 
@@ -35,9 +35,9 @@ The 2026-12-26 source review and continuation record identify significant gaps, 
 - Zero PlaceId sentinels and empty monetization catalogs in the reviewed source baseline.
 - Prototypes and design documents exist, but do not establish production integration or runtime verification.
 
-The source repository has a separate prototype library. Prototype code is not included in Roblox runtime mappings unless deliberately promoted and integrated. See [source repository](https://github.com/enginejank-arch/Afterlife) and [prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes).
+The vault source folder contains runtime code and a separate prototype library. Prototype code is not included in Roblox runtime mappings unless deliberately promoted and integrated. The former enginejank-arch/Afterlife repository is an imported snapshot/export target, not the authority.
 
-**Do not report a feature as implemented, tested, operational or monetized without current repository/runtime evidence.** Refresh the source audit before making a new implementation-status claim.
+**Do not report a feature as implemented, tested, operational or monetized without current vault source/runtime evidence.** Refresh the source audit before making a new implementation-status claim.
 
 ## 4. Vault organization and integrity
 
@@ -46,7 +46,7 @@ The source repository has a separate prototype library. Prototype code is not in
 - Research and generated asset pack indexes cover their complete document collections.
 - Project 001 now has a shared-system adoption register and a decisions/risks navigation index; reusable templates are available for future games.
 - Four API contract files now have normalized canonical filenames; their former double-period paths remain compatibility stubs. Five `Untitled` paths are also retained compatibility stubs with active backlinks. See [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]].
-- Semantic authority: Waves 1–10 findings are recorded; all 94 current Research Markdown documents have document-level dispositions, while the full semantic audit remains in progress. SA-029/SA-030 corrected residual reward ownership wording; SA-031 reconciled API dependency headers; SA-032 aligned inventory transaction consumers; SA-033 clarified profile-session shutdown participation; SA-034/SA-035 recorded the sync merge and recovered master-rule lines. Current merged Git-tracked inventory is 724 paths / 648 Markdown / 76 SVG: canonical root 367 files / 329 Markdown / 38 SVG, nested mirror 357 files / 319 Markdown / 38 SVG, plus nine root-level aliases within the canonical-root count. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
+- Semantic authority: Waves 1–10 findings are recorded; all 94 current Research Markdown documents have document-level dispositions, while the full semantic audit remains in progress. SA-029/SA-030 corrected residual reward ownership wording; SA-031 reconciled API dependency headers; SA-032 aligned inventory transaction consumers; SA-033 clarified profile-session shutdown participation; SA-034/SA-035 recorded the sync merge and recovered master-rule lines. Current merged vault Git-tracked inventory is 724 paths / 648 Markdown / 76 SVG: canonical root 367 files / 329 Markdown / 38 SVG, nested mirror 357 files / 319 Markdown / 38 SVG, plus nine root-level aliases within the canonical-root count. The connected/local Obsidian vault sync and untracked native content are not verified by GitHub inspection alone (SA-023/024). See [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]].
 - External URL/asset reachability, factual freshness, complete per-document semantic review and live Obsidian inventory/sync remain open; structural path/link integrity is validated for the 315-document pre-Wave-4 baseline plus the 54 per-wave changed-file checks across Waves 4–9; a fresh full scan of the classified 648-path tree remains open.
 
 ## 5. Project 001 development order
@@ -96,7 +96,7 @@ Do not delay Project 001 by inventing future games, and do not constrain future 
 
 ## 7. Governance
 
-**Official identity:** Ruin Season. **Reusable knowledge domain:** Development Intelligence Vault. Former Afterlife Core material, including code and systems, must be assessed for transfer and preserved with provenance under the policy above. The game-specific source and requirements remain Ruin Season-scoped.
+**Official identity:** Ruined Season. **Reusable knowledge domain:** Development Intelligence Vault. Former Afterlife Core material, including code and systems, must be assessed for transfer and preserved with provenance under the policy above. The game-specific source and requirements remain Ruined Season-scoped.
 
 Preserve [[Always follow this rule no matter what]]. Owner approval remains required for changes to master rules, scope, unresolved policy decisions and production promotion. Research and assistant-generated proposals are not approvals.
 
