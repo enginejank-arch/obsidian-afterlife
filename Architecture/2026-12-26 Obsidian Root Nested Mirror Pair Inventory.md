@@ -93,13 +93,13 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 069 | `Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction Reconciliation.md` | Markdown | 11869 | 11725 | `ca8deeaafbff` | `499d1afd7c8b` | Raw blob differs; normalize and inspect |
 | 070 | `Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation.md` | Markdown | 11776 | 11606 | `633394a42f8f` | `25a2082be346` | Raw blob differs; normalize and inspect |
 | 071 | `Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecycle Reconciliation.md` | Markdown | 14755 | 14544 | `f108159a1831` | `8d70c0dec951` | Raw blob differs; normalize and inspect |
-| 072 | `Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation.md` | Markdown | 21348 | 21070 | `9f3109183ad1` | `ab518dd14c60` | Raw blob differs; normalize and inspect |
+| 072 | `Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation.md` | Markdown | 21348 | 21070 | `9f3109183ad1` | `ab518dd14c60` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 073 | `Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation.md` | Markdown | 13688 | 13462 | `7034a0a3fcbc` | `ce219587d02d` | Raw blob differs; normalize and inspect |
 | 074 | `Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation.md` | Markdown | 18631 | 18330 | `58b32380b029` | `a6f0258e52d5` | Raw blob differs; normalize and inspect |
 | 075 | `Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation.md` | Markdown | 19549 | 19255 | `3199ed225411` | `0352678e4453` | Raw blob differs; normalize and inspect |
 | 076 | `Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation.md` | Markdown | 6210 | 6111 | `8e4ac352db78` | `7094863798f5` | Raw blob differs; normalize and inspect |
 | 077 | `Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation.md` | Markdown | 16243 | 16012 | `ab63a726b3f6` | `44ebac3c165c` | Raw blob differs; normalize and inspect |
-| 078 | `Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation.md` | Markdown | 20596 | 20300 | `f2b4679145e2` | `f27e0e9792e5` | Raw blob differs; normalize and inspect |
+| 078 | `Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation.md` | Markdown | 20596 | 20300 | `f2b4679145e2` | `f27e0e9792e5` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 079 | `Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation.md` | Markdown | 13832 | 13571 | `d01fef38526d` | `53ce6ab0c96b` | Raw blob differs; normalize and inspect |
 | 080 | `Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation.md` | Markdown | 18228 | 17979 | `c429ab951a46` | `a6634ed32e88` | Raw blob differs; normalize and inspect |
 | 081 | `Architecture/2026-12-26 P0-F Lobby Configuration Map Vote and MapLoader Source Drift Audit.md` | Markdown | 10882 | 10762 | `a90aad6859af` | `09b4f313eccb` | Raw blob differs; normalize and inspect |
@@ -136,7 +136,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 112 | `Architecture/Gameplay Transaction Ownership and Idempotency Design.md` | Markdown | 14023 | 13816 | `b6fef06f483b` | `ef6d9bf10f5e` | Raw blob differs; normalize and inspect |
 | 113 | `Architecture/Inventory, Progression and Economy Ownership Reconciliation.md` | Markdown | 18960 | 18720 | `001ff844ac47` | `9429a70b43f9` | Raw blob differs; normalize and inspect |
 | 114 | `Architecture/Map Manifest and Objective Graph Design.md` | Markdown | 24144 | 23779 | `85d2c9c040da` | `2d30f6623a8b` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
-| 115 | `Architecture/Match Gameplay Integration and Readiness Contract.md` | Markdown | 20721 | 20455 | `eeef93435b90` | `52a974c9f28b` | Raw blob differs; normalize and inspect |
+| 115 | `Architecture/Match Gameplay Integration and Readiness Contract.md` | Markdown | 20721 | 20455 | `eeef93435b90` | `52a974c9f28b` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 116 | `Architecture/MatchPlace Composition and Lifecycle Design.md` | Markdown | 24125 | 23798 | `ab77b7df292d` | `9b54669a11b9` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 117 | `Architecture/Profile Lease Fencing Ordered Persistence and Shutdown Design.md` | Markdown | 12575 | 12401 | `d3e626c67aa3` | `fa4ff14b98b6` | Raw blob differs; normalize and inspect |
 | 118 | `Architecture/README - Architecture.md` | Markdown | 7386 | 7479 | `7fc6744e7db4` | `a8bf4cd64e63` | Raw blob differs; normalize and inspect |
@@ -166,7 +166,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 142 | `Design/Client/AFTERLIFE UI Design System and Screen Concepts.md` | Markdown | 22634 | 341 | `fdc7d391485c` | `4baf7bd26986` | Ruined Season canonical destination verified (~22k chars); root compatibility stub retained; nested deltas pending |
 | 143 | `Design/Client/Implementation/AFTERLIFEClientUI/README.md` | Markdown | 639 | 632 | `8e571a4f38b1` | `61ae02c61927` | Raw blob differs; normalize and inspect |
 | 144 | `Design/Client/README - Client Experience.md` | Markdown | 3046 | 3074 | `9709da7375e5` | `fdb69cd7d2c0` | Raw blob differs; normalize and inspect |
-| 145 | `Design/HUD System Design.md` | Markdown | 20566 | 20256 | `dd0634e11eb9` | `7aba53b5c529` | Raw blob differs; normalize and inspect |
+| 145 | `Design/HUD System Design.md` | Markdown | 20566 | 20256 | `dd0634e11eb9` | `7aba53b5c529` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 146 | `Games/Project 001 - AFTERLIFE/Adopted Shared Systems.md` | Markdown | 3500 | 217 | `b3c296f4ed27` | `fadf110c6d70` | Raw blob differs; normalize and inspect |
 | 147 | `Games/Project 001 - AFTERLIFE/Decisions and Risks.md` | Markdown | 4243 | 208 | `50b0c7a30296` | `67f6824e60c2` | Raw blob differs; normalize and inspect |
 | 148 | `Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0.md` | Markdown | 5234 | 5077 | `cbb69fcfda20` | `bb025985b826` | Raw blob differs; normalize and inspect |
@@ -199,12 +199,12 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 175 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Research Evidence Artifact and Sample Presentation Model Batch 018.md` | Markdown | 13413 | 474 | `ea6a4ae5129c` | `f496e65b31e2` | Raw blob differs; normalize and inspect |
 | 176 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Underground Facility Structural and Utility Model Batch 015.md` | Markdown | 12991 | 460 | `3bfeeb4931dc` | `bc9da52be528` | Raw blob differs; normalize and inspect |
 | 177 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Understory Flora and Forest Floor Model Batch 014.md` | Markdown | 12280 | 440 | `a004be585abd` | `d68ef63433ab` | Raw blob differs; normalize and inspect |
-| 178 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Interior Modular Prop and Hardware Model Generation Batch 010.md` | Markdown | 19941 | 436 | `1061e8fd75e9` | `974b6274e155` | Raw blob differs; normalize and inspect |
+| 178 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Interior Modular Prop and Hardware Model Generation Batch 010.md` | Markdown | 19941 | 436 | `1061e8fd75e9` | `974b6274e155` | Ruined Season canonical destination verified (~19.7k chars); root compatibility stub retained; proposal-only model specifications |
 | 179 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Ranger Station and Research Outpost Interior Dressing Model Batch 020.md` | Markdown | 13413 | 452 | `5feeabb9b419` | `ee5f4b8d3c40` | Raw blob differs; normalize and inspect |
 | 180 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Resource Crafting and Survivor Equipment Model Generation Batch 007.md` | Markdown | 19331 | 448 | `f7b7342a3448` | `5e504d9545a7` | Raw blob differs; normalize and inspect |
 | 181 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Shared Door Gate and Hatch Component Model Batch 022.md` | Markdown | 16565 | 418 | `0e878c725c38` | `06f6977019f2` | Raw blob differs; normalize and inspect |
 | 182 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Shelter and Objective Prop Model Generation Batch 006.md` | Markdown | 16391 | 420 | `246c095953ef` | `59f4ba7c1372` | Raw blob differs; normalize and inspect |
-| 183 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Surface Decal Atlas, Aging Variants and Character Material Readability Batch 011.md` | Markdown | 21366 | 474 | `65b9154d74f4` | `c73fbb0d7a9d` | Raw blob differs; normalize and inspect |
+| 183 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Surface Decal Atlas, Aging Variants and Character Material Readability Batch 011.md` | Markdown | 21366 | 474 | `65b9154d74f4` | `c73fbb0d7a9d` | Ruined Season canonical destination verified (~21k chars); root compatibility stub retained; proposal-only asset specifications |
 | 184 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Survivor Personal Keepsake and Identity Dressing Model Batch 021.md` | Markdown | 10377 | 442 | `7b5d9320d9ab` | `3edd2a40d2a4` | Raw blob differs; normalize and inspect |
 | 185 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 003.md` | Markdown | 9604 | 360 | `e90b16a534bb` | `33ffbbc0d5e8` | Raw blob differs; normalize and inspect |
 | 186 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 004.md` | Markdown | 12732 | 360 | `08a9d831f291` | `11cda216fa13` | Raw blob differs; normalize and inspect |
@@ -545,3 +545,19 @@ Four more raw-different pairs were inspected.
 | `API Contracts/MatchRecordRepository - API Contract.md` | One paired line differs: the root now names the canonical Ruined Season Source Code snapshot in the Obsidian vault; the nested historical copy names the former external game source repository. The rest of the 467-line documents match. | Preserve root's corrected source-of-truth wording and nested historical provenance. No merge or deletion needed. |
 
 No source code, game assets or implementation files were changed, moved, overwritten, normalized, archived or deleted.
+
+
+## Bounded content reconciliation wave 11 — 2026-12-26
+
+Six more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Surface Decal Atlas, Aging Variants and Character Material Readability Batch 011.md` | Ruined Season canonical destination independently verified at ~21k characters. | Preserve historical proposal and root compatibility stub. Destination retains surface/decal specifications and pending-approval boundary. |
+| `Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation.md` | Exact equality after BOM/line-ending normalization (279 lines). | Fully reconciled at text level. |
+| `Architecture/Match Gameplay Integration and Readiness Contract.md` | Exact equality after BOM/line-ending normalization (267 lines). | Fully reconciled at text level. |
+| `Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation.md` | Exact equality after BOM/line-ending normalization (297 lines). | Fully reconciled at text level. |
+| `Design/HUD System Design.md` | Exact equality after BOM/line-ending normalization (311 lines). | Fully reconciled at text level. |
+| `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Interior Modular Prop and Hardware Model Generation Batch 010.md` | Ruined Season canonical destination independently verified at ~19.7k characters. | Preserve historical proposal and root compatibility stub. Destination retains modular interior/hardware specifications and pending-review boundary. |
+
+The four normalized-equal pairs differ only in raw representation. Both asset-pack destinations remain vault-only proposed specifications; no meshes, textures, instances, scripts, or production assets were created. No source files were moved, overwritten, normalized, archived or deleted.
