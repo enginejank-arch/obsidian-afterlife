@@ -195,7 +195,7 @@ Exact timeouts, ledger capacity, retention and compensation limits remain owner 
 - [ ] Verification separately authorized.
 - [ ] Production approval.
 
-AFTERLIFE — Every gameplay mutation has one owner, one operation identity and one recoverable outcome.
+Ruined Season — Every gameplay mutation has one owner, one operation identity and one recoverable outcome.
 
 
 ---
