@@ -66,7 +66,7 @@ function ThreatCharacterService:SpawnForMatch(matchId: string, controller: Playe
 
 	local rigFolder = self._serverStorage:FindFirstChild(self._rigFolderName)
 	if rigFolder == nil then
-		local built, buildReason = ThreatRigFactory.EnsureTemplates(self._serverStorage)
+		local built, buildReason = ThreatRigFactory.EnsureTemplates(self._serverStorage, self._rigFolderName)
 		if not built then return false, nil, buildReason or "ThreatRigFolderMissing" end
 		rigFolder = self._serverStorage:FindFirstChild(self._rigFolderName)
 	end
