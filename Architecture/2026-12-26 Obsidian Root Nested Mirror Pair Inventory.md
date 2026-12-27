@@ -977,3 +977,19 @@ Six more raw-different pairs were inspected.
 | `API Contracts/MatchRuntimeService - API Contract.md` | Exact equality after BOM/line-ending normalization (154 lines). | Fully reconciled at text level. |
 
 Two pairs are normalized-text-identical, two canonical destinations were independently verified, one deliberate source-authority wording correction was confirmed, and one substantive navigation-index revision was reviewed. Historical source names and the nested index snapshot remain preserved.
+
+
+## Bounded content reconciliation wave 37 — 2026-12-26
+
+Six more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `Research/00 - Research Library Index.md` | Substantive root revision with current canonical project/reusable-system links, source-verification follow-up and historical archive navigation. Nested-only legacy-name links are superseded path labels; the root index includes current equivalents and additional archive/source-verification context. | Preserve current root index and nested historical snapshot; do not treat old path labels as missing research content. |
+| `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 013 - Interior Access and Survivor Identity.md` | Ruined Season canonical destination independently verified (~10.0k characters). | Preserve historical path and compatibility stub; full 169-line proposed asset specification remains at the canonical destination. |
+| `Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta.md` | Exact equality after BOM/line-ending normalization (102 lines). | Fully reconciled at text level. |
+| `Research/2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I.md` | Ruined Season canonical destination independently verified (~10.0k characters). | Preserve historical path and compatibility stub; full V1 blocker reconciliation remains at canonical destination. |
+| `Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle.md` | Root contains one intentional authority clarification naming the Obsidian-held Ruined Season source as canonical; remaining 172 lines match. | Preserve root authority correction; no source implementation or owner-only policy decision was changed. |
+| `API Contracts/MatchRuntimeService - API Contract.md` | Exact equality after BOM/line-ending normalization (154 lines). | Fully reconciled at text level. |
+
+Two pairs are normalized-text-identical, two canonical destinations were independently verified, one authority wording correction was confirmed, and one substantive index revision was reviewed. The index now points to current Ruined Season/Development Intelligence destinations and explicitly surfaces source verification and the 52-note historical archive. The asset and V1 records remain documentation only.
