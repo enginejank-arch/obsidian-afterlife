@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-26  
 **Status:** Design-only 3D model-family specifications. No meshes, textures, scripts, Roblox instances, imports, tests, or publication were created.  
-**Selection basis:** Existing ShelterService and CraftingService API contracts; Map Manifest and Objective Graph Design; approved Art Direction Bible; previous model batches 003–005.  
+**Selection basis:** Existing ShelterService and CraftingService API contracts; Map Manifest and Objective Graph Design; historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established); previous model batches 003–005.  
 **Execution boundary:** Documentation only. Current owner directive prohibits implementation, testing, playtesting, Studio execution and deployment.
 
 ## Batch selection
