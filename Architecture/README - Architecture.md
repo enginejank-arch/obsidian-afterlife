@@ -25,6 +25,9 @@
 
 Use the **Canonical Authority and Conflict Register** above to select the current proposed target for each domain. It routes to the P0/P1/P2 reconciliations for lobby/transfer, persistence, gameplay transactions, results/rewards/return, threat/combat/escape, maps, client, monetization and production. Do not treat a dated audit or handoff as a second authority.
 
+- [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]] — detailed 41-contract/21-runtime-file caller, constructor, lifecycle and regression crosswalk.
+- [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]] — bounded executive source audit across all 21 runtime files.
+
 ## Supporting evidence and historical records
 
 - [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] — cross-domain audit status, coverage and blockers.
