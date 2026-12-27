@@ -1881,12 +1881,17 @@ Compared all **47 current raw-different API Contracts root/nested path pairs** a
 
 - **33/41** canonical contracts match after project-name normalization.
 - **6/41** contain substantive current-root corrections:
-  - `MapLoader`: the Art Direction Bible is historical/reference-only; current approval is not established (OD-061 remains pending).
+  - `MapLoader`: at that 26 December review point the Art Direction Bible was historical/reference-only; OD-061 was approved on 27 December and the governing authority is now [[Art/Ruined Season Art Direction Bible]].
   - `MapVoteService`: adds the source-drift finding that VoteId/VoteRevision stale-callback protection is not implemented.
   - `MatchRecordRepository`: corrects the source-authority statement to the canonical vault Source Code snapshot.
-  - `MultiplayerConfig`, `RoleHistoryStore`, `RoleService`: make the OD-060 participant/role/threat policy explicitly pending rather than approved.
+  - `MultiplayerConfig`, `RoleHistoryStore`, `RoleService`: record OD-060's approved 1+1 floor and scale-up requirement; keep exact maximum, role ratios and additional-controller policy as TBD.
 - **1/41** has a minor capitalization/wording difference in the MatchPlace bootstrap description.
 - **1/41** has a formatting-only residual difference after project-name normalization.
 - Four double-period paths and the former AFTERLIFE inventory path are compatibility stubs; the API README has a current navigation/authority revision.
 
 Of the 123 root-side pairs changed since the 26 December mirror snapshot, **39 API Contracts rows are now revalidated**; **84 changed root rows remain** across Architecture (32), Research (21), Products (19), numbered/root folders (5), and Art/Audio/Code/Design/Games/Shared Systems (7). The eight API raw-different pairs whose root SHA had not changed since baseline were also rechecked. No nested file was modified.
+
+
+## Current owner-decision and art-authority correction — 27 December 2026
+
+The 26 December root/nested comparison and authority findings remain historical evidence. OD-060, OD-061 and OD-062 were subsequently approved. Current owner register: **0 Pending / 64 Approved / 0 Rejected**. The current art authority is [[Art/Ruined Season Art Direction Bible]]; current material authorities are [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The nested `obsidian-afterlife/` subtree remains a non-authoritative historical mirror. Current root tree and counts are maintained in [[2026-12-27 Vault Organization Continuation and Current Main Snapshot]].
