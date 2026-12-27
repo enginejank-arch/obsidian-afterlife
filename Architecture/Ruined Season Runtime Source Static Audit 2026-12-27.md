@@ -50,7 +50,7 @@ The tracked source tree also contains 36 prototype Lua/Luau modules. The prototy
 - `LobbyService.lua:442` delegates StartLobby readiness to `LobbyPolicy.CanStart`.
 - `MatchService.lua:127–128` validates the incoming roster against the same 8–12 config.
 
-**Effect:** the approved minimum of exactly one Survivor plus one human controller cannot pass the current lobby and match admission rules. The 8–12 values are legacy source behavior, not approved V1 population policy. OD-060 remains pending for larger population sizes and role ratios.
+**Effect:** the approved minimum of exactly one Survivor plus one human controller cannot pass the current lobby and match admission rules. The 8–12 values are legacy source behavior, not approved V1 population policy. OD-060 is approved: V1 must start with exactly one Survivor plus one human-controlled Threat Controller and scale to larger populations. Maximum population, Survivor/controller ratio and additional-controller policy remain unspecified.
 
 ### P0-B — only two map IDs are accepted in runtime
 
@@ -106,12 +106,16 @@ The 36 Lua/Luau prototypes are explicitly not runtime integrated. The tracked tr
 
 ## 4. Required implementation sequence (proposal; no implementation authorized here)
 
-1. Reconcile OD-064's 1+1 minimum into LobbyPolicy, MultiplayerConfig validation, LobbyService admission and MatchService roster checks. Keep OD-060 larger population parameters pending.
+1. Reconcile the approved OD-060/OD-064 1+1 floor and scale-up direction into LobbyPolicy, MultiplayerConfig validation, LobbyService admission, MatchService roster checks and the full transfer/admission path. Do not invent the still-unspecified maximum population or role ratios.
 2. Add all five OD-063 MapIds atomically across LobbyService, LobbyPolicy, MapVoteService, MatchService, MapLoader, ObjectiveService and RoleService; add the separate disaster-controller anchor/command contract rather than assuming an embodied ThreatSpawn.
 3. Complete MatchPlace composition and dependency lifecycle: construct, inject, start and shut down MatchRuntimeService, MatchService, role/map/objective/threat/outcome/reward services in a deterministic order.
 4. Complete profile lease fencing, ordered per-user mutations, durable match-record ownership, ambiguous-write recovery, immutable results, per-player reward delivery and return ledgers.
 5. Only then execute automated and Studio validation under separate authorization, with exact code commit, manifest revision, build, configuration, scenario and evidence.
 6. Keep G9 human playtest closed until G1–G8 are complete, separately verified and explicitly opened by the owner.
+
+## Detailed source/API/caller reconciliation
+
+See [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]] for the 41-contract/21-runtime-file mapping, method signatures, constructor/caller alignment, lifecycle gaps and regression requirements. This document remains the bounded executive source audit.
 
 ## 5. Evidence boundaries
 
