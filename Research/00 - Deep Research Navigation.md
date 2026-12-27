@@ -100,3 +100,15 @@ Use [[Research/00 - Research Library Index]] for every retained research record.
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]] section 5.9 and [[Architecture/2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] Wave 22 contain a fresh static re-audit of canonical vault source.
 - [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] section 14 refreshes current Roblox text chat/preset, horror content-rating, receipt registration and DataStore retry rules.
 - No feature, owner decision, rating, monetization policy or release gate was approved by this work.
+
+
+## Research corpus wiki-link integrity pass — 2026-12-26
+
+The complete current Research root corpus and its historical archive have now received a document-level wiki-link scan:
+
+- **96/96 substantive root Research documents** scanned; missing and ambiguous targets found during the pass were corrected and affected files re-fetched.
+- **55/55 former-title compatibility stubs** independently fetched and verified to point to existing canonical destinations.
+- **54/54 Legacy Source Archive Markdown files** scanned; zero missing or ambiguous wiki-link targets.
+- The current root Research folder therefore contains 151 Markdown paths (96 substantive + 55 compatibility stubs); the separate historical archive contains 54 Markdown files (52 source notes plus two archive index/disposition documents).
+
+This closes wiki-link resolution for the Research domain only. It does not establish Markdown local-link, external URL, embed, attachment, citation freshness, semantic claim, metadata, or live Obsidian sync completeness. Preserve the 52-note historical archive as provenance; do not silently promote its old proposals to current requirements.
