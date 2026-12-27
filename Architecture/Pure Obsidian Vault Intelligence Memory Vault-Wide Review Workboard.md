@@ -434,3 +434,78 @@ The following contract and source records were inspected: MatchArrivalService, M
 The changed Code Audio index, Art model catalog and canonical Audio review were re-fetched after their commits. Their updated destinations exist in the recursive root tree. Full per-asset rights/provenance, source/binary completeness, metadata, runtime integration and local Obsidian validation remain open.
 
 **Next:** continue the file-level Art/Audio provenance and metadata ledger, then return to the 41-document API caller/tuple/source crosswalk and full root-wide structural validation.
+
+
+## API contract/source crosswalk — Wave 18 — 27 December 2026
+
+**Review boundary:** all 41 canonical API contract/addendum paths were enumerated and scanned for declared ownership, status, public signatures, tuple conventions, persistence/idempotency boundaries and source-status claims. Current runtime source inventory was enumerated (21 Lua/Luau files: 19 service modules plus two place bootstraps). This is a static repository review only; it is not a Studio execution or live Obsidian audit.
+
+### Finding SA-058 — accessible Obsidian Library snapshot is not a complete repository mirror
+
+- **Severity:** P0 — authority/scope limitation; no source material changed.
+- **Evidence:** the accessible Obsidian Library currently exposes 13 file artifacts (including `00_VAULT_INDEX.md`, the active master rule, project brief, decision log and asset register), while the GitHub `main` tree contains 1,019 tracked files. The Library's vault index describes the `Ruin Season` / `Game Development Intelligence` hierarchy; the GitHub tree describes the `Ruined Season` / `obsidian-afterlife` hierarchy.
+- **Disposition:** treat Library documents as authoritative for their contents and governance; treat GitHub source/contracts as supporting evidence only. Do not assume the two trees are synchronized or that a GitHub-only edit updates the Obsidian vault. The naming conflict between the Library's `Ruin Season` decision (RS-D001) and the current user-provided `Ruined Season` project context is preserved for explicit canonical-vault reconciliation. No automatic rename was performed.
+- **Limitation:** the full local Obsidian tree, settings, plugins, canvases, untracked files and sync state are not exposed by the current Library snapshot. No direct Obsidian app connection was available in this pass.
+
+### Finding SA-059 — MapVoteService public signature and caller do not match the proposed contract
+
+- **Severity:** P1 — source/contract mismatch; owner approval pending.
+- **Contract:** proposed `StartVote(hostPlayer, lobbyId, durationSeconds, context, expectedLobbyRevision)`, `CastVote(player, lobbyId, voteId, mapId)`, `GetVoteSnapshot(player, lobbyId)`, `FinalizeVote(lobbyId, voteId, expectedVoteRevision)`, and `CancelVote(lobbyId, voteId, reasonCode)`, with explicit vote identity/revision and status tuples.
+- **Current source/caller:** `MapVoteService` implements `StartVote(lobbyId, durationSeconds)`, `CastVote(player, lobbyId, mapId)`, `GetVoteSnapshot(lobbyId)`, `FinalizeVote(lobbyId)`, and `CancelVote(lobbyId)`. `WaitingRoomServer` calls those shorter signatures.
+- **Disposition:** contract remains proposed/owner-pending. No source rewrite or policy approval was inferred. Decide whether to approve the richer vote-generation contract and migrate caller/service together, or revise the proposed contract to match the intentionally limited first-vote source.
+
+### Finding SA-060 — provisional readiness policy is enforced as a fixed runtime choice
+
+- **Severity:** P1 — owner decision boundary; no change made.
+- **Evidence:** `MultiplayerConfig` labels `ReadinessPolicyStatus = "Provisional"` but sets `ReadinessPolicy = "AllReady"`; `Config.Validate` rejects any other value and `LobbyPolicy.CanStart` accepts only `AllReady`. The LobbyPolicy addendum explicitly says this is not owner approval.
+- **Disposition:** source behavior is currently fixed to AllReady despite the provisional label. Keep RS-D003/owner policy unresolved; do not treat the runtime default as an accepted design decision.
+
+### Finding SA-061 — MatchCoordinator acceptance tuple conflicts with its contract
+
+- **Severity:** P1 — source/contract mismatch.
+- **Contract:** `AcceptStart` returns the string status `Accepted`, `Rejected` or `Pending`; the contract explicitly forbids inferring acceptance from a boolean.
+- **Current source:** `MatchCoordinator:AcceptStart` returns `true, preparedMatch, nil` on success and boolean `false` on rejection. `WaitingRoomServer` branches on `accepted == true` and `accepted == "Pending"`.
+- **Disposition:** the live caller and implementation agree with each other but violate the proposed canonical status contract. No migration was made; update must be coordinated across MatchCoordinator, WaitingRoomServer and the contract after owner approval.
+
+### Finding SA-062 — Match arrival does not implement the latest transfer-identity contract
+
+- **Severity:** P1 — admission/source-contract gap.
+- **Contract:** latest MatchBackend/MatchArrivalService revisions require TransferId and attempt-scoped arrival identity, authoritative record lookup before mutation, and verification of the destination reserved-server identity against the durable record.
+- **Current source:** no `TransferId` field or use exists in the inspected runtime MatchBackend/MatchArrivalService files. TeleportData currently supplies LobbyId and MatchId; `MatchArrivalService` calls `RecordArrival` before `GetMatchRecord`; MatchBackend records arrival by LobbyId/MatchId/ReservedServerId and returns no TransferId/ArrivalAttemptId. The source does validate SourcePlaceId/SourceGameId, current reserved-server ID, match ID and roster membership, so this is a gap against the newer exact-identity contract, not a claim that there is no admission validation.
+- **Disposition:** keep the proposed TransferId/ArrivalAttemptId model as a documented target only. No schema migration or compatibility-breaking change was made.
+
+### Finding SA-063 — MatchRuntimeService remains uncomposed in MatchPlace
+
+- **Severity:** P1 — integration gap confirmed.
+- **Evidence:** the runtime module exists and its contract says it is not composed. `MatchPlaceBootstrap.server.lua` constructs MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService; it does not construct or start MatchRuntimeService, MatchService, MatchResultsService or ReturnToHubCoordinator.
+- **Disposition:** module existence is not runtime integration. No bootstrap change was made.
+
+### Finding SA-064 — central ShutdownCoordinator is absent from both place bootstraps
+
+- **Severity:** P1 — lifecycle integration gap confirmed.
+- **Evidence:** the proposed contract assigns one BindToClose owner to ShutdownCoordinator. No ShutdownCoordinator source module exists. Both `WaitingRoomBootstrap.server.lua` and `MatchPlaceBootstrap.server.lua` register their own `game:BindToClose` cleanup callbacks.
+- **Disposition:** current teardown is local cleanup, not the proposed coordinated persistence drain. Do not claim the single-owner shutdown contract is implemented.
+
+### Finding SA-065 — trusted interaction boundary remains design-only
+
+- **Severity:** P1 — security/integration gap.
+- **Evidence:** TrustedInteractionAdapter has no source module. ObjectiveService currently exposes `UpdateProgress(player, objectiveId, amount, interactionId, matchId)`; the source itself does not consume the proposed versioned manifest, map phase, trusted action envelope or adapter-generated operation identity. The contract already labels the adapter as design-only and states that ObjectiveService does not expose `ApplyTrustedProgress`.
+- **Disposition:** no client remote directly calling UpdateProgress was established by this scan. Record this as a missing approved server-side interaction boundary, not as a demonstrated exploitable client path. Do not expose the current method to client-controlled calls.
+
+### Additional source-contract dispositions
+
+- **MatchBackend / MatchRecordRepository:** current MatchBackend still directly owns `AFTERLIFE_MatchTransfers_v1`; the proposed MatchRecordRepository extraction remains unimplemented. The inspected source has no TransferId and still uses StartToken/MatchId/ReservedServerId.
+- **RewardService / MatchResultsRepository:** current RewardService still calculates from mutable match snapshot/outcome and writes PlayerDataService transactions. Immutable Result + RewardPlan + GrantDeliveryLedger + ReturnLedger remains proposed.
+- **LobbyPolicy / MultiplayerConfig:** the signature `CanStart(lobby, readinessPolicy)` is implemented; AllReady remains provisional despite runtime enforcement (SA-060).
+- **PlayerDataService / PlayerProfileSessionService / RoleHistoryStore / RoleService:** current modules exist. Their presence does not prove the expanded lease fencing, FIFO operation queue, grant fingerprint, bounded shutdown and approved recovery protocols are complete.
+- **MapLoader / ObjectiveService / MatchService / LobbyService / WaitingRoomServer:** modules exist, but proposed manifest/versioned authority and future interaction/lifecycle boundaries must be checked against their current source signatures before promotion.
+- **Unimplemented proposed modules:** CombatService, SurvivorStateService, CraftingService, EconomyService, EscapeCoordinator, InventoryService, MapHazardService, MapManifestCompiler/Catalog Registry, MatchResultsService, MatchResultsRepository, PingService, ResourceService, ReturnArrivalService, ReturnTransferBackend, ShelterService, ShutdownCoordinator and ThreatService have no corresponding current runtime source module in the enumerated `src/` tree. MonetizationService/MonetizationCatalog are not equivalent implementations of EconomyService/ReceiptHandler; the RewardOutbox remains explicitly non-authoritative/future-only.
+
+### Wave 18 validation and boundaries
+
+- 41 canonical contract/addendum documents enumerated; five compatibility stubs and the API index/ledger excluded from the service-contract count.
+- 21 runtime Lua/Luau files enumerated (19 service modules plus two place bootstraps); 36 client/audio prototype files remain separate and are not runtime modules.
+- No code, contract, owner decision, DataStore schema, player policy, game mechanic or asset was changed in this wave.
+- Findings SA-058–SA-065 are evidence records, not approvals. The full 41-document caller/tuple/source matrix, exact constructor and call-site crosswalk, return/retry semantics, and per-contract metadata review remain open.
+
+**Next:** resolve the canonical project-name discrepancy against the actual Obsidian vault; then complete the API caller/tuple matrix and design/product lifecycle review. Do not mark the audit complete until the full vault tree and local Obsidian state are available and checked.
