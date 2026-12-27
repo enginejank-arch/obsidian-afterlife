@@ -85,3 +85,10 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - OD-063/064: V1 remains the five approved pairings and every map supports 1v1.
 - Extra Threat & Map Expansion Register is post-V1 only. Its candidates are proposals, not approved content or runtime-ready maps.
 - OD-069 is an unapproved draft proposal and is not part of the 68 approved owner decisions.
+
+
+## Shop and monetization handoff
+- [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Experience Design]] — player-facing Junction Outfitter & Exchange experience.
+- [[Architecture/Ruined Season Shop and Monetization Architecture]] — catalog, entitlement, receipt and commerce boundaries.
+- [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Catalog Proposal]] — draft SKU planning only; no approved sale items.
+- [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]] — reconciled implementation contract, Codex boundaries and acceptance criteria.
