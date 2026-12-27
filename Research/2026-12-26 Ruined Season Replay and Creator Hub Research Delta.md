@@ -64,7 +64,7 @@ Roblox's performance guidance emphasizes designing for low-end devices early, mo
 
 These are design requirements and future verification criteria. They do not authorize testing during the current design-only phase.
 
-## 5. Audio design requirements reinforced by the approved Art Direction Bible
+## 5. Audio design requirements reinforced by the historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established)
 
 The approved direction calls for environmental ambience, wind, rain, thunder, distant creature sounds, shelter ambience, exploration music, disaster warnings, combat/damage sounds and character interactions. It requires tension without exhaustion, distinctive creature sound and original identity.
 
@@ -138,7 +138,7 @@ The highest-ranked raw ideas are not automatically products: many are core UI fe
 4. Roblox Creator Hub, Adaptive design guidelines: https://create.roblox.com/docs/production/publishing/adaptive-design
 5. Roblox Creator Hub, Design for performance: https://create.roblox.com/docs/performance-optimization/design
 6. Roblox Creator Hub, Analytics dashboard: https://create.roblox.com/docs/production/analytics/analytics-dashboard
-7. Ruined Season approved [[Games/Project 001 - Ruined Season/Legacy/Art Direction Bible v1.0]]
+7. Historical reference only: [[Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0]]
 8. Ruined Season [[2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]]
 9. Ruined Season [[Ruined Season Visual Design Audit - All 1000 Ranked]] and [[Ruined Season Audio Design Audit - All 1000 Ranked]]
 
