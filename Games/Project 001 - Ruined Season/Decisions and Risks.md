@@ -9,10 +9,10 @@
 0. [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] — scope and current authority map for every project domain.
 
 
-1. [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] — consolidated owner-only questions, alternatives and approval state.
+1. [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] — consolidated owner-only questions, alternatives and approval state.
 2. [[Architecture/Design Reconciliation and Owner Decisions]] — canonical decision history and unresolved design choices.
 3. [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — controlling proposed architecture per domain and explicit supersession/conflict routing.
-4. [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — source-to-contract traceability and implementation gaps.
+4. [[Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register]] — source-to-contract traceability and implementation gaps.
 5. [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] — ordered V1 release gates and playtest entry boundary.
 6. [[Development Intelligence/Portfolio Dashboard]] — current high-level project status and priority sequence.
 
