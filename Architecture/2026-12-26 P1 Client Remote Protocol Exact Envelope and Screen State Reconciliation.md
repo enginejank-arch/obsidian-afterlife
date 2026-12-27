@@ -1,4 +1,4 @@
-# AFTERLIFE — P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation
+# Ruined Season — P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Client protocol design reconciliation; proposed, owner approval pending  
