@@ -234,7 +234,7 @@ The canonical source now implements the approved two-player admission floor in:
 - `src/server/Services/LobbyPolicy.lua`: `MIN_PLAYERS = 2`, `MIN_CAPACITY = 2`; lobby capacity and start readiness accept the 1+1 minimum.
 - Existing consumers `LobbyService`, `MatchBackend`, `MatchService` and `RoleService` consume these shared configuration/policy values; their full end-to-end path has not yet been runtime-verified.
 
-The existing preferred size of 10 and maximum/technical ceiling of 12 are explicitly provisional source values only. They are not approved population requirements. OD-060's final maximum, Survivor/controller ratio, additional human-controller policy and scaling curve remain TBD.
+Historical source snapshot only: at that point preferred size 10 and maximum 12 were provisional. Superseded by the latest OD-060 approval: permanent maximum 12, exactly one Threat Controller and 1–11 Survivors; preferred matchmaking population remains provisional.
 
 **Verification boundary:** source and contract text were updated in the vault. No Luau parser, automated tests, Roblox Studio session, live server, teleport/DataStore exercise or human playtest was run. The historical blocker notes above describe the pre-change source state and are superseded for the minimum lobby-admission constants only. Five-map runtime support, MatchPlace composition, profile/result/reward/return integrity and release readiness remain open.
 
@@ -253,7 +253,7 @@ Remaining gaps: repository-owned named transition operations, transform relocati
 | Whole queued groups remain in one match | `MatchmakingAllocator.lua`; MatchmakingAllocator API Contract | Pure planner source present on feature branch; GroupId is allocated atomically in the plan | Atomic reservations, stale revision checks, concurrent conflict handling and queue service integration |
 | Existing Forming matches are actively filled | `MatchmakingAllocator.lua` | Oldest eligible groups are considered first; best-fit existing match is selected | Automated deterministic and property tests; queue orchestration |
 | New matches pack remaining whole groups | `MatchmakingAllocator.lua` | Deterministic first-fit-decreasing group packing | Automated packing/edge-case tests; server reservation |
-| Full group of 12 starts with one Threat | RoleService source + RoleService contract + OD-065 | Current RoleService selects one member from the full roster; current shared max is 12 provisional | Match transfer, RoleService integration, map/controller readiness and MatchPlace startup |
+| Full group of 12 starts with one Threat | RoleService source + RoleService contract + OD-065 | Current RoleService selects one member from the full roster; permanent owner-approved maximum is 12; exact role composition is 1 Threat + 11 Survivors at full size | Match transfer, RoleService integration, map/controller readiness and MatchPlace startup |
 | Multi-party transfer preserves source groups | MatchCoordinator / MatchBackend composite transfer target | Current implementation is single-LobbyId; gap explicitly documented | Versioned durable composite schema, repository ownership, retries, process recovery and migration plan |
 
 **Truth label:** planner source present; integration partial/missing; no test or runtime verification. Do not mark OD-065 end-to-end complete until every gate above is closed.
