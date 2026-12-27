@@ -355,3 +355,8 @@ Nine underscore-era root snapshots were inventoried. Eight are mapped to current
 Added [[Architecture/Root-Level Historical Snapshot Index]] for nine root-level underscore-era snapshots. Eight unique content records are mapped to current authorities or successors; the two repository-review filename variants are byte-identical and retained as a duplicate snapshot pair. The index is linked from Vault Home, the canonicalization register and Architecture README.
 
 The current branch snapshot after this addition contains 1,031 blobs (674 root-level, 357 nested-mirror), 576 root Markdown files and 73 directory entries. The 41 Markdown-bearing canonical directories still each have a direct README/index. No historical file was renamed, overwritten or deleted.
+
+
+## Wave 64 addendum — source manifest and asset navigation spot-check — 27 December 2026
+
+The 60-row current-canonical source import manifest was compared to the current tracked Git tree: 60/60 paths exist and all 60 current blob hashes match. The three JSON files parse successfully. Five high-value Products/Research navigation documents contain 279 wiki links with zero missing or ambiguous targets. Thirteen animation pack notes document 38 unique SVG filenames, and the animation library index enumerates the 38 tracked SVG files. These are static path/hash/JSON/document checks only; they do not prove Luau runtime correctness, Studio import, licensing, animation rigging or production integration. No assets were modified. An Obsidian plugin search returned no direct Obsidian connector; local application state remains unverified. Full-corpus link/anchor/embed/attachment/metadata and semantic review remains open.
