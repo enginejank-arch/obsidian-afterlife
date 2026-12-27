@@ -205,3 +205,14 @@ This research continuation originally reported a 62-Pending decision register be
 - OD-060 remains pending for larger match sizes, maximum Survivor population and role distribution beyond the minimum.
 
 See [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]], [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] and the canonical owner register. The five-map specs are design-only; source/runtime support remains incomplete.
+
+
+## Owner-decision and art-authority correction — 27 December 2026
+
+The earlier pending-state summary is a historical snapshot and is superseded by the owner approvals recorded in the canonical register. Current Project 001 status is **0 Pending / 64 Approved / 0 Rejected**.
+
+- OD-060: approved two-player minimum (one Survivor + one human-controlled Threat Controller) with scale-up to larger player populations. Maximum population, role ratio, additional human-controller policy and scaling rules remain unspecified.
+- OD-061: approved adaptation of the historical AFTERLIFE Art Direction Bible into [[Art/Ruined Season Art Direction Bible]].
+- OD-062: approved separation of [[Shared Systems/Material Surface and Damage-State Standards]] from [[Art/Ruined Season Material Palette and Damage-State Mapping]].
+
+Earlier 5–9 and 8–12 match proposals remain unapproved historical alternatives. These approvals do not authorize source implementation, testing, asset production or release.
