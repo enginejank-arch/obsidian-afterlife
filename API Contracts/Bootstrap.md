@@ -1,4 +1,4 @@
-AFTERLIFE — WaitingRoomBootstrap API Contract
+Ruined Season — WaitingRoomBootstrap API Contract
 
 Module: WaitingRoomBootstrap.server.lua
 System: Multiplayer Foundation
@@ -307,7 +307,7 @@ Important: This contract documents the intended bootstrap architecture. It does 
 
 ---
 
-AFTERLIFE — Multiplayer Foundation
+Ruined Season — Multiplayer Foundation
 
 ---
 
