@@ -1,13 +1,13 @@
 # Vault Organization Continuation — Current Main Snapshot
 
 **Review date:** 2026-12-27  
-**Reviewed ref:** `main` at `acc3893fe0bcb79932a5d26229e7aceea81d2b31`  
+**Reviewed ref:** `main` at `ed7235c9dba823f444c18ce5f3753683d3fdc678`  
 **Status:** Repository-backed organization advanced; full live-vault certification remains blocked.  
 **Authority:** owner-designated root-level vault representation. The nested `obsidian-afterlife/` tree remains a preserved historical mirror.
 
 ## Executive result
 
-The current tracked tree was re-read from the recursive Git tree API at `acc3893fe0bcb79932a5d26229e7aceea81d2b31`. It is complete (`truncated=false`) and contains **1,145 entries / 1,069 blobs**. The canonical root has **712 files**, including **607 Markdown**, 38 Lua, 19 Luau, 3 JSON, 3 CSV, 6 YAML and 38 SVG files. The preserved nested mirror has **357 files**, including 319 Markdown files. The root has 50 directory entries (15 immediate child directories). There are 43 directories containing direct Markdown; 42 have a direct README/index document, with `Art/Archive` the one remaining exception. All 357 nested mirror paths have root counterparts; blob comparison is 3 identical / 354 different.
+The current tracked tree was re-read from the recursive Git tree API at `acc3893fe0bcb79932a5d26229e7aceea81d2b31`. It is complete (`truncated=false`) and contains **1,147 entries / 1,071 blobs**. The canonical root has **712 files**, including **607 Markdown**, 38 Lua, 19 Luau, 3 JSON, 3 CSV, 6 YAML and 38 SVG files. The preserved nested mirror has **357 files**, including 319 Markdown files. The root has 50 directory entries (15 immediate child directories). There are 43 directories containing direct Markdown; all 43 have a direct README/index document. All 357 nested mirror paths have root counterparts; blob comparison is 3 identical / 354 different.
 
 This is a refreshed tracked-vault inventory, not a claim that every file's semantic content or every link/anchor has been reviewed. GitHub main is the direct tracked representation of the Obsidian vault as owner-confirmed. The nested `obsidian-afterlife/` directory remains a non-authoritative historical mirror.
 
@@ -15,12 +15,12 @@ This is a refreshed tracked-vault inventory, not a claim that every file's seman
 
 | Measure | Current verified value |
 |---|---:|
-| Recursive tree entries | 1,145 |
+| Recursive tree entries | 1,147 |
 | Tree complete | Yes (`truncated=false`) |
-| All blobs/files | 1,069 |
-| Canonical root files | 712 |
+| All blobs/files | 1,071 |
+| Canonical root files | 714 |
 | Nested historical mirror files | 357 |
-| Canonical-root Markdown | 605 |
+| Canonical-root Markdown | 607 |
 | Nested-mirror Markdown | 319 |
 | Canonical-root Lua | 38 |
 | Canonical-root Luau | 19 |
@@ -31,7 +31,7 @@ This is a refreshed tracked-vault inventory, not a claim that every file's seman
 | Root directory entries | 50 |
 | Immediate child directories | 15 |
 | Directories with direct Markdown | 43 |
-| Such directories with a direct README/index | 43/43 (Art/Archive is outstanding) |
+| Such directories with a direct README/index | 43/43 |
 | Nested mirror counterparts | 357/357 present |
 | Raw blob comparison | 3 identical / 354 different / 0 missing |
 | Ruined Season Project 001 tracked files | 101 |
