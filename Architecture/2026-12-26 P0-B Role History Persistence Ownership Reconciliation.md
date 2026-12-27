@@ -1,4 +1,4 @@
-# AFTERLIFE — P0-B Role History Persistence Ownership Reconciliation
+# 2026-12-26 Ruined Season P0-B Role History Persistence Ownership Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Static source/contract reconciliation; proposed, owner approval pending  
