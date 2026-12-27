@@ -23,7 +23,7 @@ Authority is scoped: a Project 001 contract is not a portfolio-wide standard. A 
 
 - **Portfolio-wide:** applies to all registered games unless an explicit exception is recorded.
 - **Shared-system candidate:** reusable idea, not a shared contract until promoted and versioned.
-- **Project 001:** specific to the first game, Ruin Season (formerly Afterlife).
+- **Project 001:** specific to the first game, Ruined Season (formerly Afterlife).
 - **Historical:** retained for provenance; not current authority.
 - **Research/proposal:** evidence or ideas, not approval.
 - **Prototype:** experimental source or asset brief, not production implementation.
@@ -48,7 +48,7 @@ Every new substantive document should declare scope, status, canonical subject, 
 
 Official naming, reusable-knowledge promotion, provenance and migration rules: [[Development Intelligence/Official Project Rename and Development Intelligence Policy]].
 
-Project 001 is the first registered game, named **Ruin Season** (formerly Afterlife). Its canonical implementation repository is [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife). The Development Intelligence Vault is the canonical knowledge, decision, design, research and reusable-code knowledge layer; it is not a second executable-code repository.
+Project 001 is the first registered game, named **Ruined Season** (formerly Afterlife). Its canonical implementation repository is [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife). The Development Intelligence Vault is the canonical knowledge, decision, design, research and reusable-code knowledge layer; it is not a second executable-code repository.
 
 - [Runtime source](https://github.com/enginejank-arch/Afterlife/tree/main/src)
 - [Prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes)
