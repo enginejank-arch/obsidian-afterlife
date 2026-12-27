@@ -1,28 +1,28 @@
 # Ruined Season — Cross-Repository Current State and V1 Design Handoff
 
 **Date:** 2026-12-26  
-**Status:** Historical static source snapshot; use the current Cross-Repository Source of Truth Register for source baseline and the Architecture Canonical Authority and Conflict Register for proposed target architecture  
-**Game repository:** [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife)  
+**Status:** Historical static source snapshot; use the canonical vault Source Code folder, Import Manifest and current Static Source and Contract Reconciliation for implementation facts, plus the Architecture Canonical Authority and Conflict Register for proposed target architecture  
+**Historical import repository:** [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife)  
 **Vault repository:** [enginejank-arch/obsidian-afterlife](https://github.com/enginejank-arch/obsidian-afterlife)  
 **Game commit captured by this historical snapshot:** `d8a0e177bc54890bbeb5e92f9f7dc16f40626100`  
 **Execution boundary:** No tests, playtests, Studio/runtime execution, implementation runs, publishing or deployment.
 
-## 1. Cross-repository correction
+## 1. Historical source-boundary correction
 
-The vault repository contains project documentation and contracts. The separate game repository contains the actual tracked Lua source. A previous continuation note's statement that no Lua source was established must be read only as a statement about the vault repository, not the project as a whole.
+This handoff preserves the source layout observed before the owner clarified that the Obsidian vault is the single source of truth, including canonical executable code. The historical external game repository was the initial import source. Its source files were imported into the vault's canonical Ruined Season Source Code folder and are now maintained there. The external repository is provenance / derived-export material only; it must not override the vault.
 
-The current game repository contains **21 tracked Lua files**, including **19 service modules**. The source is authored but not a complete V1. Do not equate source presence with integration or runtime readiness.
+The **21 tracked Lua files**, including **19 service modules**, describe the historical imported source inventory captured by this handoff. The corresponding code is preserved under the vault Source Code folder. It is authored source, not a complete V1. Do not equate source presence with integration or runtime readiness.
 
 ## 2. Existing authored code
 
-The source tree contains lobby policy/state, map voting, waiting-room remotes, transfer backend/coordinator, destination admission, role history/assignment, map loader, objective graph, match state machine/runtime primitive, player profiles/session management, reward orchestration, monetization receipt primitive, configuration and two bootstraps.
+The imported source snapshot contains lobby policy/state, map voting, waiting-room remotes, transfer backend/coordinator, destination admission, role history/assignment, map loader, objective graph, match state machine/runtime primitive, player profiles/session management, reward orchestration, monetization receipt primitive, configuration and two bootstraps.
 
 ## 3. Confirmed V1 blockers
 
 1. MatchPlaceBootstrap starts admission/profile/monetization but does not construct or start MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService or RewardService.
 2. MatchService requires an approved DisconnectPolicy and RewardService requires RewardPolicy; the latter is absent from source.
 3. InventoryService, ResourceService, ThreatService, ShelterService and CraftingService are contracts only; no corresponding source modules are tracked.
-4. MatchRecordRepository and a dedicated return coordinator are not present in source; durable match/transfer ownership needs reconciliation against MatchBackend.
+4. MatchRecordRepository and a dedicated return coordinator are not present in the canonical vault source snapshot; durable match/transfer ownership needs reconciliation against MatchBackend.
 5. No authored map templates, objective world adapters, resource/shelter/recipe content manifests or finalized ability kits are in source.
 6. No client UI/input/camera/audio/animation source is present.
 7. MonetizationCatalog is intentionally empty. Product IDs, benefits and pricing are not approved.
@@ -83,7 +83,7 @@ Both repositories were inspected. This handoff and the companion game-repository
 
 ## 9. Latest MatchPlace lifecycle review — 2026-12-26
 
-The current source head is `2cd70cd2c68debe2332c4e600618c37ca0ffa973`. See [[MatchPlace Composition and Lifecycle Design]] for the complete dependency graph, event order and reward ownership analysis.
+The historical external source head captured by this handoff is `2cd70cd2c68debe2332c4e600618c37ca0ffa973`; use the vault's current source files and import manifest for current authority. See [[MatchPlace Composition and Lifecycle Design]] for the complete dependency graph, event order and reward ownership analysis.
 
 New P0 source-level conflict: PlayerProfileSessionService releases a departing player's profile from PlayerRemoving, while MatchRuntimeService also routes PlayerRemoving into MatchService. MatchService may resolve a match and RewardService grants the full roster; PlayerDataService:_updateOwnedSession rejects a user whose session was released. The owner must approve durable departed-player grant recovery before implementation.
 
