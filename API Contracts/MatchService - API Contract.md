@@ -172,7 +172,7 @@ Requirements:
 
 1. Validate match data and durable transfer-completion confirmation.
 2. Validate that every roster Player is connected and was admitted by MatchArrivalService.
-3. Validate roster size is between 8 and 12.
+3. Validate roster size is at least 2 (one Survivor + one human-controlled Threat Controller) and does not exceed the configured provisional technical ceiling; final maximum remains TBD.
 4. Validate unique UserIds.
 5. Validate the map identifier.
 6. Call RoleService:AssignRoles(players, mapId, matchId).
