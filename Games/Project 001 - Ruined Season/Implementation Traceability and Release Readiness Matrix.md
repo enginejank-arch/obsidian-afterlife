@@ -411,3 +411,13 @@ The current implementation branch now contains source changes for the Research/6
 Latest source head: https://github.com/enginejank-arch/Afterlife/commit/9f640288d8b893ff70296a8880b66c822585f646. The shop branch is now up to date with main (61 commits ahead, 0 behind); draft PR #5 reports mergeable=true. The shop panel now distinguishes Owned, For Sale and Earnable entries. The profile/receipt source implementation is present, but no Luau compiler, Studio, automated test, purchase sandbox or live transaction has been run. Commerce remains disabled.
 
 Deployment remains gated: schema-v2 profile data cannot be read by schema-v1 code. Drain old servers before publishing and retain a schema-v2-compatible rollback path. Legacy receipt tombstones without fingerprints require explicit support reconciliation; RewardTransaction fingerprints/outbox and approved RewardPolicy remain outstanding.
+
+
+### Durable global matchmaking queue — implementation wave 2
+
+| Component | Source | Current evidence | Remaining blockers |
+|---|---|---|---|
+| Durable queue/reservation repository | `MatchmakingQueueRepository.lua`; `MatchmakingQueueRepositoryTest.server.lua` | DataStore-backed ticket enqueue/cancel, user de-duplication, fenced worker leases, atomic frozen-roster reservation, exactly-one-Threat plus Survivor role validation, per-source-server outbox, source-server attempt acknowledgement and guarded rollback. Synced to derived runtime branch. | Queue worker and polling; MessagingService wake-up/subscriber; source-server teleport handoff; shared reserved destination and MatchBackend/MatchCoordinator integration; role data in durable transfer record and arrival validation; restart/unknown-transfer recovery; queue/party/UI integration; reservation/outbox retention and scale design. |
+| Verification | Rojo test project includes repository contract test | Test cases authored for ticket idempotency, duplicate-user rejection, worker fencing, 12-player freeze, outbox creation and acknowledgement. | Test harness not executed; no Luau parser/analyzer, Roblox Studio, live DataStore, MessagingService, multi-server teleport or crash-recovery evidence. |
+
+**Status:** partial source implementation only. Do not mark global matchmaking or cross-server transfer complete. The repository's 128-ticket / 32-reservation / 64-outbox per-queue bounds are fail-closed implementation guardrails, not final production capacity or retention policy.
