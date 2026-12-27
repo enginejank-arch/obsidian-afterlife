@@ -13,7 +13,7 @@ The complete Obsidian vault is the deliverable. A Git repository may back up or 
 1. Portfolio charter, governance and explicit owner-approved decisions.
 2. Current game-specific or promoted shared-system specifications.
 3. Versioned API/system contracts within their declared scope.
-4. The relevant source repository for committed implementation.
+4. Canonical executable source stored in the relevant game's Source Code folder inside the Obsidian vault; external repositories are provenance references or derived exports only.
 5. Static source audits and runtime/test evidence, each labelled for what it actually proves.
 6. Research, proposals, historical notes and generated concept packs.
 
@@ -27,7 +27,7 @@ Authority is scoped: a Project 001 contract is not a portfolio-wide standard. A 
 - **Historical:** retained for provenance; not current authority.
 - **Research/proposal:** evidence or ideas, not approval.
 - **Prototype:** experimental source or asset brief, not production implementation.
-- **Implemented:** present in the canonical source repository; runtime verification is a separate status.
+- **Implemented:** present in the game's canonical Source Code folder inside the Obsidian vault; runtime verification is a separate status.
 - **Runtime-verified:** backed by dated execution/test evidence with environment and result.
 
 Every new substantive document should declare scope, status, canonical subject, authority/owner, date or version, dependencies, evidence and next action.
@@ -48,13 +48,14 @@ Every new substantive document should declare scope, status, canonical subject, 
 
 Official naming, reusable-knowledge promotion, provenance and migration rules: [[Development Intelligence/Official Project Rename and Development Intelligence Policy]].
 
-Project 001 is the first registered game, named **Ruined Season** (formerly Afterlife). Its canonical implementation repository is [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife). Pure Obsidian Vault Intelligence Memory is the canonical knowledge, decision, design, research and reusable-code knowledge layer; it is not a second executable-code repository.
+Project 001 is the first registered game, named **Ruined Season** (formerly Afterlife). Its canonical executable source is stored inside the vault at [[Games/Project 001 - Ruined Season/Source Code/README]]. Pure Obsidian Vault Intelligence Memory is the portfolio-wide knowledge domain; Ruined Season owns its game-specific source, requirements, assets and decisions.
 
-- [Runtime source](https://github.com/enginejank-arch/Afterlife/tree/main/src)
-- [Prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes)
-- [Prototype catalog](https://github.com/enginejank-arch/Afterlife/blob/main/prototypes/catalog.json)
+- [[Games/Project 001 - Ruined Season/Source Code/src/README - Runtime Source Index]] — canonical runtime source index.
+- [[Games/Project 001 - Ruined Season/Source Code/Import Manifest]] — imported file list, source blob hashes and historical provenance.
+- [[Games/Project 001 - Ruined Season/Source Code/prototypes/catalog.json]] — canonical prototype catalog.
+- Historical import source: [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife), commit c3ead1ce57277879550c4d96e1f05c16aef8cee3. This repository is not authoritative over vault content and may only be used as provenance or a derived export target.
 
-The 61 duplicate Lua/Luau copies were removed from the vault. The source repository retains 36 prototype modules; prototype presence is not runtime integration.
+The 61 duplicate Lua/Luau copies were removed from their former locations. The 36 prototype modules are preserved under the vault's canonical Source Code/prototypes folder; prototype presence is not runtime integration.
 
 ## Legacy and unresolved decisions
 
