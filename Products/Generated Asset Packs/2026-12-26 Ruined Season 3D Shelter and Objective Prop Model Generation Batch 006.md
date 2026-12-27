@@ -282,4 +282,4 @@ These are presentation mappings only. ShelterService owns state, health, revisio
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Character Model Generation Batch 004]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Environment Landmark Model Generation Batch 005]]
 - [[03 - Architecture/Untitled 1]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
