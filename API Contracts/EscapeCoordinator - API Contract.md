@@ -1,4 +1,4 @@
-# AFTERLIFE — EscapeCoordinator API Contract
+# Ruined Season — EscapeCoordinator API Contract
 
 **Version:** 0.1  
 **Status:** Proposed design contract — implementation pending  
