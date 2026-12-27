@@ -1651,3 +1651,13 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Updated the Audio README with its former-path redirect.
 - Updated the Development Intelligence README to surface four governance/audit documents and the current deep-research continuation.
 - No art/audio source, design authority, owner decision, rights status or runtime implementation was changed.
+
+
+## Wave 59 — current organization baseline and collision-register refresh — 27 December 2026
+
+- Current main tree: `0587cf6618a164c5e2213b592144c1cee1fef2d3`; **1,030 blobs**, 673 root-level files, 357 nested-mirror files, 575 root Markdown documents.
+- Direct-child directory audit: **41/41** canonical directories containing direct Markdown have a direct README/index.
+- Current root-level basename audit: **11 collision groups / 25 files**. The new fourth group of four files is the intentionally path-qualified `Legacy Compatibility Index` basename across Architecture, API Contracts, Products and Generated Asset Packs. All four links are path-qualified.
+- Exact duplicate Markdown-content scan still identifies one preserved pair: the two root-level AFTERLIFE repository-review continuation snapshots. Their existing archive register classifies the underscore form as an alias/snapshot to preserve.
+- Navigation and compatibility indexes now cover the major Architecture, API Contracts, Products/Generated Asset Packs, Games, Art, Audio and numbered legacy folders.
+- Whole-vault semantic/link/embed/metadata/attachment/asset-rights validation and local Obsidian inventory remain open.

@@ -332,3 +332,8 @@ The five `Untitled*.md` records in the three numbered legacy folders are moved-p
 ## Wave 58 addendum — Art, Audio and Development Intelligence navigation — 27 December 2026
 
 Three Art compatibility redirects and one Audio compatibility redirect are now listed from their domain README indexes. The mixed-scope Art material library remains at its original path and is explicitly excluded from blind rename/redirect handling pending owner classification. The Development Intelligence README now links the project rename policy, canonicalization/lifecycle register, naming migration register, dated vault index audit and latest static project research continuation.
+
+
+## Wave 59 addendum — final tracked structural baseline — 27 December 2026
+
+Current main snapshot: `0587cf6618a164c5e2213b592144c1cee1fef2d3`; 1,030 blobs (673 root-level, 357 nested-mirror) and 575 root Markdown files. All 41 canonical directories containing direct Markdown have a direct README/index. Root basename inventory now has 11 groups / 25 files, including four domain-specific legacy compatibility indexes sharing the same basename; their links are path-qualified. One exact duplicate Markdown group remains intentionally preserved and classified as an alias/snapshot. The whole-vault semantic/link/embed/metadata/attachment/rights and local Obsidian checks remain open.
