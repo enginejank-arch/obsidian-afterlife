@@ -278,8 +278,8 @@ Verified vault main head before this status update: 5c5b6b3221ab35df4fef177e46cf
 - Project 001: 83 files / 23 Markdown. Its subject authority crosswalk and Design, Architecture, API Contracts, Research, Production and Source Code indexes are now in the project folder.
 - Source Code: 69 files: 57 Lua/Luau (21 runtime, 36 prototypes), 3 JSON and 9 support/documentation files. Current manifest has 60 rows, zero missing, zero hash mismatches; all three JSON parse.
 - Research: 98 Markdown paths, 96 substantive notes plus two compatibility stubs. All 98 have ledger references and no unassigned path.
-- Development Intelligence: 4 owner-approved portfolio decisions, 25 evidence-linked lessons, 10 implementation-pattern records. Project 001's owner-choice register OD-001 through OD-059 remains 59 Pending / 0 Approved / 0 Rejected.
-- Decision governance: project-canonical baselines are cross-referenced with explicit provenance. The older 5–9 / multiple-threat draft is Superseded, not falsely labelled owner-denied.
+- Development Intelligence: 4 owner-approved portfolio decisions, 25 evidence-linked lessons, 10 implementation-pattern records. Project 001's owner-choice register OD-001 through OD-060 remains 60 Pending / 0 Approved / 0 Rejected.
+- Decision governance: project-canonical baselines are cross-referenced with explicit provenance. The 5–9 and 8–12 / one-threat proposals remain historical alternatives; OD-060 leaves match structure Pending. Neither proposal is superseded or approved.
 - Future game setup: Game Project Folder Blueprint includes a Subject Authority Crosswalk; the Portfolio Decision Record Template captures explicit status, approver, rationale and transferability.
 - Targeted validation: 42 page-check passes / 772 wiki-link occurrences / zero unresolved. This is not a full-vault recursive scan.
 - Master rules: one additive future-organization section; no second amendment.
