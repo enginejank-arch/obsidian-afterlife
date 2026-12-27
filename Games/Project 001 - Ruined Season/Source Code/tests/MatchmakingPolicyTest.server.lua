@@ -73,10 +73,27 @@ run("groups larger than 12 remain intact and do not block a valid match", functi
 	expect(result.DeferredGroupIds[1], "OVERSIZED", "whole oversized group preserved")
 end)
 
+
+run("best-fit packing maximizes capacity and uses queue-age tie-breaks", function()
+	local groups = {
+		group("OLDEST_EIGHT", "CinderlineRidge", 6000, 800, 8),
+		group("FIVE", "CinderlineRidge", 6001, 900, 5),
+		group("FOUR", "CinderlineRidge", 6002, 1000, 4),
+		group("THREE", "CinderlineRidge", 6003, 1100, 3),
+	}
+	local ok, result = Policy.BuildRoster(groups, "CinderlineRidge", 6030, Config)
+	expect(ok, true, "policy result")
+	expect(result.RosterSize, 12, "best-fit roster size")
+	expect(result.LaunchMode, "Full", "full launch")
+	expect(#result.SelectedGroups, 2, "oldest exact-fit pair")
+	expect(result.SelectedGroups[1].GroupId, "OLDEST_EIGHT", "oldest group wins tie")
+	expect(result.SelectedGroups[2].GroupId, "FOUR", "best-fit companion")
+end)
+
 run("unknown map identities are rejected", function()
 	local ok, _, reason = Policy.BuildRoster({ group("X", "GallowglassHotel", 5000, 700, 1) }, "GallowglassHotel", 5000, Config)
 	expect(ok, false, "unknown map")
 	expect(reason, "InvalidMatchmakingInput", "unknown map reason")
 end)
 
-print(string.format("MatchmakingPolicy self-test: %d/5 passed", passed))
+print(string.format("MatchmakingPolicy self-test: %d/6 passed", passed))
