@@ -87,3 +87,51 @@ No new portfolio-wide design decision is inferred by creating this ledger. Exist
 - **Consequences:** The new section was appended once; all prior master-rule text remains intact.
 - **Evidence:** [[Always follow this rule no matter what]], [[Architecture/Portfolio Organization and Migration Workboard]].
 - **Revisit trigger:** Owner directs a future rule amendment.
+
+
+## Project decision authority crosswalk — Ruined Season
+
+**Purpose:** make the status of Project 001 decision history visible to the portfolio without duplicating or overriding the game-specific decision authority. Full game decisions remain in the Project 001 authorities linked below.
+
+### Canonical Project 001 baselines
+
+The Project 001 register lists the following as **canonical decisions to carry forward** from the current Project Dashboard, Multiplayer Foundation Architecture and Asymmetric Multiplayer Specification. This is a record of the current documented baseline; the underlying records do not provide a separate approver/date/approval event for each individual item, so this index does not invent that metadata.
+
+| Project baseline | Current documented position | Scope / transferability |
+|---|---|---|
+| Match roster | Minimum 8, preferred 10, maximum 12 | Ruined Season only; future games choose independently |
+| Role count | Exactly one player-controlled threat and 7–11 survivors | Ruined Season only |
+| Mode architecture | Two maps share one match foundation | Ruined Season only |
+| The Forgotten Valley | Player-controlled DisasterController | Ruined Season-only threat fantasy |
+| The Hollow Forest | Directly controlled Warden | Ruined Season-only threat fantasy |
+| Authority model | Server-authoritative role assignment, gameplay state, objectives, resources, damage, inventory and rewards | Adaptable security/authority principle; exact modules and rules remain Ruined Season-specific |
+| Match ownership | MatchService is the sole match phase and winner owner | Adaptable separation-of-ownership pattern; the contract implementation is not yet runtime verified |
+| Lobby/match continuity | Public/private matchmaking, map vote and return continuity belong to the shared lobby/match architecture | Adaptable architecture concept; detailed policy remains project-specific and several return rules are pending |
+
+**Canonical source:** [[Architecture/Design Reconciliation and Owner Decisions]] and the current Project 001 design/architecture specifications.
+
+### Explicitly superseded draft, not an owner-denial record
+
+The earlier 5–9 player proposal and “one or more disaster controllers” wording in the legacy Game Design draft conflict with the later 8–12 / exactly-one-threat documented baseline. The Project 001 register explicitly treats the older text as **superseded** and instructs that history be preserved. It is not relabelled “owner denied” here because the reviewed source records do not contain a separate owner-denial event or rationale.
+
+### Pending owner decisions
+
+The consolidated Project 001 owner-decision brief contains **59 decision IDs (OD-001 through OD-059)**. At the reviewed record, all 59 are Pending, with zero Approved and zero Rejected. They cover durable transfer-record ownership, profile leases, partial arrivals, shutdown, survivor/threat outcomes, escape, gameplay policy, monetization, analytics, asset budgets and release/playtest authorization.
+
+**Canonical sources:**
+- [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]
+- [[Games/Project 001 - Ruined Season/Decisions and Risks]]
+- [[Architecture/Design Reconciliation and Owner Decisions]]
+
+A Pending recommendation is not accepted policy. A rejected request/result state in an API contract is not the same as an owner-rejected product decision.
+
+### Shared-system adoption status
+
+Project 001's shared-system register lists SH-001 through SH-003 as inherited portfolio governance foundations. SH-004 through SH-007 remain Candidates and are marked Not adopted by Project 001. This is a candidate/adoption status, not evidence of an owner-denied implementation or a permanent rejection.
+
+### Portfolio decision retention rule
+
+- Store portfolio-wide accepted/denied decisions here with explicit provenance and approval metadata.
+- Store game-specific decision content in that game's canonical register; add a cross-reference here only when it creates a portfolio-wide rule or reusable lesson.
+- Preserve superseded drafts, declined shared-system candidates and pending alternatives; do not collapse these states into “rejected.”
+- A project decision becomes a portfolio lesson only after its transferability is assessed and the receiving project is free to adopt, adapt or decline it.
