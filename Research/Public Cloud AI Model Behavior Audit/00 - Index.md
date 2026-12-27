@@ -43,6 +43,8 @@ A provider's usage policy is not a complete behavioral description of a model. A
 10. [[11 - Observed Engagement, Creative Persistence, and Career Ladders]] — observed platform engagement, disclosure mechanisms, creative-skill persistence, junior hiring, and apprenticeship pathways.
 11. [[12 - Cross-Cultural Disclosure and Accessible Creative Agency]] — multi-country disclosure evidence, cultural-heritage representation, accessible authoring, and inclusive design requirements.
 
+12. [[13 - Goal-Seeking Safety, Refusal Calibration, and Multi-Agent Verification]] — blocked-goal agent safety, sycophancy under pressure, refusal calibration after agentic training, claim-level debate verification, and new benchmark requirements.
+
 ## Executive findings
 
 - There is no single behavior attached to a model name. The deployed system is the model plus post-training, system instructions, routing, safety filters, memory, tools, and permissions.
