@@ -1,7 +1,7 @@
 # Ruined Season — ReturnTransferBackend API Contract
 
 **Version:** 1.0  
-**Status:** Proposed contract — owner approval pending; implementation pending  
+**Status:** Return policy approved under OD-015–017; exact fallback/retry values and implementation pending  
 **System:** MatchPlace-to-LobbyPlace Return Transport  
 **Execution boundary:** Design only. No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
@@ -106,7 +106,8 @@ Exact tuple encoding must be normalized with ReturnToHubCoordinator before imple
 - [x] Per-player attempt identity and TeleportData trust boundary defined.
 - [x] TeleportInitFailed correlation requirements defined.
 - [x] Unknown launch and destination confirmation semantics defined.
-- [ ] Owner approval of destination/retry policy.
+- [x] Per-player independent return, original valid/authorized lobby preference, no silent public fallback and no silent party merge approved under OD-015–017.
+- [ ] Exact fallback destination, retry horizon and grace values.
 - [ ] ReturnToHubCoordinator/ReturnArrivalService tuples reconciled.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
