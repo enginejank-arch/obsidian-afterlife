@@ -259,3 +259,66 @@ No claim is made that Ruined Season is playable, integrated, tested, eligible fo
 The direct 1-vs-all category and the potential positioning distinction are detailed in [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]. Key correction: a player-controlled killer versus survivors is an established Roblox structure (e.g., Forsaken and Violence District), and Roblox has highlighted Monster in the Mansion as an upcoming asymmetrical survival-horror experience. Ruined Season should validate its two threat fantasies, particularly the environmental-disaster controller in The Forgotten Valley, rather than claim the category itself is new.
 
 All competitor information is a dated public snapshot. Recheck live experience listings before using server sizes, update dates, launch status or visit fields in later decisions.
+
+
+## 11. Roblox Replay methodology and platform-signal interpretation — refreshed 26 December 2026
+
+Roblox published *The 2026 Roblox Replay* on **15 December 2026**. The methodology matters because the report combines distinct evidence types and observation windows.
+
+### 11.1 What the headline numbers mean
+
+- Roblox reports more than 130 million daily active users and more than 90 billion platform hours; the footnote dates these scale figures **as of 30 September 2026**, not as a full-year average.
+- The article says the average player tries about 18 new games per month and plays about 26 total games across four or more genres. This supports a competitive first-session environment, but does not reveal how often any particular player will try or return to Ruined Season.
+- Horror ranked seventh among the year's searched Roblox queries, up 24% year over year. Search analysis covers **1 January–31 October 2026**, compared with the same period in 2025. Because the volume is large, the top-search-result analyses used a **1% random sample**; Roblox says this closely approximates full-population rankings and user counts.
+- Roblox reports more than 3 billion hours per month spent playing with friends. This is a platform-scale co-play signal, not proof that a new asymmetric game will achieve healthy party formation or social retention.
+- The report's Ipsos survey covered 2,401 Gen Z Roblox users ages 13–28 across eight markets in November 2026; the U.S. sample was 800. The headline that 83% of surveyed U.S. Gen Z players value socializing is survey context, not a universal estimate for all Roblox users or Ruined Season's audience.
+- The report's 2027 creator outlook says more than 80% of the top 100 games by hours engaged used AI tools during the seven days ending 30 September 2026, while published games using AI grew more than 50% quarter over quarter. This is reported tool usage and a platform forecast, not evidence that AI use caused success or that a specific tool should be adopted.
+
+**Interpretation:** Roblox's public data supports the relevance of horror discovery and social play at platform level. It does not establish Ruined Season's addressable market, likely CCU, revenue, acquisition cost, retention, or probability of success. The sample window, survey population and as-of dates must travel with every reused statistic.
+
+### 11.2 Product implications that remain hypotheses
+
+1. **Promise accuracy is part of product quality.** The experience name, icon, thumbnail, description, gameplay video and first playable minutes should tell the same story. Do not use a horror image or title promise that the actual selected mode cannot deliver.
+2. **Make the two threat fantasies legible.** A new player should understand whether they are entering The Forgotten Valley's player-controlled environmental disaster or The Hollow Forest's Warden hunt, what their role is, and what meaningful counterplay exists. This is a comprehension hypothesis, not confirmed differentiation.
+3. **Treat co-play as a system, not a slogan.** Invite/join, party continuity, role selection, mixed-experience parties and a fair solo experience need to work in the actual match lifecycle before social discovery claims are made.
+4. **Do not chase platform scale.** Competitor CCU, Roblox-wide hours, search rank, or the AI-tool statistic are not Ruined Season forecasts or requirements. Build and test the core loop before expanding content or production scope.
+
+## 12. Roblox Recommended for You measurement semantics — current documentation check
+
+Roblox's 15 June 2026 discovery update expanded the Recommended for You (RFY) evaluation from a seven-day view to a 28-day view. Current Creator Hub documentation describes a set of signals rather than one magic ranking number.
+
+### 12.1 Keep acquisition cohorts separate
+
+- **Play-through rate (PTR)** and **first-play bounce** are based on users who first joined organically from the Home RFY surface. Roblox explicitly excludes traffic acquired from other surfaces from these RFY signals.
+- **First-play bounce** is reported in two session-length bands: under 60 seconds and 61–180 seconds. It is a negative signal; those bands are not Ruined Season's design targets or acceptable quit-time thresholds.
+- **Day 1**, **Day 2–7**, and **Day 8–28** play days/playtime measure behavior of the cohort initially acquired through organic RFY. A user from that cohort may later return through Continue or another surface and still contribute to the later cohort windows.
+- Other sources—search, sponsored/ads, social/external referrals, direct, friend joins and private servers—must remain distinct in the game's own acquisition analysis. They are not interchangeable with organic RFY.
+- The platform describes additional signals including intentional co-play days, qualified sessions, spend days and Robux spent. No single signal determines ranking. Roblox also notes seasonality, competitor performance and changes to Home traffic can affect impression volume.
+
+A newly published experience does **not** have to wait 28 days before early discovery signals exist: first-session PTR/bounce and early Day 1 signals begin first, with later cohort windows maturing over time. Do not label immature D7/D28 cohorts as zero, and do not compare cohorts with different observation maturity.
+
+### 12.2 Ruined Season analytics and validation design
+
+When the experience is operational and its analytics are implemented, use two complementary evidence layers:
+
+**Creator Analytics layer**
+- Capture Home RFY impressions, plays, PTR, first-play bounce bands, and per-user playtime/play days in the documented D1, D2–7 and D8–28 windows.
+- Keep the Home RFY cohort separate from ads, search, friends, social and other sources. Do not blend them into a single discovery-performance claim.
+- Use Roblox's available dashboard definitions and maturity windows; do not assume every metric supports every desired cross-breakdown.
+
+**Project event layer**
+- Instrument first meaningful action, role/mode comprehension, objective interaction, time to first useful decision, match completion, escape/elimination, disconnect/rejoin, party continuity and post-match rematch intent.
+- Segment where sample size and privacy rules permit: mode, role, device/input, party size, new/returning status, experience level, map, build version and acquisition source.
+- For fairness, pair outcome telemetry with latency/network conditions and player-reported fairness. Server correctness and perceived fairness are related but distinct.
+- Test uncoached first sessions. Record the first wrong interpretation, first stalled decision, failed interaction and self-correction rather than coaching players through the intended route.
+
+**Do not set numerical retention, bounce, session-length, win-rate, monetization or population targets from this desk research.** The project has no verified live retention cohort or playtest data. The correct current status remains **Not measured**.
+
+## 13. Research source register — refreshed 26 December 2026
+
+1. [Roblox — The 2026 Roblox Replay, published 15 December 2026](https://about.roblox.com/newsroom/2026/12/the-2026-roblox-replay-what-players-searched-wore-and-watched-and-what-comes-next) — platform scale, search, co-play, creator outlook and explicit methodology/observation dates.
+2. [Roblox — Optimizing Discovery: How Great Games Reach Millions of Players, published 15 June 2026](https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox) — 28-day Recommended for You update.
+3. [Roblox Creator Hub — Discovery](https://create.roblox.com/docs/discovery) — current signal definitions, including PTR, bounce windows and D1/D2–7/D8–28.
+4. [Roblox Creator Hub — Discovery FAQ](https://create.roblox.com/docs/discovery-faq) — explicit RFY cohort/source semantics, later returns, signal behavior, and metadata guidance.
+5. [Roblox Creator Hub — Retention](https://create.roblox.com/docs/production/analytics/retention) — cohort and retention definitions.
+6. [GameAnalytics — 2026 Roblox Benchmark Report, updated 1 September 2026](https://www.gameanalytics.com/reports/2026-roblox-report) — selected established-game benchmark sample; not a Ruined Season target.
