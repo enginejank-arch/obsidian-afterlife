@@ -499,3 +499,8 @@ The dependency header now includes MapVoteService and PlayerProfileSessionServic
 ## OD-065 queue action source update — 27 December 2026
 
 WaitingRoomServer exposes strict client actions `QueueLobby` and `UnqueueLobby` with empty payload schemas, profile-session checks, per-action rate limits, host authorization delegated to LobbyService and safe error mapping. It does not expose internal `GetQueuedSnapshots`, `LockQueuedGroup` or `ReleaseQueuedGroup` to clients. Queue state changes are delivered through the existing LobbyChanged notification path. Runtime client UI wiring and global queue worker remain outstanding.
+
+
+## OD-065 queue request implementation update — 27 December 2026
+
+Strict remote actions `QueueLobby` and `UnqueueLobby` have empty payloads and are protected by profile-loaded checks, rate limits and LobbyService host authorization. The internal queue snapshot/reservation APIs are not exposed to clients. Queue state is returned through normal safe lobby snapshots/notifications. UI caller wiring remains outstanding.
