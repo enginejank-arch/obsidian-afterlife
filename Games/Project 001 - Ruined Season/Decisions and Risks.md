@@ -18,8 +18,12 @@
 
 ## Newly recorded V1 scope decisions
 - OD-063 approves the five-map/two-pillar V1 content scope.
-- OD-064 requires every map to start and complete from one Survivor + one human controller (1v1).
-- OD-060 is approved for a two-player minimum start and scale-up direction. Maximum Survivors, role ratios, additional simultaneous controllers and exact scaling remain TBD parameters; historical 5–9 and 8–12 proposals are not approved limits.
+- OD-064 requires every V1 map to start and complete from one Survivor + one human controller (1v1).
+- OD-065 preserves whole-group integrity and fills compatible Forming matches with whole groups first.
+- OD-066 separates the 1–24 social Waiting Room from the 2–12 match roster.
+- OD-067 approves intact 2- or 3-player Survivor parties and explicitly gated Survivor-only active backfill.
+- OD-068 approves per-player opt-in post-match continuation and regrouping with fresh roles and MatchIds.
+- OD-060 fixes standard matches at 2–12 participants: exactly one human Threat Controller and 1–11 Survivors. Matchmaking targets 12 over an approximately 30-second fill window, starts a valid full roster immediately, and starts any valid roster of at least 2 at expiry, including 1v1.
 - [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] is the canonical V1 map authoring entry point.
 
 ## Risk domains to monitor
@@ -60,8 +64,20 @@
 
 ## Owner decision status update — 27 December 2026
 
-OD-060, OD-061 and OD-062 are approved and migrated into the canonical project authority. Current owner register status is **0 Pending / 64 Approved / 0 Rejected**.
+OD-060, OD-061 and OD-062 are approved and migrated into the canonical project authority. Current owner register status is **0 Pending / 68 Approved / 0 Rejected**.
 
 - OD-060: two-player start (one Survivor + one human-controlled map Threat Controller) on every map, with scaling to larger populations. Exact maximum, role ratio, additional human-controller support and scaling rules remain open parameters; AI takeover and multi-threat play are not implied.
 - OD-061: [[Art/Ruined Season Art Direction Bible]] is the adapted governing art authority; historical AFTERLIFE source retained for provenance.
 - OD-062: [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]] are the split canonical material records.
+
+
+## Extra Threat & Map Expansion boundary — 27 December 2026
+
+- [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] is the separate post-V1 register for additional threats and dedicated maps.
+- V1 remains the five OD-063 pairings only. The four entries in the expansion register are concepts, not approved content.
+- The register is linked from the V1 Map Portfolio and does not add destination cards, map votes, active shop SKUs or runtime MapIds.
+- OD-069 remains an unapproved draft proposal and is not part of the 68 approved decisions.
+
+## Current approval and implementation distinction
+
+Owner approvals: **0 Pending / 68 Approved / 0 Rejected**. This is a policy count, not an implementation count. The canonical main source remains behind the latest lobby/match contract in several areas; see the current implementation traceability addendum and open issues #95 and #96.

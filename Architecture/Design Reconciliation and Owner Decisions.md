@@ -1,7 +1,7 @@
 # Ruined Season — Design Reconciliation and Owner Decisions Register
 
 **Date:** 2026-12-27  
-**Status:** Working design register — OD-001 through OD-064 approved; larger population envelope parameters and implementation remain open  
+**Status:** Working design register — OD-001 through OD-068 approved; OD-060 population is fixed at 2–12; OD-069 remains unapproved  
 **Purpose:** Prevent older drafts, new contracts and owner-only decisions from silently contradicting one another.
 
 ---
@@ -125,3 +125,22 @@ OD-001 through OD-064 are now approved in the canonical owner register. The earl
 - OD-060: start every V1 map with exactly one Survivor and one human-controlled Threat Controller (two players), then scale to larger populations. Maximum population, Survivor/controller ratio, additional human-controller support and scaling rules remain to be specified. No AI takeover or multi-threat requirement is implied.
 - OD-061: [[Art/Ruined Season Art Direction Bible]] is the governing visual authority, adapted from the preserved historical AFTERLIFE Bible.
 - OD-062: reusable standards and Ruined Season-specific material palette/mapping are separated into [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]].
+
+
+---
+
+## Current owner-decision correction — 27 December 2026
+
+This addendum supersedes the earlier open-population wording above. The previous text remains as historical context, not current policy.
+
+- **OD-060 Approved and resolved:** standard matches are 2–12 participants, exactly one human Threat Controller and 1–11 Survivors. Matchmaking targets 12 over an approximately 30-second fill window; start a valid full roster immediately, or start any valid roster of at least 2 at expiry, including 1v1.
+- **OD-065 Approved:** whole queued groups remain indivisible; compatible Forming matches are filled with whole groups before creating new matches.
+- **OD-066 Approved:** social Waiting Rooms support 1–24 members, separately from the 2–12 match cap. A one-player lobby is valid but cannot start a match. Groups larger than 12 remain intact and deferred.
+- **OD-067 Approved:** premade parties of 2 or 3 queue as intact Survivor groups; the complete party must fit. Active backfill is Survivor-only and requires explicit server-authored BackfillOpen state and exactly one existing Threat Controller.
+- **OD-068 Approved:** per-player opt-in post-match rematch, continuation, combined queue, public-lobby return or leave; preserve intact parties unless explicit consent to leave; new MatchId and fresh role assignment.
+- **Current approved count:** 0 Pending / 68 Approved / 0 Rejected.
+- **OD-069:** appears only in an unmerged draft PR; not approved and not included in the count.
+
+The separate [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] is established under owner direction. It is a post-V1 register; its candidate concepts remain proposals.
+
+No owner decision or architecture document certifies implementation. Current source and runtime status remains governed by the implementation traceability matrix and open implementation issues.

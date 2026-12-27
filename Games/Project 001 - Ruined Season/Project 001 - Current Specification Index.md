@@ -9,6 +9,7 @@
 - [[Games/Project 001 - Ruined Season/README - Project 001]]
 - [[Games/Project 001 - Ruined Season/Design/README - Project 001 Design Index]]
 - [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] — OD-063 five-map scope, OD-064 minimum 1v1 contract, all five map specs and design-only manifests
+- [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] — separate post-V1 threat/map concepts, objectives, counterplay and production gates
 - [[01 - Project Overview/README - Project Overview]]
 - [[Games/Project 001 - Ruined Season/Legacy/README - Legacy Source Documents]]
 
@@ -74,3 +75,13 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - [[Art/Ruined Season Art Direction Bible]] — current governing visual authority (OD-061).
 - [[Art/Ruined Season Material Palette and Damage-State Mapping]] — Ruined Season five-map palette/material mapping (OD-062).
 - [[Shared Systems/Material Surface and Damage-State Standards]] — reusable shared standards (OD-062).
+
+
+## 8. Current multiplayer and expansion boundary — 27 December 2026
+
+- OD-060: standard matches are 2–12 participants, exactly one human Threat Controller and 1–11 Survivors; approximate 30-second fill, immediate full-roster start and valid underfilled start at expiry.
+- OD-065/066: whole-group integrity; social Waiting Rooms 1–24, separate from 2–12 match capacity.
+- OD-067/068: intact 2/3-player Survivor parties, controlled backfill, and opt-in post-match continuation with fresh roles/MatchIds.
+- OD-063/064: V1 remains the five approved pairings and every map supports 1v1.
+- Extra Threat & Map Expansion Register is post-V1 only. Its candidates are proposals, not approved content or runtime-ready maps.
+- OD-069 is an unapproved draft proposal and is not part of the 68 approved owner decisions.

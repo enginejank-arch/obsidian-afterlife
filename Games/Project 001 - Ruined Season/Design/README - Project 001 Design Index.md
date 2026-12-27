@@ -23,7 +23,7 @@ OD-063 approves five dedicated map/threat combinations across two mechanically d
 - The Forgotten Valley — The Tempest: storm, flood, power and structural pressure.
 - Cinderline Ridge — The Wildfire: wind, fireline, smoke and localized ignition.
 
-[[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] owns the shared map contract, five individual map specifications and design-only manifests. The detailed mechanics remain proposals until greybox validation; map scope and minimum 1v1 support are approved.
+[[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] owns the shared V1 map contract, five individual map specifications and design-only manifests. The detailed mechanics remain proposals until greybox validation; map scope and minimum 1v1 support are approved. [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] is the separate post-V1 register and does not add V1 maps.
 
 ## Design authority boundary
 Player counts, match duration, win conditions, survivor escape, disconnect/rejoin, threat abilities, objective graph, economy and progression values are governed by current canonical specifications and owner decisions. Do not infer approval from older proposals, competitor examples or research.
@@ -45,3 +45,11 @@ The root-level Game Design and Project Overview subject documents remain canonic
 
 - [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]] — proposed player journey, distinct five-map threat grammar, controller fairness, solo-valid objectives, replayability, progression, social/creator affordances, accessibility and test hypotheses. Proposal only; owner decisions remain controlling.
 - [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — supporting market, design, telemetry and technical-readiness synthesis.
+
+
+## Approved multiplayer and expansion boundary — 27 December 2026
+
+- OD-060: 2–12 standard match participants, exactly one human Threat Controller and 1–11 Survivors; approximately 30-second fill with immediate full-roster launch and valid underfilled start at expiry.
+- OD-065/066: whole-group integrity; 1–24 social Waiting Room separate from 2–12 match capacity.
+- OD-067/068: intact parties of 2 or 3, explicitly gated Survivor-only active backfill, and opt-in post-match continuation.
+- V1 remains the five OD-063 map/threat pairings. Additional threats/maps are tracked only in [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] and remain proposals.

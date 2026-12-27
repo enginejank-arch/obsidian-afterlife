@@ -1,4 +1,4 @@
-| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Source updated: minimum start population is 2; current preferred size 10 and ceiling 12 are explicitly provisional | **Partially aligned with OD-060/OD-064:** LobbyPolicy and MultiplayerConfig now admit the approved 1 Survivor + 1 human Threat Controller floor. Full MatchBackend → MatchArrivalService → MatchRuntime/MatchService admission, role assignment and runtime behavior remain unverified; final maximum/ratio remain TBD. |# Ruined Season — Implementation Traceability and Release Readiness Matrix
+# Ruined Season — Implementation Traceability and Release Readiness Matrix
 
 **Project:** 001 — Ruined Season  
 **Scope:** current vault-canonical source snapshot and its matching contracts/design indexes  
@@ -18,8 +18,8 @@ A document, prototype or code file does not prove integration. A source module d
 
 | Domain | Vault source evidence | Current status | Main gap / next proof |
 |---|---|---|---|
-| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Source updated: minimum start population is 2; current preferred size 10 and ceiling 12 are explicitly provisional | **Partially aligned with OD-060/OD-064:** LobbyPolicy and MultiplayerConfig now admit the approved 1 Survivor + 1 human Threat Controller floor. Full MatchBackend → MatchArrivalService → MatchRuntime/MatchService admission, role assignment and runtime behavior remain unverified; final maximum/ratio remain TBD. |
-| Waiting-room client boundary | `WaitingRoomServer.lua`, `WaitingRoomBootstrap.server.lua` | Present; action allowlist, schema checks, rate limiting and server-side delegation | Client UI/remotes are not integrated; exercise all negative authorization/rate-limit cases |
+| Social lobby and match capacity | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Partial: canonical main source has a 2-player minimum and one shared 12-player ceiling; it does not yet separate 1–24 social-lobby capacity from 2–12 match capacity | OD-060/065/066 require the fixed 2–12 match roster and separate 1–24 social Waiting Room. Main-source capacity separation and full end-to-end admission remain incomplete; draft PRs are not merged verification evidence. |
+| Matchmaking and group integrity | No complete durable queue/allocator/dispatch runtime in canonical main | Partial/design-only | OD-060/065/066/067 require a 12-player target, approximately 30-second fill, valid underfilled start at expiry, whole-group placement, intact 2/3-player Survivor parties and separately gated active backfill. Durable cross-server queue, atomic reservations and dispatch outbox remain open under issue #95. |
 | Map voting | `MapVoteService.lua` | Present; server-side vote membership and finalization; legacy allowlist has two maps | Expand the allowlist to all five approved V1 MapIds in the same authorized change as MatchService/MapLoader/ObjectiveService; retain VoteId/generation, tie/no-vote and disconnect tests. |
 | Match transfer backend | `MatchBackend.lua`, `MatchRecordRepository.lua`, `MatchCoordinator.lua` | Partial; Phase A repository adapter now owns the legacy DataStore/key and same-LobbyId in-process FIFO; MatchBackend remains the public facade | MatchBackend no longer performs direct DataStore calls. Transform callbacks remain in MatchBackend; exact attempt correlation, ordered retry, RecordRevision, LaunchUnknown recovery, restart reconciliation and full fault verification remain open. |
 | Match arrival admission | `MatchArrivalService.lua` | Present as a service; verifies source and durable roster context | MatchPlace composition is incomplete; test source spoofing, wrong reserved server, missing/late roster members and datastore outage |
@@ -349,3 +349,44 @@ GitHub Actions and commit status lookup for this head returned no runs/checks. N
 Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/d1c8f416796127318338b14375dd4bc9a55de763. The branch compares 25 commits ahead of main with 8 changed files. The client refreshes its owned snapshot after a successful game-pass purchase prompt. The tagged counter prompt enforces server-configured range and line of sight. Static checks confirmed the Rojo client mapping, 18 Draft-only catalog entries, commerce hard gate, server remote/profile/rate-limit controls, compatibility validation, exact pass-to-cosmetic mapping, permanent pass ownership and bootstrap wiring.
 
 No GitHub Actions runs or commit status checks were returned. No Luau compiler, Studio runtime, purchase sandbox or published verification was performed. PR #5 remains draft; no merge or commerce enablement is authorized by this status note.
+
+
+## Current owner-contract reconciliation — 27 December 2026
+
+This section supersedes earlier statements that the maximum match population, lobby-capacity separation or group rules remain undecided. It records approved requirements separately from current source status.
+
+### Approved requirements
+
+- **OD-060:** standard match capacity is 2–12; exactly one human Threat Controller and 1–11 Survivors. Target 12 over an approximately 30-second fill window; launch a valid full roster immediately; at expiry launch any valid roster of at least 2, including 1v1.
+- **OD-065:** queued groups are indivisible across matches; fill compatible Forming matches with whole groups first.
+- **OD-066:** social Waiting Rooms are 1–24; match capacity remains 2–12. A one-player lobby is valid but cannot start a match. Groups larger than 12 remain intact and deferred.
+- **OD-067:** premade parties of 2 or 3 are intact Survivor groups; the complete party must fit. Active backfill is Survivor-only and requires explicit server-authored BackfillOpen state and exactly one existing Threat Controller.
+- **OD-068:** post-match choices are per-player and opt-in; continuation preserves party integrity unless members explicitly consent to leave; new matches use fresh roles and MatchIds.
+- **OD-063/064:** V1 remains five dedicated map/threat pairings; each must support the 1v1 floor.
+
+### Canonical main-source findings
+
+Static inspection of the current canonical main source confirms the requirements are not yet fully implemented:
+
+- **Capacity separation:** MultiplayerConfig still exposes a shared 12-player maximum and LobbyPolicy derives both lobby capacity and match capacity from it. The main source does not yet enforce the 1–24 social-lobby envelope separately from the 2–12 match envelope.
+- **Matchmaking:** the canonical main source does not yet contain a complete durable cross-server matchmaking queue, atomic group reservation and dispatch-outbox implementation for the approved fill behavior.
+- **Group/party behavior:** the approved whole-group, 2/3-player party and continuation requirements are not yet established as a complete durable runtime service path.
+- **Five-map catalog:** LobbyPolicy, MapVoteService, MatchService, MapLoader and ObjectiveService still contain two-map allowlists in the reviewed main source. The five map specs/manifests remain design inputs, not proof of runtime readiness.
+- **MatchPlace:** the current bootstrap does not compose the complete RoleService, MatchService, MapLoader, ObjectiveService and MatchRuntimeService gameplay lifecycle.
+- **Shop:** the canonical main MonetizationCatalog remains empty. MonetizationService and profile ownership primitives exist, but the production shop/client inventory, physical Outfitter environment, real IDs, approved grants and purchase verification are not complete in canonical main.
+
+### Open implementation work
+
+- **Issue #95:** durable cross-server matchmaking queue, atomic group reservations and dispatch outbox. Open; implementation and verification remain incomplete.
+- **Issue #96:** composite match admission, RoleService and gameplay runtime composition in MatchPlace. Open; implementation and verification remain incomplete.
+- **PR #90 / #91 / #93:** draft, unmerged branches for OD-065/066/067/068 and associated source/contract work. They are not merged canonical-main implementation evidence.
+- **PR #92 / OD-069:** draft proposal only; OD-069 is not owner-approved and must not be promoted into the requirements baseline.
+- **Afterlife repository PR #5:** draft shop increment in the derived/external implementation repository. It is not canonical-main source and is not runtime verification evidence.
+
+### Verification boundary
+
+No Luau parse/type check, automated test suite, Roblox Studio run, live multi-server test, purchase sandbox test, deployment, publish or human playtest is claimed by this documentation update. The owner-approved requirement state is 68 approved decisions; source and runtime readiness remain separately tracked.
+
+### Expansion boundary
+
+[[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] contains four post-V1 concept candidates. None is an approved V1 map, runtime MapId, shop SKU or production dependency. Shared architecture may be prepared for reuse, but expansion-specific content remains feature-gated and separately versioned.

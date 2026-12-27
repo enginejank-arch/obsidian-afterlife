@@ -28,7 +28,7 @@ Every one of the five map/threat combinations must support a match beginning wit
 
 The minimum is one Survivor versus one player-controlled controller (1v1). It is not a tutorial-only or private-test exception. It must be a supported match configuration.
 
-This minimum is also the baseline from which matches must scale up to support more players, as approved by OD-060. The exact maximum population, Survivor-to-controller ratio and whether additional human-controlled Threat Controllers are supported remain unspecified. No AI threat replacement or simultaneous multi-threat requirement is implied.
+This minimum is also the baseline from which matches scale up to the fixed 12-player maximum under OD-060. The standard match maximum is fixed at 12 total participants: exactly one human Threat Controller and 1–11 Survivors. The valid minimum remains 1 Survivor + 1 human Threat Controller. No AI replacement or second Threat Controller is permitted by this standard composition.
 
 ### 1v1 objective rules
 
@@ -160,3 +160,12 @@ A passing static specification review is not a passing runtime test.
 ## Social lobby design reference
 
 The shared social hub's player experience, environment and five-destination presentation are specified in [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Five-Map Social Lobby Design Document]]. The lobby is a separate social staging space, not a sixth gameplay map. The Junction is a working design proposal pending owner review.
+
+
+## 12. Social lobby, match capacity and expansion boundary — 27 December 2026
+
+- Social Waiting Room capacity is 1–24 members under OD-066. A one-player lobby is valid but cannot start a match.
+- Standard match capacity is 2–12 under OD-060, with exactly one human Threat Controller and 1–11 Survivors.
+- Matchmaking targets 12 participants over an approximately 30-second fill window; a valid full roster starts immediately, and a valid underfilled roster of at least 2 may start at expiry.
+- Whole queued groups remain indivisible under OD-065. Approved parties of 2 or 3 remain intact Survivor groups under OD-067. Post-match continuation is opt-in under OD-068.
+- The V1 lobby has exactly these five destination pairings. Additional threats/maps are tracked separately in [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] and are not V1 destinations or runtime-ready content.

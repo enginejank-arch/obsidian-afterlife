@@ -1,11 +1,13 @@
-# OD-067 — Five-Map Social Lobby and Matchmaking Architecture
+# Ruined Season — Five-Map Social Lobby and Matchmaking Architecture
 
 **Project:** Project 001 — Ruined Season  
-**Document ID:** RS-OD-067  
+**Document ID:** RS-LOBBY-MATCH-ARCH-001  
 **Date:** 2026-12-27  
 **Status:** Architecture specification — implementation handoff  
 **Authority:** Obsidian vault is canonical. This document applies approved lobby, match, and five-map decisions; it does not certify runtime readiness.  
-**Related authority:** OD-060, OD-063, OD-064; V1 Map Portfolio; LobbyService API Contract; Five-Map V1 Runtime Integration Requirements and Implementation Backlog; Implementation Traceability and Release Readiness Matrix.
+> **Identifier correction — 27 December 2026:** This architecture document was initially labeled “OD-067” as a design handoff. The owner-decision sequence now uses OD-067 for party-aware public matchmaking. This file is an architecture specification, not an owner decision; its canonical document identity is RS-LOBBY-MATCH-ARCH-001. The historical filename is retained for link compatibility.
+
+**Related authority:** OD-060, OD-063 through OD-068; V1 Map Portfolio; LobbyService API Contract; Five-Map V1 Runtime Integration Requirements and Implementation Backlog; Implementation Traceability and Release Readiness Matrix.
 
 ## 1. Decision and intent
 

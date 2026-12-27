@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-064 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
+**Status:** OD-001 through OD-068 are owner-approved; OD-069 remains an unapproved draft proposal  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -129,25 +129,34 @@ A decision approval does not automatically authorize implementation, testing, St
 - [x] Recommended defaults and alternatives recorded.
 - [x] Owner-only choices separated from documented contracts.
 - [x] Numeric and implementation parameters that remain unspecified are explicitly marked TBD.
-- [x] Owner approval recorded for OD-001 through OD-064.
-- [x] OD-060 two-player minimum and scale-up direction approved; exact population envelope remains a documented parameter to resolve.
+- [x] Owner approval recorded for OD-001 through OD-068.
+- [x] OD-060 fixed 12-player maximum, exactly one Threat Controller plus 1–11 Survivors, 1v1 minimum and approximately 30-second fill behavior approved.
 - [x] OD-061 Ruined Season Art Direction Bible adapted and established as governing authority.
 - [x] OD-062 reusable material standards separated from Ruined Season-specific palette/mapping.
-- [ ] Source implementation separately authorized.
+- [x] Source implementation separately authorized within the approved-requirement boundary; Studio execution, deployment and human playtesting remain separate gates.
 - [ ] Verification separately authorized.
 - [ ] Human playtest gate explicitly opened.
 
 A decision approval does not automatically authorize source implementation, testing, Studio execution, publishing, deployment or human playtesting.
 
-## 10. OD-060 — approved minimum composition and population scaling
+## 10. OD-060 — fixed standard match maximum, role composition and matchmaking fill
 
-| ID | Approved decision | Exact approved scope | Remaining parameters | Status |
-|---|---|---|---|---|
-| OD-060 | Minimum match start and scale-up | Every V1 map must support a match starting with exactly two players: one Survivor and one human-controlled Threat Controller representing that map's monster or disaster. Matches must scale up to support more players. | Maximum population, Survivor-to-controller ratio, whether additional human Threat Controllers are supported, and exact scaling/balance rules remain unspecified and must be reconciled before being treated as requirements. No AI takeover or multi-threat requirement is implied. | Approved |
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-060 | Standard match ceiling, role composition and fill behavior | Standard matches have a permanent maximum of 12 total participants: exactly 1 human-controlled Threat Controller and up to 11 Survivors. The valid minimum is 2 participants: 1 Threat Controller and at least 1 Survivor. Matchmaking targets a full 12-player roster over an approximately 30-second fill window. If 12 valid participants are secured earlier, launch immediately. At fill-window expiry, launch the available valid roster if it contains exactly 1 Threat Controller and at least 1 Survivor; do not wait indefinitely for a preferred population. | Approved |
 
-**Owner approval:** Project Owner, 27 December 2026.  
-**Supersession:** This replaces the earlier recommendation to defer larger match sizes. It does not approve the historical 5–9 or 8–12 roster proposals as limits or targets.  
-**Implementation boundary:** Documentation approval only; no matchmaking, runtime, map, objective or balance implementation is authorized by this decision alone.
+**Owner clarification:** Project Owner, 27 December 2026.  
+**Binding interpretation:**
+- Lobby capacity is not match capacity; OD-066 defines the separate 1–24 social-lobby envelope.
+- Every standard match has exactly one human Threat Controller. The other 1–11 participants are Survivors.
+- A valid 1v1 match is a required supported configuration, not a fallback exception.
+- A full valid 12-player roster starts immediately; the approximate fill window never delays it.
+- At expiry, any available valid roster of at least 2 may start, including 1v1.
+- Matchmaking must preserve whole-group/party integrity under OD-065 and OD-067.
+- This decision does not authorize AI replacement, multiple Threat Controllers, a match above 12, or silent party splitting.
+- Numeric balance and map-specific scaling values remain subject to their own design/verification gates.
+
+**Implementation boundary:** Approved requirements do not certify matchmaking, transfer, role assignment, map loading or MatchPlace runtime behavior. Those require separate source and verification evidence.
 
 ## 11. OD-061 / OD-062 — approved art-direction and material-library migration
 
@@ -202,8 +211,9 @@ The Project Owner explicitly approved OD-001 through OD-059 during the sequentia
 - OD-051 covers full-release analytics, including monetization and operational signals, with privacy/data minimization.
 - OD-060 through OD-062 are approved as detailed in Sections 10–11.
 - OD-063 and OD-064 remain approved as detailed above.
+- OD-065 through OD-068 are owner-approved as detailed in Sections 14–17.
 
-**Current decision count:** 0 Pending / 64 Approved / 0 Rejected.
+**Current decision count:** 0 Pending / 68 Approved / 0 Rejected.
 
 Remaining TBD values are parameters or implementation/design work, not pending approval of the stated directions. No source/runtime implementation, testing, deployment or human playtesting is authorized by these documentation approvals.
 
@@ -226,3 +236,76 @@ Remaining TBD values are parameters or implementation/design work, not pending a
 - [ ] Human playtest gate opened.
 
 This authorization does not convert an implementation commit into verified runtime behavior.
+
+
+## 14. OD-065 — whole-group integrity and compatible match filling — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-065 | Whole-group match allocation | Queued groups remain indivisible across matches. Matchmaking fills compatible existing Forming matches with whole groups/eligible solo players before creating new matches, subject to the fixed 12-player cap and valid role composition. Groups that do not fit remain intact and deferred. A valid 1 Survivor + 1 Threat Controller match must not wait for a provisional preferred population. | Approved |
+
+**Binding interpretation:**
+- Never split a queued group or party to consume leftover slots.
+- A group is reserved atomically; reservation/dispatch must not leave partial group membership across matches.
+- Final roster composition remains exactly one Threat Controller and all other participants Survivors. Premade parties under OD-067 remain Survivor groups.
+- A full 12-player group can form one valid match; group membership does not bypass the one-controller/11-Survivor cap.
+- Fill compatible Forming matches first, then pack remaining whole groups into new matches.
+- Queue persistence, atomic cross-server reservation, dispatch recovery and runtime integration remain implementation work.
+
+## 15. OD-066 — separate social-lobby and match capacity — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-066 | Social Waiting Room capacity | Social Waiting Rooms support a minimum of 1 and maximum of 24 members. A one-player lobby is valid as a social staging area but cannot start a match. Match capacity remains independently governed by OD-060: 2–12 participants, exactly one human Threat Controller and 1–11 Survivors. Groups larger than 12 remain intact and deferred; no automatic split is allowed. | Approved |
+
+**Binding interpretation:**
+- Lobby occupancy: 1–24.
+- Match occupancy: 2–12.
+- A social lobby is a gathering/staging space, not a match roster.
+- A 13–24 member lobby is never transferred wholesale as one match.
+- A queued group that exceeds match capacity remains intact and deferred.
+- Do not use one shared config field to represent both lobby capacity and match capacity.
+
+## 16. OD-067 — party-aware public matchmaking and controlled backfill — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-067 | Atomic friend parties in public matchmaking | Friends may queue as atomic parties of 2 or 3. Parties are admitted as Survivor groups only when the complete party fits the remaining Survivor capacity. A 3-player party can fill a 9/12 match but cannot join a 10/12 match. A Forming match reserves one slot for the single Threat Controller if one has not yet been assigned. Active public-match backfill is Survivor-only and requires an explicit server-authored BackfillOpen state and exactly one existing Threat Controller. | Approved |
+
+**Binding interpretation:**
+- Party membership and placement are server-authoritative and revisioned.
+- Premade parties of 2 or 3 are never split or assigned across Threat and Survivor roles.
+- A match without a Threat Controller reserves one of its 12 slots for that controller.
+- Full, private, finalizing, closed, locked or non-BackfillOpen matches are not active-backfill candidates.
+- Active backfill is not enabled merely because a match has an empty slot; the server must explicitly authorize it.
+- OD-067 does not approve party sizes above 3, more than one Threat Controller, silent party splitting or automatic splitting of a 13–24 member social lobby.
+- Queue candidate priority beyond the approved compatible-Forming-fill rule, MMR, region routing and additional numeric timeouts remain unapproved unless separately decided.
+
+## 17. OD-068 — opt-in post-match continuation and regrouping — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-068 | Per-player continuation, rematch, regrouping and lobby return | After a match is finalized, each player independently chooses whether to rematch with the same group, continue while filling with new players, join an explicitly combined queue with opted-in players from other completed matches, return to the public lobby or leave. Existing premade parties remain intact unless members explicitly consent to leave the party unit. Every new match receives fresh role assignment and a new MatchId. | Approved |
+
+**Binding interpretation:**
+- Results, reward plans and per-player return obligations are finalized/durable before continuation is acted upon.
+- No participant is silently enrolled. One player's opt-out, disconnect or return failure does not block others.
+- Partial-party continuation requires explicit consent from the opted-in members to leave the original party unit.
+- A continuation cohort is distinct from a premade Party and may contain multiple intact parties plus solo players.
+- Old Threat roles do not carry forward. Every new match receives a fresh map/threat selection, roster revision and MatchId.
+- The original match result/reward/return aggregate remains immutable and independently recoverable.
+- If a valid composition cannot be formed, preserve the opted-in group or honor its return/leave choice.
+
+**Current approved owner-decision count:** 0 Pending / 68 Approved / 0 Rejected.
+
+## 18. RS-EXP-001 — separate Extra Threat & Map Expansion register — 27 December 2026
+
+**Status:** Owner-directed register policy; established. Not a numbered OD decision.
+
+The Project Owner directed that the five V1 threat/map pairings remain unchanged and that additional threats/maps be tracked separately with dedicated maps, distinct mechanics, objectives, counterplay and production dependencies. The canonical register is [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]].
+
+This directive does not approve any candidate concept in that register and does not add expansion content to V1.
+
+**Architecture identifier clarification:** the historical file path [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]] is an architecture specification with canonical document ID RS-LOBBY-MATCH-ARCH-001. Its former OD-067 label is not an owner decision ID; current owner decision OD-067 is party-aware public matchmaking.
+
+**OD-069 boundary:** OD-069 appears in an unmerged draft PR and is not included in the approved baseline. Its proposed unified population-first queue, solo role-ticket and queue-priority behavior must not be treated as binding until explicitly approved by the Project Owner and recorded in the canonical register.
