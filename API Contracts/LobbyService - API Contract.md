@@ -615,3 +615,8 @@ This contract addendum records the requirement and source delta; no LobbyPolicy/
 ## OD-060 owner requirement amendment — 27 December 2026
 
 Every V1 map must support an initial match composition of exactly one Survivor and one human-controlled map Threat Controller (two players). Matchmaking/lobby composition must be designed to scale up to larger player populations. The maximum population, Survivor-to-controller ratio, additional human-controller policy and exact scaling rules are not yet specified; do not infer them from legacy 8–12 constants. No AI takeover or simultaneous multi-threat requirement is implied. The source admission floor is now aligned; full contract conformance and runtime/Studio verification remain unverified.
+
+
+## OD-065 local queue/reservation source update — 27 December 2026
+
+LobbyService now exposes server-authoritative `QueueLobby(player)`, `UnqueueLobby(player)`, `GetQueuedSnapshots()`, `LockQueuedGroup(lobbyId, expectedRevision)` and `ReleaseQueuedGroup(lobbyId, startToken)`. Queue eligibility requires an explicit host action, selected map, AllReady readiness and at least one connected member; this permits a solo player to wait as a one-person group without allowing a one-player match to start. Group locking is revision-fenced and creates a server-only StartToken. Membership/readiness/settings mutations remain blocked while Queued/Locked. A membership departure invalidates the queued snapshot and queue age; reservation release preserves original queue age. These APIs are local to one LobbyService instance and do not themselves provide cross-server reservation or global queue durability.
