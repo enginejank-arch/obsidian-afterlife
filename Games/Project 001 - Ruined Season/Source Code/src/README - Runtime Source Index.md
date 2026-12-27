@@ -17,10 +17,11 @@
 ## Service modules
 | File | Responsibility |
 |---|---|
-| LobbyPolicy.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
-| LobbyService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
-| MapLoader.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
-| MapVoteService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| LobbyPolicy.lua | Separate 1–24 social lobby and 2–12 match validation; five-map identity validation. |
+| LobbyService.lua | Local social-lobby lifecycle, queue snapshots, revision-fenced whole-group lock/release. |
+| MapCatalog.lua | Five V1 MapIds and threat/controller pairing; all currently RuntimeReady=false. |
+| MapLoader.lua | Server-owned map template loading and cleanup; template presence still required. |
+| MapVoteService.lua | Five-map catalog-backed vote validation; final policy/readiness still requires validation. |
 | MatchArrivalService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MatchBackend.lua | Public transfer facade; delegates durable reads/writes to MatchRecordRepository. |
 | MatchRecordRepository.lua | Private DataStore writer for legacy transfer records; Phase A adapter only. |
@@ -29,7 +30,9 @@
 | MatchService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MonetizationCatalog.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MonetizationService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
-| MultiplayerConfig.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MatchmakingPolicy.lua | Pure deterministic whole-group 2–12 roster packing and 30-second fill policy. |
+| MatchmakingQueueRepository.lua | Durable global queue, two-phase reservation, dispatch and unlock outboxes; worker integration pending. |
+| MultiplayerConfig.lua | 1–24 social capacity, 2–12 match bounds, one Controller and 30-second fill. |
 | ObjectiveService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | PlayerDataService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | PlayerProfileSessionService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
@@ -40,3 +43,7 @@
 
 ## Known composition gap
 MatchPlaceBootstrap currently does not instantiate MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService or RewardService. See [[Development Intelligence/Deep Research - Ruined Season Project Audit]].
+
+
+## OD-065/066 source tranche
+The global queue repository and policy are present in the vault source snapshot. The source-local lock methods exist, but no MessagingService polling/dispatch worker or composite transfer facade is wired. See [[Games/Project 001 - Ruined Season/Source Code/Matchmaking Implementation Status]] and [source PR #8](https://github.com/enginejank-arch/Afterlife/pull/8).
