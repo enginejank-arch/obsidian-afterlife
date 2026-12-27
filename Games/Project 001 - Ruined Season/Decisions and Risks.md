@@ -74,3 +74,11 @@ Current owner register status is **0 Pending / 68 Approved / 0 Rejected**.
 - OD-067: friends can queue as atomic parties of 2 or 3 and join Public matches only when the complete party fits; a three-player party can fill a 9/12 match. Active-match backfill is Survivor-only and requires an explicit server-authored phase gate.
 - OD-068: players independently choose rematch, continuation with new players, combined queue, return to public lobby or leave. Opted-in groups can recombine into a fresh match with new role assignment and a new MatchId; premade parties are not silently split or dissolved.
 - See [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]] for the controlling design and implementation boundaries.
+
+
+## Owner decision status update — OD-069 — 27 December 2026
+
+Current owner register status is **0 Pending / 69 Approved / 0 Rejected**.
+
+- OD-069: the social Waiting Room is the friend/random-player gathering point; players queue solo as Survivor or Threat Controller, or as an atomic 2–3 Survivor party. Solo Survivors and complete parties may be randomly grouped. Lobby queue and post-match requeue use one global pipeline; requeue does not require a lobby trip. Prefer active safe-backfill public matches, then forming public matches, then assemble a new valid one-Threat-plus-Survivor match. Never create an empty/invalid match or split the lobby/party.
+- See [[Architecture/Ruined Season Unified Social Lobby and Population-First Matchmaking]] and [[API Contracts/PartyMatchmakingService - API Contract]].
