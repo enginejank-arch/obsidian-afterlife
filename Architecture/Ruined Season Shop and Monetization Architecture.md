@@ -291,3 +291,10 @@ Before release: drain schema-v1 servers before schema-v2 profile writes, establi
 The client shop includes an item detail surface and optional preview. ShopService forwards preview image IDs and alt text only from catalog definitions that pass the same public visibility rules as the item itself. Draft catalog entries remain hidden and current items have no final preview assets.
 
 The server listens to `PromptGamePassPurchaseFinished`, rechecks `GetPassOwnershipAsync().Owned`, and only then sends a `ShopRefresh` event. The client does not use the purchase-finished signal as ownership authority. Roblox documents `MarketplaceService:OpenShop` as requiring `PromptExternalPurchase`; this LocalScript currently runs outside any sandboxed container. If sandboxing is enabled in the future, grant the minimum required capability and verify the Studio configuration.
+
+
+### Latest shop source head — 27 December 2026
+
+Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/d80d3344b214c071e60790317c44502246df877d. Branch is 71 ahead of main and 0 behind; draft PR #5 reports mergeable=true. Current source includes item detail/preview UI and server-filtered preview metadata, plus server-authoritative pass purchase refresh only after `GetPassOwnershipAsync().Owned`. `MarketplaceService:OpenShop` requires `PromptExternalPurchase`; the current StarterPlayerScripts LocalScript is unsandboxed, so if sandboxing is enabled later the capability must be explicitly granted and verified.
+
+No final preview assets, product IDs, prices or active SKUs exist. Commerce remains disabled. No Luau compiler, Studio runtime, automated test, sandbox purchase or published verification has been performed.
