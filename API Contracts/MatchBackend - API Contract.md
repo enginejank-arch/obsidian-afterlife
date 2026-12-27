@@ -609,3 +609,12 @@ The canonical vault source now contains `src/server/Services/MatchRecordReposito
 The repository preserves `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>` and the existing record schema. It serializes reads/writes per LobbyId within each server process. It does not add a second store, dual-write, attempt-index migration or MatchId-keyed records.
 
 **Remaining Phase A gaps:** MatchBackend still defines the transform callbacks; the full repository operation API, ordered retry, stable RecordRevision, deterministic transform relocation, unknown-write recovery and exact attempt-correlated TeleportInitFailed semantics are not complete. No Luau parsing, automated tests, Studio execution, live DataStore/TeleportService exercise or playtest was run.
+
+
+## OD-065 V2 composite facade source update — 27 December 2026
+
+MatchBackend now requires the repository's private `ReadMatch`/`UpdateMatch` methods and the pure `CompositeMatchTransfer` helper. Added facade methods: `PrepareCompositeMatch`, `ClaimCompositeGroup`, `MarkCompositeGroupLaunched`, `MarkCompositeLaunchUnknown`, `LaunchCompositeGroup`, `RecordCompositeArrival`, `RecordCompositeDefinitiveFailure`, and `GetCompositeMatchRecord`.
+
+`LaunchCompositeGroup` validates the durable source-group identity against the supplied Transferring snapshot, claims the exact group and per-player attempt IDs before TeleportAsync, sends MatchId/GroupId/attempt correlation data, and marks uncertain outcomes LaunchUnknown rather than replaying the whole group. MatchArrivalService calls only MatchBackend for composite admission.
+
+**Integration boundary:** there is not yet a durable global queue/outbox that creates these complete allocations and invokes each source server. MatchCoordinator does not yet drive composite completion back into every source LobbyService. This code is source-present, not end-to-end operational or verified. Legacy V1 methods remain unchanged.
