@@ -282,7 +282,7 @@ GitHub implementation tracker: https://github.com/enginejank-arch/Afterlife/issu
 **Draft pull request:** https://github.com/enginejank-arch/Afterlife/pull/5
 
 Source increment adds:
-- `src/server/Services/CosmeticCatalog.lua`: versioned category/catalog contract; items remain empty until approved assets, real Creator Hub IDs and immutable grants exist; `CommerceEnabled = false` hard gate.
+- `src/server/Services/CosmeticCatalog.lua`: versioned catalog with 18 hidden Draft planning slots; no active SKUs or platform IDs. The single `CommerceEnabled = false` hard gate is in MonetizationCatalog.
 - `src/server/Services/ShopService.lua`: server-owned safe snapshots, profile-session gating, strict remote request schema, per-player rate limiting, owned/equipped snapshots, compatibility validation and equip/unequip operations.
 - `src/client/ShopController.client.lua`: persistent Shop entry, responsive category browser, owned inventory presentation and native Roblox Shop handoff, disabled until the server confirms active products and commerce is enabled.
 - `default.project.json`: maps client source to StarterPlayerScripts.
@@ -298,7 +298,7 @@ Source increment adds:
 - Live catalog/products/grants/prices: intentionally absent.
 - Physical Outfitter & Exchange world model/proximity interaction: not implemented; no lobby environment assets exist in current source tree.
 - Item preview models/art: not implemented.
-- Receipt tombstone CatalogVersion/GrantDefinitionVersion/payload fingerprint: not implemented.
+- Receipt tombstone CatalogVersion/GrantDefinitionVersion/payload fingerprint: source implemented in the current branch; runtime/sandbox verification and legacy tombstone reconciliation remain outstanding.
 - Profile acquisition-token fencing and per-user ordered mutation queue: not implemented (Research/65 and Research/72 remain governing blockers).
 - Purchase sandbox, pass trial start/expiry, runtime/device and published commerce verification: not run.
 
@@ -309,7 +309,7 @@ This is a partial source implementation, not a completed shop or production-read
 
 The server `ShopService` now discovers CollectionService-tagged `JunctionShopCounter` BaseParts or Models and binds an Outfitter & Exchange ProximityPrompt. Trigger handling validates player/profile state, character root, server-measured interaction distance and raycast line of sight before firing `ShopOpen` to that player. The client listens for `ShopOpen` and opens the same shop panel used by the persistent navigation button. The actual Junction counter model and tag placement remain outstanding because no lobby environment asset is present in the repository.
 
-Latest source head at this update: https://github.com/enginejank-arch/Afterlife/commit/e29449b409451147b9b12a9b7dd1726ed5094c69. PR #5 remains draft.
+Latest source head at this update: https://github.com/enginejank-arch/Afterlife/commit/30d095b54604a12d127b072686397673d61ba002. PR #5 remains draft.
 
 
 ## Five-map runtime foundation — increment 01 (27 December 2026)
@@ -332,21 +332,21 @@ No Luau parser, automated test suite, Roblox Studio session, live server, playte
 
 ### Catalog and pass-entitlement implementation follow-up
 
-The source catalog now contains 18 stable internal Draft CosmeticIds aligned to the proposed assortment (3 Survivor outfits, 5 Threat variants, 4 emotes, 6 profile banners). All are `Status = Draft`, have no platform product IDs and are omitted from player snapshots. `CommerceEnabled=false` remains a hard gate.
+The source catalog contains 18 stable internal Draft CosmeticIds aligned to the proposed assortment (3 Survivor outfits, 5 Threat variants, 4 emotes, 6 profile banners). All are `Status = Draft`, have no platform product IDs and are omitted from player snapshots. The single `MonetizationCatalog.CommerceEnabled=false` switch prevents the native Shop handoff.
 
 ShopService now maps a cosmetic to a permanent pass only when the server GamePassCatalog entry names the exact same CosmeticId. It derives ownership through `GetPassOwnershipAsync().Owned`; temporary `Active` trial access is never treated as owned. A profile equip mutation may accept a verified external entitlement only after this server-side check. No live pass or product is configured.
 
 
 ### Latest implementation head — 27 December 2026
 
-The shop branch has advanced to commit https://github.com/enginejank-arch/Afterlife/commit/b11574e082f60d3dc7bfd1a4a79fb8ea60483151 and compares as 23 commits ahead of main with 8 changed files. The catalog now contains 18 Draft-only CosmeticIds (not 18 active products). ShopService validates exact pass-to-CosmeticId mappings, checks permanent pass ownership, and only accepts a verified pass entitlement for equip after server validation. PlayerDataService's optional entitlement flag is internal and only supplied by ShopService after the ownership check. The CommerceEnabled hard gate remains false.
+The shop branch has advanced to commit https://github.com/enginejank-arch/Afterlife/commit/30d095b54604a12d127b072686397673d61ba002. It contains the shop UI/catalog and purchase-integrity source increments. The catalog now contains 18 Draft-only CosmeticIds (not 18 active products). ShopService validates exact pass-to-CosmeticId mappings, checks permanent pass ownership, and only accepts a verified pass entitlement for equip after server validation. PlayerDataService's optional entitlement flag is internal and only supplied by ShopService after the ownership check. The CommerceEnabled hard gate remains false.
 
 GitHub Actions and commit status lookup for this head returned no runs/checks. No Luau compiler, Studio, sandbox purchase or runtime execution was available. PR #5 remains draft.
 
 
 ### Final source snapshot for this implementation pass — 27 December 2026
 
-Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/d1c8f416796127318338b14375dd4bc9a55de763. The branch compares 25 commits ahead of main with 8 changed files. The client refreshes its owned snapshot after a successful game-pass purchase prompt. The tagged counter prompt enforces server-configured range and line of sight. Static checks confirmed the Rojo client mapping, 18 Draft-only catalog entries, commerce hard gate, server remote/profile/rate-limit controls, compatibility validation, exact pass-to-cosmetic mapping, permanent pass ownership and bootstrap wiring.
+Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/30d095b54604a12d127b072686397673d61ba002. The current PR is draft and reports mergeable=true. The client refreshes its owned snapshot after a successful game-pass purchase prompt. The tagged counter prompt enforces server-configured range and line of sight. Static checks confirmed the Rojo client mapping, 18 Draft-only catalog entries, commerce hard gate, server remote/profile/rate-limit controls, compatibility validation, exact pass-to-cosmetic mapping, permanent pass ownership and bootstrap wiring.
 
 No GitHub Actions runs or commit status checks were returned. No Luau compiler, Studio runtime, purchase sandbox or published verification was performed. PR #5 remains draft; no merge or commerce enablement is authorized by this status note.
 
@@ -390,3 +390,17 @@ No Luau parse/type check, automated test suite, Roblox Studio run, live multi-se
 ### Expansion boundary
 
 [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] contains four post-V1 concept candidates. None is an approved V1 map, runtime MapId, shop SKU or production dependency. Shared architecture may be prepared for reuse, but expansion-specific content remains feature-gated and separately versioned.
+
+
+## Purchase-integrity implementation update — 27 December 2026
+
+The current implementation branch now contains source changes for the Research/65 and Research/72 P0 profile/receipt integrity requirements:
+- PlayerDataService profile schema v2 and per-acquisition LeaseToken.
+- Exact JobId + LeaseToken checks for mutation, renewal and release, with expiry checked inside UpdateAsync.
+- Active legacy schema-v1 locks without a token are preserved unchanged and remain occupied until expiry.
+- Bounded per-user FIFO queue for all profile DataStore writes; retries and cache publication occur inside queue ownership.
+- Shutdown admission control, exact-token release and bounded accepted-work drain.
+- Developer-product ProductKey, CatalogVersion, GrantDefinitionVersion and deterministic canonical payload fingerprint, recomputed by both MonetizationService and PlayerDataService.
+- Receipt tombstones include ProductId, ProductKey, CatalogVersion, GrantDefinitionVersion, PayloadFingerprint, GrantedAt and AppliedProfileRevision. Replayed PurchaseIds with mismatched metadata or legacy tombstones lacking fingerprints are conflicts, never a second grant.
+
+**Remaining blockers:** no real Creator Hub products/pass IDs or prices; no legacy receipt reconciliation/support process; no RewardTransaction payload fingerprint or durable reward outbox; no approved RewardPolicy; no Luau compiler/Studio/runtime/purchase sandbox verification. Schema-v2 profiles cannot be read by old schema-v1 code, so deployment requires a controlled server drain/rollout barrier and compatible rollback plan. Commerce remains disabled.
