@@ -5,6 +5,10 @@
 **Scope:** All files in `API Contracts/`  
 **Status:** Complete document-level inventory and index reconciliation; exact cross-contract tuple/owner/source verification remains in progress.
 
+## Detailed source/API/caller reconciliation — 27 December 2026
+
+See [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]] for the 41 canonical API ID → source → caller mapping, current source method surfaces, constructor mismatches, runtime blockers and regression requirements. This is static evidence only; no tests, Studio execution or runtime verification are claimed.
+
 ## 1. Inventory and index reconciliation
 
 The recursive Git tree contains **48 Markdown files** in `API Contracts/` at the latest root snapshot:
