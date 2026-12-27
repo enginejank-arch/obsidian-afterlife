@@ -366,3 +366,8 @@ The player-facing lobby includes an Outfitter & Exchange shop as a permanent hub
 The shop does not alter OD-067 social-lobby capacity, match roster rules, queue policy or map selection. Shop UI access must remain optional and must not block party, destination browsing, matchmaking or the 24-member lobby circulation plan. Shop ownership and equip state are separate from lobby membership and must be server-authoritative.
 
 Implementation tracker: https://github.com/enginejank-arch/Afterlife/issues/4. This is a design link only; no shop UI, real product catalog, purchase integration or runtime verification is claimed.
+
+
+## Implementation status note — durable queue repository
+
+The source repository now has an initial DataStore-backed queue/reservation module with worker fencing, immutable selected-party roster snapshots and a per-source-server dispatch outbox. This does not yet implement the complete cross-server matchmaking flow. A worker, source-server dispatch subscriber, distributed transfer integration, MatchPlace role admission and restart recovery remain required. The canonical implementation/verification record is [[Architecture/Ruined Season Durable Global Matchmaking Queue and Reservation Implementation Record]].
