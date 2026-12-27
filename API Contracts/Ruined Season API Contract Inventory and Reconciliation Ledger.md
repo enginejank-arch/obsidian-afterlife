@@ -218,3 +218,14 @@ A body-text pass over the 41 canonical API contracts updated 18 current project-
 ## Wave 45 — full canonical API contract wiki-link path check
 
 All **41 canonical API contract/addendum documents** were fetched and scanned against the canonical root tree. Their 57 wiki links resolve: 1 exact canonical path and 56 unique-basename resolutions; **zero unresolved or ambiguous targets**. The five compatibility stubs and historical AFTERLIFE inventory alias were not counted as canonical contracts. This is wiki-link path validation only; it does not validate heading/block anchors, Markdown links, external URLs, API semantics, caller signatures or runtime implementation.
+
+
+## Wave 46 — party matchmaking and continuation contract inventory — 27 December 2026
+
+Four canonical contracts were added under OD-067/OD-068:
+- API-42 — PartyService: absent runtime module; server-authoritative party membership contract.
+- API-43 — PartyMatchmakingPolicy: present pure policy kernel; Luau parser and automated tests outstanding.
+- API-44 — PartyMatchmakingService: absent runtime module; durable cross-server queue/placement contract.
+- API-45 — MatchContinuationService: absent runtime module; post-match choice/cohort contract.
+
+The canonical contract inventory now covers 45 documents; the API Contracts folder contains 52 Markdown files including compatibility stubs and inventory artifacts. This is a document/source-presence update, not semantic conformance or runtime verification.
