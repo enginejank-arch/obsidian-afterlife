@@ -234,7 +234,7 @@ Disposition: P2 conditional replay/tombstone risk, not a reproduced fairness exp
 | Module | Current constructor/source dependency facts | Caller status |
 |---|---|---|
 | LobbyPolicy | Pure table; static validators and CanStart(lobby, readinessPolicy) | Required by LobbyService |
-| LobbyService | Injects Players, HttpService, Config, Clock, readiness policy and callbacks | Constructed in WaitingRoomBootstrap; shared with WaitingRoomServer, MapVoteService and MatchCoordinator |
+| LobbyService | Injects Players, HttpService, Clock, WallClock, optional ReadinessPolicy and callbacks | Constructed in WaitingRoomBootstrap; shared with WaitingRoomServer, MapVoteService and MatchCoordinator |
 | MapVoteService | Requires Players, LobbyService; Clock/Random defaults | Constructed in WaitingRoomBootstrap; passed to WaitingRoomServer |
 | WaitingRoomServer | Receives Players, ReplicatedStorage, LobbyService, MatchCoordinator, MapVoteService, ProfileSessionService, Config, Clock | Constructed/started in WaitingRoomBootstrap |
 | MatchCoordinator | Receives Players, LobbyService, Backend, Config | Constructed in WaitingRoomBootstrap |
