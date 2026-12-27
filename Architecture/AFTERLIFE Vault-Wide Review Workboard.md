@@ -100,8 +100,8 @@ The full vault review is complete only when:
 
 - [[Always follow this rule no matter what]]
 - [[00 - Vault Home]]
-- [[AFTERLIFE - Project Dashboard]]
-- [[AFTERLIFE - Unified Knowledge Map]]
+- [[Development Intelligence/Portfolio Dashboard]]
+- [[Development Intelligence/Portfolio Knowledge Map]]
 - [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]]
 - [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]]
 - [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]]
