@@ -246,7 +246,7 @@ These are descriptive proposal IDs, not registered production IDs or Roblox asse
 
 Before any implementation:
 1. Confirm the approved map/shelter locations and existing lighting ownership.
-2. Review the approved Art Direction Bible and current lighting conventions.
+2. Review the historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established) and current lighting conventions.
 3. Define numeric brightness, color, range, shadow and performance budgets through owner/technical-art review.
 4. Validate character, Warden, route, objective and exit readability at representative camera angles.
 5. Check grayscale, low brightness, mobile/low graphics and reduced-effects conditions.
