@@ -3,7 +3,7 @@
 **Date:** 2026-12-27  
 **Canonical authority:** Obsidian vault  
 **Implementation branch:** `codex/rs-durable-matchmaking-queue-v4`  
-**Status:** Integrated queue-to-transfer source implementation; GitHub Luau/contract/Rojo verification passed on canonical and derived branches; Roblox runtime verification not yet performed.
+**Status:** Integrated queue-to-MatchService handoff source implementation; GitHub Luau/contract/Rojo verification passed on canonical and derived branches; Roblox runtime/gameplay verification not yet performed.
 
 ## Approved operating constraints
 
@@ -108,20 +108,21 @@ GitHub Actions verification has passed on both the canonical Obsidian branch and
 3. Build the MatchPlace `match.project.json`.
 4. Build the isolated `test.project.json`.
 
-Contract test scripts are registered for repository arrivals/destination immutability, worker role/reservation/outbox behavior and whole-party source dispatch.
+Contract tests executed in the official Luau VM with deterministic service doubles: 5/5 policy, 7/7 repository/reservation/arrival/rebind, 1/1 worker, 1/1 dispatch, 6/6 frozen-role validation and 3/3 MatchService record-adapter cases (23/23 total). Canonical vault compiled 34 Luau files; derived runtime compiled 32. All three Rojo projects (Waiting Room, MatchPlace, isolated test project) built in both repositories.
+
+Evidence: [Canonical workflow run](https://github.com/enginejank-arch/obsidian-afterlife/actions/runs/52170199914) and [runtime mirror workflow run](https://github.com/enginejank-arch/Afterlife/actions/runs/52170417317).
 
 **Verification boundary:** Luau compilation, deterministic contract execution and all three Rojo builds are verified green in GitHub Actions. The deterministic tests use service doubles and do not emulate Roblox engine behavior. Roblox Studio/live DataStore, MessagingService, TeleportService, multi-server arrival, partial-transfer, source-server death and crash-recovery tests remain mandatory; CI green is not a substitute for those live tests.
 
 ## Remaining integration gates
 
-1. Run and repair the GitHub Actions compile/build workflow.
-2. Execute the repository, worker and dispatch contract tests in Roblox runtime.
-3. Run multi-server tests with live DataStore, MessagingService and TeleportService, including duplicate messages, publish outage, TeleportInitFailed, partial arrival, source server shutdown and worker takeover.
+1. Execute the deterministic contract suite in Roblox Studio in addition to the already-green Luau VM suite.
+2. Run multi-server tests with live DataStore, MessagingService and TeleportService, including duplicate messages, publish outage, TeleportInitFailed, partial arrival, source server shutdown and worker takeover.
 4. Implement multi-server source-party reconstitution for members who reconnect to different new source servers.
-5. Compose a durable MatchPlace RosterCompleted consumer and complete profile-readiness/gameplay startup graph. The current MatchPlace bootstrap still does not initialize MatchRuntimeService, MatchService, MapLoader, ObjectiveService or full gameplay services.
+5. Compose the MatchPlace RosterCompleted consumer and full profile-readiness/gameplay startup graph. The reservation-to-MatchService record adapter and frozen-role application are implemented, but MatchPlaceBootstrap still does not construct MatchRuntimeService, MatchService, MapLoader, ObjectiveService or full gameplay services. RewardPolicy/DisconnectPolicy approvals and runtime map templates are still missing.
 6. Never split or silently shrink parties whose source server no longer exists; all-member reconvening recovery is implemented, cross-server reconvening remains open.
-6. Extend queue IDs and threat-role mappings to all five approved V1 map/threat pairs only when their runtime map manifests and controllers are ready.
-7. Define queue record/outbox archival, retention and capacity through load tests before production traffic.
+7. Extend queue IDs and threat-role mappings to all five approved V1 map/threat pairs only when their runtime map manifests and controllers are ready; the current MapCatalog marks all five RuntimeReady=false and queue allowlist remains two maps.
+8. Define queue record/outbox archival, retention and capacity through load tests before production traffic.
 
 ## Scale guardrails
 
