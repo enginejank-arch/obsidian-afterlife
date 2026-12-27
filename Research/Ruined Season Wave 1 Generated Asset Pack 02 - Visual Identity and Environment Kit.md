@@ -252,7 +252,7 @@ P0/P1 are proposed work order labels only; they do not override owner approval o
 - [[Ruined Season Wave 1 Generated Asset Pack 01]] — animation, disaster, objective and escape briefs.
 - [[Ruined Season Threat Ability Catalog and Counterplay Handoff]].
 - [[Ruined Season Objective Interaction Adapter and Map Graph Design Handoff]].
-- [[Ruined Season - Project Dashboard]].
+- [[Development Intelligence/Portfolio Dashboard]].
 
 ## 12. Status
 
