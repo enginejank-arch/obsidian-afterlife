@@ -610,3 +610,8 @@ OD-064 requires every V1 map to support a match beginning with one Survivor and 
 - Larger maximum population/role ratios remain unresolved under OD-060 and must not be guessed from legacy 8–12 constants.
 
 This contract addendum records the requirement and source delta; no LobbyPolicy/LobbyService source changes or tests were performed.
+
+
+## OD-060 owner requirement amendment — 27 December 2026
+
+Every V1 map must support an initial match composition of exactly one Survivor and one human-controlled map Threat Controller (two players). Matchmaking/lobby composition must be designed to scale up to larger player populations. The maximum population, Survivor-to-controller ratio, additional human-controller policy and exact scaling rules are not yet specified; do not infer them from legacy 8–12 constants. No AI takeover or simultaneous multi-threat requirement is implied. This is a design requirement update; runtime contract/source conformance and tests remain unverified.
