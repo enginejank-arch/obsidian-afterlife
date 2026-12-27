@@ -217,5 +217,58 @@ run("unacknowledged reservation rollback restores whole party tickets once", fun
 	expectEqual(restoredMembers, 3, "all party members restored")
 end)
 
+run("expired dispatch can be rebound to a reconvened whole party under a new worker fence", function()
+	local queueId = "RecoveryQueue"
+	local ticketA = party("RECOVERY_A", "RECOVERY_PARTY_A", "JOB_OLD", 3001, 1)
+	local ticketB = party("RECOVERY_B", "RECOVERY_PARTY_B", "JOB_OLD", 3002, 1)
+	expectEqual(repository:EnqueueParty(queueId, ticketA), true, "recovery ticket A")
+	expectEqual(repository:EnqueueParty(queueId, ticketB), true, "recovery ticket B")
+	now += 30
+	local leaseAOk, leaseA = repository:AcquireWorkerLease(queueId, "RECOVERY_WORKER_A", 30)
+	expectEqual(leaseAOk, true, "recovery worker A lease")
+	local state = repository:Read(queueId)
+	local packedOk, packed = Policy.BuildRoster(state.Tickets, state.CohortStartedAt, now, Config)
+	expectEqual(packedOk and packed.Launch, true, "recovery roster launch")
+	local roleAssignments = {}
+	for index, member in ipairs(packed.Roster) do
+		roleAssignments[tostring(member.UserId)] = {
+			Role = if index == 1 then "Threat" else "Survivor",
+			ThreatRole = if index == 1 then "Warden" else nil,
+		}
+	end
+	local selectedIds = {}
+	for _, selected in ipairs(packed.SelectedTickets) do table.insert(selectedIds, selected.TicketId) end
+	local reservation = {
+		ReservationId = "RECOVERY_RESERVATION",
+		MatchId = "RECOVERY_MATCH",
+		MapId = queueId,
+		SelectedTicketIds = selectedIds,
+		Roster = packed.Roster,
+		RoleAssignments = roleAssignments,
+	}
+	local committed = repository:CommitReservation(queueId, leaseA.OwnerId, leaseA.Fence, reservation)
+	expectEqual(committed, true, "recovery reservation commit")
+	local destination = repository:SetReservationDestination(queueId, leaseA.OwnerId, leaseA.Fence,
+		reservation.ReservationId, { ReservedServerId = "RECOVERY_PRIVATE", PlaceId = 12345 })
+	expectEqual(destination, true, "recovery destination")
+	local dispatches = repository:GetPendingDispatches(queueId)
+	local first = dispatches[1]
+	local claimed = repository:ClaimDispatch(queueId, leaseA.OwnerId, leaseA.Fence, first.OutboxId, "OLD_ATTEMPT")
+	expectEqual(claimed, true, "old source dispatch claimed")
+	now += 91
+	local leaseBOk, leaseB = repository:AcquireWorkerLease(queueId, "RECOVERY_WORKER_B", 30)
+	expectEqual(leaseBOk, true, "recovery worker B takes over")
+	local rebound, rebindReason = repository:RebindDispatchSource(
+		queueId, leaseB.OwnerId, leaseB.Fence, first.OutboxId, "JOB_OLD", "JOB_NEW"
+	)
+	expectEqual(rebound, true, "expired dispatch source rebound")
+	local reboundDispatches = repository:GetPendingDispatches(queueId)
+	local reboundItem = nil
+	for _, item in ipairs(reboundDispatches) do if item.OutboxId == first.OutboxId then reboundItem = item break end end
+	expectEqual(reboundItem.SourceServerId, "JOB_NEW", "new source server")
+	expectEqual(reboundItem.RecoveryDispatch, true, "recovery dispatch marker")
+	expectEqual(reboundItem.State, "Pending", "dispatch reset for new source")
+end)
+
 repository:Destroy()
-print(string.format("MatchmakingQueueRepository self-test: %d/6 passed", passed))
+print(string.format("MatchmakingQueueRepository self-test: %d/7 passed", passed))
