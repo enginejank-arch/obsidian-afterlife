@@ -2,7 +2,7 @@
 
 **Audit date:** 26 December 2026  
 **Scope:** repository tree inventory, canonical index coverage and selected navigation integrity.  
-**Status:** structural/index coverage is current. Recursive wiki-link and local-path scans cover the 306-document baseline, and targeted revalidation extends coverage to the 314-document pre-audit corpus plus the new semantic-audit register. Full semantic review and external URL/asset reachability remain open.  
+**Status:** Historical validation snapshot; its 314-document baseline is superseded by the 27 December 2026 tree. Do not cite its old zero-unresolved result as validation of the current corpus. See the dated Wave 117 update at the end. Full current-corpus link, metadata, embed and semantic review remains open.  
 **Authority:** factual snapshot of the vault repository at the commit recorded below.
 
 ## 1. Snapshot
@@ -305,3 +305,23 @@ The complete current 314-document corpus has validation coverage through the com
 ## 19. Semantic-audit register addition — 26 December 2026
 
 The semantic authority audit added [[Architecture/Pure Obsidian Vault Intelligence Memory Semantic Authority and Contradiction Audit]] as one new Markdown document. The pre-audit baseline was 352 tracked files / 314 Markdown documents; after this addition the expected post-merge corpus is 353 tracked files / 315 Markdown documents. The new audit register's internal wiki-link targets were checked against the branch tree before merge; no unresolved targets were found. This targeted check extends the 314-document baseline-plus-delta structural coverage; it does not complete the semantic review of every document or external URL/asset reachability.
+
+
+## 20. Current snapshot correction — 27 December 2026 (Wave 117)
+
+This document's 314/315-Markdown validation claims belong to the historical 26 December snapshot and targeted delta work at that time. They do not cover the current tree.
+
+Latest verified complete recursive tree at main 2bd36169b98af6bc4a0706d5791c6e184abb34c0 (before subsequent ledger/governance commits) contained 1,136 entries / 1,061 blobs:
+- Canonical root: 704 files, 598 Markdown.
+- Nested historical mirror: 357 files, 319 Markdown.
+- Total Markdown: 917.
+- The tree was not truncated.
+
+The current 917-document corpus has **not** received a complete wiki-link, heading-anchor, block-reference, Markdown destination, embed, attachment or metadata scan. Targeted link checks on recently created/updated documents are not a substitute for whole-corpus validation. The earlier 314-document zero-unresolved result remains valid only for its historical scope and method.
+
+Current tracking artifacts:
+- [[Architecture/2026-12-27 Markdown Disposition Ledger]] — all 917 Markdown paths, with 59 bounded reviews recorded and remaining rows unreviewed/undecided at the latest ledger update.
+- [[Architecture/2026-12-27 Non-Markdown Disposition Ledger]] — non-Markdown tracked-file review.
+- [[Architecture/2026-12-27 Vault Tracked File Inventory]] — 1,059-file pre-artifact snapshot; excludes itself and the Markdown ledger.
+
+No claim of full-corpus integrity closure is made.
