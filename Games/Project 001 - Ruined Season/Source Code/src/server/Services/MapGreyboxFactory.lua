@@ -1,0 +1,169 @@
+--!strict
+-- RUINED_SEASON | MapGreyboxFactory
+-- Procedural, server-authored greybox templates for the five V1 pairings.
+-- These are playable-space foundations, not final art or a RuntimeReady grant.
+
+local MapCatalog = require(script.Parent.MapCatalog)
+local MapManifestCatalog = require(script.Parent.MapManifestCatalog)
+
+local MapGreyboxFactory = {}
+
+local PALETTES = {
+	HollowForest = { floor = Color3.fromRGB(37, 55, 43), wall = Color3.fromRGB(66, 79, 65), accent = Color3.fromRGB(129, 105, 70) },
+	ForgottenValley = { floor = Color3.fromRGB(65, 76, 83), wall = Color3.fromRGB(91, 105, 111), accent = Color3.fromRGB(105, 151, 170) },
+	RookeryFairgrounds = { floor = Color3.fromRGB(67, 48, 63), wall = Color3.fromRGB(101, 70, 91), accent = Color3.fromRGB(194, 146, 91) },
+	AshglassFoundry = { floor = Color3.fromRGB(55, 55, 58), wall = Color3.fromRGB(92, 91, 89), accent = Color3.fromRGB(194, 91, 48) },
+	CinderlineRidge = { floor = Color3.fromRGB(78, 64, 49), wall = Color3.fromRGB(105, 86, 65), accent = Color3.fromRGB(185, 95, 45) },
+}
+
+local REGION_LABELS = {
+	HollowForest = {"Forest Edge", "Deep Woodland", "Facility Exterior", "Facility Interior", "Underground Facility", "Shelter Clearings", "Extraction Corridor"},
+	ForgottenValley = {"Residential District", "Civic Emergency District", "Utility District", "Flood Corridor", "Mountain Evacuation Route", "High Ground Shelters", "Underground Shelter"},
+	RookeryFairgrounds = {"Main Gate", "Midway", "Mirror Pavilion", "Carousel Grandstand", "Service Yard", "Maintenance Tunnel", "First Aid Pavilion", "Perimeter Gate"},
+	AshglassFoundry = {"Receiving Yard", "Furnace Hall", "Casting Floor", "Pump Cooling Plant", "Maintenance Tunnel", "Control Loft", "Shipping Bay", "Break Room Shelter"},
+	CinderlineRidge = {"Ranger Station", "Water Tank Creek", "North Firebreak", "Quarry", "Ridge Road", "Lookout", "Campground Shelter", "Evacuation Staging"},
+}
+
+local function makePart(parent: Instance, name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material, transparency: number?): Part
+	local part = Instance.new("Part")
+	part.Name = name
+	part.Size = size
+	part.CFrame = cf
+	part.Anchored = true
+	part.TopSurface = Enum.SurfaceType.Smooth
+	part.BottomSurface = Enum.SurfaceType.Smooth
+	part.Color = color
+	part.Material = material
+	part.Transparency = transparency or 0
+	part.Parent = parent
+	return part
+end
+
+local function folder(parent: Instance, name: string): Folder
+	local result = Instance.new("Folder")
+	result.Name = name
+	result.Parent = parent
+	return result
+end
+
+local function marker(parent: Instance, name: string, position: Vector3, size: Vector3, color: Color3)
+	local part = makePart(parent, name, size, CFrame.new(position), color, Enum.Material.Neon, 0.72)
+	part.CanCollide = false
+	part.CanTouch = false
+	part.CanQuery = false
+	part:SetAttribute("ServerAuthoredMarker", true)
+	return part
+end
+
+local function buildLandmarks(model: Model, mapId: string, palette: any)
+	local labels = REGION_LABELS[mapId]
+	for index, label in ipairs(labels) do
+		local x = ((index - 1) % 4) * 92 - 138
+		local z = math.floor((index - 1) / 4) * 112 - 56
+		local center = Vector3.new(x, 0, z)
+		makePart(model, "Region_" .. tostring(index) .. "_Ground", Vector3.new(72, 2, 82), CFrame.new(center), palette.floor, Enum.Material.Ground)
+		local height = 18 + ((index * 7) % 19)
+		local building = makePart(model, "Landmark_" .. tostring(index) .. "_" .. string.gsub(label, "%W+", ""), Vector3.new(28, height, 24), CFrame.new(center + Vector3.new(0, height / 2 + 1, 0)), palette.wall, Enum.Material.Concrete)
+		building:SetAttribute("RegionLabel", label)
+		makePart(model, "LandmarkAccent_" .. tostring(index), Vector3.new(30, 2, 2), building.CFrame * CFrame.new(0, height / 2 - 3, -13), palette.accent, Enum.Material.Metal)
+	end
+end
+
+function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
+	local definition = MapCatalog.Get(mapId)
+	local manifest = MapManifestCatalog.Get(mapId)
+	if definition == nil or manifest == nil then return nil, "InvalidMap" end
+	local palette = PALETTES[mapId]
+	if palette == nil then return nil, "MissingPalette" end
+
+	local model = Instance.new("Model")
+	model.Name = definition.TemplateName
+	model:SetAttribute("MapId", mapId)
+	model:SetAttribute("GreyboxRevision", 1)
+	model:SetAttribute("ProductionArtApproved", false)
+
+	makePart(model, "PlayableBase", Vector3.new(440, 4, 280), CFrame.new(0, -3, 0), palette.floor, Enum.Material.Ground)
+	buildLandmarks(model, mapId, palette)
+
+	local spawns = folder(model, "SurvivorSpawns")
+	for index, spawnId in ipairs(manifest.SurvivorSpawnCandidates) do
+		marker(spawns, spawnId, Vector3.new(-175 + (index - 1) * 26, 3, -105), Vector3.new(5, 1, 5), Color3.fromRGB(80, 220, 140))
+	end
+
+	local protected = folder(model, "ProtectedVolumes")
+	for _, volumeId in ipairs(manifest.ProtectedVolumes) do
+		local position = if string.find(volumeId, "FIRST_OBJECTIVE") then Vector3.new(-80, 5, -35) else Vector3.new(-175, 5, -105)
+		local part = marker(protected, volumeId, position, Vector3.new(42, 14, 42), Color3.fromRGB(80, 160, 255))
+		part.Transparency = 1
+	end
+
+	local extraction = folder(model, "ExtractionMarkers")
+	marker(extraction, manifest.ExtractionMarkerId, Vector3.new(175, 4, 92), Vector3.new(12, 2, 12), Color3.fromRGB(255, 220, 90))
+
+	local objectives = folder(model, "ObjectiveDefinitions")
+	for _, node in ipairs(manifest.RequiredObjectives) do
+		local config = Instance.new("Configuration")
+		config.Name = node.ObjectiveId
+		config:SetAttribute("ObjectiveId", node.ObjectiveId)
+		config:SetAttribute("Name", node.Name)
+		config:SetAttribute("Description", "Server-validated objective interaction.")
+		config:SetAttribute("ObjectiveType", node.ObjectiveType)
+		config:SetAttribute("RequiredProgress", 1)
+		config:SetAttribute("RequiredPlayers", 1)
+		config:SetAttribute("Dependencies", table.concat(node.Dependencies, ","))
+		config:SetAttribute("IsFinalEscape", node.ObjectiveType == "FinalEscape")
+		config.Parent = objectives
+	end
+
+	local resources = folder(model, "ResourceSpawns")
+	for index, label in ipairs(REGION_LABELS[mapId]) do
+		local node = marker(resources, "RESOURCE_NODE_" .. tostring(index), Vector3.new(-120 + index * 30, 2, 55), Vector3.new(3, 3, 3), palette.accent)
+		node:SetAttribute("RegionIndex", index)
+		node:SetAttribute("ResourceCatalogStatus", "Placeholder")
+	end
+	local shelters = folder(model, "ShelterZones")
+	for index = 1, 2 do
+		local zone = marker(shelters, "SHELTER_ZONE_" .. tostring(index), Vector3.new(20 + index * 45, 2, -90), Vector3.new(18, 1, 18), Color3.fromRGB(100, 190, 220))
+		zone:SetAttribute("ShelterStatus", "GreyboxOnly")
+	end
+
+	if definition.ControllerMode == "EmbodiedHunter" then
+		local threatMarkers = folder(model, "ThreatSpawnMarkers")
+		local threatId = manifest.ThreatStartMarkerId
+		marker(threatMarkers, threatId, Vector3.new(150, 4, -100), Vector3.new(6, 2, 6), Color3.fromRGB(220, 70, 70))
+	else
+		local anchorId = manifest.ControllerAnchorMarkerId
+		marker(model, anchorId, Vector3.new(0, 35, 0), Vector3.new(5, 5, 5), Color3.fromRGB(190, 100, 255))
+		local hazards = folder(model, manifest.HazardRegionFolder or "HazardRegions")
+		for index, label in ipairs(REGION_LABELS[mapId]) do
+			local region = marker(hazards, "HAZARD_REGION_" .. tostring(index), Vector3.new(-130 + index * 38, 5, 25), Vector3.new(52, 18, 48), palette.accent)
+			region:SetAttribute("RegionIndex", index)
+			region:SetAttribute("RegionLabel", label)
+			region:SetAttribute("HazardEligible", true)
+		end
+	end
+
+	return model, nil
+end
+
+function MapGreyboxFactory.EnsureTemplates(serverStorage: Instance): (boolean, string?)
+	if typeof(serverStorage) ~= "Instance" then return false, "InvalidServerStorage" end
+	local root = serverStorage:FindFirstChild("RuinedSeasonMaps")
+	if root == nil then
+		root = Instance.new("Folder")
+		root.Name = "RuinedSeasonMaps"
+		root.Parent = serverStorage
+	end
+	if not root:IsA("Folder") then return false, "InvalidTemplateRoot" end
+	for _, mapId in ipairs(MapCatalog.GetIds()) do
+		local definition = MapCatalog.Get(mapId)
+		if root:FindFirstChild(definition.TemplateName) == nil then
+			local template, reason = MapGreyboxFactory.Build(mapId)
+			if template == nil then return false, reason end
+			template.Parent = root
+		end
+	end
+	return true, nil
+end
+
+return table.freeze(MapGreyboxFactory)
