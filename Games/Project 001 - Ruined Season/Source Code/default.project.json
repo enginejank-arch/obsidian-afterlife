@@ -7,6 +7,21 @@
       "RuinedSeason": {
         "$path": "src/server"
       }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "RuinedSeasonClient": {
+          "$path": "src/client"
+        }
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "ShopPreviewAssets": {
+        "$className": "Folder"
+      }
     }
   }
 }
