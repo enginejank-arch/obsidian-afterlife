@@ -9,8 +9,8 @@ local Config = {
 	LobbyMaximumPlayers = 24,
 	-- A match requires at least one Survivor and one human-controlled Threat.
 	MatchMinimumPlayers = 2,
-	-- Match rosters originate from a lobby and inherit its 24-player ceiling.
-	MatchMaximumPlayers = 24,
+	-- OD-066: one Threat Controller plus up to eleven Survivors.
+	MatchMaximumPlayers = 12,
 	ThreatCount = 1,
 
 	-- PROVISIONAL: selected to make the initial lobby flow explicit.
@@ -119,10 +119,11 @@ function Config.Validate(config: any?): (boolean, string?)
 	if value.MatchMinimumPlayers ~= 2 then
 		return false, "MatchMinimumMustBeTwo"
 	end
-	if value.MatchMaximumPlayers ~= value.LobbyMaximumPlayers
+	if value.MatchMaximumPlayers ~= 12
+		or value.MatchMaximumPlayers > value.LobbyMaximumPlayers
 		or value.MatchMaximumPlayers < value.MatchMinimumPlayers
 		or value.MatchMaximumPlayers % 1 ~= 0 then
-		return false, "InvalidMatchPopulationRange"
+		return false, "MatchMaximumMustBeTwelve"
 	end
 	if value.ThreatCount ~= 1 then return false, "InvalidThreatCount" end
 	if value.InviteTtlSeconds <= 0 then return false, "InvalidInviteTtl" end
