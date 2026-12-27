@@ -116,7 +116,7 @@ The exact source/contract record remains the [[API Contracts/Ruined Season API C
 
 ## 6. Map, objective and transaction design
 
-The two map graphs remain candidates, not approved final content. The MapLoader contract expects server-authored map templates with survivor spawns, a threat spawn, objective definitions, resource spawns and shelter zones. A future match should pin MapId, MapVersion and ObjectiveGraphVersion so an active match cannot silently change meaning after a content update.
+OD-063 approves the five-map V1 content roster, while exact objective graphs, tuning and authored assets remain proposals pending review/validation. The existing Forgotten Valley and Hollow Forest graphs are the first two candidate graph specifications; the three additional maps have new design-only graphs. The MapLoader contract expects server-authored map templates with survivor spawns, controller context, objective definitions, resource spawns and shelter zones. A future match should pin MapId, MapVersion and ObjectiveGraphVersion so an active match cannot silently change meaning after a content update.
 
 The proposed trusted interaction flow should resolve objective/marker identity from server-owned map context; validate roster, role, phase, target, server-observed distance, line of sight, cooldown and required inventory; use a stable server-generated operation identity; commit any cost through the atomic inventory boundary; and only then publish the result.
 
