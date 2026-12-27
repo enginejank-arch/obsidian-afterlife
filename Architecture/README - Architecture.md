@@ -69,6 +69,17 @@ Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - 
 - [[Architecture/Ruined Season Resource Crafting Shelter Transaction Handoff]]
 - [[Architecture/Ruined Season Threat Ability Catalog and Counterplay Handoff]]
 
+## Vault organization and integrity
+
+- [[Architecture/Portfolio Organization and Migration Workboard]] — portfolio structure, migration rules and current organization workstreams.
+- [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] — full-vault review waves, completion gates and blockers.
+- [[Architecture/Pure Obsidian Vault Intelligence Memory ObsidianMultiSync Snapshot Reconciliation]] — root/nested snapshot and synchronization evidence.
+- [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] — 357-file root/nested path-pair ledger.
+- [[Architecture/2026-12-26 Ruined Season Vault Integrity Review Wave 13]] — latest project/vault integrity review record.
+- [[Architecture/2026-12-27 Vault Organization Closure Audit]] — current structural inventory and closure work.
+- [[Architecture/2026-12-27 Vault Basename Collision Register]] — exact colliding paths and path-qualified-link policy.
+- [[Architecture/Legacy Compatibility Index]] — 18 former AFTERLIFE architecture paths and their canonical destinations.
+
 ## How to interpret dated reconciliations
 
 For cross-document conflicts and explicit supersession, follow [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]]. It identifies the current proposed target per domain; it does not convert proposals into owner-approved decisions.

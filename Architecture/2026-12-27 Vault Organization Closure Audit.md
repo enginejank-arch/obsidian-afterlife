@@ -130,3 +130,8 @@ The following domain-level evidence is confirmed:
 - Basename collisions: 10 groups / 21 files registered; path-qualified references required.
 
 These checks are scoped. They do not substitute for full-corpus Markdown destinations, heading/block anchors, embeds/attachments, metadata, semantic duplicate review, asset rights/provenance, source/QA visibility reconciliation, or direct local Obsidian verification. The vault-wide audit remains active.
+
+
+## Wave 51 addendum — Architecture index coverage — 27 December 2026
+
+The Architecture folder's 78 existing Markdown files were reconciled against its canonical README. The 26 paths not previously linked consisted of the README itself, 18 legacy compatibility stubs, and seven vault/organization governance records. Added a legacy compatibility index for the 18 stubs and linked all seven governance records from the Architecture README. The resulting folder-level index covers all current Architecture documents, with the 18 historical paths explicitly separated from current authority. No files were removed or moved.

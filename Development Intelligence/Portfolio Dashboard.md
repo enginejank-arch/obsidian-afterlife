@@ -542,3 +542,8 @@ All 41 canonical API contract/addendum documents passed 57 wiki-link path checks
 ## Wave 46 — continuation report validation
 
 The newly surfaced Deep Research Project Audit Continuation report was reviewed; incorrect SA-083 references were corrected to SA-058/SA-078. All seven wiki links resolve by exact canonical path. The report remains static/documentary evidence, not runtime or playtest validation.
+
+
+## Architecture organization status — 27 December 2026
+
+The Architecture folder index now links its current architecture authorities and vault-governance records, with 18 former AFTERLIFE paths routed through a dedicated compatibility index. The old paths remain preserved and are not current authority. See [[Architecture/Legacy Compatibility Index]] and [[Architecture/README - Architecture]].

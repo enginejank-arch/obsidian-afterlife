@@ -1576,3 +1576,13 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Directory indexes: all 47 canonical root directories were checked; all 44 directories containing Markdown have a README/index. Zero Markdown-bearing directories remain unindexed.
 - Filename collisions: 10 basename collision groups / 21 files are registered. Path-qualified links are required; the files remain preserved.
 - **Remaining whole-vault closure:** Architecture, Games, Products, Design, Art, Audio, Code and remaining root records need document-level disposition and/or full link/embed/metadata/attachment validation as applicable. Local Obsidian-native state remains unverified.
+
+
+## Wave 51 — Architecture index and legacy-path inventory closure — 27 December 2026
+
+- Reconciled the canonical Architecture folder against its README index: **78 existing Markdown documents**, of which 52 were already linked from the current index.
+- Classified the 26 unlinked paths: the README itself, **18 former AFTERLIFE compatibility stubs**, and **7 vault/organization governance records**.
+- Created [[Architecture/Legacy Compatibility Index]] listing all 18 old paths and their exact canonical Ruined Season / Pure Obsidian destinations.
+- Updated [[Architecture/README - Architecture]] to link all seven governance records and the compatibility index.
+- All former AFTERLIFE stubs remain intact; no current specification was deleted, renamed or overwritten.
+- This closes Architecture folder-level index coverage for the current tree. It does not certify full semantic review or all links/anchors/embeds in every architecture document.
