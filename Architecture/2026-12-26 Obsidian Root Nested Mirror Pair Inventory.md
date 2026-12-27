@@ -127,7 +127,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 103 | `Architecture/AFTERLIFE MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff.md` | Markdown | 6082 | 423 | `7e0f687a4e8a` | `d4dd380ba5ef` | Ruined Season canonical destination verified (~6.0k chars); root compatibility stub retained; historical handoff, current source registers govern |
 | 104 | `Architecture/AFTERLIFE Monetization Analytics Privacy and Operations Handoff.md` | Markdown | 3191 | 367 | `a7a2d58e7a59` | `f3d5c777a54c` | Ruined Season canonical destination independently verified; root compatibility stub retained. Historical monetization/privacy/operations handoff body matches canonical copy apart from the game-specific title update; no product IDs/prices or approvals implied. |
 | 105 | `Architecture/AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff.md` | Markdown | 2831 | 377 | `8d2658cd65fe` | `2c24834b36c6` | Ruined Season canonical destination independently verified; root compatibility stub retained. Historical handoff content matches canonical copy apart from project title and final completion-status terminology update; source findings and candidate graph content retained. |
-| 106 | `Architecture/AFTERLIFE Resource Crafting Shelter Transaction Handoff.md` | Markdown | 2012 | 351 | `900a44282ef5` | `b3c3258b16ce` | Raw blob differs; normalize and inspect |
+| 106 | `Architecture/AFTERLIFE Resource Crafting Shelter Transaction Handoff.md` | Markdown | 2012 | 351 | `900a44282ef5` | `b3c3258b16ce` | Ruined Season canonical destination verified (~2.0k chars); root compatibility stub retained; contract reconciliation handoff |
 | 107 | `Architecture/AFTERLIFE Semantic Authority and Contradiction Audit.md` | Markdown | 35698 | 371 | `65f39dd1f75e` | `9b67b9a572f4` | Canonical migrated destination verified (45k chars); root compatibility stub retained; nested audit has additional historical notes requiring delta review |
 | 108 | `Architecture/AFTERLIFE Threat Ability Catalog and Counterplay Handoff.md` | Markdown | 1481 | 353 | `6feb4086c0cb` | `90a1f6f930d6` | Raw blob differs; normalize and inspect |
 | 109 | `Architecture/AFTERLIFE Vault-Wide Review Workboard.md` | Markdown | 14626 | 348 | `af8a097f5581` | `a0b8a04a3ac9` | Development Intelligence canonical destination verified (~26.7k chars); root compatibility stub retained; canonical workboard explicitly says full-vault review remains incomplete |
@@ -147,7 +147,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 123 | `Art/AFTERLIFE Wave B Supporting Model Design Sheets.md` | Markdown | 16533 | 333 | `86a441077d89` | `3871041d83df` | Ruined Season canonical destination verified (~16.3k chars); root compatibility stub retained; proposed design sheets |
 | 124 | `Art/README - Art and Models.md` | Markdown | 2278 | 2270 | `6deb87847b6e` | `1723707cab29` | Intentional Ruined Season terminology/path migration: all 35 lines and art/model production index structure retained; project scope, canonical product/art/model links and production-index route updated. Shared material library link remains; nested historical snapshot preserved. |
 | 125 | `Audio/AFTERLIFE Audio Controller Prototype Review.md` | Markdown | 3524 | 327 | `0e508ca56404` | `83a8a444f0f0` | Ruined Season canonical destination independently verified; root compatibility stub retained. Historical audio prototype review body matches canonical copy apart from the game-specific title update; prototype remains excluded from runtime and untested. |
-| 126 | `Audio/README - Audio Design.md` | Markdown | 2151 | 2145 | `1f41c8148d08` | `7a5b265151ac` | Raw blob differs; normalize and inspect |
+| 126 | `Audio/README - Audio Design.md` | Markdown | 2151 | 2145 | `1f41c8148d08` | `7a5b265151ac` | Intentional terminology/path migration: title, project scope and two project-specific wikilinks updated from AFTERLIFE to Ruined Season; 33-line structure retained |
 | 127 | `Code/Audio/README - Audio Code.md` | Markdown | 691 | 708 | `9b3ca7ec44b1` | `9f0390f2be75` | Raw blob differs; normalize and inspect |
 | 128 | `Code/Client/Animation/README - Client Animation Code.md` | Markdown | 1111 | 1193 | `86add2494ce2` | `f3bc087843c4` | Raw blob differs; normalize and inspect |
 | 129 | `Code/Client/HUD/README - HUD Code.md` | Markdown | 1165 | 1324 | `30a39ebee758` | `8ef74b11fea0` | Raw blob differs; normalize and inspect |
@@ -227,10 +227,10 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 203 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Weather Phase Visual Transition Asset Batch 022.md` | Markdown | 15088 | 402 | `1d2c185bf530` | `355059ab325c` | Ruined Season canonical destination verified (~14.8k chars); root compatibility stub retained; proposed visual transition asset specification |
 | 204 | `Products/Generated Asset Packs/2026-12-26 Asset Pack 001 - Core Readability and Identity.md` | Markdown | 12221 | 11942 | `f4dafa29cc05` | `c6bf31a6e5c8` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 205 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 001 - Gameplay Readability.md` | Markdown | 2687 | 2653 | `e535600d63f0` | `a316c71b9b4e` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected. Gameplay readability animation remains design-only, not rigged/imported/tested/approved/runtime-verified. |
-| 206 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 002 - Interaction and Escape.md` | Markdown | 2213 | 2183 | `34312b8457c7` | `2ffebe04bfca` | Raw blob differs; normalize and inspect |
+| 206 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 002 - Interaction and Escape.md` | Markdown | 2213 | 2183 | `34312b8457c7` | `2ffebe04bfca` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 207 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 003 - Cooperative and Shelter Motion.md` | Markdown | 2290 | 2260 | `25d5f03f9519` | `5cc97d638d2d` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected. Cooperative/shelter animation studies remain design-only. |
 | 208 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 004 - Traversal and Warden.md` | Markdown | 1729 | 1700 | `04743f160442` | `641562d9cf64` | Raw blob differs; normalize and inspect |
-| 209 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 005 - Combat and Match Presentation.md` | Markdown | 1925 | 1898 | `10d6da98d447` | `695e100bf529` | Raw blob differs; normalize and inspect |
+| 209 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 005 - Combat and Match Presentation.md` | Markdown | 1925 | 1898 | `10d6da98d447` | `695e100bf529` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 210 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 006 - Aftermath and Ambient World.md` | Markdown | 1883 | 1854 | `d65b7ea79a9b` | `19f50f0e0933` | Raw blob differs; normalize and inspect |
 | 211 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Cooperative and Traversal.md` | Markdown | 2611 | 2570 | `b27bf117d921` | `cb3da268dc4c` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 212 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Lobby Idles and Social Poses.md` | Markdown | 4265 | 4204 | `c7b1a8eff379` | `d103cb8ce941` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
@@ -376,8 +376,8 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 352 | `Shared Systems/README - Shared Systems Registry.md` | Markdown | 3326 | 3925 | `c7f214f8da40` | `2f23ffdd795c` | Substantive root portfolio-registry revision retained: all seven SH-001–SH-007 definitions, maturity and adoption constraints remain; current project/portfolio names and links are updated, and a Development Intelligence Vault routing section was added. Historical nested registry remains preserved; no candidate system was promoted. |
 | 353 | `Templates/Game Decisions and Risks Index Template.md` | Markdown | 1239 | 1206 | `06caca46f38e` | `46803ce0f482` | Raw blob differs; normalize and inspect |
 | 354 | `Templates/Game Shared-System Adoption Register Template.md` | Markdown | 1275 | 1243 | `f82477eec035` | `adb92c98a59a` | Raw blob differs; normalize and inspect |
-| 355 | `Templates/Knowledge Document Template.md` | Markdown | 1931 | 1880 | `e084d6b37f1d` | `cb8748b513b2` | Raw blob differs; normalize and inspect |
-| 356 | `Templates/Production Item Template.md` | Markdown | 1991 | 1936 | `d7c97ed32634` | `39bdd03346e6` | Raw blob differs; normalize and inspect |
+| 355 | `Templates/Knowledge Document Template.md` | Markdown | 1931 | 1880 | `e084d6b37f1d` | `cb8748b513b2` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
+| 356 | `Templates/Production Item Template.md` | Markdown | 1991 | 1936 | `d7c97ed32634` | `39bdd03346e6` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 357 | `Templates/README - Templates.md` | Markdown | 1538 | 1813 | `df8d922b96ae` | `2efa6105657f` | Raw blob differs; normalize and inspect |
 
 ## Required per-pair disposition
@@ -1300,3 +1300,19 @@ Reviewed six additional raw-different pairs (inventory rows 124, 207, 240, 246, 
 - One pair (Art and Models README) is an intentional Ruined Season terminology/path migration. All 35 lines and the art/model production index structure remain; scope and canonical product/art/model/production links point to current Ruined Season records. The shared material library route remains, and the nested historical snapshot is preserved.
 
 All animation records remain design-only; no gameplay state, combat timing, runtime behavior, or implementation is inferred. No source code, implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel comparison reads used one canonical ledger writer.
+
+
+## Bounded content reconciliation wave 50 — 2026-12-26
+
+Six more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 002 - Interaction and Escape.md` | Exact equality after BOM/line-ending normalization (31 lines). | Fully reconciled at text level. |
+| `Audio/README - Audio Design.md` | Intentional terminology/path migration: title, project scope and two project-specific wikilinks updated from AFTERLIFE to Ruined Season; 33-line structure retained. | Preserve root naming and current canonical links. |
+| `Architecture/AFTERLIFE Resource Crafting Shelter Transaction Handoff.md` | Ruined Season canonical destination independently verified at ~2.0k characters. | Preserve historical path and compatibility stub; contract handoff remains documentation. |
+| `Templates/Production Item Template.md` | Exact equality after BOM/line-ending normalization (56 lines). | Fully reconciled at text level. |
+| `Templates/Knowledge Document Template.md` | Exact equality after BOM/line-ending normalization (52 lines). | Fully reconciled at text level. |
+| `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 005 - Combat and Match Presentation.md` | Exact equality after BOM/line-ending normalization (28 lines). | Fully reconciled at text level. |
+
+Four pairs are normalized-text-identical, one canonical destination was independently verified, and one Audio index terminology/path migration was confirmed. Shared templates and animation prototype specifications remain preserved.
