@@ -10,7 +10,7 @@
 
 Both private repositories were found through the connected GitHub account and reviewed on `main`. Current commit search results identify vault head `a87759af97a0ab6592699fb93d85d727e3e7662a` and source head `abb4c5bb1eace41db351982e9718880fbad0b980`. Repository-scoped searches returned no open PRs or issues.
 
-This is a GitHub-backed vault workflow, not a direct connection to the user's local Obsidian process. GitHub is the reviewed source of truth for these commits.
+Historical checkpoint context: this review was GitHub-backed rather than direct access to the local Obsidian process. At that earlier point, GitHub commits were the repository evidence inspected for this audit. This paragraph predates the owner's vault-authority clarification and is superseded by the current owner-authority correction below.
 
 ## Current source truth
 
