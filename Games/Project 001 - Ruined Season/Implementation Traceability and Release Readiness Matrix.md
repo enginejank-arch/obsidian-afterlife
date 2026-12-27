@@ -356,7 +356,7 @@ No GitHub Actions runs or commit status checks were returned. No Luau compiler, 
 The earlier increment-01 note above referenced `enginejank-arch/Afterlife` and its PR #6. That is the wrong repository for the authoritative vault/source workspace and must not be used as implementation evidence. The correct workspace is `enginejank-arch/obsidian-afterlife`; the Obsidian vault remains authoritative.
 
 **Working branch:** [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation)  
-**Source implementation snapshot:** `d044ef0be5f567748b12213497f099f4bdb1e056`
+**Source implementation snapshot:** `72de128aceb350f85980621604e5320df7d2ab76`
 
 | Requirement | Implementation evidence | Status | Verification |
 |---|---|---|---|
@@ -383,3 +383,11 @@ The same working branch now additionally:
 - Cross-checks the five canonical YAML manifests against the source catalogs; no missing objective IDs, threat ability IDs or named start/extraction marker IDs were found in the static text pass.
 
 **Source implementation snapshot:** `d044ef0be5f567748b12213497f099f4bdb1e056`. These are static source changes only. Map manifests remain draft and all version fields remain unresolved, so MapLoader correctly refuses activation. No Luau parser, automated tests, Roblox Studio, live server or multiplayer test was run.
+
+
+| Requirement | Implementation evidence | Status | Verification |
+|---|---|---|---|
+| Structural map manifest validation and projection gate | `MapManifestCompiler.lua` | Partial: validates generated Lua projection; does not parse/compile full YAML catalog set | Static read only |
+| Exact canonical YAML source provenance | `MapManifestCatalog.lua` source blob hashes | Recorded; no runtime YAML parser | Static crosswalk |
+
+The compiler requires a complete manifest, RuntimeReady=true and all nine non-empty version pins. The current generated projections intentionally set ManifestComplete=false and leave all versions unresolved, so no map can activate. Full YAML compilation, resource/item/recipe/shelter/accessibility catalogs and production asset validation remain open.
