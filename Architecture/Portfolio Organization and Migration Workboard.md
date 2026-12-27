@@ -1741,3 +1741,12 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Checked **71 Obsidian wiki links** with exact-path, relative-path and unique-basename resolution: **zero missing and zero ambiguous targets**.
 - Checked ordinary local Markdown destinations: **zero local destinations present** in the 24 documents.
 - This is path-resolution evidence only; heading/block anchors, external URLs, semantic content and accessibility behavior require separate validation.
+
+
+## Wave 70 — complete Products folder wiki-link path scan — 27 December 2026
+
+- Fetched and scanned all **113 Products Markdown documents**: 16 at the Products root, 83 direct under Generated Asset Packs, and 14 under Animation Prototypes.
+- Checked **581 Obsidian wiki links** with exact-path, relative-path and unique-basename resolution: **zero missing and zero ambiguous targets**.
+- Checked ordinary local Markdown destinations: **zero local destinations present** across the 113 documents.
+- Animation Prototype notes list 38 unique SVG filenames; the library index enumerates the 38 tracked SVG files. These remain concept/storyboard sources only.
+- Path checks do not validate heading/block anchors, external URLs, licensing, model/animation import, production approval or runtime integration.
