@@ -61,6 +61,9 @@ See [[Products/Ruined Season Product Authority and Asset Lifecycle Map]] for the
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Warm Shelter and Cold Exterior Lighting Asset Batch 023]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Surface-Aware Footstep and Environmental Foley Audio Batch 024]]
 
+## Audio production briefs
+- [[Products/Generated Asset Packs/2026-12-27 Ruined Season Original Audio Cue Production Briefs Batch 026]] — seven original sound-design briefs and a mono-safe cross-modal handoff matrix.
+
 ## Animation prototype packs
 - [[Products/Generated Asset Packs/Animation Prototypes/README - Animation Prototype Library]] — index of the 13 pack records and 38 editable SVG studies.
 - [[Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 001 - Gameplay Readability]]
