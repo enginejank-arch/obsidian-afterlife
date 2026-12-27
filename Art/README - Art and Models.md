@@ -58,4 +58,4 @@ Exact numeric color/PBR values, texture sizes, shader settings, LODs, per-asset 
 - [[Art/AFTERLIFE Wave A Individual Model Design Sheets]] → [[Art/Ruined Season Wave A Individual Model Design Sheets]]
 - [[Art/AFTERLIFE Wave B Supporting Model Design Sheets]] → [[Art/Ruined Season Wave B Supporting Model Design Sheets]]
 
-The mixed-scope [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]] is intentionally not treated as a redirect; its reusable/project-specific ownership remains pending. Preserve it at its existing path until the owner classifies or splits its scope.
+The mixed-scope [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]] is retained at its existing path as a migration/provenance index to the two canonical split records. OD-062 classification is complete; do not add new mixed-scope standards there.
