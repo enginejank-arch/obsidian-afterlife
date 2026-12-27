@@ -107,17 +107,17 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		return false, nil, "InvalidMapTemplate"
 	end
 
-	for _, markerId in ipairs(manifest.SurvivorSpawnCandidates) do
+	for _, markerId in ipairs(projection.SurvivorSpawnCandidates) do
 		if findNamedPart(survivorSpawns, markerId) == nil then
 			return false, nil, "SurvivorSpawnMarkerMissing"
 		end
 	end
-	for _, markerId in ipairs(manifest.ProtectedVolumes) do
+	for _, markerId in ipairs(projection.ProtectedVolumes) do
 		if findNamedPart(protectedVolumes, markerId) == nil then
 			return false, nil, "ProtectedVolumeMissing"
 		end
 	end
-	local extractionMarker = findNamedPart(extractionMarkers, manifest.ExtractionMarkerId)
+	local extractionMarker = findNamedPart(extractionMarkers, projection.ExtractionMarkerId)
 	if extractionMarker == nil then return false, nil, "ExtractionMarkerMissing" end
 
 	local threatSpawn = nil
@@ -125,16 +125,16 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	local hazardRegions = nil
 	if definition.ControllerMode == "EmbodiedHunter" then
 		local threatSpawnMarkers = findFolder(template, "ThreatSpawnMarkers")
-		local markerId = manifest.ThreatStartMarkerId
+		local markerId = projection.ThreatStartMarkerId
 		if threatSpawnMarkers == nil or typeof(markerId) ~= "string" then
 			return false, nil, "EmbodiedThreatSpawnMissing"
 		end
 		threatSpawn = findNamedPart(threatSpawnMarkers, markerId)
 		if threatSpawn == nil then return false, nil, "EmbodiedThreatSpawnMissing" end
 	elseif definition.ControllerMode == "EnvironmentController" then
-		local markerId = manifest.ControllerAnchorMarkerId
+		local markerId = projection.ControllerAnchorMarkerId
 		local anchor = if typeof(markerId) == "string" then template:FindFirstChild(markerId) else nil
-		hazardRegions = findFolder(template, manifest.HazardRegionFolder or "HazardRegions")
+		hazardRegions = findFolder(template, projection.HazardRegionFolder or "HazardRegions")
 		if anchor == nil or not anchor:IsA("BasePart")
 			or hazardRegions == nil or countBaseParts(hazardRegions) < 1 then
 			return false, nil, "EnvironmentControllerContextMissing"
@@ -189,6 +189,7 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		HazardRegions = hazardRegions,
 		ProtectedVolumes = protectedVolumes,
 		ExtractionMarker = extractionMarker,
+		ManifestProjection = projection,
 		ObjectiveDefinitions = objectiveDefinitions,
 		ResourceSpawns = resourceSpawns,
 		ShelterZones = shelterZones,
