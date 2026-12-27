@@ -7,7 +7,7 @@
 
 ## 1. Product philosophy
 
-AFTERLIFE is an asymmetric competitive survival horror experience. Monetization must support the project without selling victory, combat power, required survival resources or unfair role advantages.
+Ruined Season is an asymmetric competitive survival horror experience. Monetization must support the project without selling victory, combat power, required survival resources or unfair role advantages.
 
 V1 proposal prioritizes survivor outfits, Warden/Disaster Controller cosmetic variants that preserve silhouette readability, emotes, lobby poses, banners, profile frames, victory/escape presentation, non-competitive shelter decorations and hub customization.
 
@@ -158,7 +158,7 @@ No verification was performed.
 - [ ] Implementation and verification authorized.
 - [ ] Production approval.
 
-AFTERLIFE — Sell identity and expression, never victory.
+Ruined Season — Sell identity and expression, never victory.
 
  
 ---
