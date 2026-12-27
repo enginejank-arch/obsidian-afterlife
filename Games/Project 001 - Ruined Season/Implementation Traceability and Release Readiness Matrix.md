@@ -14,11 +14,15 @@
 
 A document, prototype or code file does not prove integration. A source module does not prove the feature works in Roblox Studio.
 
+## Detailed source/API/caller evidence
+
+See [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]] for the full 41-contract/21-runtime-file mapping, caller and constructor alignment, source/contract discrepancies and regression-test requirements. This matrix remains the concise feature/release view.
+
 ## Runtime implementation matrix
 
 | Domain | Vault source evidence | Current status | Main gap / next proof |
 |---|---|---|---|
-| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua` | Present; server-side in-memory legacy 8–12-player policy | **Not compliant with OD-064:** LobbyPolicy enforces MIN_PLAYERS=8 and LobbyService.StartLobby requires at least eight members. Revise to accept one Survivor + one controller, while keeping larger capacity pending under OD-060; test full lobby-to-match admission path. |
+| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua` | Present; server-side in-memory legacy 8–12-player policy | **Not compliant with OD-064:** LobbyPolicy enforces MIN_PLAYERS=8 and LobbyService.StartLobby requires at least eight members. Revise to accept one Survivor + one controller, while implementing OD-060's approved scale-up direction without inventing maximum capacity or role ratios; test full lobby-to-match admission path. |
 | Waiting-room client boundary | `WaitingRoomServer.lua`, `WaitingRoomBootstrap.server.lua` | Present; action allowlist, schema checks, rate limiting and server-side delegation | Client UI/remotes are not integrated; exercise all negative authorization/rate-limit cases |
 | Map voting | `MapVoteService.lua` | Present; server-side vote membership and finalization; legacy allowlist has two maps | Expand the allowlist to all five approved V1 MapIds in the same authorized change as MatchService/MapLoader/ObjectiveService; retain VoteId/generation, tie/no-vote and disconnect tests. |
 | Match transfer backend | `MatchBackend.lua`, `MatchCoordinator.lua` | Partial; durable record, reserved-server routing and retry foundations exist | MatchBackend directly owns DataStore although MatchRecordRepository contract proposes a separate writer; decide owner and test ambiguous writes, duplicate callbacks and restart recovery |
