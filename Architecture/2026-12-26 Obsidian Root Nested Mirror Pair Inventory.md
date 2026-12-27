@@ -280,8 +280,8 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 261 | `Research/1,000 Audio Design Ideas for Roblox Experiences.md` | Markdown | 126749 | 125699 | `cc1ff06ad58d` | `db7a6a393ec9` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 262 | `Research/1,000 Distinct Audio Design Concepts - Research Generated.md` | Markdown | 337298 | 336219 | `0bcb59f6467e` | `3ed2be536971` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 263 | `Research/1,000 Distinct Visual Design Concepts - Research Generated.md` | Markdown | 335997 | 334918 | `04d2339a05ad` | `f3aa4b832b57` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
-| 264 | `Research/1,000 Generated Audio Design Ideas for AFTERLIFE.md` | Markdown | 413130 | 340 | `1c78840a7617` | `0888b0a87225` | Ruined Season canonical destination verified (~410k chars); root compatibility stub retained; full entry-level audit pending |
-| 265 | `Research/1,000 Generated Visual Design Ideas for AFTERLIFE.md` | Markdown | 412167 | 342 | `8887ad5ce05b` | `82969779e010` | Ruined Season canonical destination verified (~409k chars); root compatibility stub retained; full entry-level audit pending |
+| 264 | `Research/1,000 Generated Audio Design Ideas for AFTERLIFE.md` | Markdown | 413130 | 340 | `1c78840a7617` | `0888b0a87225` | Full item-level equivalence verified: all 1,000 audio concepts, numbering, ordering, wording and metadata match the Ruined Season canonical bank exactly after global project-name substitution; 1,164 lines |
+| 265 | `Research/1,000 Generated Visual Design Ideas for AFTERLIFE.md` | Markdown | 412167 | 342 | `8887ad5ce05b` | `82969779e010` | Full item-level equivalence verified: all 1,000 visual concepts, numbering, ordering, wording and metadata match the Ruined Season canonical bank exactly after global project-name substitution; 1,164 lines |
 | 266 | `Research/1,000 Visual Design Ideas for Roblox Experiences.md` | Markdown | 130030 | 128980 | `0367b01acff7` | `6a580a5a9440` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 267 | `Research/100 Future Roblox Game and Growth Opportunities.md` | Markdown | 12617 | 12472 | `15bd5c027578` | `7dfdb9c58c6d` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 268 | `Research/2018-2026 Cross-Platform Trend Dataset - Concise.md` | Markdown | 10682 | 10577 | `8213c52ef242` | `6d847313faf2` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
@@ -1496,3 +1496,12 @@ Twelve large Ruined Season/Development Intelligence research and product records
 - Visual Design Audit: all 1,000 ranked entries, scores, IDs, ordering and explanations match after four project-name/scope substitutions.
 
 These comparisons found no missing current decision, design constraint, metric definition, ranking entry or disposition rule. Historical names and the nested snapshots remain preserved.
+
+
+## Compatibility-stub semantic delta review — wave 4 — 2026-12-26
+
+The two 1,000-entry generated concept banks were compared entry by entry against their current Ruined Season canonical destinations:
+- Audio bank: 1,000 numbered concepts, 1,164 lines; exact full-text equality after replacing the legacy project name with Ruined Season.
+- Visual bank: 1,000 numbered concepts, 1,164 lines; exact full-text equality after replacing the legacy project name with Ruined Season.
+
+All concept wording, IDs, ordering, metadata and line structure match after the project-name migration. No individual concept was dropped, reordered, merged or rewritten.
