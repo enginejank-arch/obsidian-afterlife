@@ -443,7 +443,7 @@ Static source review shows the current MatchService maintains ActiveSurvivorCoun
 
 Required dependency:
 - Inject SurvivorStateService for roster-scoped Active/Escaped/Eliminated/Disconnected state; Downed is an optional deferred extension under OD-024/042, not a V1 state requirement.
-- Inject CombatService for health/damage/downed/revive/status effects.
+- Inject CombatService for server-authoritative health/damage/status effects; downed/revive remains optional/unapproved under OD-024/042 and is not a V1 requirement.
 - MatchService queries one canonical participant outcome snapshot and derives terminal conditions; it does not duplicate active survivor counts.
 - ThreatService and map hazard adapters request effects through CombatService.
 - ObjectiveService only reports objective graph/extraction readiness.
