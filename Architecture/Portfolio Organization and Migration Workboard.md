@@ -1543,3 +1543,16 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Updated the Vault Home and Portfolio Dashboard inventory snapshots and added a dated organization closure audit.
 - **Not completed by this wave:** whole-corpus wiki-link/Markdown-link/embed/attachment validation, semantic duplicate review, metadata/YAML audit, asset/rights audit, research claim audit, complete index-coverage recheck, and local Obsidian-native inventory/sync verification.
 - This is a repository-tree and navigation correction only. It does not claim the complete vault is organized or the live Obsidian application is verified.
+
+
+## Wave 48 — missing folder indexes closed for tracked Markdown directories — 27 December 2026
+
+- Re-scanned all **47 canonical root-level directories** in the tracked tree for Markdown-bearing folders without a README/index.
+- Found two active directories with Markdown content but no local README: `Products/Generated Asset Packs/Animation Prototypes/` (13 pack documents + 38 SVG source files) and `Games/Project 001 - Ruined Season/Production/Animation/` (one proposed registry/naming document).
+- Added a dedicated Animation Prototype Library index listing all 13 pack records and all 38 SVG files, with explicit design-only, rights, integration and gameplay-authority boundaries.
+- Added a Project 001 Animation Production index and routed the Production Index through it.
+- Updated the Generated Asset Packs index to expose the animation library entry point.
+- Revalidated wiki-link targets in the four changed/new index documents against the branch tree: zero unresolved or ambiguous targets.
+- Re-scanned the 47 canonical directories: **zero Markdown-bearing directories remain without a README/index**.
+- Latest working branch tree: `9986cc71c6bea95a3bca66a833e3f12001a7feabd`, **1,023 blobs**, 666 root-level files, 357 nested-mirror files, and 568 root Markdown files.
+- This closes only the missing-directory-index check. It does not certify full-corpus links, anchors, attachments, metadata, semantic authority, asset rights, or local Obsidian state.

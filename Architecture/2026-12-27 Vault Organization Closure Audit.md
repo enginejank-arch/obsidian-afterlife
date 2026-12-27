@@ -97,3 +97,17 @@ The canonical [[00 - Vault Home]] reading order listed the canonicalization/life
 **Completed in this pass:** refreshed tracked inventory; verified 357/357 mirror path counterparts and existing pair dispositions; identified one exact duplicate-content pair for review; corrected the duplicate Vault Home reading-order entry; updated dashboard and workboard; created this audit record.
 
 **Still open:** all remaining P0–P2 closure work above. No files were deleted or moved in this pass.
+
+
+## Wave 48 addendum — index coverage correction — 27 December 2026
+
+The tracked root tree was re-scanned after adding local entry points for the two previously unindexed Markdown-bearing directories. The updated working branch snapshot is `9986cc71c6bea95a3bca66a833e3f12001a7feabd`:
+
+- 1,023 blobs total: 666 root-level and 357 nested-mirror files.
+- 568 root-level Markdown documents.
+- 47 canonical root-level directories with Markdown content; **zero** remain without a README/index.
+- `Products/Generated Asset Packs/Animation Prototypes/`: 13 pack documents and 38 SVG source files, now indexed.
+- `Games/Project 001 - Ruined Season/Production/Animation/`: one proposed registry/naming document, now indexed.
+- Four changed/new index documents were checked for Obsidian wiki-link path resolution: zero unresolved or ambiguous links.
+
+The index-coverage result is directory-level, not proof that every substantive Markdown document is individually linked from its index. Document-level index completeness and full-corpus link/embed validation remain open.

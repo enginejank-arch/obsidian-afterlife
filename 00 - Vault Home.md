@@ -83,6 +83,7 @@ Use [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonical
 - [[Development Intelligence/2026-12-26 Pure Obsidian Vault Intelligence Memory Vault Index Coverage and Integrity Audit]] — latest tracked-file inventory, index coverage and outstanding integrity work. Do not silently promote Project 001 assumptions into portfolio-wide rules.
 
 - [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] — live workstreams, coverage gates, blockers and completion criteria for the full vault.
+- [[Architecture/2026-12-27 Vault Organization Closure Audit]] — current structural inventory, closure criteria and preserved exceptions.
 - [[Architecture/2026-12-26 Ruined Season Vault Integrity Review Wave 13]] — latest authority correction, migration inventory and remaining integrity gates.
 
 ### Vault-first execution rule
