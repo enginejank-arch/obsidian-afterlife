@@ -644,3 +644,7 @@ Added `tests/ShopBridgeTest.client.lua` and registered it in `test.project.json`
 | Verification | `test.project.json` and repository/worker/dispatch contract tests; GitHub Actions compile/build workflow | Both GitHub Actions workflows pass: canonical vault compiled 34 Luau files; derived runtime compiled 32; both executed 23/23 deterministic contract cases (5 policy, 7 repository, 1 worker, 1 dispatch, 6 frozen-role and 3 record-adapter) and built all three Rojo projects (Waiting Room, MatchPlace, test). | Roblox Studio/live multi-server DataStore, MessagingService, TeleportService and crash-recovery tests remain mandatory. |
 
 **Status:** integrated source implementation, not Roblox-runtime verified. Do not mark #95 or #96 complete. The 128-ticket / 32-reservation / 64-outbox per-queue limits remain fail-closed guardrails, not final production scale or retention policy.
+
+### Social lobby multi-party queue integration — remaining
+
+The current queue admission maps the entire LobbyService membership snapshot to one atomic ticket. It rejects more than 12 and never splits the group, but no PartyService exists yet; independent parties within a 24-player social lobby cannot queue separately. Implement PartyService, party invitations/leadership and party-scoped queue/dispatch validation before marking OD-067 party-aware matchmaking complete.
