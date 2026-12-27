@@ -475,3 +475,14 @@ A fresh recursive Git tree inspection at the pre-ledger main head `2636e25cd056f
 The complete 357-row path/size/blob-hash ledger is [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]]. This closes the path/hash inventory subtask only. The 354 raw-different pairs remain unclassified: no claim of normalized equivalence or semantic disposition is made. Earlier sampling shows a mixed corpus. No nested content was changed, copied, overwritten, moved, archived or deleted.
 
 The ledger was committed to vault main at `68c3c673d6d7288ccb9da197f2374581c5d861a8`. Next: normalized comparison and unique-content rescue in bounded review batches, then a full structural scan against the stable root tree. Live Obsidian-only content remains uninspected.
+
+
+## Root / nested content reconciliation progress — 2026-12-26
+
+The complete 357-pair path/hash inventory remains at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]]. Three bounded content-review waves have now inspected **11 of the 354 raw-different pairs**. In all 11, the root file was a compatibility stub and the linked canonical destination was independently verified to exist. The verified destinations include the portfolio audit/index/charter/dashboard/knowledge map/lifecycle register, two 1,000-concept Ruined Season banks, two 1,000-entry audio/visual editorial audits, and the Ruined Season retention evidence atlas.
+
+**Progress boundary:** 11 pairs inspected; 343 raw-different pairs not yet inspected. The 11 inspected pairs are not declared fully reconciled: nested-only historical deltas and item-level equivalence remain to be reviewed. The 3 exact raw matches remain unchanged. No root/nested file has been moved, overwritten, normalized, archived or deleted.
+
+Latest verified repository tree: complete (truncated=false), 1,017 blobs total, 660 blobs outside the nested historical mirror, and 357 nested mirror blobs. The root/nested ledger has 357 path rows and includes all three bounded waves. GitHub main is only the repository mirror of the owner-designated Obsidian vault; local-only Obsidian state and untracked files remain unverified.
+
+**Next execution order:** (1) continue high-risk raw-different pairs with full canonical-destination verification; (2) compare nested-only material against canonical destinations and preserve any unique knowledge with provenance; (3) perform full wikilink/Markdown-link/embed/attachment/alias integrity checks; (4) audit metadata/frontmatter and assets; (5) review reusable-system promotion and game-specific scope; (6) refresh owner-decision and V1 blocker registers. No autonomous agents, Studio execution, implementation, testing, playtesting or live experiments are authorized by this workboard.
