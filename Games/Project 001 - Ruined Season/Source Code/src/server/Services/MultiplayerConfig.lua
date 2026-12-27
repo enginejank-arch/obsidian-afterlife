@@ -3,17 +3,17 @@
 -- Central server-only configuration. Values marked PROVISIONAL require owner review.
 
 local Config = {
-	-- OD-060/OD-064: every V1 map must admit one Survivor + one human
-	-- Threat Controller. The larger population envelope remains provisional.
+	-- OD-060/OD-064: every V1 match has exactly one human Threat Controller
+	-- and 1–11 Survivors (12 total maximum). A valid 1+1 match starts immediately.
 	-- Waiting-room/social lobby capacity is independent from match capacity.
 	LobbyMinimumPlayers = 1,
 	LobbyMaximumPlayers = 24,
 
-	-- Match roster policy. The floor is owner-approved; upper values remain provisional.
+	-- OD-060: permanent owner-approved match roster bounds and role composition.
 	MinimumPlayers = 2,
-	PreferredPlayers = 10, -- PROVISIONAL legacy tuning target; not owner-approved.
-	MaximumPlayers = 12, -- PROVISIONAL technical ceiling; final maximum remains TBD.
-	ThreatCount = 1,
+	PreferredPlayers = 10, -- PROVISIONAL matchmaking target; never a start gate.
+	MaximumPlayers = 12, -- OD-060: permanent owner-approved total match maximum.
+	ThreatCount = 1, -- OD-060: exactly one human Threat Controller per standard match.
 
 	-- PROVISIONAL: selected to make the initial lobby flow explicit.
 	-- Replace only through an approved design decision.
@@ -115,8 +115,8 @@ function Config.Validate(config: any?): (boolean, string?)
 			return false, "InvalidConfig:" .. field
 		end
 	end
-	-- The two-player floor is owner-approved. Preferred/max values are
-	-- configurable provisional bounds until OD-060's population envelope is closed.
+	-- OD-060 fixes the 12-player maximum and exactly one Threat Controller.
+	-- PreferredPlayers remains provisional and cannot gate a valid 1+1 start.
 	if value.LobbyMinimumPlayers ~= 1 or value.LobbyMaximumPlayers ~= 24
 		or value.LobbyMaximumPlayers < value.LobbyMinimumPlayers then
 		return false, "InvalidLobbyCapacityBounds"
@@ -124,15 +124,15 @@ function Config.Validate(config: any?): (boolean, string?)
 	if value.MinimumPlayers ~= 2 then
 		return false, "MinimumTwoPlayerMatchRequired"
 	end
-	if value.MaximumPlayers < value.MinimumPlayers or value.MaximumPlayers % 1 ~= 0 then
-		return false, "InvalidMaximumPlayers"
+	if value.MaximumPlayers ~= 12 then
+		return false, "OwnerApprovedMaximumPlayersMustBe12"
 	end
 	if value.PreferredPlayers < value.MinimumPlayers
 		or value.PreferredPlayers > value.MaximumPlayers
 		or value.PreferredPlayers % 1 ~= 0 then
 		return false, "InvalidPreferredPlayers"
 	end
-	if value.ThreatCount ~= 1 then return false, "InvalidThreatCount" end
+	if value.ThreatCount ~= 1 then return false, "ExactlyOneThreatControllerRequired" end
 	if value.InviteTtlSeconds <= 0 then return false, "InvalidInviteTtl" end
 	if value.ReadinessPolicy ~= "AllReady" then return false, "ReadinessPolicyRequired" end
 	if typeof(value.RewardRecovery) ~= "table"
