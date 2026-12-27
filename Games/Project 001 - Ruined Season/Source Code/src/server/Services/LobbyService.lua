@@ -487,6 +487,7 @@ function LobbyService:QueueLobby(player: any)
 	if lobby.MapId == nil then return false, nil, "MapSelectionRequired" end
 	local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
 	if not MapCatalog.IsKnown(lobby.MapId) then return false, nil, "InvalidMapId" end
+	if not MapCatalog.IsRuntimeReady(lobby.MapId) then return false, nil, "MapNotRuntimeReady" end
 	local members = {}
 	for userId, member in pairs(lobby.Members) do
 		if member.Ready ~= true then return false, nil, "NotReady" end
