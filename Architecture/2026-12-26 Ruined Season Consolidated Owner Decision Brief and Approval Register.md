@@ -130,7 +130,7 @@ A decision approval does not automatically authorize implementation, testing, St
 - [x] Owner-only choices separated from documented contracts.
 - [x] Numeric and implementation parameters that remain unspecified are explicitly marked TBD.
 - [x] Owner approval recorded for OD-001 through OD-064.
-- [x] OD-060 approved: 12-player maximum, exactly one Threat Controller and up to 11 Survivors; preferred matchmaking target remains TBD.
+- [x] OD-060 fully approved: 12-player maximum, exactly one Threat Controller and up to 11 Survivors; target a full 12-player roster with an approximately 30-second fill window, then start any valid roster of at least 2.
 - [x] OD-061 Ruined Season Art Direction Bible adapted and established as governing authority.
 - [x] OD-062 reusable material standards separated from Ruined Season-specific palette/mapping.
 - [ ] Source implementation separately authorized.
@@ -189,7 +189,7 @@ These decisions approve documentation authority and classification. They do not 
 - Retain stable Forgotten Valley and Hollow Forest objective IDs unless a versioned migration is approved.
 - The three added maps require their own map templates, controller archetypes, objective graphs, resource/shelter definitions and accessibility cue inventories.
 - Disaster-controller command/anchor architecture remains distinct from an embodied monster spawn.
-- OD-060 now fixes the permanent maximum at 12 total players: one Threat Controller and up to 11 Survivors. Preferred matchmaking population remains a tuning parameter.
+- OD-060 fixes the permanent maximum at 12 total players: one Threat Controller and up to 11 Survivors. Matchmaking targets 12 players with an approximately 30-second fill window, then starts any available valid roster of at least 2, including 1v1.
 - Scope approval does not authorize source-code changes, tests, Roblox Studio execution, human playtesting, monetization, publishing or deployment.
 
 ## 13. Consolidated owner approval record — 27 December 2026
