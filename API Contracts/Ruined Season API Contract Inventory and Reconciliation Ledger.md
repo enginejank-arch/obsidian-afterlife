@@ -201,13 +201,13 @@ This is a proposed contract clarification, not evidence that the current source 
 The 41 canonical API contract/addendum documents were checked for project-name consistency. **29 current contract titles** that still began with “AFTERLIFE” were retitled to “Ruined Season”; RoleHistoryStore had already been retitled during the OD-060 source-constraint correction. The remaining canonical contract docs already use Ruined Season or neutral service titles and were left unchanged. All five compatibility stubs (four former double-period paths and the former AFTERLIFE inventory path) remain untouched. Persistent AFTERLIFE DataStore names and other legacy runtime identifiers remain unchanged as compatibility/provenance identifiers. No API behavior or source code changed.
 
 
-## SA-086 — MapVoteService stale timer can finalize a later vote generation
+## SA-086 — MapVoteService delayed finalizer lacks generation identity
 
-- **Severity:** P1 — lobby integrity / incorrect vote finalization.
+- **Severity:** P2 — lifecycle isolation / source-contract mismatch; no premature-finalization defect reproduced.
 - **Source:** `Games/Project 001 - Ruined Season/Source Code/src/server/Services/MapVoteService.lua` and `WaitingRoomServer.lua`.
-- **Contract:** `MapVoteService - API Contract.md` requires VoteId/VoteRevision and says stale delayed timers must not finalize a newer vote.
-- **Observed source:** StartVote stores no generation ID; WaitingRoomServer schedules a delayed callback that invokes FinalizeVote by LobbyId only. A new vote may replace the state after the old vote is finalized. If the old callback runs late, it can finalize the replacement vote early.
-- **Disposition:** P1 finding; contract describes the required direction, but source is not compliant. Add generation identity to the API, bind each timer to it, reject stale callbacks and test delayed callback ordering. No code change or owner policy decision made.
+- **Contract:** `MapVoteService - API Contract.md` requires VoteId/VoteRevision so a stale delayed task cannot mutate a later vote generation.
+- **Observed source:** StartVote stores no generation ID; WaitingRoomServer schedules a delayed callback that invokes FinalizeVote by LobbyId only. FinalizeVote reads the current state and checks the current state's EndsAt before mutation. Therefore an old callback cannot finalize a replacement vote before that replacement's deadline. If it runs after the replacement's deadline, it can finalize that already-expired vote before its own timer callback; that is eligible by the current deadline rule, but it is still cross-generation coupling and does not meet the stricter contract.
+- **Disposition:** P2 hardening/source-contract mismatch, not a confirmed P1 lobby-integrity failure. Add VoteId/expected revision if strict generation isolation remains the intended contract. Test old callback both before and after the replacement deadline; distinguish StaleEvent from VoteStillOpen and do not claim early finalization without reproduction. No code change or owner policy decision made.
 
 
 ## Wave 41 — API contract body terminology and legacy identifier separation
