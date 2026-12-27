@@ -381,3 +381,40 @@ Source: [Roblox Creator Hub — Data store best practices](https://create.roblox
 - No content-rating questionnaire has been submitted for Ruined Season; no rating is asserted here.
 - Current ProcessReceipt implementation remains source-present; no developer product IDs or grants are approved.
 - No live purchase test, content-rating review, Studio test, live telemetry or player test was performed.
+
+
+
+## 15. Official-source revalidation — 27 December 2026
+
+The following Creator Hub and Roblox newsroom pages were rechecked on 27 December 2026. This is a source-semantics update, not an implementation, owner decision or measurement result.
+
+### 15.1 Recommended for You metrics and cohort boundaries
+
+The current Creator Hub Discovery page lists play-through rate and first-play bounce as the highest-priority first-session signals, followed by play days per user and playtime per user. It separately lists intentional co-play days, qualified play sessions, spend days and Robux spent per user. The page defines first-play bounce in under-60-second and 61–180-second bands, and play days in D1, D2–7 and D8–28 windows. The signals are based on users organically acquired from Home's Recommended for You surface; acquisition from ads, search, friends, curation, social media and other sources is excluded from the RFY ranking stage. Later D2–28 behavior for an RFY-acquired cohort can include returns through other surfaces.
+
+**Implication:** preserve acquisition source at cohort entry, and do not merge RFY first-session measures with all-source retention. Measure player comprehension and friction in the game; do not optimize for bounce or session duration at the expense of actual player value.
+
+Sources: https://create.roblox.com/docs/discovery ; https://create.roblox.com/docs/discovery-faq
+
+### 15.2 DataStore retry ordering and unknown write outcomes
+
+The current DataStore best-practices page explicitly says retries must be processed in order for each key: an older request retried after a newer successful write can overwrite newer state. It recommends bounded exponential backoff with jitter for transient errors, prefers UpdateAsync when writes depend on current values or concurrent writers may exist, and warns that a failed write response does not prove the backend did not complete the write. The player-data/purchasing guide demonstrates per-key queues that keep retries and later operations serialized.
+
+**Implication:** a retry loop inside one call is not, by itself, proof of per-user ordering across concurrent mutations, retries, profile release, cache publication and shutdown. Preserve one ordered queue per profile key and reconcile unknown outcomes using stable operation identities before retry/refund decisions.
+
+Sources: https://create.roblox.com/docs/cloud-services/data-stores/best-practices ; https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits ; https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing
+
+### 15.3 Secure teleport payload boundary
+
+The current teleport guide confirms that TeleportAsync is server-side and that teleport data is visible to clients and unencrypted. Secure currency, inventory and authoritative admission state must therefore be recovered from server-side persistence/backend records, not trusted from teleport payloads. The secure place-access setting should be selected deliberately for a reserved-server experience.
+
+Source: https://create.roblox.com/docs/projects/teleport
+
+### 15.4 Monster in the Mansion launch-state conflict
+
+Roblox's September 2026 Fall Games Preview described Monster in the Mansion as coming in early September. A November 2026 Standout Games article still described it as "coming soon this winter." The two official newsroom snapshots conflict on timing; the current search pass did not establish a verified live experience page or actual launch state.
+
+**Disposition:** classify its launch status as Unknown/unverified until a current official experience listing or direct playable check confirms it. Do not use it as a currently launched competitor or infer live feature behavior from preview copy.
+
+Sources: https://about.roblox.com/newsroom/2026/09/roblox-fall-games-preview ; https://about.roblox.com/newsroom/2026/11/new-standout-games-to-check-out-on-roblox-this-month
+
