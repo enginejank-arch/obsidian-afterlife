@@ -1,4 +1,4 @@
-# AFTERLIFE — P0 Persistence, Transfer and Profile Integrity Reconciliation
+# Ruined Season — P0 Persistence, Transfer and Profile Integrity Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Cross-repository design reconciliation; proposed, owner approval pending  
