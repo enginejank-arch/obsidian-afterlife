@@ -129,3 +129,9 @@ When two documents disagree:
 ## ObsidianMultiSync snapshot and vault-root authority
 
 [[Architecture/Pure Obsidian Vault Intelligence Memory ObsidianMultiSync Snapshot Reconciliation]] records the merge snapshot, nested repository mirror, root-level underscore aliases, recovered master-rule lines and the owner decision required before any deletion or sync exclusion.
+
+## New intelligence authorities — 27 December 2026
+
+- [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Operating System and Research Standards]] — portfolio memory architecture and evidence discipline.
+- [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — current cross-domain research synthesis and project readiness analysis.
+- [[Development Intelligence/Future Game Opportunity Bank - Curated Concept Seeds 2026-12-27]] — six future-game concept seeds; none selected or assigned a project ID.
