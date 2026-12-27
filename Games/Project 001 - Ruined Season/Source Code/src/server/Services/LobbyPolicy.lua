@@ -147,6 +147,10 @@ function LobbyPolicy.CanQueue(lobby: any, readinessPolicy: string?, allowQueued:
 		return false, "LobbyNotOpen"
 	end
 	if readinessPolicy ~= "AllReady" then return false, "ReadinessPolicyRequired" end
+	if typeof(lobby.Members) ~= "table" or not isInteger(lobby.Capacity)
+		or lobby.Capacity < MIN_CAPACITY or lobby.Capacity > MAX_PLAYERS then
+		return false, "InvalidLobby"
+	end
 	local count = 0
 	for _, member in pairs(lobby.Members) do
 		count += 1
