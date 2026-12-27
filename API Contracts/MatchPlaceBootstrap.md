@@ -411,7 +411,7 @@ Required lifecycle order after the full graph is authorized:
 
 MatchArrivalService fires RosterCompleted before PlayerAdmitted for the final arriving player. These events represent different milestones. RosterCompleted is not ProfileLoaded or MatchRuntimeReady.
 
-Bootstrap must not construct an incomplete graph and then admit players. Required services/policies/templates fail closed before admission. No service constructor may be guessed; use its finalized API contract. Shutdown and partial-start cleanup are owned by one ShutdownCoordinator after that design is approved.
+Bootstrap must not construct an incomplete graph and then admit players. Required services/policies/templates fail closed before admission. No service constructor may be guessed; use its finalized API contract. Shutdown and partial-start cleanup are owned by the single ShutdownCoordinator under approved OD-018/019; exact participant list and numeric budgets remain to be reconciled.
 
 
 ---
