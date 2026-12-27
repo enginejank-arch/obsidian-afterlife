@@ -1,0 +1,34 @@
+# Project 001 — Ruined Season
+
+**Portfolio:** Development Intelligence Game Portfolio  
+**Project ID:** 001  
+**Goal ID:** 001  
+**Status:** Active project; V1 is not yet a functional, operational or monetized release  
+**Platform:** Roblox  
+**Former title:** Afterlife (historical provenance only)
+
+## Purpose
+This is the canonical landing page for Ruined Season. The game is one independent project inside a larger multi-game portfolio. Its design, mechanics, code, assets, requirements, risks and decisions remain game-scoped.
+
+## Read in order
+1. [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
+2. [[AFTERLIFE - Project Dashboard]] (legacy filename; current project identity is Ruined Season)
+3. [[AFTERLIFE - Unified Knowledge Map]] (legacy filename; portfolio map)
+4. [[02 - Game Design/README - Game Design]]
+5. [[Architecture/README - Architecture]]
+6. [[API Contracts/README - API Contracts]]
+7. [[Games/Project 001 - Ruined Season/Source Code/README]]
+8. [[Development Intelligence/Deep Research - Ruined Season Project Audit]]
+
+## Project boundary
+Existing project material covers the waiting room/lobby, asymmetric multiplayer, The Forgotten Valley, The Hollow Forest, survivors, player-controlled threats, resources, inventory, crafting, shelter, objectives, combat, individual escape, match results, rewards, progression, monetization, UI/HUD, audio, animation, art and operations. The exact approved scope is controlled by the current specifications and owner-decision records.
+
+## Source code
+The canonical source is [[Games/Project 001 - Ruined Season/Source Code/README]]. Runtime code and prototypes are separate. External repositories are derived export/sync targets, not authorities over the vault. Imported code is a static snapshot until tests and runtime evidence are recorded.
+
+## Portfolio learning
+Ruined Season may contribute lessons to [[Development Intelligence/Transferability and Lessons Library]], but each lesson must have provenance and a transferability classification. Other games do not inherit Ruined Season mechanics, requirements, architecture or platform assumptions automatically.
+
+## Project registers
+- [[Games/Project 001 - Ruined Season/Adopted Shared Systems]]
+- [[Games/Project 001 - Ruined Season/Decisions and Risks]]
