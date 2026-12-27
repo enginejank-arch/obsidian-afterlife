@@ -746,3 +746,20 @@ The canonical owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb 
 - Mirror: 354/357 raw blob hashes differ; all 319 Markdown mirror pairs differ, and 35/38 SVG pairs differ. Semantic differences remain unclassified.
 - Owner register: 0 Pending / 64 Approved / 0 Rejected; OD-060–OD-062 approved and migrated.
 - Ruined Season source: 21 runtime modules bounded-reviewed; 36 prototypes remain not runtime integrated. P0 1v1, five-map, MatchPlace composition, persistence fencing and outcome/reward/return gaps remain. V1 is not release-ready.
+
+
+## Wave 133 — current vault inventory, owner state and consistency audit — 27 December 2026
+
+**Verified current `main` tree:** `f660cb6cf9d45f5cc36c4e169ac8c0c0fa9db4c0`; recursive tree complete (`truncated=false`). The tree contains **1,145 entries / 1,069 blobs**. Canonical root: **712 files** (605 Markdown, 3 CSV, 6 YAML, 3 JSON, 19 Luau, 38 Lua, 38 SVG). Preserved nested historical mirror: **357 files** (319 Markdown, 38 SVG). All 357 nested paths have root counterparts. The canonical root has 101 files under the Ruined Season Project 001 folder and 21 runtime Lua/Luau files under its source tree.
+
+The canonical root is the Obsidian vault representation and GitHub provides direct access to its tracked contents. The nested `obsidian-afterlife/` directory remains a non-authoritative historical mirror; do not bulk-rewrite or delete it. The inventory does not include untracked external files or application-local settings that are not stored in the vault repository.
+
+**Current owner state:** **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves the 1+1 start floor and scale-up; OD-061 establishes the Ruined Season Art Direction Bible; OD-062 establishes the split material authorities. Earlier wave counts are historical snapshots only.
+
+**Consistency findings requiring follow-through:**
+- Two current-facing records still carried the obsolete statement that Ruined Season art-direction approval was not established: the HUD design system and MapLoader contract. The HUD reference has now been corrected; MapLoader is included in this wave's contract reconciliation.
+- Several dated dashboard waves still describe OD-060/OD-061/OD-062 as pending. They remain historical chronology; this wave is the current status authority.
+- P0-A/P0-B/P0-D/P0-E/P0-K reconciliation notes and affected API contracts are being amended to reflect approved policy boundaries without promoting unspecified numeric values or implementation details.
+- Runtime source remains behind the approved two-player/scale-up and five-map design requirements. This documentation pass does not claim runtime implementation or testing.
+
+Migration record: [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]]. Current inventory and migration follow-through are recorded in this wave; full semantic link/anchor/attachment verification remains a separate audit gate.
