@@ -5,7 +5,7 @@ Audio implementation and prototype modules are stored in the canonical vault sou
 ## Prototype location
 - Audio prototypes: [[Games/Project 001 - Ruined Season/Source Code/prototypes/audio/README - Audio Prototype Index]]
 - Prototype catalog: [[Games/Project 001 - Ruined Season/Source Code/prototypes/catalog.json]]
-- Review: [[Audio/AFTERLIFE Audio Controller Prototype Review]]
+- Review: [[Audio/Ruined Season Audio Controller Prototype Review]]
 - Design authority: [[Audio/README - Audio Design]]
 
 **Boundary:** these modules remain prototypes, not Roblox runtime modules, unless explicitly reviewed, approved, integrated into the runtime tree and verified.
