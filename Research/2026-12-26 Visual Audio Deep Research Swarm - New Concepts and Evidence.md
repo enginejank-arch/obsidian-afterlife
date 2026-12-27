@@ -1,15 +1,15 @@
 # Visual + Audio Deep Research Swarm — New Concepts and Evidence
 
 **Date:** 26 December 2026  
-**Scope:** AFTERLIFE, Roblox cross-device asymmetric survival horror.  
+**Scope:** Ruined Season, Roblox cross-device asymmetric survival horror.  
 **Status:** Research synthesis and product recommendations only. No Studio execution, implementation, playtesting, deployment or owner approval is claimed.  
 **Research method:** Parallel workstreams for visual cognition/UI, environment/character art, audio/soundscape, retention/social behavior and product/measurement translation. Existing vault banks and ranked audits were reviewed to avoid inventing duplicate idea counts.
 
 ## Executive result
 
-The vault already has 1,000 visual ideas and 1,000 audio ideas, each individually ranked in AFTERLIFE-specific heuristic audits. This refresh does **not** create a redundant 1,000-item bank. It generates a focused set of additional treatments from new evidence and maps the strongest treatments into the existing 12 product packages (V-01–V-08, A-01–A-04).
+The vault already has 1,000 visual ideas and 1,000 audio ideas, each individually ranked in Ruined Season-specific heuristic audits. This refresh does **not** create a redundant 1,000-item bank. It generates a focused set of additional treatments from new evidence and maps the strongest treatments into the existing 12 product packages (V-01–V-08, A-01–A-04).
 
-**Highest-value conclusion:** AFTERLIFE should make every sensory detail do a job. Visuals should reveal identity, route, state and choice. Audio should communicate character, material, space and emotional phase without masking gameplay. Retention work should optimize first-session comprehension and reliable match completion before decorative expansion, then add progression and social return reasons.
+**Highest-value conclusion:** Ruined Season should make every sensory detail do a job. Visuals should reveal identity, route, state and choice. Audio should communicate character, material, space and emotional phase without masking gameplay. Retention work should optimize first-session comprehension and reliable match completion before decorative expansion, then add progression and social return reasons.
 
 ## Workstream 1 — Visual cognition, UI and visual appeal
 
@@ -98,15 +98,15 @@ The vault already has 1,000 visual ideas and 1,000 audio ideas, each individuall
   https://create.roblox.com/docs/production/analytics/retention
 - Roblox Experiments support controlled in-game and matchmaking A/B tests and track D1, D7, playtime and revenue metrics; custom metrics can explain why an aggregate metric moved or stayed flat.  
   https://create.roblox.com/docs/production/experiments
-- GameAnalytics' 2026 Roblox report analyzes 500+ games with at least 1M monthly active users during Aug 2025–July 2026. In that large-established-game sample, median game-level D1/D7/D30 retention was 10.3% / 1.6% / 0.5%. The sample is not representative of new/small games and is not an AFTERLIFE target.  
+- GameAnalytics' 2026 Roblox report analyzes 500+ games with at least 1M monthly active users during Aug 2025–July 2026. In that large-established-game sample, median game-level D1/D7/D30 retention was 10.3% / 1.6% / 0.5%. The sample is not representative of new/small games and is not an Ruined Season target.  
   https://www.gameanalytics.com/reports/2026-roblox-report
-- The same report shows median game-level session length of 9.8 minutes, p75 12.0 and p90 14.7. These are established-game reference values, not a mandate to lengthen AFTERLIFE matches.
+- The same report shows median game-level session length of 9.8 minutes, p75 12.0 and p90 14.7. These are established-game reference values, not a mandate to lengthen Ruined Season matches.
 - A 2025 ICIS study of a commercial online multiplayer game found that teaming with friends did not automatically improve engagement: coordination difficulty could reduce performance and subsequent gameplay. The practical implication is to make party coordination easy, not merely add a party button.  
   https://aisel.aisnet.org/icis2025/hti/hti/33/
-- A 2024 study using 42 days of logs, approximately six million matches and over 262,000 players found churn increased when players were matched against stronger opponents in a competitive game. It supports measuring fairness/perceived match quality, but the game context differs from AFTERLIFE.  
+- A 2024 study using 42 days of logs, approximately six million matches and over 262,000 players found churn increased when players were matched against stronger opponents in a competitive game. It supports measuring fairness/perceived match quality, but the game context differs from Ruined Season.  
   https://pmc.ncbi.nlm.nih.gov/articles/PMC10839887/
 
-### AFTERLIFE retention interpretation
+### Ruined Season retention interpretation
 
 **D1:** Sell the fantasy quickly, get players to a meaningful first action, explain role and objective, make the first match stable and understandable.  
 **D7:** Give players visible mastery, short/long goals, map/role variety and reasons to return with friends.  
@@ -170,10 +170,10 @@ All product packages must include:
 
 ## Evidence boundaries
 
-- Roblox documentation describes platform capabilities and recommendations; it does not prove a specific AFTERLIFE treatment will improve retention.
+- Roblox documentation describes platform capabilities and recommendations; it does not prove a specific Ruined Season treatment will improve retention.
 - The cited visual/audio/player-behavior studies have limited contexts and sample populations. Treat them as hypotheses and design constraints, not universal laws.
 - GameAnalytics' 2026 retention values are from a sample of large established titles (1M+ MAU), not a baseline for a new game.
-- No private AFTERLIFE telemetry, user testing, Studio performance captures or experiment results were supplied. Do not fabricate them.
+- No private Ruined Season telemetry, user testing, Studio performance captures or experiment results were supplied. Do not fabricate them.
 - Existing 1,000-entry banks and heuristic audits remain creative inventory and editorial prioritization, not measured preference.
 
 ## Source register
