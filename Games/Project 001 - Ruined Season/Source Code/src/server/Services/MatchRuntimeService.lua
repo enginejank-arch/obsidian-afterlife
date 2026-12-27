@@ -69,9 +69,10 @@ function MatchRuntimeService:_rejectRoster(message: string)
 end
 
 function MatchRuntimeService:_invalidatePreStartRoster(userId: number)
-	if self._started or self._destroyed or self._rosterInvalidated then return end
-	self._rosterInvalidated = true
+	if self._started or self._destroyed then return end
 	self._preStartRosterLoss[userId] = true
+	if self._rosterInvalidated then return end
+	self._rosterInvalidated = true
 	self:_log("PreStartRosterInvalidated", tostring(userId))
 	if self._matchRecord ~= nil then
 		self.RosterInvalidated:Fire(self._matchRecord.MatchId, userId, "PreStartRosterLoss")
@@ -98,6 +99,15 @@ function MatchRuntimeService:_tryStart()
 			else
 				self._initialized = true
 			end
+		end
+
+		if self._rosterInvalidated then
+			if self._initialized then
+				pcall(function() self._matchService:Destroy() end)
+				self._initialized = false
+			end
+			self._starting = false
+			return
 		end
 
 		if self._initialized then
