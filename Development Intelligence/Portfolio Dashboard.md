@@ -304,3 +304,10 @@ This scan checks path resolution for wiki-links, embeds and local Markdown links
 - Canonical executable source is inside the Obsidian vault under [[Games/Project 001 - Ruined Season/Source Code/README]]. The former enginejank-arch/Afterlife repository is historical import provenance / derived export only.
 - Latest migration-register inventory: 1,015 tracked paths / 879 Markdown / 76 SVG / 60 other, including the preserved 357-path nested mirror. A fresh independent recursive inventory and full root link/embed scan remain open.
 - The 59 owner decisions remain pending. No runtime, Studio, test, playtest or release readiness is implied.
+
+
+## Latest repository inventory — 2026-12-26
+
+Fresh recursive tree at pre-ledger head `2636e25cd056fae8374cdc1436a7d27d259307cb`: 1,016 blob files total; 659 root-level files and 357 nested mirror files. All 357 nested paths have root counterparts; 3 exact raw blob matches and 354 raw-different pairs. The complete path/size/blob-hash inventory is [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]].
+
+**Interpretation:** path/hash inventory is complete; normalized/content disposition is not. Do not infer semantic divergence from raw hashes alone, and do not bulk-overwrite or delete. The nested mirror remains preserved and non-authoritative. Live Obsidian settings, ignored/untracked attachments, canvases and local-only files remain unverified.
