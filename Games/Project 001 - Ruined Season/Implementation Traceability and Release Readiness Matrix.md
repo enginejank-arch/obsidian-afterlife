@@ -1,0 +1,97 @@
+# Ruined Season — Implementation Traceability and Release Readiness Matrix
+
+**Project:** 001 — Ruined Season  
+**Scope:** current vault-canonical source snapshot and its matching contracts/design indexes  
+**Review date:** 2026-12-26  
+**Status:** Static evidence only. This is not an owner-approved specification, test report or release certification.
+
+## Truth labels
+- **Present:** source or written specification exists in the vault.
+- **Partial:** some modules exist but full end-to-end behavior or dependencies are missing.
+- **Missing:** no runtime implementation exists in the reviewed `src/` tree.
+- **Blocked:** implementation requires an owner decision, external configuration, authored content or another upstream gate.
+- **Not verified:** no automated test, Studio run or runtime evidence was available.
+
+A document, prototype or code file does not prove integration. A source module does not prove the feature works in Roblox Studio.
+
+## Runtime implementation matrix
+
+| Domain | Vault source evidence | Current status | Main gap / next proof |
+|---|---|---|---|
+| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua` | Present; server-side in-memory lobby service | Test create/join/leave/invite/host migration/readiness/capacity/shutdown and owner-approved timing/readiness values |
+| Waiting-room client boundary | `WaitingRoomServer.lua`, `WaitingRoomBootstrap.server.lua` | Present; action allowlist, schema checks, rate limiting and server-side delegation | Client UI/remotes are not integrated; exercise all negative authorization/rate-limit cases |
+| Map voting | `MapVoteService.lua` | Present; server-side vote membership and finalization | Add immutable VoteId/generation so stale delayed finalizers cannot affect a later vote; decide no-vote behavior and test tie/disconnect paths |
+| Match transfer backend | `MatchBackend.lua`, `MatchCoordinator.lua` | Partial; durable record, reserved-server routing and retry foundations exist | MatchBackend directly owns DataStore although MatchRecordRepository contract proposes a separate writer; decide owner and test ambiguous writes, duplicate callbacks and restart recovery |
+| Match arrival admission | `MatchArrivalService.lua` | Present as a service; verifies source and durable roster context | MatchPlace composition is incomplete; test source spoofing, wrong reserved server, missing/late roster members and datastore outage |
+| MatchPlace runtime composition | `MatchPlaceBootstrap.server.lua`, `MatchRuntimeService.lua`, `MatchService.lua` | Critical partial | MatchPlace bootstrap does not construct or start MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService, RewardService or DisconnectPolicy; build and test the complete composition root |
+| Player profiles and leases | `PlayerDataService.lua`, `PlayerProfileSessionService.lua` | Partial; load/renew/release and UpdateAsync profile mutation exist | Lease is JobId-scoped, not per-acquisition fenced; no per-user operation queue spans writes/retries/cache publication; test overlap, same-job reacquisition, stale release and shutdown |
+| Role fairness | `RoleHistoryStore.lua`, `RoleService.lua` | Present as modules; persistent role history and assignment logic exist | Verify atomic fairness under concurrent servers, idempotent match commits and disconnect/rejoin policy |
+| Map loading | `MapLoader.lua` | Partial; server-owned templates are validated and cloned | No authored runtime map templates/assets/manifests in the reviewed source baseline; build `RuinedSeasonMaps`, migrate any old `AfterlifeMaps` asset folder and validate required children |
+| Objective graph/progress | `ObjectiveService.lua` | Partial; objective dependencies, cycle checks and bounded interaction IDs exist | Trusted world-interaction adapter is missing; validate distance, object identity, prompt ownership, line-of-sight, rate, role and roster before progress updates |
+| Inventory/resources/crafting/shelter | No runtime modules in `src/` | Missing | Implement atomic server-owned transactions and contracts before wiring content and UI |
+| Combat/survivor state/threat abilities/escape | No complete runtime modules in `src/` | Missing | Reconcile role-specific abilities, counterplay, damage, downed/revive, individual escape and match outcomes before integration |
+| Match results and durable rewards | `RewardService.lua`, profile reward transaction code | Partial | RewardPolicy and full outcome/return composition are absent; online-session-only grant path does not provide durable disconnected-player delivery; implement immutable results and recoverable per-player grants |
+| Monetization receipts | `MonetizationService.lua`, `MonetizationCatalog.lua` | Partial | Receipt path and profile PurchaseId record exist; catalog is intentionally empty; real IDs, grants, concurrency, offline rejoin and cross-place receipt delivery need approval/testing |
+| Client/shared runtime | No production `src/client` or `src/shared` tree | Missing | Define stable remote protocol/state snapshots and accessibility rules, then add production client modules; current UI modules are prototypes |
+| Audio and UI experiments | 28 audio and 8 UI prototype modules under `prototypes/` | Prototype only | Review dependencies, event wiring, performance/accessibility and asset licensing; do not count as runtime implementation |
+| Analytics and live operations | Research and instrumentation specifications in vault | Design/research only | Implement first-party events, cohort definitions, incident/rollback/privacy/operations procedures and verify in a live test environment |
+
+## Critical architecture findings
+
+### 1. MatchPlace is not composed end-to-end
+The MatchPlace bootstrap currently creates backend, profile, monetization and arrival services. It does not create the match gameplay dependency graph. The existing MatchRuntimeService requires MatchArrivalService, ProfileSessionService and MatchService, but is not wired into the bootstrap. As a result, durable arrival admission and profile load do not demonstrate that the match is initialized or started.
+
+**Required gate:** write a complete composition diagram and constructor table; wire the exact dependency graph; add bounded startup, player departure, shutdown and recovery behavior; then test a full reserved-server match.
+
+### 2. Persistence ownership and lease fencing remain critical
+MatchBackend opens `AFTERLIFE_MatchTransfers_v1` directly and uses `L_<LobbyId>` keys. The MatchRecordRepository contract proposes a separate single writer, but that module is absent from source. PlayerDataService's lease uses JobId and expiry without a per-acquisition fence. These are separate ownership problems and must not be fixed by introducing two writers or a partially compatible schema.
+
+**Required gate:** owner decision on repository ownership; preserve current schemas/keys during any extraction; design per-acquisition lease fencing and per-user serialized mutation; prove recovery after ambiguous writes and server overlap.
+
+### 3. Reward delivery must survive disconnects
+RewardService delegates reward math to an injected RewardPolicy, which is appropriate, but no approved RewardPolicy is present in runtime. GrantRewardTransaction requires a loaded owned profile session. A player who leaves before grant completion therefore needs a durable result/grant record and a recovery path independent of an active profile session.
+
+**Required gate:** immutable match result; one durable per-player grant intent; payload fingerprint/idempotency; retry/acknowledgement/retention semantics; tests for disconnect, rejoin, duplicate processing and shutdown.
+
+### 4. Map voting needs operation identity
+MapVoteService stores one vote state per LobbyId; WaitingRoomServer schedules delayed finalization by LobbyId. A stale timer can act on a newer vote state for the same lobby.
+
+**Required gate:** generate immutable VoteId or generation; include it in scheduled finalization and compare against the currently active vote before state mutation.
+
+### 5. Game content and client experience are not present in runtime source
+MapLoader expects authored templates with survivor spawns, threat spawn, objective definitions, resource spawns and shelter zones. No authored runtime maps/assets are present in the source snapshot. The 36 prototype modules comprise audio and client UI experiments; they are not production client/shared source.
+
+**Required gate:** author and validate maps/manifests; define trusted interaction adapters and full gameplay state; implement client protocol/UI; perform mobile and network testing.
+
+## Release blockers confirmed in the reviewed baseline
+
+1. MatchPlace runtime composition is incomplete.
+2. LobbyPlaceId and MatchPlaceId remain zero sentinels.
+3. No authored runtime map templates/assets are present.
+4. Inventory, resource, crafting and shelter runtime services are absent.
+5. Threat abilities, combat, survivor-state and escape implementation are incomplete/missing.
+6. Match result, reward and return lifecycle is incomplete; RewardPolicy/DisconnectPolicy are missing or unapproved.
+7. Production client/shared runtime is absent.
+8. Monetization catalog has no approved real product/pass identifiers or grants.
+9. No automated test suite or recorded Roblox Studio/runtime/playtest evidence is present.
+
+## Required verification ladder
+
+1. **Static validation:** parse project/catalog JSON; validate every required module path and constructor dependency; run Luau lint/type checks where available.
+2. **Unit/service tests:** test pure policies and every service's invariants using fake dependencies.
+3. **Integration tests:** test lobby → transfer → reserved server → admission → profile → match start → outcome → result/reward → return.
+4. **Fault injection:** datastore throttling/ambiguous writes, duplicate events, player disconnect, partial roster, teleport failure, server shutdown, stale callbacks and profile lease overlap.
+5. **Roblox Studio verification:** two-place published/test experience with secure teleport settings and isolated test data.
+6. **Multiplayer playtest:** role fairness, counterplay, readability, onboarding, completion, device/network matrix.
+7. **Release approval:** real PlaceIds, content, monetization catalogue, analytics/privacy/operations, rollback and explicit owner approval.
+
+## Related authority
+- [[Games/Project 001 - Ruined Season/README - Project 001]]
+- [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
+- [[Games/Project 001 - Ruined Season/Decisions and Risks]]
+- [[Games/Project 001 - Ruined Season/Source Code/README]]
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]]
+- [[Development Intelligence/Portfolio Decision Ledger]]
+- [[Development Intelligence/Transferability and Lessons Library]]
+- [[Architecture/Portfolio Organization and Migration Workboard]]
+
