@@ -28,12 +28,12 @@ The five-map documents must not be used to imply the current game can already lo
 ### P0.1 Lobby, match admission and role context
 - Revise LobbyPolicy MIN_PLAYERS/ValidateCapacity and LobbyService CanStart/StartLobby so one Survivor + one human controller is a valid minimum start, subject to the approved readiness policy.
 - Revise MultiplayerConfig validation, map-vote allowlist, MatchCoordinator transfer roster, MatchArrivalService admission, MatchService/RoleService assignment and MatchRuntime startup so they accept one participant in each role without waiting for another Survivor or controller.
-- Preserve a configurable larger population envelope only after OD-060 owner approval; do not silently retain legacy minimum 8 or infer a maximum.
+- OD-060 now approves scale-up beyond the two-player minimum. Implement a configurable larger population envelope, but do not infer an exact maximum, Survivor/controller ratio or additional human-controller count from legacy 8–12 constants.
 - Define match participant schema with exactly one Survivor and one player-controlled controller as the minimum valid configuration.
 - Validate roles and match policy at lobby readiness, transfer, destination admission and MatchRuntime start.
 - Do not wait for a second Survivor or controller.
 - Do not substitute AI for a disconnected human controller unless a future owner decision explicitly adds it.
-- Keep larger roster support configurable but unresolved; do not bake an assumed maximum into MapLoader or catalog.
+- Keep larger roster support configurable; the scale-up direction is approved, while the exact maximum, role ratio and additional-controller policy remain unresolved parameters. Do not bake an assumed maximum into MapLoader or catalog.
 - For Disaster Controller, define role data/control permissions independently from a physical monster character.
 
 ### P0.2 Objective graph and solo semantics
@@ -182,3 +182,8 @@ Revalidated the source-level P0 admission and five-map blockers:
 - ObjectiveService.lua:119 — two-map objective validation.
 
 This is a coordinated P0 source/contract migration, not a one-constant fix. No code or tests were changed.
+
+
+## OD-060 scale-up requirement — 27 December 2026
+
+The owner approved the requirement that every map support a match start with exactly one Survivor and one human-controlled Threat Controller, and that matches scale up to support more players. This is now a runtime integration requirement, not an unapproved future option. The exact maximum population, Survivor/controller ratio, additional human Threat Controller support and scaling/balance curve remain TBD. The existing 8–12 minimum is not approved and must not block the two-player floor. No AI takeover or multi-threat requirement is implied.
