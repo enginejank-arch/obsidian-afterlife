@@ -141,6 +141,8 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 		local part = marker(protected, volumeId, position, Vector3.new(42, 14, 42), Color3.fromRGB(80, 160, 255))
 		part.Transparency = 1
 	end
+	local extractionProtection = marker(protected, "EXTRACTION_PROTECTION_VOLUME", Vector3.new(175, 5, 92), Vector3.new(42, 14, 42), Color3.fromRGB(80, 160, 255))
+	extractionProtection.Transparency = 1
 
 	local extraction = folder(model, "ExtractionMarkers")
 	marker(extraction, manifest.ExtractionMarkerId, Vector3.new(175, 4, 92), Vector3.new(12, 2, 12), Color3.fromRGB(255, 220, 90))
