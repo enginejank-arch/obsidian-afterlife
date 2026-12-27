@@ -15,9 +15,10 @@
 ## 2. Migration inventory
 
 - 107 clearly game-scoped canonical records were moved to **Ruined Season** filenames and had their current-facing project-name references updated.
-- 24 reusable/general research and vault-intelligence records were moved to **Pure Obsidian Vault Intelligence Memory** filenames.
-- Each of the 133 former file paths remains as a lightweight Obsidian compatibility stub pointing to its canonical renamed file.
+- 28 reusable/general research and vault-intelligence records were moved to **Pure Obsidian Vault Intelligence Memory** filenames.
+- Each of the 135 former file paths remains as a lightweight Obsidian compatibility stub pointing to its canonical renamed file.
 - Current portfolio, research, shared-systems and product navigation pages were updated to the new naming model.
+- Two vault-governance records were additionally moved into Pure Obsidian Vault Intelligence Memory: the canonicalization/lifecycle register and the dated vault index-coverage/integrity audit. Their former root paths remain compatibility stubs.
 - The legacy duplicate `00_-_Vault_Home.md` now points to the canonical `00 - Vault Home.md`.
 
 ## 3. Preserved historical and compatibility references
@@ -37,6 +38,7 @@ The following are intentional and must not be changed by a blind replacement:
 
 - `Art/AFTERLIFE Shared Material Surface and Damage-State Library.md` combines reusable material standards with Forgotten Valley/Hollow Forest-specific palettes. Its category is mixed, so its old path/title is retained pending a clear owner classification.
 - `Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan.md` is an earlier provenance synthesis, not the active measurement authority; retained.
+- `2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation.md` and its underscore-named duplicate are mixed source/vault checkpoints, so their category remains ambiguous and they are preserved unchanged.
 - `Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard.md` and `Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation.md` are existing compatibility redirects; retained.
 - `Design/Client/Implementation/AFTERLIFEClientUI/README.md` is a historical source-pack handoff. It does not identify a live module or authorize a runtime rename; retained.
 - Root-level AFTERLIFE alias/snapshot files and old project landing/index files remain historical compatibility entries.
@@ -49,19 +51,21 @@ This migration changes documentation and canonical vault paths only. Existing ow
 
 ## 6. Validation record
 
-**Validated tree:** `44d2fd42f6f5212e9da9b24ac0f52dbe5cbf7a30`. **Committed to main:** `8593b79172a3b68212a5b0df5fdddd40d5f5f0a0`.
+**Latest migration content commit:** [`a20b3ca1590462dfd8a46906c6bbf588e1a594c2`](https://github.com/enginejank-arch/obsidian-afterlife/commit/a20b3ca1590462dfd8a46906c6bbf588e1a594c2). **Validated tree after the two governance-record moves:** `d548736a32f759200ab44efe8b1e295c4d01c840`.
 
-- Reconciled **133** old-path/new-path pairs: **107 Ruined Season** and **26 Pure Obsidian Vault Intelligence Memory**. Every old path and every canonical destination exists in the staged tree.
+- Reconciled **135** old-path/new-path pairs: **107 Ruined Season** and **28 Pure Obsidian Vault Intelligence Memory**. Every old path and every canonical destination exists in the staged tree.
 - The previous paths are retained as compatibility stubs, each pointing to its canonical destination. No renamed source note was deleted.
+- The two additional vault-governance migrations are also verified: both old paths and both new paths exist; old paths are stubs pointing to the current canonical documents.
 - Revalidated the final 14 Architecture destinations and their headings; no repository-slug or former-title corruption was found.
 - Compared all **69** files under `Games/Project 001 - Ruined Season/Source Code/` against the pre-migration main tree: **0 path additions, 0 removals, 0 blob changes**.
 - Parsed `default.project.json`, `match.project.json`, and `prototypes/catalog.json`: all three are valid JSON.
 - The content-only source boundary means no Luau runtime behavior changed. No Roblox Studio, runtime, multiplayer session, or live playtest was run. A Studio build was not available through this repository-only workflow.
-- Path-level compatibility was verified for every migrated pair. This is not a claim of a complete semantic review of every remaining historical note or a full backlink audit of every root document.
+- Final repository inventory: **1,015 tracked paths** (879 Markdown, 76 SVG, 60 other), including the unchanged 357-file nested mirror.
+- Path-level compatibility was verified for all 135 migrated pairs. This is not a claim of a complete semantic review of every remaining historical note or a full backlink audit of every root document.
 
 ## 7. Remaining review items
 
 - `Art/AFTERLIFE Shared Material Surface and Damage-State Library.md` remains unchanged because it mixes cross-project reusable material standards with Ruined Season-specific map palettes. Assign its ownership explicitly before renaming.
-- Root-level legacy title aliases, the former `Games/Project 001 - AFTERLIFE/` path, `Research/Legacy Source Archive/` notes 49–100, the nested 357-file mirror, old prototype import paths and the dated prior instrumentation synthesis remain intentional historical/provenance material.
+- Root-level legacy title aliases and underscore-era snapshots, the former `Games/Project 001 - AFTERLIFE/` path, `Research/Legacy Source Archive/` notes 49–100, the nested 357-file mirror, old prototype import paths and the dated prior instrumentation synthesis remain intentional historical/provenance material.
 - `AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1`, `AFTERLIFE_MatchTransfers_v1`, and the `AfterlifeMaps` Studio fallback remain compatibility identifiers. Renaming them would require a separate data/asset migration, not a terminology-only pass.
 - The historical source repository `enginejank-arch/Afterlife` and the sync repository slug `enginejank-arch/obsidian-afterlife` remain unchanged.
