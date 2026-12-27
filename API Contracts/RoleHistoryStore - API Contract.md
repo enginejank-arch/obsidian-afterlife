@@ -1,7 +1,7 @@
 # Ruined Season — RoleHistoryStore API Contract
 
 **Version:** 1.0  
-**Status:** Proposed contract aligned to committed source; owner approval pending  
+**Status:** Population scope approved under OD-060/064; fairness ranking, tie-break and tombstone retention parameters remain unspecified; implementation and MatchPlace integration pending  
 **System:** Cross-Server Threat Role Fairness / Compare-and-Commit History  
 **Execution boundary:** Contract/design only. No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
@@ -177,7 +177,7 @@ No retention period is selected here.
 - [x] Dedicated role-history store distinguished from PlayerDataService profile.
 - [x] Cross-key compare-and-commit and retry semantics documented.
 - [x] Match selection tombstone cleanup risk recorded.
-- [ ] Owner approval of fairness and retention policies.
+- [ ] Finalize fairness ranking/tie-break and tombstone retention parameters; do not remove match idempotency tombstones without an explicit retention rule.
 - [ ] RoleService/MatchPlaceBootstrap contracts reconciled.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
