@@ -137,3 +137,8 @@ The current RoleService source already selects one Threat from the full final ro
 ## OD-066 capacity separation update — 27 December 2026
 
 MultiplayerConfig now has separate 1–24 lobby capacity and 2–12 provisional match roster fields. LobbyPolicy validates 1–24 social groups, permits a solo to queue, requires at least two to start, and rejects match starts above the provisional 12-player maximum. LobbyService accepts 1–24 group snapshots for queueing but refuses to lock a group larger than current match capacity; MatchmakingAllocator defers it intact. This is not an approval of a permanent 12-player match maximum.
+
+
+## OD-066 capacity reconciliation — 27 December 2026
+
+The source now distinguishes social waiting-room capacity (1–24, owner-approved) from match roster capacity (minimum 2, maximum 12 provisional). LobbyService can create and queue a 1–24 player social group. CanStart still requires 2 and rejects above the provisional match ceiling. LockQueuedGroup refuses oversized groups; MatchmakingAllocator defers them intact. This does not approve a permanent 12-player match maximum. Global queue/outbox and MatchPlace runtime remain incomplete.
