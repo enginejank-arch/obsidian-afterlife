@@ -170,3 +170,15 @@ The six generated/current audio and visual idea banks each contain exactly 1,000
 ## Research path inventory and compatibility-stub verification — 2026-12-26
 
 The current root tree contains 151 Markdown paths directly under Research/ (excluding Legacy Source Archive): 96 substantive research documents and 55 former-title compatibility stubs. All 55 stubs were independently fetched and each points to an existing canonical destination. Two are the R-018 and R-059 entries in the active 98-path disposition corpus (96 substantive + 2 stubs); the other 53 are migration compatibility aliases, not additional active research documents. The separate Legacy Source Archive contains 54 Markdown files (52 preserved historical notes plus archive navigation/disposition records). Preserve these layers distinctly. The older AFTERLIFE Player Retention Data and Instrumentation Plan is substantive historical provenance, not a stub; its current successor is the Ruined Season Player Retention Evidence Atlas and Measurement Plan.
+
+
+## Research corpus wiki-link integrity pass — 2026-12-26
+
+The complete current Research root corpus and its historical archive have now received a document-level wiki-link scan:
+
+- **96/96 substantive root Research documents** scanned; missing and ambiguous targets found during the pass were corrected and affected files re-fetched.
+- **55/55 former-title compatibility stubs** independently fetched and verified to point to existing canonical destinations.
+- **54/54 Legacy Source Archive Markdown files** scanned; zero missing or ambiguous wiki-link targets.
+- The current root Research folder therefore contains 151 Markdown paths (96 substantive + 55 compatibility stubs); the separate historical archive contains 54 Markdown files (52 source notes plus two archive index/disposition documents).
+
+This closes wiki-link resolution for the Research domain only. It does not establish Markdown local-link, external URL, embed, attachment, citation freshness, semantic claim, metadata, or live Obsidian sync completeness. Preserve the 52-note historical archive as provenance; do not silently promote its old proposals to current requirements.
