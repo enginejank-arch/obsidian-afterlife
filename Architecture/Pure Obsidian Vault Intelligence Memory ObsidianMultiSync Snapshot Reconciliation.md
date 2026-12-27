@@ -240,3 +240,12 @@ A complete recursive tree inspection at pre-ledger main head `2636e25cd056fae837
 The full 357-row path, file-type, byte-size and abbreviated blob-SHA inventory is [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]]. This establishes exact path coverage and raw-hash status only. It does not classify the 354 differences as line-ending-only or substantive. Earlier samples are mixed, so every differing pair remains pending normalized comparison and content disposition. Preserve all files; no copy, overwrite, move, archive or deletion was performed.
 
 The inventory file was committed to main at `68c3c673d6d7288ccb9da197f2374581c5d861a8`. Remaining: normalized pairwise comparison; rescue unique nested content with provenance; root-wide links/embeds/aliases/frontmatter/asset checks; and live Obsidian inventory where accessible.
+
+
+## 20. Latest complete repository tree and mirror status — 27 December 2026
+
+At main 2bd36169b98af6bc4a0706d5791c6e184abb34c0 the recursive tree was complete (truncated=false): 1,136 entries / 1,061 blobs. Canonical root 704 files / 598 Markdown; nested mirror 357 files / 319 Markdown; 917 Markdown total. All 357 nested relative paths have canonical-root counterparts. Three pairs are byte-identical and 354 have different raw blob hashes.
+
+The 354 raw differences are **not** proof of semantic divergence. Differences may be caused by line endings, BOM, whitespace, metadata or substantive edits. The separate 123 changed / 234 unchanged count in the earlier root-side snapshot measures changes since the 26 December comparison baseline; it is not the same as the 354 raw hash mismatch count. A full normalized comparison of all pairs remains open. Preserve the nested mirror and root files until normalized text, binary attachment, backlink, alias, ignored-file and local-vault dependencies are checked.
+
+Current per-file review artifacts: [[Architecture/2026-12-27 Vault Tracked File Inventory]], [[Architecture/2026-12-27 Markdown Disposition Ledger]], [[Architecture/2026-12-27 Non-Markdown Disposition Ledger]]. These are repository snapshots and ledgers, not live Obsidian sync verification.
