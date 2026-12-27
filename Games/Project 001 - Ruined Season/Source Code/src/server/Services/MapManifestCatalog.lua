@@ -34,6 +34,7 @@ local function manifest(data: any)
 	data.ShelterRegionSetVersion = nil
 	data.ThreatAbilityCatalogVersion = nil
 	data.AccessibilityProfileVersion = nil
+	data.MatchConfigVersion = nil
 	return table.freeze(data)
 end
 
