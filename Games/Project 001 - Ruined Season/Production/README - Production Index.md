@@ -15,6 +15,11 @@
 | Products and generated asset specifications | [[Products/README - Products]] | Candidate briefs and generated packs remain proposals until owner approval and artifact verification. |
 | Code and production tools | [[Games/Project 001 - Ruined Season/Source Code/README]] | Canonical executable source, prototypes, project mappings and provenance. |
 
+## V1 map production and greybox entry points
+- [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] — five-map authoring standard and map-specific design specifications.
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] — proposed map-by-map greybox and minimum-roster validation plan.
+- [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] — ordered source, contract, content, client and validation work packages.
+
 ## Production lifecycle
 
 Every production artifact must be tracked through truthful stages:
