@@ -9,7 +9,7 @@ local MapCatalog = {}
 local DEFINITIONS = table.freeze({
 	HollowForest = table.freeze({
 		MapId = "HollowForest",
-		DisplayName = "Hollow Forest",
+		DisplayName = "The Hollow Forest",
 		Pillar = "Monster",
 		ThreatRole = "Warden",
 		ControllerMode = "EmbodiedHunter",
@@ -18,7 +18,7 @@ local DEFINITIONS = table.freeze({
 	}),
 	ForgottenValley = table.freeze({
 		MapId = "ForgottenValley",
-		DisplayName = "Forgotten Valley",
+		DisplayName = "The Forgotten Valley",
 		Pillar = "Disaster",
 		ThreatRole = "Tempest",
 		ControllerMode = "EnvironmentController",
