@@ -112,7 +112,7 @@ The Project 001 register lists the following as **canonical decisions to carry f
 
 ### Explicitly superseded draft, not an owner-denial record
 
-The 5–9 player proposal and the 8–12 / exactly-one-threat proposal are both preserved historical alternatives. The current Game Design README and Portfolio Dashboard explicitly leave match size, team/role structure and threat count unresolved. The older 5–9 proposal is not superseded by an approved 8–12 decision, and the 8–12 / one-threat proposal is not current approved scope. OD-060 records the owner decision as Pending. Neither option is relabelled “owner denied” because no explicit owner-denial event or rationale was found.
+The 5–9 player proposal and the 8–12 / exactly-one-threat proposal remain preserved historical alternatives. OD-064 now approves a different requirement: every V1 map must support one Survivor plus one human controller. OD-060 remains Pending only for the larger population envelope, role distribution beyond the minimum and any additional simultaneous controller count. The 5–9 and 8–12 proposals are not relabelled “owner denied” because no explicit owner-denial event or rationale was recorded.
 
 ### Pending owner decisions
 
@@ -139,7 +139,7 @@ Project 001's shared-system register lists SH-001 through SH-003 as inherited po
 
 ## Project 001 decision-status amendment — 27 December 2026
 
-The previous summary incorrectly described the 5–9 proposal as superseded by an approved 8–12 / exactly-one-threat baseline. Current Project 001 authorities leave both proposals unresolved; OD-060 records the match-structure decision as Pending. The current owner register contains 62 Pending / 0 Approved / 0 Rejected. This correction preserves both historical proposals and does not select a format.
+The previous summary incorrectly described the 5–9 proposal as superseded by an approved 8–12 / exactly-one-threat baseline. At that review point OD-060 was Pending and neither proposal was approved. On 27 December 2026, OD-063 and OD-064 subsequently approved the five-map/two-pillar content scope and one Survivor + one human controller as the minimum supported match start. OD-060 remains Pending for population sizes/ratios beyond that minimum. The current owner register contains 62 Pending / 2 Approved / 0 Rejected.
 
 
 ### OD-063 / OD-064 — Project 001 V1 scope update (27 December 2026)
