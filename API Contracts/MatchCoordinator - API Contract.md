@@ -564,3 +564,8 @@ The current source does not return Partial from ReconcileTransfer, despite the e
 Current source runs bounded start and transfer watchers. On watcher exhaustion it logs and clears local watcher state; no durable escalation or startup recovery scan is implemented. RetryLimitReached is treated as resolved, potentially leaving LobbyService in Transferring without a terminal completion/abort. Coordinator Destroy clears local prepared/snapshot/watcher caches while preserving backend records. A replacement coordinator has no source-established pending-record enumeration/recovery path. A NotLaunched status without local prepared cache can stop the watcher rather than reconstructing the prepared match. Watcher cleanup uses operation keys but lacks per-watcher generation fencing.
 
 Target contract must define durable recovery ownership, server-restart enumeration, terminal partial-transfer policy, and operator escalation. Do not claim bounded watchers provide durable recovery.
+
+
+## Owner-approved transfer coordination policy — OD-001, OD-004–OD-007 — 27 December 2026
+
+MatchCoordinator uses MatchBackend as its only public transfer-persistence boundary and never writes MatchRecordRepository directly. LaunchUnknown cannot trigger automatic duplicate group relaunch. The exact intended roster is preserved; missing arrival is not definitive failure; only a player with exact current PlayerTransferAttemptId and definitive retry-eligible failure may be retried; unresolved records survive for reconciliation. Coordinator restart/recovery and exact tuple/source conformance remain implementation-preparation gaps, not newly pending owner decisions.
