@@ -83,6 +83,7 @@ Use [[Ruined Season - Vault Canonicalization and Document Lifecycle Register]] f
 - [[2026-12-26 Ruined Season Vault Index Coverage and Integrity Audit]] — latest tracked-file inventory, index coverage and outstanding integrity work. Do not silently promote Project 001 assumptions into portfolio-wide rules.
 
 - [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] — live workstreams, coverage gates, blockers and completion criteria for the full vault.
+- [[Architecture/2026-12-26 Ruined Season Vault Integrity Review Wave 13]] — latest authority correction, migration inventory and remaining integrity gates.
 
 ### Vault-first execution rule
 The Obsidian vault is the single source of truth and the deliverable. Use the official Ruined Season identity and Development Intelligence policy for all future filing and task work. Follow [[Always follow this rule no matter what]] before every substantial task. The owner has confirmed the root-level vault representation on the designated GitHub vault repository/branch as the current working surface; a successful update to that correct repository/branch is accepted as proof that the configured synchronization path worked. GitHub is the synchronization/version-control channel, not a competing authority. Separately report any local-only Obsidian content, ignored attachments, canvases, plugin settings or .obsidian configuration that was not visible in the tracked vault tree.
