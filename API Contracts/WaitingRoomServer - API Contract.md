@@ -484,7 +484,7 @@ Ruined Season — Multiplayer Foundation
 
 ## MapVoteService/ProfileSession source dependency reconciliation — proposed revision 1.2
 
-**Status:** Proposed; owner approval pending.
+**Status:** Static source dependency reconciliation; current constructor requirements are confirmed, contract/bootstrap alignment remains open.
 
 Current WaitingRoomServer.new requires MapVoteService and ProfileSessionService in addition to Players, ReplicatedStorage, LobbyService and MatchCoordinator. The contract dependency list must include both.
 
