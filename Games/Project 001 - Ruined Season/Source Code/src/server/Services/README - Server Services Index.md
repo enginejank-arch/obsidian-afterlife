@@ -5,8 +5,8 @@
 
 | Module | Primary responsibility |
 |---|---|
-| LobbyPolicy.lua | Lobby capacity, privacy, settings and start validation |
-| LobbyService.lua | In-memory lobby membership, invitations, readiness and state transitions |
+| LobbyPolicy.lua | Lobby capacity, privacy, settings, solo queue eligibility and match-start validation |
+| LobbyService.lua | In-memory lobby membership, invitations, readiness, explicit queue state and revision-fenced local group reservation |
 | MapLoader.lua | Server-owned map template loading and cleanup |
 | MapVoteService.lua | Server-authoritative map votes and tie resolution |
 | MatchArrivalService.lua | V1/V2 admission against durable transfer records and reserved-server identity |
@@ -26,7 +26,7 @@
 | RewardService.lua | Match reward orchestration using injected RewardPolicy |
 | RoleHistoryStore.lua | Persistent per-user role history and idempotent selection |
 | RoleService.lua | Fair threat assignment and role snapshots |
-| WaitingRoomServer.lua | Strict client request adapter, rate limits and notifications |
+| WaitingRoomServer.lua | Strict client request adapter, queue/unqueue actions, rate limits and notifications |
 
 ## Ownership warning
 The table is a navigation aid, not an approval map. See [[API Contracts/README - API Contracts]], [[Architecture/README - Architecture]] and [[Development Intelligence/Deep Research - Ruined Season Project Audit]] for contracts, gaps and current design status.
