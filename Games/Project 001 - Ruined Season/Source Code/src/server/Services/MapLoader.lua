@@ -1,7 +1,8 @@
 --!strict
 -- RUINED_SEASON | MapLoader
--- Clones server-authored map templates and validates the correct controller
--- contract for embodied hunters versus environment-only disaster controllers.
+-- Loads only version-pinned, runtime-ready map packages. Monster maps require
+-- an embodied hunter start marker; disaster maps require a controller anchor
+-- and server-authored hazard regions, never a monster ThreatSpawn.
 
 local MapCatalog = require(script.Parent.MapCatalog)
 local MapManifestCatalog = require(script.Parent.MapManifestCatalog)
@@ -26,6 +27,12 @@ end
 local function findFolder(parent: Instance, name: string): Folder?
 	local child = parent:FindFirstChild(name)
 	if child ~= nil and child:IsA("Folder") then return child end
+	return nil
+end
+
+local function findNamedPart(folder: Folder, markerId: string): BasePart?
+	local marker = folder:FindFirstChild(markerId)
+	if marker ~= nil and marker:IsA("BasePart") then return marker end
 	return nil
 end
 
@@ -85,29 +92,47 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	local objectiveDefinitions = findFolder(template, "ObjectiveDefinitions")
 	local resourceSpawns = findFolder(template, "ResourceSpawns")
 	local shelterZones = findFolder(template, "ShelterZones")
-	if survivorSpawns == nil or countBaseParts(survivorSpawns) < 1
-		or objectiveDefinitions == nil or resourceSpawns == nil or shelterZones == nil then
+	local protectedVolumes = findFolder(template, "ProtectedVolumes")
+	local extractionMarkers = findFolder(template, "ExtractionMarkers")
+	if survivorSpawns == nil or objectiveDefinitions == nil or resourceSpawns == nil
+		or shelterZones == nil or protectedVolumes == nil or extractionMarkers == nil
+		or countBaseParts(survivorSpawns) < 1 then
 		return false, nil, "InvalidMapTemplate"
 	end
 
+	for _, markerId in ipairs(manifest.SurvivorSpawnCandidates) do
+		if findNamedPart(survivorSpawns, markerId) == nil then
+			return false, nil, "SurvivorSpawnMarkerMissing"
+		end
+	end
+	for _, markerId in ipairs(manifest.ProtectedVolumes) do
+		if findNamedPart(protectedVolumes, markerId) == nil then
+			return false, nil, "ProtectedVolumeMissing"
+		end
+	end
+	local extractionMarker = findNamedPart(extractionMarkers, manifest.ExtractionMarkerId)
+	if extractionMarker == nil then return false, nil, "ExtractionMarkerMissing" end
+
 	local threatSpawn = nil
 	local controllerAnchor = nil
-	local controllerRegions = nil
+	local hazardRegions = nil
 	if definition.ControllerMode == "EmbodiedHunter" then
-		local marker = template:FindFirstChild("ThreatSpawn")
-		if marker == nil or not marker:IsA("BasePart") then
+		local threatSpawnMarkers = findFolder(template, "ThreatSpawnMarkers")
+		local markerId = manifest.ThreatStartMarkerId
+		if threatSpawnMarkers == nil or typeof(markerId) ~= "string" then
 			return false, nil, "EmbodiedThreatSpawnMissing"
 		end
-		threatSpawn = marker
+		threatSpawn = findNamedPart(threatSpawnMarkers, markerId)
+		if threatSpawn == nil then return false, nil, "EmbodiedThreatSpawnMissing" end
 	elseif definition.ControllerMode == "EnvironmentController" then
-		local anchor = template:FindFirstChild("ControllerAnchor")
-		local regions = findFolder(template, "HazardRegions")
+		local markerId = manifest.ControllerAnchorMarkerId
+		local anchor = if typeof(markerId) == "string" then template:FindFirstChild(markerId) else nil
+		hazardRegions = findFolder(template, manifest.HazardRegionFolder or "HazardRegions")
 		if anchor == nil or not anchor:IsA("BasePart")
-			or regions == nil or countBaseParts(regions) < 1 then
+			or hazardRegions == nil or countBaseParts(hazardRegions) < 1 then
 			return false, nil, "EnvironmentControllerContextMissing"
 		end
 		controllerAnchor = anchor
-		controllerRegions = regions
 	else
 		return false, nil, "UnsupportedControllerMode"
 	end
@@ -116,15 +141,20 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	clone.Name = "RUINED_SEASON_ACTIVE_MAP_" .. suffix
 	for _, serverOnlyName in ipairs({
 		"SurvivorSpawns",
-		"ThreatSpawn",
-		"ControllerAnchor",
-		"HazardRegions",
+		"ThreatSpawnMarkers",
+		"ProtectedVolumes",
+		"ExtractionMarkers",
 		"ObjectiveDefinitions",
 		"ResourceSpawns",
 		"ShelterZones",
+		"HazardRegions",
 	}) do
 		local serverOnlyChild = clone:FindFirstChild(serverOnlyName)
 		if serverOnlyChild ~= nil then serverOnlyChild:Destroy() end
+	end
+	if controllerAnchor ~= nil then
+		local anchorCopy = clone:FindFirstChild(manifest.ControllerAnchorMarkerId)
+		if anchorCopy ~= nil then anchorCopy:Destroy() end
 	end
 	clone.Parent = self._workspace
 
@@ -134,7 +164,6 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		MapCatalogVersion = definition.CatalogVersion,
 		MapVersion = manifest.MapVersion,
 		ObjectiveGraphVersion = manifest.ObjectiveGraphVersion,
-		Manifest = manifest,
 		ThreatRole = definition.ThreatRole,
 		Pillar = definition.Pillar,
 		ControllerMode = definition.ControllerMode,
@@ -142,7 +171,9 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		SurvivorSpawns = survivorSpawns,
 		ThreatSpawn = threatSpawn,
 		ControllerAnchor = controllerAnchor,
-		HazardRegions = controllerRegions,
+		HazardRegions = hazardRegions,
+		ProtectedVolumes = protectedVolumes,
+		ExtractionMarker = extractionMarker,
 		ObjectiveDefinitions = objectiveDefinitions,
 		ResourceSpawns = resourceSpawns,
 		ShelterZones = shelterZones,
