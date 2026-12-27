@@ -349,7 +349,7 @@ No runtime map template binaries or authored map assets are present in the revie
 
 ## V1 scope reconciliation addendum — 2026-12-27
 
-OD-063 approves the five-map V1 target registry described above. OD-064 requires every map to admit one Survivor plus one human-controlled controller as the minimum supported match. Larger participant caps and team ratios remain pending under OD-060.
+OD-063 approves the five-map V1 target registry described above. OD-064 requires every map to admit one Survivor plus one human-controlled controller as the minimum supported match. OD-060 approves scale-up beyond the 1+1 floor; exact maximum population, Survivor/controller ratio and additional-controller policy remain unspecified.
 
 The target runtime contract must model two controller modes explicitly:
 - **EmbodiedHunter** for Warden, Bellman and Breaker. A server-owned hunter character is spawned and registered through the map context.
