@@ -255,3 +255,19 @@ Added [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking 
 ## Lobby design document — 27 December 2026
 
 Created [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Five-Map Social Lobby Design Document]]. It defines the proposed Junction refuge/dispatch theme, central rotunda, three Monster and two Disaster destination bays, party/dispatch UX, 1–24-player crowd design, audiovisual direction, accessibility, greybox/playtest gates and production asset checklist. **Status: design document created; working theme and spatial concept require owner review; no implementation or playtest evidence.**
+
+
+## Lobby shop and monetization workstream — 27 December 2026
+
+Created canonical design/architecture artifacts:
+- [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Experience Design]] — player-facing Outfitter & Exchange shop integrated into The Junction.
+- [[Architecture/Ruined Season Shop and Monetization Architecture]] — product/catalog contracts, ownership, purchase lifecycle, receipt integrity, profile fencing, versioning, support and release gates.
+- [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Catalog Proposal]] — proposed SKU planning slots for Survivor outfits, five Threat cosmetics, emotes and profile banners; no real product IDs or prices.
+
+GitHub implementation tracker: https://github.com/enginejank-arch/Afterlife/issues/4 — Implement Ruined Season lobby shop, cosmetic catalog and durable purchase ownership.
+
+**Verified source baseline:** current main-branch MonetizationCatalog is intentionally empty. MonetizationService and PlayerDataService primitives exist; profile Currency and OwnedCosmetics/EquippedCosmetics fields exist. This does not establish a completed shop, client inventory, approved catalog, final grant policy or live product configuration. Research/61, Research/65 and Research/72 identify receipt/profile integrity work still required, including durable catalog/grant-version fingerprints and cross-server/profile-session concurrency safeguards.
+
+**V1 recommendation:** deterministic cosmetic commerce only; no premium currency, paid random items, paid power, paid consumables, subscriptions or trading. Real IDs and prices remain unapproved. No source implementation or purchase testing is claimed by these documents.
+
+**Status:** Design = documented proposal; Source = not implemented; Integration = not implemented; Studio purchase verification = not run; Published commerce = not configured.
