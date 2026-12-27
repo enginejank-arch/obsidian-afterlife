@@ -938,3 +938,16 @@ A body-text pass over the 41 canonical API contracts updated 18 current project-
 - Updated the three SVG concept-source title labels that still said AFTERLIFE to Ruined Season.
 - Preserved all 38 legacy `AF_V_ANIM_*.svg` source filenames. They are concept-source filenames, not runtime animation IDs. New authored keys should use RS_; no automatic file/key mapping, asset ID, upload or integration is implied.
 - No runtime animation asset or gameplay authority was created.
+
+
+## Wave 44 — art-direction and mixed-scope asset ownership decisions registered
+
+### Finding SA-083 — art authority and mixed-scope library deferrals lacked explicit owner-decision IDs
+
+- **Severity:** P1 — production authority / reusable-system boundary.
+- **Evidence:** SA-076 identified that the only tracked approved Art Direction Bible is historical AFTERLIFE v1.0, with no Ruined Season reissue/adoption record. The Naming and Terminology Migration Register explicitly defers the mixed-scope material surface/damage-state library because it combines reusable standards and project-specific palettes. Neither issue had a dedicated current owner-decision ID.
+- **Correction:** added OD-061 (Ruined Season art-direction authority) and OD-062 (shared material library scope/ownership) to the consolidated owner register. Both are Pending. The V1 gate, Portfolio Dashboard, Transferability lesson, Portfolio Decision Ledger and Portfolio Organization Workboard were updated to **62 Pending / 0 Approved / 0 Rejected**.
+- **Disposition:** no Bible adopted or created, no material library classified or moved, and no art asset authorized. Existing historical source and compatibility path remain preserved.
+
+### Wave 44 boundary
+OD-061 and OD-062 are tracking entries only. Owner approval and implementation authorization remain separate.
