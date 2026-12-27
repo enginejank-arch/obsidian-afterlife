@@ -232,10 +232,10 @@ This system is additive. Preserve the original idea banks, ranking audits, produ
 **Current project boundary:** design-only. No Studio execution, implementation, test, playtest, deployment or live experiment is performed or claimed by this document.
 
 ## Navigation
-- [[00 - Deep Research Navigation]]
+- [[Research/00 - Deep Research Navigation]]
 - [[2026-12-26 Maximum Research Swarm Synthesis]]
 - [[2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]]
 - [[Retention Data Dictionary and Instrumentation Blueprint]]
 - [[Ruined Season Visual Audio Validation and Retention Experiment Plan]]
 - [[../Products/Ruined Season Visual and Audio Product Portfolio]]
-- [[../AFTERLIFE - Unified Knowledge Map]]
+- [[Development Intelligence/Portfolio Knowledge Map]]
