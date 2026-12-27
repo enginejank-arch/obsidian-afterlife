@@ -1,9 +1,11 @@
 # Project Knowledge Cleanup and Deep Research Work Order
 
 **Scope:** Portfolio knowledge architecture and Project 001 — Ruined Season.  
-**Baseline:** `main` at `ad0638a20159d5533454f8d69479806d973bb8b3`, 27 December 2026.  
-**Execution branch:** `cleanup/redundancy-and-legacy-prune-2026-12-27-v3`.  
+**Baseline:** `main` at `2341ecc840484287f0e587db5a88617cbb93ace2`, 27 December 2026.  
+**Execution branch:** `audit/source-api-caller-crosswalk-2026-12-27-v3`.  
 **Status:** Active; first cleanup/research slice merged in PR #86 (`95c1df13b9f37199d96ed967f1d930af22b8f7a9`). No unique legacy source documents or compatibility paths deleted in this pass.
+
+**Latest verified main baseline:** `2341ecc840484287f0e587db5a88617cbb93ace2` — 1,144 tree entries, 1,068 blobs and 923 Markdown files. Runtime source files were confirmed unchanged from source snapshot `f9c8b79321d40b816c5e8368363622ad9a67e218` through this baseline; owner decisions and API contracts were re-read at the newer baseline. Detailed evidence: [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]].
 
 ## Objective
 
@@ -22,7 +24,7 @@ Otherwise consolidate its unique useful content into the canonical destination, 
 
 ## Verified repository baseline
 
-A recursive Git tree read at the baseline returned 1,104 entries: 1,031 blobs and 895 Markdown files. It was not truncated.
+The earlier 1,104-entry snapshot is superseded. The latest recursive Git tree returned 1,144 entries: 1,068 blobs and 923 Markdown files. It was not truncated.
 
 - A nested `obsidian-afterlife/` subtree contains 357 files whose relative paths have canonical-root counterparts. It is a historical/synchronization mirror, not 357 additional independent authorities.
 - A prior audit found only 3 raw-identical root/mirror pairs and 354 differing raw blobs. Five representative pairs normalized across CRLF/LF; a full normalized 357-pair comparison is not certified. Do not bulk-delete the mirror based on path equality.
