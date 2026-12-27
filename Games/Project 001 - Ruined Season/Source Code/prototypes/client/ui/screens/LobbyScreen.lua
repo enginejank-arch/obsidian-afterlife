@@ -19,13 +19,25 @@ function LobbyScreen.Mount(screenGui: ScreenGui, viewModel: {[string]: any}, act
     root.BorderSizePixel = 0
     root.Parent = screenGui
 
-    local header = UI.Label(root, "Brand", "RUINED_SEASON", UDim2.new(1, -48, 0, 42), 25, Theme.Color.Text)
+    local header = UI.Label(root, "Brand", "RUINED_SEASON", UDim2.new(1, -180, 0, 42), 25, Theme.Color.Text)
     header.Position = UDim2.fromOffset(24, 18)
     header.Font = Theme.Font.Display
 
     local subtitle = UI.Label(root, "Subtitle", "SURVIVAL // FIELD BRIEFING", UDim2.new(1, -48, 0, 20), 10, Theme.Color.TextMuted)
     subtitle.Position = UDim2.fromOffset(26, 58)
     subtitle.Font = Theme.Font.Mono
+
+    -- First-class lobby Shop destination; the host injects the existing ShopController action.
+    local shopAction = UI.ActionButton(root, "ShopNavigation", "SHOP", actions and actions.onShop, "secondary")
+    shopAction.Size = UDim2.fromOffset(116, Theme.Layout.MinimumTouchTarget)
+    shopAction.Position = UDim2.new(1, -140, 0, 18)
+    shopAction.Selectable = true
+    shopAction.SelectionOrder = 4
+    if not (actions and actions.onShop) then
+        shopAction.Active = false
+        shopAction.AutoButtonColor = false
+        shopAction.BackgroundTransparency = 0.35
+    end
 
     local party = UI.Panel(root, "PartyPanel", UDim2.new(0.58, -30, 0, 270), UDim2.new(0, 24, 0, 100))
     UI.Inset(party, 16)
