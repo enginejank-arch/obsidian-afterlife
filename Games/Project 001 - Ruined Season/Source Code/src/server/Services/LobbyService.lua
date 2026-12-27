@@ -4,6 +4,7 @@
 -- Transfer durability/recovery belongs to MatchCoordinator + MatchBackend.
 
 local LobbyPolicy = require(script.Parent.LobbyPolicy)
+local MapCatalog = require(script.Parent.MapCatalog)
 
 local LobbyService = {}
 LobbyService.__index = LobbyService
@@ -421,7 +422,7 @@ end
 function LobbyService:SetMapSelection(lobbyId: string, mapId: string)
 	if not self:_isAvailable() then return false, nil, "ServiceUnavailable" end
 	if typeof(lobbyId) ~= "string" then return false, nil, "InvalidLobbyId" end
-	if mapId ~= "ForgottenValley" and mapId ~= "HollowForest" then
+	if not MapCatalog.IsValid(mapId) then
 		return false, nil, "InvalidMapId"
 	end
 	local lobby = self._lobbies[lobbyId]
