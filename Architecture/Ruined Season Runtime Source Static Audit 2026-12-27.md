@@ -133,7 +133,7 @@ The final owner register commit fe043ed289061c72db05f0d3275eed66f3290dfb explici
 The final owner register commit fe043ed289061c72db05f0d3275eed66f3290dfb explicitly records OD-001 through OD-064 as Approved. OD-060/061/062 approvals are detailed in the register and corroborated by the OD-060–OD-062 migration report, approved Art Direction Bible and split material standards. Earlier 62/2 status statements are superseded historical snapshots. This does not change any source-level blocker or release gate.
 
 
-## Post-baseline source implementation update — 27 December 2026
+## Post-baseline source implementation update — OD-064 lobby floor — 27 December 2026
 
 The canonical vault source changed after the static baseline above. The approved lobby admission floor is now represented in source:
 - `MultiplayerConfig.lua`: `MinimumPlayers = 2`; validation enforces the approved floor while checking provisional preferred/maximum values relationally.
@@ -143,3 +143,10 @@ The canonical vault source changed after the static baseline above. The approved
 Related API contracts and the implementation traceability matrix were updated. The original eight-player finding remains historical evidence of the pre-change state. This update does not close five-map support, full MatchPlace composition, profile fencing, durable results/rewards/returns or runtime readiness.
 
 **Verification boundary:** no Luau parser/type checker, automated tests, Studio session, live server, DataStore/TeleportService exercise or human playtest was run. This is a static source/documentation update only.
+
+
+## P0-A Phase A repository extraction update — 27 December 2026
+
+The canonical source now includes `MatchRecordRepository.lua`; both place bootstraps construct/inject it. MatchBackend no longer obtains the transfer DataStore, constructs `L_<LobbyId>`, or invokes GetAsync/UpdateAsync directly. The repository owns those operations and serializes same-LobbyId reads/writes in each process. The legacy store/key/schema and public MatchBackend facade are preserved.
+
+This does not close P0-A. MatchBackend still supplies transform callbacks; named repository transition methods, ordered retry, RecordRevision, exact TeleportOptions attempt correlation, monotonic per-player transfer state, LaunchUnknown recovery, partial-arrival handling and restart reconciliation remain incomplete. No parser, tests, Studio or live DataStore/TeleportService validation was run.
