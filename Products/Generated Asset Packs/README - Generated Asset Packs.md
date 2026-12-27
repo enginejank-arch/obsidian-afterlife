@@ -30,6 +30,9 @@ See [[Products/Ruined Season Product Authority and Asset Lifecycle Map]] for the
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 014]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 015]]
 
+## Gameplay readability-first generation briefs
+- [[Products/Generated Asset Packs/2026-12-27 Ruined Season Gameplay Readability Asset Generation Batch 025]] — five written generation briefs for Warden readability, critical cues, objective icons, map identity and accessibility.
+
 ## 3D models, props and environment systems
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Character Model Generation Batch 004]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Environment Landmark Model Generation Batch 005]]
