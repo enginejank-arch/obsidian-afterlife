@@ -123,7 +123,7 @@ Batch 003 established landmark, environment, atmosphere, interaction-affordance,
 **Acceptance checks:** Mono-safe; no clipping; no immediate identical-sample repetition where practical; consistent loudness across materials; performance budget documented.
 
 ## Shared production gates
-1. Reconcile each brief with the historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established) and current owner decisions before implementation.
+1. Reconcile each brief with the Ruined Season Art Direction Bible v1.0 (governing visual authority under OD-061) and current owner decisions before implementation.
 2. Treat ranking as editorial prioritization, not evidence of retention lift or player preference.
 3. Preserve readable actors, routes, objectives, hazards, and telegraphs across low brightness, grayscale, small screens, and reduced-effects settings.
 4. Cosmetics and lobby presentation cannot alter hitboxes, conceal actors, change role recognition, reveal gameplay information, or affect competitive outcomes.
