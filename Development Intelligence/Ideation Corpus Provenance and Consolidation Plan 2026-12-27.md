@@ -1,0 +1,72 @@
+# Ideation Corpus Provenance and Consolidation Plan
+
+**Review date:** 27 December 2026  
+**Status:** Provenance and role comparison completed at document level; entry-level semantic deduplication remains open.  
+**Scope:** Six 1,000-entry audio/visual banks and their two ranked audits.  
+**Authority:** Research and ideation only; no concept is an approved production requirement.
+
+## 1. Corpus inventory
+
+| Modality | Document | Entry count | Primary role |
+|---|---|---:|---|
+| Audio | [[Research/1,000 Audio Design Ideas for Roblox Experiences]] | 1,000 | Generic Roblox audio idea bank; structured 25-domain × 40-prompt collection |
+| Audio | [[Research/1,000 Distinct Audio Design Concepts - Research Generated]] | 1,000 | Curated production-oriented distinct audio briefs with validation and production notes |
+| Audio | [[Research/1,000 Generated Audio Design Ideas for Ruined Season]] | 1,000 | Project-specific treatments, acceptance checks and editorial priority scores |
+| Visual | [[Research/1,000 Visual Design Ideas for Roblox Experiences]] | 1,000 | Generic Roblox visual design idea bank |
+| Visual | [[Research/1,000 Distinct Visual Design Concepts - Research Generated]] | 1,000 | Curated production-oriented distinct visual briefs with validation and production notes |
+| Visual | [[Research/1,000 Generated Visual Design Ideas for Ruined Season]] | 1,000 | Project-specific treatments, acceptance checks and editorial priority scores |
+| Audio audit | [[Research/Ruined Season Audio Design Audit - All 1000 Ranked]] | 1,000 scored entries | Deterministic editorial scoring of the generic Roblox audio bank; source link explicitly points to the generic bank |
+| Visual audit | [[Research/Ruined Season Visual Design Audit - All 1000 Ranked]] | 1,000 scored entries | Deterministic editorial scoring of the generic Roblox visual bank; source link explicitly points to the generic bank |
+
+**Total:** 6,000 idea entries across the six source banks, plus 2,000 ranked audit records. These counts are document entry counts, not 8,000 unique concepts.
+
+## 2. Document-level distinctions verified
+
+- The generic audio bank begins with a main-theme domain and repeats a small number of treatment dimensions across 25 domains.
+- The distinct audio bank is a separately authored 25-domain × 40-treatment production brief set, with per-entry validation and production notes.
+- The Ruined Season audio bank starts with footsteps/surface design and uses game-specific live-round acceptance checks and editorial priority scores.
+- The visual banks follow the same three-layer pattern: generic Roblox prompts, a distinct production-oriented brief library, and a Ruined Season-specific prioritized treatment bank.
+- The two ranked audits state that their scores are editorial prioritization heuristics, not statistical predictions, player preference measurements or evidence of retention lift.
+- The ranked audits cite the generic Roblox idea banks as their source inventories. They should not be described as scoring the separate Ruined Season-specific banks unless a row-by-row mapping proves that relationship.
+
+## 3. Consolidation rules
+
+1. Preserve all six source banks and both audits during the comparison. They have different scopes, scoring methods and production usefulness.
+2. Build a stable row identity for every entry: source document, source entry number, title, modality, domain, target, treatment, validation, project applicability and status.
+3. Normalize only for comparison; never overwrite original wording or source numbering.
+4. Detect exact duplicates, near-duplicates, contradictory treatments and the same concept expressed at different implementation levels.
+5. Compare each candidate against the five approved Ruined Season map/threat identities, both gameplay pillars, solo 1v1 minimum, mobile performance, accessibility and rights requirements.
+6. Distinguish reusable portfolio-level standards from Ruined Season-specific content.
+7. Preserve original rank and source citation when a candidate is mapped to a consolidated concept.
+8. Do not use the generated priority score as a measured player outcome or automatically promote the top-ranked item into production.
+
+## 4. Required output of the next audit
+
+- Entry-level duplicate and similarity report with source row references.
+- Unique-concept count by modality, source bank and design domain.
+- Candidate-to-map/threat applicability matrix.
+- Candidate clusters by gameplay function (critical information, navigation, threat warning, objective state, social expression, atmosphere, rewards, discovery).
+- Accessibility, performance, rights and production-cost risk flags.
+- Shortlist of prototypes tied to a measurable question and acceptance test.
+- Explicit retirement/retention recommendation for each bank; preserve provenance and links even if a bank is later archived.
+
+## 5. Competitor research interpretation
+
+The Top 50 competitor document is a baseline and collection schema, not proof that every one of the 50 positions has a fully captured catalog, update timeline and creator sample. The ten archived title batches cover 50 ranked positions but contain 44 distinct experiences because six entries repeat. Separate dated update and creator refresh documents cover selected samples and must be interpreted within their stated sampling windows.
+
+Do not collapse these layers:
+- Top 50 database: identity, ranking baseline, collection schema and initial evidence.
+- Ten title audit batches: dated title-level snapshots and comparisons.
+- Update cadence refresh: dated update evidence and corrections.
+- Creator discovery batches: sampled creator posts/videos with explicit coverage limits.
+- Shop audit batches: selected catalog observations, often secondary-source and time-sensitive.
+
+**Current research gap:** complete product-by-product first-party shop capture, repeat update/creator sampling, source-date reconciliation and confidence tagging across all target titles. Public activity remains a proxy; private competitor retention and revenue are not available.
+
+## 6. Status and boundaries
+
+- Document-level inventory and role distinction: completed for the eight records listed above.
+- Entry-level cross-bank semantic comparison: not yet completed.
+- No entries were deleted, merged or renumbered.
+- No design score was converted into a product requirement.
+- No implementation, asset creation, tests, Studio execution or player research was performed in this audit.
