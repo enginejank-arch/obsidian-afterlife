@@ -399,3 +399,14 @@ All lease durations, retries, deadlines, retention, disconnected-player grant po
 The prior two-map workplan is preserved as historical sequencing context. OD-063 now approves five V1 map/threat combinations across monster and disaster survival. OD-064 requires 1 Survivor + 1 human controller on every map as the minimum supported match start. See [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
 
 Current priority changes: the first two greyboxes should still prove the pillar difference (Hollow Forest/Warden, Forgotten Valley/Tempest), but the final scope contains three additional map/threat pairings. The current lobby source's 8–12 capacity requirement is still implemented and must not be reported as compliant with the new 1v1 scope until separately authorized source changes and runtime verification are complete.
+
+
+## Owner decision amendment — 27 December 2026
+
+The earlier population and art-authority status in this checkpoint is a historical snapshot. Current Project 001 owner register status is **0 Pending / 64 Approved / 0 Rejected**.
+
+- OD-060 now approves exactly two players as the supported match-start minimum (one Survivor and one human-controlled Threat Controller) and requires the match to scale up with more players. Maximum population, role ratio, additional human-controller policy and exact scaling rules remain unspecified. Historical 5–9 and 8–12 proposals are not approved population limits.
+- OD-061 establishes [[Art/Ruined Season Art Direction Bible]] as the governing art authority, adapted from the preserved historical AFTERLIFE Bible.
+- OD-062 establishes [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]] as the separated material authorities.
+
+The source implementation and verification boundaries recorded in this backlog remain unchanged; owner approval of requirements is not implementation authorization.
