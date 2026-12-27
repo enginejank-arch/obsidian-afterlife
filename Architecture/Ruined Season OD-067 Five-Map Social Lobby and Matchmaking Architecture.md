@@ -373,6 +373,6 @@ Initial canonical source implementation has begun on `codex/rs-matchmaking-match
 - Standard match population is configured as 2–12, with a 12-player target and 30-second fill window.
 - A pure `MatchmakingPolicy` module packs complete party tickets without splitting parties and distinguishes full, underfilled-after-timeout and waiting outcomes.
 - `MatchRuntimeService` now blocks startup when a locked roster member departs before Active, including a departure during yielding initialization.
-- TestEZ cases have been authored for the core packing and timing rules; execution is pending.
+- an isolated Rojo test project and executable self-test script have been authored for the core packing and timing rules; execution is pending.
 
 This is only the policy/configuration and startup-safety foundation. The durable global queue, atomic reservation and fencing, dispatch/recovery, queue-generation lifecycle, party membership service, role-eligibility validation, frozen roster transfer, UI, durable pre-start abort/return and complete MatchPlace composition remain open. The architecture and acceptance criteria above remain controlling.
