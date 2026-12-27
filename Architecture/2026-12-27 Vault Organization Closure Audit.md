@@ -550,3 +550,8 @@ The master organization map is now [[Architecture/Pure Obsidian Vault Intelligen
 Earlier waves in this audit describe OD-060/OD-061/OD-062 as pending at their review-time snapshots. Those statements are historical and superseded. The current owner register is **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves a two-player start floor and scale-up direction; OD-061 establishes [[Art/Ruined Season Art Direction Bible]]; OD-062 separates [[Shared Systems/Material Surface and Damage-State Standards]] from [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The complete migration is documented in [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]].
 
 The GitHub repository is the authorized direct vault delivery path under DI-DEC-0001. This correction does not claim that every non-repository Obsidian application setting or external attachment source is represented in GitHub. The full-corpus link/anchor/embed/attachment/metadata and semantic audit remains a separate workstream.
+
+
+## Owner-confirmed vault access boundary — 27 December 2026
+
+The owner clarified that GitHub access is direct access to the Obsidian vault. The canonical root of `enginejank-arch/obsidian-afterlife` is the authoritative tracked vault representation. The nested `obsidian-afterlife/` directory is a separate preserved historical mirror and must not be treated as current authority. All current audit and migration work should operate on canonical root paths.
