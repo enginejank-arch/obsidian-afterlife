@@ -93,13 +93,13 @@ The initial import table above is intentionally immutable provenance. After that
 The three persisted DataStore names remain unchanged: `AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1` and `AFTERLIFE_MatchTransfers_v1`. These names identify existing persistent stores; changing them without data migration could strand profiles, role history or transfer state. The map loader prefers `RuinedSeasonMaps` but temporarily falls back to `AfterlifeMaps` until Studio place assets are migrated.
 
 ### Validation boundary
-The current rename was reviewed by searching the 21 runtime source modules. The only remaining old-name runtime references are the three persisted DataStore keys and the map-folder compatibility fallback. Prototype code was renamed but is not runtime-integrated. The project JSON mappings and prototype catalog parse as valid JSON. Luau parsing, Roblox Studio and live runtime validation remain pending.
+The original rename pass was reviewed by searching the 21 runtime source modules (historical pre-addition baseline). The only remaining old-name runtime references are the three persisted DataStore keys and the map-folder compatibility fallback. Prototype code was renamed but is not runtime-integrated. The project JSON mappings and prototype catalog parse as valid JSON. Luau parsing, Roblox Studio and live runtime validation remain pending.
 
 ## Current canonical snapshot after Ruined Season naming migration
 
 **Vault main commit reviewed:** 8423d7c362bf7c5c237332c51e7c49b2cb6ccff4  
-**Current source folder inventory:** 57 Lua/Luau files, 3 JSON files, plus README and import records.  
-**Runtime modules:** 21.  
+**Inventory at the 8423d7c snapshot:** 57 Lua/Luau files, 3 JSON files, plus README and import records.  
+**Runtime modules at that snapshot:** 21.  
 **Prototype modules:** 36.  
 **Project mapping/catalog JSON:** 3.
 
@@ -171,3 +171,21 @@ The rows below record the current canonical blob hashes after the naming pass. T
 **Rename compatibility:** The former prototype filenames now have Ruined Season names. The current project mappings use `RuinedSeason` and `RuinedSeasonServices`. Three legacy DataStore names remain intentionally unchanged for data continuity. The map loader prefers `RuinedSeasonMaps` with a temporary `AfterlifeMaps` fallback. See [[Games/Project 001 - Ruined Season/Source Code/README]].
 
 **Validation boundary:** the current files were checked for old identifiers. Remaining old runtime references are limited to the documented compatibility exceptions. This hash table does not certify syntax, tests or runtime behavior.
+
+
+## Post-baseline canonical source delta — 27 December 2026
+
+The original import table above remains immutable provenance. The following source files changed or were added after the recorded 8423d7c snapshot:
+
+| Current canonical path | Blob SHA | Class / change |
+|---|---|---|
+| src/server/Services/MatchRecordRepository.lua | b0e31ae63689be4153d21b2590fe7ec3c18bcc17 | New runtime module; Phase A private DataStore writer |
+| src/server/Services/MatchBackend.lua | fb6f1fc50ce2191c94c9de1f164c4fbb566ce013 | Delegates durable reads/writes to repository |
+| src/server/Services/MultiplayerConfig.lua | 7717c798762897965db64e8b1eb488106d2cabd9 | Approved minimum population changed to 2 |
+| src/server/Services/LobbyPolicy.lua | 5e99fb5d32db9176ac6ff127076be331782d8a5f | Two-player capacity/start floor; limits derive from config |
+| src/server/WaitingRoomBootstrap.server.lua | c229f167313a8556ecb4482a40c172ba11ed7459 | Constructs/injects repository |
+| src/match/MatchPlaceBootstrap.server.lua | d7a9e23bf05f909bc7b8fcbe562efed22607f0fc | Constructs/injects repository |
+
+**Current source inventory after this delta:** 58 Lua/Luau files (22 runtime modules, 36 prototypes), 3 JSON metadata files. The 57/57 import-hash statement above refers only to the original import baseline; the new repository is a canonical post-import addition.
+
+**Verification boundary:** blob hashes are current for the listed delta at the time of this update. They do not establish Luau syntax validity, runtime correctness, Roblox Studio integration or production readiness.
