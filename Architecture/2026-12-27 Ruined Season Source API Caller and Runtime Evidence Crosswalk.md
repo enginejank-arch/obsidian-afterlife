@@ -37,7 +37,25 @@ This report is the detailed source/caller layer. The API inventory remains the d
 - A missing module means absent from this `src/` runtime tree, not necessarily absent from design, research or prototypes.
 - No contract or source module proves integration, runtime correctness or release readiness.
 
-## 1. Canonical API ID → source → caller crosswalk
+## 1. Owner-approved policy boundaries — do not reopen
+
+The latest owner register records 0 Pending / 64 Approved / 0 Rejected. These policy decisions are approved; their source implementation and exact interface tuples remain separate work.
+
+| Decisions | Approved policy boundary | Still unspecified / implementation gate |
+|---|---|---|
+| OD-001/002 | MatchBackend is the sole public initial-transfer persistence facade; MatchRecordRepository is its private sole durable writer. Preserve `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>` and current Phase A behavior; no dual writer or unapproved migration. | Exact public tuple compatibility, repository extraction and restart recovery implementation. |
+| OD-004–007 | LaunchUnknown remains unresolved absent authoritative evidence; no duplicate whole-group relaunch. Preserve exact roster. Retry only the exact current PlayerTransferAttemptId with definitive retry-eligible failure evidence. Preserve unresolved records. | Numeric retry budgets, reconciliation horizons, retention/compaction and exact tuple spellings. |
+| OD-008/009 | Acquisition-scoped LeaseToken + LeaseGeneration fencing; drain legacy JobId-only writers before token fencing becomes authoritative. | Migration barrier and safe old-writer drain implementation. |
+| OD-010/011 | Bounded/configurable lease, queue and retry policies; one FIFO mutation queue per UserId covering all profile operations and retries. | Numeric budgets/capacity/backoff chosen from operational evidence. |
+| OD-012 | Durable reward obligations survive disconnect; profile delta + GrantId/fingerprint tombstone commit atomically under a valid lease. | Reward definitions/eligibility/amounts and retention values. |
+| OD-013–017 | One MatchResultsRepository per-MatchId aggregate owns immutable Result, RewardPlan, GrantDeliveryLedger and per-player ReturnLedger. Returns may proceed once result/plan/return obligations are durable; return processing is independent per player. Prefer original valid/authorized lobby; no silent public fallback or party merge. | Exact schema/key version, eligible participant snapshot, fallback destination, retry/grace values and tuple spellings. |
+| OD-018/019 | One process-wide ShutdownCoordinator owns the single BindToClose callback and bounded/configurable drain; unresolved work remains unresolved. | Numeric deadline, participant budgets, queue capacity and recovery/operator procedure. |
+| OD-022/023 | Threat Controller disconnect receives grace then explicit forfeit; no automatic AI replacement in V1. Survivor rejoin requires fresh server-verified MatchReconnect and valid profile lease; terminal outcomes cannot be reversed. | Exact grace/reconnect windows and runtime implementation. |
+| OD-060/063/064 | Five-map/two-pillar scope; every map supports exactly 1 Survivor + 1 human-controlled Threat Controller and scales to larger populations. | Maximum population, role ratio, additional-controller policy and exact scale curve. |
+
+Do not relabel these approved directions as pending decisions. Numeric values, remaining interface tuples, source changes and verification are not implicitly approved by the architecture decisions.
+
+## 2. Canonical API ID → source → caller crosswalk
 
 | API ID | Canonical contract | Runtime source / analogue | Current source caller / consumer | Static disposition |
 |---|---|---|---|---|
@@ -173,7 +191,7 @@ Current source:
 - Non-retryable failure kicks connected roster members.
 - Destroy disconnects event connections but does not cancel/fence in-flight async work.
 
-The target contract calls for lifecycle generation/cancellation, pre-start roster-loss handling, post-yield revalidation, partial-init cleanup and durable abort/return obligations. The fixed retry loop is not tied to a lifecycle generation and can wake after Destroy; no cancellation fence is checked after the yield. No reduced roster, timeout, reconnect grace or fallback destination is to be invented without owner approval.
+The target contract calls for lifecycle generation/cancellation, pre-start roster-loss handling, post-yield revalidation, partial-init cleanup and durable abort/return obligations. The fixed retry loop is not tied to a lifecycle generation and can wake after Destroy; no cancellation fence is checked after the yield. OD-005/OD-060/OD-064 require preserving the exact intended roster and forbid silent reduced-roster continuation. OD-022 approves Threat Controller grace then forfeit with no AI replacement; OD-023 approves fresh server-verified Survivor MatchReconnect under a valid profile lease and forbids reversing terminal outcomes. Exact grace windows and pre-Active abort transition remain to be reconciled; do not invent them.
 
 ### 2.7 Profile lease, queue and tombstones — P0
 
@@ -212,7 +230,7 @@ Current RewardService:
 
 Current MatchService calls reward grant before entering Results and retries in memory. A departed player may have had the profile released by PlayerProfileSessionService.PlayerRemoving before the reward loop reaches them. No durable per-player result/grant/return recovery exists.
 
-Target V1 authority is MatchResultsRepository. RewardOutboxRepository is explicitly a future alternative and must not be introduced as a competing writer.
+Owner-approved target policy under OD-012–017 makes MatchResultsRepository the single V1 per-MatchId aggregate for immutable Result, RewardPlan, GrantDeliveryLedger and ReturnLedger. RewardOutboxRepository is explicitly a future alternative and must not be introduced as a competing writer. Return processing may begin once result/plan/return obligations are durable; pending rewards do not strand other returns. Original valid/authorized lobby is preferred; no silent public fallback or party merge.
 
 ### 2.11 Role fairness history commit and tombstone lifecycle — P2
 
@@ -308,7 +326,7 @@ This is the committed source method surface, not a claim that every method is co
 
 Do not wire all modules at once. The minimum safe sequence is:
 
-1. **Owner decisions:** do not reopen OD-060/063/064. Confirm only the still-unspecified launch parameters needed for the intended scale-up (maximum population, role ratio and additional-controller policy), plus AllReady readiness policy, map/controller runtime modes, tie/no-vote policy, disconnect/rejoin, reward eligibility, interrupted-match and return behavior.
+1. **Owner decisions:** do not reopen OD-001–019, OD-022/023 or OD-060–064. Apply their approved boundaries. Resolve only remaining parameters and interface choices: maximum population/role ratios/additional-controller policy; AllReady readiness policy; map-vote tie/no-vote behavior; exact reward eligibility/amounts; pre-Active abort transition; fallback destination; retry/lease/retention/shutdown budgets and policy versioning.
 2. **Contract normalization:** establish one current signature/status tuple per source module and mark old signatures subordinate. Update WaitingRoomServer callers in the same change as MapVoteService/MatchCoordinator API changes.
 3. **Persistence foundation:** design lease fencing/FIFO/fingerprint/release semantics and MatchBackend repository extraction without changing persistent identifiers until migration approval. Add fault-injection tests before integration.
 4. **MatchPlace dependency graph:** implement approved RewardPolicy/DisconnectPolicy and durable result/return owners; construct consumers before producers. Subscribe MatchRuntimeService and ProfileSessionService before MatchArrivalService starts.
