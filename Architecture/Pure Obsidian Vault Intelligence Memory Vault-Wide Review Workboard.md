@@ -1200,3 +1200,8 @@ Latest disposition ledger counts after compatibility reconciliation:
 The reviewed Markdown rows include 55 Research aliases, 18 Architecture aliases, 40 Generated Asset Packs aliases, five API contract aliases, three Project 001 AFTERLIFE aliases, root-level path classifications, Project 001 navigation/specification indexes, selected research banks and audits, and governance records. These are bounded document/alias reviews, not sentence-level semantic validation of all contents.
 
 Next priority: continue current root Markdown review in source/contract/production/research clusters; separately perform full anchor/block/embed/attachment checks and normalized root/mirror comparison. Do not mark the corpus complete while 702 Markdown and 59 non-Markdown rows remain unreviewed.
+
+
+## Wave 126 — Architecture directory inventory
+
+Created [[Architecture/Architecture Record Inventory and Navigation]] listing all 83 direct-child Architecture Markdown records. This gives every record a path-qualified navigation entry without bloating the curated README. The inventory groups records by path/title patterns only; it does not make semantic authority or lifecycle claims. The Legacy Compatibility Index remains the alias map, and the Markdown Disposition Ledger remains the file-level review tracker.
