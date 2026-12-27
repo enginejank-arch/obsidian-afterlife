@@ -237,3 +237,8 @@ Leave these unresolved until the relevant project owners or vault specifications
 ## Identity migration note — 2026-12-26
 
 This canonical Project 001 production record uses the current game name and a proposed RS_ project prefix for animation keys. The former AL_ examples are historical naming only. The RS_ convention remains a proposal until explicitly approved in the project decision register. No asset IDs have been assigned, uploaded or integrated by this document.
+
+
+## Legacy vector source filename boundary — 2026-12-26
+
+The 38 existing editable SVG concept-source files retain the historical AF_V_ANIM_ filename prefix. Their filenames are not Roblox asset IDs or approved production animation keys. The RS_<ROLE>_<SUBJECT>_<ACTION>_<VARIANT>_<REV> convention in this document remains a proposal, not an owner-approved rename map. Preserve the existing source paths and nested historical mirror until a complete mapping, compatibility strategy and owner decision cover all 38 SVGs and their 13 pack-note references.
