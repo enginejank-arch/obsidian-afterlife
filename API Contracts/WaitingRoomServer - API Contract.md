@@ -84,11 +84,13 @@ Required dependencies:
 - "ReplicatedStorage"
 - "LobbyService"
 - "MatchCoordinator"
+- "MapVoteService"
+- "ProfileSessionService"
+- "Config"
 
 Optional dependencies:
 
 - "Clock"
-- "Config"
 - Logging callback.
 
 Requirements:
