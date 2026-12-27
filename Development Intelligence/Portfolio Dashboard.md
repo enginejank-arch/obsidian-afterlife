@@ -532,3 +532,8 @@ The animation registry's fixed prefix is now RS (not the contradictory AL entry)
 ## Wave 44 — art authority owner decisions
 
 OD-061 now tracks Ruined Season art-direction authority; OD-062 tracks mixed-scope material library ownership. Both are Pending, bringing the current owner register to 62 Pending / 0 Approved / 0 Rejected. Neither entry adopts the legacy Bible, classifies the material library or authorizes production.
+
+
+## Wave 45 — canonical API contract navigation validation
+
+All 41 canonical API contract/addendum documents passed 57 wiki-link path checks: 1 exact path, 56 unique-basename resolutions, zero unresolved/ambiguous targets. Five compatibility stubs and the historical inventory alias were excluded. API semantics, anchors, Markdown links, external URLs and runtime behavior remain separate checks.
