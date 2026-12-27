@@ -129,7 +129,9 @@ Required dependencies:
 
 Optional dependencies:
 
-- "Clock"
+- "Clock" (monotonic elapsed-time source)
+- "WallClock" (wall-time source for invitation expiry)
+- "ReadinessPolicy" (currently nil or provisional "AllReady"; do not treat AllReady as approved)
 - "IdGenerator"
 - "OnLobbyChanged"
 - "InviteTtlSeconds"
