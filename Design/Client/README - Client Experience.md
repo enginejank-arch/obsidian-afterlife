@@ -1,6 +1,6 @@
 # Client Experience Design Index — Project 001
 
-**Scope:** AFTERLIFE UI, HUD, interaction, navigation, input, accessibility and presentation behavior. These are game-specific designs, not shared UI standards for future games.
+**Scope:** Ruined Season UI, HUD, interaction, navigation, input, accessibility and presentation behavior. These are game-specific designs, not shared UI standards for future games.
 
 ## Canonical authority map
 - [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]] — scope and lifecycle of UI/HUD documents, remote contracts and implementation handoffs.
@@ -18,7 +18,7 @@
 - [[Design/Client/AFTERLIFE HUD Concepts - Match Closure and Session Continuity]]
 - [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]]
 - [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]]
-- [[Code/Client/README - Client Code]] — executable source lives in the Project 001 source repository.
+- [[Code/Client/README - Client Code]] — executable source lives in [[Games/Project 001 - Ruined Season/Source Code/README]].
 - [[Design/Client/Implementation/AFTERLIFEClientUI/README]] — historical source-pack handoff and data-contract boundary.
 
 ## Supporting / historical design
