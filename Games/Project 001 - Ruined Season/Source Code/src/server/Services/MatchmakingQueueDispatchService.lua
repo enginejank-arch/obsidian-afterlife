@@ -48,6 +48,7 @@ function Dispatch:_handleDispatch(message: any)
 	local reservationId = message.ReservationId
 	if not isString(queueId, 48) or not isString(outboxId, 256)
 		or not isString(attemptId, 96) or not isString(reservationId, 96)
+		or not isString(message.MatchId, 96) or not isString(message.TicketId, 96)
 		or message.SourceServerId ~= self._sourceServerId then return end
 	local operationKey = queueId .. ":" .. outboxId .. ":" .. attemptId
 	if self._inFlight[operationKey] then return end
@@ -61,7 +62,10 @@ function Dispatch:_handleDispatch(message: any)
 				if item.OutboxId == outboxId then outbox = item break end
 			end
 			if outbox == nil or outbox.State ~= "Dispatching" or outbox.AttemptId ~= attemptId
-				or outbox.SourceServerId ~= self._sourceServerId then return end
+				or outbox.SourceServerId ~= self._sourceServerId
+				or outbox.ReservationId ~= reservationId
+				or outbox.MatchId ~= message.MatchId
+				or outbox.TicketId ~= message.TicketId then return end
 			local reservation, reservationReason = self._repository:GetReservation(queueId, reservationId)
 			if reservation == nil then error(reservationReason or "ReservationReadPending") end
 			if reservation.MatchId ~= outbox.MatchId or reservation.ReservedServerId == nil
