@@ -1,4 +1,4 @@
-# AFTERLIFE — PlayerDataService API Contract
+# Ruined Season — PlayerDataService API Contract
 
 **Module:** PlayerDataService.lua  
 **System:** Persistent Player Data / Economy Foundation  
