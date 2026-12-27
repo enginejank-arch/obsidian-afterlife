@@ -140,4 +140,4 @@ Build a coherent set of repeatable environmental and interface assets that impro
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 004]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 005]]
 - [[Products/Ruined Season Visual and Audio Product Specifications]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
