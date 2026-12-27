@@ -208,3 +208,9 @@ No tests, Studio/runtime execution, asset import, publishing or playtesting were
 See [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]]. This is a separate social-lobby/matchmaking workstream and must be reconciled with the existing five-map runtime backlog. Social lobby capacity is 1–24; standard match capacity is 2–12, with exactly one human Threat Controller and 1–11 Survivors. Matchmaking targets 12 players over an approximately 30-second fill window, launches a valid full roster immediately, and may launch a valid underfilled roster when the window expires. Party integrity is mandatory. The five stable MapIds must be served by one shared catalog and validated consistently through voting, reservation, arrival, role context, map loading and objectives.
 
 **Execution boundary:** Architecture only. No source modules, client UI, Studio/runtime tests, publishing or deployment were changed/performed in this documentation pass. 
+
+## Implementation progress — 27 December 2026
+
+Canonical source work has started on `codex/rs-matchmaking-matchplace-implementation`. The initial change separates social lobby capacity (1–24) from standard match capacity (2–12), sets the standard match target to 12 and the fill window to 30 seconds, and adds a deterministic whole-party roster-packing policy with authored TestEZ cases.
+
+This does not close the global matchmaking or MatchPlace work packages. Tests are not yet executed; durable queue/reservation/dispatch/recovery and MatchPlace service composition remain unimplemented in this wave.
