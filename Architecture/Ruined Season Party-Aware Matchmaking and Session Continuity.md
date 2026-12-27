@@ -7,7 +7,7 @@
 
 ## 1. Binding population envelope
 
-- Public/social Waiting Room lobbies hold 1–24 players.
+- Public/social Waiting Room lobbies are joinable public map instances where players can meet random players, invite friends and form groups; they hold 1–24 players.
 - Matches hold 2–12 total players.
 - Every match has exactly one human-controlled Monster or Disaster Threat Controller and 1–11 Survivors.
 - Lobby occupancy is not a match roster. A 13–24 player lobby is not transferred as one match.
