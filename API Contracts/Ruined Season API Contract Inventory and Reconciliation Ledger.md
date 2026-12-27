@@ -7,18 +7,19 @@
 
 ## 1. Inventory and index reconciliation
 
-The recursive Git tree contains **47 Markdown files** in `API Contracts/` after this ledger was added:
+The recursive Git tree contains **48 Markdown files** in `API Contracts/` at the latest root snapshot:
 - **41 canonical contract and addendum documents**;
-- **4 moved compatibility stubs** preserving backlinks to former double-period filenames;
+- **5 compatibility stubs**: four former double-period contract filenames and the former AFTERLIFE inventory path;
 - **1 API Contracts index**.
 
-The API index contains **41 unique canonical contract/addendum links** plus a link to this inventory ledger, with **zero missing targets and zero unindexed canonical contract documents**. The four compatibility stubs are intentionally not separate active contracts and are not included as canonical index entries.
+The API index contains **41 unique canonical contract/addendum links** plus a link to this inventory ledger, with **zero missing targets and zero unindexed canonical contract documents**. The five compatibility stubs are intentionally not separate active contracts and are not included as canonical index entries.
 
 Compatibility stubs:
 - `MatchBackend - API Contract..md` → `MatchBackend - API Contract.md`
 - `MatchService - API Contract..md` → `MatchService - API Contract.md`
 - `ObjectiveService - API Contract..md` → `ObjectiveService - API Contract.md`
 - `RoleService - API Contract..md` → `RoleService - API Contract.md`
+- `AFTERLIFE API Contract Inventory and Reconciliation Ledger.md` → `Ruined Season API Contract Inventory and Reconciliation Ledger.md`
 
 These are explicit moved stubs, not duplicate active specifications. Preserve them for existing backlinks; future edits belong in the canonical files.
 
@@ -84,7 +85,7 @@ The separate RewardOutboxRepository is a future non-authoritative materializatio
 ## 4. Verified document-level consistency checks
 
 - The API index covers all 41 canonical docs; no canonical document is unindexed.
-- Four double-period filenames are explicit moved compatibility stubs.
+- Four double-period filenames and the former AFTERLIFE inventory path are explicit compatibility stubs.
 - Latest addenda clarify earlier tuple sketches in several contracts: EscapeCoordinator revision 1.2; ThreatService revision 1.4; TrustedInteractionAdapter revision 1.2; CraftingService revision 1.4; ResourceService revision 1.4; ShelterService revision 1.4; InventoryService revision 1.4.
 - Earlier signatures remain in historical/addendum chronology. The latest applicable revision is the controlling proposed tuple; do not treat every earlier signature as simultaneously current.
 - InventoryService's canonical transaction envelope is `ApplyInventoryTransaction(player, operationId, expectedRevision, inputs, outputs, sourceService, relatedContext)`; the short five-argument form in the older standalone addendum is subordinate to the canonical revision 1.4.
