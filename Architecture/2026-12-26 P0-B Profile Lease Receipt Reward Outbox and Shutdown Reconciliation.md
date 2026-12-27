@@ -1,4 +1,4 @@
-# AFTERLIFE — P0-B Profile Lease, Receipt, Reward Outbox and Shutdown Reconciliation
+# Ruined Season — P0-B Profile Lease, Receipt, Reward Outbox and Shutdown Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Historical P0-B synthesis; retained for source observations and design provenance. Its profile-lifecycle target is superseded by P0-J/P0-K, and its separate outbox model is superseded by P0-E's MatchResultsRepository aggregate. Owner approval remains pending.  
