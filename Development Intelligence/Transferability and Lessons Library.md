@@ -180,3 +180,37 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Evidence:** [MarketplaceService receipt processing](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService); [Developer products](https://create.roblox.com/docs/production/monetization/developer-products).
 - **Transferability:** Directly reusable pattern.
 - **Lesson:** Have one receipt owner per server execution context, make each grant idempotent by PurchaseId, persist the grant before acknowledgement and test duplicate/concurrent receipt delivery. A successful local callback is not enough to prove durable grant completion.
+
+
+### DI-LESSON-0016 — Test category differentiation, not category membership
+- **Status:** Research-method lesson.
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifact:** [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+- **Observation:** Forsaken and Violence District publicly describe established 1-vs-all survivor-versus-killer loops; Roblox has also highlighted Monster in the Mansion as asymmetrical survival horror. Being an asymmetric horror game is not, by itself, a unique market proposition.
+- **Evidence:** Official Roblox experience pages and newsroom material linked in the competitor study.
+- **Transferability:** Directly reusable strategy/research principle.
+- **Lesson:** Differentiate with an experience-specific promise that players can explain and experience, then validate comprehension and preference with target users. Do not claim novelty from genre membership.
+
+### DI-LESSON-0017 — Observe uncoached first-time players
+- **Status:** Platform creator-practice evidence; adoption recommended for project testing, not yet run.
+- **Origin project:** Ruined Season research; Roblox creator spotlight on 99 Nights in the Forest.
+- **Evidence:** [Roblox Creator Spotlight — 99 Nights in the Forest, 31 October 2025](https://devforum.roblox.com/t/creator-spotlight-the-story-behind-99-nights-in-the-forest/4036940).
+- **Observation:** The developers recommend frequent feedback and watching players use the game without developer coaching to reveal genuine points of confusion.
+- **Transferability:** Directly reusable research method.
+- **Lesson:** Observe first-time players without hints; record the first wrong interpretation, stalled decision, failed interaction and self-correction. Separate this from developer-led feedback interviews.
+
+### DI-LESSON-0018 — Balance for different optimization styles
+- **Status:** Creator-reported production lesson; Ruined Season application not tested.
+- **Origin project:** Roblox creator spotlight / Ruined Season research.
+- **Evidence:** [Roblox Creator Spotlight — 99 Nights in the Forest](https://devforum.roblox.com/t/creator-spotlight-the-story-behind-99-nights-in-the-forest/4036940).
+- **Observation:** The creators describe balancing players who take slower casual routes against highly optimized players as an ongoing challenge.
+- **Transferability:** Adaptable pattern.
+- **Lesson:** Test the same mechanic with new/casual, coordinated, and highly optimized players. Look for dominant strategies, exploit loops and pressure on casual users before fixing balance.
+
+### DI-LESSON-0019 — Avoid treating competitor peak scale as a reusable forecast
+- **Status:** Research-method lesson.
+- **Origin project:** Portfolio-wide.
+- **Origin artifact:** [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+- **Observation:** Public competitor visit totals, peak concurrent users, update cadence and launch velocity come from different contexts and do not identify the causal contribution of a specific mechanic or team process.
+- **Transferability:** Directly reusable principle.
+- **Lesson:** Use competitor scale as evidence of category visibility, not a forecast. Separate the observed fact from the mechanism hypothesis and design an experiment for the receiving project.
