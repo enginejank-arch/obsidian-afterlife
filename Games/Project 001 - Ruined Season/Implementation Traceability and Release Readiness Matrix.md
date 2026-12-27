@@ -285,3 +285,18 @@ Remaining gaps: repository-owned named transition operations, transform relocati
 | Composite transfer V2 | Repository, CompositeMatchTransfer, MatchBackend, MatchArrivalService | Source modules authored; exact attempt and source-server checks | Queue worker/outbox, MatchCoordinator composite completion, MatchPlace runtime |
 
 **Truth label:** local queue/reservation API and composite transfer facade are source-present; global distributed matchmaking and runtime verification remain incomplete.
+
+
+## OD-065 composite coordinator and queue API traceability — 27 December 2026
+
+| Requirement | Source | Current evidence | Remaining gate |
+|---|---|---|---|
+| Explicit party queue action | LobbyService, WaitingRoomServer, LobbyPolicy | Host-only QueueLobby/UnqueueLobby; one-player queue eligibility; rate-limited strict remotes | Client UI wiring and automated tests |
+| Revision-fenced local group reservation | LobbyService | LockQueuedGroup validates exact revision and full ready membership; StartToken remains server-only | Durable cross-server reservation claim/ack and release reconciliation |
+| V2 composite durable state | MatchRecordRepository, CompositeMatchTransfer | M_ namespace in existing sole writer; exact group/member/attempt validation | Concurrent DataStore tests and parser/type checks |
+| Source-group transfer | MatchBackend | Source JobId/place/snapshot/member validation; per-player attempt claims; TeleportAsync to shared ReservedServerId | Queue/outbox dispatch worker and live multi-server tests |
+| Destination composite arrival | MatchArrivalService, MatchBackend | Exact player attempt map, MatchId/GroupId and actual reserved-server validation | Actual teleport/arrival race tests |
+| Source lobby completion | MatchCoordinator | Composite reconciliation watcher completes local lobby only on whole-record Completed | Worker restart/recovery and multi-source integration |
+| 12-player threat assignment | RoleService + MatchPlace runtime | Existing RoleService selects one threat from final roster | MatchPlace runtime composition; exact 12-player test |
+
+**Truth label:** local queue API and V2 composite persistence/dispatch/admission source are partial; global queue worker/outbox and MatchPlace gameplay composition remain blockers. No runtime verification.
