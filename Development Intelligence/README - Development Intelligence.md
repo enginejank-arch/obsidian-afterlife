@@ -93,3 +93,7 @@ For future broad organization prompts, use the [[Architecture/Portfolio Organiza
 - [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Operating System and Research Standards]] — knowledge object taxonomy, evidence grades, provenance, research synthesis, transferability, memory retrieval and purposeful legacy retention.
 - [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — portfolio-wide and Project 001 research synthesis, product differentiation, technical readiness and recommended production sequence.
 - [[Development Intelligence/Future Game Opportunity Bank - Curated Concept Seeds 2026-12-27]] — six unselected concept seeds for future portfolio exploration.
+
+## Memory quality and cleanup
+
+- [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Triage and Purposeful Legacy Disposition Register 2026-12-27]] — reviewed examples, retention rationale, redundancy categories and safe retirement gates. This is an initial sample, not a full-corpus disposition ledger.
