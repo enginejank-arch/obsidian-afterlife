@@ -189,3 +189,8 @@ The original import table above remains immutable provenance. The following sour
 **Current source inventory after this delta:** 58 Lua/Luau files (22 runtime modules, 36 prototypes), 3 JSON metadata files. The 57/57 import-hash statement above refers only to the original import baseline; the new repository is a canonical post-import addition.
 
 **Verification boundary:** blob hashes are current for the listed delta at the time of this update. They do not establish Luau syntax validity, runtime correctness, Roblox Studio integration or production readiness.
+
+
+| src/server/Services/MatchmakingAllocator.lua | 0e906e6a1019365cb96dcd376c9bbd8632c6a6de | New pure group-aware roster planner; not wired to runtime |
+
+**Post-OD-065 inventory:** 59 Lua/Luau files (23 runtime modules, 36 prototypes), 3 JSON metadata files. The planner is source-present but not production-integrated; no runtime verification is implied.
