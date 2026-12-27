@@ -280,3 +280,8 @@ This audit is a historical Wave 1–10 snapshot. Its statement that OD-001 throu
 Current title authority is confirmed as **Ruined Season** by the owner-directed Official Project Rename and Development Intelligence Policy and accepted portfolio decision DI-DEC-0002. Older Library artifacts labelled “Ruin Season” are preserved historical snapshots, not current naming authority.
 
 The only tracked Art Direction Bible explicitly marked approved is the historical AFTERLIFE v1.0 document. No Ruined Season-specific reissue or adoption was found in the current authority set; treat it as historical reference only pending explicit owner approval. This amendment supersedes any current-facing interpretation of the historical audit that would treat it as an approved Ruined Season Bible.
+
+
+## Match-structure authority amendment — 27 December 2026
+
+Historical finding SA-010 described the later 8–12 direction as the current direction. That status is superseded by the current Design Reconciliation correction and OD-060: both the 5–9 and 8–12 / one-threat proposals remain historical alternatives, with no owner-selected match structure. The current Project 001 register records OD-060 Pending. Preserve the original SA-010 chronology, but do not use its former disposition as current authority.
