@@ -1,3 +1,5 @@
+> **Supersession notice — 26 December 2026:** This is a historical static cross-repository baseline for the original source import. Its external-repository source references and authority descriptions below are retained as provenance, not current instructions. The canonical executable source now lives inside the Obsidian vault at [[Games/Project 001 - Ruined Season/Source Code/README]]. The former enginejank-arch/Afterlife repository is the historical import source / derived-export target only. Resolve current implementation presence against the vault copy; do not edit the external repository as authority.
+
 # Ruined Season — Cross-Repository Source of Truth Register
 
 **Date:** 26 December 2026  
