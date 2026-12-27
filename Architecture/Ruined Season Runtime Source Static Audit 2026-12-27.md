@@ -155,3 +155,8 @@ This does not close P0-A. MatchBackend still supplies transform callbacks; named
 ## Post-audit source addition — OD-065 planner — 27 December 2026
 
 `src/server/Services/MatchmakingAllocator.lua` was added after the 21-module static audit as a pure group-aware roster planner. It is not wired into either bootstrap or MatchCoordinator and has not been parsed, type-checked, unit-tested or executed. It is therefore a source artifact, not a functioning production queue. Multi-group reservation, composite durable transfer and MatchPlace integration remain required. The previous 21-module audit remains an accurate historical snapshot of its review scope.
+
+
+## Post-audit OD-066 source delta — 27 December 2026
+
+The canonical feature branch adds OD-066 separation: MultiplayerConfig has LobbyMinimumPlayers=1 and LobbyMaximumPlayers=24; MinimumPlayers=2 and MaximumPlayers=12 remain match roster settings, with 12 provisional. LobbyPolicy validates social lobby capacity separately from match admission. LobbyService accepts 1–24 group queue snapshots but refuses to reserve a group larger than the current match maximum. MatchmakingAllocator defers such groups intact. This source delta post-dates the earlier static audit snapshot; it has not been parsed, tested or executed.
