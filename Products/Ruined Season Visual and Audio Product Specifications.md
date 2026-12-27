@@ -15,14 +15,14 @@ Every product must preserve fair counterplay; support mobile and lower-end devic
 **Promise:** Players recognize their map, landmarks and useful routes without constant arrows.
 
 **Scope**
-- Distinct identity systems for The Forgotten Valley and The Hollow Forest, consistent with the Art Direction Bible.
+- Distinct identity systems for The Forgotten Valley and The Hollow Forest, informed by the historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established).
 - Restrained palette, skyline/negative-space silhouette, material family, lighting range and atmospheric signature per map.
 - 3–5 candidate landmarks per map with distinct silhouettes and useful spatial placement.
 - Landmark visibility rules for weather, phase, distance and streaming.
 - Route framing through architecture, terrain, light and composition.
 
 **Out of scope:** New map layouts, objectives, traversal mechanics or palette changes without approval.  
-**Dependencies:** Art Direction Bible, map manifests, MapLoader/streaming, objective graph, accessibility settings.  
+**Dependencies:** historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), map manifests, MapLoader/streaming, objective graph, accessibility settings.  
 **Acceptance:** Players identify map and a landmark in a blinded task; orient toward a designated route; recognition holds at phone scale/low graphics; landmarks do not hide threats, objectives or exits; streaming never removes critical route information.  
 **Telemetry:** map identification, route selection, navigation error and objective reach, segmented by map/device/role/new-player status.  
 **Experiment:** E-01 landmark identity and route framing.  
