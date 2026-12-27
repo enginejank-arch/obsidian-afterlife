@@ -81,3 +81,13 @@ OD-060, OD-061 and OD-062 are approved and migrated into the canonical project a
 ## Current approval and implementation distinction
 
 Owner approvals: **0 Pending / 68 Approved / 0 Rejected**. This is a policy count, not an implementation count. The canonical main source remains behind the latest lobby/match contract in several areas; see the current implementation traceability addendum and open issues #95 and #96.
+
+
+## OD-065/066 and shop source synchronization — 27 December 2026
+
+- Canonical vault source branch: `codex/rs-od065-canonical-source-sync-v3`.
+- Derived source PR: https://github.com/enginejank-arch/Afterlife/pull/10 (draft, based on latest shop-area branch).
+- Vault source sync PR: https://github.com/enginejank-arch/obsidian-afterlife/pull/101 (draft).
+- Current source includes Outfitter & Exchange and a partial durable matchmaking foundation. Commerce remains disabled.
+- Queue snapshots currently treat an entire social lobby as one indivisible group. Party subgroups are not implemented, so public matchmaking is not ready.
+- Extra Threat & Map Expansion candidates remain post-V1 and outside the V1 MapCatalog.
