@@ -15,6 +15,10 @@ Development Intelligence is the portfolio's long-term learning system. It captur
 - A future game owns its own requirements and implementation. It may adopt, adapt or decline portfolio intelligence.
 
 ## Core navigation
+- [[Development Intelligence/Portfolio Dashboard]]
+- [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]]
+- [[Development Intelligence/Portfolio Knowledge Map]]
+- [[Development Intelligence/Creative Production and Code Index]]
 - [[Development Intelligence/Portfolio Decision Ledger]]
 - [[Development Intelligence/Transferability and Lessons Library]]
 - [[Development Intelligence/Reusable Implementation Patterns Catalog]]
