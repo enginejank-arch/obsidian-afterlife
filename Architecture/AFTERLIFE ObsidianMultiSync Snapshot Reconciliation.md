@@ -219,3 +219,15 @@ At main head ce7fd88ba4c986b5fddcda6ec24c660efb734e7a:
 - Owner-selected root remains the canonical current working surface; nested tree remains preserved.
 - Project 001 has 83 tracked files / 23 Markdown including subject authority indexes and Source Code/Production.
 - Local-only Obsidian configuration, plugins, canvases, untracked attachments and ignored files remain uninspected.
+
+
+## 18. Latest owner-authorized vault verification — 2026-12-26
+
+At main head 5c5b6b3221ab35df4fef177e46cfd26599bd2d60:
+- 825 tracked paths: 689 Markdown, 76 SVG, 60 other.
+- Root 468 files (370 Markdown, 38 SVG, 60 other); nested historical mirror 357 files (319 Markdown, 38 SVG).
+- All 357 nested paths have root counterparts; raw hashes: 3 identical, 354 different. The normalized sample remains mixed.
+- Project 001 has 83 files / 23 Markdown; source folder 69 files, including 57 Lua/Luau and three JSON files.
+- Owner-selected root remains the canonical working surface. The nested mirror is preserved and remains non-authoritative; no delete or bulk overwrite performed.
+- Owner accepts successful update to the correct vault GitHub repository/branch as proof of the configured sync path.
+- Local-only Obsidian settings/plugins/canvases/attachments remain uninspected.
