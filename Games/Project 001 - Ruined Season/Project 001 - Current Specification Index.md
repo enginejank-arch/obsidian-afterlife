@@ -6,15 +6,15 @@
 
 ## 1. Identity and game design
 - [[Games/Project 001 - Ruined Season/README - Project 001]]
-- [[02 - Game Design/README - Game Design]]
+- [[Games/Project 001 - Ruined Season/Design/README - Project 001 Design Index]]
 - [[01 - Project Overview/README - Project Overview]]
 - [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]]
 
 ## 2. Architecture, contracts and decisions
 - [[Games/Project 001 - Ruined Season/Decisions and Risks]]
 - [[Games/Project 001 - Ruined Season/Adopted Shared Systems]]
-- [[Architecture/README - Architecture]]
-- [[API Contracts/README - API Contracts]]
+- [[Games/Project 001 - Ruined Season/Architecture/README - Project 001 Architecture Index]]
+- [[Games/Project 001 - Ruined Season/API Contracts/README - Project 001 API Contract Index]]
 - [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
 
@@ -32,6 +32,7 @@
 
 ## 5. Research
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]]
+- [[Games/Project 001 - Ruined Season/Research/README - Project 001 Research Index]]
 - [[Research/00 - Deep Research Navigation]]
 - [[Research/00 - Research Authority and Evidence Map]]
 - [[Research/00 - Research Library Index]]
@@ -42,7 +43,7 @@
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — requirement-to-source status, critical gaps and release gates.
 - [[Games/Project 001 - Ruined Season/Source Code/README]] — canonical code, runtime/prototype boundary and import provenance.
 
-## 7. Portfolio knowledge
+## 8. Portfolio knowledge
 - [[Development Intelligence/README - Development Intelligence]]
 - [[Development Intelligence/Transferability and Lessons Library]]
 - [[Development Intelligence/Portfolio Decision Ledger]]
