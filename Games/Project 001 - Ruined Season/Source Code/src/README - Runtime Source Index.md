@@ -22,7 +22,8 @@
 | MapLoader.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MapVoteService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MatchArrivalService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
-| MatchBackend.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MatchBackend.lua | Public transfer facade; delegates durable reads/writes to MatchRecordRepository. |
+| MatchRecordRepository.lua | Private DataStore writer for legacy transfer records; Phase A adapter only. |
 | MatchCoordinator.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MatchRuntimeService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MatchService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
