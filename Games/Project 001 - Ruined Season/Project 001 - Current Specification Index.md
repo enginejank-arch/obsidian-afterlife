@@ -20,7 +20,7 @@
 
 ## 3. Production and source
 - [[Games/Project 001 - Ruined Season/Source Code/README]]
-- [[AFTERLIFE - Creative Production & Code Index]]
+- [[Development Intelligence/Creative Production and Code Index]]
 - [[Art/README - Art and Models]]
 - [[Audio/README - Audio Design]]
 - [[Design/Client/README - Client Experience]]
