@@ -251,3 +251,10 @@ Source: https://github.com/enginejank-arch/Afterlife/pull/5 (draft).
 ShopService receives the server GamePassCatalog and only treats a pass as backing a cosmetic when the benefit's `CosmeticId` exactly matches the catalog entry. Ownership is derived from `MonetizationService:GetGamePassOwnership().Owned`; `Active` trial access is not permanent ownership. Equipping a pass-backed cosmetic passes a server-verified entitlement flag to PlayerDataService only after that check. Draft entries have no pass IDs, and the commerce hard gate remains false.
 
 The CosmeticCatalog now holds 18 stable internal planning entries (3 Survivor outfits, 5 Threat cosmetics, 4 emotes, 6 profile banners), all Status Draft. These are not active products, do not appear in player snapshots and cannot be bought.
+
+
+## Latest source head and verification state
+
+Implementation branch head: https://github.com/enginejank-arch/Afterlife/commit/b11574e082f60d3dc7bfd1a4a79fb8ea60483151 (23 commits ahead of main; 8 changed files). The source catalog contains 18 Draft-only planning entries; the native Shop handoff is gated by `CommerceEnabled=false`. ShopService maps permanent passes to exact CosmeticIds and uses `GetPassOwnershipAsync().Owned`, never trial-only Active access. PlayerDataService's verified-entitlement equip path is only called by ShopService after this server-side ownership check.
+
+No GitHub Actions runs or commit statuses were returned for the head. No Luau compiler, Studio runtime, purchase sandbox or published verification has been performed. PR #5 remains draft; receipt fingerprinting and profile lease/ordered-mutation work remain blockers to enabling commerce.
