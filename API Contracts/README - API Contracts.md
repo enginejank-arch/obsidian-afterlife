@@ -1,6 +1,6 @@
 # API Contracts — Project 001 Contract Index
 
-**Scope:** service interfaces, invariants, ownership boundaries, data shapes and failure behavior for Project 001 — AFTERLIFE. These contracts are not portfolio-wide contracts unless separately promoted and versioned in [[Shared Systems/README - Shared Systems Registry]].
+**Scope:** service interfaces, invariants, ownership boundaries, data shapes and failure behavior for Project 001 — Ruined Season. These contracts are not portfolio-wide contracts unless separately promoted and versioned in [[Shared Systems/README - Shared Systems Registry]].
 
 Architecture explains service composition and lifecycle; this index points to the service-level contracts. Use [[AFTERLIFE - Unified Knowledge Map]] for authority and truth labels.
 
@@ -71,7 +71,7 @@ Architecture explains service composition and lifecycle; this index points to th
 
 Dated P0/P1/P2 audits and handoffs live in [[Architecture/README - Architecture]]. They are evidence snapshots and decision proposals, not automatic overrides of a later owner-approved specification.
 
-Related: [[Architecture/README - Architecture]] · [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]] · [[AFTERLIFE - Unified Knowledge Map]] · [[00 - Vault Home]]
+Related: [[Architecture/README - Architecture]] · [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] · [[AFTERLIFE - Unified Knowledge Map]] · [[00 - Vault Home]]
 
 
 ## Vault-wide boundary
