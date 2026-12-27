@@ -67,3 +67,7 @@ Use [[Research/00 - Research Library Index]] for every retained research record.
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — requirement-to-source coverage and release gates.
 
 **Evidence boundary:** platform trends and competitor examples are context, not evidence of Ruined Season demand or performance. No private game telemetry or player testing is present.
+
+
+## Asymmetric horror competitive landscape
+- [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] — current Roblox comparison of Forsaken, Violence District, Monster in the Mansion, 99 Nights in the Forest and adjacent horror experiences. Extracts category conventions and testable differentiation hypotheses for Ruined Season's two threat fantasies.
