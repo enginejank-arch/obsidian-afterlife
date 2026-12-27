@@ -37,8 +37,8 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 013 | `AFTERLIFE - Portfolio Charter and Multi-Game Operating Model.md` | Markdown | 7252 | 243 | `d7256f581375` | `6f24ae6863a5` | Canonical migrated destination verified; root compatibility stub retained; nested-only deltas require review |
 | 014 | `AFTERLIFE - Project Dashboard.md` | Markdown | 12864 | 201 | `5608966a3651` | `6dcc80ca084b` | Canonical migrated destination verified; root compatibility stub retained; nested-only deltas require review |
 | 015 | `AFTERLIFE - Repository Review and Continuation Plan 2026-12-26.md` | Markdown | 106273 | 105013 | `a45fe4f4bd7a` | `503452ebd47b` | Raw blob differs; normalize and inspect |
-| 016 | `AFTERLIFE - Unified Knowledge Map.md` | Markdown | 8194 | 197 | `193c39960760` | `eedb9fc16721` | Raw blob differs; normalize and inspect |
-| 017 | `AFTERLIFE - Vault Canonicalization and Document Lifecycle Register.md` | Markdown | 12119 | 378 | `f9ef7a0aaf6d` | `2467a11dbf6c` | Raw blob differs; normalize and inspect |
+| 016 | `AFTERLIFE - Unified Knowledge Map.md` | Markdown | 8194 | 197 | `193c39960760` | `eedb9fc16721` | Canonical migrated destination verified; root compatibility stub retained; nested-only deltas require review |
+| 017 | `AFTERLIFE - Vault Canonicalization and Document Lifecycle Register.md` | Markdown | 12119 | 378 | `f9ef7a0aaf6d` | `2467a11dbf6c` | Canonical migrated destination verified; root compatibility stub retained; nested-only deltas require review |
 | 018 | `API Contracts/AFTERLIFE API Contract Inventory and Reconciliation Ledger.md` | Markdown | 17292 | 365 | `59b4401b05fd` | `3db72d89ee94` | Raw blob differs; normalize and inspect |
 | 019 | `API Contracts/Bootstrap.md` | Markdown | 9959 | 9634 | `4fa1715297c3` | `3006d5f2bbc9` | Raw blob differs; normalize and inspect |
 | 020 | `API Contracts/CombatService and SurvivorStateService - API Contract.md` | Markdown | 12229 | 12026 | `870253a3ce80` | `4aed0f752abf` | Raw blob differs; normalize and inspect |
@@ -285,8 +285,8 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 261 | `Research/1,000 Audio Design Ideas for Roblox Experiences.md` | Markdown | 126749 | 125699 | `cc1ff06ad58d` | `db7a6a393ec9` | Raw blob differs; normalize and inspect |
 | 262 | `Research/1,000 Distinct Audio Design Concepts - Research Generated.md` | Markdown | 337298 | 336219 | `0bcb59f6467e` | `3ed2be536971` | Raw blob differs; normalize and inspect |
 | 263 | `Research/1,000 Distinct Visual Design Concepts - Research Generated.md` | Markdown | 335997 | 334918 | `04d2339a05ad` | `f3aa4b832b57` | Raw blob differs; normalize and inspect |
-| 264 | `Research/1,000 Generated Audio Design Ideas for AFTERLIFE.md` | Markdown | 413130 | 340 | `1c78840a7617` | `0888b0a87225` | Raw blob differs; normalize and inspect |
-| 265 | `Research/1,000 Generated Visual Design Ideas for AFTERLIFE.md` | Markdown | 412167 | 342 | `8887ad5ce05b` | `82969779e010` | Raw blob differs; normalize and inspect |
+| 264 | `Research/1,000 Generated Audio Design Ideas for AFTERLIFE.md` | Markdown | 413130 | 340 | `1c78840a7617` | `0888b0a87225` | Ruined Season canonical destination verified (~410k chars); root compatibility stub retained; full entry-level audit pending |
+| 265 | `Research/1,000 Generated Visual Design Ideas for AFTERLIFE.md` | Markdown | 412167 | 342 | `8887ad5ce05b` | `82969779e010` | Ruined Season canonical destination verified (~409k chars); root compatibility stub retained; full entry-level audit pending |
 | 266 | `Research/1,000 Visual Design Ideas for Roblox Experiences.md` | Markdown | 130030 | 128980 | `0367b01acff7` | `6a580a5a9440` | Raw blob differs; normalize and inspect |
 | 267 | `Research/100 Future Roblox Game and Growth Opportunities.md` | Markdown | 12617 | 12472 | `15bd5c027578` | `7dfdb9c58c6d` | Raw blob differs; normalize and inspect |
 | 268 | `Research/2018-2026 Cross-Platform Trend Dataset - Concise.md` | Markdown | 10682 | 10577 | `8213c52ef242` | `6d847313faf2` | Raw blob differs; normalize and inspect |
@@ -408,3 +408,17 @@ Four high-risk pairs were fetched from Git blobs and compared after UTF-8 BOM an
 | `AFTERLIFE - Project Dashboard.md` | Root compatibility stub points to the canonical Development Intelligence dashboard. | Canonical dashboard exists and is substantially expanded, with Ruined Season as Project 001 and updated source-code authority. | Keep root stub and nested mirror. Review residual historical deltas before declaring complete. |
 
 **Method:** compare content after stripping a UTF-8 BOM and normalizing CRLF/CR to LF; no source text was normalized or rewritten. The four canonical destinations were fetched independently. This wave confirms that the short root files are intentional compatibility stubs rather than the authoritative content. It does not prove that every nested-only historical detail has been preserved or superseded. No files were moved, overwritten, normalized, archived or deleted.
+
+
+## Bounded content reconciliation wave 2 — 2026-12-26
+
+Four additional high-risk pairs were inspected. Root stubs were read, nested blobs were fetched by exact Git blob SHA, and canonical destinations were independently fetched.
+
+| Relative path | Verified canonical destination | Finding / disposition |
+|---|---|---|
+| `AFTERLIFE - Unified Knowledge Map.md` | `Development Intelligence/Portfolio Knowledge Map.md` | Destination exists and preserves the portfolio/system map structure, updated for Ruined Season. Keep compatibility stub and historical mirror; review residual historical deltas. |
+| `AFTERLIFE - Vault Canonicalization and Document Lifecycle Register.md` | `Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register.md` | Destination exists with the canonical lifecycle/authority sections and later audit updates. Keep both historical paths; review residual historical deltas. |
+| `Research/1,000 Generated Audio Design Ideas for AFTERLIFE.md` | `Research/1,000 Generated Audio Design Ideas for Ruined Season.md` | Destination exists at approximately 410k characters, with the 1,000-concept bank structure and Ruined Season title. The root stub explicitly routes to it. Keep historical mirror; full entry-level equivalence and any changed concept details remain unverified. |
+| `Research/1,000 Generated Visual Design Ideas for AFTERLIFE.md` | `Research/1,000 Generated Visual Design Ideas for Ruined Season.md` | Destination exists at approximately 409k characters, with the 1,000-concept bank structure and Ruined Season title. The root stub explicitly routes to it. Keep historical mirror; full entry-level equivalence and any changed concept details remain unverified. |
+
+**Important preservation finding:** at least two very large historical research banks have matching-size canonical Ruined Season destinations. The short root files are compatibility stubs, not evidence that the large banks were discarded. No files were moved, overwritten, normalized, archived or deleted.
