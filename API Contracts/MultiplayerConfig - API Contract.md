@@ -9,7 +9,7 @@ Status: Proposed contract — implementation pending
 
 1. Purpose
 
-"MultiplayerConfig" is the centralized configuration module for AFTERLIFE's multiplayer foundation.
+"MultiplayerConfig" is the centralized configuration module for Ruined Season's multiplayer foundation.
 
 It provides shared configuration values for:
 
@@ -331,7 +331,7 @@ Important: This document defines the intended configuration interface. It does n
 
 ---
 
-AFTERLIFE — Multiplayer Foundation
+Ruined Season — Multiplayer Foundation
 
 ---
 
