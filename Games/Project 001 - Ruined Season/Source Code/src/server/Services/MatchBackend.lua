@@ -148,6 +148,49 @@ function MatchBackend:_writeMatch(matchId: string, transform: (any) -> any)
 	return self._repository:UpdateMatch(matchId, transform)
 end
 
+local function sameArray(a: any, b: any, fields: {string}?): boolean
+	if typeof(a) ~= "table" or typeof(b) ~= "table" or #a ~= #b then return false end
+	for index, left in ipairs(a) do
+		local right = b[index]
+		if fields == nil then
+			if left ~= right then return false end
+		else
+			if typeof(left) ~= "table" or typeof(right) ~= "table" then return false end
+			for _, field in ipairs(fields) do
+				if left[field] ~= right[field] then return false end
+			end
+		end
+	end
+	return true
+end
+
+local function sameCompositeAllocation(stored: any, proposed: any): boolean
+	if stored.MatchId ~= proposed.MatchId or stored.AllocationId ~= proposed.AllocationId
+		or stored.PlaceId ~= proposed.PlaceId or stored.MapId ~= proposed.MapId
+		or stored.MaximumPlayers ~= proposed.MaximumPlayers
+		or not sameArray(stored.RosterUserIds, proposed.RosterUserIds)
+		or not sameArray(stored.Roster, proposed.Roster, { "UserId", "GroupId", "JoinOrder", "JoinedAt" })
+		or #stored.Groups ~= #proposed.Groups then
+		return false
+	end
+	local groupFields = {
+		"GroupId", "LobbyId", "LobbyRevision", "StartToken",
+		"SourceJobId", "SourcePlaceId",
+	}
+	for index, group in ipairs(stored.Groups) do
+		local candidate = proposed.Groups[index]
+		if candidate == nil then return false end
+		for _, field in ipairs(groupFields) do
+			if group[field] ~= candidate[field] then return false end
+		end
+		if not sameArray(group.UserIds, candidate.UserIds)
+			or not sameArray(group.Members, candidate.Members, { "UserId", "JoinOrder", "JoinedAt", "Ready" }) then
+			return false
+		end
+	end
+	return true
+end
+
 local function compositePrepared(record: any): any
 	local groups = {}
 	for _, group in ipairs(record.Groups) do
@@ -220,6 +263,9 @@ function MatchBackend:PrepareCompositeMatch(matchId: string, input: any)
 	local valid, validationReason = CompositeMatchTransfer.Validate(stored, matchId)
 	if not valid or stored.AllocationId ~= input.AllocationId then
 		return false, nil, validationReason or "AllocationConflict"
+	end
+	if not sameCompositeAllocation(stored, proposed) then
+		return false, nil, "AllocationPayloadConflict"
 	end
 	return true, compositePrepared(stored), nil
 end
