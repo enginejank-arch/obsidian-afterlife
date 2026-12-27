@@ -41,7 +41,7 @@ The vault source folder contains runtime code and a separate prototype library. 
 
 ## 4. Vault organization and integrity
 
-**Current status:** the root-level vault representation is the current working authority, as directed by the owner. The nested `obsidian-afterlife/` copy is preserved as a non-authoritative historical snapshot pending pairwise reconciliation. Current counts and verification boundaries are recorded in [[Architecture/Portfolio Organization and Migration Workboard]] and the dated snapshot in subsection 4.8.
+**Current status:** the root-level vault representation is the current working authority, as directed by the owner. The nested `obsidian-afterlife/` copy is preserved as a non-authoritative historical mirror. All 357 file pairs have recorded dispositions; no mirror content is deleted, moved or overwritten. The full vault audit remains open for root-wide link/embed/metadata/asset validation, research claim verification, API/source crosswalks, transferability review and local Obsidian inventory. See the current continuation note at the end of this dashboard and [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
 
 - **Source authority:** canonical Ruined Season runtime and prototype code lives inside [[Games/Project 001 - Ruined Season/Source Code/README]]. The external `enginejank-arch/Afterlife` repository is the historical import baseline, not the current code authority.
 - **Portfolio boundary:** Ruined Season owns its game-specific requirements and implementation. Development Intelligence owns cross-project methods, lessons and patterns. Future games must adopt, adapt or decline each candidate rather than inherit Ruined Season's design by default.
@@ -160,10 +160,10 @@ SA-033 clarifies that PlayerProfileSessionService.BeginShutdown is a participant
 
 The current GitHub tree contains 724 paths (648 Markdown/76 SVG): a 367-file canonical root (including nine root-level underscore aliases and the Wave 10 reconciliation note) plus a 357-file nested `obsidian-afterlife/` mirror. Five representative nested files normalize to exact canonical content after CRLF/LF normalization; full mirror equivalence is not certified. Seven root-level underscore files exactly match canonical counterparts; the root dashboard is stale; the root master-rule file carried two extra truncated lines, now restored verbatim to the canonical master rules.
 
-SA-034 remains open pending human confirmation of the actual vault root and whether the nested repository folder should be excluded from synchronization. No files were deleted, renamed or merged. The full recursive scan was interrupted by the tree change and must be rerun after root/mirror classification. A sync commit exists, but local Obsidian app state and full sync completeness remain unverified. See [[Architecture/Pure Obsidian Vault Intelligence Memory ObsidianMultiSync Snapshot Reconciliation]].
+Historical Wave 10 status — superseded by the owner-confirmed root authority and the completed 357-pair disposition recorded in [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]]. No files were deleted, renamed or merged. The local Obsidian app state and full sync completeness remain unverified. See [[Architecture/Pure Obsidian Vault Intelligence Memory ObsidianMultiSync Snapshot Reconciliation]].
 
 
-**Post-merge link warning:** A targeted check of nine Wave 10 documents found 14 ambiguous basename links; a later eight-document Wave 11 sample found 15 ambiguous basename links across 342 wiki links and nine Markdown links, with zero missing targets. The nested repository mirror contains notes with the same names as canonical-root notes. Do not mass-rewrite links until the owner confirms whether the nested mirror belongs inside the live vault or should be excluded from sync.
+**Historical post-merge link warning:** targeted Wave 10/11 samples found ambiguous basename links while root/mirror authority was unresolved. This warning is a dated snapshot, not the current authority decision. The owner has since confirmed the root-level vault representation as canonical; the nested mirror remains preserved and non-authoritative. A fresh complete root scan is still required.
 
 
 ## Wave 11 Research source verification
@@ -316,3 +316,29 @@ Fresh recursive tree on `main` at `f29221fd1e958dcabccc05ae5328762af88bb6c8`: 1,
 ## Current navigation and generated-asset audit — 2026-12-26
 
 The latest root README/index pass reviewed all 39 index documents and repaired 14 stale wiki-link occurrences across 9 files; affected indexes were rechecked with zero missing or ambiguous targets. The Generated Asset Packs subtree contains 54 canonical pack documents, 40 verified legacy compatibility stubs and 38 SVG concept-source files. All 38 SVGs are referenced exactly once by 13 animation pack notes; no other binary asset formats are tracked in that subtree. The SVGs are not imported Roblox clips or runtime-integrated assets. Full per-file provenance/rights, technical acceptance and metadata-scope normalization remain open. See [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] and [[Products/Generated Asset Packs/README - Generated Asset Packs]].
+
+
+## Current verified continuation state — 27 December 2026
+
+**Current vault sync head:** `8a02703efab781fef5703ea0d007c17a12aa1f6a` on `main`. The recursive tree is complete (`truncated=false`) and contains **1,018 tracked files**: 882 Markdown, 76 SVG and 60 other files. The canonical root contains **661 files** (563 Markdown, 38 SVG and 60 other); the preserved nested mirror contains **357 files** (319 Markdown and 38 SVG).
+
+### Mirror disposition — still closed at the file-pair level
+
+- All 357 nested file paths have root counterparts; zero missing.
+- Three pairs are raw-blob identical; 354 are raw-different.
+- All 354 raw-different pairs have recorded dispositions in [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]]: 180 normalized-text-identical, 5 strict ordered root supersets, 143 compatibility stubs with verified canonical destinations, 3 root-only authority corrections, 11 terminology/path migrations, 11 substantive root revisions and 1 split-scope divergence rescued into the Ruined Season research route.
+- Preserve the nested mirror and all compatibility paths. No bulk merge, overwrite or deletion is authorized.
+
+### Remaining vault-wide audit gates
+
+1. Full recursive root scan for Obsidian links, Markdown destinations, embeds, aliases and attachment paths. Research and selected navigation domains have completed bounded scans; this does not certify the entire 563-document root corpus.
+2. Per-document frontmatter/metadata conformance and duplicate/alias/backlink ledger.
+3. Asset-by-asset binary existence, provenance, licensing, editable-source, import/runtime and approval verification. The 54 generated asset-pack documents and 38 SVG references are documentation/concept evidence, not proof of imported production assets.
+4. Claim-level research verification, source freshness/denominator checks and semantic review of the six structurally verified 1,000-entry idea banks.
+5. Complete API-contract caller/tuple/source crosswalk and current architecture reconciliation.
+6. Reusable-system transferability and promotion review; Ruined Season-only requirements remain inside the project boundary.
+7. Direct local Obsidian inventory for `.obsidian`, plugins, canvases, ignored/untracked files, attachments and sync exclusions. This remains unavailable from the repository tree alone.
+
+**Owner-decision boundary:** the Ruined Season decision register remains 59 Pending / 0 Approved / 0 Rejected. No decision is inferred or changed.
+
+**Execution boundary:** this refresh is repository-backed documentation and inventory work. It does not claim direct inspection of local Obsidian native state, runtime execution, tests, Studio verification, playtesting, deployment or release readiness.
