@@ -355,3 +355,8 @@ No production PlaceId, retry budget, lease duration, match timing or rate limit 
 ## OD-060 configuration implications — 27 December 2026
 
 Configuration must not enforce a minimum above two players for a V1 match. It must represent the one-Survivor/one-human-controller floor and leave room for an approved scale-up policy. Exact maximums, role ratios, additional controller count and balancing curves remain TBD. This owner decision does not validate the current config or authorize source changes; runtime enforcement and tests remain outstanding.
+
+
+## OD-065 queue action rate limits — 27 December 2026
+
+The shared config now includes provisional token-bucket limits for QueueLobby and UnqueueLobby. These are source defaults, not owner-approved balance values, and require production telemetry/tuning.
