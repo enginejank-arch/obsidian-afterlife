@@ -209,7 +209,7 @@ At vault main head 5c5b6b3221ab35df4fef177e46cfd26599bd2d60:
 - Project 001: 83 files / 23 Markdown, including its Subject Authority Crosswalk and local Design, Architecture, API Contracts, Research, Production and Source Code indexes.
 - Source Code: 57 Lua/Luau files (21 runtime, 36 prototypes), 3 JSON and 9 support/documentation files. 60 manifest rows; zero missing or hash mismatch; all three JSON parse.
 - Research: 98 Markdown paths, 96 substantive notes plus two compatibility stubs. All 98 have ledger references.
-- Development Intelligence: 4 owner-approved portfolio decisions, 25 lessons, 10 implementation-pattern records. Project 001 OD-001 to OD-059 remains 60 Pending / 0 Approved / 0 Rejected.
+- Development Intelligence: 4 owner-approved portfolio decisions, 25 lessons, 10 implementation-pattern records. Project 001 OD-001 through OD-060 remains 60 Pending / 0 Approved / 0 Rejected.
 - Targeted navigation checks: 42 page-check passes / 772 wiki-link occurrences / zero unresolved. Full vault scan remains open.
 
 The root remains canonical by owner direction. GitHub main is the sync/version-control channel; local-only Obsidian data, settings and attachments are separately uninspected.
@@ -303,7 +303,7 @@ This scan checks path resolution for wiki-links, embeds and local Markdown links
 - [[Architecture/2026-12-26 Ruined Season Vault Integrity Review Wave 13]] records the current multi-lens review and findings SA-039–SA-045.
 - Canonical executable source is inside the Obsidian vault under [[Games/Project 001 - Ruined Season/Source Code/README]]. The former enginejank-arch/Afterlife repository is historical import provenance / derived export only.
 - Latest migration-register inventory: 1,015 tracked paths / 879 Markdown / 76 SVG / 60 other, including the preserved 357-path nested mirror. A fresh independent recursive inventory and full root link/embed scan remain open.
-- The 59 owner decisions remain pending. No runtime, Studio, test, playtest or release readiness is implied.
+- The 60 owner decisions (OD-001–OD-060) remain pending. No runtime, Studio, test, playtest or release readiness is implied.
 
 
 ## Latest repository inventory and mirror reconciliation — 2026-12-26
@@ -377,7 +377,7 @@ Wave 18 follow-on: SA-066 identifies a P0 PlayerDataService source gap. Durable 
 
 The current design and product documents consistently separate proposals from approved implementation, paid products, uploaded assets and runtime integration. Inventory verification found 8 visual + 4 audio feature packages, 11 Wave 2 written briefs, 54 canonical asset-pack documents, 40 preserved legacy stubs and 38 SVG animation concept-source files. No production client/shared tree, final meshes, recordings, imported Roblox assets or monetization approvals are established by these records.
 
-Authority findings SA-067 and SA-071 remain open: current design/product documents cite an approved Ruined Season Art Direction Bible but the only tracked approved Bible is the historical AFTERLIFE v1.0; match size and threat count are contradictory inside the current root vault. The 5–9 and 8–12 proposals remain unresolved, and OD-060 is now Pending. SA-072 confirms the current root vault title is Ruined Season; older Library snapshots saying Ruin Season are not the current authority. See [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
+SA-067 / SA-076 remain open: current design/product documents cite an approved Ruined Season Art Direction Bible, but the only tracked approved Bible is the historical AFTERLIFE v1.0; no current Ruined Season art-direction approval exists. SA-071 / SA-082 are corrected: the 5–9 and 8–12 / one-threat proposals remain historical alternatives, and OD-060 is Pending; no match structure is approved. SA-072 / SA-078 confirm Ruined Season as the current official title under the owner-directed naming policy and accepted DI-DEC-0002; older Library snapshots saying Ruin Season are historical. See [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
 
 
 ## Wave 20 — Research evidence spot-check — 27 December 2026
