@@ -5,7 +5,7 @@
 
 | Module | Primary responsibility |
 |---|---|
-| LobbyPolicy.lua | Lobby capacity, privacy, settings, solo queue eligibility and match-start validation |
+| LobbyPolicy.lua | 1–24 social lobby capacity, solo queue eligibility and separate 2–12 provisional match-start validation |
 | LobbyService.lua | In-memory lobby membership, invitations, readiness, explicit queue state and revision-fenced local group reservation |
 | MapLoader.lua | Server-owned map template loading and cleanup |
 | MapVoteService.lua | Server-authoritative map votes and tie resolution |
