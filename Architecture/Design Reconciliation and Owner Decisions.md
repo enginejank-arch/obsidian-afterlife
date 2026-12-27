@@ -102,3 +102,17 @@ A proposed scope filter, not an owner-approved feature list:
 - [ ] Implementation and verification authorized.
 
 No source code, tests, Studio execution or deployment were performed.
+
+
+---
+
+## Owner confirmation addendum — V1 scope and solo match floor — 2026-12-27
+
+Owner-approved entries are recorded in [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]]:
+
+- **OD-063 Approved:** five dedicated V1 map/threat combinations split into three monster-survival maps (Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker) and two player-controlled disaster maps (Forgotten Valley/Tempest, Cinderline Ridge/Wildfire).
+- **OD-064 Approved:** every map must support a match beginning with exactly one Survivor and one human-controlled threat controller. Required objectives and counterplay must work for one Survivor.
+
+The historical 5–9 and 8–12 population proposals remain unapproved. OD-060 remains open for larger populations, maximum role distribution and any additional controller count. The minimum floor does not approve a maximum roster, AI takeover, simultaneous multi-threat match, match timer or numerical balance.
+
+The five individual map specifications and design-only manifests are indexed at [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]. Documentation scope approval does not authorize code implementation, runtime testing, Studio execution, human playtesting, publishing or deployment.
