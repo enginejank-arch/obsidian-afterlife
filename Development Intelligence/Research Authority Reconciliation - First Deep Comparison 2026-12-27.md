@@ -156,3 +156,15 @@ The tracked tree contains 38 SVG concept-source files. The Project 001 animation
 4. Compare all 38 SVGs semantically and visually against the five approved map identities, accessibility rules and art-direction decision status; OD-061 remains pending.
 5. Keep all six YAML files design-only until missing values, source contracts, approvals and implementation verification are complete.
 
+
+
+## 10. Six-bank ideation provenance and competitor coverage
+
+A document-level inventory confirmed six separate 1,000-entry banks: generic Roblox audio and visual prompt banks; distinct production-oriented audio and visual concept banks; and Ruined Season-specific audio and visual banks. Two separate 1,000-entry editorial audits cite the generic Roblox banks as their source inventory. The Ruined Season-specific banks should not be described as the material scored by those audits without a row-level mapping.
+
+The six banks contain 6,000 entries in aggregate, but this is not a unique-concept count. The audits add 2,000 scoring records, not 2,000 additional concepts. Their scores are explicitly editorial heuristics, not measured preference or retention effects.
+
+The inventory, provenance, scope, consolidation protocol and next deliverables are recorded in [[Development Intelligence/Ideation Corpus Provenance and Consolidation Plan 2026-12-27]]. Preserve all banks until entry-level exact/near-duplicate comparison is complete; no rows were merged or deleted.
+
+Competitor research has a similar layering boundary: the Top 50 database is a baseline and collection schema, ten title audit batches cover 50 positions / 44 distinct experiences, while update cadence, creator discovery and shop audit documents cover selected samples. The Top 50 file explicitly says it is not proof of full product-by-product catalog, update or creator coverage. Keep these records separate and reconcile source dates and sampling scope.
+
