@@ -241,3 +241,8 @@ Codex must not merge, publish, enable commerce, create Creator Hub products, or 
 - This is static 3D preview, not character try-on. No approved preview models or compatible rig/accessory assets currently exist; character try-on remains blocked pending asset approval and attachment/cleanup QA.
 - The prototype LobbyScreen is still excluded from active Rojo runtime mappings and no production lobby composition root is present in the active runtime tree. The live persistent Shop button and physical counter remain active entry points. Do not claim production lobby ScreenRouter integration complete.
 - Source change commit on Afterlife integration branch: `3ad584664c6a16c340268a5546ef7bc6cf4ea017` (preview and navigation bridge), followed by prototype/project-map/documentation commits.
+
+
+### Preview asset authoring contract
+
+The detailed authoring and QA contract is maintained in Afterlife `Design/ShopPreviewAssetAuthoring.md`. It defines the `ReplicatedStorage.ShopPreviewAssets` folder, exact CosmeticId naming, supported Model and Accessory forms, rig/attachment requirements, safety boundaries, approval packet and QA checklist. The folder is mapped but currently contains no approved preview assets.
