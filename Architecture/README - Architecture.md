@@ -74,3 +74,8 @@ The directory contains a large dated and historical record set. Use [[Architectu
 
 - [[2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] — current ordered P0 contract reconciliation, source blockers and authorization boundaries.
 - [[2026-12-27 Vault Organization Continuation and Current Main Snapshot]] — latest canonical vault inventory and root/mirror status.
+
+
+## Party matchmaking and session continuity
+
+- [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]] — OD-067/OD-068 requirements for atomic friend parties, public-match fill/backfill, opt-in rematches, regrouping and lobby return. Runtime implementation remains partial.
