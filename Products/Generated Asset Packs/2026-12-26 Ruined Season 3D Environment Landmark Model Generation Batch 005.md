@@ -168,4 +168,4 @@ These remain queued, not silently approved. Continue from the vault's existing s
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 004]]
 - [[Research/2026-12-26 Ruined Season Visual and Audio Top-Candidate Curation]]
 - [[03 - Architecture/Untitled 1]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
