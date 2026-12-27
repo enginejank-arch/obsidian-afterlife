@@ -87,3 +87,9 @@ For future broad organization prompts, use the [[Architecture/Portfolio Organiza
 
 - [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]] — primary retrieval map and rules for capturing, classifying, validating and maintaining durable portfolio intelligence.
 - Keep portfolio-wide lessons here; keep Ruined Season-specific design, decisions, contracts and source in the Project 001 authority chain. Preserve evidence and history without duplicating current specifications.
+
+## Expanded research and memory operating system
+
+- [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Operating System and Research Standards]] — knowledge object taxonomy, evidence grades, provenance, research synthesis, transferability, memory retrieval and purposeful legacy retention.
+- [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — portfolio-wide and Project 001 research synthesis, product differentiation, technical readiness and recommended production sequence.
+- [[Development Intelligence/Future Game Opportunity Bank - Curated Concept Seeds 2026-12-27]] — six unselected concept seeds for future portfolio exploration.
