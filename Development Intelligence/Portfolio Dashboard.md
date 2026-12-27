@@ -687,3 +687,14 @@ The old 314/315-document index audit is explicitly historical. Current main has 
 ## Wave 126 — Architecture navigation
 
 Added [[Architecture/Architecture Record Inventory and Navigation]] with all 83 direct-child Architecture Markdown records, grouped by path/title. This is navigation coverage, not semantic disposition.
+
+
+## Current owner-decision and art-authority amendment — 27 December 2026
+
+The owner has now approved OD-001 through OD-064. Current Project 001 decision status is **0 Pending / 64 Approved / 0 Rejected**. This supersedes older dated dashboard snapshots that showed 62 Pending / 2 Approved / 0 Rejected; those statements are retained only as historical review-time findings.
+
+- **OD-060:** approved. Every V1 map must support a match starting with exactly two players (one Survivor and one human-controlled Threat Controller) and scale up with more players. Maximum population, Survivor/controller ratio, additional human Threat Controller policy and exact scaling rules remain unspecified; no AI takeover or multi-threat requirement is implied.
+- **OD-061:** approved. The historical AFTERLIFE Art Direction Bible has been adapted into the governing [[Art/Ruined Season Art Direction Bible]]. The legacy source is preserved as provenance, not as a second current authority.
+- **OD-062:** approved. Reusable standards and Ruined Season-specific material palettes/mappings are separated into [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The old mixed-scope path is retained as a compatibility/provenance index.
+
+**Documentation migration completed in this update:** owner register, portfolio decision crosswalk, dashboard, art index, adapted Art Direction Bible, shared material standards, Ruined Season material mapping and legacy compatibility index. Existing visual/product briefs are being reconciled to cite the new governing authority; their individual concepts remain proposals unless separately approved. No art assets, runtime code, tests, Studio execution, deployment or human playtesting were performed.
