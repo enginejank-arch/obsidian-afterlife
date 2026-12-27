@@ -11,10 +11,10 @@
 | Roblox platform trends | 2018–2026 scale, discovery, genre, avatar, co-play | [[2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]] | High for official platform metrics; medium for interpretation |
 | YouTube gaming culture | Creator formats, gaming views, horror, lore, roleplay, Shorts | Trend Atlas + source register | High for cited platform reports |
 | TikTok gaming culture | Gaming clips, edits, community challenges, cultural crossover | Trend Atlas + TikTok report sources | Medium-high; reporting periods differ |
-| Visual idea generation | 1,000 canonical prompts + 1,000 generated distinct concepts + ranked audit | [[1,000 Visual Design Ideas for Roblox Experiences]], [[1,000 Distinct Visual Design Concepts - Research Generated]], [[AFTERLIFE Visual Design Audit - All 1000 Ranked]] | Creative library + heuristic audit, not user-tested |
-| Audio idea generation | 1,000 canonical prompts + 1,000 generated distinct concepts + ranked audit | [[1,000 Audio Design Ideas for Roblox Experiences]], [[1,000 Distinct Audio Design Concepts - Research Generated]], [[AFTERLIFE Audio Design Audit - All 1000 Ranked]] | Creative library + heuristic audit, not user-tested |
-| Retention evidence | D1/D7/D30, RFY signals, benchmarks, event design | [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] | High for official definitions; no private AFTERLIFE data |
-| AFTERLIFE translation | Map, role, threat, co-op, first session, creator moments | Trend Atlas + existing design handoffs | Inferred / requires prototypes |
+| Visual idea generation | 1,000 canonical prompts + 1,000 generated distinct concepts + ranked audit | [[1,000 Visual Design Ideas for Roblox Experiences]], [[1,000 Distinct Visual Design Concepts - Research Generated]], [[Research/Ruined Season Visual Design Audit - All 1000 Ranked]] | Creative library + heuristic audit, not user-tested |
+| Audio idea generation | 1,000 canonical prompts + 1,000 generated distinct concepts + ranked audit | [[1,000 Audio Design Ideas for Roblox Experiences]], [[1,000 Distinct Audio Design Concepts - Research Generated]], [[Research/Ruined Season Audio Design Audit - All 1000 Ranked]] | Creative library + heuristic audit, not user-tested |
+| Retention evidence | D1/D7/D30, RFY signals, benchmarks, event design | [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]] | High for official definitions; no private Ruined Season data |
+| Ruined Season translation | Map, role, threat, co-op, first session, creator moments | Trend Atlas + existing design handoffs | Inferred / requires prototypes |
 
 ## Idea-bank inventory audit
 
@@ -29,7 +29,7 @@ The vault already contains four substantial idea libraries. The two canonical ba
 
 Existing ranked audits report 1,000 visual entries and 1,000 audio entries, with transparent heuristic tiers. Their score is editorial prioritization, not measured player preference or retention lift. The generated concept banks add breadth, but more ideas do not automatically equal better game design.
 
-## Priority findings for AFTERLIFE
+## Priority findings for Ruined Season
 
 ### P0 — Must influence core production
 1. Readability at mobile scale before decorative detail.
@@ -62,11 +62,11 @@ Existing ranked audits report 1,000 visual entries and 1,000 audio entries, with
 
 ## Research gaps requiring future evidence
 
-- Exact comparable retention percentiles for AFTERLIFE's eventual Roblox category and audience; pull the live Creator Hub scorecard once the experience reaches eligibility.
+- Exact comparable retention percentiles for Ruined Season's eventual Roblox category and audience; pull the live Creator Hub scorecard once the experience reaches eligibility.
 - Publicly available, independently reproducible year-by-year YouTube gaming trend data for every year; official reports are intermittent, so no interpolated annual view totals should be fabricated.
 - TikTok gaming-specific year-by-year global data; the 2023 gaming report and annual What’s Next reports are not a complete continuous dataset.
 - Competitor private cohort retention and LTV; these remain private unless a developer publishes them.
-- Real AFTERLIFE player telemetry; no retention outcome exists until live cohorts are measured.
+- Real Ruined Season player telemetry; no retention outcome exists until live cohorts are measured.
 - Visual/audio preference validation on actual target devices.
 - Accessibility testing with players using captions, mono audio, reduced effects and mobile speakers.
 
@@ -96,72 +96,72 @@ Never:
 
 ## Navigation
 
-- [[AFTERLIFE - Unified Knowledge Map]]
+- [[Development Intelligence/Portfolio Knowledge Map]]
 - [[Research/00 - Deep Research Navigation]]
 - [[2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]]
-- [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
+- [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]]
 - [[1,000 Distinct Visual Design Concepts - Research Generated]]
 - [[1,000 Distinct Audio Design Concepts - Research Generated]]
 
 
 ## Retention benchmark triangulation addendum
-The retention atlas now includes a Roblox-native interpretation example (Creator Hub's illustrative D1 P50–P90 range of 12.11%–18.73%, explicitly not a universal target) and a separate GameAnalytics 2026 cross-platform mobile benchmark context (2025 data: median D1 ~22%, D7 just under 4%, D30 ~0.7–0.8%). These populations and definitions differ and must not be averaged or represented as Roblox-specific results. See [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]].
+The retention atlas now includes a Roblox-native interpretation example (Creator Hub's illustrative D1 P50–P90 range of 12.11%–18.73%, explicitly not a universal target) and a separate GameAnalytics 2026 cross-platform mobile benchmark context (2025 data: median D1 ~22%, D7 just under 4%, D30 ~0.7–0.8%). These populations and definitions differ and must not be averaged or represented as Roblox-specific results. See [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]].
 
 
 ## 2026 discovery-algorithm update incorporated
 
-A new official-source refresh documents Roblox's June 2026 expansion of Recommended for You measurement from 7 to 28 days, the published hierarchy of discovery signals, and the October 12, 2026 measurement-pipeline change. The retention plan now includes a platform measurement-break annotation, event taxonomy, diagnosis matrix and experiment discipline. See [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]].
+A new official-source refresh documents Roblox's June 2026 expansion of Recommended for You measurement from 7 to 28 days, the published hierarchy of discovery signals, and the October 12, 2026 measurement-pipeline change. The retention plan now includes a platform measurement-break annotation, event taxonomy, diagnosis matrix and experiment discipline. See [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]].
 
 Research caution: do not equate session length with enjoyment, do not optimize for opaque algorithm weights at the expense of player trust, and do not treat platform-wide measurement changes as game-specific performance changes.
 
 
 ## Productization workstream — visual/audio research promoted to proposals
 
-Created [[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] in the Products folder. It promotes 8 visual-forward and 4 audio-forward product candidates from the research libraries into a product-shaped proposal layer, with selection rationale, asset briefs, QA gates, analytics requirements and catalog schema mapping.
+Created [[Products/Ruined Season Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] in the Products folder. It promotes 8 visual-forward and 4 audio-forward product candidates from the research libraries into a product-shaped proposal layer, with selection rationale, asset briefs, QA gates, analytics requirements and catalog schema mapping.
 
 The proposal layer is deliberately not a live catalog: no Roblox product IDs, prices, grants, uploaded assets or publication were created. It preserves the proposed cosmetic-only/no-paid-competitive-advantage boundary and requires explicit owner approval before monetization or implementation.
 
 
 ## Latest official-source delta — 26 December 2026
 
-Added [[2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]] and linked it from the research navigation. It cross-checks the 15 December 2026 Roblox Replay against current Creator Hub Discovery, adaptive-design and performance guidance, then translates the findings into AFTERLIFE-specific visual/audio, co-play, retention and product-selection implications.
+Added [[Research/2026-12-26 Ruined Season Replay and Creator Hub Research Delta]] and linked it from the research navigation. It cross-checks the 15 December 2026 Roblox Replay against current Creator Hub Discovery, adaptive-design and performance guidance, then translates the findings into Ruined Season-specific visual/audio, co-play, retention and product-selection implications.
 
 Key additions:
-- 2026 Replay context: 130M+ DAU, 90B+ platform hours, 3B+ monthly friend-play hours, 476M daily avatar updates and 24% YoY growth in horror searches. These are platform-level indicators, never AFTERLIFE retention values.
+- 2026 Replay context: 130M+ DAU, 90B+ platform hours, 3B+ monthly friend-play hours, 476M daily avatar updates and 24% YoY growth in horror searches. These are platform-level indicators, never Ruined Season retention values.
 - Current RFY signal hierarchy and organic acquisition cohort boundary restated from Creator Hub.
 - Adaptive UI, input fluidity, legibility and low-end device constraints reinforced.
 - Product shortlist selection clarified: 8 visual + 4 audio product-shaped proposals, with essential gameplay and accessibility cues excluded from paid productization.
-- Actual AFTERLIFE D1/D7/D30 remains Unknown / not measured until eligible live cohorts and approved instrumentation exist.
+- Actual Ruined Season D1/D7/D30 remains Unknown / not measured until eligible live cohorts and approved instrumentation exist.
 
 The research swarm is a set of parallel workstreams and cross-checks documented in the vault, not a claim that external human researchers or autonomous agents were deployed.
 
 
 ## Product destination clarification — 26 December 2026
 
-The primary product destination is [[Products/AFTERLIFE Visual and Audio Product Portfolio]]: 8 visual and 4 audio feature packages, each with an outcome, priority and acceptance checks. These are proposed experience features promoted from the research banks and audits.
+The primary product destination is [[Products/Ruined Season Visual and Audio Product Portfolio]]: 8 visual and 4 audio feature packages, each with an outcome, priority and acceptance checks. These are proposed experience features promoted from the research banks and audits.
 
-[[AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] is a separate optional cosmetic/presentation monetization proposal. Do not conflate feature productization with paid catalog approval. Both remain proposed until the owner explicitly approves scope; critical gameplay and accessibility information remains universal and free.
+[[Products/Ruined Season Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] is a separate optional cosmetic/presentation monetization proposal. Do not conflate feature productization with paid catalog approval. Both remain proposed until the owner explicitly approves scope; critical gameplay and accessibility information remains universal and free.
 
-Current evidence delta: [[2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta]].
+Current evidence delta: [[Research/2026-12-26 Ruined Season Replay and Creator Hub Research Delta]].
 
 
 ## Visual/audio/product/retention research expansion — 26 December 2026
 
-Added [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] and [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]. The new synthesis cross-checks Roblox's 15 December Replay, June discovery update, current Creator Hub Discovery/Retention/Audio/Accessibility/Performance/Streaming guidance, GameAnalytics' 2026 Roblox benchmark report, and YouTube's 2024 analog-horror and 2025 horror-gaming reporting.
+Added [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]] and [[Products/Ruined Season Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]. The new synthesis cross-checks Roblox's 15 December Replay, June discovery update, current Creator Hub Discovery/Retention/Audio/Accessibility/Performance/Streaming guidance, GameAnalytics' 2026 Roblox benchmark report, and YouTube's 2024 analog-horror and 2025 horror-gaming reporting.
 
 The product proposal promotes 8 visual and 4 audio presentation candidates. Critical gameplay audio, tactical visibility and competitive information are excluded from paid products. No price, product ID, asset ID, purchase grant or live listing was created.
 
 The four existing 1,000-item banks and both ranked audits remain intact. The next high-value work is concept-level deduplication, top-100 device/accessibility review, low-cost prototype selection and actual cohort measurement after the build is operational. A larger idea count is not evidence of better design.
 
 ### Added benchmark context
-GameAnalytics' 2026 Roblox Benchmark Report (500+ titles at 1M+ MAU; Aug 2025–Jul 2026) reports median D1 10.3%, D7 1.6%, D30 0.5%, and median session length 9.8 minutes. This is established-game third-party context only, not an AFTERLIFE target or measurement. The retention atlas contains full scope and caveats.
+GameAnalytics' 2026 Roblox Benchmark Report (500+ titles at 1M+ MAU; Aug 2025–Jul 2026) reports median D1 10.3%, D7 1.6%, D30 0.5%, and median session length 9.8 minutes. This is established-game third-party context only, not an Ruined Season target or measurement. The retention atlas contains full scope and caveats.
 
 
 ## Roblox-specific retention benchmark added — 26 December 2026
 
 The retention atlas and data dictionary now include GameAnalytics' *2026 Roblox Benchmark Report*: 500+ titles with at least 1M MAU, observed 1 August 2025–31 July 2026, covering 4.76B sessions. Reported medians: D1 10.3%, D7 1.6%, D30 0.5%; D1 P75 12.9%, P90 15.9%, P99 22.2%; D7 P25 1.0% / P99 9.1%; D30 P25 0.3% / P99 4.7%.
 
-This is a selected sample of large established experiences, not a representative new-game baseline, official Roblox target or AFTERLIFE forecast. Percentiles are independent per metric. Actual AFTERLIFE D1/D7/D30 remains Unknown / not measured. Source: https://www.gameanalytics.com/reports/2026-roblox-report
+This is a selected sample of large established experiences, not a representative new-game baseline, official Roblox target or Ruined Season forecast. Percentiles are independent per metric. Actual Ruined Season D1/D7/D30 remains Unknown / not measured. Source: https://www.gameanalytics.com/reports/2026-roblox-report
 
 
 ## Academic visual/audio evidence stream — 26 December 2026
@@ -174,19 +174,19 @@ The deep research expansion now includes peer-reviewed and research-through-desi
 - Spatial audio attention research: wider spatialization may distribute visual attention and increase cognitive effort; test mono and device-specific mixes.
 - Horror orchestration research: sequencing and gradual audiovisual build-up can shape tension.
 
-Full methods, caveats, design implications and DOI/source links are recorded in [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]]. This evidence does not establish AFTERLIFE retention lift or justify a production change without validation.
+Full methods, caveats, design implications and DOI/source links are recorded in [[2026-12-26 Visual Audio Product and Retention Deep Research Expansion]]. This evidence does not establish Ruined Season retention lift or justify a production change without validation.
 
 
 ## 26 December 2026 — vault-only second-pass curation and retention pack
 
 Added the following additive artifacts after reviewing the vault's approved Art Direction Bible, owner-decision register, 1,000-entry visual/audio concept banks, ranked audits, current product proposal and retention atlas:
 
-- [[2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation]] — 25 visual and 25 audio directions selected for AFTERLIFE fit, map identity, readability, accessibility, fairness and mobile feasibility.
-- [[../Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates]] — seven refined presentation-only product sub-concepts mapped to the existing 8 visual + 4 audio proposal catalog. No new separate live products or identifiers.
+- [[Research/2026-12-26 Ruined Season Visual and Audio Top-Candidate Curation]] — 25 visual and 25 audio directions selected for Ruined Season fit, map identity, readability, accessibility, fairness and mobile feasibility.
+- [[Products/Ruined Season Productization Addendum - Top Visual Audio Candidates]] — seven refined presentation-only product sub-concepts mapped to the existing 8 visual + 4 audio proposal catalog. No new separate live products or identifiers.
 - [[2026-12-26 Player Retention Data Pack and Cohort Operating Model]] — consolidated cohort metrics, existing benchmark caveats, event taxonomy, dashboard and first-data intake template.
 - [[2026-12-26 Maximum Research Swarm Review and Work Package Register]] — cross-lens vault-only review and 12 next work packages.
 
-**Truth status:** the original 1,000-item banks and heuristic audits remain intact. The new candidate lists are editorial prototype priorities, not empirical winners. The retention pack contains public platform references and a measurement plan; no actual AFTERLIFE D1/D7/D28/D30 telemetry was present. Cosmetic catalog and monetization decisions remain owner-controlled. The current design-only boundary remains in force.
+**Truth status:** the original 1,000-item banks and heuristic audits remain intact. The new candidate lists are editorial prototype priorities, not empirical winners. The retention pack contains public platform references and a measurement plan; no actual Ruined Season D1/D7/D28/D30 telemetry was present. Cosmetic catalog and monetization decisions remain owner-controlled. The current design-only boundary remains in force.
 
 **Swarm disclosure:** this cycle was a multi-lens analysis of existing vault material, not a claim that independent agents or human researchers were deployed. No web research, source implementation, Studio execution, tests, playtests, publishing or deployment occurred.
 
@@ -203,6 +203,6 @@ New evidence integrated:
 
 **Production translation:** refine existing V-04/V-07/V-08 and A-01/A-02/A-04 acceptance checks; do not create duplicate product entries. Preserve all 1,000-entry banks and 25+25 candidate curation. Keep cosmetic proposals distinct from core systems.
 
-**Retention truth:** no AFTERLIFE cohort telemetry has appeared. D1/D7/D28/D30 remains Not measured. The new public data is platform context only, and device/session denominators must remain separate.
+**Retention truth:** no Ruined Season cohort telemetry has appeared. D1/D7/D28/D30 remains Not measured. The new public data is platform context only, and device/session denominators must remain separate.
 
 **Swarm scope:** this is additional source triangulation and cross-document synthesis. It does not claim independent agents were deployed, and it does not authorize Studio work, implementation, tests, playtests or release.
