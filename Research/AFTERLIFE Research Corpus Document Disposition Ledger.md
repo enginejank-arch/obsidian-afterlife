@@ -106,7 +106,7 @@ This is a **document-level organization pass**, not a paragraph-by-paragraph fac
 | R-056 | [[Research/2026-12-26 Deep Trend Intelligence Addendum]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
 | R-057 | [[Research/2026-12-26 Eight-Year Research Audit and Evidence Addendum]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
 | R-058 | [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
-| R-059 | [[Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
+| R-059 | [[Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation]] | Historical filename / compatibility path | Preserve as a link stub to R-097. The prior full content is preserved in Git history; current-facing research lives at the Ruined Season-named path. |
 | R-060 | [[Research/2026-12-26 Maximum Research Swarm Review and Work Package Register]] | Research coordination / work-package register | Retain as process and coverage record; does not claim autonomous agents or independent reviewers were deployed. |
 | R-061 | [[Research/2026-12-26 Maximum Research Swarm Synthesis]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
 | R-062 | [[Research/2026-12-26 Platform Trend Deep Dive - Roblox Breakout Volatility and Creator Distribution]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
@@ -203,3 +203,12 @@ The root Research inventory has since grown from the previously dispositioned co
 
 At vault root tree head `a29c5db0b5eed3d95713726992164915e075fe91`, the Research folder contains 97 Markdown documents. The ledger references the existing corpus plus R-095 and R-096; the latest path-to-ledger comparison should be repeated after each newly created Research note. Document-level disposition is not a claim that every source claim, entry, URL, asset, benchmark or idea-bank item has been individually verified.
 
+
+
+### R-097 — Current-facing Ruined Season trend synthesis
+
+| ID | Document | Primary disposition | Scope and limits |
+|---|---|---|---|
+| R-097 | [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]] | Reviewed — finding SA-039 | Current-facing renamed copy of the eight-year cross-platform trend synthesis. The dated source window, evidence limitations and historical claims are retained; project-facing identity references now use Ruined Season. It remains a research synthesis, not approved requirements, private telemetry or proof of implementation. The former AFTERLIFE filename remains as an alias stub under R-059. |
+
+The Research folder now contains 98 Markdown paths: 97 substantive research records plus the legacy filename compatibility stub for R-059. The R-059 alias is retained for backlinks and should not be double-counted as a separate research synthesis. Re-run this comparison after every new note or path migration.
