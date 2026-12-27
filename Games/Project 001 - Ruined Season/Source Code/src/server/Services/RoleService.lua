@@ -235,6 +235,58 @@ function RoleService:AssignRoles(players: any, mapId: string, matchId: string, w
 	return true, safeCopy(assignments), nil
 end
 
+function RoleService:ApplyFrozenAssignments(players: any, mapId: string, matchId: string, frozenAssignments: any)
+	if self._destroyed then return false, nil, "ServiceUnavailable" end
+	if typeof(players) ~= "table" or typeof(frozenAssignments) ~= "table"
+		or typeof(matchId) ~= "string" or matchId == "" then
+		return false, nil, "InvalidFrozenAssignments"
+	end
+	local expectedThreatRole = THREAT_ROLE_BY_MAP[mapId]
+	if expectedThreatRole == nil then return false, nil, "InvalidMap" end
+	if #players < self._config.MinimumPlayers or #players > self._config.MaximumPlayers then
+		return false, nil, "InvalidMatchSize"
+	end
+	if self._assignmentsByMatch[matchId] ~= nil then return false, nil, "AssignmentAlreadyExists" end
+
+	local assignments = {}
+	local playerMatchUpdates = {}
+	local threatCount = 0
+	local survivorCount = 0
+	for _, player in ipairs(players) do
+		if not isPlayer(self._players, player) then return false, nil, "PlayerNotEligible" end
+		local userId = player.UserId
+		if assignments[userId] ~= nil or self._playerMatch[userId] ~= nil then
+			return false, nil, "AssignmentConflict"
+		end
+		local frozen = frozenAssignments[tostring(userId)] or frozenAssignments[userId]
+		if typeof(frozen) ~= "table" or frozen.UserId ~= nil and frozen.UserId ~= userId then
+			return false, nil, "FrozenRoleMissing"
+		end
+		if frozen.Role == "Threat" then
+			threatCount += 1
+			if frozen.ThreatRole ~= expectedThreatRole then return false, nil, "FrozenThreatRoleMismatch" end
+		elseif frozen.Role == "Survivor" then
+			survivorCount += 1
+			if frozen.ThreatRole ~= nil then return false, nil, "SurvivorHasThreatRole" end
+		else
+			return false, nil, "InvalidFrozenRole"
+		end
+		assignments[userId] = {
+			UserId = userId,
+			Player = player,
+			Role = frozen.Role,
+			ThreatRole = frozen.ThreatRole,
+		}
+		playerMatchUpdates[userId] = matchId
+	end
+	if threatCount ~= 1 or survivorCount ~= #players - 1 then
+		return false, nil, "InvalidFrozenRoleCardinality"
+	end
+	self._assignmentsByMatch[matchId] = assignments
+	for userId, assignedMatchId in pairs(playerMatchUpdates) do self._playerMatch[userId] = assignedMatchId end
+	return true, safeCopy(assignments), nil
+end
+
 function RoleService:GetPlayerRole(player: any)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then return nil end
 	local matchId = self._playerMatch[player.UserId]
