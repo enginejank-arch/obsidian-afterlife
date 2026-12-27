@@ -97,3 +97,8 @@ For future broad organization prompts, use the [[Architecture/Portfolio Organiza
 ## Memory quality and cleanup
 
 - [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Triage and Purposeful Legacy Disposition Register 2026-12-27]] — reviewed examples, retention rationale, redundancy categories and safe retirement gates. This is an initial sample, not a full-corpus disposition ledger.
+
+
+## Research authority reconciliation
+
+- [[Development Intelligence/Research Authority Reconciliation - First Deep Comparison 2026-12-27]] — bounded comparison of audio/visual compatibility aliases, retention responsibilities, competitor evidence layers, animation production handoffs, and the canonical-root versus historical-mirror divergence. No destructive cleanup was performed.
