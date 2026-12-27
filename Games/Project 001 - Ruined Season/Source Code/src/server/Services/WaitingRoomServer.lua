@@ -21,6 +21,10 @@ local CLIENT_REASONS = table.freeze({
 	NotReady = true,
 	NotEnoughPlayers = true,
 	StartRejected = true,
+	MatchmakingQueued = true,
+	MatchmakingPending = true,
+	InvalidPartySize = true,
+	QueueAdmissionPending = true,
 	StartPending = true,
 	TransferPending = true,
 	StaleRevision = true,
@@ -68,6 +72,7 @@ function WaitingRoomServer.new(dependencies: any)
 	assert(dependencies.ReplicatedStorage ~= nil, "ReplicatedStorageRequired")
 	assert(dependencies.LobbyService ~= nil, "LobbyServiceRequired")
 	assert(dependencies.MatchCoordinator ~= nil, "MatchCoordinatorRequired")
+	assert(dependencies.MatchmakingQueueService ~= nil, "MatchmakingQueueServiceRequired")
 	assert(dependencies.MapVoteService ~= nil, "MapVoteServiceRequired")
 	assert(dependencies.ProfileSessionService ~= nil, "ProfileSessionServiceRequired")
 	assert(typeof(dependencies.Config) == "table", "ConfigRequired")
@@ -77,6 +82,7 @@ function WaitingRoomServer.new(dependencies: any)
 	self._replicatedStorage = dependencies.ReplicatedStorage
 	self._lobbies = dependencies.LobbyService
 	self._coordinator = dependencies.MatchCoordinator
+	self._queueAdmission = dependencies.MatchmakingQueueService
 	self._mapVotes = dependencies.MapVoteService
 	self._profileSessions = dependencies.ProfileSessionService
 	self._config = dependencies.Config
@@ -249,36 +255,24 @@ function WaitingRoomServer:_handle(player: any, request: any)
 			local success, lockedSnapshot, startToken, startReason = self._lobbies:StartLobby(player)
 			if not success then return response(false, nil, startReason) end
 
-			local accepted, prepared, acceptReason = self._coordinator:AcceptStart(
+			local queued, ticket, queueReason = self._queueAdmission:EnqueueLockedLobby(
 				player,
 				lockedSnapshot,
 				startToken
 			)
-			if accepted == true then
-				local transferStarted, transferStatus = self._coordinator:BeginTransfer(
-					lobbyId,
-					startToken,
-					prepared,
-					lockedSnapshot
-				)
-				if transferStarted and transferStatus == "Completed" then
-					return response(true, nil, nil)
-				end
-				return response(true, lockedSnapshot, "TransferPending")
-			elseif accepted == "Pending" then
-				return response(true, lockedSnapshot, "StartPending")
+			if queued then
+				return response(true, { Lobby = lockedSnapshot, QueueTicket = ticket }, "MatchmakingQueued")
 			end
-
 			local cancelled = self._lobbies:CancelStart(player, lockedSnapshot.Revision)
-			if not cancelled then return response(true, lockedSnapshot, "StartPending") end
-			return response(false, nil, acceptReason or "StartRejected")
+			if not cancelled then return response(true, lockedSnapshot, "MatchmakingPending") end
+			return response(false, nil, queueReason or "QueueAdmissionPending")
 		elseif action == "CancelStart" then
 			if typeof(request.ExpectedRevision) ~= "number"
 				or request.ExpectedRevision % 1 ~= 0
 				or request.ExpectedRevision < 1 then
 				return response(false, nil, "InvalidRequest")
 			end
-			local success, snapshot, reason = self._lobbies:CancelStart(player, request.ExpectedRevision)
+			local success, snapshot, reason = self._queueAdmission:CancelLobby(player)
 			return response(success, snapshot, reason)
 		end
 		return response(false, nil, "InvalidRequest")
