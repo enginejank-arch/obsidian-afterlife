@@ -328,6 +328,13 @@ Verified current main head before this workboard update: 621eeeff224f3f6c24ea2ff
 - Research: 98 Markdown paths, all with entries in the document-level disposition ledger.
 - Development Intelligence: four owner-approved portfolio decisions, 10 implementation patterns and **26** lessons after this wave. Project 001 OD-001–OD-059 remains **59 Pending / 0 Approved / 0 Rejected**.
 
+### Project audit and release-traceability integration
+
+- Integrated the Wave 20 Replay/discovery/competitor evidence into [[Development Intelligence/Deep Research - Ruined Season Project Audit]] so the platform and market findings sit alongside the static code/design assessment.
+- Added an acquisition, first-session and player-evidence gate to [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]].
+- The gate states **Not measured** for private Creator Analytics, RFY acquisition, first-play bounce, role/mode comprehension, fairness, co-play and retention. It defines future evidence requirements without setting targets or approving features.
+- No runtime source, product specification, owner decision, PlaceId, monetization identifier or game requirement was changed.
+
 ### Research conclusions strengthened
 
 1. Roblox Replay's horror search position and co-play figures are platform-level signals only. Search data covers 1 January–31 October 2026 and the top-search analysis uses a 1% random sample; platform scale is dated as of 30 September 2026. Survey results have a defined Gen Z/market sample.
@@ -343,7 +350,7 @@ The current dashboard and two historical dashboard/handoff records now explicitl
 
 - The current-tree inventory and all 357 root/nested path matches were verified. Only raw hashes were compared in this wave; pairwise normalized/semantic reconciliation remains open.
 - The research edits add source URLs, dates, scope and interpretation limits. No private Creator Analytics, user research or live playtest evidence was introduced.
-- Post-write validation at main head `86c4db4a8262172b970dccf6c669634d66c25d0e`: 9 changed pages / 223 wiki-link occurrences / zero unresolved targets. A separate root-entrypoint path check covered all 19 root-level Markdown pages / 394 wiki-link occurrences / zero unresolved targets. These are targeted path checks, not a full-root scan or anchor/embed/frontmatter/asset validation. The previous 42-page / 772-wikilink check remains historical evidence.
+- Post-write validation at main head `d19f9779cd1e0c8e61c1cd07dc92faafde8544d0`: 11 updated pages / 243 wiki-link occurrences / zero unresolved targets. A separate root-entrypoint path check covered all 19 root-level Markdown pages / 394 wiki-link occurrences / zero unresolved targets. These are targeted path checks, not a full-root scan or anchor/embed/frontmatter/asset validation. The previous 42-page / 772-wikilink check remains historical evidence.
 - The full recursive root-wide link/wiki-link/embed/frontmatter/asset scan remains open.
 - Local Obsidian application state, `.obsidian`, untracked files, canvases and attachments remain uninspected.
 - Luau lint/tests, Roblox Studio integration, end-to-end match composition, multiplayer tests, live telemetry, release and deployment remain unverified.
