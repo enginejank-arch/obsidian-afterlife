@@ -71,7 +71,7 @@ The extraction is partial: MatchBackend still defines transform callbacks, and o
 
 ## Matchmaking implementation wave 1 — 27 December 2026
 
-On branch `codex/rs-matchmaking-matchplace-implementation-v2`:
+On branch `codex/rs-matchmaking-matchplace-implementation-v3`:
 - Separated social-lobby bounds (1–24) from standard match bounds (2–12).
 - Set the standard match target/preferred population to 12 and the server-side fill window to 30 seconds.
 - Added `MatchmakingPolicy.lua` for deterministic whole-party roster packing, immediate full-roster launch eligibility and underfilled launch eligibility after the fill window.
