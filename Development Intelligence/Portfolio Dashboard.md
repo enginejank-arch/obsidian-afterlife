@@ -461,3 +461,8 @@ The current Project 001 home declares **Platform: Roblox**, consistent with the 
 ## Wave 34 — rights and attribution readiness
 
 A recursive tracked-tree filename check found no LICENSE/COPYING/NOTICE/CREDITS/ATTRIBUTION/CONTRIBUTORS file in either canonical root or preserved nested mirror. This is an evidence gap, not a conclusion that content is unlicensed. Source authorship, third-party dependencies, asset creator/source, rights, prompts and derivative history remain to be documented before external distribution or monetization.
+
+
+## Wave 35 — semantic audit navigation repair — 27 December 2026
+
+The canonical semantic authority audit had eight unresolved wiki-link occurrences to seven obsolete destinations and one stale workboard alias. All were redirected to current portfolio, governance, research and project continuation authorities. The audit now passes 20/20 exact canonical wiki-link path checks.
