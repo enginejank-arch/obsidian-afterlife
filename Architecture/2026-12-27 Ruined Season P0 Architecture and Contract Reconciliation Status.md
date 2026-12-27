@@ -68,7 +68,7 @@ Approval of policy boundaries does not automatically approve every proposed meth
 
 ### P0 Lobby/Match lifecycle
 
-- Current source still enforces an eight-player minimum and has two-map allowlists. These are implementation constraints, not approved V1 policy.
+- The lobby source now implements the approved two-player floor. Two-map allowlists, incomplete MatchPlace composition, and the missing result/reward/return pipeline remain implementation blockers; preferred/max population values remain provisional.
 - Every map must support one Survivor + one human-controlled Threat Controller at match start and scale beyond that floor.
 - Exact maximum population, Survivor/controller ratio, additional human-controller policy and scaling curve remain TBD.
 
@@ -94,3 +94,16 @@ Approval of policy boundaries does not automatically approve every proposed meth
 This work updated documentation only. No runtime source was changed, no tests were executed, no Roblox Studio session was run, and no assets were built. Runtime implementation, verification, publishing, deployment and human playtesting remain separate gates. Human playtesting remains closed under OD-059 until the full-release conditions are met and the owner explicitly opens the gate.
 
 **Current disposition:** Owner-policy reconciliation is materially advanced. Exact contract tuple closure and implementation readiness remain incomplete.
+
+
+## Source implementation update — OD-060/OD-064 — 27 December 2026
+
+The canonical vault source now implements the approved 1 Survivor + 1 human-controlled Threat Controller admission floor:
+- `MultiplayerConfig.MinimumPlayers = 2`; the validator no longer hard-codes the historical 8/10/12 trio.
+- `LobbyPolicy.MIN_PLAYERS = 2` and `MIN_CAPACITY = 2`; its population constants now derive from `MultiplayerConfig` to avoid duplicated limits.
+- `LobbyService` consumes `LobbyPolicy`; `MatchBackend`, `MatchService` and `RoleService` consume the shared `MinimumPlayers` value.
+- Related MultiplayerConfig, LobbyPolicy, LobbyService, Bootstrap and MatchService API contract passages and the implementation traceability matrix were updated.
+
+The 10-player preferred size and 12-player maximum remain provisional technical values, not approved population policy. Exact maximum, role ratio, additional human-controller policy and scaling curve remain TBD under OD-060.
+
+This is a source-level change only. No Luau parsing, automated test, Roblox Studio execution, live teleport/DataStore test or playtest was run. The 1+1 floor is not certified end-to-end until MatchPlace composition, map/controller support, and complete arrival/readiness flow are implemented and verified.
