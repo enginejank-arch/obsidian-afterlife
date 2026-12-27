@@ -1022,3 +1022,10 @@ No direct Obsidian vault connector surfaced in the current plugin-directory sear
 ## Wave 100 — expanded index/navigation scan
 
 All 71 canonical-root Markdown files matching the expanded index/navigation filename heuristic were fetched and parsed. Their 1,507 wiki-link occurrences resolve with zero missing or ambiguous targets. No embeds, heading anchors, block references or local Markdown destinations were detected; no YAML frontmatter openers were present. This is an index/navigation scope only, not a full 576-document validation or metadata-compliance result.
+
+
+## Wave 101 — full-corpus wiki-link scan
+
+All 576/576 canonical-root Markdown documents were fetched at one immutable main snapshot. The parser checked 3,331 wiki-link occurrences: zero unresolved, zero ambiguous; no Obsidian embeds, heading anchors or block references detected. One local inline Markdown path resolved after URL decoding; 260 other Markdown destinations were non-local URL/fragment/data-style targets whose reachability was not tested. Four documents begin with YAML frontmatter; this is not a conformance result.
+
+**Disposition:** tracked-path wiki-link integrity passes for the canonical-root Markdown corpus under the recorded parser/resolution model. External URL freshness, attachment integrity, reference-style/HTML links, metadata, semantic index completeness and live Obsidian-native state remain open.
