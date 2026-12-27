@@ -197,16 +197,18 @@ At vault main head `04638004214baf5e7d3f828cd7d43f6ee0de7580` before the next da
 **Validation boundary:** these counts are Git-tracked vault representation counts. Untracked local Obsidian files/settings/attachments remain uninspected. A complete root link/embed/metadata scan is still open.
 
 
-## 4.6 Latest canonical-root snapshot
 
-At vault main head ce7fd88ba4c986b5fddcda6ec24c660efb734e7a:
+
+## 4.7 Latest canonical-root snapshot
+
+At vault main head 5c5b6b3221ab35df4fef177e46cfd26599bd2d60:
 - **825 tracked paths:** 689 Markdown, 76 SVG, 60 other.
 - Root: 468 files (370 Markdown, 38 SVG, 60 other); nested historical mirror: 357 files (319 Markdown, 38 SVG).
-- All 357 nested paths have root counterparts; 3 raw blob pairs are identical and 354 differ. Content-normalized sample is mixed; nested copy is preserved without bulk overwrite or deletion.
-- Project 001: 83 files / 23 Markdown. Its home and specification index route through local Design, Architecture, API Contracts, Research, Production and Source Code indexes. [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] records current canonical subject paths and migration gates.
-- Source Code: 57 Lua/Luau plus 3 JSON files; current 60-row manifest has zero missing files and zero hash mismatches, and all JSON files parse.
-- Research: 98 Markdown paths; 96 substantive research notes plus two compatibility stubs. All have ledger references.
-- Development Intelligence: four owner-approved portfolio decisions, 25 evidence-linked lessons, 10 implementation patterns. Project 001's owner-decision register remains 59 Pending / 0 Approved / 0 Rejected.
-- Project creation is standardized by [[Templates/Game Project Folder Blueprint]]; individual approval records use [[Templates/Portfolio Decision Record Template]].
+- All nested paths have root counterparts; raw blob comparison is 3 identical / 354 different. The normalized sample is mixed, so the nested copy remains preserved, non-authoritative and untouched.
+- Project 001: 83 files / 23 Markdown, including its Subject Authority Crosswalk and local Design, Architecture, API Contracts, Research, Production and Source Code indexes.
+- Source Code: 57 Lua/Luau files (21 runtime, 36 prototypes), 3 JSON and 9 support/documentation files. 60 manifest rows; zero missing or hash mismatch; all three JSON parse.
+- Research: 98 Markdown paths, 96 substantive notes plus two compatibility stubs. All 98 have ledger references.
+- Development Intelligence: 4 owner-approved portfolio decisions, 25 lessons, 10 implementation-pattern records. Project 001 OD-001 to OD-059 remains 59 Pending / 0 Approved / 0 Rejected.
+- Targeted navigation checks: 42 page-check passes / 772 wiki-link occurrences / zero unresolved. Full vault scan remains open.
 
-**Validation:** 42 targeted page-check passes and 772 wiki-link occurrences were checked with zero unresolved targets. This does not constitute a full recursive scan of the vault. Local-only Obsidian state and runtime/test verification are unverified.
+The root remains canonical by owner direction. GitHub main is the sync/version-control channel; local-only Obsidian data, settings and attachments are separately uninspected.
