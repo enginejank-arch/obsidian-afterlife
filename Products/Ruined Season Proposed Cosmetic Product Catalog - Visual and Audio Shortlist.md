@@ -306,6 +306,6 @@ Additional map-specific cosmetic candidates (not approved products or art-direct
 - **Ashglass Foundry:** foundry shift-worker Survivor outfit accents; slag/glass portrait frame; non-interactive industrial décor.
 - **Cinderline Ridge:** ranger/fire-watch Survivor outfit accents; trail-marker postcard; decorative fire lookout lobby prop.
 
-All candidates must remain cosmetic-only: no hazard visibility, threat information, route hints, objective speed, resource yield, shelter protection or combat timing benefits. Final appearance must follow the approved Ruined Season Art Direction Bible once OD-061 is resolved. These concepts are candidates only and do not authorize asset creation, purchase IDs or monetization release.
+All candidates must remain cosmetic-only: no hazard visibility, threat information, route hints, objective speed, resource yield, shelter protection or combat timing benefits. Final appearance must follow the owner-approved [[Art/Ruined Season Art Direction Bible]] (OD-061). Map-specific palette/material assignments must follow [[Art/Ruined Season Material Palette and Damage-State Mapping]]. These concepts are candidates only and do not authorize asset creation, purchase IDs or monetization release.
 
 The five-map portfolio authority is [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]].
