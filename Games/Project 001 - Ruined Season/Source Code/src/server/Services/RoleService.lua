@@ -1,15 +1,12 @@
 --!strict
--- RUINED_SEASON | RoleService
+-- AFTERLIFE | RoleService
 -- Server-authoritative threat selection. Cross-server fairness is delegated to
 -- an atomic HistoryStore compare-and-commit interface.
 
 local RoleService = {}
 RoleService.__index = RoleService
 
-local THREAT_ROLE_BY_MAP = table.freeze({
-	ForgottenValley = "DisasterController",
-	HollowForest = "Warden",
-})
+local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
 
 local function isPlayer(players: any, player: any): boolean
 	return typeof(player) == "Instance"
@@ -153,7 +150,7 @@ function RoleService:AssignRoles(players: any, mapId: string, matchId: string, w
 	if typeof(players) ~= "table" or typeof(matchId) ~= "string" or matchId == "" then
 		return false, nil, "InvalidPlayers"
 	end
-	local threatRole = THREAT_ROLE_BY_MAP[mapId]
+	local threatRole = MapCatalog.GetThreatRole(mapId)
 	if threatRole == nil then return false, nil, "InvalidMap" end
 	if #players < self._config.MinimumPlayers or #players > self._config.MaximumPlayers then
 		return false, nil, "InvalidMatchSize"
@@ -183,7 +180,7 @@ function RoleService:AssignRoles(players: any, mapId: string, matchId: string, w
 	for userId, player in pairs(playerByUserId) do
 		local waitingSince = if typeof(waitingSinceByUserId) == "table"
 			then waitingSinceByUserId[userId]
-			else player:GetAttribute("RuinedSeasonLobbyJoinedAt")
+			else player:GetAttribute("AfterlifeLobbyJoinedAt")
 		if typeof(waitingSince) == "number"
 			and waitingSince == waitingSince
 			and waitingSince ~= math.huge
