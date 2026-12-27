@@ -1,3 +1,8 @@
+> [!important] Historical source notice — 27 December 2026  
+> This is the original AFTERLIFE Art Direction Bible v1.0, retained unchanged in substance for provenance. It is no longer the governing visual authority for Project 001. Under owner-approved OD-061, its useful foundations have been adapted into [[Art/Ruined Season Art Direction Bible]], which is the current governing authority for Ruined Season. Do not apply this historical document as a separate current standard.
+
+---
+
 AFTERLIFE — ART DIRECTION BIBLE
 Version 1.0 — Approved Visual Identity
 1. OFFICIAL ART DIRECTION
