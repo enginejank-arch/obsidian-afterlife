@@ -140,6 +140,10 @@ The old five-argument form remains in the standalone Atomic Transactions addendu
 This is a proposed contract clarification, not evidence that the current source has token fencing, FIFO draining, one global shutdown coordinator or complete departed-player reward recovery.
 
 
+## Detailed source/API/caller reconciliation — 27 December 2026
+
+See [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]] for the 41 canonical API ID → source → caller mapping, current source method surfaces, constructor mismatches, runtime blockers and regression requirements. It is static evidence only; no tests, Studio execution or runtime verification are claimed.
+
 ## Runtime source-presence crosswalk — Wave 18 — 27 December 2026
 
 **Inventory basis:** recursive tree enumeration of `Games/Project 001 - Ruined Season/Source Code/src/` found 21 Lua/Luau files: 19 service modules and two place bootstraps. The 36 files under `prototypes/` (28 audio and eight UI) are excluded from runtime-source presence. "Present" below means a source file exists; it does not imply that the full proposed contract is implemented or tested.
