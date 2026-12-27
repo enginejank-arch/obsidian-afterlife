@@ -39,14 +39,14 @@ Examples below are illustrative naming patterns, not approved ability names:
 
 | Token | Meaning | Rule |
 |---|---|---|
-| `AL` | Project prefix | Fixed |
+| `RS` | Project prefix | Fixed |
 | `ROLE` | WARDEN, SURVIVOR, SHARED, ENV | Controlled vocabulary |
 | `SUBJECT` | Threat, move, objective, escape, ambience, etc. | Short semantic noun |
 | `ACTION` | Telegraph, recover, sprint, interact, idle, etc. | Verb or state |
 | `VARIANT` | Primary, alternate, injured, left, right, etc. | Use only when behavior differs |
 | `REV` | Revision | `R01`, `R02`; never overwrite review history |
 
-Use uppercase ASCII and underscores. Avoid character names, dates, asset IDs, rig-version guesses, and subjective labels such as “cool” or “final” in the semantic key. A revision is not an approval status.
+Use uppercase ASCII and underscores. Avoid character names, dates, asset IDs, rig-version guesses, and subjective labels such as “cool” or “final” in the semantic key. A revision is not an approval status. The existing `AF_`-prefixed SVG animation prototypes are legacy concept-source filenames, not approved runtime animation keys; preserve those filenames as source provenance. New Ruined Season animation keys use the `RS_` prefix, and no automatic AF-to-RS key mapping is authorized.
 
 ## 4. Registry record template
 
