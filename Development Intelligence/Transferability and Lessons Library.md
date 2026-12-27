@@ -134,3 +134,49 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Evidence:** Owner-approved [[Development Intelligence/Portfolio Decision Ledger]] entries and the master rules.
 - **Transferability:** Directly reusable portfolio governance principle.
 - **Lesson:** Transfer the validated principle, not the source project's entire implementation or assumptions. The receiving game must make an explicit adoption/adaptation/decline decision.
+
+
+### DI-LESSON-0011 — Treat teleport payload as a locator, not authority
+- **Status:** Platform-backed principle; current source uses this pattern.
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifacts:** Source Code/src/server/Services/MatchBackend.lua; Source Code/src/server/Services/MatchArrivalService.lua.
+- **Observation:** The transfer sends MatchId and LobbyId in TeleportData, but admission cross-checks source place/game, reserved-server identity, roster and durable backend state before accepting the player.
+- **Evidence:** Static source review; [Roblox teleport guidance](https://create.roblox.com/docs/projects/teleport); [Player join data](https://create.roblox.com/docs/reference/engine/classes/Player).
+- **Transferability:** Directly reusable security principle.
+- **Lesson:** Teleport payloads are client-visible and can be manipulated. Carry only non-secret lookup hints and retrieve authoritative match/player state from a trusted server-side record.
+
+### DI-LESSON-0012 — Make DataStore transforms retry-safe and non-yielding
+- **Status:** Platform-backed principle; implementation review required.
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifacts:** Source Code/src/server/Services/PlayerDataService.lua; Source Code/src/server/Services/MatchBackend.lua.
+- **Observation:** The code uses UpdateAsync for concurrent durable changes. Roblox documents that its transform callback cannot yield and can be invoked more than once; UpdateAsync consumes read and write request budget. Failed write calls can leave the final backend state uncertain.
+- **Evidence:** [Roblox DataStores](https://create.roblox.com/docs/cloud-services/data-stores); [DataStore limits and error behavior](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits).
+- **Transferability:** Directly reusable engineering principle.
+- **Lesson:** Keep transform callbacks deterministic, bounded and side-effect-free; make operations idempotent; budget both read/write costs; reconcile ambiguous failures with a trusted read before retrying.
+
+### DI-LESSON-0013 — Separate acquisition cohorts when measuring discovery
+- **Status:** Current platform-research finding.
+- **Origin project:** Ruined Season research corpus.
+- **Origin artifact:** [[Development Intelligence/Deep Research - Ruined Season Project Audit]] and existing retention atlas.
+- **Observation:** Roblox's current discovery documentation distinguishes Recommended for You organic acquisition from other discovery sources. Retention analytics are cohort-based, and recent D7/D30 cohorts may not yet be mature.
+- **Evidence:** [Roblox Discovery](https://create.roblox.com/docs/discovery); [Retention analytics](https://create.roblox.com/docs/production/analytics/retention).
+- **Transferability:** Directly reusable measurement principle.
+- **Lesson:** Segment outcomes by acquisition source and cohort maturity. Do not combine visits, CCU, social views or all-source retention into a single claim about discovery performance.
+
+### DI-LESSON-0014 — Compare custom matchmaking against platform-native matchmaking explicitly
+- **Status:** Research question / adaptable design method.
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifact:** Source Code/src/server/Services/LobbyService.lua; Source Code/src/server/Services/MapVoteService.lua; [[Development Intelligence/Deep Research - Ruined Season Project Audit]].
+- **Observation:** Ruined Season has custom host-led lobbies, private invites, readiness, map votes and reserved-server transfer. Roblox also provides a native matchmaking service with eligible-server filtering and scoring.
+- **Evidence:** [Roblox matchmaking](https://create.roblox.com/docs/matchmaking).
+- **Transferability:** Adaptable pattern.
+- **Lesson:** Use custom matchmaking only where player-party semantics, role fairness, host control or match rules justify it. Compare a native, custom and hybrid approach against the actual product requirements; do not assume one is universally superior.
+
+### DI-LESSON-0015 — Receipt grants need a single owner and durable idempotency
+- **Status:** Platform-backed principle; integration testing pending.
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifacts:** Source Code/src/server/Services/MonetizationService.lua; Source Code/src/server/Services/PlayerDataService.lua.
+- **Observation:** The project uses one MonetizationService receipt path and records purchase identifiers in player data. Roblox warns that unresolved receipts can be retried and concurrent callbacks can occur on multiple servers.
+- **Evidence:** [MarketplaceService receipt processing](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService); [Developer products](https://create.roblox.com/docs/production/monetization/developer-products).
+- **Transferability:** Directly reusable pattern.
+- **Lesson:** Have one receipt owner per server execution context, make each grant idempotent by PurchaseId, persist the grant before acknowledgement and test duplicate/concurrent receipt delivery. A successful local callback is not enough to prove durable grant completion.
