@@ -404,7 +404,3 @@ Target contract must require pre-Start event subscription, one-time roster-compl
 
 Owner-approved boundary: MatchArrivalService uses MatchBackend facade methods and does not access MatchRecordRepository directly. Admission must preserve the exact intended roster and the 1 Survivor + 1 human-controlled Threat Controller minimum; missing roster members do not authorize reduced-roster start. Unresolved transfer records remain durable. Survivor rejoin requires fresh server-verified MatchReconnect admission and a valid profile lease; terminal outcomes cannot be reversed. Exact event tuple, schema/version and staging/readiness details remain contract work.
 
-
-## OD policy crosswalk — approved arrival and admission rules — 27 December 2026
-
-OD-001, OD-005, OD-007, OD-023 and OD-064 approve the arrival boundary: MatchArrivalService uses MatchBackend facade methods and does not access MatchRecordRepository directly. Admission preserves the exact intended roster and the 1 Survivor + 1 human-controlled Threat Controller minimum; missing roster members do not authorize reduced-roster start. Unresolved transfer records remain durable. Survivor rejoin requires fresh server-verified MatchReconnect admission and a valid profile lease; terminal outcomes cannot be reversed. Exact event tuple, schema/version and staging/readiness details remain contract work.
