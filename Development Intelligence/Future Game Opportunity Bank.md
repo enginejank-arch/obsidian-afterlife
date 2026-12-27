@@ -30,9 +30,9 @@
 ## Existing source material to triage
 - [[Research/00 - Deep Research Navigation]]
 - [[Research/00 - Research Library Index]]
-- [[Research/05 - 100 Future Roblox Game Opportunities]]
-- [[Research/12 - 100 Future Trend and Monetization Opportunities]]
-- [[Research/15 - 100 Cross-Platform Future Ideas Roblox YouTube TikTok]]
-- [[Research/20 - Top 100 Future Viral Roblox Game Concepts and Monetization Experiments]]
+- [[Research/100 Future Roblox Game and Growth Opportunities]]
+- [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]]
+- [[Research/00 - Deep Research Navigation]]
+- [[Research/00 - Research Library Index]]
 
 These are source collections, not approved roadmaps. Each idea needs current evidence and a separate owner decision before selection.
