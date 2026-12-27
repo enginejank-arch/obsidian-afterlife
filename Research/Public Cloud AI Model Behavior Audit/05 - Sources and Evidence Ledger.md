@@ -549,3 +549,42 @@ Use primary provider documentation to establish what a provider says its model a
 - **Moderate confidence:** users' acceptance depends on provenance, context, agency, and commercial purpose, with meaningful differences across media and populations.
 - **Moderate confidence:** long-horizon tool reliability benefits from verification, checkpoints, and rollback in tested environments.
 - **Low confidence without further direct testing:** any global claim that a named provider is more honest, more creative, safer, more agreeable, or more independent than another across all products and tasks.
+
+
+## 18. Creative identity, personal voice, and creatorship
+
+### Identity perspectives in art education
+- Wu et al. (2026), *Human-AI co-creation or conflict? Mapping art students' diverse perspectives on creative identity with genAI*: https://doi.org/10.1007/s10639-026-13914-4
+- **Use:** Q methodology with 40 art-related university students; five viewpoints ranging from human-directed authorship protection to enthusiastic co-agency.
+- **Caveat:** identifies structured viewpoints, not population prevalence.
+
+### Longitudinal identity negotiation
+- Meng et al. (2026 preprint), *Tracing Generative AI in Digital Art: A Longitudinal Study of Chinese Painters' Attitudes, Practices, and Identity Negotiation*: https://arxiv.org/abs/2511.03117
+- **Use:** five-year mixed-methods study of 17 digital painters; identity negotiation across resistance, pragmatic adoption, and reflective reconstruction.
+- **Caveat:** small, culturally and professionally specific sample; preprint.
+
+### Co-creation, self-efficacy, and personal voice
+- McGuire, De Cremer & Van de Cruys (2024), *Establishing the importance of co-creation and self-efficacy in creative collaboration with artificial intelligence*: https://doi.org/10.1038/s41598-024-69423-2
+- **Use:** two poetry experiments contrasting editing AI-generated work with iterative co-creation; self-efficacy as an important mechanism.
+- **Caveat:** specific poetry tasks and interfaces.
+
+### Ownership, agency, and creative flow in AI art
+- Wang et al. (2026), *The impact of human-AI co-creation on perceived creativity in generative AI art*: https://pmc.ncbi.nlm.nih.gov/articles/PMC13690522/
+- **Use:** two experiments, combined N=600; workflow-level AI involvement and perceived ownership, agency, flow, and creativity.
+- **Caveat:** perceived creativity is not equivalent to objective originality or durable identity development.
+
+### Personal expressive decisions and unaided articulation
+- *From prompt to personal voice: workflow design, psychological ownership, and emotional disclosure in Generative-AI-assisted songwriting among young adults high in alexithymic traits* (2026): https://doi.org/10.3389/fpsyg.2026.1987055
+- **Use:** randomized online workflow comparison, N=380; user-directed co-creation versus AI-directed generation, including subsequent unaided articulation.
+- **Caveat:** narrow selected population and songwriting task; workflow packages differ in several respects, and no no-AI control.
+
+### Psychological value of creatorship
+- *The psychological value of creatorship in the era of generative AI* (2026 review): https://doi.org/10.3389/frai.2026.2018203
+- **Use:** distinguishes output quality, ownership, sincerity, responsibility, and the value of human contributions.
+- **Caveat:** review synthesis; long-term effects on identity and skills remain under-studied.
+
+### Creative homogenization
+- De Rooij & Biskjaer (2026), *Does generative AI make us think alike?*: https://doi.org/10.1080/0144929X.2026.2726451
+- **Use:** systematic review and three-level meta-analysis, 19 studies and 61 effect sizes; small average homogenization effect with task-sensitive moderators.
+- **Caveat:** heterogeneous tasks, models, samples, and outcome measures.
+
