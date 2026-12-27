@@ -38,7 +38,7 @@
 | New project structure | [[Templates/Game Project Folder Blueprint]] |
 | Accepted/denied decision record template | [[Templates/Portfolio Decision Record Template]] |
 | Shared systems and adoption | [[Shared Systems/README - Shared Systems Registry]] |
-| Project 001 design and requirements | [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] |
+| Project 001 design and requirements | [[Games/Project 001 - Ruined Season/Design/README - Project 001 Design Index]] · [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] |
 | Implementation traceability and release gates | [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] |
 | Project 001 shared-system adoption | [[Games/Project 001 - Ruined Season/Adopted Shared Systems]] |
 | Project 001 decisions and risks | [[Games/Project 001 - Ruined Season/Decisions and Risks]] |
@@ -50,9 +50,10 @@
 | Ruined Season asymmetric horror competitive landscape | [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] |
 | Product and asset lifecycle authority | [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] |
 | Client UI/HUD state authority | [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]] |
-| Project 001 architecture and APIs | [[Architecture/README - Architecture]] · [[API Contracts/README - API Contracts]] |
-| Art, audio, client, code and asset production | [[Development Intelligence/Creative Production and Code Index]] |
-| Research and evidence | [[Research/00 - Deep Research Navigation]] |
+| Project 001 architecture and APIs | [[Games/Project 001 - Ruined Season/Architecture/README - Project 001 Architecture Index]] · [[Games/Project 001 - Ruined Season/API Contracts/README - Project 001 API Contract Index]] |
+| Project 001 production and assets | [[Games/Project 001 - Ruined Season/Production/README - Production Index]] |
+| Portfolio-wide production and reusable code taxonomy | [[Development Intelligence/Creative Production and Code Index]] |
+| Project 001 research and evidence | [[Games/Project 001 - Ruined Season/Research/README - Project 001 Research Index]] · [[Research/00 - Deep Research Navigation]] |
 | Decisions and unresolved conflicts | [[Architecture/Design Reconciliation and Owner Decisions]] |
 | Reusable development intelligence | [[Development Intelligence/README - Development Intelligence]] · [[Development Intelligence/Transferability and Lessons Library]] |
 | Code implementation | [[Games/Project 001 - Ruined Season/Source Code/README]] |
