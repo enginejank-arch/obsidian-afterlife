@@ -69,13 +69,28 @@ Current source inventory: 58 Lua/Luau files total (22 runtime modules and 36 pro
 The extraction is partial: MatchBackend still defines transform callbacks, and ordered retry, revision checks, unknown-write recovery and exact teleport-attempt correlation remain open. No tests, Luau parser, Studio or live platform verification was run.
 
 
-## Five-map runtime foundation — increment 01 (27 December 2026)
+## Five-map runtime implementation — increment 01 (27 December 2026)
 
-A draft source implementation is under review in the derived GitHub repository:
-- Branch: https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-five-map-runtime-foundation
-- Draft PR: https://github.com/enginejank-arch/Afterlife/pull/6
-- Source head: `818efd2540407264c1ca4db4ba198bafa9c0cd9a`
+**Canonical workspace:** [enginejank-arch/obsidian-afterlife](https://github.com/enginejank-arch/obsidian-afterlife) — this repository is the version-controlled Obsidian vault and executable-source workspace. The earlier note incorrectly pointed at the separate `enginejank-arch/Afterlife` repository; that repository and its PR #6 are not authoritative for this work.
 
-The increment adds `MapCatalog.lua` for the OD-063 five-map roster and routes RoleService threat-role resolution, MapVoteService map validation/tallies, and MapLoader's map-ID admission through that registry. The catalog explicitly marks every map `RuntimeReady = false`.
+**Working branch:** [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation-rebased)  
+**Source implementation snapshot:** `67ae96a3331db48bc61db110d51c939bc04e9356`
 
-This is only the first source foundation increment. It does not create map geometry/assets, three missing design manifests, threat ability systems, the Disaster Controller interface, the versioned manifest compiler, trusted objective interactions, or MatchPlace composition. MapLoader still has its legacy physical ThreatSpawn template requirement and is not yet compatible with the approved environmental-system controller mode. The upstream P0 profile/results/return/composition dependencies remain open. Static source inspection only; no Luau parser, automated tests, Roblox Studio or live runtime verification was performed. Do not mark any map complete or runtime-ready.
+Implemented source changes:
+- Added `MapCatalog.lua` with all five OD-063 MapIds, exact threat-role pairing, pillar and controller mode.
+- Updated LobbyPolicy, LobbyService, MapVoteService, MatchService, ObjectiveService and RoleService to validate/use the shared five-map registry.
+- Expanded voting counts and tie resolution to all five map IDs.
+- Added `MapManifestCatalog.lua` with the five proposed objective graphs, region IDs, solo requirement, spawn/start/protected-volume/extraction marker IDs and exact source YAML blob provenance. The catalog correctly retains `ManifestComplete=false`, `RuntimeReady=false` and all version pins unresolved.
+- Added `MapManifestCompiler.lua` for structural graph/catalog validation and a versioned projection gate. It validates the generated Lua projection; full YAML-to-runtime generation and all resource/item/recipe/shelter/accessibility projections remain outstanding.
+- Added `ThreatAbilityCatalog.lua` with the 21 proposed map-specific ability IDs, warning cues, counterplay and hard limits.
+- Reworked MapLoader to distinguish `EmbodiedHunter` from `EnvironmentController`. Hunter maps require their named ThreatSpawnMarkers entry; disaster maps require a named ControllerAnchor and server-authored HazardRegions. Both require authored survivor spawn candidates, protected volumes, objective/resource/shelter folders and the exact extraction marker.
+- MapLoader fails closed until all nine map/content/catalog version pins are approved, the manifest matches the shared map/threat/controller registry, `RuntimeReady=true`, and every named survivor spawn, threat start/controller anchor, protected volume, hazard region and extraction marker exists. No arbitrary invisible monster/controller body is created.
+- MatchService freezes the loaded map context and exposes its map/catalog version pins in match snapshots. ObjectiveService pins MapVersion/ObjectiveGraphVersion and rejects objective definitions that drift from the manifest graph or solo contributor requirement.
+- Static crosswalk inspection found no missing objective IDs, ability IDs or named start/extraction markers between the five canonical YAML manifests and the new source catalogs.
+
+**Still not implemented:** physical Roblox map models/geometry; runtime-ready numeric manifest/catalog versions; the manifest compiler and immutable MatchContext pinning; actual ThreatService/MapHazardService ability execution; trusted objective/resource/shelter interactions; per-player EscapeCoordinator; controller input UI; animation/audio/VFX assets; MatchPlace lifecycle composition; and full 1v1 gameplay tests.
+
+**Verification:** GitHub source reads and static text-level checks only. No Luau parser, automated test suite, Roblox Studio, live server, multiplayer playtest, asset import, publish or deployment was performed. The branch is not merged. No map or threat is complete or runtime-ready.
+
+
+The five-map increment adds three source modules after the Phase A inventory: current source inventory is 62 Lua/Luau files (26 runtime/source modules and 36 prototypes, plus 3 JSON metadata files. This count is a repository inventory, not a readiness claim.

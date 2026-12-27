@@ -169,3 +169,11 @@ The shared social hub's player experience, environment and five-destination pres
 - Matchmaking targets 12 participants over an approximately 30-second fill window; a valid full roster starts immediately, and a valid underfilled roster of at least 2 may start at expiry.
 - Whole queued groups remain indivisible under OD-065. Approved parties of 2 or 3 remain intact Survivor groups under OD-067. Post-match continuation is opt-in under OD-068.
 - The V1 lobby has exactly these five destination pairings. Additional threats/maps are tracked separately in [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] and are not V1 destinations or runtime-ready content.
+
+## 12. Runtime source implementation update — increment 01
+
+The canonical vault/source working branch is [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation-rebased) with source implementation snapshot `67ae96a3331db48bc61db110d51c939bc04e9356`.
+
+The source now has a shared five-map registry, five proposed objective/region data manifests, 21 proposed threat ability/counterplay definitions, and five-map validation across lobby policy/service, voting, match, objective and role services. MapLoader now distinguishes embodied hunters from environment-only disaster controllers and validates all named spawn/start/anchor, protected-volume, hazard-region and extraction markers. MatchService freezes map context/version pins; ObjectiveService checks the authored objective graph against the versioned manifest and preserves the 1-player solo requirement. It requires runtime-ready manifest version pins and fails closed while any required value remains TBD.
+
+This does not create the Roblox map models, geometry, resource/shelter instances, animation/audio/VFX assets or ability execution services. All five YAML manifests remain design-only with unresolved version/tuning/asset fields. No Luau parser, automated tests, Studio, live runtime or multiplayer verification was performed. All maps remain not runtime-ready and not playable.

@@ -427,3 +427,44 @@ Latest source branch status should be refreshed against PR #5 before release; no
 Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/d80d3344b214c071e60790317c44502246df877d. Branch compares 71 commits ahead of main, 0 behind; draft PR #5 reports mergeable=true. The current source includes a client item-detail/preview surface with server-filtered preview metadata, plus server-authoritative pass purchase refresh after `GetPassOwnershipAsync().Owned`. Roblox documents `OpenShop` as requiring `PromptExternalPurchase`; current LocalScript is unsandboxed. No sandbox capability configuration is currently needed, but any future sandboxing change must explicitly grant and verify this capability.
 
 No final preview assets or live products exist. Commerce remains disabled. No runtime, Studio, sandbox-purchase or automated test evidence exists.
+
+## Superseding five-map implementation status — 27 December 2026
+
+The earlier increment-01 note above referenced `enginejank-arch/Afterlife` and its PR #6. That is the wrong repository for the authoritative vault/source workspace and must not be used as implementation evidence. The correct workspace is `enginejank-arch/obsidian-afterlife`; the Obsidian vault remains authoritative.
+
+**Working branch:** [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation-rebased)  
+**Source implementation snapshot:** `67ae96a3331db48bc61db110d51c939bc04e9356`
+
+| Requirement | Implementation evidence | Status | Verification |
+|---|---|---|---|
+| One shared five-map/threat registry | `MapCatalog.lua` | Implemented in source branch | Static read only |
+| Lobby/map selection admission for five IDs | `LobbyPolicy.lua`, `LobbyService.lua`, `MapVoteService.lua` | Implemented in source branch | Static read only |
+| Match/objective/role validation for five IDs | `MatchService.lua`, `ObjectiveService.lua`, `RoleService.lua` | Implemented in source branch | Static read only |
+| Five proposed objective/region manifests | `MapManifestCatalog.lua` | Draft data implemented; versions and runtime readiness unresolved | Static read only |
+| Five threat ability/counterplay catalogs | `ThreatAbilityCatalog.lua` | Proposed definitions implemented; effect handlers and numeric tuning absent | Static read only |
+| Separate embodied-hunter and environment-controller loading | `MapLoader.lua` | Contract implemented; requires authored templates and runtime-ready manifest | Static read only |
+| Five physical maps, assets and playable threats | Roblox place assets and gameplay services | Not implemented | Not run |
+
+MapLoader now fails closed until each manifest has approved MapVersion and ObjectiveGraphVersion values, runtime readiness is true, and the required named markers/folders exist. The source does not fabricate a disaster monster avatar. No map is marked authored, runtime-ready, playable or verified.
+
+No Luau parser, automated tests, Roblox Studio session, live server, multiplayer playtest, publishing or deployment was performed. This is a source implementation branch, not a completed production delivery.
+
+
+### Five-map source increment 01 — follow-up integration (27 December 2026)
+
+The same working branch now additionally:
+- Requires all map/content/catalog version pins and a catalog-consistent controller mode before MapLoader activation.
+- Validates named survivor spawn candidates, embodied threat start markers or controller-only disaster anchors, protected volumes, HazardRegions and extraction markers.
+- Freezes the loaded map context in MatchService and carries its map/content/catalog version pins in match snapshots.
+- Pins MapVersion and ObjectiveGraphVersion into ObjectiveService state, verifies each required objective ID/dependency/type/RequiredPlayers against the versioned manifest, rejects unlisted objective definitions, and rejects missing required nodes.
+- Cross-checks the five canonical YAML manifests against the source catalogs; no missing objective IDs, threat ability IDs or named start/extraction marker IDs were found in the static text pass.
+
+**Source implementation snapshot:** `67ae96a3331db48bc61db110d51c939bc04e9356`. These are static source changes only. Map manifests remain draft and all version fields remain unresolved, so MapLoader correctly refuses activation. No Luau parser, automated tests, Roblox Studio, live server or multiplayer test was run.
+
+
+| Requirement | Implementation evidence | Status | Verification |
+|---|---|---|---|
+| Structural map manifest validation and projection gate | `MapManifestCompiler.lua` | Partial: validates generated Lua projection; does not parse/compile full YAML catalog set | Static read only |
+| Exact canonical YAML source provenance | `MapManifestCatalog.lua` source blob hashes | Recorded; no runtime YAML parser | Static crosswalk |
+
+The compiler requires a complete manifest, RuntimeReady=true and all nine non-empty version pins. The current generated projections intentionally set ManifestComplete=false and leave all versions unresolved, so no map can activate. Full YAML compilation, resource/item/recipe/shelter/accessibility catalogs and production asset validation remain open.
