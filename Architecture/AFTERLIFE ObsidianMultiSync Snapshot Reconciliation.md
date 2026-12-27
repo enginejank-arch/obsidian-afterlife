@@ -151,3 +151,4 @@ A later tree inspection at vault main head `9d594278439859298fc112b21a2cdcf85a0f
 | Complete tree | 809 | 673 | 76 | 60 |
 
 All 357 nested paths have a root-level counterpart. Raw blob comparisons still show only 3 exact matches and 354 different hashes. No normalized line-ending comparison or semantic conflict resolution has been completed. Preserve the nested mirror and all root files; the root-level representation is the designated current working surface for the owner-authorized vault sync path.
+NaN
