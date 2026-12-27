@@ -364,3 +364,15 @@ The player-facing lobby includes an Outfitter & Exchange shop as a permanent hub
 The shop does not alter OD-067 social-lobby capacity, match roster rules, queue policy or map selection. Shop UI access must remain optional and must not block party, destination browsing, matchmaking or the 24-member lobby circulation plan. Shop ownership and equip state are separate from lobby membership and must be server-authoritative.
 
 Implementation tracker: https://github.com/enginejank-arch/Afterlife/issues/4. This is a design link only; no shop UI, real product catalog, purchase integration or runtime verification is claimed.
+
+
+## Implementation progress — 27 December 2026
+
+Initial canonical source implementation has begun on `codex/rs-matchmaking-matchplace-implementation-v4`:
+- Social lobby capacity is configured independently as 1–24.
+- Standard match population is configured as 2–12, with a 12-player target and 30-second fill window.
+- A pure `MatchmakingPolicy` module packs complete party tickets without splitting parties and distinguishes full, underfilled-after-timeout and waiting outcomes.
+- `MatchRuntimeService` now blocks startup when a locked roster member departs before Active, including a departure during yielding initialization.
+- an isolated Rojo test project and executable self-test script have been authored for the core packing and timing rules; execution is pending.
+
+This is only the policy/configuration and startup-safety foundation. The durable global queue, atomic reservation and fencing, dispatch/recovery, queue-generation lifecycle, party membership service, role-eligibility validation, frozen roster transfer, UI, durable pre-start abort/return and complete MatchPlace composition remain open. The architecture and acceptance criteria above remain controlling.
