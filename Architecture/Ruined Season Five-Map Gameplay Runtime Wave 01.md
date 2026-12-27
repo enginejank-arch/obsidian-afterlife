@@ -48,6 +48,14 @@ The effect owner, combat/condition/trail/noise/route adapters, threat character 
 
 Adds provisional R6 greybox rigs for Warden, Bellman and Breaker with role-specific silhouettes. ThreatCharacterService validates the exact MatchId assignment, embodied-hunter mode, live phase and pinned MapVersion, then assigns the server-owned rig to the selected controller's Player.Character. Disaster Controllers are rejected by this physical-character path. These are blockout rigs, not final art or animation-ready production assets; the service is not yet wired into MatchPlaceBootstrap.
 
+### ObjectiveInteractionService.lua
+
+Adds server-created ProximityPrompts to the stable ObjectiveMarkers in the active greybox. The server validates the exact Survivor assignment for the MatchId, live phase, pinned MapVersion, target marker, range, line of sight and per-player/objective cooldown, then generates the operation GUID and derives a fixed progress increment before calling ObjectiveService. Client-supplied target Instances, progress, completion flags and operation IDs are not accepted. Resource/item consumption and authored multi-step interaction UX remain outstanding.
+
+### EscapeCoordinator.lua
+
+Separates objective extraction readiness from an individual Survivor escape. It validates exact role assignment, live phase, map version, final objective completion, extraction range and line of sight, then delegates an idempotent per-UserId commit to an injected durable EscapeRepository. That durable repository is not yet implemented and the coordinator is not yet wired into MatchPlace.
+
 ### MapHazardService.lua
 
 Adds the Tempest/Wildfire controller-state lifecycle:
@@ -71,8 +79,8 @@ This is the control/state foundation only. It does not yet simulate physical wea
 | 13 embodied threat ability admission lifecycles | Source foundation; effect owner absent and unwired |
 | 8 disaster hazard controller lifecycles | Source foundation; physical hazard simulation absent and unwired |
 | Full YAML/catalog compiler and all version pins | Outstanding |
-| Trusted objective interaction adapters | Outstanding |
-| Individual per-UserId extraction/escape ledger | Outstanding |
+| Trusted objective interaction adapter | Source implemented; server prompts/validation exist, but MatchPlace wiring and resource/item transaction integration remain outstanding |
+| Individual per-UserId extraction/escape ledger | Coordinator source implemented; durable EscapeRepository and MatchPlace/result wiring remain outstanding |
 | Resource/recipe/buildable/shelter runtime catalogs | Outstanding |
 | MatchPlace composition and lifecycle | Outstanding; coordinate with OD-096 |
 | Controller UI, remotes and Survivor telegraph HUD | Outstanding |
@@ -100,3 +108,12 @@ This wave was committed to a feature branch. Source inspection only. No Luau par
 - ThreatRigFactory generates provisional R6 rigs only. Replace them with approved Warden, Bellman and Breaker production rigs, then author locomotion/attack/recovery animations, collision and hitbox profiles, audio/VFX and accessibility cues.
 - ThreatCharacterService exists as a server module but requires the MatchPlace composition owner to construct it after map load, role assignment and live-phase transition, and to despawn it on match cleanup/disconnect.
 - Assigning Player.Character is the initial embodied-control route; verify camera, input, network ownership, respawn suppression, Humanoid state, death and disconnect behavior in Roblox Studio before enabling it.
+
+
+### Objective and extraction adapter validation gates
+
+- Objective marker folder must contain exactly one stable marker for every required manifest objective; no client-selected Instance or objective ID is trusted.
+- Each prompt trigger must be rejected for a non-Survivor, wrong MatchId, non-live phase, stale MapVersion, excessive range, blocked line of sight, locked/terminal objective or cooldown violation.
+- ObjectiveService remains the authoritative graph/progress owner. This greybox adapter uses a fixed server-derived progress increment; resource consumption, recipe requirements, repair states and objective-specific completion conditions must be added through trusted server-side operations before production readiness.
+- Final objective completion represents extraction readiness only. EscapeCoordinator commits an individual UserId through a durable repository and must remain idempotent under duplicate requests, reconnect and retry.
+- No match result or reward is implied by a local player attribute; durable escape records must be reconciled into the authoritative match result transaction.
