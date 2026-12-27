@@ -75,6 +75,7 @@ function MatchBackend.new(dependencies: any)
 	self._repository = dependencies.MatchRecordRepository
 	self._inFlight = {}
 	self._activeByUserId = {}
+	self._queueActiveByUserId = {}
 	self._destroyed = false
 
 	local validConfig, configReason = self._config.Validate(self._config)
@@ -88,6 +89,15 @@ function MatchBackend.new(dependencies: any)
 				self:_recordTeleportFailure(active.LobbyId, active.StartToken, player.UserId)
 			end)
 		end
+		local queueActive = self._queueActiveByUserId[player.UserId]
+		if queueActive ~= nil then
+			self._queueActiveByUserId[player.UserId] = nil
+			self:_log("QueueTeleportInitFailed", queueActive)
+		end
+	end)
+
+	self._playerRemovingConnection = self._players.PlayerRemoving:Connect(function(player)
+		self._queueActiveByUserId[player.UserId] = nil
 	end)
 
 	return self
@@ -395,6 +405,85 @@ function MatchBackend:LaunchTransfer(lobbyId: string, startToken: string, prepar
 	return result, resultReason
 end
 
+function MatchBackend:DispatchQueueParty(queueId: string, reservation: any, outbox: any, playersToTeleport: {any}, attemptId: string, sourceServerId: string)
+	if not self:_isAvailable() then return false, "BackendUnavailable" end
+	if typeof(queueId) ~= "string" or typeof(reservation) ~= "table"
+		or typeof(outbox) ~= "table" or typeof(playersToTeleport) ~= "table"
+		or typeof(attemptId) ~= "string" or typeof(sourceServerId) ~= "string" then
+		return false, "InvalidQueueDispatch"
+	end
+	if reservation.MatchId ~= outbox.MatchId or reservation.ReservationId ~= outbox.ReservationId
+		or reservation.MapId ~= queueId or reservation.PlaceId ~= self._config.MatchPlaceId
+		or typeof(reservation.ReservedServerId) ~= "string" or reservation.ReservedServerId == ""
+		or outbox.State ~= "Dispatching" or outbox.AttemptId ~= attemptId
+		or outbox.SourceServerId ~= sourceServerId then
+		return false, "QueueDispatchIdentityMismatch"
+	end
+	local pending = {}
+	for _, userId in ipairs(outbox.UserIds or {}) do
+		if reservation.Arrivals == nil or reservation.Arrivals[tostring(userId)] ~= true then
+			pending[userId] = true
+		end
+	end
+	if #playersToTeleport == 0 or #playersToTeleport ~= (function()
+		local count = 0
+		for _ in pairs(pending) do count += 1 end
+		return count
+	end)() then
+		return false, "WholePartyNotPresent"
+	end
+	for _, player in ipairs(playersToTeleport) do
+		if typeof(player) ~= "Instance" or not player:IsA("Player")
+			or player.Parent ~= self._players or pending[player.UserId] ~= true then
+			return false, "InvalidQueuePartyPlayer"
+		end
+		local rosterMember = nil
+		for _, member in ipairs(reservation.Roster or {}) do
+			if member.UserId == player.UserId then rosterMember = member break end
+		end
+		if rosterMember == nil or rosterMember.TicketId ~= outbox.TicketId then
+			return false, "QueueRosterMismatch"
+		end
+		pending[player.UserId] = nil
+	end
+	if next(pending) ~= nil then return false, "WholePartyNotPresent" end
+
+	local options = Instance.new("TeleportOptions")
+	options.ReservedServerId = reservation.ReservedServerId
+	options:SetTeleportData({
+		QueueId = queueId,
+		ReservationId = reservation.ReservationId,
+		MatchId = reservation.MatchId,
+		TicketId = outbox.TicketId,
+		OutboxId = outbox.OutboxId,
+		AttemptId = attemptId,
+		SourceServerId = sourceServerId,
+	})
+	for _, player in ipairs(playersToTeleport) do
+		self._queueActiveByUserId[player.UserId] = {
+			QueueId = queueId,
+			ReservationId = reservation.ReservationId,
+			OutboxId = outbox.OutboxId,
+			AttemptId = attemptId,
+			MatchId = reservation.MatchId,
+		}
+	end
+	local teleportOk, teleportError = pcall(function()
+		self._teleport:TeleportAsync(reservation.PlaceId, playersToTeleport, options)
+	end)
+	if not teleportOk then
+		for _, player in ipairs(playersToTeleport) do self._queueActiveByUserId[player.UserId] = nil end
+		self:_log("QueueTeleportCallFailed", {
+			QueueId = queueId,
+			ReservationId = reservation.ReservationId,
+			OutboxId = outbox.OutboxId,
+			Error = tostring(teleportError),
+		})
+		return false, "Pending"
+	end
+	return true, "DispatchStarted"
+end
+
 function MatchBackend:_recordTeleportFailure(lobbyId: string, startToken: string, userId: number)
 	if not self:_isAvailable() then return end
 	local updated = self:_write(lobbyId, function(previous)
@@ -667,6 +756,11 @@ function MatchBackend:Destroy()
 		self._teleportConnection:Disconnect()
 		self._teleportConnection = nil
 	end
+	if self._playerRemovingConnection then
+		self._playerRemovingConnection:Disconnect()
+		self._playerRemovingConnection = nil
+	end
+	table.clear(self._queueActiveByUserId)
 	-- Durable transfer records are intentionally preserved for recovery.
 	return true
 end
