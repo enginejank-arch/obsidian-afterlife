@@ -9,7 +9,7 @@
 | Art and models | [[Art/README - Art and Models]] | Characters, creatures, environments, props, materials, VFX and model build specs |
 | Audio | [[Audio/README - Audio Design]] | Sound direction, cue grammar, adaptive soundscapes, accessibility |
 | Client experience | [[Design/Client/README - Client Experience]] | UI, HUD, screen states, navigation, input and accessibility |
-| Animation | [[Research/2026-12-26 Development Intelligence Animation Asset Registry and Naming Standard]] | Clip families, state transitions, rig/asset standards and QA |
+| Animation | [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]] | Clip families, state transitions, rig/asset standards and QA |
 | Products and asset packs | [[Products/README - Products]] | Product candidates, generated-asset briefs and validation |
 | Code prototypes | [[Code/README - Code Vault]] | Vault-held project prototypes, separated from runtime source and reusable patterns |
 | Game source | Project-specific Source Code folder inside the Obsidian vault | Canonical implementation, build configuration and tests |
