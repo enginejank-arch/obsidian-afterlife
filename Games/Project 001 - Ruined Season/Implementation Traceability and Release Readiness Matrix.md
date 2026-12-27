@@ -323,3 +323,14 @@ Static inspection of LobbyService.lua, WaitingRoomServer.lua, WaitingRoomBootstr
 **Required migration:** separate local social lobby membership from global queue tickets; add cross-server friend presence/public invite routing; add durable solo/party queue and placement aggregates; replace public StartLobby use with QueueSolo/QueueParty; and create a placement-driven match launch/admission contract that does not reuse the legacy LobbyId/StartToken transfer record.
 
 Do not mark friend joining, public invitations, solo queue, random fill, direct requeue or match placement implemented based on the existing LobbyService or policy kernel.
+
+
+## OD-069 pure queue-composition policy update
+
+PartyMatchmakingPolicy now includes:
+- solo Survivor eligibility against existing public-match capacity;
+- fixed candidate tiers (active safe-backfill first, forming matches second);
+- deterministic new-roster composition from queued units: exactly one selected solo Threat ticket plus one or more complete Survivor solo/party units, maximum 11 Survivors/12 total;
+- duplicate TicketId/UserId rejection, party-only-as-Survivor enforcement and no composition when either role is missing.
+
+The helper returns a pure roster proposal. It does not persist tickets, claim queue units, create a MatchId or launch/transfer players. No Luau interpreter/parser is installed in the available execution environment; no automated tests or Studio/live verification were run.
