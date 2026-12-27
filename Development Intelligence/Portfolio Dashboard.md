@@ -537,3 +537,8 @@ OD-061 now tracks Ruined Season art-direction authority; OD-062 tracks mixed-sco
 ## Wave 45 — canonical API contract navigation validation
 
 All 41 canonical API contract/addendum documents passed 57 wiki-link path checks: 1 exact path, 56 unique-basename resolutions, zero unresolved/ambiguous targets. Five compatibility stubs and the historical inventory alias were excluded. API semantics, anchors, Markdown links, external URLs and runtime behavior remain separate checks.
+
+
+## Wave 46 — continuation report validation
+
+The newly surfaced Deep Research Project Audit Continuation report was reviewed; incorrect SA-083 references were corrected to SA-058/SA-078. All seven wiki links resolve by exact canonical path. The report remains static/documentary evidence, not runtime or playtest validation.
