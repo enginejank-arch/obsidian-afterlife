@@ -105,3 +105,10 @@ The current source review identified three additional lifecycle gaps: (1) pre-st
 The proposed durable reward outbox design is in [[Disconnected Reward Outbox and Profile Reconciliation Design]]. PlayerDataService remains the sole profile writer; a separate outbox stores obligations for departed players; the dispatcher applies under the valid profile lease and acknowledges only after the profile delta and idempotency tombstone are durable. No cross-key atomicity is assumed.
 
 See source Research/51 for full current platform evidence, competitor snapshot and P0/P1 queue. No Lua source was modified; no implementation, tests, playtests, Studio/runtime execution, publishing or deployment occurred.
+
+
+## Current vault source inventory clarification — 26 December 2026
+
+The historical 21-file runtime snapshot described above is not the total current source-folder inventory. The current canonical Obsidian Source Code folder contains **57 Lua/Luau files**: the 21 runtime modules (19 services plus two bootstraps) and 36 separate prototype modules. The 36 prototypes are catalogued but not runtime-integrated. Three JSON files and nine supporting Markdown records are also present.
+
+All 57 code files and 3 JSON files match their recorded original-import and current canonical blob hashes. See [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] and [[Games/Project 001 - Ruined Season/Source Code/Import Manifest]] for the current file inventory and integrity evidence. This clarification does not change the historical source head or claim runtime readiness.
