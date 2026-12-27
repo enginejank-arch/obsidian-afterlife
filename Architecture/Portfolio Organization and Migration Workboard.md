@@ -1448,3 +1448,23 @@ The Obsidian vault remains authoritative; GitHub is the tracked synchronization/
 The current 357-row inventory records **339 of 354 raw-different pairs reviewed; 15 remain explicitly unclassified**. The three exact raw-blob matches remain unchanged. Wave 56 added three normalized-text-identical records and three reviewed root documentation revisions clarifying reserved HUD/client-animation source boundaries and the current Ruined Season game-design index. No implementation files were added.
 
 The Obsidian vault remains authoritative; GitHub is the tracked synchronization/version-control surface. Local-only Obsidian state remains outside this GitHub audit. No autonomous agents, implementation, tests, Studio execution, playtests, experiments, publishing or deployment occurred.
+
+
+## Live mirror classification — all 354 raw-different pairs — 2026-12-26
+
+The 357-row root/nested inventory is now fully classified: **354 of 354 raw-different pairs reviewed**, with **zero unclassified pairs**. Three additional pairs are exact raw-blob matches. The recursive Git tree is complete (not truncated): 1,017 blobs, 660 root-level files and 357 nested mirror files.
+
+Final raw-different-pair dispositions:
+- **180** normalized-text-identical after UTF-8 BOM and CRLF/LF normalization.
+- **5** strict root supersets preserving every nested line, with 17, 33, 31, 22 and 2 root-only lines respectively.
+- **143** root compatibility stubs with canonical destinations independently verified; historical nested content remains preserved.
+- **3** deliberate root-only authority/source wording corrections.
+- **11** intentional terminology/path migrations to Ruined Season/Development Intelligence canonical references.
+- **11** substantive root revisions covering source authority, research authority/navigation, vault home, shared systems, project scope and code boundaries.
+- **1** split-scope divergence, now rescued: the root portfolio-wide Deep Research Navigation remains in place, and the nested 61-line Ruined Season project-specific route has been restored as [[Games/Project 001 - Ruined Season/Research/00 - Deep Research Navigation]] and linked from both project and portfolio indexes.
+
+The restored project-specific navigation has 37 resolving wikilinks; the project Research Index has 13 resolving wikilinks. The portfolio-wide navigation's stale animation-registry link was repaired to the canonical Production/Animation path. No historical file, compatibility alias, source code or asset was deleted.
+
+**Important: raw-different pair classification is complete, but the full vault audit is not.** Remaining work includes semantic delta review across compatibility stubs, repository-wide wikilink/Markdown/embedded asset resolution, metadata and asset provenance, reusable-system transferability, current owner-decision/V1 blocker refresh, and local Obsidian sync/native-state verification. The tracked GitHub tree cannot reveal local-only files, ignored attachments, canvases, plugins or .obsidian settings.
+
+No autonomous agents were deployed by this work, and no game implementation, testing, Studio execution, playtesting, live experiment, publishing or deployment was performed.
