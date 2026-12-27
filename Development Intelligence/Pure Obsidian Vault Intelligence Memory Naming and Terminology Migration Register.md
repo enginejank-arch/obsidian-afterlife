@@ -87,3 +87,12 @@ This migration changes documentation and canonical vault paths only. Existing ow
 - Renamed the proposed client remote folder from `AfterlifeRemotes` to `RuinedSeasonRemotes`; this is a design proposal, not a created runtime folder.
 - Preserved historical import repository references, DataStore names (`AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1`, `AFTERLIFE_MatchTransfers_v1`) and the current source `ServerStorage/AfterlifeMaps` compatibility path. These require a separate migration plan, not a text-only rename.
 - No runtime code, API signature, DataStore key, map folder or deployment configuration changed.
+
+
+## Wave 43 — animation registry prefix and visual prototype labels
+
+- Corrected the Animation Asset Registry token table: the fixed current project prefix is `RS`, consistent with its `RS_<ROLE>_<SUBJECT>_<ACTION>_<VARIANT>_<REV>` key pattern. The former `AL` entry was internally inconsistent.
+- Updated the current Cross-Platform Trend and Retention Evidence Refresh title and project-specific body references to Ruined Season.
+- Updated the three SVG concept-source title labels that still said AFTERLIFE to Ruined Season.
+- Preserved all 38 legacy `AF_V_ANIM_*.svg` source filenames. They are concept-source filenames, not runtime animation IDs. New authored keys should use RS_; no automatic file/key mapping, asset ID, upload or integration is implied.
+- No runtime animation asset or gameplay authority was created.
