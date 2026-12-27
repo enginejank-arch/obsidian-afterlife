@@ -236,7 +236,7 @@ If map loading or required service initialization fails, MatchService must not e
 
 9. Performance and Accessibility
 
-Map packages must follow the historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established):
+Map packages must follow the Ruined Season Art Direction Bible v1.0 (governing visual authority under OD-061; adapted from the historical AFTERLIFE source):
 
 - Mobile performance is a first-class constraint.
 - Efficient geometry and texture budgets.
