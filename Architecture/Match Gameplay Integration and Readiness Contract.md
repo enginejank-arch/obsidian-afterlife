@@ -1,4 +1,4 @@
-# AFTERLIFE — Match Gameplay Integration and Readiness Contract
+# Ruined Season — Match Gameplay Integration and Readiness Contract
 
 **Version:** 1.0  
 **Status:** Proposed design contract — owner review required; implementation pending  
