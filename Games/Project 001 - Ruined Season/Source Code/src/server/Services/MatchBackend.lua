@@ -74,6 +74,7 @@ function MatchBackend.new(dependencies: any)
 	self._clock = dependencies.Clock or os.time
 	self._config = dependencies.Config
 	self._logger = dependencies.Logger
+-- Persisted legacy DataStore identifier retained for player/match continuity; do not rename without a staged data migration.
 	self._store = dependencies.DataStoreService:GetDataStore("AFTERLIFE_MatchTransfers_v1")
 	self._inFlight = {}
 	self._activeByUserId = {}

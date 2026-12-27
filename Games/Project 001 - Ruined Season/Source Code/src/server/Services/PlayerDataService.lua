@@ -120,6 +120,7 @@ function PlayerDataService.new(dependencies: any)
 	self._clock = dependencies.Clock or os.time
 	self._jobId = dependencies.JobId or game.JobId
 	self._leaseSeconds = dependencies.LeaseSeconds or LEASE_SECONDS
+-- Persisted legacy DataStore identifier retained for player/match continuity; do not rename without a staged data migration.
 	self._store = dependencies.DataStoreService:GetDataStore("AFTERLIFE_PlayerProfiles_v1")
 	self._profiles = {}
 	self._playersByUserId = {}

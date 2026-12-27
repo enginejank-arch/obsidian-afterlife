@@ -52,6 +52,7 @@ function RoleHistoryStore.new(dependencies: any)
 	assert(dependencies.DataStoreService ~= nil, "DataStoreServiceRequired")
 	local self = setmetatable({}, RoleHistoryStore)
 	self._clock = dependencies.Clock or os.time
+-- Persisted legacy DataStore identifier retained for player/match continuity; do not rename without a staged data migration.
 	self._store = dependencies.DataStoreService:GetDataStore("AFTERLIFE_RoleHistory_v1")
 	self._destroyed = false
 	assert(typeof(self._clock) == "function", "InvalidClock")
