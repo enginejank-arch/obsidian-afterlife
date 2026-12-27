@@ -147,3 +147,8 @@ No V2 source server may launch a group until the complete M_ record is durably p
 - [ ] Automated tests, parser/type validation and live platform verification.
 
 **Truth label:** V2 repository, pure schema, MatchBackend composite facade, source-group dispatch method and arrival branch are source-present. Queue allocation/dispatch orchestration, MatchPlace runtime composition and verification remain incomplete; no end-to-end composite matchmaking is operational or verified.
+
+
+## OD-065 integration update — 27 December 2026
+
+Source now requires complete ready Members on every group (UserId, JoinOrder, JoinedAt), stores them in the V2 composite record and validates the exact roster/group mapping. `ClaimGroup` now persists per-player attempt IDs before launch; repeated same-attempt claims with changed payload are rejected. `RecordArrival` cannot overwrite a definitive failure; repeated exact failure events are idempotent; arrival remains monotonic. MatchBackend and MatchArrivalService use the pure helpers through the private facade.
