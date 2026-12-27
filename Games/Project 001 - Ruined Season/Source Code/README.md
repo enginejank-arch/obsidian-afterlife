@@ -81,13 +81,16 @@ The increment adds `MapCatalog.lua` for the OD-063 five-map roster and routes Ro
 This is only the first source foundation increment. It does not create map geometry/assets, three missing design manifests, threat ability systems, the Disaster Controller interface, the versioned manifest compiler, trusted objective interactions, or MatchPlace composition. MapLoader still has its legacy physical ThreatSpawn template requirement and is not yet compatible with the approved environmental-system controller mode. The upstream P0 profile/results/return/composition dependencies remain open. Static source inspection only; no Luau parser, automated tests, Roblox Studio or live runtime verification was performed. Do not mark any map complete or runtime-ready.
 
 
-## Durable matchmaking queue implementation wave 2 — 27 December 2026
+## Durable matchmaking queue and transfer implementation — wave 3 (27 December 2026)
 
-Canonical runtime source includes `MatchmakingQueueRepository.lua`:
-- Durable party-ticket enqueue/cancel and duplicate-user protection.
-- Fenced worker leases and atomic frozen-roster reservations.
-- Exactly one `Threat` plus at least one `Survivor` role validation.
-- Per-source-server dispatch outbox, exact-attempt acknowledgement and guarded whole-party rollback.
-- Repository contract tests registered in `test.project.json`.
+The canonical runtime source now includes:
+- `MatchmakingQueueRepository.lua`: durable party tickets, worker fencing, atomic frozen reservations, immutable reserved-server destinations, per-user arrival ledger and arrival-confirmed per-party outbox completion.
+- `MatchmakingQueueAdmissionService.lua`: turns a locked social lobby into an idempotent map-scoped whole-party ticket; queued cancellation is revision-checked.
+- `MatchmakingQueueWorker.lua`: polling fallback, fenced worker ownership, fair human Threat selection through RoleService/RoleHistoryStore, reservation commit, destination binding and MessagingService wake-ups.
+- `MatchmakingQueueDispatchService.lua`: source-server topic subscriber, exact lobby token/party roster validation, partial-transfer reconciliation and whole-party TeleportAsync to one immutable ReservedServerId.
+- `MatchArrivalService.lua` and `MatchPlaceBootstrap.server.lua`: destination-side source verification and durable frozen-roster admission; roles, map and join order are applied from the reservation, never from client-supplied data.
+- Contract tests for repository arrival/destination semantics, worker reservation/role/outbox behavior and source-server whole-party dispatch.
 
-The repository and test harness are synchronized to the derived runtime branch. This is partial implementation only: no queue worker, MessagingService dispatch subscriber, distributed MatchBackend/MatchCoordinator transfer path, or MatchArrivalService role validation is wired. Tests are authored but not executed in Roblox Studio or an equivalent Roblox runtime. The per-queue 128-ticket / 32-reservation / 64-outbox bounds fail closed and are not final scale or retention policy. See [[Architecture/Ruined Season Durable Global Matchmaking Queue and Reservation Implementation Record]].
+The Waiting Room's StartLobby action now enqueues a party instead of launching a single-lobby match. Map-scoped queues currently use the two map IDs present in the existing MapVoteService and RoleService source. The five-map expansion is not silently included in this queue increment.
+
+**Verification boundary:** a GitHub Actions validation workflow now compiles all Luau source/test files and builds the Waiting Room, MatchPlace and isolated test Rojo projects. It does not execute the tests inside Roblox or prove live DataStore, MessagingService, teleport or crash-recovery behavior. MatchPlace gameplay composition after RosterCompleted remains a separate open gate. The current 128-ticket / 32-reservation / 64-outbox bounds are fail-closed guardrails, not final production scale/retention policy.
