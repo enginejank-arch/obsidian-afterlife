@@ -256,7 +256,7 @@ Final Warden base model, cosmetic catalog governance and owner approval of any c
 - [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
 - [[Art/Ruined Season Wave A Individual Model Design Sheets]]
 - [[Art/Ruined Season Wave B Supporting Model Design Sheets]]
-- [[Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard]]
+- [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]
 - [[Research/Ruined Season Wave 1 Animation Specification Matrix]]
 - [[API Contracts/ThreatService - API Contract]]
 - [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation]]
