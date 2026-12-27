@@ -355,3 +355,12 @@ Implementation issue: https://github.com/enginejank-arch/Afterlife/issues/3 — 
 ## Player-facing lobby design
 
 The environment, experience, interaction and audiovisual design companion is [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Five-Map Social Lobby Design Document]]. It is a proposed design baseline, subordinate to OD-067 and the governing Ruined Season Art Direction Bible. The Junction is a working hub theme pending owner review; no implementation or playtest completion is implied.
+
+
+## Shop integration reference — 27 December 2026
+
+The player-facing lobby includes an Outfitter & Exchange shop as a permanent hub service. Its physical location, navigation, product families and UX are specified in [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Experience Design]] and the lobby design companion. The commercial/technical ownership boundary is specified in [[Architecture/Ruined Season Shop and Monetization Architecture]], with a proposed planning inventory in [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Catalog Proposal]].
+
+The shop does not alter OD-067 social-lobby capacity, match roster rules, queue policy or map selection. Shop UI access must remain optional and must not block party, destination browsing, matchmaking or the 24-member lobby circulation plan. Shop ownership and equip state are separate from lobby membership and must be server-authoritative.
+
+Implementation tracker: https://github.com/enginejank-arch/Afterlife/issues/4. This is a design link only; no shop UI, real product catalog, purchase integration or runtime verification is claimed.
