@@ -1,7 +1,7 @@
 # 2026-12-26 — Visual, Audio and Retention Evidence Addendum
 
 **Status:** External evidence synthesis and product-selection refinement. Research only; no implementation, testing, playtesting, publishing or deployment.
-**Authority:** AFTERLIFE's existing vault remains the source of truth for approved direction, constraints and product boundaries. This addendum does not approve changes.
+**Authority:** Ruined Season's existing vault remains the source of truth for approved direction, constraints and product boundaries. This addendum does not approve changes.
 **Method:** Parallel desk-research workstreams with source cross-checks. "Swarm" means coordinated workstreams, not a claim that autonomous agents or human researchers were deployed.
 
 ## Executive decision
@@ -25,7 +25,7 @@ The next identity layer is **V-01 — Map Identity and Landmark Kit** paired wit
 - Mai, Long, Yuan and Fu, *Analysing of players' perceptions on game aesthetics*, Frontiers in Communication (14 Nov 2025): https://www.frontiersin.org/journals/communication/articles/10.3389/fcomm.2025.1622613/full
 - Garver, Adamo-Villani and Dib, *The Impact of Visual Style on User Experience in Games*: https://eudl.eu/pdf/10.4108/eai.5-1-2018.153535
 
-The evidence supports treating game aesthetics as multidimensional and player-dependent. Visual preference may relate to engagement and enjoyment, but form/color effects are not a universal recipe. AFTERLIFE should not equate visual novelty, fidelity or decoration with player value.
+The evidence supports treating game aesthetics as multidimensional and player-dependent. Visual preference may relate to engagement and enjoyment, but form/color effects are not a universal recipe. Ruined Season should not equate visual novelty, fidelity or decoration with player value.
 
 ### Production implications
 
@@ -69,11 +69,11 @@ The 2026 systematic review included 14 studies, with six contributing to its met
 
 Retention is cohort return behavior. D1, D7 and D30 must be calculated against a defined first-play cohort and consistent timezone/eligibility rules. A cohort must have matured before its day-N value is reported.
 
-The existing vault's Roblox-specific GameAnalytics benchmark record (500+ experiences with at least 1M MAU, Aug 2025–Jul 2026) reports median D1 10.3%, D7 1.6%, D30 0.5%. This is a selected large-experience sample, not a representative new-game sample, not necessarily genre-matched and not an AFTERLIFE target. Do not blend it with cross-platform mobile benchmarks or Roblox Creator Hub illustrative scorecards.
+The existing vault's Roblox-specific GameAnalytics benchmark record (500+ experiences with at least 1M MAU, Aug 2025–Jul 2026) reports median D1 10.3%, D7 1.6%, D30 0.5%. This is a selected large-experience sample, not a representative new-game sample, not necessarily genre-matched and not an Ruined Season target. Do not blend it with cross-platform mobile benchmarks or Roblox Creator Hub illustrative scorecards.
 
-Public visits, CCU, favorites, video views, search trends and update spikes are competitor activity/attention proxies, not competitor D1/D7/D30. AFTERLIFE's own retention remains **Unknown / not measured** until the experience is live, eligible cohorts mature and owner-authorized analytics are available.
+Public visits, CCU, favorites, video views, search trends and update spikes are competitor activity/attention proxies, not competitor D1/D7/D30. Ruined Season's own retention remains **Unknown / not measured** until the experience is live, eligible cohorts mature and owner-authorized analytics are available.
 
-### AFTERLIFE retention questions
+### Ruined Season retention questions
 
 - Does the first session quickly reach a meaningful action and a complete match arc?
 - Do players understand their role, threat cues, objectives and counterplay?
@@ -152,8 +152,8 @@ This is a documented parallel-workstream plan and synthesis, not a claim that ex
 - [[Research/2026-12-26 Maximum Research Swarm Synthesis]]
 - [[Research/1,000 Distinct Visual Design Concepts - Research Generated]]
 - [[Research/1,000 Distinct Audio Design Concepts - Research Generated]]
-- [[Research/AFTERLIFE Visual Design Audit - All 1000 Ranked]]
-- [[Research/AFTERLIFE Audio Design Audit - All 1000 Ranked]]
+- [[Research/Ruined Season Visual Design Audit - All 1000 Ranked]]
+- [[Research/Ruined Season Audio Design Audit - All 1000 Ranked]]
 - [[Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]]
-- [[Products/AFTERLIFE Visual and Audio Product Portfolio]]
-- [[Products/AFTERLIFE Visual and Audio Product Specifications]]
+- [[Products/Ruined Season Visual and Audio Product Portfolio]]
+- [[Products/Ruined Season Visual and Audio Product Specifications]]
