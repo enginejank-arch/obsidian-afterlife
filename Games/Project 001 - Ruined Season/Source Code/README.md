@@ -100,4 +100,4 @@ Commerce remains disabled. No real product/pass IDs or grants are approved. No S
 
 See [[Games/Project 001 - Ruined Season/Source Code/Matchmaking Implementation Status]], [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] and the current source handoff PRs:
 - https://github.com/enginejank-arch/Afterlife/pull/10
-- https://github.com/enginejank-arch/obsidian-afterlife/pull/101
+- https://github.com/enginejank-arch/obsidian-afterlife/pull/102
