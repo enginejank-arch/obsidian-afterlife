@@ -298,3 +298,17 @@ Ruined Season implications:
 The curated [[Ruined Season Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]] promotes eight visual-forward and four audio-forward candidates into a reviewable proposal layer. These are not approved live products; ProductIds/PassIds, prices, grant payloads and release dates remain unassigned. The proposal preserves the EconomyService contract's cosmetic-only boundary, with no paid combat power, required-objective access or paid random rewards.
 
 The catalog's analytics plan separates product funnel metrics from D1/D7/D30 retention and explicitly warns against interpreting purchaser/non-purchaser differences as causal retention lift.
+
+
+---
+
+## Ruined Season V1 scope supersession — 2026-12-27
+
+This research was prepared against the initial two-map positioning. Owner decision OD-063 now approves five V1 map/threat combinations across two distinct survival pillars. OD-064 requires every map to support one Survivor plus one human-controlled controller as the minimum match start.
+
+Update current product-facing interpretation:
+- Discovery/onboarding must explain both pillars, not merely two map tiles.
+- Monster survival contains the Warden, Bellman and Breaker; disaster survival contains the Tempest and Wildfire.
+- A 1v1 start is a required supported configuration, not proof that the current 8–12-player lobby code has been migrated.
+- The maximum roster and role distribution beyond the minimum remain pending under OD-060.
+- The current five-map authority is [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]; the historic two-map descriptions remain initial design references only.
