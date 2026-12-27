@@ -1624,3 +1624,12 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - `Design/` contains the direct document `HUD System Design.md`, a historical proposal that explicitly routes current authority to `Design/Client/`.
 - Added [[Design/README - Design Index]] to index the historical HUD proposal and the canonical Client Experience index.
 - After this addition, all **41/41** canonical directories with direct Markdown files have a direct README/index. This is directory-level index coverage, not proof every document in every directory is directly listed.
+
+
+## Wave 56 — Games legacy project-path and provenance index — 27 December 2026
+
+- Reconciled the former `Games/Project 001 - AFTERLIFE/` subtree without assuming every old path has a current-name counterpart.
+- Classified **four compatibility stubs** (former project landing page, specification index, decisions/risks and shared-system adoption) and verified each canonical Ruined Season destination.
+- Separately classified **five preserved historical source documents** plus their legacy-source index. These intentionally remain at the historical AFTERLIFE path; they are not renamed into the current project folder.
+- Created [[Games/Legacy Project 001 Compatibility Index]] and linked it from [[Games/README - Game Portfolio]].
+- No historical source record or compatibility path was moved, overwritten or deleted.

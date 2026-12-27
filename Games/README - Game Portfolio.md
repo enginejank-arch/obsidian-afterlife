@@ -10,6 +10,9 @@
 
 No other game is registered yet. Future entries use the next available project number; do not recycle IDs. Use [[Templates/Game Project Folder Blueprint]] for every new game's folder structure, authority boundary, indexes and lifecycle gates.
 
+## Legacy project paths
+- [[Games/Legacy Project 001 Compatibility Index]] — former Project 001 paths and preserved original source documents.
+
 ## Add a game
 Create Games/Project NNN - Game Name/ using [[Templates/Game Project Folder Blueprint]]. At minimum, create:
 1. README - Project NNN.md — identity, vision, status, owner, platform and canonical vault source location.
