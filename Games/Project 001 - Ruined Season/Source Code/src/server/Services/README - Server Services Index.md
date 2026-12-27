@@ -14,7 +14,7 @@
 | MatchBackend.lua | Public transfer facade, reserved-server routing and reconciliation; delegates durable reads/writes to MatchRecordRepository |
 | MatchRecordRepository.lua | Private sole DataStore writer for legacy transfer records; same-LobbyId in-process FIFO |
 | MatchCoordinator.lua | Start authorization, transfer orchestration and recovery |
-| MatchRuntimeService.lua | Match start after roster admission and profile readiness; not currently wired into MatchPlaceBootstrap |
+| MatchRuntimeService.lua | Match start after roster admission/profile readiness; now records and blocks pre-start roster loss, but remains unwired into MatchPlaceBootstrap |
 | MatchService.lua | Match phases, timers, outcomes and disconnect policy injection |
 | MonetizationCatalog.lua | Empty catalog placeholders pending real approved product IDs |
 | MonetizationService.lua | Developer-product receipt processing and gamepass checks |
