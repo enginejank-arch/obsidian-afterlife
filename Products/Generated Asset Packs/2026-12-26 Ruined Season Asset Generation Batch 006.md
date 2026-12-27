@@ -117,7 +117,7 @@ Build a coherent set of repeatable environmental and interface assets that impro
 **Acceptance checks:** Comfortable at low and high volume; no clipping; distinct but unobtrusive; mute parity; no confusion with gameplay cues.
 
 ## Shared production gates
-1. Confirm briefs against the approved Art Direction Bible, actual map layout, and owner decisions before implementation.
+1. Confirm briefs against the historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), actual map layout, and owner decisions before implementation.
 2. Do not invent functional destinations, warning semantics, objective states, or movement values.
 3. Preserve actor, route, threat, objective, and hazard readability in grayscale, low brightness, mobile layouts, and reduced-effects modes.
 4. Critical information must remain available without color, stereo, or audio.
