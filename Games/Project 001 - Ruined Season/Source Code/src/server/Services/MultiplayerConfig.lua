@@ -3,9 +3,11 @@
 -- Central server-only configuration. Values marked PROVISIONAL require owner review.
 
 local Config = {
-	MinimumPlayers = 8,
-	PreferredPlayers = 10,
-	MaximumPlayers = 12,
+	-- OD-060/OD-064: every V1 map must admit one Survivor + one human
+	-- Threat Controller. The larger population envelope remains provisional.
+	MinimumPlayers = 2,
+	PreferredPlayers = 10, -- PROVISIONAL legacy tuning target; not owner-approved.
+	MaximumPlayers = 12, -- PROVISIONAL technical ceiling; final maximum remains TBD.
 	ThreatCount = 1,
 
 	-- PROVISIONAL: selected to make the initial lobby flow explicit.
@@ -103,8 +105,18 @@ function Config.Validate(config: any?): (boolean, string?)
 			return false, "InvalidConfig:" .. field
 		end
 	end
-	if value.MinimumPlayers ~= 8 or value.PreferredPlayers ~= 10 or value.MaximumPlayers ~= 12 then
-		return false, "InvalidPlayerConfiguration"
+	-- The two-player floor is owner-approved. Preferred/max values are
+	-- configurable provisional bounds until OD-060's population envelope is closed.
+	if value.MinimumPlayers ~= 2 then
+		return false, "MinimumTwoPlayerMatchRequired"
+	end
+	if value.MaximumPlayers < value.MinimumPlayers or value.MaximumPlayers % 1 ~= 0 then
+		return false, "InvalidMaximumPlayers"
+	end
+	if value.PreferredPlayers < value.MinimumPlayers
+		or value.PreferredPlayers > value.MaximumPlayers
+		or value.PreferredPlayers % 1 ~= 0 then
+		return false, "InvalidPreferredPlayers"
 	end
 	if value.ThreatCount ~= 1 then return false, "InvalidThreatCount" end
 	if value.InviteTtlSeconds <= 0 then return false, "InvalidInviteTtl" end
