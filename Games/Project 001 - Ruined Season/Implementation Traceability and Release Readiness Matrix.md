@@ -431,7 +431,7 @@ No final preview assets or live products exist. Commerce remains disabled. No ru
 
 ## Junction physical shop-area implementation — 27 December 2026
 
-Source branch: https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-area (stacked on the store/shop source branch; draft integration PR pending).
+Source branch: https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-area-sync (stacked on the store/shop source branch; draft integration PR pending).
 
 - [x] Add a dedicated lobby shop-area service without changing store/catalog ownership.
 - [x] Wire the area service into WaitingRoomBootstrap after ShopService starts.
