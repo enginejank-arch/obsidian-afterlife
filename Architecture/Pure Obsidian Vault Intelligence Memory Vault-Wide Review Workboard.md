@@ -336,3 +336,40 @@ This closes wiki-link resolution for the Research domain only. It does not estab
 A canonical Ruined Season legacy-source index was added at `Games/Project 001 - Ruined Season/Legacy/README - Legacy Source Documents.md` (commit `0142817073af`). It routes the preserved former project landing/specification pages to current authorities without replacing the historical source index. Its eight Obsidian links passed a repository-path existence spot check with zero obvious unresolved targets.
 
 The resulting complete recursive tree at `81e95aeb773131d69812961e2b43a34a2efd4823` contains **1,019 tracked files**: 883 Markdown, 76 SVG and 60 other. Root: **662 files** (564 Markdown, 38 SVG, 60 other). Nested mirror: **357 files** (319 Markdown, 38 SVG). The added legacy index changes the root inventory only; it does not change the 357-pair nested mirror comparison or its completed dispositions.
+
+
+## Cross-domain authority and navigation review — Wave 15 — 27 December 2026
+
+**Scope inspected:** Architecture, API Contracts, Game Design, Products, Code, Audio, Art, Research Authority and Evidence Map, and Development Intelligence root indexes. This was a bounded index/authority pass, not a document-by-document semantic certification of every item linked from those indexes.
+
+### Finding SA-053 — stale dashboard destination in the Ruined Season Game Design index
+
+- **Severity:** P2 — corrected.
+- **Evidence:** `02 - Game Design/README - Game Design.md` linked to `[[AFTERLIFE - Project Dashboard]]`. That path exists, but it is explicitly a compatibility stub whose content redirects to `[[Development Intelligence/Portfolio Dashboard]]`.
+- **Correction:** changed the current-facing Game Design index to link directly to the canonical `Development Intelligence/Portfolio Dashboard`. The legacy compatibility stub was not changed or removed.
+- **Validation:** updated index re-fetched after commit; the canonical dashboard destination exists in the current recursive root tree.
+
+### Cross-domain review results
+
+- **Architecture:** the index identifies the Ruined Season architecture conflict register and semantic audit as the authority routes. Dated P0/P1/P2 records remain evidence snapshots/proposals; owner approval and runtime proof remain separate.
+- **API Contracts:** the index separates service contracts from architecture and explicitly preserves four legacy double-period compatibility stubs. Contracts describe intended behavior, not implemented/runtime behavior.
+- **Game Design:** current Project 001 authority is distinct from the preserved AFTERLIFE legacy specifications. The historical 5–9 versus 8–12 player-count conflict remains unresolved and is not promoted into current scope.
+- **Products:** feature packages, cosmetic proposals, production briefs, written asset packs and actual integrated assets remain separate lifecycle classes. No IDs, prices, entitlements, asset imports or monetization approvals were inferred.
+- **Code:** the vault Source Code folder remains canonical. Prototype, static source, automated validation, Studio execution, playtest and release are distinct evidence states.
+- **Audio:** cue semantics, privacy, accessibility equivalents and recording/import/runtime lifecycle boundaries remain explicit. SoundId placeholders are not recordings.
+- **Art:** the index requires asset identity, provenance/rights, technical constraints and lifecycle evidence. The mixed AFTERLIFE material-library reference is intentionally preserved under the naming register's deferred classification; no blind rename was made.
+- **Research:** the evidence map distinguishes primary sources, ledgers, synthesis, hypotheses and measured first-party results. Public platform proxies are not Ruined Season retention data.
+- **Development Intelligence:** portfolio knowledge is distinct from game requirements; promotion requires provenance, evidence, a real reuse case and explicit approval.
+
+### Navigation validation
+
+The nine inspected indexes contain **245 Obsidian wiki-link occurrences**. A current recursive repository-tree path check found **zero unresolved targets** across those indexes. This validates path existence only; it does not validate heading/block anchors, aliases as interpreted by the live Obsidian application, external URLs, embeds, attachment bytes, or semantic correctness of every destination.
+
+### Preservation and authority boundaries
+
+- No historical source, compatibility stub, unresolved player-count decision, pending owner decision, or project requirement was deleted or approved.
+- The nested mirror remains preserved and non-authoritative.
+- The review is repository-backed; direct local Obsidian state and sync behavior remain unverified.
+- No source implementation, tests, Studio execution, playtests, publishing, deployment or release certification is claimed.
+
+**Next:** continue with canonical subject documents behind these indexes, prioritizing architecture/API contract caller-and-tuple reconciliation, then design/product lifecycle consistency, followed by Code/Audio/Art provenance and per-document metadata. Record file-level dispositions and exact evidence before closing any lane.
