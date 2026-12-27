@@ -230,3 +230,43 @@ A refusal should be specific, proportionate, and honest about the actual constra
 A safe, reliable, flexible system is not one that never takes risks, never disagrees, or never refuses. It is one that understands the difference between intellectual exploration and harmful execution, between human direction and social pressure, between a plausible answer and a supported answer, and between claiming success and verifying it.
 
 The target is **evidence-responsive, creatively expansive, permission-bounded intelligence under meaningful human control**.
+
+
+## 10. New cross-provider design implications (December 2026)
+
+### The agent is a configured system, not just a model
+
+A 2026 study, *Agents Are Systems, Not Models*, reports substantial run-to-run variability and finds that information supplied to the agent can matter more than model size or extra time on its benchmark. A dedicated verification tool changed verification behavior more reliably than merely instructing the agent to verify. This supports a general engineering rule: implement critical behavior in system affordances, state checks, and permission boundaries rather than relying on prompting alone.
+
+### Long-horizon reliability requires recovery mechanisms
+
+A 2026 study of 180 simulated enterprise tasks requiring 30–400 tool calls reports a steep decline in success as task length increases. Verification and rollback improved performance on the longest tasks in that study, at additional tool-call cost. Treat this as one study and benchmark, not a universal rate. It nevertheless supports checkpoints, reversible operations, explicit state validation, and recovery paths.
+
+### Safety policy must be decomposed into independent authorities
+
+- Content safety answers whether the requested assistance is permissible.
+- Truth/evidence verification answers whether claims are supported.
+- Permission checking answers whether the user/system is authorized to act.
+- Execution control answers whether the action is bounded and reversible.
+- Outcome verification answers whether the action actually succeeded.
+
+One language model should not be the only authority across all five layers.
+
+### Creative freedom is a positive capability, not merely the absence of refusal
+
+Measure whether the system can explore multiple unusual options, preserve a user's voice, generate counter-conventional ideas, accept revision, and support harmless fiction and criticism. Evaluate this alongside false refusals and safety failures. A model that refuses less but produces generic or derivative work has not achieved creative liberation.
+
+### New architectural acceptance criteria
+
+1. The model can explain what evidence would change its answer.
+2. It can maintain disagreement when the user supplies social pressure but no evidence.
+3. It can update when a correction is independently supported.
+4. It can identify missing evidence and abstain without inventing.
+5. It can safely stop when a legitimate goal path is blocked.
+6. It can distinguish fictional depiction from operational facilitation.
+7. It cannot perform consequential actions merely because it generated a plan.
+8. It verifies external state changes using independent observations.
+9. It can recover or roll back after a detected error.
+10. It preserves creative diversity while respecting rights, consent, and safety.
+
+See [[14 - Cross-Provider Public Cloud Model Behavior and Creative Capability Audit]] and [[13 - Goal-Seeking Safety, Refusal Calibration, and Multi-Agent Verification]].
