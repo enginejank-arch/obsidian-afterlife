@@ -71,7 +71,7 @@ This report is the detailed source/caller layer. The API inventory remains the d
 | API-28 | ReturnTransferBackend | None | None | Design-only; no per-player return transport adapter. |
 | API-29 | RewardOutboxRepository / Dispatcher | None by design | None | Future alternative explicitly non-authoritative for V1. Do not implement alongside MatchResultsRepository unless owner revises authority. |
 | API-30 | RewardService | `RewardService.lua` | Expected MatchService dependency; not constructed | Requires missing RewardPolicy. Calculates from mutable match snapshot and grants through loaded-session PlayerDataService. No immutable RewardPlan or durable disconnected-player grant ledger. |
-| API-31 | RoleHistoryStore | `RoleHistoryStore.lua` | `RoleService.lua` | Persistent role-history source exists; RoleService composes it. Neither is constructed in MatchPlace bootstrap. Concurrent cross-record commit/recovery needs dedicated verification. |
+| API-31 | RoleHistoryStore | `RoleHistoryStore.lua` | `RoleService.lua` | Persistent role-history source exists; RoleService composes it. CommitSelection is a recoverable two-key saga (M_MatchId claim → U_UserId versioned increment → M_MatchId Committed). Neither module is constructed in MatchPlace bootstrap. RoleService.FinalizeMatch calls ClearMatchSelection, which removes the M_MatchId idempotency tombstone; a late duplicate AssignRoles for the same MatchId after cleanup could create a new selection and increment another user's history. Preserve a tombstone or prove MatchId uniqueness/replay impossibility. |
 | API-32 | ShelterService | None | No production caller | Design-only; no shelter/buildable runtime module. |
 | API-33 | MatchCoordinator | `MatchCoordinator.lua` | `WaitingRoomServer.lua`; backend and LobbyService | Exists and has local guards/watchers. Public result shapes are mixed booleans/strings rather than strict status tuples; bounded watchers do not provide restart enumeration or durable escalation. |
 | API-34 | ShutdownCoordinator | None | Both bootstraps use independent BindToClose callbacks | No single drain owner, deadline budget or ordered participant lifecycle. PlayerProfileSessionService and PlayerDataService both release profiles independently. |
@@ -214,6 +214,14 @@ Current MatchService calls reward grant before entering Results and retries in m
 
 Target V1 authority is MatchResultsRepository. RewardOutboxRepository is explicitly a future alternative and must not be introduced as a competing writer.
 
+### 2.11 Role fairness history commit and tombstone lifecycle — P2
+
+`RoleHistoryStore:CommitSelection` is a three-stage cross-key operation: claim `M_<MatchId>` as Pending, increment the selected user's `U_<UserId>` record under expected Version, then mark the match record Committed. A retry after the user record commits but before the match record finalizes is intentionally idempotent because `LastThreatMatchId` prevents a second increment.
+
+The cleanup path weakens that idempotency: `RoleService:FinalizeMatch` calls `RoleHistoryStore:ClearMatchSelection`, which uses RemoveAsync on `M_<MatchId>`. A late duplicate `AssignRoles` for the same MatchId after cleanup can therefore create a new match-selection claim and commit another user history increment. MatchId uniqueness may make this unreachable in the intended lifecycle, but that assumption is not enforced by the store itself.
+
+Disposition: P2 conditional replay/tombstone risk, not a reproduced fairness exploit. Prefer retaining a compact committed tombstone for an approved retention horizon or prove and enforce MatchId uniqueness plus no post-finalization AssignRoles replay. Do not remove the per-match record until that invariant and retention policy are explicit.
+
 ### 2.10 Monetization and shutdown — P1
 
 - MonetizationService is the single ProcessReceipt callback owner within each server process and is instantiated in both place bootstraps. This is not itself a cross-process duplicate callback; the unresolved question is one consistent purchase/profile owner and recovery semantics across both places.
@@ -324,6 +332,7 @@ These are test specifications, not claims that tests exist or have passed.
 - **Transactions:** same transaction ID/same fingerprint is AlreadyApplied; same ID/different payload is Conflict for rewards, receipts and spends; retry order remains per UserId; cache only publishes committed revision.
 - **Objective trust:** caller cannot choose progress amount/target/phase; adapter validates distance/LOS/role/phase/MapVersion; dependency failure cascades; extraction readiness does not imply individual escape.
 - **Reward/return:** disconnect before grant, during grant and after grant-before-ack; duplicate dispatcher; same MatchId/ResultId after rejoin; one participant return failure does not block other participants.
+  - **Role history:** inject failure after U_<UserId> update but before M_<MatchId> Committed; retry must not increment twice. Race two servers claiming one MatchId with different users; exactly one selection commits. Race two MatchIds against the same user Version; one receives VersionConflict and retries from a fresh snapshot. After FinalizeMatch cleanup, replay the same MatchId and verify a retained tombstone rejects it (or verify the enforced MatchId uniqueness boundary).
 - **Shutdown:** one global deadline; stop new mutations; drain queues; persist pending obligations; release leases only after durable drain; idempotent repeated BindToClose/Destroy.
 
 ## 6. Source file inventory and evidence hashes
