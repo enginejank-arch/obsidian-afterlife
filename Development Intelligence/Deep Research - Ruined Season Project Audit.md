@@ -387,3 +387,12 @@ The detailed dated source review is in [[Research/2026-12-26 Ruined Season Marke
 - The next product research step is validated first-session/role-comprehension/threat-readability/co-play testing, not another large concept-bank expansion.
 
 No project-specific product decision, player count, monetization policy, match policy or runtime architecture is approved by this research update.
+
+
+## 5.6 Asymmetric horror competitive positioning
+
+The latest comparator study is [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]. Its main conclusion is that 1-vs-all horror is an existing Roblox category. Official listings for Forsaken and Violence District describe survivor teams opposing a killer; Roblox has also presented Monster in the Mansion as an asymmetrical survival-horror title for its winter 2026 slate.
+
+The most promising Ruined Season differentiation hypothesis is its two threat fantasies: a player-controlled environmental disaster in The Forgotten Valley and the Warden in The Hollow Forest. This is a positioning hypothesis only. Test player comprehension, mode distinction, perceived fairness, solo/party experience and rematch choice before treating it as a product advantage.
+
+The Roblox creator spotlight for 99 Nights in the Forest provides a useful production lesson: a small team can learn quickly through bounded iteration, update rituals and uncoached player observation. The creators specifically described the challenge of balancing casual and highly optimized play styles. This supports a validation method, not copying the game's survival loop or release cadence.
