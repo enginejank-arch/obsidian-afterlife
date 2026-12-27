@@ -1055,3 +1055,9 @@ Use [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Mas
 The latest verified main snapshot for this continuation is `61a4ea9eeb18d642455293f1cba4d2fba10f0111`: 1,126 recursive entries / 1,051 blobs; 694 canonical-root files (590 Markdown) and 357 nested historical-mirror files. The recursive tree is complete. Direct index presence is 42/42 directories containing direct Markdown; path-level coverage remains unproven. Earlier inventory figures in this workboard are historical snapshots and must not be treated as current.
 
 The full review remains open. The GitHub-backed tracked tree does not expose local Obsidian settings, ignored files, plugin state, canvases, untracked attachments or device-level sync receipts.
+
+## Research and memory expansion — 27 December 2026
+
+New operating standard, product research synthesis, Project 001 experience expansion proposal, future-game concept seeds, and purposeful legacy triage are linked from [[Development Intelligence/README - Development Intelligence]]. The new work distinguishes evidence, hypotheses, owner decisions, implementation and runtime proof. Five-map identity and 1+1 constraints are carried forward; no new owner approvals or source changes were made.
+
+Next high-value work: compare overlapping research authority/source sets (audio/visual, competitor, retention, animation), then build the complete file disposition ledger. Do not delete the 1,000-item idea inventories or dated source archives by title/volume alone; they remain candidate/evidence pools until their unique value and dependencies are checked.
