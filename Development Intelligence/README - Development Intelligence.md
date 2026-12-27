@@ -74,3 +74,4 @@ For future broad organization prompts, use the [[Architecture/Portfolio Organiza
 - [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Naming and Terminology Migration Register]] — migration decisions and compatibility preservation.
 - [[Development Intelligence/2026-12-26 Pure Obsidian Vault Intelligence Memory Vault Index Coverage and Integrity Audit]] — dated inventory and link/index evidence.
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit Continuation 2026-12-27]] — latest static research continuation; not runtime evidence.
+- [[Development Intelligence/Deep Research - Ruined Season Five-Map V1 Scope Expansion 2026-12-27]] — Project 001 five-map design synthesis and transferable lessons; proposals remain untested.
