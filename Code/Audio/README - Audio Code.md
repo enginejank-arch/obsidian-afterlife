@@ -1,7 +1,11 @@
-# Audio Code — Project 001 Source Index
+# Audio Code — Ruined Season Source Index
 
-Audio implementation and prototype modules are maintained in the [Project 001 prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes/audio). The former vault-side Lua/Luau copies were duplicates and have been removed.
+Audio implementation and prototype modules are stored in the canonical vault source folder: [[Games/Project 001 - Ruined Season/Source Code/README]].
 
-Use [[Audio/README - Audio Design]] for audio requirements and design, [[Audio/AFTERLIFE Audio Controller Prototype Review]] for the recorded prototype review, and the source repository's prototype catalog for code provenance and lifecycle status.
+## Prototype location
+- Audio prototypes: [[Games/Project 001 - Ruined Season/Source Code/prototypes/audio/]]
+- Prototype catalog: [[Games/Project 001 - Ruined Season/Source Code/prototypes/catalog.json]]
+- Review: [[Audio/AFTERLIFE Audio Controller Prototype Review]]
+- Design authority: [[Audio/README - Audio Design]]
 
-**Boundary:** these prototypes are not Roblox runtime modules unless explicitly integrated into the game's runtime source and project mapping.
+**Boundary:** these modules remain prototypes, not Roblox runtime modules, unless explicitly reviewed, approved, integrated into the runtime tree and verified.
