@@ -1526,3 +1526,7 @@ Current Project 001 canonical home declares Roblox as the platform; the accessib
 
 ### Wave 34 — rights/attribution check — 27 December 2026
 No tracked license/notice/credits manifest filename was found in the canonical root or preserved nested mirror. This is not a legal conclusion; provenance and rights verification remain open before external distribution or monetization.
+
+
+### Wave 35 — semantic audit navigation repair — 27 December 2026
+The semantic authority audit's eight unresolved wiki-link occurrences across seven obsolete targets, plus a stale workboard alias, were corrected to current canonical destinations. The audit now passes 20/20 exact wiki-link path checks.
