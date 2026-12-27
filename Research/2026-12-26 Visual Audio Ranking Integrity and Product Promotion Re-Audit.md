@@ -1,4 +1,4 @@
-# AFTERLIFE — Visual/Audio Ranking Integrity and Product Promotion Re-Audit
+# Ruined Season — Visual/Audio Ranking Integrity and Product Promotion Re-Audit
 
 **Date:** 26 December 2026  
 **Status:** Vault-only quality audit and proposed prioritization correction. Not implementation, playtest evidence, owner approval or monetization authorization.  
@@ -8,7 +8,7 @@
 
 The vault has enough raw design volume. The next quality gain comes from correcting how candidates are interpreted and promoted, not generating another thousand loosely differentiated entries.
 
-The full-bank audits are useful triage indexes, but their P0 ordering is not a defensible “best ideas” ranking. A spot-check of the actual top-ranked entries exposes generic prompt combinations and repeated templates. The product portfolio and detailed specifications remain the safer promotion layer because they translate ideas into AFTERLIFE-specific player problems, scope, acceptance criteria, risks and telemetry.
+The full-bank audits are useful triage indexes, but their P0 ordering is not a defensible “best ideas” ranking. A spot-check of the actual top-ranked entries exposes generic prompt combinations and repeated templates. The product portfolio and detailed specifications remain the safer promotion layer because they translate ideas into Ruined Season-specific player problems, scope, acceptance criteria, risks and telemetry.
 
 **Decision:** retain every original bank and audit; do not delete or rewrite their scores. Treat their numeric ranks as discovery hints only. Use the constraints-first promotion gates in this document for future selection. The existing 8 visual + 4 audio product packages remain the promoted feature portfolio; the 11 Wave 2 written briefs remain a separate proposal set.
 
@@ -22,13 +22,13 @@ The visual audit reports 15 P0 entries. Its first-ranked examples include:
 - Source #0155–0156: generic reward-room variants.
 - Several top entries reuse “memorable social moment” as the framing across spawn plaza, combat lane, safe room, boss arena, social hub, puzzle chamber, tower, route, reward room and extraction zone.
 
-These are not necessarily bad ingredients. The problem is that the score alone does not establish a concrete AFTERLIFE art direction, distinct asset brief, testable player problem or superiority over other candidates. Some labels are semantically mismatched (for example, “mobile-speaker clarity” attached to a visual design audit), indicating templated metadata rather than a bespoke visual critique.
+These are not necessarily bad ingredients. The problem is that the score alone does not establish a concrete Ruined Season art direction, distinct asset brief, testable player problem or superiority over other candidates. Some labels are semantically mismatched (for example, “mobile-speaker clarity” attached to a visual design audit), indicating templated metadata rather than a bespoke visual critique.
 
 ### Audio audit
 
 The audio audit reports 47 P0 entries. Its highest-ranked items include defeat, hover, press, menu open/close, tab switch, equip, inspect, purchase, quest accept, settings toggle, movement sounds and social emotes. The same “memorable social moment” phrase is reused across many unrelated sound targets.
 
-Again, these can inspire useful sounds. But the high score does not prove that a hover cue, purchase cue or footstep is more valuable to AFTERLIFE than a distinctive Warden wind-up, a readable attack/recovery grammar, an objective-state cue or a fatigue-safe disaster transition. The score overstates confidence when repeated generic treatments receive the same high tier.
+Again, these can inspire useful sounds. But the high score does not prove that a hover cue, purchase cue or footstep is more valuable to Ruined Season than a distinctive Warden wind-up, a readable attack/recovery grammar, an objective-state cue or a fatigue-safe disaster transition. The score overstates confidence when repeated generic treatments receive the same high tier.
 
 ### What this means
 
@@ -44,7 +44,7 @@ Apply gates in this order. A candidate that fails a hard gate cannot be rescued 
 
 | Gate | Required question | Failure disposition |
 |---|---|---|
-| G0 — Authority | Is it consistent with approved AFTERLIFE documents and owner decisions? | Hold; resolve source conflict |
+| G0 — Authority | Is it consistent with approved Ruined Season documents and owner decisions? | Hold; resolve source conflict |
 | G1 — Player problem | Does it solve a specific, observable player problem or create an explicitly optional expression benefit? | Reject or rewrite |
 | G2 — Fairness | Does it preserve role identity, hitbox, threat tells, objective information, counterplay and equal gameplay access? | Reject |
 | G3 — Comprehension | Can a new player understand the state/action at normal play distance and pace? | Revise |
@@ -59,7 +59,7 @@ Only candidates passing G0–G6 may be considered specification-ready. G7 determ
 
 For passing candidates, score each dimension 0–5 and record evidence separately:
 - Player-problem severity / value: 25%
-- AFTERLIFE identity and design fit: 20%
+- Ruined Season identity and design fit: 20%
 - Clarity and fairness improvement: 20%
 - Accessibility and device robustness: 15%
 - Build/maintenance efficiency: 10%
@@ -74,13 +74,13 @@ Do not score shareability above clarity, fairness or player value. Keep evidence
 - **E4:** controlled experiment with pre-registered outcome
 - **E5:** replicated production evidence across mature cohorts
 
-No current AFTERLIFE visual/audio candidate should be labeled E3–E5 unless a real test record exists and is authorized.
+No current Ruined Season visual/audio candidate should be labeled E3–E5 unless a real test record exists and is authorized.
 
 ## 3. Product promotion decision
 
 ### A. Core experience feature portfolio
 
-The existing [[../Products/AFTERLIFE Visual and Audio Product Portfolio]] remains the authoritative destination for 8 visual and 4 audio feature packages. The [[../Products/AFTERLIFE Visual and Audio Product Specifications]] already provide scope, dependencies, acceptance criteria, telemetry and risks.
+The existing [[Products/Ruined Season Visual and Audio Product Portfolio]] remains the authoritative destination for 8 visual and 4 audio feature packages. The [[Products/Ruined Season Visual and Audio Product Specifications]] already provide scope, dependencies, acceptance criteria, telemetry and risks.
 
 The correct product interpretation is:
 - **V-01 Map Identity and Landmark Kit:** navigation and map comprehension.
@@ -100,7 +100,7 @@ The correct product interpretation is:
 
 ### B. Optional cosmetic / presentation proposals
 
-The separate [[../Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]] contains 7 visual and 4 audio presentation proposals:
+The separate [[Products/2026-12-26 Ruined Season Productization Wave 2 Visual Audio Concept Briefs]] contains 7 visual and 4 audio presentation proposals:
 - Field Archivist outfit capsule
 - Profile map postcard frames
 - Group-photo emote set
@@ -127,7 +127,7 @@ A research concept becomes a product candidate only when its card names:
 
 ## 4. Retention data: verified vs not measured
 
-The [[2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]] and [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]] remain the retention source of truth.
+The [[2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]] and [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]] remain the retention source of truth.
 
 ### Data that can be retained in the vault now
 
@@ -140,7 +140,7 @@ The [[2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]] 
 
 ### Data that must remain blank until supplied
 
-No verified AFTERLIFE first-party cohort export is present in the reviewed source files. Therefore these fields remain **Not measured / not supplied**, not zero:
+No verified Ruined Season first-party cohort export is present in the reviewed source files. Therefore these fields remain **Not measured / not supplied**, not zero:
 - eligible new-player cohort size;
 - D1, D7, D28 and D30 returning players and rates;
 - play-through and first-play bounce by acquisition source;
@@ -213,11 +213,11 @@ This is a cross-functional desk review of the vault, not a claim that external a
 
 ## 7. Navigation
 
-- [[../Products/AFTERLIFE Visual and Audio Product Portfolio]]
-- [[../Products/AFTERLIFE Visual and Audio Product Specifications]]
-- [[../Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs]]
-- [[AFTERLIFE Visual Audio Product Experiment Plan]]
-- [[AFTERLIFE Product Validation Swarm Workboard]]
+- [[Products/Ruined Season Visual and Audio Product Portfolio]]
+- [[Products/Ruined Season Visual and Audio Product Specifications]]
+- [[Products/2026-12-26 Ruined Season Productization Wave 2 Visual Audio Concept Briefs]]
+- [[Research/Ruined Season Visual Audio Product Experiment Plan]]
+- [[Research/Ruined Season Product Validation Swarm Workboard]]
 - [[2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]]
-- [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
+- [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]]
 - [[2026-12-26 Visual Audio Retention Deep Research Swarm Update]]
