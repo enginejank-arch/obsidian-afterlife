@@ -33,10 +33,12 @@ function MapHazardService.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
 	assert(dependencies.Players ~= nil and dependencies.RoleService ~= nil, "RoleDependenciesRequired")
 	assert(dependencies.MapLoader ~= nil, "MapLoaderRequired")
+	assert(typeof(dependencies.IsLiveMatch) == "function", "LiveMatchValidatorRequired")
 	local self = setmetatable({}, MapHazardService)
 	self._players = dependencies.Players
 	self._roles = dependencies.RoleService
 	self._mapLoader = dependencies.MapLoader
+	self._isLiveMatch = dependencies.IsLiveMatch
 	self._clock = dependencies.Clock or os.clock
 	self._pressure = {}
 	self._cooldowns = {}
@@ -60,6 +62,7 @@ function MapHazardService:InitializeMatch(matchId: string, mapId: string, contro
 	local context, reason = self._mapLoader:GetMapContext(matchId)
 	if context == nil then return false, reason end
 	if context.MapId ~= mapId or context.ControllerMode ~= "EnvironmentController" then return false, "MapContextMismatch" end
+	if self._isLiveMatch(matchId, context.MapVersion) ~= true then return false, "MatchNotLive" end
 	local player = self._players:GetPlayerByUserId(controllerUserId)
 	if player == nil or not controllerOwnsMatch(self._roles, player, matchId) then return false, "ControllerNotAuthorized" end
 	self._pressure[matchId] = 100
@@ -69,7 +72,7 @@ function MapHazardService:InitializeMatch(matchId: string, mapId: string, contro
 end
 
 function MapHazardService:GetControllerSnapshot(matchId: string, player: Player)
-	if self._destroyed or not self._roles:IsThreat(player) then return nil, "ControllerNotAuthorized" end
+	if self._destroyed or not controllerOwnsMatch(self._roles, player, matchId) then return nil, "ControllerNotAuthorized" end
 	local pressure = self._pressure[matchId]
 	if pressure == nil then return nil, "MatchNotInitialized" end
 	local context, reason = self._mapLoader:GetMapContext(matchId)
@@ -94,6 +97,7 @@ function MapHazardService:Activate(player: Player, matchId: string, abilityId: s
 	local context, contextReason = self._mapLoader:GetMapContext(matchId)
 	if context == nil then return false, nil, contextReason end
 	if context.ControllerMode ~= "EnvironmentController" then return false, nil, "WrongControllerMode" end
+	if self._isLiveMatch(matchId, context.MapVersion) ~= true then return false, nil, "MatchNotLive" end
 	local ability = ThreatAbilityCatalog.Get(abilityId)
 	local tuning = HAZARD_DEFINITIONS[abilityId]
 	if ability == nil or tuning == nil or ability.ControllerMode ~= "EnvironmentController"
