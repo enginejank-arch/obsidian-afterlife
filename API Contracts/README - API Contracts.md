@@ -14,7 +14,7 @@ Architecture explains service composition and lifecycle; this index points to th
 - [[API Contracts/PingService - API Contract]]
 - [[API Contracts/PartyService - API Contract]]
 - [[API Contracts/PartyMatchmakingPolicy - API Contract]]
-- [[API Contracts/PartyMatchmakingService - API Contract]]
+- [[API Contracts/PartyMatchmakingService - API Contract]] — unified lobby and post-match queue orchestration (OD-069).
 
 ## 2. Match admission, runtime and transfer
 - [[API Contracts/MatchCoordinator - API Contract]]
