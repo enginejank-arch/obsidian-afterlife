@@ -80,3 +80,15 @@ On branch `codex/rs-matchmaking-matchplace-implementation-v4`:
 - Hardened `MatchRuntimeService` so pre-start roster loss invalidates startup instead of silently shrinking the roster or waiting indefinitely.
 
 **Not complete:** durable global queue storage, cross-server reservation/fencing, dispatch outbox, queue worker/recovery, queue-generation integration, party service integration, matchmaking UI, MatchCoordinator/MatchBackend roster-lock integration, MatchPlace composition, durable abort/return handling, runtime testing and Studio verification. No completion or runtime-readiness claim is made.
+
+## Durable matchmaking queue implementation wave 2 — 27 December 2026
+
+On branch `codex/rs-durable-matchmaking-queue-v1`:
+- Added `src/server/Services/MatchmakingQueueRepository.lua` as the canonical DataStore-backed queue/reservation repository.
+- Added party ticket persistence, user de-duplication, worker lease fencing, atomic frozen-roster reservation, exactly-one-Threat role validation, per-source-server dispatch outbox records, dispatch acknowledgements, and guarded rollback.
+- Added `tests/MatchmakingQueueRepositoryTest.server.lua` and registered it in `test.project.json`.
+- Synced the runtime module and test project to the derived `enginejank-arch/Afterlife` repository branch.
+
+This is **partial implementation**, not a completed global matchmaking system. There is no running queue worker, MessagingService subscriber, distributed-source MatchBackend/MatchCoordinator transfer adapter, or MatchArrivalService role validation yet. Queue repository tests are authored but have not been executed in Roblox Studio or another Roblox runtime. No live DataStore contention, MessagingService, cross-server transfer, or crash-recovery verification is claimed.
+
+The current repository has fail-closed bounds of 128 queued tickets, 32 retained reservations and 64 outbox records per queue key. A retention/archive and scale design is required before production use. See [[Architecture/Ruined Season Durable Global Matchmaking Queue and Reservation Implementation Record]].
