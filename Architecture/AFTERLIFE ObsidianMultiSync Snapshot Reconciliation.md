@@ -183,3 +183,14 @@ At main head 57bac00c9601d4b49c1c2f9aacb0d02ac47718ce:
 - Research folder has 98 Markdown paths, comprising 97 current substantive research notes and one legacy R-059 path stub.
 
 The normalized pairwise mirror comparison remains sampled only. The latest root counts include the four newly created canonical portfolio pages and the new Ruined Season trend synthesis page. The moved legacy paths are stubs, so raw hash differences for those pairs are expected. No deletion or bulk sync exclusion has been performed.
+
+
+## 15. Wave 15 current inventory and project production filing
+
+At main head db0ccbff560f46a0edb047ac86219cc631443a01:
+- Total 818 paths: 682 Markdown, 76 SVG, 60 other.
+- Root 461 files (363 Markdown, 38 SVG, 60 other); nested historical mirror 357 files (319 Markdown, 38 SVG).
+- Project 001 current folder has 77 files; Source Code has 57 Lua/Luau and three JSON files.
+- The animation asset registry now lives in Games/Project 001 - Ruined Season/Production/Animation. Its previous Research path is a compatibility stub. The new RS_ naming prefix is proposed only.
+- Research now has 98 Markdown paths: 96 substantive notes and two compatibility stubs. All have ledger references.
+- No nested files were deleted or overwritten. Local-only Obsidian content remains uninspected.
