@@ -13,12 +13,16 @@
 ## Decision routes
 
 ### Platform, market and competitors
+
+- [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] — direct competitive structure and positioning hypotheses.
 - [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]]
 - [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]
 - [[Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies]]
 - [[Research/Top 50 Roblox Experiences - Comparative Database]]
 
 ### Retention and experiments
+
+- [[Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]] — earlier portfolio-era instrumentation synthesis; current metric definitions remain in the Ruined Season atlas.
 - [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]]
 - [[Research/Retention Data Dictionary and Instrumentation Blueprint]]
 - [[Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]]
