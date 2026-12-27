@@ -96,11 +96,15 @@ function ThreatCharacterService:SpawnForMatch(matchId: string, controller: Playe
 		if descendant:IsA("BasePart") then
 			descendant.Anchored = false
 			descendant:SetAttribute("ThreatRigPart", true)
-			pcall(function() descendant:SetNetworkOwner(nil) end)
 		end
 	end
 	character:PivotTo(context.ThreatSpawn.CFrame * CFrame.new(0, 4, 0))
 	character.Parent = self._workspace
+	for _, descendant in ipairs(character:GetDescendants()) do
+		if descendant:IsA("BasePart") and not descendant.Anchored then
+			pcall(function() descendant:SetNetworkOwner(nil) end)
+		end
+	end
 	controller.Character = character
 	self._characters[matchId] = { Model = character, ControllerUserId = controller.UserId, MapVersion = context.MapVersion }
 	return true, character, nil
