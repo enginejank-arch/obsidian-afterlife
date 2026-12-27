@@ -13,7 +13,7 @@ This is the canonical project landing page for the first game in the development
 
 ## Read in order
 
-1. [[Project 001 - Current Specification Index]]
+1. [[Games/Project 001 - Ruined Season/Legacy/Previous Specification Index - Afterlife|Previous specification index]]
 2. [[AFTERLIFE - Project Dashboard]] — current project status and priorities.
 3. [[AFTERLIFE - Unified Knowledge Map]] — source-of-truth and system map.
 4. [[02 - Game Design/README - Game Design]] — game rules and experience.
@@ -43,3 +43,10 @@ The game-source repository is the implementation authority for what is committed
 ## Project-specific filing
 
 Existing Project 001 documents remain in their established folders to preserve established links. New titles and current references must use Ruin Season. Reusable code, systems, mechanics, research, pipelines and lessons must also be evaluated for promotion into [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] with provenance and transferability labels. This page is their canonical entry point; new game-specific documents should be linked here and filed in the relevant subject folder until a later link-safe migration is approved.
+
+
+## Current authority and historical status
+
+This page is preserved as a previous-project landing page. Its former title and repository references are historical provenance; the current official game title is **Ruined Season**. The Obsidian vault is the single source of truth for current portfolio knowledge, project requirements, decisions and canonical source code. The former `enginejank-arch/Afterlife` repository is historical import provenance only.
+
+Use [[Games/Project 001 - Ruined Season/README - Project 001]] and [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] for current project navigation. The previous specification index remains separately preserved at [[Games/Project 001 - Ruined Season/Legacy/Previous Specification Index - Afterlife]].
