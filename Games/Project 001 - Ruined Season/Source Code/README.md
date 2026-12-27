@@ -51,3 +51,10 @@ The imported and renamed source has been statically inspected. JSON project mapp
 - [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]] — bounded static review of all 21 runtime Lua/Luau modules, exact P0/P1 source findings and implementation order.
 - 36 prototype modules remain catalogued as not runtime integrated.
 - Source identifiers, legacy DataStore names and import hashes remain unchanged; no source modification was performed in this audit.
+
+
+## OD-064 source implementation update — 27 December 2026
+
+The canonical runtime source now supports the approved two-player minimum at the shared configuration and lobby-policy layers. `MultiplayerConfig.MinimumPlayers` and `LobbyPolicy.MIN_PLAYERS/MIN_CAPACITY` are 2; LobbyPolicy derives its limits from MultiplayerConfig. Preferred size 10 and maximum 12 remain provisional only. See [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] and [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]].
+
+This change has not been parsed, tested, run in Roblox Studio or validated in a live experience. The complete match admission path, five-map runtime, MatchPlace composition and P0 persistence/results/rewards/return systems remain incomplete.
