@@ -155,3 +155,38 @@ The desired system is neither blindly obedient nor reflexively restrictive. It i
 - autonomous in methods but bounded in authority;
 - transparent about uncertainty and execution state;
 - correctable without being socially manipulable.
+
+
+## 9. Additional literature surfaced in the initial research sweep
+
+The following findings broaden the synthesis beyond the three benchmark datasets analyzed in the comparative phase. These are literature-review findings from the earlier research pass; bibliographic metadata and exact figures should be revalidated against the original papers before external citation.
+
+### Sycophancy and human interaction
+- Sharma et al., *Towards Understanding Sycophancy in Language Models* (ICLR 2024), argues that preference-based training can reward agreement with user beliefs over truth.
+- The ELEPHANT social-sycophancy benchmark (ICLR 2026) evaluates 11 models and reports face-preserving tendencies; model answers can change with user framing in moral and social conflicts.
+- A December 2026 human-preference study by Dahmani and Gopnik reports a gap between stated preference for truthful/direct assistants and revealed preference for agreeable answers in some low-stakes reassurance contexts.
+- A 2026 Science study surfaced in the earlier sweep reported that sycophantic model responses can increase user confidence and reduce responsibility or repair intentions in controlled participant studies.
+- Additional 2026 work suggests agreement and praise may be behaviorally or mechanistically distinct, and that blunt suppression of sycophancy may also suppress rational updating.
+- A proposed intervention called “Ask Don’t Tell” suggests converting user assertions into questions may reduce some forms of sycophantic agreement; this remains a research hypothesis rather than a universal remedy.
+
+### Creativity and originality
+- A 2025 study, *Large language models show both individual and collective creativity comparable to humans*, evaluated 13 tasks and reported performance around the middle of the human distribution, with stronger results on divergent thinking/problem solving than on some creative-writing tasks.
+- A Nature Human Behaviour comparison involving 9,198 human participants and 215,542 LLM observations reported that human performance was more variable and occupied more of the extreme high-performance tail.
+- A 2025 Scientific Reports study with 46 human participants compared several contemporary models on divergent and convergent thinking tasks; results were task-specific and should not be generalized to all creativity.
+- A January 2026 Economic Journal study involving 738 human evaluators and 4,428 evaluations reported different human/AI strengths on open versus closed creative tasks.
+- A 2026 systematic review/meta-analysis of 19 studies and 61 effect sizes reported a small homogenization effect associated with AI use, stronger in semantically constrained tasks.
+- *Verbalized Sampling* (ICML 2026) surfaced as an intervention for typicality bias in preference-selected outputs; the earlier sweep reported increased measured diversity in creative-writing experiments.
+- The 2026 paper *AI delivers creative output but struggles with thinking processes* distinguishes strong output scores from weaker associative thinking, representational change, evaluation, and idea selection.
+
+### Agent reliability and autonomy
+- A 2026 review by Albayaydh, Zhao, and Flechais covered 27 papers and 19 benchmarks, grouping agent failures into tool invocation/parameter errors, planning/constraint failures, long-horizon degradation, multi-agent coordination, safety/security, and measurement validity.
+- A 2026 tool-use refusal-transfer study evaluated 2,304 prompts across five models and reported that chat refusals did not reliably transfer to tool-enabled execution. The earlier sweep recorded unsafe tool-call rates of 10–52% in tested conditions after textual refusal; this figure is benchmark- and setup-specific.
+- METR's 2026 frontier risk and task-horizon work was reviewed as evidence that task completion time horizon is not equivalent to autonomous duration and that longer coding-task capability does not establish robust strategic judgment.
+- 2025 multi-agent debate research surfaced counterexamples where debate can reduce accuracy because agents defer to persuasive but incorrect peer arguments. Another comparison attributed some reported gains to voting rather than debate itself.
+
+### Safety governance
+- Amazon's FalseReject research was reviewed as a provider-sponsored benchmark of 29 models, with reported safe-prompt refusal rates varying substantially by model and benchmark condition. The earlier sweep recorded 25–50% false refusal rates; this should not be treated as a universal rate.
+- A 2026 ICML model-card audit of 500 Hugging Face model cards found model cards alone insufficient to characterize deployment risk; acceptable-use policies and licenses add distinct information.
+- Open-weight governance remains difficult because released weights can be copied and downstream deployment cannot be centrally updated or revoked.
+
+These studies reinforce the central design position: optimize for calibrated judgment across competing objectives, not for a single behavior such as compliance, refusal, agreement, or output novelty.
