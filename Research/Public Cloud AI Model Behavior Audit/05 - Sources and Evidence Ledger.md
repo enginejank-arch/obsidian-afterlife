@@ -239,3 +239,50 @@ Use primary provider documentation to establish what a provider says its model a
 - Preprints are provisional; label them explicitly.
 - Stated preference, actual consumption, repeat engagement, sharing, willingness to pay, and creator welfare are separate outcomes.
 - Avoid a universal “public likes/dislikes AI art” claim. Segment by medium, task, commercial intent, audience, creator status, provenance, and degree of human agency.
+
+
+## 10. Human preferences by creative domain — December 2026 expansion
+
+### Games and interactive narrative
+- Hsu et al. (2026), player attitudes toward eight AI applications in digital games; 310 questionnaires, 1,856 open-ended responses: https://arxiv.org/abs/2604.27812
+- Contextualized generative AI in games, within-subject 2×2 study, n=72: https://www.sciencedirect.com/science/article/pii/S1875952126001163
+- Dratzidis, Zargham & Malaka (2026), NPC autonomy and player-NPC collaboration, n=16: https://www.researchgate.net/publication/394848395_Follow_My_Lead_Role_of_AI-Based_NPC_Autonomy_in_Player-NPC_Collaboration
+- Luminate U.S. audience attitudes toward AI-assisted entertainment (2026): https://luminatedata.com/blog/how-u-s-audiences-feel-about-gen-ai-in-entertainment-content
+
+### Fanfiction and participatory communities
+- Mokryna et al. (2025/2026), 157 active fanfiction readers and writers: https://doi.org/10.1080/10447318.2025.2531272
+- Wohn et al. (2025), fan attitudes toward AI-generated fan art and music covers, n=200: https://doi.org/10.1145/3706370.3727855
+- Gupta, Antoniak & Walsh (2026), AI Fiction in the Wild, analysis of 500,000+ anonymized conversations: https://arxiv.org/abs/2606.22748
+
+### Film, television, and animation
+- YouGov U.S. survey on AI and filmmaking, n=1,106 (October 2025): https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_and_Filmmaking_poll_results.pdf
+- British Council/Censuswide UK survey, ages 16–24, n=2,001 (September 2026): https://www.britishcouncil.org/about/press/nearly-half-gen-z-less-likely-watch-film-tv-significant-ai-involvement
+- Luminate, U.S. consumer comfort with AI actors and screenplays (April 2026): https://luminatedata.com/blog/u-s-consumers-are-most-uncomfortable-with-ai-actors-and-screenplays/
+- Alvarez & Marsal, U.S. media and entertainment survey, nearly 2,000 respondents (March 2026): https://www.alvarezandmarsal.com/press-release/alvarez-marsal-study-consumers-widely-accept-ai-created-and-curated-media
+- Luminate animation audience report, secondary industry reporting: https://www.broadcastnow.co.uk/production-and-post/research-shows-widespread-acceptance-of-genai-in-animation/5208441.article
+
+### Music and synthetic voice
+- Deezer/Ipsos 2026 AI music survey, 9,000 adults in eight countries: https://www.ipsos.com/en-us/ai-music-causes-growing-concern-us-deezeripsos-study-finds
+- Deezer/Ipsos second annual barometer scorecards: https://newsroom-deezer.com/wp-content/uploads/2026/11/Market-Research-Scorecards-Second-Annual-Barometer-AI-x-Music-Study.pdf
+- Barrington, Cooper & Farid (2025), voice-clone detection, Scientific Reports: https://www.nature.com/articles/s41598-025-94170-3
+- Perception and social evaluation of cloned voices (2025): https://www.sciencedirect.com/science/article/pii/S2949882125000271
+
+### Accessibility and education
+- Huh, Peng & Pavel (2023), GenAssist image-generation accessibility study with 12 blind and low-vision creators: https://doi.org/10.1145/3586183.3606735
+- Habib & Zenner (2026), advertising creativity education, n=64: https://doi.org/10.1177/10776958261451526
+- Nguyen (2025), randomized controlled trial of ChatGPT and student creativity, n=1,190: https://doi.org/10.1080/03075079.2025.2515512
+- 2026 meta-analysis of 32 quasi-experimental/experimental studies of GenAI-assisted learning: https://www.sciencedirect.com/science/article/abs/pii/S1871187126001021
+
+### Creative labor and cross-cultural evidence
+- Upwork Future Workforce Index 2026: https://www.upwork.com/research/research-future-workforce-index-2026
+- AI art in gig economy and non-copyrightability pricing study (2025): https://doi.org/10.1016/j.dss.2025.114545
+- Bao (2025), U.S./Japan/China attitudes toward AI art: https://doi.org/10.1016/j.sftr.2025.100929
+- Cross-cultural creative collaboration study, China n=529 and U.S. n=544 (2025): https://www.sciencedirect.com/science/article/pii/S1871187125002688
+
+### Evidence interpretation
+- Surveys of hypothetical acceptability are not equivalent to actual consumption, repeat use, sharing, or payment.
+- Small HCI studies can identify design mechanisms but cannot establish population prevalence.
+- Platform labor data are not economy-wide employment estimates.
+- Corporate-sponsored surveys are useful but require sponsor, sample, and wording caveats.
+- National comparisons do not establish fixed cultural traits; sampling, exposure, regulatory context, and question framing may explain differences.
+- Distinguish private interactive generation from public community authorship and commercial production.
