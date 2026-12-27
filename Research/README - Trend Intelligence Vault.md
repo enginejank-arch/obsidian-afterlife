@@ -49,3 +49,8 @@ Related: [[Research/00 - Deep Research Navigation]] · [[Research/Sources and Re
 ## Corpus disposition
 
 For a per-document retention/lifecycle register, see [[Research/Pure Obsidian Vault Intelligence Memory Research Corpus Document Disposition Ledger]]. It covers the 92 pre-existing Research Markdown documents and distinguishes source banks, heuristic audits, evidence records, proposals and templates without deleting or merging content.
+
+
+## Full-vault disposition ledger precedence
+
+The linked [[Research/Pure Obsidian Vault Intelligence Memory Research Corpus Document Disposition Ledger]] is a dated Research-only disposition subset (92 pre-existing records), not a complete current-vault ledger. The current complete Markdown path inventory and per-file disposition tracking lives at [[Architecture/2026-12-27 Markdown Disposition Ledger]] (917 Markdown paths at its snapshot) and is the current cross-domain review tracker. The older Research-only ledger remains useful as topical provenance; do not treat its coverage as the full corpus.
