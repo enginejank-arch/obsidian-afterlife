@@ -179,7 +179,7 @@ Full methods, caveats, design implications and DOI/source links are recorded in 
 
 ## 26 December 2026 — vault-only second-pass curation and retention pack
 
-Added the following additive artifacts after reviewing the vault's approved Art Direction Bible, owner-decision register, 1,000-entry visual/audio concept banks, ranked audits, current product proposal and retention atlas:
+Added the following additive artifacts after reviewing the vault's historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), owner-decision register, 1,000-entry visual/audio concept banks, ranked audits, current product proposal and retention atlas:
 
 - [[Research/2026-12-26 Ruined Season Visual and Audio Top-Candidate Curation]] — 25 visual and 25 audio directions selected for Ruined Season fit, map identity, readability, accessibility, fairness and mobile feasibility.
 - [[Products/Ruined Season Productization Addendum - Top Visual Audio Candidates]] — seven refined presentation-only product sub-concepts mapped to the existing 8 visual + 4 audio proposal catalog. No new separate live products or identifiers.
