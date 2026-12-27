@@ -196,3 +196,17 @@ Required exit evidence:
 - individual escape and result resolution complete correctly.
 
 This is a documented blocker. No source change or runtime proof occurred in this pass.
+
+
+## Static source revalidation — 27 December 2026
+
+Current main source re-read confirms these exact blockers:
+- `LobbyPolicy.lua:7` sets `MIN_PLAYERS = 8`; `LobbyPolicy.lua:157` rejects lower counts; lines 84–85 permit only ForgottenValley/HollowForest.
+- `MultiplayerConfig.lua:6–8` sets 8 minimum / 10 preferred / 12 maximum; line 106 validates those exact values.
+- `LobbyService.lua:442` delegates StartLobby readiness to LobbyPolicy; lines 424–425 restrict map selection to two map IDs.
+- `MatchService.lua:127–128` applies the 8–12 config to roster admission; lines 9–10 allow only two map IDs.
+- `MapVoteService.lua:9–10, 85, 114, 121, 128–129` enumerates only ForgottenValley/HollowForest in voting and tie resolution.
+- `MapLoader.lua:9–10` accepts only those two maps.
+- `ObjectiveService.lua:119` validates only those two map IDs.
+
+This independently confirms the existing OD-064 P0 admission blocker and OD-063 five-map runtime blocker. The full change must be coordinated across LobbyPolicy, MultiplayerConfig, LobbyService, MapVoteService, MatchService, MapLoader, ObjectiveService, role context and MatchPlace composition. The source code is unchanged; this is static review only.
