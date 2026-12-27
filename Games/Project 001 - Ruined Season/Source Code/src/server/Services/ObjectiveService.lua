@@ -4,6 +4,7 @@
 -- belongs to trusted map/gameplay adapters before they call UpdateProgress.
 
 local MapCatalog = require(script.Parent.MapCatalog)
+local MapManifestCatalog = require(script.Parent.MapManifestCatalog)
 
 local ObjectiveService = {}
 ObjectiveService.__index = ObjectiveService
@@ -48,6 +49,14 @@ local function parseDependencies(value: any): {string}?
 	return result
 end
 
+local function sameStringArray(left: {string}, right: {string}): boolean
+	if #left ~= #right then return false end
+	for index, value in ipairs(left) do
+		if value ~= right[index] then return false end
+	end
+	return true
+end
+
 local function safeCopy(objective: any): any
 	local contributors = {}
 	for userId in pairs(objective.Contributors) do table.insert(contributors, userId) end
@@ -55,6 +64,8 @@ local function safeCopy(objective: any): any
 	return {
 		ObjectiveId = objective.ObjectiveId,
 		MapId = objective.MapId,
+		MapVersion = objective.MapVersion,
+		ObjectiveGraphVersion = objective.ObjectiveGraphVersion,
 		Name = objective.Name,
 		Description = objective.Description,
 		ObjectiveType = objective.ObjectiveType,
@@ -125,6 +136,24 @@ function ObjectiveService:InitializeObjectives(mapId: string, matchId: string)
 	if self._matches[matchId] ~= nil then return false, "ObjectivesAlreadyInitialized" end
 	local loadedMap, loadedReason = self._mapLoader:GetLoadedMap(matchId)
 	if loadedMap == nil then return false, loadedReason end
+	local mapContext, contextReason = self._mapLoader:GetMapContext(matchId)
+	if mapContext == nil then return false, contextReason end
+	local manifest = MapManifestCatalog.Get(mapId)
+	if manifest == nil or manifest.RuntimeReady ~= true
+		or mapContext.MapId ~= mapId
+		or mapContext.MapVersion ~= manifest.MapVersion
+		or mapContext.ObjectiveGraphVersion ~= manifest.ObjectiveGraphVersion then
+		return false, "MapManifestContextMismatch"
+	end
+	local requiredManifestNodes = {}
+	for _, manifestNode in ipairs(manifest.RequiredObjectives) do
+		requiredManifestNodes[manifestNode.ObjectiveId] = manifestNode
+	end
+	local optionalManifestIds = {}
+	for _, objectiveId in ipairs(manifest.OptionalObjectiveIds) do
+		optionalManifestIds[objectiveId] = true
+	end
+	local seenRequiredManifestNodes = {}
 	local template, mapReason = self._mapLoader:GetTemplate(mapId)
 	if template == nil then return false, mapReason end
 	local definitionFolder = template:FindFirstChild("ObjectiveDefinitions")
@@ -155,9 +184,22 @@ function ObjectiveService:InitializeObjectives(mapId: string, matchId: string)
 			or dependencies == nil or objectives[objectiveId] ~= nil then
 			return false, "InvalidObjectiveDefinition"
 		end
+		local manifestNode = requiredManifestNodes[objectiveId]
+		if manifestNode ~= nil then
+			if requiredPlayers ~= manifestNode.RequiredPlayers
+				or objectiveType ~= manifestNode.ObjectiveType
+				or not sameStringArray(dependencies, manifestNode.Dependencies) then
+				return false, "ObjectiveManifestMismatch"
+			end
+			seenRequiredManifestNodes[objectiveId] = true
+		elseif optionalManifestIds[objectiveId] ~= true then
+			return false, "ObjectiveNotInManifest"
+		end
 		objectives[objectiveId] = {
 			ObjectiveId = objectiveId,
 			MapId = mapId,
+			MapVersion = mapContext.MapVersion,
+			ObjectiveGraphVersion = mapContext.ObjectiveGraphVersion,
 			Name = name,
 			Description = description,
 			ObjectiveType = objectiveType,
@@ -176,6 +218,11 @@ function ObjectiveService:InitializeObjectives(mapId: string, matchId: string)
 		}
 	end
 	if next(objectives) == nil then return false, "NoObjectivesDefined" end
+	for objectiveId in pairs(requiredManifestNodes) do
+		if seenRequiredManifestNodes[objectiveId] ~= true then
+			return false, "RequiredManifestObjectiveMissing"
+		end
+	end
 
 	for objectiveId, objective in pairs(objectives) do
 		for _, dependencyId in ipairs(objective.Dependencies) do
@@ -205,6 +252,9 @@ function ObjectiveService:InitializeObjectives(mapId: string, matchId: string)
 	self._matches[matchId] = {
 		MatchId = matchId,
 		MapId = mapId,
+		MapCatalogVersion = mapContext.MapCatalogVersion,
+		MapVersion = mapContext.MapVersion,
+		ObjectiveGraphVersion = mapContext.ObjectiveGraphVersion,
 		Objectives = objectives,
 		RosterUserIds = {},
 		FinalEscapeComplete = false,
