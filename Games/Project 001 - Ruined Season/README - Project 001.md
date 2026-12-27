@@ -22,13 +22,14 @@ This is the canonical landing page for Ruined Season. The game is one independen
 
 ## Subject indexes
 - [[Games/Project 001 - Ruined Season/Design/README - Project 001 Design Index]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] — five-map V1 scope, shared map requirements and individual map specifications
 - [[Games/Project 001 - Ruined Season/Architecture/README - Project 001 Architecture Index]]
 - [[Games/Project 001 - Ruined Season/API Contracts/README - Project 001 API Contract Index]]
 - [[Games/Project 001 - Ruined Season/Research/README - Project 001 Research Index]]
 - [[Games/Project 001 - Ruined Season/Production/README - Production Index]]
 
 ## Project boundary
-Existing project material covers the waiting room/lobby, asymmetric multiplayer, The Forgotten Valley, The Hollow Forest, survivors, player-controlled threats, resources, inventory, crafting, shelter, objectives, combat, individual escape, match results, rewards, progression, monetization, UI/HUD, audio, animation, art and operations. The exact approved scope is controlled by the current specifications and owner-decision records.
+V1 content scope (OD-063) comprises five dedicated map/threat combinations: The Hollow Forest/Warden, Rookery Fairgrounds/Bellman and Ashglass Foundry/Breaker (monster survival); The Forgotten Valley/Tempest and Cinderline Ridge/Wildfire (disaster survival). Every map must support a match beginning with one Survivor and one human-controlled controller (OD-064). Larger match populations remain unresolved. See [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] for the current shared map contract. The project also covers the waiting room/lobby, resources, inventory, crafting, shelter, objectives, combat, individual escape, match results, rewards, progression, monetization, UI/HUD, audio, animation, art and operations.
 
 ## Source code
 The canonical source is [[Games/Project 001 - Ruined Season/Source Code/README]]. Runtime code and prototypes are separate. External repositories are derived export/sync targets, not authorities over the vault. Imported code is a static snapshot until tests and runtime evidence are recorded.
