@@ -750,7 +750,7 @@ The canonical owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb 
 
 ## Wave 133 — current vault inventory, owner state and consistency audit — 27 December 2026
 
-**Verified current `main` tree:** `f660cb6cf9d45f5cc36c4e169ac8c0c0fa9db4c0`; recursive tree complete (`truncated=false`). The tree contains **1,145 entries / 1,069 blobs**. Canonical root: **712 files** (605 Markdown, 3 CSV, 6 YAML, 3 JSON, 19 Luau, 38 Lua, 38 SVG). Preserved nested historical mirror: **357 files** (319 Markdown, 38 SVG). All 357 nested paths have root counterparts. The canonical root has 101 files under the Ruined Season Project 001 folder and 21 runtime Lua/Luau files under its source tree.
+**Verified current `main` tree:** `ed7235c9dba823f444c18ce5f3753683d3fdc678`; recursive tree complete (`truncated=false`). The tree contains **1,147 entries / 1,071 blobs**. Canonical root: **714 files** (607 Markdown, 3 CSV, 6 YAML, 3 JSON, 19 Luau, 38 Lua, 38 SVG). Preserved nested historical mirror: **357 files** (319 Markdown, 38 SVG). All 357 nested paths have root counterparts. The canonical root has 101 files under the Ruined Season Project 001 folder and 21 runtime Lua/Luau files under its source tree.
 
 The canonical root is the Obsidian vault representation and GitHub provides direct access to its tracked contents. The nested `obsidian-afterlife/` directory remains a non-authoritative historical mirror; do not bulk-rewrite or delete it. The inventory does not include untracked external files or application-local settings that are not stored in the vault repository.
 
