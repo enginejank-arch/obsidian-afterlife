@@ -242,3 +242,8 @@ MultiplayerConfig currently marks ReadinessPolicyStatus="Provisional". The imple
 ## OD-065 queue-versus-start source update — 27 December 2026
 
 LobbyPolicy now distinguishes `CanQueue(lobby, readinessPolicy, allowQueued?)` from `CanStart(lobby, readinessPolicy, allowQueued?)`. Queue eligibility permits one ready, connected player with a selected map; match start continues to enforce the shared two-player minimum. The `Queued` lifecycle state is recognized. The preferred size and maximum remain provisional; no additional population ceiling is approved.
+
+
+## OD-065 queue eligibility source update — 27 December 2026
+
+`CanQueue` is separate from `CanStart`: queue requires one or more ready, connected members, valid host, selected map at LobbyService boundary, and capacity compliance; it does not authorize a one-player match. `CanStart` continues to require the configured two-player minimum. Queued is a valid lobby lifecycle state.
