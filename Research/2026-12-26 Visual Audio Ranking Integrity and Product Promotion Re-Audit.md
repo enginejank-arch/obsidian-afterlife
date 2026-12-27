@@ -209,7 +209,7 @@ This is a cross-functional desk review of the vault, not a claim that external a
 - No product IDs, prices, asset IDs, entitlements or purchase grants were created.
 - No external swarm agents or human panel were represented as deployed.
 - No web research, Studio execution, implementation, test, playtest, publishing or deployment was performed.
-- This re-audit does not override the project dashboard, approved Art Direction Bible, source contracts or owner-decision register.
+- This re-audit does not override the project dashboard, historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), source contracts or owner-decision register.
 
 ## 7. Navigation
 
