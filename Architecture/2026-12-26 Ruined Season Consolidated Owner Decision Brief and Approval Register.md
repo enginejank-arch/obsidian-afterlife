@@ -131,6 +131,8 @@ A decision approval does not automatically authorize implementation, testing, St
 - [x] Numeric, policy, monetization and release decisions preserved as pending.
 - [ ] Owner approval of any decision.
 - [ ] OD-060 match size / participant structure / threat count.
+- [ ] OD-061 Ruined Season art-direction authority.
+- [ ] OD-062 shared material library scope/ownership.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
 - [ ] Human playtest gate explicitly opened.
@@ -148,3 +150,14 @@ OD-060 is a tracking entry only. It does not select a format, approve a player c
 
 
 **Current decision count:** 60 Pending / 0 Approved / 0 Rejected.
+
+## 11. Newly identified owner decisions — art direction and mixed-scope material library
+
+| ID | Decision required | Recommended default (proposal only) | Alternative / consequence | Status |
+|---|---|---|---|---|
+| OD-061 | Current Ruined Season art-direction authority | Create and approve a Ruined Season-specific Art Direction Bible with explicit visual principles, approved references, exclusions, accessibility and production constraints. Treat AFTERLIFE v1.0 as historical reference only unless explicitly adopted | Formally adopt/modify the legacy Bible, or keep visual identity unapproved; each choice affects UI, map, character, asset, product and marketing briefs | Pending |
+| OD-062 | Ownership and scope of the shared material surface/damage-state library | After owner classification, split reusable portfolio-wide material standards from Ruined Season-specific palettes/mappings; preserve the existing mixed-scope record until then | Declare the whole library generic or Ruined Season-specific; risks either leaking game-specific direction into shared systems or duplicating reusable standards | Pending |
+
+OD-061 and OD-062 are tracking entries only. Neither approves an art direction, adopts the legacy Bible, reclassifies the shared library, or authorizes asset production.
+
+**Current decision count:** 62 Pending / 0 Approved / 0 Rejected.
