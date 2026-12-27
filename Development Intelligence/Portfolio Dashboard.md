@@ -657,3 +657,8 @@ The canonical design authority is [[Games/Project 001 - Ruined Season/Design/Map
 - Markdown disposition ledger: 917 rows; 59 bounded-reviewed, remaining rows unreviewed/undecided at the last ledger update.
 - Non-Markdown disposition ledger: 106 rows at its pre-creation snapshot; six YAML files bounded-reviewed, code/JSON/SVG and the CSV audit artifacts not individually reviewed.
 - See [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] for scope and limits. Ledgers are tracking artifacts, not proof of complete semantic review.
+
+
+## Wave 116 — intelligence memory ID repair
+
+The Transferability and Lessons Library contained seven later lesson headings reusing DI-LESSON-0006 through DI-LESSON-0010. These have been renumbered DI-LESSON-0027 through DI-LESSON-0033. Verified result: 33 lesson headings, 33 unique IDs, zero duplicates. Existing cross-document DI-LESSON-0007 references still refer to the original bootstrap-composition lesson.
