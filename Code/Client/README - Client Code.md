@@ -1,7 +1,11 @@
-# Client Code — Project 001 Source Index
+# Client Code — Ruined Season Source Index
 
-Client prototype modules are maintained in the [Project 001 prototype library](https://github.com/enginejank-arch/Afterlife/tree/main/prototypes/client/ui). The former vault-side Lua/Luau copies were duplicates and have been removed.
+Client UI prototypes are stored in the canonical vault source folder: [[Games/Project 001 - Ruined Season/Source Code/README]].
 
-Use [[Design/Client/README - Client Experience]] for UI/HUD requirements, [[API Contracts/Match Client and Remote Protocol - API Contract]] for the client/server protocol, and the prototype catalog for source provenance.
+## Prototype location
+- UI prototypes: [[Games/Project 001 - Ruined Season/Source Code/prototypes/client/ui/]]
+- Prototype catalog: [[Games/Project 001 - Ruined Season/Source Code/prototypes/catalog.json]]
+- UI/HUD requirements: [[Design/Client/README - Client Experience]]
+- Client/server protocol: [[API Contracts/Match Client and Remote Protocol - API Contract]]
 
-**Boundary:** prototypes are not a client runtime implementation and are not included in the Roblox project mapping unless explicitly integrated.
+**Boundary:** the imported source snapshot has UI prototypes but no integrated production client runtime or src/client tree. Prototype presence does not prove a verified client experience.
