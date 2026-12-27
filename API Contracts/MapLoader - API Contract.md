@@ -358,3 +358,8 @@ The target runtime contract must model two controller modes explicitly:
 Do not solve this difference by silently creating an invisible humanoid or by granting DisasterController combat actions. The current MapLoader and RoleService implementation do not yet implement this two-mode contract. The current MapLoader source whitelist and ObjectiveService map-ID validation still allow only ForgottenValley and HollowForest.
 
 The five versioned map manifests and SharedCatalog remain design-only. MapVersion/catalog pinning, controller mode, trusted interaction validation, individual escape, and match-context integration require separately authorized source implementation and verification. No implementation or Studio/runtime verification is claimed by this contract addendum.
+
+
+## Owner-approved art and material authority — OD-061/OD-062 — 27 December 2026
+
+The map-loading and map-package validation contract uses [[Art/Ruined Season Art Direction Bible]] as the governing Ruined Season visual authority. Reusable material-family and damage-state semantics are defined by [[Shared Systems/Material Surface and Damage-State Standards]]; game-specific palette, material assignments and map surface mappings are defined by [[Art/Ruined Season Material Palette and Damage-State Mapping]]. Pin the applicable art/material mapping revision in the map package manifest alongside MapVersion and objective/catalog versions. This is a documentation authority rule; it does not imply the five map packages or their assets are implemented.
