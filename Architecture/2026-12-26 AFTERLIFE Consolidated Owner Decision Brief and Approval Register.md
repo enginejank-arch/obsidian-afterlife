@@ -1,4 +1,4 @@
-# AFTERLIFE — Consolidated Owner Decision Brief and Approval Register
+# Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
 **Status:** Decision register prepared; no decisions approved by this document  
