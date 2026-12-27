@@ -265,7 +265,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 ### DI-LESSON-0025 — Preserve decision-state semantics
 - **Status:** Validated governance lesson from source-record review.
 - **Origin project:** Ruined Season, Project 001, and Development Intelligence portfolio organization.
-- **Origin artifacts:** [[Architecture/Design Reconciliation and Owner Decisions]], [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]], [[Development Intelligence/Portfolio Decision Ledger]].
+- **Origin artifacts:** [[Architecture/Design Reconciliation and Owner Decisions]], [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]], [[Development Intelligence/Portfolio Decision Ledger]].
 - **Observation:** Project 001 has a current documented baseline, older superseded drafts, candidate systems marked not adopted, and, at the original review point, 59 pending owner decisions. OD-060 was subsequently added for match structure, followed by OD-061 art-direction authority and OD-062 shared material library scope; the current register is 62 Pending. These are different states. The reviewed owner-decision brief has zero approved and zero rejected entries; it would be incorrect to reinterpret a superseded draft or a candidate marked not adopted as an owner-denied decision.
 - **Evidence:** Static review of canonical decision authorities, OD-001 through OD-059 at the original review point, the later OD-060 amendment, and the Project 001 design reconciliation.
 - **Transferability:** Directly reusable portfolio governance principle.
