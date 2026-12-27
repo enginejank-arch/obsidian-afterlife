@@ -216,3 +216,101 @@ The following can inform future games only after explicit transferability review
 - Server trust boundaries, state-machine discipline, idempotent transactions, dependency-graph validation, data lifecycle separation, cohort measurement and production acceptance gates are plausible reusable principles.
 - Ruined Season's named maps, Warden/Disaster Controller roles, survival loop, objective graphs, map-specific hazards, economy values, lore, aesthetic palette and Roblox-specific service wiring remain Project 001 material unless a second project demonstrates a real reuse case.
 - The visual/audio idea banks may inform general creative methods, but their Ruined Season-specific selections and rankings must not be copied into a future game's art direction without a fresh brief and validation.
+
+
+## 5.1 Current Roblox platform guidance refresh — reviewed 2026-12-26
+
+This section rechecks platform-specific assumptions against current Roblox Creator Hub documentation. Platform documentation describes current service behavior; it does not approve Ruined Season design choices or prove the code is correct.
+
+### Security and client/server boundary
+- Roblox states that data sent by a client must be validated on the server, including RemoteEvent/RemoteFunction arguments and interactions such as ProximityPrompt. Validation should include permission/context and expected object class/location, not merely data type.
+- Roblox's server-authority guidance describes the server as the source of truth for state, with clients reporting inputs; the feature is an engine netcode model distinct from the broader principle of server-owned game rules.
+- Ruined Season's WaitingRoomServer demonstrates a useful request-adapter baseline: an allowlisted action schema, rejection of extra keys, profile-loaded gate, server-side authorization, bounded values and per-action rate limiting. The current project has no production gameplay interaction adapter/client runtime, so do not generalize this coverage to future combat, inventory, crafting, shelter or objective remotes.
+
+Sources:
+- [Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary)
+- [Security and cheat mitigation tactics](https://create.roblox.com/docs/scripting/security/security-tactics)
+- [Server authority model](https://create.roblox.com/docs/projects/server-authority)
+
+### Persistent and ephemeral data
+- Roblox DataStores are the persistent cross-session store; every place in an experience can access the same DataStore. MemoryStores are intended for high-throughput, low-latency temporary data that expires and is not durable.
+- UpdateAsync is safer than unconditional SetAsync for concurrent writers, but consumes both read and write request budgets. Its callback cannot yield and may be invoked again during conflict resolution. A failed request does not always prove that no backend write occurred; state may need a follow-up read to reconcile.
+- Ruined Season's PlayerDataService and MatchBackend use UpdateAsync, which is directionally appropriate for contention. They still need fencing, operation ordering, error-state reconciliation, bounded retries and recovery tests before production reliance.
+- Do not move player profiles or durable reward obligations into MemoryStore. Consider MemoryStore only for short-lived cross-server coordination after a measured need and explicit expiry/failure design.
+
+Sources:
+- [Data stores](https://create.roblox.com/docs/cloud-services/data-stores)
+- [Memory stores](https://create.roblox.com/docs/cloud-services/memory-stores)
+- [Data store error codes and limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits)
+- [Data store versioning, listing and caching](https://create.roblox.com/docs/cloud-services/data-stores/versioning-listing-and-caching)
+
+### Secure teleport and reserved-server transfer
+- TeleportAsync is server-only. ReservedServerId routes a group to the same reserved server when the same ID is reused.
+- TeleportData is visible to the client and can be manipulated. It must carry only non-secret routing hints; secure currency, inventory and authoritative state must come from trusted server storage.
+- Ruined Season's MatchBackend sends LobbyId and MatchId as lookup hints. MatchArrivalService verifies source place/game identity, reserved-server context and roster/match identity through the durable MatchBackend record before admission. This is a strong architecture direction; it still requires failure-injection and live teleport tests.
+- The reserved-server access model in Creator Hub must be checked against published place settings before launch. The reviewed source has zero PlaceId sentinels, so no live transfer can be considered verified.
+
+Sources:
+- [Teleport between places](https://create.roblox.com/docs/projects/teleport)
+- [Teleport to private servers](https://create.roblox.com/docs/projects/teleport-private-servers)
+- [Player join data and source identity](https://create.roblox.com/docs/reference/engine/classes/Player)
+
+### Developer-product receipt handling
+- Roblox recommends ProcessReceipt for developer-product grants, rather than the purchase-finished prompt event. A purchase handler should record the PurchaseId and grant idempotently before acknowledging it.
+- The receipt callback must have one owner per server execution context. Roblox notes that the same receipt may be processed on two servers at once, unresolved receipts are retried when the player rejoins or initiates another purchase, and failed acknowledgement is not simply a timed retry loop.
+- Ruined Season's MonetizationService is designed as the single receipt owner within each place server, and PlayerDataService records receipt identity in the profile. The catalogs are empty and actual IDs/grants are not approved. Cross-place behavior and concurrent receipt replay still need integration tests against the real experience.
+- Keep receipt history durable and make the grant operation idempotent. Never assume one callback invocation or a stable callback order.
+
+Sources:
+- [MarketplaceService receipt processing](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService)
+- [Developer products](https://create.roblox.com/docs/production/monetization/developer-products)
+- [Player data and purchasing systems](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing)
+
+### Native matchmaking versus custom lobby flow
+- Roblox's matchmaking documentation describes eligible-server filtering and scoring across characteristics such as player age, language, skill and gameplay preferences. The service filters out full, private, reserved and shutting-down servers before scoring candidates.
+- Ruined Season currently implements its own host-led lobby, private invitations, readiness, map vote and reserved-server transfer. This custom flow has real game-specific responsibilities and is not automatically replaced by native matchmaking.
+- The design review should explicitly compare native matchmaking, custom party/lobby semantics and any hybrid option. A future native-matching integration should be considered only where its eligibility/scoring improves player grouping without weakening host control, party continuity, asymmetric role fairness or the exact reserved-server transfer contract.
+
+Source:
+- [Roblox matchmaking](https://create.roblox.com/docs/matchmaking)
+
+### Discovery, retention and analytics
+- Roblox's current Recommended for You documentation separates retrieval from ranking. It identifies play-through rate, first-play bounce rate, play days per user and playtime per user among the important signals; signal definitions and relative importance can change.
+- The discovery ranking stage uses organic users acquired from the Recommended for You surface. Other acquisition sources should be analyzed separately rather than mixed into the RFY ranking cohort.
+- Creator Analytics defines D1, D7 and D30 retention through user cohorts based on first-play dates. Recent cohorts may not yet have mature D7/D30 values. It also exposes down-funnel cohort metrics such as playtime and revenue per user.
+- For Ruined Season, build an instrumented funnel before launch: impression → play-through → first join → first actionable moment → lobby formation → match admission → first objective → match completion → return. Segment by acquisition source, platform/device, party size, map and role. Track disconnect/transfer failures and fairness signals, not just revenue.
+- No Ruined Season retention, acquisition, engagement, monetization or player-satisfaction outcome is established in the current vault. The existing competitor and public platform datasets are reference evidence, not private game telemetry.
+
+Sources:
+- [Discovery](https://create.roblox.com/docs/discovery)
+- [Discovery FAQ](https://create.roblox.com/docs/discovery-faq)
+- [Retention analytics](https://create.roblox.com/docs/production/analytics/retention)
+- [Get started with analytics](https://create.roblox.com/docs/production/analytics/get-started)
+- [Analytics](https://create.roblox.com/docs/production/analytics)
+
+### Performance and device coverage
+Roblox recommends a continuous identify → improve → monitor optimization loop. Ruined Season should set explicit mobile-first budgets for map streaming, memory, rendering, network traffic, audio event rate, replicated state and server frame time before the content volume expands. There is no measured performance baseline in this audit.
+
+Source:
+- [Roblox performance optimization](https://create.roblox.com/docs/performance-optimization)
+
+## 5.2 Research interpretation and product implications
+
+The design and research corpus already contains extensive concept banks, competitor snapshots, retention atlases, visual/audio heuristics and generated asset briefs. Its value is primarily as a hypothesis and production-planning library. The project does not yet have player tests, live telemetry or measured asset preference, so:
+- Do not select features solely because a heuristic rank is high.
+- Do not translate public activity or competitor estimates into private retention projections.
+- Do not monetize unproven utility or competitive advantage. The current proposed cosmetic/presentation-only boundary and owner-approval status remain in the Products authority documents.
+- Validate the first-session loop before expanding the content and cosmetic catalogue.
+- Define a controlled experiment, cohort, success metric, sample size and decision rule before claiming uplift.
+
+## 5.3 Current code identity migration — vault commit 96800b83778b33e78a07eedb448304ef10d515a3
+
+The current Ruined Season code snapshot has been renamed within the canonical vault:
+- Project mappings now use `RuinedSeason` and `RuinedSeasonServices`.
+- Runtime folders/locks, remotes, player attributes, map instance prefixes and module headers now use Ruined Season naming.
+- The two legacy audio prototype filenames were renamed to `RuinedSeasonAudioController.lua` and `RuinedSeason_SoundDesignCatalog.lua`; catalog paths now point to the current names while preserving original source paths.
+- The only remaining old-name runtime references are deliberate compatibility exceptions: the three persistent DataStore keys and the fallback map folder `AfterlifeMaps`. These are documented in [[Games/Project 001 - Ruined Season/Source Code/README]].
+- No game-specific data-store key was renamed. No runtime feature behavior was intentionally changed beyond internal identifiers and the map-folder default/fallback.
+
+No Luau syntax check, automated tests, Roblox Studio execution, teleport test, receipt replay test, live gameplay session or release verification was performed after the rename.
+
