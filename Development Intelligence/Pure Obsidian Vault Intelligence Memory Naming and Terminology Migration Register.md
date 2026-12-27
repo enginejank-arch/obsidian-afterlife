@@ -78,3 +78,12 @@ This migration changes documentation and canonical vault paths only. Existing ow
 - Updated current project-name wording in the trend, HUD, inventory/economy and monetization docs. Repaired HUD navigation to the current Ruined Season HUD/UI authorities. Reclassified the two-map manifest as a documented proposal rather than an approved concept.
 - Preserved compatibility stubs, historical source/repository provenance and persistent AFTERLIFE DataStore names. The mixed-scope Art shared material library remains deliberately deferred under section 4; its temporary move was reverted in Wave 38.
 - No runtime code, API signatures, project IDs, data stores or gameplay policy changed.
+
+
+## Wave 42 — architecture reconciliation title and identifier normalization — 27 December 2026
+
+- Normalized **19 additional current Project 001 architecture/P0/P1/P2 reconciliation titles** from AFTERLIFE to Ruined Season, including reward/profile, transfer, gameplay transaction, client/accessibility, map/catalog, combat/escape, match results/return and visual/audio production records.
+- Updated current project-name wording in two reconciliation documents and corrected current map-catalog cross-links to the Ruined Season canonical handoff and research crosswalk.
+- Renamed the proposed client remote folder from `AfterlifeRemotes` to `RuinedSeasonRemotes`; this is a design proposal, not a created runtime folder.
+- Preserved historical import repository references, DataStore names (`AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1`, `AFTERLIFE_MatchTransfers_v1`) and the current source `ServerStorage/AfterlifeMaps` compatibility path. These require a separate migration plan, not a text-only rename.
+- No runtime code, API signature, DataStore key, map folder or deployment configuration changed.
