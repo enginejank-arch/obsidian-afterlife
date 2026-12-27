@@ -1,4 +1,4 @@
-AFTERLIFE — MatchService API Contract
+Ruined Season — MatchService API Contract
 
 Module: MatchService.lua
 System: Multiplayer Foundation
