@@ -6,15 +6,13 @@ local Config = require(script.Parent.MultiplayerConfig)
 
 local LobbyPolicy = {}
 
--- Keep lobby limits sourced from the same configuration used by transfer,
--- role assignment and MatchService. OD-060/OD-064 approve the two-player floor;
--- the preferred size and maximum remain provisional until the population
--- envelope is approved.
-LobbyPolicy.MIN_PLAYERS = Config.MinimumPlayers
-LobbyPolicy.PREFERRED_PLAYERS = Config.PreferredPlayers
-LobbyPolicy.MAX_PLAYERS = Config.MaximumPlayers
-LobbyPolicy.MIN_CAPACITY = Config.MinimumPlayers
-LobbyPolicy.MAX_CAPACITY = Config.MaximumPlayers
+-- OD-065: waiting-room occupancy limits are independent of match admission.
+LobbyPolicy.MIN_LOBBY_PLAYERS = Config.LobbyMinimumPlayers
+LobbyPolicy.MAX_LOBBY_PLAYERS = Config.LobbyMaximumPlayers
+LobbyPolicy.MIN_MATCH_PLAYERS = Config.MatchMinimumPlayers
+LobbyPolicy.MAX_MATCH_PLAYERS = Config.MatchMaximumPlayers
+LobbyPolicy.MIN_CAPACITY = Config.LobbyMinimumPlayers
+LobbyPolicy.MAX_CAPACITY = Config.LobbyMaximumPlayers
 LobbyPolicy.THREAT_COUNT = 1
 
 LobbyPolicy.STATES = table.freeze({
@@ -124,7 +122,7 @@ function LobbyPolicy.ValidateLobby(lobby: any): (boolean, string?)
 		end
 	end
 
-	if count > lobby.Capacity or count > LobbyPolicy.MAX_PLAYERS then
+	if count > lobby.Capacity or count > LobbyPolicy.MAX_LOBBY_PLAYERS then
 		return false, "LobbyOverCapacity"
 	end
 	if count == 0 then
@@ -160,10 +158,10 @@ function LobbyPolicy.CanStart(lobby: any, readinessPolicy: string?): (boolean, s
 			return false, "PlayerUnavailable"
 		end
 	end
-	if count < LobbyPolicy.MIN_PLAYERS then
+	if count < LobbyPolicy.MIN_MATCH_PLAYERS then
 		return false, "NotEnoughPlayers"
 	end
-	if count > lobby.Capacity or count > LobbyPolicy.MAX_PLAYERS then
+	if count > lobby.Capacity or count > LobbyPolicy.MAX_MATCH_PLAYERS then
 		return false, "LobbyOverCapacity"
 	end
 	if lobby.HostUserId == nil or lobby.Members[lobby.HostUserId] == nil then
