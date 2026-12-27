@@ -380,3 +380,8 @@ The hyphenated root-level 26 December source/vault checkpoint is a distinct blob
 ## Wave 68 addendum — Architecture folder link-path validation — 27 December 2026
 
 All 80 direct Architecture Markdown documents were fetched and scanned. Their 462 Obsidian wiki links resolve by exact path, relative path or unique basename, with zero missing or ambiguous targets. No ordinary local Markdown destinations were present in those 80 documents. This does not validate heading/block anchors, external URLs, semantic content or owner approval. Full-vault validation remains open.
+
+
+## Wave 69 addendum — Design folder link-path validation — 27 December 2026
+
+All 24 Design Markdown documents were fetched and scanned. Their 71 Obsidian wiki links resolve by exact path, relative path or unique basename, with zero missing or ambiguous targets. No ordinary local Markdown destinations were present. This does not validate heading/block anchors, external URLs, semantic design consistency, accessibility implementation or runtime client behavior.
