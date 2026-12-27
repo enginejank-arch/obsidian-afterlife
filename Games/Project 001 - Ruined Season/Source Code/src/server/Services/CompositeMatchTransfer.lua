@@ -297,16 +297,23 @@ function CompositeMatchTransfer.MarkLaunchUnknown(record: any, groupId: string, 
 	local nextRecord = copyRecord(record)
 	for _, group in ipairs(nextRecord.Groups) do
 		if group.GroupId == groupId then
+			if group.State == "LaunchUnknown" and group.LaunchAttemptId == launchAttemptId then
+				return true, record, "AlreadyApplied"
+			end
 			if group.LaunchAttemptId ~= launchAttemptId
 				or (group.State ~= "Claimed" and group.State ~= "Launched") then
 				return false, nil, "LaunchAttemptConflict"
 			end
-			group.State = "LaunchUnknown"
-			group.UpdatedAt = now
+			local allGroupArrived = true
 			for _, userId in ipairs(group.UserIds) do
 				local player = nextRecord.Players[tostring(userId)]
-				if player.State ~= "ArrivalVerified" then player.State = "LaunchUnknown" end
+				if player.State ~= "ArrivalVerified" then
+					allGroupArrived = false
+					player.State = "LaunchUnknown"
+				end
 			end
+			group.State = if allGroupArrived then "Completed" else "LaunchUnknown"
+			group.UpdatedAt = now
 			nextRecord.State = "LaunchUnknown"
 			nextRecord.RecordRevision += 1
 			nextRecord.UpdatedAt = now
@@ -333,6 +340,19 @@ function CompositeMatchTransfer.RecordArrival(record: any, matchId: string, grou
 	if player.PlayerTransferAttemptId ~= transferAttemptId then return false, nil, "StaleTransferAttempt" end
 	player.State = "ArrivalVerified"
 	player.ArrivalAt = now
+	for _, group in ipairs(nextRecord.Groups) do
+		if group.GroupId == groupId then
+			local allGroupArrived = true
+			for _, groupUserId in ipairs(group.UserIds) do
+				if nextRecord.Players[tostring(groupUserId)].State ~= "ArrivalVerified" then
+					allGroupArrived = false
+					break
+				end
+			end
+			if allGroupArrived then group.State = "Completed" end
+			break
+		end
+	end
 	local allArrived = true
 	for _, rosterUserId in ipairs(nextRecord.RosterUserIds) do
 		if nextRecord.Players[tostring(rosterUserId)].State ~= "ArrivalVerified" then
