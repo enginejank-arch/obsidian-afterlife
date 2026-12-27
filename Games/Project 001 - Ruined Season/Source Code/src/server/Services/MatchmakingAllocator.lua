@@ -15,31 +15,17 @@ end
 
 local function copyArray(source: {any}): {any}
 	local result = {}
-	for _, value in ipairs(source) do
-		table.insert(result, value)
-	end
+	for _, value in ipairs(source) do table.insert(result, value) end
 	return result
 end
 
-local function copyGroup(group: any): any
-	return {
-		GroupId = group.GroupId,
-		QueuedAt = group.QueuedAt,
-		UserIds = copyArray(group.UserIds),
-	}
-end
-
 local function groupAgeOrder(a: any, b: any): boolean
-	if a.QueuedAt ~= b.QueuedAt then
-		return a.QueuedAt < b.QueuedAt
-	end
+	if a.QueuedAt ~= b.QueuedAt then return a.QueuedAt < b.QueuedAt end
 	return a.GroupId < b.GroupId
 end
 
 local function groupPackOrder(a: any, b: any): boolean
-	if #a.UserIds ~= #b.UserIds then
-		return #a.UserIds > #b.UserIds
-	end
+	if #a.UserIds ~= #b.UserIds then return #a.UserIds > #b.UserIds end
 	return groupAgeOrder(a, b)
 end
 
@@ -74,7 +60,11 @@ local function validateGroups(groups: any, seenUsers: {[number]: boolean})
 			localSeen[userId] = true
 			seenUsers[userId] = true
 		end
-		table.insert(copied, copyGroup(group))
+		table.insert(copied, {
+			GroupId = group.GroupId,
+			QueuedAt = group.QueuedAt,
+			UserIds = copyArray(group.UserIds),
+		})
 	end
 	return true, copied
 end
@@ -110,7 +100,6 @@ local function validateOpenMatches(openMatches: any, maximumPlayers: number, see
 			MatchId = match.MatchId,
 			Capacity = match.Capacity,
 			UserIds = roster,
-			GroupIds = {},
 		})
 	end
 	return true, copied
@@ -122,13 +111,13 @@ function MatchmakingAllocator.Plan(groups: any, openMatches: any, maximumPlayers
 	end
 
 	local seenUsers = {}
-	local groupsOk, copiedGroupsOrReason = validateGroups(groups, seenUsers)
-	if not groupsOk then return false, nil, copiedGroupsOrReason end
-	local matchesOk, copiedMatchesOrReason = validateOpenMatches(openMatches, maximumPlayers, seenUsers)
-	if not matchesOk then return false, nil, copiedMatchesOrReason end
+	local groupsOk, queuedGroupsOrReason = validateGroups(groups, seenUsers)
+	if not groupsOk then return false, nil, queuedGroupsOrReason end
+	local matchesOk, openMatchesOrReason = validateOpenMatches(openMatches, maximumPlayers, seenUsers)
+	if not matchesOk then return false, nil, openMatchesOrReason end
 
-	local queuedGroups = copiedGroupsOrReason
-	local open = copiedMatchesOrReason
+	local queuedGroups = queuedGroupsOrReason
+	local open = openMatchesOrReason
 	local plan = {
 		ExistingMatchAssignments = {},
 		NewMatchPlans = {},
@@ -148,8 +137,11 @@ function MatchmakingAllocator.Plan(groups: any, openMatches: any, maximumPlayers
 		end
 	end
 
-	-- First pass: oldest groups get first access to compatible existing matches.
+	-- Existing Forming matches are filled first. Queue age breaks group ties;
+	-- best-fit chooses the compatible match with the least residual capacity.
 	table.sort(eligible, groupAgeOrder)
+	local placed = {}
+	local groupsByMatch = {}
 	for _, group in ipairs(eligible) do
 		local candidates = {}
 		for _, match in ipairs(open) do
@@ -167,46 +159,40 @@ function MatchmakingAllocator.Plan(groups: any, openMatches: any, maximumPlayers
 		local chosen = candidates[1]
 		if chosen ~= nil then
 			local match = chosen.Match
-			for _, userId in ipairs(group.UserIds) do
-				table.insert(match.UserIds, userId)
-			end
-			table.insert(match.GroupIds, group.GroupId)
+			for _, userId in ipairs(group.UserIds) do table.insert(match.UserIds, userId) end
+			placed[group.GroupId] = true
+			groupsByMatch[match.MatchId] = groupsByMatch[match.MatchId] or {}
+			table.insert(groupsByMatch[match.MatchId], group.GroupId)
 		end
 	end
 
-	-- Emit existing-match changes in deterministic MatchId order.
 	table.sort(open, function(a, b) return a.MatchId < b.MatchId end)
 	for _, match in ipairs(open) do
-		if #match.GroupIds > 0 then
-			table.insert(plan.ExistingMatchAssignments, {
-				MatchId = match.MatchId,
-				GroupIds = copyArray(match.GroupIds),
-				AddedUserIds = {},
-				FinalUserIds = copyArray(match.UserIds),
-			})
-			local added = plan.ExistingMatchAssignments[#plan.ExistingMatchAssignments].AddedUserIds
-			local originalSeen = {}
-			for _, assignment in ipairs(plan.ExistingMatchAssignments) do
-				if assignment.MatchId == match.MatchId then
-					for _, userId in ipairs(assignment.FinalUserIds) do originalSeen[userId] = true end
-				end
-			end
-			-- AddedUserIds is reconstructed from the original input below by group membership.
+		local groupIds = groupsByMatch[match.MatchId]
+		if groupIds ~= nil then
+			table.sort(groupIds)
+			local addedUserIds = {}
 			for _, group in ipairs(eligible) do
-				for _, userId in ipairs(group.UserIds) do
-					for _, finalUserId in ipairs(match.UserIds) do
-						if userId == finalUserId then table.insert(added, userId) break end
+				if placed[group.GroupId] then
+					for _, groupId in ipairs(groupIds) do
+						if group.GroupId == groupId then
+							for _, userId in ipairs(group.UserIds) do table.insert(addedUserIds, userId) end
+							break
+						end
 					end
 				end
 			end
+			table.sort(addedUserIds)
+			table.insert(plan.ExistingMatchAssignments, {
+				MatchId = match.MatchId,
+				GroupIds = copyArray(groupIds),
+				AddedUserIds = addedUserIds,
+				FinalUserIds = copyArray(match.UserIds),
+			})
 		end
 	end
 
-	-- Groups not placed into an existing match are packed whole into new matches.
-	local placed = {}
-	for _, match in ipairs(open) do
-		for _, groupId in ipairs(match.GroupIds) do placed[groupId] = true end
-	end
+	-- Remaining groups are packed whole into the fewest new match plans.
 	local overflow = {}
 	for _, group in ipairs(eligible) do
 		if not placed[group.GroupId] then table.insert(overflow, group) end
