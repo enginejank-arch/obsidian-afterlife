@@ -89,3 +89,5 @@ API contracts are part of the Obsidian knowledge vault, not a substitute for the
 ## Current cross-contract reconciliation
 
 - [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] — ordered P0 producer/consumer contract closure, owner-policy crosswalk and remaining source gaps.
+
+- [[API Contracts/MatchmakingQueue Services - API Contract]]
