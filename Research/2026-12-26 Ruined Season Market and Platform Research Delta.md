@@ -252,3 +252,10 @@ No claim is made that Ruined Season is playable, integrated, tested, eligible fo
 11. [Roblox Creator Hub — Matchmaking](https://create.roblox.com/docs/matchmaking)
 12. [Roblox — Horror experiences spotlight](https://www.roblox.com/spotlight/horror)
 13. Existing vault research: [[Research/2026-12-26 Maximum Research Swarm Synthesis]], [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]], [[Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion]], [[Research/00 - Research Authority and Evidence Map]].
+
+
+## 10. Competitive landscape cross-reference
+
+The direct 1-vs-all category and the potential positioning distinction are detailed in [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]. Key correction: a player-controlled killer versus survivors is an established Roblox structure (e.g., Forsaken and Violence District), and Roblox has highlighted Monster in the Mansion as an upcoming asymmetrical survival-horror experience. Ruined Season should validate its two threat fantasies, particularly the environmental-disaster controller in The Forgotten Valley, rather than claim the category itself is new.
+
+All competitor information is a dated public snapshot. Recheck live experience listings before using server sizes, update dates, launch status or visit fields in later decisions.
