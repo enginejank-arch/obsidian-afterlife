@@ -62,7 +62,7 @@ For canonical reading order, evidence ownership, current synthesis and supersede
 - [[Research/Player Retention Intelligence - Metrics and Playbook]]
 - [[Research/Retention Data Dictionary and Instrumentation Blueprint]]
 - [[Research/2019-2026 Roblox Retention Benchmarks and Ruined Season Measurement]]
-- [[Research/2026-12-26 Player Retention Data and Ruined Season Instrumentation Plan]]
+- [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]]
 - [[Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]]
 - [[Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model]]
 - [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]]
@@ -81,7 +81,7 @@ For canonical reading order, evidence ownership, current synthesis and supersede
 - [[Research/2026-12-26 Visual Design Research and Ruined Season Priority Index]]
 - [[Research/Ruined Season Animation Idea Library and Production Blueprint]]
 - [[Research/Ruined Season Wave 1 Animation Specification Matrix]]
-- [[Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard]]
+- [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]
 - [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Clip-Family Variants and Blend Compatibility Guide]]
 - [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Contact Choreography Atlas]]
 - [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Failure-State and Interruption Atlas]]
@@ -131,7 +131,7 @@ These are preserved as separate evidence refreshes, focused creator/competitor s
 5. Older dated snapshots for historical context.
 6. Idea banks and concept packs for inspiration only.
 
-Related: [[Research/00 - Deep Research Navigation]] · [[Research/README - Trend Intelligence Vault]] · [[Ruined Season - Unified Knowledge Map]]
+Related: [[Research/00 - Deep Research Navigation]] · [[Research/README - Trend Intelligence Vault]] · [[Development Intelligence/Portfolio Knowledge Map]]
 
 
 ## Research corpus organization and disposition
