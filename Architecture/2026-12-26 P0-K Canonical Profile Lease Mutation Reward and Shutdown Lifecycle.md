@@ -1,8 +1,8 @@
 # P0-K — Canonical Profile Lease, Mutation, Reward and Shutdown Lifecycle
 
 **Date:** 26 December 2026  
-**Status:** Design reconciliation proposal; no implementation  
-**Authority:** Canonical Ruined Season source inside the Obsidian vault remains read-only during this design-only pass. Owner-only policy choices remain open.
+**Status:** Canonical lifecycle design; no implementation  
+**Authority:** OD-008–OD-012 and OD-018/OD-019 approve the architecture principles. Lease/queue/retry/retention/shutdown values and recovery procedures remain operational parameters to select from evidence; canonical source remains read-only in this design pass.
 
 ## 1. Purpose
 
