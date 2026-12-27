@@ -1,9 +1,9 @@
-# AFTERLIFE — Cross-Platform Trend & Retention Evidence Refresh
+# Ruined Season — Cross-Platform Trend & Retention Evidence Refresh
 **Research date:** 2026-12-26 | **Coverage:** 2018–2026 | **Status:** Evidence synthesis and design recommendations, not approved design changes.
 **Boundary:** Documentation/research only. No testing, playtesting, Studio execution, source implementation or deployment.
 
 ## Executive synthesis
-The strongest cross-platform pattern is participatory entertainment: audiences want to inhabit, customize, replay, discuss, remix and share a world—not only watch it. AFTERLIFE's opportunity is a cinematic co-op survival-horror match that produces legible high-stakes moments, social stories, distinctive threat signatures and reasons to return without monetizing competitive power.
+The strongest cross-platform pattern is participatory entertainment: audiences want to inhabit, customize, replay, discuss, remix and share a world—not only watch it. Ruined Season's opportunity is a cinematic co-op survival-horror match that produces legible high-stakes moments, social stories, distinctive threat signatures and reasons to return without monetizing competitive power.
 
 Evidence labels: **Verified** = platform/company source; **Observed** = publicly visible behavior; **Inference** = design implication, not causal proof; **Unknown/private** = not recoverable from public popularity.
 
@@ -44,7 +44,7 @@ Evidence labels: **Verified** = platform/company source; **Observed** = publicly
 3. TikTok's 2024 trend digest documented sound chains, music throwbacks, reusable visual formats and aesthetic vlogs; trends can return and evolve.
 4. Use original/licensed sound and game-owned visual signatures. Do not build around an unlicensed trending song.
 
-## AFTERLIFE design translation
+## Ruined Season design translation
 Apply trends to the approved two-map premise: The Forgotten Valley and The Hollow Forest. Do not dilute the asymmetric survival-horror identity.
 
 ### Visual priorities
@@ -60,7 +60,7 @@ Apply trends to the approved two-map premise: The Forgotten Valley and The Hollo
 10. Cosmetics never obscure hitboxes, role recognition or threat cues.
 
 ### Audio priorities
-1. Unique two-to-four-note identity for AFTERLIFE and each map.
+1. Unique two-to-four-note identity for Ruined Season and each map.
 2. Threat ability signature with warning → impact → aftermath structure.
 3. Directional spatial audio for threat approach and danger, paired with visual indicators.
 4. Dynamic ambience reacting to weather, shelter state and threat proximity.
@@ -89,7 +89,7 @@ Roblox Creator Hub defines cohort retention:
 
 Track cohorts by acquisition source, device, party size, role, map, first-session completion and version. Keep organic Recommended For You cohorts separate from paid, friend, search and social traffic.
 
-| Metric | Diagnosis | AFTERLIFE design lever |
+| Metric | Diagnosis | Ruined Season design lever |
 |---|---|---|
 | Play-through rate | Does the promise earn a start? | Accurate icon/title/thumbnail; clear role fantasy |
 | First-play bounce | Do new users leave quickly? | Fast loading, role clarity, low-friction first match |
