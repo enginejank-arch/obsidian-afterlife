@@ -26,7 +26,7 @@ The bootstrap has one cleanup callback that destroys owned services in reverse c
 Current source:
 - MIN_PLAYERS=8, PREFERRED_PLAYERS=10, MAX_PLAYERS=12, THREAT_COUNT=1.
 
-These are observed committed source values, not owner-approved match requirements. The 8–12 capacity bounds and one-threat model remain pending under OD-060; do not promote the current constants into canonical gameplay policy without owner approval.
+These are observed committed source values, not owner-approved match requirements. OD-060 now approves a 1+1 minimum and scale-up beyond it. The 8–12 capacity bounds and fixed one-threat source model remain unapproved implementation assumptions; maximum population and role ratios are unspecified. Do not promote current constants into canonical gameplay policy.
 - ValidateCapacity enforces 8–12.
 - ValidatePrivacy allows Public/Private.
 - ValidateLobby checks state, revision, membership, host, readiness fields and empty-lobby semantics.
@@ -180,4 +180,4 @@ OD-063 approves a five-map V1 content roster across two survival pillars. OD-064
 
 This source audit's MIN_PLAYERS=8, PREFERRED_PLAYERS=10, MAX_PLAYERS=12, THREAT_COUNT=1, fixed map vote allowlist and LobbyService CanStart minimum are observations of the legacy implementation, not compliant V1 policy. The owner-approved minimum now supersedes the old minimum population requirement. Source changes are required across LobbyPolicy, LobbyService, MultiplayerConfig, MapVoteService, MatchService, RoleService, MatchRuntimeService, MapLoader and ObjectiveService before 1v1 support can be claimed.
 
-The five-map scope and solo validation plan are linked in [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]]. OD-060 remains pending for larger population limits and ratios.
+The five-map scope and solo validation plan are linked in [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]]. OD-060 approves scale-up; exact larger population limits and role ratios remain unspecified.
