@@ -975,3 +975,24 @@ All **41 canonical API contract/addendum documents** were fetched and scanned ag
 ## Wave 46 — newly surfaced continuation report validation
 
 The current `Development Intelligence/Deep Research - Ruined Season Project Audit Continuation 2026-12-27.md` was inspected. It correctly records 62 pending owner decisions, the current title and source-authority boundaries, and the major P0/P1 runtime gaps. Two incorrect references to SA-083 were corrected to SA-058 (Library visibility boundary) and SA-078 (title authority); SA-083 remains art-direction/material-library governance. The report's seven wiki links all resolve by exact canonical path. Its claims remain documentary/static and do not imply Studio or playtest validation.
+
+
+
+## Active organization checkpoint — Waves 85–90 — 27 December 2026
+
+Latest verified main at this checkpoint: `b7699add92e518bc4e0e38c8a1855cd504602610`.
+
+- Tree: 1,104 entries / 1,031 blobs; 674 canonical-root blobs; 357 nested-mirror blobs; 576 canonical-root Markdown documents.
+- Direct-index presence: 41/41 canonical-root directories containing direct Markdown have a direct README/index. This is not proof that every document is enumerated.
+- Mirror: 357/357 path counterparts; 123 changed root-side pairs / 234 unchanged since the 26 December pair snapshot; nested mirror hashes unchanged.
+- API mirror review: 39/123 changed root-side rows revalidated; 84 remain (Architecture 32, Research 21, Products 19, numbered/root folders 5, Art/Audio/Code/Design/Games/Shared Systems 7).
+- Changed-root sample: 19 documents / 655 wiki-link occurrences; zero unresolved or ambiguous.
+- Latest five-file main delta: 228 wiki-link occurrences; zero unresolved or ambiguous.
+- Representative semantic mirror review: seven pairs sampled; full 123-row queue remains open.
+- Metadata: document-class conformance remains open; do not bulk-add YAML or owner fields.
+- Native state: no `.obsidian/` or `.canvas` paths in Git; live Obsidian state and sync remain blocked on an actual vault export/application inventory.
+- Assets: 38 tracked SVG concepts; no tracked license/attribution file or production media binaries found; rights/import/runtime status not inferred.
+- CI: no current combined status records; latest Actions run query returned zero runs. No passing CI claim.
+- PR #80 remains draft and must be refreshed/rebased against current main before merge; no merge was attempted.
+
+**Remaining closure gates:** full 576-document link/anchor/block/embed and local-destination validation; semantic review of the remaining 84 changed mirror rows; metadata conformance by document class; research claim/source freshness; asset provenance/rights; complete source/API/caller crosswalk; and live Obsidian-native inventory/sync evidence. Certification remains blocked until each gate has reproducible evidence and owner-dependent items are explicitly dispositioned.
