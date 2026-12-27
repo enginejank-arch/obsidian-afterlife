@@ -107,3 +107,8 @@ For future broad organization prompts, use the [[Architecture/Portfolio Organiza
 ## Compatibility and manifest validation
 
 - [[Development Intelligence/Research Authority Reconciliation - First Deep Comparison 2026-12-27]] — now includes 19 verified legacy compatibility stubs, the six-file YAML inventory, scoped identifier checks and the 38-SVG / 13-pack-note linkage result. Compatibility stubs remain intentionally preserved; YAMLs remain design-only.
+
+
+## Ideation corpus governance
+
+- [[Development Intelligence/Ideation Corpus Provenance and Consolidation Plan 2026-12-27]] — six 1,000-entry source banks, two ranked audits, provenance boundaries, competitor evidence layers and a safe consolidation protocol. Entry-level deduplication remains open.
