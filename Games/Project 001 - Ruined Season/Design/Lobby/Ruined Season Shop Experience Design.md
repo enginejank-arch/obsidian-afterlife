@@ -219,3 +219,10 @@ Events must be server-authoritative where transactional. Analytics is not the ow
 ## Platform storefront integration note
 
 Where Roblox remains the shipping platform, evaluate the native `MarketplaceService:OpenShop(player)` overlay as the platform purchase/discovery surface launched from the physical Outfitter & Exchange and persistent Shop navigation. Keep the custom Junction experience layer for curated item presentation, compatibility, preview, owned inventory and equip. Do not maintain conflicting hard-coded prices. This is an integration recommendation pending source implementation and UX validation.
+
+
+## Implementation status — 27 December 2026
+
+A first source implementation increment now exists on https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-v1 (draft PR https://github.com/enginejank-arch/Afterlife/pull/5): persistent lobby Shop entry, responsive category browser, owned-item view, server-backed shop snapshots, and server-side equip/unequip validation. The client can hand off to Roblox's native Shop overlay only after approved live products exist and the server commerce hard gate is enabled.
+
+The physical Outfitter & Exchange environment, counter/proximity interaction, product thumbnails/3D preview, approved item definitions, product IDs/prices and live purchase flows are not implemented. The catalog remains empty and commerce is explicitly disabled. No Studio, device, purchase-sandbox or live verification is claimed.
