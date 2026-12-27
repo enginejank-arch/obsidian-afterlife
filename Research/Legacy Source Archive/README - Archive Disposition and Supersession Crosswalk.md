@@ -6,6 +6,8 @@
 
 ## How to use this crosswalk
 
+- [[Research/Legacy Source Archive/README - Legacy Source Research Archive]] — archive purpose, import provenance, current-authority boundary and contents overview.
+
 - **Superseded as current authority** means a newer vault P0/P1/current research document owns present-day project truth. The historical note remains evidence/provenance, not a live implementation instruction.
 - **Historical evidence** means retain the dated public evidence, sample, research method or source checkpoint; refresh volatile facts before reuse.
 - **Design proposal pending approval** means concepts, contracts, policies, values or requirements remain proposals. Do not implement as approved scope.
