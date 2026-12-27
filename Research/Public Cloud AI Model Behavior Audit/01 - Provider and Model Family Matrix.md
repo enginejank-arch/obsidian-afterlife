@@ -124,3 +124,38 @@ The right unit of comparison is not just “Claude vs GPT vs Gemini.” It is:
 **model snapshot × serving provider × product/harness × policy configuration × tool permissions × context/memory × inference settings.**
 
 Any comparison that omits those variables risks attributing a product or host effect to the underlying model.
+
+
+## 6. December 2026 catalog and behavior update
+
+A fresh catalog review on 2026-12-26 surfaced material updates that should be treated as dated snapshots rather than timeless provider identities:
+
+- **OpenAI:** current API catalog lists GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna, alongside specialized image, realtime voice, transcription, and life-sciences models. The catalog explicitly differentiates reasoning settings, tools, context, cost, and intended workload. ChatGPT product routing is not the same as a pinned API model call.
+- **Anthropic:** current platform documentation lists Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5. The system-card index separately lists Opus/Sonnet 5.6 and Mythos 5.2 documentation, illustrating that public catalogs and system-card release timelines may not align exactly. Record exact IDs and access channel.
+- **Google:** the Gemini model-card index includes Gemini Helium, Gemini Live, Gemini Live Duplex, Gemini 4 audio, Gemini 4 variants, Lyria 4, and Nano Banana 3. Gemini 4 Argon card reports hallucination and timeout limitations, and describes evaluations for safety, refusal tone, and unjustified refusals. It also reports that a loss-of-control threshold could not be ruled out in one assessment, with safeguards applied. These are provider-reported findings and must not be generalized to every Gemini variant.
+- **xAI:** Grok 4.20 system card documents single-agent and multi-agent modes and states intended uses including research, coding, writing, translation, creative ideation, and multimodal reasoning. It excludes unsupervised high-risk medical, legal, financial, and safety-critical decisions.
+- **Mistral:** current catalog lists Mistral 5 Nano/Flash and Small 4, alongside speech and specialist models. Its hosted usage policy explicitly excludes self-hosted deployments and open-source models from that hosted-product policy scope. Its output marking documentation says hosted serverless marking became available in December 2026.
+- **DeepSeek:** safety_check reviews both inputs and outputs and can return a refusal; the provider says it does not replace the service provider's own safety review.
+- **Qwen:** Alibaba Model Studio release pages show Qwen4-Max, Qwen3.8, Qwen3.7 and omni variants, with different global/US deployment scopes and multimodal/tool capabilities. Stable snapshots must be distinguished from preview and moving aliases.
+- **Cohere:** Command A+ is described as a multilingual, tool-using, reasoning and vision-capable enterprise model; the December 2026 usage policy requires AI disclosure in public-facing customer applications and meaningful human review for high-risk use.
+- **AWS Nova:** AWS frames responsible use as shared responsibility and calls for use-case-specific testing, human oversight for consequential workflows, and application safeguards.
+- **Microsoft Foundry:** Microsoft's documentation says provider model descriptions and catalog review do not guarantee risk mitigation; customers must inspect model cards and evaluate their own deployment.
+- **IBM Granite and NVIDIA Nemotron:** both illustrate a portfolio strategy in which language, vision, speech, embeddings, and dedicated safety/guardian models can be combined. The existence of a guardrail model does not mean it is active in every deployment.
+- **OpenRouter and inference hosts:** multi-provider routing broadens access but adds another policy and privacy layer. The provider catalog publishes retention and processing details; these must be checked for the exact host and routing choice.
+
+## 7. Host-layer distinction
+
+For a model served by a third-party host, evaluate at least:
+1. Original model maker and license/policy.
+2. Host terms and acceptable-use rules.
+3. Prompt retention, training use, and deletion terms.
+4. Region and subprocessor routing.
+5. System prompt, moderation, and output transformations.
+6. Tool availability, sandboxing, and action permissions.
+7. Exact model revision, quantization, and fallback behavior.
+
+The same model name can therefore produce materially different user experiences and risk profiles across API, app, marketplace, and self-hosted deployments.
+
+## 8. Cross-reference to detailed behavior audit
+
+See [[14 - Cross-Provider Public Cloud Model Behavior and Creative Capability Audit]] for the extended inventory, provider policy comparison, model-tendency taxonomy, human preferences, creative capability dimensions, and cross-provider review protocol.
