@@ -1498,3 +1498,7 @@ The Wave 26 provenance correction was propagated to 25 current-facing Art/UI/Res
 
 ### Targeted navigation validation — 27 December 2026
 Seven current authority pages passed 96/96 exact wiki-link path checks; seven additional project/system indexes passed 208/208; seven Art/UI/API/research documents passed 51/51 exact or unique-basename checks. Three obsolete HUD/UI dashboard/map links were corrected and revalidated. This remains bounded coverage; the full 564-Markdown scan, anchors, Markdown links, embeds, attachments and local Obsidian-only state remain open.
+
+
+### Wave 28 — portfolio and Project 001 index validation — 27 December 2026
+Eight portfolio indexes passed 317/317 exact wiki-link path checks; eight Project 001 subject indexes passed 96/96 exact checks. All 16 documents had top-level H1 titles. This is targeted coverage only and does not close the full canonical-root Markdown or local Obsidian audit.
