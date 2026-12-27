@@ -3,11 +3,14 @@
 -- Central server-only configuration. Values marked PROVISIONAL require owner review.
 
 local Config = {
-	-- OD-060/OD-064: every V1 map must admit one Survivor + one human
-	-- Threat Controller. The larger population envelope remains provisional.
-	MinimumPlayers = 2,
-	PreferredPlayers = 10, -- PROVISIONAL legacy tuning target; not owner-approved.
-	MaximumPlayers = 12, -- PROVISIONAL technical ceiling; final maximum remains TBD.
+	-- OD-065: lobby occupancy and match-start requirements are separate.
+	-- Lobbies are social waiting-room hubs; one player may create a lobby.
+	LobbyMinimumPlayers = 1,
+	LobbyMaximumPlayers = 24,
+	-- A match requires at least one Survivor and one human-controlled Threat.
+	MatchMinimumPlayers = 2,
+	-- Match rosters originate from a lobby and inherit its 24-player ceiling.
+	MatchMaximumPlayers = 24,
 	ThreatCount = 1,
 
 	-- PROVISIONAL: selected to make the initial lobby flow explicit.
@@ -91,9 +94,10 @@ function Config.Validate(config: any?): (boolean, string?)
 	local value = config or Config
 	if typeof(value) ~= "table" then return false, "InvalidConfig" end
 	local numericFields = {
-		"MinimumPlayers",
-		"PreferredPlayers",
-		"MaximumPlayers",
+		"LobbyMinimumPlayers",
+		"LobbyMaximumPlayers",
+		"MatchMinimumPlayers",
+		"MatchMaximumPlayers",
 		"ThreatCount",
 		"InviteTtlSeconds",
 		"LobbyPlaceId",
@@ -105,18 +109,20 @@ function Config.Validate(config: any?): (boolean, string?)
 			return false, "InvalidConfig:" .. field
 		end
 	end
-	-- The two-player floor is owner-approved. Preferred/max values are
-	-- configurable provisional bounds until OD-060's population envelope is closed.
-	if value.MinimumPlayers ~= 2 then
-		return false, "MinimumTwoPlayerMatchRequired"
+	-- OD-065 fixes the lobby envelope independently from the match-start floor.
+	if value.LobbyMinimumPlayers ~= 1 then
+		return false, "LobbyMinimumMustBeOne"
 	end
-	if value.MaximumPlayers < value.MinimumPlayers or value.MaximumPlayers % 1 ~= 0 then
-		return false, "InvalidMaximumPlayers"
+	if value.LobbyMaximumPlayers ~= 24 or value.LobbyMaximumPlayers % 1 ~= 0 then
+		return false, "LobbyMaximumMustBeTwentyFour"
 	end
-	if value.PreferredPlayers < value.MinimumPlayers
-		or value.PreferredPlayers > value.MaximumPlayers
-		or value.PreferredPlayers % 1 ~= 0 then
-		return false, "InvalidPreferredPlayers"
+	if value.MatchMinimumPlayers ~= 2 then
+		return false, "MatchMinimumMustBeTwo"
+	end
+	if value.MatchMaximumPlayers ~= value.LobbyMaximumPlayers
+		or value.MatchMaximumPlayers < value.MatchMinimumPlayers
+		or value.MatchMaximumPlayers % 1 ~= 0 then
+		return false, "InvalidMatchPopulationRange"
 	end
 	if value.ThreatCount ~= 1 then return false, "InvalidThreatCount" end
 	if value.InviteTtlSeconds <= 0 then return false, "InvalidInviteTtl" end
