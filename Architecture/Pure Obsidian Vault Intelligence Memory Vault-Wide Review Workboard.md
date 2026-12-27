@@ -828,3 +828,8 @@ No license file was created and no legal status was inferred. This was a filenam
 
 ### Wave 36 boundary
 No runtime source, match configuration, gameplay rule or test was changed. Static source constraints remain present until an approved, compatibility-safe implementation decision is made.
+
+
+### SA-082 propagation amendment — API and lobby configuration contracts
+
+The same owner-decision caveat was added to the MultiplayerConfig and RoleService proposed API contracts and the P0 Lobby source reconciliation. The 8–12 capacity constants, preferred 10-player size and one-threat source/contract model are explicitly labelled proposed/source-aligned assumptions pending OD-060. The API Contract Inventory already marked the 8–12 direction provisional/owner-pending. No source constants were changed.
