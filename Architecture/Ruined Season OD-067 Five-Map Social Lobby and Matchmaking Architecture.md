@@ -376,3 +376,8 @@ This implements the physical shop-area scaffold only. It does not implement or m
 
 
 Stacked physical shop-area integration PR: https://github.com/enginejank-arch/Afterlife/pull/7 (draft; mergeable; based on the current store/shop source branch).
+
+
+## Durable queue-to-transfer implementation update — 27 December 2026
+
+Wave 3 source now connects locked social-lobby parties to map-scoped durable queue tickets, a fenced polling worker, RoleHistoryStore-backed Threat selection, immutable reserved-server destination binding, per-source-server MessagingService wake-ups, whole-party dispatch, and MatchPlace arrival validation against the durable frozen roster. The queue worker currently uses the two map IDs supported by the current MapVoteService/RoleService source; five-map runtime queue expansion remains a separate integration gate. Roblox runtime verification and full MatchPlace gameplay composition remain open. See [[Architecture/Ruined Season Durable Global Matchmaking Queue and Reservation Implementation Record]].
