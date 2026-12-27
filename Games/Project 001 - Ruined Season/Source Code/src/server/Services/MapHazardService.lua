@@ -11,14 +11,14 @@ local MapHazardService = {}
 MapHazardService.__index = MapHazardService
 
 local HAZARD_DEFINITIONS = {
-	FV_PRESSURE_FRONT = { duration = 24, cooldown = 36, pressure = 20, attribute = "StormPressure" },
-	FV_FLASH_FLOOD = { duration = 18, cooldown = 42, pressure = 28, attribute = "FloodLevel" },
-	FV_GRID_BLACKOUT = { duration = 20, cooldown = 45, pressure = 24, attribute = "GridPower" },
-	FV_STRUCTURAL_SHOCK = { duration = 8, cooldown = 55, pressure = 32, attribute = "StructuralStress" },
-	CR_WIND_SHIFT = { duration = 22, cooldown = 34, pressure = 18, attribute = "WindDirection" },
-	CR_SPOT_FIRE = { duration = 26, cooldown = 48, pressure = 30, attribute = "FireIntensity" },
-	CR_SMOKE_SURGE = { duration = 16, cooldown = 38, pressure = 22, attribute = "SmokeDensity" },
-	CR_FALLING_TIMBER = { duration = 7, cooldown = 52, pressure = 30, attribute = "TimberFallState" },
+	FV_PRESSURE_FRONT = { duration = 24, cooldown = 36, pressure = 20, attribute = "StormPressure", value = 1 },
+	FV_FLASH_FLOOD = { duration = 18, cooldown = 42, pressure = 28, attribute = "FloodLevel", value = 1 },
+	FV_GRID_BLACKOUT = { duration = 20, cooldown = 45, pressure = 24, attribute = "GridPower", value = 0 },
+	FV_STRUCTURAL_SHOCK = { duration = 8, cooldown = 55, pressure = 32, attribute = "StructuralStress", value = 1 },
+	CR_WIND_SHIFT = { duration = 22, cooldown = 34, pressure = 18, attribute = "WindDirection", value = "Shifted" },
+	CR_SPOT_FIRE = { duration = 26, cooldown = 48, pressure = 30, attribute = "FireIntensity", value = 1 },
+	CR_SMOKE_SURGE = { duration = 16, cooldown = 38, pressure = 22, attribute = "SmokeDensity", value = 1 },
+	CR_FALLING_TIMBER = { duration = 7, cooldown = 52, pressure = 30, attribute = "TimberFallState", value = "PendingFall" },
 }
 
 local function finiteNumber(value: any): boolean
@@ -122,7 +122,7 @@ function MapHazardService:Activate(player: Player, matchId: string, abilityId: s
 	active[regionId] = state
 	region:SetAttribute("ActiveHazardId", abilityId)
 	region:SetAttribute("HazardWarningUntil", now + state.WarningSeconds)
-	region:SetAttribute(tuning.attribute, 1)
+	region:SetAttribute(tuning.attribute, tuning.value)
 	self.HazardChanged:Fire("Forecast", matchId, table.clone(state), ability.Warning, ability.Counterplay)
 	task.delay(state.WarningSeconds, function()
 		if self._destroyed or self._active[matchId] == nil or self._active[matchId][regionId] ~= state then return end
