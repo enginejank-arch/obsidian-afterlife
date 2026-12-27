@@ -73,8 +73,8 @@ The extraction is partial: MatchBackend still defines transform callbacks, and o
 
 **Canonical workspace:** [enginejank-arch/obsidian-afterlife](https://github.com/enginejank-arch/obsidian-afterlife) — this repository is the version-controlled Obsidian vault and executable-source workspace. The earlier note incorrectly pointed at the separate `enginejank-arch/Afterlife` repository; that repository and its PR #6 are not authoritative for this work.
 
-**Working branch:** [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation)  
-**Source implementation snapshot:** `72de128aceb350f85980621604e5320df7d2ab76`
+**Working branch:** [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation-rebased)  
+**Source implementation snapshot:** `67ae96a3331db48bc61db110d51c939bc04e9356`
 
 Implemented source changes:
 - Added `MapCatalog.lua` with all five OD-063 MapIds, exact threat-role pairing, pillar and controller mode.
