@@ -97,3 +97,8 @@ LobbyService restores membership only after return admission confirms the durabl
 - [ ] Verification separately authorized.
 
 No implementation or tests were performed.
+
+
+## Owner approval reconciliation — OD-015–OD-017 — 27 December 2026
+
+ReturnArrivalService is the destination admission boundary for the distinct return transport flow. OD-015–OD-017 approve durable per-player return obligations, independent progress, original valid/authorized lobby preference, explicit fallback only, no silent public-lobby transfer and no silent party merge. Destination arrival must be server-verified before lobby restoration. Exact fallback and retry policy values remain unspecified; do not invent them.
