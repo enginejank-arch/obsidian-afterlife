@@ -524,3 +524,8 @@ The first software slice is implemented on https://github.com/enginejank-arch/Af
 
 
 The Outfitter & Exchange interaction contract is now represented in source by a `JunctionShopCounter` CollectionService tag. The server binds a proximity prompt to a tagged BasePart/Model and opens the shop panel after server-side distance and line-of-sight validation. The physical counter/environment model still needs to be built and tagged in the Junction greybox.
+
+
+## Shop navigation implementation note — 27 December 2026
+
+The lobby screen prototype now includes a persistent header-level `SHOP` navigation action. `LobbyScreen.Mount` receives `actions.onShop` from its composition root and delegates to the existing ShopController panel; the screen does not own shop catalog or purchase behavior. The existing ShopController also retains its persistent entry and the physical Outfitter & Exchange counter opens the same panel. The prototype files remain excluded from active Rojo mappings, and no production composition root currently supplies the callback. Therefore the navigation affordance is source-implemented in the prototype but not end-to-end runtime-integrated or Studio-verified. See the source implementation status record in the Afterlife repository, `Design/LobbyShopNavigationImplementationStatus.md`.
