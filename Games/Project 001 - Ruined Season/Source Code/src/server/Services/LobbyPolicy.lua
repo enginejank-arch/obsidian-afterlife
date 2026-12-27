@@ -10,6 +10,7 @@ local LobbyPolicy = {}
 LobbyPolicy.MIN_LOBBY_PLAYERS = Config.LobbyMinimumPlayers
 LobbyPolicy.MAX_LOBBY_PLAYERS = Config.LobbyMaximumPlayers
 LobbyPolicy.MIN_MATCH_PLAYERS = Config.MatchMinimumPlayers
+-- OD-066: match maximum is 12 even though lobbies may hold 24.
 LobbyPolicy.MAX_MATCH_PLAYERS = Config.MatchMaximumPlayers
 LobbyPolicy.MIN_CAPACITY = Config.LobbyMinimumPlayers
 LobbyPolicy.MAX_CAPACITY = Config.LobbyMaximumPlayers
