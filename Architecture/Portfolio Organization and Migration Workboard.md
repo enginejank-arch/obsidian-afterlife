@@ -1242,3 +1242,12 @@ The preceding forty-four-wave summary carried forward the wave-42 category count
 - **4** intentional terminology/path migrations (Generated Asset Packs index, Architecture index, Design Reconciliation and Owner Decisions, API Contracts index).
 
 The category totals sum to 247. The prior paragraph's counts of 103 / 125 / 3 / 2 / 3 are superseded by this corrected cumulative breakdown.
+
+
+## Live mirror reconciliation count — 2026-12-26 (inventory-verified)
+
+The current root/nested inventory contains 357 ledger rows: 3 exact raw-blob matches and 354 raw-different pairs. **253 of the 354 differing pairs now have a recorded disposition; 101 remain explicitly marked “Raw blob differs; normalize and inspect.”** This count is computed directly from the current inventory rows, not carried forward from the earlier wave summary. Wave 44 also identified a split-scope Deep Research Navigation divergence: the root file is portfolio-wide Development Intelligence navigation, while the nested historical copy retains a separate Ruined Season research-navigation surface. That project-specific delta remains open for canonical rescue; neither copy was overwritten or deleted.
+
+The current ledger also verifies the Ruined Season client-experience architecture destination for its legacy compatibility stub. The target remains design-only and states that client source is absent. Four additional API/art-direction/research-method pairs were normalized-text identical after BOM and line-ending normalization.
+
+The Obsidian vault remains the designated source of truth. GitHub is only the tracked synchronization/version-control surface; local-only vault content, plugin state, attachments and untracked files have not been inspected. No autonomous agents, implementation, tests, Studio execution, playtests, live experiments, publishing or deployment were performed.
