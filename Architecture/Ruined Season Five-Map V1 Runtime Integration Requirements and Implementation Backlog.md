@@ -187,3 +187,8 @@ This is a coordinated P0 source/contract migration, not a one-constant fix. No c
 ## OD-060 scale-up requirement — 27 December 2026
 
 The owner approved the requirement that every map support a match start with exactly one Survivor and one human-controlled Threat Controller, and that matches scale up to support more players. This is now a runtime integration requirement, not an unapproved future option. The exact maximum population, Survivor/controller ratio, additional human Threat Controller support and scaling/balance curve remain TBD. The existing 8–12 minimum is not approved and must not block the two-player floor. No AI takeover or multi-threat requirement is implied.
+
+
+## P0 architecture contract reconciliation — 27 December 2026
+
+The current cross-contract reconciliation status and ordered work packages are maintained in [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]]. The required sequence is P0-A initial transfer facade/repository; P0-B profile lease/FIFO/reward/shutdown; P0-E immutable result/reward/per-player return; P0-D exact MatchPlace constructor/readiness graph; then P0 Lobby/Match admission and cross-contract conformance. Owner policy boundaries are approved; exact API tuples, remaining parameters and runtime source implementation are not yet complete.
