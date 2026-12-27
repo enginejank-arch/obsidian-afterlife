@@ -194,3 +194,16 @@ At main head db0ccbff560f46a0edb047ac86219cc631443a01:
 - The animation asset registry now lives in Games/Project 001 - Ruined Season/Production/Animation. Its previous Research path is a compatibility stub. The new RS_ naming prefix is proposed only.
 - Research now has 98 Markdown paths: 96 substantive notes and two compatibility stubs. All have ledger references.
 - No nested files were deleted or overwritten. Local-only Obsidian content remains uninspected.
+
+
+## 16. Latest tree verification after project production and Development Intelligence lesson updates
+
+At vault main head 86638438f0b5a3061436251d05e12f0c26c7f483:
+- Total 819 tracked paths: 683 Markdown, 76 SVG, 60 other.
+- Root 462 files (364 Markdown, 38 SVG, 60 other).
+- Nested historical mirror 357 files (319 Markdown, 38 SVG).
+- All nested paths have root counterparts; 3 raw hashes equal and 354 differ. The normalized sample remains mixed.
+- The current owner-selected root representation remains the working authority. The nested tree is preserved.
+- Targeted navigation was checked across 28 core pages / 454 wiki links plus three updated pages / 30 links; zero unresolved targets were found. This is not a recursive whole-vault scan.
+- The new Ruined Season Production index and Animation Standard are inside the Project 001 folder, not the nested mirror. The Research animation path remains a compatibility stub.
+- No new deletion, mass overwrite or nested mirror exclusion was performed.
