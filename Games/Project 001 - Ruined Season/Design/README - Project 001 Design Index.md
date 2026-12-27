@@ -11,15 +11,25 @@
 - [[Architecture/Design Reconciliation and Owner Decisions]] — unresolved owner choices and approval status.
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — design-to-source implementation gaps.
 
-## Game identity and modes
-- The Forgotten Valley: player-controlled environmental disaster versus survivor coordination.
-- The Hollow Forest: player-controlled Warden versus survivors.
-- This distinction is a project identity hypothesis to validate with players, not a universal game portfolio assumption.
+## Game identity and V1 modes
+OD-063 approves five dedicated map/threat combinations across two mechanically distinct survival pillars. OD-064 requires every combination to support one Survivor against one human-controlled controller.
+
+**Monster survival — intelligent embodied hunters**
+- The Hollow Forest — The Warden: sensory pursuit, tracking inference and traps.
+- Rookery Fairgrounds — The Bellman: sound/mirror misdirection and predictive hunting.
+- Ashglass Foundry — The Breaker: committed heavy attacks and spatial pressure.
+
+**Disaster survival — player-directed environmental systems**
+- The Forgotten Valley — The Tempest: storm, flood, power and structural pressure.
+- Cinderline Ridge — The Wildfire: wind, fireline, smoke and localized ignition.
+
+[[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] owns the shared map contract, five individual map specifications and design-only manifests. The detailed mechanics remain proposals until greybox validation; map scope and minimum 1v1 support are approved.
 
 ## Design authority boundary
 Player counts, match duration, win conditions, survivor escape, disconnect/rejoin, threat abilities, objective graph, economy and progression values are governed by current canonical specifications and owner decisions. Do not infer approval from older proposals, competitor examples or research.
 
 Current research:
+- [[Development Intelligence/Deep Research - Ruined Season Five-Map V1 Scope Expansion 2026-12-27]]
 - [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]
 - [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]]
 
