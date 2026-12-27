@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-065 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
+**Status:** OD-001 through OD-066 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -204,14 +204,14 @@ The Project Owner explicitly approved OD-001 through OD-059 during the sequentia
 - OD-063 and OD-064 remain approved as detailed above.
 - OD-065 approves whole-group match allocation, role assignment across group members, and active filling of compatible Forming matches; see Section 14.
 
-**Current decision count:** 0 Pending / 65 Approved / 0 Rejected.
+**Current decision count:** 0 Pending / 66 Approved / 0 Rejected.
 
 Remaining TBD values are parameters or implementation/design work, not pending approval of the stated directions. No source/runtime implementation, testing, deployment or human playtesting is authorized by these documentation approvals.
 
 
 ## 13. Separate source implementation authorization — 27 December 2026
 
-**Owner authorization:** The Project Owner explicitly authorized continuing from the approved baseline into implementation of already-approved requirements. This authorization is separate from OD-001–OD-065 policy approval and applies only to changes that implement those approved decisions without inventing unresolved values.
+**Owner authorization:** The Project Owner explicitly authorized continuing from the approved baseline into implementation of already-approved requirements. This authorization is separate from OD-001–OD-066 policy approval and applies only to changes that implement those approved decisions without inventing unresolved values.
 
 **Authorized scope:** canonical vault source edits; corresponding API-contract, traceability, implementation-status and source-manifest updates; static inspection and evidence reconciliation. Source changes must preserve historical storage identifiers/schemas unless an approved migration expressly changes them, and must record partial/incomplete status honestly.
 
@@ -220,7 +220,8 @@ Remaining TBD values are parameters or implementation/design work, not pending a
 **Current execution evidence:**
 - [x] OD-060/OD-064 two-player admission floor implemented in canonical MultiplayerConfig/LobbyPolicy source.
 - [x] MatchRecordRepository Phase A adapter added and injected into both place bootstraps; legacy store/key/schema preserved.
-- [x] OD-065 pure group-aware roster planner and matching contract authored; multi-group reservation/transfer integration remains open.
+- [x] OD-065 group-aware matchmaking planner and composite transfer source tranche authored; global queue and MatchPlace runtime integration remain open.
+- [x] OD-066 lobby/social capacity separated from match roster capacity in MultiplayerConfig and LobbyPolicy.
 - [x] Related API contracts, source indexes, import delta, P0 status and traceability records updated.
 - [ ] Full P0 source/contract conformance completed.
 - [ ] Luau parsing/type validation and automated checks completed.
@@ -241,3 +242,16 @@ This authorization does not convert an implementation commit into verified runti
 **Affected authorities:** MatchmakingAllocator, LobbyService, MatchCoordinator, MatchBackend, RoleService, MatchPlace admission, MultiplayerConfig and Implementation Traceability Matrix.  
 **Rejected behavior:** splitting a party to use leftover capacity; rejecting a full 12-player group because one member is assigned Threat; leaving compatible Forming slots unused while compatible whole groups/solo players are queued; waiting for PreferredPlayers after a valid 1+1 roster exists.  
 **Implementation status:** Pure planner source and contract authored. Atomic reservations, composite durable transfer, full runtime integration and all verification remain incomplete.
+
+
+## 15. OD-066 — waiting-room lobby capacity versus match capacity
+
+| ID | Approved decision | Exact approved scope | Remaining parameters / implementation boundary | Status |
+|---|---|---|---|---|
+| OD-066 | Separate social lobby capacity from match roster capacity | Waiting-room/social staging lobbies support a minimum of 1 player and a maximum of 24 players. A lobby is a social staging area where players group with friends and meet other players before entering a public match. Match start still requires at least 2 total players: one human Threat Controller and at least one Survivor. The current 12-player match maximum remains a provisional technical ceiling, not an approved permanent maximum. A queued group larger than current match capacity remains intact and is deferred; it must never be split across matches. | Permanent match maximum, preferred population, role ratios, additional-controller policy and scale curve remain TBD under OD-060. Lobby capacity does not imply that a 13–24 player group can start a 12-player match. Such a group can remain in the social lobby/queue until a compatible approved match capacity exists. | Approved |
+
+**Owner clarification:** Project Owner, 27 December 2026 (explicit multiplayer owner clarification in the active conversation history).  
+**Rationale:** Social staging and match admission serve different purposes. A large party must be allowed to gather without forcing the match roster to exceed its configured ceiling or fragmenting the party.  
+**Affected authorities:** MultiplayerConfig, LobbyPolicy, LobbyService, WaitingRoomServer, MatchmakingAllocator, MatchmakingQueueRepository, MatchmakingQueueService, MatchBackend and Implementation Traceability Matrix.  
+**Rejected behavior:** setting lobby capacity equal to match capacity; rejecting a social lobby because it exceeds the current match ceiling; splitting an oversized queued party into multiple matches; treating a one-player lobby as a startable match.  
+**Implementation status:** Config and LobbyPolicy separation authored; local queue allows 1–24 player groups; allocator defers groups larger than the configured match maximum. Automated and runtime verification remain incomplete.
