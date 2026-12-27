@@ -5,7 +5,7 @@
 **Portfolio knowledge:** [[Development Intelligence/README - Development Intelligence]].
 
 ## Folder map
-- `src/` — runtime-mapped server implementation.
+- `src/server/` — runtime-mapped Waiting Room/server implementation.\n- `src/match/` — MatchPlace bootstrap and runtime modules.\n- `src/client/` — production client UI/runtime modules, including the Outfitter & Exchange controller.
 - `prototypes/` — experimental modules, not runtime-integrated by default.
 - `default.project.json` and `match.project.json` — separate LobbyPlace and MatchPlace project mappings, both using Ruined Season identifiers.
 - `prototypes/catalog.json` — prototype lifecycle and provenance catalog.
@@ -20,7 +20,7 @@ The Obsidian vault is the single source of truth. Edit canonical code here first
 - Source branch: `main`.
 - Source commit: `c3ead1ce57277879550c4d96e1f05c16aef8cee3`.
 - Imported baseline: 57 Lua/Luau files plus four supporting files.
-- Runtime files: 22 (after the Phase A MatchRecordRepository addition).
+- Original imported runtime baseline: 22 modules after Phase A MatchRecordRepository extraction.\n- Current runtime inventory: 32 modules after MapCatalog/queue, shop, and map greybox additions; 36 prototypes remain separately catalogued.
 - Prototype files: 36.
 - All 57 imported code files and three JSON metadata files matched their original Git blob hashes before the rename pass. The original README is also preserved and hash-matched.
 - The subsequent Ruined Season rename is recorded as a separate vault commit; it does not alter the historical import baseline.
@@ -79,3 +79,25 @@ A draft source implementation is under review in the derived GitHub repository:
 The increment adds `MapCatalog.lua` for the OD-063 five-map roster and routes RoleService threat-role resolution, MapVoteService map validation/tallies, and MapLoader's map-ID admission through that registry. The catalog explicitly marks every map `RuntimeReady = false`.
 
 This is only the first source foundation increment. It does not create map geometry/assets, three missing design manifests, threat ability systems, the Disaster Controller interface, the versioned manifest compiler, trusted objective interactions, or MatchPlace composition. MapLoader still has its legacy physical ThreatSpawn template requirement and is not yet compatible with the approved environmental-system controller mode. The upstream P0 profile/results/return/composition dependencies remain open. Static source inspection only; no Luau parser, automated tests, Roblox Studio or live runtime verification was performed. Do not mark any map complete or runtime-ready.
+
+
+## OD-065/066 and five-map source implementation tranche — 27 December 2026
+
+Canonical vault source branch: `codex/rs-od065-canonical-source-sync-v3`. The current source snapshot now includes:
+- `MapCatalog.lua` for exactly five V1 MapIds and threat/controller pairing. Every entry remains `RuntimeReady=false`; expansion candidates are excluded.
+- Shared 1–24 social-lobby and 2–12 match bounds, one human Controller, 1–11 Survivors, 12-player target and 30-second fill policy.
+- LobbyService local queue snapshots and revision-fenced whole-lobby lock/release methods.
+- MatchmakingPolicy deterministic best-fit whole-group packing and MatchmakingQueueRepository durable Q_GLOBAL reservation/dispatch/unlock ledger.
+- Studio contract test sources and a separate `test.project.json`.
+
+**Party limitation:** the current queue adapter snapshots the entire social lobby as one indivisible group. It does not yet model 2/3-player party subgroups inside a shared 1–24 lobby. This is a pre-public-matchmaking blocker under OD-067, not a change to the approved party-integrity requirement.
+
+## Outfitter & Exchange source synchronization — 27 December 2026
+
+The current source also includes the latest shop-area implementation: `ShopController.client.lua`, `ShopService.lua`, `CosmeticCatalog.lua`, `CatalogPublicationValidator.lua`, `JunctionShopAreaService.lua`, `PurchaseFingerprint.lua`, current `MonetizationService.lua`, `MonetizationCatalog.lua` and `PlayerDataService.lua`. The LobbyPlace project mapping preserves the client controller and ShopPreviewAssets; WaitingRoomBootstrap preserves shop initialization and adds queue source identity.
+
+Commerce remains disabled. No real product/pass IDs or grants are approved. No Studio purchase/receipt/ownership, device, crowd, multiplayer or live runtime verification is claimed.
+
+See [[Games/Project 001 - Ruined Season/Source Code/Matchmaking Implementation Status]], [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] and the current source handoff PRs:
+- https://github.com/enginejank-arch/Afterlife/pull/10
+- https://github.com/enginejank-arch/obsidian-afterlife/pull/101
