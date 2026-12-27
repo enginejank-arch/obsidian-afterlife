@@ -83,13 +83,13 @@ This is only the first source foundation increment. It does not create map geome
 
 ## OD-065/066 source implementation tranche — 27 December 2026
 
-The canonical vault source branch `codex/rs-od065-canonical-source-sync-v2` now contains the synchronized source implementation tranche corresponding to [Afterlife source PR #8](https://github.com/enginejank-arch/Afterlife/pull/8).
+The canonical vault source branch `codex/rs-od065-canonical-source-sync-v2` now contains the synchronized source implementation tranche corresponding to [Afterlife source PR #9](https://github.com/enginejank-arch/Afterlife/pull/9), stacked on the current shop-area integration branch.
 
-- The five V1 MapIds now share `MapCatalog`; all entries explicitly remain `RuntimeReady=false`.
+- The five V1 MapIds now share `MapCatalog`; all entries explicitly remain `RuntimeReady=false`. The post-V1 expansion candidates remain excluded.
 - Social Waiting Room capacity is 1–24, separate from 2–12 match capacity and the 30-second matchmaking fill policy.
 - `LobbyService` now has local whole-group queue snapshots, revision-fenced group locks and unlock recovery methods.
-- `MatchmakingPolicy` and `MatchmakingQueueRepository` add deterministic group packing and a durable two-phase reservation/outbox foundation.
-- Two Studio contract test suites and `test.project.json` are included.
+- `MatchmakingPolicy` and `MatchmakingQueueRepository` add deterministic best-fit group packing and a durable two-phase reservation/outbox foundation. Current LobbyService snapshots an entire lobby as one group; party subgroups remain unmodeled.
+- Two Studio contract test suites and `test.project.json` are included. Tests are authored but not executed.\n- The latest Outfitter & Exchange source is preserved: ShopService, ShopController, CosmeticCatalog, CatalogPublicationValidator, PurchaseFingerprint, JunctionShopAreaService and the current Monetization/Profile services. Commerce remains disabled.
 
 **Status:** source implementation is partial and not yet operational end-to-end. The MessagingService worker, existing-Forming fill, composite `M_<MatchId>` writer, MatchBackend V2 group dispatch, WaitingRoomServer/client queue wiring and MatchPlace integration remain open. Tests are authored but not executed. No Luau parser, Roblox Studio, multi-server, publish or live runtime verification is claimed.
 
@@ -106,3 +106,6 @@ The current source snapshot now includes the Outfitter & Exchange implementation
 The LobbyPlace project mapping now includes the production ShopController. The WaitingRoomBootstrap retains shop and shop-area startup ordering while also injecting source PlaceId/JobId for queue snapshots.
 
 Commerce remains disabled with no approved live product/pass IDs or grants. No Studio purchase, ownership, receipt or multiplayer test is claimed. See the Shop Implementation Status and Junction Shop Area Implementation Status records in the source repository.
+
+
+The shop integration branch remains a separate dependency. The canonical default.project.json now preserves its client and ShopPreviewAssets mappings while using RuinedSeason identifiers. No shop product IDs, grants or commerce activation were approved by this sync.
