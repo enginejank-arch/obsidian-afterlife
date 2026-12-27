@@ -615,3 +615,34 @@ This contract addendum records the requirement and source delta; no LobbyPolicy/
 ## OD-060 owner requirement amendment — 27 December 2026
 
 Every V1 map must support an initial match composition of exactly one Survivor and one human-controlled map Threat Controller (two players). Matchmaking/lobby composition must be designed to scale up to larger player populations. The maximum population, Survivor-to-controller ratio, additional human-controller policy and exact scaling rules are not yet specified; do not infer them from legacy 8–12 constants. No AI takeover or simultaneous multi-threat requirement is implied. The source admission floor is now aligned; full contract conformance and runtime/Studio verification remain unverified.
+
+
+---
+
+## OD-069 public lobby and queue ownership amendment — proposed contract revision
+
+The public Waiting Room is a social instance, not a global matchmaking queue. LobbyService owns only the current server's lobby membership and lifecycle.
+
+### Existing source limitation
+
+The current LobbyService implementation is process-local:
+- GetPublicSnapshots lists only Open/Public lobbies held by this service instance.
+- JoinLobby joins a lobby in the same Waiting Room server.
+- GrantPrivateInvite / JoinPrivateLobby are private-lobby invitation operations.
+- No cross-server friend presence lookup or public friend invitation route is implemented.
+
+### Required public friend operations
+
+Cross-server friend join and public lobby invitations require a LobbyPresenceDirectory or equivalent server-authoritative routing service. It must resolve a friend's current public lobby instance, verify friend/invite authorization, revalidate lobby state/capacity at destination and prevent duplicate membership. Public invitations must not be implemented by weakening private invitation checks. Joining a lobby does not silently create a Party.
+
+### Queue ownership
+
+LobbyService must not own or proxy the global matchmaking queue. QueueSolo, QueueParty, GetQueueStatus and CancelQueue are owned by PartyMatchmakingService and use durable cross-server ticket state. LobbyService may notify the adapter of local membership changes but may not decide match candidates or create match rosters.
+
+### Public StartLobby migration
+
+The current StartLobby/host-start route freezes and transfers the current lobby roster through MatchCoordinator using LobbyId/StartToken. This route is not the public matchmaking flow under OD-069. Public match rosters must be built from explicitly queued solo and party units, never from the entire lobby membership snapshot. Do not transfer a 13–24 player social lobby as one match.
+
+The legacy LobbyId/StartToken transfer record and its existing storage schema remain preserved for compatibility during migration. Do not reuse that aggregate as the durable global queue or new placement repository, and do not create dual writers. A separate placement/MatchId aggregate and admission contract are required before the new queue path can launch matches.
+
+The old host-start action must be removed from or disabled in the public client flow when QueueSolo/QueueParty is integrated. This contract amendment does not claim that the source migration has occurred.
