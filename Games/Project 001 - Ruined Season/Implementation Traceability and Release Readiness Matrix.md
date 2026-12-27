@@ -257,3 +257,18 @@ Remaining gaps: repository-owned named transition operations, transform relocati
 | Multi-party transfer preserves source groups | MatchCoordinator / MatchBackend composite transfer target | Current implementation is single-LobbyId; gap explicitly documented | Versioned durable composite schema, repository ownership, retries, process recovery and migration plan |
 
 **Truth label:** planner source present; integration partial/missing; no test or runtime verification. Do not mark OD-065 end-to-end complete until every gate above is closed.
+
+
+## OD-065 V2 composite transfer source traceability — 27 December 2026
+
+| Requirement | Source | Current evidence | Remaining gate |
+|---|---|---|---|
+| Additive durable composite record without changing V1 | `MatchRecordRepository.lua`, `CompositeMatchTransfer.lua` | `M_<MatchId>` methods share the existing store/repository; V1 `L_<LobbyId>` path retained | Automated compatibility and concurrent UpdateAsync tests |
+| Composite schema validates disjoint party membership | `CompositeMatchTransfer.lua` | Exact group/member/user mapping, unique roster, revision and attempt state validation authored | Luau parse/type checks and property tests |
+| MatchBackend is the only durable facade | `MatchBackend.lua` | V2 prepare/claim/launch-state/arrival/failure/read methods added | Full facade conformance tests and queue integration |
+| Source server dispatches only its own group | `MatchBackend.lua:LaunchCompositeGroup` | Validates source job, lobby snapshot, revision, ready membership and connected players; persists claims before teleport | Queue/orchestrator calls, MessagingService outbox, Studio multi-server tests |
+| Composite arrivals use exact per-player attempt | `MatchArrivalService.lua`, `MatchBackend.lua` | Destination reads per-player attempt map and validates durable composite record | TeleportInitFailed exact-options correlation tests, actual reserved-server tests |
+| Source lobby completion follows composite completion | `MatchCoordinator.lua` target | Not implemented | Composite reconcile watcher and idempotent per-source LobbyService completion |
+| Gameplay starts after full roster + profile readiness | `MatchRuntimeService.lua`, MatchPlace bootstrap | Existing MatchRuntimeService exists but is not composed by MatchPlaceBootstrap | Compose RoleService/MatchService/map/controller barriers and verify 1+1 and 12-player case |
+
+**Truth label:** composite persistence/facade/dispatch/arrival source partial; global queue, coordinator lifecycle and MatchPlace runtime remain missing. No parser, automated tests, Studio or live platform validation performed.
