@@ -1,12 +1,12 @@
-# Architecture — Project 001 System Design Index
+# Ruined Season — Architecture and System Design Index
 
-**Scope:** Project 001 — the game named AFTERLIFE. These architecture notes, handoffs and source reconciliations are game-specific. They are not automatically the portfolio architecture for future games.
+**Scope:** Project 001 — Ruined Season. These architecture notes, handoffs and source reconciliations are game-specific. These architecture notes, handoffs and source reconciliations are game-specific. They are not automatically the portfolio architecture for future games.
 
-Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - Shared Systems Registry]]. Use [[API Contracts/README - API Contracts]] for service interfaces, [[AFTERLIFE - Unified Knowledge Map]] for authority/truth status and [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]] for the complete Project 001 specification route.
+Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - Shared Systems Registry]]. Use [[API Contracts/README - API Contracts]] for service interfaces, [[AFTERLIFE - Unified Knowledge Map]] for authority/truth status and [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] for the complete Project 001 specification route.
 
 ## Canonical authority and conflict routing
 - [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — current proposed authority map, supersession register and cross-domain conflict resolutions.
-- [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — current source evidence and implementation-status matrix.
+- [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — current vault source evidence and implementation-status matrix.
 - [[Architecture/AFTERLIFE Semantic Authority and Contradiction Audit]] — cross-domain semantic findings, corrections and remaining document-review queue.
 
 ## Current design foundations
