@@ -273,12 +273,6 @@ additionalItemDefinitions:
   - itemId: ITEM_EMERGENCY_LIGHT_KIT
     category: BuildableKit
     status: candidate
-  - itemId: ITEM_HEAT_SHIELD_KIT
-    category: BuildableKit
-    status: proposed
-  - itemId: ITEM_REINFORCED_COVER_KIT
-    category: BuildableKit
-    status: proposed
   - itemId: ITEM_FIREBREAK_BARRIER_KIT
     category: BuildableKit
     status: proposed
