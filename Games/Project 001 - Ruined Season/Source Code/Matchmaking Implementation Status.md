@@ -1,6 +1,6 @@
 # OD-065/066 Matchmaking Implementation Status
 
-**Branch:** `codex/rs-od065-global-queue-v2`  
+**Branch:** `codex/rs-od065-queue-shop-integration-v2` (stacked on the Junction shop-area integration branch)  
 **Status:** Partial source implementation; not operational  
 **Authority:** Canonical Obsidian decisions OD-060 and OD-065–OD-068  
 **V1 scope:** Five dedicated map/threat pairings only. Post-V1 expansion candidates are excluded from MapCatalog and queue admission.
@@ -11,12 +11,12 @@
 - `MapCatalog`: stable five-map V1 IDs and paired pillars/controllers; all entries explicitly remain `RuntimeReady=false`.
 - `LobbyPolicy`: separate social-lobby capacity and match roster limits; five-map identity validation.
 - `MapVoteService`, `MapLoader`, `RoleService`, `MatchService`, `ObjectiveService`: use the shared five-map catalog rather than the former two-map allowlists.
-- `LobbyService`: queue/unqueued local group snapshots; source PlaceId/JobId capture; revision-fenced local whole-group lock and release.
-- `MatchmakingPolicy`: deterministic whole-group packing, immediate full 12 launch decision, underfilled launch after the 30-second window when at least two players are available, and intact deferral of groups larger than 12.
-- `MatchmakingQueueRepository`: one durable global queue ledger, idempotent group enqueue, duplicate-user prevention, worker lease fencing, two-phase source-group lock acknowledgements, commit/abort, per-group dispatch/unlock outboxes and bounded terminal-record compaction.
+- `LobbyService`: queue/unqueued local snapshots; source PlaceId/JobId capture; revision-fenced local whole-group lock/release, idempotent lock replay, no-op unlock acknowledgement and disconnect invalidation. The current adapter snapshots the entire lobby as one indivisible group; party subgroups within a shared social lobby are not yet modeled.
+- `MatchmakingPolicy`: deterministic best-fit whole-group packing, immediate full 12 launch decision, underfilled launch after the 30-second window when at least two players are available, and intact deferral of groups larger than 12.
+- `MatchmakingQueueRepository`: one durable global queue ledger, idempotent group enqueue, duplicate-user prevention, worker lease fencing and reservation re-fencing after takeover, two-phase source-group lock acknowledgements, exact roster freeze, abort/unlock outboxes for every selected group (including unacknowledged/in-flight locks), per-group dispatch outboxes and bounded terminal-record compaction.
 - `MatchmakingQueueRepositoryV2Test` and `test.project.json`: Studio-run contract test harness.
 
-## Explicitly not implemented yet
+## Shop compatibility\n\nThis branch is stacked on the latest Junction shop-area integration branch and preserves ShopService, CosmeticCatalog, CatalogPublicationValidator, MonetizationService, PurchaseFingerprint, PlayerDataService, ShopController and JunctionShopAreaService. The WaitingRoomBootstrap keeps the existing shop startup order and adds source PlaceId/JobId injection. Commerce remains disabled and there are no approved live IDs or grants.\n\n## Explicitly not implemented yet
 
 1. QueueLobby/UnqueueLobby are not yet exposed through WaitingRoomServer actions or client UI.
 2. Repository is not yet constructed in WaitingRoomBootstrap.
@@ -45,3 +45,10 @@ B. Implement composite match record writer and MatchBackend V2 transfer facade, 
 C. Add existing-Forming match allocation and complete restart/partial-arrival reconciliation.  
 D. Wire queue actions and status into WaitingRoomServer/client lobby UI.  
 E. Execute Luau checks, Studio contract tests, multi-server races, worker restart, missed/duplicate message, partial arrival and legacy transfer compatibility tests.
+
+
+## Source branch and integration boundary
+
+Derived implementation PR: https://github.com/enginejank-arch/Afterlife/pull/9 (draft, stacked on the shop-area integration branch). The separate shop integration PR remains its own workstream. The canonical vault source is synchronized separately.
+
+A 1–24 social lobby must not be silently treated as a single 2–12 match roster. Current local queue methods snapshot a lobby as an indivisible group and defer groups larger than 12. Before public matchmaking, implement explicit party/subgroup membership and queue authorization so intact 2/3-player parties can be selected independently without splitting a party or auto-queueing every social-lobby member.
