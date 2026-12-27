@@ -769,3 +769,8 @@ Eight current research authority/navigation documents were checked against the c
 ## Wave 30 — product and production navigation validation — 27 December 2026
 
 Eight current Art/Product/Production indexes and authority pages were checked against the canonical root tree: **145 wiki links total**, 140 exact canonical-path matches and 5 unique-basename resolutions; zero unresolved or ambiguous targets. All eight documents have top-level H1 titles. This is navigation validation only; it does not verify binary assets, rights, approvals, imports or runtime integration.
+
+
+## Wave 31 — source, API and release-traceability navigation validation — 27 December 2026
+
+Eight source/API/traceability authority documents were checked against the canonical root tree: **79 wiki links total**, 78 exact canonical-path matches and one unique-basename resolution; zero unresolved or ambiguous targets. All eight documents have top-level H1 titles. This verifies navigation only; it does not establish Luau syntax, runtime behavior, integration, test execution or release readiness.
