@@ -1661,3 +1661,11 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Exact duplicate Markdown-content scan still identifies one preserved pair: the two root-level AFTERLIFE repository-review continuation snapshots. Their existing archive register classifies the underscore form as an alias/snapshot to preserve.
 - Navigation and compatibility indexes now cover the major Architecture, API Contracts, Products/Generated Asset Packs, Games, Art, Audio and numbered legacy folders.
 - Whole-vault semantic/link/embed/metadata/attachment/asset-rights validation and local Obsidian inventory remain open.
+
+
+## Wave 60 — post-merge main pointer verification — 27 December 2026
+
+- Verified the latest merged main tree SHA: `b30b67628399a3d77edc17521ff83f18db03ea41`.
+- Counts remain unchanged from Wave 59: 1,030 blobs, 673 root-level files, 357 nested-mirror files and 575 root Markdown documents.
+- The 41/41 direct-child directory index result, 11 basename-collision groups / 25 files and one preserved exact duplicate group remain the current structural baseline.
+- This wave only refreshes the authoritative main pointer; no file or project content changed.
