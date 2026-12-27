@@ -18,15 +18,15 @@ A document, prototype or code file does not prove integration. A source module d
 
 | Domain | Vault source evidence | Current status | Main gap / next proof |
 |---|---|---|---|
-| Social lobby and match capacity | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Partial: canonical main source has a 2-player minimum and one shared 12-player ceiling; it does not yet separate 1–24 social-lobby capacity from 2–12 match capacity | OD-060/065/066 require the fixed 2–12 match roster and separate 1–24 social Waiting Room. Main-source capacity separation and full end-to-end admission remain incomplete; draft PRs are not merged verification evidence. |
-| Matchmaking and group integrity | No complete durable queue/allocator/dispatch runtime in canonical main | Partial/design-only | OD-060/065/066/067 require a 12-player target, approximately 30-second fill, valid underfilled start at expiry, whole-group placement, intact 2/3-player Survivor parties and separately gated active backfill. Durable cross-server queue, atomic reservations and dispatch outbox remain open under issue #95. |
-| Map voting | `MapVoteService.lua` | Present; server-side vote membership and finalization; legacy allowlist has two maps | Expand the allowlist to all five approved V1 MapIds in the same authorized change as MatchService/MapLoader/ObjectiveService; retain VoteId/generation, tie/no-vote and disconnect tests. |
+| Social lobby and match capacity | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Partial: canonical vault source now separates 1–24 social membership from 2–12 match bounds; local whole-group queue snapshots and revision-fenced lock/release methods are present | WaitingRoomServer/client queue actions and durable worker composition are not wired; source IDs are injected, but cross-server operation is not runtime-verified. |
+| Matchmaking and group integrity | `MatchmakingPolicy.lua`, `MatchmakingQueueRepository.lua`, `LobbyService.lua` | Partial source tranche: deterministic 2–12 whole-group packing, 30-second fill decision, Q_GLOBAL durable ledger, worker fencing, two-phase group-lock acknowledgements, abort/unlock and per-group dispatch outboxes are present | No MessagingService worker/poller, compatible Forming-match fill, composite M_<MatchId> writer, MatchBackend V2 group dispatch or end-to-end restart/arrival recovery. Issue #95 remains open; source PR #8 is draft. |
+| Map voting | `MapCatalog.lua`, `MapVoteService.lua` | Partial: voting and map selection validate against all five stable V1 MapIds | All MapCatalog entries remain RuntimeReady=false; map vote tie/no-vote policy and vote-generation hardening remain open; no destination is runtime-ready solely because it appears in the catalog. |
 | Match transfer backend | `MatchBackend.lua`, `MatchRecordRepository.lua`, `MatchCoordinator.lua` | Partial; Phase A repository adapter now owns the legacy DataStore/key and same-LobbyId in-process FIFO; MatchBackend remains the public facade | MatchBackend no longer performs direct DataStore calls. Transform callbacks remain in MatchBackend; exact attempt correlation, ordered retry, RecordRevision, LaunchUnknown recovery, restart reconciliation and full fault verification remain open. |
 | Match arrival admission | `MatchArrivalService.lua` | Present as a service; verifies source and durable roster context | MatchPlace composition is incomplete; test source spoofing, wrong reserved server, missing/late roster members and datastore outage |
 | MatchPlace runtime composition | `MatchPlaceBootstrap.server.lua`, `MatchRuntimeService.lua`, `MatchService.lua` | Critical partial | MatchPlace bootstrap does not construct or start MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService, RewardService or DisconnectPolicy; build and test the complete composition root |
 | Player profiles and leases | `PlayerDataService.lua`, `PlayerProfileSessionService.lua` | Partial; load/renew/release and UpdateAsync profile mutation exist | Lease is JobId-scoped, not per-acquisition fenced; no per-user operation queue spans writes/retries/cache publication; test overlap, same-job reacquisition, stale release and shutdown |
-| Role fairness | `RoleHistoryStore.lua`, `RoleService.lua` | Present as modules; persistent role history and assignment logic exist | Verify atomic fairness under concurrent servers, idempotent match commits and disconnect/rejoin policy |
-| Map loading | `MapLoader.lua`; five V1 design-only manifests under Design/Maps/Manifests | Partial; server-owned templates are validated and cloned for two IDs only | Current whitelist allows only ForgottenValley/HollowForest; no authored runtime map templates/assets or manifest compiler integration. Add three MapIds only with approved templates and controller-mode compatibility; version-pin map context. |
+| Role fairness | `RoleHistoryStore.lua`, `RoleService.lua`, `MapCatalog.lua` | Present as modules; RoleService now resolves each V1 map's controller role from the shared catalog | Verify atomic fairness under concurrent servers, idempotent MatchPlace commits and disconnect/rejoin policy; roles are not assigned by the queue repository. |
+| Map loading | `MapCatalog.lua`, `MapLoader.lua`; five V1 design manifests | Partial: MapLoader and related services now recognize all five V1 IDs through one catalog | All five catalog entries remain RuntimeReady=false; no authored server map templates, manifest compiler integration or map-version pinning proof. Do not launch any map until template/controller/objective readiness is validated. |
 | Objective graph/progress | `ObjectiveService.lua` | Partial; objective dependencies, cycle checks and bounded interaction IDs exist | Trusted world-interaction adapter is missing; validate distance, object identity, prompt ownership, line-of-sight, rate, role and roster before progress updates |
 | Inventory/resources/crafting/shelter | No runtime modules in `src/` | Missing | Implement atomic server-owned transactions and contracts before wiring content and UI |
 | Combat/survivor state/threat abilities/escape | No complete runtime modules in `src/` | Missing | Reconcile role-specific abilities, counterplay, damage, downed/revive, individual escape and match outcomes before integration |
@@ -65,7 +65,7 @@ MapLoader expects authored templates with survivor spawns, threat spawn, objecti
 
 ## Release blockers confirmed in the reviewed baseline
 
-1. MatchPlace runtime composition is incomplete.
+1. MatchPlace runtime composition is incomplete.\n2. Durable cross-server queue worker, MessagingService wake-up/polling, existing-Forming fill and composite M_<MatchId> transfer writer are incomplete.\n3. Queue dispatch outbox is persisted but not consumed by a source-server MatchBackend V2 adapter.\n4. Five MapCatalog identities exist, but every entry remains RuntimeReady=false and no complete five-map runtime is available.
 2. LobbyPlaceId and MatchPlaceId remain zero sentinels.
 3. No authored runtime map templates/assets are present.
 4. Inventory, resource, crafting and shelter runtime services are absent.
@@ -444,3 +444,15 @@ Source branch: https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-
 - [ ] Verify touch, gamepad, keyboard/mouse and shop prompt behavior in Studio.
 
 The generated greybox is source-implemented but not runtime-verified. The current repository does not include the final Junction environment; the default spawn-relative placement is provisional. Store items/catalog/prices/purchases remain owned by the parallel store workstream and were not modified by this change.
+
+
+## OD-065/066 source implementation tranche — 27 December 2026
+
+Canonical vault source branch: `codex/rs-od065-canonical-source-sync-v2`.  
+Derived source implementation PR: https://github.com/enginejank-arch/Afterlife/pull/8 (draft; not merged).
+
+The synchronized source adds the five-map identity catalog, separate 1–24 social / 2–12 match bounds, local LobbyService queue snapshots and revision-fenced whole-group locks, deterministic 30-second group packing, a durable Q_GLOBAL queue repository with two-phase lock acknowledgement and dispatch/unlock outboxes, and Studio contract-test sources.
+
+Static checks performed: five active V1 MapIds; no post-V1 expansion candidates in MapCatalog; separate capacity values; required queue reservation/lock APIs; test project JSON parses. No Luau parser/type-check, Studio tests, multi-server execution, restart/fault-injection tests or live runtime verification has been run. Tests are authored, not executed.
+
+Remaining #95 gates: MessagingService worker/poller and restart recovery; existing compatible Forming-match fill; composite M_<MatchId> repository and MatchBackend V2 facade; exact per-group transfer attempts/LaunchUnknown handling; WaitingRoomServer/client queue wiring; full concurrency, missed/duplicate message, partial arrival and legacy V1 compatibility testing. MatchPlace gameplay composition remains separately tracked by #96.
