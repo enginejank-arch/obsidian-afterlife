@@ -56,7 +56,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 032 | `API Contracts/Match Client and Remote Protocol - API Contract.md` | Markdown | 4880 | 4802 | `f345842b1271` | `b09411fe19b3` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 033 | `API Contracts/Match Outcome Policies - API Contract.md` | Markdown | 2691 | 2665 | `e68dc0fa55be` | `978e9fb48ab1` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected. Outcome policies remain proposed interfaces with owner approval pending. |
 | 034 | `API Contracts/MatchArrivalService - API Contract.md` | Markdown | 16218 | 15818 | `8deba561a246` | `313f9ac9c8ee` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
-| 035 | `API Contracts/MatchBackend - API Contract..md` | Markdown | 262 | 258 | `cda5d11f028d` | `98b0366c1e05` | Raw blob differs; normalize and inspect |
+| 035 | `API Contracts/MatchBackend - API Contract..md` | Markdown | 262 | 258 | `cda5d11f028d` | `98b0366c1e05` | Normalized content identical after BOM/line-ending normalization (5 lines); double-period compatibility alias points to canonical MatchBackend contract |
 | 036 | `API Contracts/MatchBackend - API Contract.md` | Markdown | 24623 | 24032 | `b2f5eb400fba` | `a093d708170f` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 037 | `API Contracts/MatchCoordinator - API Contract.md` | Markdown | 17553 | 16987 | `f59f38a7c64b` | `ff429f932eed` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 038 | `API Contracts/MatchPlaceBootstrap.md` | Markdown | 30011 | 29517 | `43c31ded7c06` | `edf06af9b0d1` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
@@ -64,7 +64,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 040 | `API Contracts/MatchResults and ReturnToHub - API Contract.md` | Markdown | 19421 | 19136 | `858c008cd689` | `ecbb1ab28ba3` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 041 | `API Contracts/MatchResultsRepository - API Contract.md` | Markdown | 10715 | 10457 | `a477604d3000` | `94eb484ef2f7` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 042 | `API Contracts/MatchRuntimeService - API Contract.md` | Markdown | 10082 | 9929 | `7c860ace66c5` | `e62acbf69b7b` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
-| 043 | `API Contracts/MatchService - API Contract..md` | Markdown | 262 | 258 | `fb1963c5dd36` | `7bb91d8cef80` | Raw blob differs; normalize and inspect |
+| 043 | `API Contracts/MatchService - API Contract..md` | Markdown | 262 | 258 | `fb1963c5dd36` | `7bb91d8cef80` | Normalized content identical after BOM/line-ending normalization (5 lines); double-period compatibility alias points to canonical MatchService contract |
 | 044 | `API Contracts/MatchService - API Contract.md` | Markdown | 22291 | 21707 | `9a295bd28f72` | `0ff53b212bb5` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 045 | `API Contracts/MultiplayerConfig - API Contract.md` | Markdown | 8629 | 8279 | `38fa0fd9231d` | `aefd3df26a60` | Normalized text identical after BOM/line-ending normalization (351 lines); no semantic delta detected. |
 | 046 | `API Contracts/ObjectiveService - API Contract..md` | Markdown | 270 | 266 | `8798fb4f6676` | `15f4a13c86a7` | Normalized content identical after BOM/line-ending normalization (5 lines); historical double-extension alias preserved |
@@ -79,7 +79,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 055 | `API Contracts/RewardOutboxRepository and Dispatcher - API Contract.md` | Markdown | 9650 | 9484 | `e7e460b5fd0f` | `3d618fdec707` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 056 | `API Contracts/RewardService - API Contract.md` | Markdown | 19794 | 19545 | `0f2568d1ee21` | `62b126a3cd8a` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 057 | `API Contracts/RoleHistoryStore - API Contract.md` | Markdown | 8673 | 8487 | `f757b1051001` | `e884b0eac99e` | Normalized text identical after BOM/line-ending normalization (187 lines); no semantic delta detected. |
-| 058 | `API Contracts/RoleService - API Contract..md` | Markdown | 260 | 256 | `318332cd4d84` | `ba0acc6a352f` | Raw blob differs; normalize and inspect |
+| 058 | `API Contracts/RoleService - API Contract..md` | Markdown | 260 | 256 | `318332cd4d84` | `ba0acc6a352f` | Normalized content identical after BOM/line-ending normalization (5 lines); double-period compatibility alias points to canonical RoleService contract |
 | 059 | `API Contracts/RoleService - API Contract.md` | Markdown | 9116 | 8754 | `e2d4a7a300c1` | `dc9361af1dce` | Normalized text identical after BOM/line-ending normalization (363 lines); no semantic delta detected. |
 | 060 | `API Contracts/ShelterService - API Contract.md` | Markdown | 18917 | 18643 | `a5ee36e0692c` | `490ab834e7e7` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 061 | `API Contracts/ShutdownCoordinator - API Contract.md` | Markdown | 9077 | 8906 | `5d303d430a04` | `523368bbe0e6` | Normalized text identical after BOM/line-ending normalization (172 lines); no semantic delta detected. |
@@ -1432,3 +1432,13 @@ Six more raw-different pairs were inspected. All six are exact after BOM/line-en
 - `API Contracts/ObjectiveService - API Contract..md` (5 lines): historical double-extension alias.
 
 All six small navigation/alias records are preserved; no rename or deletion is warranted from this comparison.
+
+
+## Bounded content reconciliation wave 58 — 2026-12-26
+
+The final three raw-different pairs were inspected. All three are exact after BOM/line-ending normalization (5 lines each):
+- `API Contracts/MatchBackend - API Contract..md`
+- `API Contracts/MatchService - API Contract..md`
+- `API Contracts/RoleService - API Contract..md`
+
+These are deliberate double-period compatibility aliases that point to the canonical single-period API contract filenames. They are preserved to protect historical backlinks; no rename or deletion is warranted.
