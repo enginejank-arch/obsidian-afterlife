@@ -1,0 +1,104 @@
+# Deep Research — Ruined Season Project Audit
+
+**Review date:** 2026-12-26  
+**Scope:** available vault governance, current project specification indexes, source repository tree and README, selected implementation modules, and current Roblox Creator Hub guidance.  
+**Evidence class:** static/documentary review. No Roblox Studio execution, automated test run, live experience inspection or playtest was performed.
+
+## 1. Identity and authority
+- Official game title: **Ruined Season**. “Ruin Season” is a prior misspelling; “Afterlife” is historical provenance.
+- The Obsidian vault is the single source of truth for portfolio knowledge, requirements, decisions, canonical implementation and history.
+- GitHub is the designated synchronization/version-control channel for the vault. A successful update to the correct vault repository is evidence that the sync target accepted the change.
+- The former game repository is treated as an import source/provenance snapshot during this migration, not as an independent authority over the vault.
+- Game-specific requirements and implementation remain inside Ruined Season's project boundary. Portfolio-wide lessons must be explicitly classified before promotion.
+
+## 2. Repository/source inventory observed
+At the reviewed source snapshot:
+- Game repository: enginejank-arch/Afterlife, branch main, commit c3ead1ce57277879550c4d96e1f05c16aef8cee3.
+- 57 Lua/Luau files: 21 runtime files under src/ and 36 prototype modules under prototypes/.
+- Four supporting metadata/document files imported with the code: README.md, default.project.json, match.project.json, and prototypes/catalog.json.
+- Runtime source is server-heavy. The prototype library contains substantial audio and UI experiments; prototype presence does not imply runtime integration.
+- Vault source folder was empty of Lua/Luau files before this migration. The 61-file snapshot is now being placed under [[Games/Project 001 - Ruined Season/Source Code/VAULT SOURCE AUTHORITY]].
+
+The source import is a byte-preserving baseline snapshot. The imported files should not be silently reformatted or behaviorally changed during a naming migration.
+
+## 3. Current product/implementation assessment
+The source README describes the repository as an initial server-side multiplayer foundation, not a complete or production-ready V1. It identifies:
+- Lobby lifecycle, readiness, invitation and map selection foundations.
+- Match transfer records, reserved-server routing and arrival reconciliation.
+- Role history and threat assignment.
+- Map loading, match phases, objective state, player data/profile sessions and reward orchestration.
+- Monetization service scaffolding with an intentionally empty catalog.
+
+The same README lists major gaps: incomplete MatchPlace composition; missing or unapproved reward/disconnect policies; missing inventory, resources, crafting, shelters and full threat abilities; absent authored map assets; missing client/gameplay layers; unresolved progression and win-condition decisions; zero PlaceId sentinels; and no automated test/Studio/playtest evidence.
+
+Static code review of selected modules reinforces several important boundaries:
+- ObjectiveService owns objective graph/progress state but explicitly expects trusted map/gameplay adapters to validate world interactions before calling it.
+- RewardService requires an injected RewardPolicy; it does not invent reward amounts. A committed orchestration module is not proof of a complete reward system.
+- MapVoteService validates membership and map choice on the server, but its current source should be reviewed against the latest decision/reconciliation records before treating vote lifecycle edge cases as resolved.
+- MatchPlaceBootstrap composes selected arrival/profile/monetization services, but the project README states the complete match runtime/gameplay graph is not yet integrated.
+- PlayerDataService and profile session modules require a deeper audit of lease fencing, serialized writes, shutdown and durable grant delivery before production claims.
+
+**Conclusion:** this is a substantial architectural foundation and prototype library, not a finished or verified live game. Do not label the game playable, operational, monetized or production-ready from repository presence alone.
+
+## 4. Engineering principles to test and preserve
+The following are evidence-backed review principles, not blanket adoption decisions for future games:
+1. **Server validation:** every client-triggered state change must be validated for type, range, permission, context, distance, rate and ownership as applicable. Roblox explicitly warns that client input and remote calls are untrusted.
+2. **Durable vs ephemeral state:** use durable persistence for cross-session player progress and temporary high-throughput stores for ephemeral cross-server coordination; do not confuse the two.
+3. **Transfer security:** treat teleport data as client-visible/untrusted. Secure currency, inventory and authoritative state must be recovered from server-side persistence or trusted backend records.
+4. **Idempotency and transaction boundaries:** retries, duplicate requests, disconnects and partial completion must not duplicate rewards or corrupt inventory. Define transaction IDs, durable ownership and recovery semantics.
+5. **Lifecycle composition:** startup, admission, readiness, match start, player departure, shutdown and recovery need explicit dependency order and bounded failure handling.
+6. **Prototype lifecycle:** prototype → review → approved integration plan → source integration → automated/static checks → Studio verification → playtest → release approval. Never treat a prototype as runtime code.
+7. **Evidence discipline:** committed source proves presence at a commit, not execution, correctness or production behavior.
+
+## 5. Current Roblox platform references
+- [Security and cheat mitigation](https://create.roblox.com/docs/scripting/security/security-tactics): client-supplied data must be treated as manipulable; critical logic and validation belong server-side.
+- [Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary): validate remote inputs, permissions and data-store payloads; server should gate client-to-client relays.
+- [Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote): choose RemoteEvents/RemoteFunctions according to one-way/two-way semantics; do not trust client arguments.
+- [Data stores](https://create.roblox.com/docs/cloud-services/data-stores): persistent player data belongs in DataStoreService; Studio access can affect live data, so use a separate test version.
+- [Memory stores](https://create.roblox.com/docs/cloud-services/memory-stores): high-throughput, temporary cross-server coordination is a different problem from durable persistence.
+- [Teleport between places](https://create.roblox.com/docs/projects/teleport): TeleportAsync is server-side; teleport data is visible to clients and must not carry secure currency/inventory.
+- [Matchmaking](https://create.roblox.com/docs/matchmaking): eligible-server filtering and scoring are separate concerns from custom lobby and match state.
+- [Retention analytics](https://create.roblox.com/docs/production/analytics/retention): evaluate D1/D7/D30 using cohorts, not aggregate return counts alone.
+- [Discovery](https://create.roblox.com/docs/discovery): Roblox discovery signals include engagement, retention and monetization; these are platform signals, not guarantees or a shortcut around player value.
+- [Performance optimization](https://create.roblox.com/docs/performance-optimization/improve): high-frequency events and expensive synchronous work require profiling and budgets.
+
+## 6. Workstreams for the next deep-review wave
+| Workstream | Review questions | Required output |
+|---|---|---|
+| Game design and player loop | What is the primary fantasy, moment-to-moment loop, role balance, fairness, win/lose clarity and session arc? | Approved game design map, contradictions and playtest hypotheses |
+| Multiplayer lifecycle | Who owns lobby, transfer, admission, roster, match record, disconnect and shutdown state? | Sequence/state diagrams and fault-injection matrix |
+| Persistence and economy | Are leases fenced, writes serialized, grants durable/idempotent, receipts single-owner and recovery safe? | Data lifecycle contract and failure/retry tests |
+| Gameplay systems | Are inventory, resources, crafting, shelters, threat abilities, combat and escape implemented end-to-end? | Feature matrix linking requirement → code → tests → runtime evidence |
+| Client and accessibility | What client/shared tree, HUD, input, screen-state and accessibility work is actually present? | Screen-state map, device matrix and implementation plan |
+| Maps and content | Are manifests, templates, catalogs, objective markers and authored assets aligned and validated? | Asset/content inventory and map validation gate |
+| Audio/visual production | Which prototype ideas are usable, what budgets/accessibility rules apply, and what assets are actually authored? | Production standards and prototype dispositions |
+| Research and market | Are competitor observations dated, reproducible and separated from private performance data? | Evidence-quality audit and experiment backlog |
+| Operations and release | What analytics, moderation, incident, privacy, rollout, rollback and release gates are required? | Operational readiness checklist |
+
+## 7. Transferability candidates (not yet promoted)
+- Server-side validation and trust boundaries: **Directly reusable** as a general security principle, subject to platform/game-specific implementation.
+- Idempotent transaction and recovery design: **Adaptable pattern**; transaction ownership and persistence APIs differ by game.
+- Explicit lifecycle state machines and dependency composition: **Adaptable pattern**; state vocabulary must fit each game.
+- Ruined Season's two-map setting, threat roles, survival loop, named services and map/objective schemas: **Project-specific case study** or **not transferable without redesign**.
+- Existing audio/UI prototypes: **Project-specific case studies** until isolated dependencies, quality, accessibility, licensing and runtime suitability are reviewed.
+
+No candidate above is automatically accepted as a portfolio standard. Create individual lesson records only after source-level review and evidence capture.
+
+## 8. Important unknowns
+- Current live Roblox experience/place configuration and actual PlaceIds.
+- Whether any code has been manually changed outside the reviewed source snapshot.
+- Full dependency correctness and runtime startup behavior.
+- Current state of every vault research document and its external links.
+- Full project design approval status and unresolved owner decisions.
+- Actual retention, engagement, monetization, performance or player-satisfaction data.
+- Whether local Obsidian has unsynced files, canvases, attachments or settings absent from the Git-tracked tree.
+
+## 9. Evidence and limits
+This audit uses the project README, source tree metadata, selected Lua/Luau modules, existing vault governance/project indexes and official Roblox Creator Hub documentation. It is a static/documentary review only. It does not certify code correctness, platform behavior, test coverage, user metrics or live deployment.
+
+## 10. Next exact actions
+1. Finish importing and validate all 57 Lua/Luau files plus four source metadata files into the canonical vault source folder.
+2. Update the Code Vault authority page and project indexes to point to the vault source folder.
+3. Audit every old project-name reference and classify it as current identity, historical provenance, path/repository compatibility or internal identifier.
+4. Resolve the root/nested snapshot divergence with a documented authority map before deleting, excluding or overwriting anything.
+5. Continue the nine workstreams above, preserving accepted and denied decisions and linking every finding to evidence.
