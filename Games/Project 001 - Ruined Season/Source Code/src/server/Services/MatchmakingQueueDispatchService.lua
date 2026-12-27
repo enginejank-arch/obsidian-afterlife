@@ -82,7 +82,7 @@ function Dispatch:_handleDispatch(message: any)
 			local validLobby, lobbySnapshot, lobbyReason = self._lobbies:ValidateQueueStart(
 				outbox.PartyId,
 				outbox.StartToken,
-				outbox.UserIds
+				pendingUserIds
 			)
 			if not validLobby or lobbySnapshot == nil then error(lobbyReason or "PartyLobbyNoLongerLocked") end
 			if lobbySnapshot.State == "Locked" then
