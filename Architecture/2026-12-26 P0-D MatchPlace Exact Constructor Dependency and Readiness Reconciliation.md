@@ -307,3 +307,10 @@ The following lifecycle principles are owner-approved and supersede the earlier 
 - **OD-018/OD-019:** ShutdownCoordinator is the single shutdown owner, with bounded/configurable drain budgets and unresolved work preserved.
 
 Still open are exact required/optional service lists per map, concrete policy interfaces/version governance, constructor signatures, exact pre-Active reconnect/grace parameters, receipt surfaces per place and numeric operational budgets. These are contract/parameter reconciliation items, not grounds to reverse the approved policy boundaries. No source implementation or verification is implied.
+
+
+## Frozen queue roster handoff source implementation — 27 December 2026
+
+Implemented source now converts a fully arrived queue reservation into the MatchService transfer-complete record shape (`State=Completed`, ordered `RosterUserIds`, `Roster`, and frozen `RoleAssignments`). RoleService validates exactly one map-appropriate Threat and applies the frozen assignments without reselecting the Threat; MatchService consumes them when present. EscapeCoordinator is synchronized as a source module.
+
+This closes the reservation-to-MatchService data/role contract only. MatchPlaceBootstrap still does not construct MatchRuntimeService, MatchService, MapLoader, ObjectiveService, EscapeCoordinator or the complete gameplay graph. RewardPolicy/DisconnectPolicy approvals and runtime map templates remain absent. Any future RosterCompleted consumer must subscribe before MatchArrivalService starts and wait for all PlayerProfileSessionService loads before MatchRuntimeService startup.
