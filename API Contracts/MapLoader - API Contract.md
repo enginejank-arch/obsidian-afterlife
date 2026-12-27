@@ -1,4 +1,4 @@
-AFTERLIFE — MapLoader API Contract
+Ruined Season — MapLoader API Contract
 
 Module: MapLoader.lua
 System: MatchPlace map lifecycle
