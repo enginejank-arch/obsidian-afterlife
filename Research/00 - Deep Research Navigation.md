@@ -41,7 +41,7 @@
 
 ## Idea-bank handling
 
-The corpus contains six distinct 1,000-entry visual/audio prompt and concept banks. Preserve each source bank until item-level comparison proves exact or near-duplicate entries without erasing unique treatments. Similar titles and themes are not enough to merge them. Use the authority map for precedence and the full library index for inventory; do not duplicate bank summaries here.
+The corpus contains six distinct 1,000-entry visual/audio prompt and concept banks. A first normalized text screen extracted all 6,000 entries and compared the three visual banks pairwise and the three audio banks pairwise: zero exact normalized matches and zero entry pairs at or above 0.80 trigram-Jaccard similarity. This is a heuristic screen, not semantic proof; keep all six banks and use the authority map for precedence and the full library index for inventory.
 
 ## Historical research
 
