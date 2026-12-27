@@ -19,6 +19,7 @@ LobbyPolicy.THREAT_COUNT = 1
 
 LobbyPolicy.STATES = table.freeze({
 	Open = true,
+	Queued = true,
 	Locked = true,
 	Transferring = true,
 	Closed = true,
@@ -141,8 +142,26 @@ end
 
 -- Readiness is intentionally explicit. The design vault has not approved a
 -- readiness policy; callers must inject "AllReady" rather than inherit a guess.
-function LobbyPolicy.CanStart(lobby: any, readinessPolicy: string?): (boolean, string?)
+function LobbyPolicy.CanQueue(lobby: any, readinessPolicy: string?): (boolean, string?)
 	if typeof(lobby) ~= "table" or lobby.State ~= "Open" then
+		return false, "LobbyNotOpen"
+	end
+	if readinessPolicy ~= "AllReady" then return false, "ReadinessPolicyRequired" end
+	local count = 0
+	for _, member in pairs(lobby.Members) do
+		count += 1
+		if typeof(member) ~= "table" or member.Ready ~= true then return false, "NotReady" end
+		local player = member.Player
+		if player == nil or player.Parent == nil then return false, "PlayerUnavailable" end
+	end
+	if count < 1 then return false, "NotEnoughPlayers" end
+	if count > lobby.Capacity or count > LobbyPolicy.MAX_PLAYERS then return false, "LobbyOverCapacity" end
+	if lobby.HostUserId == nil or lobby.Members[lobby.HostUserId] == nil then return false, "InvalidHost" end
+	return true, nil
+end
+
+function LobbyPolicy.CanStart(lobby: any, readinessPolicy: string?, allowQueued: boolean?): (boolean, string?)
+	if typeof(lobby) ~= "table" or (lobby.State ~= "Open" and not (allowQueued == true and lobby.State == "Queued")) then
 		return false, "LobbyNotOpen"
 	end
 	if readinessPolicy ~= "AllReady" then
