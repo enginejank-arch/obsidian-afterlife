@@ -1,0 +1,396 @@
+# Root / Nested Mirror Reconciliation Ledger
+
+**Snapshot:** `main` at `2636e25cd056fae8374cdc1436a7d27d259307cb`  
+**Authority:** Obsidian vault root is canonical; nested `obsidian-afterlife/` is a preserved, non-authoritative historical mirror.  
+**Status:** Inventory complete; content-level disposition not complete.  
+**Safety:** No files moved, overwritten, normalized, archived or deleted.
+
+## Verified tree inventory
+
+- Recursive Git tree was complete (`truncated=false`).
+- Nested mirror files: **357**.
+- Nested Markdown: **319**; SVG: **38**; other: **0**.
+- Root-level blob files: **659**.
+- Relative path counterparts found: **357/357**.
+- Missing root counterparts: **0**.
+- Exact raw Git blob matches: **3**.
+- Raw blob differences: **354**.
+
+A raw blob difference is not proof of semantic divergence. It may reflect line endings, BOM, whitespace, metadata or substantive edits. The 354 differing pairs are therefore **unclassified** until normalized comparison and content review are completed. No automatic winner is inferred from timestamps, size or filename.
+
+## Pair inventory
+
+| # | Relative path | Type | Nested bytes | Root bytes | Nested blob | Root blob | Raw status |
+|---:|---|---|---:|---:|---|---|---|
+| 001 | `00 - Vault Home.md` | Markdown | 5278 | 9189 | `b2cb5fecbd77` | `27320c19d0f9` | Raw blob differs; normalize and inspect |
+| 002 | `01 - Project Overview/README - Project Overview.md` | Markdown | 923 | 977 | `7d95030470c3` | `ea6906dba6dd` | Raw blob differs; normalize and inspect |
+| 003 | `01 - Project Overview/Untitled.md` | Markdown | 397 | 392 | `ee0a8385544d` | `b6bba0c60e3c` | Raw blob differs; normalize and inspect |
+| 004 | `02 - Game Design/README - Game Design.md` | Markdown | 1062 | 1055 | `a63d00a7e023` | `96481e93240d` | Raw blob differs; normalize and inspect |
+| 005 | `02 - Game Design/Untitled 1.md` | Markdown | 403 | 398 | `ed030bf5aa5f` | `cf5f50da8468` | Raw blob differs; normalize and inspect |
+| 006 | `02 - Game Design/Untitled.md` | Markdown | 410 | 405 | `34e8e5dd5e87` | `2bcb26dcf07d` | Raw blob differs; normalize and inspect |
+| 007 | `03 - Architecture/README - Architecture.md` | Markdown | 839 | 823 | `aa1468c93441` | `c2a46f5504c4` | Raw blob differs; normalize and inspect |
+| 008 | `03 - Architecture/Untitled 1.md` | Markdown | 315 | 310 | `52289488d7c8` | `8f726e95badf` | Raw blob differs; normalize and inspect |
+| 009 | `03 - Architecture/Untitled.md` | Markdown | 422 | 417 | `b3e12c16f7dd` | `c6b5ec4e94e3` | Raw blob differs; normalize and inspect |
+| 010 | `2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation.md` | Markdown | 25939 | 27840 | `7b2d1127e6b9` | `e4be16a38254` | Raw blob differs; normalize and inspect |
+| 011 | `2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit.md` | Markdown | 24300 | 387 | `a561df62e09a` | `d4452da9e4f1` | Raw blob differs; normalize and inspect |
+| 012 | `AFTERLIFE - Creative Production & Code Index.md` | Markdown | 4021 | 223 | `2048bae751e6` | `b2d5d0fca810` | Raw blob differs; normalize and inspect |
+| 013 | `AFTERLIFE - Portfolio Charter and Multi-Game Operating Model.md` | Markdown | 7252 | 243 | `d7256f581375` | `6f24ae6863a5` | Raw blob differs; normalize and inspect |
+| 014 | `AFTERLIFE - Project Dashboard.md` | Markdown | 12864 | 201 | `5608966a3651` | `6dcc80ca084b` | Raw blob differs; normalize and inspect |
+| 015 | `AFTERLIFE - Repository Review and Continuation Plan 2026-12-26.md` | Markdown | 106273 | 105013 | `a45fe4f4bd7a` | `503452ebd47b` | Raw blob differs; normalize and inspect |
+| 016 | `AFTERLIFE - Unified Knowledge Map.md` | Markdown | 8194 | 197 | `193c39960760` | `eedb9fc16721` | Raw blob differs; normalize and inspect |
+| 017 | `AFTERLIFE - Vault Canonicalization and Document Lifecycle Register.md` | Markdown | 12119 | 378 | `f9ef7a0aaf6d` | `2467a11dbf6c` | Raw blob differs; normalize and inspect |
+| 018 | `API Contracts/AFTERLIFE API Contract Inventory and Reconciliation Ledger.md` | Markdown | 17292 | 365 | `59b4401b05fd` | `3db72d89ee94` | Raw blob differs; normalize and inspect |
+| 019 | `API Contracts/Bootstrap.md` | Markdown | 9959 | 9634 | `4fa1715297c3` | `3006d5f2bbc9` | Raw blob differs; normalize and inspect |
+| 020 | `API Contracts/CombatService and SurvivorStateService - API Contract.md` | Markdown | 12229 | 12026 | `870253a3ce80` | `4aed0f752abf` | Raw blob differs; normalize and inspect |
+| 021 | `API Contracts/CraftingService - API Contract.md` | Markdown | 14548 | 14309 | `2569c8a1aa19` | `653b4e96aaa7` | Raw blob differs; normalize and inspect |
+| 022 | `API Contracts/EconomyService and ReceiptHandler - API Contract.md` | Markdown | 16352 | 16126 | `fafe84bda222` | `6ba87f5e0564` | Raw blob differs; normalize and inspect |
+| 023 | `API Contracts/EscapeCoordinator - API Contract.md` | Markdown | 5232 | 5140 | `95ff5ad2ea2f` | `c0b8e818b9ef` | Raw blob differs; normalize and inspect |
+| 024 | `API Contracts/InventoryService - API Contract.md` | Markdown | 16165 | 15681 | `670bb008d07a` | `b959dee91ea4` | Raw blob differs; normalize and inspect |
+| 025 | `API Contracts/InventoryService Atomic Transactions - Contract Addendum.md` | Markdown | 6688 | 6580 | `afe7fd711151` | `3edfdd4d5f7b` | Raw blob differs; normalize and inspect |
+| 026 | `API Contracts/LobbyPolicy - API Contract.md` | Markdown | 6092 | 5853 | `37669d68b97d` | `a866b473983a` | Raw blob differs; normalize and inspect |
+| 027 | `API Contracts/LobbyService - API Contract.md` | Markdown | 15949 | 15352 | `51a300b49149` | `96c0e5b6c8ca` | Raw blob differs; normalize and inspect |
+| 028 | `API Contracts/MapHazardService - API Contract.md` | Markdown | 1250 | 1233 | `73a7e7df8c00` | `715e59f5272e` | Raw blob differs; normalize and inspect |
+| 029 | `API Contracts/MapLoader - API Contract.md` | Markdown | 11177 | 10856 | `66039ef9ac1e` | `f6ed8312e0f0` | Raw blob differs; normalize and inspect |
+| 030 | `API Contracts/MapManifestCompiler and Catalog Registry - API Contract.md` | Markdown | 14424 | 14130 | `33edb11667ab` | `cb9ba3fbd503` | Raw blob differs; normalize and inspect |
+| 031 | `API Contracts/MapVoteService - API Contract.md` | Markdown | 8767 | 8570 | `a9701f79f2c4` | `b575283c0141` | Raw blob differs; normalize and inspect |
+| 032 | `API Contracts/Match Client and Remote Protocol - API Contract.md` | Markdown | 4880 | 4802 | `f345842b1271` | `b09411fe19b3` | Raw blob differs; normalize and inspect |
+| 033 | `API Contracts/Match Outcome Policies - API Contract.md` | Markdown | 2691 | 2665 | `e68dc0fa55be` | `978e9fb48ab1` | Raw blob differs; normalize and inspect |
+| 034 | `API Contracts/MatchArrivalService - API Contract.md` | Markdown | 16218 | 15818 | `8deba561a246` | `313f9ac9c8ee` | Raw blob differs; normalize and inspect |
+| 035 | `API Contracts/MatchBackend - API Contract..md` | Markdown | 262 | 258 | `cda5d11f028d` | `98b0366c1e05` | Raw blob differs; normalize and inspect |
+| 036 | `API Contracts/MatchBackend - API Contract.md` | Markdown | 24623 | 24032 | `b2f5eb400fba` | `a093d708170f` | Raw blob differs; normalize and inspect |
+| 037 | `API Contracts/MatchCoordinator - API Contract.md` | Markdown | 17553 | 16987 | `f59f38a7c64b` | `ff429f932eed` | Raw blob differs; normalize and inspect |
+| 038 | `API Contracts/MatchPlaceBootstrap.md` | Markdown | 30011 | 29517 | `43c31ded7c06` | `edf06af9b0d1` | Raw blob differs; normalize and inspect |
+| 039 | `API Contracts/MatchRecordRepository - API Contract.md` | Markdown | 21435 | 21009 | `93ea8cd5f01e` | `7e3bec668433` | Raw blob differs; normalize and inspect |
+| 040 | `API Contracts/MatchResults and ReturnToHub - API Contract.md` | Markdown | 19421 | 19136 | `858c008cd689` | `ecbb1ab28ba3` | Raw blob differs; normalize and inspect |
+| 041 | `API Contracts/MatchResultsRepository - API Contract.md` | Markdown | 10715 | 10457 | `a477604d3000` | `94eb484ef2f7` | Raw blob differs; normalize and inspect |
+| 042 | `API Contracts/MatchRuntimeService - API Contract.md` | Markdown | 10082 | 9929 | `7c860ace66c5` | `e62acbf69b7b` | Raw blob differs; normalize and inspect |
+| 043 | `API Contracts/MatchService - API Contract..md` | Markdown | 262 | 258 | `fb1963c5dd36` | `7bb91d8cef80` | Raw blob differs; normalize and inspect |
+| 044 | `API Contracts/MatchService - API Contract.md` | Markdown | 22291 | 21707 | `9a295bd28f72` | `0ff53b212bb5` | Raw blob differs; normalize and inspect |
+| 045 | `API Contracts/MultiplayerConfig - API Contract.md` | Markdown | 8629 | 8279 | `38fa0fd9231d` | `aefd3df26a60` | Raw blob differs; normalize and inspect |
+| 046 | `API Contracts/ObjectiveService - API Contract..md` | Markdown | 270 | 266 | `8798fb4f6676` | `15f4a13c86a7` | Raw blob differs; normalize and inspect |
+| 047 | `API Contracts/ObjectiveService - API Contract.md` | Markdown | 21991 | 21430 | `2f09fa7f2f56` | `908ea33b7a2f` | Raw blob differs; normalize and inspect |
+| 048 | `API Contracts/PingService - API Contract.md` | Markdown | 6097 | 5947 | `41728edb15f7` | `9a02efb125d7` | Raw blob differs; normalize and inspect |
+| 049 | `API Contracts/PlayerDataService - API Contract.md` | Markdown | 25095 | 24773 | `8eac5c64112c` | `58dd7222ef5b` | Raw blob differs; normalize and inspect |
+| 050 | `API Contracts/PlayerProfileSessionService - API Contract.md` | Markdown | 10199 | 10016 | `3e406afa05eb` | `6ed3a465fa3c` | Raw blob differs; normalize and inspect |
+| 051 | `API Contracts/README - API Contracts.md` | Markdown | 5481 | 5446 | `95fdfe8ff59c` | `edd58a2f7ef3` | Raw blob differs; normalize and inspect |
+| 052 | `API Contracts/ResourceService - API Contract.md` | Markdown | 10623 | 10457 | `e5437f400e56` | `c62e7868d666` | Raw blob differs; normalize and inspect |
+| 053 | `API Contracts/ReturnArrivalService - API Contract.md` | Markdown | 4931 | 4832 | `c889e9df1365` | `01aa36e59ba6` | Raw blob differs; normalize and inspect |
+| 054 | `API Contracts/ReturnTransferBackend - API Contract.md` | Markdown | 5764 | 5650 | `4ae1f739aa4b` | `1061fdccec09` | Raw blob differs; normalize and inspect |
+| 055 | `API Contracts/RewardOutboxRepository and Dispatcher - API Contract.md` | Markdown | 9650 | 9484 | `e7e460b5fd0f` | `3d618fdec707` | Raw blob differs; normalize and inspect |
+| 056 | `API Contracts/RewardService - API Contract.md` | Markdown | 19794 | 19545 | `0f2568d1ee21` | `62b126a3cd8a` | Raw blob differs; normalize and inspect |
+| 057 | `API Contracts/RoleHistoryStore - API Contract.md` | Markdown | 8673 | 8487 | `f757b1051001` | `e884b0eac99e` | Raw blob differs; normalize and inspect |
+| 058 | `API Contracts/RoleService - API Contract..md` | Markdown | 260 | 256 | `318332cd4d84` | `ba0acc6a352f` | Raw blob differs; normalize and inspect |
+| 059 | `API Contracts/RoleService - API Contract.md` | Markdown | 9116 | 8754 | `e2d4a7a300c1` | `dc9361af1dce` | Raw blob differs; normalize and inspect |
+| 060 | `API Contracts/ShelterService - API Contract.md` | Markdown | 18917 | 18643 | `a5ee36e0692c` | `490ab834e7e7` | Raw blob differs; normalize and inspect |
+| 061 | `API Contracts/ShutdownCoordinator - API Contract.md` | Markdown | 9077 | 8906 | `5d303d430a04` | `523368bbe0e6` | Raw blob differs; normalize and inspect |
+| 062 | `API Contracts/ThreatService - API Contract.md` | Markdown | 16989 | 16726 | `c77fd023b13d` | `a44479d53a9c` | Raw blob differs; normalize and inspect |
+| 063 | `API Contracts/TrustedInteractionAdapter - API Contract.md` | Markdown | 5393 | 5324 | `ab09b8617fdd` | `999edc8b64b4` | Raw blob differs; normalize and inspect |
+| 064 | `API Contracts/WaitingRoomServer - API Contract.md` | Markdown | 13396 | 12900 | `97d3e2866979` | `da6abe02fef8` | Raw blob differs; normalize and inspect |
+| 065 | `Always follow this rule no matter what.md` | Markdown | 8924 | 13924 | `a04fcaf1f714` | `a6420d4f3638` | Raw blob differs; normalize and inspect |
+| 066 | `Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register.md` | Markdown | 15005 | 400 | `60e4de76dbdf` | `6478afc5310c` | Raw blob differs; normalize and inspect |
+| 067 | `Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register.md` | Markdown | 25524 | 372 | `bf0059b62bd4` | `b4acd1b525c9` | Raw blob differs; normalize and inspect |
+| 068 | `Architecture/2026-12-26 AFTERLIFE Static Source and Contract Reconciliation.md` | Markdown | 12400 | 365 | `d8501007ef57` | `9b51c29e7674` | Raw blob differs; normalize and inspect |
+| 069 | `Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction Reconciliation.md` | Markdown | 11869 | 11725 | `ca8deeaafbff` | `499d1afd7c8b` | Raw blob differs; normalize and inspect |
+| 070 | `Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation.md` | Markdown | 11776 | 11606 | `633394a42f8f` | `25a2082be346` | Raw blob differs; normalize and inspect |
+| 071 | `Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecycle Reconciliation.md` | Markdown | 14755 | 14544 | `f108159a1831` | `8d70c0dec951` | Raw blob differs; normalize and inspect |
+| 072 | `Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation.md` | Markdown | 21348 | 21070 | `9f3109183ad1` | `ab518dd14c60` | Raw blob differs; normalize and inspect |
+| 073 | `Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation.md` | Markdown | 13688 | 13462 | `7034a0a3fcbc` | `ce219587d02d` | Raw blob differs; normalize and inspect |
+| 074 | `Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation.md` | Markdown | 18631 | 18330 | `58b32380b029` | `a6f0258e52d5` | Raw blob differs; normalize and inspect |
+| 075 | `Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation.md` | Markdown | 19549 | 19255 | `3199ed225411` | `0352678e4453` | Raw blob differs; normalize and inspect |
+| 076 | `Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation.md` | Markdown | 6210 | 6111 | `8e4ac352db78` | `7094863798f5` | Raw blob differs; normalize and inspect |
+| 077 | `Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation.md` | Markdown | 16243 | 16012 | `ab63a726b3f6` | `44ebac3c165c` | Raw blob differs; normalize and inspect |
+| 078 | `Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation.md` | Markdown | 20596 | 20300 | `f2b4679145e2` | `f27e0e9792e5` | Raw blob differs; normalize and inspect |
+| 079 | `Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation.md` | Markdown | 13832 | 13571 | `d01fef38526d` | `53ce6ab0c96b` | Raw blob differs; normalize and inspect |
+| 080 | `Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation.md` | Markdown | 18228 | 17979 | `c429ab951a46` | `a6634ed32e88` | Raw blob differs; normalize and inspect |
+| 081 | `Architecture/2026-12-26 P0-F Lobby Configuration Map Vote and MapLoader Source Drift Audit.md` | Markdown | 10882 | 10762 | `a90aad6859af` | `09b4f313eccb` | Raw blob differs; normalize and inspect |
+| 082 | `Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect Source Drift Audit.md` | Markdown | 9931 | 9822 | `c1ccedb7ede1` | `f18c5bbb8e22` | Raw blob differs; normalize and inspect |
+| 083 | `Architecture/2026-12-26 P0-H Lobby Membership and Cross-Server Transfer Recovery Source Drift Audit.md` | Markdown | 14093 | 14078 | `96e78744254c` | `b5074ce73007` | Raw blob differs; normalize and inspect |
+| 084 | `Architecture/2026-12-26 P0-I MatchPlace Bootstrap Event Wiring and Gameplay Admission Composition Audit.md` | Markdown | 7989 | 7888 | `fa6a092f9bc7` | `644d76dc8eca` | Raw blob differs; normalize and inspect |
+| 085 | `Architecture/2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit.md` | Markdown | 17685 | 21571 | `a13d022797a6` | `07ad10a64de9` | Raw blob differs; normalize and inspect |
+| 086 | `Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle.md` | Markdown | 10087 | 9983 | `1776be001232` | `b6d80b5569f8` | Raw blob differs; normalize and inspect |
+| 087 | `Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation.md` | Markdown | 11970 | 11719 | `e76eab5eb39d` | `051a2f477aca` | Raw blob differs; normalize and inspect |
+| 088 | `Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation.md` | Markdown | 12089 | 11899 | `56f5640bbef3` | `ab46418ff688` | Raw blob differs; normalize and inspect |
+| 089 | `Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk.md` | Markdown | 12299 | 12080 | `38c3e30fce7e` | `4219221e8be9` | Raw blob differs; normalize and inspect |
+| 090 | `Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation.md` | Markdown | 17118 | 16870 | `bd33416991df` | `096fa7bd88f9` | Raw blob differs; normalize and inspect |
+| 091 | `Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations Reconciliation.md` | Markdown | 13783 | 17796 | `b9e91e85a7b9` | `86f558319923` | Raw blob differs; normalize and inspect |
+| 092 | `Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation.md` | Markdown | 12025 | 11814 | `2c7f682c28d1` | `dd681336b2a8` | Raw blob differs; normalize and inspect |
+| 093 | `Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production Matrix.md` | Markdown | 10616 | 10474 | `8d496070eec7` | `9153ec6e4189` | Raw blob differs; normalize and inspect |
+| 094 | `Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation.md` | Markdown | 11277 | 11082 | `82c1a0f68d65` | `45b0a7a1015b` | Raw blob differs; normalize and inspect |
+| 095 | `Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation.md` | Markdown | 1361 | 1350 | `31ad1ffd50f7` | `fd15c5683691` | Raw blob differs; normalize and inspect |
+| 096 | `Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register.md` | Markdown | 13145 | 376 | `4b869b19a1bd` | `71eed070dec6` | Raw blob differs; normalize and inspect |
+| 097 | `Architecture/AFTERLIFE Client Experience Architecture and Accessibility Handoff.md` | Markdown | 4889 | 373 | `3c80511bdbd8` | `7671a5f3d948` | Raw blob differs; normalize and inspect |
+| 098 | `Architecture/AFTERLIFE Combat State Individual Escape and Match Outcome Handoff.md` | Markdown | 1851 | 373 | `7100ba559c62` | `bdf4dc79f833` | Raw blob differs; normalize and inspect |
+| 099 | `Architecture/AFTERLIFE Cross-Repository Current State and V1 Design Handoff.md` | Markdown | 9226 | 365 | `346da2fbcdef` | `3b54a3c57f1c` | Raw blob differs; normalize and inspect |
+| 100 | `Architecture/AFTERLIFE December 26 Source Re-Audit and V1 Design Handoff.md` | Markdown | 6522 | 359 | `2efebc475ccd` | `189631bf6ef0` | Raw blob differs; normalize and inspect |
+| 101 | `Architecture/AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handoff.md` | Markdown | 3552 | 387 | `290c50c3734f` | `ddf137dcf899` | Raw blob differs; normalize and inspect |
+| 102 | `Architecture/AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff.md` | Markdown | 2622 | 365 | `108a827f0e5f` | `4dcca9ad4cce` | Raw blob differs; normalize and inspect |
+| 103 | `Architecture/AFTERLIFE MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff.md` | Markdown | 6082 | 423 | `7e0f687a4e8a` | `d4dd380ba5ef` | Raw blob differs; normalize and inspect |
+| 104 | `Architecture/AFTERLIFE Monetization Analytics Privacy and Operations Handoff.md` | Markdown | 3191 | 367 | `a7a2d58e7a59` | `f3d5c777a54c` | Raw blob differs; normalize and inspect |
+| 105 | `Architecture/AFTERLIFE Objective Interaction Adapter and Map Graph Design Handoff.md` | Markdown | 2831 | 377 | `8d2658cd65fe` | `2c24834b36c6` | Raw blob differs; normalize and inspect |
+| 106 | `Architecture/AFTERLIFE Resource Crafting Shelter Transaction Handoff.md` | Markdown | 2012 | 351 | `900a44282ef5` | `b3c3258b16ce` | Raw blob differs; normalize and inspect |
+| 107 | `Architecture/AFTERLIFE Semantic Authority and Contradiction Audit.md` | Markdown | 35698 | 371 | `65f39dd1f75e` | `9b67b9a572f4` | Raw blob differs; normalize and inspect |
+| 108 | `Architecture/AFTERLIFE Threat Ability Catalog and Counterplay Handoff.md` | Markdown | 1481 | 353 | `6feb4086c0cb` | `90a1f6f930d6` | Raw blob differs; normalize and inspect |
+| 109 | `Architecture/AFTERLIFE Vault-Wide Review Workboard.md` | Markdown | 14626 | 348 | `af8a097f5581` | `a0b8a04a3ac9` | Raw blob differs; normalize and inspect |
+| 110 | `Architecture/Design Reconciliation and Owner Decisions.md` | Markdown | 6272 | 6182 | `b8f31f461546` | `577ac22c9f06` | Raw blob differs; normalize and inspect |
+| 111 | `Architecture/Disconnected Reward Outbox and Profile Reconciliation Design.md` | Markdown | 13228 | 13044 | `0251a06479b0` | `8cadcaadb5e4` | Raw blob differs; normalize and inspect |
+| 112 | `Architecture/Gameplay Transaction Ownership and Idempotency Design.md` | Markdown | 14023 | 13816 | `b6fef06f483b` | `ef6d9bf10f5e` | Raw blob differs; normalize and inspect |
+| 113 | `Architecture/Inventory, Progression and Economy Ownership Reconciliation.md` | Markdown | 18960 | 18720 | `001ff844ac47` | `9429a70b43f9` | Raw blob differs; normalize and inspect |
+| 114 | `Architecture/Map Manifest and Objective Graph Design.md` | Markdown | 24144 | 23779 | `85d2c9c040da` | `2d30f6623a8b` | Raw blob differs; normalize and inspect |
+| 115 | `Architecture/Match Gameplay Integration and Readiness Contract.md` | Markdown | 20721 | 20455 | `eeef93435b90` | `52a974c9f28b` | Raw blob differs; normalize and inspect |
+| 116 | `Architecture/MatchPlace Composition and Lifecycle Design.md` | Markdown | 24125 | 23798 | `ab77b7df292d` | `9b54669a11b9` | Raw blob differs; normalize and inspect |
+| 117 | `Architecture/Profile Lease Fencing Ordered Persistence and Shutdown Design.md` | Markdown | 12575 | 12401 | `d3e626c67aa3` | `fa4ff14b98b6` | Raw blob differs; normalize and inspect |
+| 118 | `Architecture/README - Architecture.md` | Markdown | 7386 | 7479 | `7fc6744e7db4` | `a8bf4cd64e63` | Raw blob differs; normalize and inspect |
+| 119 | `Architecture/Roblox Platform Services and Production Architecture.md` | Markdown | 17325 | 17018 | `d8a935cb90e4` | `653a6d75863e` | Raw blob differs; normalize and inspect |
+| 120 | `Art/AFTERLIFE 3D Model Asset Catalog and Build Specifications.md` | Markdown | 14371 | 353 | `827fb54c0c47` | `805024596b67` | Raw blob differs; normalize and inspect |
+| 121 | `Art/AFTERLIFE Shared Material Surface and Damage-State Library.md` | Markdown | 16432 | 16194 | `0a1b04b01bb9` | `76c161b2c7d8` | Raw blob differs; normalize and inspect |
+| 122 | `Art/AFTERLIFE Wave A Individual Model Design Sheets.md` | Markdown | 18178 | 333 | `9e8105bbd1d2` | `a0070edc41f6` | Raw blob differs; normalize and inspect |
+| 123 | `Art/AFTERLIFE Wave B Supporting Model Design Sheets.md` | Markdown | 16533 | 333 | `86a441077d89` | `3871041d83df` | Raw blob differs; normalize and inspect |
+| 124 | `Art/README - Art and Models.md` | Markdown | 2278 | 2270 | `6deb87847b6e` | `1723707cab29` | Raw blob differs; normalize and inspect |
+| 125 | `Audio/AFTERLIFE Audio Controller Prototype Review.md` | Markdown | 3524 | 327 | `0e508ca56404` | `83a8a444f0f0` | Raw blob differs; normalize and inspect |
+| 126 | `Audio/README - Audio Design.md` | Markdown | 2151 | 2145 | `1f41c8148d08` | `7a5b265151ac` | Raw blob differs; normalize and inspect |
+| 127 | `Code/Audio/README - Audio Code.md` | Markdown | 691 | 708 | `9b3ca7ec44b1` | `9f0390f2be75` | Raw blob differs; normalize and inspect |
+| 128 | `Code/Client/Animation/README - Client Animation Code.md` | Markdown | 1111 | 1193 | `86add2494ce2` | `f3bc087843c4` | Raw blob differs; normalize and inspect |
+| 129 | `Code/Client/HUD/README - HUD Code.md` | Markdown | 1165 | 1324 | `30a39ebee758` | `8ef74b11fea0` | Raw blob differs; normalize and inspect |
+| 130 | `Code/Client/README - Client Code.md` | Markdown | 654 | 758 | `664ae45f6455` | `08668186eaa1` | Raw blob differs; normalize and inspect |
+| 131 | `Code/Client/UI/README - UI Code.md` | Markdown | 685 | 775 | `55efd58b1848` | `5c519f270b35` | Raw blob differs; normalize and inspect |
+| 132 | `Code/README - Code Vault.md` | Markdown | 1258 | 1661 | `06fedac9f478` | `cccb6da6e781` | Raw blob differs; normalize and inspect |
+| 133 | `Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map.md` | Markdown | 3970 | 365 | `e4f3087798b5` | `04e4ffe78f08` | Raw blob differs; normalize and inspect |
+| 134 | `Design/Client/AFTERLIFE HUD Concepts - Field Intelligence and Moment-to-Moment Clarity.md` | Markdown | 15092 | 393 | `9f7ff94ef776` | `552e51435c27` | Raw blob differs; normalize and inspect |
+| 135 | `Design/Client/AFTERLIFE HUD Concepts - Inventory and Interaction Clarity.md` | Markdown | 9103 | 365 | `2cc2e1cc0303` | `0f020c3cfaf7` | Raw blob differs; normalize and inspect |
+| 136 | `Design/Client/AFTERLIFE HUD Concepts - Match Closure and Session Continuity.md` | Markdown | 9414 | 371 | `89e55608c274` | `76ccafe22f14` | Raw blob differs; normalize and inspect |
+| 137 | `Design/Client/AFTERLIFE HUD Concepts - Spatial Awareness and Decision Support.md` | Markdown | 8081 | 375 | `aa90bc83ebe4` | `6ad66693e103` | Raw blob differs; normalize and inspect |
+| 138 | `Design/Client/AFTERLIFE HUD Concepts - Survival Rhythm and Environmental Feedback.md` | Markdown | 7904 | 383 | `ee27d5a4e747` | `eb255b5095a4` | Raw blob differs; normalize and inspect |
+| 139 | `Design/Client/AFTERLIFE HUD Concepts - Tactical Readability and Team Flow.md` | Markdown | 14883 | 367 | `a6142b83287d` | `952635e1de30` | Raw blob differs; normalize and inspect |
+| 140 | `Design/Client/AFTERLIFE HUD Design System and Screen Concepts.md` | Markdown | 17791 | 343 | `ba209e3d02f3` | `2e226a51e4cb` | Raw blob differs; normalize and inspect |
+| 141 | `Design/Client/AFTERLIFE HUD Screen Concepts Expansion.md` | Markdown | 13683 | 327 | `a25e0e1e773c` | `6dcc74930c19` | Raw blob differs; normalize and inspect |
+| 142 | `Design/Client/AFTERLIFE UI Design System and Screen Concepts.md` | Markdown | 22634 | 341 | `fdc7d391485c` | `4baf7bd26986` | Raw blob differs; normalize and inspect |
+| 143 | `Design/Client/Implementation/AFTERLIFEClientUI/README.md` | Markdown | 639 | 632 | `8e571a4f38b1` | `61ae02c61927` | Raw blob differs; normalize and inspect |
+| 144 | `Design/Client/README - Client Experience.md` | Markdown | 3046 | 3074 | `9709da7375e5` | `fdb69cd7d2c0` | Raw blob differs; normalize and inspect |
+| 145 | `Design/HUD System Design.md` | Markdown | 20566 | 20256 | `dd0634e11eb9` | `7aba53b5c529` | Raw blob differs; normalize and inspect |
+| 146 | `Games/Project 001 - AFTERLIFE/Adopted Shared Systems.md` | Markdown | 3500 | 217 | `b3c296f4ed27` | `fadf110c6d70` | Raw blob differs; normalize and inspect |
+| 147 | `Games/Project 001 - AFTERLIFE/Decisions and Risks.md` | Markdown | 4243 | 208 | `50b0c7a30296` | `67f6824e60c2` | Raw blob differs; normalize and inspect |
+| 148 | `Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0.md` | Markdown | 5234 | 5077 | `cbb69fcfda20` | `bb025985b826` | Raw blob differs; normalize and inspect |
+| 149 | `Games/Project 001 - AFTERLIFE/Legacy/Asymmetric Multiplayer Mechanics and Technical Architecture v1.0.md` | Markdown | 25189 | 24495 | `379e30074a9c` | `f6d1381d596b` | Raw blob differs; normalize and inspect |
+| 150 | `Games/Project 001 - AFTERLIFE/Legacy/Initial Game Design Specification v1.0.md` | Markdown | 8378 | 8123 | `637cff349087` | `33f5b1776af8` | Raw blob differs; normalize and inspect |
+| 151 | `Games/Project 001 - AFTERLIFE/Legacy/Multiplayer Foundation Architecture v1.1.md` | Markdown | 8855 | 8647 | `9c19f93d0a51` | `962dd707c644` | Raw blob differs; normalize and inspect |
+| 152 | `Games/Project 001 - AFTERLIFE/Legacy/Project 001 - Early Project Overview.md` | Markdown | 2896 | 2805 | `66cc866a9f86` | `0a85c046d3af` | Raw blob differs; normalize and inspect |
+| 153 | `Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents.md` | Markdown | 1431 | 1414 | `e12f9b1828de` | `01738460dc58` | Raw blob differs; normalize and inspect |
+| 154 | `Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index.md` | Markdown | 2615 | 394 | `62a3de15cffd` | `b2ebe9d4b4bf` | Raw blob differs; normalize and inspect |
+| 155 | `Games/Project 001 - AFTERLIFE/README - Project 001.md` | Markdown | 3213 | 453 | `e7859bd4994e` | `d2ef060cf6bd` | Raw blob differs; normalize and inspect |
+| 156 | `Games/README - Game Portfolio.md` | Markdown | 1576 | 1963 | `122ef8c7d780` | `532e08a9051e` | Raw blob differs; normalize and inspect |
+| 157 | `Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs.md` | Markdown | 7763 | 384 | `1572e0241c00` | `454ef90165d2` | Raw blob differs; normalize and inspect |
+| 158 | `Products/AFTERLIFE Product Authority and Asset Lifecycle Map.md` | Markdown | 7403 | 346 | `79d3273e397c` | `67d09f065df6` | Raw blob differs; normalize and inspect |
+| 159 | `Products/AFTERLIFE Productization Addendum - Top Visual Audio Candidates.md` | Markdown | 6528 | 370 | `038c4ae303a8` | `7fa598db83ed` | Raw blob differs; normalize and inspect |
+| 160 | `Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist.md` | Markdown | 24041 | 388 | `f3217d07f586` | `33d7b67e9ba9` | Raw blob differs; normalize and inspect |
+| 161 | `Products/AFTERLIFE Visual and Audio Product Portfolio.md` | Markdown | 17476 | 332 | `abfd816ff15b` | `14b9b870851b` | Raw blob differs; normalize and inspect |
+| 162 | `Products/AFTERLIFE Visual and Audio Product Specification Pack.md` | Markdown | 34339 | 350 | `2d4a5ae2c77b` | `8466c40d673a` | Raw blob differs; normalize and inspect |
+| 163 | `Products/AFTERLIFE Visual and Audio Product Specifications.md` | Markdown | 17918 | 342 | `166d810c7cac` | `1e6d0f38bb69` | Raw blob differs; normalize and inspect |
+| 164 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Character Model Generation Batch 004.md` | Markdown | 10743 | 386 | `a28be0fb33a5` | `617ea220091f` | Raw blob differs; normalize and inspect |
+| 165 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Door Gate Hatch, Map Edge Silhouette and Survivor Identity Prop Model Batch 012.md` | Markdown | 22157 | 472 | `93a5d1348308` | `b0ebbde9556e` | Raw blob differs; normalize and inspect |
+| 166 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environment Landmark Model Generation Batch 005.md` | Markdown | 11232 | 408 | `20ac3590b7cb` | `16797c40a4ec` | Raw blob differs; normalize and inspect |
+| 167 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Hazard and Threat Effect Model Generation Batch 008.md` | Markdown | 18716 | 444 | `1ec728d7e90d` | `3cc106c540a5` | Raw blob differs; normalize and inspect |
+| 168 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Storytelling Route Framing and Interaction Affordance Model Generation Batch 009.md` | Markdown | 17797 | 502 | `7929a8bdf592` | `022a34378c3f` | Raw blob differs; normalize and inspect |
+| 169 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Civic and Commercial Frontage Model Batch 021.md` | Markdown | 12411 | 438 | `cf7a63cc6b4c` | `fed326680a39` | Raw blob differs; normalize and inspect |
+| 170 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Emergency Infrastructure and Evacuation Route Model Batch 013.md` | Markdown | 16190 | 470 | `c848a535b969` | `7b188c5fd501` | Raw blob differs; normalize and inspect |
+| 171 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Flooded Residential Shells and Domestic Salvage Model Batch 019.md` | Markdown | 13584 | 474 | `8726733382ac` | `ff47295b3a11` | Raw blob differs; normalize and inspect |
+| 172 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Floodwater Surface and Shoreline Transition Model Batch 020.md` | Markdown | 14708 | 466 | `df4acda3290c` | `44f92cedb8ac` | Raw blob differs; normalize and inspect |
+| 173 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Forgotten Valley Mountain Evacuation Vista Terrain and Skyline Model Batch 016.md` | Markdown | 10747 | 470 | `0ea2715316c8` | `dec2f5f2b952` | Raw blob differs; normalize and inspect |
+| 174 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Extraction Preparation Equipment Model Batch 017.md` | Markdown | 15881 | 438 | `29d8b1acebca` | `9c39841d296f` | Raw blob differs; normalize and inspect |
+| 175 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Research Evidence Artifact and Sample Presentation Model Batch 018.md` | Markdown | 13413 | 474 | `ea6a4ae5129c` | `f496e65b31e2` | Raw blob differs; normalize and inspect |
+| 176 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Underground Facility Structural and Utility Model Batch 015.md` | Markdown | 12991 | 460 | `3bfeeb4931dc` | `bc9da52be528` | Raw blob differs; normalize and inspect |
+| 177 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Hollow Forest Understory Flora and Forest Floor Model Batch 014.md` | Markdown | 12280 | 440 | `a004be585abd` | `d68ef63433ab` | Raw blob differs; normalize and inspect |
+| 178 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Interior Modular Prop and Hardware Model Generation Batch 010.md` | Markdown | 19941 | 436 | `1061e8fd75e9` | `974b6274e155` | Raw blob differs; normalize and inspect |
+| 179 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Ranger Station and Research Outpost Interior Dressing Model Batch 020.md` | Markdown | 13413 | 452 | `5feeabb9b419` | `ee5f4b8d3c40` | Raw blob differs; normalize and inspect |
+| 180 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Resource Crafting and Survivor Equipment Model Generation Batch 007.md` | Markdown | 19331 | 448 | `f7b7342a3448` | `5e504d9545a7` | Raw blob differs; normalize and inspect |
+| 181 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Shared Door Gate and Hatch Component Model Batch 022.md` | Markdown | 16565 | 418 | `0e878c725c38` | `06f6977019f2` | Raw blob differs; normalize and inspect |
+| 182 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Shelter and Objective Prop Model Generation Batch 006.md` | Markdown | 16391 | 420 | `246c095953ef` | `59f4ba7c1372` | Raw blob differs; normalize and inspect |
+| 183 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Surface Decal Atlas, Aging Variants and Character Material Readability Batch 011.md` | Markdown | 21366 | 474 | `65b9154d74f4` | `c73fbb0d7a9d` | Raw blob differs; normalize and inspect |
+| 184 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Survivor Personal Keepsake and Identity Dressing Model Batch 021.md` | Markdown | 10377 | 442 | `7b5d9320d9ab` | `3edd2a40d2a4` | Raw blob differs; normalize and inspect |
+| 185 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 003.md` | Markdown | 9604 | 360 | `e90b16a534bb` | `33ffbbc0d5e8` | Raw blob differs; normalize and inspect |
+| 186 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 004.md` | Markdown | 12732 | 360 | `08a9d831f291` | `11cda216fa13` | Raw blob differs; normalize and inspect |
+| 187 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 005.md` | Markdown | 11954 | 360 | `004947644fd7` | `964186c51865` | Raw blob differs; normalize and inspect |
+| 188 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 006.md` | Markdown | 11658 | 360 | `fc82db67da1c` | `ae38bc8178ae` | Raw blob differs; normalize and inspect |
+| 189 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 007.md` | Markdown | 11847 | 360 | `47e75aa6502c` | `ba97867304d1` | Raw blob differs; normalize and inspect |
+| 190 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 008.md` | Markdown | 12463 | 360 | `99bf92aca86b` | `fdad94c48f19` | Raw blob differs; normalize and inspect |
+| 191 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 009.md` | Markdown | 11533 | 360 | `844a405d7a3d` | `cef769e050a9` | Raw blob differs; normalize and inspect |
+| 192 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 010.md` | Markdown | 11731 | 360 | `4aa4083b3382` | `948dd48b65db` | Raw blob differs; normalize and inspect |
+| 193 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 011.md` | Markdown | 11992 | 360 | `85967b150ac0` | `0939517edfde` | Raw blob differs; normalize and inspect |
+| 194 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 012.md` | Markdown | 11657 | 360 | `8b4eb5fa63bf` | `7aba6cb40f82` | Raw blob differs; normalize and inspect |
+| 195 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 013 - Interior Access and Survivor Identity.md` | Markdown | 10178 | 440 | `50b4e3ea59b5` | `78755d4ce856` | Raw blob differs; normalize and inspect |
+| 196 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 013.md` | Markdown | 16536 | 360 | `d8052d799fb0` | `20958e495182` | Raw blob differs; normalize and inspect |
+| 197 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 014.md` | Markdown | 16231 | 360 | `eaff59430c6b` | `a5cfc85399f5` | Raw blob differs; normalize and inspect |
+| 198 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 015.md` | Markdown | 16501 | 360 | `71849066baa1` | `e072172a39d0` | Raw blob differs; normalize and inspect |
+| 199 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Core Threat Readability and Warden Silhouette Asset Pack Batch 017.md` | Markdown | 16183 | 440 | `f611a781c98d` | `e183a2b0a07b` | Raw blob differs; normalize and inspect |
+| 200 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Cross-Modal Critical Cue Asset Kit Batch 018.md` | Markdown | 15410 | 396 | `14248dfa71c7` | `8dcb4e4e1bd6` | Raw blob differs; normalize and inspect |
+| 201 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Surface-Aware Footstep and Environmental Foley Audio Batch 024.md` | Markdown | 14833 | 432 | `00bc8f090a00` | `a8ce998a8cda` | Raw blob differs; normalize and inspect |
+| 202 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Warm Shelter and Cold Exterior Lighting Asset Batch 023.md` | Markdown | 15147 | 418 | `1031d906a9b0` | `d4ece7d1e8dc` | Raw blob differs; normalize and inspect |
+| 203 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Weather Phase Visual Transition Asset Batch 022.md` | Markdown | 15088 | 402 | `1d2c185bf530` | `355059ab325c` | Raw blob differs; normalize and inspect |
+| 204 | `Products/Generated Asset Packs/2026-12-26 Asset Pack 001 - Core Readability and Identity.md` | Markdown | 12221 | 11942 | `f4dafa29cc05` | `c6bf31a6e5c8` | Raw blob differs; normalize and inspect |
+| 205 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 001 - Gameplay Readability.md` | Markdown | 2687 | 2653 | `e535600d63f0` | `a316c71b9b4e` | Raw blob differs; normalize and inspect |
+| 206 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 002 - Interaction and Escape.md` | Markdown | 2213 | 2183 | `34312b8457c7` | `2ffebe04bfca` | Raw blob differs; normalize and inspect |
+| 207 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 003 - Cooperative and Shelter Motion.md` | Markdown | 2290 | 2260 | `25d5f03f9519` | `5cc97d638d2d` | Raw blob differs; normalize and inspect |
+| 208 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 004 - Traversal and Warden.md` | Markdown | 1729 | 1700 | `04743f160442` | `641562d9cf64` | Raw blob differs; normalize and inspect |
+| 209 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 005 - Combat and Match Presentation.md` | Markdown | 1925 | 1898 | `10d6da98d447` | `695e100bf529` | Raw blob differs; normalize and inspect |
+| 210 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 006 - Aftermath and Ambient World.md` | Markdown | 1883 | 1854 | `d65b7ea79a9b` | `19f50f0e0933` | Raw blob differs; normalize and inspect |
+| 211 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Cooperative and Traversal.md` | Markdown | 2611 | 2570 | `b27bf117d921` | `cb3da268dc4c` | Raw blob differs; normalize and inspect |
+| 212 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Lobby Idles and Social Poses.md` | Markdown | 4265 | 4204 | `c7b1a8eff379` | `d103cb8ce941` | Raw blob differs; normalize and inspect |
+| 213 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Shelter Hazard and Threat Recovery.md` | Markdown | 4160 | 4107 | `ad50b9d349db` | `4dbf05898b70` | Raw blob differs; normalize and inspect |
+| 214 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Social Identity and Results.md` | Markdown | 2934 | 2893 | `0b5b86915942` | `2314147287bd` | Raw blob differs; normalize and inspect |
+| 215 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 008 - Survivor Traversal Extensions.md` | Markdown | 3086 | 3043 | `5f46b6fc2a35` | `49aa1ce95b70` | Raw blob differs; normalize and inspect |
+| 216 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 009 - Locomotion Continuity and Warden Alert.md` | Markdown | 3401 | 3353 | `f0f5117f1b64` | `90260f8ddbe3` | Raw blob differs; normalize and inspect |
+| 217 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 010 - Objective Interaction Continuity.md` | Markdown | 3288 | 3240 | `7ab8aced1340` | `a689fe61a53b` | Raw blob differs; normalize and inspect |
+| 218 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_CosmeticIdle_BreathingVariations.svg` | SVG | 1397 | 1390 | `f9f160c6d0cb` | `c983c84734a3` | Raw blob differs; normalize and inspect |
+| 219 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_DisasterAftermath_EnvironmentRecovery.svg` | SVG | 1992 | 1989 | `b43fdc847b9b` | `ef7e3ef1b60a` | Raw blob differs; normalize and inspect |
+| 220 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_ForgottenValley_DisasterWarning.svg` | SVG | 2042 | 2031 | `11d2d641a431` | `94e50e8f5134` | Raw blob differs; normalize and inspect |
+| 221 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_HazardWarningCycle_Environmental.svg` | SVG | 2163 | 2147 | `2a44e01524e0` | `a7804777ce47` | Raw blob differs; normalize and inspect |
+| 222 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_HazardWarning_Clearance.svg` | SVG | 1754 | 1752 | `1f77e6b65e76` | `290f353154a3` | Raw blob differs; normalize and inspect |
+| 223 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_HollowForest_AmbientEntity_Behaviors.svg` | SVG | 2244 | 2241 | `71923c199a1e` | `3f7b98643bdb` | Raw blob differs; normalize and inspect |
+| 224 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_IndividualEscape_Sequence.svg` | SVG | 1764 | 1762 | `54b3837e01ff` | `c4247c33f150` | Raw blob differs; normalize and inspect |
+| 225 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Lobby_GroupReady_Pose.svg` | SVG | 2784 | 2774 | `76d1a8503220` | `64e66fc3c757` | Raw blob differs; normalize and inspect |
+| 226 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_MatchResult_ReturnPresentation.svg` | SVG | 1415 | 1411 | `38a9e5d40d18` | `abd47c439581` | Raw blob differs; normalize and inspect |
+| 227 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_ObjectiveInteraction_States.svg` | SVG | 2163 | 2161 | `5c759a1fd9ef` | `77c5ce9fa759` | Raw blob differs; normalize and inspect |
+| 228 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Objective_Interaction_ContactEntry.svg` | SVG | 1417 | 1417 | `bc6e8c6c65b8` | `bc6e8c6c65b8` | Exact blob match |
+| 229 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Objective_Interaction_InterruptExit.svg` | SVG | 1505 | 1505 | `b8f1338b70a9` | `b8f1338b70a9` | Exact blob match |
+| 230 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Objective_Interaction_Loop.svg` | SVG | 1418 | 1418 | `cf43b3badb4b` | `cf43b3badb4b` | Exact blob match |
+| 231 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_RescueAssist_PairedMotion.svg` | SVG | 2037 | 2032 | `d1cd417eb3b5` | `14fc022342b7` | Raw blob differs; normalize and inspect |
+| 232 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_RescueAssist_PairedReachRise.svg` | SVG | 1941 | 1927 | `370e0b22e015` | `ae32edf434b3` | Raw blob differs; normalize and inspect |
+| 233 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_ResourceCarry_HandoffLift.svg` | SVG | 1708 | 1697 | `8957b10f92ec` | `61a8652bc0b6` | Raw blob differs; normalize and inspect |
+| 234 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_ResourceGathering_Inspect_Collect.svg` | SVG | 1921 | 1918 | `7aa88ed78888` | `8a78ba7eebee` | Raw blob differs; normalize and inspect |
+| 235 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_ResourcePickup_Carry_Drop.svg` | SVG | 1800 | 1796 | `adb69dc11050` | `2a5456a54fb5` | Raw blob differs; normalize and inspect |
+| 236 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_RoleReveal_MatchStart_Staging.svg` | SVG | 2006 | 1999 | `8537e94a0a29` | `665554fbc081` | Raw blob differs; normalize and inspect |
+| 237 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_ShelterStress_RepairStates.svg` | SVG | 1868 | 1855 | `e2f7a6f3dd81` | `242e64d85af0` | Raw blob differs; normalize and inspect |
+| 238 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Shelter_Stress_Repair_Failure.svg` | SVG | 1660 | 1655 | `85bbfb939a5d` | `92ad2b96f8bf` | Raw blob differs; normalize and inspect |
+| 239 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_SocialEmote_GroupAcknowledgement.svg` | SVG | 1660 | 1653 | `4b62daf46c40` | `e31949e905b0` | Raw blob differs; normalize and inspect |
+| 240 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_SurvivorCondition_Locomotion.svg` | SVG | 2267 | 2253 | `5af9fb0c5866` | `6695129ca523` | Raw blob differs; normalize and inspect |
+| 241 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_SurvivorTraversal_ObstacleVault.svg` | SVG | 1521 | 1516 | `812d09522a49` | `17504faa5d51` | Raw blob differs; normalize and inspect |
+| 242 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_SurvivorTraversal_Transitions.svg` | SVG | 3114 | 3100 | `0f989b1ca926` | `808df97867d8` | Raw blob differs; normalize and inspect |
+| 243 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Survivor_ControlledDrop_Landing.svg` | SVG | 1458 | 1454 | `a163ad466658` | `76f56d1673b6` | Raw blob differs; normalize and inspect |
+| 244 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Survivor_DirectionalTransition.svg` | SVG | 1272 | 1267 | `31dd6a62e73d` | `68e4519dd24e` | Raw blob differs; normalize and inspect |
+| 245 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Survivor_LobbyBreathing_Idle.svg` | SVG | 2136 | 2118 | `c465d3968387` | `24866313a966` | Raw blob differs; normalize and inspect |
+| 246 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Survivor_LobbyEmote_Wave.svg` | SVG | 2279 | 2265 | `5d292a3812a2` | `67a2b98d565b` | Raw blob differs; normalize and inspect |
+| 247 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Survivor_ShortClimb_Transition.svg` | SVG | 1298 | 1293 | `c16adfb6146d` | `e1cb7d01ffdf` | Raw blob differs; normalize and inspect |
+| 248 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Survivor_SprintStart_Stop.svg` | SVG | 1509 | 1504 | `b4869ab215b1` | `815645862b67` | Raw blob differs; normalize and inspect |
+| 249 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Survivor_SqueezeThrough_Transition.svg` | SVG | 1565 | 1561 | `bc6e31750337` | `02ccf3aa8b1f` | Raw blob differs; normalize and inspect |
+| 250 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_ThreatRecovery_Vulnerability.svg` | SVG | 3252 | 3237 | `7e68c3e5905f` | `ad15422aed32` | Raw blob differs; normalize and inspect |
+| 251 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_WardenLunge_Telegraph.svg` | SVG | 2244 | 2232 | `83a54f5f262e` | `87d31d2fa6ab` | Raw blob differs; normalize and inspect |
+| 252 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_WardenSweep_AreaThreat_Telegraph.svg` | SVG | 3337 | 3322 | `e79c51a87330` | `f9d9705009b4` | Raw blob differs; normalize and inspect |
+| 253 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_WardenThreatRecovery_Interrupted.svg` | SVG | 2358 | 2344 | `a723af1b1506` | `d36b95f6fba2` | Raw blob differs; normalize and inspect |
+| 254 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Warden_Listening_AlertStillness.svg` | SVG | 1761 | 1754 | `c0ffea748e80` | `04615bd4336b` | Raw blob differs; normalize and inspect |
+| 255 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Warden_LocomotionIdentity.svg` | SVG | 3109 | 3094 | `c07e84267315` | `c52f279b3a75` | Raw blob differs; normalize and inspect |
+| 256 | `Products/Generated Asset Packs/README - Generated Asset Packs.md` | Markdown | 8238 | 8327 | `6063922e6ee4` | `2a6b941e1828` | Raw blob differs; normalize and inspect |
+| 257 | `Products/README - Products.md` | Markdown | 3556 | 3588 | `93d823aeb44b` | `507e9ab8f642` | Raw blob differs; normalize and inspect |
+| 258 | `Research/00 - Deep Research Navigation.md` | Markdown | 5096 | 9393 | `94bd61fc60ec` | `989888f1fb94` | Raw blob differs; normalize and inspect |
+| 259 | `Research/00 - Research Authority and Evidence Map.md` | Markdown | 11784 | 18418 | `8052f865130e` | `bc146979567f` | Raw blob differs; normalize and inspect |
+| 260 | `Research/00 - Research Library Index.md` | Markdown | 10180 | 12770 | `0da2e9ce5c8b` | `6c8284e37e68` | Raw blob differs; normalize and inspect |
+| 261 | `Research/1,000 Audio Design Ideas for Roblox Experiences.md` | Markdown | 126749 | 125699 | `cc1ff06ad58d` | `db7a6a393ec9` | Raw blob differs; normalize and inspect |
+| 262 | `Research/1,000 Distinct Audio Design Concepts - Research Generated.md` | Markdown | 337298 | 336219 | `0bcb59f6467e` | `3ed2be536971` | Raw blob differs; normalize and inspect |
+| 263 | `Research/1,000 Distinct Visual Design Concepts - Research Generated.md` | Markdown | 335997 | 334918 | `04d2339a05ad` | `f3aa4b832b57` | Raw blob differs; normalize and inspect |
+| 264 | `Research/1,000 Generated Audio Design Ideas for AFTERLIFE.md` | Markdown | 413130 | 340 | `1c78840a7617` | `0888b0a87225` | Raw blob differs; normalize and inspect |
+| 265 | `Research/1,000 Generated Visual Design Ideas for AFTERLIFE.md` | Markdown | 412167 | 342 | `8887ad5ce05b` | `82969779e010` | Raw blob differs; normalize and inspect |
+| 266 | `Research/1,000 Visual Design Ideas for Roblox Experiences.md` | Markdown | 130030 | 128980 | `0367b01acff7` | `6a580a5a9440` | Raw blob differs; normalize and inspect |
+| 267 | `Research/100 Future Roblox Game and Growth Opportunities.md` | Markdown | 12617 | 12472 | `15bd5c027578` | `7dfdb9c58c6d` | Raw blob differs; normalize and inspect |
+| 268 | `Research/2018-2026 Cross-Platform Trend Dataset - Concise.md` | Markdown | 10682 | 10577 | `8213c52ef242` | `6d847313faf2` | Raw blob differs; normalize and inspect |
+| 269 | `Research/2019-2026 Cross-Platform Trends - AFTERLIFE Decision Brief.md` | Markdown | 11698 | 360 | `84741f916732` | `36fd522127f8` | Raw blob differs; normalize and inspect |
+| 270 | `Research/2019-2026 Platform Trend History.md` | Markdown | 9016 | 8942 | `3782e12ddf63` | `c064ad0e16ab` | Raw blob differs; normalize and inspect |
+| 271 | `Research/2019-2026 Roblox Retention Benchmarks and AFTERLIFE Measurement.md` | Markdown | 16201 | 370 | `ffe292b38123` | `bdb2ac3d446d` | Raw blob differs; normalize and inspect |
+| 272 | `Research/2019-2026 Roblox YouTube TikTok Trend Intelligence.md` | Markdown | 27345 | 27120 | `4dc102fa83c3` | `762f5d81d118` | Raw blob differs; normalize and inspect |
+| 273 | `Research/2026 Research Expansion - Visual, Audio, Creator and Retention Signals.md` | Markdown | 13240 | 13109 | `dc2ce3d3b534` | `e19a2e4887d6` | Raw blob differs; normalize and inspect |
+| 274 | `Research/2026 Year-End Platform Trend and Retention Update.md` | Markdown | 10548 | 10430 | `3e8c48aa103d` | `d6636cd2da1e` | Raw blob differs; normalize and inspect |
+| 275 | `Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard.md` | Markdown | 13261 | 444 | `20fc30246319` | `fbc6771d2f24` | Raw blob differs; normalize and inspect |
+| 276 | `Research/2026-12-26 AFTERLIFE Animation Clip-Family Variants and Blend Compatibility Guide.md` | Markdown | 12926 | 432 | `08bc53b434fc` | `e4f1c5c22615` | Raw blob differs; normalize and inspect |
+| 277 | `Research/2026-12-26 AFTERLIFE Animation Contact Choreography Atlas.md` | Markdown | 11560 | 384 | `66615aaa6d61` | `63b46f16c217` | Raw blob differs; normalize and inspect |
+| 278 | `Research/2026-12-26 AFTERLIFE Animation Failure-State and Interruption Atlas.md` | Markdown | 12888 | 404 | `7cfb5f81b7cd` | `d355b5bf073e` | Raw blob differs; normalize and inspect |
+| 279 | `Research/2026-12-26 AFTERLIFE Animation Framing and Screen-Readability Review Standard.md` | Markdown | 11157 | 424 | `9f55228e89db` | `8224823298c6` | Raw blob differs; normalize and inspect |
+| 280 | `Research/2026-12-26 AFTERLIFE Animation Layering Priority and Interruption Design Standard.md` | Markdown | 10719 | 432 | `791b2b66e00a` | `7e6470f6d87d` | Raw blob differs; normalize and inspect |
+| 281 | `Research/2026-12-26 AFTERLIFE Animation Performance LOD and Crowd Readability Plan.md` | Markdown | 9643 | 416 | `4a79c2b4c921` | `54ea29e78171` | Raw blob differs; normalize and inspect |
+| 282 | `Research/2026-12-26 AFTERLIFE Animation Polish Pass and Secondary Motion Standards.md` | Markdown | 13245 | 416 | `747560f82315` | `bdeb2871cbb6` | Raw blob differs; normalize and inspect |
+| 283 | `Research/2026-12-26 AFTERLIFE Animation Production Wave 2.md` | Markdown | 12417 | 340 | `2b803c4a7d0a` | `9f14fa3fd4dc` | Raw blob differs; normalize and inspect |
+| 284 | `Research/2026-12-26 AFTERLIFE Animation QA Capture Protocol and Scenario Matrix.md` | Markdown | 12032 | 410 | `f3c681bcde01` | `a0f5b5975b8e` | Raw blob differs; normalize and inspect |
+| 285 | `Research/2026-12-26 AFTERLIFE Animation Storyboard Deck Six High-Impact Sequences.md` | Markdown | 12350 | 388 | `1ef4e09015c8` | `c058c4b20bde` | Raw blob differs; normalize and inspect |
+| 286 | `Research/2026-12-26 AFTERLIFE Animation Timing Rhythm and Transition Design Guide.md` | Markdown | 12435 | 414 | `188442e7d673` | `41e358e5ed9a` | Raw blob differs; normalize and inspect |
+| 287 | `Research/2026-12-26 AFTERLIFE Character Acting Library Nonverbal Beats and Emotional Readability.md` | Markdown | 13186 | 444 | `65fe5f6b4631` | `97bcce025071` | Raw blob differs; normalize and inspect |
+| 288 | `Research/2026-12-26 AFTERLIFE Character Locomotion Pose and Transition Library.md` | Markdown | 12310 | 408 | `2841df79d0e0` | `6b428e7687d1` | Raw blob differs; normalize and inspect |
+| 289 | `Research/2026-12-26 AFTERLIFE Character Motion Language and Pose Design Bible.md` | Markdown | 13671 | 406 | `a8eee350e688` | `617030c6cf3b` | Raw blob differs; normalize and inspect |
+| 290 | `Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern Audit Batch 2.md` | Markdown | 9882 | 420 | `633d2bfbe0a0` | `3910ba221f2a` | Raw blob differs; normalize and inspect |
+| 291 | `Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh.md` | Markdown | 11852 | 420 | `d1785362a355` | `166fcb9b04e9` | Raw blob differs; normalize and inspect |
+| 292 | `Research/2026-12-26 AFTERLIFE Creator Sample Gap Closure Batch 3.md` | Markdown | 8772 | 380 | `af670d742962` | `9d8fe60a4c61` | Raw blob differs; normalize and inspect |
+| 293 | `Research/2026-12-26 AFTERLIFE Discovery and Receipt Evidence Refresh.md` | Markdown | 6701 | 388 | `6b7de0b6f8f3` | `bcc606323bb2` | Raw blob differs; normalize and inspect |
+| 294 | `Research/2026-12-26 AFTERLIFE Environmental Animation Cue Library Shelter Storm and Map Atmosphere.md` | Markdown | 13743 | 422 | `20a87061230d` | `0a2119ac8c8f` | Raw blob differs; normalize and inspect |
+| 295 | `Research/2026-12-26 AFTERLIFE Evidence-to-Product Intelligence System.md` | Markdown | 18781 | 390 | `d834152f04ec` | `eefaa7d18e58` | Raw blob differs; normalize and inspect |
+| 296 | `Research/2026-12-26 AFTERLIFE Map Catalog Crosswalk Table and Open Definitions.md` | Markdown | 11284 | 382 | `a46f1c45b0a1` | `5783643c716c` | Raw blob differs; normalize and inspect |
+| 297 | `Research/2026-12-26 AFTERLIFE Ordered Continuation Checkpoint and Design Backlog.md` | Markdown | 34128 | 386 | `45a1c82b6862` | `8acd30cef431` | Raw blob differs; normalize and inspect |
+| 298 | `Research/2026-12-26 AFTERLIFE Platform Product and Systems Research.md` | Markdown | 24215 | 386 | `7ec5be426864` | `172a013cc1fe` | Raw blob differs; normalize and inspect |
+| 299 | `Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh.md` | Markdown | 4453 | 414 | `8c055d19a371` | `65722705ec47` | Raw blob differs; normalize and inspect |
+| 300 | `Research/2026-12-26 AFTERLIFE Replay and Creator Hub Research Delta.md` | Markdown | 15102 | 360 | `c69b8eb436af` | `e540f6694aca` | Raw blob differs; normalize and inspect |
+| 301 | `Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review.md` | Markdown | 11042 | 408 | `ea5e835a6277` | `efca9ea4efcd` | Raw blob differs; normalize and inspect |
+| 302 | `Research/2026-12-26 AFTERLIFE Signature Animation Moments and Reusable Clip Catalog.md` | Markdown | 10442 | 392 | `a72e61de9087` | `09f11c8e5781` | Raw blob differs; normalize and inspect |
+| 303 | `Research/2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I.md` | Markdown | 10148 | 368 | `52b63ea26796` | `093108fb267c` | Raw blob differs; normalize and inspect |
+| 304 | `Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta.md` | Markdown | 17701 | 370 | `8d4b4261ec4c` | `a8717a45fcff` | Raw blob differs; normalize and inspect |
+| 305 | `Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive.md` | Markdown | 24616 | 388 | `f56ee997fbfc` | `4caccb6b3587` | Raw blob differs; normalize and inspect |
+| 306 | `Research/2026-12-26 AFTERLIFE Visual and Audio Top-Candidate Curation.md` | Markdown | 10703 | 364 | `881e52acf386` | `9686edb95158` | Raw blob differs; normalize and inspect |
+| 307 | `Research/2026-12-26 AFTERLIFE Warden Threat Silhouette and Telegraph Readability Atlas.md` | Markdown | 9560 | 398 | `487da2b7a4a0` | `a666d6a5d045` | Raw blob differs; normalize and inspect |
+| 308 | `Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index.md` | Markdown | 10813 | 366 | `0e73163f826f` | `29377129f2f2` | Raw blob differs; normalize and inspect |
+| 309 | `Research/2026-12-26 Creator Economy and Cross-Platform Attention Dataset.md` | Markdown | 13887 | 13707 | `0e4ccfd05db3` | `dac43afd69f9` | Raw blob differs; normalize and inspect |
+| 310 | `Research/2026-12-26 Cross-Platform Trend Deep Research - 2019 to 2026.md` | Markdown | 15750 | 15619 | `75906287561c` | `14f8357a42f9` | Raw blob differs; normalize and inspect |
+| 311 | `Research/2026-12-26 Cross-Platform Trend and Retention Evidence Refresh.md` | Markdown | 13955 | 13804 | `2913ae8d4c50` | `ac253c471a83` | Raw blob differs; normalize and inspect |
+| 312 | `Research/2026-12-26 Current Market Signals and Top 50 Audit Sprint.md` | Markdown | 14128 | 13979 | `fdf153de9436` | `ac37a1d18b07` | Raw blob differs; normalize and inspect |
+| 313 | `Research/2026-12-26 Deep Research Swarm - Eight-Year Trends Visual Audio and Retention.md` | Markdown | 24672 | 24366 | `6c94fc65e3c1` | `bf5a73d8cf01` | Raw blob differs; normalize and inspect |
+| 314 | `Research/2026-12-26 Deep Trend Intelligence Addendum.md` | Markdown | 19834 | 19614 | `578753d5a1f8` | `b4f757eafcfd` | Raw blob differs; normalize and inspect |
+| 315 | `Research/2026-12-26 Eight-Year Research Audit and Evidence Addendum.md` | Markdown | 11366 | 11234 | `c8d68747c4cb` | `4884dddb753e` | Raw blob differs; normalize and inspect |
+| 316 | `Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026.md` | Markdown | 15342 | 15190 | `027ea5aa2386` | `16248bc72a6a` | Raw blob differs; normalize and inspect |
+| 317 | `Research/2026-12-26 Eight-Year Trend Synthesis and AFTERLIFE Design Translation.md` | Markdown | 17139 | 400 | `98c7a5e58408` | `4864bbd0eff5` | Raw blob differs; normalize and inspect |
+| 318 | `Research/2026-12-26 Maximum Research Swarm Review and Work Package Register.md` | Markdown | 9403 | 9294 | `fedcd0c14a0c` | `15506792b986` | Raw blob differs; normalize and inspect |
+| 319 | `Research/2026-12-26 Maximum Research Swarm Synthesis.md` | Markdown | 18496 | 18288 | `0eda91dc3a7d` | `3f52985b8446` | Raw blob differs; normalize and inspect |
+| 320 | `Research/2026-12-26 Platform Trend Deep Dive - Roblox Breakout Volatility and Creator Distribution.md` | Markdown | 14921 | 14722 | `4e28a931ed3a` | `fbf575418350` | Raw blob differs; normalize and inspect |
+| 321 | `Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint.md` | Markdown | 12973 | 12813 | `d8e2cc0c16bb` | `98e79fe53a34` | Raw blob differs; normalize and inspect |
+| 322 | `Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model.md` | Markdown | 13217 | 13052 | `5880c9e32d45` | `b6724baf4e04` | Raw blob differs; normalize and inspect |
+| 323 | `Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan.md` | Markdown | 14127 | 13881 | `bb51bb7de75c` | `f51c904334bb` | Raw blob differs; normalize and inspect |
+| 324 | `Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan.md` | Markdown | 37624 | 390 | `48389f5d5f4b` | `49c4ba7a4313` | Raw blob differs; normalize and inspect |
+| 325 | `Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta.md` | Markdown | 10159 | 10058 | `c98bd329c5d3` | `c66e85807dae` | Raw blob differs; normalize and inspect |
+| 326 | `Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies.md` | Markdown | 33093 | 32663 | `c9227973a025` | `6acc60dfc708` | Raw blob differs; normalize and inspect |
+| 327 | `Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence.md` | Markdown | 16934 | 16740 | `ffff9647e97b` | `42e09437771d` | Raw blob differs; normalize and inspect |
+| 328 | `Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion.md` | Markdown | 31743 | 31388 | `4ec53d6d4a5b` | `c8fd7b0d518f` | Raw blob differs; normalize and inspect |
+| 329 | `Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit.md` | Markdown | 16199 | 15976 | `17c5d5448bf0` | `eb36871bacfc` | Raw blob differs; normalize and inspect |
+| 330 | `Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update.md` | Markdown | 27934 | 27653 | `a057ec2293db` | `56d43b945e31` | Raw blob differs; normalize and inspect |
+| 331 | `Research/2026-12-26 Visual Audio Retention Evidence Addendum.md` | Markdown | 12522 | 12363 | `c32f34bdfd55` | `df47c7dbcb17` | Raw blob differs; normalize and inspect |
+| 332 | `Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index.md` | Markdown | 11765 | 368 | `1b6162d6925d` | `408db048325c` | Raw blob differs; normalize and inspect |
+| 333 | `Research/AFTERLIFE Animation Idea Library and Production Blueprint.md` | Markdown | 18697 | 358 | `dd851c221925` | `9adfb25c3c64` | Raw blob differs; normalize and inspect |
+| 334 | `Research/AFTERLIFE Asymmetric Horror and Co-op Survival Community Friction.md` | Markdown | 10543 | 400 | `a4e759412dd8` | `c12075fd39b1` | Raw blob differs; normalize and inspect |
+| 335 | `Research/AFTERLIFE Audio Design Audit - All 1000 Ranked.md` | Markdown | 306060 | 336 | `de6af51d224c` | `04c70521edc8` | Raw blob differs; normalize and inspect |
+| 336 | `Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications.md` | Markdown | 1691 | 392 | `0d7a603eb429` | `4412e5824c52` | Raw blob differs; normalize and inspect |
+| 337 | `Research/AFTERLIFE Product Validation Swarm Workboard.md` | Markdown | 7846 | 332 | `a959167440cd` | `087e12c730a9` | Raw blob differs; normalize and inspect |
+| 338 | `Research/AFTERLIFE Research Corpus Document Disposition Ledger.md` | Markdown | 33026 | 376 | `95cdd1c8a1a2` | `19946e20c6eb` | Raw blob differs; normalize and inspect |
+| 339 | `Research/AFTERLIFE Visual Audio Product Experiment Plan.md` | Markdown | 12603 | 336 | `e7354713f912` | `419bec4ac199` | Raw blob differs; normalize and inspect |
+| 340 | `Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan.md` | Markdown | 13520 | 370 | `b8f5a0642565` | `9583784a33f7` | Raw blob differs; normalize and inspect |
+| 341 | `Research/AFTERLIFE Visual Design Audit - All 1000 Ranked.md` | Markdown | 306126 | 338 | `ae49cc94a09c` | `e65ee3cd1a76` | Raw blob differs; normalize and inspect |
+| 342 | `Research/AFTERLIFE Wave 1 Animation Specification Matrix.md` | Markdown | 14654 | 338 | `fdcf23c65c7d` | `79940b51a8f6` | Raw blob differs; normalize and inspect |
+| 343 | `Research/AFTERLIFE Wave 1 Generated Asset Pack 01.md` | Markdown | 16305 | 324 | `4e99520fbf37` | `aeefd3d6c083` | Raw blob differs; normalize and inspect |
+| 344 | `Research/AFTERLIFE Wave 1 Generated Asset Pack 02 - Visual Identity and Environment Kit.md` | Markdown | 16009 | 400 | `d7b87879fa50` | `43b73dda63fd` | Raw blob differs; normalize and inspect |
+| 345 | `Research/AFTERLIFE Wave 1 Generated Asset Pack 03 - Map Kits and Character Performance.md` | Markdown | 18271 | 398 | `698bde5a2ecb` | `ccbad6311d6a` | Raw blob differs; normalize and inspect |
+| 346 | `Research/Live Competitor and Creator Tracking Template.md` | Markdown | 2549 | 2483 | `71c1a035328f` | `59132289e4ce` | Raw blob differs; normalize and inspect |
+| 347 | `Research/Player Retention Intelligence - Metrics and Playbook.md` | Markdown | 22500 | 22215 | `d952e2816564` | `7f908ff08467` | Raw blob differs; normalize and inspect |
+| 348 | `Research/README - Trend Intelligence Vault.md` | Markdown | 4133 | 4174 | `234d49574da5` | `d9b8507b1a01` | Raw blob differs; normalize and inspect |
+| 349 | `Research/Retention Data Dictionary and Instrumentation Blueprint.md` | Markdown | 14547 | 14357 | `321c03fe8152` | `9be9c63bc332` | Raw blob differs; normalize and inspect |
+| 350 | `Research/Sources and Research Method.md` | Markdown | 5077 | 5014 | `8716520f4ca4` | `4af69eb16004` | Raw blob differs; normalize and inspect |
+| 351 | `Research/Top 50 Roblox Experiences - Comparative Database.md` | Markdown | 69752 | 69169 | `84baa14e2354` | `fbc4d0d677eb` | Raw blob differs; normalize and inspect |
+| 352 | `Shared Systems/README - Shared Systems Registry.md` | Markdown | 3326 | 3925 | `c7f214f8da40` | `2f23ffdd795c` | Raw blob differs; normalize and inspect |
+| 353 | `Templates/Game Decisions and Risks Index Template.md` | Markdown | 1239 | 1206 | `06caca46f38e` | `46803ce0f482` | Raw blob differs; normalize and inspect |
+| 354 | `Templates/Game Shared-System Adoption Register Template.md` | Markdown | 1275 | 1243 | `f82477eec035` | `adb92c98a59a` | Raw blob differs; normalize and inspect |
+| 355 | `Templates/Knowledge Document Template.md` | Markdown | 1931 | 1880 | `e084d6b37f1d` | `cb8748b513b2` | Raw blob differs; normalize and inspect |
+| 356 | `Templates/Production Item Template.md` | Markdown | 1991 | 1936 | `d7c97ed32634` | `39bdd03346e6` | Raw blob differs; normalize and inspect |
+| 357 | `Templates/README - Templates.md` | Markdown | 1538 | 1813 | `df8d922b96ae` | `2efa6105657f` | Raw blob differs; normalize and inspect |
+
+## Required per-pair disposition
+
+For each raw-different pair:
+1. Normalize only for comparison (UTF-8 BOM and CRLF/LF); never rewrite source files as part of comparison.
+2. If normalized content is equal, record line-ending/BOM-only equivalence.
+3. If content differs, classify root-only and nested-only material, metadata/frontmatter, links, embeds and references.
+4. Rescue any unique useful nested content into the canonical root with provenance and backlink-safe links before considering archival.
+5. Mark stale/conflicting content as historical or superseded without deleting it.
+6. Validate affected wikilinks, Markdown links, embeds, aliases, attachments and indexes after any authorized rescue.
+7. Keep all 357 nested paths intact until every pair has an explicit disposition and the owner authorizes any archival/removal.
+
+## Current result
+
+This is a complete **path/hash inventory**, not the normalized-content comparison. The earlier 12-file sample in the ObsidianMultiSync reconciliation record is mixed and cannot be extrapolated to all 357 pairs. The next safe operation is content comparison in bounded batches, with a per-pair disposition ledger. Live Obsidian settings, untracked attachments, canvases and local-only files remain outside this Git tree.
