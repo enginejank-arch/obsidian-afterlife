@@ -146,7 +146,7 @@ The previous summary incorrectly described the 5–9 proposal as superseded by a
 
 - **OD-063 — Approved, Project 001 only:** five dedicated V1 map/threat combinations: three monster-survival maps (Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker) and two player-controlled disaster maps (Forgotten Valley/Tempest, Cinderline Ridge/Wildfire). The two pillars must remain mechanically distinct.
 - **OD-064 — Approved, Project 001 only:** every map supports a match beginning with exactly one Survivor and one human-controlled threat controller. Required objectives and counterplay must work with one Survivor.
-- **OD-060 — Pending:** maximum Survivor population, larger lobby composition, role ratio and additional simultaneous controller count remain unresolved. The historical 5–9 and 8–12 proposals are not approved.
+- **OD-060 — Historical pending status only; superseded 27 December 2026:** the owner subsequently approved scale-up beyond the two-player floor. Maximum population, role ratio, additional human-controller support and exact scaling rules remain unspecified. The historical 5–9 and 8–12 proposals are not adopted as the scaling specification.
 - Canonical details: [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]], [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]].
 - These are game-specific product decisions, not portfolio-wide defaults. A future game must make its own choices.
 
@@ -174,3 +174,16 @@ The current canonical owner register is at commit fe043ed289061c72db05f0d3275eed
 ## Final owner approval status — 27 December 2026
 
 The canonical owner register's final approval commit is fe043ed289061c72db05f0d3275eed66f3290dfb (repository owner enginejank-arch). It records **0 Pending / 64 Approved / 0 Rejected**. OD-060, OD-061 and OD-062 are approved as detailed in the owner register and OD-060–OD-062 Vault Migration Report; OD-063/064 remain approved. Earlier 62/2 counts in this record are historical snapshots and are superseded. Source implementation, verification and release gates remain separate.
+
+
+## Current canonical owner status — final reconciliation — 27 December 2026
+
+The canonical Project 001 owner register records **0 Pending / 64 Approved / 0 Rejected**. This current state supersedes all earlier review-time 60/0 and 62/2 status statements retained in this ledger.
+
+- OD-001–OD-059: approved in the sequential owner review, with the clarifications recorded in the canonical owner register.
+- OD-060: approved two-player start floor (one Survivor + one human-controlled map Threat Controller) and scale-up beyond that floor. Exact maximum, role ratio, additional-controller policy and scaling curve remain unspecified.
+- OD-061: approved adaptation of the historical AFTERLIFE Art Direction Bible into [[Art/Ruined Season Art Direction Bible]].
+- OD-062: approved separation of reusable material standards and Ruined Season-specific palette/mapping; the original mixed-scope source is preserved.
+- OD-063/OD-064: approved five-map/two-pillar scope and minimum one-Survivor/one-human-controller support on every map.
+
+See [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]] for the migration record. Remaining TBDs are parameters, contract details or implementation tasks—not pending approval of these directions.
