@@ -741,3 +741,13 @@ SA-073 is corrected in the runtime source index. SA-074 is recorded as an open v
 After the initial Wave 26 entry, the historical-Bible qualification was propagated to the following additional current-facing records: MapLoader API Contract; UI Design System; Replay and Creator Hub Research Delta; Visual Audio Ranking Integrity Re-Audit; Wave 1 Generated Asset Pack 03; Proposed Cosmetic Catalog; 3D Character Model Batch 004; Generated Asset Batches 003–006; Warm Shelter/Cold Exterior Lighting Batch 023; 3D Shelter/Objective Prop Batch 006; 3D Interior Modular Prop Batch 010; 3D Environmental Hazard/Threat Effect Batch 008; and 3D Environment Landmark Batch 005.
 
 Together with the initial Wave 26 edits, **25 current-facing Art/UI/Research/API/Product/Asset documents including the Art index** now treat the AFTERLIFE v1.0 Bible as historical reference only. Search results still include preserved historical/mirror documents and may lag content changes; the verified current-root files were individually fetched after correction. This is a documentation authority correction, not an art approval or asset-generation action.
+
+
+### Wave 27 — targeted current-authority navigation verification — 27 December 2026
+
+Three additional bounded checks were completed against the canonical root tree:
+- Seven current Project 001/portfolio authority documents: **96/96** wiki-link targets resolved by exact canonical path; zero ambiguous or unresolved targets.
+- Seven architecture, project home, source index, research authority, product and client-experience indexes: **208/208** wiki-link targets resolved by exact canonical path; zero ambiguous or unresolved targets.
+- Seven current Art/UI/API/research documents: **51** wiki links; 23 exact canonical paths and 28 unique-basename resolutions; zero unresolved/ambiguous targets after correction.
+
+The third check initially found three stale HUD/UI links to the former “Ruined Season - Project Dashboard” and “Ruined Season - Unified Knowledge Map” names. Both now point to the canonical Development Intelligence Portfolio Dashboard and Portfolio Knowledge Map. The affected HUD/UI documents were re-fetched and rechecked. These are targeted samples, not a full 564-document link certification. Heading/block anchors, Markdown relative links, external URLs, embeds and attachments remain separate checks.
