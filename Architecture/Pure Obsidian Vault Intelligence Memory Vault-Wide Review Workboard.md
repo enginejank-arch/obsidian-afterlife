@@ -557,3 +557,27 @@ The changed Code Audio index, Art model catalog and canonical Audio review were 
 ### Wave 19 disposition
 
 The inspected Design and Products documents are internally consistent about their proposal-only lifecycle boundaries. SA-067 and SA-068 are authority/provenance conflicts, not authorization to rewrite design or monetization. No product, asset, player-count, role, mechanic, Art Direction or monetization decision was approved. Per-document metadata, source/asset provenance, rights, external-link freshness and full vault navigation remain open.
+
+
+## Research evidence and freshness spot-check — Wave 20 — 27 December 2026
+
+**Scope:** Research Authority and Evidence Map, Research Library Index, Player Retention Evidence Atlas, Ruined Season Market and Platform Research Delta, Asymmetric Horror Competitive Landscape, Visual/Audio Ranking Integrity Re-Audit, Product Validation Workboard and Visual/Audio Validation Experiment Plan. This is a targeted claim check, not a complete line-by-line audit of the research corpus.
+
+### Verified source claims
+
+- Roblox Creator Hub's current Retention documentation defines D1/D7/D30 against new-user first-play cohorts and explains that D7/D30 data is unavailable until cohorts mature. The vault's retention definitions and mature-cohort warning match: https://create.roblox.com/docs/production/analytics/retention
+- Roblox Creator Hub Discovery documentation and the 15 June 2026 Roblox discovery update support the staged Day 1, Day 2–7 and Day 8–28 signals, including play-through, first-play bounce, play days and playtime. The vault's distinction between discovery signals and D1/D7/D30 retention is appropriate: https://create.roblox.com/docs/discovery and https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox
+- GameAnalytics' 2026 Roblox Benchmark Report is dated 1 September 2026 and describes a sample of 500+ Roblox titles with 1M+ monthly active users during August 2025–July 2026. Its reported median D1/D7/D30 values are 10.3% / 1.6% / 0.5%; the research delta reproduces these values and correctly warns that this is a large, established-game sample rather than a new-game target: https://www.gameanalytics.com/reports/2026-roblox-report
+- Roblox's official Forsaken experience page describes survivor and killer roles and labels the subgenre 1 vs All. The official Violence District experience page describes five survivors versus a killer and cooperative objectives. Roblox's November 2026 spotlight describes Monster in the Mansion as an upcoming asymmetrical survival-horror experience for the winter slate. These support the broad category-presence claim, not a complete competitor census: https://www.roblox.com/games/18687417158/Forsaken and https://www.roblox.com/games/93978595733734/Violence-District and https://about.roblox.com/en-nz/newsroom/2026/11/new-standout-games-to-check-out-on-roblox-this-month
+
+### Research integrity confirmed in the inspected documents
+
+- Public visits, concurrent users, views, favorites and estimated session length are not substituted for first-party D1/D7/D30 cohort retention.
+- The documents explicitly state that no private Ruined Season telemetry, live experiment results or mature retention cohorts are present.
+- The 1,000-entry visual/audio banks and their numeric scores are labelled creative inventories and editorial triage, not independent observations, measured preference or causal lift.
+- Competitor examples and public trend evidence are used to generate hypotheses; they are not promoted to owner-approved mechanics or market proof.
+- The experiment plans require pre-registration, primary metrics, guardrails, mature cohorts, denominators, confidence intervals, exclusions and build versions. The workboard states that no agents, implementation or live experiments were launched by those notes.
+
+### Wave 20 disposition
+
+No research claim correction was required in this bounded sample. The cited retention and discovery definitions, benchmark figures and selected competitor-category examples matched their cited sources at this check. Remaining work includes source-by-source verification of the full research corpus, publication/retrieval date completeness, dead-link/redirect checks, sample-method review for competitor/creator datasets, rights review for third-party reference assets and a complete claim-to-source matrix. No private telemetry or experiment outcome is inferred.
