@@ -109,3 +109,5 @@ run("oversized party is never split to fill a match", function()
 end)
 
 print(string.format("MatchmakingPolicy self-test: %d/5 passed", passed))
+
+return true
