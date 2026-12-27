@@ -141,3 +141,56 @@ No Luau parser/linter, automated tests, Roblox Studio session, published-place i
 The 19-page check is a targeted navigation sample, not a full-vault scan. The root/nested pair comparison is based on raw blob hashes; normalized content reconciliation is still required before any archival or deletion decision.
 
 **Current identity note:** Ruined Season is the current game title. Persistent DataStore names and the map-template fallback are intentionally preserved for data/asset compatibility. Full runtime verification remains open.
+
+
+## Second-pass execution update — 2026-12-26
+
+### Current canonical root snapshot
+Inspected vault main at `04638004214baf5e7d3f828cd7d43f6ee0de7580` before this update:
+- 810 tracked paths total: 674 Markdown, 76 SVG and 60 other files.
+- Root-level current representation: 453 files (355 Markdown, 38 SVG and 60 other files).
+- Nested `obsidian-afterlife/` snapshot: 357 files (319 Markdown and 38 SVG).
+- All 357 nested relative paths have root-level counterparts. Three raw blob pairs are identical; 354 differ.
+- The nested mirror remains untouched and non-authoritative. It contains no relative path missing from root. A full normalized pairwise comparison has not been run.
+
+### Root/nested content-normalization sample
+
+A small, deliberate sample fetched both blobs and compared after CRLF normalization and trailing-whitespace normalization. It demonstrates a mixed corpus, not one uniform line-ending conversion:
+
+| Relative path | Root vs nested result | Evidence |
+|---|---|---|
+| `00 - Vault Home.md` | Substantive difference | Root 86 lines / 7,114 chars; nested 70 lines / 5,258 chars. Different title and additional authority/navigation material. |
+| `01 - Project Overview/README - Project Overview.md` | Substantive difference | 975 vs 921 chars; same line count but differing content. |
+| `01 - Project Overview/Untitled.md` | Normalizes equal | Difference is CRLF/trailing whitespace only. |
+| `02 - Game Design/README - Game Design.md` | Substantive difference | 1,049 vs 1,056 chars; same line count but differing content. |
+| `02 - Game Design/Untitled.md` | Normalizes equal | Difference is CRLF/trailing whitespace only. |
+| `03 - Architecture/README - Architecture.md` | Normalizes equal | Same normalized text. |
+| `2026-12-26 ... Source and Vault Reconciliation.md` | Substantive difference | Root 249 lines / 27,788 chars; nested 232 lines / 25,889 chars. |
+| `API Contracts/CraftingService - API Contract.md` | Normalizes equal | Same normalized text. |
+| `API Contracts/README - API Contracts.md` | Substantive difference | 86 lines in both, but different content. |
+| `Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations Reconciliation.md` | Normalizes equal | Same normalized text. |
+| `Code/Client/UI/README - UI Code.md` | Substantive difference | Root 12 lines / 773 chars; nested 8 lines / 683 chars. |
+| `Products/Generated Asset Packs/...Flooded Residential Shells...Batch 019.md` | Normalizes equal | Same normalized text. |
+
+**Disposition:** the nested copy is a mixed historical snapshot. Some pairs are semantically identical after line-ending normalization; others contain older or materially different content. Do not bulk-normalize-and-overwrite, delete, or promote the nested copy. Root remains the canonical current working surface because the root Vault Home identifies the current canonical vault and contains the latest owner-directed structure. Preserve nested material until a pairwise inventory can classify unique content and stale/conflicting content.
+
+### New deep-research outputs
+- [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] — current Roblox Replay/Creator Hub/GameAnalytics/platform engineering research.
+- [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] — current direct/adjacent competitor study and differentiation hypotheses.
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]] — integrated static engineering, platform, market and competitor assessment.
+- [[Development Intelligence/Transferability and Lessons Library]] now records additional competitor/validation lessons. Research-derived positioning remains unapproved until player tests and explicit owner decisions.
+
+### Workstream status refresh
+
+| Workstream | Status | Current next gate |
+|---|---|---|
+| ORG-01 Authority and mirror reconciliation | Root chosen as canonical current representation; nested preserved | Complete 357-pair normalized/content-disposition ledger; rescue any unique nested content before archive decision |
+| ORG-02 Identity migration | Current Project 001 home, code identifiers, project mappings and indexes use Ruined Season; history preserved | Continue document-by-document current-title review; retain data-store/map compatibility identifiers |
+| ORG-03 Code restoration | 57 code + 3 JSON files present and hash-verified; 21 runtime / 36 prototypes | Luau lint/tests and Studio/runtime integration evidence |
+| ORG-04 Development Intelligence | Foundational home, decision ledger, lessons library, implementation patterns and opportunity bank established | Index existing historical accepted/denied decisions; expand lessons only with evidence |
+| ORG-05 Game isolation | Project 001 home and subject indexes established | Plan staged relocation/navigation of Project 001 subject material without mass path breakage |
+| ORG-06 Research and evidence | Existing 94-document Research disposition plus new market/platform and competitor deltas | Claim-level source checks, refresh dynamic competitor state, and run real player tests when prototype exists |
+| ORG-07 Structural cleanup | Core navigation sample checked previously; mirror sample now demonstrates mixed content | Complete root-wide link/embed/metadata scan and document-level dispositions beyond Research |
+| ORG-08 Validation and sync | Owner-confirmed root/main sync path updated | Re-verify every new commit/tree; local-only Obsidian content remains outside Git tree evidence |
+
+No content was deleted, and no pending owner decision was promoted by this pass.
