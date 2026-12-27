@@ -121,3 +121,19 @@ No file is deleted until all are true:
 - **Engineering:** source/contract dependency matrix and runtime verification are incomplete; Studio/live test evidence is unavailable in this audit environment.
 
 Next: validate the rewritten Architecture index links; then inventory active authority conflicts and source/contract gaps before any bulk archival or deletion.
+
+
+## Wave 127 — work-order refresh
+
+The work order's earlier cleanup snapshot is historical. Current verified work is tracked in the Vault-Wide Review Workboard and the two per-file disposition ledgers. Recent completed steps:
+- Root-level 18-file path classification.
+- 55 Research compatibility aliases, 18 Architecture aliases, 40 asset-pack aliases, five API aliases and three Project 001 legacy paths dispositioned as preserved compatibility records.
+- Research Library Index now includes all 95 substantive direct-child records; 55 legacy aliases remain crosswalked.
+- Generated Asset Packs index corrected to 99 Markdown files, 56 pack documents, 40 stubs and three navigation/index docs; 38 SVG concept files remain non-production assets.
+- Complete Architecture direct-child Markdown inventory created (83 records at generation snapshot).
+- Lesson registry repaired to 33 unique IDs with no duplicate heading IDs.
+- Current Markdown ledger: 917 rows, 215 bounded-reviewed / 702 not reviewed. Non-Markdown ledger: 106 rows, 9 bounded-reviewed / 38 path-reference-only / 59 not reviewed.
+
+**Still open:** normalized 357-pair mirror comparison; complete 917-file wiki/Markdown/anchor/block/embed/attachment validation; remaining 702 Markdown reviews; 57 source-code files; full YAML parsing/schema/reference validation; per-file SVG visual/rights review; source-to-contract traceability and runtime verification; live Obsidian export/sync verification.
+
+The old "next validate the rewritten Architecture index links" task is partially superseded by the new Architecture Record Inventory and Navigation. File-level path coverage is improved, but full link target and semantic validation remains open.
