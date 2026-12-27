@@ -150,3 +150,69 @@ The existing design reconciliation register records important project-specific d
 7. Add authored map templates/manifests and validate them against objective/catalog contracts.
 8. Add client/shared runtime only after the server-owned protocol and screen-state contracts are reconciled.
 
+
+
+## 2.1 Game design and production synthesis
+
+### Core experience (documented design direction)
+
+Ruined Season is documented as a Roblox asymmetric multiplayer survival-horror experience with two initial map concepts sharing a common multiplayer foundation:
+
+- **The Forgotten Valley:** survivors face a player-controlled environmental disaster, initially framed around storm/flooding. The documented survivor loop includes gathering resources, repairing infrastructure, constructing defenses, sheltering and completing evacuation objectives.
+- **The Hollow Forest:** survivors face a player-controlled creature, the Warden. The documented loop includes exploration, collecting materials/equipment, protecting shelter and completing escape objectives while avoiding the creature.
+- **Shared match model:** one player-controlled threat versus a survivor team; fair threat-role rotation; server-owned gameplay state; shared lobby/match infrastructure; results and return to the hub.
+- **Documented session flow:** Waiting Room → public/private lobby → map vote → roster/readiness lock → reserved MatchPlace transfer → arrival validation → role/map setup → preparation → active match → escalation/final objective → results/rewards → return/rematch.
+- **Additional design concepts:** day/night progression, Blackout event, temporary match shelters, persistent personal homes, inventory, resources, crafting, role-specific progression and AI threat fallback appear in early design material. Their current approval and V1 scope must be checked against the latest owner-decision register; do not assume they are all approved or implemented.
+
+### Design-history conflict and current treatment
+
+The preserved initial GDD v1.0 proposes 5–9 total players, 4–8 survivors and AI threat fallback. Later multiplayer foundation v1.1 and asymmetric mechanics specifications describe 8–12 total players, one player-controlled threat and 7–11 survivors. The current design reconciliation register treats the earlier 5–9 proposal as superseded for current design work, while exact match timings, map objective graphs, resource/shelter values, AI fallback and several outcome rules remain unresolved or require owner approval.
+
+The later architecture document labels its direction approved, but this audit does not infer owner approval beyond what the explicit owner decision register records. Keep the design status as documented in its canonical project records.
+
+### Production and content maturity
+
+- The source snapshot contains server-side runtime modules and audio/UI prototypes, but no integrated client/shared runtime tree.
+- Map manifests and design documents exist, but authored runtime map templates/assets are incomplete or absent in the reviewed source baseline.
+- The audio prototype library contains a large set of experiments and policy modules. Their presence is not evidence of recordings, imported assets, or runtime wiring.
+- Art, animation, audio and UI documentation is mostly specification/brief material unless a separate binary asset, provenance record and import/runtime record proves otherwise.
+- Product records describe candidate experience-quality packages and cosmetic concepts. They are not live products, approved entitlements, priced offers or a monetization catalog.
+
+## 2.2 Research and market synthesis
+
+The existing research corpus is unusually broad and should be preserved as a portfolio research asset, not mistaken for measured game performance:
+- Eight-year Roblox/YouTube/TikTok trend syntheses and dated official-source refreshes.
+- Competitor snapshots and update/creator/monetization pattern audits.
+- Canonical and generated visual/audio idea banks, each with separate heuristic ranking artifacts.
+- A retention evidence atlas and proposed event taxonomy.
+- Future Roblox concept/opportunity collections.
+
+The existing research synthesis explicitly distinguishes official platform metrics from interpretation, and heuristic idea rankings from measured player preference. The current retention plan correctly separates D1/D7/D30 cohorts from visits, CCU, favorites, views and session length. No Ruined Season first-party retention, monetization, preference or cohort outcome is established in the reviewed corpus.
+
+### Market implications (hypotheses, not requirements)
+
+1. The first session must communicate the asymmetric fantasy, role and first meaningful action quickly. A long or confusing lobby sequence risks losing new players before the core loop.
+2. A match should create a complete story arc with a legible beginning, escalation, climax and outcome. This supports player satisfaction and creator storytelling, but requires playtest validation.
+3. Map identity, threat silhouettes and danger telegraphs must remain readable on mobile-sized screens and across audio/accessibility settings.
+4. Social continuity, party rematches and role variety are plausible retention levers. Measure them rather than assuming they work.
+5. Content variation should deepen replayability without creating unfair randomness or unbounded production costs.
+6. Cosmetic monetization must not compromise gameplay readability, threat telegraphs, accessibility or fair counterplay.
+
+### Evidence gaps
+
+- No actual Ruined Season D1/D7/D30 cohort data.
+- No validated first-session funnel or match completion/rematch data.
+- No controlled visual/audio preference tests on target devices.
+- No measured creator conversion or attributable acquisition data.
+- No verified competitor private retention/LTV data.
+- No live product catalog, receipts, approved pricing or revenue data.
+- No complete playtest evidence for match fairness, role satisfaction, solo viability or social continuity.
+
+The next research cycle should turn these hypotheses into test cards with population, variant, metric definition, sample/decision threshold, guardrails and owner approval before running experiments.
+
+## 2.3 Portfolio extraction boundary
+
+The following can inform future games only after explicit transferability review:
+- Server trust boundaries, state-machine discipline, idempotent transactions, dependency-graph validation, data lifecycle separation, cohort measurement and production acceptance gates are plausible reusable principles.
+- Ruined Season's named maps, Warden/Disaster Controller roles, survival loop, objective graphs, map-specific hazards, economy values, lore, aesthetic palette and Roblox-specific service wiring remain Project 001 material unless a second project demonstrates a real reuse case.
+- The visual/audio idea banks may inform general creative methods, but their Ruined Season-specific selections and rankings must not be copied into a future game's art direction without a fresh brief and validation.
