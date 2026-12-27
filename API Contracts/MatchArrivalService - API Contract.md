@@ -398,3 +398,8 @@ See [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Re
 Current source validates PlaceId, SourcePlaceId, SourceGameId, PrivateServerId, MatchId and roster membership through MatchBackend. TeleportData is only a lookup hint. RosterCompleted fires inside HandlePlayerAdded before PlayerAdmitted is fired by Start's wrapper; bootstrap must subscribe before Start. The public HandlePlayerAdded method lacks its own per-user concurrency guard; only Start's _admitting table protects calls through Start. Pending admission retries every ten seconds indefinitely at the outer layer, without a max-attempt escalation state. No MapVersion or transfer schema version is checked, and this service does not define safe staging for admitted players while the roster is incomplete.
 
 Target contract must require pre-Start event subscription, one-time roster-completion semantics, admission generation/idempotency and non-interactive staging until the verified roster and profiles are ready.
+
+
+## Owner approval reconciliation — OD-001, OD-005, OD-007, OD-023, OD-064 — 27 December 2026
+
+Owner-approved boundary: MatchArrivalService uses MatchBackend facade methods and does not access MatchRecordRepository directly. Admission must preserve the exact intended roster and the 1 Survivor + 1 human-controlled Threat Controller minimum; missing roster members do not authorize reduced-roster start. Unresolved transfer records remain durable. Survivor rejoin requires fresh server-verified MatchReconnect admission and a valid profile lease; terminal outcomes cannot be reversed. Exact event tuple, schema/version and staging/readiness details remain contract work.
