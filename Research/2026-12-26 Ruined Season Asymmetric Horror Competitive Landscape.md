@@ -143,3 +143,55 @@ Related canonical authorities:
 - [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]]
 - [[Research/00 - Research Authority and Evidence Map]]
 - [[Development Intelligence/Transferability and Lessons Library]]
+
+
+## 11. Community friction spot-check — Forsaken player discussions
+
+**Evidence class:** public, self-selected Reddit discussion sample. This is qualitative issue discovery, not representative player research, controlled sentiment analysis or a finding about all Forsaken players.
+
+A targeted sample of original Reddit discussions revealed recurring friction themes:
+
+| Theme | Sampled discussion evidence | Implication to test in Ruined Season |
+|---|---|---|
+| Role power / composition disputes | A 25 Apr 2026 Forsaken thread debates whether the game is survivor-sided and points to repeated teammate ability synergies; a 8 Nov 2025 thread describes survivor abilities stacking to make killer play difficult. | Measure match outcomes by role, character/ability combination and party composition. Avoid balancing only around average win rate; test high-coordination and casual lobbies separately. |
+| New-player intimidation | A 21 Jun 2025 community thread includes a new killer describing being taunted after losing their first match; replies also mention unclear hitbox/fairness expectations. | Test first-time role onboarding, safe practice, clear loss feedback, role expectation and social friction. A new player should understand why an action failed and what to try next. |
+| Repetition and role experience | An 18 Sep 2026 player post describes repetitive rounds, slow matches and an uninteresting killer loop; it also connects this experience to squad coordination and character balance. | Track perceived round variety, time to first meaningful decision, idle/chase downtime, role-specific rematch intent and the proportion of rounds with meaningful tactical choices. |
+| Latency and perceived fairness | A 26 Aug 2025 post describes ping-related hit/position disagreement as a source of frustration, alongside character power concerns. | Test under real network variance. Record server-confirmed outcome, client prediction, hit confirmation delay, correction/rollback and player-perceived fairness separately. |
+
+### Interpretation guardrails
+
+- These threads are selected because they discuss a specific game and its frustrations. They do not estimate the proportion of players who agree.
+- Vote totals and comment counts are platform engagement signals, not a representative sample size.
+- The same category may generate opposing balance views: one player experiences a weak killer, another a powerful survivor. This is precisely why role, skill, party composition, map, ping and match phase must be segmented.
+- Do not copy competitor balance solutions, character kits, cooldowns or match rules into Ruined Season.
+- Treat toxicity, novice experience, lag and repetition as validation dimensions, not approved requirements.
+
+### Minimum Ruined Season playtest instrumentation
+
+For each test match, capture:
+1. role, mode, map, party size and experience level;
+2. roster/character or loadout composition where applicable;
+3. round duration, objective progress, chase/contest time, downtime and terminal outcome;
+4. event sequence for escape, elimination, disconnect, rescue and failed interaction;
+5. latency, server-authoritative result, prediction correction and visible feedback;
+6. uncoached first-session comprehension and a brief post-match fairness/agency/variety response;
+7. whether the player chooses to rematch and why.
+
+Do not publish or compare win-rate conclusions until the playtest sample and confidence limits are understood. A few anecdotes are useful for test design, not for tuning final values.
+
+## 12. Monster in the Mansion launch-state recheck
+
+As of this review on 26 December 2026:
+- Roblox's November 2026 newsroom feature still labels Monster in the Mansion "Coming Soon" and describes it as asymmetrical survival horror across console, PC and mobile.
+- The developer's Kickstarter FAQ, last updated 13 December 2026, continues to describe the Roblox launch as forthcoming and invites players to join the community to play. I did not find a confirmed public Roblox experience listing establishing a released public build by the date of this research.
+- A secondary industry article also described it as not yet available, but the primary Roblox preview and developer update are the stronger evidence.
+
+**Disposition:** treat Monster in the Mansion as an announced/previewed upcoming comparator in this dated snapshot, not a confirmed live competitor. Recheck its actual public Roblox experience and current build before future hands-on comparison.
+
+Sources:
+- [Roblox newsroom — New Standout Games to Check Out on Roblox This Month, November 2026](https://about.roblox.com/en-nz/newsroom/2026/11/new-standout-games-to-check-out-on-roblox-this-month)
+- [Monster in the Mansion — developer Kickstarter FAQ, updated 13 December 2026](https://www.kickstarter.com/projects/437195715/monster-in-the-mansion/faqs)
+- [r/FORSAKENROBLOX — survivor/killer balance discussion, 25 April 2026](https://www.reddit.com/r/FORSAKENROBLOX/comments/1svnzcw/)
+- [r/roblox — Forsaken new-player experience and fairness discussion, 21 June 2025](https://www.reddit.com/r/roblox/comments/1lgsm9e/)
+- [r/FORSAKENROBLOX — repetitive play and killer experience, 18 September 2026](https://www.reddit.com/r/FORSAKENROBLOX/comments/1wjam9u/)
+- [r/FORSAKENROBLOX — latency and role-balance discussion, 26 August 2025](https://www.reddit.com/r/FORSAKENROBLOX/comments/1n0jggw/)
