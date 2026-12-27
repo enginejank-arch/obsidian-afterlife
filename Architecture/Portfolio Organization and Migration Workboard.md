@@ -1321,3 +1321,10 @@ Wave 47 covered the client experience authority map, immutable result/reward han
 The current 357-row inventory records **271 of 354 raw-different pairs reviewed; 83 remain explicitly unclassified**. The three exact raw-blob matches remain unchanged. Wave 47 added three normalized-text-identical visual/animation records, two independently verified Ruined Season canonical destinations, and one substantive Shared Systems Registry revision. All nested historical copies remain preserved, and no shared technical system was promoted from candidate status.
 
 The Obsidian vault remains authoritative; GitHub is the tracked synchronization/version-control surface. Local-only Obsidian state remains outside this GitHub audit. No autonomous agents, implementation, tests, Studio execution, playtests, experiments, publishing or deployment occurred.
+
+
+## Live mirror reconciliation count — wave 48 — 2026-12-26
+
+The current 357-row inventory records **277 of 354 raw-different pairs reviewed; 77 remain explicitly unclassified**. The three exact raw-blob matches remain unchanged. Wave 48 added five normalized-text-identical historical/design records and one complete Ruined Season client-index terminology/path migration. Visual/animation studies remain design-only and do not authorize runtime implementation.
+
+The Obsidian vault remains authoritative; GitHub is the tracked synchronization/version-control surface. Local-only Obsidian state remains outside this GitHub audit. No autonomous agents, implementation, tests, Studio execution, playtests, experiments, publishing or deployment occurred.
