@@ -1,4 +1,4 @@
-AFTERLIFE — MultiplayerConfig API Contract
+Ruined Season — MultiplayerConfig API Contract
 
 Module: MultiplayerConfig.lua
 System: Multiplayer Foundation
