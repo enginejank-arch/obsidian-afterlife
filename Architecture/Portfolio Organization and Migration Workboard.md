@@ -343,7 +343,7 @@ The current dashboard and two historical dashboard/handoff records now explicitl
 
 - The current-tree inventory and all 357 root/nested path matches were verified. Only raw hashes were compared in this wave; pairwise normalized/semantic reconciliation remains open.
 - The research edits add source URLs, dates, scope and interpretation limits. No private Creator Analytics, user research or live playtest evidence was introduced.
-- Post-write validation at main head `2a52fa8609599d00ff6f75fe4faf4188bc193f6e`: 9 changed pages / 222 wiki-link occurrences / zero unresolved targets. The previous 42-page / 772-wikilink check remains historical evidence, not a full-root scan.
+- Post-write validation at main head `d889033d81797b829cea09936d541b2405a5cd24`: 9 changed pages / 223 wiki-link occurrences / zero unresolved targets. The previous 42-page / 772-wikilink check remains historical evidence, not a full-root scan.
 - The full recursive root-wide link/wiki-link/embed/frontmatter/asset scan remains open.
 - Local Obsidian application state, `.obsidian`, untracked files, canvases and attachments remain uninspected.
 - Luau lint/tests, Roblox Studio integration, end-to-end match composition, multiplayer tests, live telemetry, release and deployment remain unverified.
