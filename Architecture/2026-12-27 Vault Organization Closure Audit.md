@@ -343,3 +343,8 @@ Current main snapshot: `0587cf6618a164c5e2213b592144c1cee1fef2d3`; 1,030 blobs (
 ## Wave 60 addendum — latest merged main pointer — 27 December 2026
 
 The latest merged main tree is `b30b67628399a3d77edc17521ff83f18db03ea41`. Its inventory remains 1,030 blobs (673 root-level and 357 nested-mirror files) and 575 root Markdown documents. All 41 directories containing direct Markdown have direct README/index files. The current basename register records 11 groups / 25 files; one exact duplicate Markdown group remains preserved as a documented alias/snapshot. Whole-vault semantic/link/embed/metadata/attachment/rights and local Obsidian verification remain open.
+
+
+## Wave 62 addendum — root historical snapshot classification — 27 December 2026
+
+Nine underscore-era root snapshots were inventoried. Eight are mapped to current canonical authorities or successors; the two repository-review filename variants are a single byte-identical pair and remain preserved. Added [[Architecture/Root-Level Historical Snapshot Index]] and linked it from Vault Home and the canonicalization/lifecycle register. No historical content or path was changed. This is tracked-root classification only; it does not inspect local-only Obsidian state.
