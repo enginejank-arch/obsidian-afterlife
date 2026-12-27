@@ -337,3 +337,8 @@ Three Art compatibility redirects and one Audio compatibility redirect are now l
 ## Wave 59 addendum — final tracked structural baseline — 27 December 2026
 
 Current main snapshot: `0587cf6618a164c5e2213b592144c1cee1fef2d3`; 1,030 blobs (673 root-level, 357 nested-mirror) and 575 root Markdown files. All 41 canonical directories containing direct Markdown have a direct README/index. Root basename inventory now has 11 groups / 25 files, including four domain-specific legacy compatibility indexes sharing the same basename; their links are path-qualified. One exact duplicate Markdown group remains intentionally preserved and classified as an alias/snapshot. The whole-vault semantic/link/embed/metadata/attachment/rights and local Obsidian checks remain open.
+
+
+## Wave 60 addendum — latest merged main pointer — 27 December 2026
+
+The latest merged main tree is `b30b67628399a3d77edc17521ff83f18db03ea41`. Its inventory remains 1,030 blobs (673 root-level and 357 nested-mirror files) and 575 root Markdown documents. All 41 directories containing direct Markdown have direct README/index files. The current basename register records 11 groups / 25 files; one exact duplicate Markdown group remains preserved as a documented alias/snapshot. Whole-vault semantic/link/embed/metadata/attachment/rights and local Obsidian verification remain open.
