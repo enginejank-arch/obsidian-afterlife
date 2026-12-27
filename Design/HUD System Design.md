@@ -1,13 +1,13 @@
 # Ruined Season — HUD System Design (Historical Proposal)
 
-> **Lifecycle:** Earlier broad HUD proposal retained as supporting context. For current screen/state authority use [[Design/Client/AFTERLIFE HUD Design System and Screen Concepts]] and [[Design/Client/AFTERLIFE HUD Screen Concepts Expansion]]; for overall UI grammar use [[Design/Client/AFTERLIFE UI Design System and Screen Concepts]].
+> **Lifecycle:** Earlier broad HUD proposal retained as supporting context. For current screen/state authority use [[Design/Client/Ruined Season HUD Design System and Screen Concepts]] and [[Design/Client/Ruined Season HUD Screen Concepts Expansion]]; for overall UI grammar use [[Design/Client/Ruined Season UI Design System and Screen Concepts]].
 
 
 **Date:** 2026-12-26  
 **Design version:** 1.0  
 **Status:** Design proposal — gameplay contracts and owner decisions remain pending  
 **Scope:** HUD information architecture, screen layouts, states, interaction rules, accessibility and implementation handoff  
-**Project:** AFTERLIFE — The Forgotten Valley / The Hollow Forest
+**Project:** Ruined Season — The Forgotten Valley / The Hollow Forest
 
 ---
 
