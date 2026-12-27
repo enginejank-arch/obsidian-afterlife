@@ -335,3 +335,10 @@ No Luau parser, automated test suite, Roblox Studio session, live server, playte
 The source catalog now contains 18 stable internal Draft CosmeticIds aligned to the proposed assortment (3 Survivor outfits, 5 Threat variants, 4 emotes, 6 profile banners). All are `Status = Draft`, have no platform product IDs and are omitted from player snapshots. `CommerceEnabled=false` remains a hard gate.
 
 ShopService now maps a cosmetic to a permanent pass only when the server GamePassCatalog entry names the exact same CosmeticId. It derives ownership through `GetPassOwnershipAsync().Owned`; temporary `Active` trial access is never treated as owned. A profile equip mutation may accept a verified external entitlement only after this server-side check. No live pass or product is configured.
+
+
+### Latest implementation head — 27 December 2026
+
+The shop branch has advanced to commit https://github.com/enginejank-arch/Afterlife/commit/b11574e082f60d3dc7bfd1a4a79fb8ea60483151 and compares as 23 commits ahead of main with 8 changed files. The catalog now contains 18 Draft-only CosmeticIds (not 18 active products). ShopService validates exact pass-to-CosmeticId mappings, checks permanent pass ownership, and only accepts a verified pass entitlement for equip after server validation. PlayerDataService's optional entitlement flag is internal and only supplied by ShopService after the ownership check. The CommerceEnabled hard gate remains false.
+
+GitHub Actions and commit status lookup for this head returned no runs/checks. No Luau compiler, Studio, sandbox purchase or runtime execution was available. PR #5 remains draft.
