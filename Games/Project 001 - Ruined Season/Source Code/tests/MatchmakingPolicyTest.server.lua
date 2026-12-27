@@ -2,8 +2,7 @@
 -- Ruined Season MatchmakingPolicy executable self-test.
 -- Run only through test.project.json; this script is not in production Rojo mappings.
 
-local ServerScriptService = game:GetService("ServerScriptService")
-local MatchmakingPolicy = require(ServerScriptService:WaitForChild("RuinedSeasonServices"):WaitForChild("MatchmakingPolicy"))
+local MatchmakingPolicy = require("../src/server/Services/MatchmakingPolicy")
 
 local Config = {
 	MinimumPlayers = 2,
