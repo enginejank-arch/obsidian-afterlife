@@ -466,3 +466,12 @@ Validated at main head `bed226deb189841c292cbad230d0817a7bc19788`:
 **Completed scope:** 135 canonical records re-homed with explicit naming classification: 107 Project 001 records now use Ruined Season; 28 reusable/general research and vault-governance records now use Pure Obsidian Vault Intelligence Memory. Each prior path is retained as an Obsidian compatibility stub. Current home, governance, portfolio, shared-system, research, game, API, architecture, art, audio, design and product indexes were updated to the canonical destinations.  
 **Preserved:** historical archive, former source repository references, persistent DataStore names, Studio map fallback, prototype origin paths, nested mirror, root underscore snapshots and the mixed source/vault continuation checkpoint.  
 **Behavior boundary:** No source implementation, gameplay logic, APIs, schemas, dependencies or functionality changed. All 69 source-code files are byte-identical to the pre-migration tree; all three JSON manifests parse. No test suite/build script or Roblox Studio environment was available. Final path/link and remaining-name verification is recorded in [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Naming and Terminology Migration Register]].
+
+
+## Latest root/nested inventory pass — 2026-12-26
+
+A fresh recursive Git tree inspection at the pre-ledger main head `2636e25cd056fae8374cdc1436a7d27d259307cb` was complete (not truncated). It found 1,016 blob files: 659 at the root working surface and 357 under `obsidian-afterlife/`. All 357 nested relative paths have root counterparts; 3 raw blob hashes match and 354 differ. No root counterpart is missing.
+
+The complete 357-row path/size/blob-hash ledger is [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]]. This closes the path/hash inventory subtask only. The 354 raw-different pairs remain unclassified: no claim of normalized equivalence or semantic disposition is made. Earlier sampling shows a mixed corpus. No nested content was changed, copied, overwritten, moved, archived or deleted.
+
+The ledger was committed to vault main at `68c3c673d6d7288ccb9da197f2374581c5d861a8`. Next: normalized comparison and unique-content rescue in bounded review batches, then a full structural scan against the stable root tree. Live Obsidian-only content remains uninspected.
