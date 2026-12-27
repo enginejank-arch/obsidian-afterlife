@@ -3,7 +3,7 @@
 **Scope:** Existing Obsidian vault only. No web research, external repository assumptions, agent deployment, Studio, tests, playtests or implementation.
 
 ## 1. What “maximum swarm” means here
-This review uses parallel analytical lenses over the existing vault corpus. It does not claim independent human researchers or external autonomous agents were deployed. Each lens was cross-checked against the approved Art Direction Bible, project dashboard, ranked idea audits, retention evidence atlas and owner-decision register.
+This review uses parallel analytical lenses over the existing vault corpus. It does not claim independent human researchers or external autonomous agents were deployed. Each lens was cross-checked against the historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), project dashboard, ranked idea audits, retention evidence atlas and owner-decision register.
 
 | Lens | Question | Conclusion |
 |---|---|---|
