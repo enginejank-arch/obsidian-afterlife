@@ -307,3 +307,19 @@ The pure policy kernel is not a matchmaking service. Full acceptance requires du
 The pure policy change preserves provider order within the two approved candidate tiers. It does not implement the global queue, solo tickets, friend UI, random cohort assembly, atomic claims, destination admission, safe active backfill or direct requeue. No automated tests, Luau parser, Studio or live multi-server validation were run.
 
 **Working branch:** feat/od-069-unified-lobby-matchmaking-2026-12-27.
+
+
+## OD-069 lobby and launch-path source audit — 27 December 2026
+
+Static inspection of LobbyService.lua, WaitingRoomServer.lua, WaitingRoomBootstrap.server.lua and MatchCoordinator.lua established:
+
+- LobbyService membership, player-to-lobby index, invitations and public snapshots are process-local. GetPublicSnapshots enumerates only this server's Open/Public lobby records.
+- JoinLobby joins an ID known to the current service instance. There is no cross-server friend-presence resolver.
+- GrantPrivateInvite and JoinPrivateLobby implement private-lobby invitation. Public friend invitations are not implemented.
+- WaitingRoomServer has no QueueSolo, QueueParty, GetQueueStatus or CancelQueue client actions.
+- WaitingRoomServer StartLobby delegates to LobbyService start authorization and MatchCoordinator. MatchCoordinator prepares and transfers the host-authorized lobby snapshot using LobbyId/StartToken. This is a whole-lobby transfer path, not an atomic solo/party queue placement.
+- The current PartyMatchmakingPolicy change only orders candidate matches for party eligibility. It does not create tickets or invoke the current MatchCoordinator path.
+
+**Required migration:** separate local social lobby membership from global queue tickets; add cross-server friend presence/public invite routing; add durable solo/party queue and placement aggregates; replace public StartLobby use with QueueSolo/QueueParty; and create a placement-driven match launch/admission contract that does not reuse the legacy LobbyId/StartToken transfer record.
+
+Do not mark friend joining, public invitations, solo queue, random fill, direct requeue or match placement implemented based on the existing LobbyService or policy kernel.
