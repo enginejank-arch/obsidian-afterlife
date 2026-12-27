@@ -60,15 +60,15 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 036 | `API Contracts/MatchBackend - API Contract.md` | Markdown | 24623 | 24032 | `b2f5eb400fba` | `a093d708170f` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 037 | `API Contracts/MatchCoordinator - API Contract.md` | Markdown | 17553 | 16987 | `f59f38a7c64b` | `ff429f932eed` | Raw blob differs; normalize and inspect |
 | 038 | `API Contracts/MatchPlaceBootstrap.md` | Markdown | 30011 | 29517 | `43c31ded7c06` | `edf06af9b0d1` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
-| 039 | `API Contracts/MatchRecordRepository - API Contract.md` | Markdown | 21435 | 21009 | `93ea8cd5f01e` | `7e3bec668433` | Raw blob differs; normalize and inspect |
+| 039 | `API Contracts/MatchRecordRepository - API Contract.md` | Markdown | 21435 | 21009 | `93ea8cd5f01e` | `7e3bec668433` | One intentional project-name/source-boundary line update in root; all other lines match after normalization |
 | 040 | `API Contracts/MatchResults and ReturnToHub - API Contract.md` | Markdown | 19421 | 19136 | `858c008cd689` | `ecbb1ab28ba3` | Raw blob differs; normalize and inspect |
 | 041 | `API Contracts/MatchResultsRepository - API Contract.md` | Markdown | 10715 | 10457 | `a477604d3000` | `94eb484ef2f7` | Raw blob differs; normalize and inspect |
 | 042 | `API Contracts/MatchRuntimeService - API Contract.md` | Markdown | 10082 | 9929 | `7c860ace66c5` | `e62acbf69b7b` | Raw blob differs; normalize and inspect |
 | 043 | `API Contracts/MatchService - API Contract..md` | Markdown | 262 | 258 | `fb1963c5dd36` | `7bb91d8cef80` | Raw blob differs; normalize and inspect |
-| 044 | `API Contracts/MatchService - API Contract.md` | Markdown | 22291 | 21707 | `9a295bd28f72` | `0ff53b212bb5` | Raw blob differs; normalize and inspect |
+| 044 | `API Contracts/MatchService - API Contract.md` | Markdown | 22291 | 21707 | `9a295bd28f72` | `0ff53b212bb5` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 045 | `API Contracts/MultiplayerConfig - API Contract.md` | Markdown | 8629 | 8279 | `38fa0fd9231d` | `aefd3df26a60` | Raw blob differs; normalize and inspect |
 | 046 | `API Contracts/ObjectiveService - API Contract..md` | Markdown | 270 | 266 | `8798fb4f6676` | `15f4a13c86a7` | Raw blob differs; normalize and inspect |
-| 047 | `API Contracts/ObjectiveService - API Contract.md` | Markdown | 21991 | 21430 | `2f09fa7f2f56` | `908ea33b7a2f` | Raw blob differs; normalize and inspect |
+| 047 | `API Contracts/ObjectiveService - API Contract.md` | Markdown | 21991 | 21430 | `2f09fa7f2f56` | `908ea33b7a2f` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 048 | `API Contracts/PingService - API Contract.md` | Markdown | 6097 | 5947 | `41728edb15f7` | `9a02efb125d7` | Raw blob differs; normalize and inspect |
 | 049 | `API Contracts/PlayerDataService - API Contract.md` | Markdown | 25095 | 24773 | `8eac5c64112c` | `58dd7222ef5b` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 050 | `API Contracts/PlayerProfileSessionService - API Contract.md` | Markdown | 10199 | 10016 | `3e406afa05eb` | `6ed3a465fa3c` | Raw blob differs; normalize and inspect |
@@ -186,7 +186,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 162 | `Products/AFTERLIFE Visual and Audio Product Specification Pack.md` | Markdown | 34339 | 350 | `2d4a5ae2c77b` | `8466c40d673a` | Ruined Season canonical destination verified (~34k chars); root compatibility stub retained; nested pack retained as historical supporting reference |
 | 163 | `Products/AFTERLIFE Visual and Audio Product Specifications.md` | Markdown | 17918 | 342 | `166d810c7cac` | `1e6d0f38bb69` | Raw blob differs; normalize and inspect |
 | 164 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Character Model Generation Batch 004.md` | Markdown | 10743 | 386 | `a28be0fb33a5` | `617ea220091f` | Raw blob differs; normalize and inspect |
-| 165 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Door Gate Hatch, Map Edge Silhouette and Survivor Identity Prop Model Batch 012.md` | Markdown | 22157 | 472 | `93a5d1348308` | `b0ebbde9556e` | Raw blob differs; normalize and inspect |
+| 165 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Door Gate Hatch, Map Edge Silhouette and Survivor Identity Prop Model Batch 012.md` | Markdown | 22157 | 472 | `93a5d1348308` | `b0ebbde9556e` | Ruined Season canonical destination verified (~22k chars); root compatibility stub retained; historical design proposal preserved |
 | 166 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environment Landmark Model Generation Batch 005.md` | Markdown | 11232 | 408 | `20ac3590b7cb` | `16797c40a4ec` | Raw blob differs; normalize and inspect |
 | 167 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Hazard and Threat Effect Model Generation Batch 008.md` | Markdown | 18716 | 444 | `1ec728d7e90d` | `3cc106c540a5` | Raw blob differs; normalize and inspect |
 | 168 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Environmental Storytelling Route Framing and Interaction Affordance Model Generation Batch 009.md` | Markdown | 17797 | 502 | `7929a8bdf592` | `022a34378c3f` | Raw blob differs; normalize and inspect |
@@ -531,3 +531,17 @@ Four more raw-different pairs were inspected.
 | `Research/Player Retention Intelligence - Metrics and Playbook.md` | Exact equality after BOM/line-ending normalization (286 lines). | Fully reconciled at text level; no changes needed. |
 
 No source files were changed, moved, overwritten, normalized, archived or deleted.
+
+
+## Bounded content reconciliation wave 10 — 2026-12-26
+
+Four more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `API Contracts/MatchService - API Contract.md` | Exact equality after BOM/line-ending normalization (585 lines). | Fully reconciled at text level; no changes needed. |
+| `Products/Generated Asset Packs/2026-12-26 AFTERLIFE 3D Door Gate Hatch, Map Edge Silhouette and Survivor Identity Prop Model Batch 012.md` | Root stub points to `Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Door Gate Hatch, Map Edge Silhouette and Survivor Identity Prop Model Batch 012.md`, verified at ~22k characters. | Preserve historical proposal and compatibility stub. Canonical destination retains the model specifications and explicit proposed/pending-approval/no-asset-creation boundary. |
+| `API Contracts/ObjectiveService - API Contract.md` | Exact equality after BOM/line-ending normalization (562 lines). | Fully reconciled at text level; no changes needed. |
+| `API Contracts/MatchRecordRepository - API Contract.md` | One paired line differs: the root now names the canonical Ruined Season Source Code snapshot in the Obsidian vault; the nested historical copy names the former external game source repository. The rest of the 467-line documents match. | Preserve root's corrected source-of-truth wording and nested historical provenance. No merge or deletion needed. |
+
+No source code, game assets or implementation files were changed, moved, overwritten, normalized, archived or deleted.
