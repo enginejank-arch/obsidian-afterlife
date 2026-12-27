@@ -31,4 +31,4 @@ Stable asset ID; owning game or shared system; model family; gameplay/readabilit
 
 Concept → approved brief → generated/created source asset → reviewed asset → imported asset → runtime-integrated asset. Record the actual file/asset identifier at each transition. All current vault entries are written specifications unless a separate asset and provenance record proves otherwise. Do not claim a model was generated or imported based on a written brief.
 
-Related: [[Ruined Season - Creative Production & Code Index]] · [[Products/README - Products]] · [[Research/00 - Deep Research Navigation]]
+Related: [[Development Intelligence/Creative Production and Code Index]] · [[Products/README - Products]] · [[Research/00 - Deep Research Navigation]]
