@@ -619,3 +619,10 @@ The implementation PR #13 and implementation status now report nine snapshot-sto
 A second snapshot race guard now covers a notification arriving after the authenticated GetMyLobby request has begun but before its response returns. The store buffers such notifications by lobby ID and revision without making them current. When the authenticated restore response arrives, only a buffered snapshot for that same confirmed lobby can supersede the older response. Pending notifications are cleared on leave/no-lobby/identity change. This prevents both stale lobby resurrection and loss of a newer server revision during startup.
 
 The snapshot-store self-test suite now contains ten cases, including the pre-restore notification race. The implementation PR #13 and status document reflect the count. Runtime tests remain unexecuted.
+
+
+## Lobby snapshot structural validation hardening — 27 December 2026
+
+The snapshot store now validates structural invariants before caching server data: valid privacy/state/capacity, finite timestamps, integer user/member ordering fields, unique member UserIds, member count within capacity, and host/member consistency (including empty/transfer states). Added an eleventh snapshot-store test rejecting duplicate member identities. This complements revision/identity fencing and the pre-restore notification reconciliation buffer.
+
+PR #13 and its implementation status document now report eleven snapshot-store tests. They remain unexecuted; no Luau analyzer or Roblox Studio verification is claimed.
