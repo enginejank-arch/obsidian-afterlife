@@ -122,7 +122,9 @@ function LobbyPolicy.ValidateLobby(lobby: any): (boolean, string?)
 		end
 	end
 
-	if count > lobby.Capacity or count > LobbyPolicy.MAX_PLAYERS then
+	-- Social membership may exceed one match's roster size. MatchmakingPolicy
+	-- forms separate frozen 2–12 player rosters from whole parties.
+	if count > lobby.Capacity or count > LobbyPolicy.MAX_CAPACITY then
 		return false, "LobbyOverCapacity"
 	end
 	if count == 0 then
