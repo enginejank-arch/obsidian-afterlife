@@ -244,3 +244,16 @@ The existing preferred size of 10 and maximum/technical ceiling of 12 are explic
 The canonical source added `MatchRecordRepository.lua`, injected from both place bootstraps. It preserves the existing `AFTERLIFE_MatchTransfers_v1` / `L_<LobbyId>` storage contract and provides same-LobbyId in-process FIFO serialization. MatchBackend delegates reads/writes and no longer calls DataStoreService directly.
 
 Remaining gaps: repository-owned named transition operations, transform relocation, ordered retry, RecordRevision, exact transfer-attempt correlation, LaunchUnknown and partial-arrival recovery, process restart reconciliation, and runtime verification. This is partial P0-A implementation, not release readiness.
+
+
+## OD-065 — group-integrity matchmaking traceability addendum
+
+| Requirement | Source / contract | Current evidence | Remaining gate |
+|---|---|---|---|
+| Whole queued groups remain in one match | `MatchmakingAllocator.lua`; MatchmakingAllocator API Contract | Pure planner source present on feature branch; GroupId is allocated atomically in the plan | Atomic reservations, stale revision checks, concurrent conflict handling and queue service integration |
+| Existing Forming matches are actively filled | `MatchmakingAllocator.lua` | Oldest eligible groups are considered first; best-fit existing match is selected | Automated deterministic and property tests; queue orchestration |
+| New matches pack remaining whole groups | `MatchmakingAllocator.lua` | Deterministic first-fit-decreasing group packing | Automated packing/edge-case tests; server reservation |
+| Full group of 12 starts with one Threat | RoleService source + RoleService contract + OD-065 | Current RoleService selects one member from the full roster; current shared max is 12 provisional | Match transfer, RoleService integration, map/controller readiness and MatchPlace startup |
+| Multi-party transfer preserves source groups | MatchCoordinator / MatchBackend composite transfer target | Current implementation is single-LobbyId; gap explicitly documented | Versioned durable composite schema, repository ownership, retries, process recovery and migration plan |
+
+**Truth label:** planner source present; integration partial/missing; no test or runtime verification. Do not mark OD-065 end-to-end complete until every gate above is closed.
