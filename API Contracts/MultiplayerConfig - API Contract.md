@@ -335,7 +335,7 @@ Ruined Season — Multiplayer Foundation
 
 ## Provisional source values and readiness/PlaceId gate reconciliation — proposed revision 1.1
 
-**Status:** Proposed; owner approval pending.
+**Status:** Population scope approved under OD-060/064; readiness policy and numeric preferred/maximum values remain TBD; source implementation pending.
 
 **Owner-decision boundary:** The legacy 8–12 bounds and preferred 10-player size remain unapproved historical/source values. OD-060 is approved: every V1 map must support exactly one Survivor plus one human-controlled Threat Controller at match start, and match population must scale up with more players. Maximum population, role ratio, additional human-controller policy and exact scaling rules remain unspecified; do not treat legacy config constants as approved bounds.
 
