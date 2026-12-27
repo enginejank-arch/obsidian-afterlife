@@ -14,7 +14,7 @@ Ruined Season remains a Roblox asymmetric multiplayer survival-horror project wi
 - The Forgotten Valley — player-controlled environmental disaster.
 - The Hollow Forest — player-controlled monster.
 
-Documented design targets remain 8 minimum / 10 preferred / 12 maximum players, one threat and 7–11 survivors. These are design targets, not measured outcomes.
+Historical design/source targets include 8 minimum / 10 preferred / 12 maximum players, one threat and 7–11 Survivors. These are not approved V1 population requirements. OD-064 now approves one Survivor + one human controller as the minimum supported start for each map; OD-060 remains pending for larger populations and role distribution. The current lobby source still enforces legacy 8–12 admission and must be migrated before the 1v1 requirement is runtime-supported.
 
 **Important scope correction:** the current owner directive recorded in the Dashboard and the latest project governance is design/documentation only. The separate game source repository is inspected as evidence, but not modified in this phase. Do not infer authorization to implement from a request to continue the backlog.
 
@@ -392,3 +392,10 @@ Created [[2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown L
 - One bootstrap-owned shutdown coordinator freezes work, drains queues, releases only matching leases and preserves unresolved obligations.
 
 All lease durations, retries, deadlines, retention, disconnected-player grant policy and shutdown budgets remain owner-pending. This is a design artifact only; source remains unchanged.
+
+
+## Current V1 scope supersession — 2026-12-27
+
+The prior two-map workplan is preserved as historical sequencing context. OD-063 now approves five V1 map/threat combinations across monster and disaster survival. OD-064 requires 1 Survivor + 1 human controller on every map as the minimum supported match start. See [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
+
+Current priority changes: the first two greyboxes should still prove the pillar difference (Hollow Forest/Warden, Forgotten Valley/Tempest), but the final scope contains three additional map/threat pairings. The current lobby source's 8–12 capacity requirement is still implemented and must not be reported as compliant with the new 1v1 scope until separately authorized source changes and runtime verification are complete.
