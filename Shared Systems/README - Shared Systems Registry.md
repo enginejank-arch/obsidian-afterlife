@@ -47,3 +47,8 @@ Project 001's detailed architecture and API contracts are authoritative for Proj
 ## Future additions
 
 Add rows with stable IDs (SH-008 onward), create a canonical specification under this folder, and link each adopter's pinned version in its game-specific adoption register.
+
+
+## Shared visual-production standards
+
+- [[Shared Systems/Material Surface and Damage-State Standards]] — reusable material-family vocabulary, surface treatments, damage-state presentation and non-color state semantics. Individual games adopt/adapt these standards through their own art-direction authority; game-specific palettes remain in each project's Art area.
