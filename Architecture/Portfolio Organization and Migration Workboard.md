@@ -194,3 +194,17 @@ A small, deliberate sample fetched both blobs and compared after CRLF normalizat
 | ORG-08 Validation and sync | Owner-confirmed root/main sync path updated | Re-verify every new commit/tree; local-only Obsidian content remains outside Git tree evidence |
 
 No content was deleted, and no pending owner decision was promoted by this pass.
+
+
+## Latest integrated root update — 2026-12-26
+
+Latest inspected main head before this workboard update: a29c5db0b5eed3d95713726992164915e075fe91.
+
+- Vault root representation selected by owner: 455 files (357 Markdown, 38 SVG, 60 other).
+- Nested historical mirror: 357 files (319 Markdown, 38 SVG); all 357 nested paths have root counterparts. Raw hashes: 3 exact / 354 different. Normalized sample is mixed; no deletion or bulk overwrite.
+- Complete repository tree: 812 tracked files (676 Markdown, 76 SVG, 60 other).
+- Research corpus: 97 Markdown docs, all linked to document-level dispositions; claim-level source review remains open.
+- Reusable template: [[Templates/Game Project Folder Blueprint]].
+- New research: [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+- Next semantic document wave: 251 non-Research substantive root notes (348 root substantive Markdown notes less 97 Research notes), plus separate alias/snapshot dispositions for nine root-level underscore files.
+- Source restoration remains complete for the 57 code + three JSON baseline files; Luau lint, automated tests, Studio and runtime integration are not yet verified.
