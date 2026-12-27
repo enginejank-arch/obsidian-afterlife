@@ -214,3 +214,49 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Observation:** Public competitor visit totals, peak concurrent users, update cadence and launch velocity come from different contexts and do not identify the causal contribution of a specific mechanic or team process.
 - **Transferability:** Directly reusable principle.
 - **Lesson:** Use competitor scale as evidence of category visibility, not a forecast. Separate the observed fact from the mechanism hypothesis and design an experiment for the receiving project.
+
+
+### DI-LESSON-0020 — Segment asymmetric balance by role, party and skill
+- **Status:** Observed research signal; not a measured prevalence finding.
+- **Origin project:** Ruined Season competitive research.
+- **Origin artifact:** [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+- **Observation:** Public Forsaken discussions include opposing claims about survivor/killer advantage and team synergies. The disagreement illustrates how aggregate win rates can hide composition and coordination effects.
+- **Evidence:** Self-selected Reddit threads linked in the competitor study; they are not representative samples.
+- **Transferability:** Directly reusable analytics/testing principle.
+- **Lesson:** Segment asymmetric game balance by role, player experience, party size, team composition, mode, map and latency. Do not tune from a single global win-rate number or anecdotes alone.
+
+### DI-LESSON-0021 — Design the first role experience to reduce novice exposure
+- **Status:** Observed qualitative research signal; not representative.
+- **Origin project:** Ruined Season competitive research.
+- **Origin artifact:** [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+- **Observation:** A public new-player discussion about Forsaken describes the stress of losing a first killer match and receiving hostile responses. It highlights the combination of role complexity, skill asymmetry and social treatment.
+- **Evidence:** Self-selected Reddit discussion, 21 June 2025; not a prevalence estimate.
+- **Transferability:** Adaptable player-onboarding principle.
+- **Lesson:** Test novice experiences separately for high-responsibility roles. Measure comprehension, time to first useful action, perceived blame, social safety and willingness to try the role again. Do not solve social toxicity solely through balance changes.
+
+### DI-LESSON-0022 — Measure network fairness separately from server correctness
+- **Status:** Observed community complaint pattern; engineering test proposal.
+- **Origin project:** Ruined Season competitive research.
+- **Origin artifact:** [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+- **Observation:** Public competitor discussions mention ping, hitbox and perceived hit-registration disagreements. The reports do not prove a technical defect but identify a likely perception risk for realtime asymmetric games.
+- **Evidence:** Self-selected Reddit discussion, 26 August 2025; not representative or diagnostic.
+- **Transferability:** Directly reusable multiplayer test method.
+- **Lesson:** Record server-authoritative outcomes, client prediction/correction, latency, interpolation and player-perceived fairness as separate signals. Test across real network conditions before adjusting timing or hitboxes.
+
+### DI-LESSON-0023 — Test repetition through decision variety, not content count
+- **Status:** Observed qualitative signal; hypothesis for receiving projects.
+- **Origin project:** Ruined Season competitive research.
+- **Origin artifact:** [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+- **Observation:** A public competitor post complains of repetitive rounds, slow matches and low-interest role play. One anecdote cannot establish how common this is.
+- **Evidence:** Self-selected Reddit discussion, 18 September 2026.
+- **Transferability:** Adaptable design-validation principle.
+- **Lesson:** Measure whether each round creates meaningful decisions, role-specific agency, changing team coordination and understandable escalation. More maps, cosmetics or raw content volume do not prove that the core loop is less repetitive.
+
+### DI-LESSON-0024 — Use community anecdotes to design tests, not to estimate prevalence
+- **Status:** Research-method lesson.
+- **Origin project:** Development Intelligence.
+- **Origin artifact:** [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+- **Observation:** Community posts can expose failure modes that official listings and aggregate metrics do not describe, but their authors and topics are self-selected.
+- **Evidence:** Reddit source sample recorded in the competitor research.
+- **Transferability:** Directly reusable research principle.
+- **Lesson:** Convert anecdotes into hypotheses and concrete test cases. Do not describe them as representative player sentiment or infer population percentages from votes/comments.
