@@ -169,3 +169,8 @@ ShutdownCoordinator preserves MatchResultsRepository's Result + RewardPlan + Gra
 Register the single PlayerProfileSessionService instance as one shutdown participant. Its `BeginShutdown(deadlineContext)` is a participant callback only; it does not own global BindToClose, the global deadline, participant order or lease release. ShutdownCoordinator owns those responsibilities and invokes the hook once under its idempotent BeginShutdown operation. PlayerDataService performs exact token-fenced profile writes/releases after the accepted per-user queue is drained. No second ProfileSessionService instance or competing release path may be created.
 
 The shorter `ProfileSessionService` dependency label in some consumer contracts must be cross-checked against constructor injection to prove it is the same PlayerProfileSessionService instance; this ledger records the name-alias check as open until source call sites are verified.
+
+
+## OD policy crosswalk — approved shutdown ownership — 27 December 2026
+
+OD-018–OD-019 approve one process-wide ShutdownCoordinator as the sole owner of shutdown and the sole BindToClose registration. It freezes new work, drains accepted operations in dependency order, preserves unresolved durable obligations, and releases only exact settled leases. Deadlines, queue limits and drain concurrency are bounded/configurable and must include platform headroom; deadline expiry never converts unresolved work into success. Numeric production budgets remain TBD until measured.
