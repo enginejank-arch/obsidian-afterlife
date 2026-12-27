@@ -1029,3 +1029,8 @@ All 71 canonical-root Markdown files matching the expanded index/navigation file
 All 576/576 canonical-root Markdown documents were fetched at one immutable main snapshot. The parser checked 3,331 wiki-link occurrences: zero unresolved, zero ambiguous; no Obsidian embeds, heading anchors or block references detected. One local inline Markdown path resolved after URL decoding; 260 other Markdown destinations were non-local URL/fragment/data-style targets whose reachability was not tested. Four documents begin with YAML frontmatter; this is not a conformance result.
 
 **Disposition:** tracked-path wiki-link integrity passes for the canonical-root Markdown corpus under the recorded parser/resolution model. External URL freshness, attachment integrity, reference-style/HTML links, metadata, semantic index completeness and live Obsidian-native state remain open.
+
+
+## Wave 102 — primary research source spot-check
+
+Re-opened Roblox Replay 2026, the Roblox Q3 2026 shareholder letter, GameAnalytics 2026 Roblox Benchmark Report and Roblox Creator Hub retention documentation. Core figures and sample definitions in the reviewed Research records are supported; the corpus correctly distinguishes platform-level behavior, game-level benchmark distributions and Ruined Season's own unmeasured telemetry. This is a four-source spot-check, not complete external-source validation.
