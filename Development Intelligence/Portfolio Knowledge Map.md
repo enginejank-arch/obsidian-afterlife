@@ -135,3 +135,7 @@ When two documents disagree:
 - [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Operating System and Research Standards]] — portfolio memory architecture and evidence discipline.
 - [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — current cross-domain research synthesis and project readiness analysis.
 - [[Development Intelligence/Future Game Opportunity Bank - Curated Concept Seeds 2026-12-27]] — six future-game concept seeds; none selected or assigned a project ID.
+
+## Memory quality control
+
+- [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Triage and Purposeful Legacy Disposition Register 2026-12-27]] — purposeful retention and staged consolidation/retirement work.
