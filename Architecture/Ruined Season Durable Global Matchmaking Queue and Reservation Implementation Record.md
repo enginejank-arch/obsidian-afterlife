@@ -141,3 +141,8 @@ The initial implementation retains 128 tickets, 32 reservations and 64 outbox en
 ## Completion rule
 
 Do not mark global matchmaking or issue #95 complete until source admission, worker fencing, reservation recovery, per-party dispatch, MatchPlace arrival, restart recovery and the runtime tests work together. Do not mark issue #96 complete until the complete MatchPlace gameplay composition and 1v1/12-player end-to-end tests also pass.
+
+
+## Social-lobby party scope gate
+
+The current `QueueAdmissionService` creates one durable ticket from the entire `LobbyService` membership snapshot. It preserves that group as one atomic party and rejects groups larger than 12; it does **not** yet provide `PartyService` membership, multiple independent parties within a 24-member social lobby, party invitations/leadership, or separate queue admission per party. This is intentionally fail-closed (no splitting), but it does not yet satisfy the full OD-067 social-hub model. A dedicated PartyService and party-scoped queue/dispatch validation are required before calling party-aware public matchmaking complete.
