@@ -1,24 +1,11 @@
 --!strict
--- AFTERLIFE | MapVoteService
+-- RUINED_SEASON | MapVoteService
 -- Server-authoritative map voting for public and private lobby flows.
 
 local MapVoteService = {}
 MapVoteService.__index = MapVoteService
 
 local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
-
-local function getMapIds()
-	local ids = {}
-	for mapId in pairs(MapCatalog.GetAll()) do table.insert(ids, mapId) end
-	table.sort(ids)
-	return ids
-end
-
-local function newVoteCounts()
-	local counts = {}
-	for _, mapId in ipairs(getMapIds()) do counts[mapId] = 0 end
-	return counts
-end
 
 function MapVoteService.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
@@ -92,7 +79,8 @@ end
 function MapVoteService:GetVoteSnapshot(lobbyId: string)
 	local state = self._votes[lobbyId]
 	if state == nil then return nil, "VoteNotFound" end
-	local counts = newVoteCounts()
+	local counts = {}
+	for mapId in pairs(MapCatalog.GetAll()) do counts[mapId] = 0 end
 	for _, mapId in pairs(state.Votes) do
 		if counts[mapId] ~= nil then counts[mapId] += 1 end
 	end
@@ -121,11 +109,10 @@ function MapVoteService:FinalizeVote(lobbyId: string)
 		eligible[member.UserId] = true
 	end
 
-	local counts = newVoteCounts()
+	local counts = {}
+	for mapId in pairs(MapCatalog.GetAll()) do counts[mapId] = 0 end
 	for userId, mapId in pairs(state.Votes) do
-		if eligible[userId] and counts[mapId] ~= nil then
-			counts[mapId] += 1
-		end
+		if eligible[userId] and counts[mapId] ~= nil then counts[mapId] += 1 end
 	end
 	local candidates = {}
 	local highest = 0
