@@ -79,6 +79,8 @@ function Dispatch:_handleDispatch(message: any)
 			end
 			if #playersToTeleport == 0 then return end
 
+			local pendingUserIds = {}
+			for _, member in ipairs(playersToTeleport) do table.insert(pendingUserIds, member.UserId) end
 			local validLobby, lobbySnapshot, lobbyReason = self._lobbies:ValidateQueueStart(
 				outbox.PartyId,
 				outbox.StartToken,
