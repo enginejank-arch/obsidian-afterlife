@@ -33,10 +33,12 @@
 - Record conflicts; do not infer that root or nested content is safe to delete.
 
 ### Phase B — Restore source and correct authority
-- Place the complete Ruined Season source snapshot under Games/Project 001 - Ruined Season/Source Code/.
-- Keep runtime source and prototype source separate.
-- Mark prototypes as non-runtime until a documented promotion gate is met.
-- Make the vault source folder canonical; any external code repository becomes a derived export/sync target.
+- [x] Place the complete Ruined Season source snapshot under Games/Project 001 - Ruined Season/Source Code/.
+- [x] Keep runtime source and prototype source separate.
+- [x] Mark prototypes as non-runtime until a documented promotion gate is met.
+- [x] Make the vault source folder canonical; any external code repository becomes a derived export/sync target.
+- [x] Verify all 57 Lua/Luau blob hashes and three JSON metadata hashes against source commit c3ead1ce57277879550c4d96e1f05c16aef8cee3.
+- [x] Preserve the original README and create a 60-row import manifest.
 
 ### Phase C — Establish Development Intelligence
 - Maintain accepted/denied decision records.
@@ -66,5 +68,5 @@
 | Date | Work | Result |
 |---|---|---|
 | 2026-12-26 | Initial authority and source inventory | Vault has 726 tracked files / 650 Markdown / 76 SVG at baseline; nested mirror divergence remains unresolved |
-| 2026-12-26 | Source snapshot import | 61 source/metadata files imported from historical project repository commit c3ead1ce57277879550c4d96e1f05c16aef8cee3; full reconciliation pending |
+| 2026-12-26 | Source snapshot import | 57/57 Lua/Luau files and 3/3 JSON metadata files hash-matched; source README preserved; import manifest recorded. Complete for this snapshot. |
 | 2026-12-26 | Development Intelligence structure | Initial index, decision ledger, lessons library and opportunity bank created |
