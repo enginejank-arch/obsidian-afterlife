@@ -31,6 +31,8 @@
 | Organization and migration workboard | [[Architecture/Portfolio Organization and Migration Workboard]] |
 | Accepted/denied portfolio decisions | [[Development Intelligence/Portfolio Decision Ledger]] |
 | Reusable lessons and transferability | [[Development Intelligence/Transferability and Lessons Library]] |
+| Reusable implementation patterns | [[Development Intelligence/Reusable Implementation Patterns Catalog]] |
+| Future game opportunities | [[Development Intelligence/Future Game Opportunity Bank]] |
 | Current status and priorities | [[AFTERLIFE - Project Dashboard]] |
 | Game registry | [[Games/README - Game Portfolio]] |
 | Shared systems and adoption | [[Shared Systems/README - Shared Systems Registry]] |
@@ -40,6 +42,7 @@
 | Project 001 decisions and risks | [[Games/Project 001 - Ruined Season/Decisions and Risks]] |
 | Architecture authority and source reconciliation | [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] |
 | Research evidence and synthesis authority | [[Research/00 - Research Authority and Evidence Map]] |
+| Current Ruined Season market/platform research | [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] |
 | Product and asset lifecycle authority | [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] |
 | Client UI/HUD state authority | [[Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map]] |
 | Project 001 architecture and APIs | [[Architecture/README - Architecture]] · [[API Contracts/README - API Contracts]] |
