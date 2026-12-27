@@ -1,7 +1,7 @@
 # Ruined Season — Design Reconciliation and Owner Decisions Register
 
-**Date:** 2026-12-26  
-**Status:** Working design register — approved decisions distinguished from proposals  
+**Date:** 2026-12-27  
+**Status:** Working design register — owner-approved V1 scope recorded; larger population decisions remain pending  
 **Purpose:** Prevent older drafts, new contracts and owner-only decisions from silently contradicting one another.
 
 ---
@@ -15,9 +15,7 @@ The vault contains conflicting historical match-structure proposals. They are pr
 - `Development Intelligence/Portfolio Dashboard.md` also records both player-count proposals as unresolved.
 - The current Project 001 owner decision register records OD-001–OD-059 as Pending, with no approved decision establishing match size, participant structure or threat count.
 
-**Current status:** player count, team/role distribution, match structure and the number of player-controlled threats remain open owner decisions. The 8–12 / one-threat model is a preserved proposal only. Do not treat either historical proposal as approved, and do not derive a match policy from genre references.
-
-The owner decision is tracked as OD-060 in the consolidated approval register. Preserve all legacy specifications and their provenance.
+**Current status before owner confirmation:** the previous two-map and 5–9 / 8–12 player proposals were historical options, not current approved policy. This paragraph records the historical conflict; it is superseded for V1 minimum composition by OD-064 below. Larger population limits/ratios remain open under OD-060. Preserve all legacy specifications and their provenance.
 
 ## 2. Decisions still open and requiring owner approval
 
@@ -73,7 +71,7 @@ See [[Architecture/Map Manifest and Objective Graph Design]]. The first-pass obj
 ## 4. Proposed V1 scope discipline
 
 A proposed scope filter, not an owner-approved feature list:
-- Prioritize one reliable shared multiplayer loop and two distinct map experiences.
+- Prioritize one reliable shared multiplayer foundation and five dedicated map experiences across two mechanically distinct survival pillars.
 - Keep the initial cosmetic economy separate from match power.
 - Defer persistent personal housing if its storage, permissions and content pipeline cannot be designed without threatening the core match foundation.
 - Defer AI threat fallback unless it is explicitly selected as a launch requirement.
@@ -92,7 +90,9 @@ A proposed scope filter, not an owner-approved feature list:
 
 ## 6. Status
 
-- [x] 8–12 / one-threat proposal reclassified as historical; owner approval remains pending under OD-060.
+- [x] 8–12 / one-threat proposal reclassified as historical; larger population policy remains pending under OD-060.
+- [x] OD-063 approves five dedicated V1 map/threat combinations across monster and disaster survival.
+- [x] OD-064 approves one Survivor + one human controller as the minimum supported start on every V1 map.
 - [x] Match shelters distinguished from persistent personal housing.
 - [x] Owner-only policy decisions listed.
 - [x] V1 scope risks and future ideas recorded.
