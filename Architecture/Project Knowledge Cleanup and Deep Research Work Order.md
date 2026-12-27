@@ -1,8 +1,8 @@
 # Project Knowledge Cleanup and Deep Research Work Order
 
 **Scope:** Portfolio knowledge architecture and Project 001 — Ruined Season.  
-**Baseline:** `main` at `ad0638a20159d5533454f8d69479806d973bb8b3`, 27 December 2026.  
-**Execution branch:** `cleanup/redundancy-and-legacy-prune-2026-12-27-v3`.  
+**Baseline:** `main` at `d1d66c823ada10a24cd053cfed4035eb44015327`, 27 December 2026.  
+**Execution branch:** `audit/source-api-caller-crosswalk-2026-12-27-v2`.  
 **Status:** Active; first cleanup/research slice merged in PR #86 (`95c1df13b9f37199d96ed967f1d930af22b8f7a9`). No unique legacy source documents or compatibility paths deleted in this pass.
 
 ## Objective
@@ -22,7 +22,7 @@ Otherwise consolidate its unique useful content into the canonical destination, 
 
 ## Verified repository baseline
 
-A recursive Git tree read at the baseline returned 1,104 entries: 1,031 blobs and 895 Markdown files. It was not truncated.
+The earlier 1,104-entry snapshot is superseded. The latest recursive Git tree returned 1,141 entries: 1,066 blobs and 921 Markdown files. It was not truncated.
 
 - A nested `obsidian-afterlife/` subtree contains 357 files whose relative paths have canonical-root counterparts. It is a historical/synchronization mirror, not 357 additional independent authorities.
 - A prior audit found only 3 raw-identical root/mirror pairs and 354 differing raw blobs. Five representative pairs normalized across CRLF/LF; a full normalized 357-pair comparison is not certified. Do not bulk-delete the mirror based on path equality.
