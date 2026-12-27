@@ -74,6 +74,7 @@ local function cloneState(state: any)
 		reservationCopy.Roster = {}
 		for _, member in ipairs(reservation.Roster or {}) do table.insert(reservationCopy.Roster, table.clone(member)) end
 		reservationCopy.SelectedTicketIds = table.clone(reservation.SelectedTicketIds or {})
+		reservationCopy.Arrivals = table.clone(reservation.Arrivals or {})
 		reservationCopy.SelectedTickets = {}
 		for _, ticket in ipairs(reservation.SelectedTickets or {}) do
 			local ticketCopy = table.clone(ticket)
@@ -138,7 +139,7 @@ end
 function Repository:EnqueueParty(queueId: string, ticket: any)
 	if typeof(ticket) ~= "table" or not validId(ticket.TicketId, 96)
 		or not validId(ticket.PartyId, 96) or not validId(ticket.SourceServerId, 96) or not isInteger(ticket.PartyRevision)
-		or ticket.PartyRevision < 1 then
+		or ticket.PartyRevision < 1 or (ticket.StartToken ~= nil and not validId(ticket.StartToken, 96)) then
 		return false, nil, "InvalidQueueTicket"
 	end
 	local members = copyMembers(ticket.Members)
@@ -150,6 +151,7 @@ function Repository:EnqueueParty(queueId: string, ticket: any)
 		SourceServerId = ticket.SourceServerId,
 		SourceServerId = ticket.SourceServerId,
 		PartyRevision = ticket.PartyRevision,
+		StartToken = ticket.StartToken,
 		EnqueuedAt = now,
 		Members = members,
 		State = "Queued",
@@ -380,6 +382,7 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 			MapId = reservation.MapId,
 			QueueFence = fence,
 			State = "Reserved",
+			Arrivals = {},
 			CreatedAt = now,
 			Revision = 1,
 			SelectedTicketIds = table.clone(reservation.SelectedTicketIds),
@@ -400,6 +403,9 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 				ReservationId = reservation.ReservationId,
 				MatchId = reservation.MatchId,
 				TicketId = ticket.TicketId,
+				PartyId = ticket.PartyId,
+				PartyRevision = ticket.PartyRevision,
+				StartToken = ticket.StartToken,
 				SourceServerId = ticket.SourceServerId,
 				UserIds = (function()
 					local ids = {}
@@ -428,6 +434,124 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 	if result == nil then return false, nil, reason end
 	if not committed then return false, nil, "ReservationConflictOrInvalidRoster" end
 	return true, saved, nil
+end
+
+
+function Repository:SetReservationDestination(queueId: string, workerId: string, fence: number, reservationId: string, destination: any)
+	if typeof(destination) ~= "table" or not validId(destination.ReservedServerId, 96)
+		or not isInteger(destination.PlaceId) or destination.PlaceId <= 0 then
+		return false, nil, "InvalidReservationDestination"
+	end
+	local saved = nil
+	local changed = false
+	local result, reason = self:_update(queueId, function(previous, now)
+		changed = false
+		saved = nil
+		local state = cloneState(previous)
+		local lease = state.WorkerLease
+		if lease.OwnerId ~= workerId or lease.Fence ~= fence or lease.LeaseUntil <= now then return state end
+		local reservation = state.Reservations[reservationId]
+		if reservation == nil then return state end
+		if reservation.ReservedServerId ~= nil then
+			if reservation.ReservedServerId == destination.ReservedServerId
+				and reservation.PlaceId == destination.PlaceId then
+				saved = reservation
+				changed = true
+			end
+			return state
+		end
+		if reservation.State ~= "Reserved" then return state end
+		reservation.ReservedServerId = destination.ReservedServerId
+		reservation.PlaceId = destination.PlaceId
+		reservation.DestinationSetAt = now
+		reservation.State = "DispatchReady"
+		reservation.Revision += 1
+		state.Revision += 1
+		state.UpdatedAt = now
+		saved = reservation
+		changed = true
+		return state
+	end)
+	if result == nil then return false, nil, reason end
+	if not changed then return false, nil, "ReservationDestinationConflict" end
+	return true, saved, nil
+end
+
+function Repository:RecordArrival(queueId: string, reservationId: string, matchId: string, userId: number, privateServerId: string, ticketId: string, sourceServerId: string)
+	if not validId(reservationId, 96) or not validId(matchId, 96) or not isInteger(userId) or userId <= 0
+		or not validId(privateServerId, 96) or not validId(ticketId, 96) or not validId(sourceServerId, 96) then
+		return false, nil, "InvalidArrival"
+	end
+	local accepted = false
+	local response = nil
+	local result, reason = self:_update(queueId, function(previous, now)
+		accepted = false
+		response = nil
+		local state = cloneState(previous)
+		local reservation = state.Reservations[reservationId]
+		if reservation == nil or reservation.MatchId ~= matchId
+			or reservation.ReservedServerId ~= privateServerId
+			or (reservation.State ~= "DispatchReady" and reservation.State ~= "Dispatched" and reservation.State ~= "Arriving" and reservation.State ~= "Arrived") then
+			return state
+		end
+		local rosterEntry = nil
+		for _, entry in ipairs(reservation.Roster or {}) do
+			if entry.UserId == userId then rosterEntry = entry break end
+		end
+		if rosterEntry == nil or rosterEntry.TicketId ~= ticketId then return state end
+		local outbox = nil
+		for _, item in ipairs(state.DispatchOutbox) do
+			if item.ReservationId == reservationId and item.TicketId == ticketId then
+				outbox = item
+				break
+			end
+		end
+		if outbox == nil or outbox.SourceServerId ~= sourceServerId then return state end
+		local arrivalKey = tostring(userId)
+		local existing = reservation.Arrivals[arrivalKey]
+		if existing ~= nil and existing ~= true then return state end
+		reservation.Arrivals[arrivalKey] = true
+		if reservation.State ~= "Arrived" then reservation.State = "Arriving" end
+		local partyComplete = true
+		for _, partyUserId in ipairs(outbox.UserIds) do
+			if reservation.Arrivals[tostring(partyUserId)] ~= true then partyComplete = false break end
+		end
+		if partyComplete and outbox.State ~= "Completed" then
+			outbox.State = "Completed"
+			outbox.TransferId = matchId
+			outbox.CompletedAt = now
+			outbox.ArrivalConfirmed = true
+		end
+		local rosterComplete = true
+		for _, member in ipairs(reservation.Roster) do
+			if reservation.Arrivals[tostring(member.UserId)] ~= true then rosterComplete = false break end
+		end
+		if rosterComplete then
+			reservation.State = "Arrived"
+			reservation.ArrivalsCompleteAt = reservation.ArrivalsCompleteAt or now
+		end
+		local allPartiesComplete = true
+		for _, item in ipairs(state.DispatchOutbox) do
+			if item.ReservationId == reservationId and item.State ~= "Completed" then allPartiesComplete = false break end
+		end
+		if allPartiesComplete and not rosterComplete then reservation.State = "Dispatched" end
+		reservation.Revision += 1
+		state.Revision += 1
+		state.UpdatedAt = now
+		accepted = true
+		response = {
+			Status = if rosterComplete then "Completed" elseif partyComplete then "PartyCompleted" else "Accepted",
+			PartyCompleted = partyComplete,
+			RosterComplete = rosterComplete,
+			Reservation = reservation,
+			RosterEntry = rosterEntry,
+			Outbox = outbox,
+		}
+		return state
+	end)
+	if result == nil then return false, nil, reason end
+	if not accepted then return false, nil, "ArrivalNotInFrozenRoster" end
+	return true, response, nil
 end
 
 function Repository:GetReservation(queueId: string, reservationId: string)
@@ -462,7 +586,9 @@ function Repository:ClaimDispatch(queueId: string, workerId: string, fence: numb
 		if lease.OwnerId ~= workerId or lease.Fence ~= fence or lease.LeaseUntil <= now then return state end
 		for _, item in ipairs(state.DispatchOutbox) do
 			if item.OutboxId == outboxId then
-				if item.State == "Pending" or (item.State == "Dispatching" and (item.LeaseUntil or 0) <= now) then
+				local reservation = state.Reservations[item.ReservationId]
+				if reservation ~= nil and (reservation.State == "DispatchReady" or reservation.State == "Dispatched" or reservation.State == "Arriving")
+					and (item.State == "Pending" or (item.State == "Dispatching" and (item.LeaseUntil or 0) <= now)) then
 					item.State = "Dispatching"
 					item.AttemptId = attemptId
 					item.Attempts += 1
