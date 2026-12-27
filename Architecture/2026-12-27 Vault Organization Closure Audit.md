@@ -9,13 +9,13 @@
 
 | Measure | Verified value |
 |---|---:|
-| Recursive tree entries | 1,103 |
-| Blob/file entries | 1,030 |
-| Root-level files | 673 |
+| Recursive tree entries | 1,104 |
+| Blob/file entries | 1,031 |
+| Root-level files | 674 |
 | Nested `obsidian-afterlife/` files | 357 |
 | Root-level directory entries | 47 |
 | Nested directory entries | 26 |
-| Root-level Markdown files | 575 |
+| Root-level Markdown files | 576 |
 | Root-level Lua files | 38 |
 | Root-level Luau files | 19 |
 | Root-level JSON files | 3 |
@@ -66,7 +66,7 @@ The canonical [[00 - Vault Home]] reading order listed the canonicalization/life
 ## 6. Remaining closure work — ordered
 
 ### P0 — Complete the structural inventory
-1. Reconcile all 575 root Markdown files against canonical domain indexes; identify unindexed files and stale index entries.
+1. Reconcile all 576 root Markdown files against canonical domain indexes; identify unindexed files and stale index entries.
 2. Run a fresh whole-root Obsidian wiki-link scan, including aliases, headings and block anchors.
 3. Run a fresh ordinary Markdown local-path and embed scan for images, PDFs, audio, video and attachments.
 4. Validate YAML frontmatter, JSON manifests, templates, file/folder naming and case-sensitive path consistency.
@@ -348,3 +348,10 @@ The latest merged main tree is `b30b67628399a3d77edc17521ff83f18db03ea41`. Its i
 ## Wave 62 addendum — root historical snapshot classification — 27 December 2026
 
 Nine underscore-era root snapshots were inventoried. Eight are mapped to current canonical authorities or successors; the two repository-review filename variants are a single byte-identical pair and remain preserved. Added [[Architecture/Root-Level Historical Snapshot Index]] and linked it from Vault Home and the canonicalization/lifecycle register. No historical content or path was changed. This is tracked-root classification only; it does not inspect local-only Obsidian state.
+
+
+## Wave 63 addendum — historical snapshot index and current tree count — 27 December 2026
+
+Added [[Architecture/Root-Level Historical Snapshot Index]] for nine root-level underscore-era snapshots. Eight unique content records are mapped to current authorities or successors; the two repository-review filename variants are byte-identical and retained as a duplicate snapshot pair. The index is linked from Vault Home, the canonicalization register and Architecture README.
+
+The current branch snapshot after this addition contains 1,031 blobs (674 root-level, 357 nested-mirror), 576 root Markdown files and 73 directory entries. The 41 Markdown-bearing canonical directories still each have a direct README/index. No historical file was renamed, overwritten or deleted.
