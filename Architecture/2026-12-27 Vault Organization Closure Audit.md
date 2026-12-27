@@ -2,7 +2,7 @@
 
 **Status:** Active; structural and index baseline refreshed. Semantic and native-vault validation remains open. **Vault organization is not yet certified complete.**
 **Authority:** canonical root of `enginejank-arch/obsidian-afterlife`, branch `main`.
-**Inventory snapshot commit:** `81f921a18fc3c79054ff2259e707802da5dabf4c`.
+**Inventory snapshot commit:** `bd8960057dc9262d8dc0d8453eda94e471ecba26`.
 **Scope limitation:** GitHub-backed tracked tree only. Local Obsidian application state, ignored files, attachments excluded from Git, canvases, plugin configuration and sync exclusions were not inspected.
 
 ## 1. Current tracked inventory
