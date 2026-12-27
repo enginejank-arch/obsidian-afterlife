@@ -365,6 +365,11 @@ function MatchCoordinator:BeginCompositeTransfer(
 	self._inFlight[key] = true
 
 	local ok, launched, outcome = pcall(function()
+		local compositeStatus = self._backend:ReconcileCompositeTransfer(matchId)
+		if compositeStatus == "Completed" then
+			local completed, completeReason = self:_completeLobby(lobbyId, startToken)
+			return completed, if completed then "Completed" else completeReason
+		end
 		local valid, snapshot, validationReason = self._lobbies:ValidateStartToken(lobbyId, startToken, nil)
 		if not valid or snapshot == nil then return false, validationReason or "StartTokenMismatch" end
 		local authoritativeSnapshot = snapshot
@@ -385,7 +390,7 @@ function MatchCoordinator:BeginCompositeTransfer(
 		self:_watchCompositeTransfer(matchId, groupId, lobbyId, startToken)
 		return false, "Pending"
 	end
-	if launched or outcome == "Pending" then
+	if (launched and outcome ~= "Completed") or outcome == "Pending" then
 		self:_watchCompositeTransfer(matchId, groupId, lobbyId, startToken)
 	end
 	return launched, outcome
