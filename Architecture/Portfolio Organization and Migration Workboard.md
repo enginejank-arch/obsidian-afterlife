@@ -239,3 +239,16 @@ The former AFTERLIFE-named paths remain compatibility stubs; all prior content i
 - Targeted navigation checks: 23 pages / 419 wiki links / zero unresolved targets (one issue in the Research navigation sample was fixed and the affected 12-page batch rechecked at zero unresolved).
 
 The remaining Project 001 subject-domain migration is staged, not complete: existing Architecture, API Contracts, Research, Products, Art, Audio and Client Design records remain at their current canonical paths until each bounded group can be moved with compatibility links and validation.
+
+
+## Wave 15 — Project production-domain filing and final inventory refresh
+
+- The Project 001 animation registry has moved from Research into canonical project Production/Animation. The prior Research path is a compatibility stub and R-018 now classifies it as a legacy path, while the project specification index and Development Intelligence production/code index point to the canonical project production page.
+- The registry's old AL_ prefix examples were changed to a proposed RS_ prefix to align with Ruined Season naming. The RS_ convention remains a proposal; no owner approval, asset IDs, uploads or runtime integration are claimed.
+- Latest inspected vault main head: db0ccbff560f46a0edb047ac86219cc631443a01.
+- 818 total paths / 682 Markdown / 76 SVG / 60 other.
+- Root: 461 files / 363 Markdown / 38 SVG / 60 other. Nested historical mirror: 357 files / 319 Markdown / 38 SVG.
+- Project 001 folder: 77 files / 17 Markdown. Source Code folder remains 69 files (57 Lua/Luau, 3 JSON and 9 docs/support).
+- Research: 98 Markdown paths: 96 substantive research notes and two legacy compatibility stubs. All 98 paths have a disposition reference; claim-level evidence and asset provenance review remain open.
+- The four canonical portfolio pages are now in Development Intelligence; former AFTERLIFE root paths remain compatibility stubs.
+- Root/nested normalized reconciliation and remaining non-Research dispositions continue without deletion or bulk overwrite.
