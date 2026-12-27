@@ -22,7 +22,7 @@ It does not create lobbies, teleport players, assign threat roles, or manage mat
 Setting| Value
 Minimum players required to start| 2 (one Survivor + one human Threat Controller)
 Preferred match size| 10 (provisional)
-Maximum lobby capacity| 12 (provisional technical ceiling; final maximum TBD)
+Maximum social lobby capacity| 24 (owner-approved; distinct from match maximum)
 Threat players per match| 1 (current runtime behavior; additional-controller policy TBD)
 Survivor players per match| At least 1; upper ratio TBD
 
@@ -31,7 +31,7 @@ Important distinctions:
 - A lobby may contain fewer than 2 players while forming.
 - A lobby must be able to start a V1 match with exactly 2 eligible players: one Survivor and one human-controlled Threat Controller.
 - A lobby cannot exceed its configured capacity.
-- The source currently retains a provisional 12-player ceiling; final maximum and role ratios remain TBD.
+- The match roster currently retains a provisional 12-player ceiling; social lobby capacity is separately 1–24.
 - Current runtime assigns one Threat Controller after the roster is locked; additional-controller policy remains TBD.
 
 ---
@@ -101,7 +101,7 @@ Returns:
 
 "ValidateCapacity(capacity)"
 
-Checks that capacity is an integer between 2 and the configured provisional ceiling.
+Checks that social lobby capacity is an integer between 1 and the owner-approved lobby maximum of 24.
 
 Returns:
 
