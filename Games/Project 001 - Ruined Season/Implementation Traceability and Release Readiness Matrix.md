@@ -522,3 +522,25 @@ Re-audited the actual source contracts while attempting the production lobby/sho
 **Next authorized implementation sequence:** accept/reconcile the production client state and navigation contract; implement its state adapter against the existing LobbyRequest/LobbyNotification protocol with monotonic revision fencing; mount the existing presentation through the single composition root; inject `actions.onShop` to fire the existing client-local `AfterlifeShop.OpenShopRequest` BindableEvent; then verify the single panel lifecycle, navigation, physical counter path, matchmaking independence, touch/gamepad/keyboard behavior and 24-member lobby occupancy in Roblox Studio.
 
 **Verification boundary:** this is a source/documentation audit only. No Luau parser, automated test, Studio session, device test, 24-player crowd test or runtime integration was performed.
+
+## Production lobby client state/navigation architecture prerequisite — 27 December 2026
+
+**Status: architecture authored and separately tracked; production implementation not yet started.**
+
+The owner authorized authoring the missing production lobby client state/navigation architecture as a separate prerequisite rather than silently embedding a replacement architecture inside the shop bridge milestone.
+
+- Afterlife PR #12 adds `Design/ProductionLobbyClientStateAndNavigationArchitecture.md` on a branch based on the latest shop-compatible OD-065 stack (PR #10 head `439c7fb2f019e30a091d5f4602d55e4c1e8663e6`).
+- Afterlife issue #11 tracks review, implementation, tests and Studio verification.
+- The proposal defines a single production composition root; a remote gateway for the existing LobbyRequest RemoteFunction and LobbyNotification RemoteEvent; one revision/identity-fenced snapshot store; a controller; one navigation lifecycle; injected screen view models/actions; and a ShopBridge that fires the existing client-local `PlayerGui.AfterlifeShop.OpenShopRequest` BindableEvent.
+- ShopController remains the only shop-panel owner. No store/catalog/purchase code was changed.
+- The architecture preserves server authority and explicitly prohibits client-authored membership, readiness, map availability, queue timing, roles, match roster or start authorization.
+- All five stable map identities remain displayable, but current MapCatalog entries remain `RuntimeReady=false`; the UI must not imply playability.
+- PR #10 explicitly records that WaitingRoomServer/client queue actions are not wired. Queue controls therefore remain disabled until the server adapter publishes the accepted action and payload contract.
+- The proposal records unresolved vote, party, role, host-migration, disconnect and transfer policies as open dependencies rather than inventing them.
+
+**Current gate:** PR #12 is draft and architecture-only. No production client source modules, Rojo mapping, automated tests, Luau checks, Roblox Studio session, device verification or end-to-end shop navigation have been added or run. Review/accept the architecture, then implement the gateway/store/controller/router/composition root and inject the existing shop bridge. The lobby/shop milestone remains open until implementation and runtime evidence exist.
+
+Evidence:
+- Architecture PR: https://github.com/enginejank-arch/Afterlife/pull/12
+- Tracking issue: https://github.com/enginejank-arch/Afterlife/issues/11
+- Parent OD-065 stack: https://github.com/enginejank-arch/Afterlife/pull/10
