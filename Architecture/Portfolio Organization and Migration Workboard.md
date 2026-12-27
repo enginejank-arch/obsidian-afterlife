@@ -252,3 +252,17 @@ The remaining Project 001 subject-domain migration is staged, not complete: exis
 - Research: 98 Markdown paths: 96 substantive research notes and two legacy compatibility stubs. All 98 paths have a disposition reference; claim-level evidence and asset provenance review remain open.
 - The four canonical portfolio pages are now in Development Intelligence; former AFTERLIFE root paths remain compatibility stubs.
 - Root/nested normalized reconciliation and remaining non-Research dispositions continue without deletion or bulk overwrite.
+
+
+## Wave 16 — Community-friction lessons and final source/navigation checks
+
+- Added DI-LESSON-0020 through DI-LESSON-0024 from the Forsaken community-friction spot-check. They capture role/party/skill segmentation, novice role onboarding, latency fairness, meaningful decision variety and use of anecdotes as test prompts. Every record marks Reddit evidence as self-selected and non-representative.
+- Updated `Development Intelligence/Transferability and Lessons Library.md` to **24 lessons**. Portfolio decision ledger remains **4 owner-approved portfolio decisions**; reusable implementation catalog remains **10 patterns**.
+- Latest inspected main head: 86638438f0b5a3061436251d05e12f0c26c7f483.
+- Tree: 819 total / 683 Markdown / 76 SVG / 60 other. Root 462 / 364 Markdown / 38 SVG / 60 other. Nested historical mirror 357 / 319 Markdown / 38 SVG.
+- Project 001 folder: 78 files; Source Code 69 files (57 Lua/Luau + three JSON + nine support/documentation files); Production folder contains Production Index and Animation Standard.
+- Research: 98 root Markdown paths; all 98 have disposition references, including both legacy compatibility stubs. No unassigned Research path.
+- Source manifest: 60 current code/JSON rows, zero missing and zero hash mismatches; all three JSON files parse.
+- Navigation: 28 core pages / 454 wiki links / zero unresolved; three additional updated pages / 30 links / zero unresolved.
+- No local Obsidian app state, untracked data or plugin/attachment inventory is claimed.
+
