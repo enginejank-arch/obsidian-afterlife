@@ -1272,3 +1272,8 @@ Mirror comparison: all 357 nested paths have same-relative-path root counterpart
 Owner decisions: **0 Pending / 64 Approved / 0 Rejected** at final owner approval commit fe043ed289061c72db05f0d3275eed66f3290dfb. OD-060–OD-062 approvals and art/material migration are documented. Earlier 62/2 snapshots are historical.
 
 Ruined Season: all 21 runtime Lua/Luau modules were bounded-reviewed; 36 prototypes remain not runtime integrated. P0 blockers remain: 8-player runtime admission vs approved two-player minimum; two-map runtime allowlists vs five-map approval; incomplete MatchPlace gameplay composition; profile fencing and durable outcome/reward/return gaps. No source code or tests were changed.
+
+
+## Final owner-decision and vault-access correction — 27 December 2026
+
+The prior Waves 1–100 findings that described OD-060/OD-061/OD-062 as pending, GitHub as not direct vault access, or OD-060 as a GitHub-side tracking proposal are historical and superseded. The owner confirmed that GitHub access to `enginejank-arch/obsidian-afterlife` is direct access to the Obsidian vault; the canonical root is the authoritative tracked vault, and the nested `obsidian-afterlife/` directory is a preserved non-authoritative historical mirror. The current owner register records **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves the 1+1 floor and scale-up; OD-061 approves the adapted Ruined Season Art Direction Bible; OD-062 approves the reusable/game-specific material split. The runtime implementation gaps recorded in the workboard remain real and separate.
