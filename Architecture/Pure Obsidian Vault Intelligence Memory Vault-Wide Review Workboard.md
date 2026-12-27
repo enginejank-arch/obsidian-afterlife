@@ -1186,5 +1186,5 @@ Added the missing archive overview link to the 52-note supersession crosswalk. T
 
 The current Research Library Index links all 95 substantive direct-child records; the 55 unlinked direct-child paths are the verified former-title compatibility stubs, mapped to canonical destinations in the Research authority/legacy sections. Added those 55 to the per-file disposition ledger as preserved compatibility aliases.
 
-Also reconciled crosswalk-backed aliases: 17 Architecture legacy paths, 40 Generated Asset Packs legacy paths, five API Contract legacy/double-period paths, and three Project 001 AFTERLIFE folder paths. These aliases remain preserved; no deletion or rename is authorized. Crosswalk/index documents themselves are recorded as bounded-reviewed navigation authorities.
+Also reconciled crosswalk-backed aliases: 18 Architecture legacy paths, 40 Generated Asset Packs legacy paths, five API Contract legacy/double-period paths, and five API Contract legacy/double-period paths and three Project 001 AFTERLIFE folder paths. These aliases remain preserved; no deletion or rename is authorized. Crosswalk/index documents themselves are recorded as bounded-reviewed navigation authorities.
 
