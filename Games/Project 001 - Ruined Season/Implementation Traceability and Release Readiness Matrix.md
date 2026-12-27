@@ -258,3 +258,14 @@ Remaining gaps: repository-owned named transition operations, transform relocati
 **Branch:** `owner/od-065-lobby-match-population-2026-12-27`
 
 Automated tests, Luau parsing/type validation, end-to-end lobby-to-match integration and Roblox Studio verification remain outstanding. Do not mark production readiness from static source inspection.
+
+
+## OD-066 traceability — match ceiling and composition
+
+| Requirement | Canonical source | Status | Verification |
+|---|---|---|---|
+| Lobby capacity 1–24 | MultiplayerConfig, LobbyPolicy | Retained | Static inspection |
+| Match population 2–12 | MultiplayerConfig, LobbyPolicy, MatchBackend, MatchService, RoleService | Source branch corrected | Static inspection; tests outstanding |
+| Exactly one Monster or Disaster controller | RoleService and map threat-role mapping | Existing assignment model; end-to-end verification open | Static inspection |
+| All other match players are Survivors | RoleService | Existing assignment model; boundary tests open | Static inspection |
+| Maximum composition 1 threat + 11 Survivors | MatchMaximumPlayers=12 plus single-threat role assignment | Requirements aligned in source branch | Automated tests and Studio verification outstanding |
