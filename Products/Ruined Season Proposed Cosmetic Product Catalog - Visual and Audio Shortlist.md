@@ -19,7 +19,7 @@ Ruined Season's approved competitive boundary is preserved:
 ## 2. Selection method
 
 Candidates were selected for:
-1. Fit with Ruined Season's two-map identity: Forgotten Valley and Hollow Forest.
+1. Fit with Ruined Season's five-map/two-pillar V1 identity. Existing map-specific concepts cover Forgotten Valley and Hollow Forest; three additional map themes require their own approved visual briefs.
 2. Expressive value without changing competitive information.
 3. Visual/audio quality and creator-friendly presentation.
 4. Mobile performance, accessibility and fatigue resistance.
@@ -293,3 +293,19 @@ The GameAnalytics 2026 Roblox benchmark report describes 500+ established titles
 Detailed asset briefs and acceptance criteria for the strongest additional visual/audio candidates are maintained in [[2026-12-26 Ruined Season Productization Wave 2 Visual Audio Concept Briefs]]. The current official documentation refresh adds explicit checks for mobile/adaptive readability, low-end performance, role/threat silhouette clarity, spatial-audio intelligibility, mono/muted accessibility and protection of critical gameplay cues. These checks are mandatory review gates before any candidate is approved for production.
 
 The Wave 2 brief file is a proposal layer, not a second live catalog. Avoid duplicate product entries: consolidate overlapping concepts under one catalog item during owner review. No new item receives an ID, price, asset upload or live implementation from research alone.
+
+
+---
+
+## Five-map V1 catalog scope update — 2026-12-27
+
+The original shortlist was drafted around the first two map concepts. OD-063 now approves five dedicated map/threat combinations. The current shortlist can retain map-specific Forgotten Valley/Hollow Forest items as candidates, but it is not complete visual coverage for V1.
+
+Additional map-specific cosmetic candidates (not approved products or art-direction decisions):
+- **Rookery Fairgrounds:** ticket-taker / midway attendant Survivor outfit accents; decorative ticket-stub profile frame; fairground poster postcard.
+- **Ashglass Foundry:** foundry shift-worker Survivor outfit accents; slag/glass portrait frame; non-interactive industrial décor.
+- **Cinderline Ridge:** ranger/fire-watch Survivor outfit accents; trail-marker postcard; decorative fire lookout lobby prop.
+
+All candidates must remain cosmetic-only: no hazard visibility, threat information, route hints, objective speed, resource yield, shelter protection or combat timing benefits. Final appearance must follow the approved Ruined Season Art Direction Bible once OD-061 is resolved. These concepts are candidates only and do not authorize asset creation, purchase IDs or monetization release.
+
+The five-map portfolio authority is [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]].
