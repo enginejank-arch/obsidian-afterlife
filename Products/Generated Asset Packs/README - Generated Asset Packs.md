@@ -78,3 +78,12 @@ Every batch should record batch ID, individual asset IDs, domain, source prompt/
 Lifecycle: concept → approved brief → generated/created source asset → reviewed asset → imported asset → runtime-integrated asset. Never invent an asset ID or claim an asset exists when only a prompt or written brief exists.
 
 Related: [[Art/README - Art and Models]] · [[Audio/README - Audio Design]] · [[Products/README - Products]] · [[Research/00 - Deep Research Navigation]]
+
+
+## Verified tracked-subtree inventory — 2026-12-26
+
+The current root Git tree contains 95 Markdown files under this folder: this index, **54 canonical pack documents** (41 root-level pack briefs, including Asset Pack 001, plus 13 animation-prototype pack notes), and **40 former AFTERLIFE-path compatibility stubs**. All 40 old-path stubs were independently fetched; each is a lightweight legacy redirect to an existing Ruined Season canonical pack. They are not additional pack content.
+
+The Animation Prototypes folder contains **13 Markdown pack notes and 38 SVG concept-source files**. Every one of the 38 SVG files is referenced exactly once by one of the 13 pack notes; no missing or orphan SVG references were found. No other binary asset formats are tracked under this folder. The SVGs are editable vector concept studies, not rigged Roblox animation clips, Roblox asset IDs, imported assets or runtime integration evidence. Per-file provenance/rights review and technical production acceptance remain open.
+
+The existing AF_V_ANIM_ SVG filenames are retained as legacy source-file identifiers to preserve existing paths and the historical nested mirror. They are not approved production animation keys or Roblox asset IDs. The RS_ key pattern in the Animation Asset Registry remains a proposal; do not bulk-rename these 38 files until an explicit mapping and compatibility plan is approved.
