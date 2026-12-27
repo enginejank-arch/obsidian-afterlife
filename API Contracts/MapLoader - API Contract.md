@@ -286,11 +286,12 @@ No tests or playtests were performed during this design-only session.
 12. Implementation Status
 
 - [x] MapLoader ownership and API designed.
-- [x] Initial two-map registry documented.
+- [x] Initial two-map registry documented as historical first-pass scope; superseded target registry is the five-map V1 roster under OD-063.
 - [x] Manifest schema proposed.
 - [x] MatchService integration sequence specified.
 - [x] Match-owned cleanup boundaries specified.
-- [ ] Map asset manifests authored.
+- [x] Five design-only map manifests and shared catalog drafted in the Obsidian vault (not runtime-ready).
+- [ ] Map asset manifests fully versioned and production-ready.
 - [ ] Map templates created.
 - [ ] MapLoader Lua module authored.
 - [ ] Map-specific gameplay integration completed.
