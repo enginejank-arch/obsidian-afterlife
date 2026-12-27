@@ -6,6 +6,9 @@
 - [[Products/Ruined Season Product Authority and Asset Lifecycle Map]]
 
 - [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
+- [[Art/Ruined Season Art Direction Bible]]
+- [[Art/Ruined Season Material Palette and Damage-State Mapping]]
+- [[Shared Systems/Material Surface and Damage-State Standards]]
 - [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
 - [[Art/Ruined Season Wave A Individual Model Design Sheets]]
 - [[Art/Ruined Season Wave B Supporting Model Design Sheets]]
@@ -34,11 +37,19 @@ Concept → approved brief → generated/created source asset → reviewed asset
 Related: [[Development Intelligence/Creative Production and Code Index]] · [[Products/README - Products]] · [[Research/00 - Deep Research Navigation]]
 
 
-## Art-direction authority status — current approval not established
+## Art-direction authority — current approved standard
 
-The only tracked document explicitly marked “Approved Visual Identity” / “DOCUMENT STATUS: APPROVED” is `Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0.md`, whose title and project field identify the historical AFTERLIFE project. `03 - Architecture/Untitled 1.md` is only a moved pointer and explicitly describes that source as “foundational historical art direction.” No Ruined Season-specific reissue, adoption decision or approval record was located in the reviewed authority set.
+[[Art/Ruined Season Art Direction Bible]] v1.0 is the governing Ruined Season art-direction authority, approved under OD-061 on 27 December 2026. It adapts the historical AFTERLIFE Art Direction Bible v1.0, preserving useful foundational material and provenance while revising the direction for the five-map/two-pillar Ruined Season V1.
 
-Until the owner explicitly adopts or reissues a Ruined Season art direction authority, treat the AFTERLIFE Bible as a historical reference, not a currently approved Ruined Season standard. OD-061 tracks this authority decision. Current HUD, UI, product and asset briefs that cite it as approved require correction or explicit owner adoption. Their palettes and style proposals remain unapproved where not separately accepted. OD-062 tracks the mixed-scope shared material surface/damage-state library classification; keep its existing path and ownership status deferred. This note does not reject the historical Bible or erase its provenance.
+The historical [[Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0]] remains preserved as source history and is not a competing current authority. Existing asset, HUD, UI, product and visual briefs should cite the Ruined Season Bible. This does not automatically approve every concept, palette detail, asset specification or product in those briefs.
+
+OD-062 is implemented as a controlled scope split:
+- [[Shared Systems/Material Surface and Damage-State Standards]] — reusable portfolio-wide material families, surface vocabulary and damage-state semantics.
+- [[Art/Ruined Season Material Palette and Damage-State Mapping]] — five-map Ruined Season-specific material assignments and presentation rules.
+- [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]] — retained legacy path, now a compatibility/provenance index to the split records.
+
+Exact numeric color/PBR values, texture sizes, shader settings, LODs, per-asset assignments and performance budgets remain TBD pending production evidence.
+
 
 
 ## Legacy compatibility paths
