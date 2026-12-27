@@ -1,7 +1,7 @@
 # Root-Level Historical Snapshot Index
 
 **Purpose:** distinguish preserved underscore-era root snapshots from current canonical authorities.  
-**Status:** provenance/navigation index only. The original files remain unchanged.
+**Status:** provenance/navigation index only. Retained originals are unchanged; one byte-identical duplicate path was pruned with its disposition recorded below.
 
 ## Historical snapshot → current authority or successor
 
@@ -23,7 +23,7 @@ The underscore-named duplicate `AFTERLIFE_-_Repository_Review_and_Continuation_P
 ## Preservation rules
 
 - These records are historical snapshots, not current authorities or compatibility stubs unless a row explicitly says so.
-- Do not overwrite, rename or delete them as part of cosmetic cleanup.
+- Do not overwrite or rename retained historical snapshots. Delete only a verified duplicate after canonical-path, inbound-link and provenance review; record the disposition here.
 - Current-facing content belongs in the canonical destination shown above.
 - The nested `obsidian-afterlife/` mirror is a separate preserved historical snapshot; see [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]].
 - The current local Obsidian vault remains uninspected; this index classifies only tracked GitHub paths.
