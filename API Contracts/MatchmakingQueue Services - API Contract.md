@@ -47,7 +47,7 @@ Required fields:
 - Exactly one Threat and at least one Survivor.
 - `ReservedServerId` and `PlaceId`, bound once and never replaced.
 - `Arrivals`: durable UserId-to-accepted ledger.
-- State progression: Reserved → DispatchReady → Arriving/Dispatched → Arrived → Completed (Completed is reserved for the later durable match-result lifecycle).
+- State progression: Reserved → DispatchReady → Arriving/Dispatched → Arrived → Completed. Completed requires a server-side durable result commit ID through CompleteReservation.
 
 ### Per-party outbox
 
@@ -99,7 +99,15 @@ Required fields:
 - Calls `MatchmakingQueueRepository:RecordArrival`, which verifies QueueId, ReservationId, MatchId, actual game.PrivateServerId, exact UserId/TicketId membership and current source server identity.
 - Applies Role, ThreatRole, MapId, MatchId, QueueId, ReservationId, JoinOrder and JoinedAt from the durable reservation.
 - Publishes PartyArrived only after every member of that ticket has arrived.
-- Emits RosterCompleted only after the complete frozen match roster has arrived.
+- Emits RosterCompleted only after the complete frozen match roster has arrived, adapting the reservation into MatchService's transfer-complete input shape with frozen RoleAssignments.
+
+### Reservation completion and direct requeue
+
+- `CompleteReservation(queueId, reservationId, matchId, resultCommitId)` is idempotent for the same durable result commit ID.
+- It accepts only a fully Arrived reservation and verifies every frozen roster member has an arrival ledger entry.
+- A different result commit cannot overwrite a completed reservation.
+- EnqueueParty excludes Completed reservations from active-member de-duplication, allowing direct Results-to-Requeue after the result commit.
+- The repository API and tests exist; the full MatchService/MatchRuntimeService result-commit caller remains an integration gate.
 
 ## Recovery and failure behavior
 
