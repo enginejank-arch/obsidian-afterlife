@@ -32,7 +32,7 @@ Required durable lock shape (field names are proposed contract identifiers):
 - ExpiresAt
 - LastRenewedAt
 
-Claim, renew, profile mutation and release execute through atomic UpdateAsync transforms. Every write validates the exact tuple (OwnerJobId, LeaseToken, LeaseGeneration). A stale generation or token returns SessionLost/StaleLease and performs no mutation.
+Claim, renew, profile mutation and release execute through atomic UpdateAsync transforms. Every write validates the exact tuple (OwnerJobId, LeaseToken, LeaseGeneration). A stale generation or token returns SessionLost/StaleLease and performs no mutation. Lease expiry is evaluated at transform execution using current time, not a timestamp captured before a queued/retried write. An expired acquisition cannot be silently renewed or resurrected; it must claim a new token/generation.
 
 A JobId match alone is never proof of ownership. A process-local counter is not a distributed fencing token. The lease token never reaches the client.
 
