@@ -349,3 +349,25 @@ GitHub Actions and commit status lookup for this head returned no runs/checks. N
 Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/d1c8f416796127318338b14375dd4bc9a55de763. The branch compares 25 commits ahead of main with 8 changed files. The client refreshes its owned snapshot after a successful game-pass purchase prompt. The tagged counter prompt enforces server-configured range and line of sight. Static checks confirmed the Rojo client mapping, 18 Draft-only catalog entries, commerce hard gate, server remote/profile/rate-limit controls, compatibility validation, exact pass-to-cosmetic mapping, permanent pass ownership and bootstrap wiring.
 
 No GitHub Actions runs or commit status checks were returned. No Luau compiler, Studio runtime, purchase sandbox or published verification was performed. PR #5 remains draft; no merge or commerce enablement is authorized by this status note.
+
+
+## Superseding five-map implementation status — 27 December 2026
+
+The earlier increment-01 note above referenced `enginejank-arch/Afterlife` and its PR #6. That is the wrong repository for the authoritative vault/source workspace and must not be used as implementation evidence. The correct workspace is `enginejank-arch/obsidian-afterlife`; the Obsidian vault remains authoritative.
+
+**Working branch:** [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation)  
+**Head:** `c6420349a4a9796319f1d829c6c02d9a6ec99041`
+
+| Requirement | Implementation evidence | Status | Verification |
+|---|---|---|---|
+| One shared five-map/threat registry | `MapCatalog.lua` | Implemented in source branch | Static read only |
+| Lobby/map selection admission for five IDs | `LobbyPolicy.lua`, `LobbyService.lua`, `MapVoteService.lua` | Implemented in source branch | Static read only |
+| Match/objective/role validation for five IDs | `MatchService.lua`, `ObjectiveService.lua`, `RoleService.lua` | Implemented in source branch | Static read only |
+| Five proposed objective/region manifests | `MapManifestCatalog.lua` | Draft data implemented; versions and runtime readiness unresolved | Static read only |
+| Five threat ability/counterplay catalogs | `ThreatAbilityCatalog.lua` | Proposed definitions implemented; effect handlers and numeric tuning absent | Static read only |
+| Separate embodied-hunter and environment-controller loading | `MapLoader.lua` | Contract implemented; requires authored templates and runtime-ready manifest | Static read only |
+| Five physical maps, assets and playable threats | Roblox place assets and gameplay services | Not implemented | Not run |
+
+MapLoader now fails closed until each manifest has approved MapVersion and ObjectiveGraphVersion values, runtime readiness is true, and the required named markers/folders exist. The source does not fabricate a disaster monster avatar. No map is marked authored, runtime-ready, playable or verified.
+
+No Luau parser, automated tests, Roblox Studio session, live server, multiplayer playtest, publishing or deployment was performed. This is a source implementation branch, not a completed production delivery.
