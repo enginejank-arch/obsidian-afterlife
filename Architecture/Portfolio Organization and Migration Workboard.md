@@ -486,3 +486,19 @@ The complete 357-pair path/hash inventory remains at [[2026-12-26 Obsidian Root 
 Latest verified repository tree: complete (truncated=false), 1,017 blobs total, 660 blobs outside the nested historical mirror, and 357 nested mirror blobs. The root/nested ledger has 357 path rows and includes all three bounded waves. GitHub main is only the repository mirror of the owner-designated Obsidian vault; local-only Obsidian state and untracked files remain unverified.
 
 **Next execution order:** (1) continue high-risk raw-different pairs with full canonical-destination verification; (2) compare nested-only material against canonical destinations and preserve any unique knowledge with provenance; (3) perform full wikilink/Markdown-link/embed/attachment/alias integrity checks; (4) audit metadata/frontmatter and assets; (5) review reusable-system promotion and game-specific scope; (6) refresh owner-decision and V1 blocker registers. No autonomous agents, Studio execution, implementation, testing, playtesting or live experiments are authorized by this workboard.
+
+
+## Root / nested reconciliation progress — six waves plus supplemental normalization — 2026-12-26
+
+The complete path/hash ledger remains [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]]. The bounded review now covers **27 of 354 raw-different pairs**; **327 raw-different pairs remain uninspected**. The three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 27 reviewed pairs:
+- **17 pairs** have exact normalized text equality after BOM and CRLF/LF normalization.
+- **1 pair** has a root text version that strictly contains all nested content plus 17 later lines; no nested-only text was found.
+- **9 pairs** are root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+
+These are text-level dispositions, not a claim that all 27 are fully semantically certified. The 9 historical stub pairs require comparison of nested-only material against their canonical destinations before closure. The root-superset pair retains important historical caveats about incomplete scans and unverified live-vault sync.
+
+Latest work remains documentation-only. No source files or game implementation were changed; no Studio execution, tests, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed. Parallel work was performed as independent, bounded inspection lanes with one canonical writer, consistent with the current authorization limits.
+
+Next: continue the remaining 327 pairs in bounded parallel batches, prioritizing raw-different pairs with meaningful content-length changes; then complete nested-only delta preservation, full link/embed/attachment integrity, metadata/assets, reusable-system scope, and owner-decision/V1 blocker refresh. The local Obsidian vault and local-only state remain unverified from GitHub.
