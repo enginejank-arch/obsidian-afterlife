@@ -42,7 +42,7 @@ local function copyMembers(members: any)
 		table.insert(result, { UserId = member.UserId, JoinedAt = member.JoinedAt })
 	end
 	if #result < 1 or #result > MAX_PARTY_MEMBERS then return nil end
-	table.sort(result, function(a, b) return a.UserId < b.UserId end)
+	table.sort(result, function(a, b) if a.JoinedAt == b.JoinedAt then return a.UserId < b.UserId end return a.JoinedAt < b.JoinedAt end)
 	return result
 end
 
@@ -155,7 +155,16 @@ function Repository:EnqueueParty(queueId: string, ticket: any)
 			if existing.TicketId == proposed.TicketId then
 				allowed = existing.PartyId == proposed.PartyId
 					and existing.PartyRevision == proposed.PartyRevision
+					and existing.SourceServerId == proposed.SourceServerId
 				return state
+			end
+		end
+		for _, reservation in pairs(state.Reservations) do
+			for _, selectedId in ipairs(reservation.SelectedTicketIds or {}) do
+				if selectedId == proposed.TicketId then
+					allowed = reservation.State ~= "Released" and reservation.State ~= "Completed"
+					return state
+				end
 			end
 		end
 		local memberSet = {}
@@ -310,7 +319,9 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 			local assignment = roleByUser[tostring(member.UserId)] or roleByUser[member.UserId]
 			assignmentCount += 1
 			if typeof(assignment) ~= "table" or typeof(assignment.Role) ~= "string" then return state end
-			if assignment.Role == "Threat" then roleCount.Threat += 1
+			if assignment.Role == "Threat" then
+				if typeof(assignment.ThreatRole) ~= "string" or assignment.ThreatRole == "" then return state end
+				roleCount.Threat += 1
 			elseif assignment.Role == "Survivor" then roleCount.Survivor += 1
 			else return state end
 			table.insert(frozenRoster, {
@@ -362,7 +373,14 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 				CreatedAt = now,
 			})
 		end
-		for _, ticket in ipairs(selectedTickets) do ticket.State = "Reserved" end
+		local selectedIds = {}
+		for _, ticket in ipairs(selectedTickets) do selectedIds[ticket.TicketId] = true end
+		local remainingTickets = {}
+		for _, ticket in ipairs(state.Tickets) do
+			if not selectedIds[ticket.TicketId] then table.insert(remainingTickets, ticket) end
+		end
+		state.Tickets = remainingTickets
+		if #state.Tickets == 0 then state.CohortStartedAt = now end
 		state.Revision += 1
 		state.UpdatedAt = now
 		saved = record
