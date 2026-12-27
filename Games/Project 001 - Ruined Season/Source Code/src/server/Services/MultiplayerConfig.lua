@@ -5,6 +5,11 @@
 local Config = {
 	-- OD-060/OD-064: every V1 map must admit one Survivor + one human
 	-- Threat Controller. The larger population envelope remains provisional.
+	-- Waiting-room/social lobby capacity is independent from match capacity.
+	LobbyMinimumPlayers = 1,
+	LobbyMaximumPlayers = 24,
+
+	-- Match roster policy. The floor is owner-approved; upper values remain provisional.
 	MinimumPlayers = 2,
 	PreferredPlayers = 10, -- PROVISIONAL legacy tuning target; not owner-approved.
 	MaximumPlayers = 12, -- PROVISIONAL technical ceiling; final maximum remains TBD.
@@ -31,6 +36,7 @@ local Config = {
 
 	LobbyStates = table.freeze({
 		Open = "Open",
+		Queued = "Queued",
 		Locked = "Locked",
 		Transferring = "Transferring",
 		Closed = "Closed",
@@ -93,6 +99,8 @@ function Config.Validate(config: any?): (boolean, string?)
 	local value = config or Config
 	if typeof(value) ~= "table" then return false, "InvalidConfig" end
 	local numericFields = {
+		"LobbyMinimumPlayers",
+		"LobbyMaximumPlayers",
 		"MinimumPlayers",
 		"PreferredPlayers",
 		"MaximumPlayers",
@@ -109,6 +117,10 @@ function Config.Validate(config: any?): (boolean, string?)
 	end
 	-- The two-player floor is owner-approved. Preferred/max values are
 	-- configurable provisional bounds until OD-060's population envelope is closed.
+	if value.LobbyMinimumPlayers ~= 1 or value.LobbyMaximumPlayers ~= 24
+		or value.LobbyMaximumPlayers < value.LobbyMinimumPlayers then
+		return false, "InvalidLobbyCapacityBounds"
+	end
 	if value.MinimumPlayers ~= 2 then
 		return false, "MinimumTwoPlayerMatchRequired"
 	end
