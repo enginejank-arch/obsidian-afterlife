@@ -1,6 +1,6 @@
 # Ruined Season — Generated Asset Packs Index
 
-**Scope:** Project 001 written briefs, generation prompts and animation concept studies. This index contains 54 pack documents plus itself. A pack is not automatically a finished, licensed, imported or runtime-integrated asset.
+**Scope:** Project 001 written briefs, generation prompts and animation concept studies. This subtree contains 56 pack documents, 40 former-title compatibility stubs and three navigation/index documents (99 Markdown files total). A pack is not automatically a finished, licensed, imported or runtime-integrated asset.
 
 ## How to use this index
 
@@ -91,7 +91,7 @@ Related: [[Art/README - Art and Models]] · [[Audio/README - Audio Design]] · [
 
 ## Verified tracked-subtree inventory — 2026-12-26
 
-The current root Git tree contains 95 Markdown files under this folder: this index, **54 canonical pack documents** (41 root-level pack briefs, including Asset Pack 001, plus 13 animation-prototype pack notes), and **40 former AFTERLIFE-path compatibility stubs**. All 40 old-path stubs were independently fetched; each is a lightweight legacy redirect to an existing Ruined Season canonical pack. They are not additional pack content.
+The current root Git tree contains **99 Markdown files** under this subtree: **56 pack documents** (43 root-level pack briefs, including Asset Pack 001, plus 13 animation-prototype pack notes), **40 former AFTERLIFE-path compatibility stubs**, and three navigation/index documents (this index, the Legacy Compatibility Index, and the Animation Prototype Library README). All 40 old-path stubs were independently fetched in the prior alias audit and route to current Ruined Season pack records. They are not additional pack content. The Legacy Compatibility Index provides the full 40-path mapping; this index links to that crosswalk rather than duplicating all 40 entries.
 
 The Animation Prototypes folder contains **13 Markdown pack notes and 38 SVG concept-source files**. Every one of the 38 SVG files is referenced exactly once by one of the 13 pack notes; no missing or orphan SVG references were found. No other binary asset formats are tracked under this folder. The SVGs are editable vector concept studies, not rigged Roblox animation clips, Roblox asset IDs, imported assets or runtime integration evidence. Per-file provenance/rights review and technical production acceptance remain open.
 
