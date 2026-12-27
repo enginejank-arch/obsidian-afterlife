@@ -1159,3 +1159,10 @@ Reviewed all ten unlinked AFTERLIFE-named direct children in Design/Client. All 
 ## Wave 120 — Products index alias coverage
 
 Reviewed all seven unlinked AFTERLIFE-named direct children in Products. All seven are compatibility stubs routing to corresponding Ruined Season product records. Added a crosswalk to [[Products/README - Products]] so the index accounts for all 15 direct children (8 current/authority documents + 7 preserved aliases). The current Project 001 Source Code README and import manifest are separate source authority/provenance records; the old imported source README remains historical. No product or source files were changed.
+
+
+## Wave 121 — generated asset pack inventory correction
+
+Recounted the entire tracked subtree from the recursive tree: 99 Markdown files, 38 SVG files, 43 root-level pack briefs, 13 nested animation-prototype pack notes, 40 legacy compatibility stubs and three navigation/index documents. The previous README claim of 95 Markdown files / 54 pack documents / 41 root-level briefs was short by two root-level pack briefs and two navigation/index files in its total accounting. Updated [[Products/Generated Asset Packs/README - Generated Asset Packs]].
+
+The 40 legacy paths are covered by [[Products/Generated Asset Packs/Legacy Compatibility Index]]; the 13 animation notes and all 38 SVG references are covered by [[Products/Generated Asset Packs/Animation Prototypes/README - Animation Prototype Library]]. All 43 current root-level pack briefs are linked from the main pack index. These are written briefs and SVG concept studies, not proof of licensed, imported or runtime-integrated assets.
