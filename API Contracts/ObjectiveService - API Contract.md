@@ -509,7 +509,7 @@ Current 256-per-player and 1,024-per-objective interaction caps can block legiti
 
 ## Trusted progress and domain event ingestion — proposed revision 1.1
 
-**Status:** Proposed; owner approval pending.
+**Status:** OD-032/OD-033 objective dependency and RequiredPlayers semantics approved; TrustedInteractionAdapter method/event tuples and implementation remain open.
 
 ObjectiveService must not accept arbitrary client/caller progress values as authoritative. The only interaction path is TrustedInteractionAdapter, which validates the exact server-owned world object, Player, MatchId/MapVersion/PhaseRevision, role, phase, server-derived range/LOS, cooldown and required item/tool.
 
@@ -532,7 +532,7 @@ See [[../Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cros
 
 ## Current source trust and graph failure audit — proposed revision 1.2
 
-**Status:** Proposed; owner approval pending.
+**Status:** Static source audit; source gaps documented, target remediation and implementation remain open.
 
 Static source review of ObjectiveService.lua confirms:
 - UpdateProgress(player, objectiveId, amount, interactionId, matchId) validates Player, roster, role, positive amount and duplicate interaction ID, but does not validate the actual world interaction, server-measured range/LOS, map version or current match phase. It must be treated as a legacy internal method, never exposed directly to a RemoteEvent/RemoteFunction.
