@@ -153,4 +153,4 @@ Every future claim should record: claim; metric; numerator; denominator; geograp
 
 ## Scope update — 2026-12-27
 
-The two-map premise in this dated research was superseded by owner approvals OD-063/OD-064. The first two maps remain initial visual/design anchors, but the current V1 scope is five dedicated map/threat combinations and every map must support 1 Survivor + 1 human controller. Numeric population beyond that floor remains pending under OD-060.
+The two-map premise in this dated research was superseded by owner approvals OD-063/OD-064. The first two maps remain initial visual/design anchors, but the current V1 scope is five dedicated map/threat combinations and every map must support 1 Survivor + 1 human controller. OD-060 subsequently approved scale-up beyond that floor. Exact maximum population, Survivor/controller ratio, additional human-controller policy and scaling curve remain TBD.
