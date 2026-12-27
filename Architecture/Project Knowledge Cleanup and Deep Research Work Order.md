@@ -2,10 +2,10 @@
 
 **Scope:** Portfolio knowledge architecture and Project 001 — Ruined Season.  
 **Baseline:** `main` at `f660cb6cf9d45f5cc36c4e169ac8c0c0fa9db4c0`, 27 December 2026.  
-**Execution branch:** `audit/source-api-caller-crosswalk-2026-12-27-v4`.  
+**Execution branch:** `audit/source-api-caller-crosswalk-2026-12-27-v5`.  
 **Status:** Active; first cleanup/research slice merged in PR #86 (`95c1df13b9f37199d96ed967f1d930af22b8f7a9`). No unique legacy source documents or compatibility paths deleted in this pass.
 
-**Latest verified main baseline:** `eefdaede8794808e501ae96db153e33ff3feb32e` — 1,145 tree entries, 1,069 blobs and 924 Markdown files. Runtime source files were confirmed unchanged from source snapshot `f9c8b79321d40b816c5e8368363622ad9a67e218` through this baseline; owner decisions and API contracts were re-read at the newer baseline. Detailed evidence: [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]].
+**Latest verified main baseline:** `f660cb6cf9d45f5cc36c4e169ac8c0c0fa9db4c0` — 1,145 tree entries, 1,069 blobs and 924 Markdown files. Runtime source files were confirmed unchanged from source snapshot `f9c8b79321d40b816c5e8368363622ad9a67e218` through this baseline; owner decisions and API contracts were re-read at the newer baseline. Detailed evidence: [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]].
 
 ## Objective
 
