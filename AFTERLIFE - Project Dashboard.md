@@ -168,3 +168,17 @@ SA-034 remains open pending human confirmation of the actual vault root and whet
 ## Wave 11 Research source verification
 
 The 94-document Research disposition gate is complete at document level. Wave 11 checked seven high-impact Roblox/retention/benchmark sources and corrected the Replay 130M DAU / 90B hours time window to **as of 30 Sep 2026**, distinguishing it from Q3 average DAUs of 138M and Q3 hours of 34B. The separate Replay search-analysis window and GameAnalytics denominator boundaries are recorded in [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]]. Claim-level verification across the rest of the Research corpus remains open (SA-036).
+
+
+## 8. Latest vault-authoritative migration and verification
+
+At vault main head `9d594278439859298fc112b21a2cdcf85a0f10d9`:
+- The Obsidian vault is the single source of truth; GitHub main is the designated synchronization/version-control channel.
+- Ruined Season has a canonical project home, specification index, decisions/adoption registers, source-code home and implementation traceability/release-readiness matrix.
+- Its canonical vault source folder holds 57 Lua/Luau files: 21 runtime modules and 36 prototypes, plus three JSON files and support documentation.
+- The current 60-row code/JSON source manifest has zero missing files and zero hash mismatches against the inspected vault tree. All three JSON files parse.
+- Current Ruined Season code uses renamed project identifiers and project mappings. Persisted DataStore names and a temporary map-folder fallback remain as documented compatibility exceptions.
+- Development Intelligence now has a portfolio home, decision ledger, transferability/lessons library, future-game opportunity bank, reusable implementation-pattern catalog, project deep-research audit and migration workboard.
+- A targeted 19-page navigation check found no broken wiki-link targets. A full 673-Markdown root scan remains open.
+
+Historical snapshot counts in Section 4 are preserved as dated audit history. Current root/nested inventory and remaining reconciliation gates are recorded in [[Architecture/Portfolio Organization and Migration Workboard]] and [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
