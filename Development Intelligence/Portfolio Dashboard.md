@@ -698,3 +698,10 @@ The owner has now approved OD-001 through OD-064. Current Project 001 decision s
 - **OD-062:** approved. Reusable standards and Ruined Season-specific material palettes/mappings are separated into [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The old mixed-scope path is retained as a compatibility/provenance index.
 
 **Documentation migration completed in this update:** owner register, portfolio decision crosswalk, dashboard, art index, adapted Art Direction Bible, shared material standards, Ruined Season material mapping and legacy compatibility index. Existing visual/product briefs are being reconciled to cite the new governing authority; their individual concepts remain proposals unless separately approved. No art assets, runtime code, tests, Studio execution, deployment or human playtesting were performed.
+
+
+## Wave 128 — owner-decision and 1v1 source status
+
+Current reconciled owner status: **62 Pending / 2 Approved / 0 Rejected**. OD-063/OD-064 are the only approved decisions; OD-060/061/062 remain pending. A conflicting 0/64 amendment has been marked unverified, not adopted as approval evidence.
+
+Runtime source review confirms the 1+1 requirement is not implemented: LobbyPolicy.MIN_PLAYERS=8, MultiplayerConfig.MinimumPlayers=8, and LobbyService.StartLobby requires at least eight members. This is a P0 admission blocker. No source code was modified.
