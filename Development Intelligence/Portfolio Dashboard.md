@@ -616,3 +616,11 @@ The canonical design authority is [[Games/Project 001 - Ruined Season/Design/Map
 - Structural index presence: 42/42 directories containing direct Markdown have a direct README/index. This is not proof of complete child enumeration or semantic correctness.
 - Open gates: current-main full-corpus link/anchor/embed/attachment and path-level index validation; metadata and semantic authority review; root/mirror reconciliation; asset rights/provenance; source/API/caller and runtime evidence; direct live Obsidian and sync reconciliation.
 - Do not report the vault as fully organized or Ruined Season as release-ready until the evidence and owner gates in the master map are closed.
+
+## Deep research and memory expansion — 27 December 2026
+
+- Portfolio memory operating standard: [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Operating System and Research Standards]].
+- Current cross-domain research synthesis: [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]].
+- Ruined Season experience expansion proposal: [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]].
+- Future-game seed bank: [[Development Intelligence/Future Game Opportunity Bank - Curated Concept Seeds 2026-12-27]].
+- **Priority:** stop expanding raw idea volume where existing inventories are sufficient; convert current research into approved decisions, bounded vertical slices, tests and durable reusable lessons. V1 remains unverified.
