@@ -7,25 +7,30 @@
 **Model:** one portfolio, shared systems, independently scoped games.
 
 ## Read in order
-0. [[Development Intelligence/Official Project Rename and Development Intelligence Policy]]
-1. [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]]
-2. [[AFTERLIFE - Project Dashboard]]
-3. [[AFTERLIFE - Unified Knowledge Map]]
-4. [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]]
-5. [[Games/README - Game Portfolio]]
-6. [[Shared Systems/README - Shared Systems Registry]]
-7. [[Games/Project 001 - Ruined Season/README - Project 001]] — Ruined Season (legacy folder path retained pending safe migration)
-8. [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
-9. [[AFTERLIFE - Creative Production & Code Index]]
-10. [[Research/00 - Deep Research Navigation]]
-11. [[Always follow this rule no matter what]]
-12. [[Templates/README - Templates]]
+0. [[Development Intelligence/README - Development Intelligence]] — portfolio-wide learning and knowledge authority.
+1. [[Development Intelligence/Official Project Rename and Development Intelligence Policy]]
+2. [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]]
+3. [[AFTERLIFE - Project Dashboard]]
+4. [[AFTERLIFE - Unified Knowledge Map]]
+5. [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]]
+6. [[Games/README - Game Portfolio]]
+7. [[Shared Systems/README - Shared Systems Registry]]
+8. [[Games/Project 001 - Ruined Season/README - Project 001]] — Ruined Season (legacy folder path retained pending safe migration)
+9. [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
+10. [[AFTERLIFE - Creative Production & Code Index]]
+11. [[Research/00 - Deep Research Navigation]]
+12. [[Always follow this rule no matter what]]
+13. [[Templates/README - Templates]]
 
 ## Navigate by purpose
 
 | Need | Canonical entry |
 |---|---|
 | Portfolio scope and governance | [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]] |
+| Development Intelligence | [[Development Intelligence/README - Development Intelligence]] |
+| Organization and migration workboard | [[Architecture/Portfolio Organization and Migration Workboard]] |
+| Accepted/denied portfolio decisions | [[Development Intelligence/Portfolio Decision Ledger]] |
+| Reusable lessons and transferability | [[Development Intelligence/Transferability and Lessons Library]] |
 | Current status and priorities | [[AFTERLIFE - Project Dashboard]] |
 | Game registry | [[Games/README - Game Portfolio]] |
 | Shared systems and adoption | [[Shared Systems/README - Shared Systems Registry]] |
@@ -62,7 +67,7 @@ A specification does not prove implementation. A committed file does not prove i
 - Any external project repository: derived export or historical import source, never an authority that overrides the vault.
 
 ## Maintenance
-Use [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for filing, lifecycle and redundancy rules. Preserve useful history; remove duplicate authority, not provenance.
+Use [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for filing, lifecycle and redundancy rules. Use [[Architecture/Portfolio Organization and Migration Workboard]] for large-scale organization and migration prompts. Preserve useful history; remove duplicate authority, not provenance.
 - [[2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit]] — latest tracked-file inventory, index coverage and outstanding integrity work. Do not silently promote Project 001 assumptions into portfolio-wide rules.
 
 - [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] — live workstreams, coverage gates, blockers and completion criteria for the full vault.
