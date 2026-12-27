@@ -1,7 +1,7 @@
 # Ruined Season — MatchPlace Composition, Lifecycle and Reward Ownership Design
 
 **Date:** 2026-12-26
-**Lifecycle:** Foundational architecture document with historical sections. Use [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] and P0-A/P0-D/P0-E/P0-K for current proposed transfer, readiness, result and profile boundaries.  
+**Lifecycle:** Foundational architecture document with historical sections. Use [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]] and P0-A/P0-D/P0-E/P0-K for current proposed transfer, readiness, result and profile boundaries.  
 **Design version:** 1.0  
 **Status:** Static architecture proposal — owner decisions and contract reconciliation pending  
 **Repositories reviewed:** `enginejank-arch/obsidian-afterlife` and `enginejank-arch/Afterlife`, branch `main`  
@@ -228,7 +228,7 @@ This design must be aligned with ResourceService, CraftingService, ShelterServic
 
 Roblox's current official Discovery documentation identifies long-term retention and long-term monetization as the value goal. The prominent signals include play-through rate, first-play bounce, play days per user and playtime per user; intentional co-play, qualified sessions, spend days and Robux spent are also relevant. The signal windows include Day 1, Days 2–7 and Days 8–28. Roblox says metrics are calculated per user, not as total player counts, and ad-acquired engagement is excluded from organic Recommended for You ranking.
 
-The 2026 Roblox Replay reports more than 130 million daily active users, over 90 billion hours spent on the platform, and horror search interest up 24% year over year. It also reports players try around 18 new games monthly. These are platform-level context, not a forecast that AFTERLIFE will succeed.
+The 2026 Roblox Replay reports more than 130 million daily active users, over 90 billion hours spent on the platform, and horror search interest up 24% year over year. It also reports players try around 18 new games monthly. These are platform-level context, not a forecast that Ruined Season will succeed.
 
 Design implications:
 - The first-session loop must explain survivor/threat roles quickly and reduce early confusion.
@@ -292,7 +292,7 @@ These are future proposals, not V1 commitments:
 - [ ] Verification separately authorized.
 - [ ] Production approval.
 
-AFTERLIFE — One match owner, one durable outcome, one recoverable reward per player.
+Ruined Season — One match owner, one durable outcome, one recoverable reward per player.
 
 
 ---
