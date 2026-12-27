@@ -56,7 +56,7 @@ This is an older evergreen creator sample, not a current 2026 update video. No r
 
 ## 5. Ruined Season-specific implications
 
-1. A clear, simple premise can support a large audience; Ruined Season's two-map premise should be explained in one short, spoiler-safe sentence per mode.
+1. A clear, simple premise can support a large audience; Ruined Season's five-map/two-pillar premise should be explained in short, spoiler-safe language: one explanation for monster survival, one for disaster survival, with map-specific previews for each of the five combinations.
 2. Cutscene skip is a useful onboarding/continuity option; essential safety, role and objective information should remain available through optional replayable briefings.
 3. Bug-fix/update communication can itself be a creator/community moment; maintain a dated changelog and visible known-issue notes after V1 operations exist.
 4. Voice chat is not supported on the current Rainbow Friends page snapshot; Ruined Season should keep objectives/counterplay fully voice-independent.
@@ -77,3 +77,8 @@ Next:
 - Compare any official event/shop information against the Roblox experience's actual Store page, not fan-game or wiki listings.
 
 No private retention/revenue inference is made.
+
+
+## V1 map-scope update — 2026-12-27
+
+The earlier two-map premise was superseded by OD-063. The approved V1 roster is three monster maps and two disaster maps. OD-064 requires the one-Survivor/one-controller minimum start on all five. Discovery experiments should measure whether players understand the two pillars and the selected map/controller fantasy without assuming the current runtime already supports all five maps.
