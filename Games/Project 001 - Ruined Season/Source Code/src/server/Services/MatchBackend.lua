@@ -305,6 +305,9 @@ function MatchBackend:ReconcileStart(lobbyId: string, startToken: string)
 	if record.LobbyId ~= lobbyId or record.StartToken ~= startToken then
 		return "Rejected", nil, "StartTokenMismatch"
 	end
+	if not MapCatalog.IsKnown(record.MapId) or not MapCatalog.IsRuntimeReady(record.MapId) then
+		return "Rejected", nil, "MapNotRuntimeReady"
+	end
 	if record.State == "Rejected" or record.State == "Cancelled" then
 		return "Rejected", nil, "StartRejected"
 	end
@@ -320,6 +323,9 @@ function MatchBackend:LaunchTransfer(lobbyId: string, startToken: string, prepar
 	end
 	local valid, _, roster, rosterEntries = self:_validateSnapshot(snapshot)
 	if not valid or snapshot.Id ~= lobbyId then return false, "InvalidSnapshot" end
+	if not MapCatalog.IsKnown(snapshot.MapId) or not MapCatalog.IsRuntimeReady(snapshot.MapId) then
+		return false, "MapNotRuntimeReady"
+	end
 	if typeof(prepared) ~= "table"
 		or typeof(prepared.MatchId) ~= "string"
 		or typeof(prepared.ReservedServerId) ~= "string"
