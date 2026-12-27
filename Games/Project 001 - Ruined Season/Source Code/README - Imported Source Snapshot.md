@@ -306,7 +306,7 @@ Source [[Research/Legacy Source Archive/82 - AFTERLIFE Horror Competitor Title A
 
 ## Expandable prototype library
 
-Vault-authored Lua/Luau prototypes are preserved under [`prototypes/`](prototypes/README.md). These files are source-controlled but deliberately excluded from the Rojo runtime mappings until reviewed and promoted into `src/`. See the prototype index for the intake, review, and promotion workflow.
+Vault-authored Lua/Luau prototypes are preserved under [[Games/Project 001 - Ruined Season/Source Code/prototypes/README - Prototype Library Index|`prototypes/`]]. These files are source-controlled but deliberately excluded from the Rojo runtime mappings until reviewed and promoted into `src/`. See the prototype index for the intake, review, and promotion workflow.
 
 
 ## Historical research reference restoration and current authority
