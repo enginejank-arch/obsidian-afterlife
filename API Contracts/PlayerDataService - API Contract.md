@@ -320,3 +320,8 @@ Contract requirement for the next revision:
 - ProfileSessionService owns player lifecycle orchestration; PlayerDataService owns the actual lease and durable mutation. There is one release path, not competing release owners.
 
 Do not select lease duration, queue deadlines, retry budgets, retention or compaction values without owner approval. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+
+## Owner approval reconciliation — OD-008–OD-012 — 27 December 2026
+
+The owner-approved profile protocol is OD-008–OD-012: each successful acquisition receives a unique opaque LeaseToken and monotonically increasing LeaseGeneration; renewal, mutation and release verify both; legacy JobId-only writers are drained before token fencing becomes authoritative; all profile mutation categories share one FIFO queue per UserId; retries remain inside the queued operation with stable operation identity/fingerprint; and durable reward grants apply atomically with a stable GrantId/fingerprint under a valid lease. Numeric lease/queue/retry/retention values remain configurable TBDs and must be chosen from operational evidence. No source implementation is implied.
