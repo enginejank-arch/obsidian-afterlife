@@ -65,7 +65,9 @@ function MapManifestCompiler:ValidateManifest(mapId: string)
 	if definition == nil or manifest == nil then return "Invalid", nil, "UnknownMap" end
 	if manifest.SchemaVersion ~= 1 then return "UnsupportedSchema", nil, "UnsupportedSchemaVersion" end
 	if manifest.MapId ~= mapId or manifest.ThreatRole ~= definition.ThreatRole
-		or manifest.ControllerMode ~= definition.ControllerMode then
+		or manifest.ControllerMode ~= definition.ControllerMode
+		or not isNonEmptyString(manifest.SourceManifestPath)
+		or not isNonEmptyString(manifest.SourceManifestBlobSha) then
 		return "Invalid", nil, "MapCatalogMismatch"
 	end
 
@@ -196,6 +198,8 @@ function MapManifestCompiler:CompileRuntimeProjection(mapId: string)
 	local definition = self._mapCatalog.Get(mapId)
 	local projection = {
 		MapId = mapId,
+		SourceManifestPath = manifest.SourceManifestPath,
+		SourceManifestBlobSha = manifest.SourceManifestBlobSha,
 		DisplayName = manifest.DisplayName,
 		ThreatRole = manifest.ThreatRole,
 		ControllerMode = manifest.ControllerMode,
@@ -230,6 +234,7 @@ function MapManifestCompiler:GetReadiness(mapId: string)
 	local status, report, reason = self:ValidateCatalogs(mapId)
 	if status ~= "Valid" then return status, report, reason end
 	local manifest = self._manifestCatalog.Get(mapId)
+	if manifest.ManifestComplete ~= true then return "Pending", report, "ManifestProjectionIncomplete" end
 	if manifest.RuntimeReady ~= true then return "Pending", report, "ManifestNotRuntimeReady" end
 	return "Ready", report, nil
 end
