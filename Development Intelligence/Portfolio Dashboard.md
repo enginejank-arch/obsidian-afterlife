@@ -101,7 +101,7 @@ Do not delay Project 001 by inventing future games, and do not constrain future 
 
 ## 7. Governance
 
-**Official identity:** Ruined Season. **Portfolio knowledge domain:** Pure Obsidian Vault Intelligence Memory. Former Afterlife Core material, including code and systems, must be assessed for transfer and preserved with provenance under the policy above. The game-specific source and requirements remain Ruined Season-scoped.
+**Official identity:** Ruined Season. **Portfolio knowledge domain:** Pure Obsidian Vault Intelligence Memory. The canonicalization register is [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]]; the dated index-integrity audit is [[Development Intelligence/2026-12-26 Pure Obsidian Vault Intelligence Memory Vault Index Coverage and Integrity Audit]]. Former Afterlife Core material, including code and systems, must be assessed for transfer and preserved with provenance under the policy above. The game-specific source and requirements remain Ruined Season-scoped.
 
 Preserve [[Always follow this rule no matter what]]. Owner approval remains required for changes to master rules, scope, unresolved policy decisions and production promotion. Research and assistant-generated proposals are not approvals.
 

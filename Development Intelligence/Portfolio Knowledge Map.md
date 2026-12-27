@@ -1,7 +1,8 @@
 # Development Portfolio — Unified Knowledge Map
 
 **Purpose:** identify the canonical authority for every portfolio, game, system, production and evidence domain.  
-**Portfolio knowledge system:** Pure Obsidian Vault Intelligence Memory, organized under `Development Intelligence/`.  
+**Portfolio knowledge system:** Pure Obsidian Vault Intelligence Memory  
+**Canonicalization and lifecycle:** [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]], organized under `Development Intelligence/`.  
 **Portfolio:** Game Development Portfolio · **Current game:** Project 001 — Ruined Season (formerly Afterlife)  
 **Authority:** Obsidian vault (knowledge and canonical code) · GitHub vault repository (synchronization/version control)
 

@@ -13,7 +13,7 @@
 1. [[Development Intelligence/Official Project Rename and Development Intelligence Policy]]
 2. [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]]
 3. [[Development Intelligence/Portfolio Dashboard]]
-4. [[Development Intelligence/Portfolio Knowledge Map]]
+4. [[Development Intelligence/Portfolio Knowledge Map]] · [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]]
 5. [[Ruined Season - Vault Canonicalization and Document Lifecycle Register]]
 6. [[Games/README - Game Portfolio]]
 7. [[Shared Systems/README - Shared Systems Registry]]
