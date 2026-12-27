@@ -12,6 +12,8 @@
 
 ## Provenance and migration rules
 
+- Complete original source snapshot: [[Art/Archive/AFTERLIFE Shared Material Surface and Damage-State Library - Original Mixed-Scope Snapshot]].
+
 - The original mixed-scope document combined reusable surface standards with Forgotten Valley/Hollow Forest-specific palette direction and model mapping.
 - Reusable principles and vocabularies were retained and generalized in the Shared Systems standard.
 - Game-specific mapping was revised and expanded to cover all five V1 maps and their Threat identities in the Ruined Season mapping.
