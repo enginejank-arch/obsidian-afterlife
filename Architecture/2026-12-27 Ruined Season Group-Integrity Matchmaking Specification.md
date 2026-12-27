@@ -1,0 +1,111 @@
+# Ruined Season — Group-Integrity Matchmaking Specification
+
+**Decision:** OD-065  
+**Date:** 27 December 2026  
+**Status:** Owner-approved policy; runtime integration and verification incomplete  
+**Authority:** Project Owner; canonical Obsidian vault root  
+**Related:** OD-060, OD-064; MatchmakingAllocator, MatchCoordinator, MatchBackend, LobbyService, RoleService
+
+## 1. Approved behavior
+
+The matchmaking system must satisfy all of the following:
+
+1. A queued group is an indivisible allocation unit across matches.
+2. Group members may receive different objective roles after the group has been committed to one match.
+3. A full group of 12 must be allowed to form one match under the current configured 12-player technical ceiling. One member may be selected as Threat Controller; the other 11 become Survivors. The Controller assignment must not invalidate the match or split the group.
+4. Compatible whole groups and solo players must be used to fill existing Forming matches.
+5. If a whole group cannot fit an existing Forming match, keep the group intact and allocate it to a new match when the configured capacity permits.
+6. After existing-match fill opportunities are considered, pack remaining whole groups into new matches efficiently.
+7. A valid two-player composition (one Survivor and one human Threat Controller) must not wait for the provisional preferred size.
+8. An oversized group remains queued intact; it is never silently reduced or fragmented.
+
+## 2. Priority and conflict resolution
+
+**Hard constraints**
+- Group integrity.
+- Unique player and group membership.
+- Configured capacity.
+- Authoritative reservation and roster locking.
+- Valid final role composition.
+
+**Optimization objectives**
+- Fill compatible existing Forming matches first.
+- Prefer the tightest compatible fit to reduce stranded capacity.
+- Pack remaining groups into the fewest new match plans.
+- Use queue age to resolve equal-size/equal-fit choices.
+- Start a valid match without waiting for a preferred population target.
+
+No optimization may violate a hard constraint. Group integrity does not cancel the obligation to fill compatible match capacity: it changes the unit being packed from individual players to whole groups.
+
+## 3. Concrete conflict resolution
+
+| Situation | Required result |
+|---|---|
+| One 12-player group; maximum 12 | One match; 1 Threat + 11 Survivors; all 12 share MatchId and GroupId. |
+| Existing match has 11 free slots; group size 12 | Do not split; create a separate match for the group and continue filling the existing match with other compatible groups/solos. |
+| Existing match has 7 free slots; groups of 3 and 5 | Place group of 3 into existing match; allocate group of 5 intact elsewhere. |
+| Existing match has 3 free slots; groups of 5, 3 and 4 | Place group of 3 into existing match; pack 5 and 4 into a new match if capacity allows. |
+| Groups of 3, 5 and 6; configured capacity 12 | Do not put all 14 in one match and do not split; pack into multiple matches. |
+| Groups of 3, 5 and 4; configured capacity 12 | All three whole groups may share one match. |
+| Group of 12 plus one solo | Start the 12-player match if valid; keep solo queued for another valid match. |
+| No whole group fits existing matches | Create new match plans for intact groups; do not wait indefinitely. |
+| Threat-selection service temporarily unavailable | Preserve the locked group-to-match allocation; reconcile role assignment. Do not split or silently requeue members. |
+
+## 4. Architecture
+
+### MatchmakingAllocator
+Pure planner. Accepts trusted queued groups, eligible Forming matches and validated capacity. Produces a deterministic plan. It does not reserve, persist, transfer or assign roles.
+
+### Reservation / Queue Orchestrator
+Revalidates group revision, membership, connectivity and match state; atomically reserves every member of selected groups; prevents double assignment; commits one idempotent allocation attempt. Partial group reservation is forbidden.
+
+### MatchBackend / MatchCoordinator
+Current transfer architecture is single-LobbyId. Multi-party allocation requires a versioned composite transfer record that retains every source group/lobby, source revision, GroupId, roster, and allocation identity. Preserve the legacy DataStore name/key/schema and avoid dual writers. Do not silently overload the current single-lobby record.
+
+### RoleService
+Receives the final authoritative roster once. It selects exactly one Threat using persistent fairness history; all remaining players become Survivors. Group membership does not constrain objective-role selection.
+
+### MatchPlace admission
+Validate the composite transfer record, exact roster and group membership, connected arrivals, profiles and map/controller readiness before role assignment and match startup. The existing incomplete MatchPlace composition remains a separate P0 blocker.
+
+## 5. Capacity boundary
+
+A 12-player group must be supported by the current configured 12-player technical ceiling for this explicit scenario. This is not a declaration that 12 is the final maximum population. OD-060 still leaves the broader maximum, role ratio, additional human-controller policy and scaling curve to be resolved. No value above the current configured ceiling may be inferred.
+
+## 6. Runtime and contract audit
+
+- RoleService source already selects one Threat from the complete eligible roster and assigns all remaining players as Survivors; it uses shared MinimumPlayers/MaximumPlayers. Its API contract contained a stale 8–12 minimum and must be reconciled.
+- MatchBackend currently validates one locked lobby snapshot and stores one LobbyId / one start token. It cannot safely accept multiple independent lobbies without a versioned composite record and reservation protocol.
+- MatchCoordinator currently coordinates one LobbyService start attempt and one MatchBackend transfer. It must remain a transfer coordinator, not become the owner of party membership or role selection.
+- LobbyService owns lobby membership and revisions. The allocator must use safe snapshots/public APIs and must not mutate its internal tables.
+- MatchPlaceBootstrap does not yet compose the full gameplay runtime. A successful teleport is not proof that the match can start.
+
+## 7. Required acceptance gates
+
+1. 12-person group allocation produces one intact roster.
+2. RoleService assigns exactly one Threat and 11 Survivors from that roster.
+3. Every member retains the same MatchId and GroupId.
+4. No group is split under any capacity conflict.
+5. Existing Forming match fill is optimized with whole groups and solos.
+6. 3+5+4 packs into 12; 3+5+6 does not.
+7. 1v1 remains valid and does not wait for PreferredPlayers.
+8. Concurrent allocators cannot reserve one player/group twice.
+9. Stale group revisions and disconnects are handled before commit.
+10. Composite transfer records survive uncertain transfer/restart without duplicate group launches.
+11. MatchPlace admits only the exact committed roster.
+12. Automated tests, Luau parse/type checks, Studio validation and live multiplayer checks are recorded separately.
+
+## 8. Execution status
+
+- [x] Owner policy recorded as OD-065.
+- [x] MatchmakingAllocator pure planning module authored.
+- [x] Dedicated allocator API contract authored.
+- [x] RoleService contract reconciliation authored.
+- [ ] Static review / Luau parser and type check.
+- [ ] Automated unit/property/concurrency tests.
+- [ ] Atomic reservation and queue orchestration.
+- [ ] Versioned composite transfer record and recovery.
+- [ ] MatchPlace composition and admission integration.
+- [ ] Roblox Studio / live multiplayer verification.
+
+**No production matchmaking completion is claimed.** The new planner is isolated until reservation, durable transfer and MatchPlace integration are complete. Human playtesting remains closed under OD-059.
