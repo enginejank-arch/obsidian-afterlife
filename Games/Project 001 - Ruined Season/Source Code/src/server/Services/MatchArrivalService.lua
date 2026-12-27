@@ -38,14 +38,8 @@ local function buildRuntimeMatchRecord(reservation: any, queueId: string)
 		}
 	end
 	table.sort(roster, function(a, b) return a.JoinOrder < b.JoinOrder end)
-	table.sort(rosterUserIds, function(a, b)
-		local aEntry, bEntry
-		for _, entry in ipairs(roster) do
-			if entry.UserId == a then aEntry = entry end
-			if entry.UserId == b then bEntry = entry end
-		end
-		return (aEntry and aEntry.JoinOrder or 0) < (bEntry and bEntry.JoinOrder or 0)
-	end)
+	table.clear(rosterUserIds)
+	for _, entry in ipairs(roster) do table.insert(rosterUserIds, entry.UserId) end
 	return {
 		State = "Completed",
 		MatchId = reservation.MatchId,
@@ -60,6 +54,7 @@ local function buildRuntimeMatchRecord(reservation: any, queueId: string)
 end
 
 local MatchArrivalService = {}
+MatchArrivalService.BuildRuntimeMatchRecord = buildRuntimeMatchRecord
 MatchArrivalService.__index = MatchArrivalService
 
 function MatchArrivalService.new(dependencies: any)
