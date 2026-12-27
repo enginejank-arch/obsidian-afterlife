@@ -1,8 +1,8 @@
 # Project Knowledge Cleanup and Deep Research Work Order
 
 **Scope:** Portfolio knowledge architecture and Project 001 — Ruined Season.  
-**Baseline:** `main` at `078f4156367cb0b482ae4467dc980c869fe6053c`, 27 December 2026.  
-**Execution branch:** `cleanup/redundancy-and-legacy-prune-2026-12-27`.  
+**Baseline:** `main` at `6d3a191c0bc061386ee3435f4fa0a9f33b926ec3`, 27 December 2026.  
+**Execution branch:** `cleanup/redundancy-and-legacy-prune-2026-12-27-v2`.  
 **Status:** Active; first navigation consolidation committed on this branch. No legacy source documents or compatibility paths deleted in this pass.
 
 ## Objective
@@ -85,11 +85,11 @@ Retain a lesson only if it has: observed failure/risk, exact source or test evid
 
 These are static observations at the recorded source commit, not reproduced runtime failures:
 
-- `MatchPlaceBootstrap.server.lua` constructs MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService, then starts profile/monetization/arrival. It does not construct or start MatchRuntimeService, MatchService, MapLoader, ObjectiveService or RewardService. Match runtime composition is therefore a release-blocking integration gap.
-- `PlayerDataService.lua` persists SessionLock as JobId + ExpiresAt. A local heartbeat generation fences local tasks only; owned writes, renewal and release compare JobId, not a per-acquisition token. Same-process stale-acquisition fencing is not established.
-- `WaitingRoomServer.lua` schedules `FinalizeVote(lobbyId)` after a delay; `MapVoteService.lua` stores one mutable vote state per LobbyId and has no VoteId/generation argument. A stale callback can target a later vote for that lobby. This is a concrete regression-test target.
-- `RewardService.lua` requires an injected RewardPolicy and delegates to `GrantRewardTransaction`; the path remains tied to a loaded owned profile session. No durable result/grant/return aggregate is composed in MatchPlace.
-- `MatchRuntimeService.lua` handles PlayerRemoving only after `_started`; a roster member leaving while profiles are still loading can leave the match waiting without an explicit pre-start roster-loss transition.
+- `MatchPlaceBootstrap.server.lua` (blob `940c33e5…`) constructs MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService, then starts profile/monetization/arrival. It does not construct or start MatchRuntimeService, MatchService, MapLoader, ObjectiveService or RewardService. Match runtime composition is therefore a release-blocking integration gap.
+- `PlayerDataService.lua` (blob `dfcac69d…`) persists SessionLock as JobId + ExpiresAt. A local heartbeat generation fences local tasks only; owned writes, renewal and release compare JobId, not a per-acquisition token. Same-process stale-acquisition fencing is not established.
+- `WaitingRoomServer.lua` (blob `51a6fb9f…`) schedules `FinalizeVote(lobbyId)` after a delay; `MapVoteService.lua` (blob `9aaa33c2…`) stores one mutable vote state per LobbyId and has no VoteId/generation argument. A stale callback can target a later vote for that lobby. This is a concrete regression-test target.
+- `RewardService.lua` (blob `d472f88f…`) requires an injected RewardPolicy and delegates to `GrantRewardTransaction`; the path remains tied to a loaded owned profile session. No durable result/grant/return aggregate is composed in MatchPlace.
+- `MatchRuntimeService.lua` (blob `dd8a1c8c…`) handles PlayerRemoving only after `_started`; a roster member leaving while profiles are still loading can leave the match waiting without an explicit pre-start roster-loss transition.
 
 Preserve these findings as one concise set of actionable engineering lessons with regression tests; do not duplicate the same error narrative across multiple handoffs.
 
