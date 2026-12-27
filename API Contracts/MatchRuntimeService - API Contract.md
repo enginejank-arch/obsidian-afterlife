@@ -151,3 +151,17 @@ Required contract alignment:
 - Match activation occurs only after durable roster, all profile leases, map provenance and every required service readiness acknowledgement agree on MatchId/context revision.
 
 Do not choose partial-roster policy, retry budgets or abort deadlines without owner approval. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+
+---
+
+## Canonical source implementation delta — 27 December 2026
+
+Implemented on `codex/rs-matchmaking-matchplace-implementation-v4`:
+- MatchRuntimeService subscribes to PlayerRemoving as an always-on consumer, intended to be started before MatchArrivalService.
+- Departures observed before RosterCompleted are retained and reconciled against the frozen roster when RosterCompleted arrives.
+- A departure or missing roster Player before Active invalidates startup; MatchRuntimeService does not silently shrink the roster or proceed to InitializeMatch/StartMatch.
+- A departure during yielding match initialization is rechecked before StartMatch; partially initialized MatchService resources are destroyed rather than committed Active.
+- `RosterInvalidated` and `GetStartupStatus()` expose the blocked pre-start state to a future abort/return coordinator.
+
+This is a safe pre-start gate, not the complete lifecycle contract. Durable abort result, per-player return obligations, reconnect policy, deadline policy and MatchPlace bootstrap integration remain unimplemented. No tests or Roblox runtime verification have been performed.
