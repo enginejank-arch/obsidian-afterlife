@@ -13,8 +13,8 @@
 - It subscribes to ObjectiveService.ObjectiveChanged and calls EvaluateMatchOutcome when an objective is completed for the active MatchId.
 - It validates Config during construction.
 - InitializeMatch accepts a durable record with State=`Completed`, MapId in `ForgottenValley`/`HollowForest`, MatchId, RosterUserIds and Roster.
-- It verifies exact roster uniqueness, current Player presence, and an 8–12 player bound. This is a source-level guard only; it is not owner-approved match size. OD-060 keeps match size and participant structure Pending.
-- It loads the map, initializes objectives, assigns roles, sets the objective roster, validates exactly one threat and N-1 survivors, then stores the match in phase `Lobby`. This is the current source's one-threat implementation, not an approved Ruined Season requirement; OD-060 remains Pending.
+- It verifies exact roster uniqueness, current Player presence, and an 8–12 player bound. This is a source-level guard only; it is not owner-approved match size. OD-060 now approves a 1+1 minimum and scale-up beyond it; exact maximum population and role ratios remain unspecified.
+- It loads the map, initializes objectives, assigns roles, sets the objective roster, validates exactly one threat and N-1 survivors, then stores the match in phase `Lobby`. This is the current source's one-threat implementation, not an approved Ruined Season requirement; OD-060 approves scale-up; exact maximum population, role ratios and additional-controller policy remain unspecified.
 - Partial initialization performs best-effort cleanup of objectives, role assignments and map clone. There is no single rollback coordinator or lifecycle-generation guard in this service.
 
 ### Phase state machine
