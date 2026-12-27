@@ -172,11 +172,11 @@ Requirements:
 
 1. Validate match data and durable transfer-completion confirmation.
 2. Validate that every roster Player is connected and was admitted by MatchArrivalService.
-3. Validate roster size is between 8 and 12.
+3. Validate the approved minimum composition: at least one Survivor and one human-controlled map Threat Controller. For larger rosters, apply only a separately approved role-distribution policy; do not treat legacy 8–12 bounds as approved.
 4. Validate unique UserIds.
 5. Validate the map identifier.
 6. Call RoleService:AssignRoles(players, mapId, matchId).
-7. Validate the returned assignments contain exactly one map-appropriate threat and all remaining players as survivors.
+7. Validate the returned assignments satisfy the approved role-distribution policy. The 1+1 floor requires one Survivor and one human-controlled controller; larger-roster role counts remain unspecified until separately approved.
 8. Reject initialization if RoleService returns an incomplete, duplicate or conflicting assignment.
 9. Initialize match state and timers.
 10. Enter the Lobby phase.
@@ -422,7 +422,7 @@ MatchService is the sole owner of the match phase state machine and must consume
 Before transitioning from LoadingMap to Preparation, MatchService must:
 1. Freeze the admitted roster revision and construct the immutable server-only match context.
 2. Require MapLoader Ready for the exact MatchId, MapId, MapVersion and context revision.
-3. Require RoleService finalization for the exact roster revision, with exactly one map-appropriate threat.
+3. Require RoleService finalization for the exact roster revision and approved role policy; enforce the 1+1 minimum and do not hardcode a larger-roster controller count.
 4. Require each required domain service to acknowledge Ready for the same context revision.
 5. Reject stale, missing, malformed or conflicting readiness snapshots.
 6. Keep Pending initialization in LoadingMap; route definitive failure to the abort/recovery path.
@@ -575,13 +575,13 @@ Target V1 contract: commit one immutable result and versioned reward plan throug
 
 ### Owner-pending policies
 
-Threat disconnect outcome, survivor disconnect/reconnect grace, AI fallback, interrupted-match classification, participant reward eligibility, result retention and return retry policy remain Pending. This contract does not choose those values or policies.
+OD-022/023 approve Threat Controller grace followed by explicit forfeit with no automatic AI replacement, and fresh server-verified Survivor MatchReconnect under a valid profile lease with terminal outcomes irreversible. OD-012–017 approve durable reward/result/return ownership and independent per-player returns. Interrupted-match classification, exact reward eligibility/amounts, result retention, fallback destination and numeric retry/grace values remain unspecified.
 
 ### Required dependency order
 
 MatchPlaceBootstrap must construct and subscribe the profile-session, reward-dispatch and runtime lifecycle consumers before MatchArrivalService starts. MatchService may initialize only after verified roster admission, profile readiness and a validated immutable map/content context. Result persistence and return transport are separate dependencies, not responsibilities inferred from this module's current timer phases.
 
-**Status:** Source behavior documented; target V1 integration and owner approvals remain pending. No source code or tests changed.
+**Status:** Source behavior documented; high-level policy approved under OD-012–017/020–023/042/060/064. Target V1 integration, exact tuple/parameter reconciliation and verification remain outstanding. No source code or tests changed.
 
 
 ## OD policy crosswalk — approved match outcome and result boundary — 27 December 2026
