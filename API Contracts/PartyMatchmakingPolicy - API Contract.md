@@ -1,80 +1,126 @@
 # Ruined Season — PartyMatchmakingPolicy API Contract
 
 **Module:** PartyMatchmakingPolicy.lua  
-**System:** Party-aware public matchmaking  
-**Version:** 1.0  
-**Status:** Pure policy module authored on the OD-067 branch; service integration pending  
-**Authority:** OD-067 / OD-068 and [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]]
+**System:** Public matchmaking eligibility and pure composition policy  
+**Version:** 1.1  
+**Status:** Pure policy module authored; parser/type validation and automated tests outstanding  
+**Authority:** OD-067 and OD-069
 
 ## 1. Responsibility
 
-Pure, side-effect-free eligibility checks for placing a complete solo/party roster into a public match. The module does not own parties, queue tickets, persistence, cross-server arbitration, role assignment, teleport, match results or player notifications.
+PartyMatchmakingPolicy is a deterministic, side-effect-free policy kernel. It validates solo/party units, checks public match eligibility/capacity, orders candidate tiers and proposes valid new-match compositions.
 
-## 2. Constants
+It does not own queue tickets, persist data, claim placements, create MatchIds, reserve servers, mutate match rosters, teleport players or orchestrate continuation.
 
-- Maximum premade party size: 3.
-- Supported premade party sizes: 2 or 3.
-- A one-player queue ticket remains valid for solo role matching.
+## 2. Binding constants
+
+- Maximum party size: 3.
+- Party size: 2 or 3 when Kind=Party.
 - Maximum match population: 12.
-- Exactly one Threat Controller per started/active match.
+- Exactly one Threat Controller.
+- Maximum Survivor population: 11.
+- Parties are Survivor-only.
+- A solo ticket may request Survivor or ThreatController.
 
-## 3. Data shapes
+## 3. Queue unit shape
 
-Party:
-- **UserIds**: dense ordered array of unique positive integer UserIds.
-- Length 1–3. Length 2–3 represents a premade party; length 1 represents a solo queue unit.
+The policy accepts caller-supplied queue units with:
+- TicketId: non-empty stable ticket identity.
+- Kind: Solo or Party.
+- RoleIntent: Survivor or ThreatController.
+- UserIds: dense ordered array of positive unique integer UserIds.
 
-Match candidate:
-- **Privacy**: Public or Private.
-- **State**: Forming, Open, Preparing or Active.
-- **BackfillOpen**: server-authored boolean.
-- **PlayerUserIds**: dense array of unique positive integer UserIds; may be empty while forming.
-- **ThreatCount**: 0 or 1.
-- **ThreatUserId**: required and present in PlayerUserIds when ThreatCount=1; nil when ThreatCount=0.
+Validation:
+- Solo units contain exactly one UserId.
+- Party units contain 2–3 UserIds and RoleIntent=Survivor.
+- Duplicate TicketId or UserId values reject the composition input.
+- Sparse arrays, dictionary-shaped arrays and malformed UserIds reject.
+- Queue state, ticket revision, party revision, connection state and authorization must be validated by PartyMatchmakingService before calling the policy.
 
-For Active state, ThreatCount must equal 1. A forming match with ThreatCount=0 reserves one of twelve slots for the future Threat Controller.
+## 4. Public match candidate eligibility
 
-## 4. Public methods
+GetAvailableSurvivorSlots(match):
+- requires Privacy=Public;
+- requires BackfillOpen=true;
+- permits Forming/Open/Preparing/Active only;
+- requires ThreatCount 0 or 1;
+- requires Active matches to have exactly one Threat Controller present in the roster;
+- reserves one of 12 slots when a forming match has no Threat assigned;
+- returns available Survivor slots after the reservation.
 
-### ValidateParty(party)
-Returns (valid, reason). Rejects missing/empty/duplicate/invalid UserIds and groups larger than 3.
+CanAcceptParty(match, party) validates the complete party, rejects duplicate roster membership and requires the whole party to fit.
 
-### GetAvailableSurvivorSlots(match)
-Returns (slots, reason). Requires a public, explicitly backfill-open, joinable match. Validates roster uniqueness and Threat consistency. Reserves one of twelve slots when no Threat has been assigned.
+CanAcceptSolo(match, userId) validates one solo Survivor against the same capacity/eligibility rules.
 
-### CanAcceptParty(match, party)
-Returns (accepted, reason, remainingSlots). Checks whole-party fit, duplicate membership, public visibility, backfill state, match bounds and Threat reservation. A successful result means every party member can be added as Survivors; it does not perform the addition.
+## 5. Candidate priority
 
-### FindFirstCompatibleMatch(matches, party)
-Returns (match, reason). Scans the supplied candidate list in its existing authoritative priority order and returns the first candidate accepted by CanAcceptParty. It does not define or mutate queue priority.
+GetCandidatePriorityTier(match):
+1. Active Public match with BackfillOpen=true: tier 1.
+2. Forming/Open/Preparing Public match with BackfillOpen=true: tier 2.
+3. Everything else: not a candidate.
 
-## 5. Error reasons
+FindFirstCompatibleMatch(matches, group):
+- searches tier 1 before tier 2;
+- preserves caller/provider order within each tier;
+- returns the first compatible match;
+- does not add MMR, skill, map, region, latency or paid-priority ranking.
 
-PartyRequired, UserIdsRequired, InvalidUserId, DuplicateUserId, EmptyUserIds, PartyTooLarge, MatchRequired, PublicMatchRequired, BackfillClosed, MatchNotJoinable, InvalidThreatCount, ActiveMatchRequiresThreat, ThreatNotInRoster, UnexpectedThreatUser, MatchRosterExceedsCapacity, InvalidPartyRoster, PlayerAlreadyInMatch, PartyDoesNotFit, MatchesRequired, NoCompatiblePublicMatch.
+Active matches are Survivor-only because the eligibility check requires exactly one existing Threat Controller.
 
-## 6. Invariants
+## 6. New-match composition
 
-- The policy never splits a party.
-- Premade parties are Survivor-only.
-- A missing Threat slot is reserved before advertising party capacity.
-- No accepted placement may exceed 12 total players including the reserved Threat slot.
-- Active matches must already have exactly one Threat Controller.
-- A private match is never returned as a public candidate.
-- BackfillOpen is server-authored; clients cannot set it.
-- The policy performs no writes and makes no asynchronous calls.
+BuildNewMatchComposition(queueUnits):
+- validates all supplied queue units and dense-array shape;
+- chooses the first solo ThreatController ticket in caller order;
+- selects complete Survivor solo/party units in caller order;
+- includes a Survivor unit only if the entire unit fits within the remaining 11 Survivor places;
+- never splits a party;
+- leaves additional Threat tickets and unselected/overflow Survivor units for the caller to keep queued;
+- rejects duplicate TicketId/UserId identities;
+- returns no composition without one Threat ticket and at least one Survivor unit;
+- returns a roster proposal containing ThreatTicketId, ThreatUserId, SurvivorTicketIds, SurvivorUserIds, PlayerUserIds, ThreatCount=1 and TotalPlayers.
 
-## 7. Required tests
+The helper does not create a MatchId or claim tickets. The queue service must atomically claim every selected ticket and create the durable placement before acting on the returned proposal.
 
-Boundary tests for party sizes 1, 2, 3 and 4; 9/12 + 3 accepted; 10/12 + 3 rejected; 10/12 + 2 accepted; 11/12 + 2 rejected; forming match reserves Threat slot; active match requires exactly one Threat; duplicate IDs; private/closed/backfill-disabled candidates; party already present; ordered first-compatible selection.
+## 7. Error semantics
 
-## 8. Implementation status
+Expected policy errors include:
+- InvalidUserIdsShape / InvalidQueueUnitsShape
+- InvalidUserId / DuplicateUserId / DuplicateTicketId
+- InvalidQueueUnitKind / InvalidRoleIntent
+- PartyMustQueueAsSurvivors / InvalidPartySize
+- ThreatTicketRequired / SurvivorTicketRequired
+- BackfillClosed / MatchNotJoinable / InvalidThreatCount
+- ActiveMatchRequiresThreat / ThreatNotInRoster
+- MatchRosterExceedsCapacity / PartyDoesNotFit / PlayerAlreadyInMatch
+
+Callers must not translate a policy rejection into partial party admission or an invalid match launch.
+
+## 8. Required tests
+
+- Solo Survivor + solo Threat produces a two-player composition.
+- Lone Survivor or lone Threat produces no composition.
+- Party-as-Threat rejects.
+- 2- and 3-player Survivor parties remain whole.
+- A party that does not fit is not partially selected.
+- Maximum composition is one Threat + eleven Survivors.
+- Duplicate UserIds and TicketIds reject.
+- Sparse/malformed UserIds or queue-unit arrays reject.
+- Active safe-backfill candidate precedes forming candidate.
+- Provider order is stable within each candidate tier.
+- Full/private/closed/backfill-disabled matches reject.
+- Forming match reserves the Threat slot.
+
+## 9. Implementation status
 
 - [x] Pure policy module authored.
+- [x] Candidate-tier ordering authored.
+- [x] Solo eligibility and new-match composition helpers authored.
 - [ ] Luau parser/type check.
-- [ ] Unit tests and race-condition tests.
+- [ ] Unit/property tests and race-condition tests.
 - [ ] Durable queue repository and cross-server atomic claim.
-- [ ] PartyService and PartyMatchmakingService.
-- [ ] MatchAdmissionService and active-match backfill integration.
+- [ ] PartyService and PartyMatchmakingService runtime.
+- [ ] MatchPlacementService and MatchAdmissionService runtime.
 - [ ] Match continuation and results/return integration.
 - [ ] Roblox Studio and live multi-server verification.
 
