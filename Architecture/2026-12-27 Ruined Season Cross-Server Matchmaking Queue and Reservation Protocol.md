@@ -154,3 +154,12 @@ MatchPlace starts only after full roster admission and profile/map/controller re
 - [ ] Automated tests, Luau parser/type check and Studio/live multi-server validation.
 
 **No end-to-end matchmaking, production readiness, deployment or human playtest is claimed.**
+
+
+## Canonical implementation contracts
+
+- [[../API Contracts/MatchmakingQueueRepository - API Contract]] defines the global durable queue ledger, allocation claims, two-phase reservations and dispatch outbox.
+- [[../API Contracts/MatchmakingQueueService - API Contract]] defines queue publication, allocation orchestration and source-server workers.
+- [[../API Contracts/CompositeMatchTransfer - API Contract]] defines the V2 M_<MatchId> transfer record.
+
+Implementation work is tracked in GitHub #94 (umbrella), #95 (global queue/outbox) and #96 (MatchPlace runtime composition).
