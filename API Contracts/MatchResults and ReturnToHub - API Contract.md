@@ -283,3 +283,10 @@ MatchService commits Outcome and Results only after Finalized/AlreadyFinalized. 
 ReturnToHubCoordinator claims/updates ReturnLedger through MatchResultsRepository and uses ReturnTransferBackend for server-side TeleportAsync transport. ReturnArrivalService in LobbyPlace verifies destination admission and marks ArrivalVerified/Completed. Neither transport adapter owns durable return state. MatchRecordRepository remains the initial Lobby-to-Match transfer owner.
 
 See [[../API Contracts/MatchResultsRepository - API Contract]], [[../API Contracts/ReturnTransferBackend - API Contract]], [[../API Contracts/ReturnArrivalService - API Contract]] and [[../Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]].
+
+
+## Owner-approved result/reward/return policy — OD-013–OD-017 — 27 December 2026
+
+OD-013–OD-017 approve one per-MatchId aggregate for immutable Result, immutable RewardPlan, GrantDeliveryLedger and per-player ReturnLedger; initial lobby-to-match transfer remains a separate MatchRecordRepository domain. Returns may begin once the result, complete reward plan and return obligations are durable, without waiting for all grants to be Applied. Return transport/orchestration is a separate boundary; prefer the original valid/authorized lobby, never silently fall back to a public lobby, and progress each participant independently without silent party merging.
+
+Exact schema/key version, eligible participant snapshot, fallback destination, retry/grace values and exact method tuples remain to be reconciled. The separate RewardOutboxRepository remains non-authoritative for V1. No source implementation or verification is implied.
