@@ -7,6 +7,7 @@
 local MapCatalog = require(script.Parent.MapCatalog)
 local MapManifestCatalog = require(script.Parent.MapManifestCatalog)
 local MapManifestCompiler = require(script.Parent.MapManifestCompiler)
+local MapGreyboxFactory = require(script.Parent.MapGreyboxFactory)
 
 local MapLoader = {}
 MapLoader.__index = MapLoader
@@ -67,9 +68,20 @@ function MapLoader:GetTemplate(mapId: string)
 	local definition = MapCatalog.Get(mapId)
 	if definition == nil then return nil, "InvalidMap" end
 	local templates = resolveTemplateFolder(self)
+	if templates == nil then
+		local built, buildReason = MapGreyboxFactory.EnsureTemplates(self._serverStorage)
+		if not built then return nil, buildReason or "MapTemplatesMissing" end
+		templates = resolveTemplateFolder(self)
+	end
 	if templates == nil then return nil, "MapTemplatesMissing" end
 	local template = templates:FindFirstChild(definition.TemplateName)
-	if template == nil or not template:IsA("Model") then return nil, "MapTemplateMissing" end
+	if template == nil then
+		local generated, generateReason = MapGreyboxFactory.Build(mapId)
+		if generated == nil then return nil, generateReason or "MapTemplateMissing" end
+		generated.Parent = templates
+		template = generated
+	end
+	if not template:IsA("Model") then return nil, "MapTemplateMissing" end
 	return template, nil
 end
 

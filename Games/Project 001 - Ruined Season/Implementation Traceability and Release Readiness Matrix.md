@@ -485,3 +485,42 @@ The same working branch now additionally:
 | Exact canonical YAML source provenance | `MapManifestCatalog.lua` source blob hashes | Recorded; no runtime YAML parser | Static crosswalk |
 
 The compiler requires a complete manifest, RuntimeReady=true and all ten non-empty version pins. The current generated projections intentionally set ManifestComplete=false and leave all versions unresolved, so no map can activate. Full YAML compilation, resource/item/recipe/shelter/accessibility catalogs and production asset validation remain open.
+
+
+## Five-map gameplay runtime wave 01 — 27 December 2026
+
+| Requirement | Source evidence | Status | Verification |
+|---|---|---|---|
+| Five server-authored map greybox templates | `src/server/Services/MapGreyboxFactory.lua`; MapLoader provisioning | Source implemented; generated geometry not Studio-executed | Static source inspection only |
+| Map-specific greybox landmarks | MapGreyboxFactory five map identity geometry profiles | Provisional blockout only; not approved production art or navigation | Not run |
+| Embodied hunter ability lifecycle | `ThreatAbilityService.lua` | Controller ownership, map allowlist, live-phase validator, energy/cooldown/recovery and effect-owner interface implemented; effect owner and MatchPlace wiring absent | Static source inspection only |
+| Three provisional embodied monster rigs | `ThreatRigFactory.lua` and `ThreatCharacterService.lua` | Source implemented; generated R6 blockout rigs and spawn adapter not Studio-verified or MatchPlace-wired | Static source inspection only |
+| Disaster hazard controller lifecycle | `MapHazardService.lua` | Controller ownership, map/region allowlist, forecast, pressure/cooldown/expiry state implemented; physical world effects and MatchPlace wiring absent | Static source inspection only |
+| Runtime-ready map loading | MapLoader retains MapManifestCompiler fail-closed gate | Not runtime-ready; unresolved pins and manifest completeness remain blockers | Not run |
+| Complete 1v1 match for all five pairings | MatchPlace composition, trusted interactions, per-player escape and result lifecycle | Outstanding | Not run |
+| Full map art, rigs, animations, audio, VFX and production collision | Asset and environment pipeline | Outstanding | Not run |
+
+**Branch:** `feature/five-map-gameplay-runtime-wave-01`  
+**Base:** `feature/ruined-season-five-map-runtime-foundation-rebased` (draft PR #99).  
+**Status:** Draft source increment; no map is marked RuntimeReady. No Luau parser/type checker, automated test, Roblox Studio, live server, multiplayer playtest, publish or deployment was run. See [[Architecture/Ruined Season Five-Map Gameplay Runtime Wave 01]] for the full scope and next-wave dependencies.
+
+
+### Embodied threat rigs — wave 01 follow-up
+
+| Requirement | Source evidence | Status | Verification |
+|---|---|---|---|
+| Warden, Bellman and Breaker rig templates | `src/server/Services/ThreatRigFactory.lua` | Provisional R6 greybox generation; no approved production meshes/animations | Not run |
+| Match-bound physical threat spawn | `src/server/Services/ThreatCharacterService.lua` | Exact role assignment, map mode, live phase and version checks; assigns Player.Character and server network ownership; not wired into MatchPlace | Static inspection only |
+
+The rig factory is a blockout mechanism, not a final art deliverable. Camera/input, Humanoid behavior, animation, collision, respawn suppression, disconnect and Studio multiplayer behavior remain unverified.
+
+
+### Objective interaction and extraction adapters — wave 01 follow-up
+
+| Requirement | Source evidence | Status | Verification |
+|---|---|---|---|
+| Stable per-objective world markers | `MapGreyboxFactory.lua` creates `ObjectiveMarkers` for each required node | Source implemented in generated greybox; not Studio-tested | Not run |
+| Server-validated objective prompt | `ObjectiveInteractionService.lua` | Exact match role, live phase, MapVersion, server range/LOS, cooldown and server-generated operation ID; MatchPlace wiring and resource transactions outstanding | Static source inspection only |
+| Individual Survivor escape | `EscapeCoordinator.lua` | Per-UserId readiness/range/LOS checks and durable repository interface; EscapeRepository implementation and result wiring outstanding | Static source inspection only |
+
+Final objective completion is extraction readiness, not a completed escape. No player result or reward may be inferred from the local escaped-match attribute; the durable EscapeRepository and match-result transaction remain required.
