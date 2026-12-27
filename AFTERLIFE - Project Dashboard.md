@@ -182,3 +182,16 @@ At vault main head `9d594278439859298fc112b21a2cdcf85a0f10d9`:
 - A targeted 19-page navigation check found no broken wiki-link targets. A full 673-Markdown root scan remains open.
 
 Historical snapshot counts in Section 4 are preserved as dated audit history. Current root/nested inventory and remaining reconciliation gates are recorded in [[Architecture/Portfolio Organization and Migration Workboard]] and [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
+
+## 4.1 Current vault integrity and organization snapshot
+
+At vault main head `04638004214baf5e7d3f828cd7d43f6ee0de7580` before the next dashboard/workboard commits:
+- 810 tracked paths total: 674 Markdown, 76 SVG, 60 other.
+- Root current working representation: 453 files (355 Markdown, 38 SVG, 60 other).
+- Nested `obsidian-afterlife/` snapshot: 357 files (319 Markdown, 38 SVG); all nested paths have root counterparts.
+- Raw blob pairs: 3 exact, 354 different. A representative normalized sample is mixed: some are line-ending-only, while Vault Home, overview/design indexes and selected project records contain substantive differences.
+- Root remains the canonical current representation; nested content is preserved and not bulk-overwritten or deleted. Pairwise reconciliation remains open.
+- The current external research additions are [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]. They improve platform/competitor evidence, but do not establish Ruined Season demand, retention or player preference.
+- Current research links are maintained in [[Research/00 - Deep Research Navigation]] and [[Research/00 - Research Authority and Evidence Map]].
+
+**Validation boundary:** these counts are Git-tracked vault representation counts. Untracked local Obsidian files/settings/attachments remain uninspected. A complete root link/embed/metadata scan is still open.
