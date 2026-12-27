@@ -1518,3 +1518,7 @@ Eight source/API/traceability authority documents passed 79 wiki-link checks: 78
 
 ### Wave 32 — Development Intelligence and template navigation validation — 27 December 2026
 Eight Development Intelligence and template documents passed 123/123 exact wiki-link path checks. This does not certify the quality or transferability of every entry.
+
+
+### Wave 33 — platform authority clarification — 27 December 2026
+Current Project 001 canonical home declares Roblox as the platform; the accessible Library's earlier “platform undecided” statement is a historical snapshot. Device support (OD-043), networking, deployment and performance remain unresolved/verification gates. No configuration changed.
