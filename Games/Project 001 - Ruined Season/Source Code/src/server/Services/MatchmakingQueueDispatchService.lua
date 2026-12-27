@@ -61,7 +61,7 @@ function Dispatch:_handleDispatch(message: any)
 	local operationKey = queueId .. ":" .. outboxId .. ":" .. attemptId
 	if self._inFlight[operationKey] then return end
 	self._inFlight[operationKey] = true
-	task.spawn(function()
+	spawn(function()
 		local ok, reason = pcall(function()
 			local pending, pendingReason = self._repository:GetPendingDispatches(queueId)
 			if pending == nil then error(pendingReason or "OutboxReadPending") end
