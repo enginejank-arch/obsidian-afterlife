@@ -26,6 +26,7 @@ local repository = RepositoryModule.new({
 	DataStoreService = dataStoreService,
 	Config = config,
 	Clock = function() return now end,
+	IsMapRuntimeReady = function(_mapId: string) return true end,
 })
 
 local passed = 0
