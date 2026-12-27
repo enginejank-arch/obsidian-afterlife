@@ -19,7 +19,7 @@ The HUD should feel like a quiet field instrument, not a dashboard competing wit
 ## 2. Shared visual language
 
 ### Art direction
-- Premium cinematic stylized survival horror, informed by the historical AFTERLIFE Art Direction Bible v1.0 as a reference only; current Ruined Season art-direction approval is not established.
+- Premium cinematic stylized survival horror governed by [[Art/Ruined Season Art Direction Bible]] v1.0 (OD-061 approved), adapted from the historical AFTERLIFE Art Direction Bible. Use [[Art/Ruined Season Material Palette and Damage-State Mapping]] for Ruined Season-specific map assignments and [[Shared Systems/Material Surface and Damage-State Standards]] for reusable material semantics.
 - Base surfaces: midnight blue/charcoal translucent panels, storm-grey borders, restrained muted teal.
 - Functional accents: pale moonlight for neutral information, warm amber for attention/interaction, muted red for danger, muted green for confirmed safe/completed states.
 - Avoid neon cyberpunk styling, excessive glow, sci-fi cockpit framing, ornamental gradients and full-screen notification stacks. Those treatments fight Ruined Season's atmospheric identity.
