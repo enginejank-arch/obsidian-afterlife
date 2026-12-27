@@ -209,10 +209,10 @@ No lease duration, retry limit, queue policy, retention value or owner approval 
 
 | ID | Severity | Finding | Evidence and assessment | Disposition |
 |---|---|---|---|---|
-| SA-034 | P1 — open, owner decision required | ObsidianMultiSync merged a vault snapshot containing a nested repository mirror and root-level underscore aliases | Merge commit `c953a62e9ae8d8059ef3bc4cca9b65a01a59f587` (message `sync: merge remote changes`) joins snapshot parent `47235639d9ba6b224efaf26f321802b60083cf03` with canonical-root parent `088c5bc50aa0547d76573c1cdba07efc6385f76`. The incoming parent has 366 paths: 357 under `obsidian-afterlife/` and nine root-level Markdown docs. The merged tree has 723 paths/647 Markdown/76 SVG, comprising the 357-file canonical root, 357-file nested mirror and nine root aliases/snapshots. Five representative nested files normalize to exact canonical content after CRLF/LF normalization; full mirror equivalence is not yet certified. The snapshot contains no `.obsidian/` configuration or binary attachments. | Preserve all paths. Record the nested mirror and root aliases as a sync/path-authority issue. Human confirmation is required for actual vault root and whether the nested repository should be excluded from future sync. Do not delete or rename anything. |
+| SA-034 | P1 — root authority resolved; local Obsidian inventory remains blocked | ObsidianMultiSync merged a vault snapshot containing a nested repository mirror and root-level underscore aliases | Merge commit `c953a62e9ae8d8059ef3bc4cca9b65a01a59f587` (message `sync: merge remote changes`) joins snapshot parent `47235639d9ba6b224efaf26f321802b60083cf03` with canonical-root parent `088c5bc50aa0547d76573c1cdba07efc6385f76`. The incoming parent has 366 paths: 357 under `obsidian-afterlife/` and nine root-level Markdown docs. The merged tree has 723 paths/647 Markdown/76 SVG, comprising the 357-file canonical root, 357-file nested mirror and nine root aliases/snapshots. Five representative nested files normalize to exact canonical content after CRLF/LF normalization; full mirror equivalence is not yet certified. The snapshot contains no `.obsidian/` configuration or binary attachments. | Preserve all paths. Record the nested mirror and root aliases as a sync/path-authority issue. Human confirmation is required for actual vault root and whether the nested repository should be excluded from future sync. Do not delete or rename anything. |
 | SA-035 | P2 — corrected in Wave 10 | Root-level sync snapshot contained two master-rule lines absent from the canonical master file | `Always_follow_this_rule_no_matter_what.md` includes the additional source lines “Add sources whenever possible in the vault so we can reduce redundancy” and “Explain your reasoning and update information when you do, why you think something”. The captured wording is incomplete. | Restored both lines verbatim in the canonical master rules with snapshot provenance. No completion or interpretation was added. |
 
-The full recursive link scan was interrupted by this merge: 64 of the prior 319 Markdown paths had been processed before the tree changed. Later batches ran against the 647-path tree and cannot be combined into a complete scan. The full scan remains open pending root/mirror authority classification.
+The full recursive link scan was interrupted by this merge: 64 of the prior 319 Markdown paths had been processed before the tree changed. Later batches ran against the 647-path tree and cannot be combined into a complete scan. The owner has since confirmed root-level vault main as the current working authority; a fresh full scan is still open because the nested mirror must be excluded from unique-document counts and local-only vault files remain unavailable.
 
 The sync commit is evidence that an ObsidianMultiSync process wrote a repository snapshot; it does not prove the local Obsidian app is fully synchronized, the vault is complete, or `.obsidian`/untracked attachments are represented.
 
@@ -240,3 +240,25 @@ Wave 11 post-merge structural sample: eight documents, 342 wiki links and nine M
 | SA-038 | P2 — positioning hypothesis, not approved decision | 1-vs-all horror is an established Roblox category; genre membership alone is not a unique proposition | Official public descriptions of Forsaken and Violence District describe killer-versus-survivor loops. Roblox also previewed Monster in the Mansion as asymmetrical survival horror. The potential difference is Ruined Season's two threat fantasies, especially a player-controlled environmental disaster in The Forgotten Valley, alongside the Warden in The Hollow Forest. | Created [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] and assigned R-096. Differentiation remains a testable hypothesis; no product positioning, design scope or feature was owner-approved by the research. |
 
 No player-count, mode, role ratio, queue, win-condition, reward, monetization or matchmaking decision was approved by this wave.
+
+
+## 18. Owner authority resolution and Wave 12 status — 2026-12-26
+
+The owner explicitly confirmed:
+- The Obsidian vault is the single source of truth.
+- The correct GitHub update to the vault proves the configured synchronization path worked.
+- The root-level vault representation on main is the current working surface for this task.
+
+This resolves the root-versus-nested authority choice for current work. It does not authorize deletion of the nested mirror or root aliases. The nested mirror remains preserved as historical material pending normalized pairwise disposition. The local Obsidian application's untracked files, settings, plugins, canvases and attachments remain uninspected.
+
+### Wave 12 source/organization findings
+- The latest root tree contains 812 tracked paths: 676 Markdown, 76 SVG and 60 other. Root is 455 files (357 Markdown/38 SVG/60 other); nested is 357 files (319 Markdown/38 SVG).
+- The Research folder contains 97 Markdown documents. The document disposition ledger now links all 97, including R-095 and R-096 for current Ruined Season market/platform and asymmetric-horror competitor research.
+- The current corpus contains 348 substantive root Markdown notes after treating the nine root-level underscore files as aliases/snapshots for separate preservation review; 251 non-Research notes remain for document-level disposition after the 97 Research notes.
+- A representative root/nested sample confirms mixed content: some pairs normalize exactly after line-ending/trailing-whitespace normalization; other pairs (including Vault Home, Project Overview, Game Design and selected code/navigation/checkpoint records) differ substantively. Do not treat the nested tree as a uniform line-ending conversion.
+- [[Templates/Game Project Folder Blueprint]] now defines the repeatable folder and authority boundary for future game projects. Ruined Season's older subject-domain corpus remains under its existing canonical subject paths pending controlled migration.
+
+### SA-037 / SA-038
+The market/competitor research findings are recorded in this audit. Public horror search demand and 1-vs-all competitor examples are category context, not Ruined Season demand, private performance or proof of a differentiation advantage. The two threat fantasies remain a testable positioning hypothesis, not an owner-approved product decision.
+
+**Remaining gates:** the 251 non-Research root notes, nine aliases/snapshots, full metadata/link/embed/asset review, normalized reconciliation of all 357 nested pairs, and local Obsidian inventory remain open. No historical copies were deleted.
