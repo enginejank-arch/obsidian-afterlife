@@ -12,7 +12,7 @@ The five-map scope is now documented in the canonical Obsidian vault. It is not 
 Static inspection of canonical source establishes:
 - MapLoader, MatchService and ObjectiveService currently whitelist/initialize only ForgottenValley and HollowForest.
 - MapVoteService also has a fixed two-map allowlist.
-- LobbyPolicy/LobbyService enforce the legacy 8–12-player start/capacity behavior; this does not satisfy OD-064's 1+1 minimum requirement.
+- LobbyPolicy and MultiplayerConfig now enforce the OD-064 1+1 floor; the retained 10 preferred / 12 maximum values are provisional. The remaining admission-to-runtime path and five-map allowlists are not complete.
 - MapLoader requires survivor spawn markers, one ThreatSpawn BasePart, ObjectiveDefinitions, ResourceSpawns and ShelterZones.
 - Current MapContext does not carry/pin MapVersion or ObjectiveGraphVersion.
 - ObjectiveService.UpdateProgress accepts progress amounts supplied by its caller and does not perform trusted world-instance/range/line-of-sight/phase validation itself.
@@ -26,7 +26,7 @@ The five-map documents must not be used to imply the current game can already lo
 ## 2. P0 — preserve the 1v1 requirement end-to-end
 
 ### P0.1 Lobby, match admission and role context
-- Revise LobbyPolicy MIN_PLAYERS/ValidateCapacity and LobbyService CanStart/StartLobby so one Survivor + one human controller is a valid minimum start, subject to the approved readiness policy.
+- Verify the updated LobbyPolicy/MultiplayerConfig floor through LobbyService, MatchBackend, MatchArrivalService, MatchService and RoleService; preserve the exact 1+1 roster and approved readiness policy.
 - Revise MultiplayerConfig validation, map-vote allowlist, MatchCoordinator transfer roster, MatchArrivalService admission, MatchService/RoleService assignment and MatchRuntime startup so they accept one participant in each role without waiting for another Survivor or controller.
 - OD-060 now approves scale-up beyond the two-player minimum. Implement a configurable larger population envelope, but do not infer an exact maximum, Survivor/controller ratio or additional human-controller count from legacy 8–12 constants.
 - Define match participant schema with exactly one Survivor and one player-controlled controller as the minimum valid configuration.
@@ -192,3 +192,12 @@ The owner approved the requirement that every map support a match start with exa
 ## P0 architecture contract reconciliation — 27 December 2026
 
 The current cross-contract reconciliation status and ordered work packages are maintained in [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]]. The required sequence is P0-A initial transfer facade/repository; P0-B profile lease/FIFO/reward/shutdown; P0-E immutable result/reward/per-player return; P0-D exact MatchPlace constructor/readiness graph; then P0 Lobby/Match admission and cross-contract conformance. Owner policy boundaries are approved; exact API tuples, remaining parameters and runtime source implementation are not yet complete.
+
+
+## OD-064 lobby-floor implementation update — 27 December 2026
+
+Implemented in canonical source: `MultiplayerConfig.MinimumPlayers = 2`; `LobbyPolicy.MIN_PLAYERS = 2`; `LobbyPolicy.MIN_CAPACITY = 2`; lobby policy limits now derive from the shared config. Related API contracts and the implementation traceability matrix were updated.
+
+Still open: full MatchBackend → MatchCoordinator → MatchArrivalService → MatchPlace composition/readiness verification; exact maximum/role ratios; all five MapIds across voting/loading/objective/role systems; authored map templates and objective manifests; one-Survivor objective completion; per-map controller-mode integration. The 10 preferred / 12 maximum source values remain provisional and must not be represented as owner-approved.
+
+No tests, Studio/runtime execution, asset import, publishing or playtesting were performed.
