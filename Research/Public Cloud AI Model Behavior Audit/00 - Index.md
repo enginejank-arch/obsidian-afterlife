@@ -38,6 +38,7 @@ A provider's usage policy is not a complete behavioral description of a model. A
 5. [[05 - Sources and Evidence Ledger]] — primary sources, independent studies, limitations, and confidence assessments.
 6. [[07 - Human Preferences for AI Creativity]] — audience/creator research on authenticity, disclosure, agency, rights, labor, and medium-specific acceptance.
 7. [[08 - Human Preferences by Creative Domain]] — games, fandom, film/TV, music/voice, accessibility, education, creative labor, and cross-cultural evidence.
+8. [[09 - Provenance, Skill Formation, and Creative Labor]] — disclosure mechanisms, creative skill transfer, cognitive offloading, labor-market distribution, accessibility, and falsifiable research hypotheses.
 
 ## Executive findings
 
