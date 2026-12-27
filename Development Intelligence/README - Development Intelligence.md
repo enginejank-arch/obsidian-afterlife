@@ -112,3 +112,8 @@ For future broad organization prompts, use the [[Architecture/Portfolio Organiza
 ## Ideation corpus governance
 
 - [[Development Intelligence/Ideation Corpus Provenance and Consolidation Plan 2026-12-27]] — six 1,000-entry source banks, two ranked audits, provenance boundaries, competitor evidence layers and a safe consolidation protocol. Entry-level deduplication remains open.
+
+
+## Lesson identifier integrity
+
+The [[Development Intelligence/Transferability and Lessons Library]] is the canonical lesson registry. Its latest bounded scan confirms 33 unique IDs (DI-LESSON-0001 through DI-LESSON-0033, with gaps only where sequence history requires) and zero duplicate headings. Seven later additions were corrected from reused IDs to DI-LESSON-0027–0033.
