@@ -522,3 +522,8 @@ Eighteen current-facing API contract body phrases/taglines now use Ruined Season
 ## Wave 42 — architecture title and identifier normalization
 
 Nineteen additional current Project 001 architecture/P0/P1/P2 reconciliation titles were normalized to Ruined Season. Current project wording and map-catalog links were corrected; the proposed remote folder name is now RuinedSeasonRemotes. Historical source repositories, persistent AFTERLIFE DataStore keys and the AfterlifeMaps source compatibility path remain unchanged. No runtime code or configuration changed.
+
+
+## Wave 43 — animation naming consistency
+
+The animation registry's fixed prefix is now RS (not the contradictory AL entry), aligned with the RS_ key pattern. The Cross-Platform Trend and Retention Evidence Refresh now uses Ruined Season project wording; three SVG concept-source labels were corrected. All 38 AF_V_ANIM source filenames remain preserved as legacy concept-source filenames, not runtime asset IDs. No upload or integration occurred.
