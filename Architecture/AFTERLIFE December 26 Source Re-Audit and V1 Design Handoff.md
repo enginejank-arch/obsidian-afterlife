@@ -67,3 +67,12 @@ MatchPlace must construct all dependencies and connect consumers before MatchArr
 ## Status
 
 This is design/research only. No Lua implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting occurred. AFTERLIFE is not yet a complete, operational or monetized V1. All new ideas remain proposals, not approved requirements.
+
+
+## Owner authority correction — current, 26 December 2026
+
+This is a historical checkpoint. Its statement that GitHub was the reviewed source of truth described the repository inspection performed at that earlier point; it is not the current authority rule.
+
+The owner has clarified that the **Obsidian vault is the single source of truth**, including canonical executable code. The current Project 001 source of truth is [[Games/Project 001 - Ruined Season/Source Code/README]] and [[Games/Project 001 - Ruined Season/Source Code/VAULT SOURCE AUTHORITY]]. The `enginejank-arch/Afterlife` repository is the historical import source only. The `enginejank-arch/obsidian-afterlife` repository is the designated vault synchronization/version-control channel, not a competing authority.
+
+Use [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] for the owner-approved authority transition and current source provenance. Keep this handoff's code review findings as dated historical evidence; re-check the current vault source before implementation claims.
