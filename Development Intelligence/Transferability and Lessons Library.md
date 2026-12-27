@@ -63,6 +63,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Evidence:** Static source review of imported snapshot.
 - **Transferability:** Adaptable pattern.
 - **Lesson:** Every delayed callback should carry a stable operation ID/generation and verify it still owns the target state before mutating it.
+- **Regression verification:** start vote A for Lobby L, schedule A's finalizer, cancel/finalize A, start vote B for the same L, then execute A's delayed callback. Assert B remains active and its map selection/revision is unchanged. Repeat with lobby closure and callback retry. The callback must carry VoteId/VoteRevision, not only LobbyId.
 
 ### DI-LESSON-0003 — Validate dependency graphs before execution
 - **Status:** Observed.
@@ -81,6 +82,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Evidence:** Static source review; see [[Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]].
 - **Transferability:** Adaptable pattern.
 - **Lesson:** Design leases with per-acquisition fencing and serialized per-entity mutations. Do not copy the current JobId-only lock as a portfolio default.
+- **Regression verification:** acquire token A, release/reacquire under the same JobId with token B, then replay A's stale write, renewal and release. All A operations must fail without mutating B's lease or profile. Inject delayed/unknown UpdateAsync outcomes and concurrent mutations; assert one per-user FIFO preserves durable and in-memory order.
 
 ### DI-LESSON-0005 — Durable reward delivery must survive disconnects
 - **Status:** Observed gap; proposed remedy not yet implemented.
@@ -90,6 +92,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Evidence:** Static source review; [[Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]] and the project reward lifecycle reconciliations.
 - **Transferability:** Adaptable pattern.
 - **Lesson:** Separate immutable result creation from per-player grant delivery; make each grant durable, idempotent and recoverable independently of an active player session.
+- **Regression verification:** finalize a match while a participant is offline, fail a delivery attempt after an unknown persistence outcome, reconnect and replay the dispatcher, and submit the same grant concurrently. Assert the immutable result/plan is unchanged and each participant's grant is applied exactly once with a durable acknowledgment.
 
 ### DI-LESSON-0006 — Separate persistent state from ephemeral coordination
 - **Status:** Platform-backed principle.
@@ -106,6 +109,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Evidence:** Static source review; [[Development Intelligence/Deep Research - Ruined Season Project Audit]].
 - **Transferability:** Project-specific case study with an adaptable engineering lesson.
 - **Lesson:** Track the full composition root and dependency graph; do not infer runtime integration from module presence.
+- **Regression verification:** assert every required service is constructed and started in dependency order; subscribe roster/profile consumers before arrival admission begins; remove a locked-roster participant before profiles finish loading and assert an explicit bounded abort/return transition (not an indefinite wait or silent kick); inject constructor/start failures and verify one cleanup/shutdown owner.
 
 
 ### DI-LESSON-0008 — Public popularity proxies are not retention
