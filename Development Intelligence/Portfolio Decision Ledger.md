@@ -112,11 +112,11 @@ The Project 001 register lists the following as **canonical decisions to carry f
 
 ### Explicitly superseded draft, not an owner-denial record
 
-The earlier 5–9 player proposal and “one or more disaster controllers” wording in the legacy Game Design draft conflict with the later 8–12 / exactly-one-threat documented baseline. The Project 001 register explicitly treats the older text as **superseded** and instructs that history be preserved. It is not relabelled “owner denied” here because the reviewed source records do not contain a separate owner-denial event or rationale.
+The 5–9 player proposal and the 8–12 / exactly-one-threat proposal are both preserved historical alternatives. The current Game Design README and Portfolio Dashboard explicitly leave match size, team/role structure and threat count unresolved. The older 5–9 proposal is not superseded by an approved 8–12 decision, and the 8–12 / one-threat proposal is not current approved scope. OD-060 records the owner decision as Pending. Neither option is relabelled “owner denied” because no explicit owner-denial event or rationale was found.
 
 ### Pending owner decisions
 
-The consolidated Project 001 owner-decision brief contains **59 decision IDs (OD-001 through OD-059)**. At the reviewed record, all 59 are Pending, with zero Approved and zero Rejected. They cover durable transfer-record ownership, profile leases, partial arrivals, shutdown, survivor/threat outcomes, escape, gameplay policy, monetization, analytics, asset budgets and release/playtest authorization.
+The consolidated Project 001 owner-decision brief contains **60 decision IDs (OD-001 through OD-060)**. All 60 are currently Pending, with zero Approved and zero Rejected. OD-060 tracks match size, participant/team structure, role distribution and number of player-controlled threats. The decisions cover durable transfer-record ownership, profile leases, partial arrivals, shutdown, survivor/threat outcomes, escape, gameplay policy, monetization, analytics, asset budgets and release/playtest authorization.
 
 **Canonical sources:**
 - [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]
@@ -135,3 +135,8 @@ Project 001's shared-system register lists SH-001 through SH-003 as inherited po
 - Store game-specific decision content in that game's canonical register; add a cross-reference here only when it creates a portfolio-wide rule or reusable lesson.
 - Preserve superseded drafts, declined shared-system candidates and pending alternatives; do not collapse these states into “rejected.”
 - A project decision becomes a portfolio lesson only after its transferability is assessed and the receiving project is free to adopt, adapt or decline it.
+
+
+## Project 001 decision-status amendment — 27 December 2026
+
+The previous summary incorrectly described the 5–9 proposal as superseded by an approved 8–12 / exactly-one-threat baseline. Current Project 001 authorities leave both proposals unresolved; OD-060 records the match-structure decision as Pending. The current owner register contains 60 Pending / 0 Approved / 0 Rejected. This correction preserves both historical proposals and does not select a format.
