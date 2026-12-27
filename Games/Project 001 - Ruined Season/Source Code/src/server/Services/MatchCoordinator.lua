@@ -372,8 +372,8 @@ function MatchCoordinator:BeginCompositeTransfer(
 	local ok, launched, outcome = pcall(function()
 		local compositeStatus = self._backend:ReconcileCompositeTransfer(matchId)
 		if compositeStatus == "Completed" then
-			local completed, completeReason = self:_completeLobby(lobbyId, startToken)
-			return completed, if completed then "Completed" else completeReason
+			local completed = self:_completeLobby(lobbyId, startToken)
+			return completed, if completed then "Completed" else "Pending"
 		end
 		local valid, snapshot, validationReason = self._lobbies:ValidateStartToken(lobbyId, startToken, nil)
 		if not valid or snapshot == nil then return false, validationReason or "StartTokenMismatch" end
