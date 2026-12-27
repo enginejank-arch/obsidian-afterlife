@@ -230,3 +230,13 @@ Wave 11 also verified Creator Hub D1/D7/D30 cohort definitions, Roblox's 28-day 
 
 
 Wave 11 post-merge structural sample: eight documents, 342 wiki links and nine Markdown links; 15 basename links were ambiguous due to the nested mirror, with zero missing targets. This is a targeted sample only, not a full tree scan.
+
+
+## 17. Wave 12 — Current market and asymmetric-horror competitor research
+
+| ID | Severity | Finding | Evidence and assessment | Disposition |
+|---|---|---|---|---|
+| SA-037 | P2 — research scope clarified | Platform-scale Roblox and third-party benchmark data must not be interpreted as Project 001 demand or target metrics | The new market/platform delta records Roblox Replay search/co-play/discovery indicators and GameAnalytics 2026 benchmark statistics. The latter's retention sample is 500+ experiences with at least 1M MAU; device coverage comes from a different 17,000+ game integration pool. None represents Ruined Season's own cohort or forecast. | Added denominator, date-window and evidence-scope caveats to [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]]. Actual project retention remains unmeasured. |
+| SA-038 | P2 — positioning hypothesis, not approved decision | 1-vs-all horror is an established Roblox category; genre membership alone is not a unique proposition | Official public descriptions of Forsaken and Violence District describe killer-versus-survivor loops. Roblox also previewed Monster in the Mansion as asymmetrical survival horror. The potential difference is Ruined Season's two threat fantasies, especially a player-controlled environmental disaster in The Forgotten Valley, alongside the Warden in The Hollow Forest. | Created [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] and assigned R-096. Differentiation remains a testable hypothesis; no product positioning, design scope or feature was owner-approved by the research. |
+
+No player-count, mode, role ratio, queue, win-condition, reward, monetization or matchmaking decision was approved by this wave.
