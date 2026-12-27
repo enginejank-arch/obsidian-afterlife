@@ -1,7 +1,7 @@
 # Ruined Season — MatchBackend Persistence Ownership, Launch Recovery and Inventory Contract Handoff
 
 **Date:** 2026-12-26  
-**Lifecycle:** Historical handoff; use [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] and the P0-A exact transfer reconciliations for current authority.  
+**Lifecycle:** Historical handoff; use [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]] and the P0-A exact transfer reconciliations for current authority.  
 **Repositories:** `enginejank-arch/obsidian-afterlife`, `enginejank-arch/Afterlife`  
 **Branch:** `main`  
 **Mode:** Static source/contract review and design reconciliation only.
