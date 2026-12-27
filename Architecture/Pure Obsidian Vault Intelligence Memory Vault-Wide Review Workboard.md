@@ -1180,3 +1180,11 @@ The 57 Lua/Luau files remain unreviewed at per-file level in this vault organiza
 The Research Library Index directly links 93 substantive direct-child records. Two substantive records were not represented in its topical sections: [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] and [[Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]]. Added both to the library index and Deep Research Navigation. The other 57 unlinked direct-child paths are the previously audited 55 compatibility stubs plus these two records; after adding the two substantive records, the index covers all 95 substantive direct children. The 55 former-title stubs remain compatibility paths and are mapped through the library's legacy/supersession sections. The Research folder count remains 151 Markdown files (96 substantive including the library index, 55 stubs); Legacy Source Archive remains 54 Markdown files.
 
 Added the missing archive overview link to the 52-note supersession crosswalk. The Research-only disposition ledger is clarified as a 92-record historical subset; the 917-row cross-vault Markdown ledger is now the full-corpus tracker.
+
+
+## Wave 124 — compatibility crosswalks reconciled into the disposition ledger
+
+The current Research Library Index links all 95 substantive direct-child records; the 55 unlinked direct-child paths are the verified former-title compatibility stubs, mapped to canonical destinations in the Research authority/legacy sections. Added those 55 to the per-file disposition ledger as preserved compatibility aliases.
+
+Also reconciled crosswalk-backed aliases: 17 Architecture legacy paths, 40 Generated Asset Packs legacy paths, five API Contract legacy/double-period paths, and three Project 001 AFTERLIFE folder paths. These aliases remain preserved; no deletion or rename is authorized. Crosswalk/index documents themselves are recorded as bounded-reviewed navigation authorities.
+
