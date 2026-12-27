@@ -80,3 +80,9 @@ Use [[Research/00 - Research Library Index]] for every retained research record.
 - [[Development Intelligence/Transferability and Lessons Library]] records the new cross-project lesson on matching the discovery promise to the first playable experience.
 
 **Current truth boundary:** these are desk-research and planning updates. They do not establish a shipped game, a successful test, owner approval, measured retention, or a player-preference finding.
+
+
+## Historical source research archive — Wave 21
+
+- [[Research/Legacy Source Archive/README - Legacy Source Research Archive]] — 52 notes (49–100) restored from the historical Project 001 repository because they were linked by the imported source README. They preserve earlier source audits, persistence/reward designs, gameplay and client contracts, competitor batches and release-readiness proposals.
+- Use the current Project 001 specification, decision register, implementation traceability matrix and current dated research before relying on any archive proposal. The archive is provenance, not current authority.

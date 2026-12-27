@@ -357,3 +357,45 @@ The current dashboard and two historical dashboard/handoff records now explicitl
 - No owner decision was changed, no rejected option was invented, no product or mechanic was approved, and no second master-rule amendment was made.
 
 **Next ordered work packages:** (1) finish the 357-pair content reconciliation and preserve unique nested material; (2) complete root-wide document/asset/embed validation; (3) resolve owner-controlled P0 lifecycle choices and translate approved outcomes into vault source code; (4) build one complete end-to-end match vertical slice; (5) run uncoached, segmented player tests and cohort measurement before making retention or differentiation claims.
+
+
+## Wave 21 — historical research archive closure and canonical-root path audit (26 December 2026)
+
+**Owner rule:** the Obsidian vault remains the single source of truth. The historic `enginejank-arch/Afterlife` repository was consulted only to restore 52 records directly referenced by the already-imported source README. It is not the current authority.
+
+### Work completed
+
+| Workstream | Result |
+|---|---|
+| Root Markdown audit | All 370 pre-archive root Markdown documents were scanned for Obsidian wiki-links/embeds and local Markdown links. The path-level scan covered 2,420 wiki-link occurrences. |
+| Historical README references | Found 52 local links to absent Research notes 49–100 in `README - Imported Source Snapshot.md`. The 52 referenced notes were imported into `Research/Legacy Source Archive/`. |
+| Provenance integrity | Initial import verification: 52/52 destination blob hashes exactly matched source blobs at historical commit `c3ead1ce57277879550c4d96e1f05c16aef8cee3`. One archived note's two internal links were subsequently normalized to the in-vault archive paths. |
+| Link repair | All 52 source README links now resolve to archive copies in the vault. The one ambiguous previous-project index link was qualified to the correct legacy index. |
+| Archive internal links | All 52 archive notes plus the archive index were checked separately. The single original-path archive alias was normalized; no additional missing path target was found in the scanned archive pages. |
+| Navigation | The root Research Library Index, Deep Research Navigation, Research Authority and Evidence Map, document disposition ledger, Project 001 Research Index, Dashboard and Project Audit now point to the archive. |
+| Authority | Historical title/source statements remain provenance, not current requirements. Current specification, owner decisions and code in the vault retain precedence. |
+
+### Current inventory after import
+
+- 878 tracked paths: 742 Markdown, 76 SVG, 60 other.
+- Root working representation: 521 paths (423 Markdown, 38 SVG, 60 other).
+- Nested historical mirror: 357 paths (319 Markdown, 38 SVG).
+- Research subtree: 151 Markdown paths (98 current-corpus records, 52 archived historical notes and one archive index).
+- Project 001 remains 83 files / 23 Markdown; source-code subtree remains 69 files with 57 Lua/Luau, three JSON and nine documentation/support paths.
+- No Lua/Luau/JSON source was changed. The existing 60-row manifest retains its prior zero-missing / zero-hash-mismatch verification.
+
+### Research archive disposition
+
+The imported notes are retained verbatim except for the single link-only normalization in note 49. They are explicitly historical and have not yet been semantically deduplicated against the 98 current-corpus research records. Proposals are not approvals. The import closes the 49–100 reference range only; it is not a complete import of the historical repository's 112-note Research corpus.
+
+### Validation and remaining gates
+
+- Root Markdown path scan: 370 files / 2,420 wiki-link occurrences; one ambiguous legacy path and 52 missing local research links were found and repaired through archive restoration and link qualification.
+- Archive path scan: 52 archived notes plus one archive index; no remaining missing target was found after the one internal link normalization.
+- Post-write validation of the changed README, legacy project pages, archive index, navigation, ledger, dashboard, workboard and audit is required before claiming zero unresolved targets.
+- This remains path-level validation. Heading/block anchors, aliases, frontmatter properties, attachment/image/embed contents, URL freshness and local Obsidian configuration were not fully validated.
+- The root/nested 357-file semantic comparison remains open; raw-hash differences are not a deletion rationale.
+- Luau lint/tests, Roblox Studio integration, end-to-end runtime composition, multiplayer tests, analytics, purchase flow, release and deployment remain unverified.
+- No owner decision changed, no mechanics or monetization were approved, and no master-rule amendment was made.
+
+**Next work packages:** (1) perform semantic content disposition of the 52 historical notes against the 98 current-corpus records; (2) finish the 357-pair root/nested comparison; (3) complete frontmatter, anchor, asset and embed audit; (4) resolve owner-controlled P0 lifecycle choices and implement in vault code; (5) test a complete match vertical slice before market-performance claims.

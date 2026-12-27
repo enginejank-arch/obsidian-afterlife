@@ -219,3 +219,31 @@ The Research folder now contains 98 Markdown paths: 97 substantive research reco
 ## Production-domain relocation note — 2026-12-26
 
 R-018's former Research path now points to the canonical Ruined Season animation production standard at [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]. Its new RS_ clip-key prefix is explicitly a proposal, not an approved naming decision or minted asset namespace. This record remains in the Research corpus ledger solely to preserve the historical path and classification.
+
+
+## Wave 21 — historical source archive import and broken-reference closure (26 December 2026)
+
+### Disposition
+
+The imported canonical Project 001 source README contained 52 local references to `Research/49` through `Research/100`. Those targets were absent from the vault's pre-import tree. The historical project repository contained the 52 referenced files at `c3ead1ce57277879550c4d96e1f05c16aef8cee3`; all were copied into [[Research/Legacy Source Archive/README - Legacy Source Research Archive]] under a dedicated archive folder.
+
+- **Archive size:** 52 historical notes, original filenames and body content retained.
+- **Initial provenance verification:** 52/52 destination blob hashes matched their historical source blobs.
+- **Subsequent navigation repair:** two links in archived note 49 were normalized to point to the in-vault archive copies; no research conclusions or design text were rewritten.
+- **Source README repair:** all 52 old local Markdown links now point to their archived in-vault copies.
+- **Legacy landing-page repair:** the unqualified `Project 001 - Current Specification Index` link now points to the previous project's own legacy specification index.
+- **Current Research corpus:** 98 Markdown records (97 substantive records plus one compatibility alias) remain the current-corpus denominator.
+- **Research subtree after import:** 151 Markdown paths = 98 current-corpus records + 52 archived historical notes + one archive index.
+
+The 52 archived notes are **preserved, not promoted**. They have not yet undergone a full claim-by-claim or content-equivalence comparison against all 98 current-corpus notes. The archive index groups them by topic and points readers to the current project audit/specification/release authorities. No proposal in the archive changes a Pending owner decision.
+
+### Scope boundary
+
+This import closes the 52 notes directly referenced by the imported Project 001 source README. It is not a migration of the historical repository's entire 112-document Research folder. Unreferenced historical notes outside 49–100 remain outside this archive until separately assessed. The external repository remains an import-provenance source only; the vault is authoritative.
+
+### Next work
+
+1. Compare the 52 archived notes with the 98 current-corpus Research records and identify substantive successors, duplicates, unique evidence and stale claims.
+2. Promote only unique reusable methods into Development Intelligence with provenance and receiving-project validation.
+3. Refresh any platform or competitor facts before current decisions.
+4. Keep the archive intact; record dispositions without deleting historical source.

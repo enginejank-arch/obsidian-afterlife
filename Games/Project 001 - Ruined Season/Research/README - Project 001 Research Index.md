@@ -20,3 +20,9 @@ Public platform and competitor metrics are not Ruined Season telemetry. Public c
 
 ## Migration note
 The root Research corpus remains the canonical evidence source. Move only project-specific interpretation and project-owned studies into this folder; keep broad platform sources, cross-game methodology and portfolio research linked from Development Intelligence.
+
+
+## Historical source research archive
+
+- [[Research/Legacy Source Archive/README - Legacy Source Research Archive]] — 52 preserved notes covering historical source audits, persistence and reward lifecycle, match admission/return, gameplay transactions, maps/objectives/threats, client accessibility, monetization/privacy/analytics, competitors and release readiness.
+- Treat every archived mechanic, policy, number, role ratio and architecture proposal as historical until reconciled against the current Ruined Season specification, owner decision register and canonical vault source.

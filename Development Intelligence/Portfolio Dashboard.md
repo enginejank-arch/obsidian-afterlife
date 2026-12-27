@@ -49,7 +49,7 @@ The vault source folder contains runtime code and a separate prototype library. 
 - **Navigation integrity:** prior targeted checks passed, but they are not a substitute for a full recursive scan of current root Markdown, embeds, frontmatter, assets and aliases.
 - **Local-vault boundary:** the connected local Obsidian application, untracked files, `.obsidian` configuration, canvases and attachment inventory are not established by the GitHub-backed tree alone.
 
-Earlier inventory and scan figures in subsections 4.1 and 4.7 are dated historical snapshots. Use subsection 4.8 for the latest verified inventory.
+Earlier inventory and scan figures in subsections 4.1 and 4.7 are dated historical snapshots. Use subsection 4.9 for the latest verified inventory.
 ## Implementation evidence
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] tracks current runtime source presence, missing systems, architecture gaps and release gates.
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]] records the static engineering and current platform-documentation review.
@@ -215,7 +215,7 @@ At vault main head 5c5b6b3221ab35df4fef177e46cfd26599bd2d60:
 The root remains canonical by owner direction. GitHub main is the sync/version-control channel; local-only Obsidian data, settings and attachments are separately uninspected.
 
 
-## 4.8 Current vault-tree verification — 26 December 2026
+## 4.8 Pre-archive vault-tree verification — 26 December 2026
 
 **Measured from vault `main` immediately before this update:** `4b4edfc43f1bebf2a3dcaaea73f18f37d766f7be`. This wave changes documentation only and does not add or remove paths.
 
@@ -243,3 +243,40 @@ The root remains canonical by owner direction. GitHub main is the sync/version-c
 **Navigation evidence:** the previous targeted validation recorded 42 page-check passes across 772 wiki-link occurrences with zero unresolved targets. This remains targeted evidence, not a full current-vault recursive scan.
 
 **Still open:** normalized/content-level reconciliation of all 357 root/nested pairs; full root-wide Markdown link, wiki-link, embed, alias, frontmatter and asset validation; local Obsidian/untracked-content inventory; Luau linting and tests; Studio integration, multiplayer playtests, telemetry, release and deployment verification.
+
+## 4.9 Current vault-tree verification — 26 December 2026 (after historical research restoration)
+
+**Verified after importing the 52 source-linked historical research notes and creating the archive index.**
+
+| Surface | Current verified inventory |
+|---|---:|
+| Total tracked paths | 878 |
+| Markdown | 742 |
+| SVG | 76 |
+| Other tracked files | 60 |
+| Root working representation | 521 files: 423 Markdown, 38 SVG, 60 other |
+| Nested historical mirror | 357 files: 319 Markdown, 38 SVG |
+| Ruined Season Project 001 folder | 83 files, 23 Markdown |
+| Project 001 Source Code folder | 69 files |
+| Project 001 executable/prototype source | 57 Lua/Luau: 38 `.lua`, 19 `.luau` |
+| Project 001 JSON metadata | 3 |
+| Project 001 support/documentation files | 9 |
+| Research Markdown paths | 151: 98 current-corpus records, 52 historical archive notes, one archive index |
+
+### Research archive integrity
+
+The 52 notes referenced by the imported source README are preserved under [[Research/Legacy Source Archive/README - Legacy Source Research Archive]]. At initial import, 52/52 blob hashes matched the historical source commit `c3ead1ce57277879550c4d96e1f05c16aef8cee3`. One note's internal links were then changed to in-vault archive paths; this is a deliberate navigation edit, not a research-content rewrite. No other historical source files were added.
+
+### Navigation audit
+
+A full path-level scan covered the 370 pre-archive root Markdown documents and 2,420 Obsidian wiki-link occurrences. It found one ambiguous legacy basename link and 52 unresolved local Markdown references in the imported source README. The 52 referenced notes have now been archived in-vault and the README links redirected. The legacy landing page now explicitly targets its own previous specification index. The 52 archive notes plus archive index were then checked separately; the one old cross-link was normalized. Post-write targeted validation of the changed pages remains the final check for this wave.
+
+This scan checks path resolution for wiki-links, embeds and local Markdown links. It does not validate heading/block anchors, alias-resolution settings, YAML/frontmatter, external URL availability, attachment content or the local Obsidian application state.
+
+### Preserved boundaries
+
+- All 357 paths in the nested historical mirror remain present; raw hash comparison from the prior snapshot remains 3 identical / 354 different. No mirror file was deleted or overwritten.
+- The 60-row source manifest remains the code/JSON integrity record; no code changed in this archival wave.
+- Development Intelligence still contains 4 owner-approved portfolio decisions, 10 implementation patterns and 26 lessons. Project 001's owner decision register remains 59 Pending / 0 Approved / 0 Rejected.
+- Local-only Obsidian state, `.obsidian`, untracked attachments and canvases remain uninspected.
+- Luau lint/tests, Studio composition, multiplayer playtests, live telemetry, monetization verification, release and deployment remain unverified.

@@ -114,3 +114,12 @@ The current discovery documentation distinguishes organic Home Recommended for Y
 The official listing refresh is linked from [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]. The current descriptions reinforce that survivor-versus-killer objectives and timer/escape loops are established category conventions. The live listing's temporary server state is not a market signal. The two Ruined Season threat fantasies remain unvalidated hypotheses.
 
 **Evidence boundary:** no private Creator Analytics, Ruined Season live telemetry, operational build, playtest or player study was available. Research and hypotheses do not approve requirements.
+
+
+## Wave 21 — historical source research restored to the vault (26 December 2026)
+
+The [[Research/Legacy Source Archive/README - Legacy Source Research Archive]] now indexes 52 historical notes (49–100) referenced by the imported Project 001 source README. Their source was the historical repository snapshot `enginejank-arch/Afterlife` at commit `c3ead1ce57277879550c4d96e1f05c16aef8cee3`. This is provenance only; it does not change the owner rule that the Obsidian vault is the single source of truth.
+
+At import time, all 52 archived document blobs matched the historical source commit exactly. One archived note subsequently had two internal links normalized to in-vault archive paths; its research content was not rewritten. The 52 documents remain a separate historical corpus, pending semantic comparison with the 98 current-corpus Research Markdown records.
+
+Do not treat former-title language, platform snapshots, market estimates, feature proposals, technical recommendations or release criteria in these notes as current facts or approvals. Before reuse, compare them with current official Roblox documentation, the current Ruined Season specification, owner decision register, canonical vault source code and release matrix. The archive is a preservation layer, not a source of current product truth.

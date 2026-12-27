@@ -136,10 +136,15 @@ Related: [[Research/00 - Deep Research Navigation]] · [[Research/README - Trend
 
 ## Research corpus organization and disposition
 
-- [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] — document-level disposition register for all 94 current Research Markdown records (92 baseline plus two Wave 5 artifacts); includes lifecycle classes, evidence boundaries and remaining verification work.
+- [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] — document-level disposition register for the 98 current-corpus Research Markdown records; the separate 52-note historical source import is indexed in [[Research/Legacy Source Archive/README - Legacy Source Research Archive]].
 - [[Research/2026-12-26 AFTERLIFE Research and Products Organization Wave 5 Review]] — Wave 5 authority/index reconciliation and product/asset lifecycle review.
 
 
 ## Source verification follow-up
 
 See [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]] for verified source dates, measurement windows, cohort definitions and denominator boundaries across Roblox Replay, Roblox discovery, Creator Hub retention and GameAnalytics reports.
+
+
+## Historical source archive — Wave 21
+
+[[Research/Legacy Source Archive/README - Legacy Source Research Archive]] preserves the 52 historical research notes numbered 49–100 that were referenced by the imported source README but absent from the canonical vault. The 98 current-corpus records remain the active research set; the 52 imported notes are separately labelled historical and are not current requirements or owner-approved decisions.

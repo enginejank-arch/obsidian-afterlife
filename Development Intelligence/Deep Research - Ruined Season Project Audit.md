@@ -460,3 +460,12 @@ The market evidence does not change the current P0 sequence:
 8. Conduct uncoached tests and mature cohort analysis before positioning or retention claims.
 
 **Authority:** this section is a research synthesis and validation plan. It does not alter the approved specification, set player count/role ratios, approve mechanics, authorize spending, create live monetization IDs, or approve release.
+
+
+## 5.8 Historical source research archive and evidence preservation — 26 December 2026
+
+The [[Research/Legacy Source Archive/README - Legacy Source Research Archive]] now preserves the 52 notes (49–100) referenced by the imported source snapshot README. The archive adds substantial historical detail around profile lease fencing, ordered persistence, durable reward outbox, MatchPlace composition and recovery, trusted gameplay transactions, maps/objective graphs, threat counterplay, cross-platform client/accessibility, monetization/privacy/analytics, competitors and V1 release gates.
+
+This is a preservation and reconciliation input, not a new requirements baseline. The 52 files were initially copied with exact blob matches to the historical source commit; one note's old cross-repository links were subsequently normalized to in-vault paths. The archived notes remain subject to semantic comparison against current canonical contracts, code, specifications and the 98 current-corpus research records. Historical proposals do not approve mechanics, role ratios, monetization, release criteria or owner decisions.
+
+**Current audit precedence:** use the current Ruined Season project specification, owner decision register, current API/architecture contracts, canonical vault source and implementation traceability matrix. Promote only still-valid findings with current evidence and explicit traceability. Preserve the archive unchanged except for documented navigation repair.
