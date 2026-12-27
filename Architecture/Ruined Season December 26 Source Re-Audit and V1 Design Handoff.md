@@ -14,7 +14,7 @@ Historical checkpoint context: this review was GitHub-backed rather than direct 
 
 ## Current source truth
 
-The source repository contains a meaningful server-side foundation, but it is not an operational V1. The MatchPlace bootstrap constructs MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService. It does not compose the complete gameplay runtime: MatchRuntimeService, MatchService, RoleService, RoleHistoryStore, MapLoader, ObjectiveService, RewardService, immutable result handling and return orchestration are not started there.
+The canonical Ruined Season source snapshot inside the Obsidian vault contains a meaningful server-side foundation, but it is not an operational V1. The MatchPlace bootstrap constructs MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService. It does not compose the complete gameplay runtime: MatchRuntimeService, MatchService, RoleService, RoleHistoryStore, MapLoader, ObjectiveService, RewardService, immutable result handling and return orchestration are not started there.
 
 The monetization catalog remains intentionally empty; production PlaceIds remain zero sentinels. Actual map assets, client UI/input/camera/audio/animation, trusted objective adapters and multiple gameplay/economy services remain missing or design-only.
 
