@@ -79,21 +79,12 @@ function Dispatch:_handleDispatch(message: any)
 			end
 			if #playersToTeleport == 0 then return end
 
-			local lobbySnapshot, lobbyReason = self._lobbies:GetSnapshot(outbox.PartyId)
-			if lobbySnapshot == nil then error(lobbyReason or "PartyLobbyUnavailable") end
-			if lobbySnapshot.StartToken ~= outbox.StartToken
-				or (lobbySnapshot.State ~= "Locked" and lobbySnapshot.State ~= "Transferring") then
-				error("PartyLobbyNoLongerLocked")
-			end
-			if #lobbySnapshot.Members ~= #outbox.UserIds then error("PartyMembershipChanged") end
-			for index, member in ipairs(lobbySnapshot.Members) do
-				if member.UserId ~= outbox.UserIds[index] then
-					-- UserIds in the outbox retain the exact source ticket order.
-					local found = false
-					for _, expectedId in ipairs(outbox.UserIds) do if expectedId == member.UserId then found = true break end end
-					if not found then error("PartyMembershipChanged") end
-				end
-			end
+			local validLobby, lobbySnapshot, lobbyReason = self._lobbies:ValidateQueueStart(
+				outbox.PartyId,
+				outbox.StartToken,
+				outbox.UserIds
+			)
+			if not validLobby or lobbySnapshot == nil then error(lobbyReason or "PartyLobbyNoLongerLocked") end
 			if lobbySnapshot.State == "Locked" then
 				local marked, _, markReason = self._lobbies:MarkTransferring(outbox.PartyId, outbox.StartToken)
 				if not marked then error(markReason or "PartyTransferLockFailed") end
