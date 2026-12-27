@@ -129,3 +129,20 @@ Before a discovery/retention claim is made, the project must have:
 6. A documented correction loop when observed friction disagrees with the intended design.
 
 This section creates no new owner-approved feature, numerical target, monetization decision or release authorization. See [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Development Intelligence/Deep Research - Ruined Season Project Audit]] for the evidence and interpretation.
+
+
+## Vault source inventory and import-integrity verification — 26 December 2026
+
+A fresh recursive tree and manifest check confirms the canonical vault source folder contains **69 files**:
+- **21 runtime Lua/Luau files** under `src/`;
+- **36 prototype Lua/Luau files** under `prototypes/`;
+- **3 JSON files** (two Rojo mappings and the prototype catalog);
+- **9 supporting Markdown records**.
+
+The Import Manifest contains 60 original-import hash records and 60 current-canonical hash records. All **57/57 Lua/Luau files and 3/3 JSON files** match both their recorded original source-commit blobs and their current canonical vault Git blobs. The original source commit is `c3ead1ce57277879550c4d96e1f05c16aef8cee3`. The 36-entry prototype catalog has zero missing paths and marks every entry `prototype_not_runtime_integrated`.
+
+The two Rojo mappings parse as JSON and identify `RuinedSeason` and `RuinedSeason-MatchPlace`. The runtime index lists the 19 service modules and both bootstrap entry points. This confirms file presence, manifest/hash integrity and navigation coverage only.
+
+The documented runtime naming exceptions remain intentionally preserved: `AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1`, `AFTERLIFE_MatchTransfers_v1`, and the temporary `AfterlifeMaps` fallback while existing Studio assets are inspected/migrated. These are persistent storage/asset compatibility identifiers, not permission to perform a blind rename.
+
+**Validation boundary:** no Luau parser/linter, automated tests, Roblox Studio execution, live DataStore/TeleportService exercise, multiplayer test or playtest was run. Hash integrity does not establish correctness, integration or readiness.
