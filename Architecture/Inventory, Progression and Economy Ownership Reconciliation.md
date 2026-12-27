@@ -1,10 +1,10 @@
-# AFTERLIFE — Inventory, Progression and Economy Ownership Reconciliation
+# Ruined Season — Inventory, Progression and Economy Ownership Reconciliation
 
 **Version:** 1.0  
 **Status:** Proposed architecture reconciliation — owner review required; implementation pending  
 **Review date:** 2026-12-26  
 **Scope:** Match-local inventory, persistent player profiles, earned progression, monetization, receipts, crafting, resource collection, shelter placement and match rewards  
-**Source of truth:** Existing AFTERLIFE Obsidian vault contracts on `main`  
+**Source of truth:** Existing Ruined Season Obsidian vault contracts on `main`  
 **Execution boundary:** Design/documentation only. No Lua implementation, tests, Studio execution, playtests or deployment.
 
 ---
@@ -234,7 +234,7 @@ These are proposals for later evaluation. Preserve existing ideas elsewhere in t
 - [ ] Implementation and verification separately authorized.
 - [ ] Production approval.
 
-AFTERLIFE — Every mutation has one owner, one identity and one recoverable outcome.
+Ruined Season — Every mutation has one owner, one identity and one recoverable outcome.
 
 
 The seven-argument envelope is now used by the ResourceService and CraftingService contracts. ShelterService revision 1.5 defines the BuildableKit consume call with its own stable KitConsumeOperationId, `sourceService="ShelterService"` and bounded placement context. The old five-argument sketch in this document and the standalone atomic-transactions addendum is historical only. Source implementation still needs to be checked against this proposed API.
