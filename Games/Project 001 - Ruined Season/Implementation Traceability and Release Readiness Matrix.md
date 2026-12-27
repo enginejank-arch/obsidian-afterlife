@@ -605,3 +605,10 @@ Updated evidence:
 - Implementation PR #13: https://github.com/enginejank-arch/Afterlife/pull/13
 - Tracking issue #11: https://github.com/enginejank-arch/Afterlife/issues/11
 - Parent OD-065 PR #10: https://github.com/enginejank-arch/Afterlife/pull/10
+
+
+## Lobby snapshot identity race guard — 27 December 2026
+
+A final source pass identified a leave/rejoin race: a delayed notification from a prior lobby must not be able to repopulate an empty client store after the player has left. `LobbySnapshotStore:Apply` now rejects notifications when there is no established current lobby identity; only an explicit authenticated GetMyLobby/create/join/GetLobbySnapshot response may establish or switch identity. Added a ninth snapshot-store test for this condition.
+
+The implementation PR #13 and implementation status now report nine snapshot-store tests. Tests remain authored/registered but unexecuted in Studio.
