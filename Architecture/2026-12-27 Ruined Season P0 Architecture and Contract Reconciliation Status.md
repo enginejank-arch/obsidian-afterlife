@@ -2,7 +2,7 @@
 
 **Date:** 27 December 2026  
 **Status:** Owner-policy crosswalk updated; exact API contract/source reconciliation remains in progress.  
-**Authority:** Canonical Project 001 owner register (OD-001–OD-064), direct GitHub access to the canonical Obsidian vault root.  
+**Authority:** Canonical Project 001 owner register (OD-001–OD-066), direct GitHub access to the canonical Obsidian vault root.  
 **Scope:** P0 persistence, transfer, profile lifecycle, result/reward/return, MatchPlace composition, and match admission.
 
 ## 1. Current vault integrity snapshot
@@ -23,7 +23,7 @@ A static wiki-link target check was run across ten high-authority records: the o
 
 ## 2. Owner-policy crosswalk completed
 
-The current owner register is **0 Pending / 64 Approved / 0 Rejected**.
+The current owner register is **0 Pending / 66 Approved / 0 Rejected**.
 
 The following P0 architecture documents now contain explicit crosswalks to their owner-approved policy decisions:
 
