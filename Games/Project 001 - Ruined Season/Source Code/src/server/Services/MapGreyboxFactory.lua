@@ -69,6 +69,50 @@ local function buildLandmarks(model: Model, mapId: string, palette: any)
 	end
 end
 
+local function buildIdentityGeometry(model: Model, mapId: string, palette: any)
+	if mapId == "HollowForest" then
+		for index = 1, 7 do
+			local x = -155 + index * 48
+			local trunk = makePart(model, "AncientTree_" .. index, Vector3.new(10, 46 + (index % 3) * 8, 10), CFrame.new(x, 22, -18 + (index % 2) * 70) * CFrame.Angles(0, 0, math.rad(90)), palette.wall, Enum.Material.Wood)
+			trunk.Shape = Enum.PartType.Cylinder
+			makePart(model, "ExposedRoot_" .. index, Vector3.new(34, 3, 5), CFrame.new(x + 10, 2, 5) * CFrame.Angles(0, 0, math.rad(12)), palette.accent, Enum.Material.Wood)
+		end
+		makePart(model, "ResearchOutpost", Vector3.new(58, 20, 42), CFrame.new(-62, 10, 62), palette.wall, Enum.Material.Metal)
+		makePart(model, "CommunicationsDish", Vector3.new(4, 28, 4), CFrame.new(112, 14, -82), palette.accent, Enum.Material.Metal)
+	elseif mapId == "ForgottenValley" then
+		makePart(model, "FloodChannel", Vector3.new(360, 1, 34), CFrame.new(0, -0.8, 16), Color3.fromRGB(55, 116, 145), Enum.Material.Glass, 0.28)
+		makePart(model, "EmergencyBridge", Vector3.new(92, 4, 16), CFrame.new(12, 3, 16), palette.accent, Enum.Material.Metal)
+		makePart(model, "RelayTower", Vector3.new(12, 48, 12), CFrame.new(140, 24, -70), palette.wall, Enum.Material.Metal)
+		makePart(model, "WaterControlStation", Vector3.new(48, 16, 30), CFrame.new(-105, 8, 70), palette.wall, Enum.Material.Concrete)
+	elseif mapId == "RookeryFairgrounds" then
+		local carousel = makePart(model, "CarouselPlatform", Vector3.new(54, 3, 54), CFrame.new(0, 2, 0) * CFrame.Angles(0, 0, math.rad(90)), palette.accent, Enum.Material.Metal)
+		carousel.Shape = Enum.PartType.Cylinder
+		local canopy = makePart(model, "CarouselCanopy", Vector3.new(62, 3, 62), CFrame.new(0, 23, 0) * CFrame.Angles(0, 0, math.rad(90)), palette.wall, Enum.Material.Fabric)
+		canopy.Shape = Enum.PartType.Cylinder
+		for index = 1, 4 do
+			local angle = math.rad(index * 90)
+			local x, z = math.cos(angle) * 48, math.sin(angle) * 48
+			makePart(model, "MirrorPavilion_" .. index, Vector3.new(22, 18, 22), CFrame.new(x, 9, z), palette.wall, Enum.Material.Glass, 0.35)
+			makePart(model, "MidwayBooth_" .. index, Vector3.new(24, 10, 16), CFrame.new(x * 1.7, 5, z * 1.7), palette.accent, Enum.Material.Wood)
+		end
+	elseif mapId == "AshglassFoundry" then
+		for index = 1, 3 do
+			local stack = makePart(model, "FurnaceStack_" .. index, Vector3.new(16, 54 + index * 8, 16), CFrame.new(-100 + index * 92, 30, -36) * CFrame.Angles(0, 0, math.rad(90)), palette.wall, Enum.Material.Metal)
+			stack.Shape = Enum.PartType.Cylinder
+			makePart(model, "Conveyor_" .. index, Vector3.new(74, 4, 12), CFrame.new(-80 + index * 72, 7, 52), palette.accent, Enum.Material.Metal)
+		end
+		makePart(model, "CastingPit", Vector3.new(62, 2, 42), CFrame.new(35, 0, -82), Color3.fromRGB(210, 89, 42), Enum.Material.Neon, 0.45)
+	elseif mapId == "CinderlineRidge" then
+		for index = 1, 6 do
+			local boulder = makePart(model, "RidgeBoulder_" .. index, Vector3.new(26, 14 + (index % 3) * 4, 24), CFrame.new(-150 + index * 52, 7, -55 + (index % 2) * 92), palette.wall, Enum.Material.Rock)
+			boulder.Shape = Enum.PartType.Ball
+		end
+		makePart(model, "FirebreakNorth", Vector3.new(320, 1, 18), CFrame.new(0, 0.2, -92), Color3.fromRGB(111, 91, 67), Enum.Material.Ground)
+		makePart(model, "RangerLookout", Vector3.new(18, 42, 18), CFrame.new(142, 21, 80), palette.accent, Enum.Material.Wood)
+		makePart(model, "WaterTank", Vector3.new(22, 30, 22), CFrame.new(-120, 15, 70), palette.wall, Enum.Material.Metal)
+	end
+end
+
 function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 	local definition = MapCatalog.Get(mapId)
 	local manifest = MapManifestCatalog.Get(mapId)
@@ -84,6 +128,7 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 
 	makePart(model, "PlayableBase", Vector3.new(440, 4, 280), CFrame.new(0, -3, 0), palette.floor, Enum.Material.Ground)
 	buildLandmarks(model, mapId, palette)
+	buildIdentityGeometry(model, mapId, palette)
 
 	local spawns = folder(model, "SurvivorSpawns")
 	for index, spawnId in ipairs(manifest.SurvivorSpawnCandidates) do
