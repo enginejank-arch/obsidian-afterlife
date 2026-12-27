@@ -356,7 +356,7 @@ No GitHub Actions runs or commit status checks were returned. No Luau compiler, 
 The earlier increment-01 note above referenced `enginejank-arch/Afterlife` and its PR #6. That is the wrong repository for the authoritative vault/source workspace and must not be used as implementation evidence. The correct workspace is `enginejank-arch/obsidian-afterlife`; the Obsidian vault remains authoritative.
 
 **Working branch:** [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation)  
-**Head:** `c6420349a4a9796319f1d829c6c02d9a6ec99041`
+**Head:** `d044ef0be5f567748b12213497f099f4bdb1e056`
 
 | Requirement | Implementation evidence | Status | Verification |
 |---|---|---|---|
@@ -371,3 +371,15 @@ The earlier increment-01 note above referenced `enginejank-arch/Afterlife` and i
 MapLoader now fails closed until each manifest has approved MapVersion and ObjectiveGraphVersion values, runtime readiness is true, and the required named markers/folders exist. The source does not fabricate a disaster monster avatar. No map is marked authored, runtime-ready, playable or verified.
 
 No Luau parser, automated tests, Roblox Studio session, live server, multiplayer playtest, publishing or deployment was performed. This is a source implementation branch, not a completed production delivery.
+
+
+### Five-map source increment 01 — follow-up integration (27 December 2026)
+
+The same working branch now additionally:
+- Requires all map/content/catalog version pins and a catalog-consistent controller mode before MapLoader activation.
+- Validates named survivor spawn candidates, embodied threat start markers or controller-only disaster anchors, protected volumes, HazardRegions and extraction markers.
+- Freezes the loaded map context in MatchService and carries its map/content/catalog version pins in match snapshots.
+- Pins MapVersion and ObjectiveGraphVersion into ObjectiveService state, verifies each required objective ID/dependency/type/RequiredPlayers against the versioned manifest, rejects unlisted objective definitions, and rejects missing required nodes.
+- Cross-checks the five canonical YAML manifests against the source catalogs; no missing objective IDs, threat ability IDs or named start/extraction marker IDs were found in the static text pass.
+
+**Current branch head:** `d044ef0be5f567748b12213497f099f4bdb1e056`. These are static source changes only. Map manifests remain draft and all version fields remain unresolved, so MapLoader correctly refuses activation. No Luau parser, automated tests, Roblox Studio, live server or multiplayer test was run.
