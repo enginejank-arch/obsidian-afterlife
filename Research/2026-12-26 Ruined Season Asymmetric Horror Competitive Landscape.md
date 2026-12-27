@@ -195,3 +195,34 @@ Sources:
 - [r/roblox — Forsaken new-player experience and fairness discussion, 21 June 2025](https://www.reddit.com/r/roblox/comments/1lgsm9e/)
 - [r/FORSAKENROBLOX — repetitive play and killer experience, 18 September 2026](https://www.reddit.com/r/FORSAKENROBLOX/comments/1wjam9u/)
 - [r/FORSAKENROBLOX — latency and role-balance discussion, 26 August 2025](https://www.reddit.com/r/FORSAKENROBLOX/comments/1n0jggw/)
+
+
+## 13. Official Roblox listing spot-check — 26 December 2026
+
+This refresh checks the public Roblox experience pages directly. It records the game loop and lifecycle labels shown in the page descriptions, not volatile activity counters.
+
+| Experience | Official page snapshot | Structural observation | Evidence limit |
+|---|---|---|---|
+| **Forsaken** | [Official Roblox listing](https://www.roblox.com/games/18687417158/Forsaken). The captured page labels the experience beta and warns about flashing lights and loud audio. | Survivors protect teammates, complete objectives and survive until the timer expires; killers aim to eliminate the survivors. | The page rendered “There are currently no running experiences” during this capture. This is a volatile server-page state, not a durable measure of demand or total activity. No active-player, visit, rating or CCU figure is used here. |
+| **Violence District** | [Official Roblox listing](https://www.roblox.com/games/93978595733734/Violence-District). The captured description labels the game alpha and tells players to expect bugs and changes. | Five survivors face one killer; survivors cooperate on objectives and may escape together or alone; scarce pallets provide temporary chase counterplay. | The page rendered “There are currently no running experiences” during this capture. Do not treat that rendering as a market-size signal or carry over external tracker counters as first-party evidence. |
+| **Monster in the Mansion** | Official Roblox newsroom preview and developer Kickstarter FAQ remain the evidence routes recorded in section 12. | Announced asymmetrical survival horror with monster-versus-human roles and a cooperative book/antidote objective in the developer's description. | No confirmed public Roblox experience listing/Place ID was established in this review. Keep it in the announced/upcoming comparator category, not the verified live-game set. |
+
+### 13.1 What this comparison actually establishes
+
+- The public 1-vs-all structure is already occupied: a killer/monster against a larger survivor team, with objectives, timer/survival or escape rules, and limited counterplay.
+- A roster split or a survivor-versus-killer label is not enough to claim that Ruined Season is novel.
+- The potential distinction remains the contrast between a player-controlled environmental disaster in The Forgotten Valley and the player-controlled Warden in The Hollow Forest. It remains a hypothesis until players understand and prefer that distinction in hands-on tests.
+- Competitor descriptions are feature claims, not proof of balance quality, player satisfaction, retention, fair matchmaking or design success. Listing maturity labels (alpha/beta) and warnings are time-stamped snapshots, not a quality ranking.
+- The flashing-light/loud-audio warning on the Forsaken listing is a reminder to validate visual, audio and motion accessibility deliberately. It does not imply that Ruined Season should copy its effects or presentation.
+
+### 13.2 Focused validation protocol
+
+For a future uncoached test, ask new participants to:
+1. Explain what they expect from the selected mode based only on its discovery presentation.
+2. After entering, describe their role, immediate objective and available counterplay without hints.
+3. After a complete round, explain one meaningful decision, one confusing moment and whether they would choose the same mode again.
+4. Compare the two modes separately; do not ask only whether they like “asymmetric horror” as a general category.
+
+Record role, mode, party size, device/input, network conditions and prior experience. Treat a small test as qualitative discovery, not a market estimate or balance verdict.
+
+Refresh official listings again before future feature, release-state or competitor-activity decisions. Dynamic listing fields can change between captures.
