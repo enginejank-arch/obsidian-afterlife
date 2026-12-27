@@ -109,3 +109,15 @@ A 12-player group must be supported by the current configured 12-player technica
 - [ ] Roblox Studio / live multiplayer verification.
 
 **No production matchmaking completion is claimed.** The new planner is isolated until reservation, durable transfer and MatchPlace integration are complete. Human playtesting remains closed under OD-059.
+
+
+## OD-065 second implementation tranche — 27 December 2026
+
+The canonical feature branch now contains:
+- Additive `M_<MatchId>` access through the existing sole MatchRecordRepository writer while preserving legacy `L_<LobbyId>` records.
+- Pure V2 `CompositeMatchTransfer.lua` schema validation, exact source group/member identity, per-player attempt state and monotonic arrival helpers.
+- MatchBackend V2 facade for composite preparation, group claims, launch state, arrival/failure and sanitized completed-roster retrieval.
+- A source-group dispatch method that validates source JobId/lobby revision/member identity, persists group/player attempt claims before TeleportAsync, and records uncertain outcomes as LaunchUnknown.
+- A MatchArrivalService composite branch using exact per-player attempt correlation and durable MatchBackend admission.
+
+**Remaining hard blockers:** no durable global queue/allocation ledger or outbox; no MessagingService source-server dispatch worker/reconciliation; no MatchCoordinator lifecycle that closes every source lobby only after composite completion; no full MatchPlace runtime composition (existing MatchRuntimeService/RoleService/MatchService are not yet composed); no automated tests, Luau parser/type check, Studio or live multi-server verification. V1 single-lobby transfer remains unchanged.
