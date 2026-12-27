@@ -197,6 +197,7 @@ These files are post-import canonical additions/changes in the Obsidian vault so
 
 | Current source path | Purpose |
 |---|---|
+| `src/server/Services/MapManifestCompiler.lua` | Structural manifest graph/catalog validation and incomplete-projection readiness gate. |
 | `src/server/Services/MapCatalog.lua` | Shared five-map identity, threat-role and controller-mode registry. |
 | `src/server/Services/MapManifestCatalog.lua` | Draft objective/region/spawn/protected-volume/extraction manifests for all five maps; version fields remain TBD. |
 | `src/server/Services/ThreatAbilityCatalog.lua` | Proposed 21 ability definitions with telegraph, counterplay and hard-limit contracts. |
@@ -212,4 +213,4 @@ These files are post-import canonical additions/changes in the Obsidian vault so
 **Verification:** static GitHub reads and crosswalk checks only; no Luau parser, automated tests, Roblox Studio or live multiplayer verification.
 
 
-**Current post-increment inventory:** 61 Lua/Luau files (25 runtime/source modules and 36 prototypes), plus 3 JSON metadata files. This includes the three new map/threat support modules; it does not imply that their runtime behavior has been executed.
+**Current post-increment inventory:** 62 Lua/Luau files (26 runtime/source modules and 36 prototypes, plus 3 JSON metadata files. This includes the three new map/threat support modules; it does not imply that their runtime behavior has been executed.
