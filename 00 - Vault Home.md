@@ -35,6 +35,7 @@
 | Game registry | [[Games/README - Game Portfolio]] |
 | Shared systems and adoption | [[Shared Systems/README - Shared Systems Registry]] |
 | Project 001 design and requirements | [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] |
+| Implementation traceability and release gates | [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] |
 | Project 001 shared-system adoption | [[Games/Project 001 - Ruined Season/Adopted Shared Systems]] |
 | Project 001 decisions and risks | [[Games/Project 001 - Ruined Season/Decisions and Risks]] |
 | Architecture authority and source reconciliation | [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] |
