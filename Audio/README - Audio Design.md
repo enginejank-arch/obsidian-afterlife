@@ -1,6 +1,6 @@
 # Audio Design Index — Project 001
 
-**Scope:** AFTERLIFE sound direction, semantic cue language, soundscape concepts, accessibility equivalents, production specifications and review findings. Portfolio-wide audio pipelines or reusable cue standards require explicit promotion to [[Shared Systems/README - Shared Systems Registry]].
+**Scope:** Ruined Season sound direction, semantic cue language, soundscape concepts, accessibility equivalents, production specifications and review findings. Portfolio-wide audio pipelines or reusable cue standards require explicit promotion to [[Shared Systems/README - Shared Systems Registry]].
 
 ## Canonical entry points
 - [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] — product and asset lifecycle boundary.
@@ -9,7 +9,7 @@
 - [[Research/00 - Deep Research Navigation]] — audio idea banks, audits and priority research.
 - [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]
 - [[Products/AFTERLIFE Visual and Audio Product Specifications]]
-- [[Code/Audio/README - Audio Code]] — code ownership and source-repository boundary.
+- [[Code/Audio/README - Audio Code]] — code ownership and vault Source Code boundary.
 
 ## Logical filing taxonomy
 
