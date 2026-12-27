@@ -83,7 +83,7 @@ Do not delay Project 001 by inventing future games, and do not constrain future 
 - [[AFTERLIFE - Unified Knowledge Map]]
 - [[Games/README - Game Portfolio]]
 - [[Shared Systems/README - Shared Systems Registry]]
-- [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]]
+- [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
 - [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]
 - [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]]
 - [[AFTERLIFE - Creative Production & Code Index]]
@@ -96,7 +96,7 @@ Do not delay Project 001 by inventing future games, and do not constrain future 
 
 ## 7. Governance
 
-**Official identity:** Ruined Season. **Reusable knowledge domain:** Development Intelligence Vault. Former Afterlife Core material, including code and systems, must be assessed for transfer and preserved with provenance under the policy above. The game-specific source and requirements remain Ruined Season-scoped.
+**Official identity:** Ruined Season. **Portfolio knowledge domain:** Development Intelligence. Former Afterlife Core material, including code and systems, must be assessed for transfer and preserved with provenance under the policy above. The game-specific source and requirements remain Ruined Season-scoped.
 
 Preserve [[Always follow this rule no matter what]]. Owner approval remains required for changes to master rules, scope, unresolved policy decisions and production promotion. Research and assistant-generated proposals are not approvals.
 
