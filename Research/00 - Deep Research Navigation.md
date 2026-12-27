@@ -1,6 +1,6 @@
 # Deep Research Navigation — Decision-Oriented Entry Point
 
-**Updated:** 26 December 2026 · Wave 5 organization correction  
+**Updated:** 26 December 2026 · Wave 20 platform and vault-authority refresh  
 **Scope:** Development Intelligence research navigation. Ruined Season-specific design translation remains project-scoped; market and platform evidence may inform other games but does not create portfolio-wide requirements.
 
 ## Start here — 20-minute route
@@ -71,3 +71,12 @@ Use [[Research/00 - Research Library Index]] for every retained research record.
 
 ## Asymmetric horror competitive landscape
 - [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] — current Roblox comparison of Forsaken, Violence District, Monster in the Mansion, 99 Nights in the Forest and adjacent horror experiences. Extracts category conventions and testable differentiation hypotheses for Ruined Season's two threat fantasies.
+
+
+## Wave 20 research refresh — 26 December 2026
+
+- [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] now records the Roblox Replay observation windows/sample, current 28-day RFY signal semantics, acquisition-source boundaries and a project-specific event/validation design.
+- [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] now includes a dated official Roblox listing spot-check for Forsaken and Violence District, plus an explicit upcoming/unconfirmed state for Monster in the Mansion.
+- [[Development Intelligence/Transferability and Lessons Library]] records the new cross-project lesson on matching the discovery promise to the first playable experience.
+
+**Current truth boundary:** these are desk-research and planning updates. They do not establish a shipped game, a successful test, owner approval, measured retention, or a player-preference finding.
