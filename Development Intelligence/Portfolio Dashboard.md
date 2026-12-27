@@ -197,18 +197,19 @@ At vault main head `04638004214baf5e7d3f828cd7d43f6ee0de7580` before the next da
 **Validation boundary:** these counts are Git-tracked vault representation counts. Untracked local Obsidian files/settings/attachments remain uninspected. A complete root link/embed/metadata scan is still open.
 
 
-## 4.4 Latest canonical-root snapshot
+## 4.5 Latest canonical-root snapshot
 
-At vault main head db0ccbff560f46a0edb047ac86219cc631443a01:
-- 818 tracked paths overall: 682 Markdown, 76 SVG, 60 other.
-- Root-level working representation: 461 files (363 Markdown, 38 SVG, 60 other).
+At vault main head 86638438f0b5a3061436251d05e12f0c26c7f483:
+- **819 tracked paths:** 683 Markdown, 76 SVG, 60 other.
+- Root working representation: 462 files (364 Markdown, 38 SVG, 60 other).
 - Nested historical mirror: 357 files (319 Markdown, 38 SVG).
-- All 357 nested paths have root counterparts. Raw blob comparison remains 3 exact pairs and 354 different pairs. Normalized sample is mixed; no global overwrite or deletion is safe.
-- The owner selected the root-level representation as the current canonical working surface. The nested mirror remains preserved and non-authoritative.
-- Ruined Season project folder: 77 files (17 Markdown). Canonical source code remains in Source Code/ with 57 code files and three JSON mapping/catalog files; the animation naming standard now lives in Production/Animation.
-- Research: 98 Markdown paths, with 96 substantive notes and two legacy compatibility stubs (former trend synthesis and animation registry). All 98 have ledger references; R-018 now routes to the project Production/Animation page and R-097 is the current trend-synthesis note.
-- Four portfolio-wide pages have canonical homes in Development Intelligence; their former AFTERLIFE paths remain compatibility stubs.
-- Future project setup uses [[Templates/Game Project Folder Blueprint]].
-- Latest external project research: [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+- All 357 nested relative paths have root counterparts. Raw blob pairs remain 3 identical and 354 different; the normalized sample is mixed, with both line-ending-only and substantive differences.
+- The owner selected the root-level representation as the current canonical working surface. The nested mirror remains preserved, non-authoritative, and undeleted.
+- Project 001 folder: 78 files. Its Source Code folder has 69 files: 57 Lua/Luau, three JSON and nine support/documentation files. Its Production folder has a production index and animation registry.
+- Current Research folder: 98 Markdown paths (96 substantive notes and two compatibility stubs). All 98 have ledger references and no path is unassigned.
+- Development Intelligence contains four owner-approved portfolio decisions, 24 evidence-linked lessons and 10 implementation-pattern records. These entries do not approve project-specific design or the proposed shared implementations.
+- Four portfolio authority pages now live under Development Intelligence; former AFTERLIFE paths remain compatibility stubs.
+- The reusable [[Templates/Game Project Folder Blueprint]] defines how future games get independent project boundaries.
+- The latest Ruined Season market/platform and competitor research remain [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
 
-**Validation boundary:** the full nested pairwise comparison, 252 remaining non-Research root-note dispositions, complete link/embed/metadata/asset scan and local-only Obsidian inventory are still open.
+**Validation boundary:** 28 targeted core pages / 454 wiki links returned zero unresolved targets; three newly updated lesson/production pages added 30 further links with zero unresolved targets. This is not a full-vault scan. The full root/mirror normalized comparison, remaining non-Research document dispositions, embeds/metadata/assets and local-only Obsidian inventory remain open.
