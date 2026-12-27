@@ -6,22 +6,18 @@
 
 ---
 
-## 1. Canonical decisions to carry forward
+## 1. Historical match-structure proposals — owner decision pending
 
-The latest Ruined Season Project Dashboard, Multiplayer Foundation Architecture and Asymmetric Multiplayer Specification are the current authority for the following:
+The vault contains conflicting historical match-structure proposals. They are preserved as research/design inputs, not current approved scope:
 
-- Match size: minimum 8, preferred 10, maximum 12.
-- Exactly one player-controlled threat and 7–11 survivors.
-- Two maps share one match foundation.
-- The Forgotten Valley uses the player-controlled DisasterController.
-- The Hollow Forest uses the directly controlled Warden.
-- Server-authoritative role assignment, gameplay state, objectives, resources, damage, inventory and rewards.
-- MatchService is the sole match phase and winner owner.
-- Public and private matchmaking, map voting and return continuity belong to the shared lobby/match architecture.
+- `Games/Project 001 - AFTERLIFE/Legacy/Multiplayer Foundation Architecture v1.1.md` labels 8–12 players and one player-controlled threat as an approved historical design direction. It is stored under the AFTERLIFE Legacy path and is not sufficient evidence of current Ruined Season owner approval.
+- `02 - Game Design/README - Game Design.md` explicitly states that the early 5–9 and 8–12 player proposals are both historical and neither is silently promoted to current approved scope.
+- `Development Intelligence/Portfolio Dashboard.md` also records both player-count proposals as unresolved.
+- The current Project 001 owner decision register records OD-001–OD-059 as Pending, with no approved decision establishing match size, participant structure or threat count.
 
-### Older draft conflicts
+**Current status:** player count, team/role distribution, match structure and the number of player-controlled threats remain open owner decisions. The 8–12 / one-threat model is a preserved proposal only. Do not treat either historical proposal as approved, and do not derive a match policy from genre references.
 
-The earlier Game Design Document at 02 - Game Design/Untitled.md contains an initial 5–9 player proposal and language that permits one or more disaster controllers. Those statements conflict with the later 8–12 / exactly-one-threat architecture and should be treated as superseded for current design work. Preserve the original history; update its wording only through a deliberate document revision.
+The owner decision is tracked as OD-060 in the consolidated approval register. Preserve all legacy specifications and their provenance.
 
 ## 2. Decisions still open and requiring owner approval
 
@@ -96,7 +92,7 @@ A proposed scope filter, not an owner-approved feature list:
 
 ## 6. Status
 
-- [x] 8–12 player / one-threat architecture conflict identified and canonicalized to the newer approved architecture.
+- [x] 8–12 / one-threat proposal reclassified as historical; owner approval remains pending under OD-060.
 - [x] Match shelters distinguished from persistent personal housing.
 - [x] Owner-only policy decisions listed.
 - [x] V1 scope risks and future ideas recorded.
