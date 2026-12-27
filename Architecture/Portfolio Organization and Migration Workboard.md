@@ -1494,3 +1494,7 @@ The full 564-Markdown canonical-root content/metadata/link/embed audit remains o
 
 ### Art-direction follow-through — 27 December 2026
 The Wave 26 provenance correction was propagated to 25 current-facing Art/UI/Research/API/Product/Asset documents, including the Art index. The legacy AFTERLIFE v1.0 Bible remains preserved as historical reference; no Ruined Season art-direction approval was created. A GitHub content search still returns preserved mirror/history records and stale search-index matches, so search-result count is not a count of current unresolved files. The current root-facing references were individually inspected and corrected where they asserted current approval.
+
+
+### Targeted navigation validation — 27 December 2026
+Seven current authority pages passed 96/96 exact wiki-link path checks; seven additional project/system indexes passed 208/208; seven Art/UI/API/research documents passed 51/51 exact or unique-basename checks. Three obsolete HUD/UI dashboard/map links were corrected and revalidated. This remains bounded coverage; the full 564-Markdown scan, anchors, Markdown links, embeds, attachments and local Obsidian-only state remain open.
