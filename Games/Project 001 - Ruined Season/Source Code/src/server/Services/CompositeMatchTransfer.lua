@@ -230,6 +230,12 @@ function CompositeMatchTransfer.ClaimGroup(record: any, groupId: string, sourceJ
 		if group.GroupId == groupId then
 			if group.SourceJobId ~= sourceJobId then return false, nil, "SourceServerMismatch" end
 			if group.State == "Claimed" and group.LaunchAttemptId == launchAttemptId then
+				for _, userId in ipairs(group.UserIds) do
+					local key = tostring(userId)
+					if record.Players[key].PlayerTransferAttemptId ~= transferAttemptIds[key] then
+						return false, nil, "ClaimPayloadConflict"
+					end
+				end
 				return true, record, "AlreadyApplied"
 			end
 			if group.State ~= "Pending" then return false, nil, "GroupAlreadyDispatched" end
@@ -264,6 +270,12 @@ function CompositeMatchTransfer.MarkGroupLaunched(record: any, groupId: string, 
 	for _, group in ipairs(nextRecord.Groups) do
 		if group.GroupId == groupId then
 			if group.State == "Launched" and group.LaunchAttemptId == launchAttemptId then
+				for _, userId in ipairs(group.UserIds) do
+					local key = tostring(userId)
+					if record.Players[key].PlayerTransferAttemptId ~= transferAttemptIds[key] then
+						return false, nil, "LaunchPayloadConflict"
+					end
+				end
 				return true, record, "AlreadyApplied"
 			end
 			if group.State ~= "Claimed" or group.LaunchAttemptId ~= launchAttemptId then
@@ -274,9 +286,8 @@ function CompositeMatchTransfer.MarkGroupLaunched(record: any, groupId: string, 
 				local attemptId = transferAttemptIds[key]
 				if not textValue(attemptId, 128) then return false, nil, "MissingPlayerTransferAttemptId" end
 				local player = nextRecord.Players[key]
-				if player.State ~= "ArrivalVerified" then
-					player.State = "TransferClaimed"
-					player.PlayerTransferAttemptId = attemptId
+				if player.PlayerTransferAttemptId ~= attemptId then
+					return false, nil, "PlayerAttemptConflict"
 				end
 			end
 			group.State = "Launched"
