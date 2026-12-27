@@ -1,34 +1,22 @@
-# Ruined Season — Canonical Source Code
+# Source Authority and Provenance — Ruined Season
 
-<badge>Vault-authoritative</badge>
+**Current authority:** [[Games/Project 001 - Ruined Season/Source Code/README]].  
+**Owner decision:** the Obsidian vault is the single source of truth, including executable source code.  
+**GitHub role:** vault synchronization/version control and optional derived exports.
 
-**Authority:** this folder is the canonical source-code home for Project 001 — Ruined Season.  
-**Project home:** [[Games/Project 001 - Ruined Season/README - Project 001]]  
-**Portfolio knowledge:** [[Development Intelligence/README - Development Intelligence]].
+## Historical import
+The initial source snapshot was imported from `enginejank-arch/Afterlife`, `main`, commit `c3ead1ce57277879550c4d96e1f05c16aef8cee3`. The 57 Lua/Luau files and three JSON files matched their source blob hashes before the project rename pass. See [[Games/Project 001 - Ruined Season/Source Code/Import Manifest]].
 
-## Folder map
-- src/ — runtime-mapped server implementation snapshot.
-- prototypes/ — experimental modules, not runtime integrated by default.
-- default.project.json and match.project.json — imported project mappings; review legacy identifiers before changing them.
-- prototypes/catalog.json — imported prototype lifecycle/provenance catalog.
-- README - Imported Source Snapshot.md — original source repository README, preserved as historical evidence.
+## Current identity
+Project 001 is **Ruined Season**. Runtime and prototype identifiers and both Rojo mappings now use Ruined Season naming. Old import names remain only where required to preserve provenance or persistent storage continuity.
 
-## Authority and synchronization
-The Obsidian vault is the single source of truth. Edit canonical code here first. Any external GitHub project repository is a derived export/synchronization target and must not independently override this folder. If a conflict appears, record it and resolve against the vault's approved decisions.
+## Persistent compatibility exceptions
+The following DataStore names are retained to avoid creating empty replacement stores and stranding existing data:
+- `AFTERLIFE_PlayerProfiles_v1`
+- `AFTERLIFE_RoleHistory_v1`
+- `AFTERLIFE_MatchTransfers_v1`
 
-## Import provenance
-- Imported from historical repository: enginejank-arch/Afterlife.
-- Source branch: main.
-- Source commit: c3ead1ce57277879550c4d96e1f05c16aef8cee3.
-- Imported baseline: 57 Lua/Luau files plus four supporting files.
-- Runtime files: 21.
-- Prototype files: 36.
-- The import was a source snapshot, not a runtime test or release.
-- Hash verification: all 57 Lua/Luau files and three JSON metadata files match their source Git blob SHAs; original README content is preserved and hash-matched.
-- Validation record: [[Games/Project 001 - Ruined Season/Source Code/Import Manifest]].
+The map loader also has a temporary fallback from `RuinedSeasonMaps` to `AfterlifeMaps` for existing Studio assets.
 
-## Code lifecycle
-Runtime source and prototypes are deliberately separated. Prototype → review → approved integration plan → source integration → static/automated validation → Roblox Studio verification → playtest → release approval. A prototype's presence does not imply integration or approval.
-
-## Naming migration
-The imported snapshot retains legacy identifiers and paths so behavior is not silently changed during the authority migration. Rename comments, service folders, instance names, project mappings, catalog identifiers and data-store keys only after a dependency audit and compatibility plan. Current-facing documentation uses **Ruined Season**.
+## Truth boundary
+File presence and hash validation prove that code is stored in the vault and matches the recorded import or migration blob. They do not prove Luau syntax validity, correctness, integration, Studio execution, multiplayer behavior or production readiness.
