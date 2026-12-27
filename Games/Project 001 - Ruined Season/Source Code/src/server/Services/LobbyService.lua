@@ -172,6 +172,39 @@ function LobbyService:_removeMember(lobby: any, userId: number)
 	return true
 end
 
+-- Server-only queue adapter accessors. StartToken is intentionally excluded
+-- from client-facing snapshots and is exposed only to trusted server services.
+function LobbyService:GetStartToken(lobbyId: string)
+	if typeof(lobbyId) ~= "string" then return nil, nil, "InvalidLobbyId" end
+	local lobby = self._lobbies[lobbyId]
+	if lobby == nil then return nil, nil, "LobbyNotFound" end
+	return lobby.StartToken, lobby.Revision, lobby.State
+end
+
+function LobbyService:ValidateQueueStart(lobbyId: string, startToken: string, expectedUserIds: {number})
+	if not self:_isAvailable() then return false, nil, "ServiceUnavailable" end
+	if typeof(lobbyId) ~= "string" or typeof(startToken) ~= "string" or typeof(expectedUserIds) ~= "table" then
+		return false, nil, "InvalidQueueStart"
+	end
+	local lobby = self._lobbies[lobbyId]
+	if lobby == nil then return false, nil, "LobbyNotFound" end
+	if lobby.StartToken ~= startToken or (lobby.State ~= "Locked" and lobby.State ~= "Transferring") then
+		return false, nil, "QueueStartTokenMismatch"
+	end
+	local expected = {}
+	for _, userId in ipairs(expectedUserIds) do
+		if typeof(userId) ~= "number" or expected[userId] then return false, nil, "InvalidQueueRoster" end
+		expected[userId] = true
+	end
+	local count = 0
+	for userId in pairs(lobby.Members) do
+		if not expected[userId] then return false, nil, "QueueRosterChanged" end
+		count += 1
+	end
+	if count ~= #expectedUserIds then return false, nil, "QueueRosterChanged" end
+	return true, copySnapshot(lobby), nil
+end
+
 function LobbyService:GetSnapshot(lobbyId: string)
 	if typeof(lobbyId) ~= "string" then
 		return nil, "InvalidLobbyId"
