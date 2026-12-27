@@ -160,7 +160,7 @@ OD-060 remains open for population sizes and role distributions beyond the minim
 
 OD-061 and OD-062 are tracking entries only. Neither approves an art direction, adopts the legacy Bible, reclassifies the shared library, or authorizes asset production.
 
-**Current decision count:** 62 Pending / 0 Approved / 0 Rejected.
+**Current decision count:** 62 Pending / 2 Approved / 0 Rejected.
 
 
 ## 12. Owner-approved V1 map scope and minimum match floor — 2026-12-27
