@@ -222,13 +222,13 @@ No numeric service-level target is implied until measured.
 
 ## 12. Implementation boundary and open parameters
 
-**Implemented in this change:** pure candidate-tier ordering in PartyMatchmakingPolicy and the contract/design/decision updates listed by the PR.
+**Implemented in this change:** pure candidate-tier ordering, solo eligibility and deterministic solo/party queue composition in PartyMatchmakingPolicy, plus the contract/design/decision updates listed by the PR. The composition helper returns a valid proposed roster only; it does not claim tickets, create MatchIds, persist queue state or launch a match.
 
 **Not implemented by this policy-only change:** LobbyService friend join/invite UI integration, PartyService runtime, durable cross-server queue repository, queue orchestration, random cohort assembly, atomic claims, MatchAdmissionService, active-match state snapshot, MatchContinuationService integration, client queue UI, or live transfer recovery.
 
 Queue fairness/aging, MMR, region routing, map/pillar preferences, role fallback, queue timeouts, active backfill phase cutoffs, retry budgets and staging timing remain unapproved or unmeasured parameters.
 
-No Luau parser, automated test suite, Roblox Studio session, live DataStore/TeleportService test or multi-server playtest is claimed by this document.
+Pure policy boundaries to validate include solo Threat + solo Survivor = 1v1; lone Threat or lone Survivor = no composition; party as Threat = rejection; 11 Survivor seats maximum; party groups are included whole or left queued; duplicate UserIds/TicketIds reject; extra Threat tickets remain unselected. No Luau parser, automated test suite, Roblox Studio session, live DataStore/TeleportService test or multi-server playtest is claimed by this document.
 
 
 ## 13. Current source findings and required migration
