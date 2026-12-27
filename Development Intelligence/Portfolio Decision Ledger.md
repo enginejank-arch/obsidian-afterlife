@@ -100,7 +100,7 @@ The Project 001 register lists the following as **canonical decisions to carry f
 | Project baseline | Current documented position | Scope / transferability |
 |---|---|---|
 | Minimum match-start composition | One Survivor + one human-controlled controller (1v1) on every V1 map | Ruined Season only; approved by OD-064. This is a minimum support floor, not a maximum roster. |
-| Larger match population / role distribution | Maximum Survivors, larger lobby sizes, ratios and simultaneous controller count remain Pending under OD-060 | Ruined Season only; historical 5–9 and 8–12 proposals remain unapproved. |
+| Larger match population / role distribution | OD-060 approves scale-up beyond 1+1; maximum Survivors, larger lobby cap, ratios and additional-controller policy remain unspecified parameters | Ruined Season only; historical 5–9 and 8–12 proposals remain unapproved. |
 | V1 content architecture | Five dedicated map/threat combinations across two distinct pillars | Ruined Season only; approved by OD-063. |
 | Monster survival | Hollow Forest/Warden; Rookery Fairgrounds/Bellman; Ashglass Foundry/Breaker | Ruined Season-only threat fantasy; detailed new abilities remain proposals pending greybox validation. |
 | Disaster survival | Forgotten Valley/Tempest; Cinderline Ridge/Wildfire | Ruined Season-only environment-controller fantasy; controller runtime architecture and tuning remain to be implemented/validated. |
@@ -139,14 +139,14 @@ Project 001's shared-system register lists SH-001 through SH-003 as inherited po
 
 ## Project 001 decision-status amendment — 27 December 2026
 
-The previous summary incorrectly described the 5–9 proposal as superseded by an approved 8–12 / exactly-one-threat baseline. At that review point OD-060 was Pending and neither proposal was approved. On 27 December 2026, OD-063 and OD-064 subsequently approved the five-map/two-pillar content scope and one Survivor + one human controller as the minimum supported match start. OD-060 remains Pending for population sizes/ratios beyond that minimum. The current owner register contains 62 Pending / 2 Approved / 0 Rejected.
+The previous summary incorrectly described the 5–9 proposal as superseded by an approved 8–12 / exactly-one-threat baseline. At that review point OD-060 was Pending and neither proposal was approved. On 27 December 2026, OD-063 and OD-064 subsequently approved the five-map/two-pillar content scope and one Survivor + one human controller as the minimum supported match start. At that review point OD-060 remained undecided and the register showed 62 Pending / 2 Approved. The later owner approval supersedes that snapshot: OD-060 now approves scale-up beyond 1+1, with exact population parameters still unspecified; current register is 0 Pending / 64 Approved / 0 Rejected.
 
 
 ### OD-063 / OD-064 — Project 001 V1 scope update (27 December 2026)
 
 - **OD-063 — Approved, Project 001 only:** five dedicated V1 map/threat combinations: three monster-survival maps (Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker) and two player-controlled disaster maps (Forgotten Valley/Tempest, Cinderline Ridge/Wildfire). The two pillars must remain mechanically distinct.
 - **OD-064 — Approved, Project 001 only:** every map supports a match beginning with exactly one Survivor and one human-controlled threat controller. Required objectives and counterplay must work with one Survivor.
-- **OD-060 — Pending:** maximum Survivor population, larger lobby composition, role ratio and additional simultaneous controller count remain unresolved. The historical 5–9 and 8–12 proposals are not approved.
+- **OD-060 — Approved direction:** every V1 map must start at 1 Survivor + 1 human-controlled Threat Controller and scale to larger populations. Maximum Survivor population, lobby cap, role ratio and additional simultaneous controller count remain unspecified; historical 5–9 and 8–12 proposals are not approved limits.
 - Canonical details: [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]], [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]].
 - These are game-specific product decisions, not portfolio-wide defaults. A future game must make its own choices.
 
