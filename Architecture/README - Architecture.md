@@ -1,6 +1,6 @@
 # Ruined Season — Architecture Index
 
-**Scope:** Project 001 — Ruined Season. These architecture notes, handoffs and source reconciliations are game-specific. These architecture notes, handoffs and source reconciliations are game-specific. They are not automatically the portfolio architecture for future games.
+**Scope:** Project 001 — Ruined Season. These architecture notes, handoffs and source reconciliations are game-specific. They are not automatically the portfolio architecture for future games.
 
 Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - Shared Systems Registry]]. Use [[API Contracts/README - API Contracts]] for service interfaces, [[Ruined Season - Unified Knowledge Map]] for authority/truth status and [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] for the complete Project 001 specification route.
 
