@@ -618,3 +618,10 @@ MatchBackend now requires the repository's private `ReadMatch`/`UpdateMatch` met
 `LaunchCompositeGroup` validates the durable source-group identity against the supplied Transferring snapshot, claims the exact group and per-player attempt IDs before TeleportAsync, sends MatchId/GroupId/attempt correlation data, and marks uncertain outcomes LaunchUnknown rather than replaying the whole group. MatchArrivalService calls only MatchBackend for composite admission.
 
 **Integration boundary:** there is not yet a durable global queue/outbox that creates these complete allocations and invokes each source server. MatchCoordinator does not yet drive composite completion back into every source LobbyService. This code is source-present, not end-to-end operational or verified. Legacy V1 methods remain unchanged.
+
+
+## OD-065 composite facade and dispatch addendum — 27 December 2026
+
+The current source methods include `PrepareCompositeMatch`, `ClaimCompositeGroup`, `MarkCompositeGroupLaunched`, `MarkCompositeLaunchUnknown`, `LaunchCompositeGroup`, `RecordCompositeArrival`, `RecordCompositeDefinitiveFailure`, `ReconcileCompositeTransfer` and `GetCompositeMatchRecord`. `LaunchCompositeGroup` is fenced to the current LobbyPlace/JobId, validates exact source lobby revision, StartToken, map and full ready member snapshot, then persists exact player attempts before TeleportAsync. TeleportInitFailed uses its documented fifth `teleportOptions` argument and `GetTeleportData()` to correlate the exact attempt. Uncertain results remain LaunchUnknown. MatchCoordinator completes each local source lobby only after the composite record reaches Completed.
+
+The global durable queue/outbox worker and MatchPlace gameplay runtime remain missing. No runtime or Studio verification has been performed.
