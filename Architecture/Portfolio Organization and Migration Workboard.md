@@ -1314,3 +1314,10 @@ Verified outcomes across the 265 reviewed pairs:
 - **6 pairs** (Generated Asset Packs index; Architecture index; Design Reconciliation and Owner Decisions; API Contracts index; Research/Trend Intelligence index; Products index) are intentional project-name/path migrations to Ruined Season canonical references.
 
 Wave 47 covered the client experience authority map, immutable result/reward handoff, audio-controller prototype review, adopted shared systems, Products index, and animation prototype pack 009. One pair normalized exactly; four canonical destinations were independently verified; one Products index terminology/path migration was confirmed.
+
+
+## Live mirror reconciliation count — wave 47 — 2026-12-26
+
+The current 357-row inventory records **271 of 354 raw-different pairs reviewed; 83 remain explicitly unclassified**. The three exact raw-blob matches remain unchanged. Wave 47 added three normalized-text-identical visual/animation records, two independently verified Ruined Season canonical destinations, and one substantive Shared Systems Registry revision. All nested historical copies remain preserved, and no shared technical system was promoted from candidate status.
+
+The Obsidian vault remains authoritative; GitHub is the tracked synchronization/version-control surface. Local-only Obsidian state remains outside this GitHub audit. No autonomous agents, implementation, tests, Studio execution, playtests, experiments, publishing or deployment occurred.
