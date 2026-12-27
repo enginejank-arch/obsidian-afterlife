@@ -164,3 +164,13 @@ compatibility:
   currentRuntimePinsMapVersion: false
   currentEscapeIsPerPlayer: false
   manifestCompilerImplemented: false
+
+
+fallbackPaths:
+  - pathId: RF_POWER_REPAIR_FALLBACK
+    type: guaranteed-alternate-source
+    objectiveId: RF_RESTORE_FAIR_POWER
+    sourceRegionId: RF_SERVICE_YARD
+    requiredItemIds: [ITEM_ELECTRICAL_COMPONENT, ITEM_REPAIR_KIT]
+    deterministic: true
+    quantityAndInteraction: TBD
