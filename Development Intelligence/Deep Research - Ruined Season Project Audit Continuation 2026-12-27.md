@@ -40,7 +40,7 @@ Key authorities:
 
 ## 3. Owner-decision and release status
 
-The current consolidated owner register records OD-001 through OD-062 as pending. No recommendation in a design or research document activates a policy until the owner approves it.
+Historical review-time status only: the current consolidated owner register now records OD-001 through OD-064 as approved. Research recommendations remain non-authoritative unless explicitly approved by the owner.
 
 High-impact pending groups include:
 
@@ -152,7 +152,7 @@ The current Products authority map records 54 generated-pack documents plus an i
 
 No tracked license/notice/credits manifest was located in the documented rights surface check (SA-080). This does not prove every asset is unlicensed; it means rights and attribution are not certified. For each production asset, record origin, creator, license/usage rights, source and final binary paths, editability, import ID, runtime consumer, project owner, accessibility equivalent and acceptance evidence.
 
-OD-061 and OD-062 remain pending. Do not adopt the historical AFTERLIFE art Bible or move the mixed-scope material library as if those decisions were approved.
+At the time of this dated review, OD-061/OD-062 had not yet been approved. Their later approvals establish [[Art/Ruined Season Art Direction Bible]] and the OD-062 split authorities; see the final owner-decision correction below.
 
 ## 9. Fresh external technical checks
 
@@ -202,7 +202,7 @@ This research continuation originally reported a 62-Pending decision register be
 
 - OD-063 approves the five-map V1 roster: Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker, Forgotten Valley/Tempest and Cinderline Ridge/Wildfire.
 - OD-064 requires every map to start with one Survivor and one human-controlled controller and to keep every required objective/counterplay path viable for one Survivor.
-- OD-060 remains pending for larger match sizes, maximum Survivor population and role distribution beyond the minimum.
+- At the time of this historical section, OD-060 remained pending. Its subsequent approval requires scale-up beyond the 1+1 floor; exact maximum and role distribution remain TBD.
 
 See [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]], [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] and the canonical owner register. The five-map specs are design-only; source/runtime support remains incomplete.
 
