@@ -35,4 +35,4 @@ Screens display confirmed state; they do not create gameplay authority. Every cr
 
 Portfolio-wide reusable UI/input/accessibility rules belong in [[Shared Systems/README - Shared Systems Registry]] only after deliberate promotion, versioning and compatibility review.
 
-Related: [[Ruined Season - Creative Production & Code Index]] · [[API Contracts/README - API Contracts]] · [[Shared Systems/README - Shared Systems Registry]]
+Related: [[Development Intelligence/Creative Production and Code Index]] · [[API Contracts/README - API Contracts]] · [[Shared Systems/README - Shared Systems Registry]]
