@@ -79,17 +79,19 @@ function Dispatch:_handleDispatch(message: any)
 			end
 			if #playersToTeleport == 0 then return end
 
-			local pendingUserIds = {}
-			for _, member in ipairs(playersToTeleport) do table.insert(pendingUserIds, member.UserId) end
-			local validLobby, lobbySnapshot, lobbyReason = self._lobbies:ValidateQueueStart(
-				outbox.PartyId,
-				outbox.StartToken,
-				pendingUserIds
-			)
-			if not validLobby or lobbySnapshot == nil then error(lobbyReason or "PartyLobbyNoLongerLocked") end
-			if lobbySnapshot.State == "Locked" then
-				local marked, _, markReason = self._lobbies:MarkTransferring(outbox.PartyId, outbox.StartToken)
-				if not marked then error(markReason or "PartyTransferLockFailed") end
+			if outbox.RecoveryDispatch ~= true then
+				local pendingUserIds = {}
+				for _, member in ipairs(playersToTeleport) do table.insert(pendingUserIds, member.UserId) end
+				local validLobby, lobbySnapshot, lobbyReason = self._lobbies:ValidateQueueStart(
+					outbox.PartyId,
+					outbox.StartToken,
+					pendingUserIds
+				)
+				if not validLobby or lobbySnapshot == nil then error(lobbyReason or "PartyLobbyNoLongerLocked") end
+				if lobbySnapshot.State == "Locked" then
+					local marked, _, markReason = self._lobbies:MarkTransferring(outbox.PartyId, outbox.StartToken)
+					if not marked then error(markReason or "PartyTransferLockFailed") end
+				end
 			end
 
 			local dispatched, dispatchReason = self._backend:DispatchQueueParty(
