@@ -357,7 +357,7 @@ Ruined Season — Multiplayer Foundation
 
 **Status:** Proposed; owner approval pending.
 
-**Owner-decision boundary:** The 8–12 roster range and exactly-one-threat assignment described in this proposed contract reflect the current implementation/historical design assumptions only. They are not approved Ruined Season requirements. OD-060 leaves match size, participant/team structure, role distribution and player-controlled threat count Pending.
+**Owner-decision boundary:** The 8–12 roster range and exactly-one-threat assignment described in this proposed contract reflect the current implementation/historical design assumptions only. They are not approved Ruined Season requirements. OD-060 approves a 1+1 minimum and scale-up to larger populations. Maximum population, role ratio and additional-controller policy remain unspecified; the source's one-threat/8–12 model is not an approved limit.
 
 Current source RoleService.new requires dependencies.HistoryStore and delegates fairness to the separate RoleHistoryStore. It does not use PlayerDataService for role history. RoleHistoryStore owns AFTERLIFE_RoleHistory_v1 with per-user U_<UserId> and per-match M_<MatchId> records.
 
