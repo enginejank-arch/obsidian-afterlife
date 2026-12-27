@@ -178,3 +178,8 @@ All ten archived title batches (Research/73–82) were fetched and their title h
 ## 12. Mirror comparison language correction
 
 The 354/357 result is a raw blob-hash difference count. It must not be described as 354 proven semantic content divergences. The historical mirror is byte-divergent and not an identical backup; semantic differences remain unclassified pending normalized comparison. This wording supersedes any stronger interpretation in earlier summaries.
+
+
+## Current art-authority correction — 27 December 2026
+
+The earlier SVG review instruction marked OD-061 pending. That status is superseded by the owner's approval and the completed migration. The governing visual authority is now [[Art/Ruined Season Art Direction Bible]]. Future SVG and asset review must use that Bible's five-map/two-pillar direction, while retaining per-asset rights, accessibility, gameplay-readability and production acceptance gates. OD-061 is Approved; current owner register status is 0 Pending / 64 Approved / 0 Rejected.
