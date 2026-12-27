@@ -583,3 +583,25 @@ Evidence:
 - Implementation PR #13: https://github.com/enginejank-arch/Afterlife/pull/13
 - Tracking issue #11: https://github.com/enginejank-arch/Afterlife/issues/11
 - Parent shop/matchmaking implementation PR #10: https://github.com/enginejank-arch/Afterlife/pull/10
+
+
+## Lobby client follow-on protocol and map-vote integration — 27 December 2026
+
+The first PR #13 implementation tranche has been extended and the architecture/status documents in the implementation branch now reflect these changes:
+
+- Added authenticated WaitingRoomServer action `GetMyLobby`. It resolves the caller's current lobby from the authenticated Player and returns only that lobby snapshot, or a successful empty result when the caller is not in a lobby. The production client calls it on startup to restore lobby state after reconnect.
+- Added rate-limited `GetMapCatalog`, returning only MapId, DisplayName, Pillar, ThreatArchetypeId, ControllerMode and RuntimeReady. Manifest paths and server internals are not exposed.
+- Production lobby UI now consumes the server map catalog, supports map-vote start/cast/status refresh when a map is runtime-ready, and only exposes Start Match for a selected map that the server catalog reports ready.
+- MapVoteService rejects starting a vote when no V1 map is runtime-ready and rejects votes for non-ready maps.
+- LobbyService independently checks MapCatalog.IsRuntimeReady before locking a lobby for StartLobby.
+- The controller's supported action set now exactly matches all 16 WaitingRoomServer actions. Both new read actions have MultiplayerConfig rate limits.
+- Added a fail-closed map-vote assertion to the MapCatalog readiness self-test.
+
+Latest static audit: all 16 client actions match the server allowlist; the existing ShopController-owned BindableEvent is the bridge target; production files are under the active src/client mapping; no queue action is exposed; map vote/start readiness checks and sanitized error are present.
+
+All five V1 maps remain RuntimeReady=false in the current source baseline. Map voting and match launch are therefore intentionally unavailable until map runtime implementation and readiness are completed. Queue status/actions, party subgroup queueing and dispatch remain separate incomplete OD-065 work. Tests are authored/registered but not executed; no Luau analyzer, Studio session, device/input or crowd verification is claimed.
+
+Updated evidence:
+- Implementation PR #13: https://github.com/enginejank-arch/Afterlife/pull/13
+- Tracking issue #11: https://github.com/enginejank-arch/Afterlife/issues/11
+- Parent OD-065 PR #10: https://github.com/enginejank-arch/Afterlife/pull/10
