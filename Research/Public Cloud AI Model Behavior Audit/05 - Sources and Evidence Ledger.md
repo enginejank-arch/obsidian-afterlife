@@ -286,3 +286,36 @@ Use primary provider documentation to establish what a provider says its model a
 - Corporate-sponsored surveys are useful but require sponsor, sample, and wording caveats.
 - National comparisons do not establish fixed cultural traits; sampling, exposure, regulatory context, and question framing may explain differences.
 - Distinguish private interactive generation from public community authorship and commercial production.
+
+
+## 11. Provenance, skill formation, creative labor, and accessibility — December 2026
+
+### Provenance and disclosure mechanisms
+- Sreejesh & Singha (2026), six studies including 1,800 marketplace listings and five preregistered experiments (N=2,760): https://onlinelibrary.wiley.com/doi/10.1002/cb.70262
+- Kim (2026), AI disclosure meta-analysis, 21 effect sizes from 17 studies (N=13,582): https://www.sciencedirect.com/science/article/pii/S2451958826004197
+- Shi & Jiang (2026), three experiments on novelty and authenticity pathways in AI disclosure: https://doi.org/10.1177/21582440261417793
+
+### Creative skill and cognitive offloading
+- Sun et al. (2025), randomized workplace field experiment on LLM assistance and creativity: https://pubmed.ncbi.nlm.nih.gov/40522832/
+- Kumar et al. (2025), two preregistered randomized experiments, 1,100 participants, divergent/convergent creativity and unassisted transfer: https://hcirxiv.org/2025.chi.1103/
+- Bastani et al. (2025), field experiment with nearly 1,000 high-school math students; standard GPT access vs teacher-informed tutor design: https://pubmed.ncbi.nlm.nih.gov/40560616/
+- Maier et al. (2026 preprint), preregistered N=704 experiment on metacognitive feedback and cognitive offloading: https://arxiv.org/abs/2609.20143
+
+### Creative labor and career pathways
+- Makridis (2025), CESifo Working Paper 12368, U.S. artist employment and earnings outcomes 2017–2024: https://www.ifo.de/en/cesifo/publications/2025/working-paper/labor-market-effect-generative-artificial-intelligence-artists
+- Azar, Giné & Sanz-Espín (2026), CEPR Discussion Paper DP22287, relative wages and worker mobility by GenAI exposure: https://cepr.org/publications/dp22287
+- Adobe Labs (June 2026), two waves of U.S. job postings, 1,433 working creatives, and 3,300 creative entrants across 11 countries: https://www.adobe.com/ai/research/202606/ai-is-redistributing-creative-work.html
+
+### Disability-led accessible creativity
+- Bennett et al. (2024), interviews with 10 disabled creatives on AI and accessible creative practice: https://research.google/pubs/painting-with-cameras-and-drawing-with-text-exploring-responsible-ai-and-greater-design-for-accessible-creativity/
+- Li et al. (2026), ADCanvas, accessible audio-description authoring with 12 blind and low-vision video creators: https://arxiv.org/abs/2602.07266 ; DOI https://doi.org/10.1145/3772318.3791158
+
+### Evidence interpretation rules
+- The disclosure meta-analysis has substantial heterogeneity; do not treat its pooled effect as universal.
+- Provenance role and visibility are distinct variables; assistive and agentic AI should not be collapsed.
+- Assisted task performance and unaided skill transfer are separate outcomes.
+- A short-term transfer experiment does not establish permanent deskilling.
+- A workplace field experiment from one firm does not establish effects across all creative occupations.
+- Artist-specific labor data through 2023 and broader exposure/wage data through 2026 use different samples, outcomes, and methods; interpret them as complementary, not directly contradictory.
+- Vendor-sponsored workforce research should be triangulated with independent labor-market evidence.
+- Accessibility studies with small samples establish design mechanisms and needs, not prevalence across disability groups.
