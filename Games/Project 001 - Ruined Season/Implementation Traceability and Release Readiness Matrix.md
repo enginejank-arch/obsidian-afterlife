@@ -411,3 +411,12 @@ The current implementation branch now contains source changes for the Research/6
 Latest source head: https://github.com/enginejank-arch/Afterlife/commit/9f640288d8b893ff70296a8880b66c822585f646. The shop branch is now up to date with main (61 commits ahead, 0 behind); draft PR #5 reports mergeable=true. The shop panel now distinguishes Owned, For Sale and Earnable entries. The profile/receipt source implementation is present, but no Luau compiler, Studio, automated test, purchase sandbox or live transaction has been run. Commerce remains disabled.
 
 Deployment remains gated: schema-v2 profile data cannot be read by schema-v1 code. Drain old servers before publishing and retain a schema-v2-compatible rollback path. Legacy receipt tombstones without fingerprints require explicit support reconciliation; RewardTransaction fingerprints/outbox and approved RewardPolicy remain outstanding.
+
+
+### Pass purchase refresh and detail preview follow-up — 27 December 2026
+
+ShopController now has an item detail/preview surface. ShopService forwards only approved public preview image asset IDs and alt text; draft/unpublished entries remain hidden. No final preview assets exist in the current catalog.
+
+Pass purchase completion is now observed on the server. ShopService listens to server-side `PromptGamePassPurchaseFinished`, independently checks `GetPassOwnershipAsync().Owned`, and only then sends `ShopRefresh`. The client does not treat prompt completion as proof of ownership. Roblox documents `MarketplaceService:OpenShop` as requiring `PromptExternalPurchase`; the current StarterPlayerScripts LocalScript is outside a sandboxed container. If script sandboxing is enabled later, the capability must be explicitly granted and Studio-verified.
+
+Latest source branch status should be refreshed against PR #5 before release; no runtime verification is claimed.
