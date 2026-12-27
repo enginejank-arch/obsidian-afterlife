@@ -296,3 +296,11 @@ This scan checks path resolution for wiki-links, embeds and local Markdown links
 - General-purpose knowledge, reusable systems, shared tools, methods and cross-project research: **Pure Obsidian Vault Intelligence Memory**.
 - The `Development Intelligence/` directory remains the stable folder location for this knowledge system; it does not override the canonical umbrella name.
 - Current naming migration record: [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Naming and Terminology Migration Register]].
+
+
+## Vault integrity review — Wave 13 — 26 December 2026
+
+- [[Architecture/2026-12-26 Ruined Season Vault Integrity Review Wave 13]] records the current multi-lens review and findings SA-039–SA-045.
+- Canonical executable source is inside the Obsidian vault under [[Games/Project 001 - Ruined Season/Source Code/README]]. The former enginejank-arch/Afterlife repository is historical import provenance / derived export only.
+- Latest migration-register inventory: 1,015 tracked paths / 879 Markdown / 76 SVG / 60 other, including the preserved 357-path nested mirror. A fresh independent recursive inventory and full root link/embed scan remain open.
+- The 59 owner decisions remain pending. No runtime, Studio, test, playtest or release readiness is implied.
