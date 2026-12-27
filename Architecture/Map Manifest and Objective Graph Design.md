@@ -1,15 +1,15 @@
 # Ruined Season — Map Manifest and Objective Graph Design
 
 **Version:** 1.0  
-**Status:** Proposed content architecture — owner review required  
-**Scope:** Versioned map configuration, objective graph design, streaming classification and content ownership for The Forgotten Valley and The Hollow Forest.  
+**Status:** Five-map V1 content scope approved by OD-063; detailed manifests remain design-only and runtime implementation pending  
+**Scope:** Versioned map configuration, objective graph design, streaming classification and content ownership for the five V1 map/threat combinations. The original Forgotten Valley/Hollow Forest sections preserve the first two map specifications and stable objective IDs.  
 **Execution boundary:** Design only; no map assets, source code, Studio work or tests were created.
 
 ---
 
 ## 1. Purpose
 
-Translate the documented two-map concept proposal into explicit, versioned content manifests that MapLoader and the domain services can consume. Both maps share the same multiplayer foundation and core service interfaces, but must retain distinct gameplay grammar.
+Define explicit, versioned content manifests for the owner-approved five-map V1 scope (OD-063), built on one shared match foundation and two distinct survival pillars. Monster maps use embodied hunters; disaster maps use player-controlled environmental systems. The original Forgotten Valley and Hollow Forest graph proposals are retained as the first map specifications, not the complete V1 roster.
 
 This document proposes the manifest schema and first-pass objective graphs. Exact map dimensions, assets, coordinates, timers, numeric balance, PlaceIds and final win-condition thresholds remain unapproved.
 
@@ -213,7 +213,7 @@ Mobile visual tiers may reduce particles, fog density, shadow complexity, distan
 - [ ] Implementation and verification authorized.
 - [ ] Production approval.
 
-Ruined Season — Two maps. One foundation. Two unmistakably different survival problems.
+Ruined Season — Five maps. Two survival pillars. One shared foundation.
 
 
 ---
