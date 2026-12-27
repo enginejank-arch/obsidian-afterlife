@@ -232,9 +232,9 @@ Roblox exposes `MarketplaceService:OpenShop(player)` for opening the experience'
 
 First source increment is on https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-v1 and draft PR https://github.com/enginejank-arch/Afterlife/pull/5.
 
-Implemented: versioned `CosmeticCatalog` category contract (18 hidden Draft planning entries, `CommerceEnabled=false`), server `ShopService` with profile gating/rate limiting/strict `ShopRequest` schemas/safe snapshots/compatibility-checked equip and unequip, client `ShopController` with persistent shop entry and category/owned views, StarterPlayerScripts mapping and WaitingRoom bootstrap wiring. MonetizationService now uses `GetPassOwnershipAsync` and distinguishes permanent Owned from temporary Active trial access.
+Implemented: versioned `CosmeticCatalog` category contract (18 hidden Draft planning entries); the single `CommerceEnabled=false` switch is in MonetizationCatalog, server `ShopService` with profile gating/rate limiting/strict `ShopRequest` schemas/safe snapshots/compatibility-checked equip and unequip, client `ShopController` with persistent shop entry and category/owned views, StarterPlayerScripts mapping and WaitingRoom bootstrap wiring. MonetizationService now uses `GetPassOwnershipAsync` and distinguishes permanent Owned from temporary Active trial access.
 
-The platform-native `OpenShop` call is present in the client but cannot be invoked until the server returns `HasLiveProducts=true`; that result is additionally gated by `CosmeticCatalog.CommerceEnabled`, currently false. No products can be sold in this increment.
+The platform-native `OpenShop` call is present in the client but cannot be invoked until the server returns `HasLiveProducts=true`; that result is additionally gated by `MonetizationCatalog.CommerceEnabled`, currently false. No products can be sold in this increment.
 
 Not implemented: real SKUs/grants/prices, final item assets/previews, physical shop model, receipt fingerprinting, profile acquisition-token fencing, ordered per-user persistence queue, Studio runtime execution, purchase sandbox tests or published verification. These are mandatory before enabling commerce. The current source remains a partial implementation and the pull request remains draft.
 
@@ -255,7 +255,7 @@ The CosmeticCatalog now holds 18 stable internal planning entries (3 Survivor ou
 
 ## Latest source head and verification state
 
-Implementation branch head: https://github.com/enginejank-arch/Afterlife/commit/b11574e082f60d3dc7bfd1a4a79fb8ea60483151 (23 commits ahead of main; 8 changed files). The source catalog contains 18 Draft-only planning entries; the native Shop handoff is gated by `CommerceEnabled=false`. ShopService maps permanent passes to exact CosmeticIds and uses `GetPassOwnershipAsync().Owned`, never trial-only Active access. PlayerDataService's verified-entitlement equip path is only called by ShopService after this server-side ownership check.
+Implementation branch head: https://github.com/enginejank-arch/Afterlife/commit/30d095b54604a12d127b072686397673d61ba002. The source catalog contains 18 Draft-only planning entries; the native Shop handoff is gated by `CommerceEnabled=false`. ShopService maps permanent passes to exact CosmeticIds and uses `GetPassOwnershipAsync().Owned`, never trial-only Active access. PlayerDataService's verified-entitlement equip path is only called by ShopService after this server-side ownership check.
 
 No GitHub Actions runs or commit statuses were returned for the head. No Luau compiler, Studio runtime, purchase sandbox or published verification has been performed. PR #5 remains draft; receipt fingerprinting and profile lease/ordered-mutation work remain blockers to enabling commerce.
 
@@ -263,3 +263,17 @@ No GitHub Actions runs or commit statuses were returned for the head. No Luau co
 ### Final source snapshot for this implementation pass
 
 Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/d1c8f416796127318338b14375dd4bc9a55de763 (25 commits ahead of main, 8 changed files). Client ownership refresh after pass purchase and server-enforced tagged counter distance/line-of-sight checks are included. Static checks confirmed catalog, remote, profile gate, rate limiting, compatibility validation, pass entitlement mapping, commerce kill switch and Rojo client mapping. No Actions runs/status checks, Luau compiler, Studio runtime, sandbox purchase or published verification were available/performed. PR #5 remains draft.
+
+
+## Purchase-integrity implementation update — 27 December 2026
+
+The current shop branch implements the Research/65 and Research/72 source requirements for profile lease fencing, ordered persistence and receipt replay identity:
+- Schema-v2 profiles carry a unique LeaseToken per acquisition.
+- Every mutation/renew/release compares JobId and LeaseToken and checks lease expiry inside the UpdateAsync transform.
+- Active legacy locks without a token are treated as occupied and returned unchanged until expiry; no token is inferred from JobId.
+- All per-user writes use a bounded FIFO queue. UpdateAsync retries, cache publication and queue handoff are serialized.
+- Shutdown rejects new work, releases loaded profiles and drains accepted queues for a bounded interval.
+- Developer-product catalog entries require immutable ProductKey, CatalogVersion, GrantDefinitionVersion, status and grant payload. A shared deterministic canonical fingerprint is recomputed at the service and profile layers.
+- Receipt tombstones persist ProductId, ProductKey, CatalogVersion, GrantDefinitionVersion, PayloadFingerprint, GrantedAt and AppliedProfileRevision. A repeated PurchaseId with changed metadata, or an old tombstone without a fingerprint, is rejected as a conflict.
+
+This is source implementation only. Legacy receipt conflicts need an operational reconciliation path. Reward transaction fingerprints/outbox remain separate and the RewardPolicy is unapproved. Schema-v2 data is incompatible with old schema-v1 servers; deploy only behind a controlled server-drain/rollout barrier. No Luau analysis, Studio execution, purchase sandbox or live transaction has been performed. MonetizationCatalog remains empty and commerce remains disabled.
