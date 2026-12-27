@@ -1556,3 +1556,12 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Re-scanned the 47 canonical directories: **zero Markdown-bearing directories remain without a README/index**.
 - Latest working branch tree: `9986cc71c6bea95a3bca66a833e3f12001a7feabd`, **1,023 blobs**, 666 root-level files, 357 nested-mirror files, and 568 root Markdown files.
 - This closes only the missing-directory-index check. It does not certify full-corpus links, anchors, attachments, metadata, semantic authority, asset rights, or local Obsidian state.
+
+
+## Wave 49 — root-level basename collision inventory — 27 December 2026
+
+- Enumerated all **666** root-level files at main snapshot `62eaea75328c137567b4a49637e4921fb0cad4a4`.
+- Found **10** extensionless-basename collision groups involving **21** files.
+- Created [[Architecture/2026-12-27 Vault Basename Collision Register]] with every colliding path and a path-qualified-link policy.
+- The groups are primarily legacy Project 001 path compatibility, old placeholder/redirect pages, and overlapping index names in distinct scopes. They are not assumed to be duplicate content.
+- No files were renamed, moved, overwritten or deleted. Full inbound-link/alias/embed review remains open.
