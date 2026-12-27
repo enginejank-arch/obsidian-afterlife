@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE Audio Controller
+-- RUINED_SEASON Audio Controller
 -- Vault-side Luau prototype. Copy into the game source only after architecture review.
 -- Asset IDs are intentionally unset: this module never invents or claims to generate
 -- audio recordings. Replace each rbxassetid://0 placeholder with an owned/licensed asset.
@@ -10,7 +10,7 @@
 --   P1: map-specific ambience and controlled chase escalation.
 --
 -- Client use:
---   local Audio = require(path.To.AFTERLIFEAudioController)
+--   local Audio = require(path.To.RUINED_SEASONAudioController)
 --   Audio:Init()
 --   Audio:PlayCue("EnemyDetected")
 --   Audio:SetThreatDistance(distanceStuds, maxDistanceStuds)
@@ -105,14 +105,14 @@ function AudioController:Init()
         return self
     end
 
-    local root = makeFolder(SoundService, "AFTERLIFE_Audio")
+    local root = makeFolder(SoundService, "RUINED_SEASON_Audio")
     local groupNames = { "Master", "SFX", "Ambience", "Threat", "Critical" }
 
     for _, name in ipairs(groupNames) do
-        local group = SoundService:FindFirstChild("AFTERLIFE_" .. name)
+        local group = SoundService:FindFirstChild("RUINED_SEASON_" .. name)
         if not group then
             group = Instance.new("SoundGroup")
-            group.Name = "AFTERLIFE_" .. name
+            group.Name = "RUINED_SEASON_" .. name
             group.Parent = SoundService
         end
         self._groups[name] = group
@@ -320,7 +320,7 @@ end
 
 function AudioController:Destroy()
     self:StopAll()
-    local root = SoundService:FindFirstChild("AFTERLIFE_Audio")
+    local root = SoundService:FindFirstChild("RUINED_SEASON_Audio")
     if root then
         root:Destroy()
     end

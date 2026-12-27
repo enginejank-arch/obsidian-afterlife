@@ -1,4 +1,4 @@
--- AFTERLIFE | AudioOcclusionDirector
+-- RUINED_SEASON | AudioOcclusionDirector
 -- Lightweight client-side audio obstruction and indoor/outdoor filtering.
 -- Apply to positional sounds by calling Register(sound, sourcePositionProvider).
 -- SoundIds are not required: this module adjusts existing Sound instances only.
@@ -89,10 +89,10 @@ function AudioOcclusionDirector:Register(sound, sourceProvider, options)
         CurrentOcclusion = 0,
     }
 
-    local equalizer = sound:FindFirstChild("AFTERLIFE_OcclusionEQ")
+    local equalizer = sound:FindFirstChild("RUINED_SEASON_OcclusionEQ")
     if not equalizer then
         equalizer = Instance.new("EqualizerSoundEffect")
-        equalizer.Name = "AFTERLIFE_OcclusionEQ"
+        equalizer.Name = "RUINED_SEASON_OcclusionEQ"
         equalizer.Parent = sound
     end
     entry.LowPass = equalizer

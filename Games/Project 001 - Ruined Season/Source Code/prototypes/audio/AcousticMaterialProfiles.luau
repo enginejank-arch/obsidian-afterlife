@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE acoustic material profiles
+-- RUINED_SEASON acoustic material profiles
 -- Pure data/parameter resolution for surface-aware footsteps and world impacts.
 -- This module does not create, load, synthesize, or play audio.
 -- Keep material identity perceptible without turning sound into unfair wall tracking.

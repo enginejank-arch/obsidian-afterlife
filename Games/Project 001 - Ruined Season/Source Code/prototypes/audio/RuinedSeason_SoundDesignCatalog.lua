@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE Sound Design Catalog
+-- RUINED_SEASON Sound Design Catalog
 -- Vault-side production source: original audio direction + Roblox-ready cue definitions.
 -- This file contains CODE AND DESIGN DATA ONLY. It does not contain recordings.
 -- Replace every placeholder SoundId with an owned, commissioned, or licensed Roblox asset.

@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | LobbyService
+-- RUINED_SEASON | LobbyService
 -- Authoritative in-memory Waiting Room lobby state.
 -- Transfer durability/recovery belongs to MatchCoordinator + MatchBackend.
 

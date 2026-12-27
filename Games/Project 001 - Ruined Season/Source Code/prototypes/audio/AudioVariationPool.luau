@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | AudioVariationPool
+-- RUINED_SEASON | AudioVariationPool
 -- Deterministic-policy wrapper for selecting approved takes without immediate repeats.
 -- The caller owns asset IDs, playback, time, and per-listener pool lifetime.
 -- This module never creates or plays audio and never changes gameplay information.

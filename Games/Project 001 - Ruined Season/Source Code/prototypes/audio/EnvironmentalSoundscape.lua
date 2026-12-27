@@ -1,4 +1,4 @@
--- AFTERLIFE | EnvironmentalSoundscape
+-- RUINED_SEASON | EnvironmentalSoundscape
 -- Client-side adaptive ambience director for location, weather, threat pressure,
 -- and world events. SoundIds are intentionally placeholders.
 -- Place in a ModuleScript and call Start() from a client controller.
@@ -15,9 +15,9 @@ local CONFIG = {
     FadeTime = 2.5,
     UpdateInterval = 0.25,
     ThreatDuck = 0.45,
-    ZoneAttribute = "AFTERLIFE_AmbienceZone",
-    ThreatAttribute = "AFTERLIFE_ThreatLevel",
-    WeatherAttribute = "AFTERLIFE_Weather",
+    ZoneAttribute = "RUINED_SEASON_AmbienceZone",
+    ThreatAttribute = "RUINED_SEASON_ThreatLevel",
+    WeatherAttribute = "RUINED_SEASON_Weather",
 }
 
 local BANK = {
@@ -74,7 +74,7 @@ function EnvironmentalSoundscape.new(config)
 
     self.Player = game:GetService("Players").LocalPlayer
     self.Folder = Instance.new("Folder")
-    self.Folder.Name = "AFTERLIFE_EnvironmentalAudio"
+    self.Folder.Name = "RUINED_SEASON_EnvironmentalAudio"
     self.Folder.Parent = SoundService
 
     self.ZoneLoop = makeLoop(self.Folder, "ZoneAmbience")

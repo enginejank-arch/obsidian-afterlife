@@ -1,4 +1,4 @@
--- AFTERLIFE | SurvivorBodyAudio
+-- RUINED_SEASON | SurvivorBodyAudio
 -- Client-side survivor movement and body-state audio director.
 -- Replace every placeholder SoundId with an owned or properly licensed Roblox asset.
 -- Intended for a LocalScript / client audio service. No audio assets are included.
@@ -105,7 +105,7 @@ function SurvivorBodyAudio.new(config)
     self.CurrentHeartbeat = "Steady"
 
     self.Folder = Instance.new("Folder")
-    self.Folder.Name = "AFTERLIFE_SurvivorBodyAudio"
+    self.Folder.Name = "RUINED_SEASON_SurvivorBodyAudio"
     self.Folder.Parent = SoundService
 
     self.StepA = makeSound(self.Folder, "Footstep_A", SOUND_IDS.Footsteps.Default, 0, false)

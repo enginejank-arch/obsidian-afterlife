@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE audio design manifest
+-- RUINED_SEASON audio design manifest
 -- Source of truth for sound-asset production and the future runtime audio adapter.
 -- This file defines sound recipes and gameplay contracts; it does not synthesize or play audio.
 -- Use Roblox's current audio-object workflow in the runtime adapter. Do not build new

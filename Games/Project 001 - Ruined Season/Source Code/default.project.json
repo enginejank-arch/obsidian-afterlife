@@ -1,10 +1,10 @@
 {
-  "name": "AFTERLIFE",
+  "name": "RuinedSeason",
   "tree": {
     "$className": "DataModel",
     "ServerScriptService": {
       "$className": "ServerScriptService",
-      "Afterlife": {
+      "RuinedSeason": {
         "$path": "src/server"
       }
     }

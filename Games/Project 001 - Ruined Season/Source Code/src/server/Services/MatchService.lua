@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | MatchService
+-- RUINED_SEASON | MatchService
 -- Authoritative match phases, timers, outcome resolution, and disconnect routing.
 
 local MatchService = {}

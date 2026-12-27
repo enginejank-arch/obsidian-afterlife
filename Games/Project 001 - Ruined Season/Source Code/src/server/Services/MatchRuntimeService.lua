@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | MatchRuntimeService
+-- RUINED_SEASON | MatchRuntimeService
 -- Starts the match only after the durable roster is complete and every player
 -- has both passed transfer admission and loaded a profile session.
 

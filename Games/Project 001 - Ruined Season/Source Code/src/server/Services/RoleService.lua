@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | RoleService
+-- RUINED_SEASON | RoleService
 -- Server-authoritative threat selection. Cross-server fairness is delegated to
 -- an atomic HistoryStore compare-and-commit interface.
 
@@ -183,7 +183,7 @@ function RoleService:AssignRoles(players: any, mapId: string, matchId: string, w
 	for userId, player in pairs(playerByUserId) do
 		local waitingSince = if typeof(waitingSinceByUserId) == "table"
 			then waitingSinceByUserId[userId]
-			else player:GetAttribute("AfterlifeLobbyJoinedAt")
+			else player:GetAttribute("RuinedSeasonLobbyJoinedAt")
 		if typeof(waitingSince) == "number"
 			and waitingSince == waitingSince
 			and waitingSince ~= math.huge

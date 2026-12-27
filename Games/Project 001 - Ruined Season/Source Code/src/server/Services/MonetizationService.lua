@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | MonetizationService
+-- RUINED_SEASON | MonetizationService
 -- Single ProcessReceipt owner and server-side gamepass ownership checks.
 
 local MonetizationService = {}

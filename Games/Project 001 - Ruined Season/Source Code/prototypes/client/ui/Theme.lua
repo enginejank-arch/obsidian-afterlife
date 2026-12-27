@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE client UI foundation.
+-- RUINED_SEASON client UI foundation.
 -- Palette values are implementation candidates derived from the approved visual direction;
 -- they do not change gameplay rules or communicate hidden server state.
 

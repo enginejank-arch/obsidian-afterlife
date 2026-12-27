@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | MatchPlaceBootstrap
+-- RUINED_SEASON | MatchPlaceBootstrap
 -- Admits only players whose transfer is confirmed by the durable backend record.
 
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -9,7 +9,7 @@ local TeleportService = game:GetService("TeleportService")
 local DataStoreService = game:GetService("DataStoreService")
 local MarketplaceService = game:GetService("MarketplaceService")
 
-local Services = ServerScriptService:WaitForChild("AfterlifeServices")
+local Services = ServerScriptService:WaitForChild("RuinedSeasonServices")
 local Config = require(Services:WaitForChild("MultiplayerConfig"))
 local MatchBackendModule = require(Services:WaitForChild("MatchBackend"))
 local MatchArrivalServiceModule = require(Services:WaitForChild("MatchArrivalService"))
@@ -20,7 +20,7 @@ local MonetizationCatalog = require(Services:WaitForChild("MonetizationCatalog")
 
 local validConfig, configReason = Config.Validate(Config)
 if not validConfig then
-	error("AFTERLIFE MatchPlace configuration blocks startup: " .. tostring(configReason))
+	error("RUINED_SEASON MatchPlace configuration blocks startup: " .. tostring(configReason))
 end
 if game.PlaceId ~= Config.MatchPlaceId then
 	error("MatchPlaceBootstrap is running in the wrong PlaceId")
@@ -29,12 +29,12 @@ if game.PrivateServerId == "" or game.PrivateServerOwnerId ~= 0 then
 	error("MatchPlace requires a reserved server")
 end
 
-local runtimeLock = ServerScriptService:FindFirstChild("AFTERLIFE_MATCH_RUNTIME_LOCK")
+local runtimeLock = ServerScriptService:FindFirstChild("RUINED_SEASON_MATCH_RUNTIME_LOCK")
 if runtimeLock ~= nil then
-	error("AFTERLIFE MatchPlace runtime is already initialized")
+	error("RUINED_SEASON MatchPlace runtime is already initialized")
 end
 runtimeLock = Instance.new("Folder")
-runtimeLock.Name = "AFTERLIFE_MATCH_RUNTIME_LOCK"
+runtimeLock.Name = "RUINED_SEASON_MATCH_RUNTIME_LOCK"
 runtimeLock.Parent = ServerScriptService
 
 local backend = nil

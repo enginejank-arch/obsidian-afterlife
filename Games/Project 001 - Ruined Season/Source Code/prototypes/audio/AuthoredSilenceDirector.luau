@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | AuthoredSilenceDirector
+-- RUINED_SEASON | AuthoredSilenceDirector
 -- Purpose: create intentional, reversible ambience dropouts for meaningful state changes.
 -- Intended execution side: client presentation adapter, driven only by server-confirmed state.
 -- Dependencies: monotonic clock supplied by caller; no Roblox instances are created here.

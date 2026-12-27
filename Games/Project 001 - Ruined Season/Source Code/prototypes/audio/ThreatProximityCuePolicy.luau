@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | ThreatProximityCuePolicy
+-- RUINED_SEASON | ThreatProximityCuePolicy
 -- Pure policy for fair, server-authorized threat-proximity cue selection.
 -- Vault-side prototype: not integrated, tested, or runtime-verified.
 --

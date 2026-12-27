@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | LobbyPolicy
+-- RUINED_SEASON | LobbyPolicy
 -- Pure validation rules for the authoritative Waiting Room lobby service.
 
 local LobbyPolicy = {}

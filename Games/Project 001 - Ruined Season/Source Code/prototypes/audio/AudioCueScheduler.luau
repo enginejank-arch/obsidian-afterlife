@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE audio cue scheduler
+-- RUINED_SEASON audio cue scheduler
 -- Runtime adapter for Code/Audio/SoundscapeManifest.luau.
 -- No Roblox instances are created here; playback and mix routing are injected.
 -- Enforces cue cooldowns, concurrency caps, phase mix targets and accessibility parity.
@@ -63,7 +63,7 @@ function Scheduler.SetPhase(self: SchedulerType, phase: string, fadeSeconds: num
     if self._destroyed or self._phase == phase then return end
     local target = self._manifest.PhaseMix[phase]
     if not target then
-        warn("[AFTERLIFE Audio] Ignoring unknown phase: " .. phase)
+        warn("[RUINED_SEASON Audio] Ignoring unknown phase: " .. phase)
         return
     end
     self._phase = phase

@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | AmbienceDensityBudget
+-- RUINED_SEASON | AmbienceDensityBudget
 -- Purpose: Keep ambient events sparse, varied, and subordinate to gameplay information.
 -- Execution side: Client presentation policy; call before scheduling an ambience-only cue.
 -- Dependencies: Caller supplies monotonic time and an authored event cost.

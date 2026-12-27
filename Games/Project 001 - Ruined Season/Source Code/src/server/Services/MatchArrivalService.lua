@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | MatchArrivalService
+-- RUINED_SEASON | MatchArrivalService
 -- Validates incoming players against the durable MatchBackend record.
 
 local MatchArrivalService = {}
@@ -80,8 +80,8 @@ function MatchArrivalService:HandlePlayerAdded(player: any)
 		)
 		if accepted then
 			if typeof(result) == "table" then
-				player:SetAttribute("AfterlifeLobbyJoinedAt", result.JoinedAt)
-				player:SetAttribute("AfterlifeLobbyJoinOrder", result.JoinOrder)
+				player:SetAttribute("RuinedSeasonLobbyJoinedAt", result.JoinedAt)
+				player:SetAttribute("RuinedSeasonLobbyJoinOrder", result.JoinOrder)
 				if result.Status == "Completed" then
 					local matchRecord, recordReason = self._backend:GetMatchRecord(
 						transferData.LobbyId,
@@ -116,13 +116,13 @@ function MatchArrivalService:Start()
 		local accepted, reason = self:HandlePlayerAdded(player)
 		self._admitting[player.UserId] = nil
 		if accepted then
-			player:SetAttribute("AfterlifeMatchAdmission", "Accepted")
+			player:SetAttribute("RuinedSeasonMatchAdmission", "Accepted")
 			self.PlayerAdmitted:Fire(player)
 		elseif reason == "Pending" then
 			-- A temporary DataStore outage is not proof of an invalid transfer.
 			-- Keep the player unadmitted and retry; no match gameplay should load
 			-- until the durable roster check succeeds.
-			player:SetAttribute("AfterlifeMatchAdmission", "Pending")
+			player:SetAttribute("RuinedSeasonMatchAdmission", "Pending")
 			task.delay(10, function()
 				admit(player)
 			end)

@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | WaitingRoomBootstrap
+-- RUINED_SEASON | WaitingRoomBootstrap
 -- Owns exactly one instance of each Waiting Room service.
 
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -22,12 +22,12 @@ local MatchBackendModule = require(Services:WaitForChild("MatchBackend"))
 local MatchCoordinatorModule = require(Services:WaitForChild("MatchCoordinator"))
 local WaitingRoomServerModule = require(Services:WaitForChild("WaitingRoomServer"))
 
-local runtimeLock = ServerScriptService:FindFirstChild("AFTERLIFE_RUNTIME_LOCK")
+local runtimeLock = ServerScriptService:FindFirstChild("RUINED_SEASON_RUNTIME_LOCK")
 if runtimeLock ~= nil then
-	error("AFTERLIFE runtime is already initialized")
+	error("RUINED_SEASON runtime is already initialized")
 end
 runtimeLock = Instance.new("Folder")
-runtimeLock.Name = "AFTERLIFE_RUNTIME_LOCK"
+runtimeLock.Name = "RUINED_SEASON_RUNTIME_LOCK"
 runtimeLock.Parent = ServerScriptService
 
 local owned = {}
@@ -53,7 +53,7 @@ end
 local ok, startupError = pcall(function()
 	local validConfig, configReason = Config.Validate(Config)
 	if not validConfig then
-		error("AFTERLIFE configuration blocks startup: " .. tostring(configReason))
+		error("RUINED_SEASON configuration blocks startup: " .. tostring(configReason))
 	end
 	if game.PlaceId ~= Config.LobbyPlaceId then
 		error("WaitingRoomBootstrap is running in the wrong PlaceId")

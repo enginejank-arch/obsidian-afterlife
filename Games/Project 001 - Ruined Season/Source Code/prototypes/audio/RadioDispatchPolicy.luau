@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | RadioDispatchPolicy
+-- RUINED_SEASON | RadioDispatchPolicy
 -- Pure queue policy for captioned, narrow-band radio transmissions.
 -- Vault-side prototype: not integrated, tested, or runtime-verified.
 --

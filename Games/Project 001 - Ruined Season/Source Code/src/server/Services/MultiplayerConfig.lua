@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | MultiplayerConfig
+-- RUINED_SEASON | MultiplayerConfig
 -- Central server-only configuration. Values marked PROVISIONAL require owner review.
 
 local Config = {

@@ -1,26 +1,30 @@
 {
   "schema_version": 1,
-  "repository": "enginejank-arch/Afterlife",
+  "repository": "enginejank-arch/obsidian-afterlife",
   "source_repository": "enginejank-arch/obsidian-afterlife",
   "migrated_at": "2026-12-26",
   "lifecycle": "prototype_not_runtime_integrated",
   "runtime_mapped": false,
   "files": [
     {
-      "path": "prototypes/audio/AFTERLIFEAudioController.lua",
+      "path": "prototypes/audio/RuinedSeasonAudioController.lua",
       "source_repository": "enginejank-arch/obsidian-afterlife",
       "source_path": "Code/Audio/AFTERLIFEAudioController.lua",
       "source_blob_sha": "a0028d7052b8f235406fc5db59fc506a7263536a",
       "size_bytes": 11223,
-      "status": "prototype_not_runtime_integrated"
+      "status": "prototype_not_runtime_integrated",
+      "origin_path": "Code/Audio/AFTERLIFEAudioController.lua",
+      "canonical_path": "Games/Project 001 - Ruined Season/Source Code/prototypes/audio/RuinedSeasonAudioController.lua"
     },
     {
-      "path": "prototypes/audio/AFTERLIFE_SoundDesignCatalog.lua",
+      "path": "prototypes/audio/RuinedSeason_SoundDesignCatalog.lua",
       "source_repository": "enginejank-arch/obsidian-afterlife",
       "source_path": "Code/Audio/AFTERLIFE_SoundDesignCatalog.lua",
       "source_blob_sha": "977218ce655b9415cdbcf97801574d7a1b2b56c7",
       "size_bytes": 12112,
-      "status": "prototype_not_runtime_integrated"
+      "status": "prototype_not_runtime_integrated",
+      "origin_path": "Code/Audio/AFTERLIFE_SoundDesignCatalog.lua",
+      "canonical_path": "Games/Project 001 - Ruined Season/Source Code/prototypes/audio/RuinedSeason_SoundDesignCatalog.lua"
     },
     {
       "path": "prototypes/audio/AcousticMaterialProfiles.luau",
@@ -294,5 +298,8 @@
       "size_bytes": 1334,
       "status": "prototype_not_runtime_integrated"
     }
-  ]
+  ],
+  "imported_from_repository": "enginejank-arch/Afterlife",
+  "imported_from_commit": "c3ead1ce57277879550c4d96e1f05c16aef8cee3",
+  "canonical_authority": "Obsidian vault"
 }

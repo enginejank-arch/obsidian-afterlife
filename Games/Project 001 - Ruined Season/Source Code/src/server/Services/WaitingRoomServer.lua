@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | WaitingRoomServer
+-- RUINED_SEASON | WaitingRoomServer
 -- Strict client adapter. All lobby state and authorization remain in server services.
 
 local WaitingRoomServer = {}
@@ -294,10 +294,10 @@ function WaitingRoomServer:Start()
 	if self._destroyed then return false, "ServiceUnavailable" end
 	if self._started then return false, "AlreadyStarted" end
 
-	local folder = self._replicatedStorage:FindFirstChild("AfterlifeRemotes")
+	local folder = self._replicatedStorage:FindFirstChild("RuinedSeasonRemotes")
 	if folder == nil then
 		folder = Instance.new("Folder")
-		folder.Name = "AfterlifeRemotes"
+		folder.Name = "RuinedSeasonRemotes"
 		folder.Parent = self._replicatedStorage
 	elseif not folder:IsA("Folder") then
 		return false, "RemoteFolderConflict"

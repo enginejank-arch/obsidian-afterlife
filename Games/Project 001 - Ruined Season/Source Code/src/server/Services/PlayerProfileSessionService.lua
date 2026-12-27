@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | PlayerProfileSessionService
+-- RUINED_SEASON | PlayerProfileSessionService
 -- Coordinates profile leases with LobbyPlace join and verified MatchPlace admission.
 
 local PlayerProfileSessionService = {}
@@ -36,7 +36,7 @@ end
 function PlayerProfileSessionService:_load(player: any)
 	if self._destroyed or player.Parent ~= self._players or self._loading[player.UserId] then return end
 	if self._playerData:IsLoaded(player) then
-		player:SetAttribute("AfterlifeProfileLoaded", true)
+		player:SetAttribute("RuinedSeasonProfileLoaded", true)
 		return
 	end
 	self._loading[player.UserId] = true
@@ -52,7 +52,7 @@ function PlayerProfileSessionService:_load(player: any)
 					break
 				end
 				loaded = true
-				player:SetAttribute("AfterlifeProfileLoaded", true)
+				player:SetAttribute("RuinedSeasonProfileLoaded", true)
 				self.ProfileLoaded:Fire(player, profile)
 				break
 			end
@@ -65,7 +65,7 @@ function PlayerProfileSessionService:_load(player: any)
 			if RETRYABLE[lastReason] then
 				-- Keep the player out of lobby/match actions while persistence is
 				-- unavailable. A later server rejoin can recover the profile.
-				player:SetAttribute("AfterlifeProfileLoaded", false)
+				player:SetAttribute("RuinedSeasonProfileLoaded", false)
 				player:Kick("Your profile could not be loaded. Please rejoin.")
 			else
 				player:Kick("Your profile could not be loaded.")
@@ -98,7 +98,7 @@ function PlayerProfileSessionService:Start()
 
 	table.insert(self._connections, self._players.PlayerRemoving:Connect(function(player)
 		self._loading[player.UserId] = nil
-		player:SetAttribute("AfterlifeProfileLoaded", false)
+		player:SetAttribute("RuinedSeasonProfileLoaded", false)
 		self._playerData:ReleaseProfile(player)
 	end))
 	return true, nil

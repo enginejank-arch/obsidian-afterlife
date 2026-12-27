@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | LowHealthCuePolicy
+-- RUINED_SEASON | LowHealthCuePolicy
 -- Pure policy for restrained, rate-limited low-health warning cues.
 -- Vault-side prototype: not integrated, tested, or runtime-verified.
 --

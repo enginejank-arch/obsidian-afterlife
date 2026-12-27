@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | AudioMixPolicy
+-- RUINED_SEASON | AudioMixPolicy
 -- Pure mix-resolution policy for the client audio layer.
 -- This module contains no Roblox instances and performs no playback.
 --

@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | FootstepVariationSelector
+-- RUINED_SEASON | FootstepVariationSelector
 -- Purpose: Add authored variation to footsteps without changing detection/fairness rules.
 -- Execution side: Client-side presentation policy for an already-approved audible event.
 -- Dependencies: Caller supplies approved cue variants, monotonic time, and deterministic RNG.

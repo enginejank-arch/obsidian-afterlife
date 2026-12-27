@@ -1,4 +1,4 @@
--- AFTERLIFE | ThreatAudioDirector
+-- RUINED_SEASON | ThreatAudioDirector
 -- Reactive danger cues for detection, pursuit, search, near-miss, and escape.
 -- Client-side presentation only. Drive state changes from authoritative game events.
 -- Replace placeholder SoundIds with owned or properly licensed Roblox audio assets.
@@ -60,7 +60,7 @@ function ThreatAudioDirector.new(config)
     end
 
     self.Folder = Instance.new("Folder")
-    self.Folder.Name = "AFTERLIFE_ThreatAudio"
+    self.Folder.Name = "RUINED_SEASON_ThreatAudio"
     self.Folder.Parent = SoundService
 
     self.Detection = newSound(self.Folder, "DetectionCue", IDS.Detection)

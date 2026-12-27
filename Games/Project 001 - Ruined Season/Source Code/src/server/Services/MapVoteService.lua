@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | MapVoteService
+-- RUINED_SEASON | MapVoteService
 -- Server-authoritative map voting for public and private lobby flows.
 
 local MapVoteService = {}

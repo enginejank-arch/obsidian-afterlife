@@ -28,7 +28,7 @@ function ScreenRouter.Mount(screenGui: ScreenGui, screenName: string, viewModel:
     elseif screenName == "Inventory" then
         activeRoot = InventoryScreen.Mount(screenGui, viewModel, actions)
     else
-        error("Unsupported AFTERLIFE screen: " .. tostring(screenName))
+        error("Unsupported RUINED_SEASON screen: " .. tostring(screenName))
     end
 
     return activeRoot

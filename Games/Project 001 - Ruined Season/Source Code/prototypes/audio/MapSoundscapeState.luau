@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | MapSoundscapeState
+-- RUINED_SEASON | MapSoundscapeState
 -- Selects restrained ambience-layer weights from approved map/world state.
 -- Pure policy only: no sound creation, playback, random events, or asset IDs.
 -- Map identity is decorative atmosphere, never a source of hidden gameplay information.

@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | ObjectiveMilestonePolicy
+-- RUINED_SEASON | ObjectiveMilestonePolicy
 -- Pure event policy for clear, fatigue-resistant objective feedback.
 -- Vault-side prototype: not integrated, tested, or runtime-verified.
 --

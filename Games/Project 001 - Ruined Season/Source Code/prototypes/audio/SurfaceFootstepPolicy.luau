@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | SurfaceFootstepPolicy
+-- RUINED_SEASON | SurfaceFootstepPolicy
 -- Resolves a perceived movement surface to an existing manifest cue and restrained
 -- playback modifiers. Pure policy: no Roblox instances, raycasts, or playback.
 -- The caller must supply a surface already legitimately observed by its movement

@@ -1,4 +1,4 @@
--- AFTERLIFE | ObjectiveAudioDirector
+-- RUINED_SEASON | ObjectiveAudioDirector
 -- Event-driven audio for objectives, generators, switches, doors, and extraction.
 -- SoundIds are placeholders. Replace with owned or properly licensed Roblox assets.
 -- Server gameplay should validate objectives; this module only presents client audio.
@@ -60,7 +60,7 @@ function ObjectiveAudioDirector.new(config)
     end
 
     self.Folder = Instance.new("Folder")
-    self.Folder.Name = "AFTERLIFE_ObjectiveAudio"
+    self.Folder.Name = "RUINED_SEASON_ObjectiveAudio"
     self.Folder.Parent = SoundService
 
     self.LastPlayed = {}

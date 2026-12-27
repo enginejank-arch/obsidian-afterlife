@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE: Warden Signature Audio Director
+-- RUINED_SEASON: Warden Signature Audio Director
 -- Vault-only Luau source. This module defines playback behavior and sound identity.
 -- It does NOT synthesize or contain recordings. Replace all placeholder IDs with
 -- original commissioned recordings or properly licensed Roblox audio assets.
@@ -120,7 +120,7 @@ function Director:Init()
         return self
     end
 
-    local root = makeFolder(SoundService, "AFTERLIFE_WardenAudio")
+    local root = makeFolder(SoundService, "RUINED_SEASON_WardenAudio")
     for groupName, baseVolume in pairs(GROUP_BASE) do
         local group = Instance.new("SoundGroup")
         group.Name = "Warden_" .. groupName
@@ -200,7 +200,7 @@ function Director:SetState(stateName: string)
         self:Init()
     end
     if not VALID_STATES[stateName] then
-        warn("AFTERLIFE WardenAudio: rejected unknown state", stateName)
+        warn("RUINED_SEASON WardenAudio: rejected unknown state", stateName)
         return false
     end
     if self._state == stateName then
@@ -341,7 +341,7 @@ end
 
 function Director:Destroy()
     self:Stop()
-    local root = SoundService:FindFirstChild("AFTERLIFE_WardenAudio")
+    local root = SoundService:FindFirstChild("RUINED_SEASON_WardenAudio")
     if root then
         root:Destroy()
     end

@@ -1,4 +1,4 @@
--- AFTERLIFE | AcousticZoneDirector
+-- RUINED_SEASON | AcousticZoneDirector
 -- Client-side acoustic zone transitions for interiors, tunnels, halls, and open air.
 -- Adds/reuses SoundGroup effects and smoothly blends zone profiles.
 -- This module does not create audio assets. Integrate with zone detection via SetZone().
@@ -12,7 +12,7 @@ local TweenService = game:GetService("TweenService")
 local DEFAULTS = {
     MasterWet = 0.55,
     TransitionTime = 1.8,
-    DefaultGroupName = "AFTERLIFE_World",
+    DefaultGroupName = "RUINED_SEASON_World",
 }
 
 local PROFILES = {
@@ -88,17 +88,17 @@ function AcousticZoneDirector.new(config)
         self.Group.Parent = SoundService
     end
 
-    self.Reverb = self.Group:FindFirstChild("AFTERLIFE_Reverb")
+    self.Reverb = self.Group:FindFirstChild("RUINED_SEASON_Reverb")
     if not self.Reverb then
         self.Reverb = Instance.new("ReverbSoundEffect")
-        self.Reverb.Name = "AFTERLIFE_Reverb"
+        self.Reverb.Name = "RUINED_SEASON_Reverb"
         self.Reverb.Parent = self.Group
     end
 
-    self.Equalizer = self.Group:FindFirstChild("AFTERLIFE_AcousticEQ")
+    self.Equalizer = self.Group:FindFirstChild("RUINED_SEASON_AcousticEQ")
     if not self.Equalizer then
         self.Equalizer = Instance.new("EqualizerSoundEffect")
-        self.Equalizer.Name = "AFTERLIFE_AcousticEQ"
+        self.Equalizer.Name = "RUINED_SEASON_AcousticEQ"
         self.Equalizer.Parent = self.Group
     end
 
@@ -112,7 +112,7 @@ function AcousticZoneDirector:SetZone(zoneName, customTransition)
     if self.Destroyed then return false end
     local profile = PROFILES[zoneName]
     if not profile then
-        warn("[AFTERLIFE] Unknown acoustic profile:", zoneName)
+        warn("[RUINED_SEASON] Unknown acoustic profile:", zoneName)
         return false
     end
 

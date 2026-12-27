@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | SoundscapeTransitionPolicy
+-- RUINED_SEASON | SoundscapeTransitionPolicy
 -- Purpose: Coordinate the continuous map bed and sparse local ambience through authored states.
 -- Execution side: Client presentation policy; an approved Audio Objects adapter consumes plans.
 -- Dependencies: None. The caller supplies authoritative snapshots and monotonic time.

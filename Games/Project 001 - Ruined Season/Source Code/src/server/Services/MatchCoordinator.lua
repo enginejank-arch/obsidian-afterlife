@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | MatchCoordinator
+-- RUINED_SEASON | MatchCoordinator
 -- Owns start preparation and transfer orchestration. Backend state is authoritative
 -- for transfer reconciliation; LobbyService remains the only lobby-state owner.
 

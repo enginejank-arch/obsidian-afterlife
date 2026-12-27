@@ -19,7 +19,7 @@ function LobbyScreen.Mount(screenGui: ScreenGui, viewModel: {[string]: any}, act
     root.BorderSizePixel = 0
     root.Parent = screenGui
 
-    local header = UI.Label(root, "Brand", "AFTERLIFE", UDim2.new(1, -48, 0, 42), 25, Theme.Color.Text)
+    local header = UI.Label(root, "Brand", "RUINED_SEASON", UDim2.new(1, -48, 0, 42), 25, Theme.Color.Text)
     header.Position = UDim2.fromOffset(24, 18)
     header.Font = Theme.Font.Display
 

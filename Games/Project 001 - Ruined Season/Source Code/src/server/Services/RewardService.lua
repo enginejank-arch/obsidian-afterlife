@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | RewardService
+-- RUINED_SEASON | RewardService
 -- Idempotent per-player reward orchestration. Currency/XP values are owned by
 -- an injected server-only RewardPolicy; this module never invents reward amounts.
 

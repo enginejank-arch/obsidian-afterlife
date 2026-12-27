@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | AudioAccessibilityMap
+-- RUINED_SEASON | AudioAccessibilityMap
 -- Semantic caption and visual-equivalent contract for gameplay audio.
 -- This module does not create sounds or UI instances. The client presentation layer
 -- consumes these definitions and renders captions/indicators using the game's UI system.

@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | RoleHistoryStore
+-- RUINED_SEASON | RoleHistoryStore
 -- Persistent per-user threat history with compare-and-commit selection.
 -- A stale concurrent match cannot commit the same candidate from an old version.
 

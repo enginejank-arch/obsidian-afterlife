@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | EnvironmentalMemoryDirector
+-- RUINED_SEASON | EnvironmentalMemoryDirector
 -- Purpose: Select restrained, state-authored environmental sound events that make each
 -- map feel as though its spaces retain traces of past activity.
 -- Execution side: Client presentation policy; consume only approved, non-sensitive snapshots.

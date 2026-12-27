@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE audio event budget
+-- RUINED_SEASON audio event budget
 -- Per-listener admission policy for dense soundscapes.
 -- Pure policy: the runtime adapter owns playback, clocks, and listener state.
 --

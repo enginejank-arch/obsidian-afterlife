@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | ObjectiveService
+-- RUINED_SEASON | ObjectiveService
 -- Server-owned objective graph and progress state. World interaction validation
 -- belongs to trusted map/gameplay adapters before they call UpdateProgress.
 

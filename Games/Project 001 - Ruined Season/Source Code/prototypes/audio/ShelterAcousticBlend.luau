@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | ShelterAcousticBlend
+-- RUINED_SEASON | ShelterAcousticBlend
 -- Pure policy for easing between exposed exterior ambience and a calmer shelter bed.
 -- The runtime adapter owns actual sounds, filters, and tweening.
 -- Critical cues, UI, gameplay feedback, and character/footstep detail are never attenuated here.

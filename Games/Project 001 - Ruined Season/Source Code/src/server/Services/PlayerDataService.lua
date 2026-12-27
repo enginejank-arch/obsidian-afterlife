@@ -1,5 +1,5 @@
 --!strict
--- AFTERLIFE | PlayerDataService
+-- RUINED_SEASON | PlayerDataService
 -- Versioned profile storage, session leases, and idempotent reward/purchase grants.
 
 local PlayerDataService = {}
