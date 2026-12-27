@@ -374,3 +374,24 @@ Use primary provider documentation to establish what a provider says its model a
 - Artist-specific short-run wage evidence and broader junior-hiring evidence measure different populations and outcomes.
 - OECD describes early-career labor evidence as mixed; pandemic and macroeconomic sensitivity complicate attribution.
 - The junior career-ladder mechanism is plausible but remains an open empirical question in creative occupations specifically.
+
+
+## 14. Cross-cultural disclosure and accessible creative agency — December 2026
+
+### Cross-national disclosure experiments
+- Shibuya & Amichai-Hamburger (2026), *Computers in Human Behavior*, five-country experiment, 5,435 participants and 43,512 video-level observations: https://doi.org/10.1016/j.chb.2026.109113
+- Wei et al. (2026), *Frontiers in Psychology*, AI disclosure and Tujia-inspired fashion, N=410: https://doi.org/10.3389/fpsyg.2026.1905449
+- *AI content labeling and user engagement on social media* (2026), two Instagram experiments, N=325 and N=371: https://doi.org/10.1007/s12525-026-00883-2
+
+### Accessible creative authorship
+- Li, Liu, Bennett & Kane (2026), ADCanvas, CHI 2026; qualitative study with 12 blind and low-vision creators: https://doi.org/10.1145/3772318.3791158 ; https://hcirxiv.org/2026.chi.874/
+
+### Human-art preference and social identification
+- *Consumers' Preference for Human-Generated Versus AI-Generated Artwork* (2025), one field study and three lab experiments: https://doi.org/10.1002/cb.70063
+
+### Evidence interpretation
+- Five-country warning-label findings concern perceived accuracy, midpoint responses, and engagement; do not assume warnings improve actual truth discrimination.
+- Country-level variation is not a fixed national trait and should be analyzed alongside media trust, AI familiarity, language, platform norms, and sample composition.
+- Tujia-inspired fashion results are culturally specific and purchase-intention-based; they do not measure consent or approval by the represented community.
+- ADCanvas is a small qualitative study of blind and low-vision creators; do not generalize its findings to all disability groups.
+- The Instagram disclosure study and some publisher abstracts were not fully inspected in this retrieval session; retain provisional status until methods and full results are checked.
