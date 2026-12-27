@@ -1468,3 +1468,12 @@ The restored project-specific navigation has 37 resolving wikilinks; the project
 **Important: raw-different pair classification is complete, but the full vault audit is not.** Remaining work includes semantic delta review across compatibility stubs, repository-wide wikilink/Markdown/embedded asset resolution, metadata and asset provenance, reusable-system transferability, current owner-decision/V1 blocker refresh, and local Obsidian sync/native-state verification. The tracked GitHub tree cannot reveal local-only files, ignored attachments, canvases, plugins or .obsidian settings.
 
 No autonomous agents were deployed by this work, and no game implementation, testing, Studio execution, playtesting, live experiment, publishing or deployment was performed.
+
+
+## Final mirror-pair and navigation verification — 2026-12-26
+
+A fresh recursive tree check on `main` verified commit tree `f29221fd1e958dcabccc05ae5328762af88bb6c8` is complete (`truncated=false`): 1,018 blobs total, 661 root-level and 357 nested mirror files. Every nested path has a root counterpart (357/357); there are 3 exact raw-blob matches and 354 differing pairs. The ledger records a disposition for all 354 differing pairs and no pair remains unclassified. The final classification is 180 normalized-text-identical, 5 strict ordered root supersets, 143 verified root compatibility stubs, 3 root-only authority corrections, 11 terminology/path migrations, 11 substantive root revisions, and 1 split-scope divergence rescued into the Ruined Season research boundary.
+
+Independent wikilink checks against the current root tree: Ruined Season Deep Research Navigation **37/37 resolved**; Ruined Season Research Index **13/13 resolved**; portfolio-wide Deep Research Navigation **48/48 resolved**. The restored project navigation remains separate from the portfolio-wide Development Intelligence route. No nested historical source was deleted.
+
+This closes the root/nested pair classification and the three checked navigation routes only. It does **not** close the full vault audit: repository-wide wikilink/Markdown/embedded-asset resolution, metadata and asset provenance, reusable-system transferability, owner-decision/V1 blocker refresh, and local Obsidian sync/native-state verification remain open. GitHub cannot reveal local-only vault files, ignored attachments, canvases, plugin state or `.obsidian` settings. The Obsidian vault remains the single source of truth; GitHub is a derived synchronization/version-control surface.
