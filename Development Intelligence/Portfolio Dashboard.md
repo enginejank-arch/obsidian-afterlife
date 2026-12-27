@@ -436,3 +436,8 @@ Sixteen current indexes were checked against the canonical root tree: portfolio 
 ## Wave 29 — research authority navigation validation — 27 December 2026
 
 Eight current research authority/navigation documents passed 149 wiki-link path checks: 137 exact canonical paths and 12 unique-basename resolutions, zero unresolved/ambiguous targets. Claim-level evidence, external source reachability and the complete Research corpus remain unverified.
+
+
+## Wave 30 — product and production navigation validation — 27 December 2026
+
+Eight current Art/Product/Production authority pages passed 145 wiki-link checks: 140 exact canonical paths, 5 unique-basename resolutions, zero unresolved/ambiguous targets. Asset binaries, rights, approvals, imports and runtime integration remain separate unverified gates.
