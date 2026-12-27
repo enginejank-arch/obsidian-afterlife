@@ -16,6 +16,12 @@
 5. [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] — ordered V1 release gates and playtest entry boundary.
 6. [[Development Intelligence/Portfolio Dashboard]] — current high-level project status and priority sequence.
 
+## Newly recorded V1 scope decisions
+- OD-063 approves the five-map/two-pillar V1 content scope.
+- OD-064 requires every map to start and complete from one Survivor + one human controller (1v1).
+- OD-060 remains open for larger match populations, maximum Survivors, role ratios and any additional simultaneous controller count.
+- [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] is the canonical V1 map authoring entry point.
+
 ## Risk domains to monitor
 
 | Risk domain | Canonical source | Current treatment |
@@ -26,7 +32,7 @@
 | Gameplay transactions and trusted interactions | [[Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation]] | Proposed atomic transaction model; gameplay modules missing |
 | Match results and individual return | [[Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] | Proposed immutable result and per-player recovery; modules missing |
 | Threat, combat, survivor state and escape | [[Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]] | Design/contract work; source modules missing |
-| Maps, catalogs and authored content | [[Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] | Draft manifests; authored runtime maps/assets incomplete |
+| Maps, catalogs and authored content | [[Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] · [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] | Five-map specs and design-only manifests created; only two map IDs currently recognized by source; map assets/compiler/runtime integration incomplete |
 | Client, HUD and accessibility | [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] | Design-only; client/shared runtime tree missing |
 | Monetization, analytics, privacy and operations | [[Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations Reconciliation]] | Proposed; empty catalogs and no approved live IDs |
 | Release readiness | [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] | V1 not functional, operational or monetized; human playtest remains blocked |
