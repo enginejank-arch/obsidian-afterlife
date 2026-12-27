@@ -252,3 +252,13 @@ LobbyPolicy now distinguishes `CanQueue(lobby, readinessPolicy, allowQueued?)` f
 ## OD-065 defensive queue/start validation correction — 27 December 2026
 
 Both CanQueue and CanStart now fail closed on malformed Members tables or invalid capacity values. CanQueue remains separate from CanStart and permits a single connected ready member to wait; CanStart retains the configured two-player minimum.
+
+
+## OD-066 lobby/match capacity separation — 27 December 2026
+
+- Lobby capacity validation: 1–24 players.
+- Queue eligibility: 1–24 ready/connected members; a solo player may wait but cannot start a match alone.
+- Match start: minimum 2 and no more than the current provisional match maximum (12).
+- A queued group larger than match maximum remains intact and is deferred; local group reservation rejects it with GroupExceedsMatchMaximum.
+
+This separates social staging from match admission. The 12-player ceiling is provisional, not a permanent product decision.
