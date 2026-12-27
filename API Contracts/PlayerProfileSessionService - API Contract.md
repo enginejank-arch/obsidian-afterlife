@@ -181,3 +181,10 @@ No implementation or tests were performed.
 PlayerProfileSessionService remains the admission/loading lifecycle adapter. PlayerDataService remains the sole profile writer and exact lease-token release executor. ShutdownCoordinator owns global drain order and invokes this service's participant hook. BeginDeparture marks one exact Player instance as departing and preserves the per-UserId FIFO/lease-fencing rules; Destroy disconnects owned listeners and delegates drain/release rather than racing PlayerDataService.Destroy.
 
 This clarifies the existing BeginShutdown signature without renaming it or adding a second shutdown coordinator. Owner approval of retry/departure/shutdown values remains pending.
+
+
+## Owner-approved lifecycle and shutdown boundary — OD-008–OD-012, OD-018/019, OD-022/023 — 27 December 2026
+
+PlayerProfileSessionService is the profile admission/departure adapter; PlayerDataService remains the sole lease/mutation owner. Profile operations are serialized through the per-UserId FIFO, and exact lease-token release is performed only after accepted work drains. ShutdownCoordinator is the sole global shutdown/BindToClose owner; BeginShutdown is a participant hook, not a second shutdown owner. Threat Controller disconnect follows the approved grace-then-forfeit policy without AI replacement; Survivor rejoin requires fresh server-verified MatchReconnect and a valid profile lease, and terminal outcomes cannot be reversed.
+
+Current source still releases directly on PlayerRemoving and separately during Destroy, without a central drain owner. Exact retry/grace deadlines, receipt support per place, participant registration and numeric shutdown budgets remain to be reconciled; no source implementation or tests are implied.
