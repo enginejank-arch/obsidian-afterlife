@@ -17,7 +17,7 @@ At the reviewed source snapshot:
 - 57 Lua/Luau files: 21 runtime files under src/ and 36 prototype modules under prototypes/.
 - Four supporting metadata/document files imported with the code: README.md, default.project.json, match.project.json, and prototypes/catalog.json.
 - Runtime source is server-heavy. The prototype library contains substantial audio and UI experiments; prototype presence does not imply runtime integration.
-- Vault source folder was empty of Lua/Luau files before this migration. The 61-file snapshot is now being placed under [[Games/Project 001 - Ruined Season/Source Code/VAULT SOURCE AUTHORITY]].
+- Vault source folder was empty of Lua/Luau files before this migration. The 61-file source snapshot is imported under [[Games/Project 001 - Ruined Season/Source Code/VAULT SOURCE AUTHORITY]] and verified against the historical source commit. The [[Games/Project 001 - Ruined Season/Source Code/Import Manifest]] records all 57 code-file and three JSON metadata blob hashes.
 
 The source import is a byte-preserving baseline snapshot. The imported files should not be silently reformatted or behaviorally changed during a naming migration.
 
@@ -97,8 +97,8 @@ No candidate above is automatically accepted as a portfolio standard. Create ind
 This audit uses the project README, source tree metadata, selected Lua/Luau modules, existing vault governance/project indexes and official Roblox Creator Hub documentation. It is a static/documentary review only. It does not certify code correctness, platform behavior, test coverage, user metrics or live deployment.
 
 ## 10. Next exact actions
-1. Finish importing and validate all 57 Lua/Luau files plus four source metadata files into the canonical vault source folder.
-2. Update the Code Vault authority page and project indexes to point to the vault source folder.
-3. Audit every old project-name reference and classify it as current identity, historical provenance, path/repository compatibility or internal identifier.
-4. Resolve the root/nested snapshot divergence with a documented authority map before deleting, excluding or overwriting anything.
-5. Continue the nine workstreams above, preserving accepted and denied decisions and linking every finding to evidence.
+1. Complete the full source-to-vault import manifest and re-run hash checks after any future code synchronization.
+2. Continue the old project-name audit, classifying each reference as current identity, historical provenance, path/repository compatibility or internal identifier.
+3. Resolve the root/nested snapshot divergence with a documented authority map before deleting, excluding or overwriting anything.
+4. Deep-review all nine project workstreams and record findings, accepted/denied decisions and evidence in the correct project or portfolio authority.
+5. Build the implementation traceability matrix from requirement → contract → source file → static validation → Studio/runtime evidence.
