@@ -1,12 +1,12 @@
 # Ruined Season — Design Reconciliation and Owner Decisions Register
 
 **Date:** 2026-12-27  
-**Status:** Working design register — owner-approved V1 scope recorded; larger population decisions remain pending  
+**Status:** Working design register — OD-001 through OD-064 approved; larger population envelope parameters and implementation remain open  
 **Purpose:** Prevent older drafts, new contracts and owner-only decisions from silently contradicting one another.
 
 ---
 
-## 1. Historical match-structure proposals — owner decision pending
+## 1. Historical match-structure proposals — OD-060 approves two-player floor and scale-up
 
 The vault contains conflicting historical match-structure proposals. They are preserved as research/design inputs, not current approved scope:
 
@@ -15,9 +15,9 @@ The vault contains conflicting historical match-structure proposals. They are pr
 - `Development Intelligence/Portfolio Dashboard.md` also records both player-count proposals as unresolved.
 - The current Project 001 owner decision register records OD-001–OD-059 as Pending, with no approved decision establishing match size, participant structure or threat count.
 
-**Current status before owner confirmation:** the previous two-map and 5–9 / 8–12 player proposals were historical options, not current approved policy. This paragraph records the historical conflict; it is superseded for V1 minimum composition by OD-064 below. Larger population limits/ratios remain open under OD-060. Preserve all legacy specifications and their provenance.
+**Historical status before OD-060/OD-064 owner confirmation (superseded):** the previous two-map and 5–9 / 8–12 player proposals were historical options, not current approved policy. This paragraph records the historical conflict; it is superseded for V1 minimum composition by OD-064 below. Larger population limits/ratios remain open under OD-060. Preserve all legacy specifications and their provenance.
 
-## 2. Decisions still open and requiring owner approval
+## 2. Parameters and implementation work still open after owner approvals
 
 Do not invent these values or silently promote a proposal to approved scope.
 
@@ -113,7 +113,7 @@ Owner-approved entries are recorded in [[Architecture/2026-12-26 Ruined Season C
 - **OD-063 Approved:** five dedicated V1 map/threat combinations split into three monster-survival maps (Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker) and two player-controlled disaster maps (Forgotten Valley/Tempest, Cinderline Ridge/Wildfire).
 - **OD-064 Approved:** every map must support a match beginning with exactly one Survivor and one human-controlled threat controller. Required objectives and counterplay must work for one Survivor.
 
-The historical 5–9 and 8–12 population proposals remain unapproved. OD-060 remains open for larger populations, maximum role distribution and any additional controller count. The minimum floor does not approve a maximum roster, AI takeover, simultaneous multi-threat match, match timer or numerical balance.
+The historical 5–9 and 8–12 population proposals remain unapproved. OD-060 approves the exact two-player start floor and scale-up direction; maximum population, role distribution, additional controller count and the scaling curve remain TBD parameters. OD-060 does not approve a maximum roster, AI takeover, simultaneous multi-threat match, match timer or numerical balance.
 
 The five individual map specifications and design-only manifests are indexed at [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]. Documentation scope approval does not authorize code implementation, runtime testing, Studio execution, human playtesting, publishing or deployment.
 
