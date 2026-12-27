@@ -198,3 +198,13 @@ The original import table above remains immutable provenance. The following sour
 | src/server/Services/MatchmakingAllocator.lua | 8371bea3b3499428c16e62e019ba4a2fa2be164c | New pure group-aware roster planner; not wired to runtime |
 
 **Post-OD-065 inventory:** 59 Lua/Luau files (23 runtime modules, 36 prototypes), 3 JSON metadata files. The planner is source-present but not production-integrated; no runtime verification is implied.
+
+
+## OD-065 composite transfer source delta — 27 December 2026
+
+| Current canonical path | Blob SHA | Class / change |
+|---|---|---|
+| src/server/Services/MatchRecordRepository.lua | 4ef42cba3565bff27bb3564fad6a5fa84f8e3dbd | Adds private MatchId-keyed M_ access in the same legacy DataStore/repository; legacy L_ records unchanged |
+| src/server/Services/CompositeMatchTransfer.lua | 3553e368a8452d34414cfa0f0bb2a58b510fa938 | Pure V2 composite transfer schema validation and monotonic state helpers; not yet wired to MatchBackend |
+
+**Current inventory:** 60 Lua/Luau files (24 runtime modules, 36 prototypes), 3 JSON metadata files. The composite module is a source artifact; no runtime integration or verification is implied.
