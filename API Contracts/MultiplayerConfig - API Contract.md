@@ -380,3 +380,18 @@ A one-player lobby is valid as a social waiting-room hub but cannot start a matc
 Configuration validation must enforce the approved fixed values and the relationship `MatchMaximumPlayers == LobbyMaximumPlayers`. Preferred size 10 is no longer a required or owner-approved setting and must not be used to constrain lobby or match admission.
 
 Readiness policy, rate limits, retry budgets, timing values and production PlaceIds are unaffected by OD-065.
+
+
+## OD-066 owner-approved match maximum amendment — 27 December 2026
+
+This amendment supersedes OD-065's inferred `MatchMaximumPlayers = 24` while preserving the independent lobby ceiling.
+
+| Field | Value | Meaning |
+|---|---:|---|
+| `LobbyMinimumPlayers` | 1 | Minimum waiting-room occupancy |
+| `LobbyMaximumPlayers` | 24 | Maximum lobby population |
+| `MatchMinimumPlayers` | 2 | Minimum match population |
+| `MatchMaximumPlayers` | 12 | Maximum match population |
+| `ThreatCount` | 1 | Exactly one human-controlled Monster or Disaster controller per match |
+
+The valid match roster is 2–12 total players. Exactly one player is assigned the map's Monster or Disaster threat role; every remaining player is a Survivor. At maximum size, the roster is 1 threat controller + 11 Survivors. MatchMaximumPlayers is not equal to LobbyMaximumPlayers. A lobby may hold 13–24 people, but a single match roster may not exceed 12; do not invent an automatic party-splitting rule.
