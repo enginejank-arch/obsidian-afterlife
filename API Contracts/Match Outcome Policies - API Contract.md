@@ -1,4 +1,4 @@
-# AFTERLIFE Match Outcome Policies — API Contract
+# Ruined Season Match Outcome Policies — API Contract
 
 **Date:** 2026-12-26 | **Status:** Proposed versioned interfaces; owner approval pending.
 
