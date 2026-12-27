@@ -734,3 +734,10 @@ SA-073 is corrected in the runtime source index. SA-074 is recorded as an open v
 - Official title Ruined Season is confirmed by the current owner-directed naming policy, DI-DEC-0002, Vault Home and Project 001 specification index.
 - No runtime code, gameplay choice, art approval, asset, test, release or monetization decision was created.
 - Full 564-Markdown audit and local Obsidian state/sync verification remain open.
+
+
+### SA-076 propagation amendment — additional current-facing records corrected
+
+After the initial Wave 26 entry, the historical-Bible qualification was propagated to the following additional current-facing records: MapLoader API Contract; UI Design System; Replay and Creator Hub Research Delta; Visual Audio Ranking Integrity Re-Audit; Wave 1 Generated Asset Pack 03; Proposed Cosmetic Catalog; 3D Character Model Batch 004; Generated Asset Batches 003–006; Warm Shelter/Cold Exterior Lighting Batch 023; 3D Shelter/Objective Prop Batch 006; 3D Interior Modular Prop Batch 010; 3D Environmental Hazard/Threat Effect Batch 008; and 3D Environment Landmark Batch 005.
+
+Together with the initial Wave 26 edits, **25 current-facing Art/UI/Research/API/Product/Asset documents including the Art index** now treat the AFTERLIFE v1.0 Bible as historical reference only. Search results still include preserved historical/mirror documents and may lag content changes; the verified current-root files were individually fetched after correction. This is a documentation authority correction, not an art approval or asset-generation action.
