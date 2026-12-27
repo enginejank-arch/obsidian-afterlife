@@ -1,0 +1,12 @@
+{
+  "name": "AFTERLIFE",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Afterlife": {
+        "$path": "src/server"
+      }
+    }
+  }
+}
