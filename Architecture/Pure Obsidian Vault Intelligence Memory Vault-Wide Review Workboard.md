@@ -1149,3 +1149,8 @@ Current corpus-wide link/anchor/embed/attachment/metadata validation remains ope
 ## Wave 118 — root-level snapshot classification
 
 Reviewed all 18 root-level Markdown paths. Current Vault Home and current master rules are preserved as current authorities; eight short paths are compatibility aliases; the remaining full historical documents are retained as dated snapshots or condensed archives. The complete path-by-path table is in [[Architecture/Root-Level Historical Snapshot Index]]. No root-level file was deleted, renamed or moved. Master rules were not edited.
+
+
+## Wave 119 — client design index alias coverage
+
+Reviewed all ten unlinked AFTERLIFE-named direct children in Design/Client. All ten are explicit compatibility stubs routing to the corresponding Ruined Season client/HUD documents. Added the crosswalk to [[Design/Client/README - Client Experience]] so the folder index accounts for all 20 direct children (10 current Ruined Season documents + 10 preserved aliases). No files deleted or moved.
