@@ -169,3 +169,27 @@ compatibility:
   currentRuntimePinsMapVersion: false
   currentEscapeIsPerPlayer: false
   manifestCompilerImplemented: false
+
+
+fallbackPaths:
+  - pathId: CR_PUMP_REPAIR_FALLBACK
+    type: guaranteed-alternate-source
+    objectiveId: CR_RESTORE_WATER_PUMP
+    sourceRegionId: CR_QUARRY
+    requiredItemIds: [ITEM_ELECTRICAL_COMPONENT, ITEM_REPAIR_KIT]
+    deterministic: true
+    quantityAndInteraction: TBD
+  - pathId: CR_FIREBREAK_FALLBACK
+    type: alternate-server-authored-firebreak-interaction
+    objectiveId: CR_ESTABLISH_FIREBREAK
+    sourceRegionId: CR_QUARRY
+    requiredItemIds: [ITEM_WOOD, ITEM_REPAIR_KIT]
+    deterministic: true
+    quantityAndInteraction: TBD
+  - pathId: CR_ROUTE_CLEAR_FALLBACK
+    type: alternate-server-authored-route-clearance
+    objectiveId: CR_CLEAR_RIDGE_ROUTE
+    sourceRegionId: CR_QUARRY
+    requiredItemIds: [ITEM_REPAIR_KIT, ITEM_METAL]
+    deterministic: true
+    quantityAndInteraction: TBD
