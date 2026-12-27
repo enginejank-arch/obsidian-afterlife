@@ -298,3 +298,10 @@ The server listens to `PromptGamePassPurchaseFinished`, rechecks `GetPassOwnersh
 Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/d80d3344b214c071e60790317c44502246df877d. Branch is 71 ahead of main and 0 behind; draft PR #5 reports mergeable=true. Current source includes item detail/preview UI and server-filtered preview metadata, plus server-authoritative pass purchase refresh only after `GetPassOwnershipAsync().Owned`. `MarketplaceService:OpenShop` requires `PromptExternalPurchase`; the current StarterPlayerScripts LocalScript is unsandboxed, so if sandboxing is enabled later the capability must be explicitly granted and verified.
 
 No final preview assets, product IDs, prices or active SKUs exist. Commerce remains disabled. No Luau compiler, Studio runtime, automated test, sandbox purchase or published verification has been performed.
+
+
+## Source reconciliation and Codex handoff — 27 December 2026
+
+The implementation handoff is [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]]. The current Afterlife stacked branch `feature/ruined-season-junction-shop-area-sync` includes the shop and purchase-integrity foundation plus physical shop-area integration. This updates the historical source baseline above; it does not erase the documented runtime and operational gaps.
+
+The V1 GDD still treats monetization policy and whether V1 includes a store as an open decision. The architecture's cosmetic-only direct-purchase recommendation is not itself owner approval. Keep `CommerceEnabled = false`, `DeveloperProducts = {}`, and `GamePasses = {}` until that decision is explicitly closed and complete SKU packets are approved. Source implementation and static inspection are not Luau, Studio, sandbox, or release verification.
