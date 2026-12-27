@@ -90,6 +90,7 @@ The canonical runtime source now includes:
 - `MatchmakingQueueDispatchService.lua`: source-server topic subscriber, exact lobby token/party roster validation, partial-transfer reconciliation and whole-party dispatch through `MatchBackend:DispatchQueueParty` to one immutable ReservedServerId.
 - `MatchBackend:DispatchQueueParty`: the shared transfer facade validates the durable reservation/outbox/attempt and exact pending party before invoking TeleportAsync.
 - `MatchArrivalService.lua` and `MatchPlaceBootstrap.server.lua`: destination-side source verification and durable frozen-roster admission; roles, map and join order are applied from the reservation, never from client-supplied data.
+- `MatchmakingQueueRepository:CompleteReservation`: idempotent result-commit completion for fully arrived reservations, unlocking users for direct Results-to-Requeue. MatchService result-event wiring remains open.
 - Contract tests for repository arrival/destination semantics, worker reservation/role/outbox behavior, source-server whole-party dispatch, frozen role cardinality/map compatibility and MatchService record adaptation.
 
 The Waiting Room's StartLobby action now enqueues a party instead of launching a single-lobby match. Map-scoped queues currently use the two map IDs present in the existing MapVoteService and RoleService source. The five-map expansion is not silently included in this queue increment.
