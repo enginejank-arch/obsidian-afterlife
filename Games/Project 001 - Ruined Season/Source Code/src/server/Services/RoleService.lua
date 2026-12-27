@@ -1,12 +1,15 @@
 --!strict
--- AFTERLIFE | RoleService
+-- RUINED_SEASON | RoleService
 -- Server-authoritative threat selection. Cross-server fairness is delegated to
 -- an atomic HistoryStore compare-and-commit interface.
 
 local RoleService = {}
 RoleService.__index = RoleService
 
-local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
+local THREAT_ROLE_BY_MAP = table.freeze({
+	ForgottenValley = "DisasterController",
+	HollowForest = "Warden",
+})
 
 local function isPlayer(players: any, player: any): boolean
 	return typeof(player) == "Instance"
@@ -145,12 +148,12 @@ function RoleService:_selectThreat(candidateUserIds: {number}, matchId: string, 
 	return nil, "RoleHistoryBusy"
 end
 
-function RoleService:AssignRoles(players: any, mapId: string, matchId: string, waitingSinceByUserId: any?)
+function RoleService:AssignRoles(players: any, mapId: string, matchId: string, waitingSinceByUserId: any?, roleEligibilityByUserId: any?)
 	if self._destroyed then return false, nil, "ServiceUnavailable" end
 	if typeof(players) ~= "table" or typeof(matchId) ~= "string" or matchId == "" then
 		return false, nil, "InvalidPlayers"
 	end
-	local threatRole = MapCatalog.GetThreatRole(mapId)
+	local threatRole = THREAT_ROLE_BY_MAP[mapId]
 	if threatRole == nil then return false, nil, "InvalidMap" end
 	if #players < self._config.MinimumPlayers or #players > self._config.MaximumPlayers then
 		return false, nil, "InvalidMatchSize"
@@ -172,15 +175,22 @@ function RoleService:AssignRoles(players: any, mapId: string, matchId: string, w
 		if self._playerMatch[userId] ~= nil then return false, nil, "AssignmentConflict" end
 		seen[userId] = true
 		playerByUserId[userId] = player
-		table.insert(candidateUserIds, userId)
+		local eligibility = if typeof(roleEligibilityByUserId) == "table"
+			then roleEligibilityByUserId[userId] else "ControllerOrSurvivor"
+		if eligibility == "ControllerOrSurvivor" then
+			table.insert(candidateUserIds, userId)
+		elseif eligibility ~= "SurvivorOnly" then
+			return false, nil, "InvalidRoleEligibility"
+		end
 	end
 	table.sort(candidateUserIds)
+	if #candidateUserIds == 0 then return false, nil, "NoEligibleController" end
 
 	local effectiveWaitingSince = {}
 	for userId, player in pairs(playerByUserId) do
 		local waitingSince = if typeof(waitingSinceByUserId) == "table"
 			then waitingSinceByUserId[userId]
-			else player:GetAttribute("AfterlifeLobbyJoinedAt")
+			else player:GetAttribute("RuinedSeasonLobbyJoinedAt")
 		if typeof(waitingSince) == "number"
 			and waitingSince == waitingSince
 			and waitingSince ~= math.huge
