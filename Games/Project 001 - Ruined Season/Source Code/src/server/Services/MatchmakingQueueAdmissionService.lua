@@ -16,11 +16,13 @@ function Admission.new(dependencies: any)
 	assert(dependencies.HttpService ~= nil, "HttpServiceRequired")
 	assert(typeof(dependencies.SourceServerId) == "string" and dependencies.SourceServerId ~= "", "SourceServerIdRequired")
 	assert(typeof(dependencies.QueueIds) == "table", "QueueIdsRequired")
+	assert(typeof(dependencies.Config) == "table", "ConfigRequired")
 	local self = setmetatable({}, Admission)
 	self._repository = dependencies.Repository
 	self._lobbies = dependencies.LobbyService
 	self._http = dependencies.HttpService
 	self._sourceServerId = dependencies.SourceServerId
+	self._config = dependencies.Config
 	self._queueIds = {}
 	for _, id in ipairs(dependencies.QueueIds) do self._queueIds[id] = true end
 	self._destroyed = false
@@ -39,6 +41,7 @@ function Admission:EnqueueLockedLobby(player: any, snapshot: any, startToken: st
 	end
 	if self._queueIds[snapshot.MapId] ~= true then return false, nil, "InvalidMapId" end
 	if #snapshot.Members < 1 or #snapshot.Members > 24 then return false, nil, "InvalidPartySize" end
+	if #snapshot.Members > self._config.MaximumPlayers then return false, nil, "PartyExceedsMatchCapacity" end
 	local ticketId = "T_" .. normalizedToken(startToken)
 	if #ticketId > 96 or #ticketId < 3 then return false, nil, "InvalidStartToken" end
 	local members = {}
