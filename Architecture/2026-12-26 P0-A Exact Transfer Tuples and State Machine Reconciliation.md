@@ -1,4 +1,4 @@
-# AFTERLIFE — P0-A Exact Transfer Tuples and State Machine Reconciliation
+# Ruined Season — P0-A Exact Transfer Tuples and State Machine Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Proposed exact API reconciliation; owner approval pending  
