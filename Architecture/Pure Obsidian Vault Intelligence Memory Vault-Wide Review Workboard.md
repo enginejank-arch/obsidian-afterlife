@@ -581,3 +581,24 @@ The inspected Design and Products documents are internally consistent about thei
 ### Wave 20 disposition
 
 No research claim correction was required in this bounded sample. The cited retention and discovery definitions, benchmark figures and selected competitor-category examples matched their cited sources at this check. Remaining work includes source-by-source verification of the full research corpus, publication/retrieval date completeness, dead-link/redirect checks, sample-method review for competitor/creator datasets, rights review for third-party reference assets and a complete claim-to-source matrix. No private telemetry or experiment outcome is inferred.
+
+
+## Navigation/index path audit — Wave 21 — 27 December 2026
+
+**Scope:** 72 root-level Markdown navigation/authority documents (vault homes, README/index pages, dashboards, domain authority maps, source indexes, research indexes and template indexes). Wiki-link targets were checked against the recursive Git tree, including unique basename resolution for unqualified Obsidian links. This is a path-existence check; heading/block anchors, aliases, Markdown links, external URLs, embeds and live Obsidian resolution are not certified.
+
+### Finding SA-070 — stale animation registry link in the current Products authority map
+
+- **Severity:** P2 — corrected.
+- **Evidence:** `Products/Ruined Season Product Authority and Asset Lifecycle Map.md` linked to a non-existent `Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard` path. The current canonical registry exists at `Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard.md`.
+- **Correction:** updated the Products authority map to link directly to the canonical Production/Animation registry.
+- **Validation:** re-fetched the changed map; all 26 wiki-link targets resolve by exact path or unique basename.
+
+### Navigation audit results
+
+- 72 root navigation/authority documents were checked.
+- Current-facing indexes and authority maps have no unresolved wiki-link path targets after SA-070 correction.
+- Ten unresolved targets remain in two historical documents only: three in `AFTERLIFE_-_Project_Dashboard.md` and seven in `Architecture/Pure Obsidian Vault Intelligence Memory Semantic Authority and Contradiction Audit.md`. Both are dated/historical snapshots whose original referenced artifacts are absent from the current tree. Their content and historical references were preserved; no speculative replacements were made.
+- Unqualified links in current Research priority indexes and the current Portfolio Dashboard were resolved to unique existing basenames; they are not broken links.
+
+**Disposition:** current navigation path integrity is clean within the 72-document sample. Full-vault validation remains open for all 564 root Markdown files, 383 nested mirror entries, heading/block anchors, aliases, external links, embeds and attachments. The local Obsidian application and sync state remain unverified.
