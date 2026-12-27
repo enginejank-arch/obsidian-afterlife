@@ -1,4 +1,4 @@
-# AFTERLIFE — Disconnected Reward Outbox and Profile Reconciliation Design
+# Ruined Season — Disconnected Reward Outbox and Profile Reconciliation Design
 
 > **Architecture status:** Retained as an alternative/future materialization proposal only. Source Research/88 and the current V1 design use MatchResultsRepository as the single per-MatchId authority for Result + RewardPlan + GrantDeliveryLedger + ReturnLedger. Do not implement this as a second authoritative V1 store.
 
