@@ -360,3 +360,8 @@ Configuration must not enforce a minimum above two players for a V1 match. It mu
 ## OD-065 queue action rate limits — 27 December 2026
 
 The shared config now includes provisional token-bucket limits for QueueLobby and UnqueueLobby. These are source defaults, not owner-approved balance values, and require production telemetry/tuning.
+
+
+## OD-066 lobby/match capacity separation — 27 December 2026
+
+Configuration now exposes `LobbyMinimumPlayers = 1` and `LobbyMaximumPlayers = 24` independently from `MinimumPlayers = 2`, provisional `PreferredPlayers = 10`, and provisional `MaximumPlayers = 12` for match rosters. The validator enforces the approved 1–24 lobby bounds and the two-player match floor while leaving the permanent match maximum unresolved. Queued is a valid lobby state. MatchPlace and RoleService continue to use match roster fields, never lobby capacity fields.
