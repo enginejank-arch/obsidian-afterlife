@@ -54,7 +54,7 @@ Every game is an independently scoped project inside the portfolio. Each game re
 - Vision, audience, platforms, pillars and scope.
 - Game-specific design and technical architecture.
 - Adopted shared-system register with pinned contract versions.
-- Source repository and branch/release conventions.
+- Canonical Source Code folder and optional derived export/sync conventions.
 - Production asset and content register.
 - Risks, unresolved owner decisions and acceptance gates.
 - Current implementation and runtime-verification status.
