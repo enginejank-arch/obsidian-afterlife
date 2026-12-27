@@ -280,7 +280,7 @@ Final color, roughness, transparency, emission and texture values remain owned b
 ## Related vault sources
 
 - [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
-- [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
+- [[Art/Ruined Season Shared Material Surface and Damage-State Library]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Forgotten Valley Emergency Infrastructure and Evacuation Route Model Batch 013]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Forgotten Valley Mountain Evacuation Vista Terrain and Skyline Model Batch 016]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Forgotten Valley Flooded Residential Shells and Domestic Salvage Model Batch 019]]
