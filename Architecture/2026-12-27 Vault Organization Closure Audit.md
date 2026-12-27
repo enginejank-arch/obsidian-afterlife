@@ -465,3 +465,12 @@ The changed root/nested pair delta scan is complete (123/123 compared). The full
 A current search of the available ChatGPT plugin directory for “Obsidian” did not surface a direct Obsidian vault connector. No live Afterlife vault access is claimed. The tracked GitHub tree contains no `.obsidian/` or `.canvas` paths, but this does not establish the state of the live vault, local configuration, plugins, ignored/untracked files, attachment storage or device sync.
 
 The native-vault closure gate requires a current export/inventory of the live Afterlife vault including Obsidian-native configuration, canvases and attachment folders, plus relevant sync/exclusion state. GitHub main remains the owner-designated synchronized baseline for this audit, but is not independent proof of local-vault completeness. No live-vault configuration was changed.
+
+
+## Wave 100 addendum — expanded index/navigation path scan — 27 December 2026
+
+Fetched and parsed all **71** canonical-root Markdown files matching the expanded index/navigation filename heuristic in four bounded batches. Across 1,507 wiki-link occurrences, zero unresolved and zero ambiguous targets were found against the complete current tracked tree. No embeds, heading-anchor links, block-reference links or local Markdown destinations were detected; zero files began with YAML frontmatter delimiters.
+
+The resolver strips fenced code/comments, resolves explicit vault-root paths before basename fallback, and normalizes relative `./` / `../` paths against the linking document. The sample includes canonical indexes, compatibility indexes, code/source indexes, research navigation, project navigation, portfolio dashboard and templates, including some historical root-level indexes.
+
+This is an expanded index/navigation set, not all 576 root Markdown documents. It does not validate external URLs, image/PDF/audio/video attachments, metadata conformance or semantic completeness of index coverage. No files were changed.
