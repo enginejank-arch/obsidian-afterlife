@@ -138,7 +138,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 114 | `Architecture/Map Manifest and Objective Graph Design.md` | Markdown | 24144 | 23779 | `85d2c9c040da` | `2d30f6623a8b` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 115 | `Architecture/Match Gameplay Integration and Readiness Contract.md` | Markdown | 20721 | 20455 | `eeef93435b90` | `52a974c9f28b` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 116 | `Architecture/MatchPlace Composition and Lifecycle Design.md` | Markdown | 24125 | 23798 | `ab77b7df292d` | `9b54669a11b9` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
-| 117 | `Architecture/Profile Lease Fencing Ordered Persistence and Shutdown Design.md` | Markdown | 12575 | 12401 | `d3e626c67aa3` | `fa4ff14b98b6` | Raw blob differs; normalize and inspect |
+| 117 | `Architecture/Profile Lease Fencing Ordered Persistence and Shutdown Design.md` | Markdown | 12575 | 12401 | `d3e626c67aa3` | `fa4ff14b98b6` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 118 | `Architecture/README - Architecture.md` | Markdown | 7386 | 7479 | `7fc6744e7db4` | `a8bf4cd64e63` | Raw blob differs; normalize and inspect |
 | 119 | `Architecture/Roblox Platform Services and Production Architecture.md` | Markdown | 17325 | 17018 | `d8a935cb90e4` | `653a6d75863e` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 120 | `Art/AFTERLIFE 3D Model Asset Catalog and Build Specifications.md` | Markdown | 14371 | 353 | `827fb54c0c47` | `805024596b67` | Ruined Season canonical destination verified (~14.1k chars); root compatibility stub retained; proposed assets not approved production requirements |
@@ -211,7 +211,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 187 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 005.md` | Markdown | 11954 | 360 | `004947644fd7` | `964186c51865` | Raw blob differs; normalize and inspect |
 | 188 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 006.md` | Markdown | 11658 | 360 | `fc82db67da1c` | `ae38bc8178ae` | Raw blob differs; normalize and inspect |
 | 189 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 007.md` | Markdown | 11847 | 360 | `47e75aa6502c` | `ba97867304d1` | Raw blob differs; normalize and inspect |
-| 190 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 008.md` | Markdown | 12463 | 360 | `99bf92aca86b` | `fdad94c48f19` | Raw blob differs; normalize and inspect |
+| 190 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 008.md` | Markdown | 12463 | 360 | `99bf92aca86b` | `fdad94c48f19` | Ruined Season canonical destination verified (~12.3k chars); root compatibility stub retained; design-only asset specifications |
 | 191 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 009.md` | Markdown | 11533 | 360 | `844a405d7a3d` | `cef769e050a9` | Raw blob differs; normalize and inspect |
 | 192 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 010.md` | Markdown | 11731 | 360 | `4aa4083b3382` | `948dd48b65db` | Raw blob differs; normalize and inspect |
 | 193 | `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 011.md` | Markdown | 11992 | 360 | `85967b150ac0` | `0939517edfde` | Raw blob differs; normalize and inspect |
@@ -304,10 +304,10 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 280 | `Research/2026-12-26 AFTERLIFE Animation Layering Priority and Interruption Design Standard.md` | Markdown | 10719 | 432 | `791b2b66e00a` | `7e6470f6d87d` | Raw blob differs; normalize and inspect |
 | 281 | `Research/2026-12-26 AFTERLIFE Animation Performance LOD and Crowd Readability Plan.md` | Markdown | 9643 | 416 | `4a79c2b4c921` | `54ea29e78171` | Raw blob differs; normalize and inspect |
 | 282 | `Research/2026-12-26 AFTERLIFE Animation Polish Pass and Secondary Motion Standards.md` | Markdown | 13245 | 416 | `747560f82315` | `bdeb2871cbb6` | Development Intelligence canonical destination verified (~13.0k chars); root compatibility stub retained; design standards remain proposed |
-| 283 | `Research/2026-12-26 AFTERLIFE Animation Production Wave 2.md` | Markdown | 12417 | 340 | `2b803c4a7d0a` | `9f14fa3fd4dc` | Raw blob differs; normalize and inspect |
+| 283 | `Research/2026-12-26 AFTERLIFE Animation Production Wave 2.md` | Markdown | 12417 | 340 | `2b803c4a7d0a` | `9f14fa3fd4dc` | Ruined Season canonical destination verified (~12.2k chars); root compatibility stub retained; proposals pending owner review |
 | 284 | `Research/2026-12-26 AFTERLIFE Animation QA Capture Protocol and Scenario Matrix.md` | Markdown | 12032 | 410 | `f3c681bcde01` | `a0f5b5975b8e` | Raw blob differs; normalize and inspect |
 | 285 | `Research/2026-12-26 AFTERLIFE Animation Storyboard Deck Six High-Impact Sequences.md` | Markdown | 12350 | 388 | `1ef4e09015c8` | `c058c4b20bde` | Raw blob differs; normalize and inspect |
-| 286 | `Research/2026-12-26 AFTERLIFE Animation Timing Rhythm and Transition Design Guide.md` | Markdown | 12435 | 414 | `188442e7d673` | `41e358e5ed9a` | Raw blob differs; normalize and inspect |
+| 286 | `Research/2026-12-26 AFTERLIFE Animation Timing Rhythm and Transition Design Guide.md` | Markdown | 12435 | 414 | `188442e7d673` | `41e358e5ed9a` | Development Intelligence canonical destination verified (~12.2k chars); root compatibility stub retained; reusable animation guidance |
 | 287 | `Research/2026-12-26 AFTERLIFE Character Acting Library Nonverbal Beats and Emotional Readability.md` | Markdown | 13186 | 444 | `65fe5f6b4631` | `97bcce025071` | Development Intelligence canonical destination verified (~13.0k chars); root compatibility stub retained; reusable acting briefs remain proposed |
 | 288 | `Research/2026-12-26 AFTERLIFE Character Locomotion Pose and Transition Library.md` | Markdown | 12310 | 408 | `2841df79d0e0` | `6b428e7687d1` | Raw blob differs; normalize and inspect |
 | 289 | `Research/2026-12-26 AFTERLIFE Character Motion Language and Pose Design Bible.md` | Markdown | 13671 | 406 | `a8eee350e688` | `617030c6cf3b` | Development Intelligence canonical destination verified (~13.5k chars); root compatibility stub retained; proposed reusable motion design guidance |
@@ -352,7 +352,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 328 | `Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion.md` | Markdown | 31743 | 31388 | `4ec53d6d4a5b` | `c8fd7b0d518f` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 329 | `Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit.md` | Markdown | 16199 | 15976 | `17c5d5448bf0` | `eb36871bacfc` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 330 | `Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update.md` | Markdown | 27934 | 27653 | `a057ec2293db` | `56d43b945e31` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
-| 331 | `Research/2026-12-26 Visual Audio Retention Evidence Addendum.md` | Markdown | 12522 | 12363 | `c32f34bdfd55` | `df47c7dbcb17` | Raw blob differs; normalize and inspect |
+| 331 | `Research/2026-12-26 Visual Audio Retention Evidence Addendum.md` | Markdown | 12522 | 12363 | `c32f34bdfd55` | `df47c7dbcb17` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 332 | `Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index.md` | Markdown | 11765 | 368 | `1b6162d6925d` | `408db048325c` | Raw blob differs; normalize and inspect |
 | 333 | `Research/AFTERLIFE Animation Idea Library and Production Blueprint.md` | Markdown | 18697 | 358 | `dd851c221925` | `9adfb25c3c64` | Ruined Season canonical destination verified (~18.4k chars); root compatibility stub retained; proposed animation research |
 | 334 | `Research/AFTERLIFE Asymmetric Horror and Co-op Survival Community Friction.md` | Markdown | 10543 | 400 | `a4e759412dd8` | `c12075fd39b1` | Raw blob differs; normalize and inspect |
@@ -360,7 +360,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 336 | `Research/AFTERLIFE December 2026 Horror Competitor Snapshot and Design Implications.md` | Markdown | 1691 | 392 | `0d7a603eb429` | `4412e5824c52` | Raw blob differs; normalize and inspect |
 | 337 | `Research/AFTERLIFE Product Validation Swarm Workboard.md` | Markdown | 7846 | 332 | `a959167440cd` | `087e12c730a9` | Raw blob differs; normalize and inspect |
 | 338 | `Research/AFTERLIFE Research Corpus Document Disposition Ledger.md` | Markdown | 33026 | 376 | `95cdd1c8a1a2` | `19946e20c6eb` | Canonical portfolio ledger verified (~43k chars); root compatibility stub retained; historical wave-specific deltas pending |
-| 339 | `Research/AFTERLIFE Visual Audio Product Experiment Plan.md` | Markdown | 12603 | 336 | `e7354713f912` | `419bec4ac199` | Raw blob differs; normalize and inspect |
+| 339 | `Research/AFTERLIFE Visual Audio Product Experiment Plan.md` | Markdown | 12603 | 336 | `e7354713f912` | `419bec4ac199` | Ruined Season canonical destination verified (~12.4k chars); root compatibility stub retained; all experiments remain unapproved and unrun |
 | 340 | `Research/AFTERLIFE Visual Audio Validation and Retention Experiment Plan.md` | Markdown | 13520 | 370 | `b8f5a0642565` | `9583784a33f7` | Ruined Season canonical destination verified (~13.3k chars); root compatibility stub retained; experiment plan only, no live telemetry or experiments |
 | 341 | `Research/AFTERLIFE Visual Design Audit - All 1000 Ranked.md` | Markdown | 306126 | 338 | `ae49cc94a09c` | `e65ee3cd1a76` | Ruined Season canonical destination verified (~298k chars); root compatibility stub retained; full item-level equivalence pending |
 | 342 | `Research/AFTERLIFE Wave 1 Animation Specification Matrix.md` | Markdown | 14654 | 338 | `fdcf23c65c7d` | `79940b51a8f6` | Ruined Season canonical destination verified (~14.4k chars); root compatibility stub retained; animation timing remains provisional |
@@ -817,3 +817,19 @@ Six more raw-different pairs were inspected.
 | `Research/100 Future Roblox Game and Growth Opportunities.md` | Exact equality after BOM/line-ending normalization (146 lines). | Fully reconciled at text level. |
 
 Two pairs are normalized-text-identical and four canonical destinations were independently verified. Reusable animation guidance remains in Development Intelligence; Ruined Season asset specifications remain in the project boundary. No content was deleted, overwritten, normalized, moved or archived.
+
+
+## Bounded content reconciliation wave 28 — 2026-12-26
+
+Six more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `Research/AFTERLIFE Visual Audio Product Experiment Plan.md` | Ruined Season canonical destination independently verified at ~12.4k characters. | Preserve historical path and compatibility stub; experiment proposals remain unapproved and unrun. |
+| `Architecture/Profile Lease Fencing Ordered Persistence and Shutdown Design.md` | Exact equality after BOM/line-ending normalization (175 lines). | Fully reconciled at text level. |
+| `Research/2026-12-26 Visual Audio Retention Evidence Addendum.md` | Exact equality after BOM/line-ending normalization (160 lines). | Fully reconciled at text level. |
+| `Products/Generated Asset Packs/2026-12-26 AFTERLIFE Asset Generation Batch 008.md` | Ruined Season canonical destination independently verified at ~12.3k characters. | Preserve historical path and compatibility stub; asset specifications are design-only. |
+| `Research/2026-12-26 AFTERLIFE Animation Timing Rhythm and Transition Design Guide.md` | Development Intelligence canonical destination independently verified at ~12.2k characters. | Preserve historical path and compatibility stub; reusable animation guidance. |
+| `Research/2026-12-26 AFTERLIFE Animation Production Wave 2.md` | Ruined Season canonical destination independently verified at ~12.2k characters. | Preserve historical path and compatibility stub; production briefs remain proposals pending owner review. |
+
+Two pairs are normalized-text-identical and four canonical destinations were independently verified. Reusable animation timing guidance remains in Development Intelligence; game-specific experiments, asset briefs and animation production proposals remain within Ruined Season. No experiments were run and no implementation authorization was inferred.
