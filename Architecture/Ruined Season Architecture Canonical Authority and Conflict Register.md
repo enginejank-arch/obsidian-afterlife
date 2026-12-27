@@ -18,7 +18,7 @@ Use this register to determine which document is the current canonical *proposed
 ## 2. Authority and reading order
 
 1. **Owner-approved decisions** override all proposals. Check [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] and [[Architecture/Design Reconciliation and Owner Decisions]].
-2. **Current implementation facts** come from the canonical vault Source Code folder; the imported snapshot commit above is provenance, not from an older audit's use of the word "current". The cross-repository register records exact files and implementation gaps.
+2. **Current implementation facts** come from the canonical vault Source Code folder and its current static source reconciliation. The imported snapshot commit is provenance. The Cross-Repository Source of Truth Register is a historical import-baseline record, not a current authority.
 3. **Canonical proposed architecture** is the domain target identified below. It is the preferred design route for continued work, not an approval.
 4. **API contracts** define proposed module boundaries and tuples. Where a contract conflicts with this map, reconcile the conflict before implementation.
 5. **Dated source audits and handoffs** are evidence snapshots. Preserve them, but do not treat detail or document recency alone as authority.
@@ -28,7 +28,7 @@ Use this register to determine which document is the current canonical *proposed
 
 | Domain | Canonical proposed target | Current source evidence | Status / unresolved boundary |
 |---|---|---|---|
-| Cross-repository truth and ownership | [[Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register]] | Source files and blob IDs listed there | Current static source map; implementation gaps remain. |
+| Source provenance and implementation gaps | [[Architecture/2026-12-26 Ruined Season Static Source and Contract Reconciliation]] and [[Games/Project 001 - Ruined Season/Source Code/Import Manifest]] | Canonical vault Source Code files and blob IDs | Current static vault-source map; implementation gaps remain. The Cross-Repository Source of Truth Register is retained as historical import evidence only. |
 | Owner-only product and policy choices | [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] | Owner decisions are not inferred from code or research | Pending until explicitly approved. |
 | Lobby membership and policy | [[Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation]] plus LobbyService/MultiplayerConfig contracts | LobbyService, LobbyPolicy, MapVoteService, WaitingRoomServer and MultiplayerConfig | Existing source foundation; provisional readiness/timing/rate limits remain unapproved. |
 | Initial Lobby-to-Match transfer state machine | [[Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]] | MatchBackend, MatchCoordinator and MatchArrivalService | Proposed exact tuple/state machine; attempt-correlated transfer IDs and arrivals are absent in source. |
@@ -43,7 +43,7 @@ Use this register to determine which document is the current canonical *proposed
 | Client protocol, HUD and accessibility | [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] and [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] | No src/client or src/shared production tree | Design only; client runtime and match remotes absent. |
 | Monetization, analytics, privacy and operations | [[Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations Reconciliation]] | MonetizationService and intentionally empty MonetizationCatalog | Not monetized; no real product IDs, approved grants or complete operational system. |
 | Visual, animation, model, audio and VFX production | [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]] and cross-modal production matrix | Prototypes and asset briefs only | Production requirements remain distinct from integrated, licensed and verified assets. |
-| Release readiness | [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] | Source Research/99 plus current source register | No human playtest or release gate is open. V1 is not functional, operational or monetized. |
+| Release readiness | [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] | Source Research/99 plus canonical vault Source Code and current static reconciliation | No human playtest or release gate is open. V1 is not functional, operational or monetized. |
 
 ## 4. Explicit conflict resolutions
 
@@ -86,9 +86,9 @@ RoleService uses RoleHistoryStore for fairness history. PlayerDataService owns t
 | [[Architecture/Disconnected Reward Outbox and Profile Reconciliation Design]] | Future non-authoritative materialization/scaling alternative only; not the V1 authoritative store. |
 | [[Architecture/Ruined Season Immutable Result Reward Fingerprint and Roster Recovery Handoff]] | Historical handoff. Its separate participant-complete outbox wording is superseded by P0-E; retain fingerprint and roster-recovery analysis. |
 | [[Architecture/Ruined Season MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff]] | Historical handoff. Its repository-access recommendation is superseded: MatchArrivalService calls MatchBackend, not MatchRecordRepository. |
-| [[Architecture/Ruined Season Cross-Repository Current State and V1 Design Handoff]] | Earlier source snapshot at d8a0e177; not current. Use the Cross-Repository Source of Truth Register for present evidence. |
-| [[Architecture/Ruined Season December 26 Source Re-Audit and V1 Design Handoff]] | Earlier source/vault checkpoint; superseded as a current baseline by the current source register and current vault main. |
-| [[Architecture/2026-12-26 Ruined Season Static Source and Contract Reconciliation]] | Historical static audit at its recorded source baseline. Use the current source register for present facts. |
+| [[Architecture/Ruined Season Cross-Repository Current State and V1 Design Handoff]] | Earlier external-repository source snapshot at d8a0e177; historical only. Use the canonical vault Source Code folder and current Static Source and Contract Reconciliation for present evidence. |
+| [[Architecture/Ruined Season December 26 Source Re-Audit and V1 Design Handoff]] | Earlier source/vault checkpoint; superseded as a current baseline by the canonical vault Source Code folder and current vault main. |
+| [[Architecture/2026-12-26 Ruined Season Static Source and Contract Reconciliation]] | Historical static audit at its recorded source baseline. Use the canonical vault Source Code folder and current static reconciliation for present facts. |
 | P0-F through P0-J | Dated source-drift evidence snapshots; preserve findings and use Section 3 domain targets for current proposals. P0-J is the broad source finding used by P0-K. |
 
 ## 6. Owner decisions still required
