@@ -244,3 +244,10 @@ The existing preferred size of 10 and maximum/technical ceiling of 12 are explic
 The canonical source added `MatchRecordRepository.lua`, injected from both place bootstraps. It preserves the existing `AFTERLIFE_MatchTransfers_v1` / `L_<LobbyId>` storage contract and provides same-LobbyId in-process FIFO serialization. MatchBackend delegates reads/writes and no longer calls DataStoreService directly.
 
 Remaining gaps: repository-owned named transition operations, transform relocation, ordered retry, RecordRevision, exact transfer-attempt correlation, LaunchUnknown and partial-arrival recovery, process restart reconciliation, and runtime verification. This is partial P0-A implementation, not release readiness.
+
+
+## OD-067 social lobby architecture addendum — 27 December 2026
+
+Added [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]]. This establishes the social hub at 1–24 members separately from the standard match roster at 2–12 (exactly one human Threat Controller and 1–11 Survivors), with a 30-second fill window, immediate launch when a valid 12-player roster is secured, underfilled launch at expiry only for a valid roster, party integrity, and five-map destination/catalog requirements.
+
+**Status:** Architecture handoff created. This is not source implementation or runtime verification. The inspected GitHub source snapshot remains inconsistent with the latest vault source addendum: LobbyPolicy/MultiplayerConfig in the fetched source still showed the historical 8/10/12 values, while the vault matrix records the 2-player start-floor change. Do not patch from a stale assumption. Refresh the exact branch/head and reconcile source ownership before implementation. The current MapVoteService source also has a two-map allowlist and generation-unbound delayed finalization. No client/shared production UI tree was found in the inspected source layout. 
