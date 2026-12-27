@@ -496,6 +496,48 @@ function Repository:CompleteDispatch(queueId: string, workerId: string, fence: n
 	return completed, if completed then nil else "DispatchFenceOrAttemptMismatch"
 end
 
+function Repository:AcknowledgeDispatch(queueId: string, sourceServerId: string, outboxId: string, attemptId: string, transferId: string)
+	if not validId(sourceServerId, 96) or not validId(outboxId, 192)
+		or not validId(attemptId, 96) or not validId(transferId, 96) then
+		return false, "InvalidDispatchAcknowledgement"
+	end
+	local acknowledged = false
+	local result, reason = self:_update(queueId, function(previous, now)
+		acknowledged = false
+		local state = cloneState(previous)
+		for _, item in ipairs(state.DispatchOutbox) do
+			if item.OutboxId == outboxId then
+				if item.SourceServerId ~= sourceServerId then return state end
+				if item.State == "Completed" then
+					acknowledged = item.TransferId == transferId
+					return state
+				end
+				if item.State == "Dispatching" and item.AttemptId == attemptId then
+					item.State = "Completed"
+					item.TransferId = transferId
+					item.CompletedAt = now
+					acknowledged = true
+					local allCompleted = true
+					for _, candidate in ipairs(state.DispatchOutbox) do
+						if candidate.ReservationId == item.ReservationId and candidate.State ~= "Completed" then allCompleted = false break end
+					end
+					local reservation = state.Reservations[item.ReservationId]
+					if allCompleted and reservation ~= nil then
+						reservation.State = "Dispatched"
+						reservation.Revision += 1
+					end
+					state.Revision += 1
+					state.UpdatedAt = now
+				end
+				break
+			end
+		end
+		return state
+	end)
+	if result == nil then return false, reason end
+	return acknowledged, if acknowledged then nil else "DispatchAttemptOrSourceMismatch"
+end
+
 function Repository:ReleaseReservation(queueId: string, workerId: string, fence: number, reservationId: string, reasonCode: string)
 	local released = false
 	local result, reason = self:_update(queueId, function(previous, now)
