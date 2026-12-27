@@ -4,7 +4,7 @@ Module: WaitingRoomBootstrap.server.lua
 System: Multiplayer Foundation
 Version: 1.0
 Status: Proposed contract — implementation pending
-Depends on: MultiplayerConfig.lua, LobbyPolicy.lua, LobbyService.lua, MapVoteService.lua, PlayerDataService.lua, PlayerProfileSessionService.lua, MonetizationService.lua, MatchCoordinator.lua, MatchBackend.lua, WaitingRoomServer.lua
+Depends on: MultiplayerConfig.lua, LobbyPolicy.lua, LobbyService.lua, MapVoteService.lua, PlayerDataService.lua, PlayerProfileSessionService.lua, MonetizationService.lua, MatchRecordRepository.lua, MatchBackend.lua, MatchCoordinator.lua, WaitingRoomServer.lua
 
 ---
 
@@ -82,11 +82,12 @@ The intended construction sequence is:
 2. Load LobbyPolicy.
 3. Construct shared dependencies.
 4. Construct one LobbyService.
-5. Construct one MatchBackend.
-6. Construct one MatchCoordinator using the shared LobbyService and backend.
-7. Construct one WaitingRoomServer using the same LobbyService and MatchCoordinator.
-8. Initialize the WaitingRoomServer.
-9. Register shutdown handling.
+5. Construct one MatchRecordRepository using DataStoreService and the preserved transfer store/key/schema.
+6. Construct one MatchBackend with that repository injected.
+7. Construct one MatchCoordinator using the shared LobbyService and backend.
+8. Construct one WaitingRoomServer using the same LobbyService and MatchCoordinator.
+9. Initialize the WaitingRoomServer.
+10. Register shutdown handling.
 
 No client-facing remote operation may be accepted before initialization succeeds.
 
@@ -323,3 +324,8 @@ MapVoteService is an in-memory lobby-domain service and is bootstrap-owned; Wait
 ## Dependency header reconciliation — proposed revision 1.2
 
 The dependency header now reflects the later source reconciliation: the WaitingRoomBootstrap composition includes MultiplayerConfig, MapVoteService, PlayerDataService, PlayerProfileSessionService and MonetizationService in addition to the lobby, transfer and adapter services. This aligns the header with the current described constructor graph; it does not claim that the full V1 match gameplay graph is composed or operational.
+
+
+## Phase A MatchRecordRepository construction update — 27 December 2026
+
+The canonical WaitingRoomBootstrap now constructs one MatchRecordRepository before MatchBackend, injects it as MatchBackend's private durable persistence dependency, and registers both in reverse-order cleanup (MatchBackend before repository). The repository preserves `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>` and the existing record shape. MatchBackend remains the public transfer facade. This source extraction is partial: MatchBackend still supplies transform callbacks; full repository transition/retry/revision/recovery semantics remain open. No tests or live runtime verification were run.
