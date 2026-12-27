@@ -682,3 +682,8 @@ The old 314/315-document index audit is explicitly historical. Current main has 
 - Markdown disposition ledger: 917 rows, 215 bounded-reviewed and 702 not reviewed.
 - Non-Markdown disposition ledger: 106 rows, 9 bounded-reviewed, 38 path-reference-only and 59 not reviewed.
 - Compatibility aliases now have explicit retention dispositions across Research (55), Architecture (18), asset packs (40), API contracts (5), Project 001 legacy paths (3), and other previously audited groups.
+
+
+## Wave 126 — Architecture navigation
+
+Added [[Architecture/Architecture Record Inventory and Navigation]] with all 83 direct-child Architecture Markdown records, grouped by path/title. This is navigation coverage, not semantic disposition.
