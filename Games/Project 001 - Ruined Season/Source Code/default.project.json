@@ -1,11 +1,26 @@
 {
-  "name": "RuinedSeason",
+  "name": "AFTERLIFE",
   "tree": {
     "$className": "DataModel",
     "ServerScriptService": {
       "$className": "ServerScriptService",
-      "RuinedSeason": {
+      "Afterlife": {
         "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "AfterlifeClient": {
+          "$path": "src/client"
+        }
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "ShopPreviewAssets": {
+        "$className": "Folder"
       }
     }
   }
