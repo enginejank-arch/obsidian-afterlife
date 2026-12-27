@@ -85,7 +85,8 @@ ReturnToHubCoordinator owns durable ReturnId per UserId/MatchId/ResultId. It per
 - [x] Proposed state model and abort policy documented.
 - [x] Bootstrap order specified.
 - [x] Return contract specified.
-- [ ] Owner approval of policy and timing.
+- [x] High-level roster, controller disconnect/rejoin and shutdown boundaries approved under OD-005/018/019/022/023/060/064.
+- [ ] Exact pre-Active roster-loss transition (including whether AbortLockedRoster is selected), reconnect/grace timing and numeric retry/drain budgets.
 - [ ] MatchPlace bootstrap contract reconciliation.
 - [ ] Implementation separately authorized.
 - [ ] Testing separately authorized.
@@ -97,7 +98,7 @@ No implementation or testing occurred.
 
 ## Source constructor and readiness lifecycle reconciliation — proposed revision 1.1
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level lifecycle policy approved under OD-005/018/019/022/023/060/064; exact pre-Active abort choice, timing, interface tuple and implementation remain open.
 
 Current source MatchRuntimeService.new requires only Players, MatchArrivalService, ProfileSessionService and MatchService. This is insufficient for the expanded lifecycle described in this contract. The future constructor/dependency graph must include the approved MatchResultsService, ReturnToHubCoordinator and ShutdownCoordinator interfaces, plus config/clock/logger as required. No source implementation is implied.
 
@@ -107,7 +108,7 @@ Required event consumers must be connected before MatchArrivalService starts:
 - PlayerRemoving for both pre-start and active phases;
 - result/return/outbox recovery events where required.
 
-Current source only forwards PlayerRemoving to MatchService after _started is true. The future runtime must record pre-start roster loss, invalidate the current lifecycle generation, and enter the approved abort/return path rather than waiting indefinitely or silently shrinking the roster.
+Current source only forwards PlayerRemoving to MatchService after _started is true. The future runtime must record pre-start roster loss, invalidate the current lifecycle generation and prevent Active while the exact pre-Active resolution remains unresolved. Do not wait indefinitely or silently shrink the roster; AbortLockedRoster is a candidate recommendation, not an approved policy until explicitly selected.
 
 Every yielding initialization stage revalidates exact roster Player instances, profile lease readiness and MatchId/context revision. A stale async task cannot commit Active after abort/destroy. RosterCompleted remains separate from ProfileLoaded, MatchRuntimeReady and Active.
 
