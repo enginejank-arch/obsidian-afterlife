@@ -143,6 +143,19 @@ function PartyMatchmakingPolicy.CanAcceptParty(match: any, party: any): (boolean
 	return true, nil, availableSlots - partyCount
 end
 
+function PartyMatchmakingPolicy.GetCandidatePriorityTier(match: any): number?
+	if typeof(match) ~= "table" or match.Privacy ~= "Public" or match.BackfillOpen ~= true then
+		return nil
+	end
+	if match.State == "Active" then
+		return 1 -- Existing populated public match with explicitly safe backfill.
+	end
+	if match.State == "Forming" or match.State == "Open" or match.State == "Preparing" then
+		return 2 -- Existing forming match; reserve Threat capacity as needed.
+	end
+	return nil
+end
+
 function PartyMatchmakingPolicy.FindFirstCompatibleMatch(matches: {any}, party: any): (any?, string?)
 	if typeof(matches) ~= "table" then
 		return nil, "MatchesRequired"
@@ -152,13 +165,17 @@ function PartyMatchmakingPolicy.FindFirstCompatibleMatch(matches: {any}, party: 
 		return nil, reason
 	end
 
-	-- The caller supplies candidates in authoritative queue priority order.
-	-- Preserve that order; do not silently introduce skill, map or latency
-	-- preferences that have not been approved as matchmaking policy.
-	for _, match in ipairs(matches) do
-		local accepted = PartyMatchmakingPolicy.CanAcceptParty(match, party)
-		if accepted then
-			return match, nil
+	-- Population-first selection: search active safe-backfill matches before
+	-- forming matches. Preserve provider order within each tier; do not add
+	-- unapproved MMR, map, region, latency or paid-priority ranking.
+	for tier = 1, 2 do
+		for _, match in ipairs(matches) do
+			if PartyMatchmakingPolicy.GetCandidatePriorityTier(match) == tier then
+				local accepted = PartyMatchmakingPolicy.CanAcceptParty(match, party)
+				if accepted then
+					return match, nil
+				end
+			end
 		end
 	end
 	return nil, "NoCompatiblePublicMatch"
