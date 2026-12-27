@@ -532,3 +532,18 @@ Verified outcomes across the 39 reviewed pairs:
 Recent waves include API and MatchPlace contracts, platform and retention research, Ruined Season cosmetic proposals, and the UI design system. Compatibility destinations retain explicit candidate-only, proposal-only, and no-implementation-authorization boundaries. No implementation, testing, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; bounded parallel inspection lanes used a single canonical writer.
 
 Next: continue the remaining 315 pairs, prioritizing substantial size/content differences and unique historical material; then finish semantic delta rescue, complete links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
+
+
+## Root / nested reconciliation progress — ten waves — 2026-12-26
+
+The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] now records **43 of 354 raw-different pairs inspected**, leaving **311 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 43 reviewed pairs:
+- **20 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **1 pair** has a root text version that strictly contains all nested content plus 17 later lines; no nested-only text was found.
+- **21 pairs** are root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **1 pair** has one intentional root-only line updating the source-of-truth description to the canonical Ruined Season Source Code snapshot in the Obsidian vault; the remaining 466 lines match.
+
+Wave 10 included MatchService and ObjectiveService contracts, a generated 3D asset proposal, and the MatchRecordRepository source-boundary wording. The generated asset destination remains proposal-only and pending owner approval. No source code, game assets, implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; bounded parallel inspection lanes used a single canonical writer.
+
+Next: continue the remaining 311 pairs, prioritizing substantial content differences and asset/specification batches; then finish nested-only delta rescue, complete links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
