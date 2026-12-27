@@ -8,7 +8,7 @@
 | Gate | Scope | Current status |
 |---|---|---|
 | G0 | Tracked vault/source baseline, inventory and blockers | Complete for the tracked GitHub tree; local-only Obsidian state is not verified |
-| G1 | Design, contracts, numeric policies and owner decisions | In progress; **59 owner decisions remain Pending** |
+| G1 | Design, contracts, numeric policies and owner decisions | In progress; **60 owner decisions remain Pending** |
 | G2 | Complete server gameplay systems and end-to-end composition | Incomplete; important gameplay, transaction, result and return modules are absent; MatchPlace composition is incomplete |
 | G3 | Production client/shared experience | Not started as production runtime; no production client/shared tree; all 36 Lua/Luau prototype modules are explicitly marked prototype_not_runtime_integrated |
 | G4 | Authored maps and content assets | Not started in runtime; 38 editable SVG concept-source files and 13 pack notes exist, but no authored runtime map templates/manifests, rigged animation assets or binary production models/audio are in the tracked tree |
@@ -41,7 +41,7 @@
 
 ## Owner decisions and release authority
 
-- [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] is the canonical owner-only decision register. OD-001 through OD-059 remain **Pending**.
+- [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] is the canonical owner-only decision register. OD-001 through OD-060 remain **Pending**. OD-060 tracks match size, participant/team structure, role distribution and number of player-controlled threats; it selects no format.
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] is the current implementation-to-requirement evidence matrix.
 - P0-A through P0-K and the P1 reconciliation records provide current domain contracts and source-drift findings. Proposed contracts are not owner approvals or implementation.
 - Numeric budgets, retention periods, prices, PlaceIds, roster thresholds, map policies, reward amounts and other owner-only choices remain open. No defaults are silently promoted.
