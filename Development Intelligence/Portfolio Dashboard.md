@@ -517,3 +517,8 @@ Nine terminology-migrated Project 001 architecture/design/research documents pas
 ## Wave 41 — API contract terminology cleanup
 
 Eighteen current-facing API contract body phrases/taglines now use Ruined Season. Historical import repository references and persistent AFTERLIFE DataStore names / AfterlifeMaps path remain unchanged as compatibility identifiers. No API signatures, storage keys, schemas or runtime code changed.
+
+
+## Wave 42 — architecture title and identifier normalization
+
+Nineteen additional current Project 001 architecture/P0/P1/P2 reconciliation titles were normalized to Ruined Season. Current project wording and map-catalog links were corrected; the proposed remote folder name is now RuinedSeasonRemotes. Historical source repositories, persistent AFTERLIFE DataStore keys and the AfterlifeMaps source compatibility path remain unchanged. No runtime code or configuration changed.
