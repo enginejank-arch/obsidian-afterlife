@@ -60,8 +60,12 @@ end
 local function copyGroup(group: any)
 	if typeof(group) ~= "table"
 		or not validId(group.GroupId)
-		or not validId(group.LobbyId) or group.GroupId ~= group.LobbyId
+		or not validId(group.LobbyId)
 		or not isInteger(group.LobbyRevision) or group.LobbyRevision < 1
+		or not isInteger(group.GroupRevision) or group.GroupRevision < 1
+		or not isInteger(group.GroupGeneration) or group.GroupGeneration < 1
+		or (group.GroupKind ~= "Party" and group.GroupKind ~= "Solo")
+		or (group.RoleEligibility ~= "SurvivorOnly" and group.RoleEligibility ~= "ControllerOrSurvivor")
 		or not validId(group.MapId, 64) or not MapCatalog.IsKnown(group.MapId)
 		or not isInteger(group.SourcePlaceId) or group.SourcePlaceId <= 0
 		or not validId(group.SourceJobId)
@@ -70,8 +74,16 @@ local function copyGroup(group: any)
 	end
 	local members = copyMembers(group.Members)
 	if members == nil then return nil end
+	if (group.GroupKind == "Party" and (#members < 2 or #members > 3 or group.RoleEligibility ~= "SurvivorOnly"))
+		or (group.GroupKind == "Solo" and (#members ~= 1 or group.RoleEligibility ~= "ControllerOrSurvivor")) then
+		return nil
+	end
 	return {
 		GroupId = group.GroupId,
+		GroupKind = group.GroupKind,
+		GroupGeneration = group.GroupGeneration,
+		GroupRevision = group.GroupRevision,
+		RoleEligibility = group.RoleEligibility,
 		LobbyId = group.LobbyId,
 		LobbyRevision = group.LobbyRevision,
 		MapId = group.MapId,
@@ -248,6 +260,10 @@ function Repository:EnqueueGroup(groupInput: any)
 		for _, existing in ipairs(state.Groups) do
 			if existing.GroupId == proposed.GroupId then
 				accepted = existing.LobbyId == proposed.LobbyId
+					and existing.GroupKind == proposed.GroupKind
+					and existing.GroupGeneration == proposed.GroupGeneration
+					and existing.GroupRevision == proposed.GroupRevision
+					and existing.RoleEligibility == proposed.RoleEligibility
 					and existing.LobbyRevision == proposed.LobbyRevision
 					and existing.MapId == proposed.MapId
 					and existing.SourcePlaceId == proposed.SourcePlaceId
@@ -479,8 +495,13 @@ end
 function Repository:AcknowledgeGroupLock(workerId: string, fence: number, reservationId: string, groupId: string, lock: any)
 	if not validId(workerId) or not validId(reservationId) or not validId(groupId)
 		or typeof(lock) ~= "table" or not validId(lock.SourceJobId)
-		or not validId(lock.StartToken) or not isInteger(lock.LockedRevision)
-		or lock.LockedRevision < 1 then return false, "InvalidGroupLockAck" end
+		or not validId(lock.StartToken)
+		or not isInteger(lock.LockedLobbyRevision) or lock.LockedLobbyRevision < 1
+		or not isInteger(lock.ExpectedGroupRevision) or lock.ExpectedGroupRevision < 1
+		or not isInteger(lock.LockedGroupRevision) or lock.LockedGroupRevision < 1
+		or not isInteger(lock.GroupGeneration) or lock.GroupGeneration < 1 then
+		return false, "InvalidGroupLockAck"
+	end
 	local acknowledged = false
 	local result, reason = self:_update(function(previous, now)
 		acknowledged = false
@@ -492,14 +513,21 @@ function Repository:AcknowledgeGroupLock(workerId: string, fence: number, reserv
 		local expected = nil
 		for _, group in ipairs(reservation.SelectedGroups) do if group.GroupId == groupId then expected = group break end end
 		if expected == nil or expected.SourceJobId ~= lock.SourceJobId
+			or lock.SourceJobId ~= expected.SourceJobId
 			or not isInteger(lock.ExpectedLobbyRevision)
 			or lock.ExpectedLobbyRevision ~= expected.LobbyRevision
-			or lock.LockedRevision <= expected.LobbyRevision
+			or lock.LockedLobbyRevision < expected.LobbyRevision
+			or lock.ExpectedGroupRevision ~= expected.GroupRevision
+			or lock.LockedGroupRevision <= expected.GroupRevision
+			or lock.GroupGeneration ~= expected.GroupGeneration
 			or not copyMembers(lock.Members)
 			or not sameMembers(expected.Members, lock.Members) then return state end
 		local existing = reservation.LockAcks[groupId]
 		if existing ~= nil then
-			acknowledged = existing.StartToken == lock.StartToken and existing.LockedRevision == lock.LockedRevision
+			acknowledged = existing.StartToken == lock.StartToken
+				and existing.LockedGroupRevision == lock.LockedGroupRevision
+				and existing.LockedLobbyRevision == lock.LockedLobbyRevision
+				and existing.GroupGeneration == lock.GroupGeneration
 			return state
 		end
 		reservation.LockAcks[groupId] = {
@@ -507,7 +535,10 @@ function Repository:AcknowledgeGroupLock(workerId: string, fence: number, reserv
 			SourceJobId = lock.SourceJobId,
 			StartToken = lock.StartToken,
 			ExpectedLobbyRevision = lock.ExpectedLobbyRevision,
-			LockedRevision = lock.LockedRevision,
+			LockedLobbyRevision = lock.LockedLobbyRevision,
+			ExpectedGroupRevision = lock.ExpectedGroupRevision,
+			LockedGroupRevision = lock.LockedGroupRevision,
+			GroupGeneration = lock.GroupGeneration,
 			Members = cloneMembers(lock.Members),
 			AcknowledgedAt = now,
 		}
@@ -547,6 +578,9 @@ function Repository:CommitReservation(workerId: string, fence: number, reservati
 				if expected[member.UserId] ~= nil then return state end
 				expected[member.UserId] = {
 					GroupId = group.GroupId,
+					GroupKind = group.GroupKind,
+					GroupGeneration = group.GroupGeneration,
+					RoleEligibility = group.RoleEligibility,
 					JoinOrder = member.JoinOrder,
 					JoinedAt = member.JoinedAt,
 				}
@@ -557,11 +591,17 @@ function Repository:CommitReservation(workerId: string, fence: number, reservati
 			if typeof(entry) ~= "table" or not isInteger(entry.UserId) then return state end
 			local expectedMember = expected[entry.UserId]
 			if seen[entry.UserId] or expectedMember == nil or entry.GroupId ~= expectedMember.GroupId
+				or entry.GroupKind ~= expectedMember.GroupKind
+				or entry.GroupGeneration ~= expectedMember.GroupGeneration
+				or entry.RoleEligibility ~= expectedMember.RoleEligibility
 				or entry.JoinOrder ~= expectedMember.JoinOrder or entry.JoinedAt ~= expectedMember.JoinedAt then return state end
 			seen[entry.UserId] = true
 			table.insert(roster, {
 				UserId = entry.UserId,
 				GroupId = entry.GroupId,
+				GroupKind = entry.GroupKind,
+				GroupGeneration = entry.GroupGeneration,
+				RoleEligibility = entry.RoleEligibility,
 				JoinOrder = entry.JoinOrder,
 				JoinedAt = entry.JoinedAt,
 			})
@@ -570,10 +610,17 @@ function Repository:CommitReservation(workerId: string, fence: number, reservati
 		for _ in pairs(expected) do expectedCount += 1 end
 		if #roster ~= expectedCount
 			or #roster < self._config.MinimumPlayers or #roster > self._config.MaximumPlayers then return state end
+		local hasControllerCandidate = false
 		for _, group in ipairs(reservation.SelectedGroups) do
+			if group.RoleEligibility == "ControllerOrSurvivor" then hasControllerCandidate = true end
 			local ack = reservation.LockAcks[group.GroupId]
-			if ack.SourceJobId ~= group.SourceJobId or not sameMembers(ack.Members, group.Members) then return state end
+			if ack.SourceJobId ~= group.SourceJobId
+				or ack.GroupGeneration ~= group.GroupGeneration
+				or ack.LockedGroupRevision <= group.GroupRevision
+				or ack.LockedLobbyRevision < group.LobbyRevision
+				or not sameMembers(ack.Members, group.Members) then return state end
 		end
+		if not hasControllerCandidate then return state end
 		if #state.DispatchOutbox + #reservation.SelectedGroups > MAX_OUTBOX then return state end
 		reservation.Roster = roster
 		reservation.State = "Committed"
@@ -590,7 +637,11 @@ function Repository:CommitReservation(workerId: string, fence: number, reservati
 				SourcePlaceId = group.SourcePlaceId,
 				SourceJobId = group.SourceJobId,
 				StartToken = ack.StartToken,
-				LockedRevision = ack.LockedRevision,
+				LockedLobbyRevision = ack.LockedLobbyRevision,
+				LockedGroupRevision = ack.LockedGroupRevision,
+				GroupGeneration = group.GroupGeneration,
+				GroupKind = group.GroupKind,
+				RoleEligibility = group.RoleEligibility,
 				MapId = reservation.MapId,
 				State = "Pending",
 				Attempts = 0,
@@ -632,6 +683,8 @@ function Repository:AbortReservation(workerId: string, fence: number, reservatio
 				LobbyId = group.LobbyId,
 				SourceJobId = group.SourceJobId,
 				ExpectedLobbyRevision = group.LobbyRevision,
+				ExpectedGroupRevision = group.GroupRevision,
+				GroupGeneration = group.GroupGeneration,
 				StartToken = if ack ~= nil then ack.StartToken else nil,
 				State = "Pending",
 				CreatedAt = now,
@@ -750,10 +803,14 @@ function Repository:GetPendingUnlocks()
 	return pending, nil
 end
 
-function Repository:AcknowledgeUnlock(sourceJobId: string, unlockId: string, startToken: string, unlockedRevision: number, shouldRequeue: boolean)
+function Repository:AcknowledgeUnlock(sourceJobId: string, unlockId: string, startToken: string,
+	unlockedLobbyRevision: number, unlockedGroupRevision: number, unlockedGroupGeneration: number, shouldRequeue: boolean)
 	if not validId(sourceJobId) or not validId(unlockId)
 		or (startToken ~= "" and not validId(startToken))
-		or not isInteger(unlockedRevision) or unlockedRevision < 1 or typeof(shouldRequeue) ~= "boolean" then
+		or not isInteger(unlockedLobbyRevision) or unlockedLobbyRevision < 1
+		or not isInteger(unlockedGroupRevision) or unlockedGroupRevision < 1
+		or not isInteger(unlockedGroupGeneration) or unlockedGroupGeneration < 1
+		or typeof(shouldRequeue) ~= "boolean" then
 		return false, "InvalidUnlockAcknowledgement"
 	end
 	local acked = false
@@ -764,25 +821,38 @@ function Repository:AcknowledgeUnlock(sourceJobId: string, unlockId: string, sta
 			if item.UnlockId == unlockId then
 				if item.SourceJobId == sourceJobId
 					and (item.StartToken == nil or item.StartToken == startToken)
-					and unlockedRevision >= (item.ExpectedLobbyRevision or 0) then
+					and unlockedLobbyRevision >= (item.ExpectedLobbyRevision or 0)
+					and unlockedGroupRevision >= (item.ExpectedGroupRevision or 0)
+					and unlockedGroupGeneration >= (item.GroupGeneration or 0)
+					and (not shouldRequeue or unlockedGroupGeneration == item.GroupGeneration) then
 					if item.State == "Completed" then
-						acked = item.UnlockedRevision == unlockedRevision
+						acked = item.UnlockedLobbyRevision == unlockedLobbyRevision
+							and item.UnlockedGroupRevision == unlockedGroupRevision
+							and item.UnlockedGroupGeneration == unlockedGroupGeneration
+							and item.ShouldRequeue == shouldRequeue
 						return state
 					end
 					item.State = "Completed"
 					item.CompletedAt = now
-					item.UnlockedRevision = unlockedRevision
+					item.UnlockedLobbyRevision = unlockedLobbyRevision
+					item.UnlockedGroupRevision = unlockedGroupRevision
+					item.UnlockedGroupGeneration = unlockedGroupGeneration
+					item.ShouldRequeue = shouldRequeue
 					local reservation = state.Reservations[item.ReservationId]
 					if reservation ~= nil then
 						if shouldRequeue then
 							for _, selectedGroup in ipairs(reservation.SelectedGroups) do
 								if selectedGroup.GroupId == item.GroupId and selectedGroup.SourceJobId == sourceJobId then
 									local restored = cloneGroup(selectedGroup)
-									restored.LobbyRevision = unlockedRevision
+									restored.LobbyRevision = unlockedLobbyRevision
+									restored.GroupRevision = unlockedGroupRevision
+									restored.GroupGeneration = unlockedGroupGeneration
 									local alreadyRestored = false
 									for _, queued in ipairs(state.Groups) do
 										if queued.GroupId == restored.GroupId then
-											queued.LobbyRevision = unlockedRevision
+											queued.LobbyRevision = unlockedLobbyRevision
+											queued.GroupRevision = unlockedGroupRevision
+											queued.GroupGeneration = unlockedGroupGeneration
 											alreadyRestored = true
 											break
 										end
