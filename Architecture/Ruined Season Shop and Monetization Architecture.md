@@ -1,0 +1,217 @@
+# Ruined Season — Shop, Catalog and Monetization Architecture
+
+**Project:** Project 001 — Ruined Season  
+**Document ID:** RS-SHOP-ARCH-001  
+**Version:** 1.0  
+**Date:** 2026-12-27  
+**Status:** Proposed architecture / implementation handoff; source changes and runtime verification outstanding  
+**Authority:** Obsidian vault is canonical. This document supplements OD-067 and the V1 completion/monetization architecture.  
+**Related:** [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Experience Design]], [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Catalog Proposal]], [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]]
+
+## 1. Objective
+
+Connect a real, player-facing lobby shop to a durable and auditable item catalog, player inventory, platform purchases, entitlements, receipt recovery and cosmetic equip validation.
+
+A shop is complete only when the entire transaction is correct:
+
+`Catalogued → Discovered → Previewed → Prompted → PlatformConfirmed → ServerValidated → DurablyGranted → Owned → Equipped`
+
+A UI prompt or platform callback alone is not proof of durable ownership.
+
+## 2. Verified current source baseline
+
+The inspected main-branch source contains:
+- `MonetizationService.lua`: one ProcessReceipt owner, developer-product catalog validation, profile-session wait, PlayerDataService grant call, and server-side gamepass ownership checks.
+- `MonetizationCatalog.lua`: intentionally empty `DeveloperProducts` and `GamePasses` tables.
+- `PlayerDataService.lua`: versioned profiles, Currency, Experience, OwnedCosmetics, EquippedCosmetics, RewardTransactions and Receipts, plus profile session leases.
+- Lobby and MatchPlace bootstraps that construct monetization services.
+
+The source does **not** establish that a player-facing shop, client inventory, product UI, cosmetic equip UI, real product IDs, final prices, approved grants or purchase support operations exist. Research/61 and Research/72 identify receipt-concurrency and durable grant-definition/versioning gaps. Research/65 describes the wider profile lease-fencing and ordered-persistence work; do not assume those designs are implemented merely because they are documented.
+
+## 3. V1 product philosophy
+
+V1 should sell optional identity and expression only:
+- Survivor appearance cosmetics.
+- Cosmetic variants for Warden, Bellman, Breaker, Tempest and Wildfire.
+- Emotes and lobby gestures.
+- Profile banners, titles and frames.
+- Fixed-content cosmetic bundles.
+
+Explicitly excluded from V1:
+- Damage, health, speed, stealth, detection, objective speed, hazard strength, cooldown, resource capacity or other match-power upgrades.
+- Paid extra lives, revives, escape priority, required tools, objective shortcuts or map access.
+- Paid randomized items, loot boxes, paid wheels, mystery packs, paid odds modifiers or randomized paid bundles.
+- Premium currency and currency packs until a separate economy decision, earn/spend rules, sink/source analysis and policy review are approved.
+- Subscriptions and recurring benefit promises.
+- Trading/gifting of paid items until regional pricing, policy eligibility, fraud and support are designed.
+
+## 4. Roblox commerce mapping (conditional on Roblox remaining the target)
+
+The repository and source use Roblox/Luau/Creator Hub concepts. Treat this mapping as platform-specific and recheck the current platform documentation before release.
+
+- **Passes:** candidate for permanent one-time cosmetic entitlements and fixed permanent bundles. The server catalog maps pass ID to a stable entitlement definition. Ownership is verified server-side.
+- **Developer Products:** repeatable purchases only. V1 does not require them unless a later approved repeatable, non-power product exists. A permanent cosmetic must not be exposed as a repeatable product that lets an already-owning player pay again accidentally.
+- **Creator Hub Shop:** configure only approved products and categories. A custom in-experience shop remains necessary for the designed Junction experience and safe inventory/preview/equip flows.
+- **Dynamic/managed pricing:** never hard-code displayed Robux prices. Resolve current product information at runtime and display the price returned for the player. Recheck pricing API behavior and regional pricing before release.
+- **Randomized items:** excluded. If ever proposed, it requires separate policy, eligibility, exact numerical odds and per-user restrictions before any implementation.
+
+Official platform references:
+- Monetization overview: https://create.roblox.com/docs/monetize-experiences
+- Passes: https://create.roblox.com/docs/production/monetization/passes
+- Developer Products: https://create.roblox.com/docs/production/monetization/developer-products
+- Shop: https://create.roblox.com/docs/production/monetization/shop
+- Managed pricing: https://create.roblox.com/docs/production/monetization/regional-pricing
+- Paid random items policy: https://create.roblox.com/docs/production/monetization/paid-random-items
+
+## 5. Logical ownership boundaries
+
+| Component | Owns | Must not own |
+|---|---|---|
+| MonetizationCatalog | Immutable, versioned product ID → grant definition mapping | Player inventory mutation |
+| CosmeticCatalog (new logical catalog) | Stable CosmeticId, asset references, compatibility, slot, presentation metadata, acquisition routes, status/version | Purchase receipts or player ownership |
+| ShopQueryService (new logical boundary) | Safe catalog filtering, current price lookup, ownership-aware presentation payload | Durable grant authority |
+| MonetizationService | Single receipt callback, pass ownership verification, platform purchase validation | Client UI state or private profile access outside public PlayerDataService APIs |
+| PlayerDataService | Durable profile, ownership, equip state, receipt/transaction ledger | Pricing, UI, platform prompts |
+| CosmeticInventoryService (new logical boundary) | Equip/unequip validation against owned catalog items and role/context compatibility | Purchase authority or arbitrary profile writes |
+| Analytics adapter | Privacy-safe shop funnel and lifecycle events | Transactional ownership, currency or receipt state |
+| Client Shop UI | Browse, preview, prompt, render server snapshots | Declaring purchase success, price, ownership or entitlement |
+
+The final source design may combine small logical boundaries into existing modules, but it must not create multiple authorities for the same state.
+
+## 6. Canonical data contracts
+
+### 6.1 CosmeticDefinition
+
+Required fields:
+- `CosmeticId`: stable immutable identifier.
+- `CatalogVersion`.
+- `DisplayNameKey` and `DescriptionKey`.
+- `Category`: Survivor, Threat, Emote, Profile, Bundle.
+- `Compatibility`: Survivor, one named ThreatId, Lobby, Profile, or explicitly enumerated contexts.
+- `AssetKey` / approved asset reference.
+- `EquipSlot` where applicable.
+- `AcquisitionType`: Earned, Pass, DeveloperProduct (only if approved), or Unavailable.
+- `ProductId` only for an approved platform SKU.
+- `Status`: Draft, Active, Retired, RecoveryOnly.
+- `ContentVersion` and approval/provenance metadata.
+
+Display names and prices are not stable identity. CosmeticId never changes when text or price changes.
+
+### 6.2 ProductDefinition
+
+Required fields:
+- Platform product ID.
+- Product type (Pass or DeveloperProduct).
+- Stable ProductKey.
+- CatalogVersion.
+- GrantDefinitionVersion.
+- Immutable grant payload or payload fingerprint.
+- Status (Draft, Active, Retired, RecoveryOnly).
+- Grant type and exact CosmeticIds/entitlements.
+- Purchase support/refund/revocation policy reference.
+
+Never reinterpret an old receipt using a changed grant definition. A retired product may remain RecoveryOnly for resolving old receipts without appearing for sale.
+
+### 6.3 Public shop snapshot
+
+Only safe fields:
+- CatalogVersion.
+- Product/Cosmetic stable IDs and display metadata.
+- Category, compatibility and preview reference.
+- Current platform price and currency label where available.
+- Acquisition route and availability.
+- Player's own ownership/equip state.
+- Bundle contents.
+- Pagination/filter state if required.
+
+Never send PurchaseId, receipt payload, DataStore profile, session lease, reserved server data, internal product grant payload or another player's purchase history.
+
+## 7. Purchase and grant lifecycle
+
+1. Client requests a catalog snapshot or item detail by stable ID.
+2. Server returns only active and player-eligible items, current ownership and platform-derived price data.
+3. Client opens the platform-native purchase prompt for the server-approved ProductId.
+4. Client prompt completion is presentation only. It does not grant an item.
+5. Platform invokes the server receipt path for Developer Products; server validates PlayerId, ProductId and PurchaseId.
+6. Server resolves the product against the active or recovery catalog and waits for the authoritative profile session.
+7. PlayerDataService commits the grant and PurchaseId idempotency record atomically under the current fenced profile lease.
+8. Only after durable success does the receipt owner acknowledge the purchase.
+9. Client refreshes the safe ownership snapshot and shows success only after durable ownership is visible.
+10. Failed/uncertain writes remain pending and retryable. Never compensate with an untracked second grant.
+
+For passes, server verifies ownership with the platform API and maps the owned pass to a versioned entitlement. A client assertion is never sufficient.
+
+## 8. Required integrity upgrades before live sale
+
+The current source re-audits identify these blockers. Resolve them before configuring real products:
+- Durable receipt tombstones must include ProductId, CatalogVersion, GrantDefinitionVersion and canonical grant-payload fingerprint.
+- Same PurchaseId with different ProductId or incompatible payload is a conflict/incident, never a second grant.
+- Concurrent callbacks across servers must be fenced and serialized by durable profile ownership; process-local locks are insufficient.
+- Profile acquisition must have a fencing token / generation so stale server sessions cannot write after losing ownership.
+- All profile mutations must use an ordered per-user mutation path; receipt, reward, equip and progression updates cannot race through independent snapshots.
+- Unknown-write outcomes must be reconciled by rereading durable state before retrying.
+- Receipt tombstone retention must cover the approved replay/dispute horizon; do not prune unresolved or replayable IDs.
+- Shutdown must drain/resolve receipt work without acknowledging an uncommitted grant.
+- Purchase support needs safe lookup by correlation/PurchaseId with no disclosure of private profile data.
+- Refund, chargeback, moderation revocation and entitlement revalidation policy must be explicit.
+
+Research/61, Research/65 and Research/72 are the detailed source-of-truth engineering references in the game repository; reconcile exact contracts before changing source.
+
+## 9. Inventory and equip rules
+
+- OwnedCosmetics is the durable set of CosmeticIds.
+- EquippedCosmetics maps approved equip slots/context to owned CosmeticIds.
+- Server validates the item is active or still usable, owned, compatible with the selected role/character/context, and valid for the slot.
+- A player cannot equip a Threat cosmetic as a Survivor item or equip two mutually exclusive items into one slot.
+- A retired cosmetic remains owned and usable unless policy requires a documented revocation.
+- Preview never changes the durable profile.
+- Equipping is not a purchase and must not call ProcessReceipt.
+- Cosmetic application must not alter hitboxes, movement, visibility, sound footprint, animation timing, telegraph readability, collision, gameplay tags or network authority.
+
+## 10. Catalog versioning and rollout
+
+- Every release pins an explicit CatalogVersion and GrantDefinitionVersion.
+- Product IDs are never invented or copied from competitor examples.
+- Do not add an active MonetizationCatalog entry until a real published platform ID, approved contents, ownership model and support policy exist.
+- Catalog rollout is staged: Draft → Internal/QA → Active → Retired → RecoveryOnly.
+- Kill switch may stop new purchase prompts, but must not disable receipt resolution, grant recovery or entitlement verification.
+- Existing owned cosmetics remain available during shop outage.
+- Roll back presentation/catalog exposure without deleting receipt recovery definitions.
+
+## 11. Analytics and support
+
+Reuse the existing MonetizationLifecycle family where compatible:
+- ShopViewed, PromptOpened, PromptCancelled, ReceiptPending, ReceiptApplied, ReceiptConflict, EntitlementChecked.
+- Add ProductCategory and CatalogVersion as bounded fields.
+- Analytics is not a financial ledger or source of ownership.
+- Do not log raw receipt payloads, full profile snapshots, session tokens or unnecessary personal data.
+- Support workflow distinguishes unknown SKU, pending receipt, duplicate delivery, conflicting receipt, profile lease loss, durable grant failure, pass ownership unavailable, refund/revocation and retired SKU.
+
+## 12. Release gates
+
+### Design
+- [ ] Owner approves commercial scope, shop experience and catalog categories.
+- [ ] Each SKU has stable ID, exact contents, compatibility and acquisition path.
+- [ ] Price and support/refund policy are approved.
+- [ ] No paid gameplay advantage or paid random reward.
+
+### Source
+- [ ] Product catalog is real-ID-backed and versioned.
+- [ ] Receipt fingerprint and catalog/grant version are durable.
+- [ ] Profile fencing and ordered mutation path are implemented.
+- [ ] Duplicate/concurrent receipt handling is idempotent across servers.
+- [ ] Inventory equip validation is server-authoritative.
+- [ ] Client shop UI only renders safe server snapshots.
+- [ ] Dynamic price display matches platform prompt.
+
+### Verification
+- [ ] Studio purchase sandbox covers success, cancel, duplicate, concurrent callback, player leave, profile timeout, DataStore failure and retry.
+- [ ] Pass entitlement checks cover ownership, non-ownership and API unavailable.
+- [ ] Catalog migration and retired-product recovery are tested.
+- [ ] Purchase cannot grant twice.
+- [ ] Shop remains usable on touch/gamepad/keyboard and at full lobby occupancy.
+- [ ] Live product IDs and prices are verified in Creator Hub before publication.
+
+## 13. Explicit status
+
+This document defines the architecture target. The current source has monetization primitives but an empty product catalog, no completed player-facing shop, and unresolved receipt/profile integrity work. No real SKU, price, product ID, purchase test, or live transaction is claimed.
