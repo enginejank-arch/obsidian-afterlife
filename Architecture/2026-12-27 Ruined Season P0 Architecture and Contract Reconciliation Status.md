@@ -43,7 +43,7 @@ Approval of policy boundaries does not automatically approve every proposed meth
 
 ### P0-A — initial transfer persistence and recovery
 
-- Current MatchBackend source still directly opens `AFTERLIFE_MatchTransfers_v1` and performs DataStore reads/writes itself; a separate MatchRecordRepository implementation is not present in the runtime source tree.
+- Phase A extraction is now partially implemented: MatchRecordRepository owns the legacy store/key, GetAsync/UpdateAsync calls and same-LobbyId in-process FIFO; MatchBackend receives it through injection and no longer performs direct DataStore calls. MatchBackend still defines transform callbacks, and ordered retry, revision checks, unknown-write recovery and exact attempt correlation remain open.
 - MatchCoordinator currently calls RetryFailedPlayers for aggregate `Launched` and `Pending` states. OD-006 requires definitive failure evidence for the exact current per-player attempt; aggregate Pending/LaunchUnknown is insufficient.
 - Exact public return tuples, durable launch-claim ownership, process-restart reconciliation, Partial/LaunchUnknown/FailedAll mapping and terminal per-player recovery still need contract-to-contract reconciliation.
 - Phase A must preserve the existing store/key/schema and avoid dual writers. Phase B attempt-history migration remains separately deferred.
@@ -107,3 +107,10 @@ The canonical vault source now implements the approved 1 Survivor + 1 human-cont
 The 10-player preferred size and 12-player maximum remain provisional technical values, not approved population policy. Exact maximum, role ratio, additional human-controller policy and scaling curve remain TBD under OD-060.
 
 This is a source-level change only. No Luau parsing, automated test, Roblox Studio execution, live teleport/DataStore test or playtest was run. The 1+1 floor is not certified end-to-end until MatchPlace composition, map/controller support, and complete arrival/readiness flow are implemented and verified.
+
+
+## P0-A source implementation update — 27 December 2026
+
+The canonical source now contains MatchRecordRepository. WaitingRoomBootstrap and MatchPlaceBootstrap each construct it and inject it into MatchBackend. The repository preserves `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>` and the existing record shape. MatchBackend delegates durable reads/writes and no longer constructs the store/key or calls DataStoreService directly.
+
+The repository serializes reads/writes by LobbyId within each process. This is a Phase A adapter, not full P0-A closure: transform callbacks remain in MatchBackend; ordered retry, stable revision checks, exact attempt-scoped TeleportInitFailed correlation, LaunchUnknown recovery, Partial/FailedAll mapping and process-restart reconciliation remain open. No tests or live platform verification were run.
