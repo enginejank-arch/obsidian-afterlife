@@ -138,4 +138,4 @@ This batch adds reusable asset families and production briefs. It does not intro
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 007]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 008]]
 - [[Products/Ruined Season Visual and Audio Product Specifications]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
