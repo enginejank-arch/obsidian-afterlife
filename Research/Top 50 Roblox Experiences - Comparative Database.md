@@ -309,13 +309,13 @@ This is the first five-title evidence pass. It supplements the high-level 50-tit
 | Forsaken | Official page updated Dec 25; 6.0B+ visits; 1-vs-all survivor/killer loop | Secondary Dec 26 tracker: 14 passes, 1,686 Robux total; emotes, skins, VIP XP boost | BEGOBLOX Dec 24/25 update videos; TikTok event/skin samples | Shop and creator analytics are secondary samples |
 | Dandy's World | Official page updated Dec 24, v1.1.13; 8.3B+ visits; weekly quests and seasonal floors | Secondary Dec 13 tracker: 7 passes, 47 products; cosmetics, event currencies and consumables | Official Dec 11 devlog: 1.07M views; KGG WRLD and TikTok examples | Shop is a dated third-party snapshot; active count varies by retrieval |
 
-See source Research/73 for per-title URLs, dates, confidence labels and AFTERLIFE design implications. Public visits, favorites, active users and video views are not private retention or revenue.
+See source Research/73 for per-title URLs, dates, confidence labels and Ruined Season design implications. Public visits, favorites, active users and video views are not private retention or revenue.
 
 ## Batch 1 maintenance notes
 
 - Official game page active-user counts vary between retrievals; preserve ranges/snapshot timestamps rather than treating them as stable.
 - The Roblox game-page Store tab is JavaScript-driven and not fully captured in the text-only page snapshot. Secondary store trackers are clearly marked.
-- Shop price snapshots are date- and region-sensitive; never copy competitor prices into AFTERLIFE without independent pricing research.
+- Shop price snapshots are date- and region-sensitive; never copy competitor prices into Ruined Season without independent pricing research.
 - No private D1/D7/D30, payer conversion, ARPPU or revenue is inferred.
 
 
@@ -338,7 +338,7 @@ See source Research/74 for per-title URLs, evidence dates, confidence labels and
 ## Batch 2 maintenance notes
 
 - Natural Disaster Survival pass snapshot is older than the other titles; recheck current catalog.
-- Piggy and Survive the Killer shop snapshots show paid role/progression/movement advantages; AFTERLIFE explicitly rejects copying those patterns.
+- Piggy and Survive the Killer shop snapshots show paid role/progression/movement advantages; Ruined Season explicitly rejects copying those patterns.
 - Evade's official description separates cosmetic event battle-pass items from temporary in-match boosts and a Robux-linked gifting meter. Do not conflate those systems.
 - The Mimic and Survive the Killer creator audit remains incomplete.
 - The total title-level audit now covers 10 of 50; 40 remain.
@@ -432,7 +432,7 @@ See source Research/77 for per-title URLs, event evidence, shop examples, creato
 | 29 | Tower Defense Simulator | Official page v2.25.0; 5.2B visits; 28K–50K active snapshots; Christmas Incident | Secondary Dec 26: 24 passes on sale, 17 towers; most towers have free unlock routes, some seasonal Robux-only | Official trailer Dec 21: 191.3K; SebasDark25 Dec 25: 68.3K; ZowserTDS Dec 25: 21.4K | Price optimization and moving CCU |
 | 30 | Pet Simulator 99 | Official BIG Games updates 105–107 Dec 5/12/19; 2.8B visits, ~76K active | Secondary Dec 21: 13 passes on sale, 175–3,250 Robux; odds/drop/automation/capacity advantages | Nightfoxx Dec 19 stream ~66K; Sashamingon Dec 12 stream | Full paid prompt inventory not captured |
 
-See source Research/78 for per-title sources, update dates, pass details, creator samples and AFTERLIFE design implications.
+See source Research/78 for per-title sources, update dates, pass details, creator samples and Ruined Season design implications.
 
 ## Batch 6 maintenance notes
 
@@ -484,7 +484,7 @@ Forsaken (rank 36) was previously audited in Research/73 and is cross-referenced
 | 40 | Steal An Egg | Official page updated Dec 25; 14B visits; ~878K–1.1M active snapshots; Update 19 Christmas event | 2 passes: X2 Money 299, X2 Growth Speed 467; 154 products; four bundles total 8,496 Robux unlock Divine Krampus | SkellyPlays Dec 26: 122K; Numerous Dec 25: 17.6K; ShuRoxen Dec 25: 3K | Active count volatile; bundle details secondary |
 | 36 | Forsaken | Official page Dec 25 snapshot; asymmetric 1-vs-all loop | Secondary Dec 26: 14 passes; see Research/73 | BEGOBLOX Dec 24/25 | Reused from Research/73 |
 
-See source Research/80 for per-title sources, event dates, pass details, creator samples and AFTERLIFE implications.
+See source Research/80 for per-title sources, event dates, pass details, creator samples and Ruined Season implications.
 
 ## Batch 8 maintenance notes
 
@@ -516,7 +516,7 @@ See source Research/81 for per-title sources, update dates, shop examples, creat
 - Murderers VS Sheriffs pass catalog snapshots conflict; record dates and recheck the live purchase prompt.
 - Hypershot has a large Developer Product catalog and region-specific case restriction notice; do not assume identical offers in every country.
 - Speed Run 4's paid flight/coils/levelpacks may undermine intended skill progression.
-- Restaurant Tycoon 2's save-recovery improvements are a useful reliability pattern for AFTERLIFE.
+- Restaurant Tycoon 2's save-recovery improvements are a useful reliability pattern for Ruined Season.
 - Public activity and creator views are snapshots, not private retention or revenue.
 
 
@@ -534,7 +534,7 @@ Survive the Killer (rank 50) was previously audited in Research/74 and is cross-
 | 49 | Epic Minigames | Official metadata 2.3B visits, ~1K–2K active, Dec 22–24 update; 141 minigames, 12 daily letters | Secondary Dec 20: 10 passes, 99–899 Robux; 75 products; coins/controller chance/rewards | Insightspeep Dec 23: 2.1K | Roblox page endpoint returned unavailable on one retrieval |
 | 50 | Survive the Killer | Official page Dec 26 snapshot; asymmetric survivor/killer rescue loop | Secondary Dec 13: 4 passes, 31 products | See Research/74 | Reused from Research/74 |
 
-See source Research/82 for per-title URLs, event dates, pass details, creator evidence and AFTERLIFE implications.
+See source Research/82 for per-title URLs, event dates, pass details, creator evidence and Ruined Season implications.
 
 ## Batch 10 maintenance notes
 
