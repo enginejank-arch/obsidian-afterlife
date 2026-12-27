@@ -39,14 +39,14 @@ Required top-level fields:
 | MapId | Authoritative map selection |
 | MaximumPlayers | Validated configured ceiling at allocation time |
 | RosterUserIds | Sorted, unique complete roster |
-| Roster | UserId-to-GroupId mapping |
+| Roster | UserId-to-GroupId mapping plus source JoinOrder and JoinedAt |
 | Groups | Complete source group records |
 | Players | Per-player transfer state keyed by string UserId |
 | State | Prepared / Dispatching / Partial / LaunchUnknown / Completed / RecoveryRequired / Cancelled |
 | RecordRevision | Monotonic revision |
 | CreatedAt / UpdatedAt | Unix timestamps |
 
-Each group stores GroupId, LobbyId, LobbyRevision, StartToken, SourceJobId, SourcePlaceId, complete UserIds, group state, LaunchAttemptId and UpdatedAt.
+Each group stores GroupId, LobbyId, LobbyRevision, StartToken, SourceJobId, SourcePlaceId, complete UserIds, exact ready Members (UserId, JoinOrder, JoinedAt), group state, LaunchAttemptId and UpdatedAt.
 
 Each player stores UserId, GroupId, state, PlayerTransferAttemptId, RetryAttempts and ArrivalAt.
 
@@ -70,7 +70,7 @@ Each player stores UserId, GroupId, state, PlayerTransferAttemptId, RetryAttempt
 
 - `Create(input) -> success, record, reason`
 - `Validate(record, expectedMatchId?, expectedPrivateServerId?) -> valid, reason`
-- `ClaimGroup(record, groupId, sourceJobId, launchAttemptId, now)`
+- `ClaimGroup(record, groupId, sourceJobId, launchAttemptId, transferAttemptIds, now)`
 - `MarkGroupLaunched(record, groupId, launchAttemptId, transferAttemptIds, now)`
 - `MarkLaunchUnknown(record, groupId, launchAttemptId, now)`
 - `RecordArrival(record, matchId, groupId, userId, privateServerId, transferAttemptId, now)`
@@ -138,12 +138,12 @@ No V2 source server may launch a group until the complete M_ record is durably p
 - [x] Additive M_ repository key namespace authored in the existing sole repository.
 - [x] Pure V2 schema/validation/transition module authored.
 - [x] API contract and ownership boundary documented.
-- [ ] MatchBackend composite facade methods.
+- [x] MatchBackend V2 prepare/claim/launch-state/arrival/failure/read facade methods authored.
 - [ ] Durable global queue/allocation repository and outbox.
 - [ ] Cross-server source-server dispatch and reservation protocol.
-- [ ] Per-group TeleportAsync and exact per-player attempt correlation.
-- [ ] Composite MatchArrivalService admission.
+- [x] Per-source-group TeleportAsync dispatch method authored; not yet called by queue orchestration.
+- [x] Composite MatchArrivalService admission path authored; not runtime-tested.
 - [ ] MatchPlace gameplay runtime composition and role assignment.
 - [ ] Automated tests, parser/type validation and live platform verification.
 
-**Truth label:** V2 persistence access and pure schema source exist; no end-to-end composite matchmaking is operational or verified.
+**Truth label:** V2 repository, pure schema, MatchBackend composite facade, source-group dispatch method and arrival branch are source-present. Queue allocation/dispatch orchestration, MatchPlace runtime composition and verification remain incomplete; no end-to-end composite matchmaking is operational or verified.
