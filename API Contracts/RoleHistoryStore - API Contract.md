@@ -102,6 +102,10 @@ Current source retries up to three times with fixed waits. RoleService retries s
 - nil, StoreUnavailable
 
 ### ClearMatchSelection(matchId)
+
+Removes or terminalizes the per-match selection record according to the approved tombstone-retention policy. Current source uses RemoveAsync; the P2 replay/tombstone risk is documented in the source crosswalk.
+
+### Destroy()
 - true, nil
 - false, InvalidMatchId
 - false, PersistencePending
