@@ -184,7 +184,7 @@ No implementation or tests were performed.
 
 ## Source reconciliation addendum — 2026-12-26 (P0-J)
 
-The current source stores vote state by LobbyId only and has no VoteId/VoteRevision. WaitingRoomServer's delayed callback later calls FinalizeVote(LobbyId), so an old callback can finalize a replacement vote. Zero eligible votes finalizes with SelectedMapId=nil, leaving no guaranteed lobby MapId.
+The current source stores vote state by LobbyId only and has no VoteId/VoteRevision. WaitingRoomServer's delayed callback later calls FinalizeVote(LobbyId). FinalizeVote reads the current vote state and checks its EndsAt before mutation, so an old callback cannot finalize a replacement vote before that replacement's deadline. If the replacement is already expired, the old callback can invoke its finalization before the replacement's own timer callback; this is cross-generation coupling, not early finalization. Zero eligible votes finalizes with SelectedMapId=nil, leaving no guaranteed lobby MapId.
 
 Required contract alignment:
 - StartVote creates server-owned VoteId and VoteRevision; the delayed task carries both.
@@ -203,7 +203,7 @@ The current source implementation does not yet satisfy the VoteId/VoteRevision s
 
 - `MapVoteService:StartVote(lobbyId, durationSeconds)` stores only LobbyId, StartedAt, EndsAt, Votes and Finalized; it does not generate VoteId or VoteRevision.
 - `WaitingRoomServer` schedules `task.delay(VoteDurationSeconds, ... FinalizeVote(lobbyId))` without capturing a vote-generation identity.
-- A finalized vote permits a new vote to start. If the prior delayed callback is scheduled late and runs after the new vote has replaced the lobby's state, it calls `FinalizeVote(lobbyId)` against the new state. The old timer can therefore finalize the newer vote before its own EndsAt.
-- The proposed contract already requires VoteId + expected revision so stale timers cannot finalize a newer vote. This is a source/contract gap, not an approved gameplay change.
+- A finalized vote permits a new vote to start. If the prior delayed callback runs after the new vote has replaced the lobby's state, it calls `FinalizeVote(lobbyId)` against the new state. The current `EndsAt` check returns `VoteStillOpen` until the replacement's deadline; after that deadline, the old callback can finalize the already-expired replacement before its own timer callback.
+- The proposed contract requires VoteId + expected revision so an old timer cannot act on a newer generation, even after that generation's deadline. This is a strict lifecycle-isolation/source-contract gap, not a reproduced early-finalization bug or approved gameplay change.
 
-**Required correction before implementation authorization:** generate a server-owned VoteId/VoteRevision for each vote; capture the exact generation in the delayed callback; make FinalizeVote reject stale IDs/revisions; cancel/invalidate old callbacks on replacement/cancel/destroy. Add a deterministic test where the first timer is delayed, a second vote starts, then the first callback executes. No runtime source was changed in this audit.
+**Required correction before implementation authorization:** generate a server-owned VoteId/VoteRevision for each vote; capture the exact generation in the delayed callback; make FinalizeVote reject stale IDs/revisions; cancel/invalidate old callbacks on replacement/cancel/destroy. Add deterministic tests where the first timer is delayed, a second vote starts, then the first callback executes both before and after the second vote's EndsAt. Under strict generation isolation both callbacks must return StaleEvent without mutating the second vote; under deadline-only semantics, explicitly revise the contract. No runtime source was changed in this audit.
