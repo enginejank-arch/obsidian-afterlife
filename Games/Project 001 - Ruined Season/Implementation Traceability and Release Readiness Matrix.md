@@ -377,8 +377,8 @@ Static inspection of the current canonical main source confirms the requirements
 
 ### Open implementation work
 
-- **Issue #95:** durable cross-server matchmaking queue, atomic group reservations and dispatch outbox. Open; implementation and verification remain incomplete.
-- **Issue #96:** composite match admission, RoleService and gameplay runtime composition in MatchPlace. Open; implementation and verification remain incomplete.
+- **Issue #95:** durable cross-server matchmaking queue, atomic group reservations and dispatch outbox. Open; implementation and verification remain incomplete. The issue records partial local source-server pieces on a draft branch (queue/unqueuing, revision-fenced group locks, composite launch and completion watcher), but the durable Q_GLOBAL ledger, atomic cross-server allocation claim, reservation acknowledgement/abort, outbox lease/worker, MessagingService wake-up and restart recovery remain unimplemented. Do not mark #95 complete because contracts or local source scaffolding exist.
+- **Issue #96:** composite match admission, RoleService and gameplay runtime composition in MatchPlace. Open; implementation and verification remain incomplete. MatchArrivalService can emit RosterCompleted after authoritative composite arrival, but MatchPlaceBootstrap still does not construct/subscribe MatchRuntimeService, RoleService, MatchService, MapLoader or ObjectiveService. No gameplay start or threat assignment is proven; do not mark #96 complete until the complete runtime composition and 1+1/12-player verification exist.
 - **PR #90 / #91 / #93:** draft, unmerged branches for OD-065/066/067/068 and associated source/contract work. They are not merged canonical-main implementation evidence.
 - **PR #92 / OD-069:** draft proposal only; OD-069 is not owner-approved and must not be promoted into the requirements baseline.
 - **Afterlife repository PR #5:** draft shop increment in the derived/external implementation repository. It is not canonical-main source and is not runtime verification evidence.
