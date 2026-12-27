@@ -160,3 +160,8 @@ See [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research Sourc
 - [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] maps the 52 historical notes to their current P0/P1/research authorities and distinguishes superseded technical recommendations, dated historical evidence, owner-pending proposals and prototype-only review.
 - The crosswalk is a document-level mapping, not full sentence/item-level deduplication. All original archived notes remain preserved; do not delete them on the basis of title similarity.
 - Current official Roblox communication, content maturity, receipt and data-store guidance is consolidated in [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]], section 14.
+
+
+## Six 1,000-entry design libraries — structural integrity check
+
+The six generated/current audio and visual idea banks each contain exactly 1,000 sequential entries (0001–1000), with no exact duplicate bodies within any bank and zero exact-text overlap between banks. Two are Ruined Season-specific; four are general Roblox/portfolio research. These are candidate concepts and hypotheses, not validated player preferences or measured retention effects. Claim-level source verification remains open. See [[Research/Pure Obsidian Vault Intelligence Memory Research Corpus Document Disposition Ledger]] for the audit record.
