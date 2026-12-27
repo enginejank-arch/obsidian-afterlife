@@ -42,6 +42,8 @@
 | MapCatalog.lua | Shared five-map identity, threat role, pillar and controller-mode registry. |
 | MapGreyboxFactory.lua | Server-authored, map-distinct five-map greybox templates with spawn, objective, shelter, extraction, protected-volume and disaster-region markers; not final art. |
 | MapHazardService.lua | Match-bound Tempest/Wildfire forecast, pressure, cooldown, bounded region-state and expiry lifecycle. Requires a live-match validator; damage/world simulation remains delegated. |
+| ObjectiveInteractionService.lua | Server-authored objective ProximityPrompt adapter; exact match role, phase, map version, range, line-of-sight, cooldown and server-generated operation ID. |
+| EscapeCoordinator.lua | Per-UserId extraction readiness/range/line-of-sight validation and durable idempotent EscapeRepository commit contract. |
 | ThreatAbilityService.lua | Match-bound Warden/Bellman/Breaker ability admission, energy/cooldown/recovery and effect-owner contract. Requires a live-match validator and authoritative effect owner. |
 | ThreatRigFactory.lua | Generates provisional R6 greybox rigs for Warden, Bellman and Breaker; production meshes and animation assets remain outstanding. |
 | ThreatCharacterService.lua | Validates exact controller assignment and live match, clones the map's embodied hunter rig, assigns it as the controller's character and keeps network ownership server-side. |
@@ -68,3 +70,12 @@ MatchPlaceBootstrap currently does not instantiate MatchRuntimeService, MatchSer
 `ThreatCharacterService.lua` validates the exact MatchId role assignment, embodied-hunter map mode, live match and MapVersion before spawning the role's rig at the server-authored ThreatSpawn. It assigns the rig to the controller's Player.Character and sets server network ownership for all unanchored rig parts. Disaster Controllers are explicitly rejected by this physical-character path.
 
 The rig templates are blockout assets, not final monster models. The service is not yet constructed by MatchPlaceBootstrap; animation, ability effect ownership, collision tuning, controller UI, disconnect policy and Studio playtesting remain open.
+
+
+### Objective interaction and individual extraction follow-up
+
+`MapGreyboxFactory.lua` now places one stable `ObjectiveMarkers` BasePart per required objective in the active map clone. `ObjectiveInteractionService.lua` binds server-created ProximityPrompts to these markers, validates the exact Survivor assignment for the MatchId, live phase, pinned MapVersion, server-measured range and line of sight, rate-limits the interaction and generates its own GUID before calling ObjectiveService with a fixed server-derived progress increment. The client cannot choose the target Instance, progress amount, completion state or operation ID.
+
+`EscapeCoordinator.lua` separates extraction readiness from each participant's escape. It requires the final objective to be completed, validates the exact Survivor assignment, live phase, map version, extraction range and line of sight, then delegates an idempotent per-MatchId/per-UserId commit to an injected durable EscapeRepository. The durable repository is not yet implemented, and the coordinator is not yet wired into MatchPlace.
+
+These modules close source-level adapter boundaries only. They do not prove objective resource/item consumption, full interaction UX, durable extraction persistence or a complete match result.
