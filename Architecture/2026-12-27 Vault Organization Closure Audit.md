@@ -1,8 +1,8 @@
 # Vault Organization Closure Audit — 27 December 2026
 
-**Status:** Active; structural baseline refreshed and one navigation defect corrected. **Vault organization is not yet certified complete.**
+**Status:** Active; structural and index baseline refreshed. Semantic and native-vault validation remains open. **Vault organization is not yet certified complete.**
 **Authority:** canonical root of `enginejank-arch/obsidian-afterlife`, branch `main`.
-**Latest verified main commit:** `81f921a18fc3c79054ff2259e707802da5dabf4c`.
+**Inventory snapshot commit:** `81f921a18fc3c79054ff2259e707802da5dabf4c`.
 **Scope limitation:** GitHub-backed tracked tree only. Local Obsidian application state, ignored files, attachments excluded from Git, canvases, plugin configuration and sync exclusions were not inspected.
 
 ## 1. Current tracked inventory
