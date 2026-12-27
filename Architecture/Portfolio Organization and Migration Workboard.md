@@ -266,3 +266,4 @@ The remaining Project 001 subject-domain migration is staged, not complete: exis
 - Navigation: 28 core pages / 454 wiki links / zero unresolved; three additional updated pages / 30 links / zero unresolved.
 - No local Obsidian app state, untracked data or plugin/attachment inventory is claimed.
 
+NaN
