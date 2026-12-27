@@ -7,6 +7,8 @@ local tests = {
 	"./MatchmakingQueueRepositoryTest.server",
 	"./MatchmakingQueueWorkerTest.server",
 	"./MatchmakingQueueDispatchServiceTest.server",
+	"./RoleServiceFrozenAssignmentsTest.server",
+	"./MatchArrivalRecordAdapterTest.server",
 }
 for _, path in ipairs(tests) do
 	local ok, result = pcall(require, path)
