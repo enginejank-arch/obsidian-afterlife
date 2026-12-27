@@ -1,5 +1,5 @@
 "path","extension","bytes","blob_sha","review_status","disposition","review_note"
-"Architecture/2026-12-27 Markdown Disposition Ledger.csv","csv","296243","6d06a1d9572d24333805d699398a7c5b75d31c4a","NOT_REVIEWED","UNDECIDED","Not individually content-reviewed in this bounded pass."
+"Architecture/2026-12-27 Markdown Disposition Ledger.csv","csv","297695","d46f6ceb374b84905db42881e156b65e26e27d91","NOT_REVIEWED","UNDECIDED","Not individually content-reviewed in this bounded pass."
 "Architecture/2026-12-27 Vault Tracked File Inventory.csv","csv","317381","249aea34f491472e8d3eb675b4725f9c5562d5ee","NOT_REVIEWED","UNDECIDED","Not individually content-reviewed in this bounded pass."
 "Games/Project 001 - Ruined Season/Design/Maps/Manifests/AshglassFoundry.manifest.yaml","yaml","5850","5cb2cee82061368d3f664404d5341d208321c239","REVIEWED_BOUNDED","RETAIN_DESIGN_ONLY_SCHEMA","Fetched; status and scoped definition-array scan recorded. Full YAML parser/schema/reference validation remains open."
 "Games/Project 001 - Ruined Season/Design/Maps/Manifests/CinderlineRidge.manifest.yaml","yaml","6308","cfa0623cf78ca2f11b162b27ab4bdc3df887d3a2","REVIEWED_BOUNDED","RETAIN_DESIGN_ONLY_SCHEMA","Fetched; status and scoped definition-array scan recorded. Full YAML parser/schema/reference validation remains open."
