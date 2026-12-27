@@ -1251,4 +1251,7 @@ Wave 128's contrary 62 Pending / 2 Approved status correction was based on a sta
 
 ## Wave 133 — OD-060–OD-062 migration report indexed
 
-Indexed [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]] and refreshed the Architecture Record Inventory to 87 direct-child Markdown records. The migration report confirms the final owner register at 0 Pending / 64 Approved / 0 Rejected, records OD-060 two-player minimum plus scale-up, OD-061 Art Direction Bible and OD-062 material standards split, and preserves the implementation/testing boundary. Runtime source remains noncompliant; no code changed.
+Indexed [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]] and refreshed the Architecture Record Inventory to 85 non-index records (87 total direct-child Markdown files including the README and inventory). The migration report confirms the final owner register at 0 Pending / 64 Approved / 0 Rejected, records OD-060 two-player minimum plus scale-up, OD-061 Art Direction Bible and OD-062 material standards split, and preserves the implementation/testing boundary. Runtime source remains noncompliant; no code changed.
+
+
+The Architecture inventory now explicitly includes the OD-060–OD-062 migration report and the 21-module runtime source audit; it lists 85 other records, excluding the README and the inventory itself.
