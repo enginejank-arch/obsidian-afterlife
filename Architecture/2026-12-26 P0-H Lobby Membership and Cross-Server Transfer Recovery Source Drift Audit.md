@@ -1,8 +1,8 @@
-# 2026-12-26 AFTERLIFE P0-H Lobby Membership and Cross-Server Transfer Recovery Source Drift Audit
+# 2026-12-26 Ruined Season P0-H Lobby Membership and Cross-Server Transfer Recovery Source Drift Audit
 
 **Status:** Static source-to-contract reconciliation; design only  
-**Source repository:** enginejank-arch/Afterlife (main, read-only)  
-**Vault:** enginejank-arch/obsidian-afterlife  
+**Canonical source:** Obsidian vault — Games/Project 001 - Ruined Season/Source Code (read-only for this design-only pass)  
+**Historical import provenance:** enginejank-arch/Afterlife, main at c3ead1ce57277879550c4d96e1f05c16aef8cee3  
 **Execution boundary:** No tests, implementation, Studio execution, playtests or deployment.
 
 ## 1. Scope
