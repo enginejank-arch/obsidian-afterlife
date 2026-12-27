@@ -764,3 +764,8 @@ The third check initially found three stale HUD/UI links to the former “Ruined
 ## Wave 29 — research authority and evidence navigation validation — 27 December 2026
 
 Eight current research authority/navigation documents were checked against the canonical root tree: **149 wiki links total**; 137 exact canonical-path matches and 12 unique-basename matches; zero unresolved or ambiguous targets. All eight documents have top-level H1 titles. This verifies path resolution only; it does not validate claim accuracy, source freshness, external URL reachability, evidence interpretation or the complete Research corpus.
+
+
+## Wave 30 — product and production navigation validation — 27 December 2026
+
+Eight current Art/Product/Production indexes and authority pages were checked against the canonical root tree: **145 wiki links total**, 140 exact canonical-path matches and 5 unique-basename resolutions; zero unresolved or ambiguous targets. All eight documents have top-level H1 titles. This is navigation validation only; it does not verify binary assets, rights, approvals, imports or runtime integration.
