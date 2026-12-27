@@ -68,6 +68,12 @@ local Config = {
 	-- PROVISIONAL token-bucket limits. Tune only with production telemetry.
 	RateLimits = table.freeze({
 		CreateLobby = table.freeze({ Capacity = 2, RefillPerSecond = 1 / 30 }),
+		CreateParty = table.freeze({ Capacity = 2, RefillPerSecond = 1 / 30 }),
+		InvitePartyMember = table.freeze({ Capacity = 3, RefillPerSecond = 1 / 10 }),
+		JoinParty = table.freeze({ Capacity = 3, RefillPerSecond = 1 / 10 }),
+		LeaveParty = table.freeze({ Capacity = 3, RefillPerSecond = 1 / 5 }),
+		GetPartySnapshot = table.freeze({ Capacity = 8, RefillPerSecond = 2 }),
+		GetLobbyPartySnapshot = table.freeze({ Capacity = 8, RefillPerSecond = 2 }),
 		JoinLobby = table.freeze({ Capacity = 4, RefillPerSecond = 1 / 5 }),
 		JoinPrivateLobby = table.freeze({ Capacity = 3, RefillPerSecond = 1 / 10 }),
 		LeaveLobby = table.freeze({ Capacity = 4, RefillPerSecond = 1 / 3 }),
@@ -100,6 +106,9 @@ function Config.Validate(config: any?): (boolean, string?)
 		"MinimumPlayers",
 		"PreferredPlayers",
 		"MaximumPlayers",
+		"LobbyMinimumMembers",
+		"LobbyMaximumMembers",
+		"MatchmakingFillSeconds",
 		"ThreatCount",
 		"MatchmakingFillSeconds",
 		"InviteTtlSeconds",
