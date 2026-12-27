@@ -67,6 +67,11 @@ function MapCatalog.IsKnown(mapId: string): boolean
 	return MAPS[mapId] ~= nil
 end
 
+function MapCatalog.IsRuntimeReady(mapId: string): boolean
+	local definition = MAPS[mapId]
+	return definition ~= nil and definition.RuntimeReady == true
+end
+
 function MapCatalog.GetThreatRole(mapId: string): string?
 	local definition = MAPS[mapId]
 	return definition and definition.ThreatRole or nil
