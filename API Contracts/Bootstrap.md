@@ -78,16 +78,19 @@ It must not:
 
 The intended construction sequence is:
 
-1. Load and validate required ModuleScripts.
-2. Load LobbyPolicy.
-3. Construct shared dependencies.
-4. Construct one LobbyService.
-5. Construct one MatchRecordRepository using DataStoreService and the preserved transfer store/key/schema.
-6. Construct one MatchBackend with that repository injected.
-7. Construct one MatchCoordinator using the shared LobbyService and backend.
-8. Construct one WaitingRoomServer using the same LobbyService and MatchCoordinator.
-9. Initialize the WaitingRoomServer.
-10. Register shutdown handling.
+1. Load and validate required ModuleScripts and MultiplayerConfig.
+2. Load LobbyPolicy and validate the shared configuration.
+3. Construct one LobbyService.
+4. Construct one MapVoteService using the shared LobbyService.
+5. Construct one PlayerDataService.
+6. Construct and start one PlayerProfileSessionService using that PlayerDataService.
+7. Construct and start one MonetizationService using the shared profile/economy dependencies.
+8. Construct one MatchRecordRepository using DataStoreService and the preserved transfer store/key/schema.
+9. Construct one MatchBackend with that repository injected.
+10. Construct one MatchCoordinator using the shared LobbyService and backend.
+11. Construct one WaitingRoomServer using the same LobbyService, MatchCoordinator, MapVoteService and ProfileSessionService.
+12. Initialize the WaitingRoomServer.
+13. Register shutdown handling.
 
 No client-facing remote operation may be accepted before initialization succeeds.
 
