@@ -68,3 +68,9 @@ The directory contains a large dated and historical record set. Use [[Architectu
 - [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]] — owner-approved documentation migration for match composition scale-up, art-direction authority and shared/material-specific standards.
 
 - [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]] — complete bounded static review of the tracked runtime modules.
+
+
+## Current P0 execution status
+
+- [[2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] — current ordered P0 contract reconciliation, source blockers and authorization boundaries.
+- [[2026-12-27 Vault Organization Continuation and Current Main Snapshot]] — latest canonical vault inventory and root/mirror status.
