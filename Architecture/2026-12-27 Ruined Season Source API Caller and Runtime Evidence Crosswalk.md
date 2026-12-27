@@ -10,8 +10,8 @@
 
 The API inventory is complete at the document level, but the implementation is not contract-complete. The source tree contains 21 Lua/Luau files: 19 service modules and two place bootstraps. Of 41 canonical API contract IDs:
 
-- 18 have a source module or source analogue present, but presence does not mean the full contract is implemented.
-- 23 have no corresponding runtime service/module in the reviewed `src/` tree (some are intentional future proposals or alternatives).
+- 20 have a source module or source analogue present, but presence does not mean the full contract is implemented.
+- 21 have no corresponding runtime service/module in the reviewed `src/` tree (some are intentional future proposals or alternatives).
 - MatchPlace's current bootstrap does not construct the gameplay runtime graph, even though many of its service modules exist.
 - WaitingRoom is partially composed, but its legacy player-count and map allowlists contradict the approved V1 scope.
 - Transfer, profile, reward, objective and shutdown boundaries have material source/contract gaps.
@@ -226,6 +226,40 @@ Target V1 authority is MatchResultsRepository. RewardOutboxRepository is explici
 | RoleHistoryStore | Requires DataStoreService/clock/config | No bootstrap caller |
 | RewardService | Requires PlayerDataService and RewardPolicy | No bootstrap caller; RewardPolicy absent |
 
+## 3A. Source public method surface — implementation signatures
+
+This is the committed source method surface, not a claim that every method is contract-approved or called in production.
+
+| Source module | Current public methods | Principal caller / note |
+|---|---|---|
+| LobbyPolicy | `ValidateCapacity`, `ValidatePrivacy`, `ValidateSettings`, `ValidateLobby`, `CanStart(lobby, readinessPolicy)` | LobbyService; the last method enforces legacy minimum 8. |
+| LobbyService | `GetSnapshot`, `GetPlayerLobbyId`, `GetPublicSnapshots`, `CreateLobby`, `JoinLobby`, `JoinPrivateLobby`, `LeaveLobby`, `PlayerRemoving`, `UpdateLobbySettings`, `SetReady`, `GrantPrivateInvite`, `ClearMapSelection`, `SetMapSelection`, `StartLobby`, `CancelStart`, `ValidateStartToken`, `MarkTransferring`, `CompleteTransfer`, `Destroy` | WaitingRoomServer, MapVoteService, MatchCoordinator. |
+| WaitingRoomServer | `Start`, `Destroy` plus internal `_handle` / rate-limit / notification methods | Bootstrap; remote adapter. Contract constructor section lists only part of the required dependency set: source also asserts MapVoteService, ProfileSessionService and Config. |
+| MapVoteService | `StartVote(lobbyId, durationSeconds)`, `CastVote(player, lobbyId, mapId)`, `GetVoteSnapshot(lobbyId)`, `FinalizeVote(lobbyId)`, `CancelVote(lobbyId)`, `Destroy` | WaitingRoomServer. Contract's proposed VoteId/VoteRevision signatures are not source signatures. Source constructor defaults Clock/Random and requires only Players/LobbyService, unlike the proposed constructor. |
+| MatchCoordinator | `AcceptStart(player, snapshot, token)`, `ReconcileStart(lobbyId, token)`, `BeginTransfer(lobbyId, token, prepared, snapshot)`, `RecoverTransfer(lobbyId, token, snapshot)`, `Destroy` | WaitingRoomServer. AcceptStart and BeginTransfer use mixed boolean/string statuses rather than the full contract status enum. |
+| MatchBackend | `PrepareMatch`, `ReconcileStart`, `LaunchTransfer`, `RecordArrival`, `GetMatchRecord`, `RetryFailedPlayers`, `ReconcileTransfer`, `Destroy` | MatchCoordinator and MatchArrivalService. Source constructor injects DataStoreService, not MatchRecordRepository. |
+| MatchArrivalService | `HandlePlayerAdded`, `Start`, `Destroy`; events `PlayerAdmitted`, `RosterCompleted` | MatchPlace bootstrap; ProfileSessionService listens to PlayerAdmitted. Contract adds TransferId/ArrivalAttemptId and replayable readiness semantics not present in source. |
+| MatchRuntimeService | `Start`, `Destroy`; internal `_tryStart`, `_allProfilesLoaded`, `_rejectRoster` | No bootstrap caller. |
+| MatchService | `InitializeMatch`, `StartMatch`, `SetPhase`, `EvaluateMatchOutcome`, `ResolveMatch`, `HandlePlayerRemoving`, `GetPhase`, `GetMatchSnapshot`, `Destroy` | No bootstrap caller. Constructor requires missing DisconnectPolicy and RewardService whose RewardPolicy dependency is also absent. |
+| MapLoader | `LoadMap(mapId, matchId)`, `GetTemplate(mapId)`, `GetLoadedMap(matchId)`, `DestroyMap(matchId)`, `Destroy` | No bootstrap caller. No Config or MapVersion in source signature. |
+| ObjectiveService | `InitializeObjectives(mapId, matchId)`, `SetRoster`, `UpdateProgress(player, objectiveId, amount, interactionId, matchId)`, `CompleteObjective`, `FailObjective`, snapshot/clear methods | No bootstrap caller; no trusted adapter source. |
+| PlayerDataService | `LoadProfile`, `RenewSession`, `ReleaseProfile`, `IsLoaded`, `GetProfile`, `GrantRewardTransaction`, `GrantPurchase`, `SpendCurrency`, `EquipCosmetic`, `Destroy` | PlayerProfileSessionService, MonetizationService, RewardService. Proposed GetProfileSnapshot/ApplyProfileTransaction/GetOperationStatus/ReconcilePendingOperations/Shutdown APIs are absent. |
+| PlayerProfileSessionService | `Start`, `IsLoaded`, `Destroy`; event `ProfileLoaded` | Both bootstraps; MatchRuntimeService expected but not composed. Proposed departure/shutdown events and methods absent. |
+| RewardService | `AwardMatchRewards(matchId, outcome, mutableSnapshot)`, `Destroy` | No bootstrap caller; requires missing RewardPolicy and is not the proposed persisted-ledger dispatcher. |
+| RoleHistoryStore | `GetSnapshot`, `GetMatchSelection`, `CommitSelection`, `GetHistory`, `ClearMatchSelection`, `Destroy` | RoleService; not MatchPlace-composed. |
+| RoleService | `AssignRoles`, `GetPlayerRole`, `GetAssignments`, `IsThreat`, `IsSurvivor`, `ClearAssignments`, `GetAssignmentHistory`, `FinalizeMatch`, `Destroy` | MatchService expected; not MatchPlace-composed. |
+| MonetizationService | `Start`, `ProcessReceipt`, `HasGamePass`, `GetGamePassBenefit`, `Destroy` | Both bootstraps; empty catalog means no product/pass grants can be resolved. |
+| MultiplayerConfig | `Validate` | Both bootstraps and services; exact 8/10/12 enforcement conflicts with approved 1+1 minimum. |
+
+### Additional contract metadata drift
+
+- `WaitingRoomServer - API Contract` dependency header names MapVoteService/ProfileSessionService, but its constructor section lists only Players, ReplicatedStorage, LobbyService and MatchCoordinator. Source additionally requires MapVoteService, ProfileSessionService and Config.
+- `MapVoteService - API Contract` proposes required Clock/Random/Config/Logger and VoteId-based methods; source requires Players/LobbyService and supplies Clock/Random defaults.
+- `MatchArrivalService - API Contract` proposes Config/Clock and a TransferId/ArrivalAttemptId envelope; source injects explicit server identity fields and only consumes LobbyId/MatchId from TeleportData.
+- `MapLoader - API Contract` requires Config and versioned map context; source requires ServerStorage/Workspace and accepts only MapId/MatchId.
+- `PlayerProfileSessionService - API Contract` proposes ProfileLoadFailed/ProfileDepartureStarted/ProfileReleased and BeginDeparture/BeginShutdown; source exposes ProfileLoaded, Start, IsLoaded and Destroy only.
+- Several contract headers still say “implementation pending” even where a partial source module exists. Treat that phrase as contract approval/target status only when the body clearly distinguishes current source; do not use it as a source-presence fact.
+
 ## 4. Dependency order and minimum safe integration sequence
 
 Do not wire all modules at once. The minimum safe sequence is:
@@ -274,8 +308,8 @@ All hashes below are Git blob SHAs from the reviewed source snapshot.
 | `src/server/Services/MatchCoordinator.lua` | `eefdaf391320da6dfee5d9c7185d6263d2b916e2` |
 | `src/server/Services/MatchRuntimeService.lua` | `dd8a1c8cdf4312284e18d777a975d5afee447f35` |
 | `src/server/Services/MatchService.lua` | `294a0ab1fcab44f2bc8966bda5167477b90d3715` |
-| `src/server/Services/MonetizationCatalog.lua` | `not captured in this focused pass` |
-| `src/server/Services/MonetizationService.lua` | `not captured in this focused pass` |
+| `src/server/Services/MonetizationCatalog.lua` | `38c9c189dd198b6190bc68a8b7802328eb05a166` |
+| `src/server/Services/MonetizationService.lua` | `4b0fa8958ee3c48784c594e7475f320dec64f65c` |
 | `src/server/Services/MultiplayerConfig.lua` | `016ebb57acd631dbebfb07bb9b8d341b14de19b1` |
 | `src/server/Services/ObjectiveService.lua` | `82d2e6594124277d888cd7130ea29b4910585563` |
 | `src/server/Services/PlayerDataService.lua` | `dfcac69df3d765d624b9a0d96ccda846fe5b915a` |
@@ -284,7 +318,7 @@ All hashes below are Git blob SHAs from the reviewed source snapshot.
 | `src/server/Services/RoleHistoryStore.lua` | `d02b00a297025710875e93f9616069cc1579a69e` |
 | `src/server/Services/RoleService.lua` | `6cca8e1a8e24c503f01b63d2b8a981c56cf16a6b` |
 
-The two uncaptured hashes are explicitly left blank rather than inferred. Fetch and record them in the next verification pass if hash-level provenance is required.
+All 21 runtime Lua/Luau source hashes are recorded.
 
 ## 7. Remaining work and closure criteria
 
