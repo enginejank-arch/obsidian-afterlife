@@ -1369,3 +1369,10 @@ Verified outcomes across the 277 reviewed pairs:
 - **7 pairs** are intentional project-name/path migrations to Ruined Season canonical references across product, architecture, API and client/research indexes.
 
 Wave 49 covered Match Outcome Policies, three animation prototype packs, Objective Interaction/Map Graph handoff, Map/Resource/Recipe/Shelter catalog handoff, and the Project 001 specification index. Three pairs normalized exactly; three canonical destinations were independently verified. The candidate V1 catalog's quantities/balance remain pending; documentation reconciliation does not approve gameplay/content changes.
+
+
+## Live mirror reconciliation count — wave 50 — 2026-12-26
+
+The current 357-row inventory records **290 of 354 raw-different pairs reviewed; 64 remain explicitly unclassified**. The three exact raw-blob matches remain unchanged. Wave 50 added five normalized-text-identical records and one full Ruined Season art/model index terminology/path migration. Animation materials remain design-only, with no implementation or gameplay authority implied.
+
+The Obsidian vault remains authoritative; GitHub is the tracked synchronization/version-control surface. Local-only Obsidian state remains outside this GitHub audit. No autonomous agents, implementation, tests, Studio execution, playtests, experiments, publishing or deployment occurred.
