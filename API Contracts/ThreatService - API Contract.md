@@ -124,7 +124,7 @@ No testing or implementation was performed.
 - [ ] Implementation and verification authorized.
 - [ ] Production approval.
 
-AFTERLIFE — The threat is powerful, readable and answerable.
+Ruined Season — The threat is powerful, readable and answerable.
 
 
 ---
