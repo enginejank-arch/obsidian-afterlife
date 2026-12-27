@@ -2,78 +2,75 @@
 
 **Decision status:** Owner-directed and canonical  
 **Effective date:** 2026-12-26  
-**Supersedes:** The former game identity "Afterlife" / "AFTERLIFE"  
-**Canonical game name:** **Ruin Season**  
-**Knowledge destination:** **Development Intelligence Vault** (the vault's reusable development-knowledge domain)
+**Current game name:** **Ruined Season**  
+**Former name:** Afterlife (historical provenance only)  
+**Portfolio knowledge authority:** **Development Intelligence**  
+**Canonical authority:** the complete Obsidian vault
 
 ## 1. Official identity
+Project 001 is officially named **Ruined Season**. The spelling “Ruin Season” is a prior naming error and must not be used as the current title. “Afterlife” is retained only where required to identify historical provenance, old commits, original artifacts, legacy identifiers or the migration itself.
 
-Project 001 is officially named **Ruin Season**. All current and future references that identify the game itself must use Ruin Season, including project dashboards, game indexes, design briefs, architecture records, source-code documentation, asset specifications, research that is specifically about the game, and future development tasks.
+Current-facing references to the game must use Ruined Season, including project dashboards, game indexes, design briefs, architecture records, source-code documentation, asset specifications and game-specific research.
 
-The former name **Afterlife** is retained only where needed to identify historical provenance, legacy repository/path names, old commits, original artifacts, or the rename itself. It is not the current game title.
+## 2. Development Intelligence
+Development Intelligence is the portfolio-wide learning and knowledge domain. It contains:
+- reusable code knowledge, modules, algorithms and implementation patterns;
+- system architectures, service boundaries, API contracts and data models;
+- gameplay, interaction, UX, UI and accessibility patterns;
+- production pipelines, asset standards, art, animation, audio, VFX and tooling workflows;
+- research, evidence, experiments, prototypes, failures and lessons;
+- testing, QA, performance, release operations and automation;
+- future game opportunities, templates and development workflows.
 
-## 2. Separate the game from reusable intelligence
+It is not a second game and does not inherit Ruined Season-specific requirements.
 
-The former "Afterlife Core" concept is not a second game and is not a reason to keep reusable knowledge trapped inside the old game identity. Its reusable contents are to be curated into the **Development Intelligence Vault**.
+## 3. Authority boundaries
+- The Obsidian vault is the single source of truth for portfolio rules, requirements, canonical project code, decisions, research, assets and history.
+- GitHub is a synchronization/version-control channel for the vault and may host derived project exports. It is not a competing source of truth.
+- Ruined Season project records own Ruined Season-specific design, architecture, implementation, assets, requirements, decisions and history.
+- Development Intelligence owns portfolio-wide knowledge, reusable patterns, research methods, standards and lessons.
+- Every future game owns its own requirements and implementation. It must explicitly adopt, adapt or decline relevant intelligence.
 
-The Development Intelligence Vault is the cross-project knowledge destination for:
-- reusable code, modules, algorithms, snippets, and implementation patterns;
-- system architectures, service boundaries, API contracts, data models, and security patterns;
-- gameplay mechanics, interaction patterns, UX, UI, accessibility, and design systems;
-- production pipelines, asset standards, art, animation, audio, VFX, and tooling workflows;
-- research, evidence, technical evaluations, experiments, prototypes, failures, and lessons learned;
-- testing strategies, QA checklists, performance practices, release operations, and automation;
-- reusable prompts, templates, planning methods, and development workflows.
+## 4. Provenance and transferability
+Every promoted item records its origin project, vault path, source version/commit, date, evidence and constraints where available.
 
-Do not blindly copy every artifact into a shared implementation library. Preserve the complete source artifact in its project record and promote useful knowledge into the intelligence domain with provenance and an explicit transferability classification.
+Use one of four classifications:
+1. **Directly reusable** — portable with minimal change, subject to compatibility review.
+2. **Adaptable pattern** — the principle transfers but implementation must change.
+3. **Project-specific case study** — useful for learning, not a shared drop-in solution.
+4. **Not transferable without redesign** — depends on Ruined Season assumptions and must not be reused as-is.
 
-## 3. Required provenance and transferability labels
+Preserve original artifacts and licensing/attribution constraints. Prototype status and knowledge value are separate from production readiness.
 
-Every promoted item must record its original source project/repository/path and, where available, commit or version.
+## 5. Project and intelligence authority
+- Ruined Season-specific requirements stay in Ruined Season.
+- Cross-project knowledge stays in Development Intelligence.
+- A reusable candidate is not globally approved because it originated in Ruined Season.
+- Promotion requires evidence, scope, constraints, ownership, versioning, a documented decision and a receiving-project adoption path.
+- Future games are free to reject or replace inherited patterns.
 
-Use one of these labels:
-1. **Directly reusable** — can be reused with minimal or no change.
-2. **Adaptable pattern** — the principle or structure transfers, but needs modification.
-3. **Project-specific case study** — retained as a learning/example, not a shared drop-in solution.
-4. **Not transferable without redesign** — depends on Ruin Season assumptions and must not be reused as-is.
+## 6. Code authority and synchronization
+Canonical executable source is stored in each game's Source Code folder inside the vault. Runtime source is separated from prototypes and experiments. External repositories may be used as import evidence or derived exports/sync targets; they must not silently override the vault. Imported snapshots retain their source commit/hash provenance.
 
-Preserve original code and its license/attribution constraints. Do not imply a prototype is production-ready, tested, integrated, or approved unless evidence proves it. Keep implementation status separate from knowledge value.
+## 7. Rename and migration rules
+- Use **Ruined Season** for current game identity.
+- Preserve Afterlife only for historical provenance, old commit/path references, legacy identifiers and the rename record.
+- Do not blindly replace every occurrence of Afterlife. Distinguish current naming, historical evidence, old filenames, code identifiers, data-store keys, manifests, package/module names and external references.
+- Before renaming paths or identifiers, audit wikilinks, Markdown links, embeds, build mappings, code references, automation and sync dependencies.
+- Preserve all original content. Prefer reversible migration and compatibility links until validation passes.
 
-## 4. Project and intelligence authority
+## 8. Required workflow for future development
+1. Read the relevant project dashboard, specification index and current decision authority.
+2. Search Development Intelligence for related reusable code, systems, research, patterns and prior failures.
+3. Check provenance, transferability, compatibility, security, performance, platform constraints and licensing.
+4. Record adoption, adaptation, rejection or pending evaluation in the correct project and portfolio records.
+5. Keep game-specific implementation and decisions inside that project.
+6. Verify source changes, tests, runtime evidence, vault links and GitHub synchronization separately.
 
-- **Ruin Season project records** remain authoritative for Ruin Season-specific requirements, decisions, design, implementation status, assets, and history.
-- **Development Intelligence Vault** is authoritative for cross-project reusable knowledge, patterns, reference implementations, research methods, and development standards.
-- A reusable candidate is not globally approved merely because it originated in Ruin Season. Promotion requires review, documented constraints, ownership, versioning, and adoption by a future project.
-- A future game must explicitly adopt, adapt, or decline relevant intelligence; it must not inherit Ruin Season-specific assumptions automatically.
-
-## 5. Rename and migration rules
-
-- Update canonical navigation, dashboards, project home pages, current task references, and new documents to say **Ruin Season**.
-- Replace "Afterlife Core" as a current knowledge-domain label with **Development Intelligence Vault**.
-- Retain "Afterlife" in historical provenance, old paths, old repository names, commit references, and compatibility aliases until a safe migration is verified.
-- Do not perform blind global text replacement. Distinguish the old game name from historical references, unrelated terms, repository identifiers, and preserved evidence.
-- Do not rename project folders, source repositories, branches, package/module identifiers, or every historical filename until backlinks, scripts, build references, sync behavior, and both vault copies have been audited.
-- Preserve all original content. Reorganization must be additive and reversible until link/sync integrity is verified.
-
-## 6. Required workflow for future development tasks
-
-Before implementing a new feature or system:
-1. Read the Ruin Season project dashboard and current specification/decision authority.
-2. Search the Development Intelligence Vault for relevant reusable code, systems, research, patterns, and prior failures.
-3. Evaluate provenance, transferability, compatibility, security, performance, platform constraints, and license.
-4. Record whether the item is adopted, adapted, rejected, or still under evaluation.
-5. Keep project-specific implementation and decisions in Ruin Season; update reusable intelligence only when the knowledge genuinely transfers.
-6. Verify source changes, tests, runtime evidence, Obsidian links, and live-vault synchronization separately. Never claim a GitHub commit alone updated the live Obsidian vault.
-
-## 7. Migration status and known boundary
-
-This policy establishes the canonical naming and knowledge architecture. It does not claim that every historical document, filename, source-code identifier, GitHub repository name, or local Obsidian copy has already been physically renamed. The existing vault contains a nested mirror and unresolved live-vault-root/synchronization questions. Preserve both copies and all historical content until the owner-confirmed vault root and a complete link-safe migration plan are available.
-
-## 8. Canonical summary
-
-**Current game:** Ruin Season  
+## 9. Canonical summary
+**Current game:** Ruined Season  
 **Former game name:** Afterlife (historical provenance only)  
-**Reusable knowledge domain:** Development Intelligence Vault  
-**Project-specific authority:** Ruin Season project records  
-**Cross-project authority:** Development Intelligence Vault  
-**Core rule:** Preserve everything useful, extract transferable knowledge, retain provenance, and never confuse a reusable lesson with a universally reusable implementation.
+**Portfolio knowledge domain:** Development Intelligence  
+**Single source of truth:** Obsidian vault  
+**GitHub role:** synchronization/version control and derived export channel  
+**Core rule:** preserve everything useful, extract transferable knowledge with provenance, and never confuse a reusable lesson with a universally reusable implementation.
