@@ -98,6 +98,16 @@ function MatchService:_snapshot()
 	return {
 		MatchId = match.MatchId,
 		MapId = match.MapId,
+		MapCatalogVersion = match.MapData and match.MapData.MapCatalogVersion,
+		MapVersion = match.MapData and match.MapData.MapVersion,
+		ContentRevision = match.MapData and match.MapData.ContentRevision,
+		ObjectiveGraphVersion = match.MapData and match.MapData.ObjectiveGraphVersion,
+		ItemCatalogVersion = match.MapData and match.MapData.ItemCatalogVersion,
+		ResourceNodeSetVersion = match.MapData and match.MapData.ResourceNodeSetVersion,
+		RecipeCatalogVersion = match.MapData and match.MapData.RecipeCatalogVersion,
+		ShelterRegionSetVersion = match.MapData and match.MapData.ShelterRegionSetVersion,
+		ThreatAbilityCatalogVersion = match.MapData and match.MapData.ThreatAbilityCatalogVersion,
+		AccessibilityProfileVersion = match.MapData and match.MapData.AccessibilityProfileVersion,
 		Phase = match.Phase,
 		PhaseStartedAt = match.PhaseStartedAt,
 		PhaseDeadline = match.PhaseDeadline,
@@ -226,7 +236,7 @@ function MatchService:InitializeMatch(matchRecord: any)
 		ThreatUserId = threatUserId,
 		ActiveSurvivorCount = activeSurvivorCount,
 		DisconnectedUserIds = {},
-		MapData = mapData,
+		MapData = table.freeze(mapData),
 	}
 	return true, self:_snapshot(), nil
 end
