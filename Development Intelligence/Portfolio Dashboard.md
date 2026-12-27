@@ -118,10 +118,10 @@ Preserve [[Always follow this rule no matter what]]. Owner approval remains requ
 - Map voting lacks VoteId generation; stale delayed finalization can affect a newer vote and zero votes leave MapId unset.
 - Production src/client and src/shared layers, HUD, authored runtime map assets and complete gameplay domains remain missing. Existing prototype UI files do not satisfy those gates.
 
-Continue from [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] and [[2026-12-26 Ruined Season V1 Blocking Gate Reconciliation P0-H P0-I]]. Source remains read-only; no tests, Studio execution, playtesting or deployment.
+Continue from [[Architecture/2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] and [[2026-12-26 Ruined Season V1 Blocking Gate Reconciliation P0-H P0-I]]. Source remains read-only; no tests, Studio execution, playtesting or deployment.
 
 
-Canonical P0-B/P0-E continuation: [[2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]].
+Canonical P0-B/P0-E continuation: [[Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]].
 
 
 ## Vault integrity update
