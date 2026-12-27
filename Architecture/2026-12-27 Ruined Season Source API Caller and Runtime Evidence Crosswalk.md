@@ -7,6 +7,14 @@
 **Scope:** all 41 canonical API contract/addendum IDs; all 21 Lua/Luau files under `Source Code/src/`; both Rojo place bootstraps; current source callers and static lifecycle evidence.  
 **Status:** Static source/API/caller reconciliation. No code was changed; no automated tests, Roblox Studio execution, live server, playtest or deployment was performed.
 
+## Navigation and authority
+
+- Owner decisions: [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]].
+- Executive source summary: [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]].
+- Contract inventory: [[API Contracts/Ruined Season API Contract Inventory and Reconciliation Ledger]].
+- Feature/release summary: [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]].
+- Runtime source index: [[Games/Project 001 - Ruined Season/Source Code/src/README - Runtime Source Index]].
+
 ## Executive result
 
 The API inventory is complete at the document level, but the implementation is not contract-complete. The source tree contains 21 Lua/Luau files: 19 service modules and two place bootstraps. Of 41 canonical API contract IDs:
