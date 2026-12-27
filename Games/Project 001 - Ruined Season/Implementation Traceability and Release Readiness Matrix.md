@@ -2,7 +2,7 @@
 
 **Project:** 001 — Ruined Season  
 **Scope:** current vault-canonical source snapshot and its matching contracts/design indexes  
-**Review date:** 2026-12-26  
+**Review date:** 2026-12-27  
 **Status:** Static evidence only. This is not an owner-approved specification, test report or release certification.
 
 ## Truth labels
@@ -146,3 +146,35 @@ The two Rojo mappings parse as JSON and identify `RuinedSeason` and `RuinedSeaso
 The documented runtime naming exceptions remain intentionally preserved: `AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1`, `AFTERLIFE_MatchTransfers_v1`, and the temporary `AfterlifeMaps` fallback while existing Studio assets are inspected/migrated. These are persistent storage/asset compatibility identifiers, not permission to perform a blind rename.
 
 **Validation boundary:** no Luau parser/linter, automated tests, Roblox Studio execution, live DataStore/TeleportService exercise, multiplayer test or playtest was run. Hash integrity does not establish correctness, integration or readiness.
+
+
+---
+
+## Five-map V1 scope traceability addendum — 2026-12-27
+
+**Owner decisions:** OD-063 approves five dedicated map/threat combinations (three monster maps, two disaster maps). OD-064 requires every map to support one Survivor + one human-controlled controller. These decisions authorize the design/content scope; they do not imply runtime support.
+
+| V1 map | Design specification | Design-only manifest | Source MapLoader support | Runtime content status |
+|---|---|---|---|---|
+| Hollow Forest / Warden | [[Games/Project 001 - Ruined Season/Design/Maps/01 - Hollow Forest Map Specification]] | [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/HollowForest.manifest]] | MapId allowlisted | No approved template/assets; not runtime-ready |
+| Forgotten Valley / Tempest | [[Games/Project 001 - Ruined Season/Design/Maps/02 - Forgotten Valley Map Specification]] | [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/ForgottenValley.manifest]] | MapId allowlisted | Existing source still lacks controller-only runtime context, manifest version pinning and map template/assets |
+| Rookery Fairgrounds / Bellman | [[Games/Project 001 - Ruined Season/Design/Maps/03 - Rookery Fairgrounds Map Specification]] | [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/RookeryFairgrounds.manifest]] | Not allowlisted | No runtime template, markers, authored assets or ability definitions |
+| Ashglass Foundry / Breaker | [[Games/Project 001 - Ruined Season/Design/Maps/04 - Ashglass Foundry Map Specification]] | [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/AshglassFoundry.manifest]] | Not allowlisted | No runtime template, markers, authored assets or ability definitions |
+| Cinderline Ridge / Wildfire | [[Games/Project 001 - Ruined Season/Design/Maps/05 - Cinderline Ridge Map Specification]] | [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/CinderlineRidge.manifest]] | Not allowlisted | No disaster-controller runtime context, hazard implementation, template or assets |
+
+Shared content and validation:
+- [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/SharedCatalog.v1]] — design-only item/kit/buildable/recipe/controller catalog. Numeric definitions and approval remain unresolved.
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] — proposed 1v1 and map-specific test matrix; not executed.
+- [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] — ordered source and service dependencies.
+
+### Source/runtime blockers after documentation implementation
+
+1. MapLoader map whitelist and ObjectiveService map-ID validation still need authorized changes for three new map IDs.
+2. Disaster Controller role and input context must not require an embodied hunter character; current ThreatSpawn marker contract needs a deliberate compatibility/migration design.
+3. MapManifestCompiler is not implemented and current runtime does not pin MapVersion/catalog revisions.
+4. TrustedInteractionAdapter is missing; the current ObjectiveService legacy progress method is not a safe direct remote boundary.
+5. Extraction readiness remains distinct from individual Survivor escape; per-UserId escape service and result integration remain incomplete.
+6. Current MatchPlace bootstrap is not an end-to-end composition of MatchRuntimeService, MatchService, RoleService, MapLoader and ObjectiveService.
+7. No runtime templates, map geometry, approved art/audio assets, or five-map tests were created in this documentation pass.
+
+**Current truth:** Five-map V1 design scope and map specifications are present in the canonical vault. Runtime implementation and verification remain blocked/not performed.
