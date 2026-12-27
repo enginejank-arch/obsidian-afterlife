@@ -1,4 +1,4 @@
-# AFTERLIFE — MatchResultsRepository API Contract
+# Ruined Season — MatchResultsRepository API Contract
 
 **Version:** 1.0  
 **Status:** Proposed contract — owner approval pending; implementation pending  
