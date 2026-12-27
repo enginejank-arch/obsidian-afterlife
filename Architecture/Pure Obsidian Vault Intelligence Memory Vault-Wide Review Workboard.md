@@ -658,3 +658,25 @@ At the verified `main` tree snapshot before these documentation corrections: 1,0
 ### Wave 23 disposition
 
 SA-073 is corrected in the runtime source index. SA-074 is recorded as an open verification gate. No runtime source, project mapping, owner decision, test dependency or release status was changed.
+
+
+## Wave 24 — canonical source integrity and project-mapping revalidation — 27 December 2026
+
+**Scope:** compare the current 60-row canonical source hash table in the Import Manifest against the current recursive Git tree; parse all three project/catalog JSON files; recheck source/test/CI inventory.
+
+### Source integrity result
+
+- All **60/60** current canonical source rows match the current Git tree blob SHA exactly.
+- **0 missing paths; 0 hash mismatches.**
+- The 60 rows comprise 57 Lua/Luau files (21 runtime modules + 36 prototypes) and three JSON project/catalog files.
+- The original import hash table remains a separate immutable provenance record; the current canonical hash table is the correct post-rename integrity baseline.
+- All three JSON files parse successfully: `default.project.json`, `match.project.json`, and `prototypes/catalog.json`.
+- Both Rojo project mappings use the current Ruined Season identifiers. The map fallback and three legacy DataStore names remain explicit compatibility exceptions.
+
+### Verification limits reaffirmed
+
+- No test/spec/fixture paths and no `.github/` workflow files are tracked in the current repository tree.
+- No Luau parser/linter, unit suite, integration suite, fault-injection run, Roblox Studio execution, live place test or playtest was performed.
+- Hash equality proves source-file integrity relative to the manifest; it does not prove syntax, behavior, integration or release readiness.
+
+**Disposition:** source-file integrity and JSON structure are verified at the current tree snapshot. Behavioral verification remains blocked by the missing test/CI/Studio pipeline. No source code or JSON was changed.
