@@ -4,7 +4,7 @@
 **Scope:** All 21 tracked runtime Lua/Luau modules under Project 001 Source Code/src.  
 **Method:** GitHub source fetch, static text inspection, dependency/import scan and targeted line-level checks.  
 **Status:** Bounded static source review; not syntax validation, execution, test, Studio or production verification.  
-**Authority:** OD-063 and OD-064; current owner status 62 Pending / 2 Approved / 0 Rejected.
+**Authority:** current owner-decision register at `d1d66c823ada10a24cd053cfed4035eb44015327`; 0 Pending / 64 Approved / 0 Rejected. OD-060, OD-063 and OD-064 are approved.
 
 ## 1. Runtime source inventory reviewed
 
@@ -50,16 +50,16 @@ The tracked source tree also contains 36 prototype Lua/Luau modules. The prototy
 - `LobbyService.lua:442` delegates StartLobby readiness to `LobbyPolicy.CanStart`.
 - `MatchService.lua:127–128` validates the incoming roster against the same 8–12 config.
 
-**Effect:** the approved minimum of exactly one Survivor plus one human controller cannot pass the current lobby and match admission rules. The 8–12 values are legacy source behavior, not approved V1 population policy. OD-060 remains pending for larger population sizes and role ratios.
+**Effect:** the approved minimum of exactly one Survivor plus one human controller cannot pass the current lobby and match admission rules. The 8–12 values are legacy source behavior, not approved V1 population policy. OD-060 is approved: V1 must start with exactly one Survivor plus one human-controlled Threat Controller and scale to larger populations. Maximum population, role ratios and additional-controller policy remain unspecified.
 
 ### P0-B — only two map IDs are accepted in runtime
 
-- `LobbyPolicy.lua:84–85` and `LobbyService.lua:424–425` accept only ForgottenValley and HollowForest.
-- `MapVoteService.lua:9–10` defines only those two maps; its counts and tie resolution enumerate only those IDs.
-- `MatchService.lua:9–10` validates only those two IDs.
-- `MapLoader.lua:9–10` allows only those two IDs.
-- `ObjectiveService.lua:119` validates only those two IDs.
-- `RoleService.lua:10–11` maps only ForgottenValley to DisasterController and HollowForest to Warden.
+- `LobbyPolicy.lua`, `LobbyService.lua`, `MapVoteService.lua`, `MatchService.lua`, `MapLoader.lua`, `ObjectiveService.lua` and `RoleService.lua` accept or map only ForgottenValley and HollowForest.
+- LobbyPolicy validates MapId against the two historical IDs; LobbyService.SetMapSelection rejects all other IDs.
+- MapVoteService's allowlist, counts and tie resolution enumerate only those IDs.
+- MatchService and ObjectiveService reject other MapIds.
+- MapLoader loads only those two IDs.
+- RoleService maps only ForgottenValley to DisasterController and HollowForest to Warden.
 
 **Effect:** the three additional OD-063 maps (Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker, Cinderline Ridge/Wildfire) cannot be selected, admitted, loaded, assigned a threat role or initialized for objectives. The map manifests are design-only and do not alter this runtime fact.
 
@@ -106,12 +106,16 @@ The 36 Lua/Luau prototypes are explicitly not runtime integrated. The tracked tr
 
 ## 4. Required implementation sequence (proposal; no implementation authorized here)
 
-1. Reconcile OD-064's 1+1 minimum into LobbyPolicy, MultiplayerConfig validation, LobbyService admission and MatchService roster checks. Keep OD-060 larger population parameters pending.
+1. Reconcile the approved OD-060/OD-064 1+1 floor and scale-up direction into LobbyPolicy, MultiplayerConfig validation, LobbyService admission, MatchService roster checks and the end-to-end transfer/admission path. Do not invent the still-unspecified maximum population or role ratios.
 2. Add all five OD-063 MapIds atomically across LobbyService, LobbyPolicy, MapVoteService, MatchService, MapLoader, ObjectiveService and RoleService; add the separate disaster-controller anchor/command contract rather than assuming an embodied ThreatSpawn.
 3. Complete MatchPlace composition and dependency lifecycle: construct, inject, start and shut down MatchRuntimeService, MatchService, role/map/objective/threat/outcome/reward services in a deterministic order.
 4. Complete profile lease fencing, ordered per-user mutations, durable match-record ownership, ambiguous-write recovery, immutable results, per-player reward delivery and return ledgers.
 5. Only then execute automated and Studio validation under separate authorization, with exact code commit, manifest revision, build, configuration, scenario and evidence.
 6. Keep G9 human playtest closed until G1–G8 are complete, separately verified and explicitly opened by the owner.
+
+## Detailed source/caller reconciliation
+
+See [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]] for the 41-contract/21-runtime-file mapping, constructor and caller signatures, source/contract mismatches, persistence and lifecycle analysis, and regression scenarios. This document remains the bounded executive source audit.
 
 ## 5. Evidence boundaries
 
