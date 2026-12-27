@@ -1,4 +1,6 @@
-# 99 - AFTERLIFE Ordered V1 Readiness Gates, Dependency Register and Human Playtest Entry Criteria
+# 99 - AFTERLIFE Ordered V1 Readiness Gates, Dependency Register and Human Playtest Entry Criteria 
+
+> **Historical archive notice — 26 December 2026:** This is the preserved original gate snapshot. It is not the current go/no-go authority. Use [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] and [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] for current Ruined Season status. The historical text below is retained for provenance.
 
 **Date:** 2026-12-26  
 **Purpose:** One authoritative ordered go/no-go checklist for design, implementation, operationalization and human playtest entry.  
