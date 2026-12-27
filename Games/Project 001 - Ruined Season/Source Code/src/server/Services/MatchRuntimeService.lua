@@ -27,11 +27,15 @@ function MatchRuntimeService.new(dependencies: any)
 	self._matchService = dependencies.MatchService
 	self._logger = dependencies.Logger
 	self._matchRecord = nil
+	self._departedUserIds = {}
+	self._preStartRosterLoss = {}
+	self._rosterInvalidated = false
 	self._initialized = false
 	self._started = false
 	self._starting = false
 	self._destroyed = false
 	self._connections = {}
+	self.RosterInvalidated = Instance.new("BindableEvent")
 	return self
 end
 
@@ -64,8 +68,20 @@ function MatchRuntimeService:_rejectRoster(message: string)
 	end
 end
 
+function MatchRuntimeService:_invalidatePreStartRoster(userId: number)
+	if self._started or self._destroyed then return end
+	self._preStartRosterLoss[userId] = true
+	if self._rosterInvalidated then return end
+	self._rosterInvalidated = true
+	self:_log("PreStartRosterInvalidated", tostring(userId))
+	if self._matchRecord ~= nil then
+		self.RosterInvalidated:Fire(self._matchRecord.MatchId, userId, "PreStartRosterLoss")
+	end
+end
+
 function MatchRuntimeService:_tryStart()
-	if self._destroyed or self._started or self._starting or self._matchRecord == nil then return end
+	if self._destroyed or self._started or self._starting or self._matchRecord == nil
+		or self._rosterInvalidated then return end
 	if not self:_allProfilesLoaded() then return end
 	self._starting = true
 
@@ -83,6 +99,15 @@ function MatchRuntimeService:_tryStart()
 			else
 				self._initialized = true
 			end
+		end
+
+		if self._rosterInvalidated then
+			if self._initialized then
+				pcall(function() self._matchService:Destroy() end)
+				self._initialized = false
+			end
+			self._starting = false
+			return
 		end
 
 		if self._initialized then
@@ -114,23 +139,54 @@ function MatchRuntimeService:Start()
 	if self._destroyed then return false, "ServiceUnavailable" end
 	if self._started or #self._connections > 0 then return false, "AlreadyStarted" end
 
+	table.insert(self._connections, self._players.PlayerRemoving:Connect(function(player)
+		self._departedUserIds[player.UserId] = true
+		if self._started then
+			self._matchService:HandlePlayerRemoving(player)
+			return
+		end
+		if self._matchRecord ~= nil then
+			for _, userId in ipairs(self._matchRecord.RosterUserIds) do
+				if userId == player.UserId then
+					self:_invalidatePreStartRoster(userId)
+					break
+				end
+			end
+		end
+	end))
+
 	table.insert(self._connections, self._arrival.RosterCompleted.Event:Connect(function(matchRecord)
 		if self._matchRecord ~= nil and self._matchRecord.MatchId ~= matchRecord.MatchId then
 			self:_log("UnexpectedSecondMatch", "MatchPlace accepts one match per reserved server")
 			return
 		end
 		self._matchRecord = matchRecord
+		for _, userId in ipairs(matchRecord.RosterUserIds) do
+			local player = self._players:GetPlayerByUserId(userId)
+			if self._departedUserIds[userId] or player == nil or player.Parent ~= self._players then
+				self:_invalidatePreStartRoster(userId)
+			end
+		end
 		self:_tryStart()
 	end))
 	table.insert(self._connections, self._profiles.ProfileLoaded.Event:Connect(function()
 		self:_tryStart()
 	end))
-	table.insert(self._connections, self._players.PlayerRemoving:Connect(function(player)
-		if self._started then
-			self._matchService:HandlePlayerRemoving(player)
-		end
-	end))
 	return true, nil
+end
+
+function MatchRuntimeService:GetStartupStatus()
+	if self._destroyed then return { State = "Unavailable" } end
+	if self._rosterInvalidated then
+		local departed = {}
+		for userId in pairs(self._preStartRosterLoss) do table.insert(departed, userId) end
+		table.sort(departed)
+		return { State = "RosterInvalidated", DepartedUserIds = departed }
+	end
+	if self._started then return { State = "Started" } end
+	if self._matchRecord == nil then return { State = "WaitingForRoster" } end
+	if not self:_allProfilesLoaded() then return { State = "WaitingForProfiles", MatchId = self._matchRecord.MatchId } end
+	return { State = "ReadyToStart", MatchId = self._matchRecord.MatchId }
 end
 
 function MatchRuntimeService:Destroy()
@@ -140,6 +196,7 @@ function MatchRuntimeService:Destroy()
 		connection:Disconnect()
 	end
 	table.clear(self._connections)
+	self.RosterInvalidated:Destroy()
 	return true
 end
 
