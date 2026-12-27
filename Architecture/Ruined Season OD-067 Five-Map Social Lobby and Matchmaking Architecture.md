@@ -366,3 +366,10 @@ The player-facing lobby includes an Outfitter & Exchange shop as a permanent hub
 The shop does not alter OD-067 social-lobby capacity, match roster rules, queue policy or map selection. Shop UI access must remain optional and must not block party, destination browsing, matchmaking or the 24-member lobby circulation plan. Shop ownership and equip state are separate from lobby membership and must be server-authoritative.
 
 Implementation tracker: https://github.com/enginejank-arch/Afterlife/issues/4. This is a design link only; no shop UI, real product catalog, purchase integration or runtime verification is claimed.
+
+
+## Physical shop area source integration — 27 December 2026
+
+The lobby source branch now adds `JunctionShopAreaService`, wired after `ShopService` startup in `WaitingRoomBootstrap`. It preserves an authored `Workspace.JunctionShopArea` or an already tagged `JunctionShopCounter`; otherwise it generates a lightweight open-front Outfitter & Exchange greybox and tags its counter for the existing ShopService prompt adapter. A designer-authored `JunctionShopAreaAnchor` BasePart is the exact placement override. Without it, placement is derived from the lobby spawn/SpawnLocation with a conservative offset (or a warned world-origin fallback if the project has no lobby spawn object).
+
+This implements the physical shop-area scaffold only. It does not implement or modify the store catalog, items, prices, purchase logic or entitlement behavior. Final positioning/crowd-flow/art review remains gated on the actual Junction greybox. Source branch: https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-area. No Studio/runtime/device verification is claimed.
