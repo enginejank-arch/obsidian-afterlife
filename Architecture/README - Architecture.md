@@ -63,3 +63,6 @@ Related: [[00 - Vault Home]] · [[Development Intelligence/Portfolio Dashboard]]
 ## Complete direct-child inventory
 
 The directory contains a large dated and historical record set. Use [[Architecture/Architecture Record Inventory and Navigation]] for a path-qualified inventory of all direct-child Markdown records. The curated links above remain the decision-oriented entry points; the full inventory does not imply every record is current authority.
+
+
+- [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]] — owner-approved documentation migration for match composition scale-up, art-direction authority and shared/material-specific standards.
