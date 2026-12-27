@@ -116,7 +116,7 @@ The 5–9 player proposal and the 8–12 / exactly-one-threat proposal are both 
 
 ### Pending owner decisions
 
-The consolidated Project 001 owner-decision brief contains **60 decision IDs (OD-001 through OD-060)**. All 60 are currently Pending, with zero Approved and zero Rejected. OD-060 tracks match size, participant/team structure, role distribution and number of player-controlled threats. The decisions cover durable transfer-record ownership, profile leases, partial arrivals, shutdown, survivor/threat outcomes, escape, gameplay policy, monetization, analytics, asset budgets and release/playtest authorization.
+The consolidated Project 001 owner-decision brief contains **62 decision IDs (OD-001 through OD-062)**. All 62 are currently Pending, with zero Approved and zero Rejected. OD-060 tracks match size, participant/team structure, role distribution and number of player-controlled threats. The decisions cover durable transfer-record ownership, profile leases, partial arrivals, shutdown, survivor/threat outcomes, escape, gameplay policy, monetization, analytics, asset budgets and release/playtest authorization.
 
 **Canonical sources:**
 - [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]
@@ -139,4 +139,4 @@ Project 001's shared-system register lists SH-001 through SH-003 as inherited po
 
 ## Project 001 decision-status amendment — 27 December 2026
 
-The previous summary incorrectly described the 5–9 proposal as superseded by an approved 8–12 / exactly-one-threat baseline. Current Project 001 authorities leave both proposals unresolved; OD-060 records the match-structure decision as Pending. The current owner register contains 60 Pending / 0 Approved / 0 Rejected. This correction preserves both historical proposals and does not select a format.
+The previous summary incorrectly described the 5–9 proposal as superseded by an approved 8–12 / exactly-one-threat baseline. Current Project 001 authorities leave both proposals unresolved; OD-060 records the match-structure decision as Pending. The current owner register contains 62 Pending / 0 Approved / 0 Rejected. This correction preserves both historical proposals and does not select a format.
