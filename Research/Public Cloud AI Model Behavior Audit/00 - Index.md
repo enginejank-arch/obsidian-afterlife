@@ -52,6 +52,8 @@ A provider's usage policy is not a complete behavioral description of a model. A
 
 15. [[16 - Exploration, Convergence, Agency, and Creative Learning]] — evidence on divergent and convergent strategies, design fixation, early aesthetic closure, evolving agency boundaries, cognitive effort, and skill-preserving creative workflows.
 
+16. [[17 - Creative Capability Development, Skill Transfer, and Independence]] — evidence on durable creative learning, AI withdrawal, unaided transfer, authorship, collective diversity, and a longitudinal capability-building evaluation framework.
+
 ## Executive findings
 
 - There is no single behavior attached to a model name. The deployed system is the model plus post-training, system instructions, routing, safety filters, memory, tools, and permissions.
