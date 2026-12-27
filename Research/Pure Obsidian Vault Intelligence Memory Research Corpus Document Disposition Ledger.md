@@ -291,3 +291,15 @@ Each contains exactly 1,000 numbered entries with a complete 0001–1000 sequenc
 A fresh complete root-tree enumeration found **151 Markdown paths directly under Research/** (excluding the Legacy Source Archive subfolder), comprising **96 substantive research documents and 55 former-title compatibility stubs**. All 55 old-title stubs were independently fetched; each begins with the legacy-path marker and points to an existing canonical destination. Two of these stubs are the R-018 and R-059 entries already represented in the active 98-path disposition corpus (96 substantive + 2 stubs); the remaining 53 are migration compatibility aliases, not additional active research documents. The separate Legacy Source Archive contains **54 Markdown files** (52 preserved historical notes plus its archive navigation/disposition records). The complete Research tree therefore contains 205 Markdown paths across current-root, compatibility and historical-archive layers. Preserve these layers distinctly; do not count compatibility aliases as new research or delete them to reduce file count.
 
 The older AFTERLIFE Player Retention Data and Instrumentation Plan is substantive historical provenance, not a compatibility stub; its successor link now points to the current Ruined Season Player Retention Evidence Atlas and Measurement Plan. Research Library Index, Research Authority and Evidence Map, Research Disposition Ledger and this workboard were repaired/revalidated for current animation-registry and retention-measurement links.
+
+
+## Research corpus wiki-link integrity pass — 2026-12-26
+
+The complete current Research root corpus and its historical archive have now received a document-level wiki-link scan:
+
+- **96/96 substantive root Research documents** scanned; missing and ambiguous targets found during the pass were corrected and affected files re-fetched.
+- **55/55 former-title compatibility stubs** independently fetched and verified to point to existing canonical destinations.
+- **54/54 Legacy Source Archive Markdown files** scanned; zero missing or ambiguous wiki-link targets.
+- The current root Research folder therefore contains 151 Markdown paths (96 substantive + 55 compatibility stubs); the separate historical archive contains 54 Markdown files (52 source notes plus two archive index/disposition documents).
+
+This closes wiki-link resolution for the Research domain only. It does not establish Markdown local-link, external URL, embed, attachment, citation freshness, semantic claim, metadata, or live Obsidian sync completeness. Preserve the 52-note historical archive as provenance; do not silently promote its old proposals to current requirements.
