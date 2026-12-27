@@ -204,7 +204,7 @@ The kit is deliberately modular and low-detail. It must not imply new interiors,
 
 - [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
 - [[Art/Ruined Season Wave B Supporting Model Design Sheets]]
-- [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
+- [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Forgotten Valley Flooded Residential Shells and Domestic Salvage Model Batch 019]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Forgotten Valley Emergency Infrastructure and Evacuation Route Model Batch 013]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Forgotten Valley Floodwater Surface and Shoreline Transition Model Batch 020]]
