@@ -145,3 +145,8 @@ See [[Architecture/Root-Level Historical Snapshot Index]] for the nine underscor
 ## Mirror snapshot drift — 27 December 2026
 
 The 357-file nested mirror remains unchanged and every nested path still has a root counterpart. The original 26 December pair dispositions are snapshot-level evidence. Current main has 123 changed root-side blobs and 234 unchanged root-side blobs; the changed rows are listed in [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] for refreshed semantic-delta review. The root remains the current authority; the nested mirror remains preserved and non-authoritative. This does not authorize bulk sync, overwrite or deletion.
+
+
+## Master organization map integration — 27 December 2026
+
+The current retrieval and organization map is [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]]. Use it together with this register: the master map explains how to navigate and apply the rules; this register remains the lifecycle authority. The master map's proposed frontmatter schema is not a mandate for mass metadata rewrites. First measure current metadata by document class, then migrate in validated batches.
