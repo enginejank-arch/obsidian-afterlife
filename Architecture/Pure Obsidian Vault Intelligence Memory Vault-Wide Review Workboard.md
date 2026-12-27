@@ -256,3 +256,8 @@ The Obsidian vault remains the single source of truth. GitHub is the designated 
 - Per-file rights/provenance, editable-source verification, technical acceptance, asset ownership and production approval remain open. No meshes, textures, audio recordings, Roblox imports, Studio runs, tests, playtests, publishing or deployment occurred.
 
 This checkpoint is repository-backed only. The live Obsidian vault, local-only files, plugin state, settings, canvases and sync behavior remain unverified. The Obsidian vault remains the single source of truth; GitHub is its synchronization/version-control surface.
+
+
+## Research bank structural integrity checkpoint — 2026-12-26
+
+Six current 1,000-entry audio/visual libraries were fetched and parsed. Each has exactly 1,000 sequential entries (0001–1000), no missing or repeated IDs, no exact duplicate entry bodies within the bank, and zero exact-text overlaps across all six banks. Two are Ruined Season-specific; four are portfolio-generic Roblox design research. This confirms structural numbering and exact-text distinctness only. Semantic novelty, claim-level source accuracy, player preference and measured retention remain unverified. The six banks contain zero Obsidian wiki links; external source URLs need separate provenance/reachability review. See [[Research/Pure Obsidian Vault Intelligence Memory Research Corpus Document Disposition Ledger]].
