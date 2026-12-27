@@ -6,9 +6,9 @@ This is the portfolio-wide entry point for reusable systems, standards and contr
 
 | System ID | System domain | Canonical specification | Maturity | Adoption |
 |---|---|---|---|---|
-| SH-001 | Portfolio project and game registry | [[Ruined Season - Portfolio Charter and Multi-Game Operating Model]] | Specified governance model | Portfolio-wide |
-| SH-002 | Truth labels, documentation authority and change control | [[Ruined Season - Unified Knowledge Map]] | Specified governance model | Portfolio-wide |
-| SH-003 | Production taxonomy and code lifecycle | [[Ruined Season - Creative Production & Code Index]] | Specified governance model | Portfolio-wide |
+| SH-001 | Portfolio project and game registry | [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]] | Specified governance model | Portfolio-wide |
+| SH-002 | Truth labels, documentation authority and change control | [[Development Intelligence/Portfolio Knowledge Map]] | Specified governance model | Portfolio-wide |
+| SH-003 | Production taxonomy and code lifecycle | [[Development Intelligence/Creative Production and Code Index]] | Specified governance model | Portfolio-wide |
 | SH-004 | Shared Roblox/platform foundations | Not yet promoted; candidate material exists in Project 001 architecture | Candidate | None |
 | SH-005 | Cross-game identity/profile and persistence | Not yet promoted; Project 001 contracts remain game-scoped | Candidate | None |
 | SH-006 | Cross-game UI/input/accessibility foundations | Not yet promoted; Project 001 design remains game-scoped | Candidate | None |
