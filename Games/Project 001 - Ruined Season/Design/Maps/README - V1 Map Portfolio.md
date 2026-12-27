@@ -28,7 +28,7 @@ Every one of the five map/threat combinations must support a match beginning wit
 
 The minimum is one Survivor versus one player-controlled controller (1v1). It is not a tutorial-only or private-test exception. It must be a supported match configuration.
 
-This requirement does **not** approve a maximum Survivor count, a larger role ratio, simultaneous multiple threats, AI threat replacement, or a particular matchmaking population. Those remain unresolved beyond the minimum floor.
+This minimum is also the baseline from which matches must scale up to support more players, as approved by OD-060. The exact maximum population, Survivor-to-controller ratio and whether additional human-controlled Threat Controllers are supported remain unspecified. No AI threat replacement or simultaneous multi-threat requirement is implied.
 
 ### 1v1 objective rules
 
