@@ -178,6 +178,7 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		ShelterRegionSetVersion = projection.ShelterRegionSetVersion,
 		ThreatAbilityCatalogVersion = projection.ThreatAbilityCatalogVersion,
 		AccessibilityProfileVersion = projection.AccessibilityProfileVersion,
+		MatchConfigVersion = projection.MatchConfigVersion,
 		ThreatRole = definition.ThreatRole,
 		Pillar = definition.Pillar,
 		ControllerMode = definition.ControllerMode,
