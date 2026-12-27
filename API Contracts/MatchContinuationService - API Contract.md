@@ -22,7 +22,7 @@ Each choice is recorded per UserId with a monotonically increasing DecisionRevis
 ## Cohort rules
 
 - Only explicit opt-ins are eligible.
-- Existing premade parties remain atomic. A party continues as a unit only when all members opt in; partial opt-in requires explicit consent to leave the party unit or a return-to-lobby outcome. Never silently dissolve/split a party.
+- Existing premade parties remain atomic. A party continues as a unit only when all members opt in; partial opt-in requires explicit consent from opted-in member(s) to leave the party unit; otherwise the party does not continue as a partial group. Never silently dissolve/split a party.
 - A continuation cohort is not itself a premade Party; it may contain multiple intact parties plus solo players.
 - New match rosters must contain exactly one Threat Controller and 1–11 Survivors.
 - Premade parties are Survivor-only; the Threat Controller is selected from an eligible solo candidate.
