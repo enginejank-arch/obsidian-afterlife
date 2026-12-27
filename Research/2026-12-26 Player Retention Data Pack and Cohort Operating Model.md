@@ -1,13 +1,13 @@
-# AFTERLIFE — Player Retention Data Pack and Cohort Operating Model
+# Ruined Season — Player Retention Data Pack and Cohort Operating Model
 **Date:** 2026-12-26 | **Status:** Public evidence synthesis and measurement design.  
-**Important:** No AFTERLIFE live-player telemetry was supplied or found in the reviewed vault. This is not a report of measured game performance.
+**Important:** No Ruined Season live-player telemetry was supplied or found in the reviewed vault. This is not a report of measured game performance.
 
 ## 1. Data truth statement
-There are currently **no verified AFTERLIFE D1, D7, D28 or D30 results** in the reviewed vault. The experience is in a design/contract phase and no eligible live cohort export is present. The correct value is **Not measured**, not zero and not an estimate. This pack consolidates existing platform evidence and defines the data needed later. It does not invent player counts, retention, churn, revenue, session duration or causal uplift.
+There are currently **no verified Ruined Season D1, D7, D28 or D30 results** in the reviewed vault. The experience is in a design/contract phase and no eligible live cohort export is present. The correct value is **Not measured**, not zero and not an estimate. This pack consolidates existing platform evidence and defines the data needed later. It does not invent player counts, retention, churn, revenue, session duration or causal uplift.
 
 ## 2. Metric reference
 
-| Metric | Definition | Interpretation | AFTERLIFE status |
+| Metric | Definition | Interpretation | Ruined Season status |
 |---|---|---|---|
 | D1 | Cohort active on day 1 ÷ eligible first-play cohort | Next-day return | Not measured |
 | D7 | Cohort active on day 7 ÷ eligible first-play cohort | Weekly return | Not measured |
@@ -29,7 +29,7 @@ Every percentage must state cohort, denominator, time window, source attribution
 
 ## 3. Public benchmark context already recorded in the vault
 
-**Roblox-native:** The existing vault records Creator Hub's illustrative D1 50th–90th percentile example of **12.11%–18.73%**. This explains a percentile band. It is not a universal Roblox target, not a survival-horror benchmark and not an AFTERLIFE forecast. The vault records similar-experience scorecards becoming available at 100+ DAU; use AFTERLIFE's actual live comparable cohort when eligible.
+**Roblox-native:** The existing vault records Creator Hub's illustrative D1 50th–90th percentile example of **12.11%–18.73%**. This explains a percentile band. It is not a universal Roblox target, not a survival-horror benchmark and not an Ruined Season forecast. The vault records similar-experience scorecards becoming available at 100+ DAU; use Ruined Season's actual live comparable cohort when eligible.
 
 **Cross-platform mobile, not Roblox-specific:** The vault records GameAnalytics' 2026 Mobile & PC Benchmarks using 2025 data from 16,000+ mobile games across nine regions: median D1 around **22%**, D7 just under **4%**, D30 roughly **0.7–0.8%**. This is not Roblox-native, not survival-horror-specific and not directly comparable.
 
@@ -42,7 +42,7 @@ Every percentage must state cohort, denominator, time window, source attribution
 - October 12, 2026 measurement-pipeline change is a platform-wide measurement break. The vault records Roblox's warning that recorded impressions/clicks/plays may rise and play-through may shift slightly.
 - Keep RFY-acquired users separate from friends, search, external social, ads, curation and other sources when analyzing RFY-specific behavior.
 
-## 5. AFTERLIFE journey model
+## 5. Ruined Season journey model
 
 | Stage | Signal | First diagnostic |
 |---|---|---|
@@ -104,7 +104,7 @@ Keep product conversion/spend separate. Purchasers may already be more engaged; 
 9. Roll back fairness, accessibility, reliability or trust regressions.
 10. Never optimize time played by adding friction, forced waiting, coercion or grind.
 
-## 10. AFTERLIFE hypothesis queue
+## 10. Ruined Season hypothesis queue
 
 | Hypothesis (not fact) | Primary metric | Guardrails |
 |---|---|---|
@@ -140,14 +140,14 @@ Keep product conversion/spend separate. Purchasers may already be more engaged; 
 
 ## 12. Canonical sources and related notes
 This pack consolidates references already recorded in the vault. Preserve source URLs, dates and caveats in:
-- [[2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
+- [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]]
 - [[Retention Data Dictionary and Instrumentation Blueprint]]
-- [[2019-2026 Roblox Retention Benchmarks and AFTERLIFE Measurement]]
+- [[Research/2019-2026 Roblox Retention Benchmarks and Ruined Season Measurement]]
 - [[Player Retention Intelligence - Metrics and Playbook]]
-- [[2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]]
-- [[2026-12-26 Maximum Research Swarm Synthesis]]
+- [[Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]]
+- [[Research/2026-12-26 Maximum Research Swarm Synthesis]]
 
-No AFTERLIFE retention outcome, private competitor D1/D7/D30, LTV, causal product effect or guaranteed discovery weighting is known from the reviewed vault.
+No Ruined Season retention outcome, private competitor D1/D7/D30, LTV, causal product effect or guaranteed discovery weighting is known from the reviewed vault.
 
 
 ## 13. Q3 2026 discovery and cross-device evidence refresh
@@ -157,9 +157,9 @@ See [[2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta]] fo
 New verified context:
 - Roblox's August 2026 Home recommendation rollout emphasizes long-term retention together with sustainable monetization; Roblox's Q3 2026 shareholder letter says Q3 personalization also incorporated age-cohort data into recommendation weighting.
 - Roblox's Discovery FAQ says RFY ranking signals are based on users organically acquired from the RFY Home sort. Keep RFY organic cohorts separate from search, friends/party, sponsored ads, external creators/social and other sources.
-- GameAnalytics' 2026 Roblox report: 44.00% of players in its broad 17,000+ integrated-game pool used both PC and mobile over the measured period; 40.76% PC only; 11.55% mobile only. Its separate 500+ games with 1M+ MAU sample reports median 9.8-minute sessions and 1.56 sessions per player per day. Do not merge these denominators or treat them as AFTERLIFE targets.
+- GameAnalytics' 2026 Roblox report: 44.00% of players in its broad 17,000+ integrated-game pool used both PC and mobile over the measured period; 40.76% PC only; 11.55% mobile only. Its separate 500+ games with 1M+ MAU sample reports median 9.8-minute sessions and 1.56 sessions per player per day. Do not merge these denominators or treat them as Ruined Season targets.
 - Roblox's adaptive design and hardware-testing guidance reinforces tracking device at session start and input type at event time, because input/device can change mid-session.
 
 **Schema refinement:** add mutually exclusive first-touch source, platform measurement epoch, device-at-session-start, and input-type-at-event. Keep platform Creator Analytics metrics distinct from custom event telemetry. Do not infer or collect age; use only appropriately aggregated platform-provided reporting where permitted.
 
-**Truth status unchanged:** AFTERLIFE D1/D7/D28/D30 and all private cohort outcomes remain **Not measured**. Public benchmark data is context, not project telemetry.
+**Truth status unchanged:** Ruined Season D1/D7/D28/D30 and all private cohort outcomes remain **Not measured**. Public benchmark data is context, not project telemetry.
