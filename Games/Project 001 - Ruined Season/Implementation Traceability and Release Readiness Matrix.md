@@ -303,3 +303,10 @@ Source increment adds:
 - Purchase sandbox, pass trial start/expiry, runtime/device and published commerce verification: not run.
 
 This is a partial source implementation, not a completed shop or production-ready monetization. Keep PR #5 draft and commerce disabled until P0 receipt/profile integrity and runtime verification are complete.
+
+
+### Counter interaction adapter follow-up — 27 December 2026
+
+The server `ShopService` now discovers CollectionService-tagged `JunctionShopCounter` BaseParts or Models and binds an Outfitter & Exchange ProximityPrompt. Trigger handling validates player/profile state, character root, server-measured interaction distance and raycast line of sight before firing `ShopOpen` to that player. The client listens for `ShopOpen` and opens the same shop panel used by the persistent navigation button. The actual Junction counter model and tag placement remain outstanding because no lobby environment asset is present in the repository.
+
+Latest source head at this update: https://github.com/enginejank-arch/Afterlife/commit/e29449b409451147b9b12a9b7dd1726ed5094c69. PR #5 remains draft.
