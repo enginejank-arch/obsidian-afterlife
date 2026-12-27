@@ -1,4 +1,4 @@
-# AFTERLIFE — P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation
+# Ruined Season — P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Proposed exact API reconciliation; owner approval pending  
