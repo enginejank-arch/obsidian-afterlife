@@ -2,7 +2,7 @@
 
 **Snapshot:** `main` at `2636e25cd056fae8374cdc1436a7d27d259307cb`  
 **Authority:** Obsidian vault root is canonical; nested `obsidian-afterlife/` is a preserved, non-authoritative historical mirror.  
-**Status:** All 357 path pairs classified at the root/nested comparison level. The 354 raw-different pairs have recorded dispositions; the three raw-identical pairs remain unchanged. This does not mean the full vault integrity audit is complete.  
+**Status:** At the 26 December inventory snapshot, all 357 path pairs were dispositioned at the root/nested comparison level: 3 raw-identical and 354 raw-different. Current main still has 357/357 path counterparts and the same 3/354 raw-hash split. However, 123 root counterparts changed since that snapshot while all 357 nested blobs remained unchanged; those 123 row dispositions require revalidation against current content. The remaining 234 root counterparts are unchanged. This does not mean the full vault integrity audit is complete.  
 **Safety:** No files moved, overwritten, normalized, archived or deleted.
 
 ## Verified tree inventory
@@ -11,7 +11,7 @@
 - **Latest verified tree (`main`, 2026-12-26):** `f29221fd1e958dcabccc05ae5328762af88bb6c8`; recursive tree complete (`truncated=false`); **1,018 blobs** total, **661 root-level blobs** and **357 nested mirror blobs**; all **357/357** nested paths have root counterparts; **0 missing**, **3 exact raw matches**, **354 raw-different pairs**.
 - The two additional root-level blobs since the original baseline are retained; this reconciliation did not delete or normalize them.
 
-A raw blob difference is not proof of semantic divergence. It may reflect line endings, BOM, whitespace, metadata or substantive edits. The 354 differing pairs are therefore **unclassified** until normalized comparison and content review are completed. No automatic winner is inferred from timestamps, size or filename.
+A raw blob difference is not proof of semantic divergence. It may reflect line endings, BOM, whitespace, metadata or substantive edits. The original 354 row-level dispositions were completed through Wave 58 for the 26 December snapshot. Because 123 root-side blobs have since changed, their original semantic-delta descriptions are historical until revalidated; no automatic winner is inferred from timestamps, size or filename. Root remains the selected authority and the nested mirror remains preserved, non-authoritative history.
 
 ## Pair inventory
 
@@ -1871,3 +1871,153 @@ Three final full-document comparisons:
 - Threat Ability Catalog/Counterplay Handoff: 32 lines; title only differs.
 - Project 001 Current Specification Index: substantive root migration preserves project subject/decision/source/research routes, adds Production/Animation, traceability and Development Intelligence cross-links, removes external-repository source authority, and records vault authority. A duplicate portfolio ledger link was removed and section numbering normalized.
 - December 2026 Horror Competitor Snapshot: 21 lines; title/section heading update project name; evidence and caveats match.
+
+
+## Current main revalidation delta — 27 December 2026
+
+**Current main snapshot:** `078f4156367cb0b482ae4467dc980c869fe6053c` (1,031 blobs; 674 root-level; 357 nested mirror; 576 root Markdown). All 357 nested paths and all 357 root counterparts still exist. Raw SHA comparison remains 3 identical / 354 different. All nested blob SHAs match the original inventory baseline; **123 root counterparts changed** since the 26 December inventory snapshot and 234 remain unchanged. The original 354 row-level dispositions remain valid as historical snapshot findings, but the 123 changed root rows require refreshed semantic-delta review before current pair reconciliation can be called closed.
+
+### Changed root counterpart counts by folder
+
+- `(root)`: 2
+- `01 - Project Overview`: 1
+- `02 - Game Design`: 1
+- `03 - Architecture`: 1
+- `API Contracts`: 39
+- `Architecture`: 32
+- `Art`: 1
+- `Audio`: 1
+- `Code`: 1
+- `Design`: 2
+- `Games`: 1
+- `Products`: 19
+- `Research`: 21
+- `Shared Systems`: 1
+
+### Changed root counterpart row register
+
+| Inventory row | Root path | Baseline root blob | Current root blob |
+|---:|---|---|---|
+| 1 | `00 - Vault Home.md` | `27320c19d0f9` | `8467b90a31be` |
+| 2 | `01 - Project Overview/README - Project Overview.md` | `ea6906dba6dd` | `1b5d38d7d872` |
+| 4 | `02 - Game Design/README - Game Design.md` | `96481e93240d` | `2e8736b7f886` |
+| 7 | `03 - Architecture/README - Architecture.md` | `c2a46f5504c4` | `9a0094af84a8` |
+| 15 | `AFTERLIFE - Repository Review and Continuation Plan 2026-12-26.md` | `503452ebd47b` | `52157fc0c0f2` |
+| 19 | `API Contracts/Bootstrap.md` | `3006d5f2bbc9` | `cc8a98de9a28` |
+| 20 | `API Contracts/CombatService and SurvivorStateService - API Contract.md` | `4aed0f752abf` | `1c9d5a1473bc` |
+| 21 | `API Contracts/CraftingService - API Contract.md` | `653b4e96aaa7` | `35627821c3e9` |
+| 22 | `API Contracts/EconomyService and ReceiptHandler - API Contract.md` | `6ba87f5e0564` | `f79ef15b9bf4` |
+| 23 | `API Contracts/EscapeCoordinator - API Contract.md` | `c0b8e818b9ef` | `5a7be2119101` |
+| 24 | `API Contracts/InventoryService - API Contract.md` | `b959dee91ea4` | `c7c13fb7ef1d` |
+| 25 | `API Contracts/InventoryService Atomic Transactions - Contract Addendum.md` | `3edfdd4d5f7b` | `1bd520bca92a` |
+| 26 | `API Contracts/LobbyPolicy - API Contract.md` | `a866b473983a` | `eba273b73d15` |
+| 27 | `API Contracts/LobbyService - API Contract.md` | `96c0e5b6c8ca` | `c7ffb890d16a` |
+| 29 | `API Contracts/MapLoader - API Contract.md` | `f6ed8312e0f0` | `a027d7272e67` |
+| 30 | `API Contracts/MapManifestCompiler and Catalog Registry - API Contract.md` | `cb9ba3fbd503` | `7c0424263cdf` |
+| 31 | `API Contracts/MapVoteService - API Contract.md` | `b575283c0141` | `763ff879b8cf` |
+| 32 | `API Contracts/Match Client and Remote Protocol - API Contract.md` | `b09411fe19b3` | `953a50d2dd32` |
+| 33 | `API Contracts/Match Outcome Policies - API Contract.md` | `978e9fb48ab1` | `0b1f2198f6a3` |
+| 34 | `API Contracts/MatchArrivalService - API Contract.md` | `313f9ac9c8ee` | `d99da1a59b5b` |
+| 36 | `API Contracts/MatchBackend - API Contract.md` | `a093d708170f` | `040a7071c10b` |
+| 37 | `API Contracts/MatchCoordinator - API Contract.md` | `ff429f932eed` | `330a566f2685` |
+| 38 | `API Contracts/MatchPlaceBootstrap.md` | `edf06af9b0d1` | `2d4af3c9ee40` |
+| 39 | `API Contracts/MatchRecordRepository - API Contract.md` | `7e3bec668433` | `b565b39c635a` |
+| 40 | `API Contracts/MatchResults and ReturnToHub - API Contract.md` | `ecbb1ab28ba3` | `50dcb5650c1f` |
+| 41 | `API Contracts/MatchResultsRepository - API Contract.md` | `94eb484ef2f7` | `7d538191cbb3` |
+| 44 | `API Contracts/MatchService - API Contract.md` | `0ff53b212bb5` | `29c9feacd3af` |
+| 45 | `API Contracts/MultiplayerConfig - API Contract.md` | `aefd3df26a60` | `68a1621620f8` |
+| 47 | `API Contracts/ObjectiveService - API Contract.md` | `908ea33b7a2f` | `d86de482a27d` |
+| 48 | `API Contracts/PingService - API Contract.md` | `9a02efb125d7` | `b9f4227d694a` |
+| 49 | `API Contracts/PlayerDataService - API Contract.md` | `58dd7222ef5b` | `d49fc97255c7` |
+| 50 | `API Contracts/PlayerProfileSessionService - API Contract.md` | `6ed3a465fa3c` | `9c982764e121` |
+| 51 | `API Contracts/README - API Contracts.md` | `edd58a2f7ef3` | `9e9b2b941575` |
+| 52 | `API Contracts/ResourceService - API Contract.md` | `c62e7868d666` | `0b1383a61dd7` |
+| 53 | `API Contracts/ReturnArrivalService - API Contract.md` | `01aa36e59ba6` | `d8c7631f72bd` |
+| 54 | `API Contracts/ReturnTransferBackend - API Contract.md` | `1061fdccec09` | `29f53c4feac5` |
+| 55 | `API Contracts/RewardOutboxRepository and Dispatcher - API Contract.md` | `3d618fdec707` | `9e1ea6354f6b` |
+| 56 | `API Contracts/RewardService - API Contract.md` | `62b126a3cd8a` | `dbaa905b57b2` |
+| 57 | `API Contracts/RoleHistoryStore - API Contract.md` | `e884b0eac99e` | `4fd7f9475409` |
+| 59 | `API Contracts/RoleService - API Contract.md` | `dc9361af1dce` | `45a989aae5a8` |
+| 60 | `API Contracts/ShelterService - API Contract.md` | `490ab834e7e7` | `862d6114bdda` |
+| 61 | `API Contracts/ShutdownCoordinator - API Contract.md` | `523368bbe0e6` | `28ca9b998853` |
+| 62 | `API Contracts/ThreatService - API Contract.md` | `a44479d53a9c` | `2ed3b849639b` |
+| 64 | `API Contracts/WaitingRoomServer - API Contract.md` | `da6abe02fef8` | `2c4197e1ae42` |
+| 69 | `Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction Reconciliation.md` | `499d1afd7c8b` | `ba934b479be4` |
+| 70 | `Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation.md` | `25a2082be346` | `753a8c8d70ff` |
+| 71 | `Architecture/2026-12-26 P0 MatchPlace Results Rewards and Return Lifecycle Reconciliation.md` | `8d70c0dec951` | `8e66e5c88d13` |
+| 72 | `Architecture/2026-12-26 P0 Persistence Transfer and Profile Integrity Reconciliation.md` | `ab518dd14c60` | `0fa002fa8d05` |
+| 73 | `Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation.md` | `ce219587d02d` | `8a67c3b35768` |
+| 74 | `Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation.md` | `a6f0258e52d5` | `da865690010f` |
+| 75 | `Architecture/2026-12-26 P0-B Profile Lease Receipt Reward Outbox and Shutdown Reconciliation.md` | `0352678e4453` | `a0355c5b77aa` |
+| 76 | `Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation.md` | `7094863798f5` | `792684d02544` |
+| 77 | `Architecture/2026-12-26 P0-C Exact Gameplay Transaction Tuples and Cross-Domain Saga Reconciliation.md` | `44ebac3c165c` | `03b7bdce8edd` |
+| 78 | `Architecture/2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reconciliation.md` | `f27e0e9792e5` | `f33cb55dc294` |
+| 79 | `Architecture/2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation.md` | `53ce6ab0c96b` | `96d46dd83302` |
+| 80 | `Architecture/2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation.md` | `a6634ed32e88` | `4d218518674e` |
+| 82 | `Architecture/2026-12-26 P0-G MatchService Phase Outcome and Disconnect Source Drift Audit.md` | `f18c5bbb8e22` | `ef0d9eac440b` |
+| 87 | `Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation.md` | `051a2f477aca` | `8c8d7205be6e` |
+| 88 | `Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation.md` | `ab46418ff688` | `fac48db7f987` |
+| 89 | `Architecture/2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk.md` | `4219221e8be9` | `34717aca9440` |
+| 90 | `Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation.md` | `096fa7bd88f9` | `564e62d83d1a` |
+| 91 | `Architecture/2026-12-26 P1 Monetization Analytics Privacy and Operations Reconciliation.md` | `86f558319923` | `4528b63d2439` |
+| 92 | `Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation.md` | `dd681336b2a8` | `84ddc6e36c8b` |
+| 93 | `Architecture/2026-12-26 P2 Cross-Modal Asset Dependency and Production Matrix.md` | `9153ec6e4189` | `8b11b2d05461` |
+| 94 | `Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation.md` | `45b0a7a1015b` | `69f80907bb92` |
+| 95 | `Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation.md` | `fd15c5683691` | `11f27b89feae` |
+| 110 | `Architecture/Design Reconciliation and Owner Decisions.md` | `577ac22c9f06` | `7835344d102c` |
+| 111 | `Architecture/Disconnected Reward Outbox and Profile Reconciliation Design.md` | `8cadcaadb5e4` | `6c7e63480767` |
+| 112 | `Architecture/Gameplay Transaction Ownership and Idempotency Design.md` | `ef6d9bf10f5e` | `b34bf85e1a1e` |
+| 113 | `Architecture/Inventory, Progression and Economy Ownership Reconciliation.md` | `9429a70b43f9` | `1b9fb7f15c2c` |
+| 114 | `Architecture/Map Manifest and Objective Graph Design.md` | `2d30f6623a8b` | `f9272707857a` |
+| 115 | `Architecture/Match Gameplay Integration and Readiness Contract.md` | `52a974c9f28b` | `45b5fb946887` |
+| 116 | `Architecture/MatchPlace Composition and Lifecycle Design.md` | `9b54669a11b9` | `0a1c587e7d35` |
+| 117 | `Architecture/Profile Lease Fencing Ordered Persistence and Shutdown Design.md` | `fa4ff14b98b6` | `96d711634e3f` |
+| 118 | `Architecture/README - Architecture.md` | `a8bf4cd64e63` | `9dd04f014964` |
+| 119 | `Architecture/Roblox Platform Services and Production Architecture.md` | `653a6d75863e` | `60dc19ac0ae9` |
+| 124 | `Art/README - Art and Models.md` | `1723707cab29` | `12e601327a90` |
+| 126 | `Audio/README - Audio Design.md` | `7a5b265151ac` | `404307f8629f` |
+| 127 | `Code/Audio/README - Audio Code.md` | `9f0390f2be75` | `24a0afce55da` |
+| 144 | `Design/Client/README - Client Experience.md` | `fdb69cd7d2c0` | `ff428383fa00` |
+| 145 | `Design/HUD System Design.md` | `7aba53b5c529` | `88d2c00e37dc` |
+| 156 | `Games/README - Game Portfolio.md` | `532e08a9051e` | `7fd36ae2db6c` |
+| 204 | `Products/Generated Asset Packs/2026-12-26 Asset Pack 001 - Core Readability and Identity.md` | `c6bf31a6e5c8` | `ddf725553f2b` |
+| 205 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 001 - Gameplay Readability.md` | `a316c71b9b4e` | `b3c221e430c5` |
+| 206 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 002 - Interaction and Escape.md` | `2ffebe04bfca` | `3754793b5b5e` |
+| 207 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 003 - Cooperative and Shelter Motion.md` | `5cc97d638d2d` | `3655aaf7105c` |
+| 208 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 004 - Traversal and Warden.md` | `641562d9cf64` | `fefdd18b4db2` |
+| 209 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 005 - Combat and Match Presentation.md` | `695e100bf529` | `ea58627ceee9` |
+| 210 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 006 - Aftermath and Ambient World.md` | `19f50f0e0933` | `2ed4d5f1e24e` |
+| 211 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Cooperative and Traversal.md` | `cb3da268dc4c` | `0c20b2f10840` |
+| 212 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Lobby Idles and Social Poses.md` | `d103cb8ce941` | `723c06efc6c4` |
+| 213 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Shelter Hazard and Threat Recovery.md` | `4dbf05898b70` | `b4080f1378b2` |
+| 214 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Social Identity and Results.md` | `2314147287bd` | `7b7f541d869e` |
+| 215 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 008 - Survivor Traversal Extensions.md` | `49aa1ce95b70` | `27052e3f2e24` |
+| 216 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 009 - Locomotion Continuity and Warden Alert.md` | `90260f8ddbe3` | `976cb340668b` |
+| 217 | `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 010 - Objective Interaction Continuity.md` | `a689fe61a53b` | `2a8692207c56` |
+| 220 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_ForgottenValley_DisasterWarning.svg` | `94e50e8f5134` | `3c048cda3003` |
+| 240 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_SurvivorCondition_Locomotion.svg` | `6695129ca523` | `c5fbfe79bc11` |
+| 251 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_WardenLunge_Telegraph.svg` | `87d31d2fa6ab` | `b92f3489a378` |
+| 256 | `Products/Generated Asset Packs/README - Generated Asset Packs.md` | `2a6b941e1828` | `337f7863b74b` |
+| 257 | `Products/README - Products.md` | `507e9ab8f642` | `7ddd5ad70950` |
+| 258 | `Research/00 - Deep Research Navigation.md` | `989888f1fb94` | `54ff0a255c9d` |
+| 259 | `Research/00 - Research Authority and Evidence Map.md` | `bc146979567f` | `70c0d1ee0538` |
+| 260 | `Research/00 - Research Library Index.md` | `6c8284e37e68` | `aa3b07c21e95` |
+| 311 | `Research/2026-12-26 Cross-Platform Trend and Retention Evidence Refresh.md` | `ac253c471a83` | `b9ccfdf744af` |
+| 314 | `Research/2026-12-26 Deep Trend Intelligence Addendum.md` | `b4f757eafcfd` | `b52a86dd347d` |
+| 318 | `Research/2026-12-26 Maximum Research Swarm Review and Work Package Register.md` | `15506792b986` | `69fa1ba0609b` |
+| 319 | `Research/2026-12-26 Maximum Research Swarm Synthesis.md` | `3f52985b8446` | `04751766dcab` |
+| 321 | `Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint.md` | `98e79fe53a34` | `8e2db208fc50` |
+| 322 | `Research/2026-12-26 Player Retention Data Pack and Cohort Operating Model.md` | `b6724baf4e04` | `93e0f3d85e78` |
+| 323 | `Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan.md` | `f51c904334bb` | `2ff9ad28067d` |
+| 325 | `Research/2026-12-26 Q3 Roblox Discovery and Cross-Device Design Evidence Delta.md` | `c66e85807dae` | `49c3fdc530ab` |
+| 326 | `Research/2026-12-26 Top 50 Competitor Intelligence - Shop Updates Creators and Retention Proxies.md` | `6acc60dfc708` | `9983db36be3c` |
+| 327 | `Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence.md` | `42e09437771d` | `51f3686f8467` |
+| 328 | `Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion.md` | `c8fd7b0d518f` | `88b763c5727d` |
+| 329 | `Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit.md` | `eb36871bacfc` | `bafd17748495` |
+| 330 | `Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update.md` | `56d43b945e31` | `52ba50230e39` |
+| 331 | `Research/2026-12-26 Visual Audio Retention Evidence Addendum.md` | `df47c7dbcb17` | `1b6b6b750f57` |
+| 347 | `Research/Player Retention Intelligence - Metrics and Playbook.md` | `7f908ff08467` | `611d4a937839` |
+| 348 | `Research/README - Trend Intelligence Vault.md` | `d9b8507b1a01` | `e7b56bdf8e0a` |
+| 349 | `Research/Retention Data Dictionary and Instrumentation Blueprint.md` | `9be9c63bc332` | `72817fe533b3` |
+| 351 | `Research/Top 50 Roblox Experiences - Comparative Database.md` | `fbc4d0d677eb` | `e381b853460a` |
+| 352 | `Shared Systems/README - Shared Systems Registry.md` | `2f23ffdd795c` | `f38682519a7a` |
