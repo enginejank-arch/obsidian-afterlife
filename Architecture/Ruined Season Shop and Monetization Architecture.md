@@ -232,7 +232,7 @@ Roblox exposes `MarketplaceService:OpenShop(player)` for opening the experience'
 
 First source increment is on https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-v1 and draft PR https://github.com/enginejank-arch/Afterlife/pull/5.
 
-Implemented: versioned `CosmeticCatalog` category contract (empty Items table, `CommerceEnabled=false`), server `ShopService` with profile gating/rate limiting/strict `ShopRequest` schemas/safe snapshots/compatibility-checked equip and unequip, client `ShopController` with persistent shop entry and category/owned views, StarterPlayerScripts mapping and WaitingRoom bootstrap wiring. MonetizationService now uses `GetPassOwnershipAsync` and distinguishes permanent Owned from temporary Active trial access.
+Implemented: versioned `CosmeticCatalog` category contract (18 hidden Draft planning entries, `CommerceEnabled=false`), server `ShopService` with profile gating/rate limiting/strict `ShopRequest` schemas/safe snapshots/compatibility-checked equip and unequip, client `ShopController` with persistent shop entry and category/owned views, StarterPlayerScripts mapping and WaitingRoom bootstrap wiring. MonetizationService now uses `GetPassOwnershipAsync` and distinguishes permanent Owned from temporary Active trial access.
 
 The platform-native `OpenShop` call is present in the client but cannot be invoked until the server returns `HasLiveProducts=true`; that result is additionally gated by `CosmeticCatalog.CommerceEnabled`, currently false. No products can be sold in this increment.
 
@@ -244,3 +244,10 @@ Not implemented: real SKUs/grants/prices, final item assets/previews, physical s
 The lobby source now includes a CollectionService tag contract: `JunctionShopCounter`. The server ShopService binds a ProximityPrompt to tagged BaseParts or Models, validates profile readiness, HumanoidRootPart, server-side distance and line of sight, then sends a server-to-client `ShopOpen` event. The persistent Shop navigation and physical counter share one client panel. This adapter does not generate the counter model; the greybox/environment must add and tag the actual Outfitter & Exchange counter. No tagged world object exists in the current repository source baseline.
 
 Source: https://github.com/enginejank-arch/Afterlife/pull/5 (draft).
+
+
+### Permanent pass-to-cosmetic mapping implementation
+
+ShopService receives the server GamePassCatalog and only treats a pass as backing a cosmetic when the benefit's `CosmeticId` exactly matches the catalog entry. Ownership is derived from `MonetizationService:GetGamePassOwnership().Owned`; `Active` trial access is not permanent ownership. Equipping a pass-backed cosmetic passes a server-verified entitlement flag to PlayerDataService only after that check. Draft entries have no pass IDs, and the commerce hard gate remains false.
+
+The CosmeticCatalog now holds 18 stable internal planning entries (3 Survivor outfits, 5 Threat cosmetics, 4 emotes, 6 profile banners), all Status Draft. These are not active products, do not appear in player snapshots and cannot be bought.
