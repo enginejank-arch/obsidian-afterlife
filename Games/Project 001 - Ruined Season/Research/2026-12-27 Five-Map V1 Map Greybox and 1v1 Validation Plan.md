@@ -118,3 +118,28 @@ This document authorizes no tests. Before a test is run, separately authorize th
 - [ ] Human playtest authorization obtained.
 - [ ] Studio/runtime tests performed and evidence recorded.
 - [ ] Five maps independently pass the minimum match floor.
+
+ 
+## 8. Expanded role-comprehension and information-fairness checks
+
+These additional cases refine the existing validation matrix. They are proposals for a future authorized greybox test, not evidence that testing occurred.
+
+| Test lens | Setup | Pass condition |
+|---|---|---|
+| Truth hierarchy | Bellman uses each deception family near an objective | Authoritative objective/player/extraction UI remains truthful; player can verify high-stakes cue |
+| Trail inference | Warden receives coarse track evidence while Survivor uses a decoy or changes route | Tracking remains non-exact; both roles can explain the evidence outcome |
+| Forecast literacy | Tempest issues a regional warning before pressure | Survivor identifies affected region/direction and has a viable response |
+| Commitment readability | Breaker uses each heavy action across target device and latency conditions | Attack lane and recovery are understandable; no unavoidable hit is caused by geometry/input |
+| Fireline literacy | Wildfire shifts wind or activates a bounded ignition | Player can read spread boundary, suppression access and remaining complete route |
+| Controller usefulness | One human controller plays with exactly one Survivor | Controller has meaningful strategic choices without relying on crowd-generated noise or pressure |
+| Survivor agency | One Survivor progresses while under legal controller pressure | Survivor always has a meaningful action; no required route is permanently denied |
+| Deception accessibility | Audio muted, reduced effects and caption/visual cues enabled | Essential warning meaning remains intact; deception does not depend on stereo |
+| Hazard composition | Strongest legal sequence of map effects | Objective and extraction graph remains reachable; no indefinite lockout |
+
+Capture one-sentence explanations after each scenario: what did the player think would happen, what signal did they notice, what did they choose, and why? Treat mismatch between expected and actual outcomes as a design finding, not as player failure.
+
+## 9. Cross-map design-differentiation review
+
+Before a map advances beyond greybox, compare its decision grammar with the other four. A map fails differentiation review if its distinctive mechanic can be removed without materially changing the controller's choices or the Survivor's counterplay. Record the strongest unique verb, information asymmetry, pressure source, counterplay family and extraction complication for each map.
+
+No numeric pass threshold is implied. The first test establishes a baseline; the owner reviews proposed thresholds later.

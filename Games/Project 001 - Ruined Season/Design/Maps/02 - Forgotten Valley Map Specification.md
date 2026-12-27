@@ -105,3 +105,34 @@ Measure route choice before/after forecasts, response time to waterline and coll
 Flood/wind thresholds, hazard durations, forecast lead windows, map coordinates, shelter footprints, resource yields, objective progress, repair costs, generator/comms fiction, extraction fiction, controller energy/cooldowns, MapVersion, models and audio/VFX IDs remain TBD.
 
 **Implementation status:** design specification only. Current source recognizes ForgottenValley, but MapLoader/ObjectiveService do not implement the new versioned manifest, controller anchor, hazard state or individual escape requirements.
+
+ 
+## 12. Expanded encounter grammar — forecast and infrastructure state
+
+**Status:** Creative design proposal; no hazard tuning or new owner decision implied.
+
+### Proposed weather-state language
+Use a consistent forecast vocabulary across the valley:
+- **Watch:** pressure is possible in a named region; no unavoidable damage.
+- **Warning:** a specific pressure direction and affected zone are communicated.
+- **Impact:** the selected hazard is active within its bounded envelope.
+- **Recession:** the effect weakens or resolves and the map communicates what remains changed.
+
+This is a communication model, not a fixed duration or a required four-state implementation. Every transition must be server-authored and consistent between controller, Survivor HUD and world cues.
+
+### Infrastructure consequences
+- Power restoration should improve selected information/interaction affordances, not simply flip an unrelated progress flag.
+- Communications restoration should make evacuation state clearer, not create an extra mandatory coordination dependency.
+- Flooding may make a low route temporarily unattractive or invalid only when another complete route and deterministic required-resource access remain.
+- A blackout can change utility availability, but critical objective status, hazard direction and captions remain visible.
+- Structural damage must have bounded debris regions and never erase every shelter or the only extraction route.
+
+### Proposed encounter beats
+1. **Forecast:** the Survivor learns the local weather vocabulary before the first damaging pressure.
+2. **First compromise:** a localized storm/front creates a route or resource choice.
+3. **Infrastructure trade-off:** a service repair changes what information or support is available.
+4. **Route crisis:** flood or structural pressure contests one route while a documented alternate stays viable.
+5. **Evacuation window:** restored systems create a readable route to extraction readiness.
+
+### Additional greybox observations
+Record forecast comprehension, route choice before/after warning, time to high ground, power/comms affordance use, shelter value, hazard overlap, and whether a player can identify the last safe route without voice chat. Do not establish numeric thresholds before baseline tests.

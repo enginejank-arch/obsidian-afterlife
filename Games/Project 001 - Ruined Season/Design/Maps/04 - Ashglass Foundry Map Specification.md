@@ -94,3 +94,30 @@ AF_EXTRACTION_READY enables AF_EXTRACTION_MARKER_01. Each Survivor's escape is i
 Greybox tests must measure attack-lane readability, heavy-attack response windows, cover effectiveness, vertical-route accessibility, objective-region path times, shelter value and whether the Breaker can camp without risk. Exact dimensions, elevation, geometry, spawn coordinates, machine model list, item/recipe quantities, attack cooldowns/ranges/damage, heat exposure, extraction presentation, audio/VFX timing and MapVersion remain TBD.
 
 **Status:** design-only; no map assets or runtime template exist. Existing MapLoader does not recognize AshglassFoundry.
+
+ 
+## 10. Expanded encounter grammar — commitment, lanes and thermal cycles
+
+**Status:** Creative design proposal; no attack numbers or geometry are approved.
+
+### Breaker commitment language
+Every high-impact action should communicate:
+- **Intent:** the threatened direction/lane is visible before resolution.
+- **Commitment:** the Breaker cannot freely redirect an attack after the tell has completed.
+- **Impact:** cover, obstacles or surfaces respond consistently to the attack class.
+- **Recovery:** a bounded opening exists for Survivor repositioning or objective work.
+
+The Breaker should win through prediction and pressure, not unavoidable hitboxes or constant acceleration.
+
+### Industrial state as a secondary decision layer
+Machinery, steam, heat and moving equipment can change the attractiveness of a route. Each machine must have a readable state, warning and recovery/settle state. Ambient machinery is not a second invisible attacker; it cannot overlap with Breaker pressure to create unavoidable damage at the only required interaction.
+
+### Proposed encounter beats
+1. **Read the plant:** the Survivor learns one safe/unsafe machine-state cue.
+2. **First commitment:** a heavy attack threatens a broad lane with a clear escape response.
+3. **Route adjustment:** the Survivor chooses cover or a service corridor while the machine changes state.
+4. **Punish window:** a missed or baited attack leaves the Breaker committed and creates a useful window.
+5. **Gate release:** both controller and Survivor make a final spatial decision around the outbound route.
+
+### Additional greybox observations
+Measure lane readability, camera occlusion, latency-sensitive dodge outcomes, cover integrity, machine-state comprehension, recovery exploitation and whether a player can distinguish an environmental warning from a Breaker ability tell.

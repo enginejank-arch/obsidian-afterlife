@@ -98,3 +98,28 @@ CR_EXTRACTION_READY activates CR_EXTRACTION_MARKER_01. Each Survivor independent
 Greybox testing must measure fireline route integrity, response to wind/spot-fire cues, smoke navigation success, water-source redundancy, hazard/route overlap, controller action choice and individual escape completion. Exact spread rules, wind strength, smoke density, suppression quantities, objective progress, firebreak width, hazard durations, coordinates, spawn counts, models, VFX/audio timing, MapVersion and catalog values remain TBD.
 
 **Status:** design-only; no model assets, manifest compiler or runtime map template exists. Current MapLoader does not recognize CinderlineRidge and current runtime has no complete disaster-controller context.
+
+ 
+## 10. Expanded encounter grammar — fuel, wind and fireline
+
+**Status:** Creative design proposal; no numerical fire model or map geometry approved.
+
+### Fire ecology vocabulary
+Every region should be authored with a clear fuel/suppression profile:
+- **Fuel-rich:** can support pressure but must have bounded spread edges and warning cues.
+- **Prepared / cleared:** reduces available fire paths and supports traversal.
+- **Suppression access:** a dependable water/tool source with a deterministic fallback for mandatory actions.
+- **Smoke-sensitive:** a region where visibility pressure is expected, but landmarks and objective cues remain available.
+- **Protected:** spawn, required interaction and extraction exclusion volumes where ignition/falling hazards are disallowed.
+
+The map should feel shaped by wind and preparation rather than random fire placement. The Wildfire selects from server-defined legal opportunities, not arbitrary client-supplied coordinates.
+
+### Proposed encounter beats
+1. **Read the wind:** a visual forecast teaches the likely direction before any required route is threatened.
+2. **First ignition:** a bounded spot fire creates a reroute or suppression choice.
+3. **Firebreak decision:** the Survivor chooses where to prepare ground; the controller pressures another eligible region.
+4. **Smoke crossing:** visibility is challenged while landmarks, captions and route boundaries remain clear.
+5. **Evacuation corridor:** the final route is contested but not removed; a deterministic suppression path remains available.
+
+### Additional greybox observations
+Record wind-direction comprehension, fire-edge recognition, fuel-region understanding, suppression-path redundancy, smoke navigation, falling-timber escape, and complete-route availability under the strongest legal hazard sequence.

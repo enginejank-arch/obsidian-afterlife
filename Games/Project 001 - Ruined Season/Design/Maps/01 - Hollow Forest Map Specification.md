@@ -108,3 +108,33 @@ Measure spawn-to-first-action time, path-time between required nodes, route choi
 Map dimensions, coordinates, lighting/fog settings, spawn count, resource counts/yields/respawn, required progress, inventory capacity, recipe costs, shelter footprints/health, Warden energy/cooldowns/range/damage, exact extraction fiction, asset IDs, animation/audio/VFX timing and MapVersion remain TBD.
 
 **Implementation status:** design specification only. Current MapLoader supports the MapId but no approved map template or manifest compiler integration exists. Current ObjectiveService still needs trusted interaction, version pinning, ledger strategy and per-player escape integration.
+
+ 
+## 11. Expanded encounter grammar — trail, uncertainty and recovery
+
+**Status:** Creative design proposal; retain existing objective IDs and approved scope.
+
+### Trail information model
+Treat Warden tracking as evidence interpretation, not a direct locator:
+- Fresh evidence is more actionable but short-lived.
+- Aging evidence becomes less precise and should lose value as the Survivor changes route or terrain.
+- Deliberate decoys create a competing lead, but should carry a recognizable cost or tell so they are not a free invisibility button.
+- Environmental clues (disturbed ground, snapped vegetation, displaced objects, sound) should be consistent enough that a player can learn the vocabulary.
+- The Warden receives coarse sectors and confidence cues, not wall positions or continuous exact tracking.
+
+### Proposed encounter beats
+1. **First sign:** a low-risk clue teaches that movement leaves evidence.
+2. **False lead:** the Survivor encounters a decoy opportunity before the Warden's strongest commitment.
+3. **Facility exposure:** objective progress creates a meaningful trace or sound trade-off; the player can choose timing and route.
+4. **Pursuit reversal:** a committed pounce or trap read creates a recovery opportunity for one side.
+5. **Extraction approach:** the Warden can pressure the approach but cannot permanently trap the marker or the only corridor.
+
+### Fairness edge cases
+- A decoy cannot overwrite authoritative objective, damage or extraction UI.
+- Re-entering a previously traversed region must not generate an impossible loop of stale evidence.
+- Trap tells remain discoverable under low graphics, low contrast and mobile camera constraints.
+- The Warden cannot place traps in protected spawn, objective interaction or extraction exclusion volumes.
+- The Survivor must have at least one recovery action after a correctly read Warden commitment; exact costs and timings remain TBD.
+
+### Additional greybox observations
+Record false-trail success, stale-evidence confusion, route repetition, trap detection/disarm, Warden information-to-action delay, and whether both players can explain why a tracking inference was correct or incorrect.

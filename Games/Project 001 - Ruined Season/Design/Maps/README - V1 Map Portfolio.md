@@ -147,3 +147,29 @@ The shared catalog explicitly separates ItemId, KitItemId, BuildableId and Recip
 A map can be marked authored only when its graph, regions, spawn candidates, resource fallbacks, structure rules, ability cues, extraction marker and required assets are represented in a versioned manifest. It can be marked runtime-ready only after the compiler produces a deterministic validated projection and the map is loaded through the canonical MatchPlace runtime. It can be marked playable only after server-authoritative objective interactions, combat/environment state, individual escape, disconnect/result lifecycle and platform/device behavior are verified.
 
 A passing static specification review is not a passing runtime test.
+
+ 
+## 12. Shared experience grammar and map identity review
+
+**Status:** Design authoring guidance; detailed additions remain proposals until validated.
+
+The five maps should be recognizable by their primary player verb, not just environment art:
+- Hollow Forest: read and mislead.
+- Forgotten Valley: forecast and restore.
+- Rookery Fairgrounds: verify and reposition.
+- Ashglass Foundry: read and punish.
+- Cinderline Ridge: shape and evacuate.
+
+For every map review, ask:
+1. What can the controller know, and how precise is that information?
+2. What can the Survivor reliably know before committing?
+3. What makes the controller commit to an action rather than repeat it without cost?
+4. What is the Survivor's best counterplay after a correct read?
+5. What is the meaningful recovery window for both roles?
+6. What route/resource fallback prevents a softlock?
+7. Which cues remain understandable with audio muted and reduced effects?
+8. What is the distinctive decision that cannot be reproduced by reskinning another map?
+
+Do not unify the maps by giving every controller a conventional attack, every Survivor task an identical repair prompt, or every map a shared hazard meter. Share the trust, lifecycle, accessibility and validation contracts; keep moment-to-moment decision grammar distinct.
+
+Related synthesis: [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Blueprint and V1 Design Roadmap]].

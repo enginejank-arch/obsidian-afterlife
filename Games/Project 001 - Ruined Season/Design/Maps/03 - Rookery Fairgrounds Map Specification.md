@@ -92,3 +92,34 @@ RF_EXTRACTION_READY activates the perimeter extraction marker. Individual escape
 Greybox tests must measure region readability, route ambiguity, cue discrimination, lure false-positive rate, Bellman reposition time, attack telegraph comprehension, and extraction path survival. Exact map dimensions, attractions, spawn coordinates, route travel times, item quantities, ability range/duration/cooldown, animation timing, sound levels, assets and MapVersion remain TBD.
 
 **Status:** design-only. No map models, assets, manifest compiler, runtime ID registration or tests are present.
+
+ 
+## 10. Expanded encounter grammar — deception with a trustworthy truth layer
+
+**Status:** Creative design proposal; not an approval of final narrative or audio direction.
+
+### Truth hierarchy
+1. **Authoritative:** objective progress, phase, player state, damage, extraction readiness and server results. These never lie.
+2. **Reliable world state:** map landmarks, real interactable geometry, active route blockers and hazard boundaries.
+3. **Potentially deceptive:** Bellman-authored diegetic sound, reflections, silhouettes and optional points of interest.
+4. **Player interpretation:** route guesses, threat predictions and unverified signals.
+
+The Bellman can manipulate the third layer but cannot spoof the first layer or fabricate a server-authorized objective interaction. A deception needs a learnable family signature and at least one way to verify a high-stakes interpretation.
+
+### Proposed deception grammar
+- **Lure:** plausible sound source with a discoverable inconsistency (direction, repetition or environmental response).
+- **Reflection:** misleading visual information that does not impersonate a real objective marker or player-status indicator.
+- **Route reversal:** a changed route cue with a clear physical tell and alternate path.
+- **Showtime commitment:** a strong attack approach that can be read, avoided and punished during recovery.
+
+Avoid making every cue false. Reliable landmarks and honest objective feedback are what make deception interesting.
+
+### Proposed encounter beats
+1. **Calibration:** a benign sound teaches the player to compare signal and source.
+2. **First lure:** the player can investigate or ignore a deceptive lead without losing mandatory progress.
+3. **Split attention:** the Bellman uses an ability while the Survivor is exposed during an optional or required interaction.
+4. **Verification:** a consistent environmental clue lets the Survivor reject a false signal.
+5. **Gate pressure:** the controller contests the final route without disguising the actual extraction state.
+
+### Additional greybox observations
+Record lure false-positive and false-negative interpretations, time to verify, navigation error, trust in the authoritative HUD, caption-only comprehension and whether deceptive sound remains fair with audio muted.
