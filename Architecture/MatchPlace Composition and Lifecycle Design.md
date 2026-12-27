@@ -233,7 +233,7 @@ The 2026 Roblox Replay reports more than 130 million daily active users, over 90
 Design implications:
 - The first-session loop must explain survivor/threat roles quickly and reduce early confusion.
 - Match flow should support intentional co-play and repeat sessions without coercive daily attendance.
-- Discovery metadata, thumbnails and gameplay previews must accurately represent the two-map asymmetric fantasy.
+- Discovery metadata, thumbnails and gameplay previews must accurately represent the five-map, two-pillar asymmetric survival fantasy.
 - Monetization should be designed after the core loop and retention value are credible; do not use paid power or misleading giveaways as substitutes for product quality.
 - Developer-product IDs, gamepass IDs, prices, benefit definitions and purchase-place ownership must come from the published Creator Dashboard. The current catalog is intentionally empty.
 - Keep receipt handling idempotent by PurchaseId and durable before returning PurchaseGranted. Match rewards remain a separate idempotency namespace.
