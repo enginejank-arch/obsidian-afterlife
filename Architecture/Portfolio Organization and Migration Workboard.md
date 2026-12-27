@@ -1698,3 +1698,14 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - SVGs remain editable concept/storyboard source, not imported Roblox animations, licensed production assets, rigs or runtime-integrated content. No asset was moved, overwritten or reclassified as approved.
 - Direct Obsidian plugin search returned no Obsidian connector. Local app state, ignored files, canvases, attachments and plugin/sync settings remain unverified.
 - Full-corpus 576-document link/anchor/embed/attachment/metadata and semantic authority review remains open.
+
+
+## Wave 65 — current authority-link routing correction — 27 December 2026
+
+- Corrected three current-facing documents that linked to the former AFTERLIFE architecture compatibility path instead of the canonical Ruined Season architecture authority:
+  - Project 001 API Contract Index.
+  - Project 001 Subject Authority Crosswalk.
+  - Semantic Authority and Contradiction Audit.
+- Corrected the API Contract Index's owner-decision link from the former AFTERLIFE register path to the current Ruined Season Consolidated Owner Decision Brief and Approval Register.
+- The legacy paths remain preserved in [[Architecture/Legacy Compatibility Index]] for backlink/history compatibility.
+- This is a navigation/authority-routing correction only; no owner decision, architecture proposal or contract approval changed.
