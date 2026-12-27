@@ -299,4 +299,11 @@ The prior 62 Pending / 0 Approved snapshot is superseded. The owner has approved
 
 ## Current decision-status reconciliation — 27 December 2026
 
-The earlier 62 Pending / 0 Approved status recorded here predates OD-063 and OD-064. Those two decisions were subsequently approved: five-map/two-pillar V1 scope and the one Survivor + one human controller minimum on every map. Current reconciled status is **62 Pending / 2 Approved / 0 Rejected**. OD-060, OD-061 and OD-062 remain pending. A later 0 Pending / 64 Approved assertion lacked required approval provenance and has been marked unverified in the canonical owner register; it is not adopted as a decision event.
+The 62 Pending / 2 Approved statement in the earlier reconciliation is a superseded review-time snapshot. The current canonical owner register, the owner approval provenance record and the completed OD-060–OD-062 migration establish **0 Pending / 64 Approved / 0 Rejected**.
+
+- OD-060 approves the two-player start floor and scale-up to larger populations; maximum population, role ratio and additional human-controller policy remain TBD.
+- OD-061 approves [[Art/Ruined Season Art Direction Bible]] as the governing Ruined Season art authority, adapted from the preserved historical AFTERLIFE Bible.
+- OD-062 approves the split between [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]; the original mixed-scope material record is preserved as an archive snapshot and compatibility index.
+- OD-063/OD-064 remain approved.
+
+Preserve older audit counts as historical chronology only. The approvals do not establish runtime implementation, testing, release readiness or human playtest authorization.
