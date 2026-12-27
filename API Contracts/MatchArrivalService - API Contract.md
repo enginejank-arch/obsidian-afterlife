@@ -408,3 +408,10 @@ Owner-approved boundary: MatchArrivalService uses MatchBackend facade methods an
 ## OD policy crosswalk — approved arrival and admission rules — 27 December 2026
 
 OD-001, OD-005, OD-007, OD-023 and OD-064 approve the arrival boundary: MatchArrivalService uses MatchBackend facade methods and does not access MatchRecordRepository directly. Admission preserves the exact intended roster and the 1 Survivor + 1 human-controlled Threat Controller minimum; missing roster members do not authorize reduced-roster start. Unresolved transfer records remain durable. Survivor rejoin requires fresh server-verified MatchReconnect admission and a valid profile lease; terminal outcomes cannot be reversed. Exact event tuple, schema/version and staging/readiness details remain contract work.
+
+
+## OD-065 composite arrival source update — 27 December 2026
+
+MatchArrivalService now accepts the composite TeleportData shape (`MatchId`, `GroupId`, `PlayerTransferAttemptIds`) as a correlation hint, extracts only the current player's attempt ID, and calls `MatchBackend:RecordCompositeArrival`. Once the durable composite record reports the complete roster, it obtains the sanitized admission snapshot through `MatchBackend:GetCompositeMatchRecord` and fires `RosterCompleted`. The legacy `LobbyId` arrival path remains unchanged.
+
+TeleportData remains untrusted correlation data; MatchBackend validates the exact durable MatchId, GroupId, UserId, attempt ID and reserved-server identity. This source branch has not been run in Roblox Studio or live servers.
