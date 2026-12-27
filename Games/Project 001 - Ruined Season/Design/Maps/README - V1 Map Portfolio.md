@@ -134,9 +134,15 @@ Required future systems include a versioned MapManifestCompiler, immutable Match
 - [[Games/Project 001 - Ruined Season/Design/Maps/04 - Ashglass Foundry Map Specification]]
 - [[Games/Project 001 - Ruined Season/Design/Maps/05 - Cinderline Ridge Map Specification]]
 
-Machine-readable design-only manifests are stored in the adjacent Manifests folder. All are RuntimeReady=false until geometry, numeric catalogs, approved asset provenance, version pinning and compiler/runtime validation are complete.
+Machine-readable design-only manifests are stored in the adjacent Manifests folder: HollowForest.manifest.yaml, ForgottenValley.manifest.yaml, RookeryFairgrounds.manifest.yaml, AshglassFoundry.manifest.yaml, CinderlineRidge.manifest.yaml and SharedCatalog.v1.yaml. All are RuntimeReady=false until geometry, numeric catalogs, approved asset provenance, version pinning and compiler/runtime validation are complete.
 
-## 10. Acceptance gates
+The shared catalog explicitly separates ItemId, KitItemId, BuildableId and RecipeId. Candidate definitions are not owner-approved numeric balance or production item grants.
+
+## 10. Validation and integration handoffs
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] — proposed map-by-map 1v1 greybox acceptance scenarios.
+- [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] — source and runtime integration gaps in priority order.
+
+## 11. Acceptance gates
 
 A map can be marked authored only when its graph, regions, spawn candidates, resource fallbacks, structure rules, ability cues, extraction marker and required assets are represented in a versioned manifest. It can be marked runtime-ready only after the compiler produces a deterministic validated projection and the map is loaded through the canonical MatchPlace runtime. It can be marked playable only after server-authoritative objective interactions, combat/environment state, individual escape, disconnect/result lifecycle and platform/device behavior are verified.
 
