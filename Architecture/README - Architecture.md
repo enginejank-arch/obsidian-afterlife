@@ -21,7 +21,9 @@
 - [[Profile Lease Fencing Ordered Persistence and Shutdown Design]] — supporting analysis; P0-K is the canonical proposed profile lifecycle.
 - [[Disconnected Reward Outbox and Profile Reconciliation Design]] — future non-authoritative alternative; not the V1 result/reward/return authority.
 
-## Canonical domain reconciliations
+- [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]] — exact current source presence, caller graph, major contract discrepancies, constructor alignment and regression-test requirements at commit `f9c8b79321d40b816c5e8368363622ad9a67e218`.
+
+
 
 Use the **Canonical Authority and Conflict Register** above to select the current proposed target for each domain. It routes to the P0/P1/P2 reconciliations for lobby/transfer, persistence, gameplay transactions, results/rewards/return, threat/combat/escape, maps, client, monetization and production. Do not treat a dated audit or handoff as a second authority.
 
