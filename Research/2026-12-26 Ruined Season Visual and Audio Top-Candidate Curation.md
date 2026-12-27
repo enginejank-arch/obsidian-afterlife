@@ -1,6 +1,6 @@
 # Ruined Season — Visual and Audio Top-Candidate Curation
 **Date:** 2026-12-26 | **Status:** Research curation, not approved requirements.  
-**Authority:** Existing vault idea banks, approved Art Direction Bible, visual/audio priority indexes, retention atlas, dashboard and owner-decision register. Vault-only review.
+**Authority:** Existing vault idea banks, historical AFTERLIFE Art Direction Bible v1.0 (reference only; not confirmed as current Ruined Season approval), visual/audio priority indexes, retention atlas, dashboard and owner-decision register. Vault-only review.
 
 ## Ranking integrity
 The vault already contains 1,000 canonical visual prompts, 1,000 generated visual concepts, 1,000 canonical audio prompts, 1,000 generated audio concepts and 1,000-entry heuristic audits for each discipline. Those libraries remain intact. Existing scores are editorial priorities, not measured global popularity or retention lift. This second-pass curation selects Ruined Season-fit directions by world identity, clarity, fairness, accessibility, mobile/performance feasibility, reuse and production risk.
@@ -84,7 +84,7 @@ Do **not** sell V04/V05/V06/V18 or A01–A20 when they convey gameplay-critical 
 - Preserve original banks and audits; this is an additive curation layer.
 
 ## Related vault authority
-- [[03 - Architecture/Untitled 1]] — approved Art Direction Bible.
+- [[03 - Architecture/Untitled 1]] — pointer to the historical AFTERLIFE Art Direction Bible v1.0; not a current Ruined Season approval.
 - [[Research/2026-12-26 Visual Design Research and Ruined Season Priority Index]].
 - [[2026-12-26 Audio Design Research and Ruined Season Priority Index]].
 - [[Ruined Season Visual Design Audit - All 1000 Ranked]].
