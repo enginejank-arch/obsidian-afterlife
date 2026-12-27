@@ -3,7 +3,7 @@
 **Date:** 26 December 2026  
 **Status:** Design-only model and presentation specifications; not sculpted, animated, imported, tested, approved or published.  
 **Destination:** Obsidian vault → Products / Generated Asset Packs  
-**Selection basis:** Approved Art Direction Bible; Map Manifest and Objective Graph Design; ThreatService catalog proposals; DisasterController/Warden ability candidates; visual top-candidate curation; model batches 003–007.  
+**Selection basis:** historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established); Map Manifest and Objective Graph Design; ThreatService catalog proposals; DisasterController/Warden ability candidates; visual top-candidate curation; model batches 003–007.  
 **Execution boundary:** Vault documentation only. No Roblox Studio execution, source implementation, tests, playtests, asset uploads or deployment.
 
 ## 1. Selection rationale
