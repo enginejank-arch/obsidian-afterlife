@@ -675,3 +675,10 @@ The old 314/315-document index audit is explicitly historical. Current main has 
 - Three JSON metadata/project files: parse and import hash verification recorded in the source import manifest.
 - 38 SVG concept-source files: each referenced exactly once by the 13 animation prototype pack notes; path linkage only.
 - 57 Lua/Luau files: not individually reviewed in this pass; no source code changed.
+
+
+## Wave 125 — full-corpus tracking progress
+
+- Markdown disposition ledger: 917 rows, 215 bounded-reviewed and 702 not reviewed.
+- Non-Markdown disposition ledger: 106 rows, 9 bounded-reviewed, 38 path-reference-only and 59 not reviewed.
+- Compatibility aliases now have explicit retention dispositions across Research (55), Architecture (18), asset packs (40), API contracts (5), Project 001 legacy paths (3), and other previously audited groups.
