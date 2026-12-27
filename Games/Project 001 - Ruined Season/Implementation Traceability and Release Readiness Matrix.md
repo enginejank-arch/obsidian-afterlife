@@ -483,7 +483,7 @@ The detailed preview asset packet and QA contract is [[Games/Project 001 - Ruine
 
 Canonical vault source branch: `codex/rs-od065-canonical-source-sync-v3`.  
 Derived source PR: [Afterlife #10](https://github.com/enginejank-arch/Afterlife/pull/10), stacked on the latest Junction shop-area integration branch.  
-Canonical vault sync PR: [Obsidian #101](https://github.com/enginejank-arch/obsidian-afterlife/pull/101), draft.
+Canonical vault sync PR: [Obsidian #102](https://github.com/enginejank-arch/obsidian-afterlife/pull/102), draft.
 
 The vault source now contains the five-map identity catalog, separate social/match bounds, local whole-lobby queue lock scaffolding, deterministic best-fit whole-group policy, durable reservation/dispatch/unlock ledger, and the latest Outfitter & Exchange code/project mapping. Expansion candidates remain post-V1 and outside MapCatalog.
 
