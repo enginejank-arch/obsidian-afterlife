@@ -1,4 +1,4 @@
-AFTERLIFE — RoleService API Contract
+Ruined Season — RoleService API Contract
 
 Module: RoleService.lua
 System: Multiplayer Foundation
