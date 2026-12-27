@@ -126,3 +126,10 @@ The canonical feature branch now contains:
 ## OD-065 local queue implementation update — 27 December 2026
 
 The feature branch now adds explicit host queue/unqueue actions to LobbyService and WaitingRoomServer. Queue eligibility allows a single ready player to wait as a one-person group, while the existing match-start policy continues to require at least two players. Queued groups expose ordered server snapshots and can be locked only against an exact LobbyRevision; release preserves the original queue age. Any membership departure invalidates the queued group snapshot. This is only the local source-server half of reservation; the durable global queue and cross-server two-phase acknowledgement protocol remain open under #95.
+
+
+## OD-065 composite coordinator and local queue update — 27 December 2026
+
+The feature branch now includes strict QueueLobby/UnqueueLobby remote actions, separate solo-capable queue eligibility, revision-fenced local group locking/release, V2 composite record persistence through the existing repository, per-source-group dispatch in MatchBackend, composite arrival in MatchArrivalService and source-lobby completion reconciliation in MatchCoordinator. The local group dispatch is idempotent and fenced to the current source JobId and exact lobby snapshot. It persists per-player attempts before TeleportAsync and uses TeleportInitFailed's fifth TeleportOptions argument for exact correlation.
+
+Still missing: durable global queue/allocation repository, two-phase cross-server reservation acknowledgements, durable dispatch outbox/polling, a worker that invokes BeginCompositeTransfer on every source server, MatchPlace gameplay runtime composition and all automated/runtime verification. See #95 and #96. No end-to-end matchmaking is claimed.
