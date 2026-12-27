@@ -1,4 +1,4 @@
-# AFTERLIFE — P0-D MatchPlace Exact Constructor, Dependency and Readiness Reconciliation
+# Ruined Season — P0-D MatchPlace Exact Constructor, Dependency and Readiness Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Source-aligned composition design; proposed, owner approval pending  
