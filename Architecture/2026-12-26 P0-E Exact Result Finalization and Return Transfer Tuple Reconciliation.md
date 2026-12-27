@@ -259,3 +259,16 @@ ReturnToHubCoordinator never calls TeleportService directly and never writes rep
 - [ ] Verification separately authorized.
 
 **No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting occurred.**
+
+
+## Owner approval reconciliation — OD-013–OD-017 — 27 December 2026
+
+The owner has approved the result/reward/return architecture and policy boundaries previously listed as pending:
+
+- **OD-013:** one authoritative per-MatchId aggregate owns immutable Result, immutable RewardPlan, GrantDeliveryLedger and per-player ReturnLedger. MatchRecordRepository remains separate for initial lobby-to-match transfer records. Do not claim cross-key atomicity.
+- **OD-014:** return processing may begin once Result, complete RewardPlan and ReturnLedger obligations are durable; do not wait for all rewards to be applied. A disconnected player's pending grant must not strand other participants' returns.
+- **OD-015:** return orchestration is a distinct boundary, with a transport adapter/facade as appropriate; MatchResultsRepository owns the durable return ledger. Do not duplicate the entire initial-transfer subsystem.
+- **OD-016:** prefer the original lobby when valid and authorized; otherwise use only an explicit approved fallback. Never silently move a private party into a public lobby.
+- **OD-017:** return state is independent per participant. Preserve party identity, but do not make one participant's return indefinitely dependent on another; no silent party merge.
+
+The previous owner-approval checkboxes for these principles are superseded as approved. Exact `Finalizing` phase naming, ReturnPolicyVersion schema, eligible participant snapshot, concrete fallback destination, retry/grace values and exact method tuple signatures still require contract reconciliation or parameter decisions. No new fallback, public-lobby behavior or numeric value is implied. Source implementation and verification remain separately gated.
