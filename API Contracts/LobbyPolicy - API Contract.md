@@ -226,7 +226,7 @@ Important: This is an API contract, not executable Lua source code. Implementati
 
 ---
 
-AFTERLIFE — Multiplayer Foundation
+Ruined Season — Multiplayer Foundation
 
 ---
 
