@@ -300,3 +300,8 @@ Remaining gaps: repository-owned named transition operations, transform relocati
 | 12-player threat assignment | RoleService + MatchPlace runtime | Existing RoleService selects one threat from final roster | MatchPlace runtime composition; exact 12-player test |
 
 **Truth label:** local queue API and V2 composite persistence/dispatch/admission source are partial; global queue worker/outbox and MatchPlace gameplay composition remain blockers. No runtime verification.
+
+
+## OD-065 final static source review notes — 27 December 2026
+
+The local queue actions are host-authorized and rate-limited. Internal queued snapshot, group-lock and reservation-release APIs are not exposed through remotes. MatchCoordinator checks the actual source JobId/PlaceId before it changes a source lobby to Transferring. MatchBackend checks the same source identity again, exact lobby token/revision, map and complete ready member snapshot before dispatch. These are source-level guards only; no parser, automated tests or Roblox execution has verified them.
