@@ -1,7 +1,7 @@
 # Ruined Season — ShutdownCoordinator API Contract
 
 **Version:** 1.0  
-**Status:** Proposed contract — owner approval pending; implementation pending  
+**Status:** Shutdown policy approved under OD-018/019; participant/parameter reconciliation and implementation pending  
 **System:** Server Lifecycle / Persistence / Recovery  
 **Execution boundary:** Design only. No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
@@ -138,7 +138,8 @@ Drain snapshot includes state, elapsed budget, participant statuses, queue depth
 - [x] Lease-token fencing and unresolved obligation preservation specified.
 - [x] Receipt/reward/return/transfer uncertainty semantics specified.
 - [x] Roblox shutdown constraints referenced.
-- [ ] Owner approval of budgets and participant list.
+- [x] Single owner, bounded/configurable drain and unresolved-work preservation approved under OD-018/019.
+- [ ] Exact participant list, numeric deadline/headroom and per-participant budgets.
 - [ ] Bootstrap/participant contracts reconciled.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
@@ -150,7 +151,7 @@ No implementation or tests were performed.
 
 ## Unified result aggregate shutdown handoff — proposed revision 1.1
 
-**Status:** Proposed; owner approval pending.
+**Status:** Shutdown policy approved under OD-018/019; exact participant tuples and numeric budgets remain open.
 
 ShutdownCoordinator must preserve the MatchResultsRepository aggregate (immutable Result, RewardPlan, GrantDeliveryLedger and ReturnLedger) as one durable recovery unit. The separate RewardOutboxRepository is not a second authoritative V1 writer; if later materialized, it must remain replay-safe and subordinate to the aggregate. MatchRecordRepository remains the independent initial transfer record owner.
 
@@ -159,7 +160,7 @@ ShutdownCoordinator must preserve the MatchResultsRepository aggregate (immutabl
 
 ## Return transport and unified aggregate shutdown — proposed revision 1.2
 
-**Status:** Proposed; owner approval pending.
+**Status:** Shutdown policy approved under OD-018/019; exact participant tuples and numeric budgets remain open.
 
 ShutdownCoordinator preserves MatchResultsRepository's Result + RewardPlan + GrantDeliveryLedger + ReturnLedger aggregate and any in-flight ReturnTransferBackend attempt identities. ReturnArrivalService is a destination-side consumer and does not own durable state. MatchRecordRepository initial-transfer records remain separately preserved. Unknown return outcomes remain Pending/RecoveryRequired; shutdown never marks a return complete.
 
