@@ -1,0 +1,184 @@
+schemaVersion: 1
+manifestStatus: design-only
+runtimeReady: false
+projectId: "001"
+projectTitle: "Ruined Season"
+mapId: ForgottenValley
+displayName: "The Forgotten Valley"
+mapVersion: TBD
+contentRevision: TBD
+pillar: DisasterSurvival
+threatArchetypeId: TEMPEST
+controllerMode: environment-controller
+objectiveGraphVersion: TBD
+itemCatalogVersion: TBD
+resourceNodeSetVersion: TBD
+recipeCatalogVersion: TBD
+shelterRegionSetVersion: TBD
+threatAbilityCatalogVersion: TBD
+accessibilityProfileVersion: TBD
+unresolvedRequiredValues:
+  - MapVersion and all catalog versions
+  - map dimensions, coordinates, traversal times and spawn candidate counts
+  - hazard thresholds, forecast lead time, duration, cooldown and effect intensity
+  - resource counts/yields/respawn, required progress, repair/recipe quantities
+  - shelter footprints/health/limits, extraction presentation and all model/audio/VFX IDs
+controller:
+  roleId: Threat
+  archetypeId: TEMPEST
+  controlMode: ControllerOnly
+  anchorMarkerId: FV_CONTROLLER_ANCHOR
+  requiresEmbodiedThreatCharacter: false
+survivorSpawnCandidates:
+  - FV_SURVIVOR_SPAWN_TOWN_A
+  - FV_SURVIVOR_SPAWN_TOWN_B
+protectedVolumes:
+  - FV_SPAWN_PROTECTION_VOLUME
+  - FV_FIRST_OBJECTIVE_PROTECTION_VOLUME
+regions:
+  - FV_RESIDENTIAL_DISTRICT
+  - FV_CIVIC_EMERGENCY_DISTRICT
+  - FV_UTILITY_DISTRICT
+  - FV_FLOOD_CORRIDOR
+  - FV_MOUNTAIN_EVAC_ROUTE
+  - FV_HIGH_GROUND_SHELTER_ZONES
+  - FV_UNDERGROUND_SHELTER
+routes:
+  - routeId: FV_TOWN_TO_UTILITY
+    from: FV_RESIDENTIAL_DISTRICT
+    to: FV_UTILITY_DISTRICT
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: FV_UTILITY_TO_CIVIC
+    from: FV_UTILITY_DISTRICT
+    to: FV_CIVIC_EMERGENCY_DISTRICT
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: FV_MAIN_EVAC_ROUTE
+    from: FV_CIVIC_EMERGENCY_DISTRICT
+    to: FV_MOUNTAIN_EVAC_ROUTE
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: FV_HIGH_GROUND_BYPASS
+    from: FV_RESIDENTIAL_DISTRICT
+    to: FV_MOUNTAIN_EVAC_ROUTE
+    required: true
+    travelTimeSeconds: TBD
+objectives:
+  required:
+    - objectiveId: FV_RESTORE_POWER
+      dependencies: []
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: [ITEM_ELECTRICAL_COMPONENT, ITEM_FUEL_CELL]
+      fallbackPathId: FV_POWER_REPAIR_FALLBACK
+    - objectiveId: FV_RESTORE_COMMS
+      dependencies: [FV_RESTORE_POWER]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: [ITEM_ELECTRICAL_COMPONENT, ITEM_REPAIR_KIT]
+      fallbackPathId: FV_COMMS_REPAIR_FALLBACK
+    - objectiveId: FV_CLEAR_EVAC_ROUTE
+      dependencies: []
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: [ITEM_REPAIR_KIT]
+      fallbackPathId: FV_ROUTE_CLEAR_FALLBACK
+    - objectiveId: FV_STAGE_EVACUATION
+      dependencies: [FV_RESTORE_COMMS, FV_CLEAR_EVAC_ROUTE]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: [ITEM_FOOD, ITEM_MEDICAL_SUPPLY]
+    - objectiveId: FV_FINAL_EVAC
+      type: ExtractionReady
+      dependencies: [FV_STAGE_EVACUATION]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      commitsIndividualEscape: false
+  optional:
+    - objectiveId: FV_RESCUE_SURVIVORS
+      dependencies: []
+      gatesExtraction: false
+    - objectiveId: FV_RESTORE_BEACONS
+      dependencies: [FV_RESTORE_POWER]
+      gatesExtraction: false
+resources:
+  - resourceId: FV_RESIDENTIAL_SUPPLIES
+    regionId: FV_RESIDENTIAL_DISTRICT
+    itemIds: [ITEM_WOOD, ITEM_CLOTH, ITEM_FOOD]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: FV_CIVIC_MEDICAL_CACHE
+    regionId: FV_CIVIC_EMERGENCY_DISTRICT
+    itemIds: [ITEM_MEDICAL_SUPPLY]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: FV_UTILITY_CACHE
+    regionId: FV_UTILITY_DISTRICT
+    itemIds: [ITEM_ELECTRICAL_COMPONENT, ITEM_METAL, ITEM_FUEL_CELL]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: FV_FLOOD_CORRIDOR_SALVAGE
+    regionId: FV_FLOOD_CORRIDOR
+    itemIds: [ITEM_WOOD, ITEM_SCRAP]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+shelterZones:
+  - zoneId: FV_HIGH_GROUND_SHELTER_A
+    regionId: FV_HIGH_GROUND_SHELTER_ZONES
+    allowedBuildables: [BUILDABLE_REINFORCED_SHELTER, BUILDABLE_EMERGENCY_LIGHT]
+    footprint: TBD
+    structureLimit: TBD
+    aboveApprovedFloodThreshold: true
+    excludesObjectivesAndRoutes: true
+  - zoneId: FV_HIGH_GROUND_SHELTER_B
+    regionId: FV_RESIDENTIAL_DISTRICT
+    allowedBuildables: [BUILDABLE_REINFORCED_SHELTER]
+    footprint: TBD
+    structureLimit: TBD
+    excludesObjectivesAndRoutes: true
+extraction:
+  markerId: FV_EXTRACTION_MARKER_01
+  regionId: FV_MOUNTAIN_EVAC_ROUTE
+  readinessObjectiveId: FV_FINAL_EVAC
+  perPlayerValidation: required
+  physicalPresentation: TBD
+threatAbilities:
+  - abilityId: FV_PRESSURE_FRONT
+    telegraph: forecast-band-and-wind-direction
+    counterplay: relocate-cover-or-alternate-route
+    hardLimit: bounded-area-no-global-wipe
+  - abilityId: FV_FLASH_FLOOD
+    telegraph: visible-waterline-and-flow-direction
+    counterplay: high-ground-flood-barrier-or-reroute
+    hardLimit: never-remove-all-routes-or-shelters
+  - abilityId: FV_GRID_BLACKOUT
+    telegraph: transformer-hum-and-light-flicker
+    counterplay: backup-battery-emergency-light-or-alternate-circuit
+    hardLimit: essential-warning-ui-remains-visible
+  - abilityId: FV_STRUCTURAL_SHOCK
+    telegraph: creak-dust-and-marked-danger-zone
+    counterplay: evacuate-reinforce-or-reroute
+    hardLimit: cannot-destroy-all-shelters
+soloAcceptance:
+  minSurvivors: 1
+  minHumanControllers: 1
+  requiredObjectivesSequentiallyCompletable: true
+  simultaneousPlayersRequired: 1
+  aiThreatReplacement: false
+  optionalObjectivesGateExtraction: false
+assets:
+  mapModel: TBD
+  audioVisualCues: TBD
+  rightsAndApproval: TBD
+compatibility:
+  expectedTemplateFolder: RuinedSeasonMaps
+  currentMapLoaderRecognizesMapId: true
+  currentObjectiveServiceSupportsTrustedInteraction: false
+  currentRuntimePinsMapVersion: false
+  currentEscapeIsPerPlayer: false
+  manifestCompilerImplemented: false
