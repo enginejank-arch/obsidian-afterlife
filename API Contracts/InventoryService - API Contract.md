@@ -10,7 +10,7 @@ Depends on: MultiplayerConfig.lua
 
 1. Purpose
 
-"InventoryService" manages player inventories during AFTERLIFE matches.
+"InventoryService" manages player inventories during Ruined Season matches.
 
 It controls:
 
@@ -390,7 +390,7 @@ Important: This is a proposed API contract. It does not claim that InventoryServ
 
 ---
 
-AFTERLIFE — Survivor Gameplay
+Ruined Season — Survivor Gameplay
 
 ---
 
