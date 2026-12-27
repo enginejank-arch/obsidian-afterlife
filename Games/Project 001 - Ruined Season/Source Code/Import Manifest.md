@@ -180,7 +180,7 @@ The original import table above remains immutable provenance. The following sour
 | Current canonical path | Blob SHA | Class / change |
 |---|---|---|
 | src/server/Services/MatchRecordRepository.lua | b0e31ae63689be4153d21b2590fe7ec3c18bcc17 | New runtime module; Phase A private DataStore writer |
-| src/server/Services/MatchBackend.lua | fb6f1fc50ce2191c94c9de1f164c4fbb566ce013 | Delegates durable reads/writes to repository |
+| src/server/Services/MatchBackend.lua | 77edf7676d0816b89c7a011c10a97992fd1df95b | Delegates durable reads/writes to repository; validates injected repository methods |
 | src/server/Services/MultiplayerConfig.lua | 7717c798762897965db64e8b1eb488106d2cabd9 | Approved minimum population changed to 2 |
 | src/server/Services/LobbyPolicy.lua | 5e99fb5d32db9176ac6ff127076be331782d8a5f | Two-player capacity/start floor; limits derive from config |
 | src/server/WaitingRoomBootstrap.server.lua | c229f167313a8556ecb4482a40c172ba11ed7459 | Constructs/injects repository |
