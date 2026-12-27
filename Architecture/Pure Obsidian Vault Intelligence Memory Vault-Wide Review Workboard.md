@@ -1209,7 +1209,7 @@ Created [[Architecture/Architecture Record Inventory and Navigation]] listing al
 
 ## Owner-authority reconciliation — 27 December 2026
 
-The previously recorded limitation about OD-060 through OD-062 not yet being reconciled is superseded by the owner's explicit approvals and this repository migration. Current Project 001 status: **0 Pending / 64 Approved / 0 Rejected**. The current governing art authority is [[Art/Ruined Season Art Direction Bible]]. Material standards are split between [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The historical AFTERLIFE Bible and mixed-scope material document remain preserved for provenance/compatibility. No claim is made that this repository write verifies a local Obsidian sync client or untracked local files.
+The previously recorded limitation about OD-060 through OD-062 not yet being reconciled is superseded by the owner's explicit approvals and this repository migration. Current Project 001 status: **0 Pending / 64 Approved / 0 Rejected**. The current governing art authority is [[Art/Ruined Season Art Direction Bible]]. Material standards are split between [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The historical AFTERLIFE Bible and mixed-scope material document remain preserved for provenance/compatibility. GitHub repository updates are the authorized direct vault delivery path under DI-DEC-0001.
 
 
 ## Wave 128 — owner-decision provenance correction
