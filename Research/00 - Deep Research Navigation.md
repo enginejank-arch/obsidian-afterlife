@@ -39,7 +39,7 @@
 ### Animation and production
 - [[Research/Ruined Season Animation Idea Library and Production Blueprint]]
 - [[Research/Ruined Season Wave 1 Animation Specification Matrix]]
-- [[Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard]]
+- [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]
 - [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation QA Capture Protocol and Scenario Matrix]]
 - [[Products/Generated Asset Packs/README - Generated Asset Packs]]
 
