@@ -385,3 +385,14 @@ All 80 direct Architecture Markdown documents were fetched and scanned. Their 46
 ## Wave 69 addendum — Design folder link-path validation — 27 December 2026
 
 All 24 Design Markdown documents were fetched and scanned. Their 71 Obsidian wiki links resolve by exact path, relative path or unique basename, with zero missing or ambiguous targets. No ordinary local Markdown destinations were present. This does not validate heading/block anchors, external URLs, semantic design consistency, accessibility implementation or runtime client behavior.
+
+
+## Wave 70 addendum — fresh recursive structural baseline and audit execution opened — 27 December 2026
+
+A fresh recursive Git tree was fetched from `main` at `355424fbe098f7c7caee8c19612cef1ad013355e` (tree response not truncated). The observed tree contains **1,104 entries / 1,031 blobs**: **674 canonical-root files** and **357 nested historical-mirror files**. The canonical root contains **576 Markdown documents**. A direct-child directory scan found **41/41 Markdown-bearing canonical directories with at least one direct README/index record**. This is directory-level presence verification, not a path-by-path index coverage audit.
+
+The tree metadata independently confirms the preserved nested mirror is present as a separate 357-file subtree; the existing root/nested pair inventory and dispositions remain the authority for pair classification. The root Markdown blob-SHA check continues to show one exact duplicate pair, already classified and preserved. The existing basename register records 11 collision groups / 25 files; the fresh tree scan surfaced the same classes of path-sensitive basename collisions. No file was moved, renamed, overwritten or deleted.
+
+Opened GitHub issue [#79](https://github.com/enginejank-arch/obsidian-afterlife/issues/79) to coordinate the full-corpus audit lanes and explicit exit criteria. The lanes cover index path coverage, wiki links/anchors/blocks, Markdown destinations and embeds, frontmatter/metadata, semantic authority, research evidence, asset provenance/rights, source/API crosswalk and live Obsidian state.
+
+**Important limits:** no complete 576-document content fetch/parse was completed in this execution; therefore no whole-corpus missing-link, anchor, embed, frontmatter or semantic pass is claimed. The latest commit status endpoint reports `pending` with zero status checks, not a CI pass. Local `.obsidian`, plugins, canvases, ignored/untracked files, attachment storage and live sync behavior remain unavailable from the GitHub tree. The organization audit remains active and not certified complete.
