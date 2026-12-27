@@ -168,3 +168,17 @@ These values are legacy source facts. They are not approved V1 population policy
 **Required implementation order:** update the owner-approved lobby/readiness contract and config validation; implement role/match admission for the 1+1 minimum; expand all four map-ID allowlists atomically with validated templates; then prove the complete lobby → transfer → reserved server → MatchPlace startup path for one Survivor + one controller. Do not claim 1v1 support from a unit test of LobbyPolicy alone.
 
 **Status:** static gap documented; no source changes or runtime tests performed.
+
+
+## Static source line-reference update — 27 December 2026
+
+Revalidated the source-level P0 admission and five-map blockers:
+- LobbyPolicy.lua:7, 84–85, 157 — MIN_PLAYERS=8, two-map validation, CanStart threshold.
+- MultiplayerConfig.lua:6–8, 106 — hard-coded 8/10/12 player values and exact-value validator.
+- LobbyService.lua:424–425, 442 — two-map selection and StartLobby readiness delegation.
+- MatchService.lua:9–10, 127–128 — two-map registry and roster count validation.
+- MapVoteService.lua:9–10, 85, 114, 121, 128–129 — two-map voting and tie logic.
+- MapLoader.lua:9–10 — two-map load allowlist.
+- ObjectiveService.lua:119 — two-map objective validation.
+
+This is a coordinated P0 source/contract migration, not a one-constant fix. No code or tests were changed.
