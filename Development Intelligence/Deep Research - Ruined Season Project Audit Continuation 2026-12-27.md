@@ -24,7 +24,7 @@ The immediate project risk is not a lack of ideas. It is the gap between the bre
 
 The current root-level vault records identify the game as **Ruined Season**; **Afterlife** is retained for historical provenance and compatibility identifiers. The owner-directed naming policy states that GitHub is a synchronization/version-control channel and that canonical executable source belongs inside the game's Obsidian vault Source Code folder.
 
-The accessible ChatGPT Library subset remains incomplete and exposes older records using “Ruin Season”. Workboard finding SA-083 correctly warns that the Library subset is not a full live-vault export and cannot certify local-only Obsidian state. Accordingly:
+The accessible ChatGPT Library subset remains incomplete and exposes older records using “Ruin Season”. Workboard finding SA-058 records that the accessible Library subset is not a full live-vault export and cannot certify local-only Obsidian state. SA-078 separately confirms the current Ruined Season title authority. SA-083 tracks art-direction and mixed-scope material-library owner decisions. Accordingly:
 
 - Use the current root-level vault authority records as the working synchronized representation.
 - Do not let the older partial Library copy overrule the vault.
@@ -175,7 +175,7 @@ These external sources corroborate engineering constraints; they do not approve 
 
 | Workstream | Current evidence / state | Remaining gate |
 |---|---|---|
-| Project identity and authority | Current root vault authorities identify Ruined Season; accessible Library subset remains incomplete (SA-083 visibility boundary). | Verify local Obsidian root/sync and reconcile any local-only canonical records. |
+| Project identity and authority | Current root vault authorities identify Ruined Season; accessible Library subset remains incomplete (SA-058 visibility boundary; current title confirmed by SA-078). | Verify local Obsidian root/sync and reconcile any local-only canonical records. |
 | Root/nested mirror | 357 path pairs have dispositions; 3 exact raw matches, 354 raw-different, zero unclassified. | Preserve history; do not treat pair classification as semantic completeness. |
 | Owner decisions | OD-001–OD-062: 62 Pending / 0 Approved / 0 Rejected. | Obtain explicit owner approvals; none inferred here. |
 | API/contracts | 41 canonical contracts, 5 compatibility stubs; document-level index is complete. | Complete per-method/constructor/caller/tuple/invariant/retry/source crosswalk. |
