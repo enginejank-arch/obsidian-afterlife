@@ -1034,3 +1034,10 @@ All 576/576 canonical-root Markdown documents were fetched at one immutable main
 ## Wave 102 — primary research source spot-check
 
 Re-opened Roblox Replay 2026, the Roblox Q3 2026 shareholder letter, GameAnalytics 2026 Roblox Benchmark Report and Roblox Creator Hub retention documentation. Core figures and sample definitions in the reviewed Research records are supported; the corpus correctly distinguishes platform-level behavior, game-level benchmark distributions and Ruined Season's own unmeasured telemetry. This is a four-source spot-check, not complete external-source validation.
+
+
+## Waves 104–106 — source/API cross-caller findings
+
+Static lexical crosswalk completed for all 19 canonical server service modules. Confirmed caller-level documentation gaps: MapVoteService uses LobbyService SetMapSelection/ClearMapSelection not named in the LobbyService contract; MatchService uses ObjectiveService SetRoster/ClearObjectives and MapLoader DestroyMap not named in their paired contracts. WaitingRoomServer calls MapVoteService FinalizeVote(lobbyId) while the proposed contract requires VoteId and expected revision. MatchCoordinator has an undocumented RecoverTransfer operation and its Destroy behavior conflicts with the contract's active-guard preservation requirement. MatchBackend has a documented LaunchRequested crash-recovery gap. These are source/contract reconciliation items; no code changed.
+
+**Remaining:** full signature/dependency/failure-mode/caller ownership review and runtime test/build/Studio evidence.
