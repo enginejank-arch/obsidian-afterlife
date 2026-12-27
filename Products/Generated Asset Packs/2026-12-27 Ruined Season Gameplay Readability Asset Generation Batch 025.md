@@ -233,3 +233,17 @@ Before any of these prompts are used to create or commission binary assets:
 - [[Research/2026-12-26 Ruined Season Visual and Audio Top-Candidate Curation]]
 - [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]]
 - [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]]
+
+
+---
+
+## V1 five-map landmark board supersession — 2026-12-27
+
+GEN-025-D's original two-panel Forgotten Valley/Hollow Forest pairing remains a useful initial pair, but does not cover OD-063's five-map V1 scope. A revised concept-board brief should use five distinct panels or five separate map sheets:
+1. Forgotten Valley — storm/flood infrastructure and high-ground evacuation landmarking.
+2. Hollow Forest — split-tree, research outpost, deep woodland and facility-entry silhouettes.
+3. Rookery Fairgrounds — midway/carnival landmark hierarchy and misdirection cue readability.
+4. Ashglass Foundry — furnace stack, casting floor and industrial cover landmarks.
+5. Cinderline Ridge — ridge road, quarry bypass, water tank/creek, firebreak and lookout.
+
+Preserve the original two-panel deliverable. The five-map revision is a new candidate artwork requirement subject to OD-061 art-direction approval and asset provenance review.
