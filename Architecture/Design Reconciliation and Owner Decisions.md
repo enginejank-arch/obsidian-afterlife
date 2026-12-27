@@ -15,7 +15,7 @@ The vault contains conflicting historical match-structure proposals. They are pr
 - `Development Intelligence/Portfolio Dashboard.md` also records both player-count proposals as unresolved.
 - The current Project 001 owner decision register records OD-001–OD-059 as Pending, with no approved decision establishing match size, participant structure or threat count.
 
-**Historical status before OD-060/OD-064 owner confirmation (superseded):** the previous two-map and 5–9 / 8–12 player proposals were historical options, not current approved policy. This paragraph records the historical conflict; it is superseded for V1 minimum composition by OD-064 below. Larger population limits/ratios remain open under OD-060. Preserve all legacy specifications and their provenance.
+**Historical status before OD-060/OD-064 owner confirmation (superseded):** the previous two-map and 5–9 / 8–12 player proposals were historical options, not current approved policy. This paragraph records the historical conflict; it is superseded for V1 minimum composition by OD-064 below. OD-060 now approves scale-up beyond the 1+1 floor; exact maximum population and role ratios remain unspecified. Preserve all legacy specifications and their provenance.
 
 ## 2. Parameters and implementation work still open after owner approvals
 
@@ -90,7 +90,7 @@ A proposed scope filter, not an owner-approved feature list:
 
 ## 6. Status
 
-- [x] 8–12 / one-threat proposal reclassified as historical; larger population policy remains pending under OD-060.
+- [x] 8–12 / one-threat proposal reclassified as historical; OD-060 now approves scale-up beyond the 1+1 floor, with exact maximum/ratios still unspecified.
 - [x] OD-063 approves five dedicated V1 map/threat combinations across monster and disaster survival.
 - [x] OD-064 approves one Survivor + one human controller as the minimum supported start on every V1 map.
 - [x] Match shelters distinguished from persistent personal housing.
