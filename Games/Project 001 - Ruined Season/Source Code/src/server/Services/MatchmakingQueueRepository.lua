@@ -497,7 +497,7 @@ function Repository:CompleteDispatch(queueId: string, workerId: string, fence: n
 end
 
 function Repository:AcknowledgeDispatch(queueId: string, sourceServerId: string, outboxId: string, attemptId: string, transferId: string)
-	if not validId(sourceServerId, 96) or not validId(outboxId, 192)
+	if not validId(sourceServerId, 96) or not validId(outboxId, 256)
 		or not validId(attemptId, 96) or not validId(transferId, 96) then
 		return false, "InvalidDispatchAcknowledgement"
 	end
@@ -546,7 +546,9 @@ function Repository:ReleaseReservation(queueId: string, workerId: string, fence:
 		local lease = state.WorkerLease
 		if lease.OwnerId ~= workerId or lease.Fence ~= fence or lease.LeaseUntil <= now then return state end
 		local reservation = state.Reservations[reservationId]
-		if reservation == nil or (reservation.State ~= "Reserved" and reservation.State ~= "Released") then return state end
+		if reservation == nil then return state end
+		if reservation.State == "Released" then released = true return state end
+		if reservation.State ~= "Reserved" then return state end
 		for _, item in ipairs(state.DispatchOutbox) do
 			if item.ReservationId == reservationId and item.State == "Completed" then return state end
 		end
