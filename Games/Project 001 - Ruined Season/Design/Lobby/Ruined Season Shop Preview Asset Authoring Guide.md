@@ -27,7 +27,8 @@ Use a `Model` for a complete static presentation, including Threat silhouettes, 
 Use an `Accessory` only for a wearable item intended for a Survivor-compatible avatar. The client clones the local character, requires a Humanoid and Handle Attachment, requires a matching Attachment on the cloned avatar, attaches a cloned Accessory, and renders the result in a local ViewportFrame.
 
 - Catalog entry must explicitly declare `Compatibility.Survivor = true`.
-- Handle must contain the correct named Attachment for supported rig(s).
+- Handle must be a BasePart and contain the correct named Attachment for supported rig(s).
+- The client checks for a matching avatar Attachment, calls `Humanoid:AddAccessory()` on the cloned avatar, and verifies an Accessory Weld. If client-side attachment does not create the expected weld, it attempts `Humanoid:BuildRigFromAttachments()` on the clone and verifies again; otherwise it destroys the preview clone and falls back safely.
 - Test every supported rig, including R6/R15 if both are intended.
 - Use a clean Handle with correct attachment orientation and bounds.
 - No scripts, animation controllers, prompts, click detectors or gameplay logic.
