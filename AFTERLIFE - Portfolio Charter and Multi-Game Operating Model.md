@@ -8,7 +8,7 @@
 
 The **Development Intelligence Vault** is the portfolio-level knowledge system and the one-stop source of truth for future game development. It is not limited to one game. The portfolio may expand indefinitely to include additional games, shared systems, production pipelines, tools, standards, research and operating practices.
 
-**Project 001, Goal 001 is Ruin Season (formerly Afterlife).** It remains the first game and the immediate development focus. Its name does not limit the scope of the wider AFTERLIFE portfolio.
+**Project 001, Goal 001 is Ruined Season (formerly Afterlife).** It remains the first game and the immediate development focus. Its name does not limit the scope of the wider Development Intelligence portfolio.
 
 ## 2. Portfolio hierarchy
 
@@ -17,7 +17,7 @@ Development Intelligence Vault — Portfolio / Canonical Knowledge Source
 ├── Governance, standards and portfolio decisions
 ├── Shared Systems — reusable specifications and contracts
 ├── Game Portfolio
-│   ├── Project 001 — Ruin Season (formerly Afterlife)
+│   ├── Project 001 — Ruined Season (formerly Afterlife)
 │   ├── Project 002 — reserved for a future game
 │   └── Project NNN — future games, added indefinitely
 ├── Production disciplines and asset pipelines
@@ -25,7 +25,7 @@ Development Intelligence Vault — Portfolio / Canonical Knowledge Source
 └── Tools, experiments and historical records
 ```
 
-The Development Intelligence Vault is the canonical knowledge source. Each game may have its own source repository, build, release lifecycle and game-specific implementation.
+The Development Intelligence Vault is the canonical knowledge source. Each game has its own canonical Source Code folder in this vault, build and release lifecycle. External repositories are optional derived exports.
 
 ## 3. Shared systems model
 
@@ -59,7 +59,7 @@ Every game is an independently scoped project inside the portfolio. Each game re
 - Risks, unresolved owner decisions and acceptance gates.
 - Current implementation and runtime-verification status.
 
-Project 001 — Ruin Season is the first project. Its existing design, architecture, API contracts, research and source references remain associated with Project 001 unless explicitly promoted to a genuinely reusable shared system.
+Project 001 — Ruined Season is the first project. Its existing design, architecture, API contracts, research, source code and history remain associated with Project 001 unless a lesson is explicitly promoted to Development Intelligence with provenance and transferability.
 
 ## 5. Source-of-truth boundaries
 
@@ -68,12 +68,12 @@ Project 001 — Ruin Season is the first project. Its existing design, architect
 | Portfolio rules, game registry, shared-system registry | This vault |
 | Shared-system specification and contract | `Shared Systems/` |
 | A game's unique design and architecture | That game's project area and linked canonical subject folders |
-| Actual game implementation | That game's source repository |
+| Canonical game implementation | That game's Source Code folder inside this vault |
 | Research and external evidence | `Research/` with provenance and dates |
 | Art/audio/animation/asset production specifications | Production indexes and subject folders |
 | Decisions and approval state | Decision register and affected canonical specification |
 
-Do not duplicate source code into the vault as if it were the live implementation. Do not treat a design document as evidence of a source feature.
+The vault is authoritative for canonical source code. External repositories are derived exports/synchronization targets and must not override it. Do not treat a design document as evidence of a source feature.
 
 ## 6. Truth and lifecycle labels
 
@@ -102,12 +102,12 @@ A system may be at different maturity levels in different games. Record adoption
 
 ## 8. Current portfolio baseline
 
-- Portfolio: AFTERLIFE.
-- Project 001 / Goal 001: game named AFTERLIFE.
+- Portfolio: Development Intelligence.
+- Project 001 / Goal 001: Ruined Season (formerly Afterlife).
 - Platform and genre for Project 001: Roblox asymmetric multiplayer survival horror, as documented in the existing Project 001 design.
 - Additional game projects: none registered yet.
 - Shared systems: registry established; reusable-system promotion and adoption remain to be performed deliberately.
-- Project 001 source repository: `enginejank-arch/Afterlife`.
+- Project 001 canonical source: [[Games/Project 001 - Ruined Season/Source Code/README]]. The former enginejank-arch/Afterlife repository is the imported source snapshot and may be used only as a derived export target.
 - Knowledge vault: `enginejank-arch/obsidian-afterlife`.
 
 ## 9. Expansion rule
