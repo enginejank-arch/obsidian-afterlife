@@ -37,7 +37,7 @@ Optimization order:
 1. Place oldest eligible groups into compatible existing Forming matches.
 2. Among compatible existing matches, prefer best fit (least remaining capacity after placement) to reduce fragmentation.
 3. Do not split a group merely because no existing match has enough remaining capacity.
-4. Pack remaining whole groups into the fewest new match plans using deterministic first-fit-decreasing ordering.
+4. Pack remaining whole groups using deterministic first-fit-decreasing ordering to reduce unused capacity. This is a deterministic heuristic, not a guarantee of globally optimal bin packing.
 5. Preserve queue age as the tie-breaker for equal-sized groups.
 6. Do not hold a valid 1 Survivor + 1 Controller match waiting for a preferred population target.
 
@@ -144,7 +144,7 @@ No client may submit authoritative GroupId, membership, queue age, match capacit
 - Group of 12 is not split across an existing match with 11 free slots.
 - Whole group fills an existing match when it fits.
 - Existing-match best-fit behavior is deterministic.
-- Multiple groups pack into the fewest new rosters within configured capacity.
+- Multiple groups are packed deterministically into new rosters with reduced unused capacity; global bin-packing optimality is not promised.
 - 3 + 5 + 4 packs into 12; 3 + 5 + 6 does not fit a 12-player ceiling.
 - Solo groups fill compatible existing slots.
 - Oversized groups remain intact in DeferredGroups.
