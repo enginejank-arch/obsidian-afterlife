@@ -6,10 +6,11 @@
 
 local MapManifestCatalog = {}
 
-local function node(id: string, name: string, dependencies: {string}?)
+local function node(id: string, name: string, dependencies: {string}?, objectiveType: string?)
 	return table.freeze({
 		ObjectiveId = id,
 		Name = name,
+		ObjectiveType = objectiveType or "Primary",
 		Dependencies = table.freeze(dependencies or {}),
 		RequiredPlayers = 1,
 		Status = "Proposed",
@@ -51,7 +52,7 @@ local MANIFESTS = table.freeze({
 			node("HF_RESTORE_FACILITY", "Restore facility systems", {"HF_DISCOVER_ACCESS"}),
 			node("HF_PREPARE_EXTRACTION", "Prepare extraction", {"HF_RESTORE_FACILITY"}),
 			node("HF_ACTIVATE_EXTRACTION", "Activate extraction", {"HF_PREPARE_EXTRACTION"}),
-			node("HF_FINAL_ESCAPE", "Extraction readiness", {"HF_ACTIVATE_EXTRACTION"}),
+			node("HF_FINAL_ESCAPE", "Extraction readiness", {"HF_ACTIVATE_EXTRACTION"}, "FinalEscape"),
 		}),
 		OptionalObjectiveIds = table.freeze({"HF_RECOVER_RESEARCH", "HF_ESTABLISH_SAFE_ROUTE"}),
 	}),
@@ -71,7 +72,7 @@ local MANIFESTS = table.freeze({
 			node("FV_RESTORE_COMMS", "Restore emergency communications", {"FV_RESTORE_POWER"}),
 			node("FV_CLEAR_EVAC_ROUTE", "Clear evacuation route"),
 			node("FV_STAGE_EVACUATION", "Stage evacuation", {"FV_RESTORE_COMMS", "FV_CLEAR_EVAC_ROUTE"}),
-			node("FV_FINAL_EVAC", "Extraction readiness", {"FV_STAGE_EVACUATION"}),
+			node("FV_FINAL_EVAC", "Extraction readiness", {"FV_STAGE_EVACUATION"}, "FinalEscape"),
 		}),
 		OptionalObjectiveIds = table.freeze({"FV_RESCUE_SURVIVORS", "FV_RESTORE_BEACONS"}),
 	}),
@@ -90,7 +91,7 @@ local MANIFESTS = table.freeze({
 			node("RF_RESTORE_FAIR_POWER", "Restore fairground power", {"RF_FIND_MAINTENANCE_ACCESS"}),
 			node("RF_RELEASE_PERIMETER_GATE", "Release perimeter gate", {"RF_RESTORE_FAIR_POWER"}),
 			node("RF_ACTIVATE_RESCUE_SIGNAL", "Activate rescue signal", {"RF_RELEASE_PERIMETER_GATE"}),
-			node("RF_EXTRACTION_READY", "Extraction readiness", {"RF_ACTIVATE_RESCUE_SIGNAL"}),
+			node("RF_EXTRACTION_READY", "Extraction readiness", {"RF_ACTIVATE_RESCUE_SIGNAL"}, "FinalEscape"),
 		}),
 		OptionalObjectiveIds = table.freeze({"RF_RECOVER_INCIDENT_LEDGER", "RF_RESTORE_PUBLIC_LIGHTS"}),
 	}),
@@ -109,7 +110,7 @@ local MANIFESTS = table.freeze({
 			node("AF_STABILIZE_FURNACE", "Stabilize furnace", {"AF_LOCATE_CONTROL_STATION"}),
 			node("AF_CLEAR_SHIPPING_ROUTE", "Clear shipping route", {"AF_LOCATE_CONTROL_STATION"}),
 			node("AF_RELEASE_SHIPPING_GATE", "Release shipping gate", {"AF_STABILIZE_FURNACE", "AF_CLEAR_SHIPPING_ROUTE"}),
-			node("AF_EXTRACTION_READY", "Extraction readiness", {"AF_RELEASE_SHIPPING_GATE"}),
+			node("AF_EXTRACTION_READY", "Extraction readiness", {"AF_RELEASE_SHIPPING_GATE"}, "FinalEscape"),
 		}),
 		OptionalObjectiveIds = table.freeze({"AF_RESTORE_SAFETY_LIGHTS", "AF_RECOVER_SHIFT_RECORDS"}),
 	}),
@@ -129,7 +130,7 @@ local MANIFESTS = table.freeze({
 			node("CR_ESTABLISH_FIREBREAK", "Establish firebreak", {"CR_RESTORE_WATER_PUMP"}),
 			node("CR_CLEAR_RIDGE_ROUTE", "Clear ridge route", {"CR_RESTORE_WATER_PUMP"}),
 			node("CR_SIGNAL_EVACUATION", "Signal evacuation", {"CR_ESTABLISH_FIREBREAK", "CR_CLEAR_RIDGE_ROUTE"}),
-			node("CR_EXTRACTION_READY", "Extraction readiness", {"CR_SIGNAL_EVACUATION"}),
+			node("CR_EXTRACTION_READY", "Extraction readiness", {"CR_SIGNAL_EVACUATION"}, "FinalEscape"),
 		}),
 		OptionalObjectiveIds = table.freeze({"CR_RESCUE_CAMPERS", "CR_ACTIVATE_LOOKOUT_BEACON"}),
 	}),
