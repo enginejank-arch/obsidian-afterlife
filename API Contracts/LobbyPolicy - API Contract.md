@@ -20,19 +20,18 @@ It does not create lobbies, teleport players, assign threat roles, or manage mat
 2. Player Configuration
 
 Setting| Value
-Minimum players required to start| 8
-Preferred match size| 10
-Maximum lobby capacity| 12
-Threat players per match| 1
-Survivor players per match| 7–11
+Minimum players required to start| 2 (one Survivor + one human controller)
+Preferred match size| TBD
+Maximum lobby capacity| TBD — scale-up required; no numeric cap approved
+Minimum Survivors| 1
+Minimum Threat Controllers| 1; larger-roster count TBD
 
 Important distinctions:
 
-- A lobby may contain fewer than 8 players while forming.
-- A lobby cannot start a match with fewer than 8 players.
-- A lobby cannot exceed its configured capacity.
-- Capacity must never exceed 12.
-- Exactly one threat is assigned after the roster is locked.
+- A lobby may contain fewer than 2 players while forming.
+- A lobby cannot start until at least one Survivor and one human-controlled Threat Controller can be assigned.
+- Matchmaking/lobby composition must scale to larger populations.
+- The maximum population, role ratio and additional-controller policy remain unspecified; do not inherit the legacy 8–12/one-threat source values.
 
 ---
 
@@ -40,11 +39,11 @@ Important distinctions:
 
 The module must expose:
 
-- "MIN_PLAYERS = 8"
-- "PREFERRED_PLAYERS = 10"
-- "MAX_PLAYERS = 12"
-- "MIN_CAPACITY = 8"
-- "MAX_CAPACITY = 12"
+- "MIN_PLAYERS = 2"
+- "PREFERRED_PLAYERS = TBD"
+- "MAX_PLAYERS = TBD"
+- "MIN_CAPACITY = 2"
+- "MAX_CAPACITY = approved configured maximum only"
 
 These values must be centralized rather than duplicated across modules.
 
@@ -55,7 +54,7 @@ These values must be centralized rather than duplicated across modules.
 Only these settings are accepted:
 
 Field| Type| Rules
-Capacity| Number| Integer from 8 through 12
+Capacity| Number| Integer at least 2 and no greater than a separately approved/configured maximum
 Privacy| String| "Public" or "Private"
 
 Validation must reject:
@@ -64,7 +63,8 @@ Validation must reject:
 - Unknown fields.
 - Invalid data types.
 - Fractional capacities.
-- Capacities below 8 or above 12.
+- Capacities below 2.
+- Capacities above a separately approved/configured maximum; no numeric maximum is currently approved.
 - Unsupported privacy values.
 - Malformed settings tables.
 
@@ -140,7 +140,7 @@ Returns:
 - "true" when valid.
 - "false, reason" when invalid.
 
-"CanStart(lobby)"
+"CanStart(lobby, readinessPolicy)"
 
 Checks whether a lobby satisfies the conditions for starting a match.
 
@@ -148,9 +148,9 @@ Checks:
 
 - Lobby exists.
 - Lobby state is Open.
-- Player count is at least 8.
-- Player count does not exceed capacity.
-- Player count does not exceed 12.
+- At least two eligible players are present and the approved 1+1 role minimum can be satisfied.
+- Player count does not exceed the configured capacity.
+- Larger-roster role distribution follows separately approved policy; do not hardcode a fixed one-threat ratio.
 - Host is a current member.
 - Every member is eligible and connected.
 - Required readiness conditions are satisfied.
@@ -194,18 +194,17 @@ It should remain a small, independently testable rules module.
 
 Before approval, test:
 
-- Capacity 8: accepted.
-- Capacity 10: accepted.
-- Capacity 12: accepted.
-- Capacity 7: rejected.
-- Capacity 13: rejected.
+- Capacity 2: accepted.
+- Capacity 1: rejected.
+- Capacity above a configured approved maximum: rejected; no numeric maximum is currently approved.
 - Fractional capacity: rejected.
 - Public privacy: accepted.
 - Private privacy: accepted.
 - Unsupported privacy: rejected.
 - Unknown settings field: rejected.
-- Open lobby with 7 players: cannot start.
-- Open lobby with 8 players: may start if all other conditions pass.
+- Open lobby with one Survivor + one human controller: may start if all other approved conditions pass.
+- Open lobby with one player: cannot start.
+- Larger roster: accepted only under configured/approved population and role policy.
 - Lobby exceeding capacity: rejected.
 - Invalid host membership: rejected.
 - Empty Open lobby: rejected.
@@ -216,7 +215,8 @@ Before approval, test:
 10. Implementation Status
 
 - [x] API contract documented.
-- [ ] Lua module authored.
+- [x] Current Lua module exists and was statically inspected.
+- [ ] Source updated to the approved 1+1 floor and scale-up policy.
 - [ ] Syntax checked.
 - [ ] Unit tests completed.
 - [ ] Integration tested with LobbyService.
@@ -232,8 +232,8 @@ Ruined Season — Multiplayer Foundation
 
 ## Source signature and readiness policy reconciliation — proposed revision 1.1
 
-**Status:** Proposed; owner approval pending.
+**Status:** OD-060/064 population policy approved; readiness policy remains provisional; source implementation is not compliant.
 
-Current source signature is LobbyPolicy.CanStart(lobby, readinessPolicy), not CanStart(lobby). The readinessPolicy argument is required and currently accepts only "AllReady"; nil/unknown policy returns ReadinessPolicyRequired. All members must be ready and connected, the roster must meet the minimum and not exceed capacity, and the host must be valid.
+Current source signature is LobbyPolicy.CanStart(lobby, readinessPolicy), not CanStart(lobby). The readinessPolicy argument is required and currently accepts only "AllReady"; nil/unknown policy returns ReadinessPolicyRequired. Current source AllReady behavior requires every member ready and connected, the legacy eight-player minimum and capacity bound, and a valid host. The approved target must retain explicit readiness policy injection, but AllReady remains provisional until selected; the target 1+1 minimum and scale-up direction supersede the legacy 8–12 source bound.
 
 MultiplayerConfig currently marks ReadinessPolicyStatus="Provisional". The implementation passes ReadinessPolicy from config, but this is not owner approval. The contract must preserve the provisional status until the owner explicitly approves AllReady or an alternative.
