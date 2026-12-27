@@ -61,9 +61,23 @@ end
 
 local function cloneState(state: any)
 	local copy = table.clone(state)
-	copy.Tickets = table.clone(state.Tickets or {})
-	copy.Reservations = table.clone(state.Reservations or {})
-	copy.DispatchOutbox = table.clone(state.DispatchOutbox or {})
+	copy.Tickets = {}
+	for _, ticket in ipairs(state.Tickets or {}) do
+		local ticketCopy = table.clone(ticket)
+		ticketCopy.Members = {}
+		for _, member in ipairs(ticket.Members or {}) do table.insert(ticketCopy.Members, table.clone(member)) end
+		table.insert(copy.Tickets, ticketCopy)
+	end
+	copy.Reservations = {}
+	for id, reservation in pairs(state.Reservations or {}) do
+		local reservationCopy = table.clone(reservation)
+		reservationCopy.Roster = {}
+		for _, member in ipairs(reservation.Roster or {}) do table.insert(reservationCopy.Roster, table.clone(member)) end
+		reservationCopy.SelectedTicketIds = table.clone(reservation.SelectedTicketIds or {})
+		copy.Reservations[id] = reservationCopy
+	end
+	copy.DispatchOutbox = {}
+	for _, item in ipairs(state.DispatchOutbox or {}) do table.insert(copy.DispatchOutbox, table.clone(item)) end
 	copy.WorkerLease = table.clone(state.WorkerLease or {})
 	return copy
 end
@@ -116,7 +130,7 @@ end
 
 function Repository:EnqueueParty(queueId: string, ticket: any)
 	if typeof(ticket) ~= "table" or not validId(ticket.TicketId, 96)
-		or not validId(ticket.PartyId, 96) or not isInteger(ticket.PartyRevision)
+		or not validId(ticket.PartyId, 96) or not validId(ticket.SourceServerId, 96) or not isInteger(ticket.PartyRevision)
 		or ticket.PartyRevision < 1 then
 		return false, nil, "InvalidQueueTicket"
 	end
@@ -126,6 +140,8 @@ function Repository:EnqueueParty(queueId: string, ticket: any)
 	local proposed = {
 		TicketId = ticket.TicketId,
 		PartyId = ticket.PartyId,
+		SourceServerId = ticket.SourceServerId,
+		SourceServerId = ticket.SourceServerId,
 		PartyRevision = ticket.PartyRevision,
 		EnqueuedAt = now,
 		Members = members,
@@ -244,6 +260,7 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 	if typeof(reservation) ~= "table" or not validId(reservation.ReservationId, 96)
 		or not validId(reservation.MatchId, 96) or not validId(reservation.MapId, 64)
 		or typeof(reservation.SelectedTicketIds) ~= "table"
+		or typeof(reservation.Roster) ~= "table"
 		or typeof(reservation.RoleAssignments) ~= "table" then
 		return false, nil, "InvalidReservation"
 	end
@@ -284,18 +301,21 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 		end
 		if #reservation.SelectedTicketIds ~= #packed.SelectedTickets
 			or #reservation.Roster ~= #packed.Roster then return state end
-		local roleCount = { ThreatController = 0, Survivor = 0 }
+		local roleCount = { Threat = 0, Survivor = 0 }
+		local assignmentCount = 0
 		local roleByUser = reservation.RoleAssignments
 		local frozenRoster = {}
 		local rosterUsers = {}
 		for index, member in ipairs(packed.Roster) do
 			local assignment = roleByUser[tostring(member.UserId)] or roleByUser[member.UserId]
+			assignmentCount += 1
 			if typeof(assignment) ~= "table" or typeof(assignment.Role) ~= "string" then return state end
-			if assignment.Role == "ThreatController" then roleCount.ThreatController += 1
+			if assignment.Role == "Threat" then roleCount.Threat += 1
 			elseif assignment.Role == "Survivor" then roleCount.Survivor += 1
 			else return state end
 			table.insert(frozenRoster, {
 				UserId = member.UserId,
+				JoinOrder = index,
 				JoinedAt = member.JoinedAt,
 				PartyId = member.PartyId,
 				TicketId = member.TicketId,
@@ -304,7 +324,7 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 			})
 			table.insert(rosterUsers, member.UserId)
 		end
-		if roleCount.ThreatController ~= 1 or roleCount.Survivor < 1
+		if assignmentCount ~= #packed.Roster or roleCount.Threat ~= 1 or roleCount.Survivor < 1
 			or #frozenRoster < self._config.MinimumPlayers
 			or #frozenRoster > self._config.MaximumPlayers then return state end
 		for index, member in ipairs(reservation.Roster) do
@@ -325,14 +345,23 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 			RosterUserIds = rosterUsers,
 		}
 		state.Reservations[reservation.ReservationId] = record
-		table.insert(state.DispatchOutbox, {
-			OutboxId = "D_" .. reservation.ReservationId,
-			ReservationId = reservation.ReservationId,
-			MatchId = reservation.MatchId,
-			State = "Pending",
-			Attempts = 0,
-			CreatedAt = now,
-		})
+		for _, ticket in ipairs(selectedTickets) do
+			table.insert(state.DispatchOutbox, {
+				OutboxId = "D_" .. reservation.ReservationId .. "_" .. ticket.TicketId,
+				ReservationId = reservation.ReservationId,
+				MatchId = reservation.MatchId,
+				TicketId = ticket.TicketId,
+				SourceServerId = ticket.SourceServerId,
+				UserIds = (function()
+					local ids = {}
+					for _, member in ipairs(ticket.Members) do table.insert(ids, member.UserId) end
+					return ids
+				end)(),
+				State = "Pending",
+				Attempts = 0,
+				CreatedAt = now,
+			})
+		end
 		for _, ticket in ipairs(selectedTickets) do ticket.State = "Reserved" end
 		state.Revision += 1
 		state.UpdatedAt = now
