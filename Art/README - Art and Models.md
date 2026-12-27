@@ -6,7 +6,7 @@
 - [[Products/Ruined Season Product Authority and Asset Lifecycle Map]]
 
 - [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
-- [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
+- [[Art/Ruined Season Shared Material Surface and Damage-State Library]]
 - [[Art/Ruined Season Wave A Individual Model Design Sheets]]
 - [[Art/Ruined Season Wave B Supporting Model Design Sheets]]
 - [[Products/README - Products]]
