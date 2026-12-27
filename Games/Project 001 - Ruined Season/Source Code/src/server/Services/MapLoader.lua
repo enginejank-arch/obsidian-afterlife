@@ -1,19 +1,15 @@
 --!strict
 -- RUINED_SEASON | MapLoader
--- Clones server-authored map templates into the match server.
+-- Loads only version-pinned, runtime-ready map packages. Monster maps require
+-- an embodied hunter start marker; disaster maps require a controller anchor
+-- and server-authored hazard regions, never a monster ThreatSpawn.
+
+local MapCatalog = require(script.Parent.MapCatalog)
+local MapManifestCatalog = require(script.Parent.MapManifestCatalog)
+local MapManifestCompiler = require(script.Parent.MapManifestCompiler)
 
 local MapLoader = {}
 MapLoader.__index = MapLoader
-
-local MAP_IDS = table.freeze({
-	ForgottenValley = true,
-	HollowForest = true,
-})
-
-local function isFolder(parent: Instance, name: string): boolean
-	local child = parent:FindFirstChild(name)
-	return child ~= nil and child:IsA("Folder")
-end
 
 local function countBaseParts(folder: Instance): number
 	local count = 0
@@ -29,6 +25,28 @@ local function safeMatchSuffix(matchId: string): string?
 	return matchId
 end
 
+local function findFolder(parent: Instance, name: string): Folder?
+	local child = parent:FindFirstChild(name)
+	if child ~= nil and child:IsA("Folder") then return child end
+	return nil
+end
+
+local function findNamedPart(folder: Folder, markerId: string): BasePart?
+	local marker = folder:FindFirstChild(markerId)
+	if marker ~= nil and marker:IsA("BasePart") then return marker end
+	return nil
+end
+
+local function resolveTemplateFolder(self: any): Folder?
+	local templates = self._serverStorage:FindFirstChild(self._templateFolderName)
+	if templates == nil and self._templateFolderName == "RuinedSeasonMaps" then
+		-- Compatibility fallback for existing Studio place assets during migration.
+		templates = self._serverStorage:FindFirstChild("AfterlifeMaps")
+	end
+	if templates ~= nil and templates:IsA("Folder") then return templates end
+	return nil
+end
+
 function MapLoader.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
 	assert(dependencies.ServerStorage ~= nil, "ServerStorageRequired")
@@ -37,79 +55,146 @@ function MapLoader.new(dependencies: any)
 	self._serverStorage = dependencies.ServerStorage
 	self._workspace = dependencies.Workspace
 	self._templateFolderName = dependencies.TemplateFolderName or "RuinedSeasonMaps"
+	self._manifestCompiler = MapManifestCompiler.new()
 	self._loaded = {}
+	self._contexts = {}
 	self._destroyed = false
 	return self
 end
 
+function MapLoader:GetTemplate(mapId: string)
+	if self._destroyed then return nil, "ServiceUnavailable" end
+	local definition = MapCatalog.Get(mapId)
+	if definition == nil then return nil, "InvalidMap" end
+	local templates = resolveTemplateFolder(self)
+	if templates == nil then return nil, "MapTemplatesMissing" end
+	local template = templates:FindFirstChild(definition.TemplateName)
+	if template == nil or not template:IsA("Model") then return nil, "MapTemplateMissing" end
+	return template, nil
+end
+
 function MapLoader:LoadMap(mapId: string, matchId: string)
 	if self._destroyed then return false, nil, "ServiceUnavailable" end
-	if not MAP_IDS[mapId] then return false, nil, "InvalidMap" end
+	local definition = MapCatalog.Get(mapId)
+	if definition == nil then return false, nil, "InvalidMap" end
+	local compileStatus, projection, compileReason = self._manifestCompiler:CompileRuntimeProjection(mapId)
+	if compileStatus ~= "Compiled" or projection == nil then
+		if compileStatus == "Pending" then return false, nil, "MapManifestNotRuntimeReady" end
+		return false, nil, compileReason or "MapManifestCompileFailed"
+	end
+	local manifest = MapManifestCatalog.Get(mapId)
+	if manifest == nil or manifest.MapId ~= mapId
+		or manifest.ThreatRole ~= definition.ThreatRole
+		or manifest.ControllerMode ~= definition.ControllerMode then
+		return false, nil, "MapManifestCatalogMismatch"
+	end
 	local suffix = safeMatchSuffix(matchId)
 	if suffix == nil then return false, nil, "InvalidMatchId" end
 	if self._loaded[matchId] ~= nil then return false, nil, "MapAlreadyLoaded" end
 
-	local templates = self._serverStorage:FindFirstChild(self._templateFolderName)
-	if templates == nil and self._templateFolderName == "RuinedSeasonMaps" then
-		-- Compatibility fallback for pre-rename Studio place assets; migrate to RuinedSeasonMaps.
-		templates = self._serverStorage:FindFirstChild("AfterlifeMaps")
-	end
-	if templates == nil or not templates:IsA("Folder") then
-		return false, nil, "MapTemplatesMissing"
-	end
-	local template = templates:FindFirstChild(mapId)
-	if template == nil or not template:IsA("Model") then
-		return false, nil, "MapTemplateMissing"
+	local template, templateReason = self:GetTemplate(mapId)
+	if template == nil then return false, nil, templateReason end
+
+	local survivorSpawns = findFolder(template, "SurvivorSpawns")
+	local objectiveDefinitions = findFolder(template, "ObjectiveDefinitions")
+	local resourceSpawns = findFolder(template, "ResourceSpawns")
+	local shelterZones = findFolder(template, "ShelterZones")
+	local protectedVolumes = findFolder(template, "ProtectedVolumes")
+	local extractionMarkers = findFolder(template, "ExtractionMarkers")
+	if survivorSpawns == nil or objectiveDefinitions == nil or resourceSpawns == nil
+		or shelterZones == nil or protectedVolumes == nil or extractionMarkers == nil
+		or countBaseParts(survivorSpawns) < 1 then
+		return false, nil, "InvalidMapTemplate"
 	end
 
-	local survivorSpawns = template:FindFirstChild("SurvivorSpawns")
-	local threatSpawn = template:FindFirstChild("ThreatSpawn")
-	local objectiveDefinitions = template:FindFirstChild("ObjectiveDefinitions")
-	local resourceSpawns = template:FindFirstChild("ResourceSpawns")
-	local shelterZones = template:FindFirstChild("ShelterZones")
-	if survivorSpawns == nil or not survivorSpawns:IsA("Folder")
-		or countBaseParts(survivorSpawns) < 1
-		or threatSpawn == nil or not threatSpawn:IsA("BasePart")
-		or objectiveDefinitions == nil or not objectiveDefinitions:IsA("Folder")
-		or resourceSpawns == nil or not resourceSpawns:IsA("Folder")
-		or shelterZones == nil or not shelterZones:IsA("Folder") then
-		return false, nil, "InvalidMapTemplate"
+	for _, markerId in ipairs(manifest.SurvivorSpawnCandidates) do
+		if findNamedPart(survivorSpawns, markerId) == nil then
+			return false, nil, "SurvivorSpawnMarkerMissing"
+		end
+	end
+	for _, markerId in ipairs(manifest.ProtectedVolumes) do
+		if findNamedPart(protectedVolumes, markerId) == nil then
+			return false, nil, "ProtectedVolumeMissing"
+		end
+	end
+	local extractionMarker = findNamedPart(extractionMarkers, manifest.ExtractionMarkerId)
+	if extractionMarker == nil then return false, nil, "ExtractionMarkerMissing" end
+
+	local threatSpawn = nil
+	local controllerAnchor = nil
+	local hazardRegions = nil
+	if definition.ControllerMode == "EmbodiedHunter" then
+		local threatSpawnMarkers = findFolder(template, "ThreatSpawnMarkers")
+		local markerId = manifest.ThreatStartMarkerId
+		if threatSpawnMarkers == nil or typeof(markerId) ~= "string" then
+			return false, nil, "EmbodiedThreatSpawnMissing"
+		end
+		threatSpawn = findNamedPart(threatSpawnMarkers, markerId)
+		if threatSpawn == nil then return false, nil, "EmbodiedThreatSpawnMissing" end
+	elseif definition.ControllerMode == "EnvironmentController" then
+		local markerId = manifest.ControllerAnchorMarkerId
+		local anchor = if typeof(markerId) == "string" then template:FindFirstChild(markerId) else nil
+		hazardRegions = findFolder(template, manifest.HazardRegionFolder or "HazardRegions")
+		if anchor == nil or not anchor:IsA("BasePart")
+			or hazardRegions == nil or countBaseParts(hazardRegions) < 1 then
+			return false, nil, "EnvironmentControllerContextMissing"
+		end
+		controllerAnchor = anchor
+	else
+		return false, nil, "UnsupportedControllerMode"
 	end
 
 	local clone = template:Clone()
 	clone.Name = "RUINED_SEASON_ACTIVE_MAP_" .. suffix
 	for _, serverOnlyName in ipairs({
 		"SurvivorSpawns",
-		"ThreatSpawn",
+		"ThreatSpawnMarkers",
+		"ProtectedVolumes",
+		"ExtractionMarkers",
 		"ObjectiveDefinitions",
 		"ResourceSpawns",
 		"ShelterZones",
+		"HazardRegions",
 	}) do
 		local serverOnlyChild = clone:FindFirstChild(serverOnlyName)
 		if serverOnlyChild ~= nil then serverOnlyChild:Destroy() end
 	end
+	if controllerAnchor ~= nil then
+		local anchorCopy = clone:FindFirstChild(manifest.ControllerAnchorMarkerId)
+		if anchorCopy ~= nil then anchorCopy:Destroy() end
+	end
 	clone.Parent = self._workspace
-	self._loaded[matchId] = clone
-	return true, {
+
+	local context = {
 		MatchId = matchId,
 		MapId = mapId,
+		MapCatalogVersion = definition.CatalogVersion,
+		MapVersion = projection.MapVersion,
+		ContentRevision = projection.ContentRevision,
+		ObjectiveGraphVersion = projection.ObjectiveGraphVersion,
+		ItemCatalogVersion = projection.ItemCatalogVersion,
+		ResourceNodeSetVersion = projection.ResourceNodeSetVersion,
+		RecipeCatalogVersion = projection.RecipeCatalogVersion,
+		ShelterRegionSetVersion = projection.ShelterRegionSetVersion,
+		ThreatAbilityCatalogVersion = projection.ThreatAbilityCatalogVersion,
+		AccessibilityProfileVersion = projection.AccessibilityProfileVersion,
+		ThreatRole = definition.ThreatRole,
+		Pillar = definition.Pillar,
+		ControllerMode = definition.ControllerMode,
 		Model = clone,
 		SurvivorSpawns = survivorSpawns,
 		ThreatSpawn = threatSpawn,
+		ControllerAnchor = controllerAnchor,
+		HazardRegions = hazardRegions,
+		ProtectedVolumes = protectedVolumes,
+		ExtractionMarker = extractionMarker,
 		ObjectiveDefinitions = objectiveDefinitions,
 		ResourceSpawns = resourceSpawns,
 		ShelterZones = shelterZones,
-	}, nil
-end
-
-function MapLoader:GetTemplate(mapId: string)
-	if self._destroyed then return nil, "ServiceUnavailable" end
-	if not MAP_IDS[mapId] then return nil, "InvalidMap" end
-	local templates = self._serverStorage:FindFirstChild(self._templateFolderName)
-	if templates == nil or not templates:IsA("Folder") then return nil, "MapTemplatesMissing" end
-	local template = templates:FindFirstChild(mapId)
-	if template == nil or not template:IsA("Model") then return nil, "MapTemplateMissing" end
-	return template, nil
+	}
+	self._loaded[matchId] = clone
+	self._contexts[matchId] = context
+	return true, table.clone(context), nil
 end
 
 function MapLoader:GetLoadedMap(matchId: string)
@@ -118,20 +203,27 @@ function MapLoader:GetLoadedMap(matchId: string)
 	return map, nil
 end
 
+function MapLoader:GetMapContext(matchId: string)
+	local context = self._contexts[matchId]
+	if context == nil then return nil, "MapNotLoaded" end
+	return table.clone(context), nil
+end
+
 function MapLoader:DestroyMap(matchId: string)
 	local map = self._loaded[matchId]
-	if map == nil then return true, nil end
 	self._loaded[matchId] = nil
-	if map.Parent ~= nil then map:Destroy() end
+	self._contexts[matchId] = nil
+	if map ~= nil and map.Parent ~= nil then map:Destroy() end
 	return true, nil
 end
 
 function MapLoader:Destroy()
 	if self._destroyed then return true end
 	self._destroyed = true
-	for matchId in pairs(self._loaded) do
-		self:DestroyMap(matchId)
-	end
+	local matchIds = {}
+	for matchId in pairs(self._loaded) do table.insert(matchIds, matchId) end
+	for _, matchId in ipairs(matchIds) do self:DestroyMap(matchId) end
+	self._manifestCompiler:Destroy()
 	return true
 end
 
