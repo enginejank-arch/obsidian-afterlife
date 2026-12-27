@@ -524,3 +524,10 @@ Confirmed caller-level contract surface gaps:
 ## Current state after Wave 106
 
 The 19 server service modules have a static lexical crosswalk; critical caller-level omissions and the MapVote generation-tuple mismatch are documented. The complete API/source crosswalk still requires field-by-field signature, dependency, failure-mode and caller ownership review, followed by Luau tests/build/runtime/Studio evidence. No production-readiness claim is made.
+
+
+## Wave 107 addendum — SVG concept asset metadata census — 27 December 2026
+
+Fetched all 38 tracked canonical-root SVG files. A lexical structure/metadata scan found 38/38 with `<svg>` root and closing tag markers, 38/38 with `<title>` and `<desc>`, 0 embedded `<metadata>` elements, 0 explicit license/copyright/SPDX/CC-BY/CC0 markers, and 3/38 with source/provenance/prompt wording.
+
+The SVGs have accessible title/description labels but do not carry embedded rights/provenance metadata under this scan. This does not prove they are unlicensed or externally sourced; it means rights, author/source, creation method, approval, import and runtime status cannot be established from SVG metadata alone. Add per-asset provenance/rights records before external distribution or production use. No SVG files changed.
