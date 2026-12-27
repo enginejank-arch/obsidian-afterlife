@@ -427,3 +427,20 @@ Latest source branch status should be refreshed against PR #5 before release; no
 Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/d80d3344b214c071e60790317c44502246df877d. Branch compares 71 commits ahead of main, 0 behind; draft PR #5 reports mergeable=true. The current source includes a client item-detail/preview surface with server-filtered preview metadata, plus server-authoritative pass purchase refresh after `GetPassOwnershipAsync().Owned`. Roblox documents `OpenShop` as requiring `PromptExternalPurchase`; current LocalScript is unsandboxed. No sandbox capability configuration is currently needed, but any future sandboxing change must explicitly grant and verify this capability.
 
 No final preview assets or live products exist. Commerce remains disabled. No runtime, Studio, sandbox-purchase or automated test evidence exists.
+
+
+## Junction physical shop-area implementation — 27 December 2026
+
+Source branch: https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-area (stacked on the store/shop source branch; draft integration PR pending).
+
+- [x] Add a dedicated lobby shop-area service without changing store/catalog ownership.
+- [x] Wire the area service into WaitingRoomBootstrap after ShopService starts.
+- [x] Preserve an existing authored JunctionShopArea or an existing JunctionShopCounter tag; do not create a duplicate.
+- [x] Generate an open-front Outfitter & Exchange greybox only when no area/counter exists.
+- [x] Tag the generated OutfitterCounter with JunctionShopCounter so the existing server distance/line-of-sight prompt adapter binds it.
+- [x] Support exact placement through a designer-authored JunctionShopAreaAnchor BasePart.
+- [ ] Place/adjust the anchor against the final Operations Rotunda greybox and verify circulation with 24 players.
+- [ ] Run Luau parse/type checks and Roblox Studio server/client execution.
+- [ ] Verify touch, gamepad, keyboard/mouse and shop prompt behavior in Studio.
+
+The generated greybox is source-implemented but not runtime-verified. The current repository does not include the final Junction environment; the default spawn-relative placement is provisional. Store items/catalog/prices/purchases remain owned by the parallel store workstream and were not modified by this change.
