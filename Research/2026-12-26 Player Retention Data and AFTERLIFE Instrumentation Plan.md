@@ -1,6 +1,6 @@
 # Player Retention Data and AFTERLIFE Instrumentation Plan
 
-> **Lifecycle:** Earlier instrumentation synthesis retained for provenance. Canonical metric definitions and AFTERLIFE measurement route are in [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]; use [[Research/Retention Data Dictionary and Instrumentation Blueprint]] for the event dictionary and [[Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]] for public evidence records.
+> **Lifecycle:** Earlier instrumentation synthesis retained for provenance. Canonical metric definitions and AFTERLIFE measurement route are in [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]]; use [[Research/Retention Data Dictionary and Instrumentation Blueprint]] for the event dictionary and [[Research/2026-12-26 Player Retention Data Ledger and Cohort Experiment Blueprint]] for public evidence records.
 
 **Date:** 26 December 2026  
 **Scope:** Roblox retention definitions, discovery signals, public benchmarks, competitor proxies, AFTERLIFE measurement plan.  
