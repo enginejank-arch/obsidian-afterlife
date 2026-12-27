@@ -181,4 +181,120 @@ function PartyMatchmakingPolicy.FindFirstCompatibleMatch(matches: {any}, party: 
 	return nil, "NoCompatiblePublicMatch"
 end
 
+
+function PartyMatchmakingPolicy.CanAcceptSolo(match: any, userId: any): (boolean, string?, number?)
+	if not isPositiveInteger(userId) then
+		return false, "InvalidUserId", nil
+	end
+	return PartyMatchmakingPolicy.CanAcceptParty(match, { UserIds = { userId } })
+end
+
+local function validateQueueUnit(unit: any): (boolean, string?)
+	if typeof(unit) ~= "table" then
+		return false, "QueueUnitRequired"
+	end
+	if typeof(unit.TicketId) ~= "string" or unit.TicketId == "" then
+		return false, "TicketIdRequired"
+	end
+	if unit.RoleIntent ~= "Survivor" and unit.RoleIntent ~= "ThreatController" then
+		return false, "InvalidRoleIntent"
+	end
+
+	local count, _, reason = countAndValidateIds(unit.UserIds)
+	if count == nil then
+		return false, reason
+	end
+
+	if unit.Kind == "Solo" then
+		if count ~= 1 then
+			return false, "SoloTicketMustHaveOneUser"
+		end
+	elseif unit.Kind == "Party" then
+		if unit.RoleIntent ~= "Survivor" then
+			return false, "PartyMustQueueAsSurvivors"
+		end
+		if count < 2 or count > MAX_PARTY_SIZE then
+			return false, "InvalidPartySize"
+		end
+	else
+		return false, "InvalidQueueUnitKind"
+	end
+	return true, nil
+end
+
+function PartyMatchmakingPolicy.BuildNewMatchComposition(queueUnits: {any}): (any?, string?)
+	if typeof(queueUnits) ~= "table" then
+		return nil, "QueueUnitsRequired"
+	end
+
+	local seenTickets = {}
+	local seenUsers = {}
+	local threatUnit = nil
+	local survivorUnits = {}
+
+	-- The caller supplies queue units in authoritative order. Select the first
+	-- eligible solo Threat ticket and preserve Survivor-unit order. Extra Threat
+	-- tickets remain queued; party units are never split.
+	for _, unit in ipairs(queueUnits) do
+		local valid, reason = validateQueueUnit(unit)
+		if not valid then
+			return nil, reason
+		end
+		if seenTickets[unit.TicketId] then
+			return nil, "DuplicateTicketId"
+		end
+		seenTickets[unit.TicketId] = true
+
+		for _, userId in ipairs(unit.UserIds) do
+			if seenUsers[userId] then
+				return nil, "DuplicateUserId"
+			end
+			seenUsers[userId] = true
+		end
+
+		if unit.RoleIntent == "ThreatController" then
+			if threatUnit == nil then
+				threatUnit = unit
+			end
+		else
+			table.insert(survivorUnits, unit)
+		end
+	end
+
+	if threatUnit == nil then
+		return nil, "ThreatTicketRequired"
+	end
+
+	local survivorUserIds = {}
+	local survivorTicketIds = {}
+	for _, unit in ipairs(survivorUnits) do
+		local unitCount = #unit.UserIds
+		if #survivorUserIds + unitCount <= MAX_MATCH_PLAYERS - 1 then
+			for _, userId in ipairs(unit.UserIds) do
+				table.insert(survivorUserIds, userId)
+			end
+			table.insert(survivorTicketIds, unit.TicketId)
+		end
+	end
+
+	if #survivorUserIds == 0 then
+		return nil, "SurvivorTicketRequired"
+	end
+
+	local playerUserIds = { threatUnit.UserIds[1] }
+	for _, userId in ipairs(survivorUserIds) do
+		table.insert(playerUserIds, userId)
+	end
+
+	return {
+		ThreatTicketId = threatUnit.TicketId,
+		ThreatUserId = threatUnit.UserIds[1],
+		SurvivorTicketIds = survivorTicketIds,
+		SurvivorUserIds = survivorUserIds,
+		PlayerUserIds = playerUserIds,
+		ThreatCount = 1,
+		TotalPlayers = #playerUserIds,
+	}, nil
+end
+
 return table.freeze(PartyMatchmakingPolicy)
