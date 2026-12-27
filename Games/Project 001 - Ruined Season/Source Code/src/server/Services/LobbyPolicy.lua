@@ -6,10 +6,9 @@ local Config = require(script.Parent.MultiplayerConfig)
 
 local LobbyPolicy = {}
 
--- Keep lobby limits sourced from the same configuration used by transfer,
--- role assignment and MatchService. OD-060/OD-064 approve the two-player floor;
--- the preferred size and maximum remain provisional until the population
--- envelope is approved.
+-- Social lobby capacity is independent from match roster capacity.
+-- OD-066 approves 1–24 lobby capacity; OD-060/OD-064 approve the two-player
+-- match floor. Preferred size and match maximum remain provisional.
 LobbyPolicy.MIN_PLAYERS = Config.MinimumPlayers
 LobbyPolicy.PREFERRED_PLAYERS = Config.PreferredPlayers
 LobbyPolicy.MAX_MATCH_PLAYERS = Config.MaximumPlayers
