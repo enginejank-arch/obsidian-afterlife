@@ -9,10 +9,10 @@
 
 ## Former double-period contract paths
 
-- Legacy: [[API Contracts/MatchBackend - API Contract..]] → Canonical: [[API Contracts/MatchBackend - API Contract]]
-- Legacy: [[API Contracts/MatchService - API Contract..]] → Canonical: [[API Contracts/MatchService - API Contract]]
-- Legacy: [[API Contracts/ObjectiveService - API Contract..]] → Canonical: [[API Contracts/ObjectiveService - API Contract]]
-- Legacy: [[API Contracts/RoleService - API Contract..]] → Canonical: [[API Contracts/RoleService - API Contract]]
+- Legacy: [[API Contracts/MatchBackend - API Contract.]] → Canonical: [[API Contracts/MatchBackend - API Contract]]
+- Legacy: [[API Contracts/MatchService - API Contract.]] → Canonical: [[API Contracts/MatchService - API Contract]]
+- Legacy: [[API Contracts/ObjectiveService - API Contract.]] → Canonical: [[API Contracts/ObjectiveService - API Contract]]
+- Legacy: [[API Contracts/RoleService - API Contract.]] → Canonical: [[API Contracts/RoleService - API Contract]]
 
 ## Preservation rules
 
