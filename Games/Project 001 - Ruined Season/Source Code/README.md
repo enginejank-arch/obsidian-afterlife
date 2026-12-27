@@ -20,7 +20,7 @@ The Obsidian vault is the single source of truth. Edit canonical code here first
 - Source branch: `main`.
 - Source commit: `c3ead1ce57277879550c4d96e1f05c16aef8cee3`.
 - Imported baseline: 57 Lua/Luau files plus four supporting files.
-- Runtime files: 21.
+- Runtime files: 22 (after the Phase A MatchRecordRepository addition).
 - Prototype files: 36.
 - All 57 imported code files and three JSON metadata files matched their original Git blob hashes before the rename pass. The original README is also preserved and hash-matched.
 - The subsequent Ruined Season rename is recorded as a separate vault commit; it does not alter the historical import baseline.
@@ -48,7 +48,7 @@ The imported and renamed source has been statically inspected. JSON project mapp
 
 ## Current source audit
 
-- [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]] — bounded static review of all 21 runtime Lua/Luau modules, exact P0/P1 source findings and implementation order.
+- [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]] — 21-module pre-change baseline plus subsequent OD-064 and Phase A repository source updates; static-only, not runtime verification.
 - 36 prototype modules remain catalogued as not runtime integrated.
 - Source identifiers, legacy DataStore names and import hashes remain unchanged; no source modification was performed in this audit.
 
@@ -58,3 +58,12 @@ The imported and renamed source has been statically inspected. JSON project mapp
 The canonical runtime source now supports the approved two-player minimum at the shared configuration and lobby-policy layers. `MultiplayerConfig.MinimumPlayers` and `LobbyPolicy.MIN_PLAYERS/MIN_CAPACITY` are 2; LobbyPolicy derives its limits from MultiplayerConfig. Preferred size 10 and maximum 12 remain provisional only. See [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] and [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]].
 
 This change has not been parsed, tested, run in Roblox Studio or validated in a live experience. The complete match admission path, five-map runtime, MatchPlace composition and P0 persistence/results/rewards/return systems remain incomplete.
+
+
+## Phase A transfer persistence source update — 27 December 2026
+
+A new runtime module, `src/server/Services/MatchRecordRepository.lua`, has been added. It is injected into MatchBackend by both WaitingRoomBootstrap and MatchPlaceBootstrap. MatchBackend no longer opens the transfer DataStore or performs direct GetAsync/UpdateAsync calls. The existing store name, key prefix and record schema remain unchanged.
+
+Current source inventory: 58 Lua/Luau files total (22 runtime modules and 36 prototypes), plus 3 JSON metadata files. The 57-file original import baseline remains immutable provenance; the repository module is a later canonical addition.
+
+The extraction is partial: MatchBackend still defines transform callbacks, and ordered retry, revision checks, unknown-write recovery and exact teleport-attempt correlation remain open. No tests, Luau parser, Studio or live platform verification was run.
