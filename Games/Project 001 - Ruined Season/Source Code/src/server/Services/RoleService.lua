@@ -235,31 +235,23 @@ function RoleService:AssignRoles(players: any, mapId: string, matchId: string, w
 	return true, safeCopy(assignments), nil
 end
 
-function RoleService:ApplyFrozenAssignments(players: any, mapId: string, matchId: string, frozenAssignments: any)
-	if self._destroyed then return false, nil, "ServiceUnavailable" end
-	if typeof(players) ~= "table" or typeof(frozenAssignments) ~= "table"
-		or typeof(matchId) ~= "string" or matchId == "" then
+local function validateFrozenAssignments(candidateUserIds: any, mapId: string, frozenAssignments: any)
+	if typeof(candidateUserIds) ~= "table" or typeof(frozenAssignments) ~= "table" then
 		return false, nil, "InvalidFrozenAssignments"
 	end
 	local expectedThreatRole = THREAT_ROLE_BY_MAP[mapId]
 	if expectedThreatRole == nil then return false, nil, "InvalidMap" end
-	if #players < self._config.MinimumPlayers or #players > self._config.MaximumPlayers then
-		return false, nil, "InvalidMatchSize"
-	end
-	if self._assignmentsByMatch[matchId] ~= nil then return false, nil, "AssignmentAlreadyExists" end
-
-	local assignments = {}
-	local playerMatchUpdates = {}
+	local expected = {}
+	local normalized = {}
 	local threatCount = 0
 	local survivorCount = 0
-	for _, player in ipairs(players) do
-		if not isPlayer(self._players, player) then return false, nil, "PlayerNotEligible" end
-		local userId = player.UserId
-		if assignments[userId] ~= nil or self._playerMatch[userId] ~= nil then
-			return false, nil, "AssignmentConflict"
+	for _, userId in ipairs(candidateUserIds) do
+		if typeof(userId) ~= "number" or userId <= 0 or userId % 1 ~= 0 or expected[userId] then
+			return false, nil, "InvalidRoster"
 		end
+		expected[userId] = true
 		local frozen = frozenAssignments[tostring(userId)] or frozenAssignments[userId]
-		if typeof(frozen) ~= "table" or frozen.UserId ~= nil and frozen.UserId ~= userId then
+		if typeof(frozen) ~= "table" or (frozen.UserId ~= nil and frozen.UserId ~= userId) then
 			return false, nil, "FrozenRoleMissing"
 		end
 		if frozen.Role == "Threat" then
@@ -271,19 +263,60 @@ function RoleService:ApplyFrozenAssignments(players: any, mapId: string, matchId
 		else
 			return false, nil, "InvalidFrozenRole"
 		end
-		assignments[userId] = {
+		normalized[userId] = {
 			UserId = userId,
-			Player = player,
 			Role = frozen.Role,
 			ThreatRole = frozen.ThreatRole,
 		}
-		playerMatchUpdates[userId] = matchId
 	end
-	if threatCount ~= 1 or survivorCount ~= #players - 1 then
+	for key in pairs(frozenAssignments) do
+		local userId = if typeof(key) == "number" then key else tonumber(key)
+		if userId == nil or expected[userId] ~= true then return false, nil, "FrozenRoleOutsideRoster" end
+	end
+	if threatCount ~= 1 or survivorCount ~= #candidateUserIds - 1 then
 		return false, nil, "InvalidFrozenRoleCardinality"
 	end
+	return true, normalized, nil
+end
+
+RoleService.ValidateFrozenAssignments = validateFrozenAssignments
+
+function RoleService:ApplyFrozenAssignments(players: any, mapId: string, matchId: string, frozenAssignments: any)
+	if self._destroyed then return false, nil, "ServiceUnavailable" end
+	if typeof(players) ~= "table" or typeof(frozenAssignments) ~= "table"
+		or typeof(matchId) ~= "string" or matchId == "" then
+		return false, nil, "InvalidFrozenAssignments"
+	end
+	if #players < self._config.MinimumPlayers or #players > self._config.MaximumPlayers then
+		return false, nil, "InvalidMatchSize"
+	end
+	if self._assignmentsByMatch[matchId] ~= nil then return false, nil, "AssignmentAlreadyExists" end
+
+	local candidateUserIds = {}
+	local playerByUserId = {}
+	for _, player in ipairs(players) do
+		if not isPlayer(self._players, player) then return false, nil, "PlayerNotEligible" end
+		local userId = player.UserId
+		if playerByUserId[userId] ~= nil or self._playerMatch[userId] ~= nil then
+			return false, nil, "AssignmentConflict"
+		end
+		playerByUserId[userId] = player
+		table.insert(candidateUserIds, userId)
+	end
+	local valid, normalized, validationReason = validateFrozenAssignments(candidateUserIds, mapId, frozenAssignments)
+	if not valid then return false, nil, validationReason end
+
+	local assignments = {}
+	for userId, frozen in pairs(normalized) do
+		assignments[userId] = {
+			UserId = userId,
+			Player = playerByUserId[userId],
+			Role = frozen.Role,
+			ThreatRole = frozen.ThreatRole,
+		}
+	end
 	self._assignmentsByMatch[matchId] = assignments
-	for userId, assignedMatchId in pairs(playerMatchUpdates) do self._playerMatch[userId] = assignedMatchId end
+	for userId in pairs(assignments) do self._playerMatch[userId] = matchId end
 	return true, safeCopy(assignments), nil
 end
 
