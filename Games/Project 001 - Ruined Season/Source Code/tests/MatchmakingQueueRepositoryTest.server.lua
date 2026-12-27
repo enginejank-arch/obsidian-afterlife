@@ -1,0 +1,149 @@
+--!strict
+-- Durable matchmaking queue repository contract tests.
+-- Run through test.project.json in Roblox Studio or the project CI harness.
+
+local ServerScriptService = game:GetService("ServerScriptService")
+local RepositoryModule = require(ServerScriptService:WaitForChild("RuinedSeasonServices"):WaitForChild("MatchmakingQueueRepository"))
+local Policy = require(ServerScriptService:WaitForChild("RuinedSeasonServices"):WaitForChild("MatchmakingPolicy"))
+
+local now = 1000
+local data = {}
+local fakeStore = {}
+
+function fakeStore:GetAsync(key)
+	return data[key]
+end
+
+function fakeStore:UpdateAsync(key, transform)
+	local nextValue = transform(data[key])
+	data[key] = nextValue
+	return nextValue
+end
+
+local fakeDataStoreService = {}
+function fakeDataStoreService:GetDataStore(_name)
+	return fakeStore
+end
+
+local Config = {
+	MinimumPlayers = 2,
+	PreferredPlayers = 12,
+	MaximumPlayers = 12,
+	MatchmakingFillSeconds = 30,
+}
+
+local repository = RepositoryModule.new({
+	DataStoreService = fakeDataStoreService,
+	Config = Config,
+	Clock = function() return now end,
+})
+
+local passed = 0
+local function expectEqual(actual: any, expected: any, label: string)
+	if actual ~= expected then
+		error(string.format("%s: expected %s, got %s", label, tostring(expected), tostring(actual)))
+	end
+end
+
+local function run(name: string, callback: () -> ())
+	local ok, reason = pcall(callback)
+	if not ok then error("FAIL " .. name .. ": " .. tostring(reason)) end
+	passed += 1
+	print("PASS " .. name)
+end
+
+local function party(ticketId: string, partyId: string, sourceServerId: string, firstUserId: number, size: number)
+	local members = {}
+	for index = 1, size do
+		table.insert(members, { UserId = firstUserId + index - 1, JoinedAt = now + index })
+	end
+	return {
+		TicketId = ticketId,
+		PartyId = partyId,
+		PartyRevision = 1,
+		SourceServerId = sourceServerId,
+		Members = members,
+	}
+end
+
+run("party ticket persists idempotently and keeps whole party", function()
+	local ticket = party("TICKET_A", "PARTY_A", "JOB_A", 1001, 2)
+	local ok, saved = repository:EnqueueParty("HollowForest", ticket)
+	expectEqual(ok, true, "first enqueue")
+	expectEqual(#saved.Members, 2, "party member count")
+	local again, same = repository:EnqueueParty("HollowForest", ticket)
+	expectEqual(again, true, "idempotent enqueue")
+	expectEqual(same.TicketId, "TICKET_A", "same ticket")
+end)
+
+run("duplicate user cannot enter a second ticket", function()
+	local ok, _, reason = repository:EnqueueParty(
+		"HollowForest",
+		party("TICKET_B", "PARTY_B", "JOB_B", 1002, 1)
+	)
+	expectEqual(ok, false, "duplicate enqueue")
+	expectEqual(reason, "PlayerAlreadyQueuedOrCapacityReached", "duplicate reason")
+end)
+
+run("worker lease takeover increments fence and rejects stale owner", function()
+	local acquiredA, leaseA = repository:AcquireWorkerLease("HollowForest", "WORKER_A", 30)
+	expectEqual(acquiredA, true, "worker A lease")
+	local acquiredB, _, reasonB = repository:AcquireWorkerLease("HollowForest", "WORKER_B", 30)
+	expectEqual(acquiredB, false, "worker B blocked")
+	expectEqual(reasonB, "LeaseHeld", "worker B reason")
+	now += 31
+	local takeover, leaseB = repository:AcquireWorkerLease("HollowForest", "WORKER_B", 30)
+	expectEqual(takeover, true, "worker B takeover")
+	expectEqual(leaseB.Fence > leaseA.Fence, true, "fence increases")
+	local renewed, renewReason = repository:RenewWorkerLease("HollowForest", "WORKER_A", leaseA.Fence, 30)
+	expectEqual(renewed, false, "stale renewal rejected")
+	expectEqual(renewReason, "FenceRejected", "stale renewal reason")
+end)
+
+run("frozen reservation validates roles and creates per-source-server outbox", function()
+	local ticketB = party("TICKET_B", "PARTY_B", "JOB_B", 1010, 5)
+	local ticketC = party("TICKET_C", "PARTY_C", "JOB_C", 1020, 5)
+	local ticketD = party("TICKET_D", "PARTY_D", "JOB_D", 1030, 1)
+	local okB = repository:EnqueueParty("HollowForest", ticketB)
+	local okC = repository:EnqueueParty("HollowForest", ticketC)
+	local okD = repository:EnqueueParty("HollowForest", ticketD)
+	expectEqual(okB and okC and okD, true, "enqueue full cohort")
+	local state = repository:Read("HollowForest")
+	local packedOk, packed = Policy.BuildRoster(state.Tickets, state.CohortStartedAt, now, Config)
+	expectEqual(packedOk, true, "pack roster")
+	expectEqual(packed.Launch, true, "full roster launches")
+	local roles = {}
+	for index, member in ipairs(packed.Roster) do
+		roles[tostring(member.UserId)] = { Role = if index == 1 then "Threat" else "Survivor" }
+	end
+	local reservation = {
+		ReservationId = "RESERVATION_1",
+		MatchId = "MATCH_1",
+		MapId = "HollowForest",
+		SelectedTicketIds = {},
+		Roster = packed.Roster,
+		RoleAssignments = roles,
+	}
+	for _, selected in ipairs(packed.SelectedTickets) do table.insert(reservation.SelectedTicketIds, selected.TicketId) end
+	local lease = repository:Read("HollowForest").WorkerLease
+	local committed, saved = repository:CommitReservation("HollowForest", lease.OwnerId, lease.Fence, reservation)
+	expectEqual(committed, true, "reservation commit")
+	expectEqual(#saved.Roster, 11, "roster frozen")
+	local dispatches = repository:GetPendingDispatches("HollowForest")
+	expectEqual(#dispatches, 3, "one outbox per source server")
+end)
+
+run("dispatch claim and completion are fenced and idempotent", function()
+	local lease = repository:Read("HollowForest").WorkerLease
+	local dispatches = repository:GetPendingDispatches("HollowForest")
+	local first = dispatches[1]
+	local claimed, claim = repository:ClaimDispatch("HollowForest", lease.OwnerId, lease.Fence, first.OutboxId, "ATTEMPT_1")
+	expectEqual(claimed, true, "dispatch claim")
+	local completed = repository:CompleteDispatch("HollowForest", lease.OwnerId, lease.Fence, first.OutboxId, "ATTEMPT_1", "TRANSFER_1")
+	expectEqual(completed, true, "dispatch completion")
+	local replay = repository:CompleteDispatch("HollowForest", lease.OwnerId, lease.Fence, first.OutboxId, "ATTEMPT_1", "TRANSFER_1")
+	expectEqual(replay, false, "duplicate completion rejected")
+end)
+
+repository:Destroy()
+print(string.format("MatchmakingQueueRepository self-test: %d/5 passed", passed))
