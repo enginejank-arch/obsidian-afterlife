@@ -317,3 +317,15 @@ The local queue actions are host-authorized and rate-limited. Internal queued sn
 | Oversized queued group stays intact | MatchmakingAllocator, LobbyService | Planner defers group > match maximum; LockQueuedGroup rejects >12 without splitting | Durable queue persistence and defer/retry tests for 13–24 groups |
 
 **Truth label:** 1–24 social lobby versus provisional 2–12 match separation is source-present; global queue and runtime verification remain incomplete.
+
+
+## OD-066 — 1–24 social lobby capacity versus match roster capacity
+
+| Requirement | Source | Current evidence | Remaining gate |
+|---|---|---|---|
+| Lobby can stage 1–24 members | MultiplayerConfig, LobbyPolicy, LobbyService | Separate LobbyMinimumPlayers=1/LobbyMaximumPlayers=24; create/settings/join validation consumes lobby bounds | Automated create/join/settings and client UI range tests |
+| Solo can queue but cannot start alone | LobbyPolicy, LobbyService, WaitingRoomServer | QueueLobby accepts one ready member; CanStart still requires two | End-to-end 1+1 MatchPlace test |
+| Match ceiling remains provisional 12 | MultiplayerConfig, LobbyPolicy, MatchBackend | Match MaximumPlayers remains 12 provisional; StartLobby and LockQueuedGroup reject >12 | Permanent match maximum remains TBD under OD-060 |
+| 13–24 player party is never split | MatchmakingAllocator, LobbyService | Planner defers oversized group intact; local reservation refuses groups above match max | Durable global queue persistence and defer/retry tests |
+
+**Truth label:** OD-066 source separation authored; global queue and runtime verification incomplete.
