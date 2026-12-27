@@ -95,7 +95,7 @@ Owner approvals: **0 Pending / 68 Approved / 0 Rejected**. This is a policy coun
 
 ## Source implementation synchronization — 27 December 2026
 
-- [Afterlife source PR #9](https://github.com/enginejank-arch/Afterlife/pull/9) contains the matchmaking tranche stacked on the latest shop-area branch.
+- [Afterlife source PR #10](https://github.com/enginejank-arch/Afterlife/pull/10) contains the matchmaking tranche stacked on the latest shop-area branch.
 - [Obsidian source synchronization PR #100](https://github.com/enginejank-arch/obsidian-afterlife/pull/100) carries the source into the canonical vault branch.
 - Shop implementation is preserved; no commerce activation or live product approval is implied.
 - The matchmaking queue currently treats a whole social lobby as one indivisible group. Party subgroups are not yet implemented, so public matchmaking is not ready.
