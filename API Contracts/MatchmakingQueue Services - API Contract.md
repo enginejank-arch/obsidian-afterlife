@@ -134,7 +134,7 @@ Required fields:
 
 - EscapeCoordinator source is synchronized but not yet composed into MatchPlace gameplay startup.
 
-- Current map allowlist has two entries, not all five V1 maps.
+- Current queue allowlist has two legacy entries, not all five V1 maps. MapCatalog marks all five V1 maps `RuntimeReady=false`, so map voting/start remains fail-closed and no V1 map is currently production-playable.
 - Parties larger than 12 are rejected. The current social-lobby model treats the lobby membership as one queue party; sub-party grouping inside a 24-player social hub is not implemented.
 - Source-server rebind requires all not-yet-arrived members to reconvene in one new server. Cross-server reconvening is not implemented.
 - MatchArrivalService now emits a MatchService-compatible transfer-complete record and MatchService applies the frozen RoleAssignments without rerunning Threat selection. MatchPlaceBootstrap still does not construct the full MatchRuntimeService/MatchService gameplay graph from RosterCompleted; reward/disconnect policy and map-template gates remain open.
