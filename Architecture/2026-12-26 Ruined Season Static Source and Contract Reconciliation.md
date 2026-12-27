@@ -4,7 +4,7 @@
 **Vault:** `enginejank-arch/obsidian-afterlife`, branch `main`  
 **Source:** `enginejank-arch/Afterlife`, branch `main`  
 **Source baseline at time of review:** `d8a0e177bc54890bbeb5e92f9f7dc16f40626100`  
-**Status:** Historical read-only static review and design reconciliation; not the current source checkpoint. Use [[Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register]] for current source evidence and [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] for current proposed architecture.  
+**Status:** Historical read-only static review and design reconciliation; not the current source checkpoint. Use [[Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register]] for current source evidence and [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]] for current proposed architecture.  
 **Execution boundary:** No tests, playtests, Studio execution, implementation, deployment or production operations.
 
 ## 1. Purpose and review method
