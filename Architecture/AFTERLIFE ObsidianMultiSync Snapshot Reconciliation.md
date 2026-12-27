@@ -207,3 +207,15 @@ At vault main head 86638438f0b5a3061436251d05e12f0c26c7f483:
 - Targeted navigation was checked across 28 core pages / 454 wiki links plus three updated pages / 30 links; zero unresolved targets were found. This is not a recursive whole-vault scan.
 - The new Ruined Season Production index and Animation Standard are inside the Project 001 folder, not the nested mirror. The Research animation path remains a compatibility stub.
 - No new deletion, mass overwrite or nested mirror exclusion was performed.
+
+
+## 17. Latest vault and sync-path evidence — 2026-12-26
+
+At main head ce7fd88ba4c986b5fddcda6ec24c660efb734e7a:
+- 825 tracked paths: 689 Markdown, 76 SVG, 60 other.
+- Root: 468 files (370 Markdown, 38 SVG, 60 other).
+- Nested mirror: 357 files (319 Markdown, 38 SVG).
+- 357 nested/root relative-path pairs; 3 raw blob matches and 354 different. Normalized sample is mixed; no bulk operation is safe.
+- Owner-selected root remains the canonical current working surface; nested tree remains preserved.
+- Project 001 has 83 tracked files / 23 Markdown including subject authority indexes and Source Code/Production.
+- Local-only Obsidian configuration, plugins, canvases, untracked attachments and ignored files remain uninspected.
