@@ -1,4 +1,4 @@
-# AFTERLIFE — Profile Lease Fencing, Ordered Persistence and Shutdown Design
+# Ruined Season — Profile Lease Fencing, Ordered Persistence and Shutdown Design
 
 **Date:** 2026-12-26  
 **Status:** Supporting historical architecture analysis; no implementation. Use [[Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]] for the canonical profile-lifecycle proposal.  
