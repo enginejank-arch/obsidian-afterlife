@@ -479,3 +479,8 @@ SA-082 follow-through: MultiplayerConfig and RoleService proposed contracts, plu
 ## Wave 37 — API contract title normalization — 27 December 2026
 
 Twenty-nine canonical API contract titles were updated from AFTERLIFE to Ruined Season; RoleHistoryStore was already corrected earlier. Other canonical titles already used Ruined Season or neutral service names. All five compatibility stubs and legacy DataStore identifiers were preserved. No API behavior or source code changed.
+
+
+## Wave 37 — Obsidian source-of-truth boundary correction — 27 December 2026
+
+SA-083 withdraws the prior claim that GitHub-backed rename records conclusively establish the current Obsidian title. The accessible Obsidian Library's 00_VAULT_INDEX, Project Brief and RS decision log say **Ruin Season**, and RS-D003 leaves match structure and platform/technical decisions open. GitHub-backed root documents say **Ruined Season**, but the full live Obsidian rename policy and decision ledger are not available through the connected Library. OD-060 / the 60-Pending register is a GitHub-side audit addition, not verified as a canonical Obsidian decision. Do not treat the Library artifacts as stale or overwrite them. Resolve the authority conflict against the live Obsidian vault before further naming/decision propagation. No source-of-truth file was changed.
