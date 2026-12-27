@@ -115,7 +115,7 @@ Preserve [[Always follow this rule no matter what]]. Owner approval remains requ
 - RewardService has no immutable-result input or durable per-player grant-delivery ledger and depends on missing RewardPolicy.
 - ObjectiveService lacks a trusted interaction-proof envelope, deterministic dependency-failure propagation and per-player escape state.
 - MapLoader lacks MapVersion/manifest-hash provenance and deep marker validation.
-- Map voting lacks VoteId generation; stale delayed finalization can affect a newer vote and zero votes leave MapId unset.
+- Map voting lacks VoteId generation; the current EndsAt guard prevents early finalization by an old timer, but strict generation isolation remains absent. Zero votes leave MapId unset.
 - Production src/client and src/shared layers, HUD, authored runtime map assets and complete gameplay domains remain missing. Existing prototype UI files do not satisfy those gates.
 
 Continue from [[Architecture/2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] and [[2026-12-26 Ruined Season V1 Blocking Gate Reconciliation P0-H P0-I]]. Source remains read-only; no tests, Studio execution, playtesting or deployment.
