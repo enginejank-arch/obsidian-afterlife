@@ -76,9 +76,22 @@ Retain a lesson only if it has: observed failure/risk, exact source or test evid
 
 ## Initial cleanup executed
 
-- Replaced the long Architecture landing-page inventory with a short canonical reading route, architecture foundations, evidence archive pointers and explicit authority/change rules.
-- The dated reconciliations, handoffs and legacy compatibility paths remain intact. The change removes duplicated navigation, not the evidence itself.
-- File: `Architecture/README - Architecture.md`.
+- Replaced the long Architecture landing-page inventory with a short canonical reading route, architecture foundations, evidence archive pointers and explicit authority/change rules. All 26 wiki-link targets in the revised index resolve against the branch tree.
+- Removed `AFTERLIFE_-_Repository_Review_and_Continuation_Plan_2026-12-26.md` after confirming it had the same blob SHA and byte-identical content as the retained hyphenated historical file. Updated the historical snapshot index; the only explicit wiki-link to the deleted path was removed. Historical audit mentions remain as dated provenance.
+- No source modules, unique legacy source documents or compatibility stubs were deleted.
+- Files: `Architecture/README - Architecture.md`; `Architecture/Root-Level Historical Snapshot Index.md`.
+
+## First source-to-contract spot findings
+
+These are static observations at the recorded source commit, not reproduced runtime failures:
+
+- `MatchPlaceBootstrap.server.lua` constructs MatchBackend, PlayerDataService, MatchArrivalService, PlayerProfileSessionService and MonetizationService, then starts profile/monetization/arrival. It does not construct or start MatchRuntimeService, MatchService, MapLoader, ObjectiveService or RewardService. Match runtime composition is therefore a release-blocking integration gap.
+- `PlayerDataService.lua` persists SessionLock as JobId + ExpiresAt. A local heartbeat generation fences local tasks only; owned writes, renewal and release compare JobId, not a per-acquisition token. Same-process stale-acquisition fencing is not established.
+- `WaitingRoomServer.lua` schedules `FinalizeVote(lobbyId)` after a delay; `MapVoteService.lua` stores one mutable vote state per LobbyId and has no VoteId/generation argument. A stale callback can target a later vote for that lobby. This is a concrete regression-test target.
+- `RewardService.lua` requires an injected RewardPolicy and delegates to `GrantRewardTransaction`; the path remains tied to a loaded owned profile session. No durable result/grant/return aggregate is composed in MatchPlace.
+- `MatchRuntimeService.lua` handles PlayerRemoving only after `_started`; a roster member leaving while profiles are still loading can leave the match waiting without an explicit pre-start roster-loss transition.
+
+Preserve these findings as one concise set of actionable engineering lessons with regression tests; do not duplicate the same error narrative across multiple handoffs.
 
 ## Deletion gate
 
