@@ -102,9 +102,9 @@ The full vault review is complete only when:
 - [[00 - Vault Home]]
 - [[Development Intelligence/Portfolio Dashboard]]
 - [[Development Intelligence/Portfolio Knowledge Map]]
-- [[Ruined Season - Vault Canonicalization and Document Lifecycle Register]]
+- [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]]
 - [[Architecture/Pure Obsidian Vault Intelligence Memory Semantic Authority and Contradiction Audit]]
-- [[2026-12-26 Ruined Season Vault Index Coverage and Integrity Audit]]
+- [[Development Intelligence/2026-12-26 Pure Obsidian Vault Intelligence Memory Vault Index Coverage and Integrity Audit]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
 
 
