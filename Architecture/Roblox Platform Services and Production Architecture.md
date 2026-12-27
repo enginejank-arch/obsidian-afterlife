@@ -10,7 +10,7 @@
 
 ## 1. Purpose
 
-This document translates current Roblox Creator Hub platform behavior into explicit AFTERLIFE architecture constraints. It supplements, but does not silently override, the approved Multiplayer Foundation Architecture and API contracts.
+This document translates current Roblox Creator Hub platform behavior into explicit Ruined Season architecture constraints. It supplements, but does not silently override, the approved Multiplayer Foundation Architecture and API contracts.
 
 The central rule is to assign each kind of state to the correct authority and lifetime:
 
@@ -23,7 +23,7 @@ The central rule is to assign each kind of state to the correct authority and li
 
 ## 2. Service responsibility matrix
 
-| Platform service | AFTERLIFE responsibility | Must not be treated as |
+| Platform service | Ruined Season responsibility | Must not be treated as |
 |---|---|---|
 | DataStoreService | Player profiles, permanent inventory, entitlements, durable match/receipt ledger | High-frequency runtime state or a transaction spanning every service |
 | MemoryStoreService | Matchmaking queues, temporary leases, short-lived reservations, ephemeral coordination | Permanent proof of match completion or purchase grants |
@@ -122,7 +122,7 @@ Do not allow LobbyService, MatchCoordinator, MatchBackend, MatchPlace or the eco
 
 ### 5.1 Product philosophy
 
-AFTERLIFE's core asymmetrical competition must remain fair. Paid items should emphasize expression, identity, collection and optional social convenience rather than direct competitive power.
+Ruined Season's core asymmetrical competition must remain fair. Paid items should emphasize expression, identity, collection and optional social convenience rather than direct competitive power.
 
 Proposed categories, not approved catalog items:
 
@@ -304,4 +304,4 @@ These are proposals, not approved V1 requirements:
 
 ---
 
-**Document status:** Proposed architecture only. It does not claim that any AFTERLIFE service, purchase flow, analytics pipeline or operational dashboard exists. No implementation or testing was performed.
+**Document status:** Proposed architecture only. It does not claim that any Ruined Season service, purchase flow, analytics pipeline or operational dashboard exists. No implementation or testing was performed.
