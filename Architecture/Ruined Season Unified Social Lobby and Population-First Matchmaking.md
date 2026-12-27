@@ -169,8 +169,8 @@ This preserves the 1v1 floor and the GDD's no-dependency principle without contr
 
 | Service | Owns |
 |---|---|
-| LobbyService | Local Waiting Room instance membership, visibility, friend join/invite routing and lobby capacity; not the global queue |
-| PartyService | Party creation, invite/join/leave, leader, membership revision and atomic party roster |
+| LobbyService | Local Waiting Room instance membership, visibility and lobby capacity; not the global queue |
+| LobbyPresenceDirectory | Cross-server player-to-public-lobby presence, friend join routing, public friend invitations and capacity/state revalidation; no queue ownership |\n| PartyService | Party creation, invite/join/leave, leader, membership revision and atomic party roster |
 | MatchmakingQueueRepository | Durable cross-server solo/party tickets, claims, cancellation and queue recovery |
 | PartyMatchmakingPolicy | Pure eligibility, role, capacity and atomic-group checks; no I/O |
 | PartyMatchmakingService | Shared lobby/requeue orchestration, candidate tiers, queue composition, claims and retries |
@@ -229,3 +229,41 @@ No numeric service-level target is implied until measured.
 Queue fairness/aging, MMR, region routing, map/pillar preferences, role fallback, queue timeouts, active backfill phase cutoffs, retry budgets and staging timing remain unapproved or unmeasured parameters.
 
 No Luau parser, automated test suite, Roblox Studio session, live DataStore/TeleportService test or multi-server playtest is claimed by this document.
+
+
+## 13. Current source findings and required migration
+
+A source inspection of the current Waiting Room implementation found these concrete boundaries:
+
+- LobbyService stores lobby membership in process-local tables. GetPublicSnapshots returns only the current server's Open/Public lobbies; JoinLobby joins a lobby known to that same LobbyService instance.
+- GrantPrivateInvite / JoinPrivateLobby implement private-lobby invitations. They do not provide a public-lobby friend invitation or a cross-server friend-presence directory.
+- WaitingRoomServer currently exposes lobby create/join/leave, private invite, map vote and StartLobby actions. It has no QueueSolo, QueueParty, GetQueueStatus or CancelQueue action.
+- MatchCoordinator.AcceptStart and BeginTransfer are keyed by (LobbyId, StartToken) and consume a host-authorized lobby snapshot. This is a whole-lobby start/transfer path, not a queue-ticket/placement path.
+
+### Required public-queue migration
+
+The host-driven StartLobby → MatchCoordinator.AcceptStart → BeginTransfer route must not remain the public matchmaking entry point. Public match rosters must be assembled from independently opted-in solo tickets and complete party tickets, then committed as a 2–12 roster with exactly one Threat Controller.
+
+Preserve the existing transfer store, keys, schemas and legacy recovery behavior while designing the new placement path. Do not repurpose MatchRecordRepository's LobbyId/StartToken transfer aggregate as a global queue or placement repository. Do not introduce two writers to the legacy transfer record. The new queue/placement aggregate needs its own stable TicketId, PlacementId, MatchId and revision ownership.
+
+The legacy host-start path must not transfer all 13–24 occupants of a social lobby as one match. It must be disabled for public queue use when the new queue flow is integrated; any retained non-public use requires a separate approved product rule and explicit isolation from public matchmaking.
+
+### Cross-server friend join and public invitations
+
+A new LobbyPresenceDirectory (logical service; runtime not present) is required to route a player to a friend's current public Waiting Room instance across servers. It must:
+- publish only the minimum presence needed to resolve a public lobby join;
+- verify friend relationship or explicit invite authorization server-side;
+- revalidate target lobby Public/Open state and remaining capacity at destination;
+- prevent duplicate lobby membership and stale presence routing;
+- avoid exposing private lobby membership, server credentials or hidden presence to unauthorized clients;
+- expire stale server presence safely without inventing a numeric TTL here.
+
+Public friend invitations must be distinct from the existing private-lobby invitation mechanism. Party invitations remain PartyService-owned and party membership remains explicit. Joining a friend's lobby does not automatically make the player a party member.
+
+## 14. Required WaitingRoom adapter migration
+
+The WaitingRoom client adapter must add server-validated friend join/public invite and queue actions, including QueueSolo(roleIntent), QueueParty(partyId, expectedPartyRevision), GetQueueStatus(ticketId) and CancelQueue(ticketId, expectedRevision). User identity and party roster are always derived server-side.
+
+StartLobby must no longer be exposed as the public match queue action. The public path is QueueSolo/QueueParty → PartyMatchmakingService. The adapter must not create match rosters or perform matchmaking itself.
+
+The current source has not implemented this migration. LobbyPresenceDirectory, public friend invitations, queue remotes, client UI, global queue, placement coordinator and destination admission remain implementation work.
