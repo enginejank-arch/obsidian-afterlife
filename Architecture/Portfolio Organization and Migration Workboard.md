@@ -1347,3 +1347,10 @@ Wave 48 covered the Shared Systems Registry, two animation prototype packs, the 
 No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
 
 Next: continue the remaining 83 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
+
+
+## Live mirror reconciliation count — wave 49 — 2026-12-26
+
+The current 357-row inventory records **283 of 354 raw-different pairs reviewed; 71 remain explicitly unclassified**. The three exact raw-blob matches remain unchanged. Wave 49 added three normalized-text-identical contract/animation records and three independently verified Ruined Season canonical destinations, including the reorganized current specification index. Historical sources remain preserved.
+
+The Obsidian vault remains authoritative; GitHub is the tracked synchronization/version-control surface. Local-only Obsidian state remains outside this GitHub audit. No autonomous agents, implementation, tests, Studio execution, playtests, experiments, publishing or deployment occurred.
