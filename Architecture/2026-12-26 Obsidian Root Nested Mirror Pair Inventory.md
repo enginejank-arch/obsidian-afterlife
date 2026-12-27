@@ -32,10 +32,10 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 008 | `03 - Architecture/Untitled 1.md` | Markdown | 315 | 310 | `52289488d7c8` | `8f726e95badf` | Raw blob differs; normalize and inspect |
 | 009 | `03 - Architecture/Untitled.md` | Markdown | 422 | 417 | `b3e12c16f7dd` | `c6b5ec4e94e3` | Raw blob differs; normalize and inspect |
 | 010 | `2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation.md` | Markdown | 25939 | 27840 | `7b2d1127e6b9` | `e4be16a38254` | Raw blob differs; normalize and inspect |
-| 011 | `2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit.md` | Markdown | 24300 | 387 | `a561df62e09a` | `d4452da9e4f1` | Raw blob differs; normalize and inspect |
-| 012 | `AFTERLIFE - Creative Production & Code Index.md` | Markdown | 4021 | 223 | `2048bae751e6` | `b2d5d0fca810` | Raw blob differs; normalize and inspect |
-| 013 | `AFTERLIFE - Portfolio Charter and Multi-Game Operating Model.md` | Markdown | 7252 | 243 | `d7256f581375` | `6f24ae6863a5` | Raw blob differs; normalize and inspect |
-| 014 | `AFTERLIFE - Project Dashboard.md` | Markdown | 12864 | 201 | `5608966a3651` | `6dcc80ca084b` | Raw blob differs; normalize and inspect |
+| 011 | `2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit.md` | Markdown | 24300 | 387 | `a561df62e09a` | `d4452da9e4f1` | Canonical migrated destination verified; root compatibility stub retained; nested-only deltas require review |
+| 012 | `AFTERLIFE - Creative Production & Code Index.md` | Markdown | 4021 | 223 | `2048bae751e6` | `b2d5d0fca810` | Canonical migrated destination verified; root compatibility stub retained; nested-only deltas require review |
+| 013 | `AFTERLIFE - Portfolio Charter and Multi-Game Operating Model.md` | Markdown | 7252 | 243 | `d7256f581375` | `6f24ae6863a5` | Canonical migrated destination verified; root compatibility stub retained; nested-only deltas require review |
+| 014 | `AFTERLIFE - Project Dashboard.md` | Markdown | 12864 | 201 | `5608966a3651` | `6dcc80ca084b` | Canonical migrated destination verified; root compatibility stub retained; nested-only deltas require review |
 | 015 | `AFTERLIFE - Repository Review and Continuation Plan 2026-12-26.md` | Markdown | 106273 | 105013 | `a45fe4f4bd7a` | `503452ebd47b` | Raw blob differs; normalize and inspect |
 | 016 | `AFTERLIFE - Unified Knowledge Map.md` | Markdown | 8194 | 197 | `193c39960760` | `eedb9fc16721` | Raw blob differs; normalize and inspect |
 | 017 | `AFTERLIFE - Vault Canonicalization and Document Lifecycle Register.md` | Markdown | 12119 | 378 | `f9ef7a0aaf6d` | `2467a11dbf6c` | Raw blob differs; normalize and inspect |
@@ -394,3 +394,17 @@ For each raw-different pair:
 ## Current result
 
 This is a complete **path/hash inventory**, not the normalized-content comparison. The earlier 12-file sample in the ObsidianMultiSync reconciliation record is mixed and cannot be extrapolated to all 357 pairs. The next safe operation is content comparison in bounded batches, with a per-pair disposition ledger. Live Obsidian settings, untracked attachments, canvases and local-only files remain outside this Git tree.
+
+
+## Bounded content reconciliation wave 1 — 2026-12-26
+
+Four high-risk pairs were fetched from Git blobs and compared after UTF-8 BOM and CRLF/LF normalization. This wave was a targeted audit, not a full 354-pair reconciliation.
+
+| Relative path | Root counterpart | Verified finding | Disposition |
+|---|---|---|---|
+| `2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit.md` | Root compatibility stub points to the canonical Development Intelligence audit. | The canonical audit exists and retains the major audit structure and content. Some nested-only lines reflect older scope labels or historical statements; canonical wording now uses Ruined Season. | Keep root stub and nested mirror. Review residual historical deltas before declaring complete. |
+| `AFTERLIFE - Creative Production & Code Index.md` | Root compatibility stub points to the canonical Development Intelligence index. | Canonical index exists with matching production-domain structure but updated code-source boundary and Ruined Season production links. | Keep root stub and nested mirror. Review residual historical deltas before declaring complete. |
+| `AFTERLIFE - Portfolio Charter and Multi-Game Operating Model.md` | Root compatibility stub points to the canonical Development Intelligence charter. | Canonical charter exists; portfolio identity, Project 001 naming and source-of-truth boundaries have been deliberately updated. | Keep root stub and nested mirror. Review residual historical deltas before declaring complete. |
+| `AFTERLIFE - Project Dashboard.md` | Root compatibility stub points to the canonical Development Intelligence dashboard. | Canonical dashboard exists and is substantially expanded, with Ruined Season as Project 001 and updated source-code authority. | Keep root stub and nested mirror. Review residual historical deltas before declaring complete. |
+
+**Method:** compare content after stripping a UTF-8 BOM and normalizing CRLF/CR to LF; no source text was normalized or rewritten. The four canonical destinations were fetched independently. This wave confirms that the short root files are intentional compatibility stubs rather than the authoritative content. It does not prove that every nested-only historical detail has been preserved or superseded. No files were moved, overwritten, normalized, archived or deleted.
