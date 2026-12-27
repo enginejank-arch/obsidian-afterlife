@@ -12,9 +12,10 @@ local LobbyPolicy = {}
 -- envelope is approved.
 LobbyPolicy.MIN_PLAYERS = Config.MinimumPlayers
 LobbyPolicy.PREFERRED_PLAYERS = Config.PreferredPlayers
-LobbyPolicy.MAX_PLAYERS = Config.MaximumPlayers
-LobbyPolicy.MIN_CAPACITY = Config.MinimumPlayers
-LobbyPolicy.MAX_CAPACITY = Config.MaximumPlayers
+LobbyPolicy.MAX_MATCH_PLAYERS = Config.MaximumPlayers
+LobbyPolicy.MIN_CAPACITY = Config.LobbyMinimumPlayers
+LobbyPolicy.MAX_CAPACITY = Config.LobbyMaximumPlayers
+LobbyPolicy.MAX_PLAYERS = Config.LobbyMaximumPlayers
 LobbyPolicy.THREAT_COUNT = 1
 
 LobbyPolicy.STATES = table.freeze({
@@ -148,7 +149,7 @@ function LobbyPolicy.CanQueue(lobby: any, readinessPolicy: string?, allowQueued:
 	end
 	if readinessPolicy ~= "AllReady" then return false, "ReadinessPolicyRequired" end
 	if typeof(lobby.Members) ~= "table" or not isInteger(lobby.Capacity)
-		or lobby.Capacity < LobbyPolicy.MIN_CAPACITY or lobby.Capacity > LobbyPolicy.MAX_PLAYERS then
+		or lobby.Capacity < LobbyPolicy.MIN_CAPACITY or lobby.Capacity > LobbyPolicy.MAX_CAPACITY then
 		return false, "InvalidLobby"
 	end
 	local count = 0
@@ -190,9 +191,8 @@ function LobbyPolicy.CanStart(lobby: any, readinessPolicy: string?, allowQueued:
 	if count < LobbyPolicy.MIN_PLAYERS then
 		return false, "NotEnoughPlayers"
 	end
-	if count > lobby.Capacity or count > LobbyPolicy.MAX_PLAYERS then
-		return false, "LobbyOverCapacity"
-	end
+	if count > lobby.Capacity then return false, "LobbyOverCapacity" end
+	if count > LobbyPolicy.MAX_MATCH_PLAYERS then return false, "MatchOverCapacity" end
 	if lobby.HostUserId == nil or lobby.Members[lobby.HostUserId] == nil then
 		return false, "InvalidHost"
 	end
