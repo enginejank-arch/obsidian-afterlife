@@ -54,7 +54,7 @@ RewardService delegates reward math to an injected RewardPolicy, which is approp
 **Required gate:** immutable match result; one durable per-player grant intent; payload fingerprint/idempotency; retry/acknowledgement/retention semantics; tests for disconnect, rejoin, duplicate processing and shutdown.
 
 ### 4. Map voting needs operation identity
-MapVoteService stores one vote state per LobbyId; WaitingRoomServer schedules delayed finalization by LobbyId. A stale timer can act on a newer vote state for the same lobby.
+MapVoteService stores one vote state per LobbyId; WaitingRoomServer schedules delayed finalization by LobbyId. The current FinalizeVote reads the active state's EndsAt and rejects calls before that deadline, so an old callback cannot finalize a replacement vote early. It can still invoke finalization on a later, already-expired generation because VoteId/VoteRevision is not carried.
 
 **Required gate:** generate immutable VoteId or generation; include it in scheduled finalization and compare against the currently active vote before state mutation.
 
