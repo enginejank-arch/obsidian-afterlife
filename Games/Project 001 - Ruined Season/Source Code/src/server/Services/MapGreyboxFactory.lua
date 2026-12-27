@@ -100,6 +100,10 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 	local extraction = folder(model, "ExtractionMarkers")
 	marker(extraction, manifest.ExtractionMarkerId, Vector3.new(175, 4, 92), Vector3.new(12, 2, 12), Color3.fromRGB(255, 220, 90))
 
+	local extractionPresentation = folder(model, "ExtractionPresentation")
+	local beacon = marker(extractionPresentation, "EXTRACTION_BEACON_PRESENTATION", Vector3.new(175, 8, 92), Vector3.new(4, 18, 4), Color3.fromRGB(255, 220, 90))
+	beacon.Transparency = 0.25
+
 	local objectives = folder(model, "ObjectiveDefinitions")
 	for _, node in ipairs(manifest.RequiredObjectives) do
 		local config = Instance.new("Configuration")
