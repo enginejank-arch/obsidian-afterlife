@@ -635,3 +635,11 @@ The canonical design authority is [[Games/Project 001 - Ruined Season/Design/Map
 - Bounded research reconciliation is recorded at [[Development Intelligence/Research Authority Reconciliation - First Deep Comparison 2026-12-27]].
 - Current owner decision count: 62 Pending / 2 Approved / 0 Rejected. OD-063 five-map V1 scope and OD-064 1 Survivor + 1 human controller minimum are approved; OD-060 larger population structure remains pending.
 - V1 remains not runtime-verified, not human-playtest-cleared and not release-ready. G1–G8 are not complete; G9 remains blocked. No live Obsidian application state or sync receipt was inspected.
+
+
+## Wave 110 — compatibility and content validation
+
+- 19 AFTERLIFE-named legacy paths in Research/Products were fetched and confirmed as explicit compatibility stubs to substantive current documents. Preserve until backlink/attachment/live-vault dependency checks are complete.
+- Six YAML files: five map manifests plus SharedCatalog; all visibly design-only and `runtimeReady: false`. Section-scoped definition-array scan found no repeated IDs in the checked lists, but full YAML parse/schema/reference validation is still open.
+- 38 SVG concept sources and 13 pack notes: the animation registry reports exact one-to-one filename references. Not finished production assets or runtime proof.
+- See [[Development Intelligence/Research Authority Reconciliation - First Deep Comparison 2026-12-27]].
