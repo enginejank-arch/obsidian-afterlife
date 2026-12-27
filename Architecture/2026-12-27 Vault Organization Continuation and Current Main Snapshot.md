@@ -1,0 +1,96 @@
+# Vault Organization Continuation — Current Main Snapshot
+
+**Review date:** 2026-12-27  
+**Reviewed ref:** `main` at `80a89c442ed4388393fc2581dc061ed638c38396`  
+**Status:** Repository-backed organization advanced; full live-vault certification remains blocked.  
+**Authority:** owner-designated root-level vault representation. The nested `obsidian-afterlife/` tree remains a preserved historical mirror.
+
+## Executive result
+
+The current tracked tree was re-read from the recursive Git tree API. It is complete (`truncated=false`) and contains **1,123 entries / 1,048 blobs**. The canonical root has **691 files**, including **587 Markdown**, 38 Lua, 19 Luau, 3 JSON and 38 SVG files. The preserved nested mirror has **357 files**, including 319 Markdown files. The root has 47 directory entries. A direct-folder scan found 40 directories containing direct Markdown; all 40 have a direct README/index document.
+
+This is a refreshed inventory, not a full semantic or live-Obsidian certification. The previous closure audit's 576-Markdown/674-root-file snapshot is now stale and must not be quoted as current.
+
+## Current inventory
+
+| Measure | Current verified value |
+|---|---:|
+| Recursive tree entries | 1,123 |
+| Tree complete | Yes (`truncated=false`) |
+| All blobs/files | 1,048 |
+| Canonical root files | 691 |
+| Nested historical mirror files | 357 |
+| Canonical-root Markdown | 587 |
+| Nested-mirror Markdown | 319 |
+| Canonical-root Lua | 38 |
+| Canonical-root Luau | 19 |
+| Canonical-root JSON | 3 |
+| Canonical-root SVG | 38 |
+| Root directory entries | 47 |
+| Directories with direct Markdown | 40 |
+| Such directories with a direct README/index | 40/40 |
+
+The inventory is based on tracked paths and extensions. It does not imply that every file has been semantically reviewed or that all attachments/local-only files are tracked.
+
+## Organization decisions retained
+
+1. Root-level paths remain canonical.
+2. `obsidian-afterlife/` remains a non-authoritative historical mirror; do not bulk-delete, overwrite or restore its contents.
+3. Historical AFTERLIFE paths, compatibility stubs, aliases and source identifiers remain until a documented migration proves they can be retired safely.
+4. The five-map Ruined Season scope and minimum 1v1 requirement remain governed by OD-063 and OD-064. Detailed map mechanics, geometry, tuning and telemetry remain proposals until validated/approved at their respective gates.
+5. Development Intelligence remains portfolio-wide. Ruined Season-specific requirements stay inside Project 001 authority; future games adopt/adapt/decline reusable patterns independently.
+6. Do not create YAML frontmatter indiscriminately. First apply document-class metadata requirements from the canonicalization/lifecycle register and template.
+
+## Current design/documentation work completed in this organization pass
+
+- Added a portfolio-level Future Game Design and Production Blueprint. It standardizes concept intake, game pillars, core-loop design, multiplayer trust, content pipelines, evidence, project gates and cross-project learning without making Ruined Season's architecture mandatory.
+- Added a Ruined Season experience-loop, match-rhythm and replayability proposal. It gives the five-map scope a coherent match journey, threat/Suvivor decision rhythm, post-match progression boundaries and replayability structure while preserving unresolved values as TBD.
+- Updated the Development Intelligence, portfolio, Project 001 and design navigation routes to surface the new canonical documents.
+
+These are documentation/design additions. They do not implement runtime features, change owner decisions, create assets, authorize monetization or certify playtests.
+
+## Closure gates — exact remaining work
+
+### A. Repository structural and navigation validation
+- Re-run whole-root Markdown link validation at this immutable tree snapshot, including Obsidian aliases, explicit paths, unique-basename fallback and URL-decoded paths.
+- Validate heading/block anchors, embeds, Markdown reference links, HTML links and all local attachment destinations; prior wiki-link checks do not cover these.
+- Reconcile all 587 root Markdown files against domain indexes at path-level, not only the existence of one README per directory.
+- Validate JSON/YAML syntax, case-sensitive path references, naming conventions and document-class metadata.
+- Refresh the root/nested mirror comparison against the current tree. Do not infer the old 123-row delta queue is unchanged after subsequent commits.
+
+### B. Semantic and authority validation
+- Verify one canonical authority per active subject; classify overlaps as authority, index, handoff, proposal, case study, compatibility or historical.
+- Recheck all current owner-decision counts and ensure no pending decision is phrased as approved.
+- Reconcile the latest map manifests, catalog IDs, item/recipe references, objective graphs and map specifications. Reject duplicate identifiers and unresolved mandatory inputs before any manifest is treated as production-ready.
+- Finish API/source/caller signature, tuple, dependency, lifecycle and failure-mode crosswalk.
+- Review research claims against source dates, definitions, denominators and sample boundaries; distinguish platform statistics, benchmark distributions and Ruined Season's unmeasured outcomes.
+- Record per-asset author/source, creation method, rights/license, approval, import and runtime state. Do not infer rights from a file being present.
+
+### C. Live-vault and runtime evidence
+- Obtain a current live Afterlife vault inventory including `.obsidian`, plugins, canvases, ignored/untracked files, attachments and sync/exclusion settings.
+- Verify sync conflict behavior from the live application; GitHub main proves the repository delivery path only.
+- Run Luau/static checks, tests, Roblox Studio integration, multiplayer playtests and operational drills under separately authorized scopes. No source presence or design document is runtime proof.
+
+## Exit criteria
+
+Organization can be certified only when:
+1. Every canonical-root document has a recorded disposition and correct index/authority route.
+2. Whole-corpus links, anchors, embeds, local destinations and metadata have reproducible reports.
+3. Historical mirrors, duplicate names, compatibility aliases and superseded documents have explicit preservation/disposition records.
+4. Every active subject has one clear authority and all pending decisions remain correctly labeled.
+5. Asset/research/source evidence has provenance and freshness boundaries.
+6. Live-vault-only gates are verified or explicitly signed off as inaccessible/not applicable by the owner.
+7. A final report records the exact commit, parser/method, counts, exceptions, owner-dependent blockers and approval.
+
+## Immediate next queue
+
+1. Current-main full Markdown/path/index scan and a machine-readable exception ledger.
+2. Semantic validation of the five-map package and shared catalog (IDs, inputs, graph reachability, fallback resources, controller roles).
+3. Complete source/API/caller crosswalk and test plan for the P0 lifecycle/transaction/outcome gaps.
+4. Research freshness and asset rights/provenance registers.
+5. Live-vault export/inventory; until provided, retain the native-state blocker.
+6. Final closure report only after the preceding evidence exists.
+
+## Evidence boundary
+
+This report was produced from the GitHub-backed tracked tree at the commit above. No direct Obsidian connector or local application session was available. No local settings, plugins, canvases, ignored files, device sync, Roblox Studio session, playtest, build, runtime test, asset import or deployment was inspected or performed.
