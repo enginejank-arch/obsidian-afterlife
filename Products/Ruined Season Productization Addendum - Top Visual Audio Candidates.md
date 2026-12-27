@@ -1,6 +1,6 @@
 # Ruined Season — Productization Addendum: Top Visual and Audio Candidates
 **Date:** 2026-12-26 | **Status:** Proposal only. Not owner-approved, live, implemented or assigned Roblox IDs/prices.  
-**Authority:** Existing vault idea banks, ranked audits, historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), priority indexes, retention atlas, current proposed catalog and owner-decision register.
+**Authority:** Existing vault idea banks, ranked audits, Ruined Season Art Direction Bible v1.0 (governing visual authority under OD-061), priority indexes, retention atlas, current proposed catalog and owner-decision register.
 
 ## 1. Purpose and guardrail
 This addendum promotes safe, product-shaped presentation concepts into the Products area. It supplements [[Ruined Season Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]. The owner-decision register leaves V1 catalog, product IDs, prices, cadence and monetization scope unresolved. No identifiers, prices, grants, assets or release dates are invented.
