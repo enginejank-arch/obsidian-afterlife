@@ -689,3 +689,16 @@ SA-073 is corrected in the runtime source index. SA-074 is recorded as an open v
 - **Correction:** both links now use their canonical root paths (`API Contracts/...` and `Architecture/...`).
 - **Validation:** the changed-file sample contained 84 wiki links; after correction, all 84 resolve by exact canonical path or unique basename. No unresolved or ambiguous target remains in this five-file sample.
 - **Disposition:** corrected. This is a targeted validation of the changed authority documents, not a full 564-document vault scan.
+
+
+## Wave 25 — reusable-intelligence extraction check — 27 December 2026
+
+**Scope:** verify that material lessons from the profile lease, reward delivery and MatchPlace composition findings are preserved in the portfolio-wide Development Intelligence branch without duplicating project canon.
+
+- `DI-IMP-0009 — Profile leases require per-acquisition fencing` already records the JobId-only lock as an anti-pattern and proposes per-acquisition token/fence checks plus serialized per-user operations. It is explicitly marked proposed/not implemented.
+- `DI-LESSON-0004` preserves the acquisition-identity lesson and labels it adaptable.
+- `DI-LESSON-0005` preserves the disconnected reward-delivery gap and the need for durable, independently recoverable grant obligations.
+- `DI-IMP-0010` and `DI-LESSON-0007` preserve the composition-root lesson: module presence is not proof that the runtime dependency graph is constructed and started.
+- The records link back to Ruined Season source artifacts and architecture evidence and distinguish observed gaps from proposed corrections.
+
+**Disposition:** the relevant PlayerDataService / MatchRuntimeService lessons are already extracted with provenance and transferability labels. No duplicate intelligence entries were created. No pattern is promoted to a shared runtime system or treated as implemented. The vault's mandatory project-canon/Development-Intelligence separation is satisfied for this sampled finding set; full project artifact extraction remains open.
