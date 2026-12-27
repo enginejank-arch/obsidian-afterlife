@@ -702,3 +702,35 @@ SA-073 is corrected in the runtime source index. SA-074 is recorded as an open v
 - The records link back to Ruined Season source artifacts and architecture evidence and distinguish observed gaps from proposed corrections.
 
 **Disposition:** the relevant PlayerDataService / MatchRuntimeService lessons are already extracted with provenance and transferability labels. No duplicate intelligence entries were created. No pattern is promoted to a shared runtime system or treated as implemented. The vault's mandatory project-canon/Development-Intelligence separation is satisfied for this sampled finding set; full project artifact extraction remains open.
+
+
+## Wave 26 — authority count, art-direction provenance and decision-gate refresh — 27 December 2026
+
+### Finding SA-076 — Art Direction Bible is historical AFTERLIFE authority, not a proven current Ruined Season approval
+
+- **Severity:** P1 — production-direction approval/provenance gap.
+- **Evidence:** the only tracked Bible explicitly marked approved is `Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0.md`, whose title/project identify AFTERLIFE. `03 - Architecture/Untitled 1.md` points to it and calls it foundational historical art direction. No Ruined Season-specific reissue, adoption decision or approval record was located in the reviewed authority set.
+- **Correction:** `Art/README - Art and Models.md` now states the correct status. The HUD design system, visual/audio deep dive and top-candidate curation were qualified to cite the legacy Bible as a historical reference only. Their design proposals are not thereby approved.
+- **Disposition:** current Ruined Season art direction remains an owner decision / approval gap. Do not claim an approved Ruined Season Art Direction Bible until the owner explicitly adopts or reissues one.
+
+### Finding SA-077 — release-readiness and intelligence records retained stale owner-decision count
+
+- **Severity:** P2 — governance status drift; corrected.
+- **Evidence:** OD-060 was added to the consolidated owner register, taking the current total from 59 to 60 Pending / 0 Approved / 0 Rejected. The V1 Release Readiness Gate, Portfolio Dashboard summary and Transferability lesson still referred to 59.
+- **Correction:** updated those three current-facing records to 60; the historical lesson now distinguishes its original 59-decision snapshot from the later OD-060 amendment.
+- **Validation:** re-fetched all updated files and verified OD-060 plus the 60-Pending count.
+
+### Finding SA-078 — official project title is confirmed by multiple current vault authorities; Library artifacts are historical snapshots
+
+- **Severity:** P2 — authority interpretation; resolved.
+- **Evidence:** `Development Intelligence/Official Project Rename and Development Intelligence Policy.md` is owner-directed/canonical and states Ruined Season is official and “Ruin Season” is a prior naming error. `Development Intelligence/Portfolio Decision Ledger.md` records DI-DEC-0002 Accepted for the exact title. `00 - Vault Home.md` and the current Project 001 Specification Index agree. The 12-file accessible Library subset contains older Ruin Season brief/decision/index records but does not expose the current rename policy, current vault home or current decision ledger.
+- **Disposition:** the earlier Wave 22 conclusion (SA-072) is supported by the current tracked vault authority chain. The Library artifacts remain preserved historical snapshots; they do not override the current accepted naming decision. Direct local Obsidian settings, untracked files and live sync status remain unverified.
+
+### Wave 26 validation and disposition
+
+- Current owner register: OD-001–OD-060, 60 Pending / 0 Approved / 0 Rejected.
+- Current V1 gate, Portfolio Dashboard summary and Transferability lesson now reflect the OD-060 amendment.
+- Current art-direction authority index now marks the AFTERLIFE Bible as historical reference only; no Ruined Season Bible was approved or authored.
+- Official title Ruined Season is confirmed by the current owner-directed naming policy, DI-DEC-0002, Vault Home and Project 001 specification index.
+- No runtime code, gameplay choice, art approval, asset, test, release or monetization decision was created.
+- Full 564-Markdown audit and local Obsidian state/sync verification remain open.
