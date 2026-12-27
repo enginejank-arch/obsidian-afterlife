@@ -14,6 +14,12 @@
         },
         "MatchmakingQueueRepositoryTest": {
           "$path": "tests/MatchmakingQueueRepositoryTest.server.lua"
+        },
+        "MatchmakingQueueWorkerTest": {
+          "$path": "tests/MatchmakingQueueWorkerTest.server.lua"
+        },
+        "MatchmakingQueueDispatchServiceTest": {
+          "$path": "tests/MatchmakingQueueDispatchServiceTest.server.lua"
         }
       }
     }
