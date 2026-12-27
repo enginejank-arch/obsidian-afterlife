@@ -26,3 +26,10 @@ The root Research corpus remains the canonical evidence source. Move only projec
 
 - [[Research/Legacy Source Archive/README - Legacy Source Research Archive]] — 52 preserved notes covering historical source audits, persistence and reward lifecycle, match admission/return, gameplay transactions, maps/objectives/threats, client accessibility, monetization/privacy/analytics, competitors and release readiness.
 - Treat every archived mechanic, policy, number, role ratio and architecture proposal as historical until reconciled against the current Ruined Season specification, owner decision register and canonical vault source.
+
+
+## Current archive disposition and research policy
+
+- [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] maps the 52 preserved historical notes to current P0/P1/current research authorities. Historical proposals, public metrics and creator samples are not current approval.
+- [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] section 14 contains the current official Roblox policy/API refresh for communication, preset pings, content maturity, receipts and persistence.
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]] is the integrated static source/design review. It is not runtime verification.

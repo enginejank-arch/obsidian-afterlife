@@ -399,3 +399,51 @@ The imported notes are retained verbatim except for the single link-only normali
 - No owner decision changed, no mechanics or monetization were approved, and no master-rule amendment was made.
 
 **Next work packages:** (1) perform semantic content disposition of the 52 historical notes against the 98 current-corpus records; (2) finish the 357-pair root/nested comparison; (3) complete frontmatter, anchor, asset and embed audit; (4) resolve owner-controlled P0 lifecycle choices and implement in vault code; (5) test a complete match vertical slice before market-performance claims.
+
+
+## Wave 22 — source re-audit, policy refresh and archive crosswalk (26 December 2026)
+
+**Owner authority unchanged:** the Obsidian vault is the single source of truth, including code. This wave is documentation/research only; no code, approved requirements, product decisions or master rules were changed.
+
+### Parallel review lenses integrated
+
+| Lens | Evidence | Result |
+|---|---|---|
+| Current source composition | MatchPlaceBootstrap, MatchRuntimeService, MatchService, RewardService, PlayerDataService, MatchBackend | Verified that MatchRuntimeService exists but is uncomposed; profile lock remains JobId-only; no per-user FIFO or durable result/reward aggregate exists in source. |
+| Profile and transaction integrity | PlayerDataService, ObjectiveService, MapVoteService, current P0 contracts | Confirmed acquisition fencing, trusted-world adapter, vote-generation and result-finalization gaps. |
+| Historical research disposition | 52 notes 49–100, P0/P1 authorities, current Research index | Created [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] with 52 document-level mappings. All archive material retained. |
+| Platform safety and maturity | Current Roblox Chat guidelines, Preset guidelines, Content Ratings docs | Refreshed text-chat, fixed-preset, player-editable text and horror-rating disclosure guidance. |
+| Monetization APIs | Current MarketplaceService and Developer Products docs | Recorded ProcessReceipt and BindReceiptHandler semantics; OD-050 remains Pending, with no migration. |
+| Persistence platform | Current DataStore best practices | Reaffirmed ordered per-key retries, exponential backoff with jitter, unknown outcomes and UpdateAsync callback no-yield. |
+
+### Verified technical findings
+
+1. MatchPlaceBootstrap still does not construct/start MatchRuntimeService or the gameplay graph. The module's existence does not mean match admission becomes a running match.
+2. PlayerDataService persists only JobId + ExpiresAt in SessionLock. Its _sessionGenerations counter is local heartbeat cancellation, not durable fencing. No per-UserId FIFO spans acquisition, renewal, mutation, cache publication, receipt, reward and release.
+3. RewardService still requires a RewardPolicy that is not present/composed. MatchService waits for reward delivery before Results, and no immutable result/reward/return repository exists in source.
+4. MatchBackend continues to own direct MatchTransfer DataStore writes; MatchRecordRepository is proposed, not implemented.
+5. MapVoteService remains keyed by LobbyId with no VoteId/generation. ObjectiveService lacks the trusted world adapter and retains a team-level escape flag.
+6. These are current static-source gaps, not owner approvals. P0-A/C/E/I/K and P1 authorities remain design proposals as recorded.
+
+### Current vault inventory after adding the crosswalk
+
+- Total tracked paths: **880** (744 Markdown, 76 SVG, 60 other).
+- Root working representation: **523** paths (425 Markdown, 38 SVG, 60 other).
+- Nested historical mirror: **357** paths (319 Markdown, 38 SVG).
+- Research: **153** Markdown paths (98 current-corpus records, 52 historical archive notes, two archive index/crosswalk records, plus one Research ledger count adjustment is not implied; see exact count note below).
+  
+**Inventory arithmetic correction:** before this wave the verified Research folder had 151 Markdown files: 98 current-corpus records + 52 archived notes + one archive index. Adding one crosswalk makes 152, not 153. The exact tree is the source for any dashboard/workboard total; the post-commit count will be re-read and written below. Do not rely on estimated arithmetic when a fresh tree count is available.
+
+### Owner decision and release boundary
+
+- OD-001–OD-059 remain 59 Pending / 0 Approved / 0 Rejected.
+- No code, numeric tuning, role/disconnect policy, content rating, custom chat, receipt API migration or monetization catalog was approved.
+- No tests, Luau static analyzer, Roblox Studio, live multi-server persistence, receipt test, chat test, multiplayer test, playtest or production operation was performed.
+
+### Remaining work
+
+1. Complete item-level comparison of the 52 archived research notes against the 98 current Research records; preserve unique data and provenance.
+2. Reconcile all 357 root/nested mirror pairs by normalized content and semantics.
+3. Complete frontmatter/alias/anchor/embed/asset and external URL checks.
+4. Resolve owner-controlled P0 decisions; implement only in canonical vault code after approval.
+5. Complete one end-to-end match vertical slice and the release readiness gates before testing/playtesting/production claims.

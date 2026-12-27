@@ -91,3 +91,11 @@ Use [[Research/00 - Research Library Index]] for every retained research record.
 ## Legacy research disposition crosswalk
 
 - [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] — maps each historical note 49–100 to its current canonical route and marks whether it is historical evidence, superseded, a proposal pending owner approval or a prototype review. No archive note becomes an active requirement merely by being indexed.
+
+
+## Wave 22 — current source, policy and archive crosswalk
+
+- [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] gives the successor/current-authority route for all 52 historical notes 49–100.
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]] section 5.9 and [[Architecture/2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] Wave 22 contain a fresh static re-audit of canonical vault source.
+- [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] section 14 refreshes current Roblox text chat/preset, horror content-rating, receipt registration and DataStore retry rules.
+- No feature, owner decision, rating, monetization policy or release gate was approved by this work.

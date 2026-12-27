@@ -247,3 +247,26 @@ This import closes the 52 notes directly referenced by the imported Project 001 
 2. Promote only unique reusable methods into Development Intelligence with provenance and receiving-project validation.
 3. Refresh any platform or competitor facts before current decisions.
 4. Keep the archive intact; record dispositions without deleting historical source.
+
+
+## Wave 22 — archive disposition crosswalk and current source verification (26 December 2026)
+
+### Historical archive disposition
+
+[[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] now maps each of the 52 archived notes to current canonical P0/P1/research authorities and classifies the document's current use. It distinguishes:
+- technical/contract proposals whose current route is a newer P0/P1 authority;
+- competitor/community/creator research that remains dated historical evidence;
+- owner-controlled policy recommendations that remain Pending;
+- map/encounter/client proposals that remain unapproved design;
+- prototype reviews that do not imply runtime integration.
+
+This mapping is at document level. It is not a claim that all sentences, metrics, links, ideas, source claims or asset references were deduplicated. Unique historical details must be retained and compared before promotion or supersession.
+
+### Current-source and platform evidence additions
+
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]] section 5.9 records current source hashes and confirms that MatchRuntimeService is present but not constructed or started by MatchPlaceBootstrap.
+- [[Architecture/2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] Wave 22 records the JobId-only persistent lock, process-local heartbeat counter limitation, absence of a per-user FIFO, reward/result lifecycle mismatch, LobbyId-only vote generation and missing trusted interaction adapter.
+- [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] section 14 adds current official Roblox chat/preset, content-rating, receipt registration and DataStore retry guidance.
+- The MarketplaceService API exposes BindReceiptHandler in addition to ProcessReceipt, while the Developer Products guide still explicitly directs use of ProcessReceipt. This is recorded as an API/contract reconciliation question, not a code migration. OD-050 remains Pending.
+
+No project requirement, source code, monetization ID, rating, owner decision or playtest gate changed in this wave.

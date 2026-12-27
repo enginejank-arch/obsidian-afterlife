@@ -153,3 +153,10 @@ See [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]]
 ## Legacy archive disposition
 
 - [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] — 52-note document-level successor map, including the distinction between historical evidence, superseded technical proposals, pending owner decisions and prototype-only review.
+
+
+## Legacy archive disposition and source-verification delta
+
+- [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] maps the 52 historical notes to their current P0/P1/research authorities and distinguishes superseded technical recommendations, dated historical evidence, owner-pending proposals and prototype-only review.
+- The crosswalk is a document-level mapping, not full sentence/item-level deduplication. All original archived notes remain preserved; do not delete them on the basis of title similarity.
+- Current official Roblox communication, content maturity, receipt and data-store guidance is consolidated in [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]], section 14.

@@ -280,3 +280,11 @@ This scan checks path resolution for wiki-links, embeds and local Markdown links
 - Development Intelligence still contains 4 owner-approved portfolio decisions, 10 implementation patterns and 26 lessons. Project 001's owner decision register remains 59 Pending / 0 Approved / 0 Rejected.
 - Local-only Obsidian state, `.obsidian`, untracked attachments and canvases remain uninspected.
 - Luau lint/tests, Studio composition, multiplayer playtests, live telemetry, monetization verification, release and deployment remain unverified.
+
+
+## Wave 22 — source truth and Roblox policy re-audit (26 December 2026)
+
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]] now includes current-source verification for the MatchPlace, profile lease, result/reward, transfer, vote and objective boundaries.
+- [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] maps the 52 historical source-research notes to current authorities without deleting or promoting the old material.
+- Current Roblox chat, preset, content-maturity, receipt-registration and DataStore retry guidance is linked from the active Market and Platform Research Delta, section 14.
+- No source implementation, owner decision, product, content rating or release status changed. See [[Architecture/Portfolio Organization and Migration Workboard]] Wave 22 for the full work record and remaining gates.
