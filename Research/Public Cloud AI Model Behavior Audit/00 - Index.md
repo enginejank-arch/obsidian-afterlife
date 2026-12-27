@@ -50,6 +50,8 @@ A provider's usage policy is not a complete behavioral description of a model. A
 
 14. [[15 - The Human-AI Creative Process]] — stage-by-stage creative workflow, human/AI role allocation, iteration, agency, process failure modes, practical workflow, and research questions.
 
+15. [[16 - Exploration, Convergence, Agency, and Creative Learning]] — evidence on divergent and convergent strategies, design fixation, early aesthetic closure, evolving agency boundaries, cognitive effort, and skill-preserving creative workflows.
+
 ## Executive findings
 
 - There is no single behavior attached to a model name. The deployed system is the model plus post-training, system instructions, routing, safety filters, memory, tools, and permissions.
