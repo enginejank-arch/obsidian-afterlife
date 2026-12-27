@@ -183,3 +183,32 @@ The 354/357 result is a raw blob-hash difference count. It must not be described
 ## Current art-authority correction — 27 December 2026
 
 The earlier SVG review instruction marked OD-061 pending. That status is superseded by the owner's approval and the completed migration. The governing visual authority is now [[Art/Ruined Season Art Direction Bible]]. Future SVG and asset review must use that Bible's five-map/two-pillar direction, while retaining per-asset rights, accessibility, gameplay-readability and production acceptance gates. OD-061 is Approved; current owner register status is 0 Pending / 64 Approved / 0 Rejected.
+
+
+## Current structural refresh — Wave 134 (27 December 2026)
+
+Latest complete recursive GitHub tree: `e5f9ed3d27548df651b8d847384437fe1f118d62`, 1,145 entries / 1,069 blobs, not truncated.
+
+| Measure | Current verified value |
+|---|---:|
+| Canonical-root files | 712 |
+| Canonical-root Markdown | 605 |
+| Canonical-root non-Markdown | 107 |
+| Historical mirror files | 357 |
+| Historical mirror Markdown | 319 |
+| Historical mirror non-Markdown | 38 |
+| Total Markdown | 924 |
+| Total non-Markdown | 145 |
+| Complete tracked file inventory rows (excluding its own file) | 1,068 |
+| Canonical-root Markdown directories with direct README/index | 42 / 42 |
+
+Mirror hash refresh: all 357 mirror files have same-relative-path root counterparts; only 3 are raw-byte identical and 354 differ. All 319 Markdown pairs differ at raw blob hash level. Of 38 SVG pairs, 3 match and 35 differ. These are byte-level comparisons only; normalized text, visual, semantic, rights, link, attachment and live-vault dependency review remains open.
+
+Current disposition ledgers:
+- Markdown: 924 rows, 229 `REVIEWED_BOUNDED`, 695 `NOT_REVIEWED`.
+- Non-Markdown: 144 rows (the ledger excludes itself), 30 `REVIEWED_BOUNDED`, 38 `REVIEWED_PATH_REFERENCE_ONLY`, 3 `REVIEWED_HASH_ONLY`, 73 `NOT_REVIEWED`.
+- Inventory: 1,068 tracked rows, excluding itself.
+
+Owner decision state: the final repository-owner register commit `fe043ed289061c72db05f0d3275eed66f3290dfb` records 0 Pending / 64 Approved / 0 Rejected. OD-060/061/062 are approved; the earlier 62/2 count is a historical review-time snapshot. This approval state does not imply implementation.
+
+Runtime source review: all 21 runtime Lua/Luau modules were bounded-reviewed; 36 prototype modules remain not runtime integrated. The confirmed P0 blockers remain the 8-player admission rule versus the approved 2-player minimum, two-map allowlists versus the five-map scope, incomplete MatchPlace gameplay composition, profile lease fencing and durable outcome/reward/return ownership. No code or tests were changed.
