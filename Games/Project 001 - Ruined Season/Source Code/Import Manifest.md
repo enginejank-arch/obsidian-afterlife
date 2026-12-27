@@ -94,3 +94,80 @@ The three persisted DataStore names remain unchanged: `AFTERLIFE_PlayerProfiles_
 
 ### Validation boundary
 The current rename was reviewed by searching the 21 runtime source modules. The only remaining old-name runtime references are the three persisted DataStore keys and the map-folder compatibility fallback. Prototype code was renamed but is not runtime-integrated. The project JSON mappings and prototype catalog parse as valid JSON. Luau parsing, Roblox Studio and live runtime validation remain pending.
+
+## Current canonical snapshot after Ruined Season naming migration
+
+**Vault main commit reviewed:** 8423d7c362bf7c5c237332c51e7c49b2cb6ccff4  
+**Current source folder inventory:** 57 Lua/Luau files, 3 JSON files, plus README and import records.  
+**Runtime modules:** 21.  
+**Prototype modules:** 36.  
+**Project mapping/catalog JSON:** 3.
+
+The rows below record the current canonical blob hashes after the naming pass. The original import hashes above remain unchanged historical provenance.
+
+| Current canonical path | Blob SHA | Class |
+|---|---|---|
+| prototypes/audio/AcousticMaterialProfiles.luau | 5322f9710f085ce59da4c0d6486a900c136fe242 | Prototype |
+| prototypes/audio/AcousticZoneDirector.lua | 0bb574c9b750bd3374f660c21f2e4be53c8c02a9 | Prototype |
+| prototypes/audio/AmbienceDensityBudget.luau | 971b593546cd543cd9a94dfb1ca4bd9e1f17e62f | Prototype |
+| prototypes/audio/AudioAccessibilityMap.luau | 0d867a1f4498f17b72ddb821c747810aafb9c684 | Prototype |
+| prototypes/audio/AudioCueScheduler.luau | 467dde5c9594b0f3fd76ea894cf84a36b7973f9a | Prototype |
+| prototypes/audio/AudioEventBudget.luau | db7da09cb24f8d180814a8acca339e23e46ab82d | Prototype |
+| prototypes/audio/AudioMixPolicy.luau | cdfa39b0f27e251596fdf908031f509717afb386 | Prototype |
+| prototypes/audio/AudioOcclusionDirector.lua | c749b3f155cfd56dc307ab08cfce9910cae8b887 | Prototype |
+| prototypes/audio/AudioVariationPool.luau | ddebfd335f9f75cfc88e5d98c57590afd028bda1 | Prototype |
+| prototypes/audio/AuthoredSilenceDirector.luau | 44fd97d8fc2c6f0585baa59a12a76103c0ea35b5 | Prototype |
+| prototypes/audio/EnvironmentalMemoryDirector.luau | e235e77cf5b5519b9e6b732115c7a7cd8700771b | Prototype |
+| prototypes/audio/EnvironmentalSoundscape.lua | ca1ca9e72fcd361a28b5b71a283e34ac32581894 | Prototype |
+| prototypes/audio/FootstepVariationSelector.luau | e5c446e89307dfb989cd827f3f452bea805e58a9 | Prototype |
+| prototypes/audio/LowHealthCuePolicy.luau | a1b152e9b2c5e9f5b0ddef348cf3dda0d2060082 | Prototype |
+| prototypes/audio/MapSoundscapeState.luau | 05b8321e97efd2e5654f540b2e02809b54c282e9 | Prototype |
+| prototypes/audio/ObjectiveAudioDirector.lua | cc7feffc342c08ff19d9211ea66a5fe379ec0b5b | Prototype |
+| prototypes/audio/ObjectiveMilestonePolicy.luau | 8fca8090d4386fb72a99616f3dbcf74a052d4db8 | Prototype |
+| prototypes/audio/RadioDispatchPolicy.luau | ad94bb59b372d1a403edf0b73737a4fdb79b7de4 | Prototype |
+| prototypes/audio/RuinedSeason_SoundDesignCatalog.lua | aa5ee8da8989367e43bfa1da0e5bf6c3a5bbdcbe | Prototype |
+| prototypes/audio/RuinedSeasonAudioController.lua | 2b3b49526f1814b6e8c6fe11615179aae4842e65 | Prototype |
+| prototypes/audio/ShelterAcousticBlend.luau | 1275ee6111d9e222426f08fdfed5b137cff9a486 | Prototype |
+| prototypes/audio/SoundscapeManifest.luau | e33ef83f0d16f2de64982e6f3b95c771c516ccf4 | Prototype |
+| prototypes/audio/SoundscapeTransitionPolicy.luau | 097d2887f57d8a1f218fc27fafc471ea68ff3c52 | Prototype |
+| prototypes/audio/SurfaceFootstepPolicy.luau | 79c5dc59c7e6f90e3105e15124f609f3093a34c7 | Prototype |
+| prototypes/audio/SurvivorBodyAudio.lua | 416bb51c88282eaf90ce6c2363604a9c08b820e4 | Prototype |
+| prototypes/audio/ThreatAudioDirector.lua | 9cd53da18b6bc710bd4365ef17c96069b5183645 | Prototype |
+| prototypes/audio/ThreatProximityCuePolicy.luau | 7aa4331d9f84b65b24f4cbad3d6dd920c6d8ca07 | Prototype |
+| prototypes/audio/WardenSignatureAudio.lua | fe26f8ef1e5fb1dbe80bdc8a0d6156fb2dd7ac1e | Prototype |
+| prototypes/client/ui/Components.lua | 7dbdb8016736471b2a85fe76fa80578e482c2915 | Prototype |
+| prototypes/client/ui/ScreenRouter.lua | 42eef2c7fe56a343be05c32a83b8282c1a8d794c | Prototype |
+| prototypes/client/ui/screens/InventoryScreen.lua | e00a4773e350db13a705d6c0b3ee89d23a149163 | Prototype |
+| prototypes/client/ui/screens/LobbyScreen.lua | 702286b494a36e578eb3c69e014476c1d15de12a | Prototype |
+| prototypes/client/ui/screens/MatchHUD.lua | 73f99869e138de5e0696df34cb3c426abdfed81d | Prototype |
+| prototypes/client/ui/screens/ObjectiveBoard.lua | 78c2046c6017a198941cc10a2b82033587059a2d | Prototype |
+| prototypes/client/ui/screens/RoleRevealScreen.lua | 321f1df63e099e08adf8c83cb6e46abbca7cc20d | Prototype |
+| prototypes/client/ui/Theme.lua | d89901abeb67de2c489ecd2f22439d6815fbde8a | Prototype |
+| src/match/MatchPlaceBootstrap.server.lua | 940c33e579655c1f602a98cd12929d4b19565867 | Runtime source |
+| src/server/Services/LobbyPolicy.lua | a9b02a1274cc54b84ac569e62de2a51f957bf6cd | Runtime source |
+| src/server/Services/LobbyService.lua | 34ad6138489880f411c9e5b85265a93e1e1b0c52 | Runtime source |
+| src/server/Services/MapLoader.lua | a4c2274baced7f78aa2aa56f42faface2918b180 | Runtime source |
+| src/server/Services/MapVoteService.lua | 9aaa33c24dfeabdad090dcf8f0dccce2945bb1f3 | Runtime source |
+| src/server/Services/MatchArrivalService.lua | cb4d2683243cbbd983a9574c0e0f51727f246c94 | Runtime source |
+| src/server/Services/MatchBackend.lua | 76788d32d525e57dc4b440de0b41021de952f658 | Runtime source |
+| src/server/Services/MatchCoordinator.lua | eefdaf391320da6dfee5d9c7185d6263d2b916e2 | Runtime source |
+| src/server/Services/MatchRuntimeService.lua | dd8a1c8cdf4312284e18d777a975d5afee447f35 | Runtime source |
+| src/server/Services/MatchService.lua | 294a0ab1fcab44f2bc8966bda5167477b90d3715 | Runtime source |
+| src/server/Services/MonetizationCatalog.lua | 38c9c189dd198b6190bc68a8b7802328eb05a166 | Runtime source |
+| src/server/Services/MonetizationService.lua | 4b0fa8958ee3c48784c594e7475f320dec64f65c | Runtime source |
+| src/server/Services/MultiplayerConfig.lua | 016ebb57acd631dbebfb07bb9b8d341b14de19b1 | Runtime source |
+| src/server/Services/ObjectiveService.lua | 82d2e6594124277d888cd7130ea29b4910585563 | Runtime source |
+| src/server/Services/PlayerDataService.lua | dfcac69df3d765d624b9a0d96ccda846fe5b915a | Runtime source |
+| src/server/Services/PlayerProfileSessionService.lua | 73374e6223898613267143b27ccb57c0a57e6eef | Runtime source |
+| src/server/Services/RewardService.lua | d472f88f557b58d79ad6f863903b107574960c65 | Runtime source |
+| src/server/Services/RoleHistoryStore.lua | d02b00a297025710875e93f9616069cc1579a69e | Runtime source |
+| src/server/Services/RoleService.lua | 6cca8e1a8e24c503f01b63d2b8a981c56cf16a6b | Runtime source |
+| src/server/Services/WaitingRoomServer.lua | 51a6fb9ffc04e2413937eefed54b53448083499a | Runtime source |
+| src/server/WaitingRoomBootstrap.server.lua | 250d3f233e34630ba5041d571b5f843e4434e2e1 | Runtime source |
+| default.project.json | 1d89d032252c7f69c7b377c02231235e6bba0cb4 | Project mapping / catalog |
+| match.project.json | f691c4335f4a7773dca1f8772077a5341727187f | Project mapping / catalog |
+| prototypes/catalog.json | e88cadaedd3f260ecc6b3460f19bb0831264d261 | Project mapping / catalog |
+
+**Rename compatibility:** The former prototype filenames now have Ruined Season names. The current project mappings use `RuinedSeason` and `RuinedSeasonServices`. Three legacy DataStore names remain intentionally unchanged for data continuity. The map loader prefers `RuinedSeasonMaps` with a temporary `AfterlifeMaps` fallback. See [[Games/Project 001 - Ruined Season/Source Code/README]].
+
+**Validation boundary:** the current files were checked for old identifiers. Remaining old runtime references are limited to the documented compatibility exceptions. This hash table does not certify syntax, tests or runtime behavior.
