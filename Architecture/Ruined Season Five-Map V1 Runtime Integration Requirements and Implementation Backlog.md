@@ -212,3 +212,7 @@ See [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Ar
 ## Durable queue-to-transfer implementation wave 3 — 27 December 2026
 
 Implemented in canonical source: map-scoped queue admission from WaitingRoom StartLobby; a DataStore-fenced polling worker; RoleHistoryStore-backed Threat assignment; atomic frozen roster reservations; immutable ReservedServerId binding; per-source-server dispatch outbox wake-ups; whole-party source-server teleport; and MatchPlace arrival validation/arrival ledger. Tests for repository arrival, worker reservation and source dispatch are authored and registered. GitHub Actions now compiles Luau and builds Waiting Room, MatchPlace and test Rojo projects. Roblox Studio/runtime verification, live DataStore/MessagingService/TeleportService failure testing and the MatchPlace gameplay consumer of RosterCompleted remain open. Do not mark #95/#96 complete. See [[Architecture/Ruined Season Durable Global Matchmaking Queue and Reservation Implementation Record]].
+
+### Queue implementation CI result — 27 December 2026
+
+Canonical and derived runtime GitHub Actions now pass: 14/14 deterministic Luau contract cases, all source files compile, and Waiting Room, MatchPlace and test Rojo projects build in both repositories. Live Roblox Studio multi-server tests and full MatchPlace gameplay composition remain open; do not mark #95/#96 complete.
