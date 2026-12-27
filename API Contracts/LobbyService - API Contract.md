@@ -625,3 +625,8 @@ LobbyService now exposes server-authoritative `QueueLobby(player)`, `UnqueueLobb
 ## OD-065 queue API implementation update — 27 December 2026
 
 Source now implements explicit host-only `QueueLobby` and `UnqueueLobby`, internal `GetQueuedSnapshots`, revision-fenced `LockQueuedGroup` and token-fenced `ReleaseQueuedGroup`. One ready player may queue as a one-person group; match start remains two-player minimum. Queued membership/settings/readiness are frozen. A departure invalidates the complete queued group snapshot. Reservation release preserves original QueuedAt; stale revisions are rejected. WaitingRoomServer exposes only QueueLobby/UnqueueLobby to clients; internal lock/snapshot APIs are not remote-exposed.
+
+
+## OD-066 lobby/match capacity separation — 27 December 2026
+
+LobbyService settings/capacity support the owner-approved 1–24 social lobby range. QueueLobby accepts complete groups up to 24, including a one-player solo group. StartLobby remains a match-start path and rejects rosters above the current configured match maximum. LockQueuedGroup counts the full dictionary-backed member set and refuses a group above the current match maximum; the allocator defers such groups intact instead of reserving or splitting them. The global queue must preserve these deferred groups and their original age.
