@@ -8,6 +8,7 @@
 - [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] — current subject ownership and staged migration map.
 - [[Games/Project 001 - Ruined Season/README - Project 001]]
 - [[Games/Project 001 - Ruined Season/Design/README - Project 001 Design Index]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] — OD-063 five-map scope, OD-064 minimum 1v1 contract, all five map specs and design-only manifests
 - [[01 - Project Overview/README - Project Overview]]
 - [[Games/Project 001 - Ruined Season/Legacy/README - Legacy Source Documents]]
 
@@ -33,6 +34,7 @@
 
 ## 5. Research
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]]
+- [[Development Intelligence/Deep Research - Ruined Season Five-Map V1 Scope Expansion 2026-12-27]]
 - [[Games/Project 001 - Ruined Season/Research/README - Project 001 Research Index]]
 - [[Research/00 - Deep Research Navigation]]
 - [[Research/00 - Research Authority and Evidence Map]]
