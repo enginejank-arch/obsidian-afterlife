@@ -116,3 +116,17 @@ The index-coverage result is directory-level, not proof that every substantive M
 ## Wave 49 addendum — basename collision inventory — 27 December 2026
 
 A canonical root-level filename inventory identified **10 basename collision groups covering 21 files** among 666 tracked root-level files. The collision set is recorded in [[Architecture/2026-12-27 Vault Basename Collision Register]]. Most collisions involve historical compatibility pages, project-specific versus portfolio-wide indexes, or legacy Project 001 paths. These are not automatically duplicate content. Require path-qualified Obsidian links and preserve all paths until inbound-link and semantic authority review is complete.
+
+
+## Wave 50 addendum — validated-domain coverage and current main inventory — 27 December 2026
+
+Current main tree: `2f2a7e2461bafaea5053f40384180e930d76deb3`, with 1,024 blobs (667 root-level and 357 nested-mirror files) and 569 root Markdown documents.
+
+The following domain-level evidence is confirmed:
+- Research: 205 Markdown paths across 96 substantive root documents, 55 compatibility stubs and 54 legacy-archive documents; complete domain wiki-link pass records zero missing or ambiguous targets.
+- API Contracts: 41 canonical contract/addendum documents and 57 wiki links path-validated; five compatibility stubs retained separately.
+- Animation concepts: 13 pack documents and 38 SVG source files indexed; every SVG is referenced exactly once by a pack note.
+- Directory indexes: 44 Markdown-bearing canonical root directories, all with a README/index.
+- Basename collisions: 10 groups / 21 files registered; path-qualified references required.
+
+These checks are scoped. They do not substitute for full-corpus Markdown destinations, heading/block anchors, embeds/attachments, metadata, semantic duplicate review, asset rights/provenance, source/QA visibility reconciliation, or direct local Obsidian verification. The vault-wide audit remains active.
