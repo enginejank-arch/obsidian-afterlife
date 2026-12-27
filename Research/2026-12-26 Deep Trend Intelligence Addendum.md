@@ -10,7 +10,7 @@
 2. The strongest cross-platform pattern is **participatory entertainment**: players want to play, personalize, socialize, remix, watch, discuss and create stories around experiences.
 3. Roblox discovery is explicitly shifting toward long-term value. Roblox's June 2026 update says Recommended For You expanded from a 7-day to a 28-day view and prioritizes play-through, first-play bounce, return behavior, co-play, qualified sessions and spending signals.
 4. YouTube and TikTok are distribution and culture layers, not substitutes for in-game retention. Views, mentions and creator reach must never be presented as D1/D7/D30.
-5. For AFTERLIFE, trends should be translated into the established asymmetric survival-horror identity: The Forgotten Valley and The Hollow Forest. Avoid bolting on unrelated meme mechanics or sacrificing readability, fairness, performance or atmosphere.
+5. For Ruined Season, trends should be translated into the established asymmetric survival-horror identity: The Forgotten Valley and The Hollow Forest. Avoid bolting on unrelated meme mechanics or sacrificing readability, fairness, performance or atmosphere.
 
 ## Eight-year trend timeline (2018–2026)
 
@@ -54,7 +54,7 @@
 | 2026 | Average experiences sampled monthly | ~18 new / ~26 total | Roblox Replay; platform average, not a per-title target. |
 | 2026 | Horror search growth | +24% YoY | Roblox search query trend; not proof of retention or guaranteed demand. |
 
-## Ranked design principles for AFTERLIFE
+## Ranked design principles for Ruined Season
 
 This is a **priority ranking for product fit**, not a claim that public research has experimentally ranked these design treatments.
 
@@ -88,7 +88,7 @@ This is a **priority ranking for product fit**, not a claim that public research
 | 7 | Objective feedback families | Repair, progress, failure, completion, crafting and discovery are distinguishable. |
 | 8 | Mix hierarchy | Gameplay cues remain audible; dialogue/UI stay intelligible; avoid painful peaks and repetitive alerts. |
 | 9 | Deliberate silence | Silence creates tension only when it does not remove necessary information. |
-| 10 | Original creator-recognizable motifs | Short original cues identify AFTERLIFE without relying on unlicensed trending music. |
+| 10 | Original creator-recognizable motifs | Short original cues identify Ruined Season without relying on unlicensed trending music. |
 
 **Audio idea bank:** `Research/1,000 Audio Design Ideas for Roblox Experiences.md`. This canonical file contains 1,000 numbered prompts. Deduplicate and tag by event, role, distance, priority, mix bus, accessibility alternative, repetition risk and mobile/mono test.
 
@@ -119,9 +119,9 @@ Recent D7/D30 cells remain incomplete until those days have elapsed. Never fill 
 
 Roblox said Recommended For You expanded from a 7-day to a 28-day view to measure longer-term retention. Roblox's public Creator Hub documentation lists play-through rate, first-play bounce (including under 60 seconds and 61–180 seconds), play days per user, playtime per user, intentional co-play days, qualified play sessions, spend days and Robux spent across D1, D2–D7 and D8–D28 segments. Signal weights and definitions may evolve.
 
-**Implication:** optimize the full player experience, not a thumbnail click or inflated session length. Spend is a platform signal but should not be treated as a design mandate, especially if AFTERLIFE chooses a no-pay-to-win or no-monetization model.
+**Implication:** optimize the full player experience, not a thumbnail click or inflated session length. Spend is a platform signal but should not be treated as a design mandate, especially if Ruined Season chooses a no-pay-to-win or no-monetization model.
 
-### Retention event instrumentation for AFTERLIFE
+### Retention event instrumentation for Ruined Season
 
 Track stable, privacy-conscious events with timestamp, build version, device/platform, new/returning cohort, party size and acquisition source:
 
@@ -177,7 +177,7 @@ Use these labels on every new note:
 - **Unknown/private:** unavailable from public evidence.
 
 Score new design ideas on a 100-point **internal prioritization rubric** (not a published platform ranking):
-- Fit with AFTERLIFE fantasy and core loop: 25
+- Fit with Ruined Season fantasy and core loop: 25
 - Readability / player comprehension: 15
 - Player value and replay potential: 15
 - Accessibility and fairness: 15
@@ -190,11 +190,11 @@ Reject or redesign ideas that obscure threat telegraphs, create unfair role info
 ## Next research sprint: swarm work packages
 
 1. **Trend evidence:** extract year-by-year Roblox genre/search/experience signals; YouTube gaming creator/video formats; TikTok gaming report signals. Preserve exact scope and denominator.
-2. **Visual library QA:** deduplicate 1,000+ entries; tag each; flag repeats, vague concepts, high-cost effects and accessibility conflicts; choose a testable top 100 for AFTERLIFE.
+2. **Visual library QA:** deduplicate 1,000+ entries; tag each; flag repeats, vague concepts, high-cost effects and accessibility conflicts; choose a testable top 100 for Ruined Season.
 3. **Audio library QA:** deduplicate 1,000+ entries; tag by cue purpose, role, distance, priority, mix and accessibility; choose a testable top 100.
 4. **Retention research:** build event taxonomy, cohort dashboard specification, first-session funnel and experiment templates; separate actual data from proxies.
 5. **Competitor evidence:** collect timestamped top-game catalogs, update histories, creator examples and public CCU/visit trends; never fabricate private retention.
-6. **AFTERLIFE translation:** map every shortlisted idea to Forgotten Valley, Hollow Forest, survivor, threat, lobby, match flow or spectator experience.
+6. **Ruined Season translation:** map every shortlisted idea to Forgotten Valley, Hollow Forest, survivor, threat, lobby, match flow or spectator experience.
 7. **Experiment queue:** test one major change at a time with sample size, cohort maturity, guardrail metrics and decision criteria.
 
 ## Primary sources
@@ -217,4 +217,4 @@ Reject or redesign ideas that obscure threat telegraphs, create unfair role info
 - Platform reports are not neutral independent audits and may use proprietary methods.
 - Public popularity is not causal evidence that a mechanic creates retention.
 - Idea-bank counts refer to prompts, not independently validated successful designs.
-- No AFTERLIFE user cohort data exists in this research note; all retention values must be populated from the game's own Creator Analytics after launch.
+- No Ruined Season user cohort data exists in this research note; all retention values must be populated from the game's own Creator Analytics after launch.
