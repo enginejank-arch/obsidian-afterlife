@@ -17,7 +17,7 @@
 
 | Project domain | Project 001 entry point | Current canonical subject authority | Migration state |
 |---|---|---|---|
-| Vision and game design | [[Games/Project 001 - Ruined Season/Design/README - Project 001 Design Index]] | [[02 - Game Design/README - Game Design]], [[01 - Project Overview/README - Project Overview]], current Project 001 specifications and owner decisions | Indexed; root subject files retained |
+| Vision and game design | [[Games/Project 001 - Ruined Season/Design/README - Project 001 Design Index]] · [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] | [[02 - Game Design/README - Game Design]], [[01 - Project Overview/README - Project Overview]], five-map V1 portfolio/map specs/manifests, current Project 001 specifications and owner decisions | Five-map V1 scope indexed; root subject files retained |
 | Architecture and lifecycle | [[Games/Project 001 - Ruined Season/Architecture/README - Project 001 Architecture Index]] | [[Architecture/README - Architecture]], [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]], [[Architecture/Design Reconciliation and Owner Decisions]] | Indexed; root subject files retained |
 | API contracts | [[Games/Project 001 - Ruined Season/API Contracts/README - Project 001 API Contract Index]] | [[API Contracts/README - API Contracts]] and individual versioned contracts | Indexed; root contracts retained |
 | Research and evidence | [[Games/Project 001 - Ruined Season/Research/README - Project 001 Research Index]] | [[Research/00 - Deep Research Navigation]], [[Research/00 - Research Authority and Evidence Map]], current dated Project 001 research notes | Indexed; portfolio-wide sources are shared research evidence |
