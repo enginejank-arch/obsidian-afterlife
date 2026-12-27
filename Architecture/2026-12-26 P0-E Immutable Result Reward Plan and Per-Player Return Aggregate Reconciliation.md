@@ -1,4 +1,4 @@
-# AFTERLIFE — P0-E Immutable Result, Reward Plan and Per-Player Return Aggregate Reconciliation
+# Ruined Season — P0-E Immutable Result, Reward Plan and Per-Player Return Aggregate Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Source-aligned durable result design; proposed, owner approval pending  
