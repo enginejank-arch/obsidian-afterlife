@@ -88,3 +88,14 @@ Use [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] for the d
 ## Wave 11 source verification
 
 The current primary-source time-window and denominator check is recorded in [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]]. In particular, keep Roblox Replay's 30 Sep point-in-time DAU/hour figures separate from Q3 average DAU/hour totals, and keep GameAnalytics' 1M+ MAU game sample separate from its 17,000+ integrated-game device-usage pool.
+
+
+## Current research delta — Ruined Season (26 December 2026)
+
+[[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] is the current external-source supplement to the vault's large 2019–2026 cross-platform research corpus. It adds the 15 December 2026 Roblox Replay, the 2026 GameAnalytics Roblox benchmark report and current Roblox Creator Hub guidance for security, DataStores/MemoryStores, teleports, developer receipts, matchmaking and analytics.
+
+Evidence limits:
+- Roblox Replay statistics are platform-level search/playtime/social signals, not private project demand or retention.
+- GameAnalytics performance medians are a 500+ game sample restricted to 1M+ MAU titles from Aug 2025–Jul 2026; its device coverage statistic uses a separate 17,000+ game integration pool.
+- Creator Hub pages define platform behavior/capabilities, not project approval or implementation correctness.
+- Ruined Season retention, player preference, fairness, acquisition and monetization outcomes remain unmeasured.
