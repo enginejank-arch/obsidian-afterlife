@@ -118,3 +118,26 @@
 
 ### Explicitly not claimed
 No Luau parser/linter, automated tests, Roblox Studio session, published-place inspection, live multiplayer test, asset import, live telemetry review, monetization setup, deployment or release was performed. Current source is statically inspected and committed in the vault only.
+
+
+### Final verification snapshot — 2026-12-26
+
+**Vault GitHub main head inspected:** `9d594278439859298fc112b21a2cdcf85a0f10d9` (before this workboard status update).
+
+| Check | Result |
+|---|---|
+| Tracked vault tree | 809 files: 673 Markdown, 76 SVG, 60 other |
+| Root-level canonical representation | 452 files: 354 Markdown, 38 SVG, 60 other |
+| Nested historical mirror | 357 files |
+| Root/nested path pairs | 357; all nested paths have root counterparts |
+| Raw blob comparison | 3 exact matches, 354 different; full line-ending-normalized comparison not yet run |
+| Ruined Season source folder | 69 files: 57 Lua/Luau, 3 JSON and 9 documentation/support files |
+| Runtime / prototypes | 21 runtime files; 36 prototype modules |
+| Current source manifest | 60 current code/JSON rows; 0 missing paths; 0 hash mismatches against the root Git tree |
+| Project JSON / prototype catalog | All three JSON files parse successfully; mapping names match Ruined Season |
+| Master rule amendment | Exactly one additive section present |
+| Current navigation spot check | 19 core pages checked; 0 broken wikilink targets in that sample |
+
+The 19-page check is a targeted navigation sample, not a full-vault scan. The root/nested pair comparison is based on raw blob hashes; normalized content reconciliation is still required before any archival or deletion decision.
+
+**Current identity note:** Ruined Season is the current game title. Persistent DataStore names and the map-template fallback are intentionally preserved for data/asset compatibility. Full runtime verification remains open.
