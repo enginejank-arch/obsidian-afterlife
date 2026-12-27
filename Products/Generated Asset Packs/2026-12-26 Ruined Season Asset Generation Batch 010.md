@@ -139,4 +139,4 @@ Define production-ready briefs for reusable asset families without inventing gam
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 008]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 009]]
 - [[Products/Ruined Season Visual and Audio Product Specifications]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
