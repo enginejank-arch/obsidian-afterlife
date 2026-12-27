@@ -392,3 +392,8 @@ All five are explicitly design-only / runtimeReady=false. Every required objecti
 8. Keep every manifest fail-closed while map geometry, coordinates, required progress, resource quantities, item/buildable crosswalk, recipes, structure limits, ability tuning, assets or rights remain unresolved.
 
 The maps are content specifications, not current Roblox map templates. The current MapLoader still recognizes only ForgottenValley and HollowForest, and the current ObjectiveService still lacks the full trusted interaction/versioned individual-escape boundary. No manifest compiler or runtime map integration is claimed.
+
+
+The current shared catalog crosswalk is [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/SharedCatalog.v1]]. It separates inventory ItemIds, consumed KitItemIds, world BuildableIds and RecipeIds. The five map manifests use the same versioned catalog authority and include deterministic fallback-path placeholders for all required resource chains.
+
+The minimum-roster greybox acceptance suite is [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]]. The runtime integration sequence and source gaps are tracked in [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
