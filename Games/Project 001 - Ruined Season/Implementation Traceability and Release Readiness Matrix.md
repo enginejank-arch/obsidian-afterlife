@@ -544,3 +544,42 @@ Evidence:
 - Architecture PR: https://github.com/enginejank-arch/Afterlife/pull/12
 - Tracking issue: https://github.com/enginejank-arch/Afterlife/issues/11
 - Parent OD-065 stack: https://github.com/enginejank-arch/Afterlife/pull/10
+
+
+## Production lobby client implementation tranche — 27 December 2026
+
+**Status: first production client implementation tranche committed in draft PR #13; runtime verification remains open.**
+
+After the owner authorized implementation of the separately tracked lobby state/navigation prerequisite, the production branch `codex/rs-production-lobby-client-runtime` was created from the architecture PR #12 branch and draft implementation PR #13 was opened.
+
+Implemented in the active `src/client` Rojo mapping:
+- `AfterlifeClient.client.lua` composition root.
+- `LobbyRemoteGateway` for the deployed `LobbyRequest` RemoteFunction and `LobbyNotification` RemoteEvent.
+- `LobbySnapshotStore` with safe snapshot copying, lobby identity fencing, monotonic revision acceptance and subscription lifecycle.
+- `LobbyController`, `LobbyNavigationController`, `ScreenRouter` and a production lobby UI.
+- `ShopBridge` which fires the existing `PlayerGui.AfterlifeShop.OpenShopRequest` BindableEvent. The existing ShopController remains the only shop-panel owner.
+- Initial UI flows: public/private lobby creation, public discovery and join, private join by supplied lobby ID, readiness, leave, explicit snapshot refresh, host private invite grants by online UserId, and display of all five V1 destination identities.
+- Queue actions are not fabricated or exposed because WaitingRoomServer does not currently publish them and the sanitized snapshot does not contain queue fields.
+
+Source reconciliation corrected an earlier architecture note: the actual `LobbyService.copySnapshot` payload contains only `Id`, `HostUserId`, `Privacy`, `Capacity`, `MapId`, `State`, `Revision`, `Members`, `CreatedAt`, and `UpdatedAt`. Member rows contain `UserId`, `JoinOrder`, `JoinedAt`, and `Ready`. Internal queue fields are not part of the current client snapshot contract.
+
+A server-side fail-closed gate was added: `LobbyService:StartLobby` checks `MapCatalog.IsRuntimeReady` before locking the lobby, and `WaitingRoomServer` sanitizes/exposes `MapNotRuntimeReady`. All five current V1 MapCatalog entries are still `RuntimeReady=false`.
+
+Test source added and registered in `test.project.json`:
+- Eight snapshot-store tests covering initial acceptance, stale/equal revisions, foreign identity rejection, explicit identity change, malformed member rejection, public list sorting and identity-guarded clearing.
+- Five-map MapCatalog readiness baseline test.
+
+Static contract audit passed:
+- All 14 client-controller actions exactly match the current WaitingRoomServer allowlist.
+- Existing ShopController owns/creates the BindableEvent consumed by ShopBridge.
+- Production client files are included by the existing `src/client` Rojo mapping.
+- No queue action is exposed.
+- Map runtime-readiness gate and sanitized rejection reason are both present.
+
+**Open limitations:** the server protocol has no authenticated current-player-lobby lookup, so reconnect restoration is not implemented; queue status/actions are not exposed; map-vote UI and live readiness publication are incomplete; private invite delivery/friend discovery is not invented; and the client StartLobby method remains disabled pending a trusted readiness contract. The new tests have not been run; no Luau analyzer, Roblox Studio session, device/input verification, shop panel runtime check, multi-client test or 24-player crowd test is claimed.
+
+Evidence:
+- Architecture PR #12: https://github.com/enginejank-arch/Afterlife/pull/12
+- Implementation PR #13: https://github.com/enginejank-arch/Afterlife/pull/13
+- Tracking issue #11: https://github.com/enginejank-arch/Afterlife/issues/11
+- Parent shop/matchmaking implementation PR #10: https://github.com/enginejank-arch/Afterlife/pull/10
