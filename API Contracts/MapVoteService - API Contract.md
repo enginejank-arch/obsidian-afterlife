@@ -195,3 +195,15 @@ Required contract alignment:
 - Cancel/restart invalidates the previous generation, making stale delayed callbacks harmless.
 
 See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+
+## Source reconciliation addendum — stale vote-generation timer risk — 2026-12-27
+
+The current source implementation does not yet satisfy the VoteId/VoteRevision stale-callback protection specified above:
+
+- `MapVoteService:StartVote(lobbyId, durationSeconds)` stores only LobbyId, StartedAt, EndsAt, Votes and Finalized; it does not generate VoteId or VoteRevision.
+- `WaitingRoomServer` schedules `task.delay(VoteDurationSeconds, ... FinalizeVote(lobbyId))` without capturing a vote-generation identity.
+- A finalized vote permits a new vote to start. If the prior delayed callback is scheduled late and runs after the new vote has replaced the lobby's state, it calls `FinalizeVote(lobbyId)` against the new state. The old timer can therefore finalize the newer vote before its own EndsAt.
+- The proposed contract already requires VoteId + expected revision so stale timers cannot finalize a newer vote. This is a source/contract gap, not an approved gameplay change.
+
+**Required correction before implementation authorization:** generate a server-owned VoteId/VoteRevision for each vote; capture the exact generation in the delayed callback; make FinalizeVote reject stale IDs/revisions; cancel/invalidate old callbacks on replacement/cancel/destroy. Add a deterministic test where the first timer is delayed, a second vote starts, then the first callback executes. No runtime source was changed in this audit.
