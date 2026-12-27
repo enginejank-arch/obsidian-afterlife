@@ -67,3 +67,10 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 
 - [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]] — full portfolio/project organization model, document lifecycle, evidence labels and preservation rules.
 - [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] — authoritative migration and subject ownership map. This index remains navigation-only.
+
+
+## Art direction and materials
+
+- [[Art/Ruined Season Art Direction Bible]] — current governing visual authority (OD-061).
+- [[Art/Ruined Season Material Palette and Damage-State Mapping]] — Ruined Season five-map palette/material mapping (OD-062).
+- [[Shared Systems/Material Surface and Damage-State Standards]] — reusable shared standards (OD-062).
