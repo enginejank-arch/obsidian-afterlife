@@ -393,3 +393,8 @@ A path-level wiki-link check covered 72 root navigation/authority documents. Cur
 ## Wave 22 — vault authority and owner-decision reconciliation — 27 December 2026
 
 The current root vault home and Project 001 README confirm the official title **Ruined Season**; older Library artifacts saying “Ruin Season” are a partial stale snapshot, preserved without overwrite (SA-072). The match-size / threat-count authority was contradictory: one design register promoted 8–12 / one threat as approved, while the Game Design README and Portfolio Dashboard explicitly leave both 5–9 and 8–12 unresolved. The cited “approved” multiplayer source is in the AFTERLIFE Legacy folder. The design register was corrected to remove the unsupported approval claim and OD-060 was added as Pending. Project 001 owner decisions now total 60 Pending / 0 Approved / 0 Rejected. No gameplay choice or implementation was approved. See the vault-wide workboard for SA-071–SA-072.
+
+
+## Wave 23 — source-index and verification-pipeline check — 27 December 2026
+
+SA-073 corrected the runtime source index: both Rojo mappings already use Ruined Season identifiers; only persistent AFTERLIFE DataStore keys and the temporary AfterlifeMaps fallback remain as compatibility exceptions. SA-074 records that the repository has no tracked test/spec/fixture paths and no GitHub Actions workflow files. JSON mapping and source-manifest checks do not prove Luau syntax or runtime correctness. A repeatable lint, unit, integration, fault-injection and Studio verification pipeline remains a release gate. No runtime source or test dependencies were added.
