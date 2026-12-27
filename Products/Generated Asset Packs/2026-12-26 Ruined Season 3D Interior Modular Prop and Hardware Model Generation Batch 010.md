@@ -3,7 +3,7 @@
 **Date:** 26 December 2026  
 **Status:** Vault-only model specification; proposed and pending owner review.  
 **Destination:** Obsidian vault → Products / Generated Asset Packs  
-**Selection basis:** The queued next work in [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]], the Ruined Season Art Direction Bible v1.0 (governing visual authority under OD-061), [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]], Wave 1 Map Kits and Character Performance, and existing map/objective model batches 004–009.  
+**Selection basis:** The queued next work in [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]], the Ruined Season Art Direction Bible v1.0 (governing visual authority under OD-061), [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]], Wave 1 Map Kits and Character Performance, and existing map/objective model batches 004–009.  
 **Execution boundary:** Documentation only. No mesh files, textures, Roblox instances, scripts, runtime behavior, Studio work, tests, imports or production approval created.
 
 ## 1. Selection rationale
@@ -243,7 +243,7 @@ These are future gates, not tests performed by this batch.
 ## 10. Source alignment and unresolved decisions
 
 **Sources**
-- [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
+- [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]
 - [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
 - [[Art/Ruined Season Wave A Individual Model Design Sheets]]
 - [[Art/Ruined Season Wave B Supporting Model Design Sheets]]
