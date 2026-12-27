@@ -24,9 +24,30 @@ local function isPositiveInteger(value: any): boolean
 		and value < math.huge
 end
 
+local function isDenseArray(value: any): boolean
+	if typeof(value) ~= "table" then
+		return false
+	end
+	local keyCount = 0
+	local maxIndex = 0
+	for key in pairs(value) do
+		if typeof(key) ~= "number" or key < 1 or key % 1 ~= 0 then
+			return false
+		end
+		keyCount += 1
+		if key > maxIndex then
+			maxIndex = key
+		end
+	end
+	return keyCount == maxIndex
+end
+
 local function countAndValidateIds(userIds: any): (number?, {[number]: boolean}?, string?)
 	if typeof(userIds) ~= "table" then
 		return nil, nil, "UserIdsRequired"
+	end
+	if not isDenseArray(userIds) then
+		return nil, nil, "InvalidUserIdsShape"
 	end
 
 	local count = 0
@@ -225,6 +246,9 @@ end
 function PartyMatchmakingPolicy.BuildNewMatchComposition(queueUnits: {any}): (any?, string?)
 	if typeof(queueUnits) ~= "table" then
 		return nil, "QueueUnitsRequired"
+	end
+	if not isDenseArray(queueUnits) then
+		return nil, "InvalidQueueUnitsShape"
 	end
 
 	local seenTickets = {}
