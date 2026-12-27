@@ -1,6 +1,6 @@
 # OD-065/066 Matchmaking Implementation Status
 
-**Branch:** `codex/rs-od065-queue-shop-integration-v2` (stacked on the Junction shop-area integration branch)  
+**Branch:** `codex/rs-od065-queue-shop-integration-v3` (stacked on the Junction shop-area integration branch)  
 **Status:** Partial source implementation; not operational  
 **Authority:** Canonical Obsidian decisions OD-060 and OD-065–OD-068  
 **V1 scope:** Five dedicated map/threat pairings only. Post-V1 expansion candidates are excluded from MapCatalog and queue admission.
@@ -49,6 +49,6 @@ E. Execute Luau checks, Studio contract tests, multi-server races, worker restar
 
 ## Source branch and integration boundary
 
-Derived implementation PR: https://github.com/enginejank-arch/Afterlife/pull/9 (draft, stacked on the shop-area integration branch). The separate shop integration PR remains its own workstream. The canonical vault source is synchronized separately.
+Derived implementation PR: https://github.com/enginejank-arch/Afterlife/pull/10 (draft, stacked on the shop-area integration branch). The separate shop integration PR remains its own workstream. The canonical vault source is synchronized separately.
 
 A 1–24 social lobby must not be silently treated as a single 2–12 match roster. Current local queue methods snapshot a lobby as an indivisible group and defer groups larger than 12. Before public matchmaking, implement explicit party/subgroup membership and queue authorization so intact 2/3-player parties can be selected independently without splitting a party or auto-queueing every social-lobby member.
