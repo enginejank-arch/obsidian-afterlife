@@ -208,7 +208,7 @@ These files are post-import canonical additions/changes in the Obsidian vault so
 | `src/server/Services/ObjectiveService.lua` | Manifest graph conformance, solo requirement and objective version pinning. |
 | `src/server/Services/RoleService.lua` | Five map-specific human threat-role resolution. |
 
-**Working branch:** `feature/ruined-season-five-map-runtime-foundation`  
+**Working branch:** `feature/ruined-season-five-map-runtime-foundation-rebased`  
 **Branch head at this update:** `d044ef0be5f567748b12213497f099f4bdb1e056`  
 **Verification:** static GitHub reads and crosswalk checks only; no Luau parser, automated tests, Roblox Studio or live multiplayer verification.
 
