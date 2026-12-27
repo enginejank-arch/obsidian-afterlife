@@ -199,6 +199,20 @@ function Worker:ProcessQueue(queueId: string)
 	end
 	local state, readReason = self._repository:Read(queueId)
 	if state == nil then return false, readReason or "QueueReadPending" end
+	-- Recover a crash after the roster reservation committed but before its
+	-- reserved-server destination was attached.
+	for _, reservation in pairs(state.Reservations) do
+		if reservation.State == "Reserved" then
+			local destinationOk, _, destinationReason = self:_ensureReservationDestination(
+				queueId,
+				lease.Fence,
+				reservation
+			)
+			if not destinationOk then
+				self:_log("QueueDestinationRecoveryPending", { QueueId = queueId, ReservationId = reservation.ReservationId, Reason = destinationReason })
+			end
+		end
+	end
 	local reserved, reserveReason = self:_reserveReadyRoster(queueId, lease.Fence, state)
 	if not reserved then
 		self:_log("QueueReservationPending", { QueueId = queueId, Reason = reserveReason })
