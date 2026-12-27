@@ -84,7 +84,5 @@ Do not rank these as a roadmap. Research and owner selection are required before
 - [[Research/00 - Research Library Index]]
 - [[Research/100 Future Roblox Game and Growth Opportunities]]
 - [[Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026]]
-- [[Research/00 - Deep Research Navigation]]
-- [[Research/00 - Research Library Index]]
 
 These are source collections, not approved roadmaps. Each idea needs current evidence and a separate owner decision before selection.
