@@ -306,3 +306,26 @@ This closes wiki-link resolution for the Research domain only. It does not estab
 7. Record local Obsidian `.obsidian`, plugin, canvas, ignored/untracked-file and attachment inventory as blocked until direct live-vault evidence is available.
 
 **Boundary:** no local-only Obsidian state is inferred from GitHub. No source implementation, tests, Studio execution, playtests, publishing, deployment or release certification is claimed.
+
+
+## Authority and contradiction review — Wave 14 opening pass — 27 December 2026
+
+**Scope inspected:** owner-authored master rules; Official Project Rename and Development Intelligence Policy; canonicalization/lifecycle register; Development Intelligence README; Portfolio Dashboard; Ruined Season Architecture Canonical Authority and Conflict Register; Ruined Season project home, current specification index, Source Code README and Implementation Traceability Matrix; portfolio organization workboard; this vault-wide review workboard.
+
+### Finding SA-052 — stale current-facing mirror status in Portfolio Dashboard
+
+- **Severity:** P2 — corrected.
+- **Evidence:** the Dashboard's current organization summary still described the nested mirror as pending pairwise reconciliation and its historical Wave 10 section still said SA-034 awaited owner confirmation. The owner had since confirmed root-level authority, and the 357-pair inventory records complete dispositions for all 354 raw-different pairs.
+- **Correction:** updated the Dashboard's current status; explicitly labelled the old Wave 10 statements as historical/superseded; added the latest verified repository inventory, mirror dispositions and remaining audit gates.
+- **Validation:** Dashboard re-fetched after commit; 52 wiki-link occurrences received a repository-path existence spot check with zero obvious unresolved targets. The updated Dashboard and this workboard are present on vault `main`.
+- **Boundary:** this does not close the full root-wide link/metadata/asset/semantic audit or local Obsidian inventory.
+
+### Authority findings from the inspected sample
+
+- Current master rules, official naming policy, canonicalization register, project home, specification index and Source Code README agree that the Obsidian vault is authoritative and GitHub is the sync/version-control channel.
+- Current-facing Project 001 references use **Ruined Season**. Historical Afterlife repository provenance, legacy paths, persistent `AFTERLIFE_*` DataStore keys and the temporary `AfterlifeMaps` fallback are correctly retained as compatibility/provenance exceptions.
+- The canonical source boundary in the current project home, source README and traceability matrix points to the vault's Ruined Season Source Code folder. The external `enginejank-arch/Afterlife` repository is not treated as current authority.
+- No owner decision, game requirement, persistent identifier, compatibility stub or historical artifact was changed by this review pass.
+- No additional current-facing authority contradiction was identified within this inspected sample. This is not a full-corpus semantic certification.
+
+**Next:** continue the authority/contradiction pass through the remaining current-facing Architecture, API Contracts, Design, Products, Code, Audio and Art domain indexes and canonical subject documents; then record only evidence-backed corrections. Preserve all historical aliases and unresolved owner decisions.
