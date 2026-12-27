@@ -284,3 +284,10 @@ This is source implementation only. Legacy receipt conflicts need an operational
 Latest source head: https://github.com/enginejank-arch/Afterlife/commit/9f640288d8b893ff70296a8880b66c822585f646. Branch is synchronized with main (61 ahead, 0 behind); draft PR #5 reports mergeable=true. Shop items now expose truthful Owned, For Sale and Earnable availability states. The source profile lease and receipt fingerprint increments are present, but remain unverified at runtime. No Luau analysis, Studio execution, automated tests, purchase sandbox or published transactions have been run. Commerce remains disabled.
 
 Before release: drain schema-v1 servers before schema-v2 profile writes, establish schema-v2 rollback, reconcile legacy receipt tombstones without fingerprints, complete support/refund/revocation policy, finish physical storefront and final item assets/previews, and execute purchase sandbox/device verification. Reward transaction fingerprints/outbox and approved RewardPolicy remain separate work.
+
+
+### Server-authoritative pass refresh and preview detail
+
+The client shop includes an item detail surface and optional preview. ShopService forwards preview image IDs and alt text only from catalog definitions that pass the same public visibility rules as the item itself. Draft catalog entries remain hidden and current items have no final preview assets.
+
+The server listens to `PromptGamePassPurchaseFinished`, rechecks `GetPassOwnershipAsync().Owned`, and only then sends a `ShopRefresh` event. The client does not use the purchase-finished signal as ownership authority. Roblox documents `MarketplaceService:OpenShop` as requiring `PromptExternalPurchase`; this LocalScript currently runs outside any sandboxed container. If sandboxing is enabled in the future, grant the minimum required capability and verify the Studio configuration.
