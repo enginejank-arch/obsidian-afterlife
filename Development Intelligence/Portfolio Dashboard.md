@@ -320,7 +320,7 @@ The latest root README/index pass reviewed all 39 index documents and repaired 1
 
 ## Current verified continuation state — 27 December 2026
 
-**Current vault sync head:** `8a02703efab781fef5703ea0d007c17a12aa1f6a` on `main`. The recursive tree is complete (`truncated=false`) and contains **1,018 tracked files**: 882 Markdown, 76 SVG and 60 other files. The canonical root contains **661 files** (563 Markdown, 38 SVG and 60 other); the preserved nested mirror contains **357 files** (319 Markdown and 38 SVG).
+**Inventory verification baseline:** `8a02703efab781fef5703ea0d007c17a12aa1f6a` on `main`. The recursive tree is complete (`truncated=false`) and contains **1,018 tracked files**: 882 Markdown, 76 SVG and 60 other files. Subsequent documentation-only audit updates were committed at `d6929d2cf635023307e1e4ca1fc06b6992bf49b3` and `cd541d8279c4fd57029f784f7a703f02e01455d5`; they do not change the inventory. The canonical root contains **661 files** (563 Markdown, 38 SVG and 60 other); the preserved nested mirror contains **357 files** (319 Markdown and 38 SVG).
 
 ### Mirror disposition — still closed at the file-pair level
 
