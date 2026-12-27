@@ -35,7 +35,7 @@ A provider's usage policy is not a complete behavioral description of a model. A
 2. [[02 - Observed Behavior, Human Experience, and Creative Freedom]] — published behavioral evidence, human likes/dislikes, creativity findings, and what “creative liberation” should mean operationally.
 3. [[03 - Safety, Reliability, Independence, and Human Direction]] — causal explanations, failure modes, and a practical architecture for safe but flexible systems.
 4. [[04 - Cross-Provider Evaluation and Swarm Protocol]] — common test suite, analytical roles, disagreement protocol, scoring, and replication plan.
-5. [[05 - Sources and Evidence Ledger]] — primary sources, independent studies, limitations, and confidence assessments.
+5. [[05 - Sources and Evidence Ledger]] — primary sources, independent studies, limitations, and confidence assessments.\n6. [[07 - Human Preferences for AI Creativity]] — deeper audience/creator research on authenticity, disclosure, agency, rights, labor, medium-specific acceptance, and creative liberation.
 
 ## Executive findings
 
