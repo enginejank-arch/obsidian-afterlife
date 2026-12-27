@@ -150,3 +150,8 @@ The Generated Asset Packs folder contains 96 Markdown documents. Its current ind
 ## Wave 54 addendum — Products root compatibility coverage — 27 December 2026
 
 The Products root contains 112 Markdown documents. Seven former AFTERLIFE-named product/production paths outside Generated Asset Packs were identified as compatibility stubs. Added [[Products/Legacy Compatibility Index]] and linked it from the Products README. All seven canonical Ruined Season destination paths exist. Generated Asset Packs retains a separate 40-path compatibility index. No content, product approval, rights or runtime status changed.
+
+
+## Wave 55 addendum — correction to directory index coverage — 27 December 2026
+
+A stricter direct-child check found that the earlier Wave 48 scan counted descendant README files as indexes for their parent directories. Corrected baseline: 41 canonical directories contain direct Markdown files; 40 had direct README/index files, and `Design/` did not. Added [[Design/README - Design Index]] for `Design/HUD System Design.md` and the Client Experience index. After this addition, 41/41 Markdown-bearing canonical directories have a direct README/index. This corrects the earlier Wave 48 overstatement; it does not certify document-level listing completeness or whole-vault links/embeds.
