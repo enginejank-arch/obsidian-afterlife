@@ -21,6 +21,9 @@
 
 The 8 visual + 4 audio packages in the Product Portfolio are experience-quality features, not automatically paid products. The proposed cosmetic catalog is a separate optional presentation-only proposal set. The Wave 2 file contains 11 selected production briefs drawn from that proposal pool; it is not an additional 11-item live catalog. No IDs, prices, entitlements, grants or monetization scope are approved.
 
+## Legacy compatibility
+- [[Products/Legacy Compatibility Index]] — former AFTERLIFE product paths and their canonical Ruined Season destinations.
+
 ## Generated asset briefs
 - [[Products/Generated Asset Packs/README - Generated Asset Packs]] — index of written asset-generation batches.
 - All entries in that index are prompts, concepts or written specifications unless a separate binary asset, provenance and import record exists. A brief is not proof that an asset was generated, licensed, imported or wired into the game.
