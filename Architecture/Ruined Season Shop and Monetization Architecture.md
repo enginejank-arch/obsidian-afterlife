@@ -258,3 +258,8 @@ The CosmeticCatalog now holds 18 stable internal planning entries (3 Survivor ou
 Implementation branch head: https://github.com/enginejank-arch/Afterlife/commit/b11574e082f60d3dc7bfd1a4a79fb8ea60483151 (23 commits ahead of main; 8 changed files). The source catalog contains 18 Draft-only planning entries; the native Shop handoff is gated by `CommerceEnabled=false`. ShopService maps permanent passes to exact CosmeticIds and uses `GetPassOwnershipAsync().Owned`, never trial-only Active access. PlayerDataService's verified-entitlement equip path is only called by ShopService after this server-side ownership check.
 
 No GitHub Actions runs or commit statuses were returned for the head. No Luau compiler, Studio runtime, purchase sandbox or published verification has been performed. PR #5 remains draft; receipt fingerprinting and profile lease/ordered-mutation work remain blockers to enabling commerce.
+
+
+### Final source snapshot for this implementation pass
+
+Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/d1c8f416796127318338b14375dd4bc9a55de763 (25 commits ahead of main, 8 changed files). Client ownership refresh after pass purchase and server-enforced tagged counter distance/line-of-sight checks are included. Static checks confirmed catalog, remote, profile gate, rate limiting, compatibility validation, pass entitlement mapping, commerce kill switch and Rojo client mapping. No Actions runs/status checks, Luau compiler, Studio runtime, sandbox purchase or published verification were available/performed. PR #5 remains draft.
