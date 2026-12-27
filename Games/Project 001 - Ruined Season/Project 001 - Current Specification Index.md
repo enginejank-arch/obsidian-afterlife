@@ -56,3 +56,8 @@
 
 ## Authority note
 Ruined Season-specific requirements remain project-scoped. Portfolio-wide standards and reusable lessons live in Development Intelligence. The vault is authoritative for code and project truth; GitHub is a sync/export channel. Static source presence is not runtime verification.
+
+
+## Design expansion
+- [[Games/Project 001 - Ruined Season/Design/Experience Loop, Match Rhythm and Replayability Proposal]] — proposed match journey and replayability structure across the five V1 maps.
+- [[Development Intelligence/Future Game Design and Production Blueprint]] — reusable design/production framework for future games.
