@@ -1,4 +1,4 @@
-# AFTERLIFE — Animation Prototype Pack 004: Traversal and Warden Locomotion
+# Ruined Season — Animation Prototype Pack 004: Traversal and Warden Locomotion
 
 **Created:** 26 December 2026  
 **Status:** Editable animated SVG concept studies saved to the vault. Not rigged, imported, tested, approved, or runtime-verified.
