@@ -110,9 +110,9 @@ The Project 001 register lists the following as **canonical decisions to carry f
 
 **Canonical source:** [[Architecture/Design Reconciliation and Owner Decisions]] and the current Project 001 design/architecture specifications.
 
-### Explicitly superseded draft, not an owner-denial record
+### Historical match-structure proposal disposition — superseded by OD-060/OD-064 approvals
 
-The 5–9 player proposal and the 8–12 / exactly-one-threat proposal remain preserved historical alternatives. OD-064 now approves a different requirement: every V1 map must support one Survivor plus one human controller. OD-060 remains Pending only for the larger population envelope, role distribution beyond the minimum and any additional simultaneous controller count. The 5–9 and 8–12 proposals are not relabelled “owner denied” because no explicit owner-denial event or rationale was recorded.
+The 5–9 player proposal and the 8–12 / exactly-one-threat proposal remain preserved historical alternatives, not owner-denied decisions. At the time of this earlier review, OD-064 had approved the 1 Survivor + 1 human controller minimum and OD-060 had not yet been decided. The later OD-060 approval now requires scale-up beyond the two-player minimum while leaving exact maximum population, role ratio and additional-controller policy unspecified.
 
 ### Owner decision status (historical snapshot; superseded by the 27 December owner approvals)
 
