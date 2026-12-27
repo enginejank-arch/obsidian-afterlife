@@ -247,3 +247,10 @@ The generated environment is deliberately separate from store catalog, products,
 
 
 Stacked lobby-area integration PR: https://github.com/enginejank-arch/Afterlife/pull/7 (draft; mergeable; runtime verification outstanding).
+
+
+## Lobby navigation source increment — 27 December 2026
+
+The lobby composition prototype now renders a first-class `SHOP` header action and accepts the host callback as `actions.onShop`. It delegates to the existing ShopController panel rather than creating a second shop UI or catalog/purchase path. The existing StarterPlayerScripts ShopController continues to expose its own persistent entry, and the physical Outfitter & Exchange counter continues to open the same panel.
+
+**Integration boundary:** the lobby ScreenRouter and LobbyScreen remain under `prototypes/`, excluded from active Rojo mappings. No production composition root currently supplies `actions.onShop`. The prototype affordance is implemented, but its callback is not yet end-to-end integrated or Studio-verified. The Shop Experience acceptance criterion for persistent lobby navigation remains open until runtime composition and device verification are complete. Store catalog, items, prices, purchase, entitlement and inventory ownership were not changed.
