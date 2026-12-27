@@ -512,3 +512,8 @@ Canonical API contract titles and current Project 001 architecture/design/resear
 ## Wave 40 — migrated architecture/research navigation validation
 
 Nine terminology-migrated Project 001 architecture/design/research documents passed 18 wiki-link checks: 6 exact paths, 12 unique-basename resolutions and zero unresolved/ambiguous targets. Full-corpus links, anchors, external URLs and local Obsidian structures remain open.
+
+
+## Wave 41 — API contract terminology cleanup
+
+Eighteen current-facing API contract body phrases/taglines now use Ruined Season. Historical import repository references and persistent AFTERLIFE DataStore names / AfterlifeMaps path remain unchanged as compatibility identifiers. No API signatures, storage keys, schemas or runtime code changed.
