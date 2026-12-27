@@ -881,12 +881,13 @@ SA-083 supersedes the title-authority conclusion in SA-072/SA-078 for audit purp
 The 19 top-level documents are not the complete 564-file canonical-root Markdown corpus. No claim is made that all 564 notes, all 41 contracts, all anchors, embeds, aliases, local attachments, backlinks or external URLs have been validated. The connected Library still exposes only 12 file artifacts and does not permit direct live-vault write/sync verification.
 
 
-### Finding SA-086 — MapVoteService stale delayed callback can finalize a replacement vote
+### Finding SA-086 — MapVoteService lacks vote-generation identity required by its proposed contract
 
-- **Severity:** P1 — lobby/vote integrity.
-- **Evidence:** source `MapVoteService:StartVote(lobbyId, durationSeconds)` replaces state after the prior vote is finalized and stores no VoteId/VoteRevision. `WaitingRoomServer` schedules `FinalizeVote(lobbyId)` after a delay without a captured generation. A late callback from the previous vote can therefore finalize the replacement vote before the replacement's own deadline. The proposed API contract already specifies generation-bound finalization, but the current source/caller tuple does not.
-- **Required direction:** per-vote server-owned VoteId/VoteRevision; delayed callback captures that exact generation; FinalizeVote checks ID/revision and no-ops/rejects stale callbacks; add deterministic delayed-timer ordering tests. Also test cancel/restart/destroy races.
-- **Disposition:** recorded. No runtime code or gameplay policy changed; fix awaits authorized implementation and tests.
+- **Severity:** P2 — defensive API/contract gap; no current runtime race reproduced.
+- **Evidence:** source `MapVoteService:StartVote(lobbyId, durationSeconds)` stores no VoteId/VoteRevision; `WaitingRoomServer` schedules `FinalizeVote(lobbyId)` without a generation. Repository-wide code search found only this WaitingRoomServer delayed callback as a current FinalizeVote callsite. Since the old vote is not finalized until this callback executes, and StartVote rejects an active vote, the checked current call graph does not demonstrate an outstanding old callback finalizing a replacement vote.
+- **Residual risk:** the service cannot reject a stale generation if another finalization path, manual early finalization or duplicate callback source is later introduced. The proposed contract's VoteId/VoteRevision remains a sound defensive requirement.
+- **Required direction:** retain VoteId/VoteRevision in the contract; bind callbacks to the exact generation and reject stale IDs/revisions before adding any additional finalization path. Add deterministic delayed-callback/replacement tests if callback multiplicity or early finalization is introduced.
+- **Disposition:** corrected from the initial P1 characterization. No runtime code or gameplay policy changed.
 
 
 ### Finding SA-088 — three accessible Library image assets are not represented as binaries in the GitHub tree
