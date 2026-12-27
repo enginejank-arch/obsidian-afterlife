@@ -14,6 +14,7 @@
 
 ## 2. Architecture, contracts and decisions
 - [[Games/Project 001 - Ruined Season/Decisions and Risks]]
+- [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] — map loader, objective trust, controller mode, catalog, hazard and individual escape work packages.
 - [[Games/Project 001 - Ruined Season/Adopted Shared Systems]]
 - [[Games/Project 001 - Ruined Season/Architecture/README - Project 001 Architecture Index]]
 - [[Games/Project 001 - Ruined Season/API Contracts/README - Project 001 API Contract Index]]
@@ -35,6 +36,7 @@
 ## 5. Research
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]]
 - [[Development Intelligence/Deep Research - Ruined Season Five-Map V1 Scope Expansion 2026-12-27]]
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]]
 - [[Games/Project 001 - Ruined Season/Research/README - Project 001 Research Index]]
 - [[Research/00 - Deep Research Navigation]]
 - [[Research/00 - Research Authority and Evidence Map]]
