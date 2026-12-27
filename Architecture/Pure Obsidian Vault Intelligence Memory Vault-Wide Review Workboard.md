@@ -198,3 +198,5 @@ NaN
 
 
 - **SA-046–SA-049:** corrected current-facing client, API-contract and architecture audit language to identify the canonical vault Source Code folder. The P0-H audit heading now uses Ruined Season; the external Afterlife repository is historical import provenance only.
+
+- **SA-050–SA-051:** corrected the Architecture Canonical Authority register and historical Cross-Repository Current State handoff so current source facts resolve to the vault Source Code folder and current static reconciliation, while external repository details remain import provenance.
