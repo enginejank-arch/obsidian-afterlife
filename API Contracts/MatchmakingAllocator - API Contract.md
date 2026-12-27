@@ -22,7 +22,7 @@ The allocator is a pure planning component. It does not reserve players, mutate 
 - Members of one group may receive different objective roles after the complete match roster is locked.
 - The final match roster has exactly one human Threat Controller and at least one Survivor before match start.
 - The Threat Controller may be selected from any group in the final roster, including a full 12-player group.
-- A 12-player group must be allocatable as one complete roster when the configured match maximum is 12. This does not approve 12 as the permanent maximum; the broader OD-060 population envelope remains bounded by its unresolved maximum/ratio decisions.
+- A 12-player group must be allocatable as one complete roster under the permanent owner-approved 12-player maximum. Its final role composition is exactly 1 Threat Controller + 11 Survivors.
 - Only Forming matches are eligible for additional groups. Live, locked, transferring, or terminal matches are never filled.
 
 3. Priority model
