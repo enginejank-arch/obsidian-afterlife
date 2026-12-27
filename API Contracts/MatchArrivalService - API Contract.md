@@ -398,3 +398,10 @@ See [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Re
 Current source validates PlaceId, SourcePlaceId, SourceGameId, PrivateServerId, MatchId and roster membership through MatchBackend. TeleportData is only a lookup hint. RosterCompleted fires inside HandlePlayerAdded before PlayerAdmitted is fired by Start's wrapper; bootstrap must subscribe before Start. The public HandlePlayerAdded method lacks its own per-user concurrency guard; only Start's _admitting table protects calls through Start. Pending admission retries every ten seconds indefinitely at the outer layer, without a max-attempt escalation state. No MapVersion or transfer schema version is checked, and this service does not define safe staging for admitted players while the roster is incomplete.
 
 Target contract must require pre-Start event subscription, one-time roster-completion semantics, admission generation/idempotency and non-interactive staging until the verified roster and profiles are ready.
+
+
+## Owner-approved roster and retry policy — OD-005–OD-007, OD-060/064 — 27 December 2026
+
+The owner-approved transfer policy requires the exact intended roster to be preserved; a missing arrival is not proof of failure and does not authorize reduced-roster continuation. Only the exact current PlayerTransferAttemptId with definitive retry-eligible failure evidence may be retried; retry preserves MatchId, TransferId and reserved destination while creating a new player-attempt ID. ArrivalVerified is monotonic, and unresolved transfer/arrival records remain durable until authoritative reconciliation. OD-060/064 additionally require every map to support the 1+1 start floor and scale-up.
+
+This approves the policy boundary, not every public method name/tuple. The source still lacks TransferId/ArrivalAttemptId correlation, per-attempt failure matching and bounded outer pending escalation. No runtime implementation or verification is implied.
