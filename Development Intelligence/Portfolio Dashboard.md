@@ -201,7 +201,7 @@ At vault main head `04638004214baf5e7d3f828cd7d43f6ee0de7580` before the next da
 
 
 
-## 4.7 Latest canonical-root snapshot
+## 4.7 Historical canonical-root snapshot — 26 December 2026
 
 At vault main head 5c5b6b3221ab35df4fef177e46cfd26599bd2d60:
 - **825 tracked paths:** 689 Markdown, 76 SVG, 60 other.
@@ -213,7 +213,7 @@ At vault main head 5c5b6b3221ab35df4fef177e46cfd26599bd2d60:
 - Development Intelligence: 4 owner-approved portfolio decisions, 25 lessons, 10 implementation-pattern records. Project 001 OD-001 through OD-060 remains 60 Pending / 0 Approved / 0 Rejected.
 - Targeted navigation checks: 42 page-check passes / 772 wiki-link occurrences / zero unresolved. Full vault scan remains open.
 
-The root remains canonical by owner direction. GitHub main is the sync/version-control channel; local-only Obsidian data, settings and attachments are separately uninspected.
+The root remains canonical by owner direction. The owner has clarified that GitHub main is direct access to the tracked Obsidian vault contents. The nested mirror remains historical and non-authoritative. Repository-tracked files are the scope of this inventory; application-local settings and external files not stored in the vault repository are outside that tracked-tree inventory.
 
 
 ## 4.8 Pre-archive vault-tree verification — 26 December 2026
