@@ -658,7 +658,7 @@ The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventor
 Verified outcomes across the 85 reviewed pairs:
 - **40 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
 - **2 pairs** have strict ordered root supersets preserving every nested line and adding 17 and 33 root-only lines respectively; no nested-only text was found.
-- **41 pairs** are root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **42 pairs** are root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
 - **1 pair** has one intentional root-only line updating the source-of-truth description; the remaining 466 lines match.
 
 Wave 17 covered shared material/damage-state library, EconomyService/ReceiptHandler contract, Wave B model sheets, asset generation batch 015, shelter/objective prop models, and Wave 1 creative briefs. Two pairs normalized exactly; four canonical Ruined Season destinations were independently verified. Asset/model content remains proposal-only.
@@ -666,3 +666,20 @@ Wave 17 covered shared material/damage-state library, EconomyService/ReceiptHand
 No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
 
 Next: continue the remaining 269 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
+
+
+## Root / nested reconciliation progress — eighteen waves — 2026-12-26
+
+The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] now records **91 of 354 raw-different pairs inspected**, leaving **263 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 91 reviewed pairs:
+- **43 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **2 pairs** have strict ordered root supersets preserving every nested line and adding 17 and 33 root-only lines respectively; no nested-only text was found.
+- **45 pairs** are root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **1 pair** has one intentional root-only line updating the source-of-truth description; the remaining 466 lines match.
+
+Wave 18 covered P0-C gameplay transaction/saga architecture, MatchArrivalService, visual/audio product-promotion integrity, Roblox retention benchmarks, and two Ruined Season generated asset specifications. Three pairs normalized exactly; three canonical destinations were independently verified. Retention benchmarks remain research context, not live-validated Ruined Season metrics; asset packs remain proposals.
+
+No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
+
+Next: continue the remaining 263 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
