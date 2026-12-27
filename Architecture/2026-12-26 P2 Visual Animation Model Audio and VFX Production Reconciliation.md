@@ -1,4 +1,4 @@
-# AFTERLIFE — P2 Visual, Animation, Model, Audio and VFX Production Reconciliation
+# Ruined Season — P2 Visual, Animation, Model, Audio and VFX Production Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Production-specification synthesis; proposed, owner approval pending  
