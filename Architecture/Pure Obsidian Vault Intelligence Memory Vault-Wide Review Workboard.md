@@ -1277,3 +1277,17 @@ Ruined Season: all 21 runtime Lua/Luau modules were bounded-reviewed; 36 prototy
 ## Final owner-decision and vault-access correction — 27 December 2026
 
 The prior Waves 1–100 findings that described OD-060/OD-061/OD-062 as pending, GitHub as not direct vault access, or OD-060 as a GitHub-side tracking proposal are historical and superseded. The owner confirmed that GitHub access to `enginejank-arch/obsidian-afterlife` is direct access to the Obsidian vault; the canonical root is the authoritative tracked vault, and the nested `obsidian-afterlife/` directory is a preserved non-authoritative historical mirror. The current owner register records **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves the 1+1 floor and scale-up; OD-061 approves the adapted Ruined Season Art Direction Bible; OD-062 approves the reusable/game-specific material split. The runtime implementation gaps recorded in the workboard remain real and separate.
+
+
+## 27 December 2026 — approved source implementation execution update
+
+The Project Owner has separately authorized implementation of already-approved requirements. This supersedes earlier workboard statements that prohibited source implementation for this execution, but does not authorize guessing TBD policy values or bypassing OD-059/release gates.
+
+**Completed source/documentation changes:**
+1. OD-060/OD-064 minimum admission floor: `MultiplayerConfig.MinimumPlayers = 2`; `LobbyPolicy.MIN_PLAYERS = 2`; lobby minimum capacity 2; lobby limits now derive from the shared config. Preferred 10 and maximum 12 remain provisional.
+2. P0-A Phase A transfer persistence extraction: new `MatchRecordRepository.lua` owns the existing transfer DataStore, `L_<LobbyId>` key builder, GetAsync/UpdateAsync calls and per-LobbyId in-process FIFO. MatchBackend is injected with the repository and remains the only public transfer facade. Both place bootstraps construct/inject/destroy the repository.
+3. API contracts, runtime indexes, import manifest delta, source README, P0 status, runtime audit and implementation traceability were updated.
+
+**Still open:** MatchBackend transform relocation and full repository transition API; retry/revision/unknown-write/attempt-correlation recovery; profile LeaseToken/LeaseGeneration migration and per-UserId queue; immutable result/reward/return aggregate; MatchPlace composition/readiness; five-map runtime/content; gameplay/client/asset integration; exact owner-TBD parameters.
+
+**Verification boundary:** static source inspection only. No Luau parser, automated tests, Studio/live runtime, publishing, deployment or human playtest was performed. OD-059 remains closed.
