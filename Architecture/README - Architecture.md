@@ -55,3 +55,6 @@ Related: [[00 - Vault Home]] · [[Development Intelligence/Portfolio Dashboard]]
 - [[Architecture/2026-12-27 Vault Tracked File Inventory.csv]] — machine-readable tracked-tree baseline (1,059 rows at snapshot; excludes itself and the ledger).
 - [[Architecture/2026-12-27 Markdown Disposition Ledger.csv]] — all 917 Markdown paths (598 canonical-root, 319 historical-mirror), explicitly marked `NOT_REVIEWED` and `UNDECIDED` pending file-level evidence review.
 - [[Development Intelligence/Research Authority Reconciliation - First Deep Comparison 2026-12-27]] — research authority, alias, YAML, asset and ideation findings.
+
+
+- [[Architecture/2026-12-27 Non-Markdown Disposition Ledger.csv]] — all non-Markdown tracked files, with six YAML manifests/catalog entries marked bounded-reviewed and all code/JSON/SVG rows still unreviewed.
