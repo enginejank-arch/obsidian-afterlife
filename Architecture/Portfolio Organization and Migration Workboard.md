@@ -1121,3 +1121,21 @@ Wave 40 covered ShutdownCoordinator, MapVoteService, platform trend history, mul
 No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
 
 Next: continue the remaining 131 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
+
+
+## Root / nested reconciliation progress — forty waves — 2026-12-26
+
+The root/nested ledger records **223 of 354 raw-different pairs inspected**, leaving **131 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified cumulative outcomes across the 223 reviewed pairs:
+- **96 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **4 pairs** have strict ordered root supersets preserving every nested line and adding 17, 33, 31 and 22 root-only lines respectively; no nested-only text was found.
+- **118 pairs** have root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+- **3 pairs** contain deliberate root-only authority/source wording corrections.
+- **2 pairs** are substantive root revisions: the Research Authority and Evidence Map and the Research Library Index.
+
+Wave 40 covered ShutdownCoordinator, platform trend history, the legacy multiplayer foundation architecture, creator sample research, MapVoteService and the master operating-rules file. Four pairs normalized exactly, one root strict superset was confirmed, and one canonical destination was independently verified. The root master-rules file retains all nested text, adds explicit provenance for recovered truncated fragments and a scoped additive organization/portfolio rule; no truncated text was reconstructed.
+
+No source code, game implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel read/compare lanes used a single canonical writer.
+
+Next: continue the remaining 131 pairs, then complete nested-only delta rescue, full links/embeds/attachments scan, metadata/assets audit, reusable-system scope review, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
