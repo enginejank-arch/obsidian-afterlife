@@ -1,0 +1,15 @@
+{
+  "name": "AFTERLIFE-MatchPlace",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "AfterlifeServices": {
+        "$path": "src/server/Services"
+      },
+      "MatchPlaceBootstrap": {
+        "$path": "src/match/MatchPlaceBootstrap.server.lua"
+      }
+    }
+  }
+}
