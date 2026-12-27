@@ -15,7 +15,7 @@
 5. [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]]
 6. [[Games/README - Game Portfolio]]
 7. [[Shared Systems/README - Shared Systems Registry]]
-8. [[Games/Project 001 - Ruined Season/README - Project 001]] — Ruined Season (legacy folder path retained pending safe migration)
+8. [[Games/Project 001 - Ruined Season/README - Project 001]] — canonical project folder
 9. [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
 10. [[AFTERLIFE - Creative Production & Code Index]]
 11. [[Research/00 - Deep Research Navigation]]
