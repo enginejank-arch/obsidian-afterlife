@@ -500,7 +500,7 @@ The existing project test requirements remain release requirements, but no tests
 - [ ] Multiplayer integration verified.
 - [ ] Approved for production.
 
-Important: This is a proposed API contract and design revision, not an operational backend. No Lua module was implemented and no tests were run during this update.
+This is the target API contract. A compatibility-preserving Phase A repository adapter is now present in canonical source; full contract conformance, runtime verification and production readiness remain open.
 
 ---
 
@@ -511,7 +511,7 @@ Ruined Season — Multiplayer Foundation
 
 ## Current-source single-writer and transfer-attempt audit — 2026-12-26
 
-Source Research/85 is the source-aligned design reference. MatchBackend currently constructs AFTERLIFE_MatchTransfers_v1, uses L_{LobbyId}, performs direct UpdateAsync and owns all transfer state transitions. No MatchRecordRepository source module exists. This conflicts with the contract's sole-repository ownership requirement.
+Historical baseline: MatchBackend directly constructed AFTERLIFE_MatchTransfers_v1 and owned L_{LobbyId}, GetAsync and UpdateAsync. The canonical source now injects MatchRecordRepository; the repository owns the store, key builder, GetAsync/UpdateAsync calls and per-LobbyId in-process FIFO. MatchBackend still supplies record-transform callbacks, so the stricter target that moves all transform semantics into repository methods is not yet complete.
 
 Required first migration phase: keep MatchBackend public API stable, extract all DataStore/key/UpdateAsync/queue/retry logic into MatchRecordRepository as the sole writer, preserve existing L_ schema, and do not dual-write. Later MatchId-keyed immutable attempts and LobbyId pointer require staged multi-key recovery and owner approval.
 
@@ -528,10 +528,11 @@ MatchBackend remains the stable public orchestration facade. MatchRecordReposito
 
 After the separately authorized extraction:
 - MatchBackend must not call DataStoreService:GetDataStore, GetAsync or UpdateAsync directly.
-- MatchBackend must not construct durable record keys or implement record transforms.
-- MatchBackend delegates preparation, reconciliation, launch claims, per-player failure/arrival writes and record reads to MatchRecordRepository.
+- MatchBackend must not construct durable record keys; this is now satisfied.
+- MatchBackend must not implement record transforms; this remains a target requirement because current Phase A passes transform callbacks to the repository adapter.
+- MatchBackend delegates durable reads/writes to MatchRecordRepository; orchestration and transform definitions remain in MatchBackend for compatibility in this first extraction.
 - MatchCoordinator and MatchArrivalService continue to call MatchBackend public methods; neither receives repository access.
-- The repository owns one per-key FIFO queue, ordered retry, revision checks, deterministic transforms and unknown-write reconciliation.
+- The repository serializes same-LobbyId reads/writes in one process. Ordered retry, RecordRevision checks, transform relocation and unknown-write reconciliation remain outstanding; cross-server atomicity continues to rely on DataStore UpdateAsync.
 
 ### Phase A compatibility requirement
 
@@ -599,3 +600,12 @@ The owner-approved transfer policy is governed by OD-001–OD-007 and OD-060. Ma
 ## OD policy crosswalk — approved transfer baseline — 27 December 2026
 
 OD-001–OD-007 and OD-060 approve the transfer policy baseline. MatchBackend is the only public transfer-persistence facade; MatchRecordRepository is its private sole durable writer. Phase A preserves the existing `AFTERLIFE_MatchTransfers_v1` store, `L_<LobbyId>` key and caller behavior, with no dual writer or unapproved schema migration. LaunchUnknown is never treated as NotLaunched without authoritative evidence; automatic duplicate group relaunch is prohibited. Preserve the exact intended roster, retry only the exact player attempt with definitive eligible failure evidence, preserve unresolved records, and support the 1+1 start floor plus scale-up beyond it. Exact method tuples, facade return-shape compatibility and source conformance remain to be reconciled; maximum population, role ratio, additional-controller policy and numeric retry/retention values remain TBD.
+
+
+## Canonical source Phase A extraction update — 27 December 2026
+
+The canonical vault source now contains `src/server/Services/MatchRecordRepository.lua`. Both WaitingRoomBootstrap and MatchPlaceBootstrap construct one repository instance and inject it into MatchBackend. MatchBackend no longer accepts DataStoreService, constructs the transfer store/key, or calls GetAsync/UpdateAsync directly. It delegates `_read` and `_write` to repository `Read(lobbyId)` and `Update(lobbyId, transform)` methods.
+
+The repository preserves `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>` and the existing record schema. It serializes reads/writes per LobbyId within each server process. It does not add a second store, dual-write, attempt-index migration or MatchId-keyed records.
+
+**Remaining Phase A gaps:** MatchBackend still defines the transform callbacks; the full repository operation API, ordered retry, stable RecordRevision, deterministic transform relocation, unknown-write recovery and exact attempt-correlated TeleportInitFailed semantics are not complete. No Luau parsing, automated tests, Studio execution, live DataStore/TeleportService exercise or playtest was run.
