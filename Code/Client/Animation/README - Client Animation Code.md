@@ -1,6 +1,6 @@
-# Client Animation Code Index
+# Ruined Season Client Animation Code Index
 
-**Status:** Reserved subsystem for presentation-side animation controllers and adapters.
+**Status:** Reserved subsystem for presentation-side animation controllers and adapters. No integrated client animation runtime is present in the imported source snapshot.
 
 ## Design sources
 - [[Research/AFTERLIFE Animation Idea Library and Production Blueprint]]
