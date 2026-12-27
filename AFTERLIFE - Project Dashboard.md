@@ -195,3 +195,18 @@ At vault main head `04638004214baf5e7d3f828cd7d43f6ee0de7580` before the next da
 - Current research links are maintained in [[Research/00 - Deep Research Navigation]] and [[Research/00 - Research Authority and Evidence Map]].
 
 **Validation boundary:** these counts are Git-tracked vault representation counts. Untracked local Obsidian files/settings/attachments remain uninspected. A complete root link/embed/metadata scan is still open.
+
+
+## 4.2 Latest canonical-root snapshot
+
+At vault main head a29c5db0b5eed3d95713726992164915e075fe91:
+- 812 tracked paths overall: 676 Markdown, 76 SVG, 60 other.
+- Root-level working representation: 455 files (357 Markdown, 38 SVG, 60 other).
+- Nested historical mirror: 357 files (319 Markdown, 38 SVG).
+- 357 root/nested path pairs; 3 raw blob matches and 354 raw blob differences. A normalized sample is mixed: some files differ only by line endings/whitespace, while several authority/index/checkpoint files differ substantively.
+- The owner has selected the root-level representation as the current canonical working surface. The nested mirror and nine root-level underscore snapshots remain preserved. No bulk overwrite or deletion is authorized.
+- Research contains 97 Markdown documents, all with document-level dispositions in [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]].
+- The current project-specific external research comprises [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+- Future game structure is standardized by [[Templates/Game Project Folder Blueprint]].
+
+The full semantic, metadata, embed, asset and local-Obsidian inventory is still in progress.
