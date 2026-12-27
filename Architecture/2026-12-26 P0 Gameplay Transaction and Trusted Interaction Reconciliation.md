@@ -1,4 +1,4 @@
-# AFTERLIFE — P0 Gameplay Transaction and Trusted Interaction Reconciliation
+# Ruined Season — P0 Gameplay Transaction and Trusted Interaction Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Cross-contract synthesis; proposed, owner approval pending  
