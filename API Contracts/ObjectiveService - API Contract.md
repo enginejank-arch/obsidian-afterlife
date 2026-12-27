@@ -423,7 +423,7 @@ Important: This is a proposed API contract. It does not claim that ObjectiveServ
 
 ---
 
-AFTERLIFE — Match Gameplay
+Ruined Season — Match Gameplay
 
 ---
 
