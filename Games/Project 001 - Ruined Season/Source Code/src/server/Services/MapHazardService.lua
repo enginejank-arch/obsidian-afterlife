@@ -10,6 +10,8 @@ local ThreatAbilityCatalog = require(script.Parent.ThreatAbilityCatalog)
 local MapHazardService = {}
 MapHazardService.__index = MapHazardService
 
+local MAX_ACTIVE_HAZARDS = 2
+
 local HAZARD_DEFINITIONS = {
 	FV_PRESSURE_FRONT = { duration = 24, cooldown = 36, pressure = 20, attribute = "StormPressure", value = 1 },
 	FV_FLASH_FLOOD = { duration = 18, cooldown = 42, pressure = 28, attribute = "FloodLevel", value = 1 },
@@ -119,6 +121,19 @@ function MapHazardService:Activate(player: Player, matchId: string, abilityId: s
 	if finiteNumber(cooldowns[abilityId]) and now < cooldowns[abilityId] then return false, nil, "AbilityOnCooldown" end
 	local active = self._active[matchId]
 	if active[regionId] ~= nil then return false, nil, "RegionAlreadyHazardous" end
+	local activeCount = 0
+	for _ in pairs(active) do activeCount += 1 end
+	if activeCount >= MAX_ACTIVE_HAZARDS then return false, nil, "ActiveHazardLimit" end
+	if context.ProtectedVolumes ~= nil then
+		for _, protected in ipairs(context.ProtectedVolumes:GetChildren()) do
+			if protected:IsA("BasePart") then
+				local exclusionRadius = (region.Size.Magnitude + protected.Size.Magnitude) / 2
+				if (region.Position - protected.Position).Magnitude < exclusionRadius then
+					return false, nil, "ProtectedVolumeConflict"
+				end
+			end
+		end
+	end
 
 	self._pressure[matchId] = pressure - tuning.pressure
 	cooldowns[abilityId] = now + tuning.cooldown
