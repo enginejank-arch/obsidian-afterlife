@@ -7,8 +7,8 @@
 
 | Gate | Scope | Current status |
 |---|---|---|
-| G0 | Tracked vault/source baseline, inventory and blockers | Complete for the tracked GitHub tree; local-only Obsidian state is not verified |
-| G1 | Design, contracts, numeric policies and owner decisions | In progress; **62 owner decisions remain Pending** |
+| G0 | Tracked vault/source baseline, inventory and blockers | Complete for the tracked vault tree; GitHub is the authorized direct vault delivery path |
+| G1 | Design, contracts, numeric policies and owner decisions | Owner decisions complete: **0 Pending / 64 Approved / 0 Rejected**; contract/design reconciliation and evidence gates remain in progress |
 | G2 | Complete server gameplay systems and end-to-end composition | Incomplete; important gameplay, transaction, result and return modules are absent; MatchPlace composition is incomplete |
 | G3 | Production client/shared experience | Not started as production runtime; no production client/shared tree; all 36 Lua/Luau prototype modules are explicitly marked prototype_not_runtime_integrated |
 | G4 | Authored maps and content assets | Not started in runtime; 38 editable SVG concept-source files and 13 pack notes exist, but no authored runtime map templates/manifests, rigged animation assets or binary production models/audio are in the tracked tree |
