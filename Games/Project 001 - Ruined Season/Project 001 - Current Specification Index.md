@@ -26,7 +26,10 @@
 - [[Design/Client/README - Client Experience]]
 - [[Products/README - Products]]
 
-## 4. Research
+## 4. Production standards
+- [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]
+
+## 5. Research
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]]
 - [[Research/00 - Deep Research Navigation]]
 - [[Research/00 - Research Authority and Evidence Map]]
@@ -34,11 +37,11 @@
 - [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]]
 - [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]
 
-## 5. Implementation traceability
+## 6. Implementation traceability
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — requirement-to-source status, critical gaps and release gates.
 - [[Games/Project 001 - Ruined Season/Source Code/README]] — canonical code, runtime/prototype boundary and import provenance.
 
-## 6. Portfolio knowledge
+## 7. Portfolio knowledge
 - [[Development Intelligence/README - Development Intelligence]]
 - [[Development Intelligence/Transferability and Lessons Library]]
 - [[Development Intelligence/Portfolio Decision Ledger]]
