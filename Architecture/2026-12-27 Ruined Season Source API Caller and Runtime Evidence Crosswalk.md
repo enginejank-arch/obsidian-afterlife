@@ -133,6 +133,11 @@ Current source:
 
 Target contract requires a single MatchRecordRepository writer behind the MatchBackend facade, attempt identity, per-player transfer ledger, fenced retry ownership and safe restart recovery. This is not a safe rename/refactor: preserve current DataStore name/key/schema until owner-approved migration and rollback plan. Never reset LaunchRequested on timeout alone.
 
+
+- MatchBackend's TeleportInitFailed listener receives the event but records only a process-local UserId mapping and MatchPlaceId check; it does not use the TeleportOptions argument or a durable PlayerTransferAttemptId. This leaves stale failure-event correlation unproven.
+- MatchCoordinator's transfer watcher treats RetryLimitReached as resolved and stops; on watcher-window exhaustion it logs and clears local watcher state. Neither branch creates a durable RecoveryRequired/operator-escalation state. A new coordinator has no source-established pending-record enumeration path.
+- MatchCoordinator may call RetryFailedPlayers while aggregate status is Pending, but MatchBackend filters to durable FailedUserIds and active players. This is narrower than a full-group retry; the remaining issue is that failure identity is process-local and not attempt-fenced, not that every Pending status automatically retries the whole roster.
+
 ### 2.5 MatchPlace composition and admission — P0
 
 Actual MatchPlace bootstrap constructs and starts:
@@ -144,7 +149,7 @@ Actual MatchPlace bootstrap constructs and starts:
 
 It does not construct/start RoleHistoryStore, RoleService, MapLoader, ObjectiveService, MatchService, MatchRuntimeService or RewardService. MatchService requires RoleService, MapLoader, ObjectiveService, RewardService and DisconnectPolicy. RewardService requires RewardPolicy. Both policy implementations are absent.
 
-MatchArrivalService fires RosterCompleted before PlayerAdmitted for the final player. ProfileSessionService subscribes to PlayerAdmitted. MatchRuntimeService would need to subscribe to RosterCompleted/ProfileLoaded before arrival Start, but it is not constructed. Current arrival outer retry can continue every ten seconds without a maximum escalation state. The public HandlePlayerAdded path lacks the per-user guard used by Start's PlayerAdded wrapper.
+MatchArrivalService calls MatchBackend.RecordArrival first and fetches GetMatchRecord only after the final arrival completes the roster; the backend validates the current record during RecordArrival, but the proposed TransferId/attempt-scoped record lookup is absent. RosterCompleted fires before PlayerAdmitted for the final player. ProfileSessionService subscribes to PlayerAdmitted. MatchRuntimeService would need to subscribe to RosterCompleted/ProfileLoaded before arrival Start, but it is not constructed. Current arrival outer retry can continue every ten seconds without a maximum escalation state. The public HandlePlayerAdded path lacks the per-user guard used by Start's PlayerAdded wrapper.
 
 ### 2.6 MatchRuntimeService pre-start lifecycle — P0
 
@@ -156,7 +161,7 @@ Current source:
 - Non-retryable failure kicks connected roster members.
 - Destroy disconnects event connections but does not cancel/fence in-flight async work.
 
-The target contract calls for lifecycle generation/cancellation, pre-start roster-loss handling, post-yield revalidation, partial-init cleanup and durable abort/return obligations. No reduced roster, timeout, reconnect grace or fallback destination is to be invented without owner approval.
+The target contract calls for lifecycle generation/cancellation, pre-start roster-loss handling, post-yield revalidation, partial-init cleanup and durable abort/return obligations. The fixed retry loop is not tied to a lifecycle generation and can wake after Destroy; no cancellation fence is checked after the yield. No reduced roster, timeout, reconnect grace or fallback destination is to be invented without owner approval.
 
 ### 2.7 Profile lease, queue and tombstones — P0
 
