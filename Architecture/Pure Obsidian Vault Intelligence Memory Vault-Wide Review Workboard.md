@@ -887,3 +887,16 @@ The 19 top-level documents are not the complete 564-file canonical-root Markdown
 - **Evidence:** source `MapVoteService:StartVote(lobbyId, durationSeconds)` replaces state after the prior vote is finalized and stores no VoteId/VoteRevision. `WaitingRoomServer` schedules `FinalizeVote(lobbyId)` after a delay without a captured generation. A late callback from the previous vote can therefore finalize the replacement vote before the replacement's own deadline. The proposed API contract already specifies generation-bound finalization, but the current source/caller tuple does not.
 - **Required direction:** per-vote server-owned VoteId/VoteRevision; delayed callback captures that exact generation; FinalizeVote checks ID/revision and no-ops/rejects stale callbacks; add deterministic delayed-timer ordering tests. Also test cancel/restart/destroy races.
 - **Disposition:** recorded. No runtime code or gameplay policy changed; fix awaits authorized implementation and tests.
+
+
+### Finding SA-088 — three accessible Library image assets are not represented as binaries in the GitHub tree
+
+- **Severity:** P2 — asset preservation / sync visibility.
+- **Evidence:** the accessible Obsidian Library asset register identifies `Flooded Valleys and Moonlit Forests.png`, `Shadow Monster’s Crimson Warning Animation.gif`, and `Neon Cyberpunk RPG HUD Showcase.png`. A recursive GitHub tree name/extension check found none of those files and no tracked PNG/JPEG/GIF/WebP/audio/model/Roblox binary assets. The repository contains SVG concept sources and written asset specifications, which are not substitutes for these original binary assets.
+- **Disposition:** record as an export/sync visibility gap only. This does not prove the files are absent from the live Obsidian vault or that GitHub is required to contain them. Preserve originals and their Library paths; do not recreate, rename, overwrite or claim rights/approval. Confirm live-vault attachment storage, sync exclusions, and provenance/rights before deciding whether a managed copy or reference is appropriate.
+
+### Finding SA-089 — accessible Obsidian Library does not expose the source-code and QA artifacts represented in GitHub
+
+- **Severity:** P1 — source-of-truth / implementation traceability boundary.
+- **Evidence:** the accessible Library's `00_VAULT_INDEX.md` says no source-code files, scripts, engine project, configuration or technical implementation documents were located in the accessible Library inventory; its folder listing exposes `03 Source and Technical` and `06 QA and Playtests` folders but no file artifacts within them. The GitHub-backed tree separately contains 21 runtime Lua/Luau modules, 36 prototype modules and three JSON project/catalog files. The GitHub Project 001 README describes external repositories as derived export/sync targets.
+- **Disposition:** this is a visibility/reconciliation gap between the connected Library subset and the GitHub export, not proof that the live vault has no source or that GitHub content is authoritative. Do not copy code into Obsidian or change source until the complete live vault's Source and Technical / QA folders and sync policy are inspected. Keep source hashes and GitHub checks as supporting evidence only.
