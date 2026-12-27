@@ -148,6 +148,25 @@ function RoleService:_selectThreat(candidateUserIds: {number}, matchId: string, 
 	return nil, "RoleHistoryBusy"
 end
 
+function RoleService:SelectThreatUserId(candidateUserIds: {number}, mapId: string, matchId: string, waitingSinceByUserId: any?)
+	if self._destroyed then return nil, nil, "ServiceUnavailable" end
+	if typeof(candidateUserIds) ~= "table" or #candidateUserIds < self._config.MinimumPlayers
+		or #candidateUserIds > self._config.MaximumPlayers or THREAT_ROLE_BY_MAP[mapId] == nil
+		or typeof(matchId) ~= "string" or matchId == "" then
+		return nil, nil, "InvalidRoleSelection"
+	end
+	local seen = {}
+	for _, userId in ipairs(candidateUserIds) do
+		if typeof(userId) ~= "number" or userId <= 0 or userId % 1 ~= 0 or seen[userId] then
+			return nil, nil, "InvalidCandidates"
+		end
+		seen[userId] = true
+	end
+	local selectedUserId, reason = self:_selectThreat(candidateUserIds, matchId, waitingSinceByUserId)
+	if selectedUserId == nil then return nil, nil, reason or "ThreatSelectionFailed" end
+	return selectedUserId, THREAT_ROLE_BY_MAP[mapId], nil
+end
+
 function RoleService:AssignRoles(players: any, mapId: string, matchId: string, waitingSinceByUserId: any?)
 	if self._destroyed then return false, nil, "ServiceUnavailable" end
 	if typeof(players) ~= "table" or typeof(matchId) ~= "string" or matchId == "" then
