@@ -1,4 +1,4 @@
-# AFTERLIFE — ShelterService API Contract
+# Ruined Season — ShelterService API Contract
 
 **Module:** ShelterService.lua  
 **System:** Survivor Gameplay / Match Gameplay  
