@@ -140,4 +140,4 @@ Add a practical layer of recognizable, reusable assets that make the two environ
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 003]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 004]]
 - [[Products/Ruined Season Visual and Audio Product Specifications]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
