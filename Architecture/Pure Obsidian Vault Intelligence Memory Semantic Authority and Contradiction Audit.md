@@ -121,7 +121,7 @@ All edits preserve the original source observations and historical material.
 - [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]] — filing, preservation and lifecycle rules.
 - [[Research/2026-12-26 Ruined Season Ordered Continuation Checkpoint and Design Backlog]] — dated source/Vault checkpoint.
 - [[Development Intelligence/2026-12-26 Pure Obsidian Vault Intelligence Memory Vault Index Coverage and Integrity Audit]] — structural integrity evidence and limitations.
-- [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — Project 001 architecture precedence and supersession.
+- [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]] — Project 001 architecture precedence and supersession.
 - [[Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register]] — committed-source to contract traceability.
 - [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] — 59 pending owner decisions.
 - [[Research/00 - Research Authority and Evidence Map]] — research evidence hierarchy.
