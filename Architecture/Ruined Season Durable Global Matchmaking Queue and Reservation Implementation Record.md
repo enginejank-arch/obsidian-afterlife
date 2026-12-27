@@ -2,70 +2,130 @@
 
 **Date:** 2026-12-27  
 **Canonical authority:** Obsidian vault  
-**Implementation branch:** `codex/rs-durable-matchmaking-queue-v1`  
-**Status:** Partial source implementation; not integrated or runtime-verified.
+**Implementation branch:** `codex/rs-durable-matchmaking-queue-v4`  
+**Status:** Integrated queue-to-transfer source implementation; automated static/build verification pending; Roblox runtime verification not yet performed.
 
-## Scope
+## Approved operating constraints
 
-This implementation wave begins the approved global queue and reservation protocol. It does not claim that global matchmaking is operational.
+- Social Waiting Room lobbies hold 1–24 players.
+- A match contains 2–12 players, exactly one human Threat Controller and at least one Survivor.
+- The worker aims for 12 players, launches a full roster immediately, and permits an underfilled roster only after the 30-second fill window.
+- Parties are selected in full or deferred in full. A party is never split to fill capacity.
+- Matchmaking is map-scoped. Current source queue IDs are `ForgottenValley` and `HollowForest`, matching the existing MapVoteService and RoleService allowlists. Do not silently treat the remaining three V1 map pairs as runtime-ready.
 
-The canonical module is `Source Code/src/server/Services/MatchmakingQueueRepository.lua`. It uses one authoritative DataStore record per queue key and delegates roster packing to `MatchmakingPolicy`.
+## Source implementation
 
-## Implemented in source
+### Durable authority — `MatchmakingQueueRepository.lua`
 
-- Durable party-ticket enqueue and cancellation through DataStore `UpdateAsync`.
-- Stable ticket identity, party revision, member snapshot and source-server identity.
-- Duplicate-user exclusion across queued tickets and non-terminal reservations.
-- Whole-party roster selection through the existing deterministic 12-player packing policy.
-- Worker lease ownership with a monotonically increasing fencing token.
-- Lease renewal and stale-worker rejection.
-- Atomic reservation commit against the current queue revision/state, including the selected ticket set.
-- Frozen roster entries containing user, join order, party, ticket and role identity.
-- Fail-closed role validation: exactly one `Threat`, at least one `Survivor`, and a non-empty threat subtype.
-- Per-source-server durable dispatch outbox entries, rather than assuming one lobby server owns every player.
-- Dispatch attempt IDs, worker fencing, lease expiry, source-server acknowledgement and stale-attempt rejection.
-- Reservation rollback that restores complete party tickets only when no source dispatch has been acknowledged.
-- Idempotent acknowledgement for the same transfer ID.
+- DataStore-backed whole-party ticket enqueue/cancel with duplicate-user exclusion.
+- Queue worker leases with monotonically increasing fencing tokens.
+- Atomic roster reservation against the current queue state and existing deterministic party-packing policy.
+- Frozen roster entries carry UserId, JoinOrder, JoinedAt, PartyId, TicketId, Role and ThreatRole.
+- Exactly one Threat and at least one Survivor are required before reservation commit.
+- Immutable reserved-server destination binding; once set, the destination cannot be replaced.
+- Durable per-source-server outbox entries for every selected party.
+- Arrival ledger keyed by user ID; each arrival must match reservation, MatchId, reserved server identity, ticket and source server.
+- A party outbox is completed only when every member of that ticket has been durably admitted. The reservation reaches Arrived only when the full frozen roster is admitted.
+- Rollback remains limited to pre-dispatch Reserved records. A reservation with a destination is not silently rolled back or requeued.
 
-The queue record is authoritative. MessagingService/MemoryStore notifications, when added, must remain wake-up/acceleration layers; they cannot replace durable ticket, lease, reservation or outbox state.
+### Queue admission — `MatchmakingQueueAdmissionService.lua`
 
-## Important integration boundary
+- WaitingRoom StartLobby locks the social-lobby roster and creates an idempotent ticket using the server start token as stable ticket identity.
+- The map selection chooses the map-specific queue.
+- Ticket records retain party revision, source JobId, exact member IDs/join timestamps and the original start token.
+- Cancellation first removes the still-queued ticket, then revision-checks the lobby unlock. A reserved/dispatched ticket cannot be cancelled as if it were still queued.
 
-The repository is not yet connected to a running queue worker or the live transfer pipeline. The following work remains:
+### Worker — `MatchmakingQueueWorker.lua`
 
-1. Implement and bootstrap the queue worker, including lease renewal, periodic polling fallback and MessagingService wake-ups.
-2. Implement the source-server dispatch subscriber. It must validate the current outbox attempt, verify that every referenced player is still in the exact source server, and acknowledge only after a durable transfer handoff.
-3. Add a MatchBackend/MatchCoordinator queue-reservation path that can create one match identity and reserved destination for a roster distributed across multiple source servers. The current `LaunchTransfer` path expects the complete roster to be present in one server and cannot be reused unchanged.
-4. Carry the immutable role assignments and frozen roster through transfer data and durable MatchBackend records, then validate them in MatchArrivalService. Arrival must not trust client-provided roles.
-5. Add restart recovery for expired worker and dispatch leases, unknown transfer outcomes, partially dispatched rosters and reservations whose source servers no longer exist.
-6. Integrate queue entry/cancellation with WaitingRoomServer and the social-lobby/party lifecycle without transferring all 24 social-lobby members as one match.
-7. Add map/pillar compatibility, role preferences/eligibility, party updates and a deterministic queue cohort-generation policy.
-8. Define reservation/outbox archival and retention. No data is silently deleted by this implementation.
+- Every Waiting Room server runs a polling worker; the DataStore lease/fence chooses the current owner.
+- Full rosters launch immediately; underfilled rosters wait for the approved fill window.
+- RoleService selects the human Threat using RoleHistoryStore compare-and-commit fairness; the remaining roster is assigned Survivor.
+- The deterministic reservation identity allows the same role-selection operation to be retried after a worker crash.
+- The worker commits the frozen reservation, binds one generated ReservedServerId, claims per-party outbox entries and publishes wake-up messages to each source JobId topic.
+- MessagingService is not the queue authority. The durable outbox and periodic polling remain authoritative recovery mechanisms.
+- A crash after reservation commit but before destination binding is recovered by scanning Reserved records and attaching a destination under the current worker fence.
 
-## Safety constraints
+### Source-server dispatch — `MatchmakingQueueDispatchService.lua`
 
-- The social hub remains 1–24 players; a match remains 2–12 players.
-- One match requires exactly one human Threat Controller and at least one Survivor.
-- Parties are selected whole or deferred whole.
-- Full rosters may be selected immediately; underfilled rosters require the approved 30-second fill-window expiry.
-- A stale worker cannot mutate a reservation after losing its lease fence.
-- A source dispatch acknowledgement must match the exact source server and dispatch attempt.
-- Once any source dispatch has been acknowledged, the reservation cannot be rolled back and its tickets cannot be requeued automatically. It requires transfer recovery.
-- DataStore errors return pending/unavailable outcomes; they are not treated as proof that an operation did not commit.
+- Each source server subscribes to its own dispatch and completion topics.
+- A dispatch must match the durable outbox attempt and source JobId.
+- Before teleport, the service verifies the exact private lobby start token and the remaining source-party roster. It marks the lobby Transferring before PlayerRemoving can invalidate the start.
+- The entire not-yet-arrived portion of a party is teleported together using the same immutable ReservedServerId. Already-arrived members are excluded from retry; members still in transit remain part of the frozen party and are not replaced.
+- TeleportAsync returning is not treated as successful arrival and does not acknowledge the outbox. A later worker pass republishes expired dispatch attempts.
+- Once MatchPlace confirms every member of a party, it publishes a completion wake-up to the source server, which closes the lobby.
 
-## Bounded storage guardrails
+### MatchPlace admission — `MatchArrivalService.lua` and `MatchPlaceBootstrap.server.lua`
 
-The first implementation uses conservative per-queue limits: 128 queued tickets, 32 retained reservation records and 64 dispatch outbox records. Hitting a limit fails closed. These are storage guardrails, not approved product limits or a final scale design. A retention/archive design and load testing are required before production traffic.
+- MatchPlace constructs the same queue repository against the shared DataStore.
+- Arrival still validates source PlaceId and GameId.
+- Queue TeleportData is only a lookup hint. The durable repository verifies MatchId, ReservationId, QueueId, exact frozen UserId/TicketId membership, source JobId and actual game.PrivateServerId.
+- Role, ThreatRole, MapId, JoinedAt and JoinOrder are applied from the durable frozen record, not client data.
+- Per-party outbox completion occurs only after all party members arrive; full-roster completion is emitted only after every frozen member arrives.
 
-## Verification status
+## Files changed in this wave
 
-- Source files and test harness were committed to the canonical vault branch and synchronized to the derived runtime repository branch.
-- The test project JSON was updated to include the repository contract test.
-- The repository contract test covers idempotent ticket enqueue, duplicate-user rejection, worker fencing, 12-player frozen-roster role validation, per-source-server outbox creation, exact-attempt acknowledgement, and whole-party rollback/idempotency.
-- JSON project mapping validation and static source review are still required after the final sync.
-- The Luau test harness has **not** been executed in Roblox Studio or an equivalent Roblox runtime. No passing runtime test result is claimed.
-- No live MessagingService, DataStore contention, cross-server teleport, reserved-server arrival or crash-recovery test has been run.
+Runtime:
+- `src/server/Services/MatchmakingQueueRepository.lua`
+- `src/server/Services/MatchmakingQueueWorker.lua`
+- `src/server/Services/MatchmakingQueueAdmissionService.lua`
+- `src/server/Services/MatchmakingQueueDispatchService.lua`
+- `src/server/Services/MatchmakingQueueRepository.lua`
+- `src/server/Services/MatchArrivalService.lua`
+- `src/server/Services/RoleService.lua`
+- `src/server/Services/LobbyService.lua`
+- `src/server/Services/WaitingRoomServer.lua`
+- `src/server/Services/MultiplayerConfig.lua`
+- `src/server/WaitingRoomBootstrap.server.lua`
+- `src/match/MatchPlaceBootstrap.server.lua`
 
-## Next implementation gate
+Tests/build:
+- `tests/MatchmakingQueueRepositoryTest.server.lua`
+- `tests/MatchmakingQueueWorkerTest.server.lua`
+- `tests/MatchmakingQueueDispatchServiceTest.server.lua`
+- `test.project.json`
+- `.github/workflows/ruined-season-matchmaking.yml`
 
-Do not mark global matchmaking complete until the queue worker, source-server dispatch subscriber, MatchBackend/MatchCoordinator integration, MatchArrivalService validation and restart recovery are implemented and verified together. The next source change should introduce the worker/dispatch orchestration against this repository contract, then adapt transfer ownership for distributed source servers.
+## Recovery semantics
+
+| Failure point | Recovery behavior |
+|---|---|
+| Worker crashes before reservation commit | Lease expires; next worker takes a higher fence and retries |
+| Worker crashes after reservation commit, before destination binding | Next worker finds Reserved record and binds a destination |
+| Worker crashes after destination binding | Destination remains immutable; next worker processes durable pending outbox |
+| MessagingService publish fails | Outbox remains Dispatching until lease expiry; worker republishes |
+| Source server receives duplicate/stale message | Exact current outbox attempt is required; stale messages are ignored |
+| TeleportAsync errors or some players fail | No outbox acknowledgement; worker retries same reserved destination after dispatch lease expiry |
+| Some party members have arrived | Arrival ledger excludes them; only remaining party members are sent together |
+| Source server dies | Durable reservation/outbox remain; source-party reconstitution or rejoin recovery remains an explicit follow-up, not an automatic shrink |
+| MatchPlace DataStore read/write fails | Admission returns Pending and retries; no unverified player enters gameplay |
+| Duplicate arrival | Durable arrival write is idempotent; completed party acknowledgement is replay-safe |
+
+## Automated and runtime verification
+
+A GitHub Actions workflow was added to:
+1. Compile every runtime and test Luau file with the official Luau compiler.
+2. Build the Waiting Room `default.project.json`.
+3. Build the MatchPlace `match.project.json`.
+4. Build the isolated `test.project.json`.
+
+Contract test scripts are registered for repository arrivals/destination immutability, worker role/reservation/outbox behavior and whole-party source dispatch.
+
+**Verification is not yet claimed:** the workflow must complete successfully; the test scripts must execute in Roblox Studio or an equivalent Roblox runtime; and live DataStore, MessagingService, TeleportService, multi-server arrival, partial-transfer and crash-recovery tests remain mandatory. A green compile/build workflow is static/build evidence, not proof of live service behavior.
+
+## Remaining integration gates
+
+1. Run and repair the GitHub Actions compile/build workflow.
+2. Execute the repository, worker and dispatch contract tests in Roblox runtime.
+3. Run multi-server tests with live DataStore, MessagingService and TeleportService, including duplicate messages, publish outage, TeleportInitFailed, partial arrival, source server shutdown and worker takeover.
+4. Compose a durable MatchPlace RosterCompleted consumer and complete profile-readiness/gameplay startup graph. The current MatchPlace bootstrap still does not initialize MatchRuntimeService, MatchService, MapLoader, ObjectiveService or full gameplay services.
+5. Add source-server restart recovery/reconstitution for parties whose original lobby server no longer exists; never split or silently shrink those parties.
+6. Extend queue IDs and threat-role mappings to all five approved V1 map/threat pairs only when their runtime map manifests and controllers are ready.
+7. Define queue record/outbox archival, retention and capacity through load tests before production traffic.
+
+## Scale guardrails
+
+The initial implementation retains 128 tickets, 32 reservations and 64 outbox entries per map queue. Reaching a limit fails closed. These are defensive prototype limits, not approved product limits or final production scale/retention settings.
+
+## Completion rule
+
+Do not mark global matchmaking or issue #95 complete until source admission, worker fencing, reservation recovery, per-party dispatch, MatchPlace arrival, restart recovery and the runtime tests work together. Do not mark issue #96 complete until the complete MatchPlace gameplay composition and 1v1/12-player end-to-end tests also pass.
