@@ -441,3 +441,8 @@ Eight current research authority/navigation documents passed 149 wiki-link path 
 ## Wave 30 — product and production navigation validation — 27 December 2026
 
 Eight current Art/Product/Production authority pages passed 145 wiki-link checks: 140 exact canonical paths, 5 unique-basename resolutions, zero unresolved/ambiguous targets. Asset binaries, rights, approvals, imports and runtime integration remain separate unverified gates.
+
+
+## Wave 31 — source/API navigation validation — 27 December 2026
+
+Eight source/API/traceability authority documents passed 79 wiki-link checks: 78 exact canonical paths, one unique-basename resolution, zero unresolved/ambiguous targets. Static navigation does not establish code syntax, behavior, integration or release readiness.
