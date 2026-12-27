@@ -188,11 +188,11 @@ A third-party estimate of visits, CCU or average session duration is not a subst
 ## Related vault notes
 
 - [[Retention Data Dictionary and Instrumentation Blueprint]]
-- [[2026-12-26 Player Retention Data and Ruined Season Instrumentation Plan]]
+- [[Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]]
 - [[2019-2026 Roblox Retention Benchmarks and Ruined Season Measurement]]
 - [[Player Retention Intelligence - Metrics and Playbook]]
 - [[2026-12-26 Cross-Platform Trend Deep Research - 2019 to 2026]]
-- [[Ruined Season - Unified Knowledge Map]]
+- [[Development Intelligence/Portfolio Knowledge Map]]
 
 
 ## Published benchmark reference points (use cautiously)
