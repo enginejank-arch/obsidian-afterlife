@@ -1,4 +1,4 @@
-# AFTERLIFE — CombatService and SurvivorStateService API Contract
+# Ruined Season — CombatService and SurvivorStateService API Contract
 
 **Version:** 0.1  
 **Status:** Proposed architecture contract — implementation pending  
