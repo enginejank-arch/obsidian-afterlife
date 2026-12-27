@@ -10,7 +10,7 @@
 - MatchService owns match phase and final winner.
 - RoleService owns role assignment.
 - CombatService owns health, damage, downed state, revive progress, status effects and combat resolution.
-- SurvivorStateService owns roster-scoped participation state: Active, Downed, Revived, Escaped, Eliminated, Disconnected and ReconnectPending.
+- SurvivorStateService owns roster-scoped participation state: Active, Escaped, Eliminated, Disconnected and ReconnectPending. Downed/Revived are optional/unapproved extensions under OD-024/042.
 - ThreatService requests approved threat effects; it does not directly mutate health or declare eliminations.
 - Map hazard adapters request environmental damage through CombatService.
 - ObjectiveService owns objective graph/progress, not player health or individual escape outcome.
@@ -133,7 +133,7 @@ Every event includes MatchId, UserId(s), EffectId/OperationId, state revision, p
 
 ## 10. Status and future ideas
 
-No CombatService or SurvivorStateService source modules are currently present. The exact numeric balance, downed/revive policy, escape threshold and reconnect policy remain pending.
+No CombatService or SurvivorStateService source modules are currently present. OD-020–OD-024/042 approve high-level escape/disconnect/rejoin boundaries and defer downed/revive; exact team threshold, deadlines, numeric combat balance and implementation remain unspecified.
 
 Future ideas:
 - Distinct rescue contribution and revive assist recap.
@@ -159,7 +159,7 @@ CombatService exact mutation tuples:
 
 SurvivorStateService mutations use status, participantSnapshotOrNil, reason. GetOutcomeSnapshot returns one canonical roster-revisioned participant snapshot with sorted participant states and derived escaped/active/downed/eliminated/disconnected counts. MatchService must not maintain a second mutable ActiveSurvivorCount.
 
-Downed/revive is an explicit feature policy. If disabled, lethal damage transitions directly to Eliminated. No numeric combat values are approved.
+OD-024/042 defer downed/revive as optional/unapproved until a complete state machine is designed. Until then, lethal damage transitions directly to Eliminated and downed/revive UI remains hidden/disabled. No numeric combat values are approved.
 
 
 ---
@@ -181,7 +181,7 @@ AtLeastOneEscaped is provisional, but the first escape does not rewrite other pa
 
 Source Research/90 refines ApplyDamage into ApplyEffect(matchId, targetPlayer, effectEnvelope) -> status, combatSnapshotOrNil, reason. Damage values resolve from server-owned EffectDefinitionId/version; no client-supplied amount. Stable EffectId + canonical fingerprint provides idempotency.
 
-CombatService owns health/damage/status/downed/revive and character effects. SurvivorStateService owns canonical participant states/revisions. A lethal effect records once and requests MarkDowned/MarkEliminated with the same EffectId; Pending state transition is reconciled without reapplying damage. MatchService reads canonical roster snapshot and does not maintain a duplicate ActiveSurvivorCount.
+CombatService owns health/damage/status and character effects. Downed/revive remains optional/unapproved under OD-024/042. SurvivorStateService owns canonical participant states/revisions; downed/revive transitions are not required for V1. A lethal effect records once and requests MarkDowned/MarkEliminated with the same EffectId; Pending state transition is reconciled without reapplying damage. MatchService reads canonical roster snapshot and does not maintain a duplicate ActiveSurvivorCount.
 
 OD-024/042 keep downed/revive optional and unapproved until a complete combat/revive state machine is designed; the downed/revive UI remains hidden/disabled. This is not a V1 implementation requirement. Numeric values remain unspecified.
 
@@ -196,7 +196,7 @@ OD-024/042 keep downed/revive optional and unapproved until a complete combat/re
 - CombatService.GetEffectStatus(matchId, effectId) -> status, originalEffectResultOrNil, reason.
 - BeginRevive/CommitRevive/CancelRevive use status, safeSnapshotOrNil, reason; server-generated ReviveOperationId is in the snapshot.
 - SurvivorStateService participant reads return Found/NotFound/Pending/Unavailable, safeSnapshotOrNil, reason.
-- SurvivorStateService mutations (MarkDowned/MarkEliminated/MarkRevived/MarkEscaped/MarkDisconnected/ReconcileRejoin) return status, participantSnapshotOrNil, reason.
+- SurvivorStateService V1 mutations (MarkEliminated/MarkEscaped/MarkDisconnected/ReconcileRejoin) return status, participantSnapshotOrNil, reason. MarkDowned/MarkRevived are optional extensions only after OD-024 state-machine design is completed.
 
 EffectId/ReviveOperationId and canonical payload fingerprints provide idempotency. Same ID/different payload returns Conflict. ParticipantRevision increments once per committed transition. Escaped/Eliminated are terminal. Under OD-020/021 a disconnected Survivor remains Pending rather than automatically Escaped/Eliminated; OD-022 defines Threat Controller grace/pause then forfeit without AI replacement; OD-023 permits only fresh server-verified Survivor MatchReconnect under a valid profile lease. Downed/revive transitions remain deferred under OD-024/042.
 
