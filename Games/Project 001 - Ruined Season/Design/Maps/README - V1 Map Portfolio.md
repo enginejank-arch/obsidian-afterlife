@@ -164,7 +164,7 @@ The shared social hub's player experience, environment and five-destination pres
 
 ## 12. Runtime source implementation update — increment 01
 
-The canonical vault/source working branch is [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation) at `d044ef0be5f567748b12213497f099f4bdb1e056`.
+The canonical vault/source working branch is [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation) with source implementation snapshot `d044ef0be5f567748b12213497f099f4bdb1e056`.
 
 The source now has a shared five-map registry, five proposed objective/region data manifests, 21 proposed threat ability/counterplay definitions, and five-map validation across lobby policy/service, voting, match, objective and role services. MapLoader now distinguishes embodied hunters from environment-only disaster controllers and validates all named spawn/start/anchor, protected-volume, hazard-region and extraction markers. MatchService freezes map context/version pins; ObjectiveService checks the authored objective graph against the versioned manifest and preserves the 1-player solo requirement. It requires runtime-ready manifest version pins and fails closed while any required value remains TBD.
 
