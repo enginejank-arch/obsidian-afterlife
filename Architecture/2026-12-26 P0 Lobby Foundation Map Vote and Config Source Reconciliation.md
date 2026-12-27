@@ -170,3 +170,14 @@ P0-A/P0-B/P0-E reconciliations supersede any assumption that fixed retry counts/
 - [ ] Verification separately authorized.
 
 No source files, tests or runtime state were modified.
+
+
+---
+
+## Owner-approved map roster and minimum start amendment — 2026-12-27
+
+OD-063 approves a five-map V1 content roster across two survival pillars. OD-064 requires every map to support one Survivor + one human controller as the minimum match start.
+
+This source audit's MIN_PLAYERS=8, PREFERRED_PLAYERS=10, MAX_PLAYERS=12, THREAT_COUNT=1, fixed map vote allowlist and LobbyService CanStart minimum are observations of the legacy implementation, not compliant V1 policy. The owner-approved minimum now supersedes the old minimum population requirement. Source changes are required across LobbyPolicy, LobbyService, MultiplayerConfig, MapVoteService, MatchService, RoleService, MatchRuntimeService, MapLoader and ObjectiveService before 1v1 support can be claimed.
+
+The five-map scope and solo validation plan are linked in [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]]. OD-060 remains pending for larger population limits and ratios.
