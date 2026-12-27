@@ -26,7 +26,7 @@ The bootstrap has one cleanup callback that destroys owned services in reverse c
 Current source:
 - MIN_PLAYERS=8, PREFERRED_PLAYERS=10, MAX_PLAYERS=12, THREAT_COUNT=1.
 
-These are observed committed source values, not owner-approved match requirements. The 8–12 capacity bounds and one-threat model remain pending under OD-060; do not promote the current constants into canonical gameplay policy without owner approval.
+These are observed committed source values, not owner-approved match requirements. At this audit snapshot OD-060 had not yet been approved; the later 27 December OD-060 approval supersedes that status and requires a 1+1 start floor plus scale-up. The 8–12 capacity bounds and one-threat model remain legacy source values, not approved limits.
 - ValidateCapacity enforces 8–12.
 - ValidatePrivacy allows Public/Private.
 - ValidateLobby checks state, revision, membership, host, readiness fields and empty-lobby semantics.
