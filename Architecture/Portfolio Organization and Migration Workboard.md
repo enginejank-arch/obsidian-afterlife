@@ -208,3 +208,11 @@ Latest inspected main head before this workboard update: a29c5db0b5eed3d95713726
 - New research: [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
 - Next semantic document wave: 251 non-Research substantive root notes (348 root substantive Markdown notes less 97 Research notes), plus separate alias/snapshot dispositions for nine root-level underscore files.
 - Source restoration remains complete for the 57 code + three JSON baseline files; Luau lint, automated tests, Studio and runtime integration are not yet verified.
+
+
+## Wave 13 — Current research identity migration and validation (2026-12-26)
+
+- Renamed the current-facing eight-year trend synthesis to [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]].
+- Preserved its former AFTERLIFE filename as a compatibility stub; its pre-rename content remains in Git history.
+- Added SA-039 and R-097; the Research folder now has 98 Markdown paths: 97 substantive notes and one compatibility stub.
+- Revalidated the research navigation batch: 12 pages / 193 wiki links / zero unresolved targets. Together with the first core-page batch, 23 core pages / 419 links / zero unresolved targets. These are targeted checks only.
