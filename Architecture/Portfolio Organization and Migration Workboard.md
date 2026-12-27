@@ -1477,3 +1477,16 @@ A fresh recursive tree check on `main` verified commit tree `f29221fd1e958dcabcc
 Independent wikilink checks against the current root tree: Ruined Season Deep Research Navigation **37/37 resolved**; Ruined Season Research Index **13/13 resolved**; portfolio-wide Deep Research Navigation **48/48 resolved**. The restored project navigation remains separate from the portfolio-wide Development Intelligence route. No nested historical source was deleted.
 
 This closes the root/nested pair classification and the three checked navigation routes only. It does **not** close the full vault audit: repository-wide wikilink/Markdown/embedded-asset resolution, metadata and asset provenance, reusable-system transferability, owner-decision/V1 blocker refresh, and local Obsidian sync/native-state verification remain open. GitHub cannot reveal local-only vault files, ignored attachments, canvases, plugin state or `.obsidian` settings. The Obsidian vault remains the single source of truth; GitHub is a derived synchronization/version-control surface.
+
+
+## Current continuation update — 27 December 2026
+
+### Authority and governance refresh
+- Project 001 owner register now contains OD-001–OD-060: **60 Pending / 0 Approved / 0 Rejected**. OD-060 tracks match size, participant/team structure, role distribution and player-controlled threat count without selecting a format.
+- The V1 Release Readiness Gate, Portfolio Dashboard summary and Transferability lesson were refreshed to reflect OD-060. Historical audit snapshots retain their original dated counts.
+- The current official title is **Ruined Season**, confirmed by the owner-directed naming policy and accepted DI-DEC-0002. The accessible Library's “Ruin Season” brief/decision/index files are older partial snapshots and do not supersede current canonical authority.
+- The only tracked Art Direction Bible explicitly marked approved is the historical AFTERLIFE v1.0 document. No current Ruined Season reissue/adoption/approval record was located. Current art direction remains an owner approval gap; see SA-076.
+- Seven current-facing art/research/product documents plus the Art index were qualified to treat the legacy Bible as historical reference only. No art direction was approved by this audit.
+
+### Remaining gates
+The full 564-Markdown canonical-root content/metadata/link/embed audit remains open. Local Obsidian configuration, plugin state, canvases, ignored/untracked attachments and direct sync status remain unverified. No runtime code, test pipeline, Studio execution, playtest, publishing or deployment was performed. No independent agents were deployed; the work used bounded review lanes with a single canonical writer.
