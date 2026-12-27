@@ -75,3 +75,9 @@ For future broad organization prompts, use the [[Architecture/Portfolio Organiza
 - [[Development Intelligence/2026-12-26 Pure Obsidian Vault Intelligence Memory Vault Index Coverage and Integrity Audit]] — dated inventory and link/index evidence.
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit Continuation 2026-12-27]] — latest static research continuation; not runtime evidence.
 - [[Development Intelligence/Deep Research - Ruined Season Five-Map V1 Scope Expansion 2026-12-27]] — Project 001 five-map design synthesis and transferable lessons; proposals remain untested.
+
+
+## Current expansion and organization records
+- [[Development Intelligence/Future Game Design and Production Blueprint]] — reusable concept-to-release framework for every future project; adoption remains project-specific.
+- [[Games/Project 001 - Ruined Season/Design/Experience Loop, Match Rhythm and Replayability Proposal]] — proposed experience/match design expansion; no owner decisions changed.
+- [[Architecture/2026-12-27 Vault Organization Continuation and Current Main Snapshot]] — current main inventory and remaining organization gates.
