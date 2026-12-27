@@ -1,0 +1,196 @@
+# Deep Research Continuation — Ruined Season Project Audit
+
+**Review date:** 2026-12-27 (UTC)  
+**Project:** Project 001 — Ruined Season  
+**Authority:** Obsidian vault is the single source of truth.  
+**Repository role:** `enginejank-arch/obsidian-afterlife` / `main` is the designated vault synchronization/version-control surface, not a competing authority.  
+**Review type:** Parallel, static/documentary research and source-to-contract reconciliation.  
+**Execution boundary:** No game source was edited or executed. No tests, Roblox Studio sessions, live experience inspection, playtests, publishing, monetization changes or deployment were performed.
+
+## 1. Executive assessment
+
+Ruined Season has a substantial body of design, architecture, research, contracts, prototype code and production planning. It does **not** have a verified functional, operational or monetized V1.
+
+The strongest product concept is two asymmetric survival-horror modes sharing a multiplayer foundation:
+
+- **The Forgotten Valley:** survivors contend with a player-controlled environmental-disaster threat, initially framed around storm/flood pressure. The candidate survivor loop combines resource collection, infrastructure repair, defenses/shelter and evacuation objectives.
+- **The Hollow Forest:** survivors contend with a player-controlled creature, the Warden. The candidate loop combines exploration, material/equipment collection, shelter protection and escape objectives.
+
+This is a promising differentiation hypothesis, not a validated advantage. The Roblox 1-vs-all horror category already exists. Player count, team composition, threat count, exact win conditions, objective graphs, timing, balance and other material policies remain owner decisions. The current owner register has **62 Pending / 0 Approved / 0 Rejected**.
+
+The immediate project risk is not a lack of ideas. It is the gap between the breadth of the proposed experience and the currently integrated runtime: profile persistence, transfer ownership, MatchPlace composition, durable outcomes/rewards, trusted interactions, gameplay transactions, map content, production client/shared code and release verification remain incomplete.
+
+## 2. Authority, identity and evidence boundary
+
+The current root-level vault records identify the game as **Ruined Season**; **Afterlife** is retained for historical provenance and compatibility identifiers. The owner-directed naming policy states that GitHub is a synchronization/version-control channel and that canonical executable source belongs inside the game's Obsidian vault Source Code folder.
+
+The accessible ChatGPT Library subset remains incomplete and exposes older records using “Ruin Season”. Workboard finding SA-083 correctly warns that the Library subset is not a full live-vault export and cannot certify local-only Obsidian state. Accordingly:
+
+- Use the current root-level vault authority records as the working synchronized representation.
+- Do not let the older partial Library copy overrule the vault.
+- Do not claim that this repository inspection proves local `.obsidian` settings, plugins, canvases, ignored/untracked files, attachments or sync exclusions were inspected.
+- Preserve historical paths, compatibility stubs, source hashes and old records until an explicit disposition exists.
+
+Key authorities:
+- [[00 - Vault Home]]
+- [[Development Intelligence/Official Project Rename and Development Intelligence Policy]]
+- [[Games/Project 001 - Ruined Season/README - Project 001]]
+- [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
+- [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]]
+
+## 3. Owner-decision and release status
+
+The current consolidated owner register records OD-001 through OD-062 as pending. No recommendation in a design or research document activates a policy until the owner approves it.
+
+High-impact pending groups include:
+
+1. Match size, participant/team structure and player-controlled threat count (OD-060). Historical 5–9 and 8–12 / one-threat designs are competing proposals; neither is approved.
+2. Art-direction authority for Ruined Season (OD-061). The historical AFTERLIFE v1.0 Art Direction Bible is not automatically current Ruined Season approval.
+3. Scope and ownership of the mixed reusable/game-specific material surface/damage-state library (OD-062).
+4. Profile lease fencing, persistence ordering, migration compatibility, durable transfer/result/reward/return ownership and shutdown.
+5. Disconnect, rejoin, individual escape, AI fallback, downed/revive and outcome policy.
+6. Map objective structure, item/resource/buildable identity, numerical balance, catalog versioning and map asset budgets.
+7. Device support, accessibility defaults, client protocol, layout and communication.
+8. Monetization scope, receipt ownership, product IDs/prices/grants, analytics/privacy/retention, operations, release and playtest authorization.
+
+The current V1 gate document states that V1 is not functional, operational or monetized. Human playtesting is blocked until G1–G8 are complete, required verification is recorded under separate authorization, and the owner explicitly opens G9.
+
+## 4. Product and design findings
+
+### 4.1 Shared match arc
+
+The documented candidate flow is:
+
+Waiting Room → lobby → map vote → roster/readiness lock → reserved MatchPlace transfer → destination admission → role/map setup → preparation → active match → escalation/final objective → immutable result → reward/return → rematch or hub.
+
+This flow is a useful system map, not proof that the experience currently runs end-to-end.
+
+### 4.2 Mode-specific differentiation
+
+The two-mode structure should be tested as two distinct player promises, not treated as two cosmetic map skins.
+
+- Forgotten Valley's threat is environmental and systemic. Its counterplay should be legible through warnings, route choice, shelter, infrastructure and objective timing.
+- Hollow Forest's threat is embodied and tactical. Its counterplay should be legible through sensory limits, pursuit, traps, concealment, routes and escape decisions.
+
+The candidate DisasterController and Warden ability catalogs require bounded effects, readable telegraphs, response windows, recovery states and equivalent accessibility information. No ability kit, numeric range, cooldown, damage or resource budget is approved.
+
+### 4.3 Scope and vertical-slice recommendation
+
+Do not expand both maps, a large ability catalog, persistent housing, day/night, Blackout, progression and monetization simultaneously. The project should first prove one complete, small match loop with one map, a finite objective graph, one resource/crafting/shelter transaction chain, one threat kit, one escape/result path and accessible client feedback. Then validate whether the second mode reuses the foundation without erasing its distinct threat fantasy.
+
+This is a sequencing recommendation, not an owner-approved scope reduction.
+
+## 5. Static runtime and architecture findings
+
+The vault source inventory records **21 runtime Lua/Luau files** (19 service modules and two place bootstraps), **36 prototype modules** (28 audio and eight UI), plus three JSON project/catalog files and support documentation. The Import Manifest records matching original-import and current-vault hashes for 57/57 Lua/Luau files and 3/3 JSON files. Hash integrity establishes source preservation, not runtime correctness.
+
+The current source/contract review identifies the following high-impact gaps:
+
+| Area | Static source fact | Project consequence |
+|---|---|---|
+| MatchPlace composition | `MatchPlaceBootstrap.server.lua` starts backend, profile, admission and monetization services, but does not construct/start the complete gameplay graph or `MatchRuntimeService`. | Roster admission does not prove a playable match starts. Consumer/startup ordering and bounded failure handling remain incomplete. |
+| Profile persistence | `PlayerDataService.lua` persists JobId + expiry, not a unique durable per-acquisition LeaseToken/LeaseGeneration; no per-UserId FIFO spans writes/retries/cache/release. | Stale same-server ownership, unordered retries, uncertain writes and release/shutdown recovery remain critical design risks. |
+| Durable transfer | `MatchBackend.lua` directly owns `AFTERLIFE_MatchTransfers_v1` and `L_<LobbyId>` records; the proposed `MatchRecordRepository` single-writer module is absent. | The source/contract ownership split and transfer-attempt identity require an owner-approved compatibility-safe migration. Do not introduce a second writer or blindly rename persistent keys. |
+| Vote lifecycle | `MapVoteService` and its delayed finalizer are keyed by LobbyId without VoteId/VoteRevision. | A delayed callback from an earlier vote can finalize a replacement vote for the same lobby (SA-086). This is a static source finding, not a runtime reproduction. |
+| Results and rewards | `RewardService` consumes a mutable match snapshot and requires an active profile session; RewardPolicy and durable immutable-result/grant/return records are not composed. | A disconnect or transient profile failure can strand results/rewards; result persistence, grant fingerprints, retry/acknowledgment and departed-player recovery remain incomplete. |
+| Objective trust | `ObjectiveService.UpdateProgress` accepts a progress request but does not itself prove a legitimate world interaction, range/line-of-sight, current map/graph version or match phase. | A trusted server-side interaction adapter is required before client-triggered world actions can safely affect objectives. |
+| Gameplay transactions | InventoryService, ResourceService, CraftingService and ShelterService runtime modules are absent from the reviewed `src/` tree. | Resource claims, item mutations, craft commits, structure placement and compensation remain contract/design work. |
+| Threat/combat/escape | ThreatService, combat/survivor state and complete escape/outcome modules are absent or incomplete. | Core match loop is not implemented as a complete game. |
+| Maps and client | Authored runtime map templates/manifests and production `src/client` / `src/shared` layers are absent in the reviewed baseline. | MapLoader's existence does not provide playable maps; UI prototypes do not provide a production client. |
+| Shutdown | A single ShutdownCoordinator is proposed but absent; bootstraps register independent cleanup paths. | Persistence drain, lease release and durable obligations are not coordinated as one verified lifecycle. |
+| Monetization | Receipt primitives exist; the catalog is intentionally empty and actual product IDs/grants are not approved. | No live monetization or operational purchase flow is established. |
+
+The exact source/contract record remains the [[API Contracts/Ruined Season API Contract Inventory and Reconciliation Ledger]]. The 41 canonical contract/addendum documents have a document-level index; exact method/constructor/caller/tuple/state/retry/failure/source crosswalk work remains open.
+
+### Required dependency order
+
+1. Resolve owner choices governing persistence and transfer migration before schema or source changes.
+2. Specify and authorize the per-user lease-fencing and ordered mutation migration, including mixed-version compatibility and recovery from unknown writes.
+3. Establish one durable transfer writer and stable attempt/arrival identity.
+4. Define the immutable match result and one grant/return ledger authority; retain departed participants until obligations are durable.
+5. Compose the full MatchPlace dependency graph, including pre-start departure handling and one bounded shutdown path.
+6. Add the trusted interaction adapter and atomic inventory transaction boundary.
+7. Build version-pinned map manifests and one complete vertical slice.
+8. Complete the production client/shared layer, accessibility and device/network behavior.
+9. Only then perform separately authorized unit, integration, fault-injection, Studio and multiplayer verification.
+
+## 6. Map, objective and transaction design
+
+The two map graphs remain candidates, not approved final content. The MapLoader contract expects server-authored map templates with survivor spawns, a threat spawn, objective definitions, resource spawns and shelter zones. A future match should pin MapId, MapVersion and ObjectiveGraphVersion so an active match cannot silently change meaning after a content update.
+
+The proposed trusted interaction flow should resolve objective/marker identity from server-owned map context; validate roster, role, phase, target, server-observed distance, line of sight, cooldown and required inventory; use a stable server-generated operation identity; commit any cost through the atomic inventory boundary; and only then publish the result.
+
+The proposed inventory envelope is:
+
+`ApplyInventoryTransaction(player, operationId, expectedRevision, inputs, outputs, sourceService, relatedContext)`
+
+Resource collection, crafting, shelter placement/repair and objective costs should share one transaction owner. An uncertain transaction outcome must be reconciled using the same logical operation identity; it must not be treated as a definitive failure and refunded blindly.
+
+## 7. Market and research assessment
+
+### 7.1 Category and positioning
+
+1-vs-all survival horror is already an established Roblox structure. The current competitor study identifies Forsaken and Violence District as direct structural comparators, and Monster in the Mansion as an announced/previewed adjacent title in the dated research snapshot. Their existence means “one monster versus survivors completing objectives” is not sufficient differentiation.
+
+The strongest candidate distinction is the contrast between an environmental-disaster controller and the Warden, paired with cooperative preparation, resource/shelter decisions, readable counterplay and individual escape. Each is a hypothesis requiring direct player comprehension and fairness testing.
+
+### 7.2 Platform signals are not forecasts
+
+Roblox's 2026 Replay, published 15 December 2026, says horror was the platform's seventh-most-searched query in 2026, up 24% year over year. This supports category visibility, not Ruined Season demand, likely CCU, acquisition cost or revenue. Search windows and platform population denominators must be retained with any reused figure.
+
+GameAnalytics' 2026 report covers 500+ titles with at least 1M monthly active users during August 2025–July 2026. Its median D1/D7/D30 values are 10.3% / 1.6% / 0.5%. This is a selected sample of large, established experiences, not a target or prediction for a new game. Ruined Season has no verified first-party retention cohorts, mode preference, first-session funnel, fairness, completion, rematch, monetization or acquisition measurements.
+
+### 7.3 Research next steps
+
+When an authorized playable build exists, measure the two modes separately: expectation-to-reality match, role/mode comprehension, first meaningful action, threat-readability, objective stalls, counterplay opportunities, escape outcomes, match completion, rematch intent and party continuity. Segment only where sample size and privacy permit by role, mode, device/input, party size, experience level and acquisition source.
+
+Do not use competitor server sizes, platform search rank or large-game retention medians as Ruined Season population or performance requirements.
+
+## 8. Production, art, audio and rights
+
+The current Products authority map records 54 generated-pack documents plus an index, 40 former-path compatibility stubs, 13 animation prototype pack notes and 38 linked SVG concept-source studies. All 38 SVG references are represented once in the reviewed tree. These artifacts are prompts, briefs or editable concepts—not proof of licensed final assets, rigged Roblox animations, uploaded asset IDs or runtime integration.
+
+No tracked license/notice/credits manifest was located in the documented rights surface check (SA-080). This does not prove every asset is unlicensed; it means rights and attribution are not certified. For each production asset, record origin, creator, license/usage rights, source and final binary paths, editability, import ID, runtime consumer, project owner, accessibility equivalent and acceptance evidence.
+
+OD-061 and OD-062 remain pending. Do not adopt the historical AFTERLIFE art Bible or move the mixed-scope material library as if those decisions were approved.
+
+## 9. Fresh external technical checks
+
+The current Roblox Creator Hub guidance independently supports the vault's existing direction:
+
+- DataStore best practices say to process retries in order per key; an older retry can overwrite a newer state. They recommend bounded exponential backoff with jitter for transient errors and explain that a failed response may leave the final write outcome unknown.
+- Roblox's security guidance says all client-triggered state-changing inputs must be validated server-side. ProximityPrompt/ClickDetector activation alone is not proof of valid range or permission.
+- Roblox teleport documentation says teleport data is visible to the client and unencrypted; secure currency, inventory and admission state must be validated from server-side persistence, not trusted from teleport payloads.
+
+Sources (accessed 2026-12-27):
+- https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits
+- https://create.roblox.com/docs/scripting/security/client-server-boundary
+- https://create.roblox.com/docs/scripting/security/security-tactics
+- https://create.roblox.com/docs/projects/teleport
+
+These external sources corroborate engineering constraints; they do not approve a particular Ruined Season design or implementation.
+
+## 10. Current audit disposition
+
+| Workstream | Current evidence / state | Remaining gate |
+|---|---|---|
+| Project identity and authority | Current root vault authorities identify Ruined Season; accessible Library subset remains incomplete (SA-083 visibility boundary). | Verify local Obsidian root/sync and reconcile any local-only canonical records. |
+| Root/nested mirror | 357 path pairs have dispositions; 3 exact raw matches, 354 raw-different, zero unclassified. | Preserve history; do not treat pair classification as semantic completeness. |
+| Owner decisions | OD-001–OD-062: 62 Pending / 0 Approved / 0 Rejected. | Obtain explicit owner approvals; none inferred here. |
+| API/contracts | 41 canonical contracts, 5 compatibility stubs; document-level index is complete. | Complete per-method/constructor/caller/tuple/invariant/retry/source crosswalk. |
+| Research | Research document-level dispositions and targeted source spot-checks exist. | Complete claim-level provenance, freshness, denominator, uniqueness and evidence-grade review. |
+| Products/assets | 54 pack notes and 38 SVG concept files inventoried. | Per-asset source/binary/rights/import/runtime/approval ledger and complete rights/credits review. |
+| Navigation/metadata | Many targeted path checks and corrections exist. | Full root-wide links, anchors, Markdown destinations, embeds, aliases, frontmatter and attachment scan. |
+| Live Obsidian state | Not exposed by the connected Library or Git tree. | Direct local/live inventory of settings, plugins, canvases, ignored files and attachments. |
+| Runtime/release | Static code only; significant P0/P1 gaps remain. | Owner-approved implementation, complete systems, verification ladder and explicit release authority. |
+
+## 11. Execution record and non-actions
+
+This continuation used parallel research lanes across governance/authority, design/competitive positioning, API/source alignment, production/assets and current Roblox platform documentation. It is a documentary audit, not an autonomous-agent deployment.
+
+No source implementation, owner decision, asset approval, policy value, test, playtest, Studio run, publishing, deployment or release status was changed. Historical records, compatibility identifiers and the nested mirror remain preserved.
+
+**Overall status: ACTIVE — PROJECT AUDIT AND V1 READINESS REVIEW NOT COMPLETE.**
+
+Next authoritative route: [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]], with this continuation as the current project research supplement.
