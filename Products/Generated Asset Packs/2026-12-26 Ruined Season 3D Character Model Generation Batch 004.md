@@ -3,7 +3,7 @@
 **Date:** 2026-12-26  
 **Status:** Design-only model specifications; not sculpted, rigged, animated, imported, tested, approved for implementation, or published.  
 **Destination:** Obsidian vault → Products/Generated Asset Packs  
-**Selection basis:** Approved Art Direction Bible; V-02 Threat Silhouette and Role-Readability Kit; V-10 Silhouette-First Survivor Identity; visual top-candidate curation.  
+**Selection basis:** historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established); V-02 Threat Silhouette and Role-Readability Kit; V-10 Silhouette-First Survivor Identity; visual top-candidate curation.  
 **Execution boundary:** Documentation only. No Roblox Studio execution, source implementation, tests, playtests, or deployment.
 
 ## Selection rationale
@@ -23,7 +23,7 @@ This batch advances the two character-model directions with the strongest direct
 
 **Type:** Playable threat character model  
 **Priority:** P0  
-**Source direction:** Approved Art Direction Bible, memorable-character and creature-design pillars; V-02 threat silhouette and role-readability kit.
+**Source direction:** historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), memorable-character and creature-design pillars; V-02 threat silhouette and role-readability kit.
 
 ### Design goal
 
@@ -82,7 +82,7 @@ The model must support distinct, readable poses for idle, locomotion, anticipati
 
 **Type:** Player-character model foundation and visual variant family  
 **Priority:** P0  
-**Source direction:** Approved Art Direction Bible, memorable-character pillar; V-10 silhouette-first survivor identity; V-22 cosmetic material language.
+**Source direction:** historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), memorable-character pillar; V-10 silhouette-first survivor identity; V-22 cosmetic material language.
 
 ### Design goal
 
@@ -167,7 +167,7 @@ These remain in the research queue and are not included in this batch:
 
 ## Related vault sources
 
-- [[03 - Architecture/Untitled 1]] — approved Art Direction Bible.
+- [[03 - Architecture/Untitled 1]] — historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established).
 - [[Products/Ruined Season Visual and Audio Product Specifications]] — V-02 and V-03 role/threat readability requirements.
 - [[Research/2026-12-26 Ruined Season Visual and Audio Top-Candidate Curation]] — V-04, V-10, V-22 and shared visual constraints.
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 003]] — existing environment, VFX, UI, and audio briefs.
