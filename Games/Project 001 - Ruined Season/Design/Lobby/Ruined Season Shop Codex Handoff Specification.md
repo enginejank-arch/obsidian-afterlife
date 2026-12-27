@@ -229,3 +229,15 @@ Codex must not merge, publish, enable commerce, create Creator Hub products, or 
 - Afterlife: `src/server/Services/ShopService.lua`
 - Afterlife: `src/server/Services/JunctionShopAreaService.lua`
 - Afterlife: `src/server/Services/CatalogPublicationValidator.lua`
+
+
+## 14. Implemented local preview and navigation bridge — 27 December 2026
+
+- The active ShopController now creates `PlayerGui.AfterlifeShop.OpenShopRequest`, a client-local BindableEvent. Lobby composition may fire it to open the existing panel; it carries no purchase or server authority.
+- The prototype LobbyScreen uses injected `actions.onShop` when available, otherwise it binds to that event if the shop controller is present. It does not create another shop panel.
+- `default.project.json` maps `ReplicatedStorage.ShopPreviewAssets` as the approved local preview asset folder.
+- Each optional 3D preview is a Model named by exact stable CosmeticId. The client clones it into a local ViewportFrame/WorldModel, removes Script/LocalScript descendants, anchors parts, disables collision/touch/query where available, and renders it with a local camera. The clone never enters Workspace or the player's character.
+- Preview priority: local 3D Model, then approved catalog image, then explicit unavailable placeholder.
+- This is static 3D preview, not character try-on. No approved preview models or compatible rig/accessory assets currently exist; character try-on remains blocked pending asset approval and attachment/cleanup QA.
+- The prototype LobbyScreen is still excluded from active Rojo runtime mappings and no production lobby composition root is present in the active runtime tree. The live persistent Shop button and physical counter remain active entry points. Do not claim production lobby ScreenRouter integration complete.
+- Source change commit on Afterlife integration branch: `3ad584664c6a16c340268a5546ef7bc6cf4ea017` (preview and navigation bridge), followed by prototype/project-map/documentation commits.
