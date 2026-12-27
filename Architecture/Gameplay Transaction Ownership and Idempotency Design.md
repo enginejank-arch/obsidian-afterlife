@@ -1,4 +1,4 @@
-# AFTERLIFE — Gameplay Transaction Ownership and Idempotency Design
+# Ruined Season — Gameplay Transaction Ownership and Idempotency Design
 
 **Date:** 2026-12-26  
 **Version:** 1.0  
