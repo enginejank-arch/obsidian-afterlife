@@ -1,4 +1,4 @@
-# AFTERLIFE — Animation Prototype Pack 003: Cooperative and Shelter Motion
+# Ruined Season — Animation Prototype Pack 003: Cooperative and Shelter Motion
 
 **Created:** 26 December 2026  
 **Status:** Original animated SVG concept studies saved; design-only, not rigged, imported, tested, approved, or runtime-verified.  
@@ -27,4 +27,4 @@ Traversal transitions: jump takeoff/landing, vault, short climb, drop and squeez
 
 ## Evidence and status
 
-Derived from [[../../../Research/AFTERLIFE Animation Idea Library and Production Blueprint]] and [[../../../Research/AFTERLIFE Wave 1 Animation Specification Matrix]]. Priorities are editorial hypotheses, not measured retention results. No Roblox Studio actions, code edits, tests, playtests, publishing or deployment were performed.
+Derived from [[../../../Research/Ruined Season Animation Idea Library and Production Blueprint]] and [[../../../Research/Ruined Season Wave 1 Animation Specification Matrix]]. Priorities are editorial hypotheses, not measured retention results. No Roblox Studio actions, code edits, tests, playtests, publishing or deployment were performed.
