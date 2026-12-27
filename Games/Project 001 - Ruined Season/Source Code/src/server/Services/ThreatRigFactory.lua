@@ -104,7 +104,6 @@ local function buildRig(name: string, spec: any): Model
 	end
 
 	local humanoid = Instance.new("Humanoid")
-	humanoid.RigType = Enum.HumanoidRigType.R6
 	humanoid.RequiresNeck = true
 	humanoid.Parent = model
 	model.PrimaryPart = root
