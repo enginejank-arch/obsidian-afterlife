@@ -65,3 +65,12 @@ Ruined Season may teach the portfolio. Ruined Season does not define the portfol
 
 ## Organization rule
 For future broad organization prompts, use the [[Architecture/Portfolio Organization and Migration Workboard]] workflow: inspect the complete relevant vault surface, map authorities and dependencies, plan workstreams, research in parallel where useful, make one coordinated canonical edit pass, preserve history, validate links and content, then verify the designated GitHub sync path. Do not claim the live Obsidian application was inspected unless it was directly accessible.
+
+
+## Governance and audit records
+
+- [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] — official title and historical-name boundaries.
+- [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]] — filing, lifecycle and authority rules.
+- [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Naming and Terminology Migration Register]] — migration decisions and compatibility preservation.
+- [[Development Intelligence/2026-12-26 Pure Obsidian Vault Intelligence Memory Vault Index Coverage and Integrity Audit]] — dated inventory and link/index evidence.
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit Continuation 2026-12-27]] — latest static research continuation; not runtime evidence.
