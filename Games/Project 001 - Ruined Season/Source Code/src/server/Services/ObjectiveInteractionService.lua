@@ -55,6 +55,7 @@ function ObjectiveInteractionService:InitializeMatch(matchId: string)
 	local markers = context.Model and context.Model:FindFirstChild("ObjectiveMarkers")
 	if markers == nil or not markers:IsA("Folder") then return false, "ObjectiveMarkersMissing" end
 	local state = { Prompts = {}, Connections = {}, LastUse = {} }
+	self._matches[matchId] = state
 	for _, marker in ipairs(markers:GetChildren()) do
 		if not marker:IsA("BasePart") then continue end
 		local objectiveId = marker:GetAttribute("ObjectiveId")
@@ -81,8 +82,7 @@ function ObjectiveInteractionService:InitializeMatch(matchId: string)
 		end)
 		table.insert(state.Connections, connection)
 	end
-	if #state.Prompts == 0 then return false, "NoObjectiveMarkers" end
-	self._matches[matchId] = state
+	if #state.Prompts == 0 then self:ClearMatch(matchId) return false, "NoObjectiveMarkers" end
 	return true, nil
 end
 
@@ -101,8 +101,10 @@ function ObjectiveInteractionService:_handleInteraction(matchId: string, context
 	params.FilterDescendantsInstances = { player.Character, marker }
 	params.IgnoreWater = false
 	local direction = marker.Position - root.Position
-	local obstruction = self._workspace:Raycast(root.Position, direction, params)
-	if obstruction ~= nil and (obstruction.Position - marker.Position).Magnitude > 2 then return end
+	if direction.Magnitude > 0.05 then
+		local obstruction = self._workspace:Raycast(root.Position, direction, params)
+		if obstruction ~= nil and (obstruction.Position - marker.Position).Magnitude > 2 then return end
+	end
 
 	local state = self._matches[matchId]
 	if state == nil then return end
