@@ -147,5 +147,45 @@ run("dispatch claim and completion are fenced and idempotent", function()
 	expectEqual(stale, false, "stale acknowledgement rejected")
 end)
 
+
+run("unacknowledged reservation rollback restores whole party tickets once", function()
+	local queueId = "ForgottenValley"
+	local partyA = party("ROLLBACK_A", "ROLLBACK_PARTY_A", "JOB_RA", 2001, 2)
+	local partyB = party("ROLLBACK_B", "ROLLBACK_PARTY_B", "JOB_RB", 2010, 1)
+	expectEqual(repository:EnqueueParty(queueId, partyA), true, "rollback party A enqueue")
+	expectEqual(repository:EnqueueParty(queueId, partyB), true, "rollback party B enqueue")
+	now += 30
+	local leaseOk, lease = repository:AcquireWorkerLease(queueId, "ROLLBACK_WORKER", 30)
+	expectEqual(leaseOk, true, "rollback worker lease")
+	local state = repository:Read(queueId)
+	local packedOk, packed = Policy.BuildRoster(state.Tickets, state.CohortStartedAt, now, Config)
+	expectEqual(packedOk and packed.Launch, true, "underfilled cohort eligible after fill window")
+	local roles = {}
+	for index, member in ipairs(packed.Roster) do
+		roles[tostring(member.UserId)] = { Role = if index == 1 then "Threat" else "Survivor", ThreatRole = if index == 1 then "Tempest" else nil }
+	end
+	local selectedIds = {}
+	for _, ticket in ipairs(packed.SelectedTickets) do table.insert(selectedIds, ticket.TicketId) end
+	local reservation = {
+		ReservationId = "ROLLBACK_RESERVATION",
+		MatchId = "ROLLBACK_MATCH",
+		MapId = "ForgottenValley",
+		SelectedTicketIds = selectedIds,
+		Roster = packed.Roster,
+		RoleAssignments = roles,
+	}
+	local committed = repository:CommitReservation(queueId, lease.OwnerId, lease.Fence, reservation)
+	expectEqual(committed, true, "rollback reservation commit")
+	local released = repository:ReleaseReservation(queueId, lease.OwnerId, lease.Fence, reservation.ReservationId, "DispatchNotStarted")
+	expectEqual(released, true, "reservation released")
+	local releasedAgain = repository:ReleaseReservation(queueId, lease.OwnerId, lease.Fence, reservation.ReservationId, "DuplicateRelease")
+	expectEqual(releasedAgain, true, "release idempotency")
+	local restored = repository:Read(queueId)
+	expectEqual(#restored.Tickets, 2, "whole tickets restored once")
+	local restoredMembers = 0
+	for _, ticket in ipairs(restored.Tickets) do restoredMembers += #ticket.Members end
+	expectEqual(restoredMembers, 3, "all party members restored")
+end)
+
 repository:Destroy()
-print(string.format("MatchmakingQueueRepository self-test: %d/5 passed", passed))
+print(string.format("MatchmakingQueueRepository self-test: %d/6 passed", passed))
