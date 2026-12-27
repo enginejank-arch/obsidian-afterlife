@@ -188,3 +188,10 @@ A targeted source read identified an additional migration blocker beyond the mis
 The OD-069 architecture and contract now require a cross-server LobbyPresenceDirectory, QueueSolo/QueueParty/GetQueueStatus/CancelQueue adapter actions, a durable global queue and a placement-driven match launch/admission path. Preserve the legacy LobbyId/StartToken store/key/schema; do not reuse it as the queue store or add dual writers.
 
 This is a source/contract finding and target architecture only. No LobbyService, WaitingRoomServer, MatchCoordinator or bootstrap runtime integration was changed in this branch.
+
+
+## OD-069 policy-kernel extension
+
+PartyMatchmakingPolicy now has pure helpers for solo Survivor admission and assembling a valid new-match roster from one solo Threat ticket plus complete Survivor solo/party units. The policy rejects duplicate TicketId/UserId values, party Threat role intent, and compositions without both roles; it caps Survivors at 11. It preserves caller-provided order and does not implement queue fairness.
+
+The helper is not an operational queue: ticket persistence, atomic claims, MatchId creation, reserved-server preparation, teleport and destination admission remain absent. No Luau parser/interpreter, automated tests, Studio or live multi-server verification was available.
