@@ -250,7 +250,7 @@ Before any implementation is considered, each asset must have:
 - [[Ruined Season Objective Interaction Adapter and Map Graph Design Handoff]]
 - [[Architecture/Map Manifest and Objective Graph Design]]
 - [[Products/Ruined Season Visual and Audio Product Specification Pack]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
 
 ## 11. Status
 
