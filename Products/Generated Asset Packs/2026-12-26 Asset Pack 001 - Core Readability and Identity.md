@@ -1,9 +1,9 @@
-# AFTERLIFE — Generated Asset Pack 001: Core Readability & Identity
+# Ruined Season — Generated Asset Pack 001: Core Readability & Identity
 
 **Created:** 2026-12-26  
 **Status:** Written asset specifications; awaiting owner review and in-engine production  
 **Destination:** Obsidian vault → Products/Generated Asset Packs  
-**Source basis:** AFTERLIFE visual/audio ranked audits and the eight-year trend synthesis.  
+**Source basis:** Ruined Season visual/audio ranked audits and the eight-year trend synthesis.  
 **Scope boundary:** This pack contains original production-ready briefs and implementation specifications. It does not claim that image files, meshes, audio recordings, Roblox instances, or Studio imports have been created.
 
 ## Selection logic
@@ -18,7 +18,7 @@ Scores in the source audits are prioritization heuristics, not measured player p
 
 # Asset Group A — Visual assets
 
-## A01. AFTERLIFE Symbol: The Last Signal
+## A01. Ruined Season Symbol: The Last Signal
 
 **Type:** UI icon / game identity mark  
 **Priority:** P0  
@@ -222,14 +222,14 @@ Use brief, controlled reductions in noncritical ambience to create contrast befo
 ## Naming convention
 
 Use stable, lowercase identifiers:
-- Visual: AF_V_[category]_[asset]_[variant]
-- Audio: AF_A_[category]_[asset]_[variant]
+- Visual: RS_V_[category]_[asset]_[variant]
+- Audio: RS_A_[category]_[asset]_[variant]
 
 Examples:
-- AF_V_UI_LastSignal_Mono
-- AF_V_ENV_HubLandmark_MatchReady
-- AF_A_UI_Press_01
-- AF_A_PLAYER_Footstep_WetConcrete_01
+- RS_V_UI_LastSignal_Mono
+- RS_V_ENV_HubLandmark_MatchReady
+- RS_A_UI_Press_01
+- RS_A_PLAYER_Footstep_WetConcrete_01
 
 ## Required metadata for each eventual asset
 
@@ -246,7 +246,7 @@ Examples:
 
 ## Validation checklist
 
-- [ ] Fits current AFTERLIFE design and API contracts.
+- [ ] Fits current Ruined Season design and API contracts.
 - [ ] Does not silently introduce new gameplay mechanics.
 - [ ] Mobile readability and performance reviewed.
 - [ ] Color-independent and audio-independent communication for critical states.
@@ -277,3 +277,8 @@ Examples:
 5. Weather-reactive ambience for both maps.
 
 **Production note:** Generate and validate one coherent family at a time. Do not mark an asset as shipped merely because its brief is complete.
+
+
+## Project identity migration note — 2026-12-26
+
+Project-facing title and proposed visual/audio identifier prefixes have been updated from AFTERLIFE/AF_ to Ruined Season/RS_. The RS_V_ and RS_A_ examples remain proposed naming patterns only; no stable production asset IDs, binary deliverables, owner approvals, imports or runtime integrations are created by this documentation update.
