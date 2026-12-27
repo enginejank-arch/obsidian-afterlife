@@ -199,7 +199,7 @@ Proposals, not approved requirements:
 - [ ] Implementation and verification authorized.
 - [ ] Production approval.
 
-AFTERLIFE — One match state machine. Explicit service ownership. No hidden readiness assumptions.
+Ruined Season — One match state machine. Explicit service ownership. No hidden readiness assumptions.
 
 
 ---
@@ -213,7 +213,7 @@ New proposed contracts now present in the repository:
 - [[MatchResults and ReturnToHub - API Contract]] — immutable result envelope, reward ordering and per-player partial-return reconciliation.
 
 Research synthesis added:
-- [[2026-12-26 AFTERLIFE Platform Product and Systems Research]] records official Roblox platform evidence and AFTERLIFE design implications for discovery, horror category interest, server authority, persistent player data, reserved-server routing, developer products, analytics and instance streaming.
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Platform Product and Systems Research]] records official Roblox platform evidence and Ruined Season design implications for discovery, horror category interest, server authority, persistent player data, reserved-server routing, developer products, analytics and instance streaming.
 
 ### Integration gaps exposed by authoring
 
