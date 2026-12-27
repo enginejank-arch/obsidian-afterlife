@@ -1215,3 +1215,19 @@ Reviewed six additional raw-different pairs (inventory rows 101, 125, 133, 146, 
 - One pair (Products README) is a pure project terminology/path migration. All 39 lines and substantive product, fairness, approval and lifecycle boundaries remain represented; links now point to Ruined Season canonical records. The nested AFTERLIFE snapshot remains preserved.
 
 No source code, implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel comparison reads used one canonical ledger writer.
+
+
+## Bounded content reconciliation wave 47 — 2026-12-26
+
+Six more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `Design/Client/AFTERLIFE Client Experience Authority and Screen-State Map.md` | Ruined Season canonical destination independently verified at ~4.0k characters. | Preserve historical path and compatibility stub; authority/navigation map is not implementation approval. |
+| `Products/README - Products.md` | Intentional terminology/path migration: 11 project-scope and wikilink lines updated from AFTERLIFE to Ruined Season; 39-line structure retained. | Preserve root naming and current canonical links; no unique content delta detected. |
+| `Architecture/AFTERLIFE Immutable Result Reward Fingerprint and Roster Recovery Handoff.md` | Ruined Season canonical destination independently verified at ~3.5k characters. | Preserve historical path and compatibility stub; current P0-E authority governs. |
+| `Audio/AFTERLIFE Audio Controller Prototype Review.md` | Ruined Season canonical destination independently verified at ~3.5k characters. | Preserve historical path and compatibility stub; prototype remains excluded from runtime/Rojo and untested. |
+| `Games/Project 001 - AFTERLIFE/Adopted Shared Systems.md` | Ruined Season canonical destination independently verified at ~3.5k characters. | Preserve historical path and compatibility stub; project adoption remains distinct from portfolio system promotion. |
+| `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 009 - Locomotion Continuity and Warden Alert.md` | Exact equality after BOM/line-ending normalization (49 lines). | Fully reconciled at text level. |
+
+One pair is normalized-text-identical, four canonical destinations were independently verified, and one Products index terminology/path migration was confirmed.
