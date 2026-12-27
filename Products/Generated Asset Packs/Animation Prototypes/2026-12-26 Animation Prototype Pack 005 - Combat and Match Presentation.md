@@ -1,4 +1,4 @@
-# AFTERLIFE — Animation Prototype Pack 005: Combat and Match Presentation
+# Ruined Season — Animation Prototype Pack 005: Combat and Match Presentation
 
 **Created:** 26 December 2026  
 **Status:** Three editable animated SVG concept studies saved in the vault. These are not rigged Roblox clips, combat implementations, imported assets, or runtime-verified.
