@@ -1107,3 +1107,15 @@ Created two machine-readable snapshots:
 Current verified tree after creation: 1,136 entries / 1,061 blobs; canonical root 704 files / 598 Markdown; nested mirror 357 files / 319 Markdown; complete tree (`truncated=false`). The inventory snapshot covers the preceding 1,059 blobs; the two newly created CSVs are intentionally absent from that snapshot. Update or regenerate the inventory after subsequent structural changes.
 
 No per-file disposition has been inferred from path, size or hash alone. The ledger is ready for evidence-backed review in batches.
+
+## Wave 114 — bounded per-file review batch
+
+The following corpus has now been fetched and reviewed at document level in bounded batches: Project 001 navigation indexes (project home, current specification, design, decisions, API contracts, architecture, source-code index); 19 legacy compatibility stubs; six YAML manifest/catalog files; six 1,000-entry idea banks; two ranked 1,000-entry audits; ten competitor title batches; Top 50 baseline and competitor refresh/shop records; retention data dictionary and project measurement atlas; animation asset registry; source authority; V1 release gate; and the newly created research/ideation governance reports.
+
+The Markdown Disposition Ledger is being updated to record these as `REVIEWED_BOUNDED` with purpose-based retention states. This does not mean every statement, link, source, attachment, anchor, or embedded asset inside those documents has been fully audited. All remaining files stay `NOT_REVIEWED` / `UNDECIDED`.
+
+Important corrections captured:
+- Six 1,000-entry banks = 6,000 entries, plus two 1,000-entry editorial audits; not a unique-concept count.
+- Generic audio bank: 52 repeated normalized title groups; generic visual bank: 36. None of these groups has identical full entry lines; title collision is not duplicate content.
+- Competitor batches 73–82: 50 title headings, seven repeated/cross-reference entries, 43 normalized distinct names. The prior 44 count was corrected.
+- Six YAML files remain design-only; section-scoped list scan only, not complete YAML/schema validation.
