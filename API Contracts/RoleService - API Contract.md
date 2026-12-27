@@ -35,7 +35,7 @@ The initial version supports:
 
 Threat
 
-Exactly one player per match.
+At least one human-controlled Threat Controller is required for the approved 1+1 minimum start on every V1 map. The number of controllers and Survivor/controller ratio for larger rosters are unspecified under OD-060; do not infer a maximum or additional-controller policy from current source.
 
 The threat role is map-dependent:
 
@@ -44,18 +44,9 @@ The threat role is map-dependent:
 
 Survivor
 
-All remaining eligible players.
+At least one Survivor is required for the approved 1+1 start. Additional participants receive roles according to the separately approved scale-up distribution; do not assume every additional player is a Survivor until that policy is approved.
 
-Expected match composition:
-
-Match size| Threats| Survivors
-8| 1| 7
-9| 1| 8
-10| 1| 9
-11| 1| 10
-12| 1| 11
-
-The service must reject invalid match sizes.
+Historical source/design composition (8–12 players, one threat) is not an approved V1 population envelope. OD-060/064 require every map to support exactly one Survivor plus one human-controlled Threat Controller at minimum and scale up to larger populations. Maximum roster, role ratio and additional-controller policy remain unspecified. The service must validate only approved population/role policy; do not hardcode the historical table as product policy.
 
 ---
 
@@ -136,10 +127,10 @@ Requirements:
 1. Validate the player collection.
 2. Validate unique UserIds.
 3. Validate that every player is eligible and connected.
-4. Validate the match size is between 8 and 12.
-5. Validate the map identifier.
-6. Select exactly one threat.
-7. Assign every remaining player as a survivor.
+4. Validate the approved minimum composition and any separately approved scale-up policy; reject only against explicitly approved bounds.
+5. Validate the map identifier and controller mode.
+6. Select the human-controlled Threat Controller required for the 1+1 minimum; for larger rosters, apply only the approved role-distribution policy.
+7. Assign remaining players according to that approved policy.
 8. Validate the final assignments.
 9. Commit the assignments atomically.
 10. Record the assignment history.
@@ -195,17 +186,35 @@ The assigned threat role must correspond to the selected map.
 
 Forgotten Valley
 
-Threat role:
-
-"DisasterController"
+- Threat archetype: Tempest.
+- Controller mode: EnvironmentController.
+- Player role: Threat Controller.
 
 Hollow Forest
 
-Threat role:
+- Threat archetype: Warden.
+- Controller mode: EmbodiedHunter.
+- Player role: Threat Controller.
 
-"Warden"
+Rookery Fairgrounds
 
-The service must reject unsupported map identifiers.
+- Threat archetype: Bellman.
+- Controller mode: EmbodiedHunter.
+- Player role: Threat Controller.
+
+Ashglass Foundry
+
+- Threat archetype: Breaker.
+- Controller mode: EmbodiedHunter.
+- Player role: Threat Controller.
+
+Cinderline Ridge
+
+- Threat archetype: Wildfire.
+- Controller mode: EnvironmentController.
+- Player role: Threat Controller.
+
+The service must reject unsupported map identifiers. The source currently maps only ForgottenValley→DisasterController and HollowForest→Warden; the other three mappings and explicit controller-mode interface are target contract requirements, not implemented source.
 
 Map-specific abilities belong to their respective gameplay services, not RoleService.
 
@@ -217,10 +226,11 @@ Assignments must be finalized only after the authoritative roster is validated.
 
 Once finalized:
 
-- Each player has exactly one role.
-- Exactly one player is the threat.
-- Every other player is a survivor.
-- Duplicate role assignments are rejected.
+- Each player has exactly one authoritative role.
+- The assignment satisfies the approved population/role policy for the match.
+- The minimum supported match contains one Survivor and one human-controlled Threat Controller.
+- Larger-roster controller count and Survivor ratio remain unspecified until separately approved.
+- Duplicate or conflicting role assignments are rejected.
 - Client requests cannot change assignments.
 
 If a player disconnects before finalization, the service must remove that player from eligibility and revalidate the roster.
