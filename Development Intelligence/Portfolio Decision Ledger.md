@@ -119,7 +119,7 @@ The 5–9 player proposal and the 8–12 / exactly-one-threat proposal are both 
 The consolidated Project 001 owner-decision brief contains **62 decision IDs (OD-001 through OD-062)**. All 62 are currently Pending, with zero Approved and zero Rejected. OD-060 tracks match size, participant/team structure, role distribution and number of player-controlled threats. The decisions cover durable transfer-record ownership, profile leases, partial arrivals, shutdown, survivor/threat outcomes, escape, gameplay policy, monetization, analytics, asset budgets and release/playtest authorization.
 
 **Canonical sources:**
-- [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]
+- [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]]
 - [[Games/Project 001 - Ruined Season/Decisions and Risks]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
 
