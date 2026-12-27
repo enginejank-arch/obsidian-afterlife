@@ -502,3 +502,25 @@ Re-opened four primary sources linked by the Research corpus:
 - Roblox Creator Hub retention documentation: confirms D1/D7/D30 are first-play-date cohorts and D7/D30 data requires cohort maturation.
 
 The reviewed research records' core numbers and sample caveats are supported by these primary sources. Platform-level player behavior, game-level benchmarks and Ruined Season's own unmeasured telemetry remain distinct. This does not validate all competitor snapshots, every external URL or every claim in the full research corpus.
+
+
+## Waves 104–106 addendum — runtime source/API caller crosswalk — 27 December 2026
+
+Static source-to-contract lexical comparison was completed for all 19 canonical server service modules. Nine higher-risk modules were reviewed against their paired contracts first; the remaining ten modules were then checked for exported method-name presence. This is not behavioral or runtime verification.
+
+Confirmed caller-level contract surface gaps:
+- MapVoteService calls LobbyService `ClearMapSelection(lobbyId)` and `SetMapSelection(lobbyId, mapId)`; both source methods exist but are absent by exact name from the paired LobbyService contract.
+- WaitingRoomServer calls MapVoteService `FinalizeVote(lobbyId)`; the proposed contract requires `FinalizeVote(lobbyId, voteId, expectedVoteRevision)`. Source and caller do not supply the generation/revision tuple.
+- MatchService calls ObjectiveService `SetRoster(...)` and `ClearObjectives(matchId)`; both source methods exist but are absent by exact name from the paired ObjectiveService contract.
+- MatchService calls MapLoader `DestroyMap(matchId)`; the source method exists but is absent by exact name from the paired MapLoader contract.
+- MatchCoordinator source exposes `RecoverTransfer(lobbyId, startToken, snapshot)`, not declared as a named public operation in its contract. Its `Destroy()` clears local prepared/snapshot/watcher maps while contract requirements say active guards must not be cleared while operations are running.
+- MatchBackend source has a `Destroy()` method not named in the contract method inventory; its contract separately records the blocking LaunchRequested crash-recovery gap (no owner-generation lease or safe startup reconciliation).
+- MatchService source constructor requires a DisconnectPolicy function; older contract revisions describe incompatible policy-object shapes. The current contract explicitly records this conflict.
+- Additional lexical method-name candidates in LobbyService, MapLoader, MonetizationService, ObjectiveService and PlayerDataService require classification as public API, internal helper or ownership by another contract. They are not automatically implementation defects.
+
+**Disposition:** the source/contract lane now has a concrete cross-caller mismatch register. No source code or API contract was changed. Required next action is owner-directed contract ownership and compatibility decision, then deterministic tests before any implementation change.
+
+
+## Current state after Wave 106
+
+The 19 server service modules have a static lexical crosswalk; critical caller-level omissions and the MapVote generation-tuple mismatch are documented. The complete API/source crosswalk still requires field-by-field signature, dependency, failure-mode and caller ownership review, followed by Luau tests/build/runtime/Studio evidence. No production-readiness claim is made.
