@@ -1017,3 +1017,8 @@ The scan identified current-root identity/navigation updates and substantive cor
 ## Wave 99 — live Obsidian access boundary
 
 No direct Obsidian vault connector surfaced in the current plugin-directory search. GitHub tree inspection cannot verify live `.obsidian/` settings, plugins, canvases, ignored/untracked files, attachment storage or device sync. The remaining native-state gate requires a current live Afterlife vault export/inventory that includes those structures and relevant sync/exclusion settings. Do not mark this gate complete from GitHub synchronization assumptions alone.
+
+
+## Wave 100 — expanded index/navigation scan
+
+All 71 canonical-root Markdown files matching the expanded index/navigation filename heuristic were fetched and parsed. Their 1,507 wiki-link occurrences resolve with zero missing or ambiguous targets. No embeds, heading anchors, block references or local Markdown destinations were detected; no YAML frontmatter openers were present. This is an index/navigation scope only, not a full 576-document validation or metadata-compliance result.
