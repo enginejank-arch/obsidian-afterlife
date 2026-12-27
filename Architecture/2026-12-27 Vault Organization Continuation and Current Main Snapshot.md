@@ -2,12 +2,12 @@
 
 **Review date:** 2026-12-27  
 **Reviewed ref:** `main` at `ed7235c9dba823f444c18ce5f3753683d3fdc678`  
-**Status:** Repository-backed organization advanced; full live-vault certification remains blocked.  
+**Status:** Canonical tracked-vault inventory refreshed; full semantic/link/anchor/attachment audit remains in progress.  
 **Authority:** owner-designated root-level vault representation. The nested `obsidian-afterlife/` tree remains a preserved historical mirror.
 
 ## Executive result
 
-The current tracked tree was re-read from the recursive Git tree API at `acc3893fe0bcb79932a5d26229e7aceea81d2b31`. It is complete (`truncated=false`) and contains **1,147 entries / 1,071 blobs**. The canonical root has **712 files**, including **607 Markdown**, 38 Lua, 19 Luau, 3 JSON, 3 CSV, 6 YAML and 38 SVG files. The preserved nested mirror has **357 files**, including 319 Markdown files. The root has 50 directory entries (15 immediate child directories). There are 43 directories containing direct Markdown; all 43 have a direct README/index document. All 357 nested mirror paths have root counterparts; blob comparison is 3 identical / 354 different.
+The current tracked tree was re-read from the recursive Git tree API at `ed7235c9dba823f444c18ce5f3753683d3fdc678`. It is complete (`truncated=false`) and contains **1,147 entries / 1,071 blobs**. The canonical root has **714 files**, including **607 Markdown**, 38 Lua, 19 Luau, 3 JSON, 3 CSV, 6 YAML and 38 SVG files. The preserved nested mirror has **357 files**, including 319 Markdown files. The root has 50 directory entries (15 immediate child directories). There are 43 directories containing direct Markdown; all 43 have a direct README/index document. All 357 nested mirror paths have root counterparts; blob comparison is 3 identical / 354 different.
 
 This is a refreshed tracked-vault inventory, not a claim that every file's semantic content or every link/anchor has been reviewed. GitHub main is the direct tracked representation of the Obsidian vault as owner-confirmed. The nested `obsidian-afterlife/` directory remains a non-authoritative historical mirror.
 
