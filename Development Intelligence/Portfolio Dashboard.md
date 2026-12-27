@@ -706,3 +706,8 @@ The owner has now approved OD-001 through OD-064. Current Project 001 decision s
 Current reconciled owner status: **62 Pending / 2 Approved / 0 Rejected**. OD-063/OD-064 are the only approved decisions; OD-060/061/062 remain pending. A conflicting 0/64 amendment has been marked unverified, not adopted as approval evidence.
 
 Runtime source review confirms the 1+1 requirement is not implemented: LobbyPolicy.MIN_PLAYERS=8, MultiplayerConfig.MinimumPlayers=8, and LobbyService.StartLobby requires at least eight members. This is a P0 admission blocker. No source code was modified.
+
+
+## Wave 130 — runtime source audit
+
+All 21 tracked runtime Lua/Luau modules were fetched and statically reviewed at bounded level. See [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]]. OD-064 1+1 and OD-063 five-map requirements remain blocked in runtime. MatchPlace composition, profile lease fencing, durable match records, results/rewards/returns remain incomplete. Monetization receipt code exists, but catalog remains empty. No code or tests changed.
