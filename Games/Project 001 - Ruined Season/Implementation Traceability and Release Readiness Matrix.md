@@ -18,15 +18,15 @@ A document, prototype or code file does not prove integration. A source module d
 
 | Domain | Vault source evidence | Current status | Main gap / next proof |
 |---|---|---|---|
-| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua` | Present; server-side in-memory lobby service | Test create/join/leave/invite/host migration/readiness/capacity/shutdown and owner-approved timing/readiness values |
+| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua` | Present; server-side in-memory legacy 8–12-player policy | **Not compliant with OD-064:** LobbyPolicy enforces MIN_PLAYERS=8 and LobbyService.StartLobby requires at least eight members. Revise to accept one Survivor + one controller, while keeping larger capacity pending under OD-060; test full lobby-to-match admission path. |
 | Waiting-room client boundary | `WaitingRoomServer.lua`, `WaitingRoomBootstrap.server.lua` | Present; action allowlist, schema checks, rate limiting and server-side delegation | Client UI/remotes are not integrated; exercise all negative authorization/rate-limit cases |
-| Map voting | `MapVoteService.lua` | Present; server-side vote membership and finalization | Add immutable VoteId/generation so stale delayed finalizers cannot affect a later vote; decide no-vote behavior and test tie/disconnect paths |
+| Map voting | `MapVoteService.lua` | Present; server-side vote membership and finalization; legacy allowlist has two maps | Expand the allowlist to all five approved V1 MapIds in the same authorized change as MatchService/MapLoader/ObjectiveService; retain VoteId/generation, tie/no-vote and disconnect tests. |
 | Match transfer backend | `MatchBackend.lua`, `MatchCoordinator.lua` | Partial; durable record, reserved-server routing and retry foundations exist | MatchBackend directly owns DataStore although MatchRecordRepository contract proposes a separate writer; decide owner and test ambiguous writes, duplicate callbacks and restart recovery |
 | Match arrival admission | `MatchArrivalService.lua` | Present as a service; verifies source and durable roster context | MatchPlace composition is incomplete; test source spoofing, wrong reserved server, missing/late roster members and datastore outage |
 | MatchPlace runtime composition | `MatchPlaceBootstrap.server.lua`, `MatchRuntimeService.lua`, `MatchService.lua` | Critical partial | MatchPlace bootstrap does not construct or start MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService, RewardService or DisconnectPolicy; build and test the complete composition root |
 | Player profiles and leases | `PlayerDataService.lua`, `PlayerProfileSessionService.lua` | Partial; load/renew/release and UpdateAsync profile mutation exist | Lease is JobId-scoped, not per-acquisition fenced; no per-user operation queue spans writes/retries/cache publication; test overlap, same-job reacquisition, stale release and shutdown |
 | Role fairness | `RoleHistoryStore.lua`, `RoleService.lua` | Present as modules; persistent role history and assignment logic exist | Verify atomic fairness under concurrent servers, idempotent match commits and disconnect/rejoin policy |
-| Map loading | `MapLoader.lua` | Partial; server-owned templates are validated and cloned | No authored runtime map templates/assets/manifests in the reviewed source baseline; build `RuinedSeasonMaps`, migrate any old `AfterlifeMaps` asset folder and validate required children |
+| Map loading | `MapLoader.lua`; five V1 design-only manifests under Design/Maps/Manifests | Partial; server-owned templates are validated and cloned for two IDs only | Current whitelist allows only ForgottenValley/HollowForest; no authored runtime map templates/assets or manifest compiler integration. Add three MapIds only with approved templates and controller-mode compatibility; version-pin map context. |
 | Objective graph/progress | `ObjectiveService.lua` | Partial; objective dependencies, cycle checks and bounded interaction IDs exist | Trusted world-interaction adapter is missing; validate distance, object identity, prompt ownership, line-of-sight, rate, role and roster before progress updates |
 | Inventory/resources/crafting/shelter | No runtime modules in `src/` | Missing | Implement atomic server-owned transactions and contracts before wiring content and UI |
 | Combat/survivor state/threat abilities/escape | No complete runtime modules in `src/` | Missing | Reconcile role-specific abilities, counterplay, damage, downed/revive, individual escape and match outcomes before integration |
@@ -178,3 +178,21 @@ Shared content and validation:
 7. No runtime templates, map geometry, approved art/audio assets, or five-map tests were created in this documentation pass.
 
 **Current truth:** Five-map V1 design scope and map specifications are present in the canonical vault. Runtime implementation and verification remain blocked/not performed.
+
+
+## OD-064 implementation gap — lobby and full-path admission
+
+The source baseline currently enforces an eight-player minimum in LobbyPolicy/LobbyService. This means the newly approved 1 Survivor + 1 controller match start is **not runtime-supported yet**, notwithstanding its presence in the map specifications and OD-064 decision.
+
+MapVoteService, MatchService, MapLoader and ObjectiveService also have fixed two-map allowlists/initializers. The minimum match floor and five-map portfolio must be implemented through one coherent admission-to-runtime change, not separate isolated constants.
+
+Required exit evidence:
+- one Survivor and one correct human controller can create/start a lobby under the approved readiness policy;
+- the exact roster survives transfer and destination admission;
+- RoleService assigns the intended roles;
+- MatchRuntime initializes a controller-appropriate context (embodied hunter versus environment controller);
+- the selected map and all gameplay services accept the same immutable map/catalog version;
+- every required objective can be completed sequentially by the one Survivor;
+- individual escape and result resolution complete correctly.
+
+This is a documented blocker. No source change or runtime proof occurred in this pass.
