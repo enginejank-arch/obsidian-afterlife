@@ -1502,3 +1502,7 @@ Seven current authority pages passed 96/96 exact wiki-link path checks; seven ad
 
 ### Wave 28 — portfolio and Project 001 index validation — 27 December 2026
 Eight portfolio indexes passed 317/317 exact wiki-link path checks; eight Project 001 subject indexes passed 96/96 exact checks. All 16 documents had top-level H1 titles. This is targeted coverage only and does not close the full canonical-root Markdown or local Obsidian audit.
+
+
+### Wave 29 — research authority navigation validation — 27 December 2026
+Eight current research authority/navigation documents passed 149 wiki-link path checks: 137 exact paths, 12 unique-basename resolutions and zero unresolved/ambiguous targets. This does not certify source accuracy, freshness or external reachability.
