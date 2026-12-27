@@ -395,6 +395,10 @@ The right objective is **increased human creative capability, with AI available 
 
 This is not a claim that every creator must work unaided or that AI assistance is inherently harmful. Some people prioritize accessibility, expression, speed, experimentation, or professional throughput over skill acquisition in a particular task. The system should respect those goals. It should simply avoid representing assisted output as evidence of human learning when that learning has not been tested.
 
+## Additional research linkage: creative identity and personal voice
+
+Skill acquisition and independent transfer do not fully capture whether a creator's work expresses a distinctive, evolving point of view. See [[18 - Creative Identity, Personal Voice, and Distinctive Expression]] for the constructs of creative identity, voice, ownership, authenticity, and distinctive expression, plus workflow and longitudinal study designs.
+
 ## Cross-references
 
 - [[15 - The Human-AI Creative Process]]
