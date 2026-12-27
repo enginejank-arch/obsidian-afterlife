@@ -59,6 +59,8 @@ For canonical reading order, evidence ownership, current synthesis and supersede
 - [[Research/Pure Obsidian Vault Intelligence Memory Asymmetric Horror and Co-op Survival Community Friction]]
 
 ## 4. Retention, analytics and experimentation
+
+- [[Research/2026-12-26 Player Retention Data and AFTERLIFE Instrumentation Plan]] — earlier portfolio-era instrumentation synthesis retained as provenance; use the newer Ruined Season measurement atlas and event dictionary for current project measurement.
 - [[Research/Player Retention Intelligence - Metrics and Playbook]]
 - [[Research/Retention Data Dictionary and Instrumentation Blueprint]]
 - [[Research/2019-2026 Roblox Retention Benchmarks and Ruined Season Measurement]]
@@ -101,6 +103,8 @@ For canonical reading order, evidence ownership, current synthesis and supersede
 - [[Research/2026-12-26 Ruined Season Warden Threat Silhouette and Telegraph Readability Atlas]]
 
 ## 6. Project-specific synthesis and open work
+
+- [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] — direct competitor positioning and differentiation hypotheses; desk research, not an approved feature or player-count decision.
 - [[Research/2026-12-26 Ruined Season Ordered Continuation Checkpoint and Design Backlog]]
 - [[Research/2026-12-26 Ruined Season V1 Blocking Gate Reconciliation P0-H P0-I]]
 - [[Research/2026-12-26 Ruined Season Map Catalog Crosswalk Table and Open Definitions]]
