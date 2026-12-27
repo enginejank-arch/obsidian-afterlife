@@ -19,7 +19,10 @@ Development Intelligence is the portfolio's long-term learning system. It captur
 - [[Development Intelligence/Transferability and Lessons Library]]
 - [[Development Intelligence/Reusable Implementation Patterns Catalog]]
 - [[Development Intelligence/Future Game Opportunity Bank]]
+- [[Templates/Game Project Folder Blueprint]] — repeatable structure for future games.
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]]
+- [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]]
+- [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]
 - [[Architecture/Portfolio Organization and Migration Workboard]]
 - [[Games/README - Game Portfolio]]
 - [[Shared Systems/README - Shared Systems Registry]]
