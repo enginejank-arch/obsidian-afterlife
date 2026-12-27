@@ -10,7 +10,7 @@ Depends on: MultiplayerConfig.lua, RoleHistoryStore.lua
 
 1. Purpose
 
-"RoleService" manages authoritative player role assignments for AFTERLIFE matches.
+"RoleService" manages authoritative player role assignments for Ruined Season matches.
 
 It is responsible for:
 
@@ -349,7 +349,7 @@ Important: This document defines the intended API. It does not claim that RoleSe
 
 ---
 
-AFTERLIFE — Multiplayer Foundation
+Ruined Season — Multiplayer Foundation
 
 ---
 
