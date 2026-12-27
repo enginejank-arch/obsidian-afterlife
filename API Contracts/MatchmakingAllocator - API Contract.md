@@ -54,7 +54,7 @@ groups:
 - A player's UserId may appear in exactly one queued group or existing match.
 
 openMatches:
-- Array of { MatchId: string, State: "Forming", Capacity: integer, UserIds: array<positive integer>, GroupIds: array<string> }.
+- Array of { MatchId: string, State: "Forming", Capacity: integer, Groups: array<{ GroupId: string, UserIds: array<positive integer> }> }. The existing roster is represented by complete groups; do not accept an ungrouped UserIds-only snapshot.
 - Only Forming matches may be considered.
 - Capacity is bounded by maximumPlayers.
 - Existing rosters must not contain duplicate UserIds.
@@ -68,8 +68,8 @@ Returns:
 - false, nil, reason on malformed or contradictory input.
 
 Plan:
-- ExistingMatchAssignments: deterministic assignments with AddedGroupIds, FinalGroupIds, AddedUserIds and FinalUserIds.
-- NewMatchPlans: deterministic new rosters, with GroupIds and UserIds.
+- ExistingMatchAssignments: deterministic assignments with AddedGroups, FinalGroups, AddedUserIds and FinalUserIds.
+- NewMatchPlans: deterministic new rosters, with Groups, GroupIds and UserIds.
 - DeferredGroups: intact groups that exceed the configured maximum; they remain queued and are never fragmented.
 
 5. Reservation and commit boundary
@@ -150,7 +150,7 @@ No client may submit authoritative GroupId, membership, queue age, match capacit
 - Oversized groups remain intact in DeferredGroups.
 - Duplicate users across groups/matches are rejected.
 - Duplicate GroupIds across queued groups and existing Forming matches are rejected.
-- Existing group membership is preserved in FinalGroupIds.
+- Existing group membership is preserved in FinalGroups.
 - Non-Forming matches are never modified.
 - Queue age tie-breaks are deterministic.
 - Concurrent reservations cannot double-assign a group or player.
