@@ -285,3 +285,8 @@ The only tracked Art Direction Bible explicitly marked approved is the historica
 ## Match-structure authority amendment — 27 December 2026
 
 Historical finding SA-010 described the later 8–12 direction as the current direction. That status is superseded by the current Design Reconciliation correction and OD-060: both the 5–9 and 8–12 / one-threat proposals remain historical alternatives, with no owner-selected match structure. The current Project 001 register records OD-060 Pending. Preserve the original SA-010 chronology, but do not use its former disposition as current authority.
+
+
+## Current decision-count amendment — 27 December 2026
+
+The historical SA-010/OD-059-era audit count is superseded for current status. OD-060 (match structure), OD-061 (Ruined Season art-direction authority) and OD-062 (shared material library scope/ownership) are all Pending. Current owner register count: **62 Pending / 0 Approved / 0 Rejected**. No art or match design was approved by these tracking additions.
