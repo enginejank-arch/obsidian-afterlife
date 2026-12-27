@@ -474,3 +474,19 @@ Fetched and parsed all **71** canonical-root Markdown files matching the expande
 The resolver strips fenced code/comments, resolves explicit vault-root paths before basename fallback, and normalizes relative `./` / `../` paths against the linking document. The sample includes canonical indexes, compatibility indexes, code/source indexes, research navigation, project navigation, portfolio dashboard and templates, including some historical root-level indexes.
 
 This is an expanded index/navigation set, not all 576 root Markdown documents. It does not validate external URLs, image/PDF/audio/video attachments, metadata conformance or semantic completeness of index coverage. No files were changed.
+
+
+## Wave 101 addendum — full canonical-root Markdown link scan — 27 December 2026
+
+Fetched all **576/576** canonical-root Markdown documents at immutable main snapshot `6d3a191c0bc061386ee3435f4fa0a9f33b926ec3`, in 32 batches. After removing fenced code, HTML comments and inline code, the parser checked 3,331 Obsidian wiki-link occurrences against the complete tracked tree:
+
+- 0 unresolved wiki-link targets.
+- 0 ambiguous basename targets.
+- 0 Obsidian embeds, heading-anchor links or block-reference links detected.
+- 1 local inline Markdown destination; it resolves after URL-decoding the path.
+- 260 non-local Markdown link destinations (URL/fragment/data-style); external reachability/freshness not checked.
+- 4/576 documents begin with YAML frontmatter delimiters; this is not metadata conformance.
+
+A single apparent missing local Markdown path was a parser false positive caused by a URL-encoded space; rerun with URL decoding confirmed the target exists in the tracked legacy archive. Other encoded-space search matches were external historical GitHub URLs.
+
+**Disposition:** tracked-path wiki-link integrity passes for the 576-document canonical-root corpus under this parser/resolution model. This does not validate external URL availability, Markdown reference definitions/HTML links, attachment existence, semantic index completeness, metadata conformance, source freshness or live Obsidian-native state. No files changed in this wave.
