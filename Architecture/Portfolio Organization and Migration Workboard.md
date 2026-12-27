@@ -1292,3 +1292,10 @@ Verified outcomes across the 259 reviewed pairs:
 - **5 pairs** (Generated Asset Packs index; Architecture index; Design Reconciliation and Owner Decisions; API Contracts index; Research/Trend Intelligence index) are intentional project-name/path migrations to Ruined Season canonical references.
 
 Wave 46 covered Match Client/Remote Protocol, two animation prototype packs, Rainbow Friends creator research, the Project 001 Decisions and Risks index, and the trend-intelligence index. Three pairs normalized exactly; two canonical destinations were independently verified; one index terminology/path migration was confirmed.
+
+
+## Live mirror reconciliation count — wave 46 — 2026-12-26
+
+The current 357-row inventory records **265 of 354 raw-different pairs reviewed; 89 remain explicitly unclassified**. The three exact raw-blob matches remain unchanged. Wave 46 added one normalized-text-equal pair, four independently verified Ruined Season canonical destinations for historical compatibility stubs, and one complete product-index terminology/path migration. Historical nested sources remain preserved.
+
+The source-of-truth boundary is unchanged: the Obsidian vault is authoritative and GitHub is the tracked synchronization/version-control surface. Local-only Obsidian state remains outside this GitHub audit. No autonomous agents, implementation, tests, Studio execution, playtests, experiments, publishing or deployment occurred.
