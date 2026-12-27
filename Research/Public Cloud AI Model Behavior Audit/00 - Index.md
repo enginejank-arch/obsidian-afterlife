@@ -41,6 +41,7 @@ A provider's usage policy is not a complete behavioral description of a model. A
 8. [[09 - Provenance, Skill Formation, and Creative Labor]] — disclosure mechanisms, creative skill transfer, cognitive offloading, labor-market distribution, accessibility, and falsifiable research hypotheses.
 9. [[10 - Human-Directed Creative AI Experimental Program]] — staged randomized trials, provenance experiments, skill-transfer tests, diversity incentives, measurement, power strategy, and preregistration protocol.
 10. [[11 - Observed Engagement, Creative Persistence, and Career Ladders]] — observed platform engagement, disclosure mechanisms, creative-skill persistence, junior hiring, and apprenticeship pathways.
+11. [[12 - Cross-Cultural Disclosure and Accessible Creative Agency]] — multi-country disclosure evidence, cultural-heritage representation, accessible authoring, and inclusive design requirements.
 
 ## Executive findings
 
