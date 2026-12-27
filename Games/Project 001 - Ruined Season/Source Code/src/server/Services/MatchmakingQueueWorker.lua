@@ -20,6 +20,7 @@ function Worker.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
 	assert(dependencies.Repository ~= nil, "RepositoryRequired")
 	assert(dependencies.RoleService ~= nil, "RoleServiceRequired")
+	assert(dependencies.Players ~= nil, "PlayersRequired")
 	assert(dependencies.MessagingService ~= nil, "MessagingServiceRequired")
 	assert(dependencies.HttpService ~= nil, "HttpServiceRequired")
 	assert(typeof(dependencies.Config) == "table", "ConfigRequired")
@@ -28,6 +29,7 @@ function Worker.new(dependencies: any)
 	local self = setmetatable({}, Worker)
 	self._repository = dependencies.Repository
 	self._roles = dependencies.RoleService
+	self._players = dependencies.Players
 	self._messaging = dependencies.MessagingService
 	self._http = dependencies.HttpService
 	self._config = dependencies.Config
@@ -139,6 +141,51 @@ function Worker:_reserveReadyRoster(queueId: string, fence: number, state: any)
 	return true, destination
 end
 
+function Worker:_recoverSourceServers(queueId: string, fence: number)
+	local dispatches, readReason = self._repository:GetPendingDispatches(queueId)
+	if dispatches == nil then return false, readReason or "OutboxReadPending" end
+	for _, item in ipairs(dispatches) do
+		if item.SourceServerId ~= self._workerId and not self._destroyed then
+			local reservation = self._repository:GetReservation(queueId, item.ReservationId)
+			if reservation ~= nil then
+				local pendingPlayers = {}
+				local allPresent = true
+				for _, userId in ipairs(item.UserIds) do
+					if reservation.Arrivals[tostring(userId)] ~= true then
+						local player = self._players:GetPlayerByUserId(userId)
+						if player == nil or player.Parent ~= self._players then
+							allPresent = false
+							break
+						end
+						table.insert(pendingPlayers, player)
+					end
+				end
+				if allPresent and #pendingPlayers > 0 then
+					local rebound, rebindReason = self._repository:RebindDispatchSource(
+						queueId,
+						self._workerId,
+						fence,
+						item.OutboxId,
+						item.SourceServerId,
+						self._workerId
+					)
+					if rebound then
+						self:_log("QueueDispatchSourceRebound", {
+							QueueId = queueId,
+							OutboxId = item.OutboxId,
+							PreviousSourceServerId = item.SourceServerId,
+							NewSourceServerId = self._workerId,
+						})
+					elseif rebindReason ~= "DispatchRebindNotAllowed" then
+						self:_log("QueueDispatchSourceRebindPending", { QueueId = queueId, OutboxId = item.OutboxId, Reason = rebindReason })
+					end
+				end
+			end
+		end
+	end
+	return true, nil
+end
+
 function Worker:_publishPendingDispatches(queueId: string, fence: number)
 	local dispatches, readReason = self._repository:GetPendingDispatches(queueId)
 	if dispatches == nil then return false, readReason or "OutboxReadPending" end
@@ -217,6 +264,8 @@ function Worker:ProcessQueue(queueId: string)
 	if not reserved then
 		self:_log("QueueReservationPending", { QueueId = queueId, Reason = reserveReason })
 	end
+	local recovered, recoveryReason = self:_recoverSourceServers(queueId, lease.Fence)
+	if not recovered then self:_log("QueueSourceRecoveryPending", { QueueId = queueId, Reason = recoveryReason }) end
 	local dispatched, dispatchReason = self:_publishPendingDispatches(queueId, lease.Fence)
 	if not dispatched then return false, dispatchReason end
 	return reserved, reserveReason
