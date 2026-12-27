@@ -174,6 +174,25 @@ run("destination is immutable and only frozen-roster arrivals complete dispatch"
 	local finalReservation = repository:GetReservation("HollowForest", "RESERVATION_1")
 	expectEqual(finalReservation.State, "Arrived", "reservation arrival state")
 	expectEqual(#repository:GetPendingDispatches("HollowForest"), 0, "all party outboxes acknowledged by arrivals")
+	local resultCommitId = "RESULT_COMMIT_1"
+	local completed, completedRecord = repository:CompleteReservation(
+		"HollowForest", "RESERVATION_1", "MATCH_1", resultCommitId
+	)
+	expectEqual(completed, true, "result commit completes arrived reservation")
+	expectEqual(completedRecord.State, "Completed", "reservation terminal state")
+	local idempotent = repository:CompleteReservation(
+		"HollowForest", "RESERVATION_1", "MATCH_1", resultCommitId
+	)
+	expectEqual(idempotent, true, "same result commit is idempotent")
+	local conflicting = repository:CompleteReservation(
+		"HollowForest", "RESERVATION_1", "MATCH_1", "RESULT_COMMIT_2"
+	)
+	expectEqual(conflicting, false, "different result commit cannot overwrite completion")
+	local requeued = repository:EnqueueParty(
+		"HollowForest",
+		party("TICKET_REQUEUE", "PARTY_REQUEUE", "JOB_REQUEUE", reservation.Roster[1].UserId, 1)
+	)
+	expectEqual(requeued, true, "completed match participant can enter a new queue ticket")
 end)
 
 
@@ -270,6 +289,6 @@ run("expired dispatch can be rebound to a reconvened whole party under a new wor
 end)
 
 repository:Destroy()
-print(string.format("MatchmakingQueueRepository self-test: %d/7 passed", passed))
+print(string.format("MatchmakingQueueRepository self-test: %d/8 passed", passed))
 
 return true
