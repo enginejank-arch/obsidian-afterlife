@@ -626,3 +626,8 @@ The snapshot-store self-test suite now contains ten cases, including the pre-res
 The snapshot store now validates structural invariants before caching server data: valid privacy/state/capacity, finite timestamps, integer user/member ordering fields, unique member UserIds, member count within capacity, and host/member consistency (including empty/transfer states). Added an eleventh snapshot-store test rejecting duplicate member identities. This complements revision/identity fencing and the pre-restore notification reconciliation buffer.
 
 PR #13 and its implementation status document now report eleven snapshot-store tests. They remain unexecuted; no Luau analyzer or Roblox Studio verification is claimed.
+
+
+## Shop bridge client contract test — 27 December 2026
+
+Added `tests/ShopBridgeTest.client.lua` and registered it in `test.project.json`. In an isolated test PlayerGui it creates the exact `AfterlifeShop.OpenShopRequest` BindableEvent contract, invokes ShopBridge, asserts the event fired, and asserts no duplicate AfterlifeShop panel was created. The test is source-authored and registered but not executed. It does not replace runtime verification with the actual ShopController.
