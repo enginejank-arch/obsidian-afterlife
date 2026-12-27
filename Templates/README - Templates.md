@@ -4,6 +4,7 @@ Use the template that matches the artifact being authored. Templates establish r
 
 ## Templates
 - [[Templates/Game Project Folder Blueprint]] — repeatable project folder, source-code and authority boundary for every new game.
+- [[Templates/Portfolio Decision Record Template]] — explicit accepted/denied/pending/superseded decision record with authority, evidence and transferability.
 - [[Templates/Knowledge Document Template]] — general research, design, architecture, policy, decision and system documents.
 - [[Templates/Production Item Template]] — individual art, audio, UI, animation, model, product and production items.
 - [[Templates/Game Shared-System Adoption Register Template]] — per-game adoption, version pins and exceptions.
