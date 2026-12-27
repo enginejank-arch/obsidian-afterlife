@@ -489,3 +489,19 @@ The detailed preview asset packet and QA contract is [[Games/Project 001 - Ruine
 - Once the production lobby client root is reconciled with the canonical lobby/party/map/queue contracts and accepted into the active runtime branch, its existing composition should inject a shop action that fires `PlayerGui.AfterlifeShop.OpenShopRequest`. The action must remain optional and must not alter lobby state, matchmaking, map selection, or server authority.
 
 **Evidence:** Afterlife shop branch `feature/ruined-season-junction-shop-area-sync`; draft PR #1 https://github.com/enginejank-arch/Afterlife/pull/1; lobby architecture issue #3 https://github.com/enginejank-arch/Afterlife/issues/3; existing shop bridge source in `src/client/ShopController.client.lua`. No Luau parser, automated test, Studio session, device test, or runtime verification was performed in this audit.
+
+
+## Latest lobby composition / shop bridge dependency refresh — 27 December 2026
+
+**Status: still blocked on the production client composition architecture; no production lobby integration is claimed.**
+
+Re-audited the latest shop-compatible implementation stack, Afterlife draft PR #10 (`codex/rs-od065-queue-shop-integration-v3`), rather than relying only on the earlier shop-area branch snapshot:
+
+- PR #10 is stacked on the latest Junction shop-area branch and preserves the existing ShopController and shop-area services. Its active `src/client` tree still has no production lobby state adapter, navigation host, LobbyScreen mount, or client composition root; the LobbyScreen and ScreenRouter remain under `prototypes/` and excluded from active Rojo mappings.
+- The server-side lobby and matchmaking work does not create a client navigation architecture. `LobbyService`, `MapVoteService`, and `WaitingRoomServer` remain server-owned and are not substitutes for the missing client composition layer.
+- The shop bridge remains ready and unchanged: `PlayerGui.AfterlifeShop.OpenShopRequest` is a client-local BindableEvent owned/listened to by the existing ShopController. The prototype LobbyScreen's `actions.onShop` callback is the intended dependency-injection seam.
+- PR #1 remains unsuitable as the production root: it hardcodes a 10-slot lobby creation request and only two map-vote choices, and its monolithic UI/request/state handling is not reconciled with the canonical 1–24 social-lobby, five-map, party-aware navigation and state contracts.
+
+**Next valid implementation dependency:** establish/reconcile the canonical production client state/snapshot adapter and navigation/composition host, then mount the existing LobbyScreen and inject `actions.onShop = function() shopRequest:Fire() end` from that root. Do not introduce another shop panel, duplicate catalog/commerce logic, or a parallel lobby state store/router. Keep the lobby/shop integration gate open until the production root consumes the seam and Roblox Studio/device verification is recorded.
+
+**Evidence:** Afterlife PR #10 https://github.com/enginejank-arch/Afterlife/pull/10; PR #1 https://github.com/enginejank-arch/Afterlife/pull/1; issue #3 https://github.com/enginejank-arch/Afterlife/issues/3; canonical OD-067 architecture and current source branch audit. No Luau parser, automated test, Roblox Studio session, device test, or runtime verification was performed in this refresh.
