@@ -175,3 +175,34 @@ Keep identifiers low-cardinality and avoid raw chat, unnecessary player identifi
 - Low/unverified: exact map scale, ability tuning, pacing, population beyond 1v1, asset production cost, session duration and long-term replayability.
 
 No independent human research swarm, player telemetry analysis, Studio runtime session, automated test run or playtest was performed. The work was separated into parallel research lanes and synthesized against the existing vault and official platform sources.
+
+
+## 8. External developer evidence — asymmetry and minimum-roster risk
+
+### Dead by Daylight — two different player experiences
+
+Behaviour Interactive described its design as deliberately embracing two substantially different games: the killer's stalking experience and the Survivor team's objective/survival experience. Its early hide-and-seek prototype evolved to support a range of horror archetypes, while the developer also described continuing balance changes as the arms race between unique killer powers and Survivor tools. Source: GameDeveloper, 18 August 2016, [Crafting an asymmetric multiplayer horror experience in Dead by Daylight](https://www.gamedeveloper.com/design/crafting-an-asymmetrical-multiplayer-horror-experience-in-i-dead-by-daylight-i-).
+
+**Ruined Season implication:** Keep monster and disaster experiences different at the verb/decision level, not only in theme. Every threat needs a unique action grammar, but every Survivor kit needs a readable answer. This is a design principle, not proof of a balance formula.
+
+### The Texas Chain Saw Massacre — structure drives level design
+
+Gun Interactive explained that it selected a 3v4 structure because multiple members of the family were central to that fiction. Its developer account states that the role structure materially affected level design: cover, open rooms, chokepoints and spaces to recover all had to be considered together. Source: [Gun Interactive — A New Take on Asymmetry](https://www.guninteractive.com/news/tcsm-new-asymmetry).
+
+**Ruined Season implication:** Map geometry must be authored for the approved role structure, and a new threat cannot simply be dropped into the old map without rechecking route density, safe spaces and encounter pressure. For minimum 1v1, this means preserving enough cover and alternate routes for one Survivor, not designing for an absent second teammate.
+
+### Level Zero — small-group monster power can create a harsh solo experience
+
+Doghowl Games described starting Level Zero with a 2v2 concept, then increasing the number of human Survivors because the monster was much stronger than one Survivor. The developer also discussed the social/emotional difference between having someone to share the experience with and facing the monster alone. Source: Unreal Engine, [Inside Level Zero's war-torn game development](https://www.unrealengine.com/developer-interviews/inside-level-zero-s-war-torn-game-development?lang=en-US).
+
+**Ruined Season implication:** This is direct counter-evidence to assuming that 1v1 will automatically be enjoyable or balanced. OD-064 makes 1v1 a required supported configuration, so the design must prove the solo experience with shorter/solo-scaled objective workload, meaningful but fair controller action choices, recovery windows and individual escape. The evidence does not authorize a larger minimum or permit the game to require a second Survivor.
+
+### Reconciled conclusion
+
+These developer accounts do not reveal a universal correct player count. They show that population, threat power, map geometry, team emotion and balance are tightly coupled. Ruined Season's approved approach is therefore:
+1. Treat one Survivor plus one human controller as a hard V1 support requirement.
+2. Keep maximum roster and larger population ratios unresolved.
+3. Greybox the 1v1 experience on each map before committing to larger-team scaling.
+4. Do not borrow competitor player counts as a default.
+5. Separate controller experience quality from win-rate balancing; both roles need a meaningful match even when their outcome is a loss.
+
