@@ -607,3 +607,12 @@ The canonical design authority is [[Games/Project 001 - Ruined Season/Design/Map
 **Implementation truth unchanged:** Ruined Season V1 remains incomplete and is not functional, operational or monetized. OD-063/OD-064 remain the authorities for five-map scope and minimum 1v1 support. No runtime code, asset, owner decision, economy rule, test result or release status was changed by this documentation pass.
 
 **Organization remains open:** whole-corpus current-main navigation/index/anchor/embed/local attachment validation, semantic authority and metadata review, current root/mirror refresh, research claim freshness, asset rights/provenance, full source/API/caller crosswalk, and live Obsidian state/sync verification remain open. The GitHub tree cannot verify local `.obsidian`, plugins, canvases, ignored files or device sync.
+
+
+## Master organization and memory status — 27 December 2026
+
+- Primary retrieval map: [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]].
+- Latest verified tracked main snapshot: `61a4ea9eeb18d642455293f1cba4d2fba10f0111` — 1,126 recursive tree entries / 1,051 blobs; 694 canonical-root files (590 Markdown) plus 357 preserved nested historical-mirror files.
+- Structural index presence: 42/42 directories containing direct Markdown have a direct README/index. This is not proof of complete child enumeration or semantic correctness.
+- Open gates: current-main full-corpus link/anchor/embed/attachment and path-level index validation; metadata and semantic authority review; root/mirror reconciliation; asset rights/provenance; source/API/caller and runtime evidence; direct live Obsidian and sync reconciliation.
+- Do not report the vault as fully organized or Ruined Season as release-ready until the evidence and owner gates in the master map are closed.
