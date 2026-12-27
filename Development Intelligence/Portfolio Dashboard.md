@@ -403,3 +403,6 @@ SA-073 corrected the runtime source index: both Rojo mappings already use Ruined
 ## Wave 24 — source integrity revalidation — 27 December 2026
 
 The canonical post-rename Import Manifest was compared with the current recursive tree: **60/60 source/mapping/catalog hashes match, with zero missing paths or mismatches**. All three JSON files parse successfully. The historical import hash table remains separate from the current canonical hash table. No test/spec/fixture paths or GitHub Actions workflows are tracked; Luau syntax, automated behavior, Studio integration and multiplayer execution remain unverified. No code changed.
+
+
+SA-075 corrected two unqualified links in the Design Reconciliation register that were ambiguous because the preserved nested mirror contains same-named notes. The five changed authority documents now pass a targeted 84-link path check with zero unresolved or ambiguous targets. This does not certify all 564 canonical-root Markdown documents.
