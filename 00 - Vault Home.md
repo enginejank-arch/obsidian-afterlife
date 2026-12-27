@@ -113,3 +113,10 @@ The owner-selected root-level vault representation remains the current canonical
 
 - [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]] — primary map for vault structure, portfolio intelligence memory, Ruined Season organization, authority, lifecycle, metadata, preservation and completion gates.
 - Current repository snapshot: `61a4ea9eeb18d642455293f1cba4d2fba10f0111`; current organization work remains open.
+
+
+## Vault audit artifacts
+
+- [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] — active full-corpus audit work order.
+- [[Architecture/2026-12-27 Vault Tracked File Inventory.csv]] — tracked file inventory baseline.
+- [[Architecture/2026-12-27 Markdown Disposition Ledger.csv]] — all Markdown files tracked for review; unreviewed files remain explicitly undecided.
