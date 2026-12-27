@@ -13,13 +13,14 @@
 | Blob/file entries | 1,030 |
 | Root-level files | 673 |
 | Nested `obsidian-afterlife/` files | 357 |
+| Root-level directory entries | 47 |
 | Nested directory entries | 26 |
 | Root-level Markdown files | 575 |
 | Root-level Lua files | 38 |
 | Root-level Luau files | 19 |
 | Root-level JSON files | 3 |
 | Root-level SVG files | 38 |
-| Root-level files without an extension | 47 |
+| Root-level files without an extension | 0 |
 
 The tree contains 73 directory entries in total (47 root-level and 26 nested-mirror directories). The 673 root-level files comprise 575 Markdown, 38 Lua, 19 Luau, 3 JSON and 38 SVG files. Counts describe this exact commit and will change as the vault changes.
 
