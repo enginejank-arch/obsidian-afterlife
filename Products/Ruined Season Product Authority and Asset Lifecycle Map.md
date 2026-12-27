@@ -57,7 +57,7 @@ Keep written prompt, generated preview, editable source, licensed final delivera
 - [[Audio/README - Audio Design]] owns the audio cue, soundscape and accessibility design route.
 - [[Research/Ruined Season Animation Idea Library and Production Blueprint]] owns animation concept inventory.
 - [[Research/Ruined Season Wave 1 Animation Specification Matrix]] owns the prioritized Wave 1 animation specification route.
-- [[Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard]] proposes stable animation naming/identity.
+- [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]] proposes stable animation naming/identity.
 - [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation QA Capture Protocol and Scenario Matrix]] defines future review evidence.
 
 None of these notes creates or imports assets or authorizes source implementation.
