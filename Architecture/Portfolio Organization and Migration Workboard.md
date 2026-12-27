@@ -1678,3 +1678,12 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Confirmed the two differently named root repository-review files are byte-identical (same blob SHA); both are preserved and indexed as one historical snapshot pair.
 - Added [[Architecture/Root-Level Historical Snapshot Index]] and linked it from Vault Home and the canonicalization/lifecycle register.
 - The historical checkpoint and snapshot files were not overwritten, renamed or deleted.
+
+
+## Wave 63 — historical root snapshot classification and index — 27 December 2026
+
+- Added [[Architecture/Root-Level Historical Snapshot Index]] for the nine underscore-era root snapshots and the byte-identical repository-review filename pair.
+- Linked the index from Vault Home, canonicalization/lifecycle register and Architecture README.
+- Updated current structural counts to 1,031 blobs, 674 root-level files, 357 nested mirror files and 576 root Markdown documents.
+- All 41 directories containing direct Markdown retain a direct README/index.
+- Full-corpus link/anchor/embed/attachment/metadata/semantic and local Obsidian verification remain open.
