@@ -9,8 +9,11 @@
 
 The recursive Git tree contains **48 Markdown files** in `API Contracts/` at the latest root snapshot:
 - **41 canonical contract and addendum documents**;
+- **1 canonical inventory/reconciliation ledger** (this document);
 - **5 compatibility stubs**: four former double-period contract filenames and the former AFTERLIFE inventory path;
 - **1 API Contracts index**.
+
+The category counts sum to 48. The canonical inventory ledger is a governance/index artifact, not a 42nd service contract or addendum.
 
 The API index contains **41 unique canonical contract/addendum links** plus a link to this inventory ledger, with **zero missing targets and zero unindexed canonical contract documents**. The five compatibility stubs are intentionally not separate active contracts and are not included as canonical index entries.
 
