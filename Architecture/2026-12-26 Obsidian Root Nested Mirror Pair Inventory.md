@@ -282,12 +282,12 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 258 | `Research/00 - Deep Research Navigation.md` | Markdown | 5096 | 9393 | `94bd61fc60ec` | `989888f1fb94` | Raw blob differs; normalize and inspect |
 | 259 | `Research/00 - Research Authority and Evidence Map.md` | Markdown | 11784 | 18418 | `8052f865130e` | `bc146979567f` | Raw blob differs; normalize and inspect |
 | 260 | `Research/00 - Research Library Index.md` | Markdown | 10180 | 12770 | `0da2e9ce5c8b` | `6c8284e37e68` | Raw blob differs; normalize and inspect |
-| 261 | `Research/1,000 Audio Design Ideas for Roblox Experiences.md` | Markdown | 126749 | 125699 | `cc1ff06ad58d` | `db7a6a393ec9` | Raw blob differs; normalize and inspect |
-| 262 | `Research/1,000 Distinct Audio Design Concepts - Research Generated.md` | Markdown | 337298 | 336219 | `0bcb59f6467e` | `3ed2be536971` | Raw blob differs; normalize and inspect |
-| 263 | `Research/1,000 Distinct Visual Design Concepts - Research Generated.md` | Markdown | 335997 | 334918 | `04d2339a05ad` | `f3aa4b832b57` | Raw blob differs; normalize and inspect |
+| 261 | `Research/1,000 Audio Design Ideas for Roblox Experiences.md` | Markdown | 126749 | 125699 | `cc1ff06ad58d` | `db7a6a393ec9` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
+| 262 | `Research/1,000 Distinct Audio Design Concepts - Research Generated.md` | Markdown | 337298 | 336219 | `0bcb59f6467e` | `3ed2be536971` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
+| 263 | `Research/1,000 Distinct Visual Design Concepts - Research Generated.md` | Markdown | 335997 | 334918 | `04d2339a05ad` | `f3aa4b832b57` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 264 | `Research/1,000 Generated Audio Design Ideas for AFTERLIFE.md` | Markdown | 413130 | 340 | `1c78840a7617` | `0888b0a87225` | Ruined Season canonical destination verified (~410k chars); root compatibility stub retained; full entry-level audit pending |
 | 265 | `Research/1,000 Generated Visual Design Ideas for AFTERLIFE.md` | Markdown | 412167 | 342 | `8887ad5ce05b` | `82969779e010` | Ruined Season canonical destination verified (~409k chars); root compatibility stub retained; full entry-level audit pending |
-| 266 | `Research/1,000 Visual Design Ideas for Roblox Experiences.md` | Markdown | 130030 | 128980 | `0367b01acff7` | `6a580a5a9440` | Raw blob differs; normalize and inspect |
+| 266 | `Research/1,000 Visual Design Ideas for Roblox Experiences.md` | Markdown | 130030 | 128980 | `0367b01acff7` | `6a580a5a9440` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 267 | `Research/100 Future Roblox Game and Growth Opportunities.md` | Markdown | 12617 | 12472 | `15bd5c027578` | `7dfdb9c58c6d` | Raw blob differs; normalize and inspect |
 | 268 | `Research/2018-2026 Cross-Platform Trend Dataset - Concise.md` | Markdown | 10682 | 10577 | `8213c52ef242` | `6d847313faf2` | Raw blob differs; normalize and inspect |
 | 269 | `Research/2019-2026 Cross-Platform Trends - AFTERLIFE Decision Brief.md` | Markdown | 11698 | 360 | `84741f916732` | `36fd522127f8` | Raw blob differs; normalize and inspect |
@@ -477,3 +477,15 @@ Four more raw-different pairs were inspected.
 | `2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation.md` | Root contains every nested line plus 17 additional lines across Wave 10 and post-PR53 inventory updates. No nested-only content was found. | Root is a strict text superset. Preserve both copies and root additions; no merge or deletion required. |
 
 The root-only additions include explicit caveats that earlier link scans were incomplete, the ObsidianMultiSync snapshot does not prove live-vault synchronization, and owner confirmation remains necessary for the local vault root/sync-exclusion decision. These caveats remain important. No files were moved, overwritten, normalized, archived or deleted.
+
+
+## Supplemental normalized-comparison batch — 2026-12-26
+
+Four large paired Roblox design libraries were compared after UTF-8 BOM and CRLF/LF normalization. All four were exactly identical at text level:
+
+- `Research/1,000 Distinct Audio Design Concepts - Research Generated.md` — 1,080 lines.
+- `Research/1,000 Distinct Visual Design Concepts - Research Generated.md` — 1,080 lines.
+- `Research/1,000 Visual Design Ideas for Roblox Experiences.md` — 1,051 lines.
+- `Research/1,000 Audio Design Ideas for Roblox Experiences.md` — 1,051 lines.
+
+These are reusable Roblox design research libraries rather than Ruined Season-specific deliverables. Keep both paths as-is; no content migration or project-specific renaming is warranted. Their raw SHA differences were attributable to line-ending representation. No files were changed.
