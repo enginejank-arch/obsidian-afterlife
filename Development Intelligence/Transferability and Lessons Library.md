@@ -59,7 +59,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Status:** Observed pattern plus identified gap.
 - **Origin project:** Ruined Season, Project 001.
 - **Origin artifacts:** Source Code/src/server/Services/MatchService.lua; Source Code/src/server/Services/MapVoteService.lua; Source Code/src/server/Services/WaitingRoomServer.lua.
-- **Observation:** MatchService phase timers capture a generation and verify the phase before applying delayed work. Map-vote finalization is scheduled by LobbyId without a VoteId/generation, so an older delayed callback can target a newer vote for the same lobby.
+- **Observation:** MatchService phase timers capture a generation and verify the phase before applying delayed work. Map-vote finalization is scheduled by LobbyId without a VoteId/generation, so an older callback can invoke FinalizeVote against the current vote state. The current EndsAt guard prevents it from finalizing a replacement vote early; after the replacement's deadline, the old callback can finalize that already-expired vote.
 - **Evidence:** Static source review of imported snapshot.
 - **Transferability:** Adaptable pattern.
 - **Lesson:** Every delayed callback should carry a stable operation ID/generation and verify it still owns the target state before mutating it.
