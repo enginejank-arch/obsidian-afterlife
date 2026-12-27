@@ -165,4 +165,4 @@ These are selected backlog candidates, not owner-approved production scope.
 - [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Shelter and Objective Prop Model Generation Batch 006]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 012]]
-- [[Ruined Season - Creative Production & Code Index]]
+- [[Development Intelligence/Creative Production and Code Index]]
