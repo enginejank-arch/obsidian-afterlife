@@ -49,7 +49,7 @@ This migration changes documentation and canonical vault paths only. Existing ow
 
 ## 6. Validation record
 
-**Validated staged tree:** `dae58e76eb7b70daf945983456a12449d9c3090e` (pre-register-update tree; the final commit contains the same validated source/code state plus this record update).
+**Validated tree:** `44d2fd42f6f5212e9da9b24ac0f52dbe5cbf7a30`. **Committed to main:** `8593b79172a3b68212a5b0df5fdddd40d5f5f0a0`.
 
 - Reconciled **133** old-path/new-path pairs: **107 Ruined Season** and **26 Pure Obsidian Vault Intelligence Memory**. Every old path and every canonical destination exists in the staged tree.
 - The previous paths are retained as compatibility stubs, each pointing to its canonical destination. No renamed source note was deleted.

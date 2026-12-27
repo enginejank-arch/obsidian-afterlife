@@ -462,7 +462,7 @@ Validated at main head `bed226deb189841c292cbad230d0817a7bc19788`:
 
 ## Wave 23 — naming and terminology migration
 
-**Status:** Path inventory and source-preservation checks completed; awaiting final commit/ref verification.  
+**Status:** Committed to `main`; final commit/ref verified: [`8593b79172a3b68212a5b0df5f5f0a0`](https://github.com/enginejank-arch/obsidian-afterlife/commit/8593b79172a3b68212a5b0df5f5f0a0).  
 **Completed scope:** 133 canonical records re-homed with explicit naming classification: 107 Project 001 records now use Ruined Season; 26 reusable/general research records now use Pure Obsidian Vault Intelligence Memory. Each prior path is retained as an Obsidian compatibility stub. Current home, governance, portfolio, shared-system, research, game, API, architecture, art, audio, design and product indexes were updated to the canonical destinations.  
 **Preserved:** historical archive, former source repository references, persistent DataStore names, Studio map fallback, prototype origin paths, nested mirror and unresolved mixed-scope materials.  
 **Behavior boundary:** No source implementation, gameplay logic, APIs, schemas, dependencies or functionality changed. Final path/link and remaining-name verification is recorded in the migration register.
