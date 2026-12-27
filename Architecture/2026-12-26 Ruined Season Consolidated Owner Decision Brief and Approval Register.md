@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-064 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
+**Status:** OD-001 through OD-068 are owner-approved; OD-069 remains an unapproved draft proposal  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -305,5 +305,7 @@ This authorization does not convert an implementation commit into verified runti
 The Project Owner directed that the five V1 threat/map pairings remain unchanged and that additional threats/maps be tracked separately with dedicated maps, distinct mechanics, objectives, counterplay and production dependencies. The canonical register is [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]].
 
 This directive does not approve any candidate concept in that register and does not add expansion content to V1.
+
+**Architecture identifier clarification:** the historical file path [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]] is an architecture specification with canonical document ID RS-LOBBY-MATCH-ARCH-001. Its former OD-067 label is not an owner decision ID; current owner decision OD-067 is party-aware public matchmaking.
 
 **OD-069 boundary:** OD-069 appears in an unmerged draft PR and is not included in the approved baseline. Its proposed unified population-first queue, solo role-ticket and queue-priority behavior must not be treated as binding until explicitly approved by the Project Owner and recorded in the canonical register.
