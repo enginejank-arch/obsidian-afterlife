@@ -5,6 +5,8 @@
 **Execution branch:** `cleanup/redundancy-and-legacy-prune-2026-12-27-v3`.  
 **Status:** Active; first cleanup/research slice merged in PR #86 (`95c1df13b9f37199d96ed967f1d930af22b8f7a9`). No unique legacy source documents or compatibility paths deleted in this pass.
 
+**Latest verified repository snapshot for source crosswalk:** `main` at `f9c8b79321d40b816c5e8368363622ad9a67e218` — 1,141 tree entries, 1,066 blobs and 921 Markdown files. The source/API/caller crosswalk is being prepared on `audit/source-api-caller-crosswalk-2026-12-27`.
+
 ## Objective
 
 Reduce maintenance cost and ambiguity without losing decisions, reproducible engineering lessons, unique research, source provenance, or Obsidian navigation. Maintain one current authority per subject. Remove repeated status narration and obsolete instructions from active entry points; preserve only the minimum historical record needed to explain a decision, constraint, migration or regression-prevention lesson.
