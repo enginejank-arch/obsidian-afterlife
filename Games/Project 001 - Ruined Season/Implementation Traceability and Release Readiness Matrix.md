@@ -477,3 +477,15 @@ Afterlife branch `feature/ruined-season-junction-shop-area-sync` now exposes the
 
 
 The detailed preview asset packet and QA contract is [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]]. Current implementation commit for the accessory try-on path: `ae5827c9ab39e1df6075ca12bfd6d9d0bc4d4a71`, with follow-up compatibility and sanitation hardening in later commits on the same branch.
+
+
+## Production lobby shop-bridge integration audit — 27 December 2026
+
+**Outcome: blocked by the production lobby composition dependency; no replacement lobby state/navigation architecture was created.**
+
+- Rechecked canonical Obsidian main and the current Afterlife shop-area branch. The shop branch's active Rojo tree contains `src/client/ShopController.client.lua`, but no production lobby UI/composition root. Its existing `PlayerGui.AfterlifeShop.OpenShopRequest` BindableEvent remains the correct client-local integration seam; the shop controller remains the sole owner of the shop panel.
+- Located Afterlife PR #1 / `feature/client-lobby-ui-v1`, which adds `src/client/AfterlifeClient.client.lua` and maps it through Rojo. It is still a draft PR, not canonical main or part of the shop-area branch. Its current UI source hardcodes a 10-slot lobby creation request and exposes only Forgotten Valley/Hollow Forest vote choices, so it is not reconciled with the approved 1–24 social-lobby and five-map V1 requirements in this vault.
+- Do not copy or merge that draft client root into the shop branch as if it were production-ready, and do not create a second router, lobby state store, or replacement screen architecture. Do not change ShopController/catalog/purchase ownership to compensate.
+- Once the production lobby client root is reconciled with the canonical lobby/party/map/queue contracts and accepted into the active runtime branch, its existing composition should inject a shop action that fires `PlayerGui.AfterlifeShop.OpenShopRequest`. The action must remain optional and must not alter lobby state, matchmaking, map selection, or server authority.
+
+**Evidence:** Afterlife shop branch `feature/ruined-season-junction-shop-area-sync`; draft PR #1 https://github.com/enginejank-arch/Afterlife/pull/1; lobby architecture issue #3 https://github.com/enginejank-arch/Afterlife/issues/3; existing shop bridge source in `src/client/ShopController.client.lua`. No Luau parser, automated test, Studio session, device test, or runtime verification was performed in this audit.
