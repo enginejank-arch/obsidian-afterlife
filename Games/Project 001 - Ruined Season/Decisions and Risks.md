@@ -14,7 +14,7 @@
 3. [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — controlling proposed architecture per domain and explicit supersession/conflict routing.
 4. [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]] — source-to-contract traceability and implementation gaps.
 5. [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]] — ordered V1 release gates and playtest entry boundary.
-6. [[AFTERLIFE - Project Dashboard]] — current high-level project status and priority sequence.
+6. [[Development Intelligence/Portfolio Dashboard]] — current high-level project status and priority sequence.
 
 ## Risk domains to monitor
 
