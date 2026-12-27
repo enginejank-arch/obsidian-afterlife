@@ -814,3 +814,17 @@ No license file was created and no legal status was inferred. This was a filenam
 - **Correction:** all links now route to the current Development Intelligence portfolio dashboard/map/canonicalization records, current Ruined Season continuation checkpoint, current Pure Obsidian Vault Intelligence Memory audit/research records and the current vault-wide workboard.
 - **Validation:** the semantic audit was re-fetched and all **20/20** wiki-link targets resolve by exact canonical path; zero unresolved/ambiguous targets remain in that document.
 - **Disposition:** corrected. The document's historical audit findings remain preserved; only its navigation destinations were updated.
+
+
+## Wave 36 — match-structure authority propagated across research, contracts and portfolio records
+
+### Finding SA-082 — current records still inherited an unsupported 8–12 / one-threat “approved” baseline
+
+- **Severity:** P0 — scope/authority contradiction; documentation corrected.
+- **Evidence:** the Portfolio Decision Ledger described 5–9 as superseded by an approved 8–12 / one-threat baseline. The Deep Research Project Audit repeated that supersession. The RoleHistoryStore contract and P0-G MatchService audit reported 8–12 roster bounds and exactly one threat from committed source. These source facts were not consistently distinguished from approved design scope.
+- **Correction:** Portfolio Decision Ledger now states both 5–9 and 8–12 / one-threat are historical alternatives and OD-060 is Pending. Deep Research Project Audit no longer labels 5–9 superseded. RoleHistoryStore and P0-G now explicitly label the 8–12/one-threat guards as current source constraints, not approved design requirements. The semantic authority audit adds an amendment to historical SA-010. Portfolio Organization Workboard's current summary is corrected.
+- **Disposition:** OD-060 remains Pending. No player count, team/role distribution, threat count or match format was selected. Do not treat source validation or a legacy document's “approved” label as owner approval.
+- **Validation:** current owner register contains OD-001–OD-060, all 60 Pending / 0 Approved / 0 Rejected. The API contract inventory already labels the 8–12 direction provisional/owner-pending.
+
+### Wave 36 boundary
+No runtime source, match configuration, gameplay rule or test was changed. Static source constraints remain present until an approved, compatibility-safe implementation decision is made.
