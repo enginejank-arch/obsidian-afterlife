@@ -173,3 +173,8 @@ Competitor research has a similar layering boundary: the Top 50 database is a ba
 ## 11. Competitor batch coverage count correction
 
 All ten archived title batches (Research/73–82) were fetched and their title headings parsed: 50 title sections, seven repeated/cross-reference entries, 43 normalized distinct experience names. The prior statement in the competitor refresh saying 44 distinct experiences was incorrect and is corrected. The Top 50 database itself is a baseline/collection schema and explicitly does not claim complete shop/update/creator capture for every title.
+
+
+## 12. Mirror comparison language correction
+
+The 354/357 result is a raw blob-hash difference count. It must not be described as 354 proven semantic content divergences. The historical mirror is byte-divergent and not an identical backup; semantic differences remain unclassified pending normalized comparison. This wording supersedes any stronger interpretation in earlier summaries.
