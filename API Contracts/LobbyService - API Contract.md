@@ -577,7 +577,7 @@ Ruined Season — Multiplayer Foundation
 
 ## Source constructor/readiness/map-selection reconciliation — proposed revision 1.1
 
-**Status:** Proposed; owner approval pending.
+**Status:** 1+1 minimum and scale-up direction approved under OD-060/064; readiness/tie-no-vote details and source implementation remain open.
 
 Current LobbyService constructor accepts ReadinessPolicy and validates it as nil or "AllReady". StartLobby requires:
 - invoking player is current host;
