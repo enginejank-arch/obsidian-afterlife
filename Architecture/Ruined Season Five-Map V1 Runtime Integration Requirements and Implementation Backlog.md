@@ -1,9 +1,9 @@
 # Ruined Season — Five-Map V1 Runtime Integration Requirements and Backlog
 
 **Date:** 2026-12-27  
-**Status:** Architecture / implementation handoff; proposal only  
+**Status:** Partial source implementation synchronized to canonical vault branch; end-to-end runtime remains incomplete  
 **Authority:** Project 001 current specification, OD-063 and OD-064, canonical Source Code folder  
-**Execution boundary:** Requirements documentation only. No Luau source changes, automated tests, Roblox Studio/runtime execution or deployment in this work pass.
+**Execution boundary:** Source modules and test harnesses have been added in the canonical vault branch. Tests have not been executed; no Luau parser/type-check, Roblox Studio/runtime execution, live multiplayer test, publishing or deployment is claimed.
 
 ## 1. Executive assessment
 
@@ -12,8 +12,8 @@ The five-map scope is now documented in the canonical Obsidian vault. It is not 
 Static inspection of canonical source establishes:
 - MapLoader, MatchService and ObjectiveService currently whitelist/initialize only ForgottenValley and HollowForest.
 - MapVoteService also has a fixed two-map allowlist.
-- LobbyPolicy and MultiplayerConfig now enforce the OD-064 1+1 floor; the retained 10 preferred / 12 maximum values are provisional. The remaining admission-to-runtime path and five-map allowlists are not complete.
-- MapLoader requires survivor spawn markers, one ThreatSpawn BasePart, ObjectiveDefinitions, ResourceSpawns and ShelterZones.
+- LobbyPolicy and MultiplayerConfig now separate the 1–24 social-lobby capacity from the 2–12 match roster and use the approved 30-second fill window. The queue source tranche is partial; the worker, dispatch and MatchPlace runtime path remain incomplete.
+- MapLoader still requires authored server-owned map templates and valid spawn/objective/resource/shelter content. The MapCatalog identity alone is not runtime readiness.
 - Current MapContext does not carry/pin MapVersion or ObjectiveGraphVersion.
 - ObjectiveService.UpdateProgress accepts progress amounts supplied by its caller and does not perform trusted world-instance/range/line-of-sight/phase validation itself.
 - RequiredPlayers counts distinct contributors accumulated during the objective lifetime.
@@ -208,3 +208,17 @@ No tests, Studio/runtime execution, asset import, publishing or playtesting were
 See [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]]. This is a separate social-lobby/matchmaking workstream and must be reconciled with the existing five-map runtime backlog. Social lobby capacity is 1–24; standard match capacity is 2–12, with exactly one human Threat Controller and 1–11 Survivors. Matchmaking targets 12 players over an approximately 30-second fill window, launches a valid full roster immediately, and may launch a valid underfilled roster when the window expires. Party integrity is mandatory. The five stable MapIds must be served by one shared catalog and validated consistently through voting, reservation, arrival, role context, map loading and objectives.
 
 **Execution boundary:** Architecture only. No source modules, client UI, Studio/runtime tests, publishing or deployment were changed/performed in this documentation pass. 
+
+## OD-065/066 source implementation tranche — 27 December 2026
+
+The canonical vault source branch `codex/rs-od065-canonical-source-sync-v2` now includes:
+- A shared five-map V1 MapCatalog. Expansion candidates are excluded; every V1 entry remains RuntimeReady=false.
+- 1–24 social Waiting Room and 2–12 match bounds, one human Threat Controller, 1–11 Survivors, 12-player target and approximately 30-second fill.
+- LobbyService local queue snapshot, unqueue, revision-fenced group lock/release and idempotent lock replay.
+- MatchmakingPolicy whole-group packing, immediate full roster decision, underfilled expiry launch and intact deferral of groups larger than 12.
+- MatchmakingQueueRepository durable global ledger, fenced worker lease, two-phase group lock acknowledgements, abort/unlock outbox and per-group dispatch outbox.
+- Studio contract test sources and a separate test.project.json.
+
+Derived source PR: https://github.com/enginejank-arch/Afterlife/pull/8 (draft).
+
+**Still open:** MessagingService wake-up/polling worker, restart recovery, existing compatible Forming-match fill, composite M_<MatchId> record writer, MatchBackend V2 source-group dispatch, LaunchUnknown/per-player attempt reconciliation, WaitingRoomServer/client queue actions, and MatchPlace integration under #96. Test files are authored but not executed. No runtime verification or deployment is claimed.
