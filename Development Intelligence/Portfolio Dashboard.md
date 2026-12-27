@@ -662,3 +662,8 @@ The canonical design authority is [[Games/Project 001 - Ruined Season/Design/Map
 ## Wave 116 — intelligence memory ID repair
 
 The Transferability and Lessons Library contained seven later lesson headings reusing DI-LESSON-0006 through DI-LESSON-0010. These have been renumbered DI-LESSON-0027 through DI-LESSON-0033. Verified result: 33 lesson headings, 33 unique IDs, zero duplicates. Existing cross-document DI-LESSON-0007 references still refer to the original bootstrap-composition lesson.
+
+
+## Wave 117 — integrity truth boundary
+
+The old 314/315-document index audit is explicitly historical. Current main has a later 917-Markdown corpus; no full-corpus link/anchor/embed/attachment/metadata scan has been completed. The mirror is byte-divergent (354/357 raw hashes differ), but semantic divergence remains unclassified pending normalized comparison. Preserve both trees.
