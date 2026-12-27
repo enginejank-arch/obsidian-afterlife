@@ -3,7 +3,7 @@
 **Date:** 26 December 2026  
 **Status:** OD-001 through OD-064 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
-**Execution boundary:** Vault-only documentation. No source implementation, tests, Studio/runtime execution, deployment or playtesting.
+**Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
 ## 1. Purpose
 
@@ -206,3 +206,23 @@ The Project Owner explicitly approved OD-001 through OD-059 during the sequentia
 **Current decision count:** 0 Pending / 64 Approved / 0 Rejected.
 
 Remaining TBD values are parameters or implementation/design work, not pending approval of the stated directions. No source/runtime implementation, testing, deployment or human playtesting is authorized by these documentation approvals.
+
+
+## 13. Separate source implementation authorization — 27 December 2026
+
+**Owner authorization:** The Project Owner explicitly authorized continuing from the approved baseline into implementation of already-approved requirements. This authorization is separate from OD-001–OD-064 policy approval and applies only to changes that implement those approved decisions without inventing unresolved values.
+
+**Authorized scope:** canonical vault source edits; corresponding API-contract, traceability, implementation-status and source-manifest updates; static inspection and evidence reconciliation. Source changes must preserve historical storage identifiers/schemas unless an approved migration expressly changes them, and must record partial/incomplete status honestly.
+
+**Not implied by this authorization:** approval of any remaining TBD population/balance/retention/retry/timeout/fallback values; Roblox Studio or live-place execution; publishing/deployment; human playtesting; monetization launch; or release approval. OD-059 remains closed until all release gates are satisfied and the owner explicitly opens playtesting.
+
+**Current execution evidence:**
+- [x] OD-060/OD-064 two-player admission floor implemented in canonical MultiplayerConfig/LobbyPolicy source.
+- [x] MatchRecordRepository Phase A adapter added and injected into both place bootstraps; legacy store/key/schema preserved.
+- [x] Related API contracts, source indexes, import delta, P0 status and traceability records updated.
+- [ ] Full P0 source/contract conformance completed.
+- [ ] Luau parsing/type validation and automated checks completed.
+- [ ] Roblox Studio/live platform validation completed.
+- [ ] Human playtest gate opened.
+
+This authorization does not convert an implementation commit into verified runtime behavior.
