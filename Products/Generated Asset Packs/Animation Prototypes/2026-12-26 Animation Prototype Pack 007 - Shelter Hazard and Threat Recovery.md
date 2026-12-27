@@ -46,7 +46,7 @@ Rig targets, approved state keys, blend values, exact durations, and owners rema
 
 ## Evidence and limits
 
-Concept priorities derive from [[Ruined Season Animation Idea Library and Production Blueprint]], [[2026-12-26 Ruined Season Animation Failure-State and Interruption Atlas]], and [[2026-12-26 Ruined Season Animation Performance LOD and Crowd Readability Plan]]. The studies are editorial prototypes, not proven retention drivers. No runtime, rig, network, Studio, or human playtest evidence is claimed.
+Concept priorities derive from [[Ruined Season Animation Idea Library and Production Blueprint]], [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Failure-State and Interruption Atlas]], and [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Performance LOD and Crowd Readability Plan]]. The studies are editorial prototypes, not proven retention drivers. No runtime, rig, network, Studio, or human playtest evidence is claimed.
 
 ## Next vault work
 
