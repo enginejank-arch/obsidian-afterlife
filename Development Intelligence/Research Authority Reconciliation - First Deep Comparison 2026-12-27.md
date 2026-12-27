@@ -106,3 +106,53 @@ The 1,000-entry visual and audio libraries and their ranked audits are not treat
 - [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]]
 - [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]]
 - [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
+
+
+## 7. Compatibility-path audit — animation, competitor and productization (27 December 2026)
+
+A second bounded audit verified 19 legacy-named paths that are already explicit compatibility stubs. They preserve inbound Obsidian links and route readers to substantive current records. They are not content duplicates to delete.
+
+| Legacy compatibility path | Substantive destination |
+|---|---|
+| `Research/2026-12-26 AFTERLIFE Animation Clip-Family Variants and Blend Compatibility Guide` | `Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Clip-Family Variants and Blend Compatibility Guide` |
+| `Research/2026-12-26 AFTERLIFE Animation Contact Choreography Atlas` | `Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Contact Choreography Atlas` |
+| `Research/2026-12-26 AFTERLIFE Animation Failure-State and Interruption Atlas` | `Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Failure-State and Interruption Atlas` |
+| `Research/2026-12-26 AFTERLIFE Animation Framing and Screen-Readability Review Standard` | `Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Framing and Screen-Readability Review Standard` |
+| `Research/2026-12-26 AFTERLIFE Animation Layering Priority and Interruption Design Standard` | `Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Layering Priority and Interruption Design Standard` |
+| `Research/2026-12-26 AFTERLIFE Animation Performance LOD and Crowd Readability Plan` | `Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Performance LOD and Crowd Readability Plan` |
+| `Research/2026-12-26 AFTERLIFE Animation Polish Pass and Secondary Motion Standards` | `Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Polish Pass and Secondary Motion Standards` |
+| `Research/2026-12-26 AFTERLIFE Animation QA Capture Protocol and Scenario Matrix` | `Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation QA Capture Protocol and Scenario Matrix` |
+| `Research/2026-12-26 AFTERLIFE Animation Timing Rhythm and Transition Design Guide` | `Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Timing Rhythm and Transition Design Guide` |
+| `Research/2026-12-26 AFTERLIFE Competitor Shop and Monetization Pattern Audit Batch 2` | `Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Competitor Shop and Monetization Pattern Audit Batch 2` |
+| `Research/2026-12-26 AFTERLIFE Competitor Update Cadence and Creator Evidence Refresh` | `Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Competitor Update Cadence and Creator Evidence Refresh` |
+| `Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard` | `Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard` |
+| `Research/2026-12-26 AFTERLIFE Animation Production Wave 2` | `Research/2026-12-26 Ruined Season Animation Production Wave 2` |
+| `Research/2026-12-26 AFTERLIFE Animation Storyboard Deck Six High-Impact Sequences` | `Research/2026-12-26 Ruined Season Animation Storyboard Deck Six High-Impact Sequences` |
+| `Research/2026-12-26 AFTERLIFE Environmental Animation Cue Library Shelter Storm and Map Atmosphere` | `Research/2026-12-26 Ruined Season Environmental Animation Cue Library Shelter Storm and Map Atmosphere` |
+| `Research/2026-12-26 AFTERLIFE Signature Animation Moments and Reusable Clip Catalog` | `Research/2026-12-26 Ruined Season Signature Animation Moments and Reusable Clip Catalog` |
+| `Research/2026-12-26 AFTERLIFE Visual Audio Retention Deep Research Delta` | `Research/2026-12-26 Ruined Season Visual Audio Retention Deep Research Delta` |
+| `Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive` | `Research/2026-12-26 Ruined Season Visual Audio and Retention Decision-Grade Deep Dive` |
+| `Products/2026-12-26 AFTERLIFE Productization Wave 2 Visual Audio Concept Briefs` | `Products/2026-12-26 Ruined Season Productization Wave 2 Visual Audio Concept Briefs` |
+
+**Disposition:** keep all 19 stubs until inbound links, attachments and external references are inventoried and the live vault confirms alias behavior. The target documents are the content authorities; stub paths are navigation compatibility records.
+
+## 8. Manifest and asset inventory checks
+
+The canonical-root tracked tree currently contains six YAML files: five map manifests and one shared catalog. Each map manifest and the shared catalog explicitly declares `design-only` / `runtimeReady: false`; map/catalog versions, geometry, numeric tuning, quantities, asset rights and other required values remain unresolved.
+
+A section-scoped static identifier scan of the visible definition arrays found no repeated IDs within these checked lists:
+- Shared catalog: `sharedItems` (11), `mapSpecificItems` (9), `buildables` (16), `recipes` (14), `resourceFamilies` (3), `additionalItemDefinitions` (12), `additionalRecipeDefinitions` (6), `controllerArchetypes` (5).
+- Five map manifests: `resources` (17 total), `threatAbilities` (21 total), and `fallbackPaths` (11 total).
+
+This is a scoped text/section scan, **not** a complete YAML parse or schema validation. It does not prove cross-section reference resolution, required objective graph uniqueness, field types, schema conformance or runtime consumption. A naïve global scan produces false duplicate alarms because identifiers legitimately recur as references (e.g. objective IDs inside fallback paths and region IDs inside source-region references). Do not repair those as if they were duplicate definitions.
+
+The tracked tree contains 38 SVG concept-source files. The Project 001 animation asset registry records that 13 Markdown pack notes reference all 38 SVG filenames exactly once, with no missing or unreferenced filenames. This verifies filename/path linkage only; it does not prove semantic quality, rights clearance, rigging, import, runtime use or binary asset completion. The tracked tree has no binary production animation, model, audio or video assets. Local-only attachments remain unverified.
+
+## 9. Revised disposition and validation priorities
+
+1. Preserve the 19 verified compatibility stubs; verify inbound references and live Obsidian behavior before any retirement.
+2. Complete actual YAML parsing/schema validation and cross-reference validation for all six YAML files; add tests for definition-vs-reference semantics.
+3. Build a requirement-to-SVG/pack-note-to-asset-registry-to-runtime-caller traceability table; distinguish concept SVGs from finished assets.
+4. Compare all 38 SVGs semantically and visually against the five approved map identities, accessibility rules and art-direction decision status; OD-061 remains pending.
+5. Keep all six YAML files design-only until missing values, source contracts, approvals and implementation verification are complete.
+
