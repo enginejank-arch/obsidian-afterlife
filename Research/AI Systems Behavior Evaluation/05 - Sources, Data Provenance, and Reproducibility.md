@@ -143,3 +143,44 @@ Branch created: `research/ai-behavior-evaluation-2026-12-26`
 Base: `main` at commit `1e6822941a95c9a6ea7f431b13d8ce11677424c8` when the branch was created.
 
 No existing file was edited, moved, deleted, or renamed. No existing index, dashboard, authority map, or navigation note was changed. No merge into `main` was performed. The branch is an additive handoff for the vault-organizing agent to review and integrate when appropriate.
+
+
+## 7. Supplemental literature register from the initial sweep
+
+These items were discussed in the first research phase and are retained so the research archive does not lose them. Exact DOI/URL and bibliographic metadata were not revalidated during the current repository-writing pass; treat the listed figures as provisional until each original paper is reopened.
+
+### Alignment and social behavior
+- Sharma et al. (ICLR 2024), *Towards Understanding Sycophancy in Language Models*.
+- ELEPHANT (ICLR 2026), social sycophancy benchmark; 11 models.
+- Dahmani & Gopnik (December 2026 preprint), *Human Preferences of Sycophantic Behavior in Language Models*.
+- 2026 Science study on sycophancy and user confidence/responsibility; exact title and bibliographic record pending verification.
+- 2026 EMNLP work separating agreement and praise behavior; exact paper record pending verification.
+- 2026 “Ask Don’t Tell” sycophancy-reduction preprint; exact paper record pending verification.
+
+### Creativity
+- *Large language models show both individual and collective creativity comparable to humans* (Thinking Skills and Creativity, 2025).
+- Nature Human Behaviour human/LLM creativity comparison (9,198 human participants; 215,542 LLM observations); exact paper title to verify.
+- Scientific Reports (2025) divergent/convergent thinking comparison with 46 human participants; exact paper title to verify.
+- Charness & Grieco, Economic Journal (January 2026), human imagination and AI on open/closed creative tasks.
+- 2026 systematic review/meta-analysis of AI-associated creativity homogenization (19 studies, 61 effect sizes); exact title to verify.
+- *Verbalized Sampling* (ICML 2026), intervention for typicality bias.
+- *AI delivers creative output but struggles with thinking processes* (Thinking Skills and Creativity, September 2026).
+
+### Agent systems and governance
+- Albayaydh, Zhao & Flechais (2026), review of agent failures across 27 papers and 19 benchmarks; exact title/venue to verify.
+- *Behavior Beyond Text: Evaluating Refusal Transfer Failure in LLM Agents* (October 2026 preprint).
+- METR Frontier Risk Report 2026 and task-completion time-horizon research.
+- *Talk Isn't Always Cheap* (2025), multi-agent debate failure research.
+- 2025 debate-versus-voting comparison; exact title to verify.
+- Amazon FalseReject benchmark (29 models); provider-sponsored and benchmark-specific.
+- Chae et al. (ICML 2026), audit of 500 Hugging Face model cards.
+
+### Verification policy for this supplemental list
+Before any item is used as a formal citation:
+1. Resolve its canonical title, authors, venue, date, DOI or stable URL.
+2. Open the original paper or official artifact.
+3. Confirm the exact sample size, model set, and reported numerical result.
+4. Record whether the result is provider-sponsored, preprint-only, benchmark-specific, or independently replicated.
+5. Add the verified link and any limitations to this register.
+
+Do not invent missing bibliographic metadata or use provisional numbers as universal estimates.
