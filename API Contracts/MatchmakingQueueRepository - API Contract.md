@@ -46,7 +46,7 @@ A trusted server snapshot contains:
 - QueueEntryRevision.
 - State = Queued / Reserving / Allocated / Dispatching / Completed / Deferred / Cancelled.
 
-The repository validates structural identity and duplicate GroupIds/UserIds across every active queue/allocation/match state. Client payloads are never accepted as authoritative queue entries.
+The repository accepts 1–24 member social lobby groups, validates structural identity and duplicate GroupIds/UserIds across every active queue/allocation/match state, and keeps the configured match maximum separate from lobby capacity. A group larger than current match capacity is stored intact as Deferred; it is not reserved or split. Client payloads are never accepted as authoritative queue entries.
 
 ## 4. Private API
 
