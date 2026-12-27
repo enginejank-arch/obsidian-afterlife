@@ -137,7 +137,7 @@ These are implementation observations, not proof of correctness or portfolio-wid
 
 ## 3.2 Project design and authority questions
 
-The existing design reconciliation register records important project-specific direction, including one player-controlled threat, 7–11 survivors, two initial maps and server-owned gameplay state. It also preserves unresolved choices such as exact match timing, objective graphs, map thresholds, resource quantities, shelter values, AI threat fallback, PlaceIds and asset hierarchy. These are not all owner-approved simply because they appear in a canonical design register. Preserve their current status and route owner-only choices through the project decision register.
+The existing design/source corpus contains proposals and implementation constraints around one player-controlled threat, 7–11 survivors, two map concepts and server-owned gameplay state. These are not all owner-approved simply because they appear in a canonical design register or committed source. OD-060 keeps match size, participant/team structure, role distribution and player-controlled threat count Pending. Treat the one-threat / 8–12 source model as a preserved proposal and current implementation constraint, not approved scope. Other unresolved choices include exact match timing, objective graphs, map thresholds, resource quantities, shelter values, AI threat fallback, PlaceIds and asset hierarchy.
 
 ## 3.3 Architecture implications for the next engineering pass
 
@@ -160,15 +160,15 @@ Ruined Season is documented as a Roblox asymmetric multiplayer survival-horror e
 
 - **The Forgotten Valley:** survivors face a player-controlled environmental disaster, initially framed around storm/flooding. The documented survivor loop includes gathering resources, repairing infrastructure, constructing defenses, sheltering and completing evacuation objectives.
 - **The Hollow Forest:** survivors face a player-controlled creature, the Warden. The documented loop includes exploration, collecting materials/equipment, protecting shelter and completing escape objectives while avoiding the creature.
-- **Shared match model:** one player-controlled threat versus a survivor team; fair threat-role rotation; server-owned gameplay state; shared lobby/match infrastructure; results and return to the hub.
+- **Current source/design proposal:** one player-controlled threat versus a survivor team; fair threat-role rotation; server-owned gameplay state; shared lobby/match infrastructure; results and return to the hub. The participant structure and threat count are not owner-approved; OD-060 remains Pending.
 - **Documented session flow:** Waiting Room → public/private lobby → map vote → roster/readiness lock → reserved MatchPlace transfer → arrival validation → role/map setup → preparation → active match → escalation/final objective → results/rewards → return/rematch.
 - **Additional design concepts:** day/night progression, Blackout event, temporary match shelters, persistent personal homes, inventory, resources, crafting, role-specific progression and AI threat fallback appear in early design material. Their current approval and V1 scope must be checked against the latest owner-decision register; do not assume they are all approved or implemented.
 
 ### Design-history conflict and current treatment
 
-The preserved initial GDD v1.0 proposes 5–9 total players, 4–8 survivors and AI threat fallback. Later multiplayer foundation v1.1 and asymmetric mechanics specifications describe 8–12 total players, one player-controlled threat and 7–11 survivors. The current design reconciliation register treats the earlier 5–9 proposal as superseded for current design work, while exact match timings, map objective graphs, resource/shelter values, AI fallback and several outcome rules remain unresolved or require owner approval.
+The preserved initial GDD v1.0 proposes 5–9 total players, 4–8 survivors and AI threat fallback. Later multiplayer foundation v1.1 and asymmetric mechanics specifications describe 8–12 total players, one player-controlled threat and 7–11 survivors. These are competing historical proposals; neither is selected as current Ruined Season scope. The current Design Reconciliation register and Portfolio Dashboard leave both proposals unresolved, and OD-060 records match size, participant/team structure, role distribution and threat count as Pending.
 
-The later architecture document labels its direction approved, but this audit does not infer owner approval beyond what the explicit owner decision register records. Keep the design status as documented in its canonical project records.
+The later multiplayer foundation is stored under the AFTERLIFE Legacy path; its internal “approved” label is historical and does not establish current Ruined Season owner approval. Do not treat 5–9 as superseded or 8–12 / one-threat as approved. Exact match timing, map objective graphs, resource/shelter values, AI fallback and several outcome rules also remain unresolved or require owner approval.
 
 ### Production and content maturity
 
