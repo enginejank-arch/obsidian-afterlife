@@ -235,7 +235,7 @@ function MatchBackend:PrepareCompositeMatch(matchId: string, input: any)
 			return false, nil, "InvalidSourcePlace"
 		end
 	end
-	if input.MapId ~= "ForgottenValley" and input.MapId ~= "HollowForest" then
+	if typeof(input.MapId) ~= "string" or input.MapId == "" or #input.MapId > 64 then
 		return false, nil, "InvalidMapId"
 	end
 
