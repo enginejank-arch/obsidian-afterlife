@@ -70,7 +70,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 046 | `API Contracts/ObjectiveService - API Contract..md` | Markdown | 270 | 266 | `8798fb4f6676` | `15f4a13c86a7` | Raw blob differs; normalize and inspect |
 | 047 | `API Contracts/ObjectiveService - API Contract.md` | Markdown | 21991 | 21430 | `2f09fa7f2f56` | `908ea33b7a2f` | Raw blob differs; normalize and inspect |
 | 048 | `API Contracts/PingService - API Contract.md` | Markdown | 6097 | 5947 | `41728edb15f7` | `9a02efb125d7` | Raw blob differs; normalize and inspect |
-| 049 | `API Contracts/PlayerDataService - API Contract.md` | Markdown | 25095 | 24773 | `8eac5c64112c` | `58dd7222ef5b` | Raw blob differs; normalize and inspect |
+| 049 | `API Contracts/PlayerDataService - API Contract.md` | Markdown | 25095 | 24773 | `8eac5c64112c` | `58dd7222ef5b` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 050 | `API Contracts/PlayerProfileSessionService - API Contract.md` | Markdown | 10199 | 10016 | `3e406afa05eb` | `6ed3a465fa3c` | Raw blob differs; normalize and inspect |
 | 051 | `API Contracts/README - API Contracts.md` | Markdown | 5481 | 5446 | `95fdfe8ff59c` | `edd58a2f7ef3` | Raw blob differs; normalize and inspect |
 | 052 | `API Contracts/ResourceService - API Contract.md` | Markdown | 10623 | 10457 | `e5437f400e56` | `c62e7868d666` | Raw blob differs; normalize and inspect |
@@ -88,7 +88,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 064 | `API Contracts/WaitingRoomServer - API Contract.md` | Markdown | 13396 | 12900 | `97d3e2866979` | `da6abe02fef8` | Raw blob differs; normalize and inspect |
 | 065 | `Always follow this rule no matter what.md` | Markdown | 8924 | 13924 | `a04fcaf1f714` | `a6420d4f3638` | Raw blob differs; normalize and inspect |
 | 066 | `Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register.md` | Markdown | 15005 | 400 | `60e4de76dbdf` | `6478afc5310c` | Raw blob differs; normalize and inspect |
-| 067 | `Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register.md` | Markdown | 25524 | 372 | `bf0059b62bd4` | `b4acd1b525c9` | Raw blob differs; normalize and inspect |
+| 067 | `Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register.md` | Markdown | 25524 | 372 | `bf0059b62bd4` | `b4acd1b525c9` | Ruined Season canonical destination verified (~27k chars); historical nested register retained with provenance; root compatibility stub retained |
 | 068 | `Architecture/2026-12-26 AFTERLIFE Static Source and Contract Reconciliation.md` | Markdown | 12400 | 365 | `d8501007ef57` | `9b51c29e7674` | Raw blob differs; normalize and inspect |
 | 069 | `Architecture/2026-12-26 P0 Gameplay Transaction and Trusted Interaction Reconciliation.md` | Markdown | 11869 | 11725 | `ca8deeaafbff` | `499d1afd7c8b` | Raw blob differs; normalize and inspect |
 | 070 | `Architecture/2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation.md` | Markdown | 11776 | 11606 | `633394a42f8f` | `25a2082be346` | Raw blob differs; normalize and inspect |
@@ -170,7 +170,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 146 | `Games/Project 001 - AFTERLIFE/Adopted Shared Systems.md` | Markdown | 3500 | 217 | `b3c296f4ed27` | `fadf110c6d70` | Raw blob differs; normalize and inspect |
 | 147 | `Games/Project 001 - AFTERLIFE/Decisions and Risks.md` | Markdown | 4243 | 208 | `50b0c7a30296` | `67f6824e60c2` | Raw blob differs; normalize and inspect |
 | 148 | `Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0.md` | Markdown | 5234 | 5077 | `cbb69fcfda20` | `bb025985b826` | Raw blob differs; normalize and inspect |
-| 149 | `Games/Project 001 - AFTERLIFE/Legacy/Asymmetric Multiplayer Mechanics and Technical Architecture v1.0.md` | Markdown | 25189 | 24495 | `379e30074a9c` | `f6d1381d596b` | Raw blob differs; normalize and inspect |
+| 149 | `Games/Project 001 - AFTERLIFE/Legacy/Asymmetric Multiplayer Mechanics and Technical Architecture v1.0.md` | Markdown | 25189 | 24495 | `379e30074a9c` | `f6d1381d596b` | Normalized content identical after BOM/line-ending normalization; historical project-specific legacy path preserved |
 | 150 | `Games/Project 001 - AFTERLIFE/Legacy/Initial Game Design Specification v1.0.md` | Markdown | 8378 | 8123 | `637cff349087` | `33f5b1776af8` | Raw blob differs; normalize and inspect |
 | 151 | `Games/Project 001 - AFTERLIFE/Legacy/Multiplayer Foundation Architecture v1.1.md` | Markdown | 8855 | 8647 | `9c19f93d0a51` | `962dd707c644` | Raw blob differs; normalize and inspect |
 | 152 | `Games/Project 001 - AFTERLIFE/Legacy/Project 001 - Early Project Overview.md` | Markdown | 2896 | 2805 | `66cc866a9f86` | `0a85c046d3af` | Raw blob differs; normalize and inspect |
@@ -334,7 +334,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 310 | `Research/2026-12-26 Cross-Platform Trend Deep Research - 2019 to 2026.md` | Markdown | 15750 | 15619 | `75906287561c` | `14f8357a42f9` | Raw blob differs; normalize and inspect |
 | 311 | `Research/2026-12-26 Cross-Platform Trend and Retention Evidence Refresh.md` | Markdown | 13955 | 13804 | `2913ae8d4c50` | `ac253c471a83` | Raw blob differs; normalize and inspect |
 | 312 | `Research/2026-12-26 Current Market Signals and Top 50 Audit Sprint.md` | Markdown | 14128 | 13979 | `fdf153de9436` | `ac37a1d18b07` | Raw blob differs; normalize and inspect |
-| 313 | `Research/2026-12-26 Deep Research Swarm - Eight-Year Trends Visual Audio and Retention.md` | Markdown | 24672 | 24366 | `6c94fc65e3c1` | `bf5a73d8cf01` | Raw blob differs; normalize and inspect |
+| 313 | `Research/2026-12-26 Deep Research Swarm - Eight-Year Trends Visual Audio and Retention.md` | Markdown | 24672 | 24366 | `6c94fc65e3c1` | `bf5a73d8cf01` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 314 | `Research/2026-12-26 Deep Trend Intelligence Addendum.md` | Markdown | 19834 | 19614 | `578753d5a1f8` | `b4f757eafcfd` | Raw blob differs; normalize and inspect |
 | 315 | `Research/2026-12-26 Eight-Year Research Audit and Evidence Addendum.md` | Markdown | 11366 | 11234 | `c8d68747c4cb` | `4884dddb753e` | Raw blob differs; normalize and inspect |
 | 316 | `Research/2026-12-26 Eight-Year Roblox YouTube TikTok Trend Atlas 2019-2026.md` | Markdown | 15342 | 15190 | `027ea5aa2386` | `16248bc72a6a` | Raw blob differs; normalize and inspect |
@@ -489,3 +489,17 @@ Four large paired Roblox design libraries were compared after UTF-8 BOM and CRLF
 - `Research/1,000 Audio Design Ideas for Roblox Experiences.md` — 1,051 lines.
 
 These are reusable Roblox design research libraries rather than Ruined Season-specific deliverables. Keep both paths as-is; no content migration or project-specific renaming is warranted. Their raw SHA differences were attributable to line-ending representation. No files were changed.
+
+
+## Bounded content reconciliation wave 7 — 2026-12-26
+
+Four more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register.md` | Root stub points to `Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register.md`, independently verified at ~27k characters. | Preserve nested historical register and compatibility stub. Canonical destination explicitly supersedes old external-repository authority descriptions and identifies vault-held source code as canonical. Keep historical source references as provenance, not current instructions. |
+| `Games/Project 001 - AFTERLIFE/Legacy/Asymmetric Multiplayer Mechanics and Technical Architecture v1.0.md` | Exact equality after BOM/line-ending normalization (695 lines). | Fully reconciled at text level. Preserve the historical project-specific Legacy path; no rename is warranted for a legacy record. |
+| `API Contracts/PlayerDataService - API Contract.md` | Exact equality after BOM/line-ending normalization (323 lines). | Fully reconciled at text level; no changes needed. |
+| `Research/2026-12-26 Deep Research Swarm - Eight-Year Trends Visual Audio and Retention.md` | Exact equality after BOM/line-ending normalization (307 lines). | Fully reconciled at text level; no changes needed. |
+
+No source files were changed, moved, overwritten, normalized, archived or deleted.
