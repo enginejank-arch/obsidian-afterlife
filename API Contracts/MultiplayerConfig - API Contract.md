@@ -32,8 +32,6 @@ All dependent server modules must use the same approved configuration values.
 2. Player Configuration
 
 Setting| Value
-MinimumPlayers| 2 (owner-approved floor)
-PreferredPlayers| 10 (provisional; not owner-approved)
 LobbyMinimumPlayers| 1 (owner-approved social lobby floor)
 LobbyMaximumPlayers| 24 (owner-approved social lobby ceiling)
 MinimumPlayers| 2 (owner-approved match floor)
