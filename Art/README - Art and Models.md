@@ -32,3 +32,10 @@ Stable asset ID; owning game or shared system; model family; gameplay/readabilit
 Concept → approved brief → generated/created source asset → reviewed asset → imported asset → runtime-integrated asset. Record the actual file/asset identifier at each transition. All current vault entries are written specifications unless a separate asset and provenance record proves otherwise. Do not claim a model was generated or imported based on a written brief.
 
 Related: [[Development Intelligence/Creative Production and Code Index]] · [[Products/README - Products]] · [[Research/00 - Deep Research Navigation]]
+
+
+## Art-direction authority status — current approval not established
+
+The only tracked document explicitly marked “Approved Visual Identity” / “DOCUMENT STATUS: APPROVED” is `Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0.md`, whose title and project field identify the historical AFTERLIFE project. `03 - Architecture/Untitled 1.md` is only a moved pointer and explicitly describes that source as “foundational historical art direction.” No Ruined Season-specific reissue, adoption decision or approval record was located in the reviewed authority set.
+
+Until the owner explicitly adopts or reissues a Ruined Season art direction authority, treat the AFTERLIFE Bible as a historical reference, not a currently approved Ruined Season standard. Current HUD, UI, product and asset briefs that cite it as approved require correction or explicit owner adoption. Their palettes and style proposals remain unapproved where not separately accepted. This note does not reject the historical Bible or erase its provenance.
