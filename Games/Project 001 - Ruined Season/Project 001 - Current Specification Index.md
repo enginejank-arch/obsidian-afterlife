@@ -61,3 +61,9 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 ## Design expansion
 - [[Games/Project 001 - Ruined Season/Design/Experience Loop, Match Rhythm and Replayability Proposal]] — proposed match journey and replayability structure across the five V1 maps.
 - [[Development Intelligence/Future Game Design and Production Blueprint]] — reusable design/production framework for future games.
+
+
+## Organization and retrieval authority
+
+- [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]] — full portfolio/project organization model, document lifecycle, evidence labels and preservation rules.
+- [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] — authoritative migration and subject ownership map. This index remains navigation-only.
