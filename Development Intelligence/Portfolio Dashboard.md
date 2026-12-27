@@ -497,3 +497,8 @@ SA-086: source review found a stale MapVote timer race. The delayed WaitingRoomS
 SA-088: three visual assets listed in the accessible Obsidian Library (two Ruin Season concepts and one unassigned HUD image) are not present as binary files in the GitHub tree. This is a sync/visibility gap, not proof of absence from the live vault. Preserve originals and verify attachment/sync rules, provenance and rights before any copy or derivative.
 
 SA-089: the accessible Obsidian Library index reports no source-code or QA artifacts in its 12-file subset, while the GitHub export contains 21 runtime modules, 36 prototype modules and three JSON files. Treat this as an incomplete cross-system visibility boundary, not as authority for code changes. Inspect the full live vault's Source/Technical and QA folders before synchronizing or changing source.
+
+
+## Wave 38 — mixed-scope material library remains deferred
+
+A temporary move of the shared material/damage-state library was reverted after rechecking the Naming and Terminology Migration Register. The original AFTERLIFE path/title/content are restored, the temporary Ruined Season path is removed, and current references point back to the deferred mixed-scope record. No ownership classification was made.
