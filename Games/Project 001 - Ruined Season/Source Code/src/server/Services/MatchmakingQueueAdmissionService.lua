@@ -65,13 +65,14 @@ function Admission:EnqueueLockedLobby(player: any, snapshot: any, startToken: st
 	}, nil
 end
 
-function Admission:CancelLobby(player: any)
+function Admission:CancelLobby(player: any, expectedRevision: number)
 	if self._destroyed then return false, nil, "ServiceUnavailable" end
 	local lobbyId = self._lobbies:GetPlayerLobbyId(player)
 	if lobbyId == nil then return false, nil, "NotInLobby" end
 	local snapshot, reason = self._lobbies:GetSnapshot(lobbyId)
 	if snapshot == nil then return false, nil, reason end
 	if snapshot.HostUserId ~= player.UserId then return false, nil, "NotHost" end
+	if expectedRevision ~= nil and snapshot.Revision ~= expectedRevision then return false, nil, "StaleRevision" end
 	local startToken, revision, state = self._lobbies:GetStartToken(lobbyId)
 	if state ~= "Locked" or typeof(startToken) ~= "string" then return false, nil, "MatchmakingPending" end
 	local ticketId = "T_" .. normalizedToken(startToken)
