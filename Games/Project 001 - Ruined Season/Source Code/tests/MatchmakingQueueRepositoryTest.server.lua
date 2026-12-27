@@ -114,7 +114,7 @@ run("frozen reservation validates roles and creates per-source-server outbox", f
 	expectEqual(packed.Launch, true, "full roster launches")
 	local roles = {}
 	for index, member in ipairs(packed.Roster) do
-		roles[tostring(member.UserId)] = { Role = if index == 1 then "Threat" else "Survivor" }
+		roles[tostring(member.UserId)] = { Role = if index == 1 then "Threat" else "Survivor", ThreatRole = if index == 1 then "Warden" else nil }
 	end
 	local reservation = {
 		ReservationId = "RESERVATION_1",
@@ -128,7 +128,7 @@ run("frozen reservation validates roles and creates per-source-server outbox", f
 	local lease = repository:Read("HollowForest").WorkerLease
 	local committed, saved = repository:CommitReservation("HollowForest", lease.OwnerId, lease.Fence, reservation)
 	expectEqual(committed, true, "reservation commit")
-	expectEqual(#saved.Roster, 11, "roster frozen")
+	expectEqual(#saved.Roster, 12, "roster frozen")
 	local dispatches = repository:GetPendingDispatches("HollowForest")
 	expectEqual(#dispatches, 3, "one outbox per source server")
 end)
