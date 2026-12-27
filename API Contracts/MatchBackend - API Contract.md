@@ -522,7 +522,7 @@ Also required: per-key ordered queue; stable RecordRevision; attempt-scoped Tele
 
 ## Contract reconciliation addendum — private repository and compatibility-preserving extraction (proposed 1.2)
 
-**Status:** Proposed clarification; owner approval pending.
+**Status:** Transfer policy approved under OD-001/002; exact compatibility tuple and source alignment remain open.
 
 MatchBackend remains the stable public orchestration facade. MatchRecordRepository is injected as a private dependency and is the sole owner of durable DataStore access.
 
@@ -559,7 +559,7 @@ No source implementation, tests or runtime verification are implied.
 
 ## Exact transfer tuple and state addendum — proposed 1.3
 
-**Status:** Proposed; owner approval pending.
+**Status:** Transfer policy approved under OD-001–007; exact public tuple names/return-shape and source alignment remain open.
 
 The public facade must distinguish the following aggregate outcomes: Prepared, LaunchClaimed, LaunchUnknown, Launched, Partial, Completed, FailedAll and RecoveryRequired. Existing source states are not equivalent to this full vocabulary.
 
