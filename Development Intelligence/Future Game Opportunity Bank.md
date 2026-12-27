@@ -36,3 +36,7 @@
 - [[Research/00 - Research Library Index]]
 
 These are source collections, not approved roadmaps. Each idea needs current evidence and a separate owner decision before selection.
+
+## Curated concept seeds
+
+See [[Development Intelligence/Future Game Opportunity Bank - Curated Concept Seeds 2026-12-27]] for six distinct early concepts (Last Signal, Salvage Choir, Borrowed Faces, Deep Current, The Quiet Shift and Crown of Dust). These are unselected E0 creative seeds, not research-validated opportunities, approved roadmaps or Project 002 candidates.
