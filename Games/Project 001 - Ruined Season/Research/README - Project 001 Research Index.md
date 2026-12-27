@@ -4,6 +4,7 @@
 **Authority:** dated source evidence remains in the Research corpus; project-specific interpretation and tests are linked here. This page is navigation only.
 
 ## Current project research
+- [[Games/Project 001 - Ruined Season/Research/00 - Deep Research Navigation]] — detailed project-scoped decision route for platform, competitor, visual/audio, retention, experiments and animation research.
 - [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] — current Roblox market/platform and technical-source update.
 - [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] — direct and adjacent competitors, community-friction signals and differentiator hypotheses.
 - [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]] — long-window cross-platform trend translation.
