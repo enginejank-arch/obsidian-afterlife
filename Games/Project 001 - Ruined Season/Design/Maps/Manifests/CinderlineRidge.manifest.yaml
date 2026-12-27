@@ -1,0 +1,171 @@
+schemaVersion: 1
+manifestStatus: design-only
+runtimeReady: false
+projectId: "001"
+projectTitle: "Ruined Season"
+mapId: CinderlineRidge
+displayName: "Cinderline Ridge"
+mapVersion: TBD
+contentRevision: TBD
+pillar: DisasterSurvival
+threatArchetypeId: WILDFIRE
+controllerMode: environment-controller
+objectiveGraphVersion: TBD
+itemCatalogVersion: TBD
+resourceNodeSetVersion: TBD
+recipeCatalogVersion: TBD
+shelterRegionSetVersion: TBD
+threatAbilityCatalogVersion: TBD
+accessibilityProfileVersion: TBD
+unresolvedRequiredValues:
+  - MapVersion and all catalog versions
+  - map dimensions, route geometry, travel times, coordinates and spawn counts
+  - wind/fire spread/smoke/suppression model, hazard duration and cooldown values
+  - resource counts/yields/respawn, objective progress, recipe quantities and shelter limits
+  - approved assets, presentation, accessibility tuning and rights/provenance
+controller:
+  roleId: Threat
+  archetypeId: WILDFIRE
+  controlMode: ControllerOnly
+  anchorMarkerId: CR_CONTROLLER_ANCHOR
+  requiresEmbodiedThreatCharacter: false
+survivorSpawnCandidates:
+  - CR_SURVIVOR_SPAWN_RANGER_A
+  - CR_SURVIVOR_SPAWN_RANGER_B
+protectedVolumes:
+  - CR_SPAWN_PROTECTION_VOLUME
+  - CR_FIRST_OBJECTIVE_PROTECTION_VOLUME
+regions:
+  - CR_RANGER_STATION
+  - CR_WATER_TANK_CREEK
+  - CR_NORTH_FIREBREAK
+  - CR_QUARRY
+  - CR_RIDGE_ROAD
+  - CR_LOOKOUT
+  - CR_CAMPGROUND_SHELTER
+  - CR_EVAC_STAGING
+routes:
+  - routeId: CR_MAIN_RIDGE_ROUTE
+    from: CR_RANGER_STATION
+    to: CR_RIDGE_ROAD
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: CR_QUARRY_BYPASS
+    from: CR_RANGER_STATION
+    to: CR_QUARRY
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: CR_EXTRACTION_MAIN
+    from: CR_RIDGE_ROAD
+    to: CR_EVAC_STAGING
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: CR_EXTRACTION_BYPASS
+    from: CR_QUARRY
+    to: CR_EVAC_STAGING
+    required: true
+    travelTimeSeconds: TBD
+objectives:
+  required:
+    - objectiveId: CR_RESTORE_WATER_PUMP
+      dependencies: []
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: [ITEM_ELECTRICAL_COMPONENT, ITEM_REPAIR_KIT]
+      fallbackPathId: CR_PUMP_REPAIR_FALLBACK
+    - objectiveId: CR_ESTABLISH_FIREBREAK
+      dependencies: [CR_RESTORE_WATER_PUMP]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: [ITEM_WOOD, ITEM_REPAIR_KIT]
+      fallbackPathId: CR_FIREBREAK_FALLBACK
+    - objectiveId: CR_CLEAR_RIDGE_ROUTE
+      dependencies: [CR_RESTORE_WATER_PUMP]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: [ITEM_REPAIR_KIT, ITEM_METAL]
+      fallbackPathId: CR_ROUTE_CLEAR_FALLBACK
+    - objectiveId: CR_SIGNAL_EVACUATION
+      dependencies: [CR_ESTABLISH_FIREBREAK, CR_CLEAR_RIDGE_ROUTE]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: []
+    - objectiveId: CR_EXTRACTION_READY
+      type: ExtractionReady
+      dependencies: [CR_SIGNAL_EVACUATION]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      commitsIndividualEscape: false
+  optional:
+    - objectiveId: CR_RESCUE_CAMPERS
+      dependencies: []
+      gatesExtraction: false
+    - objectiveId: CR_ACTIVATE_LOOKOUT_BEACON
+      dependencies: []
+      gatesExtraction: false
+resources:
+  - resourceId: CR_RANGER_SUPPLY_CACHE
+    regionId: CR_RANGER_STATION
+    itemIds: [ITEM_FOOD, ITEM_CLOTH, ITEM_REPAIR_KIT]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: CR_WATER_PUMP_COMPONENTS
+    regionId: CR_WATER_TANK_CREEK
+    itemIds: [ITEM_ELECTRICAL_COMPONENT, ITEM_METAL]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: CR_QUARRY_SALVAGE
+    regionId: CR_QUARRY
+    itemIds: [ITEM_WOOD, ITEM_SCRAP, ITEM_METAL]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+shelterZones:
+  - zoneId: CR_CAMPGROUND_SHELTER
+    regionId: CR_CAMPGROUND_SHELTER
+    allowedBuildables: [BUILDABLE_EMERGENCY_SHELTER, BUILDABLE_WATER_CACHE]
+    footprint: TBD
+    structureLimit: TBD
+    excludesObjectivesAndRoutes: true
+extraction:
+  markerId: CR_EXTRACTION_MARKER_01
+  regionId: CR_EVAC_STAGING
+  readinessObjectiveId: CR_EXTRACTION_READY
+  perPlayerValidation: required
+  physicalPresentation: TBD
+threatAbilities:
+  - abilityId: CR_WIND_SHIFT
+    telegraph: windsock-flag-and-forecast-direction
+    counterplay: re-route-use-firebreak-or-clear-ground
+    hardLimit: cannot-push-fire-onto-all-safe-routes
+  - abilityId: CR_SPOT_FIRE
+    telegraph: ember-fall-marked-ignition-patch-and-countdown
+    counterplay: suppress-leave-zone-or-use-firebreak
+    hardLimit: protected-volumes-and-required-markers-excluded
+  - abilityId: CR_SMOKE_SURGE
+    telegraph: visible-smoke-front-edge-and-direction
+    counterplay: move-to-clear-air-follow-landmarks-and-route-cues
+    hardLimit: objective-and-navigation-ui-remains-readable
+  - abilityId: CR_FALLING_TIMBER
+    telegraph: crack-creak-and-projected-fall-direction
+    counterplay: leave-marked-fall-zone
+    hardLimit: cannot-destroy-unique-required-route
+soloAcceptance:
+  minSurvivors: 1
+  minHumanControllers: 1
+  requiredObjectivesSequentiallyCompletable: true
+  simultaneousPlayersRequired: 1
+  aiThreatReplacement: false
+  optionalObjectivesGateExtraction: false
+assets:
+  mapModel: TBD
+  audioVisualCues: TBD
+  rightsAndApproval: TBD
+compatibility:
+  currentMapLoaderRecognizesMapId: false
+  currentObjectiveServiceSupportsTrustedInteraction: false
+  currentRuntimePinsMapVersion: false
+  currentEscapeIsPerPlayer: false
+  manifestCompilerImplemented: false
