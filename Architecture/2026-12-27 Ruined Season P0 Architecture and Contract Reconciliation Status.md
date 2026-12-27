@@ -175,3 +175,16 @@ Remaining implementation dependencies:
 **GDD reconciliation:** the old “no late-join dependency” rule remains valid for core match start/completion. It must not be interpreted as prohibiting optional OD-067 active backfill. Active backfill remains disabled until the safety dependencies above are implemented and verified; BackfillOpen must remain false in Active matches until then.
 
 No runtime queue, Roblox Studio session, automated test, live DataStore/TeleportService test or multi-server validation is claimed.
+
+
+## OD-069 source-boundary addendum — 27 December 2026
+
+A targeted source read identified an additional migration blocker beyond the missing global queue:
+
+- LobbyService public snapshots and JoinLobby are local to one Waiting Room server; public friend invitations and cross-server friend join are not implemented. Existing invitation support is for private lobbies.
+- WaitingRoomServer exposes host-driven StartLobby but no solo/party queue operations.
+- MatchCoordinator prepares/transfers the complete host-authorized lobby snapshot using LobbyId/StartToken. This cannot remain the public matchmaking route because OD-069 requires individually opted-in solo/party units and 2–12 match rosters independent of 1–24 lobby occupancy.
+
+The OD-069 architecture and contract now require a cross-server LobbyPresenceDirectory, QueueSolo/QueueParty/GetQueueStatus/CancelQueue adapter actions, a durable global queue and a placement-driven match launch/admission path. Preserve the legacy LobbyId/StartToken store/key/schema; do not reuse it as the queue store or add dual writers.
+
+This is a source/contract finding and target architecture only. No LobbyService, WaitingRoomServer, MatchCoordinator or bootstrap runtime integration was changed in this branch.
