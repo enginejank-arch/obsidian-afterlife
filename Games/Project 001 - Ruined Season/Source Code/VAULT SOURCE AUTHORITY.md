@@ -24,6 +24,8 @@ The Obsidian vault is the single source of truth. Edit canonical code here first
 - Runtime files: 21.
 - Prototype files: 36.
 - The import was a source snapshot, not a runtime test or release.
+- Hash verification: all 57 Lua/Luau files and three JSON metadata files match their source Git blob SHAs; original README content is preserved and hash-matched.
+- Validation record: [[Games/Project 001 - Ruined Season/Source Code/Import Manifest]].
 
 ## Code lifecycle
 Runtime source and prototypes are deliberately separated. Prototype → review → approved integration plan → source integration → static/automated validation → Roblox Studio verification → playtest → release approval. A prototype's presence does not imply integration or approval.
