@@ -41,7 +41,7 @@
 
 ## Owner decisions and release authority
 
-- [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] is the canonical owner-only decision register. OD-001 through OD-062 remain **Pending**. OD-061 art-direction authority and OD-062 shared material library scope/ownership are pending. OD-060 tracks match size, participant/team structure, role distribution and number of player-controlled threats; it selects no format.
+- [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] is the canonical owner-only decision register. OD-001 through OD-064 are approved in the canonical owner register. OD-060 approves the two-player minimum and scale-up direction; OD-061 approves the Ruined Season Art Direction Bible; OD-062 approves the shared/material-specific standards split; OD-063 approves five-map scope; OD-064 approves the one-Survivor/one-controller floor. Remaining TBD values are implementation/design parameters, not pending approval of these directions.
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] is the current implementation-to-requirement evidence matrix.
 - P0-A through P0-K and the P1 reconciliation records provide current domain contracts and source-drift findings. Proposed contracts are not owner approvals or implementation.
 - Numeric budgets, retention periods, prices, PlaceIds, roster thresholds, map policies, reward amounts and other owner-only choices remain open. No defaults are silently promoted.
@@ -63,16 +63,16 @@ The owner register now records two approved Project 001 decisions:
 
 - **OD-063 — Approved:** five dedicated V1 map/threat combinations: Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker, Forgotten Valley/Tempest, and Cinderline Ridge/Wildfire. Three maps belong to the monster-survival pillar and two to the player-controlled disaster-survival pillar; those pillars remain mechanically distinct.
 - **OD-064 — Approved:** every V1 map must support a match beginning with exactly one Survivor and one human-controlled threat controller. Required objectives and counterplay must be viable for one Survivor.
-- **OD-060 — Pending:** larger match population, maximum Survivor count, role ratio and simultaneous controller count remain unresolved. Do not infer a maximum from legacy 5–9 or 8–12 proposals.
+- **OD-060 — Approved:** every V1 map must support exactly one Survivor and one human-controlled Threat Controller at minimum, and scale up to more players. Maximum population, role ratio, additional controller policy and exact scaling remain TBD; historical 5–9 and 8–12 proposals are not approved limits.
 
-The current owner register count is **62 Pending / 2 Approved / 0 Rejected**. These approvals establish content scope and minimum supported match composition only. They do not approve implementation, tests, Studio execution, human playtesting, monetization, publishing or deployment.
+The current owner register count is **0 Pending / 64 Approved / 0 Rejected**. These approvals establish content scope and minimum supported match composition only. They do not approve implementation, tests, Studio execution, human playtesting, monetization, publishing or deployment.
 
 **Impact on release gate:** G1 remains incomplete because other owner decisions and contract/policy reconciliations remain open. G2 and subsequent gates remain incomplete. G9 human playtest entry remains blocked. The five-map greybox and 1v1 validation plan is still proposed and unexecuted; see [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]].
 
 
 ## Owner-decision authority refresh — 27 December 2026
 
-A conflicting 0 Pending / 64 Approved amendment was not supported by the required per-decision approval provenance and is now marked unverified in the canonical owner register. The reconciled current status remains **62 Pending / 2 Approved / 0 Rejected**: OD-063 and OD-064 are approved; OD-001 through OD-062 remain pending.
+The final owner approval register commit fe043ed289061c72db05f0d3275eed66f3290dfb records **0 Pending / 64 Approved / 0 Rejected** and explicitly approves OD-060 through OD-062. This supersedes the earlier 62 Pending / 2 Approved review-time snapshot. These approvals do not authorize source implementation, testing, Studio execution, monetization verification, publishing, deployment or human playtesting.
 
 - OD-060 is approved: every V1 map supports a match starting with exactly one Survivor and one human-controlled Threat Controller, and the match scales up with more players. Maximum population, role ratio and additional human-controller policy remain unresolved parameters; no AI takeover or multi-threat requirement is implied.
 - OD-061 is approved: [[Art/Ruined Season Art Direction Bible]] is the governing visual authority, adapted from the preserved historical AFTERLIFE Bible.
