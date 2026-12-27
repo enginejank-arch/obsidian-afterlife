@@ -181,14 +181,16 @@ Do not publish or compare win-rate conclusions until the playtest sample and con
 
 ## 12. Monster in the Mansion launch-state recheck
 
-As of this review on 26 December 2026:
+Revalidated on 27 December 2026:
 - Roblox's November 2026 newsroom feature still labels Monster in the Mansion "Coming Soon" and describes it as asymmetrical survival horror across console, PC and mobile.
-- The developer's Kickstarter FAQ, last updated 13 December 2026, continues to describe the Roblox launch as forthcoming and invites players to join the community to play. I did not find a confirmed public Roblox experience listing establishing a released public build by the date of this research.
-- A secondary industry article also described it as not yet available, but the primary Roblox preview and developer update are the stronger evidence.
+- Roblox's September 2026 Fall Games Preview had described it as coming in early September. That earlier forecast conflicts with the later November "coming soon this winter" status.
+- The developer's Kickstarter FAQ, last updated 13 December 2026, continues to describe the Roblox launch as forthcoming and invites players to join the community to play.
+- This search pass did not establish a confirmed public Roblox experience listing or PlaceId. The release state therefore remains unverified; an announcement or preview is not proof of a released build.
 
-**Disposition:** treat Monster in the Mansion as an announced/previewed upcoming comparator in this dated snapshot, not a confirmed live competitor. Recheck its actual public Roblox experience and current build before future hands-on comparison.
+**Disposition:** classify Monster in the Mansion as announced, launch status Unknown/unverified, and not a verified live competitor. Do not use its preview copy as evidence of current playable features. Recheck a current official experience listing or directly verify a public build before hands-on comparison.
 
 Sources:
+- [Roblox newsroom — Fall Games Preview, September 2026](https://about.roblox.com/newsroom/2026/09/roblox-fall-games-preview)
 - [Roblox newsroom — New Standout Games to Check Out on Roblox This Month, November 2026](https://about.roblox.com/en-nz/newsroom/2026/11/new-standout-games-to-check-out-on-roblox-this-month)
 - [Monster in the Mansion — developer Kickstarter FAQ, updated 13 December 2026](https://www.kickstarter.com/projects/437195715/monster-in-the-mansion/faqs)
 - [r/FORSAKENROBLOX — survivor/killer balance discussion, 25 April 2026](https://www.reddit.com/r/FORSAKENROBLOX/comments/1svnzcw/)
@@ -205,7 +207,7 @@ This refresh checks the public Roblox experience pages directly. It records the 
 |---|---|---|---|
 | **Forsaken** | [Official Roblox listing](https://www.roblox.com/games/18687417158/Forsaken). The captured page labels the experience beta and warns about flashing lights and loud audio. | Survivors protect teammates, complete objectives and survive until the timer expires; killers aim to eliminate the survivors. | The page rendered “There are currently no running experiences” during this capture. This is a volatile server-page state, not a durable measure of demand or total activity. No active-player, visit, rating or CCU figure is used here. |
 | **Violence District** | [Official Roblox listing](https://www.roblox.com/games/93978595733734/Violence-District). The captured description labels the game alpha and tells players to expect bugs and changes. | Five survivors face one killer; survivors cooperate on objectives and may escape together or alone; scarce pallets provide temporary chase counterplay. | The page rendered “There are currently no running experiences” during this capture. Do not treat that rendering as a market-size signal or carry over external tracker counters as first-party evidence. |
-| **Monster in the Mansion** | Official Roblox newsroom preview and developer Kickstarter FAQ remain the evidence routes recorded in section 12. | Announced asymmetrical survival horror with monster-versus-human roles and a cooperative book/antidote objective in the developer's description. | No confirmed public Roblox experience listing/Place ID was established in this review. Keep it in the announced/upcoming comparator category, not the verified live-game set. |
+| **Monster in the Mansion** | Official Roblox newsroom preview and developer Kickstarter FAQ remain the evidence routes recorded in section 12. | Announced asymmetrical survival horror with monster-versus-human roles and a cooperative book/antidote objective in the developer's description. | No confirmed public Roblox experience listing/Place ID was established in this review. Keep it in the announced, launch-unverified comparator category, not the verified live-game set. |
 
 ### 13.1 What this comparison actually establishes
 
