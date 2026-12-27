@@ -289,7 +289,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Revisit trigger:** Roblox changes discovery signal definitions, or real cohort/player testing reveals a mismatch between the external promise and the in-game experience.
 
 
-### DI-LESSON-0006 — Keep embodied hunters distinct from environment controllers
+### DI-LESSON-0027 — Keep embodied hunters distinct from environment controllers
 - **Status:** Proposed design principle; not playtest-validated.
 - **Origin project:** Ruined Season, Project 001.
 - **Origin artifact:** [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
@@ -300,7 +300,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Constraints:** Each receiving game must independently choose its role fantasy, trust boundary and runtime authority model.
 - **Receiving-project validation required:** Prototype both controller modes and test player comprehension, fairness, accessibility and runtime lifecycle before adopting the pattern.
 
-### DI-LESSON-0007 — Make the minimum-population path a first-class graph invariant
+### DI-LESSON-0028 — Make the minimum-population path a first-class graph invariant
 - **Status:** Proposed design/validation pattern; Ruined Season test not yet run.
 - **Origin project:** Ruined Season, Project 001.
 - **Origin artifact:** Five-map V1 map specs, design-only manifests and 1v1 greybox test plan.
@@ -316,7 +316,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 
 These are constraint-bearing design/engineering lessons from static evidence and literature. They are not validated production standards. Each receiving project must independently test applicability.
 
-### DI-LESSON-0006 — A vertical slice must cross the whole player-visible lifecycle
+### DI-LESSON-0029 — A vertical slice must cross the whole player-visible lifecycle
 - **Status:** Observed project risk / proposed production principle.
 - **Origin project:** Ruined Season, Project 001.
 - **Origin artifacts:** [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]], [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]].
@@ -325,7 +325,7 @@ These are constraint-bearing design/engineering lessons from static evidence and
 - **Transferability:** Adaptable pattern.
 - **Receiving-project validation:** define a minimal player journey and prove each authority boundary, persistence transition, failure path and user-visible result in the target runtime.
 
-### DI-LESSON-0007 — Solo-valid objective graphs expose hidden multiplayer dependencies
+### DI-LESSON-0030 — Solo-valid objective graphs expose hidden multiplayer dependencies
 - **Status:** Observed design constraint; validation pending.
 - **Origin project:** Ruined Season, Project 001.
 - **Origin artifacts:** OD-064; [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]; five map specifications.
@@ -333,7 +333,7 @@ These are constraint-bearing design/engineering lessons from static evidence and
 - **Transferability:** Adaptable pattern.
 - **Receiving-project validation:** test minimum-population graph reachability, resource availability, soft-lock recovery, failure propagation and larger-group optionality. Do not assume solo validity is appropriate for every game.
 
-### DI-LESSON-0008 — Critical information requires cross-modal semantic parity
+### DI-LESSON-0031 — Critical information requires cross-modal semantic parity
 - **Status:** Literature-supported design principle; project proposal.
 - **Origin project:** Ruined Season, Project 001.
 - **Origin artifact:** [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]] and [[Research/2026-12-26 Ruined Season Visual Audio and Retention Decision-Grade Deep Dive]].
@@ -342,7 +342,7 @@ These are constraint-bearing design/engineering lessons from static evidence and
 - **Evidence:** Asymmetric design literature and cross-platform accessibility research linked from [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]].
 - **Receiving-project validation:** define a semantic event once, map it to every channel, test muted/mono/low-graphics/small-screen conditions and compare player interpretation.
 
-### DI-LESSON-0009 — Gameplay telemetry should preserve event context and causal sequence
+### DI-LESSON-0032 — Gameplay telemetry should preserve event context and causal sequence
 - **Status:** Research-supported principle; project measurement design pending.
 - **Origin project:** Ruined Season, Project 001.
 - **Origin artifact:** [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]] and the 2025 provenance/replay research cited in [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]].
@@ -350,7 +350,7 @@ These are constraint-bearing design/engineering lessons from static evidence and
 - **Transferability:** Adaptable pattern.
 - **Receiving-project validation:** define privacy-safe event identity, actor role, build/content version, state transition, action result, failure reason and retention purpose; test whether the resulting records answer a concrete design question.
 
-### DI-LESSON-0010 — Controlled variation preserves replayability without sacrificing learnability
+### DI-LESSON-0033 — Controlled variation preserves replayability without sacrificing learnability
 - **Status:** Research/case-study-supported design principle; project proposal.
 - **Origin project:** Ruined Season, Project 001.
 - **Origin artifact:** [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]]; map portfolio; asymmetric horror research.
