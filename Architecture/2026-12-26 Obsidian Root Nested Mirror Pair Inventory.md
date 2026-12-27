@@ -1189,3 +1189,19 @@ Reviewed six additional raw-different pairs (inventory rows 032, 147, 212, 213, 
 - One pair (Research README — Trend Intelligence Vault) is an intentional project-name/path and scope alignment. The root version updates project-specific synthesis links, interpretation labels and map/corpus routes to Ruined Season and current Development Intelligence authority; the nested AFTERLIFE wording remains as historical provenance. All 52-line structure and substantive evidence standards remain represented; no unique evidence rule was found missing.
 
 No source code, implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; parallel comparison reads used one canonical ledger writer.
+
+
+## Bounded content reconciliation wave 46 — 2026-12-26
+
+Six more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `API Contracts/Match Client and Remote Protocol - API Contract.md` | Exact equality after BOM/line-ending normalization (79 lines). | Fully reconciled at text level. |
+| `Research/2026-12-26 AFTERLIFE Rainbow Friends Update and Creator Evidence Refresh.md` | Development Intelligence canonical destination independently verified at ~4.4k characters. | Preserve historical path and compatibility stub; dated mixed-source research. |
+| `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Lobby Idles and Social Poses.md` | Exact equality after BOM/line-ending normalization (62 lines). | Fully reconciled at text level. |
+| `Games/Project 001 - AFTERLIFE/Decisions and Risks.md` | Ruined Season canonical destination independently verified at ~4.7k characters. | Preserve historical path and compatibility stub; owner decision text remains in linked canonical registers. |
+| `Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 007 - Shelter Hazard and Threat Recovery.md` | Exact equality after BOM/line-ending normalization (54 lines). | Fully reconciled at text level. |
+| `Research/README - Trend Intelligence Vault.md` | Intentional terminology/path migration: index title, project-specific trend/retention labels and current knowledge-map/disposition-ledger links updated to Ruined Season/Development Intelligence; 52-line structure retained. | Preserve root naming and navigation updates; no unique content delta detected. |
+
+Three pairs are normalized-text-identical, two canonical destinations were independently verified, and one research-index terminology/path migration was confirmed.
