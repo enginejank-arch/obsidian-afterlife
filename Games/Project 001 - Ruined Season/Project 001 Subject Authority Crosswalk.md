@@ -51,3 +51,8 @@
 - [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
 - [[Architecture/Portfolio Organization and Migration Workboard]]
 - [[Templates/Game Project Folder Blueprint]]
+
+
+## Master organization map linkage — 27 December 2026
+
+[[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]] is the portfolio/project retrieval and preservation map. This crosswalk remains the authority for Project 001 subject ownership and staged physical migration. Root-level subject records remain in place until a bounded migration has passed authority, backlink, attachment and validation checks.
