@@ -965,3 +965,7 @@ Added [[Development Intelligence/Deep Research - Ruined Season Project Audit Con
 - Added current external Roblox platform corroboration for per-key ordered DataStore retries, unknown write outcomes, server-side validation of client-triggered interactions and non-secure teleport payloads.
 
 **Disposition:** documentary research only. No source, policy, owner decision, asset, test, Studio session, playtest, release or deployment status changed. The complete vault review remains active; local Obsidian-native state remains unverified.
+
+## Wave 45 — full canonical API contract wiki-link path check
+
+All **41 canonical API contract/addendum documents** were fetched and scanned against the canonical root tree. Their 57 wiki links resolve: 1 exact canonical path and 56 unique-basename resolutions; **zero unresolved or ambiguous targets**. The five compatibility stubs and historical AFTERLIFE inventory alias were not counted as canonical contracts. This is wiki-link path validation only; it does not validate heading/block anchors, Markdown links, external URLs, API semantics, caller signatures or runtime implementation.
