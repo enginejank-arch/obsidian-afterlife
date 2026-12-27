@@ -910,3 +910,8 @@ The Naming and Terminology Migration Register explicitly classifies `Art/AFTERLI
 ## Wave 39 — terminology migration follow-through — 27 December 2026
 
 Twenty-nine canonical API contract titles and 12 current Project 001 architecture/design/research titles were normalized to Ruined Season. RoleHistoryStore had already been retitled. Current project wording and HUD links were corrected; the map-manifest two-map concept is now explicitly a proposal. Compatibility stubs, historical repository provenance and AFTERLIFE DataStore keys remain preserved. The mixed-scope material library remains deferred. No runtime code or gameplay policy changed.
+
+
+## Wave 40 — terminology-migrated architecture and research link validation
+
+Nine current Project 001 architecture/design/research documents were checked against the canonical root tree: **18 wiki links**, 6 exact canonical-path matches and 12 unique-basename resolutions; zero unresolved or ambiguous targets. This confirms path navigation for the sampled documents after title/body migration. It does not certify all anchors, Markdown links, external URLs or the full 564-Markdown corpus.
