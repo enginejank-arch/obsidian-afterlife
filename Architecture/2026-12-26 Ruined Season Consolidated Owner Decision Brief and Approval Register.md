@@ -211,7 +211,7 @@ Remaining TBD values are parameters or implementation/design work, not pending a
 
 ## 13. Separate source implementation authorization — 27 December 2026
 
-**Owner authorization:** The Project Owner explicitly authorized continuing from the approved baseline into implementation of already-approved requirements. This authorization is separate from OD-001–OD-064 policy approval and applies only to changes that implement those approved decisions without inventing unresolved values.
+**Owner authorization:** The Project Owner explicitly authorized continuing from the approved baseline into implementation of already-approved requirements. This authorization is separate from OD-001–OD-065 policy approval and applies only to changes that implement those approved decisions without inventing unresolved values.
 
 **Authorized scope:** canonical vault source edits; corresponding API-contract, traceability, implementation-status and source-manifest updates; static inspection and evidence reconciliation. Source changes must preserve historical storage identifiers/schemas unless an approved migration expressly changes them, and must record partial/incomplete status honestly.
 
