@@ -66,7 +66,8 @@ local function indexGroups(groups: any)
 			or not textValue(group.StartToken, 128) or #group.StartToken < 16
 			or not textValue(group.SourceJobId, 128)
 			or not integer(group.SourcePlaceId) or group.SourcePlaceId <= 0
-			or typeof(group.UserIds) ~= "table" or #group.UserIds < 1 then
+			or typeof(group.UserIds) ~= "table" or #group.UserIds < 1
+			or typeof(group.Members) ~= "table" or #group.Members ~= #group.UserIds then
 			return nil, "InvalidGroup"
 		end
 		if groupIds[group.GroupId] then return nil, "DuplicateGroupId" end
@@ -78,6 +79,17 @@ local function indexGroups(groups: any)
 			localUsers[userId] = true
 			userToGroup[userId] = group.GroupId
 			table.insert(roster, userId)
+		end
+		local memberUsers = {}
+		for _, member in ipairs(group.Members) do
+			if typeof(member) ~= "table" or not integer(member.UserId)
+				or not integer(member.JoinOrder) or member.JoinOrder < 1
+				or not integer(member.JoinedAt) or member.JoinedAt <= 0
+				or member.Ready ~= true or not localUsers[member.UserId]
+				or memberUsers[member.UserId] then
+				return nil, "InvalidGroupMembers"
+			end
+			memberUsers[member.UserId] = true
 		end
 	end
 	table.sort(roster)
@@ -106,7 +118,7 @@ function CompositeMatchTransfer.Create(input: any)
 			GroupId = source.GroupId, LobbyId = source.LobbyId,
 			LobbyRevision = source.LobbyRevision, StartToken = source.StartToken,
 			SourceJobId = source.SourceJobId, SourcePlaceId = source.SourcePlaceId,
-			UserIds = copyArray(source.UserIds), State = "Pending",
+			UserIds = copyArray(source.UserIds), Members = copyArray(source.Members), State = "Pending",
 			LaunchAttemptId = nil, UpdatedAt = input.CreatedAt,
 		}
 		table.insert(groups, group)
@@ -117,8 +129,16 @@ function CompositeMatchTransfer.Create(input: any)
 			}
 		end
 	end
+	local memberByUserId = {}
+	for _, group in ipairs(input.Groups) do
+		for _, member in ipairs(group.Members) do memberByUserId[member.UserId] = member end
+	end
 	for _, userId in ipairs(roster) do
-		table.insert(rosterEntries, { UserId = userId, GroupId = indexed.UserToGroup[userId] })
+		local member = memberByUserId[userId]
+		table.insert(rosterEntries, {
+			UserId = userId, GroupId = indexed.UserToGroup[userId],
+			JoinOrder = member.JoinOrder, JoinedAt = member.JoinedAt,
+		})
 	end
 	table.sort(groups, function(a, b) return a.GroupId < b.GroupId end)
 	return true, {
@@ -163,6 +183,8 @@ function CompositeMatchTransfer.Validate(record: any, expectedMatchId: string?, 
 		if record.RosterUserIds[index] ~= userId
 			or typeof(entry) ~= "table" or entry.UserId ~= userId
 			or entry.GroupId ~= indexed.UserToGroup[userId]
+			or not integer(entry.JoinOrder) or entry.JoinOrder < 1
+			or not integer(entry.JoinedAt) or entry.JoinedAt <= 0
 			or typeof(player) ~= "table" or player.UserId ~= userId
 			or player.GroupId ~= indexed.UserToGroup[userId]
 			or not PLAYER_STATES[player.State]
@@ -176,11 +198,12 @@ function CompositeMatchTransfer.Validate(record: any, expectedMatchId: string?, 
 	return true, nil
 end
 
-function CompositeMatchTransfer.ClaimGroup(record: any, groupId: string, sourceJobId: string, launchAttemptId: string, now: number)
+function CompositeMatchTransfer.ClaimGroup(record: any, groupId: string, sourceJobId: string, launchAttemptId: string, transferAttemptIds: {[string]: string}, now: number)
 	local valid, reason = CompositeMatchTransfer.Validate(record)
 	if not valid then return false, nil, reason end
 	if not textValue(groupId, 64) or not textValue(sourceJobId, 128)
-		or not textValue(launchAttemptId, 128) or not integer(now) then
+		or not textValue(launchAttemptId, 128) or typeof(transferAttemptIds) ~= "table"
+		or not integer(now) then
 		return false, nil, "InvalidClaim"
 	end
 	local nextRecord = copyRecord(record)
@@ -191,6 +214,15 @@ function CompositeMatchTransfer.ClaimGroup(record: any, groupId: string, sourceJ
 				return true, record, "AlreadyApplied"
 			end
 			if group.State ~= "Pending" then return false, nil, "GroupAlreadyDispatched" end
+			for _, userId in ipairs(group.UserIds) do
+				local key = tostring(userId)
+				local attemptId = transferAttemptIds[key]
+				if not textValue(attemptId, 128) then return false, nil, "MissingPlayerTransferAttemptId" end
+				local player = nextRecord.Players[key]
+				if player.State == "ArrivalVerified" then return false, nil, "GroupAlreadyArrived" end
+				player.State = "TransferClaimed"
+				player.PlayerTransferAttemptId = attemptId
+			end
 			group.State = "Claimed"
 			group.LaunchAttemptId = launchAttemptId
 			group.UpdatedAt = now
