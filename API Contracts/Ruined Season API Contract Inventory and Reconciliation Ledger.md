@@ -194,3 +194,8 @@ This is a proposed contract clarification, not evidence that the current source 
 - **Absent** means no matching runtime module was found in the enumerated `src/` tree. It does not mean the concept or a prototype is absent.
 - MonetizationService is not relabelled EconomyService/ReceiptHandler; prototype UI/audio modules are not treated as runtime services.
 - The source-presence matrix is a navigation and scope baseline. The remaining detailed crosswalk must compare every public method, constructor dependency, caller, tuple, state transition, idempotency key, persistence owner, retry path, failure state and cleanup behavior.
+
+
+## Wave 37 — canonical API contract title normalization — 27 December 2026
+
+The 41 canonical API contract/addendum documents were checked for project-name consistency. **29 current contract titles** that still began with “AFTERLIFE” were retitled to “Ruined Season”; RoleHistoryStore had already been retitled during the OD-060 source-constraint correction. The remaining canonical contract docs already use Ruined Season or neutral service titles and were left unchanged. All five compatibility stubs (four former double-period paths and the former AFTERLIFE inventory path) remain untouched. Persistent AFTERLIFE DataStore names and other legacy runtime identifiers remain unchanged as compatibility/provenance identifiers. No API behavior or source code changed.
