@@ -1205,3 +1205,8 @@ Next priority: continue current root Markdown review in source/contract/producti
 ## Wave 126 — Architecture directory inventory
 
 Created [[Architecture/Architecture Record Inventory and Navigation]] listing all 83 direct-child Architecture Markdown records. This gives every record a path-qualified navigation entry without bloating the curated README. The inventory groups records by path/title patterns only; it does not make semantic authority or lifecycle claims. The Legacy Compatibility Index remains the alias map, and the Markdown Disposition Ledger remains the file-level review tracker.
+
+
+## Owner-authority reconciliation — 27 December 2026
+
+The previously recorded limitation about OD-060 through OD-062 not yet being reconciled is superseded by the owner's explicit approvals and this repository migration. Current Project 001 status: **0 Pending / 64 Approved / 0 Rejected**. The current governing art authority is [[Art/Ruined Season Art Direction Bible]]. Material standards are split between [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The historical AFTERLIFE Bible and mixed-scope material document remain preserved for provenance/compatibility. No claim is made that this repository write verifies a local Obsidian sync client or untracked local files.
