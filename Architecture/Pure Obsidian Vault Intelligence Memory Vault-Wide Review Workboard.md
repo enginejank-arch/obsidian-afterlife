@@ -680,3 +680,12 @@ SA-073 is corrected in the runtime source index. SA-074 is recorded as an open v
 - Hash equality proves source-file integrity relative to the manifest; it does not prove syntax, behavior, integration or release readiness.
 
 **Disposition:** source-file integrity and JSON structure are verified at the current tree snapshot. Behavioral verification remains blocked by the missing test/CI/Studio pipeline. No source code or JSON was changed.
+
+
+### Finding SA-075 — two unqualified links in the corrected design register resolve ambiguously against the preserved mirror
+
+- **Severity:** P2 — navigation integrity; corrected.
+- **Evidence:** the five Wave 22/23 changed authority documents were rechecked for wiki-link paths. The corrected Design Reconciliation register contained two unqualified targets duplicated by the nested historical mirror: InventoryService Atomic Transactions - Contract Addendum and Map Manifest and Objective Graph Design.
+- **Correction:** both links now use their canonical root paths (`API Contracts/...` and `Architecture/...`).
+- **Validation:** the changed-file sample contained 84 wiki links; after correction, all 84 resolve by exact canonical path or unique basename. No unresolved or ambiguous target remains in this five-file sample.
+- **Disposition:** corrected. This is a targeted validation of the changed authority documents, not a full 564-document vault scan.
