@@ -183,6 +183,7 @@ local ok, startupError = pcall(function()
 	local queueWorker = QueueWorkerModule.new({
 		Repository = queueRepository,
 		RoleService = roleService,
+		Players = Players,
 		MessagingService = MessagingService,
 		HttpService = HttpService,
 		Config = Config,
