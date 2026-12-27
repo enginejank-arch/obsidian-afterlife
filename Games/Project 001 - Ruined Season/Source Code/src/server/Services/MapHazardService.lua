@@ -46,6 +46,12 @@ function MapHazardService.new(dependencies: any)
 	return self
 end
 
+local function controllerOwnsMatch(roleService: any, player: Player, matchId: string): boolean
+	local assignments = roleService:GetAssignments(matchId)
+	local assignment = assignments and assignments[player.UserId]
+	return assignment ~= nil and assignment.Role == "Threat"
+end
+
 function MapHazardService:InitializeMatch(matchId: string, mapId: string, controllerUserId: number)
 	if self._destroyed or not safeMatchId(matchId) then return false, "InvalidMatch" end
 	local definition = MapCatalog.Get(mapId)
@@ -55,7 +61,7 @@ function MapHazardService:InitializeMatch(matchId: string, mapId: string, contro
 	if context == nil then return false, reason end
 	if context.MapId ~= mapId or context.ControllerMode ~= "EnvironmentController" then return false, "MapContextMismatch" end
 	local player = self._players:GetPlayerByUserId(controllerUserId)
-	if player == nil or not self._roles:IsThreat(player) then return false, "ControllerNotAuthorized" end
+	if player == nil or not controllerOwnsMatch(self._roles, player, matchId) then return false, "ControllerNotAuthorized" end
 	self._pressure[matchId] = 100
 	self._cooldowns[matchId] = {}
 	self._active[matchId] = {}
@@ -84,7 +90,7 @@ end
 function MapHazardService:Activate(player: Player, matchId: string, abilityId: string, regionId: string)
 	if self._destroyed or not safeMatchId(matchId) then return false, nil, "InvalidMatch" end
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players
-		or not self._roles:IsThreat(player) then return false, nil, "ControllerNotAuthorized" end
+		or not controllerOwnsMatch(self._roles, player, matchId) then return false, nil, "ControllerNotAuthorized" end
 	local context, contextReason = self._mapLoader:GetMapContext(matchId)
 	if context == nil then return false, nil, contextReason end
 	if context.ControllerMode ~= "EnvironmentController" then return false, nil, "WrongControllerMode" end
