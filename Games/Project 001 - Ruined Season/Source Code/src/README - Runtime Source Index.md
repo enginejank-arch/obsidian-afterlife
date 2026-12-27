@@ -1,0 +1,41 @@
+# Ruined Season Runtime Source Index
+
+**Scope:** imported Project 001 runtime-mapped source.  
+**Canonical source authority:** [[Games/Project 001 - Ruined Season/Source Code/README]].  
+**Status:** source files are committed in the vault; runtime behavior remains unverified.
+
+## Runtime entry points
+- src/server/WaitingRoomBootstrap.server.lua — Waiting Room service composition and shutdown.
+- src/match/MatchPlaceBootstrap.server.lua — MatchPlace transfer admission/profile/monetization bootstrap.
+- src/server/Services/ — service modules indexed below.
+
+## Rojo mappings
+- default.project.json — Waiting Room/server source mapping.
+- match.project.json — MatchPlace mapping.
+- Both mappings retain legacy internal identifiers pending a dependency-safe rename audit.
+
+## Service modules
+| File | Responsibility |
+|---|---|
+| LobbyPolicy.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| LobbyService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MapLoader.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MapVoteService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MatchArrivalService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MatchBackend.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MatchCoordinator.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MatchRuntimeService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MatchService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MonetizationCatalog.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MonetizationService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MultiplayerConfig.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| ObjectiveService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| PlayerDataService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| PlayerProfileSessionService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| RewardService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| RoleHistoryStore.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| RoleService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| WaitingRoomServer.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+
+## Known composition gap
+MatchPlaceBootstrap currently does not instantiate MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService or RewardService. See [[Development Intelligence/Deep Research - Ruined Season Project Audit]].
