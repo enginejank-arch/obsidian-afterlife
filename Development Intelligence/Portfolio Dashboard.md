@@ -41,7 +41,7 @@ The vault source folder contains runtime code and a separate prototype library. 
 
 ## 4. Vault organization and integrity
 
-**Current status:** the root-level vault representation is the current working authority, as directed by the owner. The nested `obsidian-afterlife/` copy is preserved as a non-authoritative historical mirror. All 357 file pairs have recorded dispositions; no mirror content is deleted, moved or overwritten. The full vault audit remains open for root-wide link/embed/metadata/asset validation, research claim verification, API/source crosswalks, transferability review and local Obsidian inventory. At `cfc301765c2046011e96d36a306b93ce455be417`, the tracked tree contained 1,020 blobs: 663 root-level and 357 nested-mirror files, plus 26 nested directory entries. The latest verified main snapshot `b30b67628399a3d77edc17521ff83f18db03ea41` contains 1,030 blobs: 673 root-level and 357 nested-mirror files; root Markdown count is 575. All 357 mirror file paths have root counterparts (3 exact blob matches; 354 different blobs). See [[Architecture/2026-12-27 Vault Organization Closure Audit]], the current continuation note and [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
+**Current status:** the root-level vault representation is the current working authority, as directed by the owner. The nested `obsidian-afterlife/` copy is preserved as a non-authoritative historical mirror. All 357 file pairs have recorded dispositions; no mirror content is deleted, moved or overwritten. The full vault audit remains open for root-wide link/embed/metadata/asset validation, research claim verification, API/source crosswalks, transferability review and local Obsidian inventory. At `cfc301765c2046011e96d36a306b93ce455be417`, the tracked tree contained 1,020 blobs: 663 root-level and 357 nested-mirror files, plus 26 nested directory entries. The tracked inventory snapshot `bd8960057dc9262d8dc0d8453eda94e471ecba26` contains 1,031 blobs: 674 root-level and 357 nested-mirror files; root Markdown count is 576. All 357 mirror file paths have root counterparts (3 exact blob matches; 354 different blobs). See [[Architecture/2026-12-27 Vault Organization Closure Audit]], the current continuation note and [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
 
 - **Source authority:** canonical Ruined Season runtime and prototype code lives inside [[Games/Project 001 - Ruined Season/Source Code/README]]. The external `enginejank-arch/Afterlife` repository is the historical import baseline, not the current code authority.
 - **Portfolio boundary:** Ruined Season owns its game-specific requirements and implementation. Development Intelligence owns cross-project methods, lessons and patterns. Future games must adopt, adapt or decline each candidate rather than inherit Ruined Season's design by default.
@@ -557,3 +557,8 @@ The root `Design/` folder now has its own index, separating the historical broad
 ## Domain navigation reconciliation — 27 December 2026
 
 Art, Audio and Development Intelligence domain indexes now expose their current legacy redirects and governance records. The mixed-scope Art material library remains intentionally deferred pending owner classification.
+
+
+## Historical root snapshots
+
+- [[Architecture/Root-Level Historical Snapshot Index]] — legacy underscore-era root snapshots and current canonical successors.

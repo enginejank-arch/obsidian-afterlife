@@ -1669,3 +1669,21 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Counts remain unchanged from Wave 59: 1,030 blobs, 673 root-level files, 357 nested-mirror files and 575 root Markdown documents.
 - The 41/41 direct-child directory index result, 11 basename-collision groups / 25 files and one preserved exact duplicate group remain the current structural baseline.
 - This wave only refreshes the authoritative main pointer; no file or project content changed.
+
+
+## Wave 61 — root historical snapshot classification — 27 December 2026
+
+- Enumerated all nine root-level underscore-named Markdown snapshots.
+- Classified eight as earlier versions/checkpoints with current canonical authorities or successors; preserved the full text and paths.
+- Confirmed the two differently named root repository-review files are byte-identical (same blob SHA); both are preserved and indexed as one historical snapshot pair.
+- Added [[Architecture/Root-Level Historical Snapshot Index]] and linked it from Vault Home and the canonicalization/lifecycle register.
+- The historical checkpoint and snapshot files were not overwritten, renamed or deleted.
+
+
+## Wave 63 — historical root snapshot classification and index — 27 December 2026
+
+- Added [[Architecture/Root-Level Historical Snapshot Index]] for the nine underscore-era root snapshots and the byte-identical repository-review filename pair.
+- Linked the index from Vault Home, canonicalization/lifecycle register and Architecture README.
+- Updated current structural counts to 1,031 blobs, 674 root-level files, 357 nested mirror files and 576 root Markdown documents.
+- All 41 directories containing direct Markdown retain a direct README/index.
+- Full-corpus link/anchor/embed/attachment/metadata/semantic and local Obsidian verification remain open.

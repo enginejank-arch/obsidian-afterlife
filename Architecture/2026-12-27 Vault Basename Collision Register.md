@@ -1,13 +1,13 @@
 # Vault Basename Collision Register — 27 December 2026
 
-**Snapshot:** `main` at `81f921a18fc3c79054ff2259e707802da5dabf4c`  
+**Snapshot:** `main` at `bd8960057dc9262d8dc0d8453eda94e471ecba26`  
 **Scope:** canonical root-level tracked files only; nested historical mirror excluded.  
 **Status:** inventory complete for this snapshot; collision cleanup deferred pending backlinks and compatibility review.
 
 ## Result
 
-- Root-level files: 673.
-- Distinct extensionless basenames: 659.
+- Root-level files: 674.
+- Distinct extensionless basenames: 660.
 - Basename collision groups: 11.
 - Files in collision groups: 25.
 - These are filename collisions, not proof of duplicate content. Most are intentional legacy/compatibility paths or same-named documents in separate project scopes.
@@ -50,3 +50,8 @@
 ## Current baseline addendum — 27 December 2026
 
 The current verified main snapshot is `81f921a18fc3c79054ff2259e707802da5dabf4c`. It contains 673 root-level files (575 Markdown, 57 Lua/Luau, 3 JSON and 38 SVG), with 659 distinct extensionless basenames. The registered 11 collision groups / 25 files remain current. All 41 root directories containing direct Markdown have direct README/index files. Collision cleanup remains deferred pending backlink, semantic-authority and compatibility review.
+
+
+## Current baseline addendum — root snapshot index
+
+The current tracked snapshot also includes [[Architecture/Root-Level Historical Snapshot Index]]. Root inventory is 674 files and 660 distinct extensionless basenames; the 11 registered collision groups / 25 files are unchanged. The new index is path-qualified and all of its targets resolve.

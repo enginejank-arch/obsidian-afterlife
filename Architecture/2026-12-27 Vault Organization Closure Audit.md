@@ -2,20 +2,20 @@
 
 **Status:** Active; structural and index baseline refreshed. Semantic and native-vault validation remains open. **Vault organization is not yet certified complete.**
 **Authority:** canonical root of `enginejank-arch/obsidian-afterlife`, branch `main`.
-**Inventory snapshot commit:** `81f921a18fc3c79054ff2259e707802da5dabf4c`.
+**Inventory snapshot commit:** `bd8960057dc9262d8dc0d8453eda94e471ecba26`.
 **Scope limitation:** GitHub-backed tracked tree only. Local Obsidian application state, ignored files, attachments excluded from Git, canvases, plugin configuration and sync exclusions were not inspected.
 
 ## 1. Current tracked inventory
 
 | Measure | Verified value |
 |---|---:|
-| Recursive tree entries | 1,103 |
-| Blob/file entries | 1,030 |
-| Root-level files | 673 |
+| Recursive tree entries | 1,104 |
+| Blob/file entries | 1,031 |
+| Root-level files | 674 |
 | Nested `obsidian-afterlife/` files | 357 |
 | Root-level directory entries | 47 |
 | Nested directory entries | 26 |
-| Root-level Markdown files | 575 |
+| Root-level Markdown files | 576 |
 | Root-level Lua files | 38 |
 | Root-level Luau files | 19 |
 | Root-level JSON files | 3 |
@@ -66,7 +66,7 @@ The canonical [[00 - Vault Home]] reading order listed the canonicalization/life
 ## 6. Remaining closure work — ordered
 
 ### P0 — Complete the structural inventory
-1. Reconcile all 575 root Markdown files against canonical domain indexes; identify unindexed files and stale index entries.
+1. Reconcile all 576 root Markdown files against canonical domain indexes; identify unindexed files and stale index entries.
 2. Run a fresh whole-root Obsidian wiki-link scan, including aliases, headings and block anchors.
 3. Run a fresh ordinary Markdown local-path and embed scan for images, PDFs, audio, video and attachments.
 4. Validate YAML frontmatter, JSON manifests, templates, file/folder naming and case-sensitive path consistency.
@@ -343,3 +343,15 @@ Current main snapshot: `0587cf6618a164c5e2213b592144c1cee1fef2d3`; 1,030 blobs (
 ## Wave 60 addendum — latest merged main pointer — 27 December 2026
 
 The latest merged main tree is `b30b67628399a3d77edc17521ff83f18db03ea41`. Its inventory remains 1,030 blobs (673 root-level and 357 nested-mirror files) and 575 root Markdown documents. All 41 directories containing direct Markdown have direct README/index files. The current basename register records 11 groups / 25 files; one exact duplicate Markdown group remains preserved as a documented alias/snapshot. Whole-vault semantic/link/embed/metadata/attachment/rights and local Obsidian verification remain open.
+
+
+## Wave 62 addendum — root historical snapshot classification — 27 December 2026
+
+Nine underscore-era root snapshots were inventoried. Eight are mapped to current canonical authorities or successors; the two repository-review filename variants are a single byte-identical pair and remain preserved. Added [[Architecture/Root-Level Historical Snapshot Index]] and linked it from Vault Home and the canonicalization/lifecycle register. No historical content or path was changed. This is tracked-root classification only; it does not inspect local-only Obsidian state.
+
+
+## Wave 63 addendum — historical snapshot index and current tree count — 27 December 2026
+
+Added [[Architecture/Root-Level Historical Snapshot Index]] for nine root-level underscore-era snapshots. Eight unique content records are mapped to current authorities or successors; the two repository-review filename variants are byte-identical and retained as a duplicate snapshot pair. The index is linked from Vault Home, the canonicalization register and Architecture README.
+
+The current branch snapshot after this addition contains 1,031 blobs (674 root-level, 357 nested-mirror), 576 root Markdown files and 73 directory entries. The 41 Markdown-bearing canonical directories still each have a direct README/index. No historical file was renamed, overwritten or deleted.

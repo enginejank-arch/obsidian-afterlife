@@ -77,6 +77,7 @@ Portfolio-wide reusable systems are cataloged only in [[Shared Systems/README - 
 - [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] — 357-file root/nested path-pair ledger.
 - [[Architecture/2026-12-26 Ruined Season Vault Integrity Review Wave 13]] — latest project/vault integrity review record.
 - [[Architecture/2026-12-27 Vault Organization Closure Audit]] — current structural inventory and closure work.
+- [[Architecture/Root-Level Historical Snapshot Index]] — preserved underscore-era root snapshots and their current authorities/successors.
 - [[Architecture/2026-12-27 Vault Basename Collision Register]] — exact colliding paths and path-qualified-link policy.
 - [[Architecture/Legacy Compatibility Index]] — 18 former AFTERLIFE architecture paths and their canonical destinations.
 
