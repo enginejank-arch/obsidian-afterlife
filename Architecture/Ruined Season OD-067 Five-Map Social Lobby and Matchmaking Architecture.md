@@ -350,3 +350,8 @@ This document establishes the target architecture and acceptance criteria. It do
 ## Execution tracking
 
 Implementation issue: https://github.com/enginejank-arch/Afterlife/issues/3 — Implement OD-067: five-map social lobby, party integrity and 30-second matchmaking. The issue tracks source reconciliation, shared catalog, matchmaking/party services, client UI and required verification evidence. It remains open; no source implementation or runtime verification is claimed by this architecture commit.
+
+
+## Player-facing lobby design
+
+The environment, experience, interaction and audiovisual design companion is [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Five-Map Social Lobby Design Document]]. It is a proposed design baseline, subordinate to OD-067 and the governing Ruined Season Art Direction Bible. The Junction is a working hub theme pending owner review; no implementation or playtest completion is implied.
