@@ -442,7 +442,7 @@ No source implementation or verification was performed.
 Static source review shows the current MatchService maintains ActiveSurvivorCount as a mutable counter and decrements it on PlayerRemoving. Current ObjectiveService:GetOutcomeSnapshot returns only SurvivorEscapeComplete; it does not provide ActiveSurvivorCount or per-player escaped/eliminated state. The source therefore has no single participant-state owner.
 
 Required dependency:
-- Inject SurvivorStateService for roster-scoped Active/Downed/Escaped/Eliminated/Disconnected state.
+- Inject SurvivorStateService for roster-scoped Active/Escaped/Eliminated/Disconnected state; Downed is an optional deferred extension under OD-024/042, not a V1 state requirement.
 - Inject CombatService for health/damage/downed/revive/status effects.
 - MatchService queries one canonical participant outcome snapshot and derives terminal conditions; it does not duplicate active survivor counts.
 - ThreatService and map hazard adapters request effects through CombatService.
@@ -501,7 +501,7 @@ Current source ResolveMatch calls legacy RewardService.AwardMatchRewards with a 
 
 ## Immutable result finalization source reconciliation — proposed revision 1.7
 
-**Status:** Proposed; owner approval pending.
+**Status:** Result/reward durability policy approved under OD-012–017; exact Finalizing phase exposure and interface tuple remain open.
 
 Current source ResolveMatch calls legacy AwardMatchRewards before committing Outcome/Results. The target contract is:
 - Freeze one terminal candidate and locked roster revision.
@@ -520,7 +520,7 @@ See [[../Architecture/2026-12-26 P0-E Exact Result Finalization and Return Trans
 
 ## Canonical participant outcome and policy input — proposed revision 1.8
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level participant outcome/disconnect policy approved under OD-020–024/042; exact team threshold, deadline values and policy interface tuple remain open.
 
 MatchService must consume SurvivorStateService.GetOutcomeSnapshot as the canonical roster participant state. It must not maintain a duplicate ActiveSurvivorCount or infer all survivor escapes from ObjectiveService.FinalEscapeComplete.
 
@@ -570,12 +570,12 @@ Target V1 contract: commit one immutable result and versioned reward plan throug
 - Threat PlayerRemoving invokes the required DisconnectPolicy with MatchId, UserId and current Phase; missing/throwing/invalid policy returns ThreatDisconnectPolicyFailed.
 - Survivor PlayerRemoving immediately decrements ActiveSurvivorCount and reevaluates outcome; this module has no reconnect restoration path.
 - Normal Closed cleanup clears objectives, clears assignments, finalizes role history and destroys the map.
-- Destroy during an active match clears objectives/assignments and destroys the map but deliberately does not finalize role history. Interrupted-match classification and fairness-history policy remain owner-pending.
+- Destroy during an active match clears objectives/assignments and destroys the map but deliberately does not finalize role history. Interrupted-match classification and fairness-history recovery remain unspecified; no source implementation is present.
 - Returning is a timed phase only; per-player return transport and lobby-side arrival verification belong to ReturnTransferBackend and ReturnArrivalService.
 
-### Owner-pending policies
+### Approved policy boundaries and remaining parameters
 
-OD-022/023 approve Threat Controller grace followed by explicit forfeit with no automatic AI replacement, and fresh server-verified Survivor MatchReconnect under a valid profile lease with terminal outcomes irreversible. OD-012–017 approve durable reward/result/return ownership and independent per-player returns. Interrupted-match classification, exact reward eligibility/amounts, result retention, fallback destination and numeric retry/grace values remain unspecified.
+OD-020/021 approve separate individual escape and canonical participant-snapshot team evaluation; disconnected Survivors remain Pending rather than automatically Escaped/Eliminated. OD-022/023 approve Threat Controller grace/pause then explicit forfeit without AI replacement, and fresh server-verified Survivor MatchReconnect under a valid profile lease with terminal outcomes irreversible. OD-024/042 keep downed/revive optional/unapproved until a full state machine is designed and its UI hidden/disabled. OD-012–017 approve durable reward/result/return ownership and independent per-player returns. Interrupted-match classification, fairness-history recovery, exact reward eligibility/amounts, result retention, fallback destination and numeric retry/grace values remain unspecified.
 
 ### Required dependency order
 
