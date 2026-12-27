@@ -271,3 +271,6 @@ GitHub implementation tracker: https://github.com/enginejank-arch/Afterlife/issu
 **V1 recommendation:** deterministic cosmetic commerce only; no premium currency, paid random items, paid power, paid consumables, subscriptions or trading. Real IDs and prices remain unapproved. No source implementation or purchase testing is claimed by these documents.
 
 **Status:** Design = documented proposal; Source = not implemented; Integration = not implemented; Studio purchase verification = not run; Published commerce = not configured.
+
+
+**Additional platform blocker identified:** current `MonetizationService:HasGamePass` calls `UserOwnsGamePassAsync`. Roblox's current Pass documentation states this may return true during a free trial. Permanent cosmetic grants must use `GetPassOwnershipAsync` and require `Owned == true`; `Active` without `Owned` is temporary access and must not be saved as permanent inventory. The architecture document now records this correction and evaluates `MarketplaceService:OpenShop(player)` as the native purchase/discovery overlay. See https://create.roblox.com/docs/production/monetization/passes and https://create.roblox.com/docs/production/monetization/shop.
