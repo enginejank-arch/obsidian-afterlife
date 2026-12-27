@@ -18,7 +18,7 @@ A document, prototype or code file does not prove integration. A source module d
 
 | Domain | Vault source evidence | Current status | Main gap / next proof |
 |---|---|---|---|
-| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua` | Present; server-side in-memory legacy 8–12-player policy | **Not compliant with OD-064:** LobbyPolicy enforces MIN_PLAYERS=8 and LobbyService.StartLobby requires at least eight members. Revise to accept one Survivor + one controller, while keeping larger capacity pending under OD-060; test full lobby-to-match admission path. |
+| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Source updated: minimum start population is 2; current preferred size 10 and ceiling 12 are explicitly provisional | **Partially aligned with OD-060/OD-064:** LobbyPolicy and MultiplayerConfig now admit the approved 1 Survivor + 1 human Threat Controller floor. Full MatchBackend → MatchArrivalService → MatchRuntime/MatchService admission, role assignment and runtime behavior remain unverified; final maximum/ratio remain TBD. |
 | Waiting-room client boundary | `WaitingRoomServer.lua`, `WaitingRoomBootstrap.server.lua` | Present; action allowlist, schema checks, rate limiting and server-side delegation | Client UI/remotes are not integrated; exercise all negative authorization/rate-limit cases |
 | Map voting | `MapVoteService.lua` | Present; server-side vote membership and finalization; legacy allowlist has two maps | Expand the allowlist to all five approved V1 MapIds in the same authorized change as MatchService/MapLoader/ObjectiveService; retain VoteId/generation, tie/no-vote and disconnect tests. |
 | Match transfer backend | `MatchBackend.lua`, `MatchCoordinator.lua` | Partial; durable record, reserved-server routing and retry foundations exist | MatchBackend directly owns DataStore although MatchRecordRepository contract proposes a separate writer; decide owner and test ambiguous writes, duplicate callbacks and restart recovery |
@@ -180,9 +180,9 @@ Shared content and validation:
 **Current truth:** Five-map V1 design scope and map specifications are present in the canonical vault. Runtime implementation and verification remain blocked/not performed.
 
 
-## OD-064 implementation gap — lobby and full-path admission
+## OD-064 pre-implementation gap — historical baseline, superseded for the lobby floor
 
-The source baseline currently enforces an eight-player minimum in LobbyPolicy/LobbyService. This means the newly approved 1 Survivor + 1 controller match start is **not runtime-supported yet**, notwithstanding its presence in the map specifications and OD-064 decision.
+At the time of this historical audit, the source enforced an eight-player minimum in LobbyPolicy/LobbyService. The lobby floor has since been changed to two players in the canonical source; the remaining full-path and runtime verification requirements below remain open.
 
 MapVoteService, MatchService, MapLoader and ObjectiveService also have fixed two-map allowlists/initializers. The minimum match floor and five-map portfolio must be implemented through one coherent admission-to-runtime change, not separate isolated constants.
 
