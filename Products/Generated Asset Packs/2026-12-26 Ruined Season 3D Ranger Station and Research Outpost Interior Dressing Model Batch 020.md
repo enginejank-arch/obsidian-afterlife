@@ -243,7 +243,7 @@ No scripts, remotes, interaction permissions, inventory grants, objective IDs, s
 - [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
 - [[Art/Ruined Season Wave A Individual Model Design Sheets]]
 - [[Art/Ruined Season Wave B Supporting Model Design Sheets]]
-- [[Art/Ruined Season Shared Material Surface and Damage-State Library]]
+- [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Interior Modular Prop and Hardware Model Generation Batch 010]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Forgotten Valley Flooded Residential Shells and Domestic Salvage Model Batch 019]]
 - [[Architecture/Map Manifest and Objective Graph Design]]
