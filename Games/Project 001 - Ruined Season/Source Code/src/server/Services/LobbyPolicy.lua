@@ -7,8 +7,8 @@ local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
 
 local LobbyPolicy = {}
 
--- Lobby capacity is social staging (1–24); standard match admission is 2–12.
--- Never reuse one set of bounds for both domains.
+-- Social lobby membership and match roster capacity are separate contracts.
+-- OD-060/OD-066 approve 1–24 social members and 2–12 match participants.
 LobbyPolicy.MIN_PLAYERS = Config.MinimumPlayers
 LobbyPolicy.PREFERRED_PLAYERS = Config.PreferredPlayers
 LobbyPolicy.MAX_PLAYERS = Config.MaximumPlayers
@@ -123,8 +123,6 @@ function LobbyPolicy.ValidateLobby(lobby: any): (boolean, string?)
 		end
 	end
 
-	-- Social membership may exceed one match's roster size. MatchmakingPolicy
-	-- forms separate frozen 2–12 player rosters from whole parties.
 	if count > lobby.Capacity or count > LobbyPolicy.MAX_CAPACITY then
 		return false, "LobbyOverCapacity"
 	end
@@ -142,35 +140,11 @@ end
 
 -- Readiness is intentionally explicit. The design vault has not approved a
 -- readiness policy; callers must inject "AllReady" rather than inherit a guess.
-function LobbyPolicy.CanStart(lobby: any, readinessPolicy: string?): (boolean, string?)
-	if typeof(lobby) ~= "table" or lobby.State ~= "Open" then
-		return false, "LobbyNotOpen"
-	end
-	if readinessPolicy ~= "AllReady" then
-		return false, "ReadinessPolicyRequired"
-	end
-
-	local count = 0
-	for _, member in pairs(lobby.Members) do
-		count += 1
-		if typeof(member) ~= "table" or member.Ready ~= true then
-			return false, "NotReady"
-		end
-		local player = member.Player
-		if player == nil or player.Parent == nil then
-			return false, "PlayerUnavailable"
-		end
-	end
-	if count < LobbyPolicy.MIN_PLAYERS then
-		return false, "NotEnoughPlayers"
-	end
-	if count > lobby.Capacity or count > LobbyPolicy.MAX_PLAYERS then
-		return false, "LobbyOverCapacity"
-	end
-	if lobby.HostUserId == nil or lobby.Members[lobby.HostUserId] == nil then
-		return false, "InvalidHost"
-	end
-	return true, nil
+-- A social lobby is never a match roster. Matchmaking must assemble
+-- complete solo/party groups into a 2–12 player roster with one eligible
+-- Controller candidate before any MatchPlace reservation is created.
+function LobbyPolicy.CanStart(_lobby: any, _readinessPolicy: string?): (boolean, string?)
+	return false, "PartyQueueRequired"
 end
 
 return table.freeze(LobbyPolicy)
