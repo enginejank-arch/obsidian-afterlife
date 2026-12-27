@@ -211,6 +211,6 @@ See [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Ar
 
 ## Implementation progress — 27 December 2026
 
-Canonical source work has started on `codex/rs-matchmaking-matchplace-implementation-v2`. The initial change separates social lobby capacity (1–24) from standard match capacity (2–12), sets the standard match target to 12 and the fill window to 30 seconds, and adds a deterministic whole-party roster-packing policy with authored TestEZ cases. MatchRuntimeService now blocks startup on pre-start roster loss and exposes an invalidation signal for the future abort/return owner.
+Canonical source work has started on `codex/rs-matchmaking-matchplace-implementation-v3`. The initial change separates social lobby capacity (1–24) from standard match capacity (2–12), sets the standard match target to 12 and the fill window to 30 seconds, and adds a deterministic whole-party roster-packing policy with authored TestEZ cases. MatchRuntimeService now blocks startup on pre-start roster loss and exposes an invalidation signal for the future abort/return owner.
 
 This does not close the global matchmaking or MatchPlace work packages. Tests are not yet executed; durable queue/reservation/dispatch/recovery, frozen-roster transfer, durable abort/return and MatchPlace service composition remain unimplemented in this wave.
