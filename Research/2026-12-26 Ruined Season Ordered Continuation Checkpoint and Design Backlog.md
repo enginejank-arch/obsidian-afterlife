@@ -220,9 +220,9 @@ Carry these into a concise owner-decision register. Do not resolve by assumption
 
 ## 5. Existing canonical notes to continue
 
-- [[Ruined Season - Project Dashboard]]
-- [[Ruined Season - Unified Knowledge Map]]
-- [[Ruined Season - Repository Review and Continuation Plan 2026-12-26]]
+- [[Development Intelligence/Portfolio Dashboard]]
+- [[Development Intelligence/Portfolio Knowledge Map]]
+- [[AFTERLIFE - Repository Review and Continuation Plan 2026-12-26]]
 - [[MatchPlace Composition and Lifecycle Design]]
 - [[Match Gameplay Integration and Readiness Contract]]
 - [[Gameplay Transaction Ownership and Idempotency Design]]
@@ -231,7 +231,7 @@ Carry these into a concise owner-decision register. Do not resolve by assumption
 - [[Design Reconciliation and Owner Decisions]]
 - [[Ruined Season Combat State Individual Escape and Match Outcome Handoff]]
 - [[Ruined Season Immutable Result Reward Fingerprint and Roster Recovery Handoff]]
-- [[Architecture/AFTERLIFE Map Resource Item Recipe and Shelter Catalog Handoff]]
+- [[Architecture/Ruined Season Map Resource Item Recipe and Shelter Catalog Handoff]]
 - [[Ruined Season MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Handoff]]
 - [[Research/00 - Deep Research Navigation]]
 - [[Architecture/2026-12-26 V1 Release Readiness and Human Playtest Gate Reconciliation]]
