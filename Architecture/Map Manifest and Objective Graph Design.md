@@ -363,3 +363,32 @@ Optional objectives do not gate escape. Each threat ability has a telegraph, cou
 ## Source YAML and catalog compiler reconciliation — 26 December 2026
 
 See [[2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] and [[../API Contracts/MapManifestCompiler and Catalog Registry - API Contract]]. The source Research/91 YAML drafts are design-only/runtimeReady=false. Current MapLoader/ObjectiveService do not consume the rich manifest, do not pin MapVersion/ObjectiveGraphVersion and require a compatibility projection. Candidate KIT_* identifiers currently blur inventory kit items and BuildableIds; use a versioned KitItemId ↔ BuildableId ↔ RecipeId crosswalk. All numeric/asset values remain TBD.
+
+
+---
+
+## V1 five-map expansion addendum — 2026-12-27
+
+OD-063 and OD-064 establish the current V1 map-content baseline. The canonical project authoring entry point is [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]].
+
+Five design-only manifest files now exist:
+- [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/HollowForest.manifest]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/ForgottenValley.manifest]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/RookeryFairgrounds.manifest]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/AshglassFoundry.manifest]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/CinderlineRidge.manifest]]
+
+All five are explicitly design-only / runtimeReady=false. Every required objective uses a single-Survivor design gate (RequiredPlayers=1); objectives can be completed sequentially. No optional objective gates extraction. Required items have a fallback path ID, but the actual fallback interactions and supply counts still need authoring.
+
+### New architecture requirements from the expanded scope
+
+1. Register RookeryFairgrounds, AshglassFoundry and CinderlineRidge in the versioned map catalog and MapLoader only during a separately authorized source change.
+2. Support two controller runtime modes: embodied hunters (Warden, Bellman, Breaker) and environment-only controllers (Tempest, Wildfire). The current ThreatSpawn BasePart contract cannot be treated as an implemented command-only controller.
+3. Bind MapVersion, ContentRevision, ObjectiveGraphVersion and all catalog versions into immutable MatchContext and result records.
+4. Provide a trusted interaction adapter that validates player identity, role, match phase, server-owned target, range, line of sight, item requirements, cooldown, rate limit and map version before objective/resource/buildable mutations.
+5. Route environment effects to a dedicated hazard/environment owner; ThreatService must not directly change objectives, survivor state, shelter health or result outcome.
+6. Separate extraction readiness from per-UserId escape; a map-level final objective is not an individual outcome.
+7. Ensure objective dependencies are deterministic and sequentially completable by one Survivor; no simultaneous multi-player gate or second-player contribution requirement is permitted by the approved minimum floor.
+8. Keep every manifest fail-closed while map geometry, coordinates, required progress, resource quantities, item/buildable crosswalk, recipes, structure limits, ability tuning, assets or rights remain unresolved.
+
+The maps are content specifications, not current Roblox map templates. The current MapLoader still recognizes only ForgottenValley and HollowForest, and the current ObjectiveService still lacks the full trusted interaction/versioned individual-escape boundary. No manifest compiler or runtime map integration is claimed.
