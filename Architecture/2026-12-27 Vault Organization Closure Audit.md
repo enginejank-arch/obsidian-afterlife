@@ -41,7 +41,7 @@ A root-level Markdown blob-SHA comparison found one exact duplicate-content grou
 
 Both remain preserved. Before either is redirected or removed, inspect its link/backlink use, determine whether one is a compatibility artifact or historical snapshot, and record the disposition. Exact equality does not establish that either path is unused.
 
-This check detects byte-identical Markdown files only. It does not detect semantic duplicates, duplicate attachments, or equivalent content with different frontmatter/formatting.
+The existing [[Architecture/Pure Obsidian Vault Intelligence Memory ObsidianMultiSync Snapshot Reconciliation]] already classifies the underscore-named file as an exact-blob alias/snapshot to preserve. The similarly named hyphenated file is the content-bearing root record. Preserve both paths; do not delete either. The older underscore path remains available for compatibility/provenance. This check detects byte-identical Markdown files only. It does not detect semantic duplicates, duplicate attachments, or equivalent content with different frontmatter/formatting.
 
 ## 4. Navigation correction completed
 
