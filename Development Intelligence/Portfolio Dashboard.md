@@ -89,24 +89,24 @@ Do not delay Project 001 by inventing future games, and do not constrain future 
 - [[Games/README - Game Portfolio]]
 - [[Shared Systems/README - Shared Systems Registry]]
 - [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
-- [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]]
-- [[Architecture/2026-12-26 AFTERLIFE Cross-Repository Source of Truth Register]]
+- [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]]
+- [[Architecture/2026-12-26 Ruined Season Cross-Repository Source of Truth Register]]
 - [[Development Intelligence/Creative Production and Code Index]]
 - [[Research/00 - Deep Research Navigation]]
 
 ## Vault-wide review
 
-- [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] tracks the multi-lens review of all vault domains, remaining per-document dispositions and live-Obsidian completion gates.
+- [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] tracks the multi-lens review of all vault domains, remaining per-document dispositions and live-Obsidian completion gates.
 - Repository status and live Obsidian synchronization are separate facts. Current Git-tracked inventory is not a certification of local settings, attachments, canvases or untracked content.
 
 ## 7. Governance
 
-**Official identity:** Ruined Season. **Portfolio knowledge domain:** Development Intelligence. Former Afterlife Core material, including code and systems, must be assessed for transfer and preserved with provenance under the policy above. The game-specific source and requirements remain Ruined Season-scoped.
+**Official identity:** Ruined Season. **Portfolio knowledge domain:** Pure Obsidian Vault Intelligence Memory. Former Afterlife Core material, including code and systems, must be assessed for transfer and preserved with provenance under the policy above. The game-specific source and requirements remain Ruined Season-scoped.
 
 Preserve [[Always follow this rule no matter what]]. Owner approval remains required for changes to master rules, scope, unresolved policy decisions and production promotion. Research and assistant-generated proposals are not approvals.
 
 
-## AFTERLIFE V1 implementation status — 26 December 2026
+## Ruined Season V1 implementation status — 26 December 2026
 
 **V1 is not functional, operational or monetized.** The latest read-only source audit confirms:
 - PlaceId sentinels remain zero and the monetization catalogs remain empty.
@@ -118,7 +118,7 @@ Preserve [[Always follow this rule no matter what]]. Owner approval remains requ
 - Map voting lacks VoteId generation; stale delayed finalization can affect a newer vote and zero votes leave MapId unset.
 - Production src/client and src/shared layers, HUD, authored runtime map assets and complete gameplay domains remain missing. Existing prototype UI files do not satisfy those gates.
 
-Continue from [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] and [[2026-12-26 AFTERLIFE V1 Blocking Gate Reconciliation P0-H P0-I]]. Source remains read-only; no tests, Studio execution, playtesting or deployment.
+Continue from [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]] and [[2026-12-26 Ruined Season V1 Blocking Gate Reconciliation P0-H P0-I]]. Source remains read-only; no tests, Studio execution, playtesting or deployment.
 
 
 Canonical P0-B/P0-E continuation: [[2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]].
@@ -133,17 +133,17 @@ Canonical P0-B/P0-E continuation: [[2026-12-26 P0-K Canonical Profile Lease Muta
 
 ## Wave 5 Research disposition
 
-All 94 current Research Markdown documents have document-level dispositions in [[Research/AFTERLIFE Research Corpus Document Disposition Ledger]] (92 pre-existing documents plus the two Wave 5 review artifacts). This does not complete claim-level evidence verification or the full-vault semantic audit.
+All 94 current Research Markdown documents have document-level dispositions in [[Research/Pure Obsidian Vault Intelligence Memory Research Corpus Document Disposition Ledger]] (92 pre-existing documents plus the two Wave 5 review artifacts). This does not complete claim-level evidence verification or the full-vault semantic audit.
 
 
 ## Wave 6 architecture ownership reconciliation
 
-SA-029 and SA-030 corrected the remaining stale RewardService-calculates-rewards wording in the broad Match Gameplay Integration contract and Inventory/Progression ownership table. Current target: RewardPolicy calculates the immutable RewardPlan during MatchResultsService finalization; MatchResultsRepository persists the immutable result aggregate and grant/return ledgers; RewardService delivers persisted grant obligations through PlayerDataService. No reward amounts, eligibility thresholds, or pending owner decisions were changed. See [[Architecture/Pure Obsidian Vault Intelligence Memory Semantic Authority and Contradiction Audit]] and [[Architecture/AFTERLIFE Vault-Wide Review Workboard]].
+SA-029 and SA-030 corrected the remaining stale RewardService-calculates-rewards wording in the broad Match Gameplay Integration contract and Inventory/Progression ownership table. Current target: RewardPolicy calculates the immutable RewardPlan during MatchResultsService finalization; MatchResultsRepository persists the immutable result aggregate and grant/return ledgers; RewardService delivers persisted grant obligations through PlayerDataService. No reward amounts, eligibility thresholds, or pending owner decisions were changed. See [[Architecture/Pure Obsidian Vault Intelligence Memory Semantic Authority and Contradiction Audit]] and [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]].
 
 
 ## Wave 7 API contract organization
 
-The API Contracts folder contains 41 canonical contract/addendum documents, four moved compatibility stubs and one index. The index has 41 unique canonical links with zero missing or unindexed canonical targets. [[API Contracts/AFTERLIFE API Contract Inventory and Reconciliation Ledger]] records the document-level scope and remaining exact tuple/source crosswalk. SA-031 corrected stale WaitingRoomBootstrap and WaitingRoomServer dependency headers. No implementation or approval status changed.
+The API Contracts folder contains 41 canonical contract/addendum documents, four moved compatibility stubs and one index. The index has 41 unique canonical links with zero missing or unindexed canonical targets. [[API Contracts/Ruined Season API Contract Inventory and Reconciliation Ledger]] records the document-level scope and remaining exact tuple/source crosswalk. SA-031 corrected stale WaitingRoomBootstrap and WaitingRoomServer dependency headers. No implementation or approval status changed.
 
 
 ## Wave 8 inventory transaction reconciliation
@@ -168,7 +168,7 @@ SA-034 remains open pending human confirmation of the actual vault root and whet
 
 ## Wave 11 Research source verification
 
-The 94-document Research disposition gate is complete at document level. Wave 11 checked seven high-impact Roblox/retention/benchmark sources and corrected the Replay 130M DAU / 90B hours time window to **as of 30 Sep 2026**, distinguishing it from Q3 average DAUs of 138M and Q3 hours of 34B. The separate Replay search-analysis window and GameAnalytics denominator boundaries are recorded in [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]]. Claim-level verification across the rest of the Research corpus remains open (SA-036).
+The 94-document Research disposition gate is complete at document level. Wave 11 checked seven high-impact Roblox/retention/benchmark sources and corrected the Replay 130M DAU / 90B hours time window to **as of 30 Sep 2026**, distinguishing it from Q3 average DAUs of 138M and Q3 hours of 34B. The separate Replay search-analysis window and GameAnalytics denominator boundaries are recorded in [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research Source Verification Delta Wave 11]]. Claim-level verification across the rest of the Research corpus remains open (SA-036).
 
 
 ## 8. Latest vault-authoritative migration and verification
