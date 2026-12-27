@@ -20,6 +20,12 @@
         },
         "MatchmakingQueueDispatchServiceTest": {
           "$path": "tests/MatchmakingQueueDispatchServiceTest.server.lua"
+        },
+        "RoleServiceFrozenAssignmentsTest": {
+          "$path": "tests/RoleServiceFrozenAssignmentsTest.server.lua"
+        },
+        "MatchArrivalRecordAdapterTest": {
+          "$path": "tests/MatchArrivalRecordAdapterTest.server.lua"
         }
       }
     }
