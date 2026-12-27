@@ -111,3 +111,30 @@ At the post-PR53 inventory snapshot (`58e7aa8fa5c8cbffdc15dfc3900807525f91889e`)
 ## 9. Wave 11 post-merge link sample
 
 The eight Wave 11 Research/authority/workboard/audit/dashboard documents contained 342 wiki links and nine Markdown links. Fifteen basename targets were ambiguous because the nested mirror duplicates canonical-root note names; zero missing targets were found in this sample. This adds one more affected basename than the earlier nine-document Wave 10 sample (14 ambiguous). Do not mass-rewrite links before the owner confirms whether the nested mirror is inside the active vault.
+
+
+## 10. Owner clarification and current root/mirror snapshot — 2026-12-26
+
+The owner has clarified that **the Obsidian vault is the single source of truth** and that updating the correct GitHub vault target is accepted as proof that the agreed synchronization path worked. Accordingly, the root-level `main` tree is the designated synchronized representation for this work. GitHub remains a delivery/version-control channel, not a separate content authority.
+
+### Current tree evidence
+At root snapshot `c1b420d6613add4c50a412f00d2344acd19b293a`:
+- 808 tracked paths total.
+- 451 root-level files: 353 Markdown, 38 SVG and 60 other files.
+- 357 files under `obsidian-afterlife/`.
+- All 357 nested paths have a root-level counterpart.
+- 3 of 357 root/nested blob pairs are identical; 354 differ at the raw Git blob level.
+
+This raw-hash result does not by itself prove semantic divergence: line endings, metadata or edits may explain some differences. A full normalized comparison has not been completed. The nested directory is therefore classified as a **non-authoritative historical mirror/snapshot pending content reconciliation**, not as a second source of truth. Preserve it until each differing pair has an explicit disposition. No nested file was deleted or merged during this work.
+
+### Current delivery and limits
+The owner accepts successful updates to the correct vault GitHub repository/branch as sync proof for the configured path. Current vault changes were written to `enginejank-arch/obsidian-afterlife` on `main`. The latest workboard tracks the commit-by-commit history.
+
+This does not establish that untracked local files, attachments, Canvas documents, `.obsidian/` configuration or plugin state are present in Git. Those remain outside the repository inventory unless independently surfaced. No local-only content was deleted or changed.
+
+### Reconciliation rule
+- Root-level canonical files remain the current working surface.
+- The nested snapshot remains preserved and read-only until normalized pairwise comparison and a safe archival/cleanup plan are complete.
+- Root-level underscore snapshots/aliases remain preserved unless an explicit document lifecycle disposition authorizes a change.
+- Never overwrite root documents with nested content based only on timestamps, filenames or line-ending differences.
+- Any content not present in the root but found during future comparison must be rescued into the canonical root before archival.
