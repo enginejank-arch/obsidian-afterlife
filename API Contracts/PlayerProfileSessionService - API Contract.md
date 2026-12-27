@@ -1,4 +1,4 @@
-# AFTERLIFE — PlayerProfileSessionService API Contract
+# Ruined Season — PlayerProfileSessionService API Contract
 
 **Version:** 1.0  
 **Status:** Proposed contract aligned to committed source; owner approval pending  
