@@ -212,7 +212,7 @@ function Repository:EnqueueParty(queueId: string, ticket: any)
 	if not allowed then
 		for _, existing in ipairs(result.Tickets) do
 			if existing.TicketId == proposed.TicketId then
-				return true, existing, nil
+				return false, nil, "TicketIdentityConflict"
 			end
 		end
 		return false, nil, "PlayerAlreadyQueuedOrCapacityReached"
