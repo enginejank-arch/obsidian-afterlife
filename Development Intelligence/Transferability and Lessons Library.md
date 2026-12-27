@@ -82,7 +82,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Evidence:** Static source review; see [[Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]].
 - **Transferability:** Adaptable pattern.
 - **Lesson:** Design leases with per-acquisition fencing and serialized per-entity mutations. Do not copy the current JobId-only lock as a portfolio default.
-- **Regression verification:** acquire token A, release/reacquire under the same JobId with token B, then replay A's stale write, renewal and release. All A operations must fail without mutating B's lease or profile. Inject delayed/unknown UpdateAsync outcomes and concurrent mutations; assert one per-user FIFO preserves durable and in-memory order.
+- **Regression verification:** acquire token A, let its lease expire, then call RenewSession while the persisted JobId still matches; it must reject the expired acquisition rather than resurrect it. Hold an UpdateAsync transform until after expiry and verify an owned write/release cannot pass using a stale captured timestamp. Reacquire under the same JobId with token B, then replay A's stale write, renewal and release; all A operations must fail without mutating B's lease/profile. Inject delayed/unknown writes and concurrent mutations; assert one per-user FIFO preserves durable and in-memory order.
 
 ### DI-LESSON-0005 — Durable reward delivery must survive disconnects
 - **Status:** Observed gap; proposed remedy not yet implemented.
