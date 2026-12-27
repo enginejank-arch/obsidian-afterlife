@@ -70,7 +70,7 @@ Returns:
 Plan:
 - ExistingMatchAssignments: deterministic assignments with AddedGroups, FinalGroups, AddedUserIds and FinalUserIds.
 - NewMatchPlans: deterministic new rosters, with Groups, GroupIds and UserIds.
-- DeferredGroups: intact groups that exceed the configured maximum; they remain queued and are never fragmented.
+- DeferredGroups: intact groups that exceed the configured maximum, retaining GroupId, QueuedAt, UserIds and reason; they remain queued and are never fragmented.
 
 5. Reservation and commit boundary
 
@@ -83,7 +83,7 @@ Required orchestration behavior:
 - Prevent a player from being reserved by two matches.
 - Commit the complete group-to-match mapping under one idempotent allocation attempt identity.
 - On reservation conflict, discard/recompute the affected plan; never partially commit a group.
-- Preserve unselected/deferred groups in queue with original age and membership.
+- Preserve unselected/deferred groups in queue with original age and membership. DeferredGroups must retain QueuedAt so deferral does not reset queue priority.
 - Never move a group already committed to a match without a compensating, authoritative release.
 - Persist group membership and match allocation identity in the durable match/transfer record before teleport.
 - Do not retrofit multi-lobby aggregation into MatchBackend by silently changing its single-LobbyId key/schema. A versioned composite transfer contract and repository migration/reconciliation design are required before multi-party transfer integration.
