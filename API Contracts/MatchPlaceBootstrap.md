@@ -1,4 +1,4 @@
-AFTERLIFE — MatchPlaceBootstrap API Contract
+Ruined Season — MatchPlaceBootstrap API Contract
 
 Module: MatchPlaceBootstrap.server.lua
 System: MatchPlace startup and admission lifecycle
