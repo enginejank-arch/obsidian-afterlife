@@ -102,3 +102,51 @@ This audit uses the project README, source tree metadata, selected Lua/Luau modu
 3. Resolve the root/nested snapshot divergence with a documented authority map before deleting, excluding or overwriting anything.
 4. Deep-review all nine project workstreams and record findings, accepted/denied decisions and evidence in the correct project or portfolio authority.
 5. Build the implementation traceability matrix from requirement → contract → source file → static validation → Studio/runtime evidence.
+
+
+## 3.1 Runtime source inventory and critical static findings
+
+All 21 runtime Lua files were inventoried by path, blob SHA, line count, function surface and service dependencies. This is static inspection of the imported vault source, not execution.
+
+| Area | Current source evidence | Finding / consequence | Priority |
+|---|---|---|---|
+| Lobby bootstrap | WaitingRoomBootstrap.server.lua; LobbyService; WaitingRoomServer | Waiting Room composition exists. Lobby state is in-memory; the bootstrap owns service construction and shutdown. | High |
+| Lobby/client boundary | WaitingRoomServer | Strict action schema, allowed-field validation, profile-loaded gate, token-bucket rate limits and server-side host/member checks are present. Continue reviewing each action's authorization and payload bounds. | Positive foundation |
+| Match transfer | MatchBackend; MatchCoordinator; MatchArrivalService | Durable transfer record and reserved-server admission foundations exist. MatchBackend directly owns DataStore reads/writes despite a separate MatchRecordRepository contract proposing a repository boundary. This is an unresolved source/contract ownership mismatch. | High |
+| MatchPlace composition | MatchPlaceBootstrap; MatchRuntimeService; MatchService | MatchPlaceBootstrap does not construct MatchService, RoleService, MapLoader, ObjectiveService, RewardService, DisconnectPolicy or MatchRuntimeService. MatchRuntimeService exists but is not wired into the bootstrap. Admission/profile loading therefore does not prove the match gameplay graph starts. | Critical |
+| Profile persistence | PlayerDataService; PlayerProfileSessionService | Session lock is JobId-scoped. The lock has no unique per-acquisition token/fence; writes and release compare JobId, not an acquisition generation. The current design also needs explicit per-user operation serialization and shutdown drain semantics. | Critical |
+| Rewards | RewardService; PlayerDataService | RewardService requires an injected RewardPolicy. GrantRewardTransaction requires a loaded owned profile session, so disconnected-user delivery and durable retry after profile release need an explicit outbox/ownership design. | Critical |
+| Map voting | MapVoteService; WaitingRoomServer | Vote state is keyed by LobbyId and has no VoteId/generation. WaitingRoomServer schedules delayed FinalizeVote by LobbyId only. A delayed callback from an older vote can target a newer vote for the same lobby. Zero votes finalize with no map selection. | High |
+| Objectives | ObjectiveService | Objective graph validation includes missing-dependency and cycle checks plus bounded per-player interaction IDs. The module expects a trusted interaction adapter; UpdateProgress alone is not proof that world distance, prompt ownership, line-of-sight or interaction authenticity were validated. | High |
+| Maps | MapLoader | Server-owned template loading exists, but authored map templates/assets and manifest-hash provenance remain absent/incomplete in the reviewed baseline. | High |
+| Monetization | MonetizationService; MonetizationCatalog | Receipt-processing scaffolding exists, but the product/gamepass catalogs are intentionally empty. No real product IDs, prices or grants are approved. | Blocker for monetized release |
+| Client/shared | Project source tree | No production src/client or src/shared tree is present in the imported source snapshot. UI modules are prototypes, not integrated client runtime. | High |
+| Runtime configuration | MultiplayerConfig; project JSON mappings | LobbyPlace and MatchPlace IDs remain zero sentinels in the reviewed baseline. The default and MatchPlace Rojo mappings are separate; preserve their distinct place responsibilities during any rename. | Release blocker |
+
+### Positive engineering foundations worth preserving
+
+- WaitingRoomServer rejects unknown request keys, validates the action schema and applies per-action rate limits.
+- LobbyService centralizes lobby membership/state transitions rather than allowing the remote adapter to own state.
+- MatchBackend verifies the prepared roster against the current lobby snapshot before launch.
+- MatchArrivalService validates reserved-server and durable-record context before admission.
+- PlayerDataService uses UpdateAsync-based profile mutations and idempotent transaction/receipt records, but its lease ownership model still needs fencing and ordered mutation.
+- ObjectiveService validates objective dependency existence and cycles and bounds processed interaction IDs.
+- MatchService has an explicit phase transition table and generation-guarded phase timers.
+
+These are implementation observations, not proof of correctness or portfolio-wide approval.
+
+## 3.2 Project design and authority questions
+
+The existing design reconciliation register records important project-specific direction, including one player-controlled threat, 7–11 survivors, two initial maps and server-owned gameplay state. It also preserves unresolved choices such as exact match timing, objective graphs, map thresholds, resource quantities, shelter values, AI threat fallback, PlaceIds and asset hierarchy. These are not all owner-approved simply because they appear in a canonical design register. Preserve their current status and route owner-only choices through the project decision register.
+
+## 3.3 Architecture implications for the next engineering pass
+
+1. Do not build new gameplay features on top of an uncomposed MatchPlace bootstrap. First reconcile constructor dependencies, event order, roster admission, profile readiness, match initialization, recovery and shutdown.
+2. Resolve the durable record owner before changing MatchBackend persistence. Do not create a second writer.
+3. Introduce per-acquisition profile lease fencing and per-user ordered persistence operations before relying on the current profile lock for production concurrency.
+4. Design reward finalization around immutable match results and durable per-player grant delivery. Do not require an online profile session for a grant that must survive disconnects.
+5. Correlate every delayed map-vote finalizer with an immutable VoteId/generation and reject stale callbacks.
+6. Define a trusted world-interaction envelope before allowing client-triggered objective progress.
+7. Add authored map templates/manifests and validate them against objective/catalog contracts.
+8. Add client/shared runtime only after the server-owned protocol and screen-state contracts are reconciled.
+
