@@ -54,21 +54,23 @@ function lobbyService:MarkTransferring(_partyId, _startToken)
 end
 
 local teleports = {}
-local teleportService = {}
-function teleportService:TeleportAsync(placeId, targetPlayers, options)
+local backend = {}
+function backend:DispatchQueueParty(queueId, suppliedReservation, suppliedOutbox, targetPlayers, attemptId, sourceServerId)
 	table.insert(teleports, {
-		PlaceId = placeId,
+		QueueId = queueId,
+		Reservation = suppliedReservation,
+		Outbox = suppliedOutbox,
 		Players = targetPlayers,
-		ReservedServerId = options.ReservedServerId,
-		TeleportData = options:GetTeleportData(),
+		AttemptId = attemptId,
+		SourceServerId = sourceServerId,
 	})
-	return true
+	return true, "DispatchStarted"
 end
 
 local dispatch = DispatchModule.new({
 	Repository = repository,
 	MessagingService = messaging,
-	TeleportService = teleportService,
+	Backend = backend,
 	Players = players,
 	LobbyService = lobbyService,
 	HttpService = {},
@@ -91,14 +93,13 @@ callback({ Data = {
 task.wait(0.1)
 if #teleports ~= 1 then error("Expected exactly one whole-party teleport") end
 local transfer = teleports[1]
-if transfer.PlaceId ~= 98765 or transfer.ReservedServerId ~= "RESERVED_GUID_A" then
-	error("Teleport destination does not match durable reservation")
+if transfer.Reservation.PlaceId ~= 98765 or transfer.Reservation.ReservedServerId ~= "RESERVED_GUID_A" then
+	error("Transfer facade did not receive the durable reserved destination")
 end
 if #transfer.Players ~= 2 then error("Party was split during dispatch") end
-local data = transfer.TeleportData
-if data.QueueId ~= "HollowForest" or data.ReservationId ~= "RESERVATION_A"
-	or data.MatchId ~= "MATCH_A" or data.TicketId ~= "TICKET_A" then
-	error("Teleport data does not identify frozen reservation")
+if transfer.QueueId ~= "HollowForest" or transfer.Outbox.TicketId ~= "TICKET_A"
+	or transfer.AttemptId ~= "ATTEMPT_A" or transfer.SourceServerId ~= "JOB_A" then
+	error("Transfer facade did not receive the durable outbox identity")
 end
 dispatch:Destroy()
 print("MatchmakingQueueDispatchService self-test: 1/1 passed")
