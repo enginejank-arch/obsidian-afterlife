@@ -74,13 +74,14 @@ The extraction is partial: MatchBackend still defines transform callbacks, and o
 **Canonical workspace:** [enginejank-arch/obsidian-afterlife](https://github.com/enginejank-arch/obsidian-afterlife) — this repository is the version-controlled Obsidian vault and executable-source workspace. The earlier note incorrectly pointed at the separate `enginejank-arch/Afterlife` repository; that repository and its PR #6 are not authoritative for this work.
 
 **Working branch:** [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation)  
-**Source implementation snapshot:** `d044ef0be5f567748b12213497f099f4bdb1e056`
+**Source implementation snapshot:** `72de128aceb350f85980621604e5320df7d2ab76`
 
 Implemented source changes:
 - Added `MapCatalog.lua` with all five OD-063 MapIds, exact threat-role pairing, pillar and controller mode.
 - Updated LobbyPolicy, LobbyService, MapVoteService, MatchService, ObjectiveService and RoleService to validate/use the shared five-map registry.
 - Expanded voting counts and tie resolution to all five map IDs.
-- Added `MapManifestCatalog.lua` with the five proposed objective graphs, region IDs, solo requirement, spawn/start/protected-volume/extraction marker IDs. The catalog correctly retains `RuntimeReady=false`, `MapVersion=TBD` and `ObjectiveGraphVersion=TBD`.
+- Added `MapManifestCatalog.lua` with the five proposed objective graphs, region IDs, solo requirement, spawn/start/protected-volume/extraction marker IDs and exact source YAML blob provenance. The catalog correctly retains `ManifestComplete=false`, `RuntimeReady=false` and all version pins unresolved.
+- Added `MapManifestCompiler.lua` for structural graph/catalog validation and a versioned projection gate. It validates the generated Lua projection; full YAML-to-runtime generation and all resource/item/recipe/shelter/accessibility projections remain outstanding.
 - Added `ThreatAbilityCatalog.lua` with the 21 proposed map-specific ability IDs, warning cues, counterplay and hard limits.
 - Reworked MapLoader to distinguish `EmbodiedHunter` from `EnvironmentController`. Hunter maps require their named ThreatSpawnMarkers entry; disaster maps require a named ControllerAnchor and server-authored HazardRegions. Both require authored survivor spawn candidates, protected volumes, objective/resource/shelter folders and the exact extraction marker.
 - MapLoader fails closed until all nine map/content/catalog version pins are approved, the manifest matches the shared map/threat/controller registry, `RuntimeReady=true`, and every named survivor spawn, threat start/controller anchor, protected volume, hazard region and extraction marker exists. No arbitrary invisible monster/controller body is created.
@@ -92,4 +93,4 @@ Implemented source changes:
 **Verification:** GitHub source reads and static text-level checks only. No Luau parser, automated test suite, Roblox Studio, live server, multiplayer playtest, asset import, publish or deployment was performed. The branch is not merged. No map or threat is complete or runtime-ready.
 
 
-The five-map increment adds three source modules after the Phase A inventory: current source inventory is 61 Lua/Luau files (25 runtime/source modules and 36 prototypes), plus 3 JSON metadata files. This count is a repository inventory, not a readiness claim.
+The five-map increment adds three source modules after the Phase A inventory: current source inventory is 62 Lua/Luau files (26 runtime/source modules and 36 prototypes, plus 3 JSON metadata files. This count is a repository inventory, not a readiness claim.
