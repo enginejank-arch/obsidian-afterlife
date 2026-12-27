@@ -1796,4 +1796,11 @@ The migration changes documentation authority and traceability only. It does not
 
 ## Current decision status correction — 27 December 2026
 
-The historical 62 Pending / 0 Approved count in earlier waves predates OD-063 and OD-064. Current reconciled status is **62 Pending / 2 Approved / 0 Rejected**. OD-063 and OD-064 are approved; OD-060, OD-061 and OD-062 remain pending. The later 0/64 approval assertion is unverified and is not current authority. See [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] and [[Development Intelligence/Portfolio Decision Ledger]].
+The prior 62 Pending / 2 Approved statement in earlier waves is a historical snapshot and is superseded. The canonical owner register records **0 Pending / 64 Approved / 0 Rejected**. The owner explicitly approved OD-001 through OD-064.
+
+- OD-060 approves the two-player start floor (one Survivor + one human-controlled Threat Controller) and requires scale-up to larger populations. Maximum population, role ratio, additional human-controller policy and exact scaling rules remain TBD.
+- OD-061 approves [[Art/Ruined Season Art Direction Bible]] as the governing art authority, adapted from the preserved AFTERLIFE source.
+- OD-062 approves the split between [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]. The old mixed-scope file is a compatibility index and its original contents are preserved in [[Art/Archive/AFTERLIFE Shared Material Surface and Damage-State Library - Original Mixed-Scope Snapshot]].
+- The migration and static verification are recorded in [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]].
+
+Earlier 62/2 or 62/0 counts remain historical review-time snapshots only. Runtime implementation, tests, asset production and release gates remain separate and incomplete.
