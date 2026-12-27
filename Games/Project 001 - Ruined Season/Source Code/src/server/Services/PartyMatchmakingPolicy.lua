@@ -1,6 +1,6 @@
 --!strict
 -- RUINED_SEASON | PartyMatchmakingPolicy
--- Pure eligibility policy for atomic premade-party placement into public matches.
+-- Pure solo/party eligibility, candidate ordering and match-composition policy.
 -- Queue ownership, cross-server claims, persistence and TeleportAsync remain in
 -- PartyMatchmakingService / transport adapters; this module performs no I/O.
 
