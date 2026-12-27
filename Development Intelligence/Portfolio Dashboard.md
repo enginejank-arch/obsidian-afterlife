@@ -547,3 +547,8 @@ The newly surfaced Deep Research Project Audit Continuation report was reviewed;
 ## Architecture organization status — 27 December 2026
 
 The Architecture folder index now links its current architecture authorities and vault-governance records, with 18 former AFTERLIFE paths routed through a dedicated compatibility index. The old paths remain preserved and are not current authority. See [[Architecture/Legacy Compatibility Index]] and [[Architecture/README - Architecture]].
+
+
+## Design organization status — 27 December 2026
+
+The root `Design/` folder now has its own index, separating the historical broad HUD proposal from the current Client Experience index and screen-state authorities. See [[Design/README - Design Index]].
