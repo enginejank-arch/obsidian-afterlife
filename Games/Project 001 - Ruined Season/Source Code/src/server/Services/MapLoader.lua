@@ -6,6 +6,7 @@
 
 local MapCatalog = require(script.Parent.MapCatalog)
 local MapManifestCatalog = require(script.Parent.MapManifestCatalog)
+local MapManifestCompiler = require(script.Parent.MapManifestCompiler)
 
 local MapLoader = {}
 MapLoader.__index = MapLoader
@@ -54,6 +55,7 @@ function MapLoader.new(dependencies: any)
 	self._serverStorage = dependencies.ServerStorage
 	self._workspace = dependencies.Workspace
 	self._templateFolderName = dependencies.TemplateFolderName or "RuinedSeasonMaps"
+	self._manifestCompiler = MapManifestCompiler.new()
 	self._loaded = {}
 	self._contexts = {}
 	self._destroyed = false
@@ -75,28 +77,16 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	if self._destroyed then return false, nil, "ServiceUnavailable" end
 	local definition = MapCatalog.Get(mapId)
 	if definition == nil then return false, nil, "InvalidMap" end
+	local compileStatus, projection, compileReason = self._manifestCompiler:CompileRuntimeProjection(mapId)
+	if compileStatus ~= "Compiled" or projection == nil then
+		if compileStatus == "Pending" then return false, nil, "MapManifestNotRuntimeReady" end
+		return false, nil, compileReason or "MapManifestCompileFailed"
+	end
 	local manifest = MapManifestCatalog.Get(mapId)
-	if manifest == nil or manifest.RuntimeReady ~= true
-		or manifest.MapId ~= mapId
+	if manifest == nil or manifest.MapId ~= mapId
 		or manifest.ThreatRole ~= definition.ThreatRole
 		or manifest.ControllerMode ~= definition.ControllerMode then
 		return false, nil, "MapManifestCatalogMismatch"
-	end
-	for _, versionField in ipairs({
-		"MapVersion",
-		"ContentRevision",
-		"ObjectiveGraphVersion",
-		"ItemCatalogVersion",
-		"ResourceNodeSetVersion",
-		"RecipeCatalogVersion",
-		"ShelterRegionSetVersion",
-		"ThreatAbilityCatalogVersion",
-		"AccessibilityProfileVersion",
-	}) do
-		local version = manifest[versionField]
-		if typeof(version) ~= "string" or version == "" then
-			return false, nil, "MapManifestNotRuntimeReady"
-		end
 	end
 	local suffix = safeMatchSuffix(matchId)
 	if suffix == nil then return false, nil, "InvalidMatchId" end
@@ -179,15 +169,15 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		MatchId = matchId,
 		MapId = mapId,
 		MapCatalogVersion = definition.CatalogVersion,
-		MapVersion = manifest.MapVersion,
-		ContentRevision = manifest.ContentRevision,
-		ObjectiveGraphVersion = manifest.ObjectiveGraphVersion,
-		ItemCatalogVersion = manifest.ItemCatalogVersion,
-		ResourceNodeSetVersion = manifest.ResourceNodeSetVersion,
-		RecipeCatalogVersion = manifest.RecipeCatalogVersion,
-		ShelterRegionSetVersion = manifest.ShelterRegionSetVersion,
-		ThreatAbilityCatalogVersion = manifest.ThreatAbilityCatalogVersion,
-		AccessibilityProfileVersion = manifest.AccessibilityProfileVersion,
+		MapVersion = projection.MapVersion,
+		ContentRevision = projection.ContentRevision,
+		ObjectiveGraphVersion = projection.ObjectiveGraphVersion,
+		ItemCatalogVersion = projection.ItemCatalogVersion,
+		ResourceNodeSetVersion = projection.ResourceNodeSetVersion,
+		RecipeCatalogVersion = projection.RecipeCatalogVersion,
+		ShelterRegionSetVersion = projection.ShelterRegionSetVersion,
+		ThreatAbilityCatalogVersion = projection.ThreatAbilityCatalogVersion,
+		AccessibilityProfileVersion = projection.AccessibilityProfileVersion,
 		ThreatRole = definition.ThreatRole,
 		Pillar = definition.Pillar,
 		ControllerMode = definition.ControllerMode,
