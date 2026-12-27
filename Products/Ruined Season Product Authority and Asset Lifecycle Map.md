@@ -85,3 +85,8 @@ The Research/Products authority and index cross-check is recorded in [[Research/
 ## Evidence boundary from the Wave 5 pack sweep
 
 All 54 indexed pack notes were fetched for a document-header/lifecycle sweep. Thirteen Animation Prototype notes describe editable animated SVG concept studies saved in the vault; these remain concept-source artifacts, not rigged/imported Roblox clips or runtime-integrated assets. Verify the exact SVG files and per-asset provenance before advancing lifecycle status. See [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research and Products Organization Wave 5 Review]].
+
+
+## Asset subtree inventory revalidation — 2026-12-26
+
+The current root Git tree confirms 54 canonical written pack documents plus the index, 40 verified former AFTERLIFE-path compatibility stubs, 13 animation-prototype pack notes and 38 linked SVG concept-source studies. All 38 SVGs are referenced exactly once; no missing or orphan SVG references were found. No other binary asset formats are tracked under Generated Asset Packs. These SVGs are not rigged/imported Roblox clips and no asset has been promoted to runtime production. Per-file rights/provenance, technical acceptance and owner approval remain open. See [[Products/Generated Asset Packs/README - Generated Asset Packs]] for the file-level classification.
