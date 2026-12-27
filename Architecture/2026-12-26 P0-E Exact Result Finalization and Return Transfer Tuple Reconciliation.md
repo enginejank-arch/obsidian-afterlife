@@ -1,7 +1,7 @@
 # Ruined Season — P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation
 
 **Date:** 26 December 2026  
-**Status:** Proposed exact API reconciliation; owner approval pending  
+**Status:** High-level result/reward/return policy approved under OD-013–OD-017; exact phase exposure, schema and method tuple reconciliation remain open  
 **Source baseline:** MatchService.ResolveMatch, MatchResults/ReturnToHub contracts and source Research/88  
 **Execution boundary:** Vault-only design/documentation. No game source edits, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
@@ -252,8 +252,10 @@ ReturnToHubCoordinator never calls TeleportService directly and never writes rep
 - [x] Per-player return tuples and arrival verification defined.
 - [x] Missing return transport and admission modules identified.
 - [x] MatchBackend initial-transfer scope kept distinct from result/return aggregate.
-- [ ] Owner approval of Finalizing/Results and PlanDurable ordering.
-- [ ] Owner approval of return destination/party/retry policy.
+- [x] PlanDurable result/reward/return ordering approved under OD-013/OD-014.
+- [ ] Finalizing public phase versus internal substate and exact result tuple.
+- [x] High-level return destination/party policy approved under OD-015–OD-017.
+- [ ] Exact fallback destination and numeric retry/grace values.
 - [ ] MatchService/MatchResults/Reward/Return contracts updated.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
