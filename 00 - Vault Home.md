@@ -107,3 +107,9 @@ The owner-selected root-level vault representation remains the current canonical
 - [[Development Intelligence/Future Game Design and Production Blueprint]] — reusable portfolio-wide design and production framework for future games.
 - [[Games/Project 001 - Ruined Season/Design/Experience Loop, Match Rhythm and Replayability Proposal]] — proposed shared match journey and replayability model for the five-map V1 scope.
 - [[Architecture/2026-12-27 Vault Organization Continuation and Current Main Snapshot]] — refreshed tracked-tree inventory, organization actions and closure gates.
+
+
+## Master organization map — 27 December 2026
+
+- [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]] — primary map for vault structure, portfolio intelligence memory, Ruined Season organization, authority, lifecycle, metadata, preservation and completion gates.
+- Current repository snapshot: `61a4ea9eeb18d642455293f1cba4d2fba10f0111`; current organization work remains open.
