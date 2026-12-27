@@ -1434,3 +1434,10 @@ The Obsidian vault remains authoritative; GitHub is the tracked synchronization/
 The current 357-row inventory records **324 of 354 raw-different pairs reviewed; 30 remain explicitly unclassified**. The three exact raw-blob matches remain unchanged. Wave 54 added six normalized-text-identical animation studies. They remain presentation concepts and do not define gameplay movement, traversal, inventory, or shelter authority.
 
 The Obsidian vault remains authoritative; GitHub is the tracked synchronization/version-control surface. Local-only Obsidian state remains outside this GitHub audit. No autonomous agents, implementation, tests, Studio execution, playtests, experiments, publishing or deployment occurred.
+
+
+## Live mirror reconciliation count — supplemental pass — 2026-12-26
+
+The current 357-row inventory records **333 of 354 raw-different pairs reviewed; 21 remain explicitly unclassified**. The three exact raw-blob matches remain unchanged. The supplemental pass resolves three additional normalized-text-identical SVG studies; the overlapping V1 gate, threat-ability handoff and legacy-source index were already recorded in the concurrent bounded wave 54 entry.
+
+The Obsidian vault remains authoritative; GitHub is the tracked synchronization/version-control surface. Local-only Obsidian state remains outside this GitHub audit. No autonomous agents, implementation, tests, Studio execution, playtests, experiments, publishing or deployment occurred.
