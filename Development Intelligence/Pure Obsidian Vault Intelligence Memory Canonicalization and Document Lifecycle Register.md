@@ -140,3 +140,8 @@ This owner clarification supersedes earlier sections of this register that ident
 ## Historical root snapshot navigation
 
 See [[Architecture/Root-Level Historical Snapshot Index]] for the nine underscore-era root snapshots, their current authorities/successors, and the exact duplicate repository-review pair. Historical files remain preserved and are not current authorities.
+
+
+## Mirror snapshot drift — 27 December 2026
+
+The 357-file nested mirror remains unchanged and every nested path still has a root counterpart. The original 26 December pair dispositions are snapshot-level evidence. Current main has 123 changed root-side blobs and 234 unchanged root-side blobs; the changed rows are listed in [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] for refreshed semantic-delta review. The root remains the current authority; the nested mirror remains preserved and non-authoritative. This does not authorize bulk sync, overwrite or deletion.
