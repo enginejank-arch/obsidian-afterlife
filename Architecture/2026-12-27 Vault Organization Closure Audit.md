@@ -490,3 +490,15 @@ Fetched all **576/576** canonical-root Markdown documents at immutable main snap
 A single apparent missing local Markdown path was a parser false positive caused by a URL-encoded space; rerun with URL decoding confirmed the target exists in the tracked legacy archive. Other encoded-space search matches were external historical GitHub URLs.
 
 **Disposition:** tracked-path wiki-link integrity passes for the 576-document canonical-root corpus under this parser/resolution model. This does not validate external URL availability, Markdown reference definitions/HTML links, attachment existence, semantic index completeness, metadata conformance, source freshness or live Obsidian-native state. No files changed in this wave.
+
+
+## Wave 102 addendum — primary research source freshness check — 27 December 2026
+
+Re-opened four primary sources linked by the Research corpus:
+
+- Roblox 2026 Replay (published 15 Dec 2026): supports 130M+ platform DAUs, 90B+ hours, 476M daily avatar updates, and horror as the seventh-most-searched query with 24% year-over-year growth.
+- Roblox Q3 2026 shareholder letter: supports 138M Q3 DAUs and the Recommended for You changes (Q2 long-term-retention optimization; Q3 further personalization including age-cohort weighting), with reported platform retention and monetization improvement in Q3.
+- GameAnalytics 2026 Roblox Benchmark Report (last updated 1 Sep 2026): supports the 500+ game / 1M+ MAU game-level sample (Aug 2025–Jul 2026) and 17,000+ game device-usage sample; device mix 44% PC+mobile / 40.76% PC-only / 11.55% mobile-only; game-level median session length 9.8 minutes, sessions/player/day 1.56 and D1/D7/D30 10.3% / 1.6% / 0.5%.
+- Roblox Creator Hub retention documentation: confirms D1/D7/D30 are first-play-date cohorts and D7/D30 data requires cohort maturation.
+
+The reviewed research records' core numbers and sample caveats are supported by these primary sources. Platform-level player behavior, game-level benchmarks and Ruined Season's own unmeasured telemetry remain distinct. This does not validate all competitor snapshots, every external URL or every claim in the full research corpus.
