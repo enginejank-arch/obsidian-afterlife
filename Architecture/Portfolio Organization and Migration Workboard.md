@@ -299,3 +299,54 @@ Verified current main head before this workboard update: 621eeeff224f3f6c24ea2ff
 - Updated Development Intelligence knowledge classes to separate Rejected, Superseded and Deferred/Pending.
 - Final targeted link check: 9 recently edited pages / 184 wiki-link occurrences / zero unresolved.
 - Full root/mirror normalization, full root link/embed/metadata/asset scan, local Obsidian state inventory and runtime verification remain open.
+
+
+## Wave 20 — authority correction, current-tree inventory and research calibration (26 December 2026)
+
+**Baseline main head:** `4b4edfc43f1bebf2a3dcaaea73f18f37d766f7be`. This work wave changes documentation only; no code, master rules, project requirements, product approvals or pending owner decisions were changed.
+
+### Parallel review lenses integrated into one canonical edit pass
+
+| Lens | Evidence inspected | Result |
+|---|---|---|
+| Vault authority and portfolio governance | Vault Home, Development Intelligence authority, Project 001 source authority, old dashboard and historical source handoff | Corrected current-facing dashboard authority and added explicit superseding notes to historical dashboard/handoff material. |
+| Structure and file inventory | Recursive main tree, root/nested path mapping, current Research and Project 001 folders | Replaced stale current dashboard counts with a dated tree snapshot; kept the nested mirror untouched. |
+| Market/platform research | Roblox Replay (15 Dec 2026), 15 June discovery update, current Creator Hub Discovery and FAQ | Added explicit data windows/sample boundaries, RFY cohort semantics, bounce bands and project measurement implications. |
+| Competitor research | Official Roblox pages for Forsaken and Violence District; existing Roblox newsroom/Kickstarter evidence for Monster in the Mansion | Added a dated public-description snapshot. Did not turn temporary server-page state into a demand, CCU or retention metric. |
+| Portfolio learning | Transferability and Lessons Library | Refined DI-LESSON-0013's cohort semantics and added DI-LESSON-0026 on promise/first-session consistency. |
+| Integration and validation | One coordinated documentation pass; targeted link and source checks | No conflicting parallel writes, no feature approval, no implementation claim. |
+
+### Current main-tree snapshot (verified before this wave's documentation-only changes)
+
+- 825 tracked paths: 689 Markdown, 76 SVG and 60 other files.
+- Root working representation: 468 files (370 Markdown, 38 SVG and 60 other).
+- Nested historical mirror: 357 files (319 Markdown and 38 SVG).
+- All 357 nested paths have root counterparts. Raw hashes: 3 identical pairs and 354 different pairs. Full normalized/content-level reconciliation remains open; no deletion or overwrite was performed.
+- Project 001: 83 files / 23 Markdown.
+- Project 001 Source Code: 69 files, consisting of 57 Lua/Luau files (38 `.lua`, 19 `.luau`), three JSON files and nine support/documentation files.
+- Source manifest: 60 code/JSON rows; prior current-tree verification found zero missing files and zero hash mismatches. All three JSON files parse.
+- Research: 98 Markdown paths, all with entries in the document-level disposition ledger.
+- Development Intelligence: four owner-approved portfolio decisions, 10 implementation patterns and **26** lessons after this wave. Project 001 OD-001–OD-059 remains **59 Pending / 0 Approved / 0 Rejected**.
+
+### Research conclusions strengthened
+
+1. Roblox Replay's horror search position and co-play figures are platform-level signals only. Search data covers 1 January–31 October 2026 and the top-search analysis uses a 1% random sample; platform scale is dated as of 30 September 2026. Survey results have a defined Gen Z/market sample.
+2. RFY metrics must not be blended with search, sponsored, friend/social or external acquisitions. PTR and first-play bounce belong to the initial organic Home RFY session; D1, D2–7 and D8–28 continue measuring the initial RFY-acquired cohort.
+3. Forsaken and Violence District's public descriptions confirm that survivor-versus-killer objectives, timer/escape conditions and limited counterplay are established category conventions. The listing's temporary “no running experiences” state is not used as a market signal.
+4. Ruined Season's two threat fantasies remain an unvalidated differentiation hypothesis. The game has no verified private retention, player preference, balance, acquisition or monetization results.
+
+### Authority correction
+
+The current dashboard and two historical dashboard/handoff records now explicitly state that the vault is authoritative, code included. The external `enginejank-arch/Afterlife` repository is historical import provenance; the vault GitHub repository is the designated synchronization/version-control channel. Older statements are retained as history where needed and marked superseded.
+
+### Validation and remaining gates
+
+- The current-tree inventory and all 357 root/nested path matches were verified. Only raw hashes were compared in this wave; pairwise normalized/semantic reconciliation remains open.
+- The research edits add source URLs, dates, scope and interpretation limits. No private Creator Analytics, user research or live playtest evidence was introduced.
+- Targeted link validation for the changed files is recorded after the commit. The previous 42-page / 772-wikilink targeted check remains historical evidence, not a full-root scan.
+- The full recursive root-wide link/wiki-link/embed/frontmatter/asset scan remains open.
+- Local Obsidian application state, `.obsidian`, untracked files, canvases and attachments remain uninspected.
+- Luau lint/tests, Roblox Studio integration, end-to-end match composition, multiplayer tests, live telemetry, release and deployment remain unverified.
+- No owner decision was changed, no rejected option was invented, no product or mechanic was approved, and no second master-rule amendment was made.
+
+**Next ordered work packages:** (1) finish the 357-pair content reconciliation and preserve unique nested material; (2) complete root-wide document/asset/embed validation; (3) resolve owner-controlled P0 lifecycle choices and translate approved outcomes into vault source code; (4) build one complete end-to-end match vertical slice; (5) run uncoached, segmented player tests and cohort measurement before making retention or differentiation claims.
