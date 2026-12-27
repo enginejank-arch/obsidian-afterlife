@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
-<title id="title">AFTERLIFE — Survivor condition locomotion</title><desc id="desc">A survivor silhouette loops through healthy, exhausted, and injured gait examples.</desc>
+<title id="title">Ruined Season — Survivor condition locomotion</title><desc id="desc">A survivor silhouette loops through healthy, exhausted, and injured gait examples.</desc>
 <style>
 .bg{fill:#151b20}.line{stroke:#64737a;stroke-width:2}.sil{fill:#d0d8d3;stroke:#edf0e9;stroke-width:2;stroke-linejoin:round}.healthy{transform-origin:145px 230px;animation:gait .8s ease-in-out infinite alternate}.tired{transform-origin:320px 230px;animation:tired 1.2s ease-in-out infinite alternate}.injured{transform-origin:495px 230px;animation:injured 1s ease-in-out infinite alternate}.label{fill:#e5c58e;font: bold 13px sans-serif;letter-spacing:2px}
 @keyframes gait{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
