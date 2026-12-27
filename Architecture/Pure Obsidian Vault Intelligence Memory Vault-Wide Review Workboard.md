@@ -833,3 +833,8 @@ No runtime source, match configuration, gameplay rule or test was changed. Stati
 ### SA-082 propagation amendment — API and lobby configuration contracts
 
 The same owner-decision caveat was added to the MultiplayerConfig and RoleService proposed API contracts and the P0 Lobby source reconciliation. The 8–12 capacity constants, preferred 10-player size and one-threat source/contract model are explicitly labelled proposed/source-aligned assumptions pending OD-060. The API Contract Inventory already marked the 8–12 direction provisional/owner-pending. No source constants were changed.
+
+
+## Wave 37 — canonical API contract title normalization — 27 December 2026
+
+The 41 canonical API contract/addendum documents were checked for project-name consistency. **29 current contract titles** that still began with “AFTERLIFE” were retitled to “Ruined Season”; RoleHistoryStore had already been retitled during the OD-060 source-constraint correction. The remaining canonical contract docs already use Ruined Season or neutral service titles and were left unchanged. All five compatibility stubs (four former double-period paths and the former AFTERLIFE inventory path) remain untouched. Persistent AFTERLIFE DataStore names and other legacy runtime identifiers remain unchanged as compatibility/provenance identifiers. No API behavior or source code changed.
