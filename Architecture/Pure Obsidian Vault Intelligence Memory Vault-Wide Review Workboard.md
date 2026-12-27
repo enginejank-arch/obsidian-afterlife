@@ -1247,3 +1247,8 @@ The P0 source findings remain unchanged: the code still enforces an 8-player min
 The final owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb (repository owner enginejank-arch, 27 December 2026) records **0 Pending / 64 Approved / 0 Rejected**. It explicitly approves OD-060 (two-player minimum and scale-up direction), OD-061 (Ruined Season Art Direction Bible), OD-062 (shared material standard split), OD-063 (five-map/two-pillar scope) and OD-064 (1 Survivor + 1 human controller minimum). The Art Bible and OD-060–OD-062 migration report corroborate these approvals.
 
 Wave 128's contrary 62 Pending / 2 Approved status correction was based on a stale earlier snapshot and is superseded. Earlier counts remain in historical workboard entries with their review-time context. The P0 source blockers remain unchanged; approval does not equal implementation or release readiness.
+
+
+## Wave 133 — OD-060–OD-062 migration report indexed
+
+Indexed [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]] and refreshed the Architecture Record Inventory to 87 direct-child Markdown records. The migration report confirms the final owner register at 0 Pending / 64 Approved / 0 Rejected, records OD-060 two-player minimum plus scale-up, OD-061 Art Direction Bible and OD-062 material standards split, and preserves the implementation/testing boundary. Runtime source remains noncompliant; no code changed.
