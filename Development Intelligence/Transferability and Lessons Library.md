@@ -63,7 +63,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Evidence:** Static source review of imported snapshot.
 - **Transferability:** Adaptable pattern.
 - **Lesson:** Every delayed callback should carry a stable operation ID/generation and verify it still owns the target state before mutating it.
-- **Regression verification:** start vote A for Lobby L, schedule A's finalizer, cancel/finalize A, start vote B for the same L, then execute A's delayed callback. Assert B remains active and its map selection/revision is unchanged. Repeat with lobby closure and callback retry. The callback must carry VoteId/VoteRevision, not only LobbyId.
+- **Regression verification:** start vote A for Lobby L, schedule A's finalizer, cancel/finalize A, start vote B for the same L, then execute A's delayed callback before B's `EndsAt`. Assert the current deadline guard returns `VoteStillOpen` and B is unchanged. Execute A's callback again after B's `EndsAt` but before B's own callback: current source can finalize B at that point because the deadline has passed. If strict generation isolation remains the contract, assert `StaleEvent` and no mutation instead; otherwise explicitly revise the contract to deadline-only semantics. Then execute B's own callback and assert one finalization. Include lobby closure, cancellation, callback retry and destroy races.
 
 ### DI-LESSON-0003 — Validate dependency graphs before execution
 - **Status:** Observed.
