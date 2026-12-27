@@ -3,7 +3,7 @@
 **Date:** 2026-12-26  
 **Status:** Design-only 3D model specifications. No meshes, textures, rigs, Roblox instances, imports, tests, or publication were created.  
 **Destination:** Obsidian vault → Products/Generated Asset Packs  
-**Selection basis:** Existing vault candidate queue in Character Model Generation Batch 004; ENV-FV-001 and ENV-HF-001 in Generated Asset Specification Batch 003; V01, V07, V08, V13, V14, and V15 in the Visual and Audio Top-Candidate Curation; historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established).  
+**Selection basis:** Existing vault candidate queue in Character Model Generation Batch 004; ENV-FV-001 and ENV-HF-001 in Generated Asset Specification Batch 003; V01, V07, V08, V13, V14, and V15 in the Visual and Audio Top-Candidate Curation; Ruined Season Art Direction Bible v1.0 (governing visual authority under OD-061).  
 **Execution boundary:** Documentation only. The dashboard's design-only restriction remains in force.
 
 ## Selection rationale
