@@ -1,7 +1,7 @@
 # Ruined Season — MatchResultsRepository API Contract
 
 **Version:** 1.0  
-**Status:** Proposed contract — owner approval pending; implementation pending  
+**Status:** Aggregate ownership approved under OD-013–017; exact schema/tuple and implementation pending  
 **System:** Immutable Match Result / Reward Plan / Grant Delivery / Return Ledger  
 **Execution boundary:** Design only. No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
@@ -256,3 +256,8 @@ ShutdownCoordinator freezes new aggregate mutations, preserves result/plan/ledge
 - [ ] Verification separately authorized.
 
 No implementation or tests were performed.
+
+
+## Owner-approved result/reward/return aggregate — OD-013–OD-017 — 27 December 2026
+
+OD-013–OD-017 approve MatchResultsRepository as the single per-MatchId durable aggregate for immutable Result, versioned RewardPlan, GrantDeliveryLedger and per-player ReturnLedger. Initial Lobby-to-Match transfer remains owned separately by MatchRecordRepository. Returns may begin once Result, complete RewardPlan and return obligations are durable; grants need not all be Applied. Return progress is independent per player, original valid/authorized lobby is preferred, and silent public fallback or party merge is prohibited. Exact key/schema version, participant snapshot, fallback destination and numeric retry/retention values remain open; no implementation is implied.
