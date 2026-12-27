@@ -305,3 +305,15 @@ Remaining gaps: repository-owned named transition operations, transform relocati
 ## OD-065 final static source review notes — 27 December 2026
 
 The local queue actions are host-authorized and rate-limited. Internal queued snapshot, group-lock and reservation-release APIs are not exposed through remotes. MatchCoordinator checks the actual source JobId/PlaceId before it changes a source lobby to Transferring. MatchBackend checks the same source identity again, exact lobby token/revision, map and complete ready member snapshot before dispatch. These are source-level guards only; no parser, automated tests or Roblox execution has verified them.
+
+
+## OD-066 social lobby capacity traceability — 27 December 2026
+
+| Requirement | Source | Current evidence | Remaining gate |
+|---|---|---|---|
+| Social lobby supports 1–24 players | MultiplayerConfig, LobbyPolicy, LobbyService | Separate LobbyMinimumPlayers/LobbyMaximumPlayers config; capacity validation and settings use 1–24 | Automated create/join/settings tests and UI range validation |
+| Match still requires at least 2 | MultiplayerConfig, LobbyPolicy, RoleService | Match MinimumPlayers remains 2; CanStart rejects one-player matches | End-to-end 1+1 MatchPlace test |
+| Match maximum remains provisional 12 | MultiplayerConfig, LobbyPolicy, MatchBackend | MatchMaximumPlayers remains separate; CanStart/LockQueuedGroup reject >12 | Owner-approved permanent match maximum still TBD under OD-060 |
+| Oversized queued group stays intact | MatchmakingAllocator, LobbyService | Planner defers group > match maximum; LockQueuedGroup rejects >12 without splitting | Durable queue persistence and defer/retry tests for 13–24 groups |
+
+**Truth label:** 1–24 social lobby versus provisional 2–12 match separation is source-present; global queue and runtime verification remain incomplete.
