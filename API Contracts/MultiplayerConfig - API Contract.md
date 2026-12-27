@@ -53,16 +53,16 @@ Rules:
 
 Allowed lobby capacities:
 
-- Minimum: 8
-- Preferred: 10
-- Maximum: 12
+- Minimum: 2 (one Survivor + one human-controlled Threat Controller).
+- Preferred: TBD; no preferred size approved.
+- Maximum: TBD; scale-up is required but no numeric cap approved.
 
 Capacity must be an integer.
 
 Reject:
 
-- Values below 8.
-- Values above 12.
+- Values below 2.
+- Values above a separately approved/configured maximum; do not inherit 12 from historical source values.
 - Fractional numbers.
 - Strings.
 - NaN.
@@ -114,9 +114,9 @@ A Transferring lobby must never automatically reopen because of a timeout or unc
 
 The start policy must define whether all connected lobby members must be Ready before starting.
 
-The current LobbyPolicy contract references readiness, but the exact readiness rule remains a pending decision.
+The current source config uses `ReadinessPolicy="AllReady"` with `ReadinessPolicyStatus="Provisional"`. The exact readiness rule remains TBD/unapproved; it is not an approved product decision merely because it is present in source.
 
-Do not silently assume a readiness policy in implementation.
+Do not silently assume AllReady or another readiness policy in implementation until the policy is explicitly accepted.
 
 The selected rule must be documented and tested before matchmaking release.
 
