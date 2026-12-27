@@ -587,3 +587,12 @@ Every map must support a match beginning with one Survivor and one human-control
 **Current owner register:** 62 Pending / 2 Approved / 0 Rejected (64 decisions).
 
 Canonical map scope: [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]. Canonical source/runtime gaps: [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]]. The five map manifests are design-only; the existing lobby source still enforces an eight-player minimum and source map services still recognize only two maps. No runtime compliance or playtest result is implied.
+
+
+## Obsidian authority and owner-decision update — 27 December 2026
+
+The earlier SA-083 note recorded a limitation of the partial Library view available at that time. The current canonical Obsidian vault root has now been inspected through its designated vault synchronization repository, including [[00 - Vault Home]], [[Development Intelligence/Portfolio Decision Ledger]] and [[Development Intelligence/Official Project Rename and Development Intelligence Policy]]. These current root authorities confirm **Ruined Season** as Project 001's official title under DI-DEC-0002; the older partial Library artifacts using “Ruin Season” are incomplete historical snapshots, not a competing current authority.
+
+Current Project 001 owner decision status is **62 Pending / 2 Approved / 0 Rejected**. OD-063 approves the five-map/two-pillar V1 content roster; OD-064 approves the one-Survivor/one-human-controller minimum start for all five maps. OD-060 remains pending for population beyond the minimum. This supersedes the earlier audit statements that no gameplay choice or minimum match structure had been approved.
+
+The canonical design authority is [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]. Runtime support is not yet present: the current lobby source enforces eight-player minimum admission and the map-related source allowlists still contain only the first two maps. No source/runtime test is implied.
