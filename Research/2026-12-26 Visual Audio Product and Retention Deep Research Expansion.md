@@ -1,11 +1,11 @@
 # 2026-12-26 — Visual, Audio, Product and Retention Deep Research Expansion
 
-> **Lifecycle:** Earlier broad expansion synthesis. Use [[Research/2026-12-26 AFTERLIFE Visual Audio and Retention Decision-Grade Deep Dive]] for the current decision-oriented synthesis and [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]] for candidate promotion/ranking constraints. Preserve this document's unique evidence and design notes.
+> **Lifecycle:** Earlier broad expansion synthesis. Use [[Research/2026-12-26 Ruined Season Visual Audio and Retention Decision-Grade Deep Dive]] for the current decision-oriented synthesis and [[Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit]] for candidate promotion/ranking constraints. Preserve this document's unique evidence and design notes.
 
 
 **Status:** research synthesis and curated proposals; not production approval.  
 **Research date:** 26 December 2026.  
-**Project:** AFTERLIFE, Roblox asymmetric multiplayer survival horror.  
+**Project:** Ruined Season, Roblox asymmetric multiplayer survival horror.  
 **Scope:** visual appeal, audio appeal, Roblox platform behavior, creator culture, retention evidence, productization and validation.
 
 > [!important] Truth boundary
@@ -14,10 +14,10 @@
 ## 1. Executive findings
 
 1. **The inventory is already large enough.** The immediate value is stronger deduplication, evidence tagging, product selection and validation, not another unfiltered thousand-item dump.
-2. **Visual appeal is a communication system first.** Readable silhouettes, landmark hierarchy, state clarity, lighting discipline, creator-friendly composition and mobile performance matter more to AFTERLIFE than raw detail.
+2. **Visual appeal is a communication system first.** Readable silhouettes, landmark hierarchy, state clarity, lighting discipline, creator-friendly composition and mobile performance matter more to Ruined Season than raw detail.
 3. **Audio appeal is an information system first.** Threat and objective cues must remain distinct, spatial claims must be fair, dynamic range must be controlled, silence must be intentional, and essential sound must have visual/text alternatives.
-4. **Identity is a strong product surface, but not a license to sell advantage.** Roblox reports 476 million avatar appearance updates per day in 2026, up 45% year over year. This verifies large-scale self-expression activity, not the conversion or retention effect of any specific AFTERLIFE cosmetic.
-5. **Retention must be measured in cohorts.** Public visits, CCU, favorites, video views and session length are not D1/D7/D30. No private AFTERLIFE player data was supplied in this research.
+4. **Identity is a strong product surface, but not a license to sell advantage.** Roblox reports 476 million avatar appearance updates per day in 2026, up 45% year over year. This verifies large-scale self-expression activity, not the conversion or retention effect of any specific Ruined Season cosmetic.
+5. **Retention must be measured in cohorts.** Public visits, CCU, favorites, video views and session length are not D1/D7/D30. No private Ruined Season player data was supplied in this research.
 6. **First-session quality and long-term value both matter.** Roblox's June 15, 2026 discovery update expanded RFY measurement to 28 days, with first-session, D1, D2–7 and D8–28 signals. Improve the experience rather than attempting to game an opaque ranking system.
 7. **Products are proposals only.** The shortlist below is cosmetic/presentation-only, with no paid gameplay power. No prices, product IDs, asset IDs, purchase grants or live catalog entries are created by this note.
 
@@ -33,14 +33,14 @@ The work was organized as parallel evidence streams and cross-checks:
 | Creator culture | What makes horror experiences legible and discussable outside the game? | YouTube official culture reporting | Creator-safe moments, not guaranteed virality |
 | Benchmark triangulation | What do large Roblox games report for retention? | Third-party sample with explicit scope | Context only, not target |
 | Productization | Which ideas can become safe, bounded cosmetics? | Existing audits + project policy | Product proposal shortlist |
-| Retention operations | What should AFTERLIFE instrument once real cohorts exist? | Roblox definitions + project event contracts | Measurement plan |
+| Retention operations | What should Ruined Season instrument once real cohorts exist? | Roblox definitions + project event contracts | Measurement plan |
 
 **Confidence labels**
 - **Verified:** direct official source or explicit published dataset.
 - **Observed:** public example or published behavior that can be inspected.
 - **Inferred:** design translation from evidence.
 - **Hypothesis:** requires prototype, listening/usability test or live cohort.
-- **Unknown/private:** unavailable without AFTERLIFE's own analytics or non-public competitor data.
+- **Unknown/private:** unavailable without Ruined Season's own analytics or non-public competitor data.
 
 No swarm agent count is claimed. "Swarm" describes parallel workstreams and cross-checks, not a claim that external human researchers or independent agents were deployed.
 
@@ -53,7 +53,7 @@ No swarm agent count is claimed. "Swarm" describes parallel workstreams and cros
 - **Verified:** Roblox says instance streaming can improve join times, memory efficiency and frame rate by loading relevant world content progressively.
 - **Verified:** Roblox accessibility guidance recommends readable text and sufficient color contrast.
 - **Observed:** YouTube's October 2024 analog-horror report described more than 500 million global views for analog-horror-related videos from January through August 2024. YouTube's October 2025 horror-gaming report described more than 13 billion views related to Five Nights at Freddy's from January 1 to September 25, 2025. These are platform-wide creator-view totals, not game-retention evidence.
-- **Inferred:** A memorable AFTERLIFE visual identity should make its map, threat, objective and emotional state recognizable in a compressed clip, but must never sacrifice tactical clarity for spectacle.
+- **Inferred:** A memorable Ruined Season visual identity should make its map, threat, objective and emotional state recognizable in a compressed clip, but must never sacrifice tactical clarity for spectacle.
 
 ### 3.2 Visual principles ranked by practical leverage
 
@@ -68,7 +68,7 @@ No swarm agent count is claimed. "Swarm" describes parallel workstreams and cros
 9. **Accessible visual redundancy.** Never rely on color alone; use shape, icon, motion, text and placement.
 10. **Cosmetic integrity.** Skins must not camouflage team/role identity, obscure collision/hitboxes, imitate tactical states or change gameplay readability.
 
-### 3.3 AFTERLIFE visual prototype shortlist
+### 3.3 Ruined Season visual prototype shortlist
 
 These are high-priority prototype candidates, not measured winners:
 
@@ -104,7 +104,7 @@ These are high-priority prototype candidates, not measured winners:
 - **Verified:** Roblox's audio asset guidance permits creator-made audio and Creator Store assets that are free to use; imported audio should only be used when the creator has permission.
 - **Verified:** Roblox documentation describes distance rolloff, playback behavior and dynamic effects. These implementation choices influence whether positional cues remain intelligible.
 - **Observed:** YouTube's analog-horror report documents creator interest in static, distorted imagery and interrupted broadcasts. Its horror-gaming report documents large creator ecosystems around long-form playthroughs, lore analysis and original animation.
-- **Inferred:** AFTERLIFE's strongest sonic identity should come from original motif families, material-specific movement, meaningful ambience transitions and fair threat information, not loud stingers or licensed trending music.
+- **Inferred:** Ruined Season's strongest sonic identity should come from original motif families, material-specific movement, meaningful ambience transitions and fair threat information, not loud stingers or licensed trending music.
 
 ### 4.2 Audio principles ranked by practical leverage
 
@@ -119,7 +119,7 @@ These are high-priority prototype candidates, not measured winners:
 9. **Map identity.** Forgotten Valley has storm, water, electrical and emergency-radio language; Hollow Forest has canopy, branches, insects, facility hum and restrained threat motifs.
 10. **Rights and performance.** Use original/authorized assets, track rights and budgets, and test on real device classes.
 
-### 4.3 AFTERLIFE audio prototype shortlist
+### 4.3 Ruined Season audio prototype shortlist
 
 | Candidate | Use | Why it matters | Validation |
 |---|---|---|---|
@@ -151,7 +151,7 @@ These are high-priority prototype candidates, not measured winners:
 
 ## 5. Productization: what can safely move into Products
 
-The separate Products proposal note is [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]. It contains eight visual-forward and four audio-forward proposals with production briefs, risks, validation and approval gates.
+The separate Products proposal note is [[Products/Ruined Season Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]. It contains eight visual-forward and four audio-forward proposals with production briefs, risks, validation and approval gates.
 
 **Hard boundary:** paid products must not provide threat abilities, cooldown reduction, stronger shelters, extra lives, inventory capacity, objective shortcuts, resource multipliers, faster crafting, better visibility, quieter movement or clearer threat information. No cosmetic can alter hitbox readability or communicate false gameplay state. Earnable equivalents and gameplay-critical clarity must remain available without payment.
 
@@ -184,13 +184,13 @@ GameAnalytics' **2026 Roblox Benchmark Report**, last updated September 1, 2026,
 - D30 P25–P99: **0.3%–4.7%**.
 - Median session length: **9.8 minutes**.
 
-**Interpretation limits:** this is a sample of established, very large experiences, not a new-game cohort, not an asymmetric-horror cohort and not an AFTERLIFE forecast. Do not use these figures as guaranteed targets or compare them with differently defined mobile benchmarks.
+**Interpretation limits:** this is a sample of established, very large experiences, not a new-game cohort, not an asymmetric-horror cohort and not an Ruined Season forecast. Do not use these figures as guaranteed targets or compare them with differently defined mobile benchmarks.
 
 ### 6.3 Platform scale and identity
 
-Roblox's December 15, 2026 Replay reports 130M+ daily active users, 90B+ hours engaged and 476M daily avatar appearance updates. These are platform-scale figures, not AFTERLIFE acquisition or retention data. The avatar-update figure supports treating expression as a relevant design surface, but does not establish willingness to buy a particular item.
+Roblox's December 15, 2026 Replay reports 130M+ daily active users, 90B+ hours engaged and 476M daily avatar appearance updates. These are platform-scale figures, not Ruined Season acquisition or retention data. The avatar-update figure supports treating expression as a relevant design surface, but does not establish willingness to buy a particular item.
 
-### 6.4 AFTERLIFE retention dashboard priorities
+### 6.4 Ruined Season retention dashboard priorities
 
 **First session**
 - Impression-to-play-through.
@@ -264,7 +264,7 @@ No test should begin before the complete, operational build and the project's ow
 7. Keep product proposals separate from approved products and live Creator Hub listings.
 8. Refresh official Roblox discovery, audio, accessibility and performance documentation quarterly.
 9. Refresh GameAnalytics and competitor public proxies only when new dated datasets appear.
-10. Add actual AFTERLIFE retention data only after eligible, mature cohorts exist.
+10. Add actual Ruined Season retention data only after eligible, mature cohorts exist.
 
 ## 9. Source register
 
@@ -294,16 +294,16 @@ No test should begin before the complete, operational build and the project's ow
 
 - [[Research/00 - Deep Research Navigation]]
 - [[Research/2026-12-26 Maximum Research Swarm Synthesis]]
-- [[Research/2026-12-26 Player Retention Evidence Atlas and AFTERLIFE Measurement Plan]]
-- [[Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index]]
-- [[Research/2026-12-26 Audio Design Research and AFTERLIFE Priority Index]]
-- [[Products/AFTERLIFE Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]
-- [[AFTERLIFE - Unified Knowledge Map]]
+- [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]]
+- [[Research/2026-12-26 Visual Design Research and Ruined Season Priority Index]]
+- [[Research/2026-12-26 Audio Design Research and Ruined Season Priority Index]]
+- [[Products/Ruined Season Proposed Cosmetic Product Catalog - Visual and Audio Shortlist]]
+- [[Development Intelligence/Portfolio Knowledge Map]]
 
 
 ## 11. Peer-reviewed visual/audio research cross-check
 
-These studies add academic evidence beyond platform trend reporting. They inform design constraints, but are not AFTERLIFE-specific experiments and do not establish retention lift.
+These studies add academic evidence beyond platform trend reporting. They inform design constraints, but are not Ruined Season-specific experiments and do not establish retention lift.
 
 ### Visual attention and interface placement
 
@@ -317,7 +317,7 @@ These studies add academic evidence beyond platform trend reporting. They inform
 - **Surround Sound Spreads Visual Attention and Increases Cognitive Effort** (Mendonça & Korshunova, Audio Mostly 2020) reported broader gaze distribution and greater cognitive effort with more immersive surround configurations; mono focused attention more narrowly on task-relevant areas in their study. **Design implication:** spatial immersion is not automatically better for competitive information. Match spatialization to task, device and threat readability; include mono checks. Source: https://doi.org/10.1145/3411109.3411118
 - **Impact of Visual and Sound Orchestration on Physiological Arousal and Tension in a Horror Game** (IEEE Transactions on Games, 2021) studied context changes in a horror-game adaptation and found that sequencing/arrangement of effects can produce emotional responses, with sound contributing to gradual build-up. **Design implication:** author escalation through sequence and contrast rather than continuously increasing loudness. Source: https://doi.org/10.1109/TG.2020.3006053
 
-### Synthesis for AFTERLIFE
+### Synthesis for Ruined Season
 
 1. Visual cues should use redundant channels: motion + color + shape + placement + text/icon as appropriate. Do not rely on color alone or shape alone.
 2. Keep HUD and interaction UI near the relevant task, but outside the player's primary anticipation corridor.
@@ -347,9 +347,9 @@ A dated addendum is recorded in [[2026-12-26 Q3 Roblox Discovery and Cross-Devic
 
 **Design implication:** visual/audio products should be input-adaptive and hardware-tested, not merely labeled “mobile compatible.” Critical state and threat information must remain consistent through input/display changes and must never depend on stereo headphones or high-end rendering.
 
-**Retention implication:** add dated recommendation-measurement epochs and mutually exclusive RFY-organic versus non-RFY first-touch acquisition cohorts. Keep all platform-level data separate from AFTERLIFE telemetry. The game has no verified live retention outcomes in this research.
+**Retention implication:** add dated recommendation-measurement epochs and mutually exclusive RFY-organic versus non-RFY first-touch acquisition cohorts. Keep all platform-level data separate from Ruined Season telemetry. The game has no verified live retention outcomes in this research.
 
 
 ## Six-file idea-bank inventory clarification
 
-This document's reference to four principal visual/audio libraries names the canonical Roblox visual/audio prompt banks and the AFTERLIFE-specific generated visual/audio concept banks. The full Research Authority and Evidence Map and Research Library Index also enumerate two additional, separately indexed research-generated distinct-concept files: [[Research/1,000 Distinct Visual Design Concepts - Research Generated]] and [[Research/1,000 Distinct Audio Design Concepts - Research Generated]]. The complete file-level inventory is six separate 1,000-entry files. The two additional files are not silently merged into the four principal libraries, and file-level separation does not establish item-level semantic uniqueness. Preserve all six; do not claim 6,000 unique ideas without an item-level comparison.
+This document's reference to four principal visual/audio libraries names the canonical Roblox visual/audio prompt banks and the Ruined Season-specific generated visual/audio concept banks. The full Research Authority and Evidence Map and Research Library Index also enumerate two additional, separately indexed research-generated distinct-concept files: [[Research/1,000 Distinct Visual Design Concepts - Research Generated]] and [[Research/1,000 Distinct Audio Design Concepts - Research Generated]]. The complete file-level inventory is six separate 1,000-entry files. The two additional files are not silently merged into the four principal libraries, and file-level separation does not establish item-level semantic uniqueness. Preserve all six; do not claim 6,000 unique ideas without an item-level comparison.
