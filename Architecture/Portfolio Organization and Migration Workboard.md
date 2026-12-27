@@ -1792,3 +1792,8 @@ Completed documentation migration:
 - OD-060 now records the approved two-player start floor and scale-up requirement; maximum population, role ratio, additional human-controller policy and exact scaling rules remain TBD.
 
 The migration changes documentation authority and traceability only. It does not claim that assets, source implementation, runtime behavior, tests, Studio execution, deployment or human playtesting have been completed.
+
+
+## Current decision status correction — 27 December 2026
+
+The historical 62 Pending / 0 Approved count in earlier waves predates OD-063 and OD-064. Current reconciled status is **62 Pending / 2 Approved / 0 Rejected**. OD-063 and OD-064 are approved; OD-060, OD-061 and OD-062 remain pending. The later 0/64 approval assertion is unverified and is not current authority. See [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] and [[Development Intelligence/Portfolio Decision Ledger]].
