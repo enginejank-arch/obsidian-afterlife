@@ -3,7 +3,7 @@
 -- the project's Roblox/TestEZ test runner to execute.
 
 return function()
-	local MatchmakingPolicy = require(script.Parent.Parent.src.server.Services.MatchmakingPolicy)
+	local MatchmakingPolicy = require(game:GetService("ServerScriptService"):WaitForChild("RuinedSeasonServices"):WaitForChild("MatchmakingPolicy"))
 
 	local Config = {
 		MinimumPlayers = 2,
