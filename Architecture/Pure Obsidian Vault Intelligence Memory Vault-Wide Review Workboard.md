@@ -1231,3 +1231,12 @@ Owner status remains 62 Pending / 2 Approved / 0 Rejected; the 0/64 claim is mar
 ## Wave 130 — complete runtime module static review
 
 Fetched all 21 tracked runtime Lua/Luau modules. Consolidated findings in [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]]. Confirmed P0 blockers: 8-player minimum conflicts with OD-064; seven runtime services still restrict map IDs to two; MatchPlace bootstrap does not construct/start the gameplay runtime graph; profile lease fencing and durable match/result/reward/return ownership remain incomplete. Positive findings and evidence boundaries are recorded separately. The 36 prototype modules remain not runtime integrated. No source code or tests were changed.
+
+
+## Wave 131 — owner approval provenance restored
+
+The canonical owner register has been restored to the final repository-owner approval record at commit fe043ed289061c72db05f0d3275eed66f3290dfb (27 December 2026, author enginejank-arch; commit message: “Finalize owner approval register OD-001–OD-064 and OD-060–OD-062 migration”). It records **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves the exact two-player start floor and scale-up direction; OD-061 approves the Ruined Season Art Direction Bible; OD-062 approves the split between reusable Shared Systems standards and Ruined Season-specific material mapping; OD-063/064 remain approved.
+
+Wave 128's contrary 62 Pending / 2 Approved reconciliation was based on a stale earlier snapshot and is superseded. The repository owner approval record and the corresponding Art Bible/material migration documents are the current evidence. This correction does not authorize runtime implementation, tests, Studio execution, monetization verification, publishing, deployment or human playtesting.
+
+The P0 source findings remain unchanged: the code still enforces an 8-player minimum and two-map allowlists, and MatchPlace composition remains incomplete.
