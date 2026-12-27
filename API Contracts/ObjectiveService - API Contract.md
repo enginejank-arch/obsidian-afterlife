@@ -1,4 +1,4 @@
-AFTERLIFE — ObjectiveService API Contract
+Ruined Season — ObjectiveService API Contract
 
 Module: ObjectiveService.lua
 System: Match Gameplay
