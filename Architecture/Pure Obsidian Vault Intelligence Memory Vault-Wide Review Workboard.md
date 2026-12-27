@@ -920,3 +920,12 @@ Nine current Project 001 architecture/design/research documents were checked aga
 ## Wave 41 — API contract body terminology and legacy identifier separation
 
 A body-text pass over the 41 canonical API contracts updated 18 current project-name phrases/taglines from AFTERLIFE to Ruined Season. Historical import repository references and persistent identifiers such as `AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1`, `AFTERLIFE_MatchTransfers_v1`, and the `AfterlifeMaps` folder path were intentionally preserved as compatibility/provenance identifiers. The historical AFTERLIFE Art Direction Bible is explicitly described as a legacy reference, not current Ruined Season approval. No API signatures, storage keys, schemas, source code or behavior changed.
+
+
+## Wave 42 — architecture reconciliation title and identifier normalization — 27 December 2026
+
+- Normalized **19 additional current Project 001 architecture/P0/P1/P2 reconciliation titles** from AFTERLIFE to Ruined Season, including reward/profile, transfer, gameplay transaction, client/accessibility, map/catalog, combat/escape, match results/return and visual/audio production records.
+- Updated current project-name wording in two reconciliation documents and corrected current map-catalog cross-links to the Ruined Season canonical handoff and research crosswalk.
+- Renamed the proposed client remote folder from `AfterlifeRemotes` to `RuinedSeasonRemotes`; this is a design proposal, not a created runtime folder.
+- Preserved historical import repository references, DataStore names (`AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1`, `AFTERLIFE_MatchTransfers_v1`) and the current source `ServerStorage/AfterlifeMaps` compatibility path. These require a separate migration plan, not a text-only rename.
+- No runtime code, API signature, DataStore key, map folder or deployment configuration changed.
