@@ -1082,3 +1082,12 @@ The six YAML files comprise five map manifests and SharedCatalog. Each explicitl
 
 The tree contains 38 SVG concept sources; the animation registry records 13 pack notes referencing all 38 exactly once. This is filename/path integrity only, not runtime asset readiness. Next: full YAML parser/schema/reference validation, asset provenance and rights, SVG semantic review, and traceability to runtime consumers.
 
+
+
+## Wave 111 — ideation corpus provenance and competitor coverage
+
+Document-level inventory completed for six 1,000-entry banks (generic audio/visual, distinct production-oriented audio/visual, Ruined Season-specific audio/visual) and two 1,000-entry editorial audits. The audits point to the generic Roblox source banks, not demonstrably to the Ruined Season-specific banks. Total = 6,000 source entries + 2,000 scoring records; not a unique-concept count. No merge/deletion. See [[Development Intelligence/Ideation Corpus Provenance and Consolidation Plan 2026-12-27]].
+
+Competitor Top 50 is a baseline/collection schema, not completed shop/update/creator coverage. Ten archived title batches cover 50 positions / 44 distinct experiences; other dated refreshes and shop/creator batches are selected samples. Complete first-party catalog capture and repeat samples remain open.
+
+Next gate: entry-level semantic comparison, map/threat applicability, accessibility/performance/rights flags and prototype shortlist. Do not create additional 1,000-item banks before this work is complete.
