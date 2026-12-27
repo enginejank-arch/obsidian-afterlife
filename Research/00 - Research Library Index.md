@@ -165,3 +165,8 @@ See [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research Sourc
 ## Six 1,000-entry design libraries — structural integrity check
 
 The six generated/current audio and visual idea banks each contain exactly 1,000 sequential entries (0001–1000), with no exact duplicate bodies within any bank and zero exact-text overlap between banks. Two are Ruined Season-specific; four are general Roblox/portfolio research. These are candidate concepts and hypotheses, not validated player preferences or measured retention effects. Claim-level source verification remains open. See [[Research/Pure Obsidian Vault Intelligence Memory Research Corpus Document Disposition Ledger]] for the audit record.
+
+
+## Research path inventory and compatibility-stub verification — 2026-12-26
+
+The current root tree contains 151 Markdown paths directly under Research/ (excluding Legacy Source Archive): 96 substantive research documents and 55 former-title compatibility stubs. All 55 stubs were independently fetched and each points to an existing canonical destination. Two are the R-018 and R-059 entries in the active 98-path disposition corpus (96 substantive + 2 stubs); the other 53 are migration compatibility aliases, not additional active research documents. The separate Legacy Source Archive contains 54 Markdown files (52 preserved historical notes plus archive navigation/disposition records). Preserve these layers distinctly. The older AFTERLIFE Player Retention Data and Instrumentation Plan is substantive historical provenance, not a stub; its current successor is the Ruined Season Player Retention Evidence Atlas and Measurement Plan.
