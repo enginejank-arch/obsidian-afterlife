@@ -73,3 +73,9 @@ The latest observed main commit at review start was f740d6a102a91f5d6e8b5052d2fb
 - **SA-049 — P0-K source-read-only wording (corrected):** the authority line now applies the design-only read-only restriction to canonical vault source.
 
 Static source verification: the canonical MatchPlaceBootstrap file at Games/Project 001 - Ruined Season/Source Code/src/match/MatchPlaceBootstrap.server.lua (blob 940c33e579655c1f602a98cd12929d4b19565867) does not reference MatchRuntimeService, MatchService or MapLoader. This confirms the documented composition gap at the file-content level only; it is not runtime evidence.
+
+
+## Additional architecture-authority corrections — Wave 13
+
+- **SA-050 — Architecture authority register pointed at a superseded source register (corrected):** the canonical authority map now directs current implementation facts to the vault Source Code folder, Import Manifest and current Static Source and Contract Reconciliation. The Cross-Repository Source of Truth Register remains linked only as historical import evidence.
+- **SA-051 — Historical cross-repository handoff retained stale repository authority (corrected):** the handoff now states that its external repository inventory is historical import evidence and that the code is preserved/maintained in the vault. Current source status is not delegated to the external repository.
