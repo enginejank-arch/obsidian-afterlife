@@ -4,7 +4,7 @@
 **Scope:** All 21 tracked runtime Lua/Luau modules under Project 001 Source Code/src.  
 **Method:** GitHub source fetch, static text inspection, dependency/import scan and targeted line-level checks.  
 **Status:** Bounded static source review; not syntax validation, execution, test, Studio or production verification.  
-**Authority:** OD-063 and OD-064; current owner status 62 Pending / 2 Approved / 0 Rejected.
+**Authority:** OD-001 through OD-064; current owner status 0 Pending / 64 Approved / 0 Rejected.
 
 ## 1. Runtime source inventory reviewed
 
@@ -121,3 +121,8 @@ The 36 Lua/Luau prototypes are explicitly not runtime integrated. The tracked tr
 - The 38 SVG concept sources were checked for pack-note path references, not visual quality, licensing, rigging or runtime use.
 - No source code, manifests, product IDs, owner decisions or runtime behavior were changed.
 - This audit is evidence for the Implementation Traceability Matrix and V1 Release Gate, not a claim of runtime readiness.
+
+
+## Owner decision provenance update
+
+The final owner register commit fe043ed289061c72db05f0d3275eed66f3290dfb explicitly records OD-001 through OD-064 as Approved. OD-060/061/062 approvals are documented in the canonical register and supported by the approved art-direction and material-standard migration records. Earlier 62/2 status statements are superseded historical snapshots. This does not change any source-level blocker or release gate.
