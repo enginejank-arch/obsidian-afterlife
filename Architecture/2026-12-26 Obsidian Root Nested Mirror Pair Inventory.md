@@ -279,7 +279,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 255 | `Products/Generated Asset Packs/Animation Prototypes/AF_V_ANIM_Warden_LocomotionIdentity.svg` | SVG | 3109 | 3094 | `c07e84267315` | `c52f279b3a75` | Normalized SVG text identical after BOM/line-ending normalization; no semantic delta detected. Locomotion identity remains a visual concept, not an approved gameplay state machine. |
 | 256 | `Products/Generated Asset Packs/README - Generated Asset Packs.md` | Markdown | 8238 | 8327 | `6063922e6ee4` | `2a6b941e1828` | Intentional project-name/path migration: root index retains the same 81-line structure with current Ruined Season title and canonicalized project links (42 title/path updates); no unique nested-only descriptive content |
 | 257 | `Products/README - Products.md` | Markdown | 3556 | 3588 | `93d823aeb44b` | `507e9ab8f642` | Intentional Ruined Season terminology/path migration: all 39 lines and substantive product/approval boundaries retained; project-specific links updated from AFTERLIFE to Ruined Season. Nested historical snapshot preserved. |
-| 258 | `Research/00 - Deep Research Navigation.md` | Markdown | 5096 | 9393 | `94bd61fc60ec` | `989888f1fb94` | Split-scope divergence: root is portfolio-wide Development Intelligence navigation; nested retains distinct 61-line Ruined Season project research navigation with project-specific links. Preserve nested historical source; canonical project-scope delta rescue remains open |
+| 258 | `Research/00 - Deep Research Navigation.md` | Markdown | 5096 | 9393 | `94bd61fc60ec` | `989888f1fb94` | Split-scope divergence resolved by preserving both scopes: root is portfolio-wide Development Intelligence navigation; nested 61-line Ruined Season project route restored as [[Games/Project 001 - Ruined Season/Research/00 - Deep Research Navigation]] and linked from both project and portfolio indexes. No project-specific navigation lost|
 | 259 | `Research/00 - Research Authority and Evidence Map.md` | Markdown | 11784 | 18418 | `8052f865130e` | `bc146979567f` | Substantive root revision retained: root has 49 additional nonblank lines of current source/evidence guidance and updated Ruined Season/Development Intelligence naming; nested references are legacy nomenclature/paths with current canonical equivalents. No unique research claim was found that lacked a current root counterpart; preserve nested historical snapshot |
 | 260 | `Research/00 - Research Library Index.md` | Markdown | 10180 | 12770 | `0da2e9ce5c8b` | `6c8284e37e68` | Substantive root revision retained: updated Ruined Season/Development Intelligence names and paths, 22 additional lines for current source verification and historical archive navigation; nested-only links are legacy titles with current equivalents. Preserve both snapshots |
 | 261 | `Research/1,000 Audio Design Ideas for Roblox Experiences.md` | Markdown | 126749 | 125699 | `cc1ff06ad58d` | `db7a6a393ec9` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
@@ -1442,3 +1442,14 @@ The final three raw-different pairs were inspected. All three are exact after BO
 - `API Contracts/RoleService - API Contract..md`
 
 These are deliberate double-period compatibility aliases that point to the canonical single-period API contract filenames. They are preserved to protect historical backlinks; no rename or deletion is warranted.
+
+
+## Nested-only scope rescue — Deep Research Navigation — 2026-12-26
+
+The nested 61-line project-specific Deep Research Navigation was not collapsed into the root portfolio-wide Development Intelligence navigation. Its project-specific route has been restored as `Games/Project 001 - Ruined Season/Research/00 - Deep Research Navigation.md`, with current Ruined Season canonical links and the original evidence/authority boundaries retained.
+
+The new project navigation is linked from:
+- `Games/Project 001 - Ruined Season/Research/README - Project 001 Research Index.md`
+- `Research/00 - Deep Research Navigation.md` (portfolio-wide index)
+
+All 37 wikilinks in the restored project route resolve against the current root tree. The project Research Index's 13 links resolve. The portfolio-wide navigation was checked and its animation registry link was repaired to the canonical Production/Animation path; the full portfolio nav link check is rerun after this correction.
