@@ -502,3 +502,19 @@ These are text-level dispositions, not a claim that all 27 are fully semanticall
 Latest work remains documentation-only. No source files or game implementation were changed; no Studio execution, tests, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed. Parallel work was performed as independent, bounded inspection lanes with one canonical writer, consistent with the current authorization limits.
 
 Next: continue the remaining 327 pairs in bounded parallel batches, prioritizing raw-different pairs with meaningful content-length changes; then complete nested-only delta preservation, full link/embed/attachment integrity, metadata/assets, reusable-system scope, and owner-decision/V1 blocker refresh. The local Obsidian vault and local-only state remain unverified from GitHub.
+
+
+## Root / nested reconciliation progress — eight waves — 2026-12-26
+
+The root/nested ledger at [[2026-12-26 Obsidian Root Nested Mirror Pair Inventory]] now records **35 of 354 raw-different pairs inspected**, leaving **319 raw-different pairs uninspected**. Three exact raw blob matches remain unchanged.
+
+Verified outcomes across the 35 reviewed pairs:
+- **16 pairs** have exact normalized text equality after UTF-8 BOM and CRLF/LF normalization.
+- **1 pair** has a root text version that strictly contains all nested content plus 17 later lines; no nested-only text was found.
+- **18 pairs** are root compatibility stubs whose independently fetched canonical destinations exist. Their nested historical deltas remain subject to review.
+
+The 18 stub cases are not counted as fully reconciled merely because the destination exists. The canonical destination and historical source must still be compared for unique material, outdated claims, and provenance. The normalized-equal cases are text-level matches, not independent validation of every research claim.
+
+The latest batches covered reusable design libraries, competitor/creator research, API contracts, the cross-repository source-of-truth register, product research, and map/objective architecture. Historical paths and legacy names were preserved where appropriate. No source/game implementation changes, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; bounded parallel inspection lanes used a single canonical writer.
+
+Next: continue with the remaining 319 pairs, then finish unique-content delta rescue, full links/embeds/attachments scan, frontmatter/metadata/assets, reusable-system scope, and owner-decision/V1 blocker refresh. The live local Obsidian vault and its untracked/native state remain unverified from GitHub.
