@@ -70,3 +70,51 @@
 | 2026-12-26 | Initial authority and source inventory | Vault has 726 tracked files / 650 Markdown / 76 SVG at baseline; nested mirror divergence remains unresolved |
 | 2026-12-26 | Source snapshot import | 57/57 Lua/Luau files and 3/3 JSON metadata files hash-matched; source README preserved; import manifest recorded. Complete for this snapshot. |
 | 2026-12-26 | Development Intelligence structure | Initial index, decision ledger, lessons library and opportunity bank created |
+
+
+## Latest owner-directed execution update — 2026-12-26
+
+### Authority and mirror reconciliation
+- **Canonical authority:** the Obsidian vault. The owner confirmed that the correct GitHub vault update proves delivery through the agreed synchronization path. The vault repository's root-level `main` tree is the designated synchronized representation for this work.
+- **Current repository tree snapshot before this update:** `c1b420d6613add4c50a412f00d2344acd19b293a`; 808 tracked files total.
+- Root-level representation: 451 files (353 Markdown, 38 SVG and 60 other files).
+- Nested `obsidian-afterlife/` snapshot: 357 files.
+- Every nested path has a root-level counterpart; 357 path pairs total. Raw blob hashes: 3 identical and 354 different.
+- The nested snapshot is retained as non-authoritative historical mirror pending normalized comparison and an archive/cleanup decision. No file from it was deleted or overwritten.
+- Local-only Obsidian settings, untracked attachments, canvases or plugin configuration are not inspected by GitHub tree access and remain outside this evidence.
+
+### Completed in this execution
+- **Code restoration:** 57/57 Lua/Luau source files and 3/3 JSON metadata files imported; original README saved; original blob hashes recorded.
+- **Code identity migration:** runtime/prototype headers, runtime instance names, attributes, remotes, runtime locks, Rojo project mappings and prototype filenames now use Ruined Season naming. The current code hash manifest is recorded in [[Games/Project 001 - Ruined Season/Source Code/Import Manifest]].
+- **Compatibility preservation:** the persistent keys `AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1` and `AFTERLIFE_MatchTransfers_v1` were not renamed. The map loader prefers `RuinedSeasonMaps` and temporarily falls back to `AfterlifeMaps`.
+- **Current navigation:** Project 001 now has a canonical Ruined Season landing page, specification index, adoption register, decision/risk index, source-code authority page and implementation traceability matrix. Former project paths are compatibility links and previous landing/index pages are preserved.
+- **Development Intelligence:** portfolio home, accepted/denied decision structure, lessons/transferability library, future-game opportunity bank and migration workboard are in place. Four explicit owner decisions and fifteen initial evidence-linked lessons are recorded; no project proposal was promoted to an owner-approved design decision.
+- **Master rules:** one additive section was appended once. Existing preceding content was preserved.
+- **Deep research:** the static code audit covers all 21 runtime modules; current Roblox Creator Hub guidance refreshed for security, data stores, teleport, receipts, matchmaking, discovery, retention and performance.
+
+### Workstream status
+
+| ID | Current status | Remaining gate |
+|---|---|---|
+| ORG-01 | Partially complete | Finish 357-file normalized root/mirror comparison; preserve all divergent content until reviewed; no deletion yet |
+| ORG-02 | Substantially complete for current navigation and code identifiers | Triage current/active subject documents and historical research names; keep persistent identifiers and provenance intact |
+| ORG-03 | Complete for the imported 57-file/3-JSON source snapshot and naming pass | Luau syntax, lint, unit tests, Studio and runtime verification remain unperformed |
+| ORG-04 | Foundation complete; curation ongoing | Extract additional accepted and denied decisions from canonical project records without inferring approval; review code patterns before shared-system promotion |
+| ORG-05 | Project area established | Continue relocating or linking subject-domain material without breaking established backlinks; no game-specific requirements to portfolio defaults |
+| ORG-06 | Static engineering/platform wave complete; broader review ongoing | Complete design, asset, research corpus, operations and release workstreams; refresh external research before time-sensitive decisions |
+| ORG-07 | Partially complete | Full root link/alias/embed/frontmatter/asset scan and normalized mirror reconciliation |
+| ORG-08 | Repository sync path confirmed by owner; targeted checks only | Run full link validation against a stable root tree and keep untracked local-vault inventory separate |
+
+### Deep-review priorities (ordered)
+1. Compose and verify the MatchPlace runtime graph before adding more game systems.
+2. Resolve MatchBackend / MatchRecordRepository durable writer ownership without dual writers.
+3. Add per-acquisition profile lease fencing and per-user ordered persistence.
+4. Design immutable match results and durable disconnected-player reward delivery.
+5. Add VoteId/generation protection to map voting.
+6. Implement trusted objective/world interaction adapters.
+7. Author maps/manifests and core gameplay runtime systems.
+8. Implement client/shared runtime and accessibility.
+9. Complete analytics, operations, privacy, release and rollback gates.
+
+### Explicitly not claimed
+No Luau parser/linter, automated tests, Roblox Studio session, published-place inspection, live multiplayer test, asset import, live telemetry review, monetization setup, deployment or release was performed. Current source is statically inspected and committed in the vault only.
