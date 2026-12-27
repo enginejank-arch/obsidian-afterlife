@@ -1,4 +1,4 @@
-# AFTERLIFE — Map Manifest and Objective Graph Design
+# Ruined Season — Map Manifest and Objective Graph Design
 
 **Version:** 1.0  
 **Status:** Proposed content architecture — owner review required  
