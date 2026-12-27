@@ -259,3 +259,10 @@ The lobby composition prototype now renders a first-class `SHOP` header action a
 ## Codex handoff reconciliation — 27 December 2026
 
 The implementation handoff is now recorded in [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]]. It preserves this document's player-facing experience requirements while explicitly distinguishing the permanent structural shop service from the still-open owner decision on whether paid commerce ships in V1. The Afterlife source branch `feature/ruined-season-junction-shop-area-sync` contains the shop foundation and physical greybox integration. Source presence does not establish Studio/runtime completion; final placement, 24-player circulation, device accessibility, preview/try-on, and end-to-end transaction verification remain proof gates. No products, prices, platform IDs, grants, or final assets are approved by this addendum.
+
+
+## Local preview and navigation implementation update — 27 December 2026
+
+The active shop controller now exposes a client-local `OpenShopRequest` BindableEvent so lobby composition can open the existing panel without duplicating it. The prototype LobbyScreen can use this bridge, but remains outside the active Rojo mapping and no production lobby composition root exists yet.
+
+The detail panel now supports local static 3D preview Models stored in `ReplicatedStorage.ShopPreviewAssets`, keyed by stable CosmeticId. Models are cloned into a local ViewportFrame, sanitized, and never applied to the player's character or replicated as gameplay state. Approved catalog images and an unavailable placeholder remain the fallbacks. No preview Models or final rig/accessory assets are currently approved. This is not character try-on; try-on remains a separate blocked capability requiring compatible assets and QA.
