@@ -36,11 +36,14 @@
 | Current status and priorities | [[Development Intelligence/Portfolio Dashboard]] |
 | Game registry | [[Games/README - Game Portfolio]] |
 | New project structure | [[Templates/Game Project Folder Blueprint]] |
+| Accepted/denied decision record template | [[Templates/Portfolio Decision Record Template]] |
 | Shared systems and adoption | [[Shared Systems/README - Shared Systems Registry]] |
 | Project 001 design and requirements | [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]] |
 | Implementation traceability and release gates | [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] |
 | Project 001 shared-system adoption | [[Games/Project 001 - Ruined Season/Adopted Shared Systems]] |
 | Project 001 decisions and risks | [[Games/Project 001 - Ruined Season/Decisions and Risks]] |
+| Project 001 subject authority and migration map | [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] |
+| Project 001 production index | [[Games/Project 001 - Ruined Season/Production/README - Production Index]] |
 | Architecture authority and source reconciliation | [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] |
 | Research evidence and synthesis authority | [[Research/00 - Research Authority and Evidence Map]] |
 | Current Ruined Season market/platform research | [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] |
@@ -79,9 +82,9 @@ Use [[AFTERLIFE - Vault Canonicalization and Document Lifecycle Register]] for f
 - [[Architecture/AFTERLIFE Vault-Wide Review Workboard]] — live workstreams, coverage gates, blockers and completion criteria for the full vault.
 
 ### Vault-first execution rule
-The complete Obsidian vault—not merely its GitHub repository activity—is the deliverable. Use the official Ruined Season identity and Development Intelligence policy for all future filing and task work. Follow [[Always follow this rule no matter what]] before every substantial task. Verify which Obsidian vault copy is live and synchronized; inspect and update all relevant vault surfaces and dependencies; validate Obsidian links/assets/navigation; and report exactly what was changed and whether it reached the live vault. A branch, commit, or open PR alone never counts as completion. If the live vault cannot be accessed or sync cannot be verified, state that limitation and leave the work explicitly pending.
+The Obsidian vault is the single source of truth and the deliverable. Use the official Ruined Season identity and Development Intelligence policy for all future filing and task work. Follow [[Always follow this rule no matter what]] before every substantial task. The owner has confirmed the root-level vault representation on the designated GitHub vault repository/branch as the current working surface; a successful update to that correct repository/branch is accepted as proof that the configured synchronization path worked. GitHub is the synchronization/version-control channel, not a competing authority. Separately report any local-only Obsidian content, ignored attachments, canvases, plugin settings or .obsidian configuration that was not visible in the tracked vault tree.
 
 
 ## Current vault synchronization review
 
-The ObsidianMultiSync merge introduced a nested repository mirror and root-level underscore aliases. Preserve all copies pending owner confirmation of the actual vault root and sync exclusions. The canonical reconciliation record is [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
+The owner selected the root-level vault representation as the current canonical working surface. The nested obsidian-afterlife/ mirror and nine root-level underscore snapshots remain preserved as historical material pending content-level reconciliation; no bulk merge or deletion is authorized. The nested mirror contains 357 relative paths with root counterparts; raw hashes differ on 354 pairs, and a normalized sample shows a mix of line-ending-only and substantive content differences. Local-only Obsidian data and sync-plugin exclusions remain uninspected. The canonical reconciliation record is [[Architecture/AFTERLIFE ObsidianMultiSync Snapshot Reconciliation]].
