@@ -3,7 +3,7 @@
 **Date:** 2026-12-27  
 **Canonical authority:** Obsidian vault  
 **Implementation branch:** `codex/rs-durable-matchmaking-queue-v4`  
-**Status:** Integrated queue-to-transfer source implementation; automated static/build verification pending; Roblox runtime verification not yet performed.
+**Status:** Integrated queue-to-transfer source implementation; GitHub Luau/contract/Rojo verification passed on canonical and derived branches; Roblox runtime verification not yet performed.
 
 ## Approved operating constraints
 
@@ -102,7 +102,7 @@ Tests/build:
 
 ## Automated and runtime verification
 
-A GitHub Actions workflow was added to:
+GitHub Actions verification has passed on both the canonical Obsidian branch and the derived runtime branch. The workflows:
 1. Compile every runtime and test Luau file with the official Luau compiler.
 2. Build the Waiting Room `default.project.json`.
 3. Build the MatchPlace `match.project.json`.
@@ -110,7 +110,7 @@ A GitHub Actions workflow was added to:
 
 Contract test scripts are registered for repository arrivals/destination immutability, worker role/reservation/outbox behavior and whole-party source dispatch.
 
-**Verification is not yet claimed:** the workflow must complete successfully; the test scripts must execute in Roblox Studio or an equivalent Roblox runtime; and live DataStore, MessagingService, TeleportService, multi-server arrival, partial-transfer and crash-recovery tests remain mandatory. A green compile/build workflow is static/build evidence, not proof of live service behavior.
+**Verification boundary:** Luau compilation, deterministic contract execution and all three Rojo builds are verified green in GitHub Actions. The deterministic tests use service doubles and do not emulate Roblox engine behavior. Roblox Studio/live DataStore, MessagingService, TeleportService, multi-server arrival, partial-transfer, source-server death and crash-recovery tests remain mandatory; CI green is not a substitute for those live tests.
 
 ## Remaining integration gates
 
