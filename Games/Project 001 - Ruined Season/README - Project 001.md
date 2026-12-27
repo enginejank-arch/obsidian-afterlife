@@ -61,3 +61,10 @@ Ruined Season may contribute lessons to [[Development Intelligence/Transferabili
 - [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — portfolio and Ruined Season research synthesis.
 - [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]] — creative expansion proposal, not approved specification.
 - [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Operating System and Research Standards]] — portfolio intelligence capture, evidence and reuse rules.
+
+
+## Visual direction authority
+
+- [[Art/Ruined Season Art Direction Bible]] — governing Ruined Season visual identity and art-production constraints (OD-061, approved 27 December 2026).
+- [[Art/Ruined Season Material Palette and Damage-State Mapping]] — five-map material and surface mapping.
+- [[Shared Systems/Material Surface and Damage-State Standards]] — reusable portfolio-wide material standards.
