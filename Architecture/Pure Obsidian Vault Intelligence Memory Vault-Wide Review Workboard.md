@@ -1128,3 +1128,10 @@ The Markdown ledger now records **59 bounded document reviews** with purpose-bas
 Created [[Architecture/2026-12-27 Non-Markdown Disposition Ledger.csv]] for all 106 non-Markdown files present immediately before its creation. It includes path, extension, size, blob SHA, review status, disposition and review note. Six map/catalog YAMLs have bounded-review status; source code, JSON and SVG files remain `NOT_REVIEWED` / `UNDECIDED` in this ledger. The two CSV audit artifacts themselves are included in this snapshot; the new non-Markdown ledger is not included in itself.
 
 The current tracked tree must be refreshed after this commit. Do not use the earlier file inventory as a live count; it is a timestamped snapshot.
+
+
+## Wave 116 — lesson registry identifier integrity repair
+
+A full heading-ID scan of [[Development Intelligence/Transferability and Lessons Library]] found 33 lesson records but only 26 unique IDs. Seven later additions had reused IDs DI-LESSON-0006 through DI-LESSON-0010, colliding with established lessons. The later additions are now assigned unique sequential IDs DI-LESSON-0027 through DI-LESSON-0033. A post-update scan confirms 33 headings / 33 unique IDs / zero duplicate IDs.
+
+Existing cross-document references to DI-LESSON-0007 in the dashboard and workboard refer to the original bootstrap-composition lesson and remain correct. The seven later additions had no discovered external ID references requiring migration. GitHub code search results may lag the current branch; the repaired file itself was fetched and checked after the commit.
