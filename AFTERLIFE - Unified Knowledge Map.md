@@ -67,7 +67,7 @@ Future projects are registered under [[Games/README - Game Portfolio]].
 | Domain | Canonical vault home | Source boundary |
 |---|---|---|
 | Lobby, matchmaking, match lifecycle, transfer | [[Architecture/README - Architecture]], [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] and [[API Contracts/README - API Contracts]] | [[Games/Project 001 - Ruined Season/Source Code/src/]] |
-| Persistence, profile leases, records, rewards | Architecture and API contract indexes | Project 001 `src/` |
+| Persistence, profile leases, records, rewards | Architecture and API contract indexes | [[Games/Project 001 - Ruined Season/Source Code/src/]] |
 | Inventory, resources, crafting, shelter | API Contracts and current gameplay architecture | Implementation gaps remain |
 | Combat, survivor state, threat, objectives, escape | API Contracts and game design | Implementation gaps remain |
 | Results, reward delivery, return | API Contracts and lifecycle architecture | Implementation gaps remain |
