@@ -38,6 +38,7 @@ function ThreatAbilityService.new(dependencies: any)
 	self._players = dependencies.Players
 	self._roles = dependencies.RoleService
 	self._mapLoader = dependencies.MapLoader
+	self._isLiveMatch = dependencies.IsLiveMatch
 	self._effectOwner = dependencies.EffectOwner
 	self._clock = dependencies.Clock or os.clock
 	self._energy = {}
@@ -74,6 +75,7 @@ function ThreatAbilityService:Activate(controller: Player, matchId: string, abil
 	local context, reason = self._mapLoader:GetMapContext(matchId)
 	if context == nil then return false, nil, reason end
 	if context.ControllerMode ~= "EmbodiedHunter" then return false, nil, "WrongControllerMode" end
+	if self._isLiveMatch(matchId, context.MapVersion) ~= true then return false, nil, "MatchNotLive" end
 	local ability = ThreatAbilityCatalog.Get(abilityId)
 	local tuning = TUNING[abilityId]
 	if ability == nil or tuning == nil or ability.ControllerMode ~= "EmbodiedHunter"
