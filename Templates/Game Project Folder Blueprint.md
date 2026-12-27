@@ -22,6 +22,7 @@ Create the next available stable ID, never recycle a retired ID:
         ├── Project NNN - Specification Index.md
         ├── Adopted Shared Systems.md
         ├── Decisions and Risks.md
+    ├── Project NNN Subject Authority Crosswalk.md
         ├── Design/
         │   ├── README - Design.md
         │   ├── Core Loop and Player Experience.md
@@ -89,8 +90,9 @@ Do not infer the vision, genre, audience, mechanics or approval state from anoth
 2. **Adopted Shared Systems:** record system ID, exact contract version, adoption mode, configuration, exceptions and evidence. Include declined candidates and rationale.
 3. **Decisions and Risks:** link to canonical decision records; never duplicate approval state or rationale.
 4. **Source Code README and Import Manifest:** explain code authority, folder map, runtime/prototype boundary, provenance, hashes and validation limits.
-5. **Implementation Traceability Matrix:** requirement → contract → source path → automated test → runtime evidence → release gate.
-6. **QA and Release Index:** link test plan, fault injection, usability tests, performance/device coverage, operational readiness and release approval.
+5. **Subject Authority Crosswalk:** maps each project subject to one canonical document, identifies portfolio/shared boundaries, and records staged migration from any legacy root-level corpus.
+6. **Implementation Traceability Matrix:** requirement → contract → source path → automated test → runtime evidence → release gate.
+7. **QA and Release Index:** link test plan, fault injection, usability tests, performance/device coverage, operational readiness and release approval.
 
 ## 5. Source-code structure and lifecycle
 
@@ -135,6 +137,7 @@ Capture origin project, exact vault path, source version/hash, evidence, assumpt
 - [ ] Assign next stable Project ID and confirm official name.
 - [ ] Create project home and specification index.
 - [ ] Create decisions/risks and shared-system adoption registers from templates.
+- [ ] Create a Subject Authority Crosswalk that identifies one canonical location for each domain.
 - [ ] Create Source Code folder with runtime/prototype/tests/tools separation.
 - [ ] Create only the design, architecture, contract, research and production subfolders needed.
 - [ ] Define project-specific authority and owner decision process.
