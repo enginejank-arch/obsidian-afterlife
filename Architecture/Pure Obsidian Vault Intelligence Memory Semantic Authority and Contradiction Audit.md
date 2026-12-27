@@ -271,3 +271,12 @@ The market/competitor research findings are recorded in this audit. Public horro
 | SA-039 | P2 — corrected | A current project research navigation link used the Ruined Season title before a canonical note existed, while the underlying source filename still used the former game name | The note is a dated 2019–2026 cross-platform trend synthesis. Its body translated trends to the former Project 001 identity. This created an unresolved current-facing link and inconsistent project naming. | Created [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]] with current-facing project name, retained the former path as a compatibility stub, updated navigation, and recorded provenance. The original pre-rename content remains in Git history. |
  
 The project-facing note remains a research synthesis, not an approved design, not measured player preference, and not implementation evidence. The 2019–2026 historical observations and source windows were retained.
+
+
+## Dated authority amendment — 27 December 2026
+
+This audit is a historical Wave 1–10 snapshot. Its statement that OD-001 through OD-059 were Pending was accurate for its original review point and is not the current count. The consolidated owner register subsequently added OD-060; the current count is **60 Pending / 0 Approved / 0 Rejected**. No earlier decision was approved or rejected by that amendment.
+
+Current title authority is confirmed as **Ruined Season** by the owner-directed Official Project Rename and Development Intelligence Policy and accepted portfolio decision DI-DEC-0002. Older Library artifacts labelled “Ruin Season” are preserved historical snapshots, not current naming authority.
+
+The only tracked Art Direction Bible explicitly marked approved is the historical AFTERLIFE v1.0 document. No Ruined Season-specific reissue or adoption was found in the current authority set; treat it as historical reference only pending explicit owner approval. This amendment supersedes any current-facing interpretation of the historical audit that would treat it as an approved Ruined Season Bible.
