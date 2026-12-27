@@ -69,3 +69,12 @@ This migration changes documentation and canonical vault paths only. Existing ow
 - Root-level legacy title aliases and underscore-era snapshots, the former `Games/Project 001 - AFTERLIFE/` path, `Research/Legacy Source Archive/` notes 49–100, the nested 357-file mirror, old prototype import paths and the dated prior instrumentation synthesis remain intentional historical/provenance material.
 - `AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1`, `AFTERLIFE_MatchTransfers_v1`, and the `AfterlifeMaps` Studio fallback remain compatibility identifiers. Renaming them would require a separate data/asset migration, not a terminology-only pass.
 - The historical source repository `enginejank-arch/Afterlife` and the sync repository slug `enginejank-arch/obsidian-afterlife` remain unchanged.
+
+
+## Wave 39 — API and architecture title migration follow-through — 27 December 2026
+
+- Updated **29 canonical API contract/addendum titles** from AFTERLIFE to Ruined Season. RoleHistoryStore had already been retitled in the earlier OD-060 correction. The remaining canonical API titles were already Ruined Season or neutral service titles.
+- Updated 12 current Project 001 architecture/design/research titles that still used AFTERLIFE: HUD System Design (marked Historical Proposal), Map Manifest and Objective Graph Design, Deep Trend Intelligence Addendum, MatchPlace Composition/Lifecycle/Reward Ownership, Gameplay Transaction Ownership/Idempotency, Match Gameplay Integration/Readiness, Roblox Platform Services/Production Architecture, P0-B Role History, P0-G MatchService, P0 Lobby/Map Vote/Config, Inventory/Progression/Economy, and P1 Monetization/Analytics/Privacy/Operations.
+- Updated current project-name wording in the trend, HUD, inventory/economy and monetization docs. Repaired HUD navigation to the current Ruined Season HUD/UI authorities. Reclassified the two-map manifest as a documented proposal rather than an approved concept.
+- Preserved compatibility stubs, historical source/repository provenance and persistent AFTERLIFE DataStore names. The mixed-scope Art shared material library remains deliberately deferred under section 4; its temporary move was reverted in Wave 38.
+- No runtime code, API signatures, project IDs, data stores or gameplay policy changed.
