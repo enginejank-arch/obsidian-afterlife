@@ -14,6 +14,11 @@ local function isPlayer(players: any, player: any): boolean
 		and player.Parent == players
 end
 
+local function isInteger(value: any): boolean
+	return typeof(value) == "number" and value == value and value ~= math.huge
+		and value ~= -math.huge and value % 1 == 0
+end
+
 local function copySnapshot(lobby: any): any
 	local members = {}
 	for userId, member in pairs(lobby.Members) do
@@ -366,6 +371,10 @@ function LobbyService:PlayerRemoving(player: any)
 
 	local wasLocked = lobby.State == "Locked"
 	self:_removeMember(lobby, userId)
+	if lobby.QueueStatus == "Queued" then
+		lobby.QueueStatus = "Invalidated"
+		lobby.QueueQueuedAt = nil
+	end
 	if wasLocked then
 		-- A queued composite reservation is invalidated, but its lock identity is
 		-- retained until the durable worker records the unlock.
@@ -617,24 +626,58 @@ function LobbyService:LockQueuedGroup(lobbyId: string, expectedRevision: number,
 	}, nil
 end
 
-function LobbyService:ReleaseQueuedGroup(lobbyId: string, startToken: string, reservationId: string)
+function LobbyService:ReleaseQueuedGroup(lobbyId: string, startToken: string, reservationId: string, expectedLobbyRevision: number)
 	if not self:_isAvailable() then return false, nil, "ServiceUnavailable" end
 	local lobby = self._lobbies[lobbyId]
 	if lobby == nil then return false, nil, "LobbyNotFound" end
+	if not isInteger(expectedLobbyRevision) or expectedLobbyRevision < 1
+		or (startToken ~= "" and typeof(startToken) ~= "string") then
+		return false, nil, "InvalidQueueUnlock"
+	end
 	if (lobby.State == "Open" or lobby.State == "Closed")
 		and (lobby.QueueStatus == "Queued" or lobby.QueueStatus == nil)
-		and lobby.LastReleasedReservationId == reservationId
-		and lobby.LastReleasedStartToken == startToken then
+		and lobby.LastReleasedReservationId == reservationId then
 		return true, {
 			Snapshot = copySnapshot(lobby),
 			UnlockedRevision = lobby.LastReleasedRevision,
 			ShouldRequeue = lobby.LastReleasedShouldRequeue == true,
 		}, nil
 	end
+
+	-- No lock request reached this source server. The exact original queued
+	-- revision is still present, so this is an idempotent no-op unlock.
+	if lobby.State == "Open" and lobby.QueueStatus == "Queued"
+		and lobby.QueueReservationId == nil and lobby.Revision == expectedLobbyRevision then
+		return true, {
+			Snapshot = copySnapshot(lobby),
+			UnlockedRevision = lobby.Revision,
+			ShouldRequeue = true,
+		}, nil
+	end
+
 	local invalidated = lobby.QueueStatus == "Invalidated"
+	if invalidated and (lobby.State == "Open" or lobby.State == "Closed")
+		and lobby.QueueReservationId == nil then
+		lobby.QueueStatus = nil
+		lobby.QueueQueuedAt = nil
+		lobby.QueueExpectedRevision = nil
+		self:_touch(lobby)
+		lobby.LastReleasedReservationId = reservationId
+		lobby.LastReleasedStartToken = startToken
+		lobby.LastReleasedRevision = lobby.Revision
+		lobby.LastReleasedShouldRequeue = false
+		self:_publish("QueueGroupInvalidated", lobby)
+		return true, {
+			Snapshot = copySnapshot(lobby),
+			UnlockedRevision = lobby.Revision,
+			ShouldRequeue = false,
+		}, nil
+	end
+
 	if not ((lobby.State == "Locked" and lobby.QueueStatus == "Reserved")
 		or (invalidated and (lobby.State == "Open" or lobby.State == "Closed")))
-		or lobby.StartToken ~= startToken or lobby.QueueReservationId ~= reservationId then
+		or lobby.QueueReservationId ~= reservationId
+		or (startToken ~= "" and lobby.StartToken ~= startToken) then
 		return false, nil, "QueueLockMismatch"
 	end
 	local shouldRequeue = not invalidated and lobby.State == "Locked"
@@ -646,7 +689,7 @@ function LobbyService:ReleaseQueuedGroup(lobbyId: string, startToken: string, re
 	lobby.StartToken = nil
 	self:_touch(lobby)
 	lobby.LastReleasedReservationId = reservationId
-	lobby.LastReleasedStartToken = startToken
+	lobby.LastReleasedStartToken = if startToken == "" then lobby.LastReleasedStartToken else startToken
 	lobby.LastReleasedRevision = lobby.Revision
 	lobby.LastReleasedShouldRequeue = shouldRequeue
 	self:_publish(if shouldRequeue then "QueueGroupReleased" else "QueueGroupInvalidated", lobby)
