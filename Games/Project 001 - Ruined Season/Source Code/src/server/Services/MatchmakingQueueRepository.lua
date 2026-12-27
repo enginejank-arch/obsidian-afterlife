@@ -278,7 +278,7 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 			committed = existing.MatchId == reservation.MatchId
 			return state
 		end
-		if #state.Reservations >= MAX_RESERVATIONS or #state.DispatchOutbox >= MAX_OUTBOX then return state end
+		if #state.Reservations >= MAX_RESERVATIONS or #state.DispatchOutbox + #reservation.SelectedTicketIds > MAX_OUTBOX then return state end
 		local ticketLookup = {}
 		for _, ticket in ipairs(state.Tickets) do ticketLookup[ticket.TicketId] = ticket end
 		local selectedTickets = {}
@@ -374,6 +374,15 @@ function Repository:CommitReservation(queueId: string, workerId: string, fence: 
 	return true, saved, nil
 end
 
+function Repository:GetReservation(queueId: string, reservationId: string)
+	if not validId(reservationId, 96) then return nil, "InvalidReservationId" end
+	local state, reason = self:Read(queueId)
+	if state == nil then return nil, reason end
+	local reservation = state.Reservations[reservationId]
+	if reservation == nil then return nil, "ReservationNotFound" end
+	return reservation, nil
+end
+
 function Repository:GetPendingDispatches(queueId: string)
 	local state, reason = self:Read(queueId)
 	if state == nil then return nil, reason end
@@ -423,18 +432,31 @@ function Repository:CompleteDispatch(queueId: string, workerId: string, fence: n
 		local state = cloneState(previous)
 		local lease = state.WorkerLease
 		if lease.OwnerId ~= workerId or lease.Fence ~= fence or lease.LeaseUntil <= now then return state end
+		local reservationId = nil
 		for _, item in ipairs(state.DispatchOutbox) do
 			if item.OutboxId == outboxId then
 				if item.State == "Dispatching" and item.AttemptId == attemptId and item.WorkerFence == fence then
 					item.State = "Completed"
 					item.TransferId = transferId
 					item.CompletedAt = now
+					reservationId = item.ReservationId
 					completed = true
-					state.Revision += 1
-					state.UpdatedAt = now
 				end
 				break
 			end
+		end
+		if completed and reservationId ~= nil then
+			local allCompleted = true
+			for _, item in ipairs(state.DispatchOutbox) do
+				if item.ReservationId == reservationId and item.State ~= "Completed" then allCompleted = false break end
+			end
+			local reservationRecord = state.Reservations[reservationId]
+			if allCompleted and reservationRecord ~= nil then
+				reservationRecord.State = "Dispatched"
+				reservationRecord.Revision += 1
+			end
+			state.Revision += 1
+			state.UpdatedAt = now
 		end
 		return state
 	end)
