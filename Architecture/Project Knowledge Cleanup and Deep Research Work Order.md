@@ -81,6 +81,10 @@ Retain a lesson only if it has: observed failure/risk, exact source or test evid
 - Condensed the retained 1,261-line `AFTERLIFE - Repository Review and Continuation Plan 2026-12-26.md` from 105,269 bytes to a 4,532-byte archive pointer with current successor links and only the enduring historical findings. Its previous full version remains in Git history. This removes obsolete chronological status and stale work-order repetition while retaining the path for backlinks.
 - No source modules, unique legacy source documents or compatibility stubs were deleted.
 - Files: `Architecture/README - Architecture.md`; `Architecture/Root-Level Historical Snapshot Index.md`.
+- Simplified `Research/00 - Deep Research Navigation.md` from 10,703 bytes to 4,116 bytes by removing repeated wave narration while retaining evidence, authority, full-inventory and legacy-archive routes.
+- Revalidated official Roblox Creator Hub guidance on 27 December: RFY first-session and longer-horizon cohort semantics, per-key DataStore retry ordering/unknown write outcomes, and secure teleport payload boundaries. The market research delta now records these current source semantics.
+- Corrected the Monster in the Mansion comparator status to Unknown/unverified: Roblox's September preview and November preview give conflicting launch timing, and no confirmed public Roblox listing/PlaceId was established in this pass.
+- Screened all 6,000 entries across six 1,000-entry visual/audio banks. Within each modality, three pairwise bank comparisons found zero exact normalized matches and zero pairs with trigram-Jaccard similarity ≥0.80. This is a text-similarity filter only; semantic review remains open and all six banks are retained.
 
 ## First source-to-contract spot findings
 
