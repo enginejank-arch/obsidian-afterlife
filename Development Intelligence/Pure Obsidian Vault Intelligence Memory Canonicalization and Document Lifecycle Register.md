@@ -150,3 +150,12 @@ The 357-file nested mirror remains unchanged and every nested path still has a r
 ## Master organization map integration — 27 December 2026
 
 The current retrieval and organization map is [[Architecture/Pure Obsidian Vault Intelligence Memory and Ruined Season Master Organization Map]]. Use it together with this register: the master map explains how to navigate and apply the rules; this register remains the lifecycle authority. The master map's proposed frontmatter schema is not a mandate for mass metadata rewrites. First measure current metadata by document class, then migrate in validated batches.
+
+
+## Current tree reconciliation update — 27 December 2026
+
+Latest verified complete tree before the Wave 117 governance commits: 1,136 entries / 1,061 blobs; canonical root 704 files / 598 Markdown; nested historical mirror 357 files / 319 Markdown. All 357 mirror paths have same-relative-path root counterparts. Only 3 pairs are byte-identical; 354 have different raw blob hashes.
+
+**Interpretation boundary:** this is a raw-byte comparison, not a semantic divergence finding. Differences may include line endings, BOM, whitespace, metadata or substantive edits. The earlier pair inventory's 123 root-side pairs changed since the 26 December snapshot and 234 unchanged since that snapshot is a different comparison axis from the 354 current raw-different pairs. Keep both measures distinct. The 354 pairs remain pending normalized content comparison and dependency review; preserve the mirror.
+
+Current corpus tracking: [[Architecture/2026-12-27 Markdown Disposition Ledger]], [[Architecture/2026-12-27 Non-Markdown Disposition Ledger]], [[Architecture/2026-12-27 Vault Tracked File Inventory]]. The 917 Markdown ledger currently has 59 bounded reviews; it is not full semantic closure.
