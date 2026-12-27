@@ -10,7 +10,7 @@
 | MapLoader.lua | Server-owned map template loading and cleanup |
 | MapVoteService.lua | Server-authoritative map votes and tie resolution |
 | MatchArrivalService.lua | Admission against durable transfer records and reserved-server identity |
-| MatchBackend.lua | Public transfer facade, reserved-server routing and reconciliation; delegates durable reads/writes to MatchRecordRepository |
+| MatchBackend.lua | Public transfer facade, reserved-server routing and reconciliation; also validates and dispatches durable queue-party transfers to the frozen reserved server |
 | MatchRecordRepository.lua | Private sole DataStore writer for legacy transfer records; same-LobbyId in-process FIFO |
 | MatchCoordinator.lua | Start authorization, transfer orchestration and recovery |
 | MatchRuntimeService.lua | Match start after roster admission and profile readiness; not currently wired into MatchPlaceBootstrap |
