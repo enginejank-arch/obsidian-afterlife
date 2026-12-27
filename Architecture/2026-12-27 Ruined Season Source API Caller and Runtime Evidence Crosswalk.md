@@ -341,7 +341,7 @@ The remaining exact-tuple discrepancies are listed in §3. Do not collapse sourc
 
 Do not wire all modules at once. The minimum safe sequence is:
 
-1. **Owner decisions:** do not reopen OD-001–019, OD-022/023 or OD-060–064. Apply their approved boundaries. Resolve only remaining parameters and interface choices: maximum population/role ratios/additional-controller policy; AllReady readiness policy; map-vote tie/no-vote behavior; exact reward eligibility/amounts; pre-Active abort transition; fallback destination; retry/lease/retention/shutdown budgets and policy versioning.
+1. **Owner decisions:** do not reopen OD-001–024 or OD-060–064. Apply their approved boundaries. Resolve only remaining parameters and interface choices: maximum population/role ratios/additional-controller policy; AllReady readiness policy; map-vote tie/no-vote behavior; exact reward eligibility/amounts; pre-Active abort transition; fallback destination; retry/lease/retention/shutdown budgets and policy versioning.
 2. **Contract normalization:** establish one current signature/status tuple per source module and mark old signatures subordinate. Update WaitingRoomServer callers in the same change as MapVoteService/MatchCoordinator API changes.
 3. **Persistence foundation:** design lease fencing/FIFO/fingerprint/release semantics and MatchBackend repository extraction without changing persistent identifiers until migration approval. Add fault-injection tests before integration.
 4. **MatchPlace dependency graph:** implement approved RewardPolicy/DisconnectPolicy and durable result/return owners; construct consumers before producers. Subscribe MatchRuntimeService and ProfileSessionService before MatchArrivalService starts.
@@ -401,14 +401,14 @@ All 21 runtime Lua/Luau source hashes are recorded.
 
 ## 8. Remaining work and closure criteria
 
-This pass materially advances the source/API/caller crosswalk but does not close the entire project audit.
+This crosswalk now maps 41/41 canonical API IDs to source/caller status and inventories/hashes all 21 tracked runtime Lua/Luau files. It lists the public method surface of 20 implemented modules, enumerates 13 major source/contract tuple or policy mismatches, and records four additional signature-parity checks. The crosswalk is complete as an inventory and major-boundary map; the full line-by-line tuple/caller conformance audit and runtime validation remain open.
 
 Still open:
-- Reconcile all 41 contracts' exact method tuples, status enums, identity keys, revision semantics, retries and supersession markers; the table above is a source-presence and major-boundary crosswalk, not a line-by-line review of every proposed API method.
-- Verify every caller against the latest canonical signature, especially LobbyService/WaitingRoomServer, MapVoteService, MatchCoordinator/MatchBackend, ObjectiveService and PlayerDataService consumers.
-- Complete RoleHistoryStore concurrency and MonetizationService/receipt edge-case audit.
-- Reconcile the source hashes for MonetizationCatalog and MonetizationService.
-- Update the traceability matrix and canonical architecture/contract indexes to point here.
-- Build and execute the required test suite; Studio and playtest evidence is not available in this audit.
+- Finish exact method-tuple, return-shape, status-enum, identity-key, revision, retry and supersession review for every method in the 20 implemented modules, including lower-level methods not listed in the major-mismatch table.
+- Verify every indirect caller/consumer against the latest canonical signatures, especially MatchService/RoleService, MatchResultsRepository/RewardService, MatchBackend/MatchCoordinator/MatchArrivalService and PlayerDataService/MonetizationService.
+- Complete RoleHistoryStore concurrency fault-injection analysis and MonetizationService/receipt edge-case review.
+- Build and execute unit/service/fault-injection tests; no test suite was found in the reviewed source tree.
+- Run Studio two-place and multiplayer tests; Studio/runtime access was not available in this audit.
+- Implement approved architecture changes only after the source crosswalk, owner-selected numeric parameters and test plans are reviewed. No source code was changed in this pass.
 
 No source code, runtime behavior, owner decision or persistent DataStore schema was changed by this crosswalk.
