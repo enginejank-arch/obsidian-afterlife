@@ -427,3 +427,13 @@ Latest source branch status should be refreshed against PR #5 before release; no
 Latest branch head: https://github.com/enginejank-arch/Afterlife/commit/d80d3344b214c071e60790317c44502246df877d. Branch compares 71 commits ahead of main, 0 behind; draft PR #5 reports mergeable=true. The current source includes a client item-detail/preview surface with server-filtered preview metadata, plus server-authoritative pass purchase refresh after `GetPassOwnershipAsync().Owned`. Roblox documents `OpenShop` as requiring `PromptExternalPurchase`; current LocalScript is unsandboxed. No sandbox capability configuration is currently needed, but any future sandboxing change must explicitly grant and verify this capability.
 
 No final preview assets or live products exist. Commerce remains disabled. No runtime, Studio, sandbox-purchase or automated test evidence exists.
+
+
+### Durable global matchmaking queue — implementation wave 2
+
+| Component | Source | Current evidence | Remaining blockers |
+|---|---|---|---|
+| Durable queue/reservation repository | `MatchmakingQueueRepository.lua`; `MatchmakingQueueRepositoryTest.server.lua` | DataStore-backed ticket enqueue/cancel, user de-duplication, fenced worker leases, atomic frozen-roster reservation, exactly-one-Threat plus Survivor role validation, per-source-server outbox, source-server attempt acknowledgement and guarded rollback. Synced to derived runtime branch. | Queue worker and polling; MessagingService wake-up/subscriber; source-server teleport handoff; shared reserved destination and MatchBackend/MatchCoordinator integration; role data in durable transfer record and arrival validation; restart/unknown-transfer recovery; queue/party/UI integration; reservation/outbox retention and scale design. |
+| Verification | Rojo test project includes repository contract test | Test cases authored for ticket idempotency, duplicate-user rejection, worker fencing, 12-player freeze, outbox creation, acknowledgement and whole-party rollback. | Test harness not executed; no Luau parser/analyzer, Roblox Studio, live DataStore, MessagingService, multi-server teleport or crash-recovery evidence. |
+
+**Status:** partial source implementation only. Do not mark global matchmaking or cross-server transfer complete. The repository's 128-ticket / 32-reservation / 64-outbox per-queue bounds are fail-closed implementation guardrails, not final production capacity or retention policy.
