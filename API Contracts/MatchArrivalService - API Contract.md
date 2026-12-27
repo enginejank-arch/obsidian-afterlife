@@ -1,4 +1,4 @@
-AFTERLIFE — MatchArrivalService API Contract
+Ruined Season — MatchArrivalService API Contract
 
 Module: MatchArrivalService.lua
 System: MatchPlace admission and transfer validation
