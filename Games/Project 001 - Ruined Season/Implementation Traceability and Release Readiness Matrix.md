@@ -328,3 +328,10 @@ Latest source head at this update: https://github.com/enginejank-arch/Afterlife/
 **Not complete:** physical map assets/templates; Rookery Fairgrounds, Ashglass Foundry and Cinderline Ridge manifests; versioned manifest compiler; Disaster Controller interface without a physical monster spawn; unique threat abilities and server authority; objective world adapters; MatchPlace composition and upstream P0 profile/results/return work; 1v1 gameplay validation; runtime/Studio verification. Existing MapLoader still expects a physical `ThreatSpawn` BasePart for every map, so this increment does not make Disaster maps loadable. All five catalog entries remain `RuntimeReady = false`.
 
 No Luau parser, automated test suite, Roblox Studio session, live server, playtest, publish or deployment was performed. This is an incremental source change under draft review, not a completed map implementation.
+
+
+### Catalog and pass-entitlement implementation follow-up
+
+The source catalog now contains 18 stable internal Draft CosmeticIds aligned to the proposed assortment (3 Survivor outfits, 5 Threat variants, 4 emotes, 6 profile banners). All are `Status = Draft`, have no platform product IDs and are omitted from player snapshots. `CommerceEnabled=false` remains a hard gate.
+
+ShopService now maps a cosmetic to a permanent pass only when the server GamePassCatalog entry names the exact same CosmeticId. It derives ownership through `GetPassOwnershipAsync().Owned`; temporary `Active` trial access is never treated as owned. A profile equip mutation may accept a verified external entitlement only after this server-side check. No live pass or product is configured.
