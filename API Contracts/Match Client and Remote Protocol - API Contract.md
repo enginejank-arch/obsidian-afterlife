@@ -1,4 +1,4 @@
-# AFTERLIFE Match Client and Remote Protocol — API Contract
+# Ruined Season Match Client and Remote Protocol — API Contract
 
 **Date:** 2026-12-26 | **Status:** Proposed; no client source/remotes exist.
 
