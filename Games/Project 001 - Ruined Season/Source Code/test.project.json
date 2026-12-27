@@ -1,0 +1,21 @@
+{
+  "name": "RuinedSeason-Matchmaking-Tests",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "RuinedSeasonServices": {
+        "$path": "src/server/Services"
+      },
+      "Tests": {
+        "$className": "Folder",
+        "MatchmakingQueueRepositoryV2Test": {
+          "$path": "tests/MatchmakingQueueRepositoryV2Test.server.lua"
+        },
+        "MatchmakingPolicyTest": {
+          "$path": "tests/MatchmakingPolicyTest.server.lua"
+        }
+      }
+    }
+  }
+}
