@@ -905,3 +905,8 @@ The 19 top-level documents are not the complete 564-file canonical-root Markdown
 ## Wave 38 — mixed-scope art library rename deferral reaffirmed
 
 The Naming and Terminology Migration Register explicitly classifies `Art/AFTERLIFE Shared Material Surface and Damage-State Library.md` as mixed-scope: reusable material standards plus Ruined Season-specific map palettes. A temporary whole-document move was reverted after rechecking that authority. The original file content, title and path are restored; the temporary Ruined Season path was removed; all nine current references were restored to the deferred path. No ownership classification or project-wide art-standard promotion was made. Keep this item deferred until the owner chooses whether to split reusable standards from project-specific palettes.
+
+
+## Wave 39 — terminology migration follow-through — 27 December 2026
+
+Twenty-nine canonical API contract titles and 12 current Project 001 architecture/design/research titles were normalized to Ruined Season. RoleHistoryStore had already been retitled. Current project wording and HUD links were corrected; the map-manifest two-map concept is now explicitly a proposal. Compatibility stubs, historical repository provenance and AFTERLIFE DataStore keys remain preserved. The mixed-scope material library remains deferred. No runtime code or gameplay policy changed.
