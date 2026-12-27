@@ -1,36 +1,43 @@
 # Vault Organization Continuation — Current Main Snapshot
 
 **Review date:** 2026-12-27  
-**Reviewed ref:** `main` at `80a89c442ed4388393fc2581dc061ed638c38396`  
+**Reviewed ref:** `main` at `acc3893fe0bcb79932a5d26229e7aceea81d2b31`  
 **Status:** Repository-backed organization advanced; full live-vault certification remains blocked.  
 **Authority:** owner-designated root-level vault representation. The nested `obsidian-afterlife/` tree remains a preserved historical mirror.
 
 ## Executive result
 
-The current tracked tree was re-read from the recursive Git tree API. It is complete (`truncated=false`) and contains **1,123 entries / 1,048 blobs**. The canonical root has **691 files**, including **587 Markdown**, 38 Lua, 19 Luau, 3 JSON and 38 SVG files. The preserved nested mirror has **357 files**, including 319 Markdown files. The root has 47 directory entries. A direct-folder scan found 40 directories containing direct Markdown; all 40 have a direct README/index document.
+The current tracked tree was re-read from the recursive Git tree API at `acc3893fe0bcb79932a5d26229e7aceea81d2b31`. It is complete (`truncated=false`) and contains **1,145 entries / 1,069 blobs**. The canonical root has **712 files**, including **605 Markdown**, 38 Lua, 19 Luau, 3 JSON, 3 CSV, 6 YAML and 38 SVG files. The preserved nested mirror has **357 files**, including 319 Markdown files. The root has 50 directory entries (15 immediate child directories). There are 43 directories containing direct Markdown; 42 have a direct README/index document, with `Art/Archive` the one remaining exception. All 357 nested mirror paths have root counterparts; blob comparison is 3 identical / 354 different.
 
-This is a refreshed inventory, not a full semantic or live-Obsidian certification. The previous closure audit's 576-Markdown/674-root-file snapshot is now stale and must not be quoted as current.
+This is a refreshed tracked-vault inventory, not a claim that every file's semantic content or every link/anchor has been reviewed. GitHub main is the direct tracked representation of the Obsidian vault as owner-confirmed. The nested `obsidian-afterlife/` directory remains a non-authoritative historical mirror.
 
-## Current inventory
+## Current inventory — verified at `acc3893fe0bcb79932a5d26229e7aceea81d2b31`
 
 | Measure | Current verified value |
 |---|---:|
-| Recursive tree entries | 1,123 |
+| Recursive tree entries | 1,145 |
 | Tree complete | Yes (`truncated=false`) |
-| All blobs/files | 1,048 |
-| Canonical root files | 691 |
+| All blobs/files | 1,069 |
+| Canonical root files | 712 |
 | Nested historical mirror files | 357 |
-| Canonical-root Markdown | 587 |
+| Canonical-root Markdown | 605 |
 | Nested-mirror Markdown | 319 |
 | Canonical-root Lua | 38 |
 | Canonical-root Luau | 19 |
 | Canonical-root JSON | 3 |
+| Canonical-root CSV | 3 |
+| Canonical-root YAML | 6 |
 | Canonical-root SVG | 38 |
-| Root directory entries | 47 |
-| Directories with direct Markdown | 40 |
-| Such directories with a direct README/index | 40/40 |
+| Root directory entries | 50 |
+| Immediate child directories | 15 |
+| Directories with direct Markdown | 43 |
+| Such directories with a direct README/index | 42/43 (Art/Archive is outstanding) |
+| Nested mirror counterparts | 357/357 present |
+| Raw blob comparison | 3 identical / 354 different / 0 missing |
+| Ruined Season Project 001 tracked files | 101 |
+| Project 001 runtime Lua/Luau files | 21 |
 
-The inventory is based on tracked paths and extensions. It does not imply that every file has been semantically reviewed or that all attachments/local-only files are tracked.
+The inventory is based on tracked paths, extensions and blob SHAs. It does not imply that every document's semantics, every wiki link/anchor/embed or every runtime behavior has been validated.
 
 ## Organization decisions retained
 
@@ -105,3 +112,14 @@ The current owner-decision register was also re-read: **OD-063 and OD-064 are Ap
 The ten principal new/updated documents were fetched at the post-expansion main snapshot and checked for internal wiki-link targets. The new future-game blueprint, match-experience proposal, organization continuation, Vault Home, Development Intelligence index, Portfolio Dashboard, Project 001 design index, Project 001 specification index, organization closure audit and SharedCatalog were all present. The checked Markdown documents had no unresolved internal wiki-link targets under the lightweight path check. This is not a substitute for a whole-corpus parser pass, heading/block anchor validation, embed/attachment checks or semantic review.
 
 **Latest write:** this addendum itself is a repository documentation update. Re-fetch the branch head for the final commit identifier; the snapshot values above describe the tree before this addendum and are not a claim that the live Obsidian application was inspected.
+
+
+## Current OD-060–OD-062 and P0 contract status — 27 December 2026
+
+- The current owner register is **0 Pending / 64 Approved / 0 Rejected**. Earlier approval counts in older waves are historical snapshots.
+- OD-060 approves the two-player 1 Survivor + 1 human-controlled Threat Controller start floor and scale-up beyond it; exact maximum, role ratio, additional-controller policy and curve remain TBD.
+- OD-061 establishes [[Art/Ruined Season Art Direction Bible]] as governing authority; OD-062 separates [[Shared Systems/Material Surface and Damage-State Standards]] from [[Art/Ruined Season Material Palette and Damage-State Mapping]].
+- P0-A, P0-B, P0-D, P0-E and P0-K now carry owner-decision reconciliation addenda. Their related API contracts carry OD policy crosswalks; exact tuple/source alignment and numeric operational values remain open.
+- No runtime source was changed and no tests, Studio execution, multiplayer verification, publishing or deployment were performed.
+
+Migration record: [[Architecture/2026-12-27 Ruined Season OD-060-OD-062 Vault Migration Report]].
