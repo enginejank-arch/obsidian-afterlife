@@ -494,6 +494,7 @@ The compiler requires a complete manifest, RuntimeReady=true and all ten non-emp
 | Five server-authored map greybox templates | `src/server/Services/MapGreyboxFactory.lua`; MapLoader provisioning | Source implemented; generated geometry not Studio-executed | Static source inspection only |
 | Map-specific greybox landmarks | MapGreyboxFactory five map identity geometry profiles | Provisional blockout only; not approved production art or navigation | Not run |
 | Embodied hunter ability lifecycle | `ThreatAbilityService.lua` | Controller ownership, map allowlist, live-phase validator, energy/cooldown/recovery and effect-owner interface implemented; effect owner and MatchPlace wiring absent | Static source inspection only |
+| Three provisional embodied monster rigs | `ThreatRigFactory.lua` and `ThreatCharacterService.lua` | Source implemented; generated R6 blockout rigs and spawn adapter not Studio-verified or MatchPlace-wired | Static source inspection only |
 | Disaster hazard controller lifecycle | `MapHazardService.lua` | Controller ownership, map/region allowlist, forecast, pressure/cooldown/expiry state implemented; physical world effects and MatchPlace wiring absent | Static source inspection only |
 | Runtime-ready map loading | MapLoader retains MapManifestCompiler fail-closed gate | Not runtime-ready; unresolved pins and manifest completeness remain blockers | Not run |
 | Complete 1v1 match for all five pairings | MatchPlace composition, trusted interactions, per-player escape and result lifecycle | Outstanding | Not run |
@@ -502,3 +503,13 @@ The compiler requires a complete manifest, RuntimeReady=true and all ten non-emp
 **Branch:** `feature/five-map-gameplay-runtime-wave-01`  
 **Base:** `feature/ruined-season-five-map-runtime-foundation-rebased` (draft PR #99).  
 **Status:** Draft source increment; no map is marked RuntimeReady. No Luau parser/type checker, automated test, Roblox Studio, live server, multiplayer playtest, publish or deployment was run. See [[Architecture/Ruined Season Five-Map Gameplay Runtime Wave 01]] for the full scope and next-wave dependencies.
+
+
+### Embodied threat rigs — wave 01 follow-up
+
+| Requirement | Source evidence | Status | Verification |
+|---|---|---|---|
+| Warden, Bellman and Breaker rig templates | `src/server/Services/ThreatRigFactory.lua` | Provisional R6 greybox generation; no approved production meshes/animations | Not run |
+| Match-bound physical threat spawn | `src/server/Services/ThreatCharacterService.lua` | Exact role assignment, map mode, live phase and version checks; assigns Player.Character and server network ownership; not wired into MatchPlace | Static inspection only |
+
+The rig factory is a blockout mechanism, not a final art deliverable. Camera/input, Humanoid behavior, animation, collision, respawn suppression, disconnect and Studio multiplayer behavior remain unverified.
