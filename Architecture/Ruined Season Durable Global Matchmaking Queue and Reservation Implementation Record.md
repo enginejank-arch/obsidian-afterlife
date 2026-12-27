@@ -65,13 +65,12 @@
 ## Files changed in this wave
 
 Runtime:
-- `src/server/Services/MatchmakingQueueRepository.lua`
 - `src/server/Services/MatchmakingQueueWorker.lua`
 - `src/server/Services/MatchmakingQueueAdmissionService.lua`
 - `src/server/Services/MatchmakingQueueDispatchService.lua`
-- `src/server/Services/MatchmakingQueueRepository.lua`
 - `src/server/Services/MatchArrivalService.lua`
-- `src/server/Services/RoleService.lua`
+- `src/server/Services/MatchService.lua`
+- `src/server/Services/RoleService.lua` (frozen-role validation/application)
 - `src/server/Services/LobbyService.lua`
 - `src/server/Services/WaitingRoomServer.lua`
 - `src/server/Services/MultiplayerConfig.lua`
@@ -82,6 +81,9 @@ Tests/build:
 - `tests/MatchmakingQueueRepositoryTest.server.lua`
 - `tests/MatchmakingQueueWorkerTest.server.lua`
 - `tests/MatchmakingQueueDispatchServiceTest.server.lua`
+- `tests/RoleServiceFrozenAssignmentsTest.server.lua`
+- `tests/MatchArrivalRecordAdapterTest.server.lua`
+- `tests/run-contract-tests.luau`
 - `test.project.json`
 - `.github/workflows/ruined-season-matchmaking.yml`
 
