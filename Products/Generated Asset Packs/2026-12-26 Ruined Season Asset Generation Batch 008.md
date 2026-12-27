@@ -139,4 +139,4 @@ Create reusable presentation building blocks that improve consistency without ad
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 006]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 007]]
 - [[Products/Ruined Season Visual and Audio Product Specifications]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
