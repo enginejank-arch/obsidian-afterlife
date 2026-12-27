@@ -339,6 +339,8 @@ AFTERLIFE — Multiplayer Foundation
 
 **Status:** Proposed; owner approval pending.
 
+**Owner-decision boundary:** The 8–12 player bounds, preferred 10-player size and exactly-one-threat rule below are proposed/source-aligned assumptions only. They are not approved Ruined Season requirements. OD-060 leaves match size, participant/team structure, role distribution and player-controlled threat count Pending.
+
 Current source includes ReadinessPolicy="AllReady" and ReadinessPolicyStatus="Provisional", zero LobbyPlaceId/MatchPlaceId sentinels, provisional MatchTimings, RewardRecovery, TransferRecovery and RateLimits. Config.Validate rejects zero/equal PlaceIds and invalid ranges. These values are committed source configuration but are not production-approved policy.
 
 The contract and dashboard must distinguish:
