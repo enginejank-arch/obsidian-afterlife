@@ -96,3 +96,8 @@ A fresh static read of the current tracked Lua source confirms that the approved
 | `ObjectiveService.lua` | Map validation accepts only ForgottenValley/HollowForest (line 119) | Three approved maps cannot initialize objectives |
 
 **Release effect:** G2 remains incomplete. OD-064's 1v1 floor and OD-063's five-map scope are approved design requirements, not runtime capabilities. The required change is a coordinated admission/config/map-registry/objective integration across the full lobby → transfer → MatchPlace path. Changing MIN_PLAYERS alone is insufficient. No source was modified, no tests were run and no implementation authorization is inferred.
+
+
+## Runtime source audit — 27 December 2026
+
+The complete bounded static review of all 21 runtime Lua/Luau modules is recorded in [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]]. It confirms the OD-064 1+1 admission blocker, OD-063 two-map runtime allowlists, incomplete MatchPlace gameplay composition, profile lease fencing gaps and incomplete durable result/reward/return pipeline. Monetization receipt code exists but product catalog is empty. G2 remains incomplete; G9 remains blocked. No source or tests changed.
