@@ -72,13 +72,12 @@ function Admission:CancelLobby(player: any)
 	local snapshot, reason = self._lobbies:GetSnapshot(lobbyId)
 	if snapshot == nil then return false, nil, reason end
 	if snapshot.HostUserId ~= player.UserId then return false, nil, "NotHost" end
-	if snapshot.State ~= "Locked" or typeof(snapshot.StartToken) ~= "string" then
-		return false, nil, "MatchmakingPending"
-	end
-	local ticketId = "T_" .. normalizedToken(snapshot.StartToken)
+	local startToken, revision, state = self._lobbies:GetStartToken(lobbyId)
+	if state ~= "Locked" or typeof(startToken) ~= "string" then return false, nil, "MatchmakingPending" end
+	local ticketId = "T_" .. normalizedToken(startToken)
 	local removed, cancelReason = self._repository:CancelTicket(snapshot.MapId, ticketId)
 	if not removed then return false, nil, if cancelReason == "TicketNotQueued" then "MatchmakingPending" else cancelReason end
-	local cancelled, updated, lobbyReason = self._lobbies:CancelStart(player, snapshot.Revision)
+	local cancelled, updated, lobbyReason = self._lobbies:CancelStart(player, revision)
 	if not cancelled then return false, updated, lobbyReason or "MatchmakingPending" end
 	return true, updated, nil
 end
