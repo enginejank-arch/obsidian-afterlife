@@ -149,7 +149,6 @@ function Repository:EnqueueParty(queueId: string, ticket: any)
 		TicketId = ticket.TicketId,
 		PartyId = ticket.PartyId,
 		SourceServerId = ticket.SourceServerId,
-		SourceServerId = ticket.SourceServerId,
 		PartyRevision = ticket.PartyRevision,
 		StartToken = ticket.StartToken,
 		EnqueuedAt = now,
@@ -176,14 +175,30 @@ function Repository:EnqueueParty(queueId: string, ticket: any)
 				allowed = existing.PartyId == proposed.PartyId
 					and existing.PartyRevision == proposed.PartyRevision
 					and existing.SourceServerId == proposed.SourceServerId
+					and existing.StartToken == proposed.StartToken
 					and sameMembers
 				return state
 			end
 		end
-		for _, reservation in pairs(state.Reservations) do
-			for _, selectedId in ipairs(reservation.SelectedTicketIds or {}) do
-				if selectedId == proposed.TicketId then
+		for reservationId, reservation in pairs(state.Reservations) do
+			for _, savedTicket in ipairs(reservation.SelectedTickets or {}) do
+				if savedTicket.TicketId == proposed.TicketId then
+					local sameMembers = #savedTicket.Members == #proposed.Members
+					if sameMembers then
+						for index, member in ipairs(savedTicket.Members) do
+							if member.UserId ~= proposed.Members[index].UserId or member.JoinedAt ~= proposed.Members[index].JoinedAt then
+								sameMembers = false
+								break
+							end
+						end
+					end
 					allowed = reservation.State ~= "Released" and reservation.State ~= "Completed"
+						and savedTicket.PartyId == proposed.PartyId
+						and savedTicket.PartyRevision == proposed.PartyRevision
+						and savedTicket.SourceServerId == proposed.SourceServerId
+						and savedTicket.StartToken == proposed.StartToken
+						and sameMembers
+					if allowed then alreadyReservedId = reservationId end
 					return state
 				end
 			end
