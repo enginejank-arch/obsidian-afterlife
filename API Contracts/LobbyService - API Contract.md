@@ -317,7 +317,7 @@ Requirements:
 - Caller is the current host.
 - Lobby is Open.
 - At least 2 eligible connected players are present, forming one Survivor + one human-controlled Threat Controller.
-- Player count does not exceed configured capacity or the current provisional technical ceiling of 12; the final maximum remains TBD.
+- Social lobby membership does not exceed its configured 1–24 capacity. Match start separately enforces the provisional 12-player match maximum.
 - All required readiness conditions are satisfied.
 - The roster is validated and frozen.
 - A new revision is committed.
@@ -534,7 +534,7 @@ Test at minimum:
 - Empty Open lobby closure.
 - Empty Transferring lobby preservation.
 - Minimum 2-player (1 Survivor + 1 human Threat Controller) start floor.
-- Maximum 12-player enforcement.
+- Maximum 12-player enforcement applies only to match admission/reservation, not social lobby membership.
 - Concurrent start rejection.
 - Secret token isolation.
 - Stale cancellation rejection.
