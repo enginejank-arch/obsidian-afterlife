@@ -421,3 +421,8 @@ SA-076 records that the only tracked approved Art Direction Bible is historical 
 
 
 Wave 26 art-authority follow-through: 25 current-facing Art/UI/Research/API/Product/Asset documents (including the Art index) now identify the AFTERLIFE v1.0 Bible as historical reference only. The remaining 61 search hits include preserved legacy/mirror history and search-index matches; current-root review found one additional current-facing asset pack (3D Environment Landmark Batch 005), which has now been corrected. No Ruined Season visual identity was approved.
+
+
+## Wave 27 — targeted authority and UI navigation validation — 27 December 2026
+
+Seven current authority documents passed 96/96 exact wiki-link path checks; seven architecture/project/research/product/client indexes passed 208/208; seven Art/UI/API/research documents passed 51/51 with exact or unique-basename resolution. Three stale HUD/UI links to old dashboard/knowledge-map names were corrected to the canonical Portfolio Dashboard and Portfolio Knowledge Map. Full-vault links, anchors, Markdown links, external URLs, embeds and attachments remain unverified.
