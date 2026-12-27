@@ -118,6 +118,8 @@ function MatchmakingPolicy.BuildRoster(tickets: {any}, queueStartedAt: number, n
 		if #roster == config.MaximumPlayers then break end
 	end
 
+	for index, entry in ipairs(roster) do entry.JoinOrder = index end
+
 	local elapsed = now - queueStartedAt
 	local windowExpired = elapsed >= config.MatchmakingFillSeconds
 	local full = #roster == config.MaximumPlayers
