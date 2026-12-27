@@ -1586,3 +1586,13 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Updated [[Architecture/README - Architecture]] to link all seven governance records and the compatibility index.
 - All former AFTERLIFE stubs remain intact; no current specification was deleted, renamed or overwritten.
 - This closes Architecture folder-level index coverage for the current tree. It does not certify full semantic review or all links/anchors/embeds in every architecture document.
+
+
+## Wave 52 — API Contracts index and legacy-path inventory closure — 27 December 2026
+
+- Reconciled all **48 Markdown documents** in `API Contracts/` against its canonical README.
+- The folder contains 41 canonical contract/addendum documents, five compatibility stubs, the README and the canonical inventory/reconciliation ledger.
+- Created [[API Contracts/Legacy Compatibility Index]] for the former AFTERLIFE inventory path and four double-period contract paths.
+- Updated [[API Contracts/README - API Contracts]] to expose the compatibility index.
+- All five stubs remain preserved and route to canonical destinations; no contract content or API behavior was changed.
+- This closes folder-level index coverage for API Contracts. The 41-document wiki-link path scan (57 links) remains valid; full method/caller/source/runtime crosswalk is a separate engineering gate.
