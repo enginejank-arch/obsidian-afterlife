@@ -1061,3 +1061,14 @@ The full review remains open. The GitHub-backed tracked tree does not expose loc
 New operating standard, product research synthesis, Project 001 experience expansion proposal, future-game concept seeds, and purposeful legacy triage are linked from [[Development Intelligence/README - Development Intelligence]]. The new work distinguishes evidence, hypotheses, owner decisions, implementation and runtime proof. Five-map identity and 1+1 constraints are carried forward; no new owner approvals or source changes were made.
 
 Next high-value work: compare overlapping research authority/source sets (audio/visual, competitor, retention, animation), then build the complete file disposition ledger. Do not delete the 1,000-item idea inventories or dated source archives by title/volume alone; they remain candidate/evidence pools until their unique value and dependencies are checked.
+
+
+## Wave 108 — mirror divergence and research authority reconciliation (27 December 2026)
+
+Fresh complete recursive tree at `main` `306508a837197ebb105485cc2e00752712c14087`: 1,132 entries / 1,057 blobs; canonical root 700 files (596 Markdown); nested historical mirror 357 files (319 Markdown). All 42 canonical-root directories containing Markdown have a direct README/index. This is structural presence, not child-list completeness.
+
+Path/hash comparison: all 357 mirror files have a same-relative-path canonical-root counterpart; only 3 pairs have identical blob hashes and 354 differ. No mirror-only paths were found. This confirms a historically divergent mirror, not an identical backup. Preserve it; semantic and dependency review is required before any retirement. See [[Development Intelligence/Research Authority Reconciliation - First Deep Comparison 2026-12-27]].
+
+Bounded content comparisons completed: audio/visual AFTERLIFE-named index files are compatibility stubs pointing to substantive Ruined Season priority indexes; retention atlas, public evidence ledger, cohort data pack, earlier portfolio instrumentation and event dictionary have distinct responsibilities; competitor Top 50 database and ten historical audit batches are not interchangeable; animation idea library, storyboard deck, signature catalog, wave briefs and asset registry are complementary production stages. No deletions or owner decisions resulted.
+
+**Remaining:** full file-by-file dispositions (596 root + 319 mirror Markdown), full links/anchors/embeds/attachments scan, index-child coverage, metadata/YAML and duplicate-ID audit, entry-level ideation-bank comparison, competitor row/source reconciliation, retention schema-to-contract crosswalk, animation requirement-to-asset/runtime traceability, and live Obsidian export/state verification.
