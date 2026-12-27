@@ -65,7 +65,7 @@ This is a **document-level organization pass**, not a paragraph-by-paragraph fac
 | R-015 | [[Research/2019-2026 Roblox YouTube TikTok Trend Intelligence]] | Dated market research / synthesis / dataset | Retain with date, source provenance and scope; historical snapshots remain for comparison. |
 | R-016 | [[Research/2026 Research Expansion - Visual, Audio, Creator and Retention Signals]] | Retention / measurement specification | Retain as measurement design or dated evidence; no AFTERLIFE telemetry/results are established. |
 | R-017 | [[Research/2026 Year-End Platform Trend and Retention Update]] | Retention / measurement specification | Retain as measurement design or dated evidence; no AFTERLIFE telemetry/results are established. |
-| R-018 | [[Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]] | Animation / visual production design | Retain as proposal, brief, standard or storyboard; not proof of authored/imported/runtime asset. |
+| R-018 | [[Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]] | Legacy path / compatibility alias | The canonical Ruined Season production record is now [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]. The old Research path is a compatibility stub; no animation asset is thereby authored, uploaded, approved or runtime-integrated. |
 | R-019 | [[Research/2026-12-26 AFTERLIFE Animation Clip-Family Variants and Blend Compatibility Guide]] | Animation / visual production design | Retain as proposal, brief, standard or storyboard; not proof of authored/imported/runtime asset. |
 | R-020 | [[Research/2026-12-26 AFTERLIFE Animation Contact Choreography Atlas]] | Animation / visual production design | Retain as proposal, brief, standard or storyboard; not proof of authored/imported/runtime asset. |
 | R-021 | [[Research/2026-12-26 AFTERLIFE Animation Failure-State and Interruption Atlas]] | Animation / visual production design | Retain as proposal, brief, standard or storyboard; not proof of authored/imported/runtime asset. |
@@ -214,3 +214,8 @@ At vault root tree head `a29c5db0b5eed3d95713726992164915e075fe91`, the Research
 The Research folder now contains 98 Markdown paths: 97 substantive research records plus the legacy filename compatibility stub for R-059. The R-059 alias is retained for backlinks and should not be double-counted as a separate research synthesis. Re-run this comparison after every new note or path migration.
 
 | R-097 | [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]] | Dated market research / synthesis / dataset | Current-facing rename of the legacy R-059 synthesis; preserve its historical source window and limits. Former path R-059 is a compatibility stub. SA-039 corrected the identity/navigation mismatch. |
+
+
+## Production-domain relocation note — 2026-12-26
+
+R-018's former Research path now points to the canonical Ruined Season animation production standard at [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]. Its new RS_ clip-key prefix is explicitly a proposal, not an approved naming decision or minted asset namespace. This record remains in the Research corpus ledger solely to preserve the historical path and classification.
