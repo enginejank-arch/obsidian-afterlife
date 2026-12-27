@@ -256,3 +256,8 @@ ShutdownCoordinator freezes new aggregate mutations, preserves result/plan/ledge
 - [ ] Verification separately authorized.
 
 No implementation or tests were performed.
+
+
+## Owner approval reconciliation — OD-013–OD-017 — 27 December 2026
+
+OD-013–OD-017 approve the repository's ownership model: one per-MatchId aggregate owns immutable Result, immutable RewardPlan, GrantDeliveryLedger and per-player ReturnLedger; initial lobby-to-match transfer remains separate; return processing begins after the result, complete plan and return obligations are durable and does not wait for all grants to apply; return transport/orchestration is a distinct boundary; original valid/authorized lobby is preferred and public-lobby fallback is never silent; and each participant's return progresses independently without silent party merging. Exact schema/key version, eligibility snapshot, fallback destination, retry/grace values and API tuples still require reconciliation or parameter selection.
