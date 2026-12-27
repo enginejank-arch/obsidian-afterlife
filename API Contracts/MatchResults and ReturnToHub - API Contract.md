@@ -177,7 +177,8 @@ No tests, Studio execution or deployment are authorized or performed.
 - [x] Per-player partial-return state proposed.
 - [x] Privacy and recovery requirements documented.
 - [x] MatchRecordRepository boundary limited to initial transfer; MatchResultsRepository result/reward/return aggregate specified.
-- [ ] Owner approval of MatchResultsRepository aggregate ownership and return policy.
+- [x] Single MatchResultsRepository aggregate ownership and high-level per-player return policy approved under OD-013–017.
+- [ ] Exact schema/key, participant snapshot, fallback destination and numeric retry/retention values.
 - [ ] MatchBackend return API and LobbyService continuity reconciled.
 - [ ] Owner policies for partial return and party continuity approved.
 - [ ] Implementation and verification authorized.
@@ -196,7 +197,7 @@ Recommended order: terminal outcome → immutable result finalized/persisted →
 
 QueuedDurably is not equivalent to Applied. A participant-facing summary must distinguish an owed/pending grant from a profile balance update. Return may proceed only when result and reward obligations are durably recoverable under the approved policy. A disconnected player is not dropped from the result roster or grant obligation. See [[Disconnected Reward Outbox and Profile Reconciliation Design]].
 
-MatchResultsService and ReturnToHubCoordinator remain proposed modules; RewardOutboxRepository is retained only as a future non-authoritative materialization alternative. No source implementation or verification occurred. Owner approval remains required for partial return, fallback destination, retention and shutdown policies.
+MatchResultsService and ReturnToHubCoordinator remain proposed modules; RewardOutboxRepository is retained only as a future non-authoritative materialization alternative. No source implementation or verification occurred. OD-015–017 approve independent per-player return, original valid/authorized lobby preference, explicit fallback only, no silent public-lobby transfer and no silent party merge. Exact fallback destination and numeric retry/retention values remain unspecified; OD-018/019 separately approve one ShutdownCoordinator and bounded drain.
 
 
 ---
@@ -257,7 +258,7 @@ Recommendation: return may begin once result, reward plan and return obligations
 
 ## Unified result aggregate ownership addendum — proposed revision 1.4
 
-**Status:** Proposed; owner approval pending.
+**Status:** Aggregate ownership and high-level return policy approved under OD-013–017; exact method tuple, schema and numeric parameters remain open.
 
 MatchResultsRepository is the sole durable owner of one per-MatchId aggregate containing immutable Result, immutable RewardPlan, mutable GrantDeliveryLedger and mutable ReturnLedger. MatchResultsService, RewardService and ReturnToHubCoordinator are orchestrators and do not create competing durable stores for the same facts.
 
@@ -274,7 +275,7 @@ See [[../API Contracts/MatchResultsRepository - API Contract]] and [[../Architec
 
 ## Exact finalization and return transport tuple addendum — proposed revision 1.5
 
-**Status:** Proposed; owner approval pending.
+**Status:** Aggregate ownership and high-level return policy approved under OD-013–017; exact method tuple, schema and numeric parameters remain open.
 
 MatchResultsService.FinalizeResult(candidate, rewardDefinitionVersion) returns Finalized/AlreadyFinalized/Pending/Conflict/Invalid/Unavailable with aggregate snapshot and reason. It uses RewardPolicy as a pure versioned calculation dependency and commits Result + RewardPlan atomically through MatchResultsRepository.
 
