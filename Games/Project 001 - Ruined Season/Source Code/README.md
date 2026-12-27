@@ -83,7 +83,7 @@ This is only the first source foundation increment. It does not create map geome
 
 ## OD-065/066 source implementation tranche — 27 December 2026
 
-The canonical vault source branch `codex/rs-od065-canonical-source-sync-v2` now contains the synchronized source implementation tranche corresponding to [Afterlife source PR #9](https://github.com/enginejank-arch/Afterlife/pull/9), stacked on the current shop-area integration branch.
+The canonical vault source branch `codex/rs-od065-canonical-source-sync-v2` now contains the synchronized source implementation tranche corresponding to [Afterlife source PR #10](https://github.com/enginejank-arch/Afterlife/pull/10), stacked on the current shop-area integration branch.
 
 - The five V1 MapIds now share `MapCatalog`; all entries explicitly remain `RuntimeReady=false`. The post-V1 expansion candidates remain excluded.
 - Social Waiting Room capacity is 1–24, separate from 2–12 match capacity and the 30-second matchmaking fill policy.
@@ -103,7 +103,7 @@ The current source snapshot now includes the Outfitter & Exchange implementation
 - `PurchaseFingerprint.lua` — receipt idempotency fingerprint helper.
 - `MonetizationService.lua`, `MonetizationCatalog.lua`, `PlayerDataService.lua` — synchronized current purchase/receipt/profile source.
 
-The LobbyPlace project mapping now includes the production ShopController. The WaitingRoomBootstrap retains shop and shop-area startup ordering while also injecting source PlaceId/JobId for queue snapshots.
+The LobbyPlace project mapping now includes the production ShopController. The WaitingRoomBootstrap retains shop and shop-area startup ordering while also injecting source PlaceId/JobId for queue snapshots. The LobbyPlace project mapping preserves the ShopController client and ShopPreviewAssets while using RuinedSeason identifiers.
 
 Commerce remains disabled with no approved live product/pass IDs or grants. No Studio purchase, ownership, receipt or multiplayer test is claimed. See the Shop Implementation Status and Junction Shop Area Implementation Status records in the source repository.
 
