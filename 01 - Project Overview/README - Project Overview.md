@@ -1,10 +1,10 @@
 # Project Overview — Project 001 Index
 
-This folder is the legacy Project 001 overview entry point. The canonical portfolio is [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]].
+This folder is the Project 001 overview entry point. The canonical portfolio is [[Development Intelligence/README - Development Intelligence]] and [[AFTERLIFE - Portfolio Charter and Multi-Game Operating Model]].
 
 ## Current navigation
-- [[Games/Project 001 - AFTERLIFE/README - Project 001]]
-- [[Games/Project 001 - AFTERLIFE/Project 001 - Current Specification Index]]
+- [[Games/Project 001 - Ruined Season/README - Project 001]]
+- [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
 - [[AFTERLIFE - Project Dashboard]]
 - [[AFTERLIFE - Unified Knowledge Map]]
 - [[Games/Project 001 - AFTERLIFE/Legacy/README - Legacy Source Documents]]
