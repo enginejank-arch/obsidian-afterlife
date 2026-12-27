@@ -1506,3 +1506,7 @@ Eight portfolio indexes passed 317/317 exact wiki-link path checks; eight Projec
 
 ### Wave 29 — research authority navigation validation — 27 December 2026
 Eight current research authority/navigation documents passed 149 wiki-link path checks: 137 exact paths, 12 unique-basename resolutions and zero unresolved/ambiguous targets. This does not certify source accuracy, freshness or external reachability.
+
+
+### Wave 30 — product and production navigation validation — 27 December 2026
+Eight Art/Product/Production authority pages passed 145 wiki-link checks: 140 exact canonical paths and 5 unique-basename resolutions; zero unresolved/ambiguous targets. No asset or runtime approval is implied.
