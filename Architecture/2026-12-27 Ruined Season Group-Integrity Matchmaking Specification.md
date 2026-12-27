@@ -133,3 +133,13 @@ The feature branch now adds explicit host queue/unqueue actions to LobbyService 
 The feature branch now includes strict QueueLobby/UnqueueLobby remote actions, separate solo-capable queue eligibility, revision-fenced local group locking/release, V2 composite record persistence through the existing repository, per-source-group dispatch in MatchBackend, composite arrival in MatchArrivalService and source-lobby completion reconciliation in MatchCoordinator. The local group dispatch is idempotent and fenced to the current source JobId and exact lobby snapshot. It persists per-player attempts before TeleportAsync and uses TeleportInitFailed's fifth TeleportOptions argument for exact correlation.
 
 Still missing: durable global queue/allocation repository, two-phase cross-server reservation acknowledgements, durable dispatch outbox/polling, a worker that invokes BeginCompositeTransfer on every source server, MatchPlace gameplay runtime composition and all automated/runtime verification. See #95 and #96. No end-to-end matchmaking is claimed.
+
+
+## OD-066 — social lobby versus match roster capacity
+
+The waiting-room lobby is a social staging area with approved capacity 1–24. Match roster capacity is a separate configuration. Current match minimum is 2; current maximum 12 is a provisional technical ceiling, not a permanent approved maximum. Therefore:
+- A 1-player lobby may exist and explicitly queue as a solo group.
+- A 2–12 player group may be allocated intact when a match has sufficient capacity.
+- A 13–24 player group may exist and queue intact but is deferred while the configured match maximum is 12.
+- The allocator must never split an oversized group across matches.
+- StartLobby and MatchBackend validate match capacity, not social lobby capacity.
