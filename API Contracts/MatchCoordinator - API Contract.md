@@ -535,7 +535,7 @@ Important: This is a proposed API contract. It does not claim that MatchCoordina
 
 ---
 
-AFTERLIFE — Multiplayer Foundation
+Ruined Season — Multiplayer Foundation
 
 ---
 
