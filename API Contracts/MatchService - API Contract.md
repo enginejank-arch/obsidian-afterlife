@@ -10,7 +10,7 @@ Depends on: MultiplayerConfig.lua, RoleService.lua, MapLoader.lua
 
 1. Purpose
 
-"MatchService" manages the authoritative lifecycle of an AFTERLIFE match.
+"MatchService" manages the authoritative lifecycle of a Ruined Season match.
 
 It controls:
 
@@ -411,7 +411,7 @@ Important: This is a proposed API contract. It does not claim that MatchService.
 
 ---
 
-AFTERLIFE — Multiplayer Foundation
+Ruined Season — Multiplayer Foundation
 
 ---
 
