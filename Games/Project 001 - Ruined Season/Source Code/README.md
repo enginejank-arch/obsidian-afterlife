@@ -75,7 +75,7 @@ On branch `codex/rs-matchmaking-matchplace-implementation-v2`:
 - Separated social-lobby bounds (1–24) from standard match bounds (2–12).
 - Set the standard match target/preferred population to 12 and the server-side fill window to 30 seconds.
 - Added `MatchmakingPolicy.lua` for deterministic whole-party roster packing, immediate full-roster launch eligibility and underfilled launch eligibility after the fill window.
-- Added TestEZ specifications for full launch, timeout launch, party deferral and whole-party inclusion. These tests are authored but have not been executed.
+- Added an isolated Rojo `test.project.json` and executable self-test script for full launch, timeout launch, party deferral and whole-party inclusion. The tests are authored but have not been executed.
 - Hardened `MatchRuntimeService` so pre-start roster loss invalidates startup instead of silently shrinking the roster or waiting indefinitely.
 
 **Not complete:** durable global queue storage, cross-server reservation/fencing, dispatch outbox, queue worker/recovery, queue-generation integration, party service integration, matchmaking UI, MatchCoordinator/MatchBackend roster-lock integration, MatchPlace composition, durable abort/return handling, runtime testing and Studio verification. No completion or runtime-readiness claim is made.
