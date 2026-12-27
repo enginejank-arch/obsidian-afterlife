@@ -140,7 +140,7 @@ function MatchBackend:_validateSnapshot(snapshot: any): (boolean, string?, {numb
 			JoinedAt = member.JoinedAt,
 		})
 	end
-	if #roster < self._config.MinimumPlayers or #roster > self._config.MaximumPlayers then
+	if #roster < self._config.MatchMinimumPlayers or #roster > self._config.MatchMaximumPlayers then
 		return false, "InvalidRosterSize", nil, nil
 	end
 	table.sort(roster)
