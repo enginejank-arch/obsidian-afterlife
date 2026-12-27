@@ -272,3 +272,16 @@ Remaining gaps: repository-owned named transition operations, transform relocati
 | Gameplay starts after full roster + profile readiness | `MatchRuntimeService.lua`, MatchPlace bootstrap | Existing MatchRuntimeService exists but is not composed by MatchPlaceBootstrap | Compose RoleService/MatchService/map/controller barriers and verify 1+1 and 12-player case |
 
 **Truth label:** composite persistence/facade/dispatch/arrival source partial; global queue, coordinator lifecycle and MatchPlace runtime remain missing. No parser, automated tests, Studio or live platform validation performed.
+
+
+## OD-065 local queue source traceability — 27 December 2026
+
+| Requirement | Source | Current evidence | Remaining gate |
+|---|---|---|---|
+| Explicit party queue opt-in | `LobbyService.QueueLobby`; `WaitingRoomServer.QueueLobby` | Host-only queue action with selected map, all-ready members and at least one connected player | Client UI wiring; automated authorization/readiness tests |
+| Solo players can wait without starting alone | `LobbyPolicy.CanQueue` | Queue minimum is one; `CanStart` still requires configured minimum two | Queue allocator and 1+1 integration tests |
+| Queue age and membership stable while queued | `LobbyService` | Queued state blocks ordinary membership/settings/readiness changes; departure invalidates snapshot | Durable queue ledger and cross-server stale revision tests |
+| Local group reservation is revision-fenced | `LobbyService.LockQueuedGroup` / `ReleaseQueuedGroup` | Expected revision, complete ready snapshot, server StartToken; release preserves queue age | Durable two-phase allocation claim/ack, race tests |
+| Composite transfer V2 | Repository, CompositeMatchTransfer, MatchBackend, MatchArrivalService | Source modules authored; exact attempt and source-server checks | Queue worker/outbox, MatchCoordinator composite completion, MatchPlace runtime |
+
+**Truth label:** local queue/reservation API and composite transfer facade are source-present; global distributed matchmaking and runtime verification remain incomplete.
