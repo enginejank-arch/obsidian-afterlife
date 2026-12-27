@@ -1,8 +1,7 @@
 --!strict
 -- MatchmakingQueueDispatchService contract test. Teleport is mocked; no live teleport occurs.
 
-local ServerScriptService = game:GetService("ServerScriptService")
-local DispatchModule = require(ServerScriptService:WaitForChild("RuinedSeasonServices"):WaitForChild("MatchmakingQueueDispatchService"))
+local DispatchModule = require("../src/server/Services/MatchmakingQueueDispatchService")
 
 local subscriptions = {}
 local messaging = {}
@@ -90,7 +89,7 @@ callback({ Data = {
 	TicketId = "TICKET_A",
 	SourceServerId = "JOB_A",
 } })
-task.wait(0.1)
+if task ~= nil and task.wait then task.wait(0.1) end
 if #teleports ~= 1 then error("Expected exactly one whole-party teleport") end
 local transfer = teleports[1]
 if transfer.Reservation.PlaceId ~= 98765 or transfer.Reservation.ReservedServerId ~= "RESERVED_GUID_A" then
