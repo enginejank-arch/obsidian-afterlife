@@ -8,7 +8,7 @@
 
 The Vault already contains substantial written production material:
 - canonical 1,000-entry visual and audio idea libraries and heuristic audits;
-- AFTERLIFE-specific top-candidate curation and product specifications;
+- Ruined Season-specific top-candidate curation and product specifications;
 - Wave 1 generated asset packs 01–03;
 - generated model batches for characters, shelters/props, landmarks and hazards;
 - Art/3D model catalog, Wave A/B model design sheets and shared material/damage-state library;
