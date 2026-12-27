@@ -12,6 +12,8 @@
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]] — current static architecture and platform research.
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — requirement/source/gap traceability.
 
+- [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] — five-map controller modes, map registry, trusted objective interaction, versioned catalog and individual escape integration requirements.
+
 ## Critical architectural areas
 1. Lobby creation, membership, readiness and map-vote lifecycle.
 2. Match transfer, reserved-server admission and full composition root.
