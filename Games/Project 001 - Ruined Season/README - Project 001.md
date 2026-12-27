@@ -29,6 +29,10 @@ The canonical source is [[Games/Project 001 - Ruined Season/Source Code/README]]
 ## Portfolio learning
 Ruined Season may contribute lessons to [[Development Intelligence/Transferability and Lessons Library]], but each lesson must have provenance and a transferability classification. Other games do not inherit Ruined Season mechanics, requirements, architecture or platform assumptions automatically.
 
+## Implementation status
+- [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — source coverage, architecture gaps and release gates.
+- [[Development Intelligence/Deep Research - Ruined Season Project Audit]] — static source, platform and research audit.
+
 ## Project registers
 - [[Games/Project 001 - Ruined Season/Adopted Shared Systems]]
 - [[Games/Project 001 - Ruined Season/Decisions and Risks]]
