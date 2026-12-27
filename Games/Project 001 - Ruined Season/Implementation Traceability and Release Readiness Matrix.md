@@ -467,3 +467,10 @@ The Obsidian shop experience, monetization architecture, and catalog proposal ha
 Afterlife integration branch: `feature/ruined-season-junction-shop-area-sync`, based directly on `feature/ruined-season-junction-shop-v1`. It contains the shop foundation, physical `JunctionShopAreaService`, shared counter tag contract, and the shop Codex handoff/status documentation. A client source change now hides categories with no published inventory and reselects a visible category after refresh. The physical greybox is fallback-only; authored placement and 24-player circulation still require Studio review.
 
 **Evidence boundary:** source and documentation commits exist; no Luau compiler, approved automated test runner, Roblox Studio session, device test, 24-player crowd test, purchase sandbox, or live transaction has been executed. Draft catalog items remain hidden; product tables remain empty and `CommerceEnabled` remains false. Legacy receipt reconciliation, schema-v1/v2 rollout/rollback, reward outbox/fingerprints, product assets/IDs/grants, and operational support policy remain blockers.
+
+
+### Shop preview/navigation source update — 27 December 2026
+
+Afterlife branch `feature/ruined-season-junction-shop-area-sync` now exposes the client-local `PlayerGui.AfterlifeShop.OpenShopRequest` event and supports static local 3D preview Models from `ReplicatedStorage.ShopPreviewAssets`. The prototype LobbyScreen binds to this event as a fallback, while preferring an injected callback. Preview Models are cloned into a local ViewportFrame/WorldModel, scripts removed, parts anchored, and clones are not placed in Workspace or applied to the avatar.
+
+**Remaining distinction:** the prototype LobbyScreen is still excluded from active Rojo runtime mappings and no production lobby composition root is present. The persistent Shop button and physical counter are the active entry points. No approved preview model/rig/accessory assets exist. Character try-on, production lobby host integration, Studio validation, device testing and 24-player circulation review remain open. Static source changes do not establish runtime proof.
