@@ -406,3 +406,8 @@ The canonical post-rename Import Manifest was compared with the current recursiv
 
 
 SA-075 corrected two unqualified links in the Design Reconciliation register that were ambiguous because the preserved nested mirror contains same-named notes. The five changed authority documents now pass a targeted 84-link path check with zero unresolved or ambiguous targets. This does not certify all 564 canonical-root Markdown documents.
+
+
+## Wave 25 — reusable-intelligence preservation check — 27 December 2026
+
+The PlayerDataService lease-fencing and MatchPlace composition findings are already represented in Development Intelligence as DI-IMP-0009 / DI-LESSON-0004 and DI-IMP-0010 / DI-LESSON-0007. Disconnected reward recovery is represented by DI-LESSON-0005. These entries retain Ruined Season provenance and distinguish proposed corrections from implemented behavior. No duplicate intelligence notes were added or promoted to shared runtime systems.
