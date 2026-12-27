@@ -1,4 +1,4 @@
-# AFTERLIFE — Animation Prototype Pack 007: Lobby Idles and Social Poses
+# Ruined Season — Animation Prototype Pack 007: Lobby Idles and Social Poses
 
 **Created:** 26 December 2026  
 **Status:** Three original animated SVG concept studies saved to the vault. Design-only; not rigged, imported, tested, approved, or runtime-verified.  
@@ -50,9 +50,9 @@ Keys follow the vault naming proposal. They are not approved runtime identifiers
 
 ## Related vault sources
 
-- [[Research/2026-12-26 AFTERLIFE Animation Production Wave 2]]
-- [[Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard]]
-- [[Research/2026-12-26 AFTERLIFE Animation Timing Rhythm and Transition Design Guide]]
+- [[Research/2026-12-26 Ruined Season Animation Production Wave 2]]
+- [[Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard]]
+- [[Research/2026-12-26 Ruined Season Animation Timing Rhythm and Transition Design Guide]]
 - [[Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 005 - Combat and Match Presentation]]
 - [[Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 006 - Aftermath and Ambient World]]
 
