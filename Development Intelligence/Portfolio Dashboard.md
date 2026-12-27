@@ -320,7 +320,7 @@ The latest root README/index pass reviewed all 39 index documents and repaired 1
 
 ## Current verified continuation state — 27 December 2026
 
-**Inventory verification baseline:** `8a02703efab781fef5703ea0d007c17a12aa1f6a` on `main`. The recursive tree is complete (`truncated=false`) and contains **1,018 tracked files**: 882 Markdown, 76 SVG and 60 other files. Subsequent documentation-only audit updates were committed at `d6929d2cf635023307e1e4ca1fc06b6992bf49b3` and `cd541d8279c4fd57029f784f7a703f02e01455d5`; they do not change the inventory. The canonical root contains **661 files** (563 Markdown, 38 SVG and 60 other); the preserved nested mirror contains **357 files** (319 Markdown and 38 SVG).
+**Inventory verification baseline:** `81e95aeb773131d69812961e2b43a34a2efd4823` on `main`. The recursive tree is complete (`truncated=false`) and contains **1,019 tracked files**: 883 Markdown, 76 SVG and 60 other files. The canonical root contains **662 files** (564 Markdown, 38 SVG and 60 other); the preserved nested mirror contains **357 files** (319 Markdown and 38 SVG). The new canonical Ruined Season legacy-source index was added at commit `0142817073af`; subsequent audit updates do not alter the file inventory.
 
 ### Mirror disposition — still closed at the file-pair level
 
