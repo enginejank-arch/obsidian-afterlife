@@ -1778,3 +1778,17 @@ Next execution order:
 5. Migrate Ruined Season subject domains only in bounded, backlink-validated batches.
 6. Complete asset rights/provenance and source/API/caller/runtime evidence.
 7. Reconcile a complete live Obsidian inventory and sync receipt.
+
+
+## Owner-authority and art-document migration closure — 27 December 2026
+
+The owner has approved OD-001 through OD-064. The current Project 001 register is **0 Pending / 64 Approved / 0 Rejected**; earlier counts in this workboard remain historical snapshots and are superseded for current status.
+
+Completed documentation migration:
+- Created [[Art/Ruined Season Art Direction Bible]] v1.0 as the governing visual authority under OD-061, adapted from the preserved historical AFTERLIFE Bible.
+- Split the former mixed-scope material library under OD-062 into [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]].
+- Retained [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]] as a compatibility/provenance index.
+- Updated the owner register, Project 001 decision ledger, portfolio dashboard, Art index, V1 release-readiness record, design reconciliation, decisions/risks, ordered design backlog and relevant visual/product briefs.
+- OD-060 now records the approved two-player start floor and scale-up requirement; maximum population, role ratio, additional human-controller policy and exact scaling rules remain TBD.
+
+The migration changes documentation authority and traceability only. It does not claim that assets, source implementation, runtime behavior, tests, Studio execution, deployment or human playtesting have been completed.
