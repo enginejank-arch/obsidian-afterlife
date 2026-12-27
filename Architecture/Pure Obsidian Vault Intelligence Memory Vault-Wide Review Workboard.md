@@ -751,3 +751,11 @@ Three additional bounded checks were completed against the canonical root tree:
 - Seven current Art/UI/API/research documents: **51** wiki links; 23 exact canonical paths and 28 unique-basename resolutions; zero unresolved/ambiguous targets after correction.
 
 The third check initially found three stale HUD/UI links to the former “Ruined Season - Project Dashboard” and “Ruined Season - Unified Knowledge Map” names. Both now point to the canonical Development Intelligence Portfolio Dashboard and Portfolio Knowledge Map. The affected HUD/UI documents were re-fetched and rechecked. These are targeted samples, not a full 564-document link certification. Heading/block anchors, Markdown relative links, external URLs, embeds and attachments remain separate checks.
+
+
+## Wave 28 — portfolio and Project 001 index validation — 27 December 2026
+
+- Eight portfolio/navigation indexes (Games, Shared Systems, Templates, Research Library, API Contracts, Architecture, Generated Asset Packs, Audio): **317/317** wiki links resolved by exact canonical path; no unresolved or ambiguous targets.
+- Eight Project 001 subject indexes (Architecture, API Contracts, Design, Research, Production, Subject Authority Crosswalk, Decisions/Risks, Adopted Shared Systems): **96/96** wiki links resolved by exact canonical path; no unresolved or ambiguous targets.
+- All 16 documents have a top-level H1 title. This check did not test YAML/frontmatter because these index documents use inline metadata profiles.
+- These checks supplement, but do not replace, the full 564-Markdown canonical-root audit. Markdown links, heading/block anchors, external URLs, embeds, attachment paths and Obsidian-native structures remain open.
