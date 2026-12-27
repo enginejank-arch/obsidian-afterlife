@@ -2,19 +2,14 @@
 
 **Snapshot:** `main` at `2636e25cd056fae8374cdc1436a7d27d259307cb`  
 **Authority:** Obsidian vault root is canonical; nested `obsidian-afterlife/` is a preserved, non-authoritative historical mirror.  
-**Status:** Inventory complete; content-level disposition not complete.  
+**Status:** All 357 path pairs classified at the root/nested comparison level. The 354 raw-different pairs have recorded dispositions; the three raw-identical pairs remain unchanged. This does not mean the full vault integrity audit is complete.  
 **Safety:** No files moved, overwritten, normalized, archived or deleted.
 
 ## Verified tree inventory
 
-- Recursive Git tree was complete (`truncated=false`).
-- Nested mirror files: **357**.
-- Nested Markdown: **319**; SVG: **38**; other: **0**.
-- Root-level blob files: **659**.
-- Relative path counterparts found: **357/357**.
-- Missing root counterparts: **0**.
-- Exact raw Git blob matches: **3**.
-- Raw blob differences: **354**.
+- **Original inventory baseline:** recursive Git tree was complete (`truncated=false`); nested mirror files **357** (319 Markdown, 38 SVG); root-level blobs **659**; relative counterparts **357/357**; exact raw matches **3**; raw differences **354**.
+- **Latest verified tree (`main`, 2026-12-26):** `f29221fd1e958dcabccc05ae5328762af88bb6c8`; recursive tree complete (`truncated=false`); **1,018 blobs** total, **661 root-level blobs** and **357 nested mirror blobs**; all **357/357** nested paths have root counterparts; **0 missing**, **3 exact raw matches**, **354 raw-different pairs**.
+- The two additional root-level blobs since the original baseline are retained; this reconciliation did not delete or normalize them.
 
 A raw blob difference is not proof of semantic divergence. It may reflect line endings, BOM, whitespace, metadata or substantive edits. The 354 differing pairs are therefore **unclassified** until normalized comparison and content review are completed. No automatic winner is inferred from timestamps, size or filename.
 
