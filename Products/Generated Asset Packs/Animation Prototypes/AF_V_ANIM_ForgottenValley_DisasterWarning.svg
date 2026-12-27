@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
-<title id="title">AFTERLIFE — Forgotten Valley disaster warning</title><desc id="desc">A distant storm front builds, a beacon pulses, debris drifts, then the scene settles.</desc>
+<title id="title">Ruined Season — Forgotten Valley disaster warning</title><desc id="desc">A distant storm front builds, a beacon pulses, debris drifts, then the scene settles.</desc>
 <style>
 .sky{fill:#121b24}.ridge{fill:#263641}.water{fill:#365d68;transform-origin:bottom;animation:surge 5s ease-in-out infinite}.cloud{fill:#66777b;animation:front 5s ease-in-out infinite}.beacon{fill:#f0c47b;animation:pulse 1s ease-in-out infinite alternate}.beam{fill:#f0c47b;opacity:0;animation:beam 5s infinite}.debris{fill:#b5a88a;animation:drift 5s linear infinite}.caption{font: bold 13px sans-serif;fill:#e9c88d;letter-spacing:2px}
 @keyframes front{0%,100%{transform:translateX(85px);opacity:.45}45%,70%{transform:translateX(-12px);opacity:1}}
