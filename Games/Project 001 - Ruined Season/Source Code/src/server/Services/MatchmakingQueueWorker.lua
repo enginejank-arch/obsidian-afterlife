@@ -3,7 +3,7 @@
 -- Durable per-map queue scanner. DataStore leases fence every worker mutation;
 -- MessagingService is only a wake-up transport, never the source of truth.
 
-local MatchmakingPolicy = require(script.Parent.MatchmakingPolicy)
+local MatchmakingPolicy = if script ~= nil then require(script.Parent.MatchmakingPolicy) else require("./MatchmakingPolicy")
 
 local Worker = {}
 Worker.__index = Worker
