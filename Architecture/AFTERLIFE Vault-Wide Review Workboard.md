@@ -148,3 +148,6 @@ The market/competitor research findings are recorded in this audit. Public horro
 
 
 - Wave 13: renamed the current-facing eight-year cross-platform trend synthesis to Ruined Season, retained the former AFTERLIFE path as a compatibility stub, updated the research navigation, and recorded SA-039 / R-097. The legacy document content is preserved in Git history and the dated source interpretation remains intact.
+
+
+- Wave 14: moved four current portfolio authority pages into Development Intelligence and converted former AFTERLIFE-named paths to compatibility stubs; renamed the current-facing trend synthesis to Ruined Season and preserved its old path; added the reusable Game Project Folder Blueprint. Latest tree: 817 paths / 681 Markdown / 76 SVG; root 460 / 362 Markdown / 38 SVG / 60 other; nested mirror 357 / 319 Markdown / 38 SVG. Source hash and 3-JSON parse checks pass; Research disposition links cover all 98 current paths (97 substantive notes plus one stub). Targeted navigation check: 23 core pages / 419 wiki links / zero unresolved targets.
