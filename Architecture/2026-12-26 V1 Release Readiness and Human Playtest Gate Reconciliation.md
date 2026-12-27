@@ -10,8 +10,8 @@
 | G0 | Tracked vault/source baseline, inventory and blockers | Complete for the tracked GitHub tree; local-only Obsidian state is not verified |
 | G1 | Design, contracts, numeric policies and owner decisions | In progress; **59 owner decisions remain Pending** |
 | G2 | Complete server gameplay systems and end-to-end composition | Incomplete; important gameplay, transaction, result and return modules are absent; MatchPlace composition is incomplete |
-| G3 | Production client/shared experience | Not started as production runtime; no production client/shared tree; 36 UI/audio modules are prototypes |
-| G4 | Authored maps and content assets | Not started in runtime; no authored runtime map templates/manifests/assets in the reviewed source snapshot |
+| G3 | Production client/shared experience | Not started as production runtime; no production client/shared tree; all 36 Lua/Luau prototype modules are explicitly marked prototype_not_runtime_integrated |
+| G4 | Authored maps and content assets | Not started in runtime; 38 editable SVG concept-source files and 13 pack notes exist, but no authored runtime map templates/manifests, rigged animation assets or binary production models/audio are in the tracked tree |
 | G5 | Persistence, transfer, results, rewards and recovery | Incomplete; lease fencing, per-user ordered mutation, immutable result/reward/return ledgers and repository ownership remain unresolved |
 | G6 | Platform production setup | Not started; LobbyPlaceId and MatchPlaceId remain zero sentinels; no Studio place verification |
 | G7 | Monetization | Not started; catalog is empty and real product/pass IDs, prices and approved grants are absent |
