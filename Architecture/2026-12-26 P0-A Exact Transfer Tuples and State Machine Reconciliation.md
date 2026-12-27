@@ -1,7 +1,7 @@
 # Ruined Season — P0-A Exact Transfer Tuples and State Machine Reconciliation
 
 **Date:** 26 December 2026  
-**Status:** Proposed exact API reconciliation; owner approval pending  
+**Status:** High-level transfer policy approved under OD-001–OD-007/OD-060; exact status/tuple and source reconciliation remain open  
 **Source baseline:** MatchBackend, MatchCoordinator and MatchArrivalService on main  
 **Execution boundary:** Vault-only design. No source edits, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
@@ -218,7 +218,8 @@ All event consumers must subscribe before MatchArrivalService starts. MatchRunti
 - [x] Aggregate Pending vs LaunchUnknown ambiguity documented.
 - [x] Retry eligibility narrowed to exact per-player failure evidence.
 - [x] Arrival event order and separate readiness milestones documented.
-- [ ] Owner approval of exact status vocabulary and policies.
+- [x] High-level transfer policy approved under OD-001–OD-007/OD-060.
+- [ ] Exact status vocabulary, method tuples, facade return compatibility and source conformance.
 - [ ] MatchBackend/MatchCoordinator/MatchArrivalService contract tuple updates.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
