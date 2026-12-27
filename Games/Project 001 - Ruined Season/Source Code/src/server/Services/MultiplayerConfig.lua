@@ -13,6 +13,9 @@ local Config = {
 	MaximumPlayers = 12,
 	ThreatCount = 1,
 	MatchmakingFillSeconds = 30,
+	MatchmakingQueueIds = table.freeze({ "ForgottenValley", "HollowForest" }),
+	MatchmakingWorkerIntervalSeconds = 5,
+	MatchmakingWorkerLeaseSeconds = 30,
 
 	-- PROVISIONAL: selected to make the initial lobby flow explicit.
 	-- Replace only through an approved design decision.
@@ -134,6 +137,19 @@ function Config.Validate(config: any?): (boolean, string?)
 		or not isFiniteNumber(value.RewardRecovery.IntervalSeconds)
 		or value.RewardRecovery.IntervalSeconds < 1 then
 		return false, "InvalidRewardRecovery"
+	end
+	if typeof(value.MatchmakingQueueIds) ~= "table" or #value.MatchmakingQueueIds < 1
+		or not isFiniteNumber(value.MatchmakingWorkerIntervalSeconds)
+		or value.MatchmakingWorkerIntervalSeconds < 1 or value.MatchmakingWorkerIntervalSeconds % 1 ~= 0
+		or not isFiniteNumber(value.MatchmakingWorkerLeaseSeconds)
+		or value.MatchmakingWorkerLeaseSeconds < 10 or value.MatchmakingWorkerLeaseSeconds % 1 ~= 0 then
+		return false, "InvalidMatchmakingWorkerConfig"
+	end
+	local queueIds = {}
+	for _, queueId in ipairs(value.MatchmakingQueueIds) do
+		if typeof(queueId) ~= "string" or (queueId ~= "ForgottenValley" and queueId ~= "HollowForest")
+			or queueIds[queueId] then return false, "InvalidMatchmakingQueueId" end
+		queueIds[queueId] = true
 	end
 	if typeof(value.TransferRecovery) ~= "table"
 		or not isFiniteNumber(value.TransferRecovery.StartReconcileAttempts)
