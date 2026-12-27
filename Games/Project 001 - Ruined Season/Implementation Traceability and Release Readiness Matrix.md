@@ -1,4 +1,4 @@
-# Ruined Season — Implementation Traceability and Release Readiness Matrix
+| Lobby policy and membership | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Source updated: minimum start population is 2; current preferred size 10 and ceiling 12 are explicitly provisional | **Partially aligned with OD-060/OD-064:** LobbyPolicy and MultiplayerConfig now admit the approved 1 Survivor + 1 human Threat Controller floor. Full MatchBackend → MatchArrivalService → MatchRuntime/MatchService admission, role assignment and runtime behavior remain unverified; final maximum/ratio remain TBD. |# Ruined Season — Implementation Traceability and Release Readiness Matrix
 
 **Project:** 001 — Ruined Season  
 **Scope:** current vault-canonical source snapshot and its matching contracts/design indexes  
@@ -225,3 +225,15 @@ The final canonical owner register at commit fe043ed289061c72db05f0d3275eed66f32
 ## Final owner approval state — 27 December 2026
 
 The canonical owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb records **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves the two-player start floor and scale-up; OD-061 establishes the Ruined Season Art Direction Bible; OD-062 establishes the shared/reusable material standard split; OD-063/064 approve five-map scope and 1+1 minimum. Earlier 62/2 statements are historical. These approvals do not establish implementation or verification.
+
+
+## OD-064 source implementation addendum — 27 December 2026
+
+The canonical source now implements the approved two-player admission floor in:
+- `src/server/Services/MultiplayerConfig.lua`: `MinimumPlayers = 2`; validation enforces the approved floor and validates the provisional preferred/maximum values relationally rather than hard-coding 8/10/12.
+- `src/server/Services/LobbyPolicy.lua`: `MIN_PLAYERS = 2`, `MIN_CAPACITY = 2`; lobby capacity and start readiness accept the 1+1 minimum.
+- Existing consumers `LobbyService`, `MatchBackend`, `MatchService` and `RoleService` consume these shared configuration/policy values; their full end-to-end path has not yet been runtime-verified.
+
+The existing preferred size of 10 and maximum/technical ceiling of 12 are explicitly provisional source values only. They are not approved population requirements. OD-060's final maximum, Survivor/controller ratio, additional human-controller policy and scaling curve remain TBD.
+
+**Verification boundary:** source and contract text were updated in the vault. No Luau parser, automated tests, Roblox Studio session, live server, teleport/DataStore exercise or human playtest was run. The historical blocker notes above describe the pre-change source state and are superseded for the minimum lobby-admission constants only. Five-map runtime support, MatchPlace composition, profile/result/reward/return integrity and release readiness remain open.
