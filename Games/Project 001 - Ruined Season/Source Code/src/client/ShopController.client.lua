@@ -241,7 +241,8 @@ local function buildLocalTryOn(accessory: Accessory): Model?
 
 	local humanoid = clone:FindFirstChildOfClass("Humanoid")
 	local handle = accessory:FindFirstChild("Handle")
-	local accessoryAttachment = handle and handle:FindFirstChildWhichIsA("Attachment")
+	local accessoryAttachment = if handle ~= nil and handle:IsA("BasePart")
+		then handle:FindFirstChildWhichIsA("Attachment") else nil
 	if humanoid == nil or accessoryAttachment == nil then
 		clone:Destroy()
 		return nil
@@ -259,6 +260,7 @@ local function buildLocalTryOn(accessory: Accessory): Model?
 	end
 
 	sanitizePreviewModel(clone)
+	clone.Parent = previewWorld
 	local accessoryClone = accessory:Clone()
 	for _, descendant in ipairs(accessoryClone:GetDescendants()) do
 		if descendant:IsA("Script") or descendant:IsA("LocalScript") then
@@ -272,7 +274,14 @@ local function buildLocalTryOn(accessory: Accessory): Model?
 		end
 	end
 	local attached = pcall(function() humanoid:AddAccessory(accessoryClone) end)
-	if not attached then
+	if attached and accessoryClone.Parent == clone
+		and accessoryClone:FindFirstChildWhichIsA("Weld", true) == nil then
+		-- Roblox documents that client-side AddAccessory may not always create
+		-- the expected weld; rebuild the cloned rig before accepting the preview.
+		pcall(function() humanoid:BuildRigFromAttachments() end)
+	end
+	local hasAccessoryWeld = accessoryClone:FindFirstChildWhichIsA("Weld", true) ~= nil
+	if not attached or accessoryClone.Parent ~= clone or not hasAccessoryWeld then
 		accessoryClone:Destroy()
 		clone:Destroy()
 		return nil
