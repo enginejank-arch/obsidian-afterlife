@@ -200,7 +200,7 @@ The original import table above remains immutable provenance. The following sour
 **Post-OD-065 inventory:** 59 Lua/Luau files (23 runtime modules, 36 prototypes), 3 JSON metadata files. The planner is source-present but not production-integrated; no runtime verification is implied.
 
 
-## OD-065 composite and local queue source delta — 27 December 2026
+## OD-065/OD-066 matchmaking and lobby-capacity source delta — 27 December 2026
 
 | Current canonical path | Blob SHA | Class / change |
 |---|---|---|
@@ -209,9 +209,9 @@ The original import table above remains immutable provenance. The following sour
 | src/server/Services/MatchBackend.lua | a01ed37201ab2432db75569fae77925530d45f27 | V2 facade, source-fenced group dispatch, exact attempt correlation and reconciliation |
 | src/server/Services/MatchArrivalService.lua | 1716fe5cc4f230338b34616f1e2ea1852d5449c4 | Composite arrival/admission path |
 | src/server/Services/MatchCoordinator.lua | b953a7a4853f03a948bfd71481d03474e5e32733 | Composite source-lobby lifecycle and bounded reconciliation watcher |
-| src/server/Services/LobbyService.lua | c94840d65913ddf8223feefc67aa3831fe7bf320 | Explicit queue/unqueue, queued snapshots, revision-fenced local reservation/release |
-| src/server/Services/LobbyPolicy.lua | 8db35c8df3a7be1269ce9e9612a972bd0822e827 | Solo-capable queue eligibility separate from two-player match start |
-| src/server/Services/WaitingRoomServer.lua | 5861ee6c6ead6d58fba0d0a53e08642a918d5c0c | Strict QueueLobby/UnqueueLobby client actions |
-| src/server/Services/MultiplayerConfig.lua | f0d52579a14f18eaa706b4c11133bac0f5670e98 | Provisional queue action rate limits |
+| src/server/Services/LobbyService.lua | db3d4c5f5192523062cb04e68289a80fd5a39a42 | Explicit queue/unqueue, 1–24 social lobby capacity, revision-fenced local reservation/release |
+| src/server/Services/LobbyPolicy.lua | 64fb868ab229976c201373c51f749e5bb80f6608 | Separate 1–24 lobby capacity, 1-player queue floor and 2–12 provisional match admission |
+| src/server/Services/WaitingRoomServer.lua | 84799b7515dc92e93aa92ca39c4b02340cf592b2 | Strict QueueLobby/UnqueueLobby actions and match-capacity error mapping |
+| src/server/Services/MultiplayerConfig.lua | c803b88aac7dc7d6a0e9b9606d4475551c0abc8a | Separate approved LobbyMinimumPlayers=1/LobbyMaximumPlayers=24 from match 2–12 provisional settings |
 
-**Current inventory:** 60 Lua/Luau files (24 runtime modules, 36 prototypes), 3 JSON metadata files. The source manifest is a static hash inventory only. Global queue/outbox, full coordinator worker integration, MatchPlace runtime composition and runtime verification remain incomplete.
+**Current inventory:** 60 Lua/Luau files (24 runtime modules, 36 prototypes), 3 JSON metadata files. Lobby capacity and match capacity are separate. Global queue/outbox, MatchPlace gameplay composition and all runtime verification remain incomplete.
