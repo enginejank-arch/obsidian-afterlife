@@ -213,3 +213,8 @@ The 41 canonical API contract/addendum documents were checked for project-name c
 ## Wave 41 — API contract body terminology and legacy identifier separation
 
 A body-text pass over the 41 canonical API contracts updated 18 current project-name phrases/taglines from AFTERLIFE to Ruined Season. Historical import repository references and persistent identifiers such as `AFTERLIFE_PlayerProfiles_v1`, `AFTERLIFE_RoleHistory_v1`, `AFTERLIFE_MatchTransfers_v1`, and the `AfterlifeMaps` folder path were intentionally preserved as compatibility/provenance identifiers. The historical AFTERLIFE Art Direction Bible is explicitly described as a legacy reference, not current Ruined Season approval. No API signatures, storage keys, schemas, source code or behavior changed.
+
+
+## Wave 45 — full canonical API contract wiki-link path check
+
+All **41 canonical API contract/addendum documents** were fetched and scanned against the canonical root tree. Their 57 wiki links resolve: 1 exact canonical path and 56 unique-basename resolutions; **zero unresolved or ambiguous targets**. The five compatibility stubs and historical AFTERLIFE inventory alias were not counted as canonical contracts. This is wiki-link path validation only; it does not validate heading/block anchors, Markdown links, external URLs, API semantics, caller signatures or runtime implementation.
