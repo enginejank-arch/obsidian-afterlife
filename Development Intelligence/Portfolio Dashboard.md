@@ -197,16 +197,18 @@ At vault main head `04638004214baf5e7d3f828cd7d43f6ee0de7580` before the next da
 **Validation boundary:** these counts are Git-tracked vault representation counts. Untracked local Obsidian files/settings/attachments remain uninspected. A complete root link/embed/metadata scan is still open.
 
 
-## 4.2 Latest canonical-root snapshot
+## 4.3 Latest canonical-root snapshot
 
-At vault main head c2a2c5e1816c35fe21a277e68e2c67678973026a:
-- 813 tracked paths overall: 677 Markdown, 76 SVG, 60 other.
-- Root-level working representation: 456 files (358 Markdown, 38 SVG, 60 other).
+At vault main head 57bac00c9601d4b49c1c2f9aacb0d02ac47718ce:
+- 817 tracked paths overall: 681 Markdown, 76 SVG, 60 other.
+- Root-level working representation: 460 files (362 Markdown, 38 SVG, 60 other).
 - Nested historical mirror: 357 files (319 Markdown, 38 SVG).
-- 357 root/nested path pairs; 3 raw blob matches and 354 raw blob differences. A normalized sample is mixed: some files differ only by line endings/whitespace, while several authority/index/checkpoint files differ substantively.
-- The owner selected the root-level representation as the current canonical working surface. The nested mirror and root aliases remain preserved. No bulk overwrite or deletion is authorized.
-- Research has 98 Markdown paths: 97 substantive research notes plus the former AFTERLIFE trend-synthesis filename retained as a compatibility stub. The Research disposition ledger covers the current records.
-- Current Project 001 external research: [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]], [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] and [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]].
-- Future game structure is standardized by [[Templates/Game Project Folder Blueprint]].
+- All 357 nested paths have root counterparts. Raw blob comparison: 3 exact pairs and 354 different pairs. A normalized sample is mixed: some files differ only by line endings/whitespace; several authority, overview, design and checkpoint documents differ substantively.
+- The owner selected the root-level representation as the current canonical working surface. The nested mirror remains preserved and non-authoritative. No bulk overwrite, deletion or archival is authorized.
+- Current Research inventory: 98 Markdown paths, including 97 substantive research notes and the preserved legacy filename stub for the R-059 trend synthesis. All 98 paths have document-level dispositions/references; claim-level review remains open.
+- Four former portfolio-level AFTERLIFE paths are now compatibility stubs. Their canonical pages live in Development Intelligence: [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]], [[Development Intelligence/Portfolio Dashboard]], [[Development Intelligence/Portfolio Knowledge Map]] and [[Development Intelligence/Creative Production and Code Index]].
+- The former AFTERLIFE trend synthesis path is also a compatibility stub. Its current Ruined Season version is [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]].
+- The project folder blueprint for future games is [[Templates/Game Project Folder Blueprint]].
+- Ruined Season's latest project research is [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
 
-The full semantic, metadata, embed, asset and local-Obsidian inventory remains in progress.
+**Validation boundary:** these are Git-tracked vault representation counts. The full 357-pair normalized mirror comparison, 251 remaining non-Research root-note dispositions, full link/embed/metadata/asset scan and local-only Obsidian inventory are still open.
