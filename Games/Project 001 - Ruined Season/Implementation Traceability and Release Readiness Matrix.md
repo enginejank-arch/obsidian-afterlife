@@ -360,3 +360,12 @@ No GitHub Actions runs or commit status checks were returned. No Luau compiler, 
 | MatchPlace pre-start roster loss | `MatchRuntimeService.lua` | Pre-start departure/missing-player guard, cancellation gate before StartMatch, `RosterInvalidated` event and startup status snapshot. | Bootstrap still does not construct/start runtime; durable abort result, return ledger/coordinator, policies and full readiness graph absent. Tests not executed. |
 
 **Verification status:** source edits are committed to the implementation branch only. No Luau parser, automated test execution, Roblox Studio session, live multiplayer run, publishing or deployment has been performed. No workstream is marked complete or runtime-verified.
+
+### Durable global matchmaking queue — implementation wave 2
+
+| Component | Source | Current evidence | Remaining blockers |
+|---|---|---|---|
+| Durable queue/reservation repository | `MatchmakingQueueRepository.lua`; `MatchmakingQueueRepositoryTest.server.lua` | DataStore-backed ticket enqueue/cancel, user de-duplication, fenced worker leases, atomic frozen-roster reservation, exactly-one-Threat plus Survivor role validation, per-source-server outbox, source-server attempt acknowledgement and guarded rollback. Source/test files synchronized to derived runtime branch. | Queue worker and periodic poller; MessagingService wake-up/subscriber; source-server teleport handoff; shared reserved destination and MatchBackend/MatchCoordinator integration; role data in durable transfer record and arrival validation; restart/unknown-transfer recovery; queue/party/UI integration; reservation/outbox retention and scale design. |
+| Verification | Rojo test project includes repository contract test | Test cases authored for ticket idempotency, duplicate-user rejection, worker fencing, 12-player freeze, outbox creation and acknowledgement. | Test harness not executed; no Luau parser/analyzer, Roblox Studio, live DataStore, MessagingService, multi-server teleport or crash-recovery evidence. |
+
+**Status:** partial source implementation only. Do not mark global matchmaking or cross-server transfer complete. The repository's 128-ticket / 32-reservation / 64-outbox per-queue bounds are fail-closed implementation guardrails, not final production capacity or retention policy.
