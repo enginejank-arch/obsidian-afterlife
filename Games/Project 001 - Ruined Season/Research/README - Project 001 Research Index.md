@@ -36,3 +36,8 @@ The root Research corpus remains the canonical evidence source. Move only projec
 - [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] maps the 52 preserved historical notes to current P0/P1/current research authorities. Historical proposals, public metrics and creator samples are not current approval.
 - [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] section 14 contains the current official Roblox policy/API refresh for communication, preset pings, content maturity, receipts and persistence.
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]] is the integrated static source/design review. It is not runtime verification.
+
+## New synthesis and translation
+
+- [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — market differentiation, two-pillar design rationale, five-map grammar, solo viability, source/runtime gaps and production sequence.
+- [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]] — candidate player-experience implications and test hypotheses; not approved requirements.
