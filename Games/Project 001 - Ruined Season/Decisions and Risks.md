@@ -80,7 +80,7 @@ OD-060, OD-061 and OD-062 are approved and migrated into the canonical project a
 
 ## Current approval and implementation distinction
 
-Owner approvals: **0 Pending / 68 Approved / 0 Rejected**. This is a policy count, not an implementation count. The canonical main source remains behind the latest lobby/match contract in several areas; see the current implementation traceability addendum and open issues #95 and #96.
+Owner approvals: **0 Pending / 68 Approved / 0 Rejected**. This is a policy count, not an implementation count. The current canonical source includes the partial OD-065 queue/map tranche and the latest shop integration. It remains incomplete: party subgroups, MessagingService worker, composite match transfer, MatchPlace composition and runtime verification remain open under issues #95 and #96.
 
 
 ## OD-065 implementation progress — 27 December 2026
@@ -91,3 +91,12 @@ Owner approvals: **0 Pending / 68 Approved / 0 Rejected**. This is a policy coun
 - The five V1 map identities and separate 1–24 social / 2–12 match capacity are now represented in source. The durable queue repository and two-phase group reservation foundation are present.
 - End-to-end matchmaking remains incomplete until the worker, existing-Forming fill, composite transfer writer, dispatch adapter and runtime recovery are implemented and tested. Issue #95 remains open; MatchPlace composition #96 remains separate.
 - The Extra Threat & Map Expansion Register remains post-V1 only. Its candidates are not active MapIds, destinations, shop SKUs or V1 dependencies.
+
+
+## Source implementation synchronization — 27 December 2026
+
+- [Afterlife source PR #9](https://github.com/enginejank-arch/Afterlife/pull/9) contains the matchmaking tranche stacked on the latest shop-area branch.
+- [Obsidian source synchronization PR #100](https://github.com/enginejank-arch/obsidian-afterlife/pull/100) carries the source into the canonical vault branch.
+- Shop implementation is preserved; no commerce activation or live product approval is implied.
+- The matchmaking queue currently treats a whole social lobby as one indivisible group. Party subgroups are not yet implemented, so public matchmaking is not ready.
+- Expansion register candidates remain post-V1 and outside the V1 MapCatalog.
