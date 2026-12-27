@@ -160,3 +160,12 @@ A passing static specification review is not a passing runtime test.
 ## Social lobby design reference
 
 The shared social hub's player experience, environment and five-destination presentation are specified in [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Five-Map Social Lobby Design Document]]. The lobby is a separate social staging space, not a sixth gameplay map. The Junction is a working design proposal pending owner review.
+
+
+## 12. Runtime source implementation update — increment 01
+
+The canonical vault/source working branch is [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation) at `c6420349a4a9796319f1d829c6c02d9a6ec99041`.
+
+The source now has a shared five-map registry, five proposed objective/region data manifests, 21 proposed threat ability/counterplay definitions, and five-map validation across lobby policy/service, voting, match, objective and role services. MapLoader now distinguishes embodied hunters from environment-only disaster controllers and validates named start/anchor, survivor spawn, protected-volume, hazard-region and extraction markers. It requires runtime-ready manifest version pins and fails closed while any required value remains TBD.
+
+This does not create the Roblox map models, geometry, resource/shelter instances, animation/audio/VFX assets or ability execution services. All five YAML manifests remain design-only with unresolved version/tuning/asset fields. No Luau parser, automated tests, Studio, live runtime or multiplayer verification was performed. All maps remain not runtime-ready and not playable.
