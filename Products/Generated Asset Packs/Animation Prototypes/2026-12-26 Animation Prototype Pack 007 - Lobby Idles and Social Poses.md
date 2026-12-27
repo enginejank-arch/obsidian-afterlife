@@ -51,8 +51,8 @@ Keys follow the vault naming proposal. They are not approved runtime identifiers
 ## Related vault sources
 
 - [[Research/2026-12-26 Ruined Season Animation Production Wave 2]]
-- [[Research/2026-12-26 Ruined Season Animation Asset Registry and Naming Standard]]
-- [[Research/2026-12-26 Ruined Season Animation Timing Rhythm and Transition Design Guide]]
+- [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]
+- [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Animation Timing Rhythm and Transition Design Guide]]
 - [[Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 005 - Combat and Match Presentation]]
 - [[Products/Generated Asset Packs/Animation Prototypes/2026-12-26 Animation Prototype Pack 006 - Aftermath and Ambient World]]
 
