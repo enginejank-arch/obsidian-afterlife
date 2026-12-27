@@ -48,6 +48,8 @@ A provider's usage policy is not a complete behavioral description of a model. A
 
 13. [[14 - Cross-Provider Public Cloud Model Behavior and Creative Capability Audit]] — expanded provider inventory, model policy comparison, observable behavioral tendencies, human preferences, creative capability dimensions, and cross-provider review protocol.
 
+14. [[15 - The Human-AI Creative Process]] — stage-by-stage creative workflow, human/AI role allocation, iteration, agency, process failure modes, practical workflow, and research questions.
+
 ## Executive findings
 
 - There is no single behavior attached to a model name. The deployed system is the model plus post-training, system instructions, routing, safety filters, memory, tools, and permissions.
