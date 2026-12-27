@@ -456,3 +456,14 @@ The generated greybox is source-implemented but not runtime-verified. The curren
 - [ ] Validate navigation and physical-counter reachability with the 24-player social-lobby occupancy target.
 
 The source prototype is implemented, but `prototypes/` is excluded from active Rojo mappings and no runtime host currently supplies the callback. Do not mark lobby navigation end-to-end complete. The store/catalog owner boundary is unchanged. No Luau parser, automated tests or Studio runtime verification were performed.
+
+
+## Junction shop source reconciliation — 27 December 2026
+
+**Status: structural implementation present in a stacked feature branch; not runtime verified and not commercially approved.**
+
+The Obsidian shop experience, monetization architecture, and catalog proposal have been reconciled into [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]]. The handoff is an implementation contract, not an owner approval of V1 paid commerce. The V1 GDD's question of whether V1 includes a store/paid monetization remains open; the source kill switch must remain off.
+
+Afterlife integration branch: `feature/ruined-season-junction-shop-area-sync`, based directly on `feature/ruined-season-junction-shop-v1`. It contains the shop foundation, physical `JunctionShopAreaService`, shared counter tag contract, and the shop Codex handoff/status documentation. A client source change now hides categories with no published inventory and reselects a visible category after refresh. The physical greybox is fallback-only; authored placement and 24-player circulation still require Studio review.
+
+**Evidence boundary:** source and documentation commits exist; no Luau compiler, approved automated test runner, Roblox Studio session, device test, 24-player crowd test, purchase sandbox, or live transaction has been executed. Draft catalog items remain hidden; product tables remain empty and `CommerceEnabled` remains false. Legacy receipt reconciliation, schema-v1/v2 rollout/rollback, reward outbox/fingerprints, product assets/IDs/grants, and operational support policy remain blockers.
