@@ -211,7 +211,7 @@ See [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Ar
 
 ## Source implementation increment 01 — 27 December 2026
 
-A working source branch now exists in the authoritative vault repository: [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation), source implementation snapshot `72de128aceb350f85980621604e5320df7d2ab76`.
+A working source branch now exists in the authoritative vault repository: [feature/ruined-season-five-map-runtime-foundation](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-five-map-runtime-foundation-rebased), source implementation snapshot `67ae96a3331db48bc61db110d51c939bc04e9356`.
 
 Implemented: shared five-map catalog; five-map LobbyPolicy/LobbyService/MapVoteService/MatchService/ObjectiveService/RoleService validation; all-five map vote tally/tie resolution; five proposed objective/region manifests; 21 proposed threat ability/counterplay records; and a MapLoader split between embodied hunter starts and controller-only disaster anchors with HazardRegions. MapLoader validates all nine version pins and exact named markers. MatchService freezes and snapshots version-pinned map context; ObjectiveService validates the template objective graph against manifest IDs, dependencies, types and RequiredPlayers=1. MapManifestCompiler validates the generated Lua projection and MapLoader rejects manifests until completeness, runtime readiness and version pins are explicitly supplied. Full YAML parsing/projection remains open.
 
