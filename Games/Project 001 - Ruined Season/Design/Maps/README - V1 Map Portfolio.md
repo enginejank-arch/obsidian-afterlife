@@ -134,7 +134,15 @@ Required future systems include a versioned MapManifestCompiler, immutable Match
 - [[Games/Project 001 - Ruined Season/Design/Maps/04 - Ashglass Foundry Map Specification]]
 - [[Games/Project 001 - Ruined Season/Design/Maps/05 - Cinderline Ridge Map Specification]]
 
-Machine-readable design-only manifests are stored in the adjacent Manifests folder: HollowForest.manifest.yaml, ForgottenValley.manifest.yaml, RookeryFairgrounds.manifest.yaml, AshglassFoundry.manifest.yaml, CinderlineRidge.manifest.yaml and SharedCatalog.v1.yaml. All are RuntimeReady=false until geometry, numeric catalogs, approved asset provenance, version pinning and compiler/runtime validation are complete.
+Machine-readable design-only manifests are stored in the adjacent Manifests folder:
+- [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/HollowForest.manifest]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/ForgottenValley.manifest]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/RookeryFairgrounds.manifest]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/AshglassFoundry.manifest]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/CinderlineRidge.manifest]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/SharedCatalog.v1]]
+
+All five map manifests are RuntimeReady=false until geometry, numeric catalogs, approved asset provenance, version pinning and compiler/runtime validation are complete.
 
 The shared catalog explicitly separates ItemId, KitItemId, BuildableId and RecipeId. Candidate definitions are not owner-approved numeric balance or production item grants.
 
