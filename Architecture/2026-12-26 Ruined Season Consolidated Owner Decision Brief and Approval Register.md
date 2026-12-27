@@ -128,66 +128,81 @@ A decision approval does not automatically authorize implementation, testing, St
 - [x] Cross-repository design decisions consolidated.
 - [x] Recommended defaults and alternatives recorded.
 - [x] Owner-only choices separated from documented contracts.
-- [x] Numeric, policy, monetization and release decisions preserved as pending.
+- [x] Numeric and implementation parameters that remain unspecified are explicitly marked TBD.
 - [x] Owner approval recorded for OD-001 through OD-064.
 - [x] OD-060 two-player minimum and scale-up direction approved; exact population envelope remains a documented parameter to resolve.
-- [ ] OD-061 Ruined Season art-direction authority — Pending; the proposed adaptation of the historical AFTERLIFE Bible is not approved.
-- [ ] OD-062 shared material library scope/ownership — Pending; the proposed separation remains unapproved.
+- [x] OD-061 Ruined Season Art Direction Bible adapted and established as governing authority.
+- [x] OD-062 reusable material standards separated from Ruined Season-specific palette/mapping.
 - [ ] Source implementation separately authorized.
 - [ ] Verification separately authorized.
 - [ ] Human playtest gate explicitly opened.
 
-**Owner approvals are recorded below and in the dated approval amendments.**
+A decision approval does not automatically authorize source implementation, testing, Studio execution, publishing, deployment or human playtesting.
 
+## 10. OD-060 — approved minimum composition and population scaling
 
-## 10. OD-060 — pending larger population and role distribution
-
-| ID | Decision required | Recommended default (proposal only) | Alternative / consequence | Status |
+| ID | Approved decision | Exact approved scope | Remaining parameters | Status |
 |---|---|---|---|---|
-| OD-060 | Match size beyond the approved minimum, larger population scaling, Survivor-to-controller ratio and maximum simultaneous human controllers | OD-064 already approves the hard minimum of exactly one Survivor plus one human-controlled Threat Controller on every V1 map. Keep larger populations and ratios undecided until the 1v1 baseline is validated. | Larger lobbies change matchmaking, maps, Survivor workload, server composition, role balance and production scope. Do not inherit historical 5–9 or 8–12 proposals as requirements. | Pending |
+| OD-060 | Minimum match start and scale-up | Every V1 map must support a match starting with exactly two players: one Survivor and one human-controlled Threat Controller representing that map's monster or disaster. Matches must scale up to support more players. | Maximum population, Survivor-to-controller ratio, whether additional human Threat Controllers are supported, and exact scaling/balance rules remain unspecified and must be reconciled before being treated as requirements. No AI takeover or multi-threat requirement is implied. | Approved |
 
-OD-060 does not change OD-064's approved 1+1 minimum. It concerns only larger populations, role distribution and any additional simultaneous controllers. No maximum, scaling curve, AI takeover or multi-threat requirement is approved.
+**Owner approval:** Project Owner, 27 December 2026.  
+**Supersession:** This replaces the earlier recommendation to defer larger match sizes. It does not approve the historical 5–9 or 8–12 roster proposals as limits or targets.  
+**Implementation boundary:** Documentation approval only; no matchmaking, runtime, map, objective or balance implementation is authorized by this decision alone.
 
-**Implementation boundary:** OD-060 remains pending. The 1+1 requirement is approved by OD-064, but no source implementation, tests, Studio execution, publishing or deployment is authorized by that approval.
+## 11. OD-061 / OD-062 — approved art-direction and material-library migration
 
-## 11. Newly identified owner decisions — art direction and mixed-scope material library
+### OD-061 — Ruined Season Art Direction Bible
 
-| ID | Decision required | Recommended default (proposal only) | Alternative / consequence | Status |
+| ID | Approved decision | Exact approved scope | Remaining parameters | Status |
 |---|---|---|---|---|
-| OD-061 | Current Ruined Season art-direction authority | Create and approve a Ruined Season-specific Art Direction Bible with explicit visual principles, approved references, exclusions, accessibility and production constraints. Treat AFTERLIFE v1.0 as historical reference only unless explicitly adopted | Formally adopt/modify the legacy Bible, or keep visual identity unapproved; each choice affects UI, map, character, asset, product and marketing briefs | Pending |
-| OD-062 | Ownership and scope of the shared material surface/damage-state library | After owner classification, split reusable portfolio-wide material standards from Ruined Season-specific palettes/mappings; preserve the existing mixed-scope record until then | Declare the whole library generic or Ruined Season-specific; risks either leaking game-specific direction into shared systems or duplicating reusable standards | Pending |
+| OD-061 | Adapt the historical AFTERLIFE Art Direction Bible into the governing Ruined Season Art Direction Bible | Preserve useful foundational principles and provenance; revise project identity, map/Threat coverage, visual pillars, accessibility, readability, originality and production constraints for Ruined Season. The adapted Ruined Season Bible is the current governing art-direction authority. | Per-asset concepts, exact palette values, references, numeric budgets, rights reviews and production approvals remain governed by their own gates. | Approved |
 
-OD-061 and OD-062 are tracking entries only. Neither approves an art direction, adopts the legacy Bible, reclassifies the shared library, or authorizes asset production.
+**Owner approval:** Project Owner, 27 December 2026.  
+**Canonical document:** [[Art/Ruined Season Art Direction Bible]].  
+**Historical source:** [[Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0]] remains preserved as provenance, not a competing current authority.
 
-**Current decision count:** 62 Pending / 2 Approved / 0 Rejected.
+### OD-062 — reusable and game-specific material standards
 
+| ID | Approved decision | Exact approved scope | Remaining parameters | Status |
+|---|---|---|---|---|
+| OD-062 | Separate portfolio-wide reusable material standards from Ruined Season-specific palettes and mappings | Retain the existing mixed-scope source for provenance/compatibility; establish a shared reusable standards document and a Ruined Season-specific material palette/damage-state mapping. | Other games adopt or adapt the shared standard independently. Exact numeric material values and per-asset assignments remain TBD. | Approved |
+
+**Owner approval:** Project Owner, 27 December 2026.  
+**Canonical documents:** [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]].  
+**Historical mixed-scope path:** [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]] is retained as a migration/compatibility index.
+
+### Migration boundary
+
+These decisions approve documentation authority and classification. They do not create/import art assets, textures, meshes, scripts, Roblox instances or runtime behavior. Existing individual asset briefs remain proposals unless separately approved.
 
 ## 12. Owner-approved V1 map scope and minimum match floor — 2026-12-27
 
 | ID | Approved decision | Exact approved scope | Rationale / boundary | Status |
 |---|---|---|---|---|
-| OD-063 | V1 map and threat content scope | Five dedicated map/threat combinations: three monster-survival maps (Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker) and two disaster-survival maps (Forgotten Valley/Tempest, Cinderline Ridge/Wildfire). The two pillars must remain mechanically distinct. | Explicit owner confirmation of the five-map proposal. This approves the scope/working roster for V1 design, not final lore, visual art direction, asset rights, coordinates, tuning or implementation. | Approved |
-| OD-064 | Minimum match-start composition | Every one of the five V1 map/threat combinations must be capable of starting a match with exactly one Survivor and one human-controlled threat controller (1v1). Required objectives and counterplay must work for one Survivor. | Explicit owner requirement. This is a hard minimum support requirement, not a maximum population or a complete team-size decision. No second Survivor, second threat or AI replacement may be silently required. | Approved |
+| OD-063 | V1 map and threat content scope | Five dedicated map/threat combinations: three monster-survival maps (Hollow Forest/Warden, Rookery Fairgrounds/Bellman, Ashglass Foundry/Breaker) and two disaster-survival maps (Forgotten Valley/Tempest, Cinderline Ridge/Wildfire). The two pillars must remain mechanically distinct. | Explicit owner confirmation of the five-map proposal. This approves the scope/working roster for V1 design, not final lore, asset rights, coordinates, tuning or implementation. | Approved |
+| OD-064 | Minimum match-start composition | Every one of the five V1 map/threat combinations must be capable of starting a match with exactly one Survivor and one human-controlled Threat Controller (1v1). Required objectives and counterplay must work for one Survivor. | Explicit owner requirement. This is a hard minimum support requirement, not a maximum population or complete team-size decision. | Approved |
 
 ### OD-063 / OD-064 impact and implementation boundary
 
-- Update Project 001 design navigation and map authoring to represent all five map IDs.
-- Set RequiredPlayers=1 for required objective nodes in the design-only map manifests. No simultaneous multi-player objective gate is allowed.
-- Retain existing stable Forgotten Valley and Hollow Forest objective IDs unless a versioned migration is approved.
-- Add three new map templates, controller archetypes, objective graphs, resource/shelter definitions and accessibility cue inventories.
-- Implement a disaster-controller command role and anchor contract separately from an embodied monster spawn. The current MapLoader's ThreatSpawn assumption is not sufficient proof of support.
-- Keep larger match size, maximum Survivors, side ratio, multiple simultaneous threats, match duration and population scaling under OD-060 or their respective owner decisions.
+- Represent all five map IDs in Project 001 design navigation and map authoring.
+- Required objective nodes must be completable by one Survivor; no simultaneous multi-player objective gate is allowed.
+- Retain stable Forgotten Valley and Hollow Forest objective IDs unless a versioned migration is approved.
+- The three added maps require their own map templates, controller archetypes, objective graphs, resource/shelter definitions and accessibility cue inventories.
+- Disaster-controller command/anchor architecture remains distinct from an embodied monster spawn.
+- OD-060 governs scale-up direction; its maximum population, ratios and additional-controller rules remain TBD.
 - Scope approval does not authorize source-code changes, tests, Roblox Studio execution, human playtesting, monetization, publishing or deployment.
 
-**Updated decision count:** 62 Pending / 2 Approved / 0 Rejected.
+## 13. Consolidated owner approval record — 27 December 2026
 
+The Project Owner explicitly approved OD-001 through OD-059 during the sequential owner-decision review on 27 December 2026. The recommended defaults were approved, with later owner clarifications incorporated into the applicable decisions:
+- OD-024 was revised by OD-042 to include the V1 downed/revive system, with full lifecycle design still required.
+- OD-044 was narrowed to purpose-driven accessibility features; do not add features without a demonstrated need.
+- OD-048 requires a worthwhile populated V1 product catalog using real Creator Hub product IDs and approved grant definitions.
+- OD-049 permits hardcoded prices, provided they remain manually reviewable and maintainable.
+- OD-051 covers full-release analytics, including monetization and operational signals, with privacy/data minimization.
+- OD-060 through OD-062 are approved as detailed in Sections 10–11.
+- OD-063 and OD-064 remain approved as detailed above.
 
-## 13. Unverified approval amendment — preserved for audit, not current authority
+**Current decision count:** 0 Pending / 64 Approved / 0 Rejected.
 
-An earlier amendment asserted that OD-001 through OD-062 had all been owner-approved and changed the register to 0 Pending / 64 Approved. That assertion conflicts with the prior decision register, Portfolio Decision Ledger, Decisions and Risks record, and V1 Release Readiness record. It also lacks the decision-by-decision approval evidence required by Section 8 (approver identity/role, exact approved wording, date/time, scope/version and affected records).
-
-The earlier assertion is therefore **not accepted as a current owner approval record**. It is preserved here as provenance of a conflicting document update, not as an approval event. No owner decision is being rejected or revoked by this correction.
-
-**Current reconciled status:** OD-001 through OD-062 remain Pending; OD-063 and OD-064 remain Approved; 0 Rejected. **Current register: 62 Pending / 2 Approved / 0 Rejected.**
-
-OD-060 remains pending for population sizes and role distributions beyond the OD-064 minimum. OD-061 remains pending for art-direction authority. OD-062 remains pending for shared material library classification. No source/runtime implementation, testing, deployment or human playtesting is authorized by documentation approval alone.
+Remaining TBD values are parameters or implementation/design work, not pending approval of the stated directions. No source/runtime implementation, testing, deployment or human playtesting is authorized by these documentation approvals.
