@@ -74,3 +74,25 @@ Canonical executable source is stored in each game's Source Code folder inside t
 **Single source of truth:** Obsidian vault  
 **GitHub role:** synchronization/version control and derived export channel  
 **Core rule:** preserve everything useful, extract transferable knowledge with provenance, and never confuse a reusable lesson with a universally reusable implementation.
+
+
+## 10. Runtime identity and data-compatibility exceptions
+
+The current-facing Ruined Season runtime identifiers have been migrated in the canonical vault source. The original project name remains only in historical provenance and compatibility identifiers that must not be changed through blind text replacement.
+
+### Persistent Roblox DataStore names retained
+- `AFTERLIFE_PlayerProfiles_v1`
+- `AFTERLIFE_RoleHistory_v1`
+- `AFTERLIFE_MatchTransfers_v1`
+
+These are persistent storage namespace identifiers, not the current game title. They remain in place until an explicit, staged data migration has been designed and validated. A future migration must include old-store read and validation, destination writes, idempotent progress markers, rollback, concurrency handling and evidence that no profile/history/transfer record is stranded.
+
+### Temporary map-asset compatibility
+The map loader now prefers `RuinedSeasonMaps` and temporarily falls back to `AfterlifeMaps` so existing Studio-place assets are not silently orphaned. Remove the fallback only after the actual place asset tree is inspected and migrated.
+
+### Historical repository and path compatibility
+- `enginejank-arch/Afterlife` is retained as the historical source-import repository and provenance reference. It is not a source-of-truth authority over the vault.
+- `enginejank-arch/obsidian-afterlife` remains the configured vault synchronization repository name. Do not rename it without confirming and updating the live Obsidian Git/sync configuration.
+- Former Project 001 paths remain compatibility redirects or historical source folders until backlink and alias checks justify archival.
+
+These compatibility exceptions do not change the official current title: **Ruined Season**.
