@@ -72,10 +72,27 @@ The current owner register count is **62 Pending / 2 Approved / 0 Rejected**. Th
 
 ## Owner-decision authority refresh — 27 December 2026
 
-The canonical Project 001 owner register now records **0 Pending / 64 Approved / 0 Rejected**. This supersedes the earlier review-time statement that OD-001 through OD-062 were pending.
+A conflicting 0 Pending / 64 Approved amendment was not supported by the required per-decision approval provenance and is now marked unverified in the canonical owner register. The reconciled current status remains **62 Pending / 2 Approved / 0 Rejected**: OD-063 and OD-064 are approved; OD-001 through OD-062 remain pending.
 
 - OD-060 is approved: every V1 map supports a match starting with exactly one Survivor and one human-controlled Threat Controller, and the match scales up with more players. Maximum population, role ratio and additional human-controller policy remain unresolved parameters; no AI takeover or multi-threat requirement is implied.
 - OD-061 is approved: [[Art/Ruined Season Art Direction Bible]] is the governing visual authority, adapted from the preserved historical AFTERLIFE Bible.
 - OD-062 is approved: shared reusable material standards and Ruined Season-specific palette/mapping are separated.
 
 This updates documentation authority only. Readiness gates, runtime implementation, tests, monetization verification and playtest authorization remain independently evidence-gated.
+
+
+## P0 source revalidation — OD-064 minimum and five-map admission
+
+A fresh static read of the current tracked Lua source confirms that the approved 1 Survivor + 1 human controller minimum and five-map scope are not implemented end-to-end:
+
+| File | Current source evidence | Consequence |
+|---|---|---|
+| `LobbyPolicy.lua` | `MIN_PLAYERS = 8` (line 7); `CanStart` rejects counts below the minimum (line 157); map validation accepts only ForgottenValley/HollowForest (lines 84–85) | A two-player 1v1 match cannot pass lobby readiness; only two maps accepted |
+| `MultiplayerConfig.lua` | MinimumPlayers=8, PreferredPlayers=10, MaximumPlayers=12 (lines 6–8); validator hard-codes those values (line 106) | Legacy 8–12 policy is enforced, not merely displayed |
+| `LobbyService.lua` | StartLobby calls LobbyPolicy.CanStart (line 442); map selection accepts only ForgottenValley/HollowForest (lines 424–425) | Lobby start and map selection block OD-063/064 requirements |
+| `MatchService.lua` | Roster validation uses MinimumPlayers/MaximumPlayers (lines 127–128); VALID_MAPS contains only ForgottenValley/HollowForest (lines 9–10) | Match admission and runtime validation reject the new scope |
+| `MapVoteService.lua` | MAPS contains only ForgottenValley/HollowForest (lines 9–10); vote counts/tie resolution enumerate only those two (lines 85, 114, 121, 128–129) | Three approved maps cannot enter voting/finalization |
+| `MapLoader.lua` | Valid map registry contains only ForgottenValley/HollowForest (lines 9–10) | Three approved maps cannot load |
+| `ObjectiveService.lua` | Map validation accepts only ForgottenValley/HollowForest (line 119) | Three approved maps cannot initialize objectives |
+
+**Release effect:** G2 remains incomplete. OD-064's 1v1 floor and OD-063's five-map scope are approved design requirements, not runtime capabilities. The required change is a coordinated admission/config/map-registry/objective integration across the full lobby → transfer → MatchPlace path. Changing MIN_PLAYERS alone is insufficient. No source was modified, no tests were run and no implementation authorization is inferred.
