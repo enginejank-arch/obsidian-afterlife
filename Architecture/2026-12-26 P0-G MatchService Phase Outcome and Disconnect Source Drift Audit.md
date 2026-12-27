@@ -13,8 +13,8 @@
 - It subscribes to ObjectiveService.ObjectiveChanged and calls EvaluateMatchOutcome when an objective is completed for the active MatchId.
 - It validates Config during construction.
 - InitializeMatch accepts a durable record with State=`Completed`, MapId in `ForgottenValley`/`HollowForest`, MatchId, RosterUserIds and Roster.
-- It verifies exact roster uniqueness, current Player presence, and an 8–12 player bound. This is a source-level guard only; it is not owner-approved match size. OD-060 keeps match size and participant structure Pending.
-- It loads the map, initializes objectives, assigns roles, sets the objective roster, validates exactly one threat and N-1 survivors, then stores the match in phase `Lobby`. This is the current source's one-threat implementation, not an approved Ruined Season requirement; OD-060 remains Pending.
+- It verifies exact roster uniqueness, current Player presence, and an 8–12 player bound. This is a source-level guard only; it is not owner-approved match size. OD-060 now approves a 1+1 start floor and scale-up; exact maximum and role distribution remain TBD.
+- It loads the map, initializes objectives, assigns roles, sets the objective roster, validates exactly one threat and N-1 survivors, then stores the match in phase `Lobby`. This is the current source's one-threat implementation, not proof of the approved 1+1 minimum or larger-population scale-up requirement; exact role distribution remains TBD under OD-060.
 - Partial initialization performs best-effort cleanup of objectives, role assignments and map clone. There is no single rollback coordinator or lifecycle-generation guard in this service.
 
 ### Phase state machine
@@ -107,3 +107,14 @@ The source has no explicit LoadingMap phase. Map loading happens inside Initiali
 - [ ] Owner approval of disconnect/reconnect/interrupted-match policies.
 
 **No source files were changed. No tests or runtime execution were performed.**
+
+
+## Owner-approved outcome and disconnect policy correction — 27 December 2026
+
+The prior owner-pending statement is superseded by approved OD-020–OD-023 and OD-042:
+- Individual Survivor escape is recorded separately; team victory uses the canonical participant snapshot and explicit team rule.
+- Survivor disconnect does not automatically mean escape or elimination; reconnect uses fresh server-verified MatchReconnect admission and a valid profile lease; terminal outcomes cannot be reversed.
+- Threat Controller disconnect receives a grace period, then explicit forfeit if the controller does not return; no automatic AI takeover in V1.
+- Downed/revive is included in V1 and requires a server-authoritative lifecycle, with exact mechanics and balance still to be designed.
+
+OD-060 separately approves the two-player start floor and scale-up beyond it. The current source's 8–12 guard, one-threat/N-1 assignment and existing disconnect behavior remain implementation facts, not compliance evidence. The exact source/API phase tuples and runtime lifecycle remain to be reconciled and tested.
