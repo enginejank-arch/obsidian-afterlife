@@ -1,4 +1,4 @@
-# AFTERLIFE — CraftingService API Contract
+# Ruined Season — CraftingService API Contract
 
 **Module:** CraftingService.lua  
 **System:** Survivor Gameplay  
@@ -167,7 +167,7 @@ No tests or Studio execution are authorized or performed.
 - [ ] Implementation and verification authorized.
 - [ ] Production approval.
 
-AFTERLIFE — Crafting is a committed transaction, not a sequence of hopeful item edits.
+Ruined Season — Crafting is a committed transaction, not a sequence of hopeful item edits.
 
  
 ---
