@@ -19,13 +19,36 @@ function LobbyScreen.Mount(screenGui: ScreenGui, viewModel: {[string]: any}, act
     root.BorderSizePixel = 0
     root.Parent = screenGui
 
-    local header = UI.Label(root, "Brand", "RUINED_SEASON", UDim2.new(1, -48, 0, 42), 25, Theme.Color.Text)
+    local header = UI.Label(root, "Brand", "AFTERLIFE", UDim2.new(1, -180, 0, 42), 25, Theme.Color.Text)
     header.Position = UDim2.fromOffset(24, 18)
     header.Font = Theme.Font.Display
 
     local subtitle = UI.Label(root, "Subtitle", "SURVIVAL // FIELD BRIEFING", UDim2.new(1, -48, 0, 20), 10, Theme.Color.TextMuted)
     subtitle.Position = UDim2.fromOffset(26, 58)
     subtitle.Font = Theme.Font.Mono
+
+    -- Shop is a first-class lobby destination. The composition root injects the
+    -- local action that opens ShopController's existing panel; this screen owns
+    -- navigation only, never catalog, pricing, entitlement or purchase behavior.
+    local shopGui = screenGui.Parent and screenGui.Parent:FindFirstChild("AfterlifeShop")
+    local shopRequest = shopGui and shopGui:FindFirstChild("OpenShopRequest")
+    local openShop = actions and actions.onShop
+    if typeof(openShop) ~= "function" and shopRequest and shopRequest:IsA("BindableEvent") then
+        openShop = function()
+            shopRequest:Fire()
+        end
+    end
+    local shopAction = UI.ActionButton(root, "ShopNavigation", "SHOP", openShop, "secondary")
+    shopAction.Size = UDim2.fromOffset(116, Theme.Layout.MinimumTouchTarget)
+    shopAction.Position = UDim2.new(1, -140, 0, 18)
+    shopAction.LayoutOrder = 4
+    shopAction.Selectable = true
+    shopAction.SelectionOrder = 4
+    if not openShop then
+        shopAction.Active = false
+        shopAction.AutoButtonColor = false
+        shopAction.BackgroundTransparency = 0.35
+    end
 
     local party = UI.Panel(root, "PartyPanel", UDim2.new(0.58, -30, 0, 270), UDim2.new(0, 24, 0, 100))
     UI.Inset(party, 16)
