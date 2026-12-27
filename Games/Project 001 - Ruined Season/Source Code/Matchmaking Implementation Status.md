@@ -1,54 +1,74 @@
-# OD-065/066 Matchmaking Implementation Status
+# OD-065/066/067 Matchmaking and Party Implementation Status
 
-**Branch:** `codex/rs-od065-queue-shop-integration-v3` (stacked on the Junction shop-area integration branch)  
-**Status:** Partial source implementation; not operational  
-**Authority:** Canonical Obsidian decisions OD-060 and OD-065–OD-068  
-**V1 scope:** Five dedicated map/threat pairings only. Post-V1 expansion candidates are excluded from MapCatalog and queue admission.
+**Canonical vault branch:** `codex/rs-od065-canonical-source-sync-v3`  
+**Derived source PR:** [Afterlife #10](https://github.com/enginejank-arch/Afterlife/pull/10) (draft; source mirror is not the canonical authority)  
+**Vault synchronization PR:** [Obsidian #102](https://github.com/enginejank-arch/obsidian-afterlife/pull/102) (draft)  
+**Status:** Partial implementation; not operational end-to-end  
+**Authority:** OD-060 and OD-065–OD-068  
+**V1 scope:** Exactly five dedicated threat/map pairings. Expansion candidates remain outside MapCatalog and queue admission.
 
-## Implemented in this tranche
+## Implemented
 
-- `MultiplayerConfig`: 1–24 social-lobby members, 2–12 match participants, exactly one Threat Controller, target/preferred 12 and 30-second fill.
-- `MapCatalog`: stable five-map V1 IDs and paired pillars/controllers; all entries explicitly remain `RuntimeReady=false`.
-- `LobbyPolicy`: separate social-lobby capacity and match roster limits; five-map identity validation.
-- `MapVoteService`, `MapLoader`, `RoleService`, `MatchService`, `ObjectiveService`: use the shared five-map catalog rather than the former two-map allowlists.
-- `LobbyService`: queue/unqueued local snapshots; source PlaceId/JobId capture; revision-fenced local whole-group lock/release, idempotent lock replay, no-op unlock acknowledgement and disconnect invalidation. The current adapter snapshots the entire lobby as one indivisible group; party subgroups within a shared social lobby are not yet modeled.
-- `MatchmakingPolicy`: deterministic best-fit whole-group packing, immediate full 12 launch decision, underfilled launch after the 30-second window when at least two players are available, and intact deferral of groups larger than 12.
-- `MatchmakingQueueRepository`: one durable global queue ledger, idempotent group enqueue, duplicate-user prevention, worker lease fencing and reservation re-fencing after takeover, two-phase source-group lock acknowledgements, exact roster freeze, abort/unlock outboxes for every selected group (including unacknowledged/in-flight locks), per-group dispatch outboxes and bounded terminal-record compaction.
-- `MatchmakingQueueRepositoryV2Test` and `test.project.json`: Studio-run contract test harness.
+### Social lobby and party boundary
+- `MultiplayerConfig`: 1–24 social-lobby members; 2–12 standard match participants; target/preferred 12; 30-second fill window; exactly one human Threat Controller.
+- `LobbyPolicy`: validates social membership against 1–24 separately from match roster limits; social lobby `CanStart` now returns `PartyQueueRequired`.
+- `LobbyService`: remains the 1–24 social staging-area authority. Whole-lobby queue snapshots, locks and queue fields were removed.
+- `PartyService`: separate party authority; parties contain 2–3 members and are indivisible Survivor-only groups. Unaffiliated solo players are independent queue groups eligible for either Survivor or Controller. Party IDs/generations/revisions are distinct from LobbyId/LobbyRevision.
+- `WaitingRoomServer`: exposes create/invite/join/leave/get-party actions; party changes and invitations are sent through the existing RuinedSeason lobby notification remote. The legacy whole-lobby StartLobby action is blocked with `PartyQueueRequired`.
+- Party queue snapshots, group locks, generation fencing, unlock/requeue decisions and departure invalidation are implemented in PartyService. Queue actions are not exposed to clients until the durable global worker is integrated.
 
-## Shop compatibility\n\nThis branch is stacked on the latest Junction shop-area integration branch and preserves ShopService, CosmeticCatalog, CatalogPublicationValidator, MonetizationService, PurchaseFingerprint, PlayerDataService, ShopController and JunctionShopAreaService. The WaitingRoomBootstrap keeps the existing shop startup order and adds source PlaceId/JobId injection. Commerce remains disabled and there are no approved live IDs or grants.\n\n## Explicitly not implemented yet
+### Map and runtime safety
+- `MapCatalog`: exactly five V1 map IDs and paired pillars/controllers. Every entry remains `RuntimeReady=false`.
+- `MapVoteService`: votes across the five known V1 destinations.
+- `LobbyService` and `LobbyPolicy`: accept only known V1 map IDs.
+- `PartyService.QueueGroup`: rejects maps that are not runtime-ready.
+- `MapLoader`, `ObjectiveService`, `MatchService` and `MatchBackend`: fail closed when the selected map is not runtime-ready.
+- Map catalog identity does not imply authored templates, objective manifests or playable runtime content.
 
-1. QueueLobby/UnqueueLobby are not yet exposed through WaitingRoomServer actions or client UI.
-2. Repository is not yet constructed in WaitingRoomBootstrap.
-3. MessagingService wake-up subscription, source-server lock RPC, durable polling worker and restart recovery are not yet implemented.
-4. Existing compatible Forming matches are not yet represented or filled before new match creation.
-5. Composite `M_<MatchId>` record repository and MatchBackend V2 facade are not yet implemented.
-6. Dispatch outbox is persisted but not consumed by a source-server transfer adapter.
-7. Exact per-player transfer attempt IDs, LaunchUnknown handling, arrival verification and composite completion are not integrated.
-8. MatchPlace runtime composition remains separate work tracked by issue #96.
-9. No Luau parser/type checker, Studio test, multi-server test, restart/fault-injection test or live runtime verification has been run.
+### Queue, role and reservation foundation
+- `MatchmakingPolicy`: deterministic best-fit whole-party packing; parties remain Survivor-only; solo groups are the only Controller-eligible candidates. No roster launches without at least one Controller-eligible solo group, at least two participants, and the 12-player/30-second rules.
+- `MatchmakingQueueRepository`: durable Q_GLOBAL ledger, independent GroupId/LobbyId, GroupKind, GroupGeneration, GroupRevision, RoleEligibility, worker lease fencing, two-phase source group lock acknowledgements, exact roster freeze, abort/unlock outboxes for every selected group, per-group dispatch outbox and terminal compaction.
+- Repository reservation creation has an injectable runtime-readiness guard; production defaults to MapCatalog readiness. Contract tests inject a ready-map fixture only to exercise queue transactions.
+- `MatchBackend`: preserves group metadata and rejects unknown/unready maps.
+- `MatchService` and `RoleService`: validate party group sizes and generation consistency, and restrict Threat Controller selection to solo-eligible roster members.
+- `MatchRecordRepository` and `MatchBackend` canonical composition are preserved in WaitingRoomBootstrap and MatchPlaceBootstrap.
+- Studio contract-test sources and `test.project.json` are present.
 
-## Safety gates
+### Shop compatibility
+- Preserves the latest Outfitter & Exchange implementation: ShopService, ShopController, CosmeticCatalog, CatalogPublicationValidator, PurchaseFingerprint, JunctionShopAreaService, MonetizationService, MonetizationCatalog and PlayerDataService.
+- WaitingRoomBootstrap composes the shop and party services while preserving MatchRecordRepository → MatchBackend → MatchCoordinator.
+- Commerce remains disabled; no live product/pass IDs or purchase grants are approved.
 
-- Never split a queued group.
-- Groups of 13–24 remain intact and deferred.
-- Never treat a 24-member social lobby as one match roster.
-- Never launch without at least one Survivor and exactly one human Threat Controller; role assignment is performed after complete MatchPlace admission.
-- Never treat a MapCatalog entry or lobby destination as runtime readiness.
-- Never dispatch a source group's players from a different JobId.
-- Never mark the issue complete based on source presence or static checks alone.
+## Not implemented / release blockers
 
-## Next source milestones
+1. Durable matchmaking worker composition in WaitingRoomBootstrap.
+2. MessagingService wake-up/polling, global queue reconciliation and worker restart recovery.
+3. QueueService orchestration from PartyService group snapshots into MatchmakingQueueRepository.
+4. Compatible Forming-match fill and active Survivor-only backfill gates.
+5. Composite `M_<MatchId>` repository and MatchBackend V2 facade; legacy `L_<LobbyId>` path must not be reused as a whole-lobby match roster.
+6. Per-source-group dispatch consumer, exact per-player transfer attempt IDs, LaunchUnknown handling and arrival reconciliation.
+7. Client party UI and party status presentation; the server API is implemented.
+8. Client queue UI/status, intentionally withheld until the worker is complete.
+9. Complete MatchPlace gameplay composition, including map/objective/threat runtime initialization.
+10. All five map templates, spawn/resource/shelter geometry, objective manifests, threat logic, disaster controllers and runtime validation.
+11. Commerce remains disabled pending approved catalog IDs/grants and purchase/receipt testing.
+12. No Luau parser/type-check, Roblox Studio execution, multi-server test, restart/fault-injection test, purchase sandbox or human playtest has been executed.
 
-A. Implement MessagingService lock/dispatch adapter and durable polling worker.  
-B. Implement composite match record writer and MatchBackend V2 transfer facade, preserving legacy `L_<LobbyId>` records.  
-C. Add existing-Forming match allocation and complete restart/partial-arrival reconciliation.  
-D. Wire queue actions and status into WaitingRoomServer/client lobby UI.  
-E. Execute Luau checks, Studio contract tests, multi-server races, worker restart, missed/duplicate message, partial arrival and legacy transfer compatibility tests.
+## Non-negotiable safety gates
 
+- Never treat a social lobby as a match roster.
+- Never split a 2–3-player premade party.
+- Never assign a premade party member as the Threat Controller.
+- Never launch without at least one solo Controller-eligible participant and at least one Survivor.
+- Never launch an unready map.
+- Never treat source scaffolding or a GitHub commit as runtime verification.
+- Keep all expansion candidates post-V1 and outside MapCatalog, map voting, lobby destinations and shop SKUs until separately approved.
 
-## Source branch and integration boundary
+## Next milestones
 
-Derived implementation PR: https://github.com/enginejank-arch/Afterlife/pull/10 (draft, stacked on the shop-area integration branch). The separate shop integration PR remains its own workstream. The canonical vault source is synchronized separately.
-
-A 1–24 social lobby must not be silently treated as a single 2–12 match roster. Current local queue methods snapshot a lobby as an indivisible group and defer groups larger than 12. Before public matchmaking, implement explicit party/subgroup membership and queue authorization so intact 2/3-player parties can be selected independently without splitting a party or auto-queueing every social-lobby member.
+A. Add the durable MatchmakingQueueService/worker that consumes PartyService groups, enforces controller eligibility, and reserves exact 2–12 rosters.  
+B. Implement composite M_<MatchId> records and MatchBackend V2 source-group dispatch, preserving legacy L_<LobbyId> records.  
+C. Add compatible Forming-match allocation and complete restart/partial-arrival reconciliation.  
+D. Complete MatchPlace composition and authored map runtime readiness evidence.  
+E. Add client party/queue presentation after server contracts are stable.  
+F. Execute Luau checks, Studio contract tests, multi-server races, worker restart, missed/duplicate message, partial arrival, party departure and legacy transfer compatibility tests.
