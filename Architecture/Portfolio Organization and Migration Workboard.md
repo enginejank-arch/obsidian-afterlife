@@ -1687,3 +1687,14 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Updated current structural counts to 1,031 blobs, 674 root-level files, 357 nested mirror files and 576 root Markdown documents.
 - All 41 directories containing direct Markdown retain a direct README/index.
 - Full-corpus link/anchor/embed/attachment/metadata/semantic and local Obsidian verification remain open.
+
+
+## Wave 64 — source manifest, product indexes and animation concept inventory — 27 December 2026
+
+- Re-read the current Source Code Import Manifest and compared its **60 current-canonical path/hash rows** against the canonical tracked Git tree: **60/60 paths exist and 60/60 blob hashes match**.
+- Parsed all three project JSON files successfully: `default.project.json`, `match.project.json` and `prototypes/catalog.json`. JSON parsing does not validate Rojo build behavior or Luau runtime behavior.
+- Rechecked five high-value Products/Research navigation documents: 279 wiki links, zero missing or ambiguous targets.
+- Rechecked all 13 Animation Prototype pack notes: 38 unique SVG filenames are documented; the Animation Prototype Library index enumerates the 38 tracked SVG files.
+- SVGs remain editable concept/storyboard source, not imported Roblox animations, licensed production assets, rigs or runtime-integrated content. No asset was moved, overwritten or reclassified as approved.
+- Direct Obsidian plugin search returned no Obsidian connector. Local app state, ignored files, canvases, attachments and plugin/sync settings remain unverified.
+- Full-corpus 576-document link/anchor/embed/attachment/metadata and semantic authority review remains open.
