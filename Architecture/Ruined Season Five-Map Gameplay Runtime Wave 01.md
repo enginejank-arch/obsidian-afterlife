@@ -63,7 +63,7 @@ Adds the Tempest/Wildfire controller-state lifecycle:
 - live-match and pinned-map-version validation;
 - server-authored eligible-region allowlisting;
 - per-match Pressure, ability cost, cooldown and bounded duration;
-- forecast event before activation and expiry cleanup;
+- forecast event before activation and expiry cleanup; maximum two concurrent hazards per match and conservative exclusion against spawn, first-objective and extraction protected volumes;
 - explicit server hazard-state attributes for pressure front, flood, blackout, structural stress, wind shift, ignition, smoke and timber events.
 
 This is the control/state foundation only. It does not yet simulate physical weather, water, fire, smoke, collapse, character damage, shelter damage or route/objective consequences. Those must be owned by dedicated world-effect services and validated against counterplay constraints.
