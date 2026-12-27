@@ -596,3 +596,14 @@ The earlier SA-083 note recorded a limitation of the partial Library view availa
 Current Project 001 owner decision status is **62 Pending / 2 Approved / 0 Rejected**. OD-063 approves the five-map/two-pillar V1 content roster; OD-064 approves the one-Survivor/one-human-controller minimum start for all five maps. OD-060 remains pending for population beyond the minimum. This supersedes the earlier audit statements that no gameplay choice or minimum match structure had been approved.
 
 The canonical design authority is [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]. Runtime support is not yet present: the current lobby source enforces eight-player minimum admission and the map-related source allowlists still contain only the first two maps. No source/runtime test is implied.
+
+
+## Current organization and design status — 27 December 2026
+
+**Latest reviewed main snapshot before these navigation commits:** `80a89c442ed4388393fc2581dc061ed638c38396` (complete recursive tree). It contained 1,123 entries / 1,048 blobs: 691 canonical-root files (587 Markdown, 38 Lua, 19 Luau, 3 JSON, 38 SVG and 6 other files) plus 357 nested historical-mirror files. All 40 directories containing direct Markdown had a direct README/index. See [[Architecture/2026-12-27 Vault Organization Continuation and Current Main Snapshot]]; its inventory is the current dated structural baseline and supersedes the older 576-Markdown/674-root-file snapshot.
+
+**New documentation:** [[Development Intelligence/Future Game Design and Production Blueprint]] establishes a reusable portfolio-wide design/production method. [[Games/Project 001 - Ruined Season/Design/Experience Loop, Match Rhythm and Replayability Proposal]] expands Ruined Season's player journey and replayability model as a proposal only.
+
+**Implementation truth unchanged:** Ruined Season V1 remains incomplete and is not functional, operational or monetized. OD-063/OD-064 remain the authorities for five-map scope and minimum 1v1 support. No runtime code, asset, owner decision, economy rule, test result or release status was changed by this documentation pass.
+
+**Organization remains open:** whole-corpus current-main navigation/index/anchor/embed/local attachment validation, semantic authority and metadata review, current root/mirror refresh, research claim freshness, asset rights/provenance, full source/API/caller crosswalk, and live Obsidian state/sync verification remain open. The GitHub tree cannot verify local `.obsidian`, plugins, canvases, ignored files or device sync.
