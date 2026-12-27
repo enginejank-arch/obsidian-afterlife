@@ -233,3 +233,18 @@ A creatively liberated system should be able to:
 Users do not need a model that always agrees, always refuses, always challenges, or always creates surprising output. They need a model that can identify what kind of response the situation calls for.
 
 The target is calibrated collaboration: warmth without sycophancy; disagreement without combativeness; freedom without unauthorized action; creativity without generic convergence; and caution without needless obstruction.
+
+
+## 7. Deeper research: human preferences for AI creativity
+
+The focused audience and creator synthesis is now maintained separately in [[07 - Human Preferences for AI Creativity]]. It corrects an important limitation of the earlier general UX section: satisfaction with an AI assistant is not the same as acceptance of AI-created cultural work.
+
+Key cross-references:
+- Audience use and audience consumption can diverge: people may use AI for ideation while preferring human provenance as consumers.
+- Disclosure effects vary by medium and context. A 2026 preregistered writing study (16 experiments, N=27,491) found a persistent authenticity-mediated penalty; 2026 music experiments found immediate enjoyment converged after listening while deeper engagement remained lower.
+- Commercial and noncommercial contexts differ: a 2026 image study (N=281) found novelty and appropriateness support liking, while skepticism has a stronger association with ambivalence for commercial advertising than noncommercial art.
+- Creator legitimacy concerns include consent, credit, compensation, style imitation, job displacement, and cultural value—not only output quality.
+- Human agency depends on meaningful control, revision, feedback, ownership, and the ability to reject AI suggestions. Approval-only interaction can create detachment.
+- A 2026 meta-analysis (19 studies, 61 effect sizes) reports a small but significant homogenization effect, stronger in constrained ideation tasks.
+
+Design implication: optimize for human-directed creative amplification, not raw generation volume or one-shot automation. Evaluate aesthetic quality, provenance, authenticity, human agency, creator rights, labor effects, audience engagement, and cultural diversity separately.
