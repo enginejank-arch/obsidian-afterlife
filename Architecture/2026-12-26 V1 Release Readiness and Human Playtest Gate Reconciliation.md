@@ -1,11 +1,57 @@
-# AFTERLIFE — V1 Release Readiness and Human Playtest Gate Reconciliation
+# Ruined Season — V1 Release Readiness and Human Playtest Gate Reconciliation
 
-**Status:** Design-only readiness gate; no implementation, tests, Studio execution or playtesting.
+**Review date:** 26 December 2026  
+**Status:** Static source/design audit only. V1 is **not functional, operational or monetized**. Human playtesting is **blocked**.
 
-The source Research/99 remains the authoritative ordered go/no-go register. Human playtesting remains blocked until all prior design, server gameplay, client/shared, maps/content, persistence/recovery, production setup, monetization and operations gates are complete, verified under separate authorization, and the owner explicitly opens the gate.
+## Current gate status
 
-Current truth: the V1 is not functional, operational or monetized. Production PlaceIds remain zero sentinels, monetization catalogs are empty, MatchPlace composition is incomplete, required gameplay/result/return modules and client/shared source are missing, map assets are absent, and persistence/reward/transfer/individual escape gaps remain.
+| Gate | Scope | Current status |
+|---|---|---|
+| G0 | Tracked vault/source baseline, inventory and blockers | Complete for the tracked GitHub tree; local-only Obsidian state is not verified |
+| G1 | Design, contracts, numeric policies and owner decisions | In progress; **59 owner decisions remain Pending** |
+| G2 | Complete server gameplay systems and end-to-end composition | Incomplete; important gameplay, transaction, result and return modules are absent; MatchPlace composition is incomplete |
+| G3 | Production client/shared experience | Not started as production runtime; no production client/shared tree; 36 UI/audio modules are prototypes |
+| G4 | Authored maps and content assets | Not started in runtime; no authored runtime map templates/manifests/assets in the reviewed source snapshot |
+| G5 | Persistence, transfer, results, rewards and recovery | Incomplete; lease fencing, per-user ordered mutation, immutable result/reward/return ledgers and repository ownership remain unresolved |
+| G6 | Platform production setup | Not started; LobbyPlaceId and MatchPlaceId remain zero sentinels; no Studio place verification |
+| G7 | Monetization | Not started; catalog is empty and real product/pass IDs, prices and approved grants are absent |
+| G8 | Operations, analytics, privacy, safety and support | Design drafted; not operationally verified |
+| G9 | Human playtest entry | **Blocked** until G1–G8 are complete, separately verified under authorization, and the owner explicitly opens the gate |
 
-The Vault now contains design reconciliations for P0 persistence/transfer/profile integrity, gameplay transactions/trusted interaction, MatchPlace/results/rewards/return, P1 map/threat/combat/escape, client/HUD/accessibility, monetization/analytics/operations, and P2 visual/animation/model/audio/VFX. These are design artifacts only, not implementation or operational evidence.
+## Source baseline verified
 
-No implementation, tests, playtests, Studio/runtime execution, publishing or deployment occurred.
+- Canonical executable source is inside [[Games/Project 001 - Ruined Season/Source Code/README]] in the Obsidian vault. GitHub is a synchronization/version-control channel, not a competing source authority.
+- Tracked source inventory: 21 runtime Lua/Luau files, 36 prototype Lua/Luau files, 3 JSON metadata/project files and 9 supporting Markdown records.
+- All 57 code files and all 3 JSON files have matching original-import and current canonical hash records. The prototype catalog lists 36 entries and every catalog path resolves.
+- JSON parsing is recorded for both Rojo project mappings and the prototype catalog. This does **not** establish Luau syntax validity, runtime correctness, integration or Studio behavior.
+- Three legacy DataStore names remain deliberately unchanged for continuity; MapLoader retains an explicit old map-folder fallback until Studio assets are inspected and migrated.
+
+## Current P0/P1 release blockers
+
+1. **P0-A — transfer and durable record ownership:** MatchBackend remains the current transfer writer; MatchRecordRepository extraction and ambiguous-write/recovery semantics remain proposed and owner-pending.
+2. **P0-B/P0-K — profiles and shutdown:** current lease ownership is JobId/expiry based; LeaseToken/LeaseGeneration fencing, one ordered per-user mutation queue, lifecycle generation and coordinated shutdown are not implemented.
+3. **P0-C — gameplay transactions and trusted interaction:** InventoryService, ResourceService, CraftingService, ShelterService and TrustedInteractionAdapter are absent; atomic transaction and authorization boundaries remain design work.
+4. **P0-D — MatchPlace readiness/composition:** MatchPlaceBootstrap does not construct and start the complete MatchRuntimeService/MatchService/role/map/objective/reward dependency graph.
+5. **P0-E — immutable results, rewards and return:** MatchResultsService/Repository, durable per-player grant delivery and return ledgers/coordinator are absent; disconnected-player recovery is not complete.
+6. **P0-F/P0-G — lobby/map-vote/match lifecycle:** vote generation/no-vote policy and exact phase/outcome/disconnect behavior require contract completion, owner decisions and verification.
+7. **P0-H/P0-I — lobby membership and admission:** cross-server transfer recovery, full roster admission and bootstrap event wiring remain incomplete.
+8. **P1 — maps, threat, combat, survivor and escape:** runtime content and several gameplay modules are missing; candidate maps, quantities and balance values remain unapproved/TBD.
+9. **P1 — client/shared, accessibility and communication:** UI/HUD/audio prototypes are not production runtime; client state/remotes/input/accessibility and device/network behavior are unverified.
+10. **P1 — monetization, analytics, privacy and operations:** empty catalog, no approved real product IDs/prices, no operational receipt/refund/support/incident/privacy/analytics evidence.
+
+## Owner decisions and release authority
+
+- [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] is the canonical owner-only decision register. OD-001 through OD-059 remain **Pending**.
+- [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] is the current implementation-to-requirement evidence matrix.
+- P0-A through P0-K and the P1 reconciliation records provide current domain contracts and source-drift findings. Proposed contracts are not owner approvals or implementation.
+- Numeric budgets, retention periods, prices, PlaceIds, roster thresholds, map policies, reward amounts and other owner-only choices remain open. No defaults are silently promoted.
+
+## Human playtest gate
+
+Human playtesting cannot begin until the V1 is fully functional, operational and monetized; G1–G8 are complete; required static, automated, Studio, multiplayer, device, recovery, privacy and operations verification is recorded under separate authorization; and the owner explicitly opens G9.
+
+No implementation, automated tests, Studio execution, playtests, live experiments, publishing or deployment occurred in this review.
+
+## Historical source
+
+[[Research/Legacy Source Archive/99 - AFTERLIFE Ordered V1 Readiness Gates Dependency Register and Human Playtest Entry Criteria]] is retained as the original dated gate snapshot and provenance. It is not the current authority; use this gate summary and the current Implementation Traceability Matrix.
