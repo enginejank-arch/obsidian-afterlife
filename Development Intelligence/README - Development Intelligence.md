@@ -17,6 +17,7 @@ Development Intelligence is the portfolio's long-term learning system. It captur
 ## Core navigation
 - [[Development Intelligence/Portfolio Decision Ledger]]
 - [[Development Intelligence/Transferability and Lessons Library]]
+- [[Development Intelligence/Reusable Implementation Patterns Catalog]]
 - [[Development Intelligence/Future Game Opportunity Bank]]
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]]
 - [[Architecture/Portfolio Organization and Migration Workboard]]
