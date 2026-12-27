@@ -123,10 +123,10 @@ Load the policy module once.
 
 It must be the authoritative source for:
 
-- Minimum players: 8.
-- Preferred players: 10.
-- Maximum players: 12.
-- Allowed lobby capacity: 8–12.
+- Minimum players: 2 (one Survivor + one human-controlled Threat Controller; owner-approved floor).
+- Preferred players: 10 (provisional, not owner-approved).
+- Maximum players: 12 (provisional technical ceiling; final maximum TBD).
+- Allowed lobby capacity: 2–12 under the current provisional ceiling.
 - Allowed privacy values: Public and Private.
 
 LobbyService
