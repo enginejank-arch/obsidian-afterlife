@@ -541,7 +541,7 @@ Ruined Season — Multiplayer Foundation
 
 ## Exact transfer reconciliation addendum — proposed 1.2
 
-**Status:** Proposed; owner approval pending.
+**Status:** Transfer policy approved under OD-001/004–007; exact coordinator status tuples and source alignment remain open.
 
 MatchCoordinator must explicitly handle Completed, NotLaunched, Launched, Partial, Pending/LaunchUnknown, FailedAll, RetryLimitReached and RecoveryRequired. Unknown/malformed statuses are Pending.
 
