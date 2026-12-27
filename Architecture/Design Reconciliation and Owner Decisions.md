@@ -116,3 +116,12 @@ Owner-approved entries are recorded in [[Architecture/2026-12-26 Ruined Season C
 The historical 5–9 and 8–12 population proposals remain unapproved. OD-060 remains open for larger populations, maximum role distribution and any additional controller count. The minimum floor does not approve a maximum roster, AI takeover, simultaneous multi-threat match, match timer or numerical balance.
 
 The five individual map specifications and design-only manifests are indexed at [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]. Documentation scope approval does not authorize code implementation, runtime testing, Studio execution, human playtesting, publishing or deployment.
+
+
+## Owner approval reconciliation — 27 December 2026
+
+OD-001 through OD-064 are now approved in the canonical owner register. The earlier heading “Decisions still open and requiring owner approval” describes the original review-time backlog and is not current approval status; retain it as historical context. Remaining unresolved values are parameters and implementation/design tasks, not pending owner approval of the approved directions.
+
+- OD-060: start every V1 map with exactly one Survivor and one human-controlled Threat Controller (two players), then scale to larger populations. Maximum population, Survivor/controller ratio, additional human-controller support and scaling rules remain to be specified. No AI takeover or multi-threat requirement is implied.
+- OD-061: [[Art/Ruined Season Art Direction Bible]] is the governing visual authority, adapted from the preserved historical AFTERLIFE Bible.
+- OD-062: reusable standards and Ruined Season-specific material palette/mapping are separated into [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]].
