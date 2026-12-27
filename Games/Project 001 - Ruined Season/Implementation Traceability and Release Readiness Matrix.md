@@ -220,3 +220,8 @@ This independently confirms the existing OD-064 P0 admission blocker and OD-063 
 ## Owner approval status update — 27 December 2026
 
 The final canonical owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb records **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves a two-player minimum start and scale-up direction; OD-061 establishes the Ruined Season Art Direction Bible; OD-062 establishes the split between shared standards and Ruined Season material mapping; OD-063/064 approve five-map scope and the 1+1 minimum. Earlier 62/2 counts are historical. These approvals do not imply source implementation or verification.
+
+
+## Final owner approval state — 27 December 2026
+
+The canonical owner register at commit fe043ed289061c72db05f0d3275eed66f3290dfb records **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves the two-player start floor and scale-up; OD-061 establishes the Ruined Season Art Direction Bible; OD-062 establishes the shared/reusable material standard split; OD-063/064 approve five-map scope and 1+1 minimum. Earlier 62/2 statements are historical. These approvals do not establish implementation or verification.
