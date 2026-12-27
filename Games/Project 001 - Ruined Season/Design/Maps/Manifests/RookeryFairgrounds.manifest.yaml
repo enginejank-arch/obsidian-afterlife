@@ -1,0 +1,166 @@
+schemaVersion: 1
+manifestStatus: design-only
+runtimeReady: false
+projectId: "001"
+projectTitle: "Ruined Season"
+mapId: RookeryFairgrounds
+displayName: "Rookery Fairgrounds"
+mapVersion: TBD
+contentRevision: TBD
+pillar: MonsterSurvival
+threatArchetypeId: BELLMAN
+controllerMode: embodied-hunter
+objectiveGraphVersion: TBD
+itemCatalogVersion: TBD
+resourceNodeSetVersion: TBD
+recipeCatalogVersion: TBD
+shelterRegionSetVersion: TBD
+threatAbilityCatalogVersion: TBD
+accessibilityProfileVersion: TBD
+unresolvedRequiredValues:
+  - all version identifiers, dimensions, coordinates, route times and spawn counts
+  - progress, resource yields/respawn, recipe costs, shelter limits and ability numbers
+  - attraction models, mirror/lure implementation, audio/visual asset IDs and rights approval
+controller:
+  roleId: Threat
+  archetypeId: BELLMAN
+  controlMode: WorldCharacter
+  startMarkerId: RF_BELLMAN_START_SERVICE
+survivorSpawnCandidates:
+  - RF_SURVIVOR_SPAWN_GATE_A
+  - RF_SURVIVOR_SPAWN_GATE_B
+protectedVolumes:
+  - RF_SPAWN_PROTECTION_VOLUME
+  - RF_FIRST_OBJECTIVE_PROTECTION_VOLUME
+regions:
+  - RF_MAIN_GATE
+  - RF_MIDWAY
+  - RF_MIRROR_PAVILION
+  - RF_CAROUSEL_GRANDSTAND
+  - RF_SERVICE_YARD
+  - RF_MAINTENANCE_TUNNEL
+  - RF_FIRST_AID_PAVILION
+  - RF_PERIMETER_GATE
+routes:
+  - routeId: RF_MIDWAY_ROUTE
+    from: RF_MAIN_GATE
+    to: RF_SERVICE_YARD
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: RF_MAINTENANCE_BYPASS
+    from: RF_MAIN_GATE
+    to: RF_SERVICE_YARD
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: RF_EXIT_MAIN
+    from: RF_SERVICE_YARD
+    to: RF_PERIMETER_GATE
+    required: true
+    travelTimeSeconds: TBD
+  - routeId: RF_EXIT_BYPASS
+    from: RF_MIDWAY
+    to: RF_PERIMETER_GATE
+    required: true
+    travelTimeSeconds: TBD
+objectives:
+  required:
+    - objectiveId: RF_FIND_MAINTENANCE_ACCESS
+      dependencies: []
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: []
+    - objectiveId: RF_RESTORE_FAIR_POWER
+      dependencies: [RF_FIND_MAINTENANCE_ACCESS]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: [ITEM_ELECTRICAL_COMPONENT, ITEM_REPAIR_KIT]
+      fallbackPathId: RF_POWER_REPAIR_FALLBACK
+    - objectiveId: RF_RELEASE_PERIMETER_GATE
+      dependencies: [RF_RESTORE_FAIR_POWER]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: []
+    - objectiveId: RF_ACTIVATE_RESCUE_SIGNAL
+      dependencies: [RF_RELEASE_PERIMETER_GATE]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      itemRequirements: []
+    - objectiveId: RF_EXTRACTION_READY
+      type: ExtractionReady
+      dependencies: [RF_ACTIVATE_RESCUE_SIGNAL]
+      requiredPlayers: 1
+      requiredProgress: TBD
+      commitsIndividualEscape: false
+  optional:
+    - objectiveId: RF_RECOVER_INCIDENT_LEDGER
+      dependencies: []
+      gatesExtraction: false
+    - objectiveId: RF_RESTORE_PUBLIC_LIGHTS
+      dependencies: [RF_RESTORE_FAIR_POWER]
+      gatesExtraction: false
+resources:
+  - resourceId: RF_MIDWAY_SALVAGE
+    regionId: RF_MIDWAY
+    itemIds: [ITEM_SCRAP, ITEM_CLOTH]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: RF_MEDICAL_CACHE
+    regionId: RF_FIRST_AID_PAVILION
+    itemIds: [ITEM_MEDICAL_SUPPLY]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: RF_SERVICE_ELECTRICAL_CACHE
+    regionId: RF_SERVICE_YARD
+    itemIds: [ITEM_ELECTRICAL_COMPONENT, ITEM_METAL]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+shelterZones:
+  - zoneId: RF_FIRST_AID_SHELTER
+    regionId: RF_FIRST_AID_PAVILION
+    allowedBuildables: [BUILDABLE_PORTABLE_WORKLIGHT, BUILDABLE_REINFORCED_COVER]
+    footprint: TBD
+    structureLimit: TBD
+    excludesObjectivesAndRoutes: true
+extraction:
+  markerId: RF_EXTRACTION_MARKER_01
+  regionId: RF_PERIMETER_GATE
+  readinessObjectiveId: RF_EXTRACTION_READY
+  perPlayerValidation: required
+  physicalPresentation: TBD
+threatAbilities:
+  - abilityId: RF_TOLLING_BELL
+    telegraph: bell-strike-and-broad-sector-pulse
+    counterplay: leave-sector-cover-or-suppress-optional-noise
+    hardLimit: coarse-temporary-sector-only
+  - abilityId: RF_MIRROR_LURE
+    telegraph: consistent-lure-signature
+    counterplay: cross-check-audio-visual-cue
+    hardLimit: cannot-fake-trusted-objective-ui-or-survivor-identity
+  - abilityId: RF_RIDE_REVERSAL
+    telegraph: mechanical-clank-and-route-marker
+    counterplay: alternate-midway-or-maintenance-path
+    hardLimit: one-route-segment-only
+  - abilityId: RF_SHOWTIME
+    telegraph: spotlight-stance-and-attack-lane
+    counterplay: sidestep-break-sight-or-use-cover
+    hardLimit: committed-rush-with-recovery
+soloAcceptance:
+  minSurvivors: 1
+  minHumanControllers: 1
+  requiredObjectivesSequentiallyCompletable: true
+  simultaneousPlayersRequired: 1
+  aiThreatReplacement: false
+  optionalObjectivesGateExtraction: false
+assets:
+  mapModel: TBD
+  audioVisualCues: TBD
+  rightsAndApproval: TBD
+compatibility:
+  currentMapLoaderRecognizesMapId: false
+  currentObjectiveServiceSupportsTrustedInteraction: false
+  currentRuntimePinsMapVersion: false
+  currentEscapeIsPerPlayer: false
+  manifestCompilerImplemented: false
