@@ -360,7 +360,7 @@ AFTERLIFE — Durable Match Records
 
 ## Source ownership reconciliation addendum — 2026-12-26
 
-The current game source repository does not contain a MatchRecordRepository module. MatchBackend currently constructs the `AFTERLIFE_MatchTransfers_v1` DataStore and owns record key construction, reads and UpdateAsync state transitions. This conflicts with the proposed contract above, which assigns durable storage ownership to MatchRecordRepository.
+The canonical Ruined Season Source Code snapshot inside the Obsidian vault does not contain a MatchRecordRepository module. MatchBackend currently constructs the `AFTERLIFE_MatchTransfers_v1` DataStore and owns record key construction, reads and UpdateAsync state transitions. This conflicts with the proposed contract above, which assigns durable storage ownership to MatchRecordRepository.
 
 Exactly one durable record writer must exist. Proposed options for owner review:
 - Keep MatchBackend as the current public orchestration API and introduce MatchRecordRepository as its private persistence dependency; or
