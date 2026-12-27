@@ -247,3 +247,8 @@ LobbyPolicy now distinguishes `CanQueue(lobby, readinessPolicy, allowQueued?)` f
 ## OD-065 queue eligibility source update — 27 December 2026
 
 `CanQueue` is separate from `CanStart`: queue requires one or more ready, connected members, valid host, selected map at LobbyService boundary, and capacity compliance; it does not authorize a one-player match. `CanStart` continues to require the configured two-player minimum. Queued is a valid lobby lifecycle state.
+
+
+## OD-065 defensive queue/start validation correction — 27 December 2026
+
+Both CanQueue and CanStart now fail closed on malformed Members tables or invalid capacity values. CanQueue remains separate from CanStart and permits a single connected ready member to wait; CanStart retains the configured two-player minimum.
