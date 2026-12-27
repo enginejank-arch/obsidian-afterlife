@@ -183,14 +183,14 @@ Source Research/90 refines ApplyDamage into ApplyEffect(matchId, targetPlayer, e
 
 CombatService owns health/damage/status/downed/revive and character effects. SurvivorStateService owns canonical participant states/revisions. A lethal effect records once and requests MarkDowned/MarkEliminated with the same EffectId; Pending state transition is reconciled without reapplying damage. MatchService reads canonical roster snapshot and does not maintain a duplicate ActiveSurvivorCount.
 
-Downed/revive inclusion and numeric values remain owner decisions.
+OD-024/042 keep downed/revive optional and unapproved until a complete combat/revive state machine is designed; the downed/revive UI remains hidden/disabled. This is not a V1 implementation requirement. Numeric values remain unspecified.
 
 
 ---
 
 ## Canonical effect and participant tuple reconciliation — proposed revision 1.3
 
-**Status:** Proposed; owner approval pending.
+**Status:** OD-024/042 defer downed/revive as optional/unapproved until full state-machine design; exact combat/effect tuples and numeric values remain design work.
 
 - CombatService.ApplyEffect(matchId, targetPlayer, effectEnvelope) -> status, combatSnapshotOrNil, reason.
 - CombatService.GetEffectStatus(matchId, effectId) -> status, originalEffectResultOrNil, reason.
@@ -198,6 +198,6 @@ Downed/revive inclusion and numeric values remain owner decisions.
 - SurvivorStateService participant reads return Found/NotFound/Pending/Unavailable, safeSnapshotOrNil, reason.
 - SurvivorStateService mutations (MarkDowned/MarkEliminated/MarkRevived/MarkEscaped/MarkDisconnected/ReconcileRejoin) return status, participantSnapshotOrNil, reason.
 
-EffectId/ReviveOperationId and canonical payload fingerprints provide idempotency. Same ID/different payload returns Conflict. ParticipantRevision increments once per committed transition. Escaped/Eliminated are terminal; Disconnected is not implicitly terminal without the approved DisconnectPolicy.
+EffectId/ReviveOperationId and canonical payload fingerprints provide idempotency. Same ID/different payload returns Conflict. ParticipantRevision increments once per committed transition. Escaped/Eliminated are terminal. Under OD-020/021 a disconnected Survivor remains Pending rather than automatically Escaped/Eliminated; OD-022 defines Threat Controller grace/pause then forfeit without AI replacement; OD-023 permits only fresh server-verified Survivor MatchReconnect under a valid profile lease. Downed/revive transitions remain deferred under OD-024/042.
 
 MatchService consumes GetOutcomeSnapshot and does not maintain a duplicate ActiveSurvivorCount. See [[../Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]].
