@@ -585,3 +585,8 @@ MatchCoordinator remains the single-lobby transfer coordinator until a versioned
 Multi-group match plans must not be passed to the current MatchBackend single-LobbyId / single-start-token record by inference. Before multi-party integration, define and migrate a versioned composite record that preserves each source lobby/group ID, source revision, complete roster, allocation attempt identity, and exact per-player transfer state while preserving the legacy store/key/schema and avoiding dual writers. MatchCoordinator consumes only a fully committed authoritative allocation snapshot through its public transfer facade. It does not own group membership or role assignment.
 
 A 12-player group is transferred as one roster under the current configured 12-player technical ceiling. RoleService may select one of its members as Threat; this must not alter the committed group roster. Composite transfer integration, recovery, and MatchPlace admission remain incomplete.
+
+
+## OD-065 composite transfer source update — 27 December 2026
+
+MatchCoordinator now exposes `BeginCompositeTransfer(matchId, groupId, sourceJobId, lobbyId, startToken)` for a source-server queue/outbox worker. It validates the exact local StartToken, moves the source lobby from Locked to Transferring, delegates group teleport to MatchBackend, and runs a bounded reconciliation watcher. The source lobby is closed only after MatchBackend reports the entire composite roster Completed. LaunchUnknown/Partial/Dispatching remain unresolved; the coordinator does not blindly relaunch a group. The durable queue/outbox worker that calls this method is still missing.
