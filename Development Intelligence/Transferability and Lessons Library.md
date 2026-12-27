@@ -158,7 +158,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Status:** Current platform-research finding.
 - **Origin project:** Ruined Season research corpus.
 - **Origin artifact:** [[Development Intelligence/Deep Research - Ruined Season Project Audit]] and existing retention atlas.
-- **Observation:** Roblox's current discovery documentation distinguishes Recommended for You organic acquisition from other discovery sources. Retention analytics are cohort-based, and recent D7/D30 cohorts may not yet be mature.
+- **Observation:** Roblox's current discovery documentation defines Recommended for You (RFY) signals from users who organically join via Home. PTR and first-play bounce describe that cohort's first session; D1, D2–7 and D8–28 describe subsequent behavior of the initially RFY-acquired cohort, even if users later return through another surface. Ads, search and other acquisition sources are not interchangeable with this cohort. The current docs split first-play bounce into under-60-second and 61–180-second bands.
 - **Evidence:** [Roblox Discovery](https://create.roblox.com/docs/discovery); [Retention analytics](https://create.roblox.com/docs/production/analytics/retention).
 - **Transferability:** Directly reusable measurement principle.
 - **Lesson:** Segment outcomes by acquisition source and cohort maturity. Do not combine visits, CCU, social views or all-source retention into a single claim about discovery performance.
@@ -270,3 +270,16 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Evidence:** Static review of canonical decision authorities, OD-001 through OD-059, and the Project 001 design reconciliation.
 - **Transferability:** Directly reusable portfolio governance principle.
 - **Lesson:** Record the exact state and authority for every decision. Accepted, denied, pending, deferred, superseded, withdrawn, not adopted and observed are not interchangeable. Preserve the rejected option and rationale where an actual owner denial exists; never manufacture a denial from silence or a later revision.
+
+
+### DI-LESSON-0026 — Keep the discovery promise consistent with the first playable experience
+- **Status:** Platform-backed product principle; Ruined Season validation pending.
+- **Origin project:** Ruined Season, Project 001; transferable to future games as a method.
+- **Origin artifact:** [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+- **Observation:** Roblox's current discovery documentation lists play-through rate and first-play bounce among the highest-priority Home Recommended for You signals. It also directs creators to use accurate genre/category information and gameplay video so players know what they are choosing. First-play bounce is evaluated in under-60-second and 61–180-second session bands for the organic Home RFY cohort.
+- **Evidence:** [Roblox Creator Hub — Discovery](https://create.roblox.com/docs/discovery); [Roblox Creator Hub — Discovery FAQ](https://create.roblox.com/docs/discovery-faq); [Roblox — 15 June 2026 discovery update](https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox).
+- **Interpretation:** this makes promise accuracy and first-session clarity measurable product concerns; it does not mean every experience should force longer sessions, manipulate metadata, or optimize one algorithm signal at the expense of player value.
+- **Transferability:** Directly reusable product-validation principle.
+- **Lesson:** Make the title, icon, thumbnail, description, gameplay video, selected mode and first playable minutes agree. Validate what players expect before entry against what they understand and do after entry. Track the platform's defined RFY cohort separately from other acquisition sources, and use in-experience events to diagnose the first useful action, role comprehension and early friction.
+- **Receiving-project validation required:** repeat the expectation/comprehension test with the receiving game's audience, modes and device mix; do not inherit Ruined Season's two-mode content.
+- **Revisit trigger:** Roblox changes discovery signal definitions, or real cohort/player testing reveals a mismatch between the external promise and the in-game experience.
