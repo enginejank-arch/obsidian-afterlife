@@ -1,4 +1,4 @@
-# AFTERLIFE — MatchPlace Composition, Lifecycle and Reward Ownership Design
+# Ruined Season — MatchPlace Composition, Lifecycle and Reward Ownership Design
 
 **Date:** 2026-12-26
 **Lifecycle:** Foundational architecture document with historical sections. Use [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] and P0-A/P0-D/P0-E/P0-K for current proposed transfer, readiness, result and profile boundaries.  
