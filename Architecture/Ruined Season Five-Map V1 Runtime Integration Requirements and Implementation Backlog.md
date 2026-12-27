@@ -10,9 +10,10 @@
 The five-map scope is now documented in the canonical Obsidian vault. It is not yet a runtime scope.
 
 Static inspection of canonical source establishes:
-- MapLoader currently whitelists ForgottenValley and HollowForest only.
+- MapLoader, MatchService and ObjectiveService currently whitelist/initialize only ForgottenValley and HollowForest.
+- MapVoteService also has a fixed two-map allowlist.
+- LobbyPolicy/LobbyService enforce the legacy 8–12-player start/capacity behavior; this does not satisfy OD-064's 1+1 minimum requirement.
 - MapLoader requires survivor spawn markers, one ThreatSpawn BasePart, ObjectiveDefinitions, ResourceSpawns and ShelterZones.
-- ObjectiveService only initializes the two current MapIds.
 - Current MapContext does not carry/pin MapVersion or ObjectiveGraphVersion.
 - ObjectiveService.UpdateProgress accepts progress amounts supplied by its caller and does not perform trusted world-instance/range/line-of-sight/phase validation itself.
 - RequiredPlayers counts distinct contributors accumulated during the objective lifetime.
@@ -24,7 +25,10 @@ The five-map documents must not be used to imply the current game can already lo
 
 ## 2. P0 — preserve the 1v1 requirement end-to-end
 
-### P0.1 Match admission and role context
+### P0.1 Lobby, match admission and role context
+- Revise LobbyPolicy MIN_PLAYERS/ValidateCapacity and LobbyService CanStart/StartLobby so one Survivor + one human controller is a valid minimum start, subject to the approved readiness policy.
+- Revise MultiplayerConfig validation, map-vote allowlist, MatchCoordinator transfer roster, MatchArrivalService admission, MatchService/RoleService assignment and MatchRuntime startup so they accept one participant in each role without waiting for another Survivor or controller.
+- Preserve a configurable larger population envelope only after OD-060 owner approval; do not silently retain legacy minimum 8 or infer a maximum.
 - Define match participant schema with exactly one Survivor and one player-controlled controller as the minimum valid configuration.
 - Validate roles and match policy at lobby readiness, transfer, destination admission and MatchRuntime start.
 - Do not wait for a second Survivor or controller.
@@ -63,7 +67,7 @@ Required MapIds:
 - AshglassFoundry
 - CinderlineRidge
 
-Add one immutable map catalog entry per MapId, with approved display-name key, pillar, archetype, template key and manifest/catalog versions. The source whitelist and contracts must change together.
+Add one immutable map catalog entry per MapId, with approved display-name key, pillar, archetype, controller mode, template key and manifest/catalog versions. Update the source whitelists in MapVoteService, MatchService, MapLoader and ObjectiveService together. The current fixed two-map allowlists are legacy implementation behavior, not the V1 content list.
 
 ### P1.2 Versioned manifest compiler
 - Validate manifest schema, stable IDs, cross-references and graph dependencies.
@@ -149,3 +153,18 @@ Support semantic input actions across touch, gamepad and keyboard/mouse.
 Do not promote a map to runtimeReady while required values are TBD, an item/buildable cross-reference is unresolved, geometry/route validation is absent, map version is not pinned, or a required objective is not solo-completable.
 
 Do not claim V1 playable, tested, operational or released merely because design files, contracts or source modules exist. The canonical V1 release-readiness authority controls that status.
+
+
+## 9. OD-064 current source mismatch — explicit P0 admission blocker
+
+Static source review found the existing lobby path still enforces at least eight players:
+- LobbyPolicy currently defines MIN_PLAYERS=8, PREFERRED_PLAYERS=10, MAX_PLAYERS=12 and THREAT_COUNT=1.
+- LobbyService.StartLobby requires at least eight lobby members.
+- Match transfer/admission and MatchRuntime must be checked for assumptions that the full roster arrives before start.
+- MapVoteService has an initial two-MapId allowlist; MatchService and ObjectiveService also reject IDs outside the original two maps.
+
+These values are legacy source facts. They are not approved V1 population policy. OD-064 requires a minimum of one Survivor + one human controller. The implementation work must reconcile both the lower admission floor and larger-capacity decision OD-060 without inventing a maximum.
+
+**Required implementation order:** update the owner-approved lobby/readiness contract and config validation; implement role/match admission for the 1+1 minimum; expand all four map-ID allowlists atomically with validated templates; then prove the complete lobby → transfer → reserved server → MatchPlace startup path for one Survivor + one controller. Do not claim 1v1 support from a unit test of LobbyPolicy alone.
+
+**Status:** static gap documented; no source changes or runtime tests performed.
