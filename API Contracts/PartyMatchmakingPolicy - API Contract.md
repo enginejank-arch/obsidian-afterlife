@@ -50,7 +50,7 @@ Returns (match, reason). Scans the supplied candidate list in its existing autho
 
 ## 5. Error reasons
 
-PartyRequired, UserIdsRequired, InvalidUserId, DuplicateUserId, EmptyUserIds, PartyTooLarge, MatchRequired, PublicMatchRequired, BackfillClosed, MatchNotJoinable, InvalidThreatCount, ActiveMatchRequiresThreat, ThreatNotInRoster, UnexpectedThreatUser, InvalidPartyRoster, PlayerAlreadyInMatch, PartyDoesNotFit, MatchesRequired, NoCompatiblePublicMatch.
+PartyRequired, UserIdsRequired, InvalidUserId, DuplicateUserId, EmptyUserIds, PartyTooLarge, MatchRequired, PublicMatchRequired, BackfillClosed, MatchNotJoinable, InvalidThreatCount, ActiveMatchRequiresThreat, ThreatNotInRoster, UnexpectedThreatUser, MatchRosterExceedsCapacity, InvalidPartyRoster, PlayerAlreadyInMatch, PartyDoesNotFit, MatchesRequired, NoCompatiblePublicMatch.
 
 ## 6. Invariants
 
