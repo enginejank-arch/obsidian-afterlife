@@ -1096,3 +1096,14 @@ Next gate: entry-level semantic comparison, map/threat applicability, accessibil
 ## Wave 112 — competitor batch heading reconciliation
 
 Fetched all ten competitor title audit batches 73–82. Verified 50 title sections, seven repeated/cross-reference entries (Forsaken, Dandy's World, Natural Disaster Survival, Piggy, Evade, The Mimic, Survive the Killer), and 43 normalized distinct experience names. Corrected the prior 44-distinct statement in the competitor refresh. Top 50 database remains a baseline and collection schema, not complete catalog/update/creator coverage.
+
+
+## Wave 113 — complete tracked-file inventory and disposition ledger created
+
+Created two machine-readable snapshots:
+- [[Architecture/2026-12-27 Vault Tracked File Inventory.csv]] — 1,059 tracked file rows captured from the complete recursive tree immediately before these two CSVs were created. Includes canonical-root and nested-mirror paths, extension, size, blob SHA, relative path, counterpart path/hash and byte-identity indicator where applicable. It intentionally does not include itself or the disposition ledger.
+- [[Architecture/2026-12-27 Markdown Disposition Ledger.csv]] — 917 Markdown rows (598 canonical-root + 319 historical-mirror) with exact path, scope, size, blob SHA, counterpart metadata, and explicit `NOT_REVIEWED` / `UNDECIDED` states. This is a full tracking ledger, not a claim that the files have been individually reviewed.
+
+Current verified tree after creation: 1,136 entries / 1,061 blobs; canonical root 704 files / 598 Markdown; nested mirror 357 files / 319 Markdown; complete tree (`truncated=false`). The inventory snapshot covers the preceding 1,059 blobs; the two newly created CSVs are intentionally absent from that snapshot. Update or regenerate the inventory after subsequent structural changes.
+
+No per-file disposition has been inferred from path, size or hash alone. The ledger is ready for evidence-backed review in batches.
