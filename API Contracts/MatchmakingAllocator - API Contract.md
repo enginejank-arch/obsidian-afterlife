@@ -54,7 +54,7 @@ groups:
 - A player's UserId may appear in exactly one queued group or existing match.
 
 openMatches:
-- Array of { MatchId: string, State: "Forming", Capacity: integer, UserIds: array<positive integer> }.
+- Array of { MatchId: string, State: "Forming", Capacity: integer, UserIds: array<positive integer>, GroupIds: array<string> }.
 - Only Forming matches may be considered.
 - Capacity is bounded by maximumPlayers.
 - Existing rosters must not contain duplicate UserIds.
@@ -68,13 +68,13 @@ Returns:
 - false, nil, reason on malformed or contradictory input.
 
 Plan:
-- ExistingMatchAssignments: deterministic assignments to existing matches.
+- ExistingMatchAssignments: deterministic assignments with AddedGroupIds, FinalGroupIds, AddedUserIds and FinalUserIds.
 - NewMatchPlans: deterministic new rosters, with GroupIds and UserIds.
 - DeferredGroups: intact groups that exceed the configured maximum; they remain queued and are never fragmented.
 
 5. Reservation and commit boundary
 
-The caller must treat the plan as advisory until an atomic reservation/commit operation succeeds.
+The caller must treat the plan as advisory until an atomic reservation/commit operation succeeds. Existing Forming match snapshots must include the GroupIds already committed to their current UserIds.
 
 Required orchestration behavior:
 - Revalidate every group revision, membership snapshot, player connection, queue age and match state immediately before commit.
@@ -149,7 +149,8 @@ No client may submit authoritative GroupId, membership, queue age, match capacit
 - Solo groups fill compatible existing slots.
 - Oversized groups remain intact in DeferredGroups.
 - Duplicate users across groups/matches are rejected.
-- Duplicate GroupIds and MatchIds are rejected.
+- Duplicate GroupIds across queued groups and existing Forming matches are rejected.
+- Existing group membership is preserved in FinalGroupIds.
 - Non-Forming matches are never modified.
 - Queue age tie-breaks are deterministic.
 - Concurrent reservations cannot double-assign a group or player.
