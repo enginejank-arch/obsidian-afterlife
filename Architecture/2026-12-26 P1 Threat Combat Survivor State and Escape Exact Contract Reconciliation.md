@@ -1,4 +1,4 @@
-# AFTERLIFE — P1 Threat, Combat, Survivor State and Escape Exact Contract Reconciliation
+# Ruined Season — P1 Threat, Combat, Survivor State and Escape Exact Contract Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Proposed exact contract reconciliation; owner approval pending  
