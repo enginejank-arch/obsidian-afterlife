@@ -85,6 +85,7 @@ Use [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonical
 - [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] — live workstreams, coverage gates, blockers and completion criteria for the full vault.
 - [[Architecture/2026-12-27 Vault Organization Closure Audit]] — current structural inventory, closure criteria and preserved exceptions.
 - [[Architecture/2026-12-27 Vault Basename Collision Register]] — colliding filenames and path-qualified-link requirements.
+- [[Design/README - Design Index]] — Project 001 design and client-experience entry point.
 - [[Architecture/2026-12-26 Ruined Season Vault Integrity Review Wave 13]] — latest authority correction, migration inventory and remaining integrity gates.
 
 ### Vault-first execution rule
