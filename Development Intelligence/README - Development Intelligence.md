@@ -26,6 +26,8 @@ Pure Obsidian Vault Intelligence Memory is the portfolio's long-term learning sy
 - [[Templates/Portfolio Decision Record Template]] — standard record for every explicit accepted or denied decision.
 - [[Development Intelligence/Transferability and Lessons Library]]
 - [[Development Intelligence/Reusable Implementation Patterns Catalog]]
+- [[Development Intelligence/Portfolio Game Design and Validation Framework]] — repeatable concept-to-release method for current and future projects.
+- [[Development Intelligence/Deep Research - Ruined Season Product Positioning and Experience Research 2026-12-27]] — current platform evidence and Project 001 product hypotheses.
 - [[Development Intelligence/Future Game Opportunity Bank]]
 - [[Templates/Game Project Folder Blueprint]] — repeatable structure for future games.
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]]

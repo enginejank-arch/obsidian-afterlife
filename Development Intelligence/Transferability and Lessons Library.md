@@ -289,7 +289,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Revisit trigger:** Roblox changes discovery signal definitions, or real cohort/player testing reveals a mismatch between the external promise and the in-game experience.
 
 
-### DI-LESSON-0006 — Keep embodied hunters distinct from environment controllers
+### DI-LESSON-0027 — Keep embodied hunters distinct from environment controllers
 - **Status:** Proposed design principle; not playtest-validated.
 - **Origin project:** Ruined Season, Project 001.
 - **Origin artifact:** [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
@@ -300,7 +300,7 @@ These are initial learning records, not portfolio standards. Their provenance is
 - **Constraints:** Each receiving game must independently choose its role fantasy, trust boundary and runtime authority model.
 - **Receiving-project validation required:** Prototype both controller modes and test player comprehension, fairness, accessibility and runtime lifecycle before adopting the pattern.
 
-### DI-LESSON-0007 — Make the minimum-population path a first-class graph invariant
+### DI-LESSON-0028 — Make the minimum-population path a first-class graph invariant
 - **Status:** Proposed design/validation pattern; Ruined Season test not yet run.
 - **Origin project:** Ruined Season, Project 001.
 - **Origin artifact:** Five-map V1 map specs, design-only manifests and 1v1 greybox test plan.

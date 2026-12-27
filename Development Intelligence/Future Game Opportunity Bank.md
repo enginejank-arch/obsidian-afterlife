@@ -27,6 +27,58 @@
 - **Transferable portfolio knowledge:**
 - **Decision record:**
 
+
+## Research candidates added — 2026-12-27
+
+These are unselected concepts only. No Project ID, schedule, budget or production decision is assigned.
+
+### IDEA-001 — Signal Ward
+- **Player fantasy:** Field operators restore a failing emergency network across isolated districts.
+- **Core loop:** Receive distress signal → inspect district map → route a repair crew → restore relays/power → verify a safe signal → extract the incident record.
+- **Differentiator:** Information quality and infrastructure sequencing are the central challenge, not defeating a monster.
+- **Audience hypothesis:** Players who enjoy co-op problem solving and crisis management; untested.
+- **Platform / production:** Roblox social missions and status boards are plausible; network synchronization, random-group coordination and voice-free communication are major risks. Moderate-to-high content and UI scope.
+- **Retention / social hypothesis:** Mission variation and signal mastery may encourage replay; measure repeat mission choice, completion and friend return.
+- **Fair monetization hypothesis:** Optional identity only; never sell mission-critical information or faster repair.
+- **Falsifying test:** Paper mission with uncoached players and no voice chat.
+- **Unknowns:** Does signal interpretation remain interesting after mastery? Can random groups coordinate?
+- **Transferable knowledge:** Trustworthy UI, preset communication, objective graphs and server-owned interactions.
+- **Status:** Research candidate; not selected.
+
+### IDEA-002 — Skyline Salvagers
+- **Player fantasy:** A salvage crew traverses a vertical industrial skyline, builds temporary routes and extracts machinery before access collapses.
+- **Core loop:** Scout → choose route/payload → deploy traversal tools → secure salvage → decide whether to explore or extract.
+- **Differentiator:** The map is a vertical route-planning puzzle, with modular bridges/lifts/tethers changing connectivity.
+- **Audience hypothesis:** Players who enjoy traversal mastery, co-op building and extraction; untested.
+- **Platform / production:** High technical risk from physics, streaming, mobile camera and griefing. Constrain early prototype to validated connector sockets rather than freeform construction.
+- **Retention / social hypothesis:** Route mastery and different payload choices may create replay; measure route diversity, abandoned runs and party completion.
+- **Fair monetization hypothesis:** Cosmetic crew/vehicle identity only; never alter rope strength, load or mandatory traversal.
+- **Falsifying test:** One greybox structure with fixed connector modules.
+- **Unknowns:** Touch traversal comfort, network ownership, softlocks and route griefing.
+- **Transferable knowledge:** Manifest-driven content, route validation and streaming-aware level design.
+- **Status:** Research candidate; not selected.
+
+### IDEA-003 — Pocket Worlds Conservatory
+- **Player fantasy:** Restore tiny living worlds—terrariums, floating gardens and miniature habitats—and invite friends to contribute.
+- **Core loop:** Discover habitat → diagnose restoration need → gather compatible materials → alter the environment → attract a new species/state → curate and share.
+- **Differentiator:** Caretaking and world curation, driven by a small legible ecological model rather than combat or tycoon automation.
+- **Audience hypothesis:** Players who enjoy relaxed creativity, collection and social expression; untested.
+- **Platform / production:** Compact authored habitat modules are plausible; persistent shared builds, griefing, moderation and data growth are risks. Avoid simulating every variable.
+- **Retention / social hypothesis:** Habitat evolution and collection discovery may sustain return; measure restoration choices, contribution visits and return visits, not idle time.
+- **Fair monetization hypothesis:** Cosmetic decoration only; do not sell ecological progress or required species.
+- **Falsifying test:** One habitat with a complete restoration and friend-visit loop.
+- **Unknowns:** Required simulation depth, persistence cost and how completed worlds stay meaningful.
+- **Transferable knowledge:** Shared-state ownership, provenance and content lifecycle.
+- **Status:** Research candidate; not selected.
+
+| Idea | Main appeal | Main risk | Cheapest falsifying test |
+|---|---|---|---|
+| Signal Ward | Shared information and repair | Communication friction | No-voice paper mission |
+| Skyline Salvagers | Vertical route construction | Physics / mobile traversal | Single connector-socket greybox |
+| Pocket Worlds Conservatory | Relaxed restoration and contribution | Long-term motivation / persistence | One complete habitat loop |
+
+Do not rank these as a roadmap. Research and owner selection are required before creating a game project.
+
 ## Existing source material to triage
 - [[Research/00 - Deep Research Navigation]]
 - [[Research/00 - Research Library Index]]

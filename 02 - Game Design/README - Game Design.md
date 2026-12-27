@@ -20,6 +20,8 @@ These are preserved as historical records. They contain conflicting early player
 
 **Filing boundary:** player experience, roles, objectives, maps, pacing, win/loss and progression rules are Ruined Season-specific unless a reusable standard is deliberately promoted to Shared Systems.
 
+Current experience synthesis: [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Blueprint and V1 Design Roadmap]]. Detailed authorities remain in the Project 001 indexes and owner-decision register.
+
 
 ## Current V1 scope confirmation — 2026-12-27
 

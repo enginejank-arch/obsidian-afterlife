@@ -23,6 +23,7 @@ OD-063 approves five dedicated map/threat combinations across two mechanically d
 - The Forgotten Valley — The Tempest: storm, flood, power and structural pressure.
 - Cinderline Ridge — The Wildfire: wind, fireline, smoke and localized ignition.
 
+[[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Blueprint and V1 Design Roadmap]] provides the cross-map experience synthesis and staged V1 roadmap. It is proposal-level and does not replace detailed authorities.
 [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] owns the shared map contract, five individual map specifications and design-only manifests. The detailed mechanics remain proposals until greybox validation; map scope and minimum 1v1 support are approved.
 
 ## Design authority boundary
