@@ -201,3 +201,10 @@ Implemented in canonical source: `MultiplayerConfig.MinimumPlayers = 2`; `LobbyP
 Still open: full MatchBackend → MatchCoordinator → MatchArrivalService → MatchPlace composition/readiness verification; exact maximum/role ratios; all five MapIds across voting/loading/objective/role systems; authored map templates and objective manifests; one-Survivor objective completion; per-map controller-mode integration. The 10 preferred / 12 maximum source values remain provisional and must not be represented as owner-approved.
 
 No tests, Studio/runtime execution, asset import, publishing or playtesting were performed.
+
+
+## OD-067 social lobby and matchmaking integration — 27 December 2026
+
+See [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]]. This is a separate social-lobby/matchmaking workstream and must be reconciled with the existing five-map runtime backlog. Social lobby capacity is 1–24; standard match capacity is 2–12, with exactly one human Threat Controller and 1–11 Survivors. Matchmaking targets 12 players over an approximately 30-second fill window, launches a valid full roster immediately, and may launch a valid underfilled roster when the window expires. Party integrity is mandatory. The five stable MapIds must be served by one shared catalog and validated consistently through voting, reservation, arrival, role context, map loading and objectives.
+
+**Execution boundary:** Architecture only. No source modules, client UI, Studio/runtime tests, publishing or deployment were changed/performed in this documentation pass. 
