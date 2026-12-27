@@ -10,7 +10,7 @@ Depends on: MatchRecordRepository.lua, MatchBackend.lua, MatchArrivalService.lua
 
 1. Purpose
 
-"MatchPlaceBootstrap.server.lua" is the server startup entry point for the reserved AFTERLIFE match place.
+"MatchPlaceBootstrap.server.lua" is the server startup entry point for the reserved Ruined Season MatchPlace.
 
 It constructs the destination-side record and admission services, validates the reserved-server environment, registers player lifecycle handlers, and ensures that no player enters active match gameplay before MatchArrivalService accepts them.
 
@@ -237,7 +237,7 @@ No tests or playtests were performed during this design-only session.
 
 ---
 
-AFTERLIFE — MatchPlace Bootstrap
+Ruined Season — MatchPlace Bootstrap
 
 
 ---
