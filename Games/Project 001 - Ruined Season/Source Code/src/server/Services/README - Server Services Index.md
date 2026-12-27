@@ -11,9 +11,10 @@
 | MapVoteService.lua | Server-authoritative map votes and tie resolution |
 | MatchArrivalService.lua | Admission against durable transfer records and reserved-server identity |
 | MatchBackend.lua | Public transfer facade, reserved-server routing and reconciliation; delegates durable reads/writes to MatchRecordRepository |
-| MatchRecordRepository.lua | Private sole DataStore writer for legacy transfer records; same-LobbyId in-process FIFO |
+| MatchRecordRepository.lua | Private sole DataStore writer for legacy L_ and V2 M_ records; per-key in-process FIFO |
 | MatchCoordinator.lua | Start authorization, transfer orchestration and recovery |
 | MatchmakingAllocator.lua | Pure group-aware roster planning; no reservation, transfer, or role ownership |
+| CompositeMatchTransfer.lua | Pure V2 composite transfer schema validation and monotonic state transitions; not yet wired |
 | MatchRuntimeService.lua | Match start after roster admission and profile readiness; not currently wired into MatchPlaceBootstrap |
 | MatchService.lua | Match phases, timers, outcomes and disconnect policy injection |
 | MonetizationCatalog.lua | Empty catalog placeholders pending real approved product IDs |
