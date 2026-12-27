@@ -9,8 +9,8 @@
 | LobbyService.lua | In-memory lobby membership, invitations, readiness and state transitions |
 | MapLoader.lua | Server-owned map template loading and cleanup |
 | MapVoteService.lua | Server-authoritative map votes and tie resolution |
-| MatchArrivalService.lua | Admission against durable transfer records and reserved-server identity |
-| MatchBackend.lua | Public transfer facade, reserved-server routing and reconciliation; delegates durable reads/writes to MatchRecordRepository |
+| MatchArrivalService.lua | V1/V2 admission against durable transfer records and reserved-server identity |
+| MatchBackend.lua | Public V1/V2 transfer facade, per-group composite dispatch, reserved-server routing and reconciliation; delegates durable reads/writes to MatchRecordRepository |
 | MatchRecordRepository.lua | Private sole DataStore writer for legacy L_ and V2 M_ records; per-key in-process FIFO |
 | MatchCoordinator.lua | Start authorization, transfer orchestration and recovery |
 | MatchmakingAllocator.lua | Pure group-aware roster planning; no reservation, transfer, or role ownership |
