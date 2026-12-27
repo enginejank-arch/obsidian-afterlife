@@ -140,4 +140,4 @@ This batch develops additional reusable art, animation, UI, and audio briefs. It
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 009]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Asset Generation Batch 010]]
 - [[Products/Ruined Season Visual and Audio Product Specifications]]
-- [[Ruined Season - Project Dashboard]]
+- [[Development Intelligence/Portfolio Dashboard]]
