@@ -4,7 +4,7 @@
 **Date:** 27 December 2026  
 **Status:** Owner-approved policy; runtime integration and verification incomplete  
 **Authority:** Project Owner; canonical Obsidian vault root  
-**Related:** OD-060, OD-064; MatchmakingAllocator, MatchCoordinator, MatchBackend, LobbyService, RoleService
+**Related:** OD-060, OD-064, OD-066; MatchmakingAllocator, MatchCoordinator, MatchBackend, LobbyService, RoleService
 
 ## 1. Approved behavior
 
