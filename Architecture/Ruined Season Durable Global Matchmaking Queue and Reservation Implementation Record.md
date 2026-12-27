@@ -131,7 +131,7 @@ Evidence: [Canonical workflow run](https://github.com/enginejank-arch/obsidian-a
 4. Connect the durable MatchService result-commit event to CompleteReservation so direct Results-to-Requeue is live; the repository method is implemented and tested, but the result lifecycle is not wired.
 5. Compose the MatchPlace RosterCompleted consumer and full profile-readiness/gameplay startup graph. The reservation-to-MatchService record adapter and frozen-role application are implemented, but MatchPlaceBootstrap still does not construct MatchRuntimeService, MatchService, MapLoader, ObjectiveService, EscapeCoordinator or full gameplay services. RewardPolicy/DisconnectPolicy approvals and runtime map templates are still missing.
 6. Never split or silently shrink parties whose source server no longer exists; all-member reconvening recovery is implemented, cross-server reconvening remains open.
-7. Extend queue IDs and threat-role mappings to all five approved V1 map/threat pairs only when their runtime map manifests and controllers are ready; the current MapCatalog marks all five RuntimeReady=false and queue allowlist remains two maps.
+7. Extend queue IDs and threat-role mappings to all five approved V1 map/threat pairs only when their runtime map manifests and controllers are ready; the current MapCatalog marks all five RuntimeReady=false and queue allowlist remains two legacy maps; map voting/start is fail-closed until a map manifest/template is ready.
 8. Define queue record/outbox archival, retention and capacity through load tests before production traffic.
 
 ## Scale guardrails
