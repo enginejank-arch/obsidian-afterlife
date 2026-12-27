@@ -212,6 +212,6 @@ The original import table above remains immutable provenance. The following sour
 | src/server/Services/LobbyService.lua | db3d4c5f5192523062cb04e68289a80fd5a39a42 | Explicit queue/unqueue, 1–24 social lobby capacity, revision-fenced local reservation/release |
 | src/server/Services/LobbyPolicy.lua | 64fb868ab229976c201373c51f749e5bb80f6608 | Separate 1–24 lobby capacity, 1-player queue floor and 2–12 provisional match admission |
 | src/server/Services/WaitingRoomServer.lua | 84799b7515dc92e93aa92ca39c4b02340cf592b2 | Strict QueueLobby/UnqueueLobby actions and match-capacity error mapping |
-| src/server/Services/MultiplayerConfig.lua | c803b88aac7dc7d6a0e9b9606d4475551c0abc8a | Separate approved LobbyMinimumPlayers=1/LobbyMaximumPlayers=24 from match 2–12 provisional settings |
+| src/server/Services/MultiplayerConfig.lua | 346f4c201721b71057a5ab8197ef10a60e33111b | OD-060: permanent match maximum 12, exactly 1 Threat Controller + 1–11 Survivors; social lobby 1–24 |
 
 **Current inventory:** 60 Lua/Luau files (24 runtime modules, 36 prototypes), 3 JSON metadata files. Lobby capacity and match capacity are separate. Global queue/outbox, MatchPlace gameplay composition and all runtime verification remain incomplete.
