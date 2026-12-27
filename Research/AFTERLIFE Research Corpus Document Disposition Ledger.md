@@ -192,7 +192,7 @@ Primary-source checks confirm the Replay footnote's 30 Sep 2026 cutoff for 130M+
 
 ## 8. New document-level dispositions — 2026-12-26
 
-The root Research inventory has since grown from the previously dispositioned corpus. Two new current research notes are assigned the next stable document IDs:
+The root Research inventory has since grown from the previously dispositioned corpus. The latest current-facing trend synthesis rename and the two external research notes are assigned stable document IDs:
 
 | ID | Document | Primary disposition | Scope and limits |
 |---|---|---|---|
@@ -212,3 +212,5 @@ At vault root tree head `a29c5db0b5eed3d95713726992164915e075fe91`, the Research
 | R-097 | [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]] | Reviewed — finding SA-039 | Current-facing renamed copy of the eight-year cross-platform trend synthesis. The dated source window, evidence limitations and historical claims are retained; project-facing identity references now use Ruined Season. It remains a research synthesis, not approved requirements, private telemetry or proof of implementation. The former AFTERLIFE filename remains as an alias stub under R-059. |
 
 The Research folder now contains 98 Markdown paths: 97 substantive research records plus the legacy filename compatibility stub for R-059. The R-059 alias is retained for backlinks and should not be double-counted as a separate research synthesis. Re-run this comparison after every new note or path migration.
+
+| R-097 | [[Research/2026-12-26 Eight-Year Trend Synthesis and Ruined Season Design Translation]] | Dated market research / synthesis / dataset | Current-facing rename of the legacy R-059 synthesis; preserve its historical source window and limits. Former path R-059 is a compatibility stub. SA-039 corrected the identity/navigation mismatch. |
