@@ -317,9 +317,9 @@ Requirements:
 - Caller is connected.
 - Caller is the current host.
 - Lobby is Open.
-- At least 8 eligible connected players are present.
-- Player count does not exceed capacity or 12.
-- All required readiness conditions are satisfied.
+- At least two eligible connected players are present and the approved 1+1 minimum role composition is satisfied.
+- Player count does not exceed the configured maximum once that maximum is separately approved; no numeric maximum is currently approved.
+- All required readiness conditions are satisfied under an explicitly approved readiness policy; source AllReady is provisional.
 - The roster is validated and frozen.
 - A new revision is committed.
 - A unique secret StartToken is generated.
@@ -534,8 +534,8 @@ Test at minimum:
 - Deterministic host succession.
 - Empty Open lobby closure.
 - Empty Transferring lobby preservation.
-- Minimum 8-player start requirement.
-- Maximum 12-player enforcement.
+- Approved two-player 1+1 minimum start requirement.
+- Scale-up support without an invented numeric maximum.
 - Concurrent start rejection.
 - Secret token isolation.
 - Stale cancellation rejection.
