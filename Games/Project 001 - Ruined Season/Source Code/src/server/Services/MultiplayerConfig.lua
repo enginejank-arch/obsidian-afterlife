@@ -75,6 +75,8 @@ local Config = {
 		GetMapVote = table.freeze({ Capacity = 8, RefillPerSecond = 2 }),
 		GetPublicLobbies = table.freeze({ Capacity = 6, RefillPerSecond = 1 }),
 		GetLobbySnapshot = table.freeze({ Capacity = 8, RefillPerSecond = 2 }),
+		QueueLobby = table.freeze({ Capacity = 1, RefillPerSecond = 1 / 20 }),
+		UnqueueLobby = table.freeze({ Capacity = 2, RefillPerSecond = 1 / 10 }),
 		StartLobby = table.freeze({ Capacity = 1, RefillPerSecond = 1 / 20 }),
 		CancelStart = table.freeze({ Capacity = 2, RefillPerSecond = 1 / 10 }),
 	}),
