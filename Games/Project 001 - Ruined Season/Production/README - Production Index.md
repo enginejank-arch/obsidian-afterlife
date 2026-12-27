@@ -8,7 +8,7 @@
 
 | Domain | Canonical subject authority | Project boundary |
 |---|---|---|
-| Animation | [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]] | Proposed clip registry and naming standard; no asset IDs or integrated clips are implied. |
+| Animation | [[Games/Project 001 - Ruined Season/Production/Animation/README - Animation Production Index]] | Index and lifecycle entry point; proposed clip registry and naming standard are linked within it. No asset IDs or integrated clips are implied. |
 | Art and models | [[Art/README - Art and Models]] | Existing root subject folder remains canonical during staged Project 001 filing migration. |
 | Audio | [[Audio/README - Audio Design]] | Existing root subject folder remains canonical; prototype code stays in Source Code/prototypes until approved integration. |
 | Client, UI and accessibility | [[Design/Client/README - Client Experience]] | Existing root subject folder remains canonical; prototype UI is not a production HUD. |
