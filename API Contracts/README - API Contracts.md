@@ -12,6 +12,9 @@ Architecture explains service composition and lifecycle; this index points to th
 - [[API Contracts/WaitingRoomServer - API Contract]]
 - [[API Contracts/MapVoteService - API Contract]]
 - [[API Contracts/PingService - API Contract]]
+- [[API Contracts/PartyService - API Contract]]
+- [[API Contracts/PartyMatchmakingPolicy - API Contract]]
+- [[API Contracts/PartyMatchmakingService - API Contract]]
 
 ## 2. Match admission, runtime and transfer
 - [[API Contracts/MatchCoordinator - API Contract]]
@@ -51,6 +54,7 @@ Architecture explains service composition and lifecycle; this index points to th
 - [[API Contracts/MatchResults and ReturnToHub - API Contract]]
 - [[API Contracts/MatchResultsRepository - API Contract]]
 - [[API Contracts/RewardService - API Contract]]
+- [[API Contracts/MatchContinuationService - API Contract]]
 - [[API Contracts/RewardOutboxRepository and Dispatcher - API Contract]] — future non-authoritative materialization only; MatchResultsRepository is the V1 durable grant authority.
 
 ## 6. Client, remotes and trust
