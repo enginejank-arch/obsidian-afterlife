@@ -19,6 +19,7 @@
 | MonetizationService.lua | Developer-product receipt processing and gamepass checks |
 | MultiplayerConfig.lua | Centralized configuration and startup validation |
 | ObjectiveService.lua | Server-owned objective graph and progress state |
+| EscapeCoordinator.lua | Server-validated per-Survivor extraction and all-survivor victory aggregation; not yet wired into MatchPlace bootstrap |
 | PlayerDataService.lua | Persistent profile, session lock, reward and purchase mutation |
 | PlayerProfileSessionService.lua | Player profile load/release lifecycle |
 | RewardService.lua | Match reward orchestration using injected RewardPolicy |
