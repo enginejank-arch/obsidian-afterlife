@@ -469,3 +469,8 @@ See [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Re
 ## Owner approval reconciliation — OD-001–OD-007 — 27 December 2026
 
 OD-001–OD-007 approve the ownership and safety principles for this repository: MatchRecordRepository is MatchBackend's private sole durable writer; Phase A preserves the existing store/key/schema and caller behavior; no dual writer or unapproved migration; LaunchUnknown remains unresolved until exact attempt/arrival reconciliation; only exact current player attempts with definitive eligible failure may be retried; and unresolved records are retained until verified terminal reconciliation. This does not authorize direct repository access by MatchCoordinator or MatchArrivalService, nor does it approve an exact new schema/API tuple beyond the compatibility requirements. Contract signatures and source alignment remain open.
+
+
+## OD policy crosswalk — approved repository boundary — 27 December 2026
+
+OD-001–OD-007 approve the ownership and safety principles: MatchRecordRepository is MatchBackend's private sole durable writer; Phase A preserves the existing store/key/schema and caller behavior; no dual writer or unapproved migration; LaunchUnknown remains unresolved until exact attempt/arrival reconciliation; only exact current player attempts with definitive eligible failure may be retried; and unresolved records are retained until verified terminal reconciliation. This does not authorize direct repository access by MatchCoordinator or MatchArrivalService, nor does it approve an exact new schema/API tuple beyond compatibility requirements. Contract signatures and source alignment remain open.
