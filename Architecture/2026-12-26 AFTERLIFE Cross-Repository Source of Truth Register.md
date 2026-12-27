@@ -279,3 +279,16 @@ Added [[2026-12-26 P0 Lobby Foundation Map Vote and Config Source Reconciliation
 ## P0-B role history ownership correction
 
 Added [[2026-12-26 P0-B Role History Persistence Ownership Reconciliation]] and [[../API Contracts/RoleHistoryStore - API Contract]]. Current RoleService uses the separate RoleHistoryStore, not PlayerDataService, for threat fairness. RoleService contract and PlayerDataService/MatchPlaceBootstrap references have been corrected. The M_<MatchId> selection tombstone cleanup policy remains owner-pending.
+
+
+## Owner authority change — superseding addendum (2026-12-26)
+
+The owner has clarified that the **Obsidian vault is the single source of truth**, including canonical project source code. This addendum supersedes the external-repository source-authority statements above without rewriting this historical audit.
+
+- Canonical Ruined Season code now resides at [[Games/Project 001 - Ruined Season/Source Code/README]].
+- The 57 Lua/Luau files and four supporting files imported from the historical enginejank-arch/Afterlife main commit c3ead1ce57277879550c4d96e1f05c16aef8cee3 are the initial vault source baseline.
+- The former project repository is an import-provenance source and may become a derived export target. It is not authoritative over the vault.
+- All source/contract/runtime status distinctions in this historical register remain useful. Re-audit current code from the vault path before making implementation claims.
+- The owner-approved authority direction is vault → optional GitHub export, not project-repository → vault.
+
+See [[Games/Project 001 - Ruined Season/Source Code/README]], [[Development Intelligence/Official Project Rename and Development Intelligence Policy]] and [[Architecture/Portfolio Organization and Migration Workboard]].
