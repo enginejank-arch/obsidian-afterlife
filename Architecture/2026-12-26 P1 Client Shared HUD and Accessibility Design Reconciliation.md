@@ -1,4 +1,4 @@
-# AFTERLIFE — P1 Client, Shared Protocol, HUD and Accessibility Design Reconciliation
+# Ruined Season — P1 Client, Shared Protocol, HUD and Accessibility Design Reconciliation
 
 **Date:** 26 December 2026  
 **Status:** Client design synthesis; proposed, owner approval pending  
