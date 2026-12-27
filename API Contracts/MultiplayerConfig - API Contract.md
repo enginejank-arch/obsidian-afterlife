@@ -34,7 +34,11 @@ All dependent server modules must use the same approved configuration values.
 Setting| Value
 MinimumPlayers| 2 (owner-approved floor)
 PreferredPlayers| 10 (provisional; not owner-approved)
-MaximumPlayers| 12 (provisional technical ceiling; final maximum TBD)
+LobbyMinimumPlayers| 1 (owner-approved social lobby floor)
+LobbyMaximumPlayers| 24 (owner-approved social lobby ceiling)
+MinimumPlayers| 2 (owner-approved match floor)
+PreferredPlayers| 10 (provisional; not owner-approved)
+MaximumPlayers| 12 (provisional match technical ceiling; final maximum TBD)
 MinimumSurvivors| 1 (owner-approved floor)
 MaximumSurvivors| TBD
 ThreatCount| 1 (current runtime behavior; additional-controller policy TBD)
