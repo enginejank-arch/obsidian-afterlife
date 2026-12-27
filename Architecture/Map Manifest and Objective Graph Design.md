@@ -9,7 +9,7 @@
 
 ## 1. Purpose
 
-Translate the approved two-map concept into explicit, versioned content manifests that MapLoader and the domain services can consume. Both maps share the same multiplayer foundation and core service interfaces, but must retain distinct gameplay grammar.
+Translate the documented two-map concept proposal into explicit, versioned content manifests that MapLoader and the domain services can consume. Both maps share the same multiplayer foundation and core service interfaces, but must retain distinct gameplay grammar.
 
 This document proposes the manifest schema and first-pass objective graphs. Exact map dimensions, assets, coordinates, timers, numeric balance, PlaceIds and final win-condition thresholds remain unapproved.
 
@@ -213,7 +213,7 @@ Mobile visual tiers may reduce particles, fog density, shadow complexity, distan
 - [ ] Implementation and verification authorized.
 - [ ] Production approval.
 
-AFTERLIFE — Two maps. One foundation. Two unmistakably different survival problems.
+Ruined Season — Two maps. One foundation. Two unmistakably different survival problems.
 
 
 ---
