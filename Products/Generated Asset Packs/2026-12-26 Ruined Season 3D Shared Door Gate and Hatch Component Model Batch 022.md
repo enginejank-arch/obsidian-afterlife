@@ -232,7 +232,7 @@ These are future review gates; no prototype test has been performed.
 
 **Dependencies**
 - [[Art/Ruined Season Wave B Supporting Model Design Sheets]]
-- [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]]
+- [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]]
 - [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Interior Modular Prop and Hardware Model Generation Batch 010]]
 - [[Architecture/Map Manifest and Objective Graph Design]]
