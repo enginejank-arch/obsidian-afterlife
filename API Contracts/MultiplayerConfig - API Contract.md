@@ -342,7 +342,7 @@ Ruined Season — Multiplayer Foundation
 
 **Status:** Proposed; owner approval pending.
 
-**Owner-decision boundary:** The legacy 8–12 bounds and preferred 10-player size remain unapproved historical/source values. OD-060 is approved: every V1 map must support exactly one Survivor plus one human-controlled Threat Controller at match start, and match population must scale up with more players. Maximum population, role ratio, additional human-controller policy and exact scaling rules remain unspecified; do not treat legacy config constants as approved bounds.
+**Historical owner-decision boundary (superseded):** The original OD-060 amendment fixed the 1+1 start floor and left the upper population envelope unresolved. The later explicit owner clarification closes the permanent maximum at 12 total players, exactly one human Threat Controller and 1–11 Survivors. Preferred matchmaking population remains provisional.
 
 Current source includes ReadinessPolicy="AllReady" and ReadinessPolicyStatus="Provisional", zero LobbyPlaceId/MatchPlaceId sentinels, provisional MatchTimings, RewardRecovery, TransferRecovery and RateLimits. Config.Validate rejects zero/equal PlaceIds and invalid ranges. These values are committed source configuration but are not production-approved policy.
 
@@ -367,4 +367,9 @@ The shared config now includes provisional token-bucket limits for QueueLobby an
 
 ## OD-066 lobby/match capacity separation — 27 December 2026
 
-Configuration now exposes `LobbyMinimumPlayers = 1` and `LobbyMaximumPlayers = 24` independently from `MinimumPlayers = 2`, provisional `PreferredPlayers = 10`, and provisional `MaximumPlayers = 12` for match rosters. The validator enforces the approved 1–24 lobby bounds and the two-player match floor while leaving the permanent match maximum unresolved. Queued is a valid lobby state. MatchPlace and RoleService continue to use match roster fields, never lobby capacity fields.
+Configuration now exposes `LobbyMinimumPlayers = 1` and `LobbyMaximumPlayers = 24` independently from `MinimumPlayers = 2`, provisional `PreferredPlayers = 10`, and permanent `MaximumPlayers = 12` for match rosters. The validator enforces the approved 1–24 lobby bounds, two-player match floor, 12-player match maximum and exactly one Threat Controller. Queued is a valid lobby state. MatchPlace and RoleService continue to use match roster fields, never lobby capacity fields.
+
+
+## OD-060 owner composition amendment — 27 December 2026
+
+`MaximumPlayers = 12` is the permanent owner-approved total match maximum. `ThreatCount = 1` is fixed for standard V1 matches; the remaining 1–11 players are Survivors. `PreferredPlayers = 10` remains provisional and is never a start gate. A valid 1+1 match must start without waiting for the preferred population.
