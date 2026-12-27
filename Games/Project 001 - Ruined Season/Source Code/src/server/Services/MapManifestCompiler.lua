@@ -199,16 +199,16 @@ function MapManifestCompiler:CompileRuntimeProjection(mapId: string)
 		ThreatRole = manifest.ThreatRole,
 		ControllerMode = manifest.ControllerMode,
 		MapCatalogVersion = definition.CatalogVersion,
-		SurvivorSpawnCandidates = table.clone(manifest.SurvivorSpawnCandidates),
+		SurvivorSpawnCandidates = table.freeze(table.clone(manifest.SurvivorSpawnCandidates)),
 		ThreatStartMarkerId = manifest.ThreatStartMarkerId,
 		ControllerAnchorMarkerId = manifest.ControllerAnchorMarkerId,
 		HazardRegionFolder = manifest.HazardRegionFolder,
-		ProtectedVolumes = table.clone(manifest.ProtectedVolumes),
+		ProtectedVolumes = table.freeze(table.clone(manifest.ProtectedVolumes)),
 		ExtractionMarkerId = manifest.ExtractionMarkerId,
-		Regions = table.clone(manifest.Regions),
-		RequiredObjectives = table.clone(manifest.RequiredObjectives),
-		OptionalObjectiveIds = table.clone(manifest.OptionalObjectiveIds),
-		Abilities = self._abilityCatalog.GetForThreat(manifest.ThreatRole),
+		Regions = table.freeze(table.clone(manifest.Regions)),
+		RequiredObjectives = table.freeze(table.clone(manifest.RequiredObjectives)),
+		OptionalObjectiveIds = table.freeze(table.clone(manifest.OptionalObjectiveIds)),
+		Abilities = table.freeze(self._abilityCatalog.GetForThreat(manifest.ThreatRole)),
 	}
 	for _, fieldName in ipairs(VERSION_FIELDS) do
 		projection[fieldName] = manifest[fieldName]
