@@ -791,3 +791,15 @@ Eight Development Intelligence governance, reusable-pattern, transferability, po
 
 ### Wave 33 validation
 The Project 001 home and current source mappings were re-fetched. No runtime or project configuration was changed. This is an authority/status clarification only.
+
+
+## Wave 34 — repository-wide rights and attribution surface check — 27 December 2026
+
+### Finding SA-080 — no tracked license/notice/credits manifest located
+
+- **Severity:** P2 — provenance/legal-readiness evidence gap.
+- **Evidence:** a recursive tree-name check across both the canonical root and preserved nested mirror found no tracked files named LICENSE, COPYING, NOTICE, CREDITS, ATTRIBUTION or CONTRIBUTORS (including common extensions).
+- **Disposition:** this does not prove the code or assets are unlicensed, improperly owned or unauthorized. It means the tracked vault does not currently expose a consolidated license/attribution manifest under those standard names. Source authorship, third-party dependencies, asset creator/source, prompts, rights, permitted uses and derivative history must be recorded before external distribution or monetization. Preserve originals and do not make legal-clearance claims.
+
+### Wave 34 boundary
+No license file was created and no legal status was inferred. This was a filename-surface check, not a review of every source header, external asset, creator agreement or platform term.
