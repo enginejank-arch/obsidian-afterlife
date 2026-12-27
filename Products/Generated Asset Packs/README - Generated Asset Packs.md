@@ -4,6 +4,8 @@
 
 ## How to use this index
 
+- [[Products/Generated Asset Packs/Legacy Compatibility Index]] — former AFTERLIFE paths and their canonical Ruined Season destinations.
+
 See [[Products/Ruined Season Product Authority and Asset Lifecycle Map]] for the difference between a written brief, a generated preview, an owned/licensed source asset, an imported Roblox asset and a runtime-integrated asset.
 
 - Use the full batch title as a navigation label, not as proof that all proposed assets were generated. Batch numbers repeat across different categories and are not globally unique asset IDs.

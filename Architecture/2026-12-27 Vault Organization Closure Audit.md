@@ -140,3 +140,8 @@ The Architecture folder's 78 existing Markdown files were reconciled against its
 ## Wave 52 addendum — API Contracts index coverage — 27 December 2026
 
 The API Contracts folder contains 48 Markdown documents: 41 canonical contracts/addenda, five compatibility stubs, the canonical README and the canonical inventory ledger. The four double-period stubs and former AFTERLIFE inventory path are now indexed through [[API Contracts/Legacy Compatibility Index]], linked from the canonical API README. All five stubs remain preserved. No API signature, source code or runtime behavior changed.
+
+
+## Wave 53 addendum — Generated Asset Packs index coverage — 27 December 2026
+
+The Generated Asset Packs folder contains 96 Markdown documents. Its current index linked 55 documents directly; the remaining 41 paths were the README itself and 40 former AFTERLIFE compatibility stubs. The existing asset index had already recorded all 40 stubs as redirects to canonical Ruined Season packs. Added [[Products/Generated Asset Packs/Legacy Compatibility Index]] with all 40 path pairs and linked it from the canonical pack index. All 40 canonical destinations exist in the current tracked tree. No legacy file or asset was deleted or moved.

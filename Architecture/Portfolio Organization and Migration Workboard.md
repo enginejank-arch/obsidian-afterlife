@@ -1596,3 +1596,12 @@ The semantic authority audit's eight unresolved wiki-link occurrences across sev
 - Updated [[API Contracts/README - API Contracts]] to expose the compatibility index.
 - All five stubs remain preserved and route to canonical destinations; no contract content or API behavior was changed.
 - This closes folder-level index coverage for API Contracts. The 41-document wiki-link path scan (57 links) remains valid; full method/caller/source/runtime crosswalk is a separate engineering gate.
+
+
+## Wave 53 — Generated Asset Packs legacy-path index — 27 December 2026
+
+- Reconciled the Generated Asset Packs folder against its canonical index. The folder contains **96 Markdown documents**; 55 were directly linked from the current index.
+- The remaining 41 paths are the index itself plus **40 former AFTERLIFE compatibility stubs**. The existing pack index records that all 40 stubs were independently verified as redirects to current Ruined Season canonical packs.
+- Created [[Products/Generated Asset Packs/Legacy Compatibility Index]] with all 40 old-path → canonical-path pairs. Canonical destinations were generated from the current tree and checked for exact path existence.
+- Updated [[Products/Generated Asset Packs/README - Generated Asset Packs]] to surface the compatibility index.
+- No pack content, SVG source, licensing state, asset ID or runtime status changed. All legacy paths remain preserved.
