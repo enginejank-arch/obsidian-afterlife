@@ -216,8 +216,10 @@ function Repository.new(dependencies: any)
 	self._store = dependencies.DataStoreService:GetDataStore(STORE_NAME)
 	self._clock = dependencies.Clock or os.time
 	self._config = dependencies.Config
+	self._isMapRuntimeReady = dependencies.IsMapRuntimeReady or MapCatalog.IsRuntimeReady
 	self._destroyed = false
 	assert(typeof(self._clock) == "function", "InvalidClock")
+	assert(typeof(self._isMapRuntimeReady) == "function", "InvalidMapReadinessValidator")
 	return self
 end
 
@@ -390,6 +392,10 @@ function Repository:RenewWorkerLease(workerId: string, fence: number, leaseSecon
 end
 
 function Repository:BeginReservation(workerId: string, fence: number, reservationInput: any)
+	if typeof(reservationInput) == "table" and validId(reservationInput.MapId, 64)
+		and not self._isMapRuntimeReady(reservationInput.MapId) then
+		return false, nil, "MapNotRuntimeReady"
+	end
 	if not validId(workerId) or not isInteger(fence) or typeof(reservationInput) ~= "table"
 		or not validId(reservationInput.ReservationId) or not validId(reservationInput.MatchId)
 		or not validId(reservationInput.MapId, 64) or typeof(reservationInput.GroupIds) ~= "table" then
