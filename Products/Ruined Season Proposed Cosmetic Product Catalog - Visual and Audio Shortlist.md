@@ -2,7 +2,7 @@
 
 **Research date:** 26 December 2026  
 **Status:** Candidate proposals only — not owner-approved, not published, not assigned Roblox IDs or prices.  
-**Source pools:** 1,000 visual prompts, 1,000 distinct visual concepts, 1,000 audio prompts, 1,000 distinct audio concepts, both 1,000-entry ranked audits, the visual/audio priority indexes, Art Direction Bible, EconomyService contract and Roblox platform research.
+**Source pools:** 1,000 visual prompts, 1,000 distinct visual concepts, 1,000 audio prompts, 1,000 distinct audio concepts, both 1,000-entry ranked audits, the visual/audio priority indexes, historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), EconomyService contract and Roblox platform research.
 
 ## 1. Purpose and decision boundary
 
