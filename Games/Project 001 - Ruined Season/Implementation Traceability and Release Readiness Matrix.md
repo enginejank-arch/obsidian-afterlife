@@ -289,3 +289,48 @@ Automated tests, Luau parsing/type validation, end-to-end lobby-to-match integra
 **Source branch:** feat/od-067-party-matchmaking-continuity-2026-12-27.
 
 The pure policy kernel is not a matchmaking service. Full acceptance requires durable cross-server party/queue/placement ownership, atomic roster claims, admission and backfill integration, continuation orchestration, and tests. No production-readiness claim is made.
+
+
+## OD-069 unified lobby and population-first matchmaking — 27 December 2026
+
+| Requirement | Source / contract | Current status | Evidence boundary |
+|---|---|---|---|
+| Public social lobby, friend join/invite and explicit party formation | LobbyService / PartyService contracts; OD-069 architecture | Existing lobby source owns local membership; friend join/invite and PartyService integration remain incomplete | Contract/design only |
+| Solo Survivor and solo Threat queue entry | PartyMatchmakingService v1.1 | Contracted; durable solo queue tickets and role-specific orchestration not implemented | Contract only |
+| Party plus random solo Survivor fill | PartyMatchmakingService v1.1 | Composition rule defined; queue cohort assembly not implemented | Contract only |
+| Lobby queue and Results→Requeue share one global pipeline | OD-069 architecture and PartyMatchmakingService v1.1 | Defined; no durable global queue or continuation integration | Contract/design only |
+| Active safe-backfill candidates before forming candidates | PartyMatchmakingPolicy.GetCandidatePriorityTier / FindFirstCompatibleMatch | Pure policy tier ordering authored; no candidate discovery, queue orchestration or active admission | Static source change only |
+| Forming candidates before new match assembly | OD-069 architecture and policy tier ordering | Policy/contract direction defined; new-match assembly not implemented | Contract/design only |
+| No match creation without one Threat + at least one Survivor | OD-069 architecture and PartyMatchmakingService v1.1 | Required by contract; operational coordinator not implemented | Contract only |
+| No automatic 13–24 player lobby split | OD-065/OD-066/OD-069 | Explicitly prohibited; each solo/party unit queues independently | Owner decision |
+
+The pure policy change preserves provider order within the two approved candidate tiers. It does not implement the global queue, solo tickets, friend UI, random cohort assembly, atomic claims, destination admission, safe active backfill or direct requeue. No automated tests, Luau parser, Studio or live multi-server validation were run.
+
+**Working branch:** feat/od-069-unified-lobby-matchmaking-2026-12-27.
+
+
+## OD-069 lobby and launch-path source audit — 27 December 2026
+
+Static inspection of LobbyService.lua, WaitingRoomServer.lua, WaitingRoomBootstrap.server.lua and MatchCoordinator.lua established:
+
+- LobbyService membership, player-to-lobby index, invitations and public snapshots are process-local. GetPublicSnapshots enumerates only this server's Open/Public lobby records.
+- JoinLobby joins an ID known to the current service instance. There is no cross-server friend-presence resolver.
+- GrantPrivateInvite and JoinPrivateLobby implement private-lobby invitation. Public friend invitations are not implemented.
+- WaitingRoomServer has no QueueSolo, QueueParty, GetQueueStatus or CancelQueue client actions.
+- WaitingRoomServer StartLobby delegates to LobbyService start authorization and MatchCoordinator. MatchCoordinator prepares and transfers the host-authorized lobby snapshot using LobbyId/StartToken. This is a whole-lobby transfer path, not an atomic solo/party queue placement.
+- The current PartyMatchmakingPolicy change only orders candidate matches for party eligibility. It does not create tickets or invoke the current MatchCoordinator path.
+
+**Required migration:** separate local social lobby membership from global queue tickets; add cross-server friend presence/public invite routing; add durable solo/party queue and placement aggregates; replace public StartLobby use with QueueSolo/QueueParty; and create a placement-driven match launch/admission contract that does not reuse the legacy LobbyId/StartToken transfer record.
+
+Do not mark friend joining, public invitations, solo queue, random fill, direct requeue or match placement implemented based on the existing LobbyService or policy kernel.
+
+
+## OD-069 pure queue-composition policy update
+
+PartyMatchmakingPolicy now includes:
+- solo Survivor eligibility against existing public-match capacity;
+- fixed candidate tiers (active safe-backfill first, forming matches second);
+- deterministic new-roster composition from queued units: exactly one selected solo Threat ticket plus one or more complete Survivor solo/party units, maximum 11 Survivors/12 total;
+- duplicate TicketId/UserId rejection, party-only-as-Survivor enforcement and no composition when either role is missing.
+
+The helper returns a pure roster proposal. It does not persist tickets, claim queue units, create a MatchId or launch/transfer players. No Luau interpreter/parser is installed in the available execution environment; no automated tests or Studio/live verification were run.

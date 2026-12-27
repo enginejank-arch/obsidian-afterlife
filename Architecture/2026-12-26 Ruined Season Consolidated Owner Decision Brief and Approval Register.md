@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-068 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
+**Status:** OD-001 through OD-069 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -324,3 +324,34 @@ OD-067 resolves the earlier OD-066 open statement that no automatic party groupi
 OD-068 authorizes explicit opt-in regrouping across completed matches while preserving OD-013–OD-017's rule that parties are not silently merged or dissolved. It does not authorize automatic continuation, silent party dissolution, result reuse, or role inheritance.
 
 **Current decision count:** 0 Pending / 68 Approved / 0 Rejected.
+
+
+---
+
+## 18. OD-069 — unified social-lobby queue, solo public queue and population-first matchmaking — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-069 | One public matchmaking flow from social lobby and post-match requeue | Players may join friends in a public Waiting Room, invite friends, meet random players and explicitly form 2- or 3-player parties. From the lobby, a player may queue solo as Survivor or Threat Controller, or queue with a complete party as Survivors. Solo Survivors and complete parties may be filled with random solo Survivors. The same global queue is used by post-match Play Again/Requeue without requiring a return to the public lobby. Matchmaking must prefer safe active public-match backfill, then compatible forming public matches, then assemble a new match only when exactly one solo Threat Controller and at least one Survivor unit are available. No empty/invalid match is created. | Approved |
+
+### Binding interpretation
+
+- The Waiting Room is a social lobby, not a mandatory queue staging server. Lobby membership and queue tickets are separate state.
+- Lobby occupancy remains 1–24; match occupancy remains 2–12 with exactly one Threat Controller and 1–11 Survivors.
+- Players explicitly queue as solo individuals or as a complete party. Lobby occupants are not silently enqueued.
+- A solo may queue as Survivor or Threat Controller. Premade parties of 2 or 3 are Survivor-only and remain atomic.
+- Solo Survivor tickets and complete parties can be combined to fill a public match with random players. Random fill never creates party membership or splits a party.
+- A 13–24-player lobby is not automatically transferred or split into multiple matches; each solo/party unit queues independently.
+- The single global matchmaking pipeline serves lobby queue and post-match requeue. Results → Requeue does not require a lobby transition.
+- Candidate priority is: (1) existing active Public match with explicit safe BackfillOpen=true and one existing Threat, Survivor-only; (2) compatible Forming/Open/Preparing Public match, reserving one slot for a missing Threat; (3) new match assembly only with one solo Threat and at least one Survivor ticket/group.
+- Within each candidate tier, preserve the authoritative candidate-provider order. No MMR, skill, region, map weighting, paid priority, queue timeout, phase cutoff or retry number is approved by this decision.
+- A new match is never created for a lone Survivor ticket or lone Threat ticket. Unmatched tickets remain queued or may cancel.
+- The match may start at the approved 1 Threat + 1 Survivor floor; it must not wait for a full roster. Any staging countdown remains separately configured.
+- OD-067 atomic party rules and OD-068 individual continuation/party-consent rules remain fully in force.
+- Active backfill is optional and must remain disabled until phase safety, objective accounting, private-state privacy, server-authored snapshot and atomic admission are implemented and verified. The core match must never depend on late join.
+
+### Supersession and compatibility
+
+OD-069 makes explicit the social lobby and solo public-queue entry already described by OD-065 and the party/continuation mechanics of OD-067/OD-068. It does not change lobby/match capacities, party size, one-Threat composition, or authorize automatic lobby splitting. It resolves the population-selection direction without approving numeric fairness, MMR, timeout, region or retry parameters.
+
+**Current decision count:** 0 Pending / 69 Approved / 0 Rejected.

@@ -79,3 +79,8 @@ The directory contains a large dated and historical record set. Use [[Architectu
 ## Party matchmaking and session continuity
 
 - [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]] — OD-067/OD-068 requirements for atomic friend parties, public-match fill/backfill, opt-in rematches, regrouping and lobby return. Runtime implementation remains partial.
+
+
+## Unified lobby and matchmaking
+
+- [[Architecture/Ruined Season Unified Social Lobby and Population-First Matchmaking]] — OD-069 social Waiting Room, solo/party queue entry, random-player fill, direct post-match requeue and existing-match-first population policy. Operational queue integration remains incomplete.

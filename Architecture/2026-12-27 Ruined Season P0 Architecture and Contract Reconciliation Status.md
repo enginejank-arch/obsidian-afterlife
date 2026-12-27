@@ -154,3 +154,44 @@ A pure PartyMatchmakingPolicy.lua module has been added on branch feat/od-067-pa
 **Critical safety rule:** do not enable Active-match backfill until the phase policy, late-join state snapshot, privacy boundary, objective/reward accounting and server-authoritative roster mutation are implemented and tested. The policy kernel requires BackfillOpen=true; production source must keep this false for Active matches until that integration exists.
 
 **Verification boundary:** static source inspection only. No Luau parser, automated tests, Roblox Studio, live DataStore/TeleportService or multi-server verification has run.
+
+
+## OD-069 unified social lobby and matchmaking reconciliation — 27 December 2026
+
+OD-069 makes the social lobby and solo queue entry explicit and establishes one global queue for initial lobby entry and post-match requeue. It also fixes the population-selection order: active public safe-backfill candidates first, forming public matches second, and new-match assembly only when one solo Threat plus at least one Survivor unit are available.
+
+The working branch feat/od-069-unified-lobby-matchmaking-2026-12-27 adds the architecture specification, updates PartyMatchmakingService v1.1, records OD-069, and changes PartyMatchmakingPolicy to search active safe-backfill candidates before Forming/Open/Preparing candidates while preserving provider order within each tier.
+
+Remaining implementation dependencies:
+1. Lobby friend join/invite and party-formation client/server integration.
+2. PartyService runtime and revisioned membership.
+3. Durable cross-server MatchmakingQueueRepository for solo and party tickets.
+4. Solo role-intent orchestration and random Survivor cohort assembly.
+5. Atomic cross-server placement claims and destination MatchAdmissionService.
+6. MatchContinuationService and MatchResultsRepository integration for direct Results→Requeue.
+7. Safe late-join snapshot, objective accounting, privacy and active-backfill phase policy.
+8. Client queue/results UX and end-to-end race/disconnect/teleport tests.
+
+**GDD reconciliation:** the old “no late-join dependency” rule remains valid for core match start/completion. It must not be interpreted as prohibiting optional OD-067 active backfill. Active backfill remains disabled until the safety dependencies above are implemented and verified; BackfillOpen must remain false in Active matches until then.
+
+No runtime queue, Roblox Studio session, automated test, live DataStore/TeleportService test or multi-server validation is claimed.
+
+
+## OD-069 source-boundary addendum — 27 December 2026
+
+A targeted source read identified an additional migration blocker beyond the missing global queue:
+
+- LobbyService public snapshots and JoinLobby are local to one Waiting Room server; public friend invitations and cross-server friend join are not implemented. Existing invitation support is for private lobbies.
+- WaitingRoomServer exposes host-driven StartLobby but no solo/party queue operations.
+- MatchCoordinator prepares/transfers the complete host-authorized lobby snapshot using LobbyId/StartToken. This cannot remain the public matchmaking route because OD-069 requires individually opted-in solo/party units and 2–12 match rosters independent of 1–24 lobby occupancy.
+
+The OD-069 architecture and contract now require a cross-server LobbyPresenceDirectory, QueueSolo/QueueParty/GetQueueStatus/CancelQueue adapter actions, a durable global queue and a placement-driven match launch/admission path. Preserve the legacy LobbyId/StartToken store/key/schema; do not reuse it as the queue store or add dual writers.
+
+This is a source/contract finding and target architecture only. No LobbyService, WaitingRoomServer, MatchCoordinator or bootstrap runtime integration was changed in this branch.
+
+
+## OD-069 policy-kernel extension
+
+PartyMatchmakingPolicy now has pure helpers for solo Survivor admission and assembling a valid new-match roster from one solo Threat ticket plus complete Survivor solo/party units. The policy rejects duplicate TicketId/UserId values, party Threat role intent, and compositions without both roles; it caps Survivors at 11. It preserves caller-provided order and does not implement queue fairness.
+
+The helper is not an operational queue: ticket persistence, atomic claims, MatchId creation, reserved-server preparation, teleport and destination admission remain absent. No Luau parser/interpreter, automated tests, Studio or live multi-server verification was available.

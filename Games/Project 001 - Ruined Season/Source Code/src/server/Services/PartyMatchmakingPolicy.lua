@@ -1,6 +1,6 @@
 --!strict
 -- RUINED_SEASON | PartyMatchmakingPolicy
--- Pure eligibility policy for atomic premade-party placement into public matches.
+-- Pure solo/party eligibility, candidate ordering and match-composition policy.
 -- Queue ownership, cross-server claims, persistence and TeleportAsync remain in
 -- PartyMatchmakingService / transport adapters; this module performs no I/O.
 
@@ -24,9 +24,30 @@ local function isPositiveInteger(value: any): boolean
 		and value < math.huge
 end
 
+local function isDenseArray(value: any): boolean
+	if typeof(value) ~= "table" then
+		return false
+	end
+	local keyCount = 0
+	local maxIndex = 0
+	for key in pairs(value) do
+		if typeof(key) ~= "number" or key < 1 or key % 1 ~= 0 then
+			return false
+		end
+		keyCount += 1
+		if key > maxIndex then
+			maxIndex = key
+		end
+	end
+	return keyCount == maxIndex
+end
+
 local function countAndValidateIds(userIds: any): (number?, {[number]: boolean}?, string?)
 	if typeof(userIds) ~= "table" then
 		return nil, nil, "UserIdsRequired"
+	end
+	if not isDenseArray(userIds) then
+		return nil, nil, "InvalidUserIdsShape"
 	end
 
 	local count = 0
@@ -143,6 +164,19 @@ function PartyMatchmakingPolicy.CanAcceptParty(match: any, party: any): (boolean
 	return true, nil, availableSlots - partyCount
 end
 
+function PartyMatchmakingPolicy.GetCandidatePriorityTier(match: any): number?
+	if typeof(match) ~= "table" or match.Privacy ~= "Public" or match.BackfillOpen ~= true then
+		return nil
+	end
+	if match.State == "Active" then
+		return 1 -- Existing populated public match with explicitly safe backfill.
+	end
+	if match.State == "Forming" or match.State == "Open" or match.State == "Preparing" then
+		return 2 -- Existing forming match; reserve Threat capacity as needed.
+	end
+	return nil
+end
+
 function PartyMatchmakingPolicy.FindFirstCompatibleMatch(matches: {any}, party: any): (any?, string?)
 	if typeof(matches) ~= "table" then
 		return nil, "MatchesRequired"
@@ -152,16 +186,139 @@ function PartyMatchmakingPolicy.FindFirstCompatibleMatch(matches: {any}, party: 
 		return nil, reason
 	end
 
-	-- The caller supplies candidates in authoritative queue priority order.
-	-- Preserve that order; do not silently introduce skill, map or latency
-	-- preferences that have not been approved as matchmaking policy.
-	for _, match in ipairs(matches) do
-		local accepted = PartyMatchmakingPolicy.CanAcceptParty(match, party)
-		if accepted then
-			return match, nil
+	-- Population-first selection: search active safe-backfill matches before
+	-- forming matches. Preserve provider order within each tier; do not add
+	-- unapproved MMR, map, region, latency or paid-priority ranking.
+	for tier = 1, 2 do
+		for _, match in ipairs(matches) do
+			if PartyMatchmakingPolicy.GetCandidatePriorityTier(match) == tier then
+				local accepted = PartyMatchmakingPolicy.CanAcceptParty(match, party)
+				if accepted then
+					return match, nil
+				end
+			end
 		end
 	end
 	return nil, "NoCompatiblePublicMatch"
+end
+
+
+function PartyMatchmakingPolicy.CanAcceptSolo(match: any, userId: any): (boolean, string?, number?)
+	if not isPositiveInteger(userId) then
+		return false, "InvalidUserId", nil
+	end
+	return PartyMatchmakingPolicy.CanAcceptParty(match, { UserIds = { userId } })
+end
+
+local function validateQueueUnit(unit: any): (boolean, string?)
+	if typeof(unit) ~= "table" then
+		return false, "QueueUnitRequired"
+	end
+	if typeof(unit.TicketId) ~= "string" or unit.TicketId == "" then
+		return false, "TicketIdRequired"
+	end
+	if unit.RoleIntent ~= "Survivor" and unit.RoleIntent ~= "ThreatController" then
+		return false, "InvalidRoleIntent"
+	end
+
+	local count, _, reason = countAndValidateIds(unit.UserIds)
+	if count == nil then
+		return false, reason
+	end
+
+	if unit.Kind == "Solo" then
+		if count ~= 1 then
+			return false, "SoloTicketMustHaveOneUser"
+		end
+	elseif unit.Kind == "Party" then
+		if unit.RoleIntent ~= "Survivor" then
+			return false, "PartyMustQueueAsSurvivors"
+		end
+		if count < 2 or count > MAX_PARTY_SIZE then
+			return false, "InvalidPartySize"
+		end
+	else
+		return false, "InvalidQueueUnitKind"
+	end
+	return true, nil
+end
+
+function PartyMatchmakingPolicy.BuildNewMatchComposition(queueUnits: {any}): (any?, string?)
+	if typeof(queueUnits) ~= "table" then
+		return nil, "QueueUnitsRequired"
+	end
+	if not isDenseArray(queueUnits) then
+		return nil, "InvalidQueueUnitsShape"
+	end
+
+	local seenTickets = {}
+	local seenUsers = {}
+	local threatUnit = nil
+	local survivorUnits = {}
+
+	-- The caller supplies queue units in authoritative order. Select the first
+	-- eligible solo Threat ticket and preserve Survivor-unit order. Extra Threat
+	-- tickets remain queued; party units are never split.
+	for _, unit in ipairs(queueUnits) do
+		local valid, reason = validateQueueUnit(unit)
+		if not valid then
+			return nil, reason
+		end
+		if seenTickets[unit.TicketId] then
+			return nil, "DuplicateTicketId"
+		end
+		seenTickets[unit.TicketId] = true
+
+		for _, userId in ipairs(unit.UserIds) do
+			if seenUsers[userId] then
+				return nil, "DuplicateUserId"
+			end
+			seenUsers[userId] = true
+		end
+
+		if unit.RoleIntent == "ThreatController" then
+			if threatUnit == nil then
+				threatUnit = unit
+			end
+		else
+			table.insert(survivorUnits, unit)
+		end
+	end
+
+	if threatUnit == nil then
+		return nil, "ThreatTicketRequired"
+	end
+
+	local survivorUserIds = {}
+	local survivorTicketIds = {}
+	for _, unit in ipairs(survivorUnits) do
+		local unitCount = #unit.UserIds
+		if #survivorUserIds + unitCount <= MAX_MATCH_PLAYERS - 1 then
+			for _, userId in ipairs(unit.UserIds) do
+				table.insert(survivorUserIds, userId)
+			end
+			table.insert(survivorTicketIds, unit.TicketId)
+		end
+	end
+
+	if #survivorUserIds == 0 then
+		return nil, "SurvivorTicketRequired"
+	end
+
+	local playerUserIds = { threatUnit.UserIds[1] }
+	for _, userId in ipairs(survivorUserIds) do
+		table.insert(playerUserIds, userId)
+	end
+
+	return {
+		ThreatTicketId = threatUnit.TicketId,
+		ThreatUserId = threatUnit.UserIds[1],
+		SurvivorTicketIds = survivorTicketIds,
+		SurvivorUserIds = survivorUserIds,
+		PlayerUserIds = playerUserIds,
+		ThreatCount = 1,
+		TotalPlayers = #playerUserIds,
+	}, nil
 end
 
 return table.freeze(PartyMatchmakingPolicy)

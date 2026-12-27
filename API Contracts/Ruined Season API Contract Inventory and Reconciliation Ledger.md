@@ -229,3 +229,11 @@ Four canonical contracts were added under OD-067/OD-068:
 - API-45 — MatchContinuationService: absent runtime module; post-match choice/cohort contract.
 
 The canonical contract inventory now covers 45 documents; the API Contracts folder contains 52 Markdown files including compatibility stubs and inventory artifacts. This is a document/source-presence update, not semantic conformance or runtime verification.
+
+
+## Wave 47 — unified lobby and placement-driven matchmaking contracts — 27 December 2026
+
+OD-069 adds one canonical service contract:
+- API-46 — MatchPlacementService: proposed new MatchId/PlacementId-based placement, transfer, destination admission handoff and recovery; runtime service absent.
+
+The PartyMatchmakingPolicy contract is revised to v1.1 for solo eligibility, candidate-tier ordering, dense-array validation and pure queue composition. LobbyService and WaitingRoomServer contracts gain OD-069 cross-server friend routing, queue entry and public StartLobby migration boundaries. The canonical contract inventory now covers 46 documents; API Contracts folder total includes compatibility stubs and inventory artifacts. Contract text does not prove source integration or runtime behavior.

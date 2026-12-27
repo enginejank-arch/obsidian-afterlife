@@ -574,3 +574,16 @@ Owner-approved transfer policy: MatchCoordinator uses MatchBackend as its only p
 ## OD policy crosswalk — approved transfer coordinator rules — 27 December 2026
 
 OD-001 and OD-004–OD-007 approve the transfer coordinator policy: MatchCoordinator uses MatchBackend as its only public transfer persistence boundary; it never writes MatchRecordRepository directly. LaunchUnknown cannot trigger automatic duplicate group relaunch. The exact intended roster is preserved; missing arrival is not definitive failure; only a player with exact current PlayerTransferAttemptId and definitive retry-eligible failure may be retried; unresolved records survive for reconciliation. Coordinator restart/recovery and exact tuple/source conformance remain implementation-preparation gaps, not newly approved behavior.
+
+
+---
+
+## OD-069 public matchmaking launch boundary — proposed contract amendment
+
+The current MatchCoordinator AcceptStart/BeginTransfer path is bound to a host-authorized lobby snapshot and the legacy (LobbyId, StartToken) operation identity. It is not the public matchmaking placement API under OD-069.
+
+Public matchmaking must build a match roster from durable, explicitly opted-in solo and complete-party tickets. The launch operation must be keyed by a stable PlacementId and fresh MatchId, not by the source social lobby's LobbyId/StartToken.
+
+A separate MatchPlacementService contract owns the new placement-driven prepare/launch/reconcile lifecycle. MatchAdmissionService validates the destination arrival against the durable placement aggregate. MatchCoordinator's existing legacy flow and MatchRecordRepository store/key/schema remain preserved during migration; do not reuse that aggregate as the global queue or new placement store and do not add dual writers.
+
+The host-driven StartLobby → AcceptStart → BeginTransfer path must not remain the public match queue route. This amendment does not claim the new placement service exists or that the legacy path has been removed from source.
