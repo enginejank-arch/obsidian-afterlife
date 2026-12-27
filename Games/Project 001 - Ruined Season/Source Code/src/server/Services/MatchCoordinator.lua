@@ -29,6 +29,7 @@ function MatchCoordinator.new(dependencies: any)
 	self._snapshots = {}
 	self._watchingStart = {}
 	self._watchingTransfer = {}
+	self._watchingComposite = {}
 	self._destroyed = false
 	return self
 end
@@ -300,6 +301,96 @@ function MatchCoordinator:BeginTransfer(lobbyId: string, startToken: string, pre
 	return success, outcome
 end
 
+function MatchCoordinator:_watchCompositeTransfer(matchId: string, groupId: string, lobbyId: string, startToken: string)
+	local key = matchId .. ":" .. operationKey(lobbyId, startToken)
+	if self._watchingComposite[key] then return end
+	self._watchingComposite[key] = true
+	task.spawn(function()
+		local attempts = self._config.TransferRecovery.TransferReconcileAttempts
+		local interval = self._config.TransferRecovery.IntervalSeconds
+		local resolved = false
+		for _ = 1, attempts do
+			task.wait(interval)
+			if not self:_isAvailable() then break end
+			local ok, status, snapshot, reason = pcall(function()
+				return self._backend:ReconcileCompositeTransfer(matchId)
+			end)
+			if not ok then
+				status = "Pending"
+				reason = "BackendUnavailable"
+			end
+			if status == "Completed" then
+				local completeOk, completed, completeReason = pcall(function()
+					return self:_completeLobby(lobbyId, startToken)
+				end)
+				if completeOk and completed then
+					resolved = true
+					break
+				end
+				self:_log("CompositeLobbyCompletionPending", tostring(completeReason))
+			elseif status == "Cancelled" or status == "RecoveryRequired" then
+				self:_log("CompositeTransferRequiresOperatorRecovery", tostring(status))
+				break
+			elseif status ~= "Prepared" and status ~= "Dispatching"
+				and status ~= "Partial" and status ~= "LaunchUnknown" and status ~= "Pending" then
+				self:_log("UnexpectedCompositeReconcileStatus", tostring(status))
+				break
+			end
+			if reason ~= nil then self:_log("CompositeReconcilePending", tostring(reason)) end
+		end
+		if not resolved and self:_isAvailable() then
+			self:_log("CompositeReconcileWindowExhausted", matchId .. ":" .. groupId)
+		end
+		self._watchingComposite[key] = nil
+	end)
+end
+
+-- Called by the durable queue/outbox worker on the server that owns this
+-- source lobby. The complete party is marked Transferring before dispatch.
+function MatchCoordinator:BeginCompositeTransfer(
+	matchId: string,
+	groupId: string,
+	sourceJobId: string,
+	lobbyId: string,
+	startToken: string
+)
+	if not self:_isAvailable() then return false, "CoordinatorUnavailable" end
+	if typeof(matchId) ~= "string" or typeof(groupId) ~= "string"
+		or typeof(sourceJobId) ~= "string" or typeof(lobbyId) ~= "string"
+		or typeof(startToken) ~= "string" then
+		return false, "InvalidCompositeTransferRequest"
+	end
+	local key = matchId .. ":" .. operationKey(lobbyId, startToken)
+	if self._inFlight[key] then return false, "Pending" end
+	self._inFlight[key] = true
+
+	local ok, launched, outcome = pcall(function()
+		local valid, snapshot, validationReason = self._lobbies:ValidateStartToken(lobbyId, startToken, nil)
+		if not valid or snapshot == nil then return false, validationReason or "StartTokenMismatch" end
+		local authoritativeSnapshot = snapshot
+		if snapshot.State == "Locked" then
+			local marked, transferringSnapshot, markReason = self._lobbies:MarkTransferring(lobbyId, startToken)
+			if not marked then return false, markReason or "TransferNotAuthorized" end
+			authoritativeSnapshot = transferringSnapshot
+		elseif snapshot.State ~= "Transferring" then
+			return false, "LobbyNotLocked"
+		end
+		return self._backend:LaunchCompositeGroup(
+			matchId, groupId, sourceJobId, startToken, authoritativeSnapshot
+		)
+	end)
+
+	self._inFlight[key] = nil
+	if not ok then
+		self:_watchCompositeTransfer(matchId, groupId, lobbyId, startToken)
+		return false, "Pending"
+	end
+	if launched or outcome == "Pending" then
+		self:_watchCompositeTransfer(matchId, groupId, lobbyId, startToken)
+	end
+	return launched, outcome
+end
+
 function MatchCoordinator:RecoverTransfer(lobbyId: string, startToken: string, snapshot: any)
 	if not self:_isAvailable() then return false, "CoordinatorUnavailable" end
 	local status, prepared, reason = self:ReconcileStart(lobbyId, startToken)
@@ -317,6 +408,7 @@ function MatchCoordinator:Destroy()
 	table.clear(self._snapshots)
 	table.clear(self._watchingStart)
 	table.clear(self._watchingTransfer)
+	table.clear(self._watchingComposite)
 	return true
 end
 
