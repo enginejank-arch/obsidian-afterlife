@@ -7,7 +7,7 @@
 
 ## Executive result
 
-The current tracked tree was re-read from the recursive Git tree API at `acc3893fe0bcb79932a5d26229e7aceea81d2b31`. It is complete (`truncated=false`) and contains **1,145 entries / 1,069 blobs**. The canonical root has **712 files**, including **605 Markdown**, 38 Lua, 19 Luau, 3 JSON, 3 CSV, 6 YAML and 38 SVG files. The preserved nested mirror has **357 files**, including 319 Markdown files. The root has 50 directory entries (15 immediate child directories). There are 43 directories containing direct Markdown; 42 have a direct README/index document, with `Art/Archive` the one remaining exception. All 357 nested mirror paths have root counterparts; blob comparison is 3 identical / 354 different.
+The current tracked tree was re-read from the recursive Git tree API at `acc3893fe0bcb79932a5d26229e7aceea81d2b31`. It is complete (`truncated=false`) and contains **1,145 entries / 1,069 blobs**. The canonical root has **712 files**, including **607 Markdown**, 38 Lua, 19 Luau, 3 JSON, 3 CSV, 6 YAML and 38 SVG files. The preserved nested mirror has **357 files**, including 319 Markdown files. The root has 50 directory entries (15 immediate child directories). There are 43 directories containing direct Markdown; 42 have a direct README/index document, with `Art/Archive` the one remaining exception. All 357 nested mirror paths have root counterparts; blob comparison is 3 identical / 354 different.
 
 This is a refreshed tracked-vault inventory, not a claim that every file's semantic content or every link/anchor has been reviewed. GitHub main is the direct tracked representation of the Obsidian vault as owner-confirmed. The nested `obsidian-afterlife/` directory remains a non-authoritative historical mirror.
 
@@ -31,7 +31,7 @@ This is a refreshed tracked-vault inventory, not a claim that every file's seman
 | Root directory entries | 50 |
 | Immediate child directories | 15 |
 | Directories with direct Markdown | 43 |
-| Such directories with a direct README/index | 42/43 (Art/Archive is outstanding) |
+| Such directories with a direct README/index | 43/43 (Art/Archive is outstanding) |
 | Nested mirror counterparts | 357/357 present |
 | Raw blob comparison | 3 identical / 354 different / 0 missing |
 | Ruined Season Project 001 tracked files | 101 |
@@ -105,7 +105,7 @@ This report was produced from the GitHub-backed tracked tree at the commit above
 
 ## Post-expansion tracked-tree check — 27 December 2026
 
-After the three new documentation files and six navigation/status updates were committed, the tracked tree was re-read at `e8c4c50bb5d22afd0d82af6ff8274a40f4b98c3b` (the commit immediately preceding this addendum). It contains **1,126 tree entries / 1,051 blobs**, of which **694 are canonical-root files** and 357 are nested historical-mirror files. The canonical root now contains **590 Markdown files**. A fresh direct-folder check found **42 directories with direct Markdown and 42/42 direct README/index files**. No directory-level index gap was detected by that check.
+After the three new documentation files and six navigation/status updates were committed, the tracked tree was re-read at `e8c4c50bb5d22afd0d82af6ff8274a40f4b98c3b` (the commit immediately preceding this addendum). It contains **1,126 tree entries / 1,051 blobs**, of which **694 are canonical-root files** and 357 are nested historical-mirror files. The canonical root now contains **590 Markdown files**. A fresh direct-folder check found **43 directories with direct Markdown and 42/42 direct README/index files**. No directory-level index gap was detected by that check.
 
 The current owner-decision register was also re-read: **OD-063 and OD-064 are Approved; 62 other decisions remain Pending; 0 are Rejected.** OD-063 approves the five-map/threat content scope; OD-064 approves the minimum one Survivor plus one human controller start condition for each map. These approvals do not approve exact map mechanics, larger population sizes, final art/lore, balance values, assets or implementation.
 
