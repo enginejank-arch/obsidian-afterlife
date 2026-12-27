@@ -168,3 +168,8 @@ The inventory, provenance, scope, consolidation protocol and next deliverables a
 
 Competitor research has a similar layering boundary: the Top 50 database is a baseline and collection schema, ten title audit batches cover 50 positions / 44 distinct experiences, while update cadence, creator discovery and shop audit documents cover selected samples. The Top 50 file explicitly says it is not proof of full product-by-product catalog, update or creator coverage. Keep these records separate and reconcile source dates and sampling scope.
 
+
+
+## 11. Competitor batch coverage count correction
+
+All ten archived title batches (Research/73–82) were fetched and their title headings parsed: 50 title sections, seven repeated/cross-reference entries, 43 normalized distinct experience names. The prior statement in the competitor refresh saying 44 distinct experiences was incorrect and is corrected. The Top 50 database itself is a baseline/collection schema and explicitly does not claim complete shop/update/creator capture for every title.
