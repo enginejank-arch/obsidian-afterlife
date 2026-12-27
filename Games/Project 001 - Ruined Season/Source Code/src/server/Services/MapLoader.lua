@@ -223,6 +223,7 @@ function MapLoader:Destroy()
 	local matchIds = {}
 	for matchId in pairs(self._loaded) do table.insert(matchIds, matchId) end
 	for _, matchId in ipairs(matchIds) do self:DestroyMap(matchId) end
+	self._manifestCompiler:Destroy()
 	return true
 end
 
