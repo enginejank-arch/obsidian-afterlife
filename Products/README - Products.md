@@ -1,6 +1,6 @@
 # Products — Project 001 Production and Product Index
 
-**Scope:** AFTERLIFE product proposals, production planning, written asset briefs and validation. This is not a live store catalog and is not a portfolio-wide product standard.
+**Scope:** Ruined Season product proposals, production planning, written asset briefs and validation. This is not a live store catalog and is not a portfolio-wide product standard.
 
 ## Product authority and type separation
 - [[Products/AFTERLIFE Product Authority and Asset Lifecycle Map]] — separates feature packages, cosmetic proposals, production briefs, written asset packs and actual integrated assets.
