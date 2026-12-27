@@ -311,13 +311,12 @@ function LobbyService:LeaveLobby(player: any)
 		-- A departure invalidates the frozen start attempt before transfer commitment.
 		lobby.State = "Open"
 		lobby.StartToken = nil
+		if lobby.QueueReservation then lobby.QueuedAt = nil end
+		lobby.QueueReservation = false
 	elseif wasQueued then
 		-- A queued party membership change invalidates its complete group snapshot.
 		lobby.State = "Open"
 		lobby.QueuedAt = nil
-	elseif wasLocked and lobby.QueueReservation then
-		lobby.QueuedAt = nil
-		lobby.QueueReservation = false
 	end
 	local count = 0
 	for _ in pairs(lobby.Members) do count += 1 end
@@ -506,7 +505,7 @@ function LobbyService:LockQueuedGroup(lobbyId: string, expectedRevision: number)
 		return false, nil, nil, "StaleRevision"
 	end
 	if lobby.MapId == nil then return false, nil, nil, "MapSelectionRequired" end
-	local canQueue, queueReason = LobbyPolicy.CanQueue(lobby, self._readinessPolicy)
+	local canQueue, queueReason = LobbyPolicy.CanQueue(lobby, self._readinessPolicy, true)
 	if not canQueue then return false, nil, nil, queueReason end
 	local token = self:_newToken()
 	lobby.State = "Locked"
