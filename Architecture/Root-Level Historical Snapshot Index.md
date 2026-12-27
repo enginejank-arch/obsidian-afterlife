@@ -32,3 +32,8 @@ Both remain preserved. Their historical report explicitly marks its continuation
 - Current-facing content belongs in the canonical destination shown above.
 - The nested `obsidian-afterlife/` mirror is a separate preserved historical snapshot; see [[Architecture/2026-12-26 Obsidian Root Nested Mirror Pair Inventory]].
 - The current local Obsidian vault remains uninspected; this index classifies only tracked GitHub paths.
+
+
+## Related non-underscore historical checkpoint
+
+- [[2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation]] — separate 26 December checkpoint, distinct from the underscore-named snapshot above (different Git blob SHA). It records the then-current source/vault reconciliation and owner-decision brief. Use [[Development Intelligence/Deep Research - Ruined Season Project Audit Continuation 2026-12-27]] and [[Architecture/2026-12-27 Vault Organization Closure Audit]] for current continuation and organization status. Preserve the dated checkpoint as historical evidence.
