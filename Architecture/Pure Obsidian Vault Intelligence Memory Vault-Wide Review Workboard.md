@@ -638,3 +638,23 @@ At the verified `main` tree snapshot before these documentation corrections: 1,0
 - No player-count, role, mechanic, art, monetization, implementation, test or release decision was approved.
 - No runtime source code was changed.
 - Full root-wide content/metadata/link/embed audit, local Obsidian state and sync verification remain open.
+
+
+## Wave 23 — source-index and verification-pipeline consistency — 27 December 2026
+
+### Finding SA-073 — runtime source index incorrectly describes current Rojo mappings as legacy identifiers
+
+- **Severity:** P2 — documentation drift; corrected.
+- **Evidence:** `Source Code/src/README - Runtime Source Index.md` said both project mappings retained legacy internal identifiers. Current `default.project.json` names the project `RuinedSeason` and maps to `ServerScriptService.RuinedSeason`; current `match.project.json` names `RuinedSeason-MatchPlace` and maps services to `ServerScriptService.RuinedSeasonServices`. The Source Code README and Import Manifest also describe the completed Ruined Season naming pass.
+- **Correction:** updated the runtime source index to state the actual current mappings and distinguish them from the intentionally retained AFTERLIFE DataStore keys and temporary `AfterlifeMaps` fallback.
+- **Validation:** re-fetched the changed index and both JSON mappings; the text now matches the JSON names/paths. No JSON or runtime code was changed.
+
+### Finding SA-074 — repository has no tracked automated test or CI workflow surface
+
+- **Severity:** P1 — verification and release-readiness gap; no code change.
+- **Evidence:** recursive tree inspection found no tracked `.github/` workflow files and no test/spec/fixture directories or test-like filenames. The canonical source folder contains 21 runtime Lua/Luau files, 36 prototype modules and three JSON metadata files; the test-like path scan returned no entries. The Implementation Traceability Matrix independently states that no automated test suite or recorded Studio/runtime/playtest evidence is present.
+- **Disposition:** do not interpret source presence, hash matching or JSON parsing as behavioral validation. Establish a Luau lint/parser and unit-test pipeline, service fakes, integration/fault-injection suites, and a reproducible Studio verification path before release claims. This finding does not authorize adding test dependencies or changing runtime architecture without the appropriate approval.
+
+### Wave 23 disposition
+
+SA-073 is corrected in the runtime source index. SA-074 is recorded as an open verification gate. No runtime source, project mapping, owner decision, test dependency or release status was changed.
