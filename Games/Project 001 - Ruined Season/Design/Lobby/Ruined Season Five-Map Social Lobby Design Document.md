@@ -498,3 +498,18 @@ No unresolved item may be silently treated as approved. The lobby must still sup
 **The Junction is Ruined Season's shared refuge and dispatch point: one readable social space, two survival-pillar wings and five distinct map destinations. Players gather there, form parties, understand their options and enter a server-authoritative match flow. Its atmosphere creates anticipation; its layout and interface remove friction. The hub must feel authored and memorable without obscuring the game, and it must remain lightweight while the five actual match worlds stay separate.**
 
 This document is a proposed player-facing design baseline. The working theme, spatial concept and presentation require owner review; no environment, UI, audio, service or runtime feature is claimed implemented or playtest-validated.
+
+
+## Shop integration addendum — 27 December 2026
+
+The Junction includes a permanent **Outfitter & Exchange** shop on the edge of the Operations Rotunda. It is a first-class lobby service, not a sixth map or separate game mode. Players can access it both through persistent Shop navigation and a physical storefront; walking to the counter is optional. The physical footprint must not block spawn, party/dispatch desks, destination sightlines or crowd circulation, and UI access must remain usable at 24 lobby members.
+
+The shop presents deterministic cosmetic items for Survivors, all five Threat identities (Warden, Bellman, Breaker, Tempest and Wildfire), emotes/gestures and profile identity. It supports Featured, Survivors, Threats, Emotes & Gestures, Profiles, Bundles and Owned views when those categories contain approved catalog entries. Item detail shows preview, compatibility, ownership, exact bundle contents, acquisition route and current platform-derived price. No price is hard-coded in the client.
+
+**V1 commercial recommendation:** direct deterministic cosmetics only. No paid random rewards, premium currency, paid consumable power, subscriptions, trading, or paid gameplay advantage. The profile Currency field does not authorize a spendable shop until its economy rules and RewardPolicy are approved. Essential gameplay, maps, roles, counterplay and social features remain free.
+
+The shop is a catalog/purchase surface, not inventory authority. PlayerDataService remains the durable profile owner; server validation governs ownership and equip compatibility. Client purchase-complete signals never prove ownership. A purchase is displayed as successful only after durable grant or verified pass entitlement is visible.
+
+**Companion documents:** [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Experience Design]], [[Architecture/Ruined Season Shop and Monetization Architecture]], [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Catalog Proposal]].
+
+**Status:** shop experience and architecture documents created; catalog is a proposal only. No live product IDs, prices, final cosmetic assets, shop UI, purchase implementation or runtime verification are claimed.
