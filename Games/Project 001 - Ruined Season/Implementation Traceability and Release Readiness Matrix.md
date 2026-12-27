@@ -612,3 +612,10 @@ Updated evidence:
 A final source pass identified a leave/rejoin race: a delayed notification from a prior lobby must not be able to repopulate an empty client store after the player has left. `LobbySnapshotStore:Apply` now rejects notifications when there is no established current lobby identity; only an explicit authenticated GetMyLobby/create/join/GetLobbySnapshot response may establish or switch identity. Added a ninth snapshot-store test for this condition.
 
 The implementation PR #13 and implementation status now report nine snapshot-store tests. Tests remain authored/registered but unexecuted in Studio.
+
+
+## Pre-restore notification reconciliation — 27 December 2026
+
+A second snapshot race guard now covers a notification arriving after the authenticated GetMyLobby request has begun but before its response returns. The store buffers such notifications by lobby ID and revision without making them current. When the authenticated restore response arrives, only a buffered snapshot for that same confirmed lobby can supersede the older response. Pending notifications are cleared on leave/no-lobby/identity change. This prevents both stale lobby resurrection and loss of a newer server revision during startup.
+
+The snapshot-store self-test suite now contains ten cases, including the pre-restore notification race. The implementation PR #13 and status document reflect the count. Runtime tests remain unexecuted.
