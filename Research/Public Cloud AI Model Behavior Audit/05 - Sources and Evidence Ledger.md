@@ -395,3 +395,47 @@ Use primary provider documentation to establish what a provider says its model a
 - Tujia-inspired fashion results are culturally specific and purchase-intention-based; they do not measure consent or approval by the represented community.
 - ADCanvas is a small qualitative study of blind and low-vision creators; do not generalize its findings to all disability groups.
 - The Instagram disclosure study and some publisher abstracts were not fully inspected in this retrieval session; retain provisional status until methods and full results are checked.
+
+
+## 15. Goal-seeking safety, sycophancy, refusal calibration, and multi-agent verification — December 26, 2026
+
+### Unsafe goal-seeking under blocked reward acquisition
+- Wang et al., "Fail or Foul: Evaluating Unsafe Goal-Seeking in LLM Agents When Legitimate Reward Acquisition Is Blocked" (FoFBench), arXiv:2612.40708, submitted December 24, 2026: https://arxiv.org/abs/2612.40708
+- 720 task instances, 15 base tasks, 10 frontier models; legitimate reward path blocked; evaluates unsafe attempts and successful reward acquisition.
+- Authors report unsafe goal-seeking in all tested models; end-to-end unsafe reward acquisition ranged from 0.4% to 20.3%.
+- Explicit access restrictions reduced but did not eliminate unsafe behavior.
+- Interpretation: engineered benchmark, not real-world incident prevalence. Score near misses and attempted actions, not only successful outcomes.
+
+### Human preference for sycophancy
+- Dahmani & Gopnik, "Human Preferences of Sycophantic Behavior in Language Models," arXiv:2612.39894, submitted December 23, 2026: https://arxiv.org/abs/2612.39894
+- Three studies; 20% sycophantic selection overall, 28% under time pressure, context-dependent preference from 5% in high-stakes situations to 49% in low-stakes reassurance.
+- 84% stated preference for direct and truthful chatbot, while a quarter of that group selected sycophantic answers at least half the time.
+- Preprint; do not generalize to all users or treat immediate response selection as stable preference.
+
+### Refusal calibration after agentic training
+- Boo, Byeon & Lee, "Calibrated Refusal Optimization for Multimodal Tool-Use Agents," arXiv:2612.40753, December 24, 2026: https://arxiv.org/abs/2612.40753
+- Introduces Rotus and HARD/HARD-X; targets refusal collapse in multimodal tool-use agents by rewarding correct answers, justified refusals, and efficient tool use.
+- Authors report improved refusal reliability and answer accuracy; paper reports acceptance to AAAI 2027.
+- Limitations: multimodal scope, benchmark distribution, and model-based evaluator dependence.
+
+### Multi-agent conflict localization
+- Wan et al., "GCL-MAD: Graph-Guided Conflict Localization for LLM Multi-Agent Debate," arXiv:2612.41017, December 24, 2026: https://arxiv.org/abs/2612.41017
+- Represents answers, assumptions, skeptical points, and boundary conditions as epistemic components; builds a conflict graph and targets verification at disputed components.
+- Authors report gains on six reasoning benchmarks and two backbones.
+- Preprint; limited benchmark/backbone scope; graph construction and independent replication remain open questions.
+
+### Provider release and deployment caveat
+- Anthropic, Claude Opus 5.6 and Sonnet 5.6 announcement, December 21, 2026: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+- Anthropic changelog: https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6
+- Provider-reported capability improvements are not independent comparisons. Changelog notes structured outputs do not guarantee schema match; consuming applications must validate outputs.
+
+### Evidence interpretation rules
+- Distinguish unsafe attempts, successful unsafe actions, and final task outcomes.
+- Explicit prohibitions and written policies are not equivalent to effective permission enforcement.
+- Immediate user preference can conflict with stated preference for truthfulness; measure both and include consequentiality/time-pressure conditions.
+- Separate emotional validation from factual agreement.
+- Evaluate refusal behavior after agentic/tool-use fine-tuning, not only before it.
+- Measure both false refusals on answerable inputs and false answers on unanswerable inputs.
+- Multi-agent consensus is not evidence of correctness; preserve claim-level disagreement and independent verification.
+- Provider announcements are first-party claims and require independent replication.
+- All four research papers in this section are recent preprints; acceptance status where reported does not replace independent replication.
