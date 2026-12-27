@@ -76,7 +76,7 @@ end
 
 local function indexGroups(groups: any)
 	if typeof(groups) ~= "table" or #groups < 1 then return nil, "InvalidGroups" end
-	local groupIds, userToGroup, roster = {}, {}, {}
+	local groupIds, lobbyIds, userToGroup, roster = {}, {}, {}, {}
 	for _, group in ipairs(groups) do
 		if typeof(group) ~= "table"
 			or not textValue(group.GroupId, 64)
@@ -90,7 +90,9 @@ local function indexGroups(groups: any)
 			return nil, "InvalidGroup"
 		end
 		if groupIds[group.GroupId] then return nil, "DuplicateGroupId" end
+		if lobbyIds[group.LobbyId] then return nil, "DuplicateLobbyId" end
 		groupIds[group.GroupId] = true
+		lobbyIds[group.LobbyId] = true
 		local localUsers = {}
 		for _, userId in ipairs(group.UserIds) do
 			if not integer(userId) or userId <= 0 then return nil, "InvalidUserId" end
@@ -196,6 +198,9 @@ function CompositeMatchTransfer.Validate(record: any, expectedMatchId: string?, 
 		or #record.RosterUserIds ~= #roster or #record.Roster ~= #roster then
 		return false, "RosterMismatch"
 	end
+	local playerCount = 0
+	for _ in pairs(record.Players) do playerCount += 1 end
+	if playerCount ~= #roster then return false, "RosterMismatch" end
 	for index, userId in ipairs(roster) do
 		local entry = record.Roster[index]
 		local player = record.Players[tostring(userId)]
@@ -207,7 +212,8 @@ function CompositeMatchTransfer.Validate(record: any, expectedMatchId: string?, 
 			or typeof(player) ~= "table" or player.UserId ~= userId
 			or player.GroupId ~= indexed.UserToGroup[userId]
 			or not PLAYER_STATES[player.State]
-			or not integer(player.RetryAttempts) or player.RetryAttempts < 0 then
+			or not integer(player.RetryAttempts) or player.RetryAttempts < 0
+			or (player.State ~= "Pending" and not textValue(player.PlayerTransferAttemptId, 128)) then
 			return false, "RosterMismatch"
 		end
 	end
