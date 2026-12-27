@@ -327,3 +327,8 @@ The former Project 001 subtree contains four compatibility stubs and five origin
 ## Wave 57 addendum — early numbered-folder redirects — 27 December 2026
 
 The five `Untitled*.md` records in the three numbered legacy folders are moved-path redirects to five original source documents preserved in the Project 001 Legacy archive. Updated the three folder README indexes to expose these redirects and distinguish them from current authorities. No source document was moved or deleted.
+
+
+## Wave 58 addendum — Art, Audio and Development Intelligence navigation — 27 December 2026
+
+Three Art compatibility redirects and one Audio compatibility redirect are now listed from their domain README indexes. The mixed-scope Art material library remains at its original path and is explicitly excluded from blind rename/redirect handling pending owner classification. The Development Intelligence README now links the project rename policy, canonicalization/lifecycle register, naming migration register, dated vault index audit and latest static project research continuation.
