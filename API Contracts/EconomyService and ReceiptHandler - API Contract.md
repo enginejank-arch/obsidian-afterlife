@@ -1,4 +1,4 @@
-# AFTERLIFE — EconomyService and ReceiptHandler API Contract
+# Ruined Season — EconomyService and ReceiptHandler API Contract
 
 **Version:** 1.0  
 **Status:** Proposed design contract — owner approval required; implementation pending  
