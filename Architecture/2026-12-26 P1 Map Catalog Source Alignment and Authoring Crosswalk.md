@@ -217,3 +217,21 @@ See [[../Research/2026-12-26 Ruined Season Map Catalog Crosswalk Table and Open 
 ## ObjectiveService source audit cross-reference
 
 Objective graph compilation must preserve the current RequiredPlayers semantics (distinct contributors over the objective lifetime) until the owner approves a change, and must compile dependency failure propagation and ExtractionReady separately from individual escape. See [[../API Contracts/ObjectiveService - API Contract.]] revision 1.2.
+
+
+---
+
+## V1 five-map content expansion — 2026-12-27
+
+OD-063 and OD-064 extend the authoring scope from the two historical map drafts to five approved V1 map/threat combinations and require each to support one Survivor plus one human controller. Current map specifications and design-only manifests are indexed in [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]].
+
+The current V1 manifests preserve the existing Forgotten Valley and Hollow Forest objective IDs and add Rookery Fairgrounds, Ashglass Foundry and Cinderline Ridge. The new SharedCatalog.v1 draft retains distinct ItemId, KitItemId, BuildableId and RecipeId types, with proposed definitions for the three added maps.
+
+The expansion does not resolve any previous runtime blocker:
+- MapLoader still only recognizes ForgottenValley and HollowForest.
+- No map templates or approved production geometry/markers are established by these documents.
+- The rich manifests remain unconsumed by current MapLoader/ObjectiveService.
+- MapVersion/catalog version pinning, trusted world interaction, environment-controller runtime context and individual escape are still required.
+- Catalog numbers, asset IDs, coordinates and all balance values remain unresolved.
+
+See [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] for the ordered source/contract/content work and [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] for proposed greybox testing.
