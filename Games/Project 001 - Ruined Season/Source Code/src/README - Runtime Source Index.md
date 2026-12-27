@@ -19,6 +19,7 @@
 |---|---|
 | LobbyPolicy.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | LobbyService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| PartyMatchmakingPolicy.lua | Pure atomic-party/public-match capacity and eligibility checks; no queue or persistence side effects. |
 | MapLoader.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MapVoteService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MatchArrivalService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
@@ -40,3 +41,8 @@
 
 ## Known composition gap
 MatchPlaceBootstrap currently does not instantiate MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService or RewardService. See [[Development Intelligence/Deep Research - Ruined Season Project Audit]].
+
+
+## OD-067 runtime source addition — 27 December 2026
+
+PartyMatchmakingPolicy.lua is the 23rd runtime-mapped server service module. It is a pure policy kernel only. No PartyService, durable queue repository, PartyMatchmakingService, MatchAdmissionService or MatchContinuationService runtime module is present. Source presence is not integration or runtime proof.
