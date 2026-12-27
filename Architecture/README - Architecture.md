@@ -48,3 +48,10 @@ Use the **Canonical Authority and Conflict Register** above to select the curren
 - A static review is not a Studio run, integration test, playtest, deployment or release verification.
 
 Related: [[00 - Vault Home]] · [[Development Intelligence/Portfolio Dashboard]] · [[Games/Project 001 - Ruined Season/README - Project 001]] · [[Shared Systems/README - Shared Systems Registry]]
+
+
+## Full-corpus tracking artifacts
+
+- [[Architecture/2026-12-27 Vault Tracked File Inventory.csv]] — machine-readable tracked-tree baseline (1,059 rows at snapshot; excludes itself and the ledger).
+- [[Architecture/2026-12-27 Markdown Disposition Ledger.csv]] — all 917 Markdown paths (598 canonical-root, 319 historical-mirror), explicitly marked `NOT_REVIEWED` and `UNDECIDED` pending file-level evidence review.
+- [[Development Intelligence/Research Authority Reconciliation - First Deep Comparison 2026-12-27]] — research authority, alias, YAML, asset and ideation findings.
