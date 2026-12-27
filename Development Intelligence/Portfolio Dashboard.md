@@ -250,18 +250,18 @@ The root remains canonical by owner direction. GitHub main is the sync/version-c
 
 | Surface | Current verified inventory |
 |---|---:|
-| Total tracked paths | 878 |
-| Markdown | 742 |
+| Total tracked paths | 879 |
+| Markdown | 743 |
 | SVG | 76 |
 | Other tracked files | 60 |
-| Root working representation | 521 files: 423 Markdown, 38 SVG, 60 other |
+| Root working representation | 522 files: 424 Markdown, 38 SVG, 60 other |
 | Nested historical mirror | 357 files: 319 Markdown, 38 SVG |
 | Ruined Season Project 001 folder | 83 files, 23 Markdown |
 | Project 001 Source Code folder | 69 files |
 | Project 001 executable/prototype source | 57 Lua/Luau: 38 `.lua`, 19 `.luau` |
 | Project 001 JSON metadata | 3 |
 | Project 001 support/documentation files | 9 |
-| Research Markdown paths | 151: 98 current-corpus records, 52 historical archive notes, one archive index |
+| Research Markdown paths | 152: 98 current-corpus records, 52 historical archive notes, two archive index/crosswalk pages |
 
 ### Research archive integrity
 

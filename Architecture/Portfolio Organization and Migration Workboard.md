@@ -425,14 +425,15 @@ The imported notes are retained verbatim except for the single link-only normali
 5. MapVoteService remains keyed by LobbyId with no VoteId/generation. ObjectiveService lacks the trusted world adapter and retains a team-level escape flag.
 6. These are current static-source gaps, not owner approvals. P0-A/C/E/I/K and P1 authorities remain design proposals as recorded.
 
-### Current vault inventory after adding the crosswalk
+### Current verified inventory after crosswalk creation
 
-- Total tracked paths: **880** (744 Markdown, 76 SVG, 60 other).
-- Root working representation: **523** paths (425 Markdown, 38 SVG, 60 other).
-- Nested historical mirror: **357** paths (319 Markdown, 38 SVG).
-- Research: **153** Markdown paths (98 current-corpus records, 52 historical archive notes, two archive index/crosswalk records, plus one Research ledger count adjustment is not implied; see exact count note below).
-  
-**Inventory arithmetic correction:** before this wave the verified Research folder had 151 Markdown files: 98 current-corpus records + 52 archived notes + one archive index. Adding one crosswalk makes 152, not 153. The exact tree is the source for any dashboard/workboard total; the post-commit count will be re-read and written below. Do not rely on estimated arithmetic when a fresh tree count is available.
+Measured from vault main tree `c1711bd6239ca5b817a22e86886794006cfbede9`:
+
+- **879 tracked paths**: 743 Markdown, 76 SVG, 60 other.
+- **Root working representation**: 522 paths (424 Markdown, 38 SVG, 60 other).
+- **Nested historical mirror**: 357 paths (319 Markdown, 38 SVG).
+- **Research folder**: 152 Markdown paths = 98 current-corpus records + 52 archived historical notes + 2 archive index/crosswalk pages.
+- All 357 nested paths remain present; no nested item was deleted or overwritten.
 
 ### Owner decision and release boundary
 
