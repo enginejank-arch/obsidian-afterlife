@@ -113,7 +113,7 @@ Given one group containing 12 unique eligible players and maximumPlayers=12:
 - Existing Forming match has 3 free slots; queued groups are sizes 5, 3 and 4. Place the size-3 group into the existing match. Pack sizes 5 and 4 into one new match if capacity permits.
 - Existing Forming match has 11 free slots; queued group size 12. Do not split the group. Place all 12 in a new match; continue filling the existing match with other compatible groups/solos.
 - Existing Forming match has 7 free slots; groups are 3 and 5. Place size 3 into the existing match; place size 5 intact into a new match.
-- Groups of 3, 5 and 6 may share one 14-player match only if the validated configured capacity permits 14. Under a 12-player ceiling they must be packed into multiple matches without splitting.
+- Groups of 3, 5 and 6 may share one 14-player match only if a future approved match capacity permits 14. Under the current provisional 12-player ceiling they must be packed into multiple matches without splitting. A 14–24 player social lobby may exist, but its queued group is deferred intact.
 - A 12-player group plus one solo player: start the 12-player match if valid; the solo remains queued for another valid composition.
 - If no queued group fits an existing match, create new match plans for the intact groups; do not wait indefinitely for a hypothetical fitting group.
 
