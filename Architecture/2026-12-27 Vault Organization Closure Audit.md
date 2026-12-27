@@ -458,3 +458,10 @@ All 123 changed pair paths have been fetched and content-delta compared. This is
 ## Current audit state after Wave 98
 
 The changed root/nested pair delta scan is complete (123/123 compared). The full organization audit is **not** complete. Still open: whole-corpus 576-document links/anchors/blocks/embeds/local destinations; document-class metadata conformance; claim-to-source freshness and denominators; asset provenance/rights; complete API/source/caller crosswalk; live Obsidian-native state and sync; and CI/lint/test/runtime/Studio/playtest evidence.
+
+
+## Wave 99 addendum — live Obsidian access boundary — 27 December 2026
+
+A current search of the available ChatGPT plugin directory for “Obsidian” did not surface a direct Obsidian vault connector. No live Afterlife vault access is claimed. The tracked GitHub tree contains no `.obsidian/` or `.canvas` paths, but this does not establish the state of the live vault, local configuration, plugins, ignored/untracked files, attachment storage or device sync.
+
+The native-vault closure gate requires a current export/inventory of the live Afterlife vault including Obsidian-native configuration, canvases and attachment folders, plus relevant sync/exclusion state. GitHub main remains the owner-designated synchronized baseline for this audit, but is not independent proof of local-vault completeness. No live-vault configuration was changed.
