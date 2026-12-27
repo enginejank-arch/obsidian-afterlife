@@ -148,3 +148,8 @@ See [[Research/2026-12-26 AFTERLIFE Research Source Verification Delta Wave 11]]
 ## Historical source archive — Wave 21
 
 [[Research/Legacy Source Archive/README - Legacy Source Research Archive]] preserves the 52 historical research notes numbered 49–100 that were referenced by the imported source README but absent from the canonical vault. The 98 current-corpus records remain the active research set; the 52 imported notes are separately labelled historical and are not current requirements or owner-approved decisions.
+
+
+## Legacy archive disposition
+
+- [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] — 52-note document-level successor map, including the distinction between historical evidence, superseded technical proposals, pending owner decisions and prototype-only review.

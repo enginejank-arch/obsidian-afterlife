@@ -20,6 +20,10 @@ The archive is intentionally separate from the current Research corpus. Historic
 - [[Research/00 - Research Authority and Evidence Map]]
 - [[Research/00 - Research Library Index]]
 
+## Disposition and supersession crosswalk
+
+- [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] — document-level mapping of all 52 notes to current canonical successors, evidence status and owner-approval boundaries. This does not claim item-level semantic deduplication.
+
 ## Archive contents
 
 ### Source readiness, audits and release truth
@@ -104,4 +108,4 @@ The archive is intentionally separate from the current Research corpus. Historic
 5. Promote only transferable methods and patterns into Development Intelligence, with evidence, scope and receiving-project validation.
 6. If an archived note is superseded, link to its current successor here or in the relevant canonical index; do not rewrite history or silently delete the old note.
 
-**Boundary:** This archive closes the numbered 49–100 references from the imported source README. It does not claim that the wider historical source repository's Research 01–48 or unrelated documents have been migrated or reconciled.
+**Boundary:** This archive closes the numbered 49–100 references from the imported source README. Its 52 notes are now mapped in the [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]]. That crosswalk is document-level only; item-level content/claim comparison remains open. It does not claim that the wider historical source repository's Research 01–48 or unrelated documents have been migrated or reconciled.

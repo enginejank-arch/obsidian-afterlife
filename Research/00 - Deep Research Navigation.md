@@ -86,3 +86,8 @@ Use [[Research/00 - Research Library Index]] for every retained research record.
 
 - [[Research/Legacy Source Archive/README - Legacy Source Research Archive]] — 52 notes (49–100) restored from the historical Project 001 repository because they were linked by the imported source README. They preserve earlier source audits, persistence/reward designs, gameplay and client contracts, competitor batches and release-readiness proposals.
 - Use the current Project 001 specification, decision register, implementation traceability matrix and current dated research before relying on any archive proposal. The archive is provenance, not current authority.
+
+
+## Legacy research disposition crosswalk
+
+- [[Research/Legacy Source Archive/README - Archive Disposition and Supersession Crosswalk]] — maps each historical note 49–100 to its current canonical route and marks whether it is historical evidence, superseded, a proposal pending owner approval or a prototype review. No archive note becomes an active requirement merely by being indexed.
