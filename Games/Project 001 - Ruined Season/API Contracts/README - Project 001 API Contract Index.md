@@ -5,8 +5,8 @@
 
 ## Canonical subject authority
 - [[API Contracts/README - API Contracts]] — full contract collection index.
-- [[Architecture/AFTERLIFE Architecture Canonical Authority and Conflict Register]] — system ownership and contract conflicts.
-- [[Architecture/2026-12-26 AFTERLIFE Consolidated Owner Decision Brief and Approval Register]] — pending owner decisions.
+- [[Architecture/Ruined Season Architecture Canonical Authority and Conflict Register]] — system ownership and contract conflicts.
+- [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] — pending owner decisions.
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — source implementation status and gaps.
 - [[Games/Project 001 - Ruined Season/Source Code/README]] — current source code path.
 
