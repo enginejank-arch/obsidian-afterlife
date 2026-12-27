@@ -31,23 +31,21 @@ All dependent server modules must use the same approved configuration values.
 
 2. Player Configuration
 
-Setting| Value
-MinimumPlayers| 8
-PreferredPlayers| 10
-MaximumPlayers| 12
-MinimumSurvivors| 7
-MaximumSurvivors| 11
-ThreatCount| 1
+Setting| Approved target
+MinimumPlayers| 2
+PreferredPlayers| TBD
+MaximumPlayers| TBD — must support scale-up; no cap approved
+MinimumSurvivors| 1
+MaximumSurvivors| TBD
+MinimumThreatControllers| 1
+MaximumThreatControllers| TBD
 
 Rules:
 
-- Every match has exactly one player-controlled threat.
-- Remaining players are survivors.
-- A match cannot start with fewer than 8 players.
-- A match cannot exceed 12 players.
-- Preferred match size is 10 players.
-
-The configuration must never permit more than one threat in the initial multiplayer version.
+- Every V1 map must support exactly one Survivor plus one human-controlled Threat Controller at match start.
+- Matchmaking and match configuration must scale to larger populations.
+- The maximum population, Survivor/controller ratio and additional-controller policy are unspecified; do not infer them from historical 8–12 / one-threat values.
+- Preferred match size is not approved and must remain configurable/unset until selected.
 
 ---
 
