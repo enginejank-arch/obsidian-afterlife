@@ -139,7 +139,7 @@ end
 function Repository:EnqueueParty(queueId: string, ticket: any)
 	if typeof(ticket) ~= "table" or not validId(ticket.TicketId, 96)
 		or not validId(ticket.PartyId, 96) or not validId(ticket.SourceServerId, 96) or not isInteger(ticket.PartyRevision)
-		or ticket.PartyRevision < 1 or (ticket.StartToken ~= nil and not validId(ticket.StartToken, 96)) then
+		or ticket.PartyRevision < 1 or (ticket.StartToken ~= nil and (typeof(ticket.StartToken) ~= "string" or #ticket.StartToken < 16 or #ticket.StartToken > 128)) then
 		return false, nil, "InvalidQueueTicket"
 	end
 	local members = copyMembers(ticket.Members)
