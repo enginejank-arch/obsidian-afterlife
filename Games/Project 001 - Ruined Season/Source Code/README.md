@@ -44,3 +44,10 @@ The map loader now prefers `RuinedSeasonMaps` and retains a temporary fallback t
 
 ## Verification boundary
 The imported and renamed source has been statically inspected. JSON project mappings and prototype catalog are validated. No Luau parser, automated test suite, Roblox Studio session, live place, multiplayer test, publish or runtime verification was run in this migration.
+
+
+## Current source audit
+
+- [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]] — bounded static review of all 21 runtime Lua/Luau modules, exact P0/P1 source findings and implementation order.
+- 36 prototype modules remain catalogued as not runtime integrated.
+- Source identifiers, legacy DataStore names and import hashes remain unchanged; no source modification was performed in this audit.
