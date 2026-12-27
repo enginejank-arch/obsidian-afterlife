@@ -1,7 +1,7 @@
 # Ruined Season — Generated Asset Specification Batch 003
 **Date:** 2026-12-26  
 **Status:** Design-only asset specifications; not implemented, tested, imported, or published.  
-**Source of truth:** Existing Ruined Season Visual and Audio Top-Candidate Curation, approved Art Direction Bible, project dashboard, and design-only execution boundary.
+**Source of truth:** Existing Ruined Season Visual and Audio Top-Candidate Curation, historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established), project dashboard, and design-only execution boundary.
 
 ## Batch selection rationale
 This batch prioritizes assets that strengthen map identity and navigation while preserving gameplay readability, mobile performance, and fair counterplay. These are production briefs, not finished meshes, textures, sound recordings, or Roblox instances.
@@ -104,7 +104,7 @@ This batch prioritizes assets that strengthen map identity and navigation while 
 **Acceptance checks:** Mono fold-down; low-volume intelligibility of critical cues; ambience ducking without pumping; no repeated short-loop fatigue.
 
 ## Shared production gates
-1. Confirm each asset against the approved Art Direction Bible before implementation.
+1. Confirm each asset against the historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established) before implementation.
 2. Preserve role, threat, objective, route, and hazard readability.
 3. Provide mobile/lower-end variants and explicit geometry, texture, particle, and audio budgets before build.
 4. Critical information must not depend on color, stereo, high volume, or hearing alone.
