@@ -360,3 +360,8 @@ The current branch snapshot after this addition contains 1,031 blobs (674 root-l
 ## Wave 64 addendum — source manifest and asset navigation spot-check — 27 December 2026
 
 The 60-row current-canonical source import manifest was compared to the current tracked Git tree: 60/60 paths exist and all 60 current blob hashes match. The three JSON files parse successfully. Five high-value Products/Research navigation documents contain 279 wiki links with zero missing or ambiguous targets. Thirteen animation pack notes document 38 unique SVG filenames, and the animation library index enumerates the 38 tracked SVG files. These are static path/hash/JSON/document checks only; they do not prove Luau runtime correctness, Studio import, licensing, animation rigging or production integration. No assets were modified. An Obsidian plugin search returned no direct Obsidian connector; local application state remains unverified. Full-corpus link/anchor/embed/attachment/metadata and semantic review remains open.
+
+
+## Wave 65 addendum — canonical authority routing — 27 December 2026
+
+Three current-facing documents were found to route readers through an old AFTERLIFE architecture compatibility stub rather than the current Ruined Season architecture authority. Corrected the Project 001 API Contract Index, Project 001 Subject Authority Crosswalk and Semantic Authority Audit. The API Contract Index now also points to the current Ruined Season owner-decision register. Legacy paths remain preserved; no proposal was approved and no source/contract content changed.
