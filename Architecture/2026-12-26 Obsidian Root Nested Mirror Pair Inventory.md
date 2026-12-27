@@ -1163,3 +1163,19 @@ Reviewed six additional raw-different pairs (inventory rows 023, 053, 097, 148, 
 - One pair (Deep Research Navigation) is a split-scope divergence, not a simple replacement: the root path now holds portfolio-wide Development Intelligence navigation, while the nested historical copy retains a distinct 61-line Ruined Season project research navigation and project-specific links. The nested source is preserved; its project-scope delta still requires canonical rescue and link audit. No overwrite or deletion.
 
 No source code, implementation, tests, Studio execution, playtests, publishing, deployment or live experiments occurred. No autonomous agents were deployed; comparison reads were parallelized and the ledger had one canonical writer.
+
+
+## Bounded content reconciliation wave 45 — 2026-12-26
+
+Six more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison / destination | Disposition |
+|---|---|---|
+| `Games/Project 001 - AFTERLIFE/Legacy/Art Direction Bible v1.0.md` | Exact equality after BOM/line-ending normalization (158 lines). | Fully reconciled at text level. |
+| `API Contracts/EscapeCoordinator - API Contract.md` | Exact equality after BOM/line-ending normalization (93 lines). | Fully reconciled at text level. |
+| `Research/00 - Deep Research Navigation.md` | Substantive root expansion retained. | Root adds current portfolio research scope, Ruined Season project audit, implementation traceability, current market/platform evidence, competitive landscape and historical archive routes. Legacy AFTERLIFE paths have current equivalents; preserve nested historical snapshot. |
+| `Research/Sources and Research Method.md` | Exact equality after BOM/line-ending normalization (64 lines). | Fully reconciled at text level. |
+| `API Contracts/ReturnArrivalService - API Contract.md` | Exact equality after BOM/line-ending normalization (100 lines). | Fully reconciled at text level. |
+| `Architecture/AFTERLIFE Client Experience Architecture and Accessibility Handoff.md` | Ruined Season canonical destination independently verified at ~4.8k characters. | Preserve historical path and compatibility stub; client/accessibility handoff remains design-only. |
+
+Four pairs are normalized-text-identical, one canonical destination was independently verified, and one substantive navigation revision was reviewed. The updated deep-research index distinguishes portfolio-level platform evidence from project-specific design implications and explicitly keeps research separate from owner approval and measured outcomes.
