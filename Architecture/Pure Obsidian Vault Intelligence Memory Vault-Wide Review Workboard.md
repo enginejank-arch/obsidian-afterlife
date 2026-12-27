@@ -1166,3 +1166,10 @@ Reviewed all seven unlinked AFTERLIFE-named direct children in Products. All sev
 Recounted the entire tracked subtree from the recursive tree: 99 Markdown files, 38 SVG files, 43 root-level pack briefs, 13 nested animation-prototype pack notes, 40 legacy compatibility stubs and three navigation/index documents. The previous README claim of 95 Markdown files / 54 pack documents / 41 root-level briefs was short by two root-level pack briefs and two navigation/index files in its total accounting. Updated [[Products/Generated Asset Packs/README - Generated Asset Packs]].
 
 The 40 legacy paths are covered by [[Products/Generated Asset Packs/Legacy Compatibility Index]]; the 13 animation notes and all 38 SVG references are covered by [[Products/Generated Asset Packs/Animation Prototypes/README - Animation Prototype Library]]. All 43 current root-level pack briefs are linked from the main pack index. These are written briefs and SVG concept studies, not proof of licensed, imported or runtime-integrated assets.
+
+
+## Wave 122 — non-Markdown disposition and asset-reference checks
+
+Refreshed the non-Markdown ledger's 106 rows against the current recursive tree. The six map/catalog YAML files remain `REVIEWED_BOUNDED` / `RETAIN_DESIGN_ONLY_SCHEMA` (scoped static scan only, not full YAML parse/schema validation). Three Project 001 JSON metadata files are `REVIEWED_BOUNDED` / `RETAIN_VALIDATED_JSON_METADATA`; the Source Import Manifest records successful JSON parsing and import hash verification. All 38 SVG concept-source files are `REVIEWED_PATH_REFERENCE_ONLY` / `RETAIN_SVG_CONCEPT_SOURCE`: the Animation Prototype Library index references each SVG exactly once across 13 pack notes. This is path-reference integrity only, not per-file visual, rights, rigging, import or runtime acceptance.
+
+The 57 Lua/Luau files remain unreviewed at per-file level in this vault organization pass; previous source audits are separate dated evidence and do not replace a fresh current-tree source review. No code was modified.
