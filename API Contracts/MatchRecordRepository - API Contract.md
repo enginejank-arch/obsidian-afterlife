@@ -464,3 +464,8 @@ The repository's internal transition results must preserve per-player attempt id
 Repository internal aggregate results must distinguish Partial from Pending/LaunchUnknown and FailedAll. MatchBackend translates these into its public facade tuple. MatchArrivalService and MatchCoordinator do not call the repository directly.
 
 See [[../Architecture/2026-12-26 P0-A Exact Transfer Tuples and State Machine Reconciliation]].
+
+
+## Owner-approved repository boundary — OD-001–OD-007 — 27 December 2026
+
+MatchRecordRepository is MatchBackend's private sole durable writer. Phase A preserves AFTERLIFE_MatchTransfers_v1, L_<LobbyId> and caller behavior; no dual writer, new attempt-index key or schema migration without an approved staged migration/rollback plan. LaunchUnknown remains unresolved absent authoritative evidence; only exact current player attempts with definitive eligible failure may be retried; unresolved records remain durable. MatchCoordinator and MatchArrivalService use MatchBackend only and never call this repository directly. Exact internal tuples and migration/retention values remain open.
