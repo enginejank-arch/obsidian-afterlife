@@ -3,7 +3,7 @@
 **Date:** 26 December 2026  
 **Status:** Vault-only written asset briefs; proposed, not production-approved  
 **Destination:** `Products/Generated Asset Packs` / Research asset archive  
-**Source basis:** Approved Art Direction Bible v1.0; Map Manifest and Objective Graph Design; ThreatService catalog proposal; Map Resource, Item, Recipe and Shelter Catalog Handoff; prior Wave 1 packs 01–02.  
+**Source basis:** historical AFTERLIFE Art Direction Bible v1.0 (reference only; current Ruined Season approval is not established); Map Manifest and Objective Graph Design; ThreatService catalog proposal; Map Resource, Item, Recipe and Shelter Catalog Handoff; prior Wave 1 packs 01–02.  
 **Execution boundary:** Documentation only. No images, meshes, textures, rigs, animations, audio files, asset IDs, scripts, tests, Studio/runtime work, publishing or deployment were created.
 
 ## Selection logic
