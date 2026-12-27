@@ -1,4 +1,4 @@
-# AFTERLIFE — Animation Prototype Pack 006: Aftermath and Ambient World
+# Ruined Season — Animation Prototype Pack 006: Aftermath and Ambient World
 
 **Created:** 26 December 2026  
 **Status:** Three editable animated SVG concept studies saved to the vault. Not rigged, imported, tested, approved, or runtime-verified.
