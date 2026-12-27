@@ -996,3 +996,19 @@ Latest verified main at this checkpoint: `b7699add92e518bc4e0e38c8a1855cd5046026
 - PR #80 remains draft and must be refreshed/rebased against current main before merge; no merge was attempted.
 
 **Remaining closure gates:** full 576-document link/anchor/block/embed and local-destination validation; semantic review of the remaining 84 changed mirror rows; metadata conformance by document class; research claim/source freshness; asset provenance/rights; complete source/API/caller crosswalk; and live Obsidian-native inventory/sync evidence. Certification remains blocked until each gate has reproducible evidence and owner-dependent items are explicitly dispositioned.
+
+
+## Latest checkpoint — Waves 91–98 — 27 December 2026
+
+**Changed root/nested mirror pair delta scan: 123/123 compared.** The 123 changed canonical-root counterparts have been fetched and compared with their preserved nested historical counterparts in bounded domain batches:
+
+- API Contracts: 39/39.
+- Architecture: 32/32.
+- Research: 21/21.
+- Products: 19/19.
+- Numbered/root folders: 5/5.
+- Art/Audio/Code/Design/Games/Shared Systems: 7/7.
+
+The scan identified current-root identity/navigation updates and substantive corrections to authority, Pending owner-decision boundaries, research evidence limitations, product/asset lifecycle and canonical source routing. It does not constitute independent line-by-line sign-off for every paragraph or justify restoring historical mirror content. No nested content was copied or overwritten.
+
+**Remaining audit gates:** whole-corpus 576-document links, anchors, block references, embeds and local Markdown destinations; metadata conformance by document class; research source freshness/claim mapping; asset rights/provenance; complete source/API/caller/implementation crosswalk; live Obsidian configuration/canvas/attachment/sync inventory; and CI/lint/test/runtime/Studio/playtest evidence. Full vault certification remains blocked.
