@@ -227,7 +227,7 @@ If a player disconnects after finalization, MatchService handles the match lifec
 
 Required functions:
 
-"AssignRoles(players, mapId, matchId)"
+"AssignRoles(players, mapId, matchId, waitingSinceByUserId?)"
 
 Creates the complete role assignment.
 
