@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-064 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
+**Status:** OD-001 through OD-066 are owner-approved, with explicitly bounded unresolved parameters recorded in the relevant decisions  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -203,7 +203,7 @@ The Project Owner explicitly approved OD-001 through OD-059 during the sequentia
 - OD-060 through OD-062 are approved as detailed in Sections 10–11.
 - OD-063 and OD-064 remain approved as detailed above.
 
-**Current decision count:** 0 Pending / 64 Approved / 0 Rejected.
+**Current decision count:** 0 Pending / 66 Approved / 0 Rejected.
 
 Remaining TBD values are parameters or implementation/design work, not pending approval of the stated directions. No source/runtime implementation, testing, deployment or human playtesting is authorized by these documentation approvals.
 
@@ -217,7 +217,7 @@ Remaining TBD values are parameters or implementation/design work, not pending a
 **Not implied by this authorization:** approval of any remaining TBD population/balance/retention/retry/timeout/fallback values; Roblox Studio or live-place execution; publishing/deployment; human playtesting; monetization launch; or release approval. OD-059 remains closed until all release gates are satisfied and the owner explicitly opens playtesting.
 
 **Current execution evidence:**
-- [x] OD-060/OD-064 two-player admission floor implemented in canonical MultiplayerConfig/LobbyPolicy source.
+- [x] OD-060/OD-064/OD-065/OD-066 lobby and match population rules implemented in canonical MultiplayerConfig, LobbyPolicy, MatchService and RoleService source.
 - [x] MatchRecordRepository Phase A adapter added and injected into both place bootstraps; legacy store/key/schema preserved.
 - [x] Related API contracts, source indexes, import delta, P0 status and traceability records updated.
 - [ ] Full P0 source/contract conformance completed.
@@ -226,3 +226,51 @@ Remaining TBD values are parameters or implementation/design work, not pending a
 - [ ] Human playtest gate opened.
 
 This authorization does not convert an implementation commit into verified runtime behavior.
+
+
+## 14. OD-065 — separate waiting-room lobby population from match admission — 27 December 2026
+
+| ID | Decision | Owner-approved requirement | Status |
+|---|---|---|---|
+| OD-065 | Lobby occupancy, social waiting-room purpose and match-start floor | A lobby is a social waiting-room hub where players group with friends and meet random players before starting public matches together. A lobby may contain a minimum of 1 player and a maximum of 24 players. Match start is a separate gate and requires at least 2 total players: one Monster or Disaster threat controller and at least one Survivor. A single-player lobby is valid but cannot start a match. | Approved |
+
+### Binding interpretation
+
+- **Lobby minimum:** 1 player. This is an occupancy/creation rule, not a match-start rule.
+- **Lobby maximum:** 24 players.
+- **Match minimum:** 2 total players.
+- **Minimum role composition:** one human-controlled Monster or Disaster controller plus at least one human Survivor.
+- **One-player lobby:** valid as a social waiting room; match start is rejected until another eligible player is present.
+- **Match maximum:** 24 for the current lobby-originated roster, inherited from the approved 24-player lobby ceiling. No direct-match admission beyond the originating lobby roster is authorized by this decision.
+- **Scale-up:** match populations above 2 may be supported within the 24-player ceiling. Exact role ratios and any additional human threat-controller policy remain separate design constraints; do not invent role-balance rules.
+
+### Supersession and implementation
+
+OD-065 supersedes all prior statements that treated the two-player match minimum as the lobby minimum, or treated the provisional 12-player technical ceiling as the lobby maximum. It does not remove OD-060/OD-064's 1 Survivor + 1 human-controlled Threat Controller minimum composition.
+
+The canonical source must use distinct configuration fields for lobby occupancy and match admission. LobbyPolicy validates capacities from 1 through 24 and separately rejects match starts below 2. MatchService and RoleService validate against match-specific bounds.
+
+**Current decision count:** 0 Pending / 65 Approved / 0 Rejected.
+
+
+## 15. OD-066 — match maximum and fixed role composition — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-066 | Match roster ceiling and role composition | A match has a minimum of 2 and a maximum of 12 total players. The maximum composition is exactly 1 human-controlled Monster or Disaster threat controller plus 11 Survivors. Every match has exactly one threat controller; all other players are Survivors. A lobby remains independently capped at 24 players. | Approved |
+
+### Binding interpretation
+
+- Lobby occupancy remains minimum 1, maximum 24.
+- Match admission remains minimum 2, maximum 12.
+- At 2 players: 1 threat controller + 1 Survivor.
+- At 12 players: 1 threat controller + 11 Survivors.
+- For every valid match size from 2 through 12: exactly one threat controller; remaining players are Survivors.
+- The threat is the map's Monster or Disaster controller, not both.
+- A lobby may contain up to 24 players, but no single match may include more than 12. A 13–24-player lobby must not be transferred as one match roster; any grouping/splitting flow requires separate product/UX and implementation validation and must not be invented here.
+
+### Supersession
+
+OD-066 supersedes OD-065's inferred 24-player match maximum and any statement that match maximum is inherited directly from lobby capacity. OD-065 remains authoritative for the 1–24 social lobby envelope and the 2-player match-start floor.
+
+**Current decision count:** 0 Pending / 66 Approved / 0 Rejected.

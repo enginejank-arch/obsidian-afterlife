@@ -67,3 +67,22 @@ A new runtime module, `src/server/Services/MatchRecordRepository.lua`, has been 
 Current source inventory: 58 Lua/Luau files total (22 runtime modules and 36 prototypes), plus 3 JSON metadata files. The 57-file original import baseline remains immutable provenance; the repository module is a later canonical addition.
 
 The extraction is partial: MatchBackend still defines transform callbacks, and ordered retry, revision checks, unknown-write recovery and exact teleport-attempt correlation remain open. No tests, Luau parser, Studio or live platform verification was run.
+
+## OD-065 population configuration update — 27 December 2026
+
+Canonical source now separates lobby occupancy from match admission:
+
+- `MultiplayerConfig.LobbyMinimumPlayers = 1`
+- `MultiplayerConfig.LobbyMaximumPlayers = 24`
+- `MultiplayerConfig.MatchMinimumPlayers = 2`
+- `MultiplayerConfig.MatchMaximumPlayers = 24` (inherited from the originating lobby ceiling)
+- `LobbyPolicy` validates lobby capacity separately from match-start eligibility.
+- `LobbyService` continues to own lobby creation/membership; a one-player Open lobby is valid.
+- `MatchBackend`, `MatchService` and `RoleService` enforce match-specific bounds.
+
+OD-065 requires one Monster or Disaster threat controller plus at least one Survivor to start. The source edits are committed on the owner-policy branch; static assertions do not replace Luau type checking, tests or Studio validation.
+
+
+## OD-066 multiplayer population bounds
+
+Waiting-room lobbies accept 1–24 players. A single match accepts 2–12 players. Each match has exactly one human-controlled Monster or Disaster threat controller and assigns every other participant as a Survivor; the maximum composition is 1 threat + 11 Survivors. Do not use lobby maximum as match maximum. OD-066 supersedes OD-065's inferred 24-player match ceiling.

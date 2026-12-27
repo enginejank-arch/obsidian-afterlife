@@ -186,3 +186,11 @@ The five-map scope and solo validation plan are linked in [[Games/Project 001 - 
 ## OD-060 owner approval reconciliation — 27 December 2026
 
 The earlier pending statement is superseded. OD-060 approves the two-player minimum and requires the match to scale up for larger populations. Existing source values MIN_PLAYERS=8, PREFERRED_PLAYERS=10, MAX_PLAYERS=12 and one-threat constraints remain observed legacy implementation values, not approved limits. The LobbyPolicy/LobbyService/MultiplayerConfig/MapVoteService/MatchService/RoleService/MatchRuntimeService/MapLoader/ObjectiveService migration must implement the 1+1 floor and an evidence-backed scale-up envelope. Maximum population, role ratio, additional human-controller support and scaling curve remain TBD. No runtime change or test is implied.
+
+## OD-065 superseding population clarification — 27 December 2026
+
+The Project Owner has clarified that the lobby is a social Waiting Room hub, not the match itself. Lobby occupancy is minimum 1 and maximum 24. A single-player lobby is valid and may remain Open while its owner waits for friends or public players. Match start separately requires at least two eligible players: one human-controlled Monster or Disaster controller and at least one Survivor.
+
+The earlier source observations of an 8–12 lobby population, the prior two-player minimum applied to lobby capacity, and the provisional 12-player ceiling are superseded. Canonical configuration now separates LobbyMinimumPlayers/LobbyMaximumPlayers from MatchMinimumPlayers/MatchMaximumPlayers. The match roster ceiling is 24, inherited from its originating lobby.
+
+Source branch: `owner/od-065-lobby-match-population-2026-12-27`. Static source edits do not close the integration gate. LobbyService create/join/leave, CanStart, transfer roster, MatchService initialization and RoleService assignment still require automated and Studio end-to-end verification.

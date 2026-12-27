@@ -155,7 +155,7 @@ function RoleService:AssignRoles(players: any, mapId: string, matchId: string, w
 	end
 	local threatRole = THREAT_ROLE_BY_MAP[mapId]
 	if threatRole == nil then return false, nil, "InvalidMap" end
-	if #players < self._config.MinimumPlayers or #players > self._config.MaximumPlayers then
+	if #players < self._config.MatchMinimumPlayers or #players > self._config.MatchMaximumPlayers then
 		return false, nil, "InvalidMatchSize"
 	end
 	if self._assignmentsByMatch[matchId] ~= nil then

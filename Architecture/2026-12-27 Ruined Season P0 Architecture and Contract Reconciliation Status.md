@@ -114,3 +114,24 @@ This is a source-level change only. No Luau parsing, automated test, Roblox Stud
 The canonical source now contains MatchRecordRepository. WaitingRoomBootstrap and MatchPlaceBootstrap each construct it and inject it into MatchBackend. The repository preserves `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>` and the existing record shape. MatchBackend delegates durable reads/writes and no longer constructs the store/key or calls DataStoreService directly.
 
 The repository serializes reads/writes by LobbyId within each process. This is a Phase A adapter, not full P0-A closure: transform callbacks remain in MatchBackend; ordered retry, stable revision checks, exact attempt-scoped TeleportInitFailed correlation, LaunchUnknown recovery, Partial/FailedAll mapping and process-restart reconciliation remain open. No tests or live platform verification were run.
+
+
+## Owner clarification OD-065 — lobby occupancy versus match start — 27 December 2026
+
+The Project Owner clarified that the Waiting Room is a social lobby hub, not a match instance:
+
+- Lobby occupancy: minimum 1, maximum 24.
+- A one-player lobby is valid and can wait for friends or random players.
+- Match start: minimum 2 total players.
+- Minimum match composition: one human-controlled Monster or Disaster threat controller plus at least one Survivor.
+- Match maximum is bounded by the originating lobby roster ceiling of 24.
+- The two-player minimum applies to match start, not lobby creation or continued lobby existence.
+
+This supersedes earlier status text that described a two-player lobby minimum or a provisional 12-player lobby ceiling. Canonical source updates separate LobbyMinimumPlayers/LobbyMaximumPlayers from MatchMinimumPlayers/MatchMaximumPlayers. LobbyPolicy uses lobby bounds for capacity validation and match bounds for CanStart; MatchService and RoleService use match-specific fields.
+
+**Verification boundary:** source edits are committed on an owner-policy branch. Luau parsing, unit tests, integration tests and Roblox Studio execution have not yet been run. The lobby-to-match flow must still be tested end-to-end.
+
+
+## OD-066 population correction — 27 December 2026
+
+The Project Owner has corrected the match ceiling: lobby occupancy remains 1–24, but match admission is 2–12. Every match contains exactly one human-controlled Monster or Disaster threat controller; all remaining participants are Survivors. The maximum composition is 1 threat + 11 Survivors. This supersedes OD-065's inferred MatchMaximumPlayers=24. Canonical MultiplayerConfig now sets MatchMaximumPlayers=12 independently from LobbyMaximumPlayers=24. Static source inspection only; end-to-end role/roster tests remain required.
