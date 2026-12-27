@@ -513,3 +513,14 @@ The compiler requires a complete manifest, RuntimeReady=true and all ten non-emp
 | Match-bound physical threat spawn | `src/server/Services/ThreatCharacterService.lua` | Exact role assignment, map mode, live phase and version checks; assigns Player.Character and server network ownership; not wired into MatchPlace | Static inspection only |
 
 The rig factory is a blockout mechanism, not a final art deliverable. Camera/input, Humanoid behavior, animation, collision, respawn suppression, disconnect and Studio multiplayer behavior remain unverified.
+
+
+### Objective interaction and extraction adapters — wave 01 follow-up
+
+| Requirement | Source evidence | Status | Verification |
+|---|---|---|---|
+| Stable per-objective world markers | `MapGreyboxFactory.lua` creates `ObjectiveMarkers` for each required node | Source implemented in generated greybox; not Studio-tested | Not run |
+| Server-validated objective prompt | `ObjectiveInteractionService.lua` | Exact match role, live phase, MapVersion, server range/LOS, cooldown and server-generated operation ID; MatchPlace wiring and resource transactions outstanding | Static source inspection only |
+| Individual Survivor escape | `EscapeCoordinator.lua` | Per-UserId readiness/range/LOS checks and durable repository interface; EscapeRepository implementation and result wiring outstanding | Static source inspection only |
+
+Final objective completion is extraction readiness, not a completed escape. No player result or reward may be inferred from the local escaped-match attribute; the durable EscapeRepository and match-result transaction remain required.
