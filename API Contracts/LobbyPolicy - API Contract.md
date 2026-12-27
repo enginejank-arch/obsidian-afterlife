@@ -3,7 +3,7 @@ Ruined Season — LobbyPolicy API Contract
 Module: LobbyPolicy.lua
 System: Multiplayer Foundation
 Version: 1.0
-Status: OD-060/OD-064 floor implemented in source; provisional upper envelope and runtime verification remain open
+Status: OD-060 permanent 12-player maximum and single-controller composition recorded; runtime verification remains open
 
 ---
 
@@ -21,18 +21,18 @@ It does not create lobbies, teleport players, assign threat roles, or manage mat
 
 Setting| Value
 Minimum players required to start| 2 (one Survivor + one human Threat Controller)
-Preferred match size| 10 (provisional)
+Preferred match size| 10 (provisional; never a start gate)
 Maximum social lobby capacity| 24 (owner-approved; distinct from match maximum)
-Threat players per match| 1 (current runtime behavior; additional-controller policy TBD)
-Survivor players per match| At least 1; upper ratio TBD
+Threat players per match| Exactly 1 (OD-060)
+Survivor players per match| 1–11 (OD-060; 12 total maximum)
 
 Important distinctions:
 
 - A lobby may contain fewer than 2 players while forming.
 - A lobby must be able to start a V1 match with exactly 2 eligible players: one Survivor and one human-controlled Threat Controller.
 - A lobby cannot exceed its configured capacity.
-- The match roster currently retains a provisional 12-player ceiling; social lobby capacity is separately 1–24.
-- Current runtime assigns one Threat Controller after the roster is locked; additional-controller policy remains TBD.
+- The match roster has a permanent 12-player maximum: exactly one Threat Controller and up to 11 Survivors; social lobby capacity is separately 1–24.
+- Standard V1 runtime assigns exactly one Threat Controller after the roster is locked.
 
 ---
 
@@ -42,9 +42,9 @@ The module must expose:
 
 - "MIN_PLAYERS = 2"
 - "PREFERRED_PLAYERS = 10" (provisional)
-- "MAX_PLAYERS = 12" (provisional technical ceiling)
+- "MAX_PLAYERS = 12" (permanent owner-approved match maximum)
 - "MIN_CAPACITY = 2"
-- "MAX_CAPACITY = 12" (provisional technical ceiling)
+- "MAX_CAPACITY = 24" (social lobby ceiling; match maximum is 12)
 
 These values must be centralized rather than duplicated across modules.
 
@@ -55,7 +55,7 @@ These values must be centralized rather than duplicated across modules.
 Only these settings are accepted:
 
 Field| Type| Rules
-Capacity| Number| Integer from 2 through the configured provisional ceiling (currently 12)
+Capacity| Number| Integer from 2 through the owner-approved social lobby maximum (24)
 Privacy| String| "Public" or "Private"
 
 Validation must reject:
@@ -64,7 +64,7 @@ Validation must reject:
 - Unknown fields.
 - Invalid data types.
 - Fractional capacities.
-- Capacities below 2 or above the configured provisional ceiling.
+- Capacities below 2 or above the owner-approved social lobby maximum.
 - Unsupported privacy values.
 - Malformed settings tables.
 
