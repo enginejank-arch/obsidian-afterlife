@@ -353,3 +353,8 @@ No production PlaceId, retry budget, lease duration, match timing or rate limit 
 ## OD-060 configuration implications — 27 December 2026
 
 Configuration must not enforce a minimum above two players for a V1 match. It must represent the one-Survivor/one-human-controller floor and leave room for an approved scale-up policy. Exact maximums, role ratios, additional controller count and balancing curves remain TBD. This owner decision does not validate the current config or authorize source changes; runtime enforcement and tests remain outstanding.
+
+
+## Source public API surface
+
+The committed module exposes `Config.Validate(config?) -> (boolean, string?)`. The optional config argument allows validation of an explicit configuration table; when omitted, the module validates its exported Config table. The current contract previously described validation behavior without listing this callable signature. No additional mutating configuration API is exposed.
