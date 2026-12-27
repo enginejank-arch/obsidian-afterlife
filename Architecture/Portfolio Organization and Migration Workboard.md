@@ -1522,3 +1522,7 @@ Eight Development Intelligence and template documents passed 123/123 exact wiki-
 
 ### Wave 33 — platform authority clarification — 27 December 2026
 Current Project 001 canonical home declares Roblox as the platform; the accessible Library's earlier “platform undecided” statement is a historical snapshot. Device support (OD-043), networking, deployment and performance remain unresolved/verification gates. No configuration changed.
+
+
+### Wave 34 — rights/attribution check — 27 December 2026
+No tracked license/notice/credits manifest filename was found in the canonical root or preserved nested mirror. This is not a legal conclusion; provenance and rights verification remain open before external distribution or monetization.
