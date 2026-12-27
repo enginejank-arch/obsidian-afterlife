@@ -326,7 +326,3 @@ Do not select lease duration, queue deadlines, retry budgets, retention or compa
 
 The owner-approved profile protocol is OD-008–OD-012: each successful acquisition receives a unique opaque LeaseToken and monotonically increasing LeaseGeneration; renewal, mutation and release verify both; legacy JobId-only writers are drained before token fencing becomes authoritative; all profile mutation categories share one FIFO queue per UserId; retries remain inside the queued operation with stable operation identity/fingerprint; and durable reward grants apply atomically with a stable GrantId/fingerprint under a valid lease. Numeric lease/queue/retry/retention values remain configurable TBDs and must be chosen from operational evidence. No source implementation is implied.
 
-
-## OD policy crosswalk — approved profile protocol — 27 December 2026
-
-OD-008–OD-012 approve the profile protocol: each successful acquisition receives a unique opaque LeaseToken and monotonically increasing LeaseGeneration; renewal, mutation and release verify both; legacy JobId-only writers are drained before token fencing becomes authoritative; all profile mutation categories share one FIFO queue per UserId; retries remain inside the queued operation with stable operation identity/fingerprint; and durable reward grants apply atomically with a stable GrantId/fingerprint under a valid lease. Numeric lease/queue/retry/retention values remain configurable TBDs and must be chosen from operational evidence. No source implementation is implied.
