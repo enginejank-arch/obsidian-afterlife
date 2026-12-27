@@ -390,3 +390,8 @@ All 24 Design Markdown documents were fetched and scanned. Their 71 Obsidian wik
 ## Wave 70 addendum — Products folder link-path validation — 27 December 2026
 
 All 113 Products Markdown documents were fetched and scanned: 16 root, 83 Generated Asset Packs and 14 Animation Prototypes. Their 581 Obsidian wiki links resolve by exact path, relative path or unique basename, with zero missing or ambiguous targets. No ordinary local Markdown destinations were present. The 38 SVG concept files are listed by 13 pack notes and the animation library index; they remain design-only and unlicensed/unimported status is not changed by this inventory. Full-corpus anchor, metadata, rights and semantic review remains open.
+
+
+## Wave 72 addendum — root/nested snapshot drift — 27 December 2026
+
+Current main still has all 357/357 nested/root path counterparts, with 3 raw-identical and 354 raw-different pairs. All 357 nested blobs are unchanged from the original inventory snapshot. Since that snapshot, 123 root-side blobs changed and 234 did not. The original 354 pair dispositions were completed for the 26 December snapshot through Wave58, but the 123 changed root rows now require revalidation. The pair inventory includes the current SHA delta register. Root remains canonical; nested mirror remains preserved and non-authoritative.
