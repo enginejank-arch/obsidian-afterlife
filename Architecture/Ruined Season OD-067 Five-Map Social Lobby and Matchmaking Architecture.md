@@ -376,3 +376,8 @@ This implements the physical shop-area scaffold only. It does not implement or m
 
 
 Stacked physical shop-area integration PR: https://github.com/enginejank-arch/Afterlife/pull/7 (draft; mergeable; based on the current store/shop source branch).
+
+
+## Implementation status note — durable queue repository
+
+The source repository now has an initial DataStore-backed queue/reservation module with worker fencing, immutable selected-party roster snapshots and a per-source-server dispatch outbox. This does not yet implement the complete cross-server matchmaking flow. A worker, source-server dispatch subscriber, distributed transfer integration, MatchPlace role admission and restart recovery remain required. The canonical implementation/verification record is [[Architecture/Ruined Season Durable Global Matchmaking Queue and Reservation Implementation Record]].
