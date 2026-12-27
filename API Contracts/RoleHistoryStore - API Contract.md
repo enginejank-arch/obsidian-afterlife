@@ -183,3 +183,8 @@ No retention period is selected here.
 - [ ] Verification separately authorized.
 
 No source implementation or tests were performed.
+
+
+## OD-060 owner-approved population direction — 27 December 2026
+
+OD-060 approves every V1 map starting with one Survivor and one human-controlled Threat Controller and requires support for scale-up to larger populations. The current RoleService 8–12 roster-size validation and one-threat selection path are source constraints only; they are not approved population bounds or proof of compliant scaling. The exact maximum, Survivor/controller ratio, additional human-controller policy and fairness algorithm for larger populations remain to be reconciled. Preserve this store's separate fairness persistence ownership; do not conflate its UserId/MatchId records with PlayerDataService profile leases.
