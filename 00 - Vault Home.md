@@ -14,7 +14,7 @@
 2. [[Development Intelligence/Portfolio Charter and Multi-Game Operating Model]]
 3. [[Development Intelligence/Portfolio Dashboard]]
 4. [[Development Intelligence/Portfolio Knowledge Map]] · [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]]
-5. [[Ruined Season - Vault Canonicalization and Document Lifecycle Register]]
+5. [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]]
 6. [[Games/README - Game Portfolio]]
 7. [[Shared Systems/README - Shared Systems Registry]]
 8. [[Games/Project 001 - Ruined Season/README - Project 001]] — canonical project folder
@@ -79,8 +79,8 @@ A specification does not prove implementation. A committed file does not prove i
 - Any external project repository: derived export or historical import source, never an authority that overrides the vault.
 
 ## Maintenance
-Use [[Ruined Season - Vault Canonicalization and Document Lifecycle Register]] for filing, lifecycle and redundancy rules. Use [[Architecture/Portfolio Organization and Migration Workboard]] for large-scale organization and migration prompts. Preserve useful history; remove duplicate authority, not provenance.
-- [[2026-12-26 Ruined Season Vault Index Coverage and Integrity Audit]] — latest tracked-file inventory, index coverage and outstanding integrity work. Do not silently promote Project 001 assumptions into portfolio-wide rules.
+Use [[Development Intelligence/Pure Obsidian Vault Intelligence Memory Canonicalization and Document Lifecycle Register]] for filing, lifecycle and redundancy rules. Use [[Architecture/Portfolio Organization and Migration Workboard]] for large-scale organization and migration prompts. Preserve useful history; remove duplicate authority, not provenance.
+- [[Development Intelligence/2026-12-26 Pure Obsidian Vault Intelligence Memory Vault Index Coverage and Integrity Audit]] — latest tracked-file inventory, index coverage and outstanding integrity work. Do not silently promote Project 001 assumptions into portfolio-wide rules.
 
 - [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] — live workstreams, coverage gates, blockers and completion criteria for the full vault.
 - [[Architecture/2026-12-26 Ruined Season Vault Integrity Review Wave 13]] — latest authority correction, migration inventory and remaining integrity gates.
