@@ -179,3 +179,10 @@ Pair each metric with a denominator, cohort, time window and guardrail. A rising
 - Monetization model and any paid content boundaries.
 
 Resolve these in their canonical decision/specification authorities. This proposal must not be treated as owner approval or implementation evidence.
+
+
+## Canonical references
+- [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] — approved five-map scope, shared authoring requirements and individual map authorities.
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] — proposed validation scenarios and evidence requirements.
+- [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] — OD-063/OD-064 approval boundary and unresolved decisions.
+- [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — current source coverage and implementation gaps.
