@@ -504,7 +504,7 @@ Important: This is a proposed API contract and design revision, not an operation
 
 ---
 
-AFTERLIFE — Multiplayer Foundation
+Ruined Season — Multiplayer Foundation
 
 
 ---
