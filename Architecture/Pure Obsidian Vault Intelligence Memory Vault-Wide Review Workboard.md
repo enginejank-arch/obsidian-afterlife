@@ -1072,3 +1072,13 @@ Path/hash comparison: all 357 mirror files have a same-relative-path canonical-r
 Bounded content comparisons completed: audio/visual AFTERLIFE-named index files are compatibility stubs pointing to substantive Ruined Season priority indexes; retention atlas, public evidence ledger, cohort data pack, earlier portfolio instrumentation and event dictionary have distinct responsibilities; competitor Top 50 database and ten historical audit batches are not interchangeable; animation idea library, storyboard deck, signature catalog, wave briefs and asset registry are complementary production stages. No deletions or owner decisions resulted.
 
 **Remaining:** full file-by-file dispositions (596 root + 319 mirror Markdown), full links/anchors/embeds/attachments scan, index-child coverage, metadata/YAML and duplicate-ID audit, entry-level ideation-bank comparison, competitor row/source reconciliation, retention schema-to-contract crosswalk, animation requirement-to-asset/runtime traceability, and live Obsidian export/state verification.
+
+
+## Wave 110 — compatibility, YAML and asset inventory review (27 December 2026)
+
+Second bounded pass verified 19 AFTERLIFE-named legacy paths are already compatibility stubs linking to substantive canonical docs across animation, competitor evidence, visual/audio research and productization. Preserve them; do not delete as redundant content. Full mapping and dispositions are recorded in [[Development Intelligence/Research Authority Reconciliation - First Deep Comparison 2026-12-27]].
+
+The six YAML files comprise five map manifests and SharedCatalog. Each explicitly marks design-only and not runtime-ready. A section-scoped identifier scan found no repeated IDs in the checked definition arrays (shared catalog lists: 11 shared items, 9 map-specific items, 16 buildables, 14 recipes, 3 resource families, 12 additional item definitions, 6 additional recipe definitions, 5 controller archetypes; map arrays: 17 resources, 21 threat abilities, 11 fallback paths). This is not full YAML/schema/reference validation; no changes were made to manifest contents.
+
+The tree contains 38 SVG concept sources; the animation registry records 13 pack notes referencing all 38 exactly once. This is filename/path integrity only, not runtime asset readiness. Next: full YAML parser/schema/reference validation, asset provenance and rights, SVG semantic review, and traceability to runtime consumers.
+
