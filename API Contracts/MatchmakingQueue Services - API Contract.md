@@ -132,6 +132,8 @@ Required fields:
 
 ## Current known limitations
 
+- EscapeCoordinator source is synchronized but not yet composed into MatchPlace gameplay startup.
+
 - Current map allowlist has two entries, not all five V1 maps.
 - Parties larger than 12 are rejected. The current social-lobby model treats the lobby membership as one queue party; sub-party grouping inside a 24-player social hub is not implemented.
 - Source-server rebind requires all not-yet-arrived members to reconvene in one new server. Cross-server reconvening is not implemented.
