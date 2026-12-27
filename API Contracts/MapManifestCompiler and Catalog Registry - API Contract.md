@@ -1,4 +1,4 @@
-# AFTERLIFE — MapManifestCompiler and Catalog Registry API Contract
+# Ruined Season — MapManifestCompiler and Catalog Registry API Contract
 
 **Version:** 1.0  
 **Status:** Proposed contract — owner approval pending; implementation pending  
