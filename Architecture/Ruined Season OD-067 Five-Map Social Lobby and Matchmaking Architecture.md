@@ -355,3 +355,14 @@ Implementation issue: https://github.com/enginejank-arch/Afterlife/issues/3 — 
 ## Player-facing lobby design
 
 The environment, experience, interaction and audiovisual design companion is [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Five-Map Social Lobby Design Document]]. It is a proposed design baseline, subordinate to OD-067 and the governing Ruined Season Art Direction Bible. The Junction is a working hub theme pending owner review; no implementation or playtest completion is implied.
+
+
+## Implementation progress — 27 December 2026
+
+Initial canonical source implementation has begun on branch `codex/rs-matchmaking-matchplace-implementation`:
+- Social lobby capacity is now configured independently as 1–24.
+- Standard match population is configured as 2–12, with a 12-player target and 30-second fill window.
+- A pure `MatchmakingPolicy` module packs complete party tickets without splitting parties and distinguishes full, underfilled-after-timeout and waiting outcomes.
+- TestEZ cases have been authored for the core packing and timing rules; execution is pending.
+
+This is only the policy/configuration foundation. The durable global queue, atomic reservation and fencing, dispatch/recovery, queue-generation lifecycle, party membership service, role-eligibility validation, frozen roster transfer, UI, MatchPlace composition and end-to-end verification remain open. The architecture and acceptance criteria above remain controlling.
