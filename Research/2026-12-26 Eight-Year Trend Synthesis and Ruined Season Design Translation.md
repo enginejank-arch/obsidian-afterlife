@@ -59,7 +59,7 @@ The approved direction remains **premium cinematic stylized survival horror**: m
 Prioritize these design families in the existing 1,000-idea visual library:
 
 1. **Threat silhouette language:** survivor, monster and environmental threat must be distinguishable at a glance, including in fog, darkness and low graphics settings.
-2. **Two-map visual grammar:** Forgotten Valley communicates scale, weather, terrain instability and evacuation routes; Hollow Forest communicates occlusion, stalking lanes, sound-source uncertainty and readable escape routes.
+2. **Five-map visual grammar:** Forgotten Valley communicates scale, storm/flood infrastructure and evacuation routes; Cinderline Ridge communicates wind, fire perimeter, smoke and firebreaks; Hollow Forest communicates occlusion and stalking lanes; Rookery Fairgrounds communicates theatrical misdirection and mechanical attractions; Ashglass Foundry communicates industrial mass, attack lanes and heat/metal contrast.
 3. **Role readability:** threat role and survivor state should be legible without relying on color alone.
 4. **Lighting as information:** use light, shadow, contrast and controlled visibility to guide attention without hiding objective-critical information.
 5. **Landmark navigation:** each map region needs memorable silhouettes and reliable orientation cues.
@@ -177,3 +177,8 @@ The vault already contains 1,000 visual and 1,000 audio entries. They are struct
 
 ## Identity migration note
 This current-facing research translation uses the official Project 001 title, Ruined Season. The former filename and title are preserved as a compatibility path only. The original source document is available in Git history prior to the rename commit.
+
+
+## Five-map visual-scope expansion — 2026-12-27
+
+OD-063 expands the original two-environment anchor pair to five V1 maps. Keep the existing Forgotten Valley and Hollow Forest visual concepts as initial references, not as complete V1 art coverage. Create separate concept/landmark/lighting/silhouette studies for Rookery Fairgrounds, Ashglass Foundry and Cinderline Ridge. Art direction authority remains a separate owner decision (OD-061); all new visual proposals must remain candidate assets until approval and provenance are recorded.
