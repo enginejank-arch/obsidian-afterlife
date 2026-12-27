@@ -85,7 +85,8 @@ ReturnToHubCoordinator owns durable ReturnId per UserId/MatchId/ResultId. It per
 - [x] Proposed state model and abort policy documented.
 - [x] Bootstrap order specified.
 - [x] Return contract specified.
-- [ ] Owner approval of policy and timing.
+- [x] Exact roster preservation, controller grace/forfeit, Survivor rejoin and single shutdown-owner boundaries approved under OD-005/018/019/022/023/060/064.
+- [ ] Exact pre-Active abort transition, reconnect/grace timing and retry budgets.
 - [ ] MatchPlace bootstrap contract reconciliation.
 - [ ] Implementation separately authorized.
 - [ ] Testing separately authorized.
@@ -97,7 +98,7 @@ No implementation or testing occurred.
 
 ## Source constructor and readiness lifecycle reconciliation — proposed revision 1.1
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level lifecycle policy approved under OD-005/018/019/022/023/060/064; exact transitions, timing and source implementation remain open.
 
 Current source MatchRuntimeService.new requires only Players, MatchArrivalService, ProfileSessionService and MatchService. This is insufficient for the expanded lifecycle described in this contract. The future constructor/dependency graph must include the approved MatchResultsService, ReturnToHubCoordinator and ShutdownCoordinator interfaces, plus config/clock/logger as required. No source implementation is implied.
 
@@ -116,7 +117,7 @@ Every yielding initialization stage revalidates exact roster Player instances, p
 
 ## Exact current source lifecycle gap audit — proposed revision 1.2
 
-**Status:** Proposed; owner approval pending.
+**Status:** High-level lifecycle policy approved under OD-005/018/019/022/023/060/064; exact transitions, timing and source implementation remain open.
 
 Static source inspection of MatchRuntimeService.lua confirms:
 - Current constructor requires only Players, MatchArrivalService, ProfileSessionService and MatchService. It does not receive MatchResultsRepository/MatchResultsService, ReturnToHubCoordinator, ShutdownCoordinator, MapLoader, RoleService, ObjectiveService or other gameplay dependencies directly.
