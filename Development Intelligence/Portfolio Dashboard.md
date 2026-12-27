@@ -624,3 +624,14 @@ The canonical design authority is [[Games/Project 001 - Ruined Season/Design/Map
 - Ruined Season experience expansion proposal: [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]].
 - Future-game seed bank: [[Development Intelligence/Future Game Opportunity Bank - Curated Concept Seeds 2026-12-27]].
 - **Priority:** stop expanding raw idea volume where existing inventories are sufficient; convert current research into approved decisions, bounded vertical slices, tests and durable reusable lessons. V1 remains unverified.
+
+
+## Current verified continuation snapshot — 27 December 2026 (Wave 108)
+
+- Repository `main` latest verified before this dashboard update: `306508a837197ebb105485cc2e00752712c14087`; follow-on documentation commits add the research reconciliation report and refresh the review workboard.
+- Recursive tracked tree: 1,132 entries / 1,057 blobs; canonical root 700 files (596 Markdown); nested historical mirror 357 files (319 Markdown).
+- Every nested mirror path has a root counterpart; 3/357 pairs are blob-identical and 354/357 differ. Mirror is historically divergent and preserved, not safe to delete as a duplicate.
+- Canonical-root index presence: 42/42 Markdown-containing directories have a direct README/index. Child enumeration and semantic validity remain unproven.
+- Bounded research reconciliation is recorded at [[Development Intelligence/Research Authority Reconciliation - First Deep Comparison 2026-12-27]].
+- Current owner decision count: 62 Pending / 2 Approved / 0 Rejected. OD-063 five-map V1 scope and OD-064 1 Survivor + 1 human controller minimum are approved; OD-060 larger population structure remains pending.
+- V1 remains not runtime-verified, not human-playtest-cleared and not release-ready. G1–G8 are not complete; G9 remains blocked. No live Obsidian application state or sync receipt was inspected.
