@@ -155,3 +155,14 @@ The market/competitor research findings are recorded in this audit. Public horro
 
 - Wave 15: moved the Project 001 animation asset registry into Production/Animation, retained its former Research path as a compatibility stub, updated the naming proposal from AL_ to RS_, and reclassified R-018. The current Research corpus is 98 paths: 96 substantive notes plus two compatibility stubs. The RS_ prefix remains proposed, not approved.
 - Latest tree at db0ccbff560f46a0edb047ac86219cc631443a01: 818 paths / 682 Markdown / 76 SVG; root 461 / 363 Markdown / 38 SVG / 60 other; nested mirror 357 / 319 Markdown / 38 SVG. Ruined Season project folder has 77 files; source folder has 57 code files and 3 JSON configs/catalog. 
+
+
+## Wave 16 status update — 2026-12-26
+
+- The Research domain currently has 98 Markdown paths: 96 substantive notes and two compatibility stubs. All 98 have ledger references, no unassigned path.
+- Development Intelligence records 4 owner-approved portfolio decisions, 24 evidence-linked lessons and 10 reusable implementation-pattern candidates.
+- Project 001 has 78 files in its current folder; Source Code has 69, including 57 Lua/Luau and three JSON files; Production has a production index and animation registry.
+- Current tree head 86638438f0b5a3061436251d05e12f0c26c7f483: 819 paths / 683 Markdown / 76 SVG; root 462 / 364 Markdown / 38 SVG / 60 other; nested mirror 357 / 319 Markdown / 38 SVG.
+- The 60-row current code/JSON manifest matches the root tree with zero missing or mismatching rows; all three JSON documents parse.
+- Targeted current navigation checks: 28 core pages / 454 wiki links / zero unresolved; three additional updated pages / 30 links / zero unresolved.
+- Full semantic disposition of non-Research notes, complete root/nested normalization, complete link/embed/metadata/asset validation and local Obsidian inventory remain open.
