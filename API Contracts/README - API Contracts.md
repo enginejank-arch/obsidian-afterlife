@@ -2,7 +2,7 @@
 
 **Scope:** service interfaces, invariants, ownership boundaries, data shapes and failure behavior for Project 001 — Ruined Season. These contracts are not portfolio-wide contracts unless separately promoted and versioned in [[Shared Systems/README - Shared Systems Registry]].
 
-Architecture explains service composition and lifecycle; this index points to the service-level contracts. Use [[Development Intelligence/Portfolio Knowledge Map]] for authority and truth labels.
+Architecture explains service composition and lifecycle; this index points to the service-level contracts. Use [[Development Intelligence/Portfolio Knowledge Map]] for authority and truth labels. For the current static implementation mapping, see [[Architecture/2026-12-27 Ruined Season Source API Caller and Runtime Evidence Crosswalk]].
 
 ## 1. Bootstrap, configuration and lobby
 - [[API Contracts/Bootstrap]]
