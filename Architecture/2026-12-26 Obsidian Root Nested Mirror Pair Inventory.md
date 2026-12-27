@@ -31,7 +31,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 007 | `03 - Architecture/README - Architecture.md` | Markdown | 839 | 823 | `aa1468c93441` | `c2a46f5504c4` | Raw blob differs; normalize and inspect |
 | 008 | `03 - Architecture/Untitled 1.md` | Markdown | 315 | 310 | `52289488d7c8` | `8f726e95badf` | Raw blob differs; normalize and inspect |
 | 009 | `03 - Architecture/Untitled.md` | Markdown | 422 | 417 | `b3e12c16f7dd` | `c6b5ec4e94e3` | Raw blob differs; normalize and inspect |
-| 010 | `2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation.md` | Markdown | 25939 | 27840 | `7b2d1127e6b9` | `e4be16a38254` | Raw blob differs; normalize and inspect |
+| 010 | `2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation.md` | Markdown | 25939 | 27840 | `7b2d1127e6b9` | `e4be16a38254` | Root version is a strict content superset (+17 lines, including Wave 10 and post-PR53 history); nested content fully retained |
 | 011 | `2026-12-26 AFTERLIFE Vault Index Coverage and Integrity Audit.md` | Markdown | 24300 | 387 | `a561df62e09a` | `d4452da9e4f1` | Canonical migrated destination verified; root compatibility stub retained; nested-only deltas require review |
 | 012 | `AFTERLIFE - Creative Production & Code Index.md` | Markdown | 4021 | 223 | `2048bae751e6` | `b2d5d0fca810` | Canonical migrated destination verified; root compatibility stub retained; nested-only deltas require review |
 | 013 | `AFTERLIFE - Portfolio Charter and Multi-Game Operating Model.md` | Markdown | 7252 | 243 | `d7256f581375` | `6f24ae6863a5` | Canonical migrated destination verified; root compatibility stub retained; nested-only deltas require review |
@@ -59,7 +59,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 035 | `API Contracts/MatchBackend - API Contract..md` | Markdown | 262 | 258 | `cda5d11f028d` | `98b0366c1e05` | Raw blob differs; normalize and inspect |
 | 036 | `API Contracts/MatchBackend - API Contract.md` | Markdown | 24623 | 24032 | `b2f5eb400fba` | `a093d708170f` | Raw blob differs; normalize and inspect |
 | 037 | `API Contracts/MatchCoordinator - API Contract.md` | Markdown | 17553 | 16987 | `f59f38a7c64b` | `ff429f932eed` | Raw blob differs; normalize and inspect |
-| 038 | `API Contracts/MatchPlaceBootstrap.md` | Markdown | 30011 | 29517 | `43c31ded7c06` | `edf06af9b0d1` | Raw blob differs; normalize and inspect |
+| 038 | `API Contracts/MatchPlaceBootstrap.md` | Markdown | 30011 | 29517 | `43c31ded7c06` | `edf06af9b0d1` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 039 | `API Contracts/MatchRecordRepository - API Contract.md` | Markdown | 21435 | 21009 | `93ea8cd5f01e` | `7e3bec668433` | Raw blob differs; normalize and inspect |
 | 040 | `API Contracts/MatchResults and ReturnToHub - API Contract.md` | Markdown | 19421 | 19136 | `858c008cd689` | `ecbb1ab28ba3` | Raw blob differs; normalize and inspect |
 | 041 | `API Contracts/MatchResultsRepository - API Contract.md` | Markdown | 10715 | 10457 | `a477604d3000` | `94eb484ef2f7` | Raw blob differs; normalize and inspect |
@@ -293,7 +293,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 269 | `Research/2019-2026 Cross-Platform Trends - AFTERLIFE Decision Brief.md` | Markdown | 11698 | 360 | `84741f916732` | `36fd522127f8` | Raw blob differs; normalize and inspect |
 | 270 | `Research/2019-2026 Platform Trend History.md` | Markdown | 9016 | 8942 | `3782e12ddf63` | `c064ad0e16ab` | Raw blob differs; normalize and inspect |
 | 271 | `Research/2019-2026 Roblox Retention Benchmarks and AFTERLIFE Measurement.md` | Markdown | 16201 | 370 | `ffe292b38123` | `bdb2ac3d446d` | Raw blob differs; normalize and inspect |
-| 272 | `Research/2019-2026 Roblox YouTube TikTok Trend Intelligence.md` | Markdown | 27345 | 27120 | `4dc102fa83c3` | `762f5d81d118` | Raw blob differs; normalize and inspect |
+| 272 | `Research/2019-2026 Roblox YouTube TikTok Trend Intelligence.md` | Markdown | 27345 | 27120 | `4dc102fa83c3` | `762f5d81d118` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 273 | `Research/2026 Research Expansion - Visual, Audio, Creator and Retention Signals.md` | Markdown | 13240 | 13109 | `dc2ce3d3b534` | `e19a2e4887d6` | Raw blob differs; normalize and inspect |
 | 274 | `Research/2026 Year-End Platform Trend and Retention Update.md` | Markdown | 10548 | 10430 | `3e8c48aa103d` | `d6636cd2da1e` | Raw blob differs; normalize and inspect |
 | 275 | `Research/2026-12-26 AFTERLIFE Animation Asset Registry and Naming Standard.md` | Markdown | 13261 | 444 | `20fc30246319` | `fbc6771d2f24` | Raw blob differs; normalize and inspect |
@@ -351,7 +351,7 @@ A raw blob difference is not proof of semantic divergence. It may reflect line e
 | 327 | `Research/2026-12-26 Visual Audio Deep Research Swarm - New Concepts and Evidence.md` | Markdown | 16934 | 16740 | `ffff9647e97b` | `42e09437771d` | Raw blob differs; normalize and inspect |
 | 328 | `Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion.md` | Markdown | 31743 | 31388 | `4ec53d6d4a5b` | `c8fd7b0d518f` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 329 | `Research/2026-12-26 Visual Audio Ranking Integrity and Product Promotion Re-Audit.md` | Markdown | 16199 | 15976 | `17c5d5448bf0` | `eb36871bacfc` | Raw blob differs; normalize and inspect |
-| 330 | `Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update.md` | Markdown | 27934 | 27653 | `a057ec2293db` | `56d43b945e31` | Raw blob differs; normalize and inspect |
+| 330 | `Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update.md` | Markdown | 27934 | 27653 | `a057ec2293db` | `56d43b945e31` | Normalized content identical after BOM/line-ending normalization; no semantic delta detected |
 | 331 | `Research/2026-12-26 Visual Audio Retention Evidence Addendum.md` | Markdown | 12522 | 12363 | `c32f34bdfd55` | `df47c7dbcb17` | Raw blob differs; normalize and inspect |
 | 332 | `Research/2026-12-26 Visual Design Research and AFTERLIFE Priority Index.md` | Markdown | 11765 | 368 | `1b6162d6925d` | `408db048325c` | Raw blob differs; normalize and inspect |
 | 333 | `Research/AFTERLIFE Animation Idea Library and Production Blueprint.md` | Markdown | 18697 | 358 | `dd851c221925` | `9adfb25c3c64` | Raw blob differs; normalize and inspect |
@@ -463,3 +463,17 @@ Four more raw-different pairs were inspected, and both canonical destinations fo
 | `Research/2026-12-26 Visual Audio Product and Retention Deep Research Expansion.md` | Exact content equality after BOM/line-ending normalization (356 lines). | Fully reconciled at text level; no changes needed. |
 
 No source files were changed, moved, overwritten, normalized, archived or deleted.
+
+
+## Bounded content reconciliation wave 6 — 2026-12-26
+
+Four more raw-different pairs were inspected.
+
+| Relative path | Normalized comparison | Disposition |
+|---|---|---|
+| `API Contracts/MatchPlaceBootstrap.md` | Exact equality after BOM/line-ending normalization (495 lines). | Fully reconciled at text level; no changes needed. |
+| `Research/2026-12-26 Visual Audio Retention Deep Research Swarm Update.md` | Exact equality after BOM/line-ending normalization (282 lines). | Fully reconciled at text level; no changes needed. |
+| `Research/2019-2026 Roblox YouTube TikTok Trend Intelligence.md` | Exact equality after BOM/line-ending normalization (226 lines). | Fully reconciled at text level; no changes needed. |
+| `2026-12-26 AFTERLIFE Current Continuation Checkpoint — Source and Vault Reconciliation.md` | Root contains every nested line plus 17 additional lines across Wave 10 and post-PR53 inventory updates. No nested-only content was found. | Root is a strict text superset. Preserve both copies and root additions; no merge or deletion required. |
+
+The root-only additions include explicit caveats that earlier link scans were incomplete, the ObsidianMultiSync snapshot does not prove live-vault synchronization, and owner confirmation remains necessary for the local vault root/sync-exclusion decision. These caveats remain important. No files were moved, overwritten, normalized, archived or deleted.
