@@ -206,7 +206,7 @@ Latest inspected main head before this workboard update: a29c5db0b5eed3d95713726
 - Research corpus: 97 Markdown docs, all linked to document-level dispositions; claim-level source review remains open.
 - Reusable template: [[Templates/Game Project Folder Blueprint]].
 - New research: [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
-- Next semantic document wave: 251 non-Research substantive root notes (348 root substantive Markdown notes less 97 Research notes), plus separate alias/snapshot dispositions for nine root-level underscore files.
+- The earlier 251/252 non-Research note estimates are superseded. Recalculate the non-Research note count from the latest 370 root Markdown paths after exact classification of underscore snapshots and compatibility stubs.
 - Source restoration remains complete for the 57 code + three JSON baseline files; Luau lint, automated tests, Studio and runtime integration are not yet verified.
 
 
@@ -267,3 +267,21 @@ The remaining Project 001 subject-domain migration is staged, not complete: exis
 - No local Obsidian app state, untracked data or plugin/attachment inventory is claimed.
 
 NaN
+
+## Wave 18 — Subject authority map and decision-provenance audit (2026-12-26)
+
+Verified vault main head before this status update: 5c5b6b3221ab35df4fef177e46cfd26599bd2d60.
+
+- Tree: 825 tracked paths / 689 Markdown / 76 SVG / 60 other.
+- Root working representation: 468 files / 370 Markdown / 38 SVG / 60 other.
+- Nested historical mirror: 357 files / 319 Markdown / 38 SVG. All 357 relative paths have root counterparts; 3 raw-identical and 354 raw-different pairs. A representative normalized sample is mixed; no bulk overwrite or deletion.
+- Project 001: 83 files / 23 Markdown. Its subject authority crosswalk and Design, Architecture, API Contracts, Research, Production and Source Code indexes are now in the project folder.
+- Source Code: 69 files: 57 Lua/Luau (21 runtime, 36 prototypes), 3 JSON and 9 support/documentation files. Current manifest has 60 rows, zero missing, zero hash mismatches; all three JSON parse.
+- Research: 98 Markdown paths, 96 substantive notes plus two compatibility stubs. All 98 have ledger references and no unassigned path.
+- Development Intelligence: 4 owner-approved portfolio decisions, 25 evidence-linked lessons, 10 implementation-pattern records. Project 001's owner-choice register OD-001 through OD-059 remains 59 Pending / 0 Approved / 0 Rejected.
+- Decision governance: project-canonical baselines are cross-referenced with explicit provenance. The older 5–9 / multiple-threat draft is Superseded, not falsely labelled owner-denied.
+- Future game setup: Game Project Folder Blueprint includes a Subject Authority Crosswalk; the Portfolio Decision Record Template captures explicit status, approver, rationale and transferability.
+- Targeted validation: 42 page-check passes / 772 wiki-link occurrences / zero unresolved. This is not a full-vault recursive scan.
+- Master rules: one additive future-organization section; no second amendment.
+
+Open gates: normalized reconciliation of all 357 root/nested pairs; complete non-Research root-note disposition after exact alias/stub classification; full root-wide links/embeds/frontmatter/asset validation; local Obsidian app and .obsidian inventory; Luau lint/tests/Studio/runtime/playtest verification.
