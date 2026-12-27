@@ -180,3 +180,18 @@ NaN
 - Development Intelligence: 4 portfolio decisions, 25 lessons, 10 implementation patterns; the owner Project 001 decision brief has 59 Pending / 0 Approved / 0 Rejected entries.
 - Future-game blueprint now requires a subject authority crosswalk; decision template preserves explicit status and authority.
 - Targeted validation: 42 page-check passes / 772 wiki-link occurrences / zero unresolved. Full root scan remains open.
+
+
+## Wave 13 — Vault integrity review — 26 December 2026
+
+- Latest migration-register snapshot: **1,015 tracked paths / 879 Markdown / 76 SVG / 60 other**, including the preserved 357-path nested mirror. Derived root working representation: **658 paths / 560 Markdown / 38 SVG / 60 other**. These are the migration register's validated inventory figures; a fresh independent recursive enumeration is still required before treating them as a newly verified scan.
+- SA-039 corrected the lifecycle register's stale external implementation-repository statement. Canonical executable source is inside the Obsidian vault under the Ruined Season Source Code folder; external Afterlife is historical import provenance / derived export only.
+- SA-040 marked the dated Cross-Repository Source of Truth Register as a historical static import baseline. Its evidence table remains preserved, but it must not direct current source edits.
+- SA-041 records the stale earlier inventory snapshots; this latest migration snapshot supersedes those historical counts for navigation/reporting until a fresh full tree inventory is run.
+- SA-042 nested mirror comparison remains blocked; preserve all 357 nested paths and root counterparts.
+- SA-043 live Obsidian .obsidian, plugins, canvases, ignored/untracked files and attachments remain uninspected. Report repository-only scope honestly.
+- SA-044 Research claim-level verification and per-asset provenance/binary/import/runtime checks remain open.
+- SA-045 Afterlife references must be classified by context; persistent identifiers, historical provenance and compatibility paths are not blind-rename targets.
+- Review record: [[Architecture/2026-12-26 Ruined Season Vault Integrity Review Wave 13]].
+
+**Execution boundary:** documentation/source reconciliation only. No autonomous agents, implementation, Studio execution, tests, playtests, publishing or deployment were performed.
