@@ -91,3 +91,8 @@ Cross-bank exact normalized-title comparison found zero matches among the three 
 
 **Next level:** compare full entry text using a curated concept taxonomy and human review of nearest-neighbor clusters. Preserve all source wording and numbers; use stable composite IDs such as `AUD-GEN-0165`, `AUD-DIST-0001`, `AUD-RS-0001`, `VIS-GEN-0001`, `VIS-DIST-0001`, and `VIS-RS-0001` in the derived comparison ledger only. These are proposed ledger keys, not source identifier changes.
 
+
+
+## 8. Competitor batch count correction
+
+A direct parse of all ten batch documents (Research/73–82) found 50 title headings and seven repeat/cross-reference headings: Forsaken, Dandy's World, Natural Disaster Survival, Piggy, Evade, The Mimic, and Survive the Killer. The normalized unique-name count is therefore **43**, not 44. The prior refresh statement claiming 44 distinct titles was incorrect and has been corrected. This count is based on section headings; any title identity ambiguity beyond these headings requires source-level review.
