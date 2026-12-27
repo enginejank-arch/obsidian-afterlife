@@ -6,6 +6,8 @@
 local MatchBackend = {}
 MatchBackend.__index = MatchBackend
 
+local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
+
 local function isInteger(value: any): boolean
 	return typeof(value) == "number"
 		and value == value
@@ -34,11 +36,18 @@ local function copyRoster(source: any): {any}
 	local result = {}
 	if typeof(source) == "table" then
 		for _, entry in ipairs(source) do
-			table.insert(result, {
+			local copied = {
 				UserId = entry.UserId,
 				JoinOrder = entry.JoinOrder,
 				JoinedAt = entry.JoinedAt,
-			})
+			}
+			if entry.GroupId ~= nil then
+				copied.GroupId = entry.GroupId
+				copied.GroupKind = entry.GroupKind
+				copied.GroupGeneration = entry.GroupGeneration
+				copied.RoleEligibility = entry.RoleEligibility
+			end
+			table.insert(result, copied)
 		end
 	end
 	return result
@@ -125,6 +134,10 @@ function MatchBackend:_validateSnapshot(snapshot: any): (boolean, string?, {numb
 	local roster = {}
 	local rosterEntries = {}
 	local seen = {}
+	local groups = {}
+	local hasGroupMetadata = false
+	local missingGroupMetadata = false
+	local controllerCandidateCount = 0
 	for _, member in ipairs(snapshot.Members) do
 		if typeof(member) ~= "table" or not isInteger(member.UserId) or member.UserId <= 0
 			or not isInteger(member.JoinOrder) or member.JoinOrder < 1
@@ -133,12 +146,63 @@ function MatchBackend:_validateSnapshot(snapshot: any): (boolean, string?, {numb
 		end
 		if seen[member.UserId] then return false, "DuplicateRosterUser", nil, nil end
 		seen[member.UserId] = true
+		local hasMetadata = member.GroupId ~= nil or member.GroupKind ~= nil
+			or member.GroupGeneration ~= nil or member.RoleEligibility ~= nil
+		if hasMetadata then
+			hasGroupMetadata = true
+			if typeof(member.GroupId) ~= "string" or member.GroupId == ""
+				or not isInteger(member.GroupGeneration) or member.GroupGeneration < 1
+				or (member.GroupKind ~= "Party" and member.GroupKind ~= "Solo")
+				or (member.RoleEligibility ~= "SurvivorOnly" and member.RoleEligibility ~= "ControllerOrSurvivor") then
+				return false, "InvalidPartyRoster", nil, nil
+			end
+			if (member.GroupKind == "Party" and member.RoleEligibility ~= "SurvivorOnly")
+				or (member.GroupKind == "Solo" and member.RoleEligibility ~= "ControllerOrSurvivor") then
+				return false, "InvalidPartyRoleEligibility", nil, nil
+			end
+			local group = groups[member.GroupId]
+			if group == nil then
+				group = {
+					GroupKind = member.GroupKind,
+					GroupGeneration = member.GroupGeneration,
+					RoleEligibility = member.RoleEligibility,
+					MemberCount = 0,
+				}
+				groups[member.GroupId] = group
+			elseif group.GroupKind ~= member.GroupKind
+				or group.GroupGeneration ~= member.GroupGeneration
+				or group.RoleEligibility ~= member.RoleEligibility then
+				return false, "InconsistentPartyRoster", nil, nil
+			end
+			group.MemberCount += 1
+			if member.RoleEligibility == "ControllerOrSurvivor" then controllerCandidateCount += 1 end
+		else
+			missingGroupMetadata = true
+		end
+		seen[member.UserId] = true
 		table.insert(roster, member.UserId)
-		table.insert(rosterEntries, {
+		local copied = {
 			UserId = member.UserId,
 			JoinOrder = member.JoinOrder,
 			JoinedAt = member.JoinedAt,
-		})
+		}
+		if hasMetadata then
+			copied.GroupId = member.GroupId
+			copied.GroupKind = member.GroupKind
+			copied.GroupGeneration = member.GroupGeneration
+			copied.RoleEligibility = member.RoleEligibility
+		end
+		table.insert(rosterEntries, copied)
+	end
+	if hasGroupMetadata and missingGroupMetadata then return false, "IncompletePartyRoster", nil, nil end
+	if hasGroupMetadata then
+		for _, group in pairs(groups) do
+			if (group.GroupKind == "Party" and (group.MemberCount < 2 or group.MemberCount > 3))
+				or (group.GroupKind == "Solo" and group.MemberCount ~= 1) then
+				return false, "InvalidPartyGroupSize", nil, nil
+			end
+		end
+		if controllerCandidateCount < 1 then return false, "NoEligibleController", nil, nil end
 	end
 	if #roster < self._config.MinimumPlayers or #roster > self._config.MaximumPlayers then
 		return false, "InvalidRosterSize", nil, nil
@@ -178,6 +242,8 @@ function MatchBackend:PrepareMatch(player: any, snapshot: any, startToken: strin
 	if typeof(snapshot.MapId) ~= "string" or snapshot.MapId == "" or #snapshot.MapId > 64 then
 		return false, nil, "MapSelectionRequired"
 	end
+	if not MapCatalog.IsKnown(snapshot.MapId) then return false, nil, "InvalidMapId" end
+	if not MapCatalog.IsRuntimeReady(snapshot.MapId) then return false, nil, "MapNotRuntimeReady" end
 	for _, userId in ipairs(roster) do
 		local connected = self._players:GetPlayerByUserId(userId)
 		if connected == nil or connected.Parent ~= self._players then
