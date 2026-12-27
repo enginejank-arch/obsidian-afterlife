@@ -49,9 +49,9 @@ Explicitly excluded from V1:
 
 The repository and source use Roblox/Luau/Creator Hub concepts. Treat this mapping as platform-specific and recheck the current platform documentation before release.
 
-- **Passes:** candidate for permanent one-time cosmetic entitlements and fixed permanent bundles. The server catalog maps pass ID to a stable entitlement definition. Ownership is verified server-side.
+- **Passes:** candidate for permanent one-time cosmetic entitlements and fixed permanent bundles. The server catalog maps pass ID to a stable entitlement definition. For permanent grants, use `MarketplaceService:GetPassOwnershipAsync(player, passId)` and require `Owned == true`. `UserOwnsGamePassAsync` reports active access and can return true during a free trial; it is not sufficient proof of permanent ownership. Never persist trial access as permanent inventory. Keep pass free trials disabled by default for permanent cosmetics unless a separately designed temporary-preview experience is approved.
 - **Developer Products:** repeatable purchases only. V1 does not require them unless a later approved repeatable, non-power product exists. A permanent cosmetic must not be exposed as a repeatable product that lets an already-owning player pay again accidentally.
-- **Creator Hub Shop:** configure only approved products and categories. A custom in-experience shop remains necessary for the designed Junction experience and safe inventory/preview/equip flows.
+- **Creator Hub Shop / native Shop overlay:** configure only approved products and categories. Evaluate `MarketplaceService:OpenShop(player)` as the native purchase/discovery overlay launched from the Outfitter & Exchange. The custom Junction UI remains the curated experience layer for item previews, compatibility, owned inventory and equip state; avoid maintaining conflicting price/product catalogs. Listed passes and eligible Developer Products may also surface outside the experience, so receipt and entitlement handling must be correct before listing.
 - **Dynamic/managed pricing:** never hard-code displayed Robux prices. Resolve current product information at runtime and display the price returned for the player. Recheck pricing API behavior and regional pricing before release.
 - **Randomized items:** excluded. If ever proposed, it requires separate policy, eligibility, exact numerical odds and per-user restrictions before any implementation.
 
@@ -215,3 +215,14 @@ Reuse the existing MonetizationLifecycle family where compatible:
 ## 13. Explicit status
 
 This document defines the architecture target. The current source has monetization primitives but an empty product catalog, no completed player-facing shop, and unresolved receipt/profile integrity work. No real SKU, price, product ID, purchase test, or live transaction is claimed.
+
+
+## Platform-specific source correction — pass free trials
+
+The current source `MonetizationService:HasGamePass` uses `UserOwnsGamePassAsync`. Roblox's current Pass documentation distinguishes temporary trial access from purchased ownership: `UserOwnsGamePassAsync` can return true during a free trial, while `GetPassOwnershipAsync` returns separate `Owned` and `Active` fields. For permanent cosmetic ownership, only `Owned == true` may create a durable entitlement. `Active == true` without `Owned` is temporary access and must never be saved into `OwnedCosmetics`.
+
+This is a source-level release blocker for permanent pass-backed cosmetics. The implementation issue must include an API migration, failure behavior, ownership refresh, and Studio verification of trial start/expiry. See Roblox Passes documentation: https://create.roblox.com/docs/production/monetization/passes.
+
+## Native Shop integration option
+
+Roblox exposes `MarketplaceService:OpenShop(player)` for opening the experience's personalized native Shop overlay. Evaluate this as the purchase/discovery surface launched from the physical storefront and persistent Shop navigation. The custom Junction panel remains responsible for curated lore/context, compatibility, preview, owned inventory and equip. Creator Hub Shop configuration must not be treated as a replacement for server-side receipt, entitlement and inventory validation. Reference: https://create.roblox.com/docs/production/monetization/shop.
