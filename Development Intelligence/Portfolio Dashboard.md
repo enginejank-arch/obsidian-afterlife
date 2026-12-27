@@ -197,19 +197,16 @@ At vault main head `04638004214baf5e7d3f828cd7d43f6ee0de7580` before the next da
 **Validation boundary:** these counts are Git-tracked vault representation counts. Untracked local Obsidian files/settings/attachments remain uninspected. A complete root link/embed/metadata scan is still open.
 
 
-## 4.5 Latest canonical-root snapshot
+## 4.6 Latest canonical-root snapshot
 
-At vault main head 86638438f0b5a3061436251d05e12f0c26c7f483:
-- **819 tracked paths:** 683 Markdown, 76 SVG, 60 other.
-- Root working representation: 462 files (364 Markdown, 38 SVG, 60 other).
-- Nested historical mirror: 357 files (319 Markdown, 38 SVG).
-- All 357 nested relative paths have root counterparts. Raw blob pairs remain 3 identical and 354 different; the normalized sample is mixed, with both line-ending-only and substantive differences.
-- The owner selected the root-level representation as the current canonical working surface. The nested mirror remains preserved, non-authoritative, and undeleted.
-- Project 001 folder: 78 files. Its Source Code folder has 69 files: 57 Lua/Luau, three JSON and nine support/documentation files. Its Production folder has a production index and animation registry.
-- Current Research folder: 98 Markdown paths (96 substantive notes and two compatibility stubs). All 98 have ledger references and no path is unassigned.
-- Development Intelligence contains four owner-approved portfolio decisions, 24 evidence-linked lessons and 10 implementation-pattern records. These entries do not approve project-specific design or the proposed shared implementations.
-- Four portfolio authority pages now live under Development Intelligence; former AFTERLIFE paths remain compatibility stubs.
-- The reusable [[Templates/Game Project Folder Blueprint]] defines how future games get independent project boundaries.
-- The latest Ruined Season market/platform and competitor research remain [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] and [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]].
+At vault main head ce7fd88ba4c986b5fddcda6ec24c660efb734e7a:
+- **825 tracked paths:** 689 Markdown, 76 SVG, 60 other.
+- Root: 468 files (370 Markdown, 38 SVG, 60 other); nested historical mirror: 357 files (319 Markdown, 38 SVG).
+- All 357 nested paths have root counterparts; 3 raw blob pairs are identical and 354 differ. Content-normalized sample is mixed; nested copy is preserved without bulk overwrite or deletion.
+- Project 001: 83 files / 23 Markdown. Its home and specification index route through local Design, Architecture, API Contracts, Research, Production and Source Code indexes. [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] records current canonical subject paths and migration gates.
+- Source Code: 57 Lua/Luau plus 3 JSON files; current 60-row manifest has zero missing files and zero hash mismatches, and all JSON files parse.
+- Research: 98 Markdown paths; 96 substantive research notes plus two compatibility stubs. All have ledger references.
+- Development Intelligence: four owner-approved portfolio decisions, 25 evidence-linked lessons, 10 implementation patterns. Project 001's owner-decision register remains 59 Pending / 0 Approved / 0 Rejected.
+- Project creation is standardized by [[Templates/Game Project Folder Blueprint]]; individual approval records use [[Templates/Portfolio Decision Record Template]].
 
-**Validation boundary:** 28 targeted core pages / 454 wiki links returned zero unresolved targets; three newly updated lesson/production pages added 30 further links with zero unresolved targets. This is not a full-vault scan. The full root/mirror normalized comparison, remaining non-Research document dispositions, embeds/metadata/assets and local-only Obsidian inventory remain open.
+**Validation:** 42 targeted page-check passes and 772 wiki-link occurrences were checked with zero unresolved targets. This does not constitute a full recursive scan of the vault. Local-only Obsidian state and runtime/test verification are unverified.
