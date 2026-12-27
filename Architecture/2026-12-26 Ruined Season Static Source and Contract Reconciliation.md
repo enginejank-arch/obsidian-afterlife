@@ -9,7 +9,7 @@
 
 ## 1. Purpose and review method
 
-This pass compared the current source repository tree, README, both server bootstraps and selected service modules against the vault's current API contracts, the Match Gameplay Integration and Readiness Contract, the Inventory/Economy Ownership Reconciliation, the Map Manifest design and the V1 Completion Architecture.
+This pass compared the canonical vault Source Code tree, README, both server bootstraps and selected service modules against the vault's current API contracts, the Match Gameplay Integration and Readiness Contract, the Inventory/Economy Ownership Reconciliation, the Map Manifest design and the V1 Completion Architecture.
 
 This is source inspection only. It does not establish runtime behavior, correctness under concurrency, published configuration or production readiness.
 
