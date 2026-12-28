@@ -17,12 +17,27 @@ local function isFolder(parent: Instance, name: string): boolean
 	return child ~= nil and child:IsA("Folder")
 end
 
+local SERVER_ONLY_CONTENT_NAMES = table.freeze({
+	"SurvivorSpawns",
+	"ThreatSpawn",
+	"ObjectiveDefinitions",
+	"ResourceSpawns",
+	"ShelterZones",
+})
+
 local function countBaseParts(folder: Instance): number
 	local count = 0
 	for _, child in ipairs(folder:GetChildren()) do
 		if child:IsA("BasePart") then count += 1 end
 	end
 	return count
+end
+
+local function stripServerOnlyFolders(model: Model)
+	for _, serverOnlyName in ipairs(SERVER_ONLY_CONTENT_NAMES) do
+		local serverOnlyChild = model:FindFirstChild(serverOnlyName)
+		if serverOnlyChild ~= nil then serverOnlyChild:Destroy() end
+	end
 end
 
 local function safeMatchSuffix(matchId: string): string?
@@ -87,22 +102,12 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		clone = template:Clone()
 	end
 	clone.Name = "RUINED_SEASON_ACTIVE_MAP_" .. suffix
-	local function stripServerOnlyFolders()
-		for _, serverOnlyName in ipairs({
-		"SurvivorSpawns",
-		"ThreatSpawn",
-		"ObjectiveDefinitions",
-		"ResourceSpawns",
-		"ShelterZones",
-	}) do
-			local serverOnlyChild = clone:FindFirstChild(serverOnlyName)
-			if serverOnlyChild ~= nil then serverOnlyChild:Destroy() end
-		end
-	end
 	if PerformanceDiagnostics.Enabled then
-		PerformanceDiagnostics.Measure("MapLoader.StripServerOnlyFolders", stripServerOnlyFolders)
+		PerformanceDiagnostics.Measure("MapLoader.StripServerOnlyFolders", function()
+			stripServerOnlyFolders(clone)
+		end)
 	else
-		stripServerOnlyFolders()
+		stripServerOnlyFolders(clone)
 	end
 	if PerformanceDiagnostics.Enabled then
 		PerformanceDiagnostics.Measure("MapLoader.PublishToWorkspace", function()
@@ -111,7 +116,7 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	else
 		clone.Parent = self._workspace
 	end
-	PerformanceDiagnostics.Increment("MapLoader.MapsCloned")
+	if PerformanceDiagnostics.Enabled then PerformanceDiagnostics.Increment("MapLoader.MapsCloned") end
 	self._loaded[matchId] = clone
 	return true, {
 		MatchId = matchId,
@@ -154,7 +159,7 @@ function MapLoader:DestroyMap(matchId: string)
 			map:Destroy()
 		end
 	end
-	PerformanceDiagnostics.Increment("MapLoader.MapsDestroyed")
+	if PerformanceDiagnostics.Enabled then PerformanceDiagnostics.Increment("MapLoader.MapsDestroyed") end
 	return true, nil
 end
 
