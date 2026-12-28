@@ -700,3 +700,20 @@ The current source work is split into three clean, open draft PRs:
 - PR #18 — MatchResultsRepository aggregate, based on PR #17.
 
 GitHub reports all three PRs as mergeable/clean; none is merged to `main`. The combined branch currently registers 55 test cases across six server test scripts. The incremental PRs add 39 cases (11 queue-admission, 7 MatchPlace/map-readiness, 21 result-repository); these new cases have not been executed. The owner's 23 previously passing tests are deterministic service-double contract/source evidence only, not live Roblox multiplayer evidence. No live Studio/DataStore/MessagingService/TeleportService or multiplayer verification is claimed.
+
+
+## Durable result, reward and per-player return integration increment — 28 December 2026
+
+**Project source branch:** `enginejank-arch/Afterlife/codex/rs-results-reward-integration`  
+**Current commit:** `222ffc08d7b62d95f4261060444c96dad5b7388a`  
+**Draft stacked PR:** [#19](https://github.com/enginejank-arch/Afterlife/pull/19), based on durable result repository PR #18.
+
+This increment adds MatchResultsService with injected result builder/validator, RewardPolicy and stable operation identity; MatchService now commits Result + complete RewardPlan through MatchResultsRepository before entering Results. RewardService now claims durable GrantDeliveryLedger obligations and applies grants only through PlayerDataService under an active player profile lease. PlayerDataService persists GrantId + payload fingerprint atomically with the profile delta, making profile-side replay idempotent.
+
+ReturnToHubCoordinator now creates/claims per-player return obligations, resolves destinations only through an injected versioned DestinationPolicy, delegates launch/reconciliation to an injected transfer backend, and accepts destination-confirmed arrival context through a verified-arrival handoff. It does not call TeleportService directly. MatchService enters Returning only after return obligations are durable and does not close/clean up the match until every result participant has a verified return. Unapproved destinations and ambiguous launch outcomes fail closed; no silent public fallback or party merge is implemented.
+
+Fourteen new deterministic service-double cases are authored and registered across two test scripts. They are not executed. The 23 previously passing deterministic tests remain contract/source behavior evidence only, not live Roblox multiplayer evidence.
+
+**Remaining hard gates:** MatchPlaceBootstrap still does not construct/wire the result, reward and return runtime. ResultBuilder, ResultValidator, RewardPolicy, result/operation versions and result retry scheduler are required injected dependencies. MatchResultsRepository StoreProvider, DataStore name/scope/key/schema, claim lease and ReturnFailurePolicy remain unresolved injected configuration. ReturnTransferBackend and ReturnArrivalService implementations are absent. Destination policy version, original-lobby/private-party continuity, fallback destination, retry/grace and retention remain owner gates. MapCatalog still has zero runtime-ready maps; gameplay systems and policies remain incomplete. The MatchPlace readiness gate must continue to block startup.
+
+No Luau analyzer, Roblox Studio, live DataStore, TeleportService, MessagingService, live multiplayer or end-to-end verification is claimed. The Obsidian Source Code snapshot is not synchronized to this project branch; the existing cross-repository source-authority discrepancy remains documented and unresolved.
