@@ -178,4 +178,11 @@ MatchClientState now mirrors the current MatchService ALLOWED_TRANSITIONS graph.
 
 Threat HUD now switches to a compact MATCH STATUS panel in Results, Returning and Closed. It hides objective, hazard, resource, target and ability controls, cancels any active target selection, and shows truthful result/reward/return/session-cleanup pending or unavailable status. Survivor Results now separates `RESULTS · PENDING` from `REWARD STATUS UNAVAILABLE`; Returning shows `RETURNING · PENDING` and `WAITING FOR HUB HANDOFF`. No result, reward grant or teleport completion is fabricated.
 
-GitHub Actions run [#292](https://github.com/enginejank-arch/Afterlife/actions/runs/52274669249) passed: three Rojo builds, 109 Luau files compiled and 36 unique test paths validated. No Studio/TestEZ or device runtime validation is claimed.
+GitHub Actions run [#321](https://github.com/enginejank-arch/Afterlife/actions/runs/52275378975) passed: three Rojo builds, 109 Luau files compiled and 36 unique test paths validated. No Studio/TestEZ or device runtime validation is claimed.
+
+
+## Notification projection contract audit — 2026-12-28
+
+Client notification handling now validates non-empty EventType, table Payload, optional non-empty OperationId, event identity, domain revision, phase transition and server timestamp. LastNotification retains EventType/OperationId/projected Payload and ServerTimestamp through a defensive view copy. MatchClientStateTest covers missing event metadata and verifies the view cannot mutate internal notification state.
+
+Server-side notification projection is still incomplete: none of SurvivorClientSnapshotProviders, SurvivorObjectiveSnapshotProvider, SurvivorShelterSnapshotProvider or MatchClientRoleSnapshotProvider currently implements ProjectSafeNotification, which MatchSnapshotPublisher.PublishNotification requires. The publisher will fail closed with NotificationProjectionUnavailable. Agent 1 has been asked to coordinate approved event projections with the domain owners; until then, use authoritative domain snapshots and do not invent event payload fields.
