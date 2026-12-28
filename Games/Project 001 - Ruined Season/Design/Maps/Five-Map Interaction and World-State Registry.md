@@ -1,0 +1,154 @@
+# Ruined Season — Five-Map Interaction and World-State Registry
+
+**Purpose:** Stable content-authoring registry for Codex  
+**Status:** Proposed design identifiers; must be added to versioned manifests/compiler before use  
+**Rule:** Existing MapIds, ObjectiveIds, AbilityIds and route IDs are preserved. These InteractionIds are new design reservations, not proof of runtime objects.
+
+## 1. Interaction contract
+
+Every interaction has:
+- stable InteractionId;
+- owning MapId and ObjectiveId (or explicit Optional/Utility classification);
+- server-owned target marker/object identity;
+- role/participant eligibility;
+- required phase and objective dependency;
+- range and line-of-sight policy;
+- input item/tool semantics;
+- state transition and commit point;
+- cancellation/retry/idempotency policy;
+- client presentation label, caption and input bindings.
+
+Client request contains intent plus opaque nonce only. Server resolves target and derives progress. A ProximityPrompt is a UX surface, not a trust boundary. If target streams out on the client, the server interaction still resolves by stable ID.
+
+## 2. The Hollow Forest — `HollowForest`
+
+| InteractionId | Objective / class | Target and action | State/commit |
+|---|---|---|---|
+| `HF_INT_RANGER_BOARD` | `HF_DISCOVER_ACCESS` | Read ranger trail board | ClueSeen |
+| `HF_INT_SURVEY_MARKER` | `HF_DISCOVER_ACCESS` | Inspect survey trail marker | RouteClueConfirmed |
+| `HF_INT_SERVICE_HATCH` | `HF_DISCOVER_ACCESS` | Reveal exterior service hatch | AccessDiscovered |
+| `HF_INT_POWER_DIAGNOSE` | `HF_RESTORE_FACILITY` | Diagnose auxiliary generator fault | FaultKnown |
+| `HF_INT_POWER_COMPONENT` | `HF_RESTORE_FACILITY` | Install facility component | ComponentInstalled |
+| `HF_INT_POWER_ELECTRICAL` | `HF_RESTORE_FACILITY` | Connect electrical component | CircuitConnected |
+| `HF_INT_POWER_RESET` | `HF_RESTORE_FACILITY` | Reset and verify generator | FacilityPowered |
+| `HF_INT_RELAY_CABLE` | `HF_PREPARE_EXTRACTION` | Route field-relay cable | CableConnected |
+| `HF_INT_RELAY_ANTENNA` | `HF_PREPARE_EXTRACTION` | Raise and secure antenna | AntennaRaised |
+| `HF_INT_RELAY_CALIBRATE` | `HF_PREPARE_EXTRACTION` | Calibrate powered relay | RelayReady |
+| `HF_INT_RESCUE_SIGNAL` | `HF_ACTIVATE_EXTRACTION` | Send rescue transmission | SignalActive |
+| `HF_INT_SNARE_DISARM` | Utility | Disarm a discovered Root Snare | TrapDisarmed |
+| `HF_INT_TRACE_DECOY` | Utility | Deploy a decoy at an approved placement point | DecoyActive → Expired |
+| `HF_INT_SHELTER_PLACE` | Utility | Place an approved shelter kit | StructurePlaced |
+| `HF_INT_EXTRACTION` | `HF_FINAL_ESCAPE` | Individually commit escape at marker | User EscapeState = Escaped |
+
+## 3. Rookery Fairgrounds — `RookeryFairgrounds`
+
+| InteractionId | Objective / class | Target and action | State/commit |
+|---|---|---|---|
+| `RF_INT_STAFF_BOARD` | `RF_FIND_MAINTENANCE_ACCESS` | Read staff route board | StaffRouteKnown |
+| `RF_INT_SERVICE_HATCH` | `RF_FIND_MAINTENANCE_ACCESS` | Open/reveal service access | AccessDiscovered |
+| `RF_INT_GENERATOR_DIAGNOSE` | `RF_RESTORE_FAIR_POWER` | Inspect generator fault | FaultKnown |
+| `RF_INT_GENERATOR_COMPONENT` | `RF_RESTORE_FAIR_POWER` | Install electrical component | ComponentInstalled |
+| `RF_INT_GENERATOR_REPAIR` | `RF_RESTORE_FAIR_POWER` | Complete repair-kit bypass | RepairComplete |
+| `RF_INT_GENERATOR_START` | `RF_RESTORE_FAIR_POWER` | Start/verify generator | FairPowerOn |
+| `RF_INT_GATE_INSPECT` | `RF_RELEASE_PERIMETER_GATE` | Inspect counterweight lock | LockKnown |
+| `RF_INT_GATE_WINCH` | `RF_RELEASE_PERIMETER_GATE` | Operate registered release winch | GateReleasing |
+| `RF_INT_GATE_MANUAL_RELEASE` | `RF_RELEASE_PERIMETER_GATE` | Emergency manual release fallback | GateOpen |
+| `RF_INT_SIGNAL_CIRCUIT` | `RF_ACTIVATE_RESCUE_SIGNAL` | Connect signal circuit | CircuitReady |
+| `RF_INT_SIGNAL_TEST` | `RF_ACTIVATE_RESCUE_SIGNAL` | Activate/verify rescue beacon | SignalActive |
+| `RF_INT_PUBLIC_LIGHTS` | Optional | Restore selected public lights | LightsOn |
+| `RF_INT_INCIDENT_LEDGER` | Optional | Recover incident ledger | CollectibleRecorded |
+| `RF_INT_SOUND_BOARD` | Utility | Silence/redirect one registered sound source | SourceStateChanged |
+| `RF_INT_EXTRACTION` | `RF_EXTRACTION_READY` | Individually commit escape at marker | User EscapeState = Escaped |
+
+## 4. Ashglass Foundry — `AshglassFoundry`
+
+| InteractionId | Objective / class | Target and action | State/commit |
+|---|---|---|---|
+| `AF_INT_SHIFT_BOARD` | `AF_LOCATE_CONTROL_STATION` | Read shift board/control schematic | ControlClueKnown |
+| `AF_INT_CONTROL_STATION` | `AF_LOCATE_CONTROL_STATION` | Identify control alcove | ControlLocated |
+| `AF_INT_FURNACE_DIAGNOSE` | `AF_STABILIZE_FURNACE` | Inspect gauge and fault | FaultKnown |
+| `AF_INT_FURNACE_ISOLATE` | `AF_STABILIZE_FURNACE` | Isolate feed | FeedIsolated |
+| `AF_INT_FURNACE_COMPONENT` | `AF_STABILIZE_FURNACE` | Install electrical component | ComponentInstalled |
+| `AF_INT_FURNACE_COOLING` | `AF_STABILIZE_FURNACE` | Route cooling manifold | CoolingRestored |
+| `AF_INT_FURNACE_CONFIRM` | `AF_STABILIZE_FURNACE` | Verify stable gauge | FurnaceStable |
+| `AF_INT_ROUTE_INSPECT` | `AF_CLEAR_SHIPPING_ROUTE` | Inspect freight obstruction | JamKnown |
+| `AF_INT_HOIST_RELEASE` | `AF_CLEAR_SHIPPING_ROUTE` | Release chain-hoist lock | HoistReady |
+| `AF_INT_ROUTE_CLEAR` | `AF_CLEAR_SHIPPING_ROUTE` | Move obstruction to safe bay | ShippingRouteOpen |
+| `AF_INT_GATE_POWER` | `AF_RELEASE_SHIPPING_GATE` | Verify gate power | GatePowered |
+| `AF_INT_GATE_LATCH` | `AF_RELEASE_SHIPPING_GATE` | Disengage safety latch | GateUnlocked |
+| `AF_INT_GATE_OPEN` | `AF_RELEASE_SHIPPING_GATE` | Operate gate and verify limit | GateOpen |
+| `AF_INT_STEAM_RESET` | Utility | Reset an expired registered steam vent | VentRecovered |
+| `AF_INT_EXTRACTION` | `AF_EXTRACTION_READY` | Individually commit escape | User EscapeState = Escaped |
+
+## 5. The Forgotten Valley — `ForgottenValley`
+
+| InteractionId | Objective / class | Target and action | State/commit |
+|---|---|---|---|
+| `FV_INT_TOWN_BOARD` | Orientation | Read town emergency board | MapKnown |
+| `FV_INT_GENERATOR_DIAGNOSE` | `FV_RESTORE_POWER` | Inspect generator fault | FaultKnown |
+| `FV_INT_GENERATOR_ELECTRICAL` | `FV_RESTORE_POWER` | Install electrical component | CircuitRepaired |
+| `FV_INT_GENERATOR_FUEL` | `FV_RESTORE_POWER` | Install fuel cell | FuelReady |
+| `FV_INT_GENERATOR_START` | `FV_RESTORE_POWER` | Start/verify generator | GridPowered |
+| `FV_INT_RADIO_DIAGNOSE` | `FV_RESTORE_COMMS` | Inspect dispatch radio | RadioFaultKnown |
+| `FV_INT_RADIO_RELAY` | `FV_RESTORE_COMMS` | Install relay/electrical component | RelayInstalled |
+| `FV_INT_RADIO_BACKUP` | `FV_RESTORE_COMMS` | Connect backup repair/battery path | BackupConnected |
+| `FV_INT_RADIO_TEST` | `FV_RESTORE_COMMS` | Test communications | CommsRestored |
+| `FV_INT_ROUTE_INSPECT` | `FV_CLEAR_EVAC_ROUTE` | Inspect marked obstruction | ObstructionKnown |
+| `FV_INT_ROUTE_CLEAR` | `FV_CLEAR_EVAC_ROUTE` | Perform registered clearance | EvacRouteOpen |
+| `FV_INT_DRAINAGE_GATE` | Utility | Operate local drainage gate | LocalFloodMitigation |
+| `FV_INT_FLOOD_BARRIER` | Utility | Place approved local barrier | BarrierActive |
+| `FV_INT_STAGE_SUPPLIES` | `FV_STAGE_EVACUATION` | Deliver food/medical supplies | SuppliesStaged |
+| `FV_INT_STAGE_BEACON` | `FV_STAGE_EVACUATION` | Activate staging beacon/dispatch | EvacuationReady |
+| `FV_INT_RESCUE_OPTIONAL` | Optional | Mark optional rescue contribution | RescueRecorded |
+| `FV_INT_EXTRACTION` | `FV_FINAL_EVAC` | Individually commit escape | User EscapeState = Escaped |
+
+## 6. Cinderline Ridge — `CinderlineRidge`
+
+| InteractionId | Objective / class | Target and action | State/commit |
+|---|---|---|---|
+| `CR_INT_RANGER_BOARD` | Orientation | Read fire-weather board | PerimeterKnown |
+| `CR_INT_PUMP_DIAGNOSE` | `CR_RESTORE_WATER_PUMP` | Inspect pump fault | FaultKnown |
+| `CR_INT_PUMP_ELECTRICAL` | `CR_RESTORE_WATER_PUMP` | Install electrical component | CircuitRepaired |
+| `CR_INT_PUMP_REPAIR` | `CR_RESTORE_WATER_PUMP` | Repair intake/control with tool | IntakeRepaired |
+| `CR_INT_PUMP_PRIME` | `CR_RESTORE_WATER_PUMP` | Prime and test water flow | PumpRestored |
+| `CR_INT_FIREBREAK_A` | `CR_ESTABLISH_FIREBREAK` | Clear first fixed firebreak segment | SegmentAComplete |
+| `CR_INT_FIREBREAK_B` | `CR_ESTABLISH_FIREBREAK` | Clear second fixed firebreak segment | SegmentBComplete |
+| `CR_INT_FIREBREAK_CONFIRM` | `CR_ESTABLISH_FIREBREAK` | Wet/verify connected line | FirebreakEstablished |
+| `CR_INT_ROUTE_INSPECT` | `CR_CLEAR_RIDGE_ROUTE` | Inspect marked obstruction | ObstructionKnown |
+| `CR_INT_ROUTE_CLEAR` | `CR_CLEAR_RIDGE_ROUTE` | Perform registered route clearance | RidgeRouteOpen |
+| `CR_INT_WATER_REFILL` | Utility | Refill approved water/suppression supply | WaterReserveUpdated |
+| `CR_INT_SPOT_SUPPRESS` | Utility | Suppress one eligible warned/active spot fire | RegionSuppressed |
+| `CR_INT_EVAC_RADIO` | `CR_SIGNAL_EVACUATION` | Check firebreak and route state; transmit evacuation signal | EvacuationSignaled |
+| `CR_INT_LOOKOUT_BEACON` | Optional | Activate lookout navigation beacon | BeaconActive |
+| `CR_INT_EXTRACTION` | `CR_EXTRACTION_READY` | Individually commit escape | User EscapeState = Escaped |
+
+## 7. Ability and environmental state identifiers
+
+### Monster ability IDs
+- Hollow Forest: `HF_SCENT_TRACE`, `HF_POUNCE`, `HF_ROOT_SNARE`, `HF_ECHO_HOWL`, `HF_SHADOW_STEP`.
+- Rookery Fairgrounds: `RF_TOLLING_BELL`, `RF_MIRROR_LURE`, `RF_RIDE_REVERSAL`, `RF_SHOWTIME`.
+- Ashglass Foundry: `AF_GROUNDING_BLOW`, `AF_RIPPER_CHARGE`, `AF_FORGE_LOCK`, `AF_TEMPERED_HIDE`.
+
+### Disaster ability IDs
+- Forgotten Valley: `FV_PRESSURE_FRONT`, `FV_FLASH_FLOOD`, `FV_GRID_BLACKOUT`, `FV_STRUCTURAL_SHOCK`.
+- Cinderline Ridge: `CR_WIND_SHIFT`, `CR_SPOT_FIRE`, `CR_SMOKE_SURGE`, `CR_FALLING_TIMBER`.
+
+### State registries
+- Forgotten Valley storm: `Calm`, `Forecast`, `Warning`, `Active`, `Receding`, `Recovered`.
+- Forgotten Valley flood: `Normal`, `RisingWarning`, `ActiveFlow`, `Receding`, `Passable`.
+- Forgotten Valley grid: `Powered`, `FlickerWarning`, `Interrupted`, `Backup`, `Restored`.
+- Forgotten Valley structure: `Stable`, `StressWarning`, `HazardZone`, `Restricted`, `Cleared`.
+- Cinderline fuel region: `Unburned`, `Forecast`, `IgnitionWarned`, `Burning`, `Smoldering`, `Suppressed`, `BurnedOut`.
+- Cinderline wind/smoke states are server-authored region states and must match world and HUD direction.
+
+## 8. Codex validation
+
+- No duplicate InteractionIds across all five maps.
+- Every ObjectiveId in this registry exists in the matching manifest; every required manifest objective has all necessary interactions.
+- Every interaction references an existing marker/target and owning map version.
+- No client request may supply progress, target Instance, item quantity, world coordinate or completion flag.
+- No retry duplicates consumed input or committed objective progress.
+- Each objective interaction has keyboard/mouse, touch and gamepad presentation.
+- Every ability and hazard state has telegraph, active resolution, response, recovery/expiry and cleanup.
+
+**Schema note:** the current design manifests do not yet enumerate this full registry. Codex must extend the manifest/compiler contract by versioned migration and validate the registry at compile time; do not append unrecognized attributes to a runtime template and assume they are consumed.
