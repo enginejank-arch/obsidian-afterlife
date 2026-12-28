@@ -56,13 +56,13 @@ The focused trade screen is a single session shared by both participants, not tw
 - Survivor outfit and Threat presentation rows carry a concise **Equipped copy can be lost on death** disclosure.
 - Emotes and profile banners show **Persists through death**.
 - Show only items that are currently Available and transferable. Equipped/match-reserved/escrowed/consumed/retired items are not selectable.
-- Inventory may aggregate identical available copies as a quantity. The server, not the client, binds selected quantity to real CopyIds.
+- Available copies are fungible stack quantities by CosmeticId. The server validates quantity against AvailableCounts and reserves that quantity in the trade session; it does not store one permanent CopyId for every un-equipped copy.
 - Gift mode has one outgoing side and a one-way recipient summary. No fake reciprocal offer.
 - The offer is mirrored live with an explicit revision label/status so each participant sees the same exact proposal.
 
 ### Offer editing rules
 
-- Add/remove by stable CosmeticId and quantity; client never submits a trusted CopyId list.
+- Add/remove by stable CosmeticId and bounded quantity; client never submits trusted CopyIds or inventory ownership.
 - Server checks quantity is a positive bounded integer and validates every value, rejecting NaN/infinity and malformed tables.
 - Server resolves selected quantities to concrete available copies and reserves them for the trade session.
 - Any change increments OfferRevision, computes a new canonical OfferFingerprint, clears both Ready states and resets/cancels any countdown.
@@ -97,7 +97,7 @@ Terminal or recovery states:
 
 ## 5. Server-owned state and API contract
 
-All client requests use exact bounded schemas. No client supplies ProductId, prices, grant payload, policy result, friendship result, inventory ownership, CopyIds or final state.
+All client requests use exact bounded schemas. No client supplies ProductId, prices, grant payload, policy result, friendship result, inventory ownership, internal CopyId/ReservationId or final state.
 
 Suggested operations (names are conceptual; reconcile to existing remote conventions before implementation):
 
@@ -120,7 +120,7 @@ Server state must bind:
 - immutable request type;
 - OfferRevision and OfferFingerprint;
 - per-player confirmed revision/fingerprint;
-- reserved internal CopyIds;
+- exact CosmeticId/quantity lines reserved in transfer escrow, plus profile operation IDs;
 - policy and price-level validation evidence/status;
 - state and terminal reason;
 - created/expiry/countdown/commit timestamps;
@@ -137,7 +137,7 @@ The server validates on invite, invite acceptance, every offer mutation, each co
 - Both profiles are loaded and held under valid current session lease tokens.
 - Neither user is in a MatchPlace, queue-locked state or incompatible trade session.
 - Requested quantities are valid finite bounded integers.
-- Exact server-side CopyIds are Available and reserved by this session.
+- Exact server-side AvailableCounts cover each offered CosmeticId/quantity and are reserved by this session.
 - No copy is duplicated, offered twice, simultaneously equipped/reserved, consumed, escrowed or committed in another TransferId.
 - The offer fingerprint, current revision and both Ready confirmations match.
 - Rate limits and invitation/session limits pass.
@@ -147,26 +147,27 @@ Do not use the visual proximity of players as authorization. The V1 rule is same
 
 ## 7. Durable transfer protocol
 
-The transfer coordinator is the sole owner of TransferId state. PlayerDataService remains the sole profile mutation owner.
+The transfer coordinator is the sole owner of TransferId state. PlayerDataService remains the sole profile mutation owner. Available copies are quantity stacks; transfer escrow reserves exact CosmeticId/quantity lines, not an unbounded list of purchased CopyIds.
 
 ### Pre-commit
-1. Persist a TransferRecord in Preparing with both users, immutable offer fingerprint, OfferRevision and exact outgoing CopyIds.
-2. Reserve each outgoing copy in its owner's profile as TransferEscrow using idempotent profile operations.
-3. If any reservation definitively fails before the commit decision, cancel and release every confirmed escrow exactly once.
-4. If a write is uncertain, query the same operation ID/TransferId; do not blindly repeat with a new identity.
+1. Persist a TransferRecord in Preparing with both users, immutable offer fingerprint, OfferRevision and exact outgoing CosmeticId/quantity lines.
+2. Reserve the outgoing quantities from each owner's AvailableCounts into TransferEscrow using idempotent per-profile operations.
+3. If any reservation definitively fails before commit decision, cancel and release every confirmed escrow quantity exactly once.
+4. If a write is uncertain, query the same operation ID/TransferId; do not retry with a new identity.
 
 ### Commit decision
-5. Only after both sides' outgoing copies are durably escrowed, advance the TransferRecord to CommitDecided using an atomic UpdateAsync transition.
+5. Only after both sides' outgoing quantities are durably escrowed, advance the TransferRecord to CommitDecided using an atomic UpdateAsync transition.
 6. CommitDecided is the one-way decision boundary. A crash after it must recover forward; do not return escrow to the original owner because a recipient delivery is delayed.
 
 ### Delivery and completion
-7. Deliver the outgoing copies to recipient inventories with an idempotent key derived from TransferId + CopyId.
-8. Mark the exact destination delivery confirmed.
-9. Remove/retire source escrow only after destination delivery is durably confirmed.
-10. Mark TransferRecord Completed only after all outgoing copies have exactly one durable destination and no active source ownership.
+7. Deliver outgoing quantities to recipient AvailableCounts using idempotent destination credits keyed by TransferId + recipient + offer-line/CosmeticId.
+8. Mark each destination credit confirmed in the TransferRecord.
+9. Remove/close source escrow only after destination quantity is durably confirmed.
+10. Mark TransferRecord Completed only after every offer line has exactly one destination credit and no active source escrow.
 11. Duplicate callbacks return the prior state. A timeout after CommitDecided triggers recovery of the same transfer, not rollback to both owners.
 
-The implementation must model cross-profile transfers as a recoverable saga; Roblox DataStore does not provide an atomic transaction spanning arbitrary keys. Never claim atomic two-profile behavior where only sequential writes exist.
+The implementation must model cross-profile transfers as a recoverable saga; Roblox DataStore does not provide an atomic transaction spanning arbitrary keys. Never claim atomic two-profile behavior where only sequential writes exist. Available unit tokens may be used for the small bounded set of equipped/reserved operations, but ordinary stack transfers use quantity deltas and idempotent TransferIds.
+
 
 ## 8. Clean UI system and visual states
 
