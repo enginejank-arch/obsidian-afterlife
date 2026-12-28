@@ -29,6 +29,7 @@ function ResourceService.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
 	assert(dependencies.Players ~= nil, "PlayersRequired")
 	assert(dependencies.InventoryService ~= nil, "InventoryServiceRequired")
+	assert(typeof(dependencies.ValidateCollector) == "function", "ValidateCollectorRequired")
 	assert(typeof(dependencies.MatchId) == "string" and dependencies.MatchId ~= "", "MatchIdRequired")
 	local self = setmetatable({}, ResourceService)
 	self._players = dependencies.Players

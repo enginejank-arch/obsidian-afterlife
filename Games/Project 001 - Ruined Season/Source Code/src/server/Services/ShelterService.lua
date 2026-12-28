@@ -20,6 +20,9 @@ function ShelterService.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
 	assert(dependencies.Players ~= nil, "PlayersRequired")
 	assert(dependencies.InventoryService ~= nil, "InventoryServiceRequired")
+	assert(typeof(dependencies.ValidatePlayer) == "function", "ValidatePlayerRequired")
+	assert(typeof(dependencies.ValidatePlacement) == "function", "ValidatePlacementRequired")
+	assert(typeof(dependencies.SpawnStructure) == "function", "SpawnStructureRequired")
 	assert(typeof(dependencies.MatchId) == "string" and dependencies.MatchId ~= "", "MatchIdRequired")
 	local self = setmetatable({}, ShelterService)
 	self._players = dependencies.Players
@@ -83,10 +86,8 @@ function ShelterService:CanPlace(player: any, buildableId: string, placementRequ
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
 		return false, "InvalidPlayer"
 	end
-	if self._validatePlayer ~= nil then
-		local ok, reason = self._validatePlayer(player, definition)
-		if not ok then return false, reason or "PlayerNotEligible" end
-	end
+	local eligible, eligibilityReason = self._validatePlayer(player, definition)
+	if not eligible then return false, eligibilityReason or "PlayerNotEligible" end
 	if self._validatePlacement == nil then return false, "PlacementValidatorUnavailable" end
 	local ok, validated, reason = self._validatePlacement(player, definition, placementRequest, self._context)
 	if not ok then return false, reason or "InvalidPlacement" end
@@ -253,7 +254,7 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
 		return "Rejected", nil, "InvalidPlayer"
 	end
-	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 96 then
+	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 89 then
 		return "Rejected", nil, "InvalidRequestId"
 	end
 	local repairKey = tostring(player.UserId) .. "|" .. structureId .. "|" .. requestId
