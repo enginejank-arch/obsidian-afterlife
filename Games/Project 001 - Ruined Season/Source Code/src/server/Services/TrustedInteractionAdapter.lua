@@ -84,15 +84,23 @@ function TrustedInteractionAdapter:Initialize(matchContext: any, mapContext: any
 	for interactionId, definition in pairs(manifest.Interactions) do
 		if not validToken(interactionId, MAX_TARGET_ID) or typeof(definition) ~= "table"
 			or typeof(definition.TargetStableId) ~= "string"
-			or typeof(definition.Instance) ~= "Instance"
-			or not definition.Instance:IsDescendantOf(mapContext.Model)
 			or typeof(definition.IntentType) ~= "string" then
 			return false, nil, "InvalidInteractionDefinition"
+		end
+		local interactionInstance = definition.Instance
+		if definition.IntentType == "Resource" then
+			if resourceService == nil or typeof(definition.ResourceNodeId) ~= "string" then
+				return false, nil, "ResourceInteractionDependencyMissing"
+			end
+			interactionInstance = resourceService:GetNodeInstance(definition.ResourceNodeId)
+		end
+		if typeof(interactionInstance) ~= "Instance" or not interactionInstance:IsDescendantOf(mapContext.Model) then
+			return false, nil, "InvalidInteractionInstance"
 		end
 		if registry[definition.TargetStableId] ~= nil then return false, nil, "DuplicateTargetStableId" end
 		registry[definition.TargetStableId] = {
 			InteractionId = interactionId, TargetStableId = definition.TargetStableId,
-			Instance = definition.Instance, IntentType = definition.IntentType,
+			Instance = interactionInstance, IntentType = definition.IntentType,
 			ObjectiveId = definition.ObjectiveId, ProgressAmount = definition.ProgressAmount,
 			ResourceNodeId = definition.ResourceNodeId, RecipeId = definition.RecipeId,
 			BuildableId = definition.BuildableId, AllowedPhases = copy(definition.AllowedPhases),

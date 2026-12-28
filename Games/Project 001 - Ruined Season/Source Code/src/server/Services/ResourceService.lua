@@ -106,6 +106,12 @@ function ResourceService:_snapshot(node: any)
 	}
 end
 
+function ResourceService:GetNodeInstance(nodeInstanceId: string)
+	local node = self._nodes[nodeInstanceId]
+	if node == nil or node.Instance.Parent == nil then return nil, "ResourceNodeNotFound" end
+	return node.Instance, nil
+end
+
 function ResourceService:GetNodeSnapshot(nodeInstanceId: string)
 	local node = self._nodes[nodeInstanceId]
 	if node == nil then return nil, "ResourceNodeNotFound" end
