@@ -118,3 +118,10 @@ The prior owner-pending statement is superseded by approved OD-020–OD-023 and 
 - Downed/revive is included in V1 and requires a server-authoritative lifecycle, with exact mechanics and balance still to be designed.
 
 OD-060 separately approves the two-player start floor and scale-up beyond it. The current source's 8–12 guard, one-threat/N-1 assignment and existing disconnect behavior remain implementation facts, not compliance evidence. The exact source/API phase tuples and runtime lifecycle remain to be reconciled and tested.
+
+
+## Match outcome and disconnect branch follow-on — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+The five-map PR #14 branch still has three issues requiring reconciliation: RewardRecoveryExhausted is published through PhaseChanged; reward delivery happens before Outcome/Results is committed; and DisconnectedUserIds is marked before Threat DisconnectPolicy succeeds. Draft PR #52 fixes the latter marker ordering on a separate admission-race branch and is not merged into PR #14/main. The result/reward/return path from PR #18/#19/#26 remains separately stacked; MatchService must commit one immutable result/plan through the canonical MatchResultsRepository before asynchronous per-player grant delivery.
