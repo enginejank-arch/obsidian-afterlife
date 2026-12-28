@@ -209,3 +209,10 @@ See [[2026-12-26 P0-D MatchPlace Exact Constructor Dependency and Readiness Reco
 ## Unified durable aggregate reconciliation — 26 December 2026
 
 See [[2026-12-26 P0-E Immutable Result Reward Plan and Per-Player Return Aggregate Reconciliation]] and [[../API Contracts/MatchResultsRepository - API Contract]]. The proposed V1 durable owner is one MatchResultsRepository aggregate per MatchId. MatchRecordRepository remains limited to initial Lobby-to-Match transfer. The separate RewardOutboxRepository is an alternative/future materialization only, not a second authoritative writer. Return transport remains a separate adapter/facade and owner-policy decision.
+
+
+## Match lifecycle causality and source-stack verification — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+The audit verifies that PR #14's five-map gameplay graph still uses legacy reward-before-result sequencing and does not compose the single MatchResultsRepository, MatchResultsService, ReturnToHubCoordinator or ShutdownCoordinator. PR #18/#19/#26/#27/#28 develop pieces in distinct draft stacks. The canonical V1 design remains one MatchResultsRepository aggregate per MatchId containing Result, RewardPlan, GrantDeliveryLedger and ReturnLedger. Return progression is per player and need not wait for all grants to be Applied after the plan and return obligations are durable.
