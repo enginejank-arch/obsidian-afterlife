@@ -1,0 +1,213 @@
+--!strict
+-- RUINED_SEASON | ResourceService
+-- Match-local resource nodes; InventoryService is the sole item owner.
+
+local ResourceService = {}
+ResourceService.__index = ResourceService
+
+local MAX_REQUEST_ID = 96
+
+local function isPositiveInteger(value: any): boolean
+	return typeof(value) == "number" and value == value
+		and value ~= math.huge and value ~= -math.huge
+		and value > 0 and value % 1 == 0
+end
+
+local function copy(value: any): any
+	if typeof(value) ~= "table" then return value end
+	local result = {}
+	for key, child in pairs(value) do result[key] = copy(child) end
+	return result
+end
+
+local function validId(value: any): boolean
+	return typeof(value) == "string" and #value > 0 and #value <= MAX_REQUEST_ID
+		and string.match(value, "^[%w_%-:%.]+$") ~= nil
+end
+
+function ResourceService.new(dependencies: any)
+	assert(typeof(dependencies) == "table", "DependenciesRequired")
+	assert(dependencies.Players ~= nil, "PlayersRequired")
+	assert(dependencies.InventoryService ~= nil, "InventoryServiceRequired")
+	assert(typeof(dependencies.MatchId) == "string" and dependencies.MatchId ~= "", "MatchIdRequired")
+	local self = setmetatable({}, ResourceService)
+	self._players = dependencies.Players
+	self._inventory = dependencies.InventoryService
+	self._matchId = dependencies.MatchId
+	self._validateCollector = dependencies.ValidateCollector
+	self._clock = dependencies.Clock or os.time
+	self._nodes = {}
+	self._requests = {}
+	self._initialized = false
+	self._destroyed = false
+	self.ResourceChanged = Instance.new("BindableEvent")
+	return self
+end
+
+function ResourceService:Initialize(matchContext: any, mapContext: any, definitions: any)
+	if self._destroyed then return false, nil, "ServiceUnavailable" end
+	if self._initialized then return false, nil, "AlreadyInitialized" end
+	if typeof(matchContext) ~= "table" or matchContext.MatchId ~= self._matchId
+		or typeof(matchContext.MapId) ~= "string" or typeof(matchContext.MapVersion) ~= "string"
+		or typeof(mapContext) ~= "table" or typeof(mapContext.Model) ~= "Instance"
+		or typeof(definitions) ~= "table" then
+		return false, nil, "InvalidResourceContext"
+	end
+	local nodes = {}
+	for _, definition in ipairs(definitions) do
+		if typeof(definition) ~= "table" or not validId(definition.NodeInstanceId)
+			or typeof(definition.ItemId) ~= "string" or not isPositiveInteger(definition.Quantity)
+			or typeof(definition.Instance) ~= "Instance"
+			or not definition.Instance:IsA("BasePart")
+			or not definition.Instance:IsDescendantOf(mapContext.Model)
+			or nodes[definition.NodeInstanceId] ~= nil then
+			return false, nil, "InvalidResourceNodeDefinition"
+		end
+		nodes[definition.NodeInstanceId] = {
+			NodeInstanceId = definition.NodeInstanceId, ItemId = definition.ItemId,
+			Quantity = definition.Quantity, Instance = definition.Instance,
+			RequiredTool = definition.RequiredTool, RespawnPolicy = definition.RespawnPolicy or "Never",
+			RespawnDelaySeconds = definition.RespawnDelaySeconds,
+			Generation = 1, Revision = 0, State = if definition.Enabled == false then "Disabled" else "Available",
+			DefinitionVersion = definition.DefinitionVersion or "1",
+		}
+	end
+	self._context = {
+		MatchId = self._matchId, MapId = matchContext.MapId, MapVersion = matchContext.MapVersion,
+		Model = mapContext.Model,
+	}
+	self._nodes = nodes
+	self._initialized = true
+	return true, self:GetReadiness(self._matchId), nil
+end
+
+function ResourceService:_snapshot(node: any)
+	return {
+		MatchId = self._matchId, MapId = self._context.MapId, MapVersion = self._context.MapVersion,
+		NodeInstanceId = node.NodeInstanceId, ItemId = node.ItemId, Quantity = node.Quantity,
+		State = node.State, Generation = node.Generation, Revision = node.Revision,
+		DefinitionVersion = node.DefinitionVersion,
+	}
+end
+
+function ResourceService:GetNodeSnapshot(nodeInstanceId: string)
+	local node = self._nodes[nodeInstanceId]
+	if node == nil then return nil, "ResourceNodeNotFound" end
+	return self:_snapshot(node), nil
+end
+
+function ResourceService:GetResourceSnapshot(regionId: string?)
+	local result = {}
+	for _, node in pairs(self._nodes) do
+		table.insert(result, self:_snapshot(node))
+	end
+	table.sort(result, function(a, b) return a.NodeInstanceId < b.NodeInstanceId end)
+	return result, nil
+end
+
+function ResourceService:CollectResource(player: any, nodeInstanceId: string, clientRequestId: string)
+	if not self._initialized or self._destroyed then return "Unavailable", nil, "ServiceUnavailable" end
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players
+		or not validId(nodeInstanceId) or not validId(clientRequestId) then
+		return "Rejected", nil, "InvalidCollectionRequest"
+	end
+	local requestKey = tostring(player.UserId) .. "|" .. clientRequestId
+	local previous = self._requests[requestKey]
+	if previous ~= nil then
+		if previous.NodeInstanceId ~= nodeInstanceId then return "Conflict", copy(previous), "RequestPayloadMismatch" end
+		return previous.Status, copy(previous), previous.Reason
+	end
+	local node = self._nodes[nodeInstanceId]
+	if node == nil then return "Rejected", nil, "ResourceNodeNotFound" end
+	if node.State ~= "Available" then return "Rejected", self:_snapshot(node), "ResourceNodeUnavailable" end
+	if self._validateCollector ~= nil then
+		local ok, reason = self._validateCollector(player, node)
+		if not ok then return "Rejected", self:_snapshot(node), reason or "CollectorNotEligible" end
+	end
+	local inventorySnapshot, inventoryReason = self._inventory:GetInventorySnapshot(player)
+	if inventorySnapshot == nil then return "Unavailable", nil, inventoryReason end
+
+	node.State = "Claimed"
+	node.Revision += 1
+	local generation = node.Generation
+	local operationId = self._matchId .. ":resource:" .. node.NodeInstanceId .. ":"
+		.. tostring(generation) .. ":" .. tostring(player.UserId)
+	local status, updatedInventory, result = self._inventory:ApplyInventoryTransaction(
+		player, operationId, inventorySnapshot.Revision, {},
+		{ { ItemId = node.ItemId, Quantity = node.Quantity, Metadata = {} } },
+		"ResourceService", { ResourceNodeId = node.NodeInstanceId, CollectionGeneration = generation }
+	)
+	local record = {
+		MatchId = self._matchId, UserId = player.UserId, ClientRequestId = clientRequestId,
+		CollectionOperationId = operationId, NodeInstanceId = node.NodeInstanceId,
+		CollectionGeneration = generation, Status = status,
+		InventoryRevision = if updatedInventory then updatedInventory.Revision else nil,
+		Reason = if status == "Succeeded" or status == "AlreadyApplied" then nil else result,
+		CreatedAt = self._clock(),
+	}
+	self._requests[requestKey] = record
+	if status == "Succeeded" or status == "AlreadyApplied" then
+		node.State = "Depleted"
+		node.Revision += 1
+		self.ResourceChanged:Fire("ResourceCollected", {
+			MatchId = self._matchId, MapId = self._context.MapId, MapVersion = self._context.MapVersion,
+			NodeInstanceId = node.NodeInstanceId, PlayerUserId = player.UserId,
+			ItemId = node.ItemId, Quantity = node.Quantity, NodeRevision = node.Revision,
+			OperationId = operationId, CollectionGeneration = generation,
+		})
+	elseif status == "Rejected" then
+		node.State = "Available"
+		node.Revision += 1
+	elseif status == "Conflict" or status == "Pending" or status == "Unavailable" then
+		node.State = "Claimed"
+	end
+	self.ResourceChanged:Fire("CollectionUpdated", self:_snapshot(node), copy(record))
+	return status, copy(record), record.Reason
+end
+
+function ResourceService:GetCollectionStatus(matchId: string, userId: number, collectionOperationId: string)
+	if matchId ~= self._matchId or not isPositiveInteger(userId) or typeof(collectionOperationId) ~= "string" then
+		return "Rejected", nil, "InvalidCollectionIdentity"
+	end
+	for _, record in pairs(self._requests) do
+		if record.UserId == userId and record.CollectionOperationId == collectionOperationId then
+			return record.Status, copy(record), record.Reason
+		end
+	end
+	return "Rejected", nil, "OperationNotFound"
+end
+
+function ResourceService:ApplyPhaseModifier(matchId: string, phase: string, configRevision: number)
+	if matchId ~= self._matchId then return false, "MatchIdMismatch" end
+	-- Resource timing is data-driven; this service does not invent phase multipliers.
+	return true, nil
+end
+
+function ResourceService:GetReadiness(matchId: string)
+	if not self._initialized or self._destroyed or matchId ~= self._matchId then
+		return { Ready = false, Reason = "NotInitialized" }
+	end
+	local count = 0
+	for _ in pairs(self._nodes) do count += 1 end
+	return { Ready = true, MatchId = self._matchId, MapId = self._context.MapId, NodeCount = count }
+end
+
+function ResourceService:DestroyMatch(matchId: string, reason: string)
+	if matchId ~= self._matchId then return false, "MatchIdMismatch" end
+	for _, node in pairs(self._nodes) do
+		if node.State ~= "Depleted" then node.State = "Disabled" node.Revision += 1 end
+	end
+	self._initialized = false
+	return true, nil
+end
+
+function ResourceService:Destroy()
+	if self._destroyed then return true end
+	self._destroyed = true
+	table.clear(self._nodes)
+	table.clear(self._requests)
+	self.ResourceChanged:Destroy()
+	return true
+end
+
+return ResourceService

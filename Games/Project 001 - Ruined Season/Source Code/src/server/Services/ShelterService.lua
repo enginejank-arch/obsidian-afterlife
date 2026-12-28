@@ -1,0 +1,291 @@
+--!strict
+-- RUINED_SEASON | ShelterService
+-- Match-local structure ownership. Geometry and world creation are injected adapters.
+
+local ShelterService = {}
+ShelterService.__index = ShelterService
+
+local function finite(value: any): boolean
+	return typeof(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+local function copy(value: any): any
+	if typeof(value) ~= "table" then return value end
+	local result = {}
+	for key, child in pairs(value) do result[key] = copy(child) end
+	return result
+end
+
+function ShelterService.new(dependencies: any)
+	assert(typeof(dependencies) == "table", "DependenciesRequired")
+	assert(dependencies.Players ~= nil, "PlayersRequired")
+	assert(dependencies.InventoryService ~= nil, "InventoryServiceRequired")
+	assert(typeof(dependencies.MatchId) == "string" and dependencies.MatchId ~= "", "MatchIdRequired")
+	local self = setmetatable({}, ShelterService)
+	self._players = dependencies.Players
+	self._inventory = dependencies.InventoryService
+	self._crafting = dependencies.CraftingService
+	self._matchId = dependencies.MatchId
+	self._validatePlayer = dependencies.ValidatePlayer
+	self._validatePlacement = dependencies.ValidatePlacement
+	self._spawnStructure = dependencies.SpawnStructure
+	self._clock = dependencies.Clock or os.time
+	self._definitions = {}
+	self._structures = {}
+	self._reservations = {}
+	self._requests = {}
+	self._initialized = false
+	self._destroyed = false
+	self.StructureChanged = Instance.new("BindableEvent")
+	return self
+end
+
+function ShelterService:Initialize(matchContext: any, mapContext: any, definitions: any)
+	if self._destroyed then return false, nil, "ServiceUnavailable" end
+	if self._initialized then return false, nil, "AlreadyInitialized" end
+	if typeof(matchContext) ~= "table" or matchContext.MatchId ~= self._matchId
+		or typeof(matchContext.MapId) ~= "string" or typeof(matchContext.MapVersion) ~= "string"
+		or typeof(mapContext) ~= "table" or typeof(mapContext.Model) ~= "Instance"
+		or typeof(definitions) ~= "table" then
+		return false, nil, "InvalidShelterContext"
+	end
+	for buildableId, definition in pairs(definitions) do
+		if typeof(buildableId) ~= "string" or typeof(definition) ~= "table"
+			or definition.BuildableId ~= buildableId
+			or typeof(definition.RequiredRecipeId) ~= "string"
+			or not finite(definition.MaximumHealth) or definition.MaximumHealth <= 0 then
+			return false, nil, "InvalidBuildableDefinition"
+		end
+		self._definitions[buildableId] = copy(definition)
+	end
+	self._context = { MatchId = self._matchId, MapId = matchContext.MapId, MapVersion = matchContext.MapVersion, Model = mapContext.Model }
+	self._initialized = true
+	return true, self:GetReadiness(self._matchId), nil
+end
+
+function ShelterService:_snapshot(structure: any)
+	return {
+		MatchId = self._matchId, StructureId = structure.StructureId,
+		BuildableId = structure.BuildableId, DefinitionVersion = structure.DefinitionVersion,
+		OwnerUserId = structure.OwnerUserId, RegionId = structure.RegionId,
+		Transform = structure.Transform, Health = structure.Health,
+		MaximumHealth = structure.MaximumHealth, State = structure.State,
+		Revision = structure.Revision, CreatedAt = structure.CreatedAt,
+	}
+end
+
+function ShelterService:CanPlace(player: any, buildableId: string, placementRequest: any)
+	if not self._initialized or self._destroyed then return false, "ServiceUnavailable" end
+	local definition = self._definitions[buildableId]
+	if definition == nil then return false, "BuildableNotFound" end
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
+		return false, "InvalidPlayer"
+	end
+	if self._validatePlayer ~= nil then
+		local ok, reason = self._validatePlayer(player, definition)
+		if not ok then return false, reason or "PlayerNotEligible" end
+	end
+	if self._validatePlacement == nil then return false, "PlacementValidatorUnavailable" end
+	local ok, validated, reason = self._validatePlacement(player, definition, placementRequest, self._context)
+	if not ok then return false, reason or "InvalidPlacement" end
+	return true, copy(validated), nil
+end
+
+function ShelterService:ReservePlacement(player: any, buildableId: string, placementRequest: any, requestId: string)
+	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 96 then
+		return "Rejected", nil, "InvalidRequestId"
+	end
+	local requestKey = tostring(player.UserId) .. "|" .. requestId
+	local prior = self._requests[requestKey]
+	if prior ~= nil then
+		if prior.BuildableId ~= buildableId then return "Conflict", copy(prior), "RequestPayloadMismatch" end
+		return prior.Status, copy(prior), prior.Reason
+	end
+	local allowed, validated, reason = self:CanPlace(player, buildableId, placementRequest)
+	if not allowed then return "Rejected", nil, reason end
+	local reservationId = self._matchId .. ":placement:" .. tostring(player.UserId) .. ":" .. requestId
+	local reservation = {
+		ReservationId = reservationId, RequestId = requestId, BuildableId = buildableId,
+		OwnerUserId = player.UserId, Placement = validated, State = "Reserved",
+		CreatedAt = self._clock(), Revision = 1,
+	}
+	self._reservations[reservationId] = reservation
+	local record = { BuildableId = buildableId, Status = "Succeeded", ReservationId = reservationId, State = "Reserved" }
+	self._requests[requestKey] = record
+	self.StructureChanged:Fire("PlacementReserved", copy(reservation))
+	return "Succeeded", copy(reservation), nil
+end
+
+function ShelterService:CommitPlacement(player: any, reservationId: string, craftRequestId: string)
+	local reservation = self._reservations[reservationId]
+	if reservation == nil then return "Rejected", nil, "ReservationNotFound" end
+	if reservation.OwnerUserId ~= player.UserId then return "Rejected", nil, "ReservationOwnerMismatch" end
+	if reservation.State == "Committed" then
+		local structure = self._structures[reservation.StructureId]
+		return "AlreadyApplied", if structure then self:_snapshot(structure) else nil, nil
+	end
+	if reservation.State ~= "Reserved" then return "Conflict", nil, "ReservationNotActive" end
+	local definition = self._definitions[reservation.BuildableId]
+	if self._crafting == nil then return "Unavailable", nil, "CraftingServiceUnavailable" end
+	local craftStatus, craftRecord, craftReason = self._crafting:BeginCraft(
+		player, definition.RequiredRecipeId, reservation.Placement.StationContext, craftRequestId
+	)
+	if craftStatus ~= "Succeeded" and craftStatus ~= "AlreadyApplied" then
+		reservation.State = if craftStatus == "Pending" or craftStatus == "Unavailable" then "PendingReconciliation" else "Rejected"
+		return craftStatus, copy(reservation), craftReason
+	end
+	-- The craft recipe must output exactly one server-defined buildable token.
+	-- Shelter consumes that token before spawning; it never edits inventory internals.
+	local snapshot, snapshotReason = self._inventory:GetInventorySnapshot(player)
+	if snapshot == nil then reservation.State = "PendingReconciliation" return "Unavailable", copy(reservation), snapshotReason end
+	local tokenItemId = definition.BuildableTokenItemId
+	if typeof(tokenItemId) ~= "string" then return "Rejected", copy(reservation), "BuildableTokenNotConfigured" end
+	local operationId = self._matchId .. ":shelter-token:" .. reservation.ReservationId
+	local consumeStatus, newSnapshot, consumeResult = self._inventory:ApplyInventoryTransaction(
+		player, operationId, snapshot.Revision,
+		{ { ItemId = tokenItemId, Quantity = 1, Metadata = {} } }, {},
+		"ShelterService", { StructureRequestId = reservation.RequestId, CraftOperationId = craftRecord.OperationId }
+	)
+	if consumeStatus ~= "Succeeded" and consumeStatus ~= "AlreadyApplied" then
+		reservation.State = if consumeStatus == "Pending" or consumeStatus == "Unavailable" then "PendingReconciliation" else "Reserved"
+		return consumeStatus, copy(reservation), consumeResult
+	end
+	if self._spawnStructure == nil then
+		reservation.State = "CompensationRequired"
+		return "Pending", copy(reservation), "StructureSpawnerUnavailable"
+	end
+	local structureId = self._matchId .. ":structure:" .. reservation.ReservationId
+	local ok, instanceOrReason = pcall(self._spawnStructure, definition, reservation.Placement, structureId, self._context)
+	if not ok or instanceOrReason == nil then
+		reservation.State = "CompensationRequired"
+		reservation.ConsumedOperationId = operationId
+		return "Pending", copy(reservation), "StructureSpawnOutcomeUncertain"
+	end
+	local structure = {
+		StructureId = structureId, BuildableId = reservation.BuildableId,
+		DefinitionVersion = definition.DefinitionVersion or "1",
+		OwnerUserId = player.UserId, RegionId = reservation.Placement.RegionId,
+		Transform = reservation.Placement.Transform, Health = definition.MaximumHealth,
+		MaximumHealth = definition.MaximumHealth, State = "Active", Revision = 1,
+		CreatedAt = self._clock(), Instance = instanceOrReason,
+	}
+	self._structures[structureId] = structure
+	reservation.State = "Committed"
+	reservation.StructureId = structureId
+	self.StructureChanged:Fire("PlacementCommitted", self:_snapshot(structure))
+	return "Succeeded", self:_snapshot(structure), nil
+end
+
+function ShelterService:CancelPlacement(player: any, reservationId: string, reason: string)
+	local reservation = self._reservations[reservationId]
+	if reservation == nil then return true, nil end
+	if reservation.OwnerUserId ~= player.UserId then return false, "ReservationOwnerMismatch" end
+	if reservation.State ~= "Reserved" then return false, "ReservationNotCancellable" end
+	reservation.State = "Cancelled"
+	reservation.Reason = reason
+	reservation.Revision += 1
+	return true, nil
+end
+
+function ShelterService:GetPlacementStatus(matchId: string, userId: number, requestId: string)
+	if matchId ~= self._matchId then return "Rejected", nil, "MatchIdMismatch" end
+	local record = self._requests[tostring(userId) .. "|" .. requestId]
+	if record == nil then return "Rejected", nil, "OperationNotFound" end
+	return record.Status, copy(record), nil
+end
+
+function ShelterService:ApplyDamage(structureId: string, effectId: string, amount: number, damageType: string, sourceService: string)
+	if not self._initialized or self._destroyed then return "Unavailable", nil, "ServiceUnavailable" end
+	if typeof(effectId) ~= "string" or #effectId == 0 or not finite(amount) or amount <= 0 then
+		return "Rejected", nil, "InvalidDamage"
+	end
+	local structure = self._structures[structureId]
+	if structure == nil then return "Rejected", nil, "StructureNotFound" end
+	local allowedSources = self._context.RegisteredDamageSources
+	if typeof(allowedSources) ~= "table" or allowedSources[sourceService] ~= true then
+		return "Rejected", self:_snapshot(structure), "DamageSourceNotAuthorized"
+	end
+	structure.Health = math.max(0, structure.Health - amount)
+	structure.Revision += 1
+	if structure.Health <= 0 then structure.State = "Destroyed"
+	elseif structure.Health < structure.MaximumHealth then structure.State = "Damaged" end
+	self.StructureChanged:Fire("StructureDamaged", self:_snapshot(structure), effectId, damageType)
+	return "Succeeded", self:_snapshot(structure), nil
+end
+
+function ShelterService:RepairStructure(player: any, structureId: string, requestId: string)
+	local structure = self._structures[structureId]
+	if structure == nil then return "Rejected", nil, "StructureNotFound" end
+	if structure.State == "Destroyed" or structure.Health >= structure.MaximumHealth then
+		return "Rejected", self:_snapshot(structure), "StructureNotRepairable"
+	end
+	local definition = self._definitions[structure.BuildableId]
+	if self._crafting == nil or typeof(definition.RepairRecipeId) ~= "string" then
+		return "Unavailable", self:_snapshot(structure), "RepairRecipeUnavailable"
+	end
+	local status, record, reason = self._crafting:BeginCraft(player, definition.RepairRecipeId, nil, requestId)
+	if status ~= "Succeeded" and status ~= "AlreadyApplied" then return status, self:_snapshot(structure), reason end
+	structure.Health = structure.MaximumHealth
+	structure.State = "Active"
+	structure.Revision += 1
+	self.StructureChanged:Fire("StructureRepaired", self:_snapshot(structure), record.OperationId)
+	return "Succeeded", self:_snapshot(structure), nil
+end
+
+function ShelterService:GetStructureSnapshot(structureId: string)
+	local structure = self._structures[structureId]
+	if structure == nil then return nil, "StructureNotFound" end
+	return self:_snapshot(structure), nil
+end
+
+function ShelterService:GetStructuresInRegion(regionId: string)
+	local result = {}
+	for _, structure in pairs(self._structures) do
+		if structure.RegionId == regionId then table.insert(result, self:_snapshot(structure)) end
+	end
+	return result, nil
+end
+
+function ShelterService:GetProtectionSnapshot(context: any)
+	local structures = {}
+	for _, structure in pairs(self._structures) do
+		if structure.State == "Active" or structure.State == "Damaged" then
+			table.insert(structures, self:_snapshot(structure))
+		end
+	end
+	return { MatchId = self._matchId, Context = copy(context), Structures = structures }, nil
+end
+
+function ShelterService:GetReadiness(matchId: string)
+	if not self._initialized or self._destroyed or matchId ~= self._matchId then
+		return { Ready = false, Reason = "NotInitialized" }
+	end
+	return { Ready = true, MatchId = self._matchId, BuildableCount = (function()
+		local count = 0
+		for _ in pairs(self._definitions) do count += 1 end
+		return count
+	end)() }
+end
+
+function ShelterService:DestroyMatch(matchId: string, reason: string)
+	if matchId ~= self._matchId then return false, "MatchIdMismatch" end
+	for _, structure in pairs(self._structures) do
+		if structure.Instance ~= nil and structure.Instance.Parent ~= nil then structure.Instance:Destroy() end
+		structure.State = "Removing"
+	end
+	table.clear(self._structures)
+	table.clear(self._reservations)
+	self._initialized = false
+	return true, nil
+end
+
+function ShelterService:Destroy()
+	if self._destroyed then return true end
+	self._destroyed = true
+	table.clear(self._definitions)
+	table.clear(self._requests)
+	self.StructureChanged:Destroy()
+	return true
+end
+
+return ShelterService
