@@ -112,7 +112,7 @@ local function indexGroups(groups: any, expectedMapId: string, expectedReservati
 			or (group.GroupKind == "Party" and (expectedSize < 2 or expectedSize > 3)) then
 			return nil, "InvalidPartySize"
 		end
-		local localUsers = {}
+		local localUsers, localJoinOrders = {}, {}
 		for _, userId in ipairs(group.UserIds) do
 			if not integer(userId) or userId <= 0 then return nil, "InvalidUserId" end
 			if localUsers[userId] or userToGroup[userId] ~= nil then return nil, "DuplicateUserId" end
@@ -126,10 +126,11 @@ local function indexGroups(groups: any, expectedMapId: string, expectedReservati
 				or not integer(member.JoinOrder) or member.JoinOrder < 1
 				or not integer(member.JoinedAt) or member.JoinedAt <= 0
 				or member.Ready ~= true or not localUsers[member.UserId]
-				or memberUsers[member.UserId] then
+				or memberUsers[member.UserId] or localJoinOrders[member.JoinOrder] then
 				return nil, "InvalidGroupMembers"
 			end
 			memberUsers[member.UserId] = true
+			localJoinOrders[member.JoinOrder] = true
 		end
 	end
 	table.sort(roster)
@@ -252,15 +253,21 @@ function CompositeMatchTransfer.Validate(record: any, expectedMatchId: string?, 
 	local playerCount = 0
 	for _ in pairs(record.Players) do playerCount += 1 end
 	if playerCount ~= #roster then return false, "RosterMismatch" end
+	local memberByUserId = {}
+	for _, group in ipairs(record.Groups) do
+		for _, member in ipairs(group.Members) do memberByUserId[member.UserId] = member end
+	end
 	for index, userId in ipairs(roster) do
 		local entry = record.Roster[index]
 		local player = record.Players[tostring(userId)]
+		local sourceMember = memberByUserId[userId]
 		if record.RosterUserIds[index] ~= userId
 			or typeof(entry) ~= "table" or entry.UserId ~= userId
 			or entry.GroupId ~= indexed.UserToGroup[userId]
 			or entry.GroupKind ~= indexed.GroupById[entry.GroupId].GroupKind
 			or entry.GroupGeneration ~= indexed.GroupById[entry.GroupId].GroupGeneration
 			or entry.RoleEligibility ~= indexed.GroupById[entry.GroupId].RoleEligibility
+			or sourceMember == nil or entry.JoinOrder ~= sourceMember.JoinOrder or entry.JoinedAt ~= sourceMember.JoinedAt
 			or not integer(entry.JoinOrder) or entry.JoinOrder < 1
 			or not integer(entry.JoinedAt) or entry.JoinedAt <= 0
 			or typeof(player) ~= "table" or player.UserId ~= userId
@@ -276,6 +283,8 @@ function CompositeMatchTransfer.Validate(record: any, expectedMatchId: string?, 
 	end
 	for _, group in ipairs(record.Groups) do
 		if not GROUP_STATES[group.State] then return false, "InvalidGroupState" end
+		if group.State == "Pending" and group.LaunchAttemptId ~= nil then return false, "InvalidGroupAttempt" end
+		if group.State ~= "Pending" and not textValue(group.LaunchAttemptId, 128) then return false, "InvalidGroupAttempt" end
 	end
 	return true, nil
 end
