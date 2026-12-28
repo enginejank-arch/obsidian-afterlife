@@ -757,3 +757,18 @@ The eleven Survivor spawn markers in each map are now oriented toward the region
 Each marker stores `FacingObjectiveId`, `FacingRegionId`, and `SpawnFacingStatus=PrototypeFacing`; the validator checks those values and the spawn's horizontal LookVector dot product against the target region center (minimum 0.98). This proves only deterministic orientation metadata and source math, not visibility, safe arrival, concealment or counterplay.
 
 All maps remain prototype-only; sightline review, solo critical-path tests and 11-Survivor multiplayer evidence remain outstanding.
+
+
+## Implementation wave 13 — 56-cell opening-region placement grid
+
+**Date:** 2026-12-28  
+**Source branch:** `agent3/five-map-production-content`  
+**Status:** Source capacity correction implemented; Studio generation still required.
+
+A deterministic capacity calculation found the earlier 72-point perimeter ring could hold at most 16 semantic markers under the 10-stud minimum center separation. That leaves no capacity margin for two opening regions whose authored marker sets already total 16 before geometry filtering:
+- Forgotten Valley residential opening: 11 Survivor starts, one rescue interaction, three resource candidates and one shelter marker.
+- Cinderline Ridge ranger-station opening: 11 Survivor starts, four resource candidates and one shelter marker.
+
+The allocator now caches bounds-clear candidates from a fixed 8×7 grid (56 positions) across each 78×68-stud region floor. X offsets are `-35,-25,-15,-5,5,15,25,35`; Z offsets are `-30,-20,-10,0,10,20,30`. Each 8×6×8-stud query volume remains inside the floor footprint; grid centers are at least 10 studs apart. The allocator still selects the candidate with greatest clearance from reserved markers and fails closed if no free position remains.
+
+**Static geometry arithmetic:** 56 grid centers, minimum separation 10 studs, query half-extents 4 studs, maximum X query extent 39 studs inside the 39-stud floor half-width, maximum Z query extent 34 studs inside the 34-stud floor half-depth. Actual map geometry may reject candidates; this was not run in Studio.
