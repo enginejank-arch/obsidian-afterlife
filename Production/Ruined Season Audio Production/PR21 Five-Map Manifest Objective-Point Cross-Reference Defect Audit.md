@@ -233,3 +233,33 @@ Internal:
 - [[Threat Runtime Audio Integration and Ability Profile Audit]]
 
 **Boundary:** This is a source-level draft branch review. The PR was not edited, no PR comments or review request were submitted, no manifest was changed in the game repository, and no Studio/compiler tests were executed.
+
+
+## 3.6 Compiler integration gap — the point graph is not in the compiled contract
+
+A second, separate gap means fixing the YAML alone is not enough.
+
+The inspected PR #40 source branch's MapManifestCatalog.lua is explicitly a code projection of design-only manifests. Its map definitions contain Regions, RequiredObjectives, OptionalObjectives, ThreatAbilities, HazardZones, Resources and ShelterZones. The inspected projection does not include the PR #21 YAML's Interactions or ObjectivePoints arrays.
+
+The same branch's MapManifestCompiler.lua compiles Regions, Objectives, HazardZones, Resources, ShelterZones, ThreatAbilities, ProtectedVolumes, SurvivorSpawnCandidates and extraction marker identifiers. Its compiled result has Objectives but no ObjectivePoints, InteractionDefinitions or an objective-point-to-region crosswalk.
+
+Consequences:
+- PR #21 YAML contains point/interaction relationships that are not represented in the PR #40 runtime code projection.
+- The production compiler cannot validate data that is absent from its input schema.
+- PR #21's static assertions over YAML/generator do not prove PR #35/40 compiler parity.
+- Even after the ObjectivePoint rows are corrected, runtime code can still load an independent catalog projection that lacks the relationships.
+- A prompt may be placed and carry a copied ObjectiveId, but no compiled-manifest guarantee currently proves it matches a canonical interaction definition and its objective region.
+
+**Required architectural correction:**
+1. Establish one canonical, versioned manifest source and one documented projection pipeline. If YAML remains the authoring source, the generator/importer must deterministically project the YAML into the runtime MapManifestCatalog without lossy field omission.
+2. Add structured Interactions and ObjectivePoints to the typed manifest schema and immutable compiled output. Include PointId, InteractionId, ObjectiveId, RegionId, world marker reference, action type, phase/role policy reference and server-owned progress/requirements profile reference. Do not trust client-supplied progress.
+3. Compile/validate one-to-one links between each ObjectivePoint and its InteractionDefinition; require the InteractionDefinition's ObjectiveId to equal the point ObjectiveId.
+4. Validate each point's RegionId against the canonical ObjectiveRegionId for that objective and validate that the region exists in the same manifest.
+5. Require optional objective point definitions to resolve to optional nodes and prevent optional points from changing required graph dependencies.
+6. Keep final extraction readiness separate from individual escape markers and validate the extraction marker region against the map's canonical extraction approach.
+7. Include a deterministic compiled crosswalk/hash in the MatchContext so every runtime adapter and audio event resolves the exact same MapVersion/ObjectiveGraphVersion.
+8. Add tests proving a wrong ObjectiveId, wrong RegionId, missing interaction, duplicate point, optional/required mismatch or extraction-region mismatch makes compilation fail closed.
+
+**Audio dependency:** The audio adapter must consume the committed ObjectiveService outcome for the exact compiled ObjectiveId, and the source marker/interaction should be traceable to that same compiled record. Never infer the ObjectiveId from marker name, display text or local prompt. A wrong point mapping must block map readiness; do not compensate with marker-specific sound code.
+
+This compiler schema omission was verified by static source inspection of the PR #40 head. It is a cross-branch integration gap, not proof that PR #21 or PR #35 source has been merged or runtime-executed.
