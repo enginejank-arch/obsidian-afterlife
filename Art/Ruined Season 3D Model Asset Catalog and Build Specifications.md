@@ -297,3 +297,21 @@ For Model trees, AssetService:CreatePlatformContentAsync publishes nested Editab
 The AI default triangle count, segmentation or procedural generator does not satisfy production collision, device-budget, map-readiness or owner-approval gates.
 
 Sources: [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12; [Assistant for Studio](https://create.roblox.com/docs/assistant/guide); [AssetService](https://create.roblox.com/docs/reference/engine/classes/AssetService).
+
+## Studio avatar and material generation tools — additional classification
+
+Studio MCP currently exposes:
+- generate_avatar: generates a rigged, animatable R15 body/head/clothing candidate.
+- generate_material: generates a MaterialVariant and returns its base material and variant name.
+- generate_procedural_model: constructs models from primitive parts with configurable attributes/parameters.
+- generate_mesh: generates a textured mesh candidate.
+
+For AFTERLIFE:
+- A generated avatar is not automatically the canonical Survivor or embodied Threat rig. Verify the exact skeleton, body proportions, part names, joints, attachments, scaling, animation behavior, collision proxy and block-proportioned art direction before integration.
+- Do not treat an R15 avatar generation as an avatar Marketplace asset, a clothing bundle, a published asset ID or a complete runtime character package without verifying the specific output.
+- Tempest and Wildfire remain environmental Threats; never generate a humanoid avatar to represent them.
+- A generated MaterialVariant is not a Roblox uploaded asset ID by itself. Record the base material, MaterialVariant name/instance, properties, source, usage and runtime place reference. Verify appearance on representative map materials and low-end device settings.
+- A ProceduralModel is an editable parameterized model, not an automatically approved map asset. Preserve its generator/module, parameter schema, GeneratedFolder location and output revision separately.
+- Studio AI generation operates at edit-time. Do not treat material creation, model insertion or an Assistant property change as runtime gameplay behavior.
+
+Use the generation provenance fields in [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §10 and the controlled single-proof workflow in [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12.
