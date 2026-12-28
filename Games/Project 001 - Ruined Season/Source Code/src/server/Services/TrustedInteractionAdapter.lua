@@ -157,6 +157,10 @@ function TrustedInteractionAdapter:HandleInteraction(player: any, requestEnvelop
 		TargetStableId = requestEnvelope.TargetStableId,
 		IntentType = requestEnvelope.IntentType,
 		Placement = requestEnvelope.Placement,
+		ReservationId = requestEnvelope.ReservationId,
+		CraftRequestId = requestEnvelope.CraftRequestId,
+		StructureId = requestEnvelope.StructureId,
+		RepairRequestId = requestEnvelope.RepairRequestId,
 	})
 	if fingerprint == nil then return "Rejected", nil, "InvalidInteractionOptions" end
 	local previous = self._operations[key]
@@ -204,10 +208,27 @@ function TrustedInteractionAdapter:HandleInteraction(player: any, requestEnvelop
 		local resource = self._services.Resource
 		if resource == nil then return "Unavailable", nil, "ResourceServiceUnavailable" end
 		status, result, reason = resource:CollectResource(player, definition.ResourceNodeId, requestEnvelope.RequestId)
-	elseif definition.IntentType == "Craft" then
+	elseif definition.IntentType == "Craft" or definition.IntentType == "CraftBegin" then
 		local crafting = self._services.Crafting
 		if crafting == nil then return "Unavailable", nil, "CraftingServiceUnavailable" end
 		status, result, reason = crafting:BeginCraft(player, definition.RecipeId, definition.StationContext, requestEnvelope.RequestId)
+	elseif definition.IntentType == "CraftCommit" then
+		local crafting = self._services.Crafting
+		if crafting == nil then return "Unavailable", nil, "CraftingServiceUnavailable" end
+		if not validToken(requestEnvelope.CraftRequestId, MAX_REQUEST_ID) then return "Rejected", nil, "InvalidCraftRequestId" end
+		status, result, reason = crafting:CommitCraft(player, requestEnvelope.CraftRequestId)
+	elseif definition.IntentType == "ShelterCommit" then
+		local shelter = self._services.Shelter
+		if shelter == nil then return "Unavailable", nil, "ShelterServiceUnavailable" end
+		if not validToken(requestEnvelope.ReservationId, MAX_REQUEST_ID) then return "Rejected", nil, "InvalidReservationId" end
+		status, result, reason = shelter:CommitPlacement(player, requestEnvelope.ReservationId)
+	elseif definition.IntentType == "ShelterRepair" then
+		local shelter = self._services.Shelter
+		if shelter == nil then return "Unavailable", nil, "ShelterServiceUnavailable" end
+		if not validToken(requestEnvelope.StructureId, MAX_TARGET_ID) or not validToken(requestEnvelope.RepairRequestId, MAX_REQUEST_ID) then
+			return "Rejected", nil, "InvalidRepairRequest"
+		end
+		status, result, reason = shelter:RepairStructure(player, requestEnvelope.StructureId, requestEnvelope.RepairRequestId)
 	elseif definition.IntentType == "ShelterPlace" then
 		local shelter = self._services.Shelter
 		if shelter == nil then return "Unavailable", nil, "ShelterServiceUnavailable" end
