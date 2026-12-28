@@ -147,3 +147,75 @@ This implementation branch intentionally follows the canonical owner register: p
 - [ ] Published test-universe multi-server and partial-arrival tests completed.
 
 No test, Studio, multi-server or live matchmaking success is claimed by this note.
+
+
+## 2026-12-28 platform API refresh and queue-worker stack update
+
+**Refresh basis:** official Roblox Creator Hub reference pages re-checked on 2026-12-28. This section supplements the dated source/architecture observations above; it does not change OD-060–OD-069 or approve new policy.
+
+### Reserved-server routing
+
+The current [TeleportOptions API](https://create.roblox.com/docs/reference/engine/classes/TeleportOptions) confirms:
+- `ReservedServerId` accepts a developer-supplied identifier; a GUID may be generated server-side with `HttpService:GenerateGUID(false)`.
+- The first teleport using a new ID creates the reserved server; reusing the same ID routes later teleports to that same reserved server.
+- `ReservedServerId` is mutually exclusive with other server-routing fields, including `VipServerId`, `ReservedServerAccessCode`, `ShouldReserveServer` and `ServerInstanceId`.
+- The old `ReservedServerAccessCode` and `ShouldReserveServer` fields are deprecated.
+
+The [TeleportService API](https://create.roblox.com/docs/reference/engine/classes/TeleportService) confirms `TeleportAsync` is server-only, supports up to 50 players per call, and `TeleportInitFailed` fires once per player when a group teleport fails to start. The event supplies retry TeleportOptions; a retry must still be correlated to the exact durable player attempt and current match/group state. The [Teleport between places guide](https://create.roblox.com/docs/projects/teleport) explains that TeleportData is not a substitute for authoritative server state.
+
+**Architecture consequence:** PR #121's additive `M_<MatchId>` record and one persisted `ReservedServerId` reused by multiple source-group teleports are aligned with the current API. The durable record, not TeleportData or the messaging event, must determine roster, map, group, source and attempt authorization.
+
+### MessagingService reliability
+
+The current [MessagingService API](https://create.roblox.com/docs/reference/engine/classes/MessagingService) states delivery is best-effort and not guaranteed; typical delivery is around 1–2 seconds. The current documented limits include a 1 KiB message size, topic names of 1–80 characters, per-server publish budgets, per-topic receive budgets and per-server subscription limits.
+
+**Architecture consequence:** Q_GLOBAL and its reservation/dispatch outboxes must remain authoritative. MessagingService can wake or route work but cannot be the only record of a lock, unlock or dispatch obligation. Polling/reconciliation after missed messages is required. Keep payloads small and avoid unbounded per-player subscriptions.
+
+### DataStore UpdateAsync semantics
+
+The current [GlobalDataStore API](https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore) confirms `UpdateAsync` re-reads current state and may invoke the transform callback again when concurrent updates occur. The callback cannot yield; returning nil cancels the write. `UpdateAsync` consumes both read and write budget, unlike `SetAsync`.
+
+**Architecture consequence:** queue/transfer repository transforms must be deterministic, side-effect-free and non-yielding. Generate operation IDs and external side effects outside the callback, persist idempotency identity in the record, and reconcile unknown writes by reading durable state before replay. The one-key Q_GLOBAL ledger is a serializing boundary for that key, not a cross-key transaction; throughput and request-budget behavior still require staging load tests.
+
+### Current implementation stack status
+
+The canonical vault's live draft PR stack is now:
+`#102 → #109 → #115 → #118 → #119 → #121 → #123 → #125 → #126`.
+
+PR #125 contains the durable PartyService group queue worker; PR #126 wires queue/unqueue remotes and starts the worker in WaitingRoomBootstrap. These are source-present on unmerged draft branches. They are not runtime-verified. PR #126's server action path exists, while lobby client queue controls/status presentation remains incomplete.
+
+The five V1 MapCatalog entries on this stack remain `RuntimeReady=false`. The queue service rejects groups for non-ready maps and the worker excludes them. This fail-closed state is correct: do not enable queue admission by changing readiness flags. Each map must pass the full authored-content, manifest, interaction, gameplay and Studio acceptance gates first.
+
+### Sources
+
+- [Roblox Creator Hub — TeleportOptions](https://create.roblox.com/docs/reference/engine/classes/TeleportOptions)
+- [Roblox Creator Hub — TeleportService](https://create.roblox.com/docs/reference/engine/classes/TeleportService)
+- [Roblox Creator Hub — Teleport between places](https://create.roblox.com/docs/projects/teleport)
+- [Roblox Creator Hub — MessagingService](https://create.roblox.com/docs/reference/engine/classes/MessagingService)
+- [Roblox Creator Hub — GlobalDataStore](https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore)
+
+**Evidence boundary:** official API documentation was reviewed. No live service call, DataStore concurrency test, MessagingService delivery test, TeleportAsync execution or Roblox Studio test was performed by this research refresh.
+
+
+## 2026-12-28 QA emulator boundary refresh
+
+The current AFTERLIFE QA workflow uses the third-party [pigxity-games/lune-test](https://github.com/pigxity-games/lune-test) runner. Its own documentation describes a fake Roblox environment and explicitly warns that some classes do not fully imitate Roblox counterparts, not all Instance subclasses are supported, and it is not the Studio runtime (no physics simulation or real networking/replication). See its [README and limitations](https://github.com/pigxity-games/lune-test) and [fake Instance implementation](https://github.com/pigxity-games/lune-test/blob/main/src/fake/Instance.lua).
+
+The fake Instance implementation constructs Instances as Lua tables with a custom metatable. It does not define an Instance __type override on that metatable. Therefore a production check that depends on Roblox typeof(instance) == Instance can reject a fake Model in this emulator even when IsA(Model) is supported. This was observed in Agent 1's GameplayRuntimeFactory test: the test received MapTemplateUnavailableForResourceCompilation until the trusted MapLoader return was checked through its IsA(Model) contract inside pcall. Production still fails closed for nil/non-Model templates; no client input controls this object.
+
+**Test classification rule:**
+- Missing fake classes and scheduler/yield failures are blocked by emulator capability, not passed.
+- A source/test assertion failure remains failed until a source defect, fixture mismatch or harness limitation is proven.
+- Do not weaken production validation simply to make a fake environment green. Prefer narrow dependency injection or a trusted API contract when the emulator representation differs from the Roblox engine.
+- Use Roblox Studio for real Instance class behavior, BindableEvent/StringValue/DataStoreGetOptions, scheduler/event ordering, physics, teleport, DataStore and MessagingService behavior. Studio tests themselves still require explicit environment configuration and evidence.
+
+### Current QA evidence
+
+Integrated AFTERLIFE workflow #52278143040 on commit 131bcfacba6d0bbe4562fb13cadc534210227ce4 completed with 36/79 Lune tests passed, 20 failed and 23 blocked. The 23 blocked cases classify as 19 unsupported fake Instance classes and 4 scheduler/yield emulation limitations. The 20 failures classify as 2 table-freeze/immutability, 11 assertion/contract and 7 runtime failures. Luau compilation, all three Rojo builds, project mapping/test registration and advisory diagnostics passed. Overall result remains NO-GO; the full artifact and per-script logs are retained in GitHub Actions run #52278143040, artifact 18041868199.
+
+A newer QA workflow #52278323908 is in progress on the next integration head 1ffcb5ca5a2ea6a6f9d6ef055357a922671bb17a; do not apply the 36/79 result to that newer commit until it completes.
+
+
+### QA refresh: latest integrated head
+
+The next integrated AFTERLIFE QA workflow #52278323908 has completed on commit 1ffcb5ca5a2ea6a6f9d6ef055357a922671bb17a. Result remains 36/79 passed, 20 failed, 23 blocked. Luau compilation, Rojo builds, project mapping/test registration and advisory diagnostics passed; Lune failed. Artifact ID 18043192073. The two Agent 1-owned runtime tests remain passing. The latest ThreatService/ThreatFiveMapOrchestration failure now reports ThreatRuntimeMissing:DestroyMatch after the Threat runtime update; Threat ability reservation tests still fail. The current integrated head remains NO-GO. Do not reuse the previous 36/79 result for any later commit without a new run.
