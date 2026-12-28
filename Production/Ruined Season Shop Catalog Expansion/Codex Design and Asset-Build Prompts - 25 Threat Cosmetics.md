@@ -231,3 +231,9 @@ Use Studio AI generation only for controlled candidate prototyping; identify the
 - One proof per embodied/environmental class precedes batch production. No generated preview is an accepted or sale-approved cosmetic.
 
 See [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12.
+
+## Generated avatar and environmental presentation boundary
+
+The current Studio MCP generate_avatar tool produces a rigged, animatable R15 body/head/clothing candidate. It may be considered only for Warden, Bellman or Breaker after the intended project rig is verified. It cannot automatically replace the approved block-proportioned embodied Threat silhouette, rig, attachments, animation or hitbox contract. Tempest and Wildfire are environmental systems and must not be represented by generated humanoid avatars.
+
+Studio generate_material returns a base material and MaterialVariant name, not necessarily a cloud asset ID. Studio generate_procedural_model creates editable primitives/attributes. Preserve the generator parameters and source separately; verify materials, collision/LOD, silhouette and map readability before publishing.
