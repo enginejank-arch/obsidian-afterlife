@@ -591,3 +591,22 @@ Inspected map-specific briefs exist for:
 No dedicated map-specific 3D environment pack documents were found for Rookery Fairgrounds, Ashglass Foundry or Cinderline Ridge in the current pack index. These maps have design specifications and generic shared kits, but need approved map-specific model briefs and actual asset deliverables.
 
 No binary meshes, textures, Roblox model files, images or audio assets were found in either repository. SVG animation prototypes are not environment geometry. There are no generated models available to import into Studio. The source validation report now records this gap at commit `7661300c553282ba22dd1040eccd0f1717805b1c`.
+
+
+### Missing map-specific environment asset briefs added
+
+The asset inventory found no map-specific 3D environment briefs for Rookery Fairgrounds, Ashglass Foundry or Cinderline Ridge. Agent 3 added three written asset specifications to close the design-brief gap and indexed them in the Generated Asset Packs README:
+
+- Rookery Fairgrounds — 3D Environment Model Batch 027: gate/perimeter, midway, mirror pavilion, static carousel/grandstand, service yard, maintenance tunnel and first-aid pavilion.
+- Ashglass Foundry — 3D Environment Model Batch 028: receiving yard, furnace hall, casting floor, pump/cooling plant, maintenance tunnel, control loft, shipping bay and break-room shelter.
+- Cinderline Ridge — 3D Environment Model Batch 029: ranger station, water tank/creek, firebreak, quarry, ridge road, lookout, campground shelter and evacuation staging.
+
+These are written model specifications only. They do not create meshes, textures, Roblox instances, imports or production assets. Dimensions, pivots, collision, LOD, part budgets and technical-art approval remain pending. The README now records 59 pack documents / 102 Markdown files.
+
+Vault commits:
+- Rookery brief: `08230e45a7d0b3e2e78f9951846a909b940a62ae`.
+- Ashglass brief: `0bc651d872b219839a3b46828a3450ffbff96787`.
+- Cinderline brief: `9921030f6c068e07b1c0d11b216f619b0ac26236`.
+- Generated Asset Packs README index/count: `077ba55215f02c86b3879b57d88ce43ef99ade75`.
+
+No actual model binaries exist yet. A 3D asset-generation integration will be needed to turn these briefs into model deliverables; a Roblox Studio execution path is also still required for import and validation.
