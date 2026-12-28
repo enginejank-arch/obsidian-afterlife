@@ -790,3 +790,70 @@ The source trace confirmed `MapLoader:SpawnPlayers` selects canonical Survivor s
 That expression is now factored into `MapLoader.ComputeCharacterSpawnPivot(spawnPart)`, and the actual placement path calls this helper. `MapLoaderRuntimeReadinessTest.server.lua` adds a deterministic third case using a rotated Roblox Part; it verifies the expected offset position plus preservation of the marker's forward and up axes.
 
 This test does not create a Player or call the private `SpawnPlayers` pipeline; it validates the exact transform function used by that pipeline. It is authored but not executed here. Full Studio match placement remains outstanding.
+
+
+## Implementation wave 16 — ProtectedVolumes and interaction resolver handoff
+
+**Date:** 2026-12-28  
+**Afterlife source branch:** agent3/five-map-production-content  
+**Runtime integration child PR:** https://github.com/enginejank-arch/Afterlife/pull/70  
+**Status:** Source implementation committed; all physical/runtime readiness gates remain closed.
+
+### ProtectedVolumes contract closure
+
+The five-map greybox generator previously created two opening-protection prototype regions without the exact stable IDs required by Agent 1 PR #69. The generator now authors a ProtectedVolumes folder with the exact catalog IDs:
+
+| Map | Volume IDs |
+|---|---|
+| HollowForest | HF_SPAWN_PROTECTION_VOLUME, HF_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+| ForgottenValley | FV_SPAWN_PROTECTION_VOLUME, FV_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+| RookeryFairgrounds | RF_SPAWN_PROTECTION_VOLUME, RF_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+| AshglassFoundry | AF_SPAWN_PROTECTION_VOLUME, AF_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+| CinderlineRidge | CR_SPAWN_PROTECTION_VOLUME, CR_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+
+Each prototype volume has a VolumeId, RegionId, PrototypeOnly=true and GameplayProtectionImplemented=false. The existing greybox bounds remain provisional. The change does not claim that production safe zones or gameplay protection have been implemented.
+
+MapLoader now rejects a missing folder, missing/duplicate/unexpected volume ID, retains the source folder in server map context and removes it from the active Workspace clone. The Studio semantic validator checks the exact per-map ID set and prototype safeguards.
+
+Source commits:
+- Generator stable ProtectedVolumes: 83311457130f63216b58ab3249a82340d631bc95.
+- Studio validator exact identity checks: b76696eb395e5e56356b799a442101716f7601fb.
+- MapLoader runtime template enforcement: d3a3f91be6f84adcad8253d59a7f0bfd121836cc.
+- MapLoader rejection tests: f5f30bfdf6a20fb2c1998578edb623b1dedd9c36.
+- Authoring contract and validation report: b781bdb0689d9a145b1dff49116bd5e4df1a7394, 22c5469b5f6ad77d3720698541d3e770a2299147.
+
+### Stable interaction resolver
+
+Agent 1 PR #69 conflict C3 identified that GameplayRuntimeFactory requires an explicit ResolveInteractionManifest binding, while the compiler did not emit runtime-resolved Instances. Draft child PR #70 adds MapInteractionManifestResolver.Resolve(mapData, compiledManifest).
+
+The resolver:
+- requires exact MapId and MapVersion;
+- resolves world targets only by unique MarkerId attributes;
+- constrains Objective targets to the active map's ObjectivePoints folder;
+- verifies Resource node identities against server-only ResourceSpawns.NodeInstanceId values;
+- converts role/phase allowlists to the boolean sets consumed by TrustedInteractionAdapter;
+- rejects stale, missing, duplicate and incomplete references without inventing progress, distance, cooldown, recipe or buildable values.
+
+Agent 1 can bind ResolveInteractionManifest = MapInteractionManifestResolver.Resolve. The compiled manifest must still provide a nonempty approved Interactions dictionary. Existing YAML tuning remains TBD, so production resolution remains fail-closed.
+
+### Roblox platform research
+
+Added [[Games/Project 001 - Ruined Season/Research/2026-12-28 Roblox Map Streaming Collision and Spatial Validation]] and indexed it in the Project 001 Research Index. It cross-references official Creator Hub guidance on instance streaming, model streaming modes, Workspace performance, collision/query semantics, spatial queries and client-server authority against MapLoader, ThreatMovementService and TrustedInteractionAdapter.
+
+### Verification ledger
+
+| Gate | State |
+|---|---|
+| Canonical five-map source IDs | Authored; source-only |
+| ProtectedVolumes IDs and folder | Authored; generator/validator not executed |
+| MapLoader exact volume-ID validation | Authored; tests not executed |
+| Interaction resolver source | Authored in draft PR #70; tests not executed |
+| Compiled Interactions projection | Outstanding; catalog/compiler must supply approved records |
+| Production physical templates/assets | Not delivered or Studio-inspected |
+| Collision/traversal/accessibility/performance | Not physically verified |
+| Threat/hazard lifecycle and cleanup | Requires integrated runtime/Studio verification |
+| Version-pinned production bundles | Not approved |
+| Human multiplayer/playtest evidence | None |
+| RuntimeReady | False for all five maps |
+
+This wave is source implementation and research only. It does not close physical map content, owner approvals, Studio verification or runtime readiness.
