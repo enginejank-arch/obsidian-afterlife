@@ -46,18 +46,22 @@
 | RS-SURV-018 | Abandoned Camp Outfit | REVISE |
 | RS-SURV-019 | Night-Route Hoodie | REVISE |
 | RS-SURV-020 | Utility Lineworker | REVISE |
-| RS-SURV-021 | Transit Maintenance Layer | REVISE |
-| RS-SURV-022 | Storm Shelter Volunteer | REVISE |
-| RS-SURV-023 | Rural Supply Runner | REVISE |
-| RS-SURV-024 | Power Station Attendant | REVISE |
-| RS-SURV-025 | Overnight Caretaker | REVISE |
-| RS-SURV-026 | Abandoned Clinic Scrubs | REVISE |
-| RS-SURV-027 | Coastal Response Gear | REVISE |
-| RS-SURV-028 | Rusted Rail Worker | REVISE |
-| RS-SURV-029 | Municipal Records Clerk | REVISE |
-| RS-SURV-030 | The Long Walk Home | REVISE |
+| RS-SURV-021 | Emergency Shelter Volunteer | REVISE |
+| RS-SURV-022 | Quarry Hauler | REVISE |
+| RS-SURV-023 | Backcountry Medic | REVISE |
+| RS-SURV-024 | Signal Hill Operator | REVISE |
+| RS-SURV-025 | Boardwalk Custodian | REVISE |
+| RS-SURV-026 | Ashfall Drifter | REVISE |
+| RS-SURV-027 | River Survey Crew | REVISE |
+| RS-SURV-028 | Timber Crew Flannel | REVISE |
+| RS-SURV-029 | Winter Road Warden | REVISE |
+| RS-SURV-030 | Junction Archive Clerk | REVISE |
 
-**Interpretation:** These fifteen concepts are not rejected. The owner wants their designs reworked before deciding whether to keep them in the final assortment. Revised visual directions and names must be presented for another decision.
+**Interpretation:** These thirty concepts are not rejected. The owner wants their designs reworked before deciding whether to keep them in the final assortment. Revised visual directions and names must be presented for another decision.
+
+
+
+**Owner-label reconciliation note:** The labels supplied during the review for RS-SURV-021–030 differed from the canonical candidate names in the 30-candidate pool. The REVISE decisions are recorded against the supplied IDs as instructed, while the owner-decision log uses the canonical names above. Confirm the intended ID-to-concept mapping before producing revised designs for RS-SURV-021–030.
 
 ## Original 15 candidates
 
@@ -102,7 +106,6 @@
 ## Current review progress
 
 - RS-SURV-001–030: REVISE (30)
-- RS-SURV-026–030: REVISE (5)
 - No Survivor outfit is approved for sale.
 
 ## Production gates before any item can become a SKU
