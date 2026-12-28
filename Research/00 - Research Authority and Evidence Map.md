@@ -152,3 +152,7 @@ Do not treat former-title language, platform snapshots, market estimates, featur
 ## Asset permission ledger template — 27 December 2026
 
 [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] is the reusable per-asset and dependency-level handoff for art, maps, models, animation, audio, VFX, UI and cosmetics. It distinguishes design keys/actual Roblox IDs, source rights, moderation, Asset Privacy, collaborator/game permissions, target UniverseId, development runtime verification, permanent production permission grants and owner release approval. It is a blank template, not a current asset inventory.
+
+## Fifth-pass asset export, animation publish and package research — 27 December 2026
+
+[[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §21 adds type-specific mesh export constraints, Animation Editor local Save versus cloud Publish, group Creator ownership, one-track-per-FBX export, package child permission/AutoUpdate rules and archive dependency hazards. Cross-references have been added to the shared asset ledger, 3D model catalog, Survivor modeling pack, animation registry, five-map validation plan and Codex prompts. These are documented platform constraints; no asset has been imported or published by this research pass.
