@@ -221,3 +221,6 @@ These are source-level design/authoring defects. Correct the generator, strength
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Objective Interaction Point and Stage Registry]] — physical interaction point and sequential stage ownership for Codex.
 
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Runtime Projection and Solo Completion Parity Research Delta]] — compiler versus template objective graph, RequiredPlayers=1 enforcement and runtime source-parity gap.
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]] — two-adapter source conflict and TrustedInteractionAdapter integration gaps.
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]] — RequiredProgress counter vs ordered stage state, with per-map staged objective requirements.
