@@ -242,3 +242,17 @@ This catalog remains a design specification; the following requirements apply be
 10. Runtime load evidence must include the target experience, client/server context, Output errors, missing-asset fallback, device and streaming state.
 
 Detailed primary references and failure tests: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19.
+
+## Asset identity and runtime-permission fields — registry extension
+
+Extend the model schema above with:
+- RobloxAssetId (separate from ModelId), exact AssetType and source URI scheme.
+- AssetOwnerType/OwnerId, source creator/distributor and license/rights evidence.
+- ModerationState, AssetPrivacyMode where applicable, PermissionMode and AllowedUniverseIds.
+- DependencyAssetIds for geometry, image/texture, SurfaceAppearance maps, decals, package/model children and animation rig attachments.
+- SourceFilePath/hash/revision, import/version status, actual runtime load result and Output evidence.
+- CollisionProxyId, CollisionFidelity, CollisionPrecision, RenderFidelity, CanCollide/CanTouch/CanQuery policy and traversal/collision review capture.
+- Fallback presentation and failure test evidence.
+- Owner approval, integration approval and release approval as separate gates.
+
+Do not promote a MOD design key to a RobloxAssetId. Keep unverified values null/TBD. The permission closure must pass for the exact target UniverseId before runtime integration.
