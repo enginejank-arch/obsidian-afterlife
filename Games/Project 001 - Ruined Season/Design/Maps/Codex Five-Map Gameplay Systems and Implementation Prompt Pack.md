@@ -803,3 +803,12 @@ Use the audit's recommended schema: InteractionPointId is a physical authored ma
 Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Catalog and Manifest Projection Parity Research Delta]] and [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]].
 
 Do not stop at MapId and AbilityId parity. PR #21 YAML and PR #35 Luau projection also disagree on resource-node granularity, some map-specific ItemIds, shelter-zone counts/regions and allowed BuildableIds. The generator's hard-coded objectiveRegions table is a fourth representation: for Rookery/Ashglass/Cinderline it contains correct point-region targets while the YAML objectivePoints arrays are malformed. Require full semantic parity for every resource, shelter/placement zone, point, interaction, route, hazard and extraction field. Aggregated resource caches are acceptable only when generated catalog semantics exactly preserve item access and fallback paths. Do not resolve a mismatch by silent deletion or allowlist expansion.
+
+
+## 24. Physical interaction-point and stage registry — required implementation authority
+
+Read [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Objective Interaction Point and Stage Registry]] and the [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]].
+
+Keep physical InteractionPointId separate from InteractionId, ObjectiveId, RegionId, TargetMarkerId and StageId. One station may host multiple sequential server interactions; the server chooses the only valid next stage from committed state. Do not use one giant prompt to advance multiple stages or permit client progress/stage selection.
+
+The point/stage registry is the proposed authoring crosswalk for the current YAML defects. Codex must resolve all approval-required point regions before compiling.
