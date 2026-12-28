@@ -138,7 +138,7 @@ PR #66: https://github.com/enginejank-arch/Afterlife/pull/66
 - Head SHA inspected: 042d9e7b014898b72868d262798f80e689df322d
 - Draft, open.
 - Compare against main: 803 commits ahead and 11 behind, 162 changed files.
-- Latest observed Luau validation checks were still in progress.
+- Latest Luau syntax and project validation check passed.
 
 The branch contains Threat ability/runtime work, combat and Survivor state services, match outcome and result-related modules. Agent 01 has selectively imported parts of this work. The source conflict register still records unresolved outcome-authority and disconnect-replay issues.
 
@@ -190,7 +190,7 @@ Latest observed checks:
 - Advisory static diagnostics: completed.
 - Lune script execution: failed; 35/79 passed, 22 failed and 22 blocked.
 
-The QA branch's release-readiness report records a NO-GO assessment. The latest run for the current PR #78 head is workflow run 52277087585, job 161667889660. Its artifact afterlife-qa-lune-tests records **35/79 passed, 22 failed and 22 blocked**. Classification is exact:
+The QA branch's release-readiness report records a NO-GO assessment. The latest run for the PR #78 head is workflow run 52277087585, job 161667889660; that branch is now 99 commits behind current PR #69 and is not current integration-head QA. Its artifact afterlife-qa-lune-tests records **35/79 passed, 22 failed and 22 blocked**. Classification is exact:
 - 2 failed table-freeze/immutability tests;
 - 13 failed assertion/contract tests;
 - 7 failed runtime tests;
@@ -416,7 +416,8 @@ The result/reward/return modules are present across stacked branches, but module
 | Branch / PR | Evidence observed | Result |
 |---|---|---|
 | Afterlife PR #69 | Luau compile and project manifest check | Pass |
-| Afterlife PR #66 | Latest compile checks | In progress at inspection |
+| Afterlife PR #69 | Latest AFTERLIFE QA workflow | Cancelled |
+| Afterlife PR #66 | Latest Luau syntax and project validation | Pass |
 | Afterlife PR #71 | Luau compile checks | Pass |
 | Afterlife PR #74 | Luau compile check | Pass |
 | Afterlife PR #75 | Luau compile checks | Pass |
