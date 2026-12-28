@@ -92,7 +92,7 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		or objectiveDefinitions == nil or not objectiveDefinitions:IsA("Folder")
 		or resourceSpawns == nil or not resourceSpawns:IsA("Folder")
 		or shelterZones == nil or not shelterZones:IsA("Folder")
-		or protectedVolumes == nil or not protectedVolumes:IsA("Folder")
+		or protectedVolumes == nil or not protectedVolumes:IsA("Folder") or countBaseParts(protectedVolumes) < 1
 		or extractionMarkers == nil or not extractionMarkers:IsA("Folder") then
 		return false, nil, "InvalidMapTemplate"
 	end
