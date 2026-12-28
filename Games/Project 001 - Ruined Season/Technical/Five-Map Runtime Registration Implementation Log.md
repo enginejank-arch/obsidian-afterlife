@@ -716,3 +716,16 @@ The updated generator now:
 The Studio validator independently verifies RegionVolume containment, geometry clearance and cross-category marker separation. This advances the prototype authoring workflow; it does not certify production maps.
 
 **Verification:** source changes and static structural checks only. The generator and validator were not executed in Roblox Studio. Avatar collision, traversal, prompt accessibility, solo completion, eleven-Survivor multiplayer, imported production assets and human playtesting remain outstanding. All five maps remain `RuntimeReady=false`.
+
+
+## Implementation wave 9 — scope and precision of the spatial query
+
+The generator and independent validator now set `OverlapParams.IncludeInstances = {model}` and `ExcludeInstances = {floorTile, ground}`, preserving `RespectCanCollide = true`. This scopes candidate queries to the current map and avoids unrelated Workspace content.
+
+The marker status was renamed from `CollisionCheckedPrototype` to `BoundsCheckedPrototype`. Roblox Creator Hub documents `GetPartBoundsInBox` as a bounding-box query rather than an exact occupied-geometry test; `GetPartsInPart` is the exact-volume alternative. The current allocator therefore performs a conservative bounding-box screen only. No exact character collision, traversal or production-mesh claim is made.
+
+References:
+- https://create.roblox.com/docs/reference/engine/datatypes/OverlapParams
+- https://create.roblox.com/docs/reference/engine/classes/WorldRoot
+
+All five maps remain prototype-only and `RuntimeReady=false`; Studio execution and human playtesting remain outstanding.
