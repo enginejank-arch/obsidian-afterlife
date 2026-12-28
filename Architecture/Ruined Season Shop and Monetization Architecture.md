@@ -383,3 +383,10 @@ This research adds a critical implementation clarification to the approved copy-
 - The UI implementation must use semantic cross-platform actions, PreferredInput, focus navigation, safe areas and measured mobile performance.
 
 No commerce activation or source migration is implied. The existing empty product catalog remains the correct fail-closed state until Creator Hub IDs, grants, schema migration, transaction recovery, tests and owner release approval are complete.
+
+
+## Studio automation and transaction recovery research — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Studio Automation Persistence and Adversarial QA Research]].
+
+Commerce QA must include TestService receipt/copy-state tests, StudioTestService multi-client trade and disconnect/rejoin tests, unknown DataStore outcome injection/reconciliation, per-profile retry ordering, and MemoryStore expiry tests. MemoryStore cannot be the sole owner of purchase receipts, inventory copies, death-loss or completed transfers. A DataStore timeout is an unknown outcome, not proof of rollback. Keep the receipt and transfer operation pending until durable records reconcile.
