@@ -200,12 +200,14 @@ MapInteractionManifestResolver independently requires Placement.ZoneId to equal 
 
 ### Studio authoring automation
 
-Three Studio scripts are now authored:
+Five Studio scripts are now authored:
 - `InstallFiveMapGreyboxesAsTemplates.lua`: guarded, idempotent install of the five design-only greyboxes under ServerStorage.RuinedSeasonMaps. It refuses to overwrite templates not marked as AfterlifeGreybox prototypes and preserves all design-only readiness flags.
 - `ValidateFiveMapTemplateRegistration.lua`: validates the five installed model identities, required non-empty folders, eleven Survivor spawn markers, two ProtectedVolumes, six objective markers and one extraction marker per map.
 - `ValidateFiveMapTraversalPaths.lua`: checks every Survivor spawn to each objective and extraction marker, plus embodied Threat spawn to each objective, using PathfindingService defaults. This is a navigation-connectivity baseline, not production agent-fit evidence.
+- `ValidateMapStreamingConfiguration.lua`: read-only inspection of Workspace streaming settings, radii, model streaming behavior and Persistent model counts.
+- `ValidateMapCollisionAndQueryFlags.lua`: read-only audit of anchoring, CanCollide/CanTouch/CanQuery, interaction-target queryability, active shelter anchors, prototype decoration and collision-group usage.
 
-These scripts have not been executed. No Roblox Studio integration is available in the current connected tool set, so no ServerStorage templates, generated geometry, navigation mesh, collision, streaming or playtest result is claimed.
+These scripts have not been executed. No Roblox Studio integration is available in the current connected tool set, so no ServerStorage templates, generated geometry, navigation mesh, collision-group matrix, Workspace streaming configuration, mobile performance profile or playtest result is claimed.
 
 ### Collision, raycast and streaming authoring changes
 
@@ -220,8 +222,10 @@ The Studio navigation probe uses default PathfindingService agent parameters. Pr
 - `studio/InstallFiveMapGreyboxesAsTemplates.lua`
 - `studio/ValidateFiveMapTemplateRegistration.lua`
 - `studio/ValidateFiveMapTraversalPaths.lua`
+- `studio/ValidateMapStreamingConfiguration.lua`
+- `studio/ValidateMapCollisionAndQueryFlags.lua`
 
-All three are source artifacts only. Their execution evidence remains pending.
+All five are source artifacts only. Their execution evidence remains pending.
 
 ## Cross-agent runtime interaction contract
 
