@@ -457,3 +457,10 @@ Required static screenshots:
 - the same states on touch, gamepad and keyboard/mouse layouts.
 
 Use short video capture for countdown synchronization, toast entrance/dismissal and menu transitions where screenshots cannot verify timing. Record server + both client console logs with the two-client scenarios. UI acceptance requires visual inspection and interaction tests; a successful script compile is not UI proof.
+
+
+## Presentation and localization implementation constraints — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]].
+
+UI transitions and role reveals must use the shared camera owner, respect reduced-motion preferences and restore controls/camera on cancellation. Critical cue information is presented through synchronized HUD/text/captions and optional audio, never audio alone. Text uses localization keys and formatted values, not concatenated fragments; test long translations and Largest PreferredTextSize. Optional previews and emotes load on demand and must not block screen responsiveness.
