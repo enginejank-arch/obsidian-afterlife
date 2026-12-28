@@ -11,6 +11,8 @@ The repository now contains a non-empty procedural greybox authoring pipeline, f
 
 That is not equivalent to five production maps. No Studio generation or inspection has been executed in this environment, no production model/mesh/texture/audio assets are present in the repository tree, and every map remains MapVersion=TBD, ManifestStatus=DesignOnly, RuntimeReady=false.
 
+Runtime compilation currently consumes the Lua MapManifestCatalog. The five YAML manifests remain the design-authoring crosswalk; no YAML parser is wired into Roblox runtime. Static parity checks are therefore required to prevent the YAML and Lua projections from drifting.
+
 The highest remaining world-system blockers are:
 1. Resource nodes have canonical design IDs, but no approved ResourceId mapping or Quantity; the node-to-resource-group and region crosswalk is incomplete.
 2. No map has an authored CraftingStations registry or approved station/recipe compatibility.
