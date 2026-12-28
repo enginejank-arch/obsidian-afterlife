@@ -7,7 +7,7 @@
 
 ## 1. Current client source truth
 
-The game source has no src/client or src/shared tree, ClientBootstrap, match HUD, screen controllers, InputRouter, camera/audio/animation controllers or client settings modules.
+Historical source-state note (superseded by implementation work on 2026-12-28): the initial research found no src/client or src/shared tree, ClientBootstrap, match HUD, screen controllers, InputRouter, camera/audio/animation controllers or client settings modules. Agent 4 subsequently added a MatchPlace client HUD foundation, remote provisioner, safe snapshot publisher, self-only providers and tests in draft PR #62; see [[2026-12-28 Survivor MatchPlace Client Implementation Progress]].
 
 The existing WaitingRoomServer creates LobbyRequest (RemoteFunction) and LobbyNotification (RemoteEvent). No MatchPlace client protocol/remotes or safe match snapshots are currently implemented. MatchPlaceBootstrap also does not compose gameplay services or expose match snapshots.
 
@@ -119,16 +119,18 @@ Snapshot:
 Notification:
 - ProtocolVersion;
 - EventId;
-- MatchId/MapVersion;
+- MatchId;
+- MapId/MapVersion;
+- MatchConfigVersion;
 - PhaseRevision;
 - DomainType/DomainRevision;
 - EventType;
 - optional OperationId;
-- sanitized payload.
+- sanitized Payload.
 
 Rules:
 - Domain revisions are monotonic within the owning domain.
-- Client ignores lower revisions and mismatched MatchId/MapVersion.
+- Client ignores lower revisions and mismatched MatchId/MapId/MapVersion/MatchConfigVersion; notifications from a future PhaseRevision are rejected until a matching snapshot arrives.
 - EventId deduplicates replayed notifications.
 - A full safe snapshot can resynchronize after stream/connection loss.
 - Snapshot payloads omit profile/lease tokens, hidden survivor positions, server-only objective definitions, reserved-server credentials and private transfer data.
