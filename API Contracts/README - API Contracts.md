@@ -89,3 +89,6 @@ API contracts are part of the Obsidian knowledge vault, not a substitute for the
 ## Current cross-contract reconciliation
 
 - [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] — ordered P0 producer/consumer contract closure, owner-policy crosswalk and remaining source gaps.
+
+
+- [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]] — default-main versus draft-branch source provenance, admission/profile barrier, five-map readiness, role-history commit, phase/outcome, reward/return and shutdown sequencing; R35–R42.
