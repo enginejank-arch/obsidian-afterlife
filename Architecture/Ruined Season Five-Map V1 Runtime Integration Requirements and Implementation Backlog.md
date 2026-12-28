@@ -324,3 +324,18 @@ Add to the P1 compiler/template exit criteria:
 - Negative tests prove wrong ID/region, missing interaction, duplicate point, sparse IDs, optional/required mismatch and wrong extraction marker region fail compilation.
 
 Do not authorize ObjectiveInteractionAdapter or objective AudioKey routing from the YAML files alone. The runtime compiled manifest must contain the exact validated bindings.
+
+## Third-pass Workspace streaming configuration and runtime behavior — 27 December 2026
+
+Treat streaming as a place-level Studio configuration plus a per-model authoring/runtime contract, not a value Codex can toggle from a Luau module.
+
+- Inspect the actual MatchPlace Workspace settings in Studio: StreamingEnabled, ModelStreamingBehavior, StreamingIntegrityMode, StreamingMinRadius and StreamingTargetRadius. These are non-scriptable Studio properties. Record observed values; do not invent or silently mutate them.
+- Roblox recommends ModelStreamingBehavior = Improved for models with BasePart descendants. Consider StreamingIntegrityMode = PauseOutsideLoadedArea as the recommended integrity option, but first test its effect on AFTERLIFE traversal, player controls, high-action zones and client UI. It raises Player.GameplayPaused while the client lacks required streamed content; the HUD may show a custom loading/pause indicator. It is not an authoritative server match-state or phase transition.
+- Keep StreamingMinRadius at the Roblox-recommended default of 64 unless actual mobile/device profiling justifies a change. Choose StreamingTargetRadius from map visibility/performance evidence rather than an invented universal number.
+- ModelStreamingMode.Atomic guarantees initial descendants arrive as a unit only. Descendants added after the model has streamed in are not automatically replicated atomically. Any runtime-added objective visuals, hazard effects, interaction affordances or dynamic props need their own late-arrival handling.
+- Atomic groups should be region-sized/coherent, not entire maps or huge assemblies. Physics assemblies stream with their constraints and attachments; oversized assemblies can create CPU/network spikes.
+- Stream-out can parent a client instance to nil without destroying its server identity. Client controllers must clear cached references and rebind on stream-in; they must not treat ChildRemoved as server destruction.
+- Keep all gameplay-critical MapId/MapVersion/ObjectiveId/InteractionId and state server-owned. Client visuals re-resolve instances from stable IDs and tolerate missing streamed content.
+- Test Tempest/Wildfire movement, knockback/flow, pursuit, escape corridors and high-ground routes at the boundary of streamed regions. No movement/ability is allowed to create an unfair state where a player must interact with unstreamed critical geometry.
+
+Source and test matrix: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §17.
