@@ -366,3 +366,20 @@ Binding additions:
 
 **Implementation boundary:** OD-070/OD-071 approve the product and UX policies. They do not activate commerce or constitute source/runtime verification. Keep CommerceEnabled false until creator listing verification, migration, assets, transaction recovery, Studio QA and explicit release approval pass.
 
+
+
+## Salvage economy and progression addendum — 27 December 2026
+
+OD-072 and OD-073 add the approved Salvage acquisition route and infinite progression system. The canonical specification is [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]]; the API contract is [[API Contracts/ProgressionService, QuestService and EconomyService - API Contract]]; the Codex execution handoff is [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Salvage Economy, Progression, Quests and Prestige]].
+
+The shop now has two independent purchase routes for the same cosmetic copy:
+- **Robux:** the existing repeatable Developer Product route. One new durable receipt grants one additional copy.
+- **Salvage:** a server-authoritative in-experience purchase. Salvage is earned through matches, qualified live-match time, level-ups and quests. It is not a MarketplaceService payment type and cannot be used as input to a Developer Product prompt.
+
+The initial Salvage cost is 100× the approved default Robux price for each SKU. It is anchored to the versioned default price, not a player-specific regional/optimized Robux price. Every Salvage purchase atomically debits the wallet and grants one copy through PlayerDataService. No ownership Boolean or AlreadyOwned blocker may prevent additional purchases.
+
+The currency is named Salvage, is non-premium, and is not purchased with Robux, gifted, traded, converted or cashed out. Cosmetic copies may be gifted/traded as defined by OD-070/OD-071; currency never moves between players.
+
+Initial daily/weekly quest rewards, match/time caps, XP curve, optional Prestige, CareerLevel and all milestones are defined in the canonical architecture and quest specification. Daily objectives remain role/map-neutral; standard weekly completion is flexible; the 10-Threat-match target persists as an optional specialist contract rather than a weekly gate.
+
+**Source status:** the inspected source branch still has schema v2, Currency/Experience/Level fields, Boolean cosmetic ownership and a Pass-oriented shop path. It does not have the Salvage route, career progression, prestige or quests. This section is a product/implementation contract, not evidence of live code or data migration.
