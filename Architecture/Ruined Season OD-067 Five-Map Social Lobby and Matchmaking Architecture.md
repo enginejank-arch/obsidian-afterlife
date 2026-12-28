@@ -441,3 +441,17 @@ The newer party-aware source line (PR #15 / PartyService + schema-v2 repository)
 A further v5 issue is that arrival completion uses a best-effort PartyArrived notification to close the source lobby without a durable source-completion notification outbox/reconciliation path. Duplicate delivery of the same current AttemptId can also repeat TeleportAsync after the local in-flight map clears. These require explicit durable completion and attempt-idempotency tests.
 
 See [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]] for branch ancestry, workflow evidence, source SHAs and the target integration sequence. Keep all five map readiness gates closed.
+
+
+---
+
+## Composite QueueService branch audit — newer worker exists, but release-blocking defects remain — 27 December 2026
+
+The OD-067 composite source branch `codex/rs-od067-composite-matchmaking-worker-v1` includes the party-aware QueueService and schema-v2 worker/dispatch flow. It is more current than the earlier v5 worker reference and composes a MatchPlace gameplay consumer. However, the latest static audit found critical defects:
+- RoleService filters Threat candidacy correctly but creates assignments only for eligible solo candidates. SurvivorOnly Party members therefore receive no assignment and are not spawned; MatchService then fails full-roster integrity.
+- All lobby servers subscribe to one global Dispatch topic and claim outbox before verifying source JobId/PlaceId. A wrong server can consume the dispatch lease.
+- Per-player TeleportInitFailed is persisted but no composite retry method consumes InitFailed; a partial group arrival can never complete its roster.
+- QueueRepository treats Dispatched as active for user dedupe but terminal for 24-hour compaction, allowing unresolved transfer records to be deleted.
+- Admission rollback, exact PartyService lock revalidation and VersionBundle enforcement need additional work.
+
+The candidate has no GitHub Actions run or associated PR found and no Studio/live testing evidence. Keep five-map RuntimeReady gates closed. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Composite Queue Service Cross Server Dispatch Role Assignment Partial Arrival and Map Version Gates]] for exact source proof and required tests.
