@@ -118,6 +118,10 @@ Flood/wind thresholds, hazard durations, forecast lead windows, map coordinates,
 - ProtectedVolumes identities: FV_SPAWN_PROTECTION_VOLUME, FV_FIRST_OBJECTIVE_PROTECTION_VOLUME.
 - Objective interaction identities: INT_FV_POWER_PANEL, INT_FV_COMMS_CONSOLE, INT_FV_ROUTE_DEBRIS, INT_FV_EVAC_STAGING, INT_FV_RESCUE, INT_FV_BEACON.
 - Extraction marker identity: FV_EXTRACTION_MARKER_01.
+- Resource node identities: FV_NODE_WOOD_01, FV_NODE_SCRAP_01, FV_NODE_METAL_01, FV_NODE_CLOTH_01, FV_NODE_FOOD_01, FV_NODE_MEDICAL_01, FV_NODE_ELECTRICAL_01, FV_NODE_FUEL_01.
+- Shelter zone identities: FV_SHELTER_RESIDENTIAL, FV_SHELTER_HIGH_GROUND, FV_SHELTER_UNDERGROUND.
+- Hazard identities: FV_FLOOD_CORRIDOR, FV_CIVIC_STORM_FRONT, FV_UTILITY_GRID_ZONE.
+- Threat ability identities: FV_PRESSURE_FRONT, FV_FLASH_FLOOD, FV_GRID_BLACKOUT, FV_STRUCTURAL_SHOCK.
 - MapVersion remains TBD and must match MapCatalog; no production version is approved.
 
 The interaction compiler projection is source-authored, but RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset until owner approval. Resource/Crafting/Shelter bindings remain subject to shared catalog reconciliation. The generated ProtectedVolumes are prototype-only and do not implement safe-zone effects. No physical model, collision/traversal, streaming, accessibility, playtest or Studio evidence is claimed. RuntimeReady remains false.
