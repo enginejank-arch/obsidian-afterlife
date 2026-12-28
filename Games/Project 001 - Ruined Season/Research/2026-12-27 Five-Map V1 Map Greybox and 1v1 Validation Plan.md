@@ -237,3 +237,29 @@ A controller catalog panel appearing is not evidence of a complete controller ex
 - [ ] Inject missing/empty target folders and verify MapLoader/template validation blocks the map before admission.
 - [ ] Cinderline Ridge has a separate WildfireRegionSet with FuelLoad, SpreadDelaySeconds and ConnectedRegions for every region.
 - [ ] Validate fire propagation graph independently from player Routes, including firebreak interruption, fuel consumption, expired source effect and disconnected/invalid neighbors.
+
+## Asset permission, collision and LOD regression gate — 27 December 2026
+
+Add these cases to the five-map Studio validation packet; they are release tests, not evidence that the current greyboxes are ready.
+
+### Permission and provenance
+- For every model, texture, decal, animation and audio dependency, verify exact asset type/owner, moderation, source/license, privacy/access setting and target UniverseId permission.
+- Test one Restricted dependency without game-level permission in an isolated development universe; capture the expected runtime failure and Output message, grant only the development universe, then verify it loads.
+- Test group-owned and individually-owned asset dependencies against the intended experience owner. A collaborator's insert permission must not be mistaken for the game grant.
+- Verify all maps/places inside the target experience use the expected same UniverseId. If any place is a separate universe, require an explicit permission record.
+- Ensure Creator Store models have no unreviewed scripts and no forbidden Restricted third-party dependencies.
+- Test private audio after moderation and explicit experience grant; test a denied/ungranted audio asset and verify silent/caption fallback. Import success alone is not pass.
+- Confirm a production experience permission grant is not made during a local/Studio exploratory test; the permission is permanent and needs separate approval.
+
+### Geometry, collision and render
+- Turn on CollisionFidelity visualization and compare actual MeshPart collision with intended render geometry for Warden rig, shelters, doorways, route frames, resource nodes, objective props, cover and extraction routes.
+- Validate traversal with the actual player rig; no invisible step, snag, low lintel, oversized hull, fake cover, blocked doorway or false safe/unsafe path.
+- For large complex structures, compare custom invisible collision proxies against PreciseConvexDecomposition; profile physics cost on the target device class before choosing.
+- Validate non-interactive dressing has no unintended CanCollide/CanTouch/CanQuery behaviors and cannot block the camera or interaction path.
+- Capture RenderFidelity Automatic transitions around the documented 250-stud and 500-stud distance bands for all Threat silhouettes, hazard boundaries, landmarks and objective markers.
+- Missing mesh or texture dependency must render a safe fallback; it must not stall map readiness or erase critical interaction clarity.
+
+### Audio/animation
+- Verify the exact Animation and Audio asset permissions for the target experience; a local editor preview is not sufficient.
+- Test the same clip/AudioKey from the actual runtime owners and clients, with permission failure and asset-removal fallbacks.
+- Check source-file/asset-ID/owner/permission/version crosswalk. No rbxassetid://0 or fabricated ID may pass.
