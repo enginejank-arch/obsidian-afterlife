@@ -80,6 +80,7 @@ local ok, startupError = pcall(function()
 	local playerDataService = PlayerDataServiceModule.new({
 		Players = Players,
 		DataStoreService = DataStoreService,
+		HttpService = HttpService,
 		Clock = os.time,
 	})
 	table.insert(owned, playerDataService)
@@ -95,6 +96,8 @@ local ok, startupError = pcall(function()
 
 	local monetizationService = MonetizationServiceModule.new({
 		MarketplaceService = MarketplaceService,
+		HttpService = HttpService,
+		CatalogVersion = MonetizationCatalog.CatalogVersion,
 		Players = Players,
 		PlayerDataService = playerDataService,
 		ProfileSessionService = profileSessionService,
