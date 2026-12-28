@@ -1,13 +1,13 @@
 # Ruined Season — P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation
 
 **Date:** 26 December 2026  
-**Status:** Client protocol design reconciliation; proposed, owner approval pending  
+**Status:** Client protocol baseline approved under OD-071 (2026-12-28); remaining payload/schema and runtime integration gates are explicit below  
 **Source evidence:** source Research/92 and Research/95; current Match Client and Remote Protocol contract; Vault UI/HUD designs  
 **Execution boundary:** Vault-only design. No src/client/src/shared, RemoteInstances, UI assets, tests, Studio/runtime execution or playtesting.
 
 ## 1. Current client source truth
 
-The game source has no src/client or src/shared tree, ClientBootstrap, match HUD, screen controllers, InputRouter, camera/audio/animation controllers or client settings modules.
+Historical source-state note (superseded by implementation work on 2026-12-28): the initial research found no src/client or src/shared tree, ClientBootstrap, match HUD, screen controllers, InputRouter, camera/audio/animation controllers or client settings modules. Agent 4 subsequently added a MatchPlace client HUD foundation, remote provisioner, safe snapshot publisher, self-only providers and tests in draft PR #62; see [[2026-12-28 Survivor MatchPlace Client Implementation Progress]].
 
 The existing WaitingRoomServer creates LobbyRequest (RemoteFunction) and LobbyNotification (RemoteEvent). No MatchPlace client protocol/remotes or safe match snapshots are currently implemented. MatchPlaceBootstrap also does not compose gameplay services or expose match snapshots.
 
@@ -119,16 +119,18 @@ Snapshot:
 Notification:
 - ProtocolVersion;
 - EventId;
-- MatchId/MapVersion;
+- MatchId;
+- MapId/MapVersion;
+- MatchConfigVersion;
 - PhaseRevision;
 - DomainType/DomainRevision;
 - EventType;
 - optional OperationId;
-- sanitized payload.
+- sanitized Payload.
 
 Rules:
-- Domain revisions are monotonic within the owning domain.
-- Client ignores lower revisions and mismatched MatchId/MapVersion.
+- Domain revisions are monotonic within the owning domain. Snapshot DomainRevision is a non-negative integer; zero is a valid initial snapshot before the first mutation. Notification DomainRevision is positive because a notification represents a committed event.
+- Client ignores lower revisions and mismatched MatchId/MapId/MapVersion/MatchConfigVersion; notifications from a future PhaseRevision are rejected until a matching snapshot arrives.
 - EventId deduplicates replayed notifications.
 - A full safe snapshot can resynchronize after stream/connection loss.
 - Snapshot payloads omit profile/lease tokens, hidden survivor positions, server-only objective definitions, reserved-server credentials and private transfer data.
@@ -243,9 +245,16 @@ Existing event candidates include hud_viewed, objective_prompt_shown, interactio
 - [x] Intent routing and forbidden client setters specified.
 - [x] Reconnect/status recovery behavior specified.
 - [x] 17 screen dependencies and cross-device accessibility mapped.
-- [ ] Owner approval of protocol names/version and snapshot schemas.
+- [x] Owner approval of the existing protocol names, envelope semantics, routing boundary and lobby compatibility (OD-071).\n- [ ] Final per-domain snapshot payload schemas, RequestId format/retention, rate limits and reason-code registry agreed with service owners.
 - [ ] Client/shared source tree separately authorized.
 - [ ] Remotes/UI/assets implemented under separate authorization.
 - [ ] Verification separately authorized.
 
-No client/shared source, remotes, assets, tests or playtests were created.
+No client/shared source, remotes, assets, tests or playtests were created by this design reconciliation.
+
+
+## Owner approval — OD-071 — 2026-12-28
+
+The owner approved this document's existing Match Client and Remote Protocol baseline, including the five remote names/directions, versioned envelopes, RequestId/OperationId separation, deduplication and retry semantics, snapshot/notification revision binding, safe reconnect/status behavior, privacy restrictions, and existing lobby-remote compatibility.
+
+Implementation may now proceed against these approved envelope and routing rules. It must not guess the still-unspecified per-domain payload fields, RequestId encoding/retention, rate limits, or final reason-code registry. Those remain service-owner integration gates. The 17-screen map is a retained screen inventory, not blanket approval of unapproved mechanics (including downed/revive), final visual tokens, assets, or domain behavior. Client/shared Rojo mapping and server-side remote publication must be coordinated with the runtime owner.
