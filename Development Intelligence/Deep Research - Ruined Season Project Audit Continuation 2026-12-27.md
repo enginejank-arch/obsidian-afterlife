@@ -237,3 +237,20 @@ Key correction to project status reporting:
 The detailed findings and five per-map cue ledgers are in [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]]. The audio design bible, Codex audio prompt, five map specifications, five Threat bibles, map portfolio, MapLoader API contract and five-map implementation backlog now cross-reference that document.
 
 This was a documentary/static-source pass. No Roblox Studio was connected or executed; no map templates, client UI, audio assets, imported IDs, audio wiring, runtime tests, listening QA, merge or deployment were performed.
+
+
+## Follow-up source audit — newer ThreatService and five-map manifest cross-reference integrity
+
+The GitHub source landscape now contains newer draft PR work beyond the prior PR #14 effect-controller comparison.
+
+**PR #40 Threat orchestration:** PR #40 on `codex/rs-threat-service` adds a 21-entry ThreatAbilityCatalog and server-authoritative ThreatService above PR #37 CombatService, PR #36 SurvivorStateService and PR #35 manifest-compiler integration. The catalog matches the 21 stable ability IDs, but all entries remain DesignOnly/NumericTuningApproved=false. AudioProfileId and other profiles are TBD; EffectDefinitionId uses the generated EFFECT_<AbilityId> placeholder. ThreatService requires an injected AbilityRuntime (six methods) that is not delivered by PR #40. It does not publish a client audio event stream or per-request EventId/RequestRevision. EffectCommitted is set before CommitEffect resolves and must be treated as uncertain, not success. The catalog also hardcodes Active-only activation, and EffectRoute=Shelter for Structural Shock/Falling Timber needs owner resolution.
+
+**PR #21 manifest integrity:** PR #21 on `codex/rs-three-map-manifest-authoring` is a separate, divergent draft stack. Its Rookery manifest maps all six ObjectivePoints to RF_FIND_MAINTENANCE_ACCESS / RF_MAINTENANCE_TUNNEL; its Ashglass manifest maps all six to AF_LOCATE_CONTROL_STATION / AF_CONTROL_LOFT; its Cinderline manifest maps all six to CR_RESTORE_WATER_PUMP / CR_WATER_TANK_CREEK. Their own interaction definitions and the greybox generator's objectiveRegions table show distinct required and optional objectives/regions. Ashglass also places the extraction marker in AF_BREAK_ROOM_SHELTER while its map spec/generator use AF_SHIPPING_BAY. These are data integrity blockers: if consumed, the wrong objective may receive progress and the wrong ObjectiveId sound/caption may play.
+
+The PR #21 and PR #40 branches are not an integrated source head; the inspected compare was diverged (176 ahead / 76 behind). No single-branch runtime inference is valid until a deliberate port/rebase or integration stack establishes exact source provenance.
+
+Detailed documents:
+- [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]]
+- [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]
+
+This pass was static source/PR review and vault documentation. No game source was modified, no PR review/comment was submitted, no manifest defect was patched in the game repository, no Studio code was run, no tests were executed, no audio assets were imported and no map was promoted to RuntimeReady.
