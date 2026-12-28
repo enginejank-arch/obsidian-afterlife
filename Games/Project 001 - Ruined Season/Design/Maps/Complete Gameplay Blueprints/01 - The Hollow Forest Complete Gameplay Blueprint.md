@@ -215,3 +215,8 @@ The current Studio prototype places all eleven spawn markers within the first re
 The current MapLoader branch sorts markers by name and assigns the first Survivor to `_01`; the other ten positions are not exercised by minimum-roster runtime selection. Production spawn selection must use a server-generated, reproducible per-match spawn plan: choose one of eleven for a single Survivor and N unique positions for N Survivors. Never trust a client-selected marker. Record the plan so a failed spawn can be reproduced.
 
 Research authority: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
+
+
+## 14. Current greybox generator geometry — review boundary
+
+The current Studio generator provides one flat shared ground plane, 78×68 region tiles and straight center-to-center route strips. Its eleven numbered Survivor markers are a provisional ring inside the Forest Edge tile. This does not yet model the forest's intended looping trails, creek crossings, facility floorplan, underground stairs, cover breaks or distinct extraction approaches. Replace/refine the prototype route strips with a physical trail/facility topology before navigation or fairness review. Validate every spawn against Warden start, forest edge, first access clue and pounce/trap exclusion. The generator's opening-protection parts are review markers only, not functional Threat ability exclusions. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]].
