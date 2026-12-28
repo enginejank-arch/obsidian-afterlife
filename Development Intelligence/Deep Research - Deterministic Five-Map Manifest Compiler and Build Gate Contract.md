@@ -476,3 +476,14 @@ Finally, ObjectiveInteractionAdapter does not check server-side `prompt.Enabled`
 
 
 The detailed ability ID/effect-handler crosswalk, EnvironmentalController staging gap and prompt-security comparison for both objective and extraction callbacks are now in [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]]. Include both ObjectiveInteractionAdapter and EscapeCoordinator in the generated template/interaction conformance suite; checking only the objective adapter is incomplete.
+
+
+## 16. Effect-specific map assets are part of the compiled runtime contract
+
+See [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]].
+
+The current effect handlers call `findRequired` for concrete target descendants inside HazardZones. The generator currently authors only RegionId/RegionVolume for each hazard region. MapLoader, MapHazardService, the controller services and the current validator do not preflight all required effect asset descendants, so an ability can fail only when first activated.
+
+Add a versioned EffectAssetContract registry keyed by EffectDefinitionId, including exact target descendants/classes/counts/attributes, required shared HazardWarnings, anchoring/server ownership, cleanup behavior and provenance. Compile this registry into validator expectations and fail production template validation before match admission if any target is missing or empty.
+
+Cinderline Ridge requires a separate WildfireRegionSet: every HazardZones child must include non-negative FuelLoad, positive SpreadDelaySeconds and non-empty ConnectedRegions whose IDs exist. The current YAML does not fully specify that fire-spread graph; the greybox generator creates only RegionId, so WildfireSpreadService initialization will reject these prototype zone records. Do not infer ConnectedRegions from ordinary player traversal routes. Fire spread adjacency is a separate gameplay graph.
