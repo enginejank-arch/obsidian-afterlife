@@ -194,7 +194,7 @@ MapManifestCompiler now:
 - requires each ShelterPlace interaction's region and Placement.ZoneId to match its canonical zone;
 - checks its BuildableId against the candidate list for Authoring and approved list for Production.
 
-MapInteractionManifestResolver independently requires Placement.ZoneId to equal the resolved ZoneId. Resolver and loader tests now assert active-clone ancestry and hidden/non-colliding/non-touching/queryable anchor behavior.
+MapInteractionManifestResolver independently requires Placement.ZoneId to equal the resolved ZoneId. It also verifies that approved PlacementBounds.CFrame/Size and StructureLimit match the physical active-clone marker's CFrame/Size and StructureLimit attribute. MapLoader applies the same physical/manifest parity check. Resolver and loader tests assert active-clone ancestry and hidden/non-colliding/non-touching/queryable anchor behavior.
 
 **Remaining:** No ShelterPlace interaction is currently authored in the five canonical map manifests. Candidate buildables remain unapproved; no physical footprint bounds, structure limits or placement validation implementation exist. The hidden anchors are identity/range targets, not approved build volumes.
 
