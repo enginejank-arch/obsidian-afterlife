@@ -104,3 +104,15 @@ Before importing or wiring any non-placeholder audio asset:
 - Never replace rbxassetid://0 placeholders with invented IDs or mark a cue playable because a Sound instance exists.
 
 See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19 and [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts and Authority Matrix]].
+
+## Studio MCP and audio import route clarification — 27 December 2026
+
+Before any Studio mutation, follow [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]] and read [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]].
+
+- Verify the exact Studio instance, target PlaceId/UniverseId, repository branch/commit and MCP permissions with read-only inspection before writes.
+- save_place is a saved place version, not a publish. Studio MCP scopes are per game/person, and upload requires an approved export folder.
+- Choose the audio upload route explicitly. Roblox's Audio Assets page says 2,000/100 free imports per 30 days for ID-verified/unverified creators, while the Open Cloud Assets API guide's Audio row says 100/10 per month. The official docs currently conflict for Open Cloud audio imports; do not treat either number as universal. Check the exact route/account or prove a small test upload before estimating batch size.
+- Open Cloud Assets API content upload is one asset per call and has a 20 MB general limit; audio is not updateable via that content endpoint. The documented API is beta. Use the Asset Manager/Creator Dashboard path where needed and record the actual route.
+- The actual AudioId, owner, rights, moderation, target UniverseId permission and client playback must pass before a cue can be marked usable.
+
+No asset batch or production upload is authorized by this prompt update.
