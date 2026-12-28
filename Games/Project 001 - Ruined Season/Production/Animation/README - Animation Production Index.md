@@ -1,13 +1,13 @@
 # Ruined Season — Animation Production Index
 
 **Scope:** Project 001 animation specifications, naming, asset handoff and eventual integration evidence.  
-**Status:** One original Warden attack-anticipation candidate has been generated and published for review. It is not production-ready or runtime-integrated.
+**Status:** Two original Warden attack-anticipation candidates were published and tested on a generated R15 rig; both failed hand/face readability review. A generated and dressed Warden R15 candidate is saved in the Hollow Forest place as a non-runtime Studio artifact. The model still needs a production pass and animation redo.
 
 ## Canonical specification
 
 - [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]] — proposed identity, naming, handoff and validation standard. It does not authorize asset IDs, upload, implementation or runtime integration.
-- `D:/Downloads/ruined season/ruined season/Art/Threats/Warden/animations.json` — source-side generated-asset record for `RS_WARDEN_THREAT_TELEGRAPH_PRIMARY_R01`, including asset ID, provenance and remaining review gates.
-- The Warden R15+ modular avatar candidate is still being generated in Studio job `27611aa5-e8f6-4042-8303-9a35c31d4432`; it has no verified result or asset ID yet.
+- `D:/Downloads/ruined season/ruined season/Art/Threats/Warden/animations.json` — source-side record for the Warden Studio model, both reviewed animation candidates and their rejection evidence.
+- Hollow Forest saved place version 13 contains `ServerStorage.RuinSeasonArtCandidates.Warden Candidate` with the original generated R15 model and seven non-collidable silhouette dressing parts. The model is candidate-only and has no verified cross-place asset ID.
 
 ## Concept source library
 
@@ -17,6 +17,6 @@
 
 ## Lifecycle and evidence requirements
 
-Track each selected clip through concept, owner approval, rig/authoring, review, rights/provenance, import, runtime integration, accessibility/performance validation and release. Record stable identity, owning rig/character, animation priority/state, cancellation/interruption behavior, source file, asset ID, owner, dependencies and acceptance evidence. The Warden candidate currently has a published asset ID and generated KeyframeSequence, but has not been previewed, retargeted or integrated.
+Track each selected clip through concept, owner approval, rig/authoring, review, rights/provenance, import, runtime integration, accessibility/performance validation and release. Record stable identity, owning rig/character, animation priority/state, cancellation/interruption behavior, source file, asset ID, owner, dependencies and acceptance evidence. The two Warden clips have published IDs and KeyframeSequences, were played on the Studio candidate rig, and failed visual review because their sampled poses bring a hand across the face. Neither is integrated.
 
 **Boundary:** Animation is presentation. It does not own movement, combat, interaction, objective progress, escape, damage, rewards or match outcomes.
