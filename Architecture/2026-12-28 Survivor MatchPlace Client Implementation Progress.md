@@ -36,17 +36,19 @@ Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
 ### Registered tests
 
+- `tests/SurvivorClientSnapshotProvidersTest.server.lua`: self-only projection, private-field omission, invalid caller and phase mismatch rejection.
 - `tests/MatchClientStateTest.server.lua`: snapshot identity/revision fencing, duplicate snapshots/events, stale notification, map/protocol mismatch, phase conflict and response status validation.
 - `tests/MatchSnapshotPublisherTest.server.lua`: server context, provider registration, safe snapshot projection, notification projection and unavailable domain behavior.
 - `tests/MatchRemoteProvisionerTest.server.lua`: exact remote set, idempotence, class-collision fail-closed behavior and no partial provisioning.
 - `tests/MatchClientSettingsTest.server.lua`: local preference defaults, accepted/rejected values, change notifications and destroyed-state behavior.
-- `match.project.json` and `test.project.json` were updated. Registration is not evidence of test execution.
+- Existing `SurvivorStateServiceTest` and `CombatServiceTest` now cover phase revision reconciliation, self-only combat projection, terminal-phase effect rejection and revive cancellation.
+- `match.project.json` and `test.project.json` were updated. The test project contains 31 unique registered test entries. Registration is not evidence of test execution.
 
 ## Authority and safety boundaries
 
 - Client never creates remotes or writes role, health, damage, inventory, item count, objective progress, resource yield, placement success, escape, winner, reward, profile, lease or transfer state.
 - Client never sends a mutation intent in this increment.
-- Domain payloads remain opaque. No guessed objective, resource, crafting, shelter, combat or Survivor payload fields are rendered.
+- Only explicit service-owned self-only SurvivorState/Combat projections are rendered. All other domain payloads remain opaque until their owners provide safe schemas; no guessed objective, resource, crafting, shelter, hazard, role, extraction, result or reward fields are displayed.
 - The publisher only accepts registered server-side domain providers. Each provider must return a safe projection; notification projection is domain-owner controlled.
 - MatchIntent and MatchStatusRequest are provisioned but currently have no handlers. They must not be treated as implemented request paths.
 - Ping remains gated on PingService composition/readiness/policy. Generic ItemUse remains disabled pending an approved UseItemCoordinator and effect contract.
@@ -75,7 +77,7 @@ These are design requirements/research findings, not proof that the maps or corr
 
 ## Verification status
 
-- PR #62 is open draft and currently reported mergeable to its declared base #37. It remains unmerged.
+- PR #62 is open draft and unmerged. GitHub's latest metadata currently reports it non-mergeable; the stacked base/parent state must be reconciled before promotion.
 - GitHub compare at the latest inspected head reports 60 commits ahead, 0 behind, and 14 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
