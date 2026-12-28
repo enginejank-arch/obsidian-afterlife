@@ -1128,3 +1128,14 @@ Verified all five:
 The vault compatibility section now accurately distinguishes implementation from consumption: MapLoader recognizes canonical MapIds and enforces MapVersion/version bundles; ObjectiveInteractionAdapter supports trusted objective interaction; EscapeCoordinator handles individual escapes; MapManifestCompiler exists for the Lua catalog; the authored YAML itself is not directly consumed (`yamlManifestConsumedByCompiler=false`).
 
 All five map manifests remain MapVersion=TBD and RuntimeReady=false. This was a source/document parity correction only; no production values, resource-group mappings, quantities/yields, shelter approvals, hazard tuning or Studio verification were invented.
+
+
+## Implementation wave 30 — Studio streaming and collision audit tools
+
+**Date:** 2026-12-28
+
+Added two read-only Studio validation scripts:
+- `studio/ValidateMapStreamingConfiguration.lua` reports Workspace.StreamingEnabled, ModelStreamingBehavior, streaming radii and Persistent model usage. It does not modify Studio-only settings.
+- `studio/ValidateMapCollisionAndQueryFlags.lua` audits anchoring, CanCollide/CanTouch/CanQuery, interaction target queryability, active ShelterZones flags, visual decoration flags, server-only volume/resource flags and collision-group usage.
+
+Both scripts are synchronized to the map-content PR #63 and runtime integration PR #79 branches. The Studio README and deficiency report now include both checks. They remain unexecuted because no Roblox Studio integration is connected; the MatchPlace streaming configuration and physical collision matrix are still unverified.
