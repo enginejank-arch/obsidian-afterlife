@@ -542,27 +542,29 @@ Current blocking boundaries: controller naming conflict, canonical manifest sche
 
 ## 11. Recommended coordinated actions
 
-1. **Agent 02 + Project Owner:** resolve the OD-070/OD-071/OD-072 approval evidence against Agent 01's audit and the canonical main register. Do not change role policy or official title paths until the decision is explicitly confirmed and synchronized.
-2. **Agent 01:** designate one current integration base and publish the exact target commit SHA. Reconcile child branches before merge; PR #79, #78 and #81 are not based on the current Agent 01 head.
-3. **Agent 04:** settle the canonical ControllerMode and ThreatRole/ThreatArchetypeId projection. Use the current MapLoader API contract as the starting authority and verify against RoleService.
-4. **Agent 01 + Agent 03:** establish one canonical map-manifest schema in the vault and a deterministic projection/parity process. Do not maintain divergent root-level manifest copies in Afterlife.
-5. **Agent 01 + Agent 02:** complete the durable transfer identity decision/contract boundary and the MatchOutcomeCoordinator integration without inventing the Phase B schema or outcome policy.
-6. **Agent 01:** keep MatchmakingQueueAdmissionService fail-closed until a real dispatch consumer is composed and recovery-tested.
-7. **Agent 01 + Agent 04:** choose one queue architecture after the OD-070 decision is resolved. Do not merge the Agent 01 and PR #125 queue services as parallel systems.
-8. **Agent 02:** close the disconnect Pending/replay path and ensure ResultValidator and PartyContinuityPolicy implement the owner-confirmed party-role policy.
-9. **Agent 05:** resolve Lune failures or classify engine-required suites with a separately executable Roblox Studio test path. Do not convert emulator blockers into passes.
-10. **Agent 06:** rebase security work onto the chosen integration head and verify recipient/roster/movement trust boundaries after composition.
-11. **Agent 08:** preserve this report, branch lineage, CI evidence and superseded implementation lessons in the correct knowledge locations.
+1. **Agent 02 + Agent 01:** synchronize approved OD-070, OD-071 and OD-072 into the canonical main decision register and current specification indexes. Update the stale 10:43 OD-070 status in Agent 01 Research/108.
+2. **Project Owner + Agent 01 + Agent 03:** resolve the source-authority direction. Existing vault governance says the vault is canonical executable source; the current Agent 03 activation describes Afterlife as the game-development repository. Define the authoritative source and one-way synchronization direction before copying or overwriting source.
+3. **Agent 01:** designate the current integration base and publish its exact SHA. PR #69 is the active runtime source branch; PR #79, #78, #81 and #92 are stale against it. Rebase or port only after conflict review.
+4. **Agent 01:** finish the durable queue dispatch consumer and recovery path. Keep admission fail-closed until a real consumer is composed and recovery-tested.
+5. **Agent 01 + Agent 04:** select one queue architecture. Retain the current Phase A transfer contract unless the owner explicitly approves the Phase B CompositeMatchTransfer V2 schema. Do not run both queue services in parallel.
+6. **Agent 04:** settle the canonical ControllerMode and ThreatRole/ThreatArchetypeId projection. Reconcile MapLoader API contract, MapCatalog, RoleService and the five-map manifests.
+7. **Agent 01 + Agent 03:** establish one canonical map-manifest schema and deterministic projection/parity process. Do not maintain divergent root-level manifest copies in Afterlife.
+8. **Agent 01 + Agent 02:** complete the durable transfer identity boundary and MatchOutcomeCoordinator integration without inventing Phase B schema or outcome policy.
+9. **Agent 02:** close the disconnect Pending/replay path and preserve OD-070 party role continuity across result validation and requeue.
+10. **Agent 05 + Agent 06:** complete five-map objective parity, authored map templates, landmark/Threat presentation prototypes and the Studio verification path. Treat PR #144 scripts as authoring tools, not delivered production assets.
+11. **Agent 05 + Agent 08:** triage the 24 assertion/runtime/immutability failures and 21 emulator-blocked tests from run 185; rebase PR #92 onto current PR #69 and rerun the full 82-script suite. Current PR #69 QA is queued.
+12. **Agent 08:** gather real performance baselines before performance claims; reconcile PR #146 queue dependencies and preserve the branch lineage, CI evidence and superseded implementation lessons.
 
 ## 12. Preservation requirements
 
-- Preserve all 96 Afterlife branches and 100 vault branches until history and unique functionality are reviewed.
+- Preserve all 107 Afterlife branches and 178 vault branches until history and unique functionality are reviewed.
 - Preserve every open PR and its branch ancestry.
 - Do not force-push, delete, close or merge any branch as part of this audit.
 - Preserve legacy DataStore names, keys and schemas.
-- Keep design-only map manifests and prototypes visibly non-production.
+- Keep design-only map manifests, Studio authoring scripts and prototypes visibly non-production.
 - Preserve the nested 357-file vault corpus pending a separate provenance audit.
-- Keep the failed QA evidence and CI logs; do not replace failed evidence with source-presence claims.
+- Keep failed QA evidence and CI logs; do not replace failed evidence with source-presence claims.
+- Preserve the current Agent 01 OD-070 source branch and the Agent 08 OD-070 test branch until the decision register and source-authority direction are synchronized.
 
 ## 13. Verification and remaining uncertainties
 
@@ -577,17 +579,21 @@ Not performed:
 - No physical map inspection.
 
 Remaining uncertainties:
-- 40 Afterlife and 136 vault branches have no open PR head; the full tip-SHA/PR mapping is recorded in the branch inventory, but every unlinked branch still requires last-commit and unique-contribution review before archival classification.
-- Agent 02's OD-070–OD-072 reconstruction branch is 7 commits ahead of main and not diverged, but Agent 01's audit disputes OD-070 approval. Direct owner confirmation and controlled synchronization remain pending.
-- The complete historical PR/commit lineage for all branches is not yet fully enumerated.
-- The current latest Lune per-script failure details were not returned by the inspected check-run metadata.
+- 40 Afterlife and 136 vault branches (including each main branch) have no open PR head; the full tip-SHA/PR mapping is recorded in the branch inventory, but every unlinked branch still requires last-commit and unique-contribution review before archival classification.
+- Agent 02's PR #141 is 12 commits ahead / 1 behind main and records OD-070–OD-072 owner-approved; canonical main synchronization remains pending.
+- Agent 01's PR #142 still contains the older 10:43 audit paragraph that says OD-070 is unsupported; it needs an update to reflect PR #141 and current PR #69 source reconciliation.
+- Current PR #69 head has OD-070 source implementation and passed Luau/project validation, but its full QA workflow is queued. The latest completed run 185 tested earlier source head c349b3c and is 28 commits behind current PR #69.
+- PR #92 test changes are 7 commits ahead / 28 behind current PR #69; no current-head workflow run was returned.
+- The source-authority direction between Afterlife and the Obsidian vault remains unresolved; canonical vault main still has the older source tree.
 - The nested vault corpus's intended role and provenance are not yet established.
-- Exact Phase B transfer schema and remaining runtime policy parameters remain outside Agent 03's authority.
+- Exact Phase B transfer schema remains outside Agent 03's authority.
+- The five-map Studio authoring scripts and objective parity proposal do not establish physical production maps or runtime readiness.
+- The full historical PR/commit lineage for all branches is not yet fully enumerated.
 
 ## 14. Agent 03 disposition
 
 The highest-risk integration issue is not a lack of code. It is competing implementations and divergent histories across two repositories with a strict canonical-source boundary.
 
-Agent 03 recommends preserving the existing work, choosing one integration base, reconciling policy and API ownership, and promoting source from the vault before exporting it to Afterlife.
+Agent 03 recommends preserving the existing work, choosing one integration base, resolving the source-authority direction, synchronizing approved decisions, reconciling policy and API ownership, and establishing a deterministic source export in the owner-approved direction.
 
 No one-time discretionary override has been used.
