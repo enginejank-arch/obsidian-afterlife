@@ -68,3 +68,7 @@ The mixed-scope [[Art/AFTERLIFE Shared Material Surface and Damage-State Library
 The written art/model catalog does not establish asset upload, moderation, rights, experience permissions or collision validation. Before an asset is imported/integrated, use the exact registry and permission requirements in [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]] and [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19.
 
 Keep StableDesignId separate from RobloxAssetId. Record owner/group, source/license, asset type, dependencies, moderation, privacy/access mode, exact target UniverseId permission, import/asset version, collision/render properties and runtime evidence. Production game grants for Restricted assets are permanent; validate in a development UniverseId before owner-approved production granting.
+
+## Reusable asset ledger
+
+Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] as the row-level record for each actual Roblox asset and every dependent asset. It separates design IDs from RobloxAssetIds, source files from uploads, moderation from game permission, and development verification from production release. It is a template only; no real assets or permissions are asserted by it.
