@@ -801,3 +801,17 @@ ReturnTransferBackend now follows the vault contract surface: `Start`, `LaunchRe
 The branch now registers 94 deterministic service-double cases across eleven server test scripts; 39 cases were authored in this results/reward/return/requeue/readiness increment and have not been executed. The 23 previously reported passing tests remain deterministic contract/source evidence only, not live Roblox multiplayer evidence. No live DataStore, TeleportService, Roblox Studio, cross-place or multiplayer validation is claimed.
 
 The adapter is not composed by MatchPlaceBootstrap. Its approved Config/factory/classifier, ReturnFailurePolicy, StoreProvider/schema/key/lease, destination/continuity/retry policy and LobbyPlace arrival/bootstrap wiring remain gates. RequeueCoordinator is not injected into WaitingRoomServer, so RequeueMatch remains unavailable. All five maps remain not runtime-ready.
+
+
+## Draft source implementation update — 27 December 2026
+
+GitHub PR [#38 — versioned disconnect and survivor-victory policy foundations](https://github.com/enginejank-arch/Afterlife/pull/38), stacked on PR #36, now contains a draft implementation of:
+
+- DisconnectPolicy for disconnect, verified rejoin, grace expiry, pre-start abort and infrastructure recovery.
+- SurvivorVictoryPolicy over canonical individual participant states.
+- SurvivorStateService pending/terminal disconnect transitions and persisted disconnect correlation metadata.
+- Registered deterministic policy tests.
+
+This is a **draft feature-branch update**, not merged canonical-main implementation. The AtLeastOneEscaped victory threshold is labeled a candidate and is not activated; exact threshold approval remains separate. The code has not been executed in Roblox Studio, and no test pass is claimed.
+
+The MatchService legacy team-escape/mutable-counter path and incomplete MatchPlace composition remain open. These changes do not alter the matrix's release verdict or verify any map, shop, gameplay or results/return journey.
