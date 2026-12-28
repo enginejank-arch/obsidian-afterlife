@@ -298,4 +298,4 @@ This section supersedes earlier single-capacity examples in this contract.
 - The exact AllReady/readiness rule remains unapproved and must not be inferred from this capacity amendment.
 - Party groups remain atomic for admission. OD-070 makes party identity independent of initial Threat eligibility; active-match backfill remains Survivor-only.
 
-**Implementation status:** PR #90 contains the separate LobbyPolicy bounds on its draft branch. The canonical main source is not yet integrated or Studio-verified. The PR #90/#102 MultiplayerConfig field-name mismatch is tracked in issue #113.
+**Implementation status:** PR #90 contains the separate LobbyPolicy bounds on its draft branch. The canonical main source is not yet integrated or Studio-verified. The PR #90/#102 MultiplayerConfig field-name mismatch is tracked in issue #113. Draft PR #115 aligns the #102 consumers to the explicit #90 names; PR #116 adds preferred/fill values to the #90 config. Integration and verification remain pending.

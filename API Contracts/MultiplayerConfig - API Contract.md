@@ -433,7 +433,7 @@ If a valid 12-player roster is secured before the fill window expires, matchmaki
 
 The PR #90 branch uses `LobbyMinimumPlayers`, `LobbyMaximumPlayers`, `MatchMinimumPlayers`, `MatchMaximumPlayers` and `ThreatCount`. PR #102 currently uses `LobbyMinimumMembers`, `LobbyMaximumMembers`, `MinimumPlayers`, `MaximumPlayers`, `PreferredPlayers` and `MatchmakingFillSeconds`. The approved numeric values agree, but the schemas are not yet integrated. See issue #113.
 
-This contract retains the PR #90 field names for lobby/match bounds. PreferredPlayers and MatchmakingFillSeconds are required matchmaking semantics from OD-060; the exact final field schema must be reconciled once in the integration branch. Do not merge the branches independently or create duplicate values without strict equality validation.
+PR #115 aligns the #102 source consumers to the PR #90 lobby/match field names. PR #116 adds PreferredPlayers=12 and MatchmakingFillSeconds=30 to the #90 source config. Both are draft child PRs; the candidate schemas now match, but issue #113 remains open until the stacks are integrated and verified. Do not merge the branches independently or create duplicate values without strict equality validation.
 
 ### Required tests
 
