@@ -51,6 +51,11 @@
 | RS-SURV-023 | Rural Supply Runner | REVISE |
 | RS-SURV-024 | Power Station Attendant | REVISE |
 | RS-SURV-025 | Overnight Caretaker | REVISE |
+| RS-SURV-026 | Abandoned Clinic Scrubs | REVISE |
+| RS-SURV-027 | Coastal Response Gear | REVISE |
+| RS-SURV-028 | Rusted Rail Worker | REVISE |
+| RS-SURV-029 | Municipal Records Clerk | REVISE |
+| RS-SURV-030 | The Long Walk Home | REVISE |
 
 **Interpretation:** These fifteen concepts are not rejected. The owner wants their designs reworked before deciding whether to keep them in the final assortment. Revised visual directions and names must be presented for another decision.
 
@@ -88,16 +93,16 @@
 | RS-SURV-023 | Backcountry Medic | Field jacket, compact medical-pouch styling and subdued red accents; no healing bonus. | REVISE |
 | RS-SURV-024 | Signal Hill Operator | Weatherproof vest over a long-sleeve base layer, antenna-map motif kept on fabric. | REVISE |
 | RS-SURV-025 | Boardwalk Custodian | Faded maintenance shirt, work trousers and old fairground staff badge. | REVISE |
-| RS-SURV-026 | Ashfall Drifter | Dust-grey layered coat, scarf-like collar and ash-weathered fabric. | UNDECIDED |
-| RS-SURV-027 | River Survey Crew | Waterproof bib-overall styling, rolled cuffs and muted river-blue accents. | UNDECIDED |
-| RS-SURV-028 | Timber Crew Flannel | Heavy checked overshirt, worn denim and practical work gloves. | UNDECIDED |
-| RS-SURV-029 | Winter Road Warden | Insulated parka, knit-cap styling and frost-worn neutral fabrics. | UNDECIDED |
-| RS-SURV-030 | Junction Archive Clerk | Soft cardigan under a utility vest, document-pocket details and faded ID lanyard. | UNDECIDED |
+| RS-SURV-026 | Ashfall Drifter | Dust-grey layered coat, scarf-like collar and ash-weathered fabric. | REVISE |
+| RS-SURV-027 | River Survey Crew | Waterproof bib-overall styling, rolled cuffs and muted river-blue accents. | REVISE |
+| RS-SURV-028 | Timber Crew Flannel | Heavy checked overshirt, worn denim and practical work gloves. | REVISE |
+| RS-SURV-029 | Winter Road Warden | Insulated parka, knit-cap styling and frost-worn neutral fabrics. | REVISE |
+| RS-SURV-030 | Junction Archive Clerk | Soft cardigan under a utility vest, document-pocket details and faded ID lanyard. | REVISE |
 
 ## Current review progress
 
-- RS-SURV-001–025: REVISE (25)
-- RS-SURV-026–030: UNDECIDED (5)
+- RS-SURV-001–030: REVISE (30)
+- RS-SURV-026–030: REVISE (5)
 - No Survivor outfit is approved for sale.
 
 ## Production gates before any item can become a SKU
