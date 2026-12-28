@@ -400,3 +400,20 @@ See [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage 
 The static ability crosswalk now covers all 21 manifest AbilityIds against the runtime branch's seven MonsterEffectCatalog keys, eight DisasterEffectCatalog keys and two Warden intel aliases. It identifies the missing/ambiguous mappings that prevent controller initialization. The mode-aware loader also leaves EnvironmentController player presentation/staging unresolved: MapLoader skips physical Threat placement and ControllerAnchor is validated/stored but not consumed by the inspected controller/client experience.
 
 The ProximityPrompt server Enabled-state gap applies to both ObjectiveInteractionAdapter and EscapeCoordinator. Both callbacks should verify server Enabled state and exact active-map marker identity; both production point types should be anchored or protected by server-owned movement validation.
+
+
+## 17. Five-manifest runtime ability/hazard field coverage check
+
+A direct field scan of all five current YAML manifests confirms none currently includes:
+- EffectDefinitionId;
+- AllowedRegionIds;
+- CooldownSeconds;
+- WarningSeconds;
+- ActiveSeconds;
+- HazardWarnings or effect-specific target hierarchy (RootSnareTraps, FalseCallSound, ResonanceNodes, BreakableObstacles, ReinforcedBarriers, WindEffects, FloodSurface, PowerLights, StructuralWarnings, FuelNodes, SmokeEffects or EmberEffects).
+
+The manifests currently describe telegraph, counterplay and hardLimit text, but not the exact runtime action/effect binding and asset contract. This confirms the ability definitions cannot be losslessly compiled into the current MonsterControllerService/DisasterControllerService schema without new approved catalog data.
+
+For Cinderline Ridge, no manifest includes FuelLoad, SpreadDelaySeconds or ConnectedRegions. The source `WildfireSpreadService.Initialize` requires all three on every HazardZones region. The current greybox generator writes only RegionId/PrototypeOnly onto HazardZones containers and RegionVolume parts. MatchService explicitly initializes WildfireSpreadService for Cinderline before final match start; a production template copied from the current generator without extra authored values will return `InvalidWildfireRegion:<id>` during initialization.
+
+This is a concrete source/schema blocker, not a tuning suggestion. Add a separate versioned WildfireRegionSet and effect asset registry to the canonical manifest compilation contract. Keep the fire-propagation graph distinct from ordinary player Routes.
