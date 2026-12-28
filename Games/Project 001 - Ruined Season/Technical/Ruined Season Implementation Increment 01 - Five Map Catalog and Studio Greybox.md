@@ -20,7 +20,7 @@
 
 ## Important readiness boundary
 
-All five map catalog entries remain `RuntimeReady = false`. The authored YAML manifests retain unresolved version identifiers, progress/balance values, item quantities, resource yields, shelter footprints, hazard tuning, assets and rights approvals. The greybox projection uses placeholder interaction progress solely to build a Studio geometry and objective graph scaffold. It is not a production manifest compiler and must not be enabled in a production server.
+All five map catalog entries remain `RuntimeReady = false` and each projection manifest is `DesignOnly`. Production readiness requires an `Approved` manifest plus all nine version pins (MapVersion, ContentRevision, ObjectiveGraphVersion, ItemCatalogVersion, ResourceNodeSetVersion, RecipeCatalogVersion, ShelterRegionSetVersion, ThreatAbilityCatalogVersion and MatchConfigVersion), the map readiness flag and an approved production template. MapLoader carries those pins into MapContext. The authored YAML manifests retain unresolved version identifiers, progress/balance values, item quantities, resource yields, shelter footprints, hazard tuning, assets and rights approvals. The greybox projection uses placeholder interaction progress solely to build a Studio geometry and objective graph scaffold. It is not a production manifest compiler and must not be enabled in a production server.
 
 ## Source integration defects found and corrected
 
