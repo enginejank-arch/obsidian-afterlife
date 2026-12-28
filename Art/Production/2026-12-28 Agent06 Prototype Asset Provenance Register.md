@@ -53,7 +53,7 @@
 
 The 72 Part count is source-authored geometry count, not an optimized part budget or Studio-observed instance count. All parts are anchored, non-collidable, non-touchable and non-queryable. The models carry ModelId, LandmarkId, PrototypeOnly=true and RuntimeReady=false.
 
-## 3. Threat presentation assemblies — 5 ModelIds / 40 static Parts
+## 3. Threat presentation assemblies — 5 ModelIds / 42 static Parts
 
 | Map | Threat | ModelId | Presentation type | Status |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ The 72 Part count is source-authored geometry count, not an optimized part budge
 | Forgotten Valley | Tempest | ENV_Tempest_FieldPresentation | Environmental storm-front study | Proposed |
 | Cinderline Ridge | Wildfire | ENV_Wildfire_FieldPresentation | Environmental fire-front/smoke study | Proposed |
 
-The 40 Part count is source-authored geometry count: 8 Warden, 10 Bellman, 10 Breaker, 7 Tempest and 7 Wildfire. No Humanoid, Animator, animation controller, hitbox, ability, damage volume, hazard boundary, sound, prompt or gameplay state is created. Tempest and Wildfire remain environmental Controllers, not creatures.
+The 42 Part count is source-authored geometry count: 8 Warden, 10 Bellman, 10 Breaker, 7 Tempest and 7 Wildfire. No Humanoid, Animator, animation controller, hitbox, ability, damage volume, hazard boundary, sound, prompt or gameplay state is created. Tempest and Wildfire remain environmental Controllers, not creatures.
 
 ## 4. Validation and acceptance
 
