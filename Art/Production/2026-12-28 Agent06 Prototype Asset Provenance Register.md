@@ -22,7 +22,7 @@
 | Rights/provenance | Code-generated Part geometry only; no third-party asset rights asserted. Final asset rights remain open for any future commissioned/generated meshes or textures. |
 | Technical metadata | Static anchored Roblox Parts; no custom mesh, texture, rig, animation, sound, prompt or script instances. |
 | Dimensions/materials | Visual-study placeholders in source; not approved dimensions, palette values or PBR settings. |
-| Dependencies | Agent 03 five-map greybox hierarchy: Workspace.AfterlifeGreyboxMaps, MapId, GreyboxRegions and RegionVolume. |
+| Dependencies | Agent 03 five-map greybox hierarchy: Workspace.AfterlifeGreyboxMaps (legacy Studio compatibility root), MapId, GreyboxRegions and RegionVolume. Do not rename without coordinated compatibility migration. |
 | Runtime consumer | None. Studio-only visual review. |
 | Roblox asset IDs | None. No uploads performed. |
 | Approval status | Proposed / PrototypeOnly |
@@ -96,6 +96,6 @@ The following Git blob SHAs were fetched from both repositories and confirmed id
 | BuildFiveMapLandmarkPrototype.lua | 21ae1a1c1a8bd8ddd21a2e88ff344b9fb94d2752 |
 | BuildFiveThreatPresentationPrototype.lua | 0c848a63e14180f44f6b33149a26d5d8f6b918d2 |
 | ValidateFiveMapVisualPass.lua | e9f11572d72694f76973dce0c8bb99d1032b3cf3 |
-| Agent06VisualPassValidationContract.md | be46c4eb4be4d7a54d139e2f3f254dc5504b798c |
+| Agent06VisualPassValidationContract.md | 19c9a0fac3924d0a491d4bc0c8e6f25d9a11fe96 |
 
 Vault branch: agent06/visual-asset-reconciliation-2026-12-28. Derived Afterlife branch: agent06/five-map-visual-safety-current-2026-12-28. These hashes identify source versions; they do not establish execution or production approval.
