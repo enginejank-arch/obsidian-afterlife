@@ -254,3 +254,10 @@ The catalog and objective-point audits now show:
 - the Studio generator's hard-coded objectiveRegions mapping differs from those YAML rows.
 
 Before production compile, establish one canonical source and prove full field-level parity for ResourceIds/ItemIds/fallback paths, Shelter/Placement ZoneIds/Buildable allowlists, ObjectivePointId/ObjectiveId/RegionId, interactions/stages and extraction RegionIds. Read the linked parity research docs; do not hand-map by name similarity.
+
+
+## 21. Objective point/stage authoring authority
+
+Read [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Objective Interaction Point and Stage Registry]]. The registry separates a physical InteractionPointId from its discrete InteractionIds and ordered stages. This prevents client-selected stage progression and supports multiple interactions at one panel/console/gate.
+
+The current game YAML objectivePoints rows for Rookery/Ashglass/Cinderline are wrong; do not treat the prototype generator's separate hard-coded `objectiveRegions` table as authoritative. The vault-approved point/stage registry must generate YAML, Luau projection and prototype marker attributes, with full-field parity tests.
