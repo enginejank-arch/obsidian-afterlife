@@ -395,3 +395,6 @@ MapInteractionManifestResolver independently checks Placement.ZoneId against the
 ## Full active-world interaction schema
 
 The repository contract is maintained at [Design/MapInteractionManifestContract.md](https://github.com/enginejank-arch/Afterlife/blob/agent3/map-content-runtime-integration-20261228/Design/MapInteractionManifestContract.md). It specifies the MapData active-clone/server-only reference split, compiled ShelterZones schema, ShelterPlace schema, Objective/Resource/Craft target resolution, and the Agent 1 client ZoneId fencing requirement. The map-specific interaction catalog currently authors only six Objective interactions per map; no ShelterPlace/Craft/Resource intent is approved.
+
+
+Physical ShelterZones parity is also fail-closed: when PlacementBounds is approved, the active marker BasePart.CFrame and Size must exactly equal PlacementBounds.CFrame/Size; the marker StructureLimit attribute must equal the compiled StructureLimit. MapLoader and MapInteractionManifestResolver independently validate this. Current prototype markers have no approved bounds/limit and remain identity/range anchors only.
