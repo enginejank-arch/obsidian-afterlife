@@ -133,3 +133,7 @@ The current implementation-edge-case delta is [[Research/2026-12-27 Second-Pass 
 ## Third-pass Roblox runtime and five-map verification updates — 27 December 2026
 
 The edge-case research now includes cross-place teleport retry, reserved-server identity, Studio Test/Team Test differences, MemoryStoreQueue duplicate/expiry behavior, NPC Animator replication and Workspace streaming configuration. Start from [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §17, then follow the updated MatchBackend, matchmaking, map runtime and animation references. The five-map 1v1 validation plan now contains concrete streaming, partial-arrival and animation-replication regression gates.
+
+## Fourth-pass asset rights and geometry updates — 27 December 2026
+
+Current asset work must now pass [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19: per-asset ownership/rights, moderation, full dependency permissions, exact UniverseId grants, and model collision/render verification. Asset Privacy does not cover all asset types, and Restricted production-game permission grants are permanent. See the updated Art model catalog, animation registry, audio design bible and five-map 1v1 validation plan.
