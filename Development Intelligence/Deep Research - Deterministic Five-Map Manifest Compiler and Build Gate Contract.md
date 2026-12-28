@@ -530,3 +530,17 @@ Add negative tests where a point is changed to another valid ObjectiveId or vali
 PR #21 also adds a separate `SharedCatalog.manifest.yaml` using identifiers like MAT_WOOD, TOOL_REPAIR_KIT and KIT_WATER_HOSE, while the vault's current SharedCatalog.v1 uses ITEM_WOOD, ITEM_REPAIR_KIT and other distinct names. Choose one canonical vocabulary and a formal migration/crosswalk before porting either catalog. Do not alias by string similarity.
 
 The PR's Disaster Controller Command Deck is a proposal (bounded ControllerAnchor camera) rather than implemented client code. It is a candidate design direction that still needs owner approval and implementation.
+
+
+## 20. PR #21 five-map ObjectivePoint binding result
+
+The full comparison is in [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
+
+A direct join of the PR #21 map manifests' Interaction records and ObjectivePoints against the PR #21 generator's expected objectiveRegions table found:
+- HollowForest: 6/6 point tuples correct.
+- ForgottenValley: 6/6 correct.
+- RookeryFairgrounds: 1/6 correct, 5 misbound.
+- AshglassFoundry: 1/6 correct, 5 misbound.
+- CinderlineRidge: 1/6 correct, 5 misbound.
+
+15/30 ObjectivePoints are semantically wrong. All individual referenced IDs still exist, so the current validator's uniqueness/definition/known-region checks are insufficient. The validator must join PointId to its Interaction record and compare exact ObjectiveId, RegionId, WorldInstanceId and prompt contract. Add a negative fixture for every field, including substitutions to another valid ObjectiveId or valid RegionId.
