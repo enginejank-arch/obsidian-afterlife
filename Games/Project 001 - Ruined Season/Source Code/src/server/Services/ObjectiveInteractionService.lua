@@ -154,35 +154,41 @@ function ObjectiveInteractionService:BindMatch(matchId: string, mapModel: Model)
 	self._matchId = matchId
 	self._mapModel = mapModel
 	self._phase = "Lobby"
-	for _, markerData in ipairs(markers) do
-		local prompt = Instance.new("ProximityPrompt")
-		prompt.Name = "RUINED_SEASON_OBJECTIVE_PROMPT"
-		prompt.ActionText = "Interact"
-		prompt.ObjectText = markerData.Name
-		prompt.HoldDuration = GREYBOX_HOLD_DURATION
-		prompt.MaxActivationDistance = GREYBOX_MAX_DISTANCE
-		prompt.RequiresLineOfSight = true
-		prompt.Enabled = false
-		prompt.Parent = markerData.Marker
+	local bindOk = pcall(function()
+		for _, markerData in ipairs(markers) do
+			local prompt = Instance.new("ProximityPrompt")
+			prompt.Name = "RUINED_SEASON_OBJECTIVE_PROMPT"
+			prompt.ActionText = "Interact"
+			prompt.ObjectText = markerData.Name
+			prompt.HoldDuration = GREYBOX_HOLD_DURATION
+			prompt.MaxActivationDistance = GREYBOX_MAX_DISTANCE
+			prompt.RequiresLineOfSight = true
+			prompt.Enabled = false
+			prompt.Parent = markerData.Marker
 
-		local entry = {
-			Marker = markerData.Marker,
-			ObjectiveId = markerData.ObjectiveId,
-			Prompt = prompt,
-			Connection = prompt.Triggered:Connect(function(player)
-				self:_handle(player, {
-					Marker = markerData.Marker,
-					ObjectiveId = markerData.ObjectiveId,
-					Prompt = prompt,
-				})
-			end),
-		}
-		table.insert(self._prompts, entry)
+			local entry = {
+				Marker = markerData.Marker,
+				ObjectiveId = markerData.ObjectiveId,
+				Prompt = prompt,
+				Connection = prompt.Triggered:Connect(function(player)
+					self:_handle(player, {
+						Marker = markerData.Marker,
+						ObjectiveId = markerData.ObjectiveId,
+						Prompt = prompt,
+					})
+				end),
+			}
+			table.insert(self._prompts, entry)
+		end
+
+		table.insert(self._connections, self._objectives.ObjectiveChanged.Event:Connect(function(_, changedMatchId)
+			if changedMatchId == self._matchId then self:Refresh() end
+		end))
+	end)
+	if not bindOk then
+		self:UnbindMatch(matchId)
+		return false, "ObjectiveInteractionBindingFailed"
 	end
-
-	table.insert(self._connections, self._objectives.ObjectiveChanged.Event:Connect(function(_, changedMatchId)
-		if changedMatchId == self._matchId then self:Refresh() end
-	end))
 	self:Refresh()
 	return true, nil
 end
