@@ -319,3 +319,34 @@ The theme values are code implementation candidates, not final design tokens app
 
 Earlier statements that there were no visual-pass scripts must be read as “no verified production map assets or Studio execution.” The Agent 03 branch does contain prototype authoring scripts. No physical production environments in `ServerStorage/AfterlifeMaps` were verified, and the Agent 03 report explicitly says no map is RuntimeReady.
 
+
+
+## Implementation addendum — 28 December 2026
+
+### Studio prototype source authored
+
+Canonical source mirrors now exist under [[Games/Project 001 - Ruined Season/Source Code/studio/README]]:
+- BuildFiveMapLandmarkPrototype.lua — 17 map-specific landmark silhouettes, including the Forgotten Valley floodgate control house aligned to ENV3D-FV-001.
+- BuildFiveThreatPresentationPrototype.lua — static visual studies for Warden, Bellman and Breaker, plus non-creature environmental field studies for Tempest and Wildfire.
+- ValidateFiveMapVisualPass.lua — read-only validation of visual, landmark and Threat presentation prototype isolation.
+- Agent06VisualPassValidationContract.md — explicit invariants and non-claims.
+
+All three scripts have matching Git blob hashes in the canonical vault and derived Afterlife branch. They are manual Studio-only utilities and are not runtime-mapped. All decorative parts are anchored, non-collidable, non-touchable and non-queryable. The validator also rejects executable code, prompts, click detectors, sounds, Humanoids and animation controllers. Gameplay-name detection is compound-aware so descriptive signage such as a campground shelter sign does not produce a false positive.
+
+### Source-level region reconciliation
+
+All 17 landmark region IDs and five Threat presentation anchors were checked against Agent 03's current BuildFiveMapGreyboxes.lua. All exist. RegionVolume is generated at the authored region center plus 22 studs; Agent 06 builders use the matching inverse offset. This is source-level evidence only. Studio execution and visual placement review remain outstanding.
+
+### Animation SVG source audit
+
+All 38 SVG files and all 13 pack notes were individually fetched. The 38 unique AF_V_ANIM references map one-to-one to the indexed files. Each SVG has a root and viewBox; no embedded scripts or external HTTP(S) hrefs were found. The SHA inventory and pack-note mapping are recorded in [[Art/Production/2026-12-28 Agent06 Animation SVG Source Inventory.csv]]. This does not establish rights, visual quality, rig compatibility, Roblox import or runtime use.
+
+### Review and integration status
+
+- Vault documentation/source PR: [[GitHub PR 144|https://github.com/enginejank-arch/obsidian-afterlife/pull/144]] — draft, unmerged.
+- Derived Studio prototype PR: [[GitHub PR 90|https://github.com/enginejank-arch/Afterlife/pull/90]] — draft, unmerged; base branch is actively changing and requires Agent 03 synchronization/review.
+- Earlier PR 84 was closed as superseded by PR 90; no work was merged or lost.
+- Agent 03, Agent 04, Agent 05, Agent 07 and Agent 08 handoffs have been posted to their relevant review threads.
+- No Roblox Studio execution, asset upload, human playtest, runtime integration or release verification has been performed.
+
+All 5 maps remain RuntimeReady=false. New silhouettes remain prototypes, not owner-approved final concepts.
