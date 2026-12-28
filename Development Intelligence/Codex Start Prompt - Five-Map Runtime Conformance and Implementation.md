@@ -239,3 +239,12 @@ Read [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage
 - The current greybox generator emits ability IDs only. The runtime controllers require full effect-backed definitions; generated prototypes must remain non-runnable until these are approved.
 - EnvironmentalController's player presentation remains unresolved. MapLoader does not physically place the controller player; ControllerAnchor is validated/stored but not operationally consumed in the inspected controller module; the client only creates a fixed panel. Require an owner-approved staging/camera/presentation policy before declaring Tempest/Wildfire complete.
 - ObjectiveInteractionAdapter must check server-side ProximityPrompt.Enabled in the callback (or explicitly prove it is always enabled and domain-gated), independently verify marker/map identity, use server-side attempt rate limiting and require anchored/server-owned interaction markers.
+
+
+## Effect asset hierarchy and WildfireRegionSet
+
+Before generating effect definitions or hazard zones, read the asset hierarchy section of [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]].
+
+Every EffectDefinitionId must have a versioned EffectAssetContract declaring required HazardZone descendants, class/count/attribute requirements, anchoring, warning assets and cleanup behavior. The current generator outputs RegionVolume only, but runtime effect handlers require concrete target folders/objects such as HazardWarnings, RootSnareTraps, FalseCallSound, ResonanceNodes, BreakableObstacles, ReinforcedBarriers, WindEffects, FloodSurface, PowerLights, StructuralWarnings, FuelNodes, SmokeEffects and EmberEffects. Validate them before match admission, not when a user first activates the ability.
+
+For Cinderline Ridge, add a distinct WildfireRegionSet with FuelLoad, SpreadDelaySeconds and ConnectedRegions on every hazard region. This fire-spread graph is not the same as the normal traversal route graph. Never infer fire spread edges from route adjacency without approved design.
