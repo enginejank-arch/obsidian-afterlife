@@ -206,3 +206,12 @@ New evidence integrated:
 **Retention truth:** no Ruined Season cohort telemetry has appeared. D1/D7/D28/D30 remains Not measured. The new public data is platform context only, and device/session denominators must remain separate.
 
 **Swarm scope:** this is additional source triangulation and cross-document synthesis. It does not claim independent agents were deployed, and it does not authorize Studio work, implementation, tests, playtests or release.
+
+
+## 2026-12-27 Ruined Season progression/economy cross-reference
+
+A project-scoped research delta now covers virtual-economy source/sink planning, daily/weekly quest cadence, match XP, optional Prestige, persistent CareerLevel and the actual source branch state: [[Research/2026-12-27 Ruined Season Progression, Soft Currency and Quest Systems Research Delta]].
+
+The product translation is recorded in [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]], with role-neutral quest objectives in [[Design/Progression/Ruined Season Daily and Weekly Quest Board Specification]] and a two-pass balance/security review in [[Production/Ruined Season Shop Catalog Expansion/Progression, Economy and Quest Balance Simulation and Adversarial Review]].
+
+This is a project design decision, not measured retention evidence. It must be evaluated using the canonical D1/D7/D30 cohort definitions and source/sink instrumentation in the retention atlas and data dictionary.
