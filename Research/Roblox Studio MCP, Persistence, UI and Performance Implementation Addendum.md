@@ -358,3 +358,21 @@ See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling 
 ## Third-pass smoothness and communication notes — 27 December 2026
 
 See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §16 for new acceptance criteria: frame-time profiling (not average FPS), selective ContentProvider preloading, first-60-second API load sequencing, AutomaticSize/constraint stress tests, and May 2027 Quick Words/platform-integrated chat readiness. The current MicroProfiler and Script Profiler evidence requirements should be applied in both Client and Server contexts.
+
+## Current Studio MCP connection, permission and release behavior — 27 December 2026
+
+The current official Studio MCP documentation now explicitly lists Codex CLI as a Quick Connect client and provides operations for session listing, place open/close, DataModel inspection, script read/edit/search, Luau execution, playtesting, screenshots/video, asset generation/import, save and other actions. Every call targets an exact Studio session identifier. The server can operate on any place the connected user can open, so the client is privileged.
+
+Apply the operational contract in [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]] and platform detail in [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]].
+
+Important clarifications:
+- Read-only discovery and exact target verification must precede mutation.
+- Reacquire studio_id after a place/session change.
+- save_place saves a version; it never publishes.
+- Open Cloud MCP scopes are separate from ordinary Studio operations and from Enable Studio Access to API Services.
+- DataStore/MemoryStore execute_luau access can touch real game stores; use a separate development UniverseId for writes.
+- Approve only necessary scopes and only specific upload folders. Codex cannot enable its own permissions.
+- Use a representative asset proof before a batch; record real returned IDs and dependencies.
+- Rojo Syncback is a one-time import and may delete/rewrite. Use a scoped disposable branch and dry-run.
+
+This addendum does not establish that Roblox Studio MCP is connected in any current session.
