@@ -157,3 +157,57 @@ Before Studio traversal, future source/build validation must demonstrate:
 - [ ] GreyboxLayoutProfiles are tagged provisional and carry the source manifest digest.
 
 These compiler checks do not replace physical Studio traversal, 1v1 gameplay testing, streaming/device profiling or owner-approved runtime release evidence.
+
+## Platform integration regression gate — teleport, streaming and Threat animation
+
+These scenarios extend the existing map-specific 1v1 test plan. They do not make any greybox runtime-ready or authorize playtesting; the execution gate in §6 and project release approvals still apply.
+
+### A. Streaming and map-boundary scenarios
+
+Run for each of Hollow Forest, Forgotten Valley, Rookery Fairgrounds, Ashglass Foundry and Cinderline Ridge:
+
+- Inspect the MatchPlace Workspace streaming properties in Studio and record actual values. Do not infer them from Luau config or assume they match the recommended defaults.
+- Traverse every required Survivor route and Threat approach at normal and maximum approved movement/ability speed. Confirm required objective markers, interaction props, shelter entry, high ground, escape/extraction corridors and route signage are streamed before use.
+- Test repeated stream-out/stream-in for relevant map regions. Client UI and interaction presentation rebind by stable IDs; no stale references, missing objective affordances or duplicate local listeners.
+- Confirm ModelStreamingMode.Atomic is used only for appropriate coherent groups. Add-descendant tests must prove that runtime-added hazard/objective visuals are handled despite the initial-only atomic guarantee.
+- Test the selected StreamingIntegrityMode. If PauseOutsideLoadedArea is used, Player.GameplayPaused must show an understandable custom pause/loading presentation; it must not mutate server match phase, force escape success, freeze server hazard state or alter a result.
+- Profile one Survivor and multiple visible characters, all critical environmental loops and the fullest supported roster on a low-end device. No universal radius or mesh budget is assumed without measurement.
+
+Map-specific focus:
+- Hollow Forest: wooded routes, facility interior/exterior transition, extraction corridor and Warden sight/noise presentation.
+- Forgotten Valley: flood corridor, utility/civic route, high-ground and evacuation paths while water/lighting/structural presentation changes.
+- Rookery Fairgrounds: rides/structures and fairground paths with props/interaction cues streaming in coherently.
+- Ashglass Foundry: vertical industrial routes, heavy props, shelter/repair access and safe traversal around active machinery.
+- Cinderline Ridge: wind/smoke/ignition perimeter, firebreaks and evacuation paths under directional environmental effects.
+
+### B. Match transfer and partial-arrival scenarios
+
+- Trigger TeleportAsync pcall failure before initiation; confirm the launch claim remains distinguishable from an initiated transfer and no full-roster relaunch is inferred.
+- Allow TeleportAsync to initiate and then cause one player to receive TeleportInitFailed. Confirm the event fires and is processed per Player, using its fifth retry-ready TeleportOptions argument and exact PlayerTransferAttemptId.
+- Confirm other players' ArrivalVerified facts remain monotonic and are never sent again because one player failed.
+- Retry only the exact definitively failed player, preserving MatchId, TransferId and ReservedServerId while issuing a new PlayerTransferAttemptId.
+- Forge or omit TeleportData identifiers. Destination admission must use the durable MatchRecord and exact roster/map/version, not the payload as authorization.
+- Test studio Test and Team Test identity differences: JobId/PrivateServerId may be empty in Test; Team Test treats all servers as private; ReservedServerId may differ from PrivateServerId. Do not use these values as production proof.
+- Confirm no deprecated teleport API is required for Studio testing. TeleportAsync is the supported Studio test route; test same-experience/GameId constraints.
+- A published, isolated non-production integration run is required to validate real reserved-server behavior before any production claim.
+
+### C. Threat animation replication and gameplay isolation
+
+- For Warden, Bellman and Breaker, server-created Animator and server-started NPC tracks replicate to at least two clients observing the same model.
+- For player Survivor character tracks, verify the approved owning-client playback path and ensure server state still determines any gameplay effect.
+- Repeated or stale state revisions do not call LoadAnimation repeatedly or accumulate duplicate tracks; use track reuse by asset ID and rig generation.
+- Missing/duplicate/delayed markers, clip completion, marker parameters and track TimePosition never apply damage/stun, alter hitboxes, progress objectives or resolve escape.
+- Interrupt the track, respawn/replace the rig and stream the model out/in. Old track or marker connections must not mutate the new rig generation.
+- A missing animation asset or unreplicated Animator resolves to a safe readable fallback and is recorded as an animation defect, not a gameplay-state failure.
+
+### D. Required evidence packet additions
+
+For each run, record:
+- Roblox place ID, Studio Test/Team Test or published isolated environment, game/universe identity and server/client context.
+- Workspace streaming property values and model streaming modes.
+- MapId, MapVersion, manifest digest, streaming region and route/traversal scenario.
+- StartAttemptId, MatchId, TransferId, PlayerTransferAttemptId and TeleportResult (redact secrets).
+- Animator location/creation authority, rig generation, asset ID approval, animation track count and state revision.
+- Client/server console output, frame-time/streaming observations, screenshots/video for the boundary/teleport/animation state and explicit pass/fail/not-run status.
+
+Full source semantics: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §17.
