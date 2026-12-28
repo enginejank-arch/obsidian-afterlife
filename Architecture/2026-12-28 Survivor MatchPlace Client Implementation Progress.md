@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `2158e7c7ca6a7967955b9f823eb39ba0e7a37d22`  
+Current implementation head: `9bcdccc8a03cc3b6be55cdbe00f6c5bc28fc3a3d`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -45,7 +45,7 @@ Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 - MatchIntent and MatchStatusRequest are provisioned but currently have no handlers. They must not be treated as implemented request paths.
 - Ping remains gated on PingService composition/readiness/policy. Generic ItemUse remains disabled pending an approved UseItemCoordinator and effect contract.
 - No hidden positions, private transfer data, profile/lease tokens or arbitrary participant state may be published.
-- The settings module is local session state only. It does not persist preferences or claim that every setting is already connected to a full caption/audio/effect pipeline.
+- The settings module is local session state only. It does not persist preferences. Text scale and contrast affect the current HUD; Music/SFX preferences apply when matching SoundGroups exist. Captions/reduced-motion/low-effects preferences are stored for downstream systems, but those full presentation pipelines are not yet integrated.
 
 ## Map-specific client research
 
@@ -70,7 +70,7 @@ These are design requirements/research findings, not proof that the maps or corr
 ## Verification status
 
 - PR #62 is open draft and currently reported mergeable to its declared base #37. It remains unmerged.
-- GitHub compare at the latest inspected head reports 42 commits ahead, 0 behind, and 13 changed files (including the #36/#37 parent stack).
+- GitHub compare at the latest inspected head reports 52 commits ahead, 0 behind, and 13 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed.
