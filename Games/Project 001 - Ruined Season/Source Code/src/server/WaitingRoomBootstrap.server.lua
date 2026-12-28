@@ -4,6 +4,7 @@
 
 local ServerScriptService = game:GetService("ServerScriptService")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local HttpService = game:GetService("HttpService")
 local TeleportService = game:GetService("TeleportService")
@@ -63,6 +64,7 @@ local ok, startupError = pcall(function()
 	lobbyService = LobbyServiceModule.new({
 		Players = Players,
 		HttpService = HttpService,
+		AllowGreybox = RunService:IsStudio(),
 		Clock = os.clock,
 		WallClock = os.time,
 		InviteTtlSeconds = Config.InviteTtlSeconds,
@@ -73,6 +75,7 @@ local ok, startupError = pcall(function()
 	local mapVoteService = MapVoteServiceModule.new({
 		Players = Players,
 		LobbyService = lobbyService,
+		AllowGreybox = RunService:IsStudio(),
 		Clock = os.clock,
 	})
 	table.insert(owned, mapVoteService)
