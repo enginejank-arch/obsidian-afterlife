@@ -1097,3 +1097,7 @@ Selene 0.33.0 completed after public Roblox API dump retrieval was permitted: fu
 ## Pending threat asset generation — 2026-12-28
 
 Started two original Studio avatar-generation jobs under the approved threat presentation direction: Warden Field Pursuer R02 in Hollow Forest (`23a2ba7e-b9b9-49a0-b1d6-d22c7c7e9084`) and Bellman Midway Toll R01 in Rookery Fairgrounds (`398d16bf-5cb0-4bd5-94b1-978d97dcc280`). Both remained running at the recorded checkpoint. The prompts and provenance are stored in source `Art/Threats/Warden/animations.json` and `Art/Threats/Bellman/animations.json`. Neither candidate has an asset ID, visual review, runtime integration, or production-ready status. No animation package is claimed complete.
+
+## Current post-repair QA snapshot — 2026-12-28
+
+At source head `c139473d`, project registration (84/84), shop artwork (18 IDs/36 SVGs), all three Rojo builds, and Luau syntax (231 files) passed. The full Lune run remains 42 passed, 25 failed, 17 blocked. Full Selene has 3 server-source errors and 1,190 warnings; `src/client` has 0 errors/48 warnings after the ShopController preview ImageLabel repair. The current source QA report lists each failed suite and observed result. The two Studio avatar jobs remain pending. No production map, live client UI, multi-client, external service, publish, or deployment verification is claimed.
