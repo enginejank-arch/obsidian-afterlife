@@ -477,3 +477,32 @@ Keep shared bootstrap/catalog edits serialized. Parallel agents may inspect modu
 - Streaming/pathfinding/input/performance: platform requirements researched; Studio verification pending.
 - Test/Studio/multiplayer/performance status: no execution evidence claimed.
 - Release acceptance: not granted by this research.
+
+
+## 19. Registered test coverage audit — 27 December 2026
+
+The audited game-source branch's `test.project.json` includes isolated suites such as MatchPlaceReadinessGateTest, MatchRuntimeServiceTest, MapManifestCompilerTest, SurvivorStateServiceTest, CombatServiceTest, ThreatServiceTest, DisconnectPolicyTest and SurvivorVictoryPolicyTest.
+
+The following test paths were checked directly on the audited branch and were not present:
+- `tests/MatchServiceTest.server.lua`
+- `tests/MatchPlaceCompositionTest.server.lua`
+- `tests/ObjectiveServiceTest.server.lua`
+- `tests/ObjectiveInteractionAdapterTest.server.lua`
+- `tests/TrustedInteractionAdapterTest.server.lua`
+- `tests/MapObjectiveTemplateParityTest.server.lua`
+
+The registered MatchRuntimeServiceTest contains two targeted departure tests: a player leaving during a yielding InitializeMatch must be reconciled before StartMatch; and a departure before profiles are ready must prevent initialization. It does not test producer/consumer startup order, RosterCompleted/ProfileLoaded ordering, duplicate roster events, whole-service dependency composition, startup rollback, or actual bootstrap behavior.
+
+The MatchPlaceReadinessGateTest uses fake ModuleScript-like objects and a stub MapCatalog to test the gate branches. It does not require the real MatchPlace modules, invoke constructors, open stores, start services or call MatchRuntimeService.
+
+The MapManifestCompilerTest verifies authoring compilation, fail-closed production compilation, objective DAG identity/cycle/optional dependency and solo tuning. It does not compare compiled Manifest.Objectives to the ObjectiveDefinitions folder that ObjectiveService actually parses. No registered test on this branch closes that source-of-truth gap.
+
+**Required new suites:**
+1. MatchPlaceCompositionTest — instantiate the real composition factory using deterministic service doubles; verify dependency identity, exactly one instance per owner, startup order, early-arrival safety, every construction/start failure point, reverse-order cleanup and duplicate-lock behavior.
+2. MatchServiceCanonicalStateTest — verify every participant transition is owned by SurvivorStateService; victory/disconnect outcomes use the approved versioned policies and do not use an independent mutable ActiveSurvivorCount.
+3. MapObjectiveParityTest — compare all five compiled graphs with the runtime objective projection and every point/interaction target; assert exact IDs, types, dependencies, final objective and optional semantics.
+4. InteractionGatewayIntegrationTest — verify one intent entry point routes to Objective, Resource, Crafting and Shelter services with server validation, idempotency, stale context rejection and cleanup.
+5. ThreatRuntimeCompositionTest — verify the selected single Threat orchestrator delegates to its domain executors exactly once and reconciles uncertain effects by the same server EffectId.
+6. MatchPlaceBootstrapFaultInjectionTest — force each constructor, Start and store initialization to fail; verify no arrival starts before readiness and all already-created owners are stopped/destroyed exactly once.
+
+Tests must be executed in the target Studio/TestEZ or approved Luau test runner and results stored with commit SHA. Merely adding these files to test.project.json is not execution evidence.
