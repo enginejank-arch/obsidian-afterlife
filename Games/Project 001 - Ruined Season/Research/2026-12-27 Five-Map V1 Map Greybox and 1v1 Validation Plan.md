@@ -298,3 +298,14 @@ For each production mesh/rig/animation/package family:
 - [ ] Any package update has a reviewed child diff and regression passes for collision, route traversal, attachments, streaming, LOD and client state.
 - [ ] Asset archive is blocked while any map, package, source or runtime reference remains. Replacements are loaded/verified before archive.
 - [ ] Missing or denied asset fallback is tested and never blocks map/match readiness.
+
+
+## ObjectivePoint exact binding validation
+
+See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
+
+- [ ] For every map, each non-final interaction has exactly one ObjectivePoint.
+- [ ] Each point's PointId/InteractionId, ObjectiveId, RegionId and world instance reference match the same canonical manifest interaction record.
+- [ ] A point mapped to another valid objective or another valid region fails validation; existence alone is not a pass.
+- [ ] Optional objective points map to their own optional ObjectiveIds and never advance a required objective.
+- [ ] Extraction points remain separate from ObjectivePoints and map to the final readiness objective only through the explicit escape contract.
