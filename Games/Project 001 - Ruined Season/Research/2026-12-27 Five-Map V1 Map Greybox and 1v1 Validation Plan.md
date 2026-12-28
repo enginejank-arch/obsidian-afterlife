@@ -118,3 +118,25 @@ This document authorizes no tests. Before a test is run, separately authorize th
 - [ ] Human playtest authorization obtained.
 - [ ] Studio/runtime tests performed and evidence recorded.
 - [ ] Five maps independently pass the minimum match floor.
+
+
+---
+
+## Manifest-to-runtime schema gates — 27 December 2026
+
+See [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]] before accepting a generated greybox or authoring a production template.
+
+Add these checks to the future authorized validation run:
+
+- [ ] One canonical template folder name is used by MapLoader, the map manifests, authoring contract, generator instructions and test fixtures.
+- [ ] Generated and production ObjectiveDefinitions use only ObjectiveService's accepted ObjectiveType values and include approved positive RequiredProgress, RequiredPlayers and exact dependency strings.
+- [ ] Every ObjectivePoint has ObjectiveId, ObjectiveRegionId, approved ProgressAmount, approved InteractionCooldownSeconds and a server-authored ProximityPrompt.
+- [ ] Each ExtractionPoint uses ExtractionMarkerId and InteractionCooldownSeconds exactly as EscapeCoordinator reads them; final extraction never uses a generic objective point.
+- [ ] Objective itemRequirements and deterministic fallbackPaths are enforced by a server-owned inventory/objective transaction; prompt activation alone cannot advance a required node without required items.
+- [ ] Every map AbilityId resolves to an explicit EffectDefinitionId or an explicit intel/controller action type, allowed phase/region set, cooldown, warning, active duration, recovery/expiry and effect cleanup.
+- [ ] Warden map-prefixed intel IDs are mapped to the controller service's canonical intel action IDs; no ability silently falls through as an effect-backed action.
+- [ ] Generator output and validator expectations are generated from the canonical manifest; no second hard-coded objective dependency table is used as proof of YAML conformance.
+- [ ] Map version and every catalog/profile version are pinned; unresolved TBDs remain a hard RuntimeReady blocker.
+- [ ] Source branch under test contains the actual full MatchPlace composition and starts the gameplay services before arrival admission.
+
+These are schema/conformance acceptance criteria, not authorization to run a test. The current generated greyboxes remain Workspace-only prototypes with disabled prompts, PrototypeOnly=true and RuntimeReady=false. Metadata validation must be followed by physical Studio traversal, 1v1 match flow, interaction/item/ability testing, streaming/device checks and recorded evidence.
