@@ -30,6 +30,9 @@
         "FormingMatchQueueIndexTest": {
           "$path": "tests/FormingMatchQueueIndexTest.server.lua"
         },
+        "FormingMatchQueueMutationTest": {
+          "$path": "tests/FormingMatchQueueMutationTest.server.lua"
+        },
         "CompositeMatchTransferTest": {
           "$path": "tests/CompositeMatchTransferTest.server.lua"
         },
