@@ -6,10 +6,7 @@
 local RoleService = {}
 RoleService.__index = RoleService
 
-local THREAT_ROLE_BY_MAP = table.freeze({
-	ForgottenValley = "DisasterController",
-	HollowForest = "Warden",
-})
+local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
 
 local function isPlayer(players: any, player: any): boolean
 	return typeof(player) == "Instance"
@@ -153,7 +150,7 @@ function RoleService:AssignRoles(players: any, mapId: string, matchId: string, w
 	if typeof(players) ~= "table" or typeof(matchId) ~= "string" or matchId == "" then
 		return false, nil, "InvalidPlayers"
 	end
-	local threatRole = THREAT_ROLE_BY_MAP[mapId]
+	local threatRole = MapCatalog.GetThreatRole(mapId)
 	if threatRole == nil then return false, nil, "InvalidMap" end
 	if #players < self._config.MinimumPlayers or #players > self._config.MaximumPlayers then
 		return false, nil, "InvalidMatchSize"
