@@ -247,3 +247,17 @@ Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Dist
 - If AI navigation is later added, dynamic route changes must handle Path.Blocked and recompute only when a blockage is ahead of the agent; player traversal still receives separate QA.
 - Streaming can change client-computed path availability. The server owns route and hazard state; client path previews are not proof of objective reachability.
 - Studio device emulation is a layout preflight, not performance sign-off. Capture real low-end phone/tablet frame time, memory, load time, latency and input behavior; run sustained mobile sessions long enough to detect thermal throttling.
+
+
+## 17. Three-source catalog parity requirement
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Catalog and Manifest Projection Parity Research Delta]].
+
+The canonical Obsidian YAML, game-repository map YAML and code-side Luau MapManifestCatalog/SharedCatalog are not yet proven equivalent. PR #21 YAML has 11 numbered spawns/map; PR #35 typed Luau catalog still has two legacy A/B candidates/map; compiler accepts a non-empty unique candidate array but does not enforce count 11. The loader checks template count but does not compare the full ID set to the compiled candidate set.
+
+Before implementation:
+- generate the code-side Luau projection from canonical source or enforce full field-level parity;
+- require exactly 11 spawn IDs in all three sources and exact template-set equality;
+- crosswalk MAT/SUPPLY/TOOL/KIT to ItemId/KitItemId/BuildableId/RecipeId without semantic guessing;
+- validate every map-specific item, kit, recipe, resource and buildable reference;
+- keep all runtime compile gates fail-closed until owner-approved version and values exist.
