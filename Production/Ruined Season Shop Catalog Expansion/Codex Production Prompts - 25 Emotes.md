@@ -271,3 +271,17 @@ A local Animation Editor Save produces a KeyframeSequence in ServerStorage/AnimS
 Verify the emote's actual rig class and supported avatar configuration rather than assuming one rig applies to every player. Do not use an unapproved Marketplace avatar asset path as a substitute for an in-experience animation. No local preview, saved keyframe sequence or generated clip may be described as published/usable without the actual asset record and runtime load evidence.
 
 Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] and [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19–21.
+
+## Studio generate_animation limits and emote acceptance
+
+The Studio MCP generate_animation tool creates standard R15 humanoid animation from prompt or converts an R6 animation to R15, with duration up to 10 seconds. Animation Generation is currently Studio Beta and must be enabled. It does not directly support Advanced R15, arbitrary custom rigs or non-humanoid models. R6 conversion produces R15 output.
+
+For every generated emote:
+- Validate the actual target rig is the approved standard R15 rig. Do not infer that the user's block-proportioned avatar or a custom Threat rig is compatible.
+- Inspect joint bending, knee/elbow direction, skinned-mesh stretching, accessory clipping, floor contact, root movement, loop seams and interruption.
+- Describe body pose/motion, not interaction with external props. Use "in place" for non-traveling emotes and an explicit end pose.
+- Save to Roblox only after preview/refinement; record actual cloud AnimationId, correct group Creator, rights, moderation and target UniverseId permission.
+- No generated marker or clip completion can trigger gameplay, change collision, alter camera, affect movement or signal ability success.
+- The generated clip is a candidate, not a final approved emote or sale-ready asset.
+
+See [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]].
