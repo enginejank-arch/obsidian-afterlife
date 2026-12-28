@@ -311,3 +311,4 @@ These values must not be silently guessed or treated as approved. Align future a
 - [[Architecture/Ruined Season Map Resource Item Recipe and Shelter Catalog Handoff]]
 - [[Architecture/Ruined Season Objective Interaction Adapter and Map Graph Design Handoff]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
+- [[Art/Production/2026-12-28 Agent06 Landmark and Threat Prototype to Model Catalog Crosswalk]]
