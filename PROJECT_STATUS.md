@@ -37,7 +37,7 @@ Critical current findings:
 - Canonical #103 is clean against the inspected current main SHA. #104 is clean but stale-base.
 - Derived Afterlife PRs #5–#28 are open drafts. Their declared parent stacks must be preserved; #28 is stacked on #27 and wires centralized shutdown ownership.
 - Harness PR [#106](https://github.com/enginejank-arch/obsidian-afterlife/pull/106) is clean; GitHub Actions passes the expanded structural workflow: patch hygiene, Python syntax compilation, harness presence, Rojo JSON mapping/source presence and five-map identity validation.
-- Decision PR #107 is open; contract PRs #108/#111/#112/#114 and runtime PRs #109/#115/#116 are open children of their existing parent stacks. PR #115 structural assertions passed for config names/values, queue/MatchBackend Party eligibility, MapCatalog role lookup and test registration; tests are authored but not Studio-executed. No PR has been merged and no live runtime behavior has changed.
+- Decision PR #107 is open; contract PRs #108/#111/#112/#114 and runtime PRs #109/#115/#116 are open children of their existing parent stacks. PR #115 structural assertions passed for config names/values, queue/MatchBackend Party eligibility, MapCatalog role lookup and test registration; tests are authored but not Studio-executed. PR #118 is a clean contract-only child of #115; it does not claim operational queue or transfer completion. No PR has been merged and no live runtime behavior has changed.
 
 ## MatchPlace structural readiness (derived Afterlife stack)
 
