@@ -14,12 +14,21 @@
 5. Added VoteId generation and expected-VoteId checking to MapVoteService. WaitingRoomServer passes the captured VoteId to its delayed finalizer, preventing an old timer from finalizing a newer vote for the same lobby.
 6. Reworked MapLoader to validate embodied monster spawn markers separately from environmental controller anchors. It returns ControllerMode, ThreatRole, ThreatSpawn and ControllerAnchor in MapContext.
 7. Restricted non-runtime-ready greybox loading and voting to Roblox Studio. Production map selection returns no runtime-ready map until a map receives an explicit readiness grant.
+8. Extended MapLoader's MapContext with validated protected volumes, extraction markers and environmental hazard-region references; it cross-checks controller marker IDs between the two registries.
 8. Updated MatchPlaceBootstrap to generate missing greybox templates in Studio only.
 9. Added server-authored objective interaction markers and a Studio-only ObjectiveInteractionService. MatchService binds/unbinds it with the match/map lifecycle; prompts are phase/objective-state aware and validate player identity, Survivor role, living character, range, line of sight, marker ownership and server-generated interaction nonce.
 
 ## Important readiness boundary
 
 All five map catalog entries remain `RuntimeReady = false`. The authored YAML manifests retain unresolved version identifiers, progress/balance values, item quantities, resource yields, shelter footprints, hazard tuning, assets and rights approvals. The greybox projection uses placeholder interaction progress solely to build a Studio geometry and objective graph scaffold. It is not a production manifest compiler and must not be enabled in a production server.
+
+## Source integration defects found and corrected
+
+- MapGreyboxFactory referenced MapCatalog and MapManifestCatalog APIs that were absent from canonical source; the required modules, `TemplateName`, `GetIds` and deterministic five-map metadata are now present.
+- The initial greybox projection used an objective type not accepted by ObjectiveService. The runtime type registry now accepts `ExtractionReady` as readiness only, and the projection does not set the team-wide FinalEscapeComplete flag.
+- Multiple services contained two-map allowlists or fixed two-map vote counts; these now use MapCatalog.
+- Delayed map-vote callbacks lacked an immutable vote identity; VoteId now fences stale finalizers.
+- MapLoader previously required a physical ThreatSpawn for every map and did not expose environmental hazard/extraction/protection marker context; it now validates controller-mode-specific markers and returns the server-owned context.
 
 ## Static inspection performed
 
