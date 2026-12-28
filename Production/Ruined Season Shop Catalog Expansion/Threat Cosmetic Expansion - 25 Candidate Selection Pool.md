@@ -172,5 +172,6 @@ For all 25, require provenance/rights, owner concept approval, cosmetic-only ver
 
 - **Revision design brief:** [[Production/Ruined Season Shop Catalog Expansion/Threat Cosmetic Revision Design Brief - 25 Concepts]] — all 25 owner-KEEP concepts have individual visual directions, identity guardrails and acceptance evidence requirements.
 - **Codex asset-build prompt pack:** [[Production/Ruined Season Shop Catalog Expansion/Codex Design and Asset-Build Prompts - 25 Threat Cosmetics]] — master repository reconnaissance/build workflow plus 25 candidate-specific prompts. Execution remains pending; these prompts do not mean assets have been generated.
+- **Production workstream tracker:** [[Production/Ruined Season Shop Catalog Expansion/Threat Cosmetic Production Workstream]] — phased execution queue, gates, batch order and reporting rules.
 
 **Current workstream state:** Selection recorded (25/25 KEEP); revision brief committed; Codex prompt pack committed; asset generation/build and QA not yet executed. Character and environmental asset tracks remain separate. Commerce remains disabled.
