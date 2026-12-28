@@ -74,7 +74,7 @@ local function copyGroup(group: any)
 	end
 	local members = copyMembers(group.Members)
 	if members == nil then return nil end
-	if (group.GroupKind == "Party" and (#members < 2 or #members > 3 or group.RoleEligibility ~= "SurvivorOnly"))
+	if (group.GroupKind == "Party" and (#members < 2 or #members > 3))
 		or (group.GroupKind == "Solo" and (#members ~= 1 or group.RoleEligibility ~= "ControllerOrSurvivor")) then
 		return nil
 	end
@@ -83,7 +83,7 @@ local function copyGroup(group: any)
 		GroupKind = group.GroupKind,
 		GroupGeneration = group.GroupGeneration,
 		GroupRevision = group.GroupRevision,
-		RoleEligibility = group.RoleEligibility,
+		RoleEligibility = if group.GroupKind == "Party" then "ControllerOrSurvivor" else group.RoleEligibility,
 		LobbyId = group.LobbyId,
 		LobbyRevision = group.LobbyRevision,
 		MapId = group.MapId,
@@ -265,7 +265,8 @@ function Repository:EnqueueGroup(groupInput: any)
 					and existing.GroupKind == proposed.GroupKind
 					and existing.GroupGeneration == proposed.GroupGeneration
 					and existing.GroupRevision == proposed.GroupRevision
-					and existing.RoleEligibility == proposed.RoleEligibility
+					and (existing.RoleEligibility == proposed.RoleEligibility
+						or (existing.GroupKind == "Party" and existing.RoleEligibility == "SurvivorOnly" and proposed.RoleEligibility == "ControllerOrSurvivor"))
 					and existing.LobbyRevision == proposed.LobbyRevision
 					and existing.MapId == proposed.MapId
 					and existing.SourcePlaceId == proposed.SourcePlaceId
@@ -437,7 +438,7 @@ function Repository:BeginReservation(workerId: string, fence: number, reservatio
 				total += 1
 			end
 		end
-		if total < self._config.MinimumPlayers or total > self._config.MaximumPlayers then return state end
+		if total < self._config.MatchMinimumPlayers or total > self._config.MatchMaximumPlayers then return state end
 		local reservation = {
 			SchemaVersion = 1,
 			ReservationId = reservationInput.ReservationId,
@@ -615,10 +616,10 @@ function Repository:CommitReservation(workerId: string, fence: number, reservati
 		local expectedCount = 0
 		for _ in pairs(expected) do expectedCount += 1 end
 		if #roster ~= expectedCount
-			or #roster < self._config.MinimumPlayers or #roster > self._config.MaximumPlayers then return state end
+			or #roster < self._config.MatchMinimumPlayers or #roster > self._config.MatchMaximumPlayers then return state end
 		local hasControllerCandidate = false
 		for _, group in ipairs(reservation.SelectedGroups) do
-			if group.RoleEligibility == "ControllerOrSurvivor" then hasControllerCandidate = true end
+			if group.GroupKind == "Party" or group.RoleEligibility == "ControllerOrSurvivor" then hasControllerCandidate = true end
 			local ack = reservation.LockAcks[group.GroupId]
 			if ack.SourceJobId ~= group.SourceJobId
 				or ack.GroupGeneration ~= group.GroupGeneration

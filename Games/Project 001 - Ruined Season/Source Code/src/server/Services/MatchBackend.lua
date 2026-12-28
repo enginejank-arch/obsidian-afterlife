@@ -156,8 +156,7 @@ function MatchBackend:_validateSnapshot(snapshot: any): (boolean, string?, {numb
 				or (member.RoleEligibility ~= "SurvivorOnly" and member.RoleEligibility ~= "ControllerOrSurvivor") then
 				return false, "InvalidPartyRoster", nil, nil
 			end
-			if (member.GroupKind == "Party" and member.RoleEligibility ~= "SurvivorOnly")
-				or (member.GroupKind == "Solo" and member.RoleEligibility ~= "ControllerOrSurvivor") then
+			if member.GroupKind == "Solo" and member.RoleEligibility ~= "ControllerOrSurvivor" then
 				return false, "InvalidPartyRoleEligibility", nil, nil
 			end
 			local group = groups[member.GroupId]
@@ -175,7 +174,7 @@ function MatchBackend:_validateSnapshot(snapshot: any): (boolean, string?, {numb
 				return false, "InconsistentPartyRoster", nil, nil
 			end
 			group.MemberCount += 1
-			if member.RoleEligibility == "ControllerOrSurvivor" then controllerCandidateCount += 1 end
+			controllerCandidateCount += 1 -- OD-070: party identity never excludes initial Threat eligibility.
 		else
 			missingGroupMetadata = true
 		end
@@ -204,7 +203,7 @@ function MatchBackend:_validateSnapshot(snapshot: any): (boolean, string?, {numb
 		end
 		if controllerCandidateCount < 1 then return false, "NoEligibleController", nil, nil end
 	end
-	if #roster < self._config.MinimumPlayers or #roster > self._config.MaximumPlayers then
+	if #roster < self._config.MatchMinimumPlayers or #roster > self._config.MatchMaximumPlayers then
 		return false, "InvalidRosterSize", nil, nil
 	end
 	table.sort(roster)
