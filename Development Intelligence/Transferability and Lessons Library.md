@@ -387,3 +387,25 @@ This separation is useful in asymmetric games where the opposing role may be a c
 ### Limitations and evidence
 
 The Ruined Season implementation currently covers three embodied monster pairings and two environment-controller pairings. The controller anchor is retained in server map context; a final player-facing staging policy is still open. The client control panel is a first functional surface, not a validated final HUD. No Luau parser, Roblox Studio, multiplayer, touch/gamepad, publish or deployment test has been run. Do not treat the pattern as production-proven until those checks pass.
+
+
+## RS-IMPL-2026-12-28-02 — Prototype map generation with fail-closed promotion
+
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifacts:** `enginejank-arch/Afterlife` draft PR [#16](https://github.com/enginejank-arch/Afterlife/pull/16), Studio-only five-map greybox generator, semantic validator, MapLoader readiness guard and regression test.
+- **Captured:** 2026-12-28.
+- **Status:** Source implementation present; Studio execution and runtime behavior unverified.
+- **Transferability:** Reusable workflow pattern; game-specific implementation.
+
+### Pattern
+
+Generate early map blockouts from stable region/objective manifests, but isolate them from production runtime:
+- Keep prototype output in a Studio-only Workspace folder rather than production ServerStorage.
+- Tag every generated model `PrototypeOnly`, `RuntimeReady=false`, version fields TBD and numeric tuning unapproved.
+- Make runtime MapLoader independently reject non-ready catalog entries and prototype-marked templates.
+- Validate stable region/objective/ability IDs, exact dependency edges, acyclic objective graphs, route graph connectivity, region-to-landmark/hazard identity and opening review volumes.
+- Preserve a human Studio gate for physical collision, path walkability, solo traversal, counterplay, accessibility and performance.
+
+### Limitation
+
+A connected metadata graph does not prove that 3D routes physically connect or that a map is fair/playable. Generated geometry remains provisional until inspected and traversed in Studio. Never turn on RuntimeReady solely because the generator/validator reports structural success.
