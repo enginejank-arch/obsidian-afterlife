@@ -436,17 +436,32 @@ The result/reward/return modules are present across stacked branches, but module
 
 | Branch / PR | Evidence observed | Result |
 |---|---|---|
-| Afterlife PR #69 | Luau compile and project manifest check | Pass |
-| Afterlife PR #69 | Latest AFTERLIFE QA workflow | Cancelled |
-| Afterlife PR #66 | Latest Luau syntax and project validation | Pass |
-| Afterlife PR #71 | Luau compile checks | Pass |
+| Afterlife PR #69 current head | Luau compile and project manifest check | Pass |
+| Afterlife PR #69 current head | Latest full AFTERLIFE QA workflow | Queued; no completed result |
+| Afterlife PR #66 current head | Luau syntax and project validation | Pass |
+| Afterlife PR #71 current head | Luau compile checks | Pass |
 | Afterlife PR #74 | Luau compile check | Pass |
 | Afterlife PR #75 | Luau compile checks | Pass |
-| Afterlife PR #78 | Inventory, parser, Rojo builds, advisory diagnostics | Pass |
-| Afterlife PR #78 | Lune registered-script execution | Fail |
+| Afterlife PR #78 | Earlier Lune run 52277087585: 35/79 passed, 22 failed, 22 blocked | Fail; stale branch |
+| Afterlife PR #92 / Agent 08 run 185 | 37/82 passed, 24 failed, 21 blocked; three OD-070-focused test updates passed | Fail; tested source head c349b3c, 28 commits behind current PR #69 |
+| Afterlife PR #92 current head | No workflow run returned for current PR head | Unknown; rebase and rerun required |
 | Afterlife PR #79 | No current-head checks returned | Unknown |
 | Afterlife PR #80 | No current-head checks returned | Unknown |
 | Afterlife PR #81 | No current-head checks returned | Unknown |
+| Obsidian PR #141 | Documentation-only owner-decision synchronization | No code CI applicable |
+| Obsidian PR #144 | Studio authoring/validation scripts and docs | No CI or Studio execution evidence |
+| Obsidian PR #146 | Performance instrumentation and queue-service changes | No workflow runs returned |
+| Obsidian PR #147 | Design/contract handoff document | No code CI applicable |
+
+Run 185 exact Lune classification:
+- 37 passed.
+- 12 assertion/contract failures.
+- 9 runtime failures.
+- 3 table-freeze/immutability failures.
+- 17 blocked by unsupported fake Roblox Instance classes.
+- 4 blocked by scheduler emulation.
+
+The three OD-070-focused updates in MatchmakingPolicyTest, PartyContinuityPolicyTest and ResultBuilderValidatorTest passed in Lune emulation. The full suite remains NO-GO. The run tested source head c349b3c5ea5cd79c172cc4ab98a1022af726c45d, not the current PR #69 head. The complete evidence and failure lists are in [Agent 08 QA report](https://github.com/enginejank-arch/Afterlife/blob/qa/agent08-od070-verification-20261228/QA/Agent08_OD070Verification_52279809811.md) and [workflow run 52279809811](https://github.com/enginejank-arch/Afterlife/actions/runs/52279809811).
 
 No Roblox Studio, live DataStore, TeleportService, MessagingService, multiplayer, physical map, publish or deployment verification is claimed.
 
@@ -454,19 +469,26 @@ No Roblox Studio, live DataStore, TeleportService, MessagingService, multiplayer
 
 | PR / branch | Classification | Reason |
 |---|---|---|
-| Afterlife #69 Agent 01 runtime | READY WITH CONDITIONS | Static compile pass; large stacked branch; MatchPlace composition and Phase B identity remain blocked |
-| Afterlife #66 Agent 02 Threat/runtime | BLOCKED | Checks in progress; outcome/disconnect integration remains unresolved |
-| Afterlife #71 Agent 04 client | READY WITH CONDITIONS | Compile passes; not yet composed into current Agent 01 MatchPlace branch |
-| Afterlife #78 Agent 05 QA | BLOCKED | Lune execution gate fails; external Studio/service gates remain open |
-| Afterlife #79 Agent 03 maps | CONFLICTED | Stale parent branch; controller role/mode mismatch; manifest divergence from vault |
+| Afterlife #69 Agent 01 runtime | READY WITH CONDITIONS | Current source implements OD-070 across matchmaking/results/continuity; Luau and project validation pass; full QA queued; dispatch consumer and complete MatchPlace composition remain blocked |
+| Afterlife #66 Agent 02 Threat/runtime | BLOCKED | Compile passes, but branch is 460 ahead / 559 behind current PR #69; outcome/disconnect integration remains unresolved |
+| Afterlife #71 Agent 04 client | READY WITH CONDITIONS | Compile passes; 151 ahead / 520 behind current PR #69; not composed into current runtime |
+| Afterlife #78 Agent 05 QA | BLOCKED / STALE | Lune gate fails and branch is 137 commits behind current PR #69 |
+| Afterlife #79 Agent 03 maps | CONFLICTED | 123 ahead / 213 behind current PR #69; non-mergeable; controller role/mode mismatch and manifest divergence |
 | Afterlife #74/#75 Agent 06 security | READY WITH CONDITIONS | Compile checks pass; stacked dependencies require rebase/review |
 | Afterlife #80 Agent 07 transfer | UNKNOWN | No current-head checks returned; transfer tuple remains unresolved |
-| Afterlife #81 Agent 06 composition security | UNKNOWN | No current-head checks returned; diverged from current Agent 01 head |
-| Obsidian #125 queue stack | CONFLICTED | Includes unpromoted OD-070 behavior that conflicts with OD-067 |
+| Afterlife #81 Agent 06 composition security | UNKNOWN / STALE | No current-head checks returned; 32 ahead / 152 behind current PR #69 |
+| Afterlife #92 Agent 08 OD-070 QA | READY WITH CONDITIONS / STALE | Focused OD-070 tests pass; branch is 7 ahead / 28 behind current PR #69 and run 185 tested an older source head |
+| Obsidian #141 Agent 02 canon reconstruction | READY WITH CONDITIONS | OD-070–OD-072 recorded owner-approved; 12 ahead / 1 behind main; canonical main sync pending |
+| Obsidian #142 Agent 01 audit | READY WITH CONDITIONS / STALE | 8 ahead / 0 behind main, but Research/108 still contains the pre-PR141 OD-070 status |
+| Obsidian #144 Agent 06 visual assets | EXPERIMENTAL / READY WITH CONDITIONS | Studio authoring scripts and validation contract exist; no committed production model package or Studio execution evidence |
+| Obsidian #145 Agent 03 repository audit | READY WITH CONDITIONS | Draft audit artifacts; 36 ahead / 1 behind main |
+| Obsidian #146 Agent 08 performance | EXPERIMENTAL / BLOCKED | No measured runtime performance evidence; queue service not constructed or started |
+| Obsidian #147 Agent 05 objective parity | EXPERIMENTAL | Handoff proposal, not an approved canon amendment or test authorization |
+| Obsidian #125/#126 queue stack | BLOCKED | Phase B CompositeMatchTransfer V2 schema remains an owner/architecture gate; integration with current result/continuity path is incomplete |
 | Obsidian #127 five-map foundation | CONFLICTED | Stale branch; EnvironmentalSystem mode differs from canonical contract |
 | Obsidian #130 Agent 03 content log | READY WITH CONDITIONS | Documentation evidence useful; base is behind current main and requires rebase |
 | Obsidian #90–#93 policy branches | ARCHIVAL / REFERENCE | Their approved OD-065–OD-069 requirements are now in canonical main; source branches remain unmerged |
-| Obsidian #132 OD-071 protocol | UNKNOWN / PENDING PROMOTION | Draft owner-decision PR; not part of current main authority |
+| Obsidian #132 OD-071 protocol | READY WITH CONDITIONS / PENDING SYNC | OD-071 is included in PR #141; protocol details still require controlled canonical synchronization |
 
 Classification does not authorize a merge.
 
