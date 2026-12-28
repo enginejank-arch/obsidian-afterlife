@@ -14,12 +14,12 @@ Latest live inventory (refreshed 2026-12-28 during active branch updates):
 
 | Repository | Default branch | Branches | Open PRs | Draft open PRs | Default-branch blobs |
 |---|---|---:|---:|---:|---:|
-| enginejank-arch/Afterlife | main | 109 | 67 | 67 | 207 |
+| enginejank-arch/Afterlife | main | 110 | 67 | 67 | 207 |
 | enginejank-arch/obsidian-afterlife | main | 178 | 42 | 42 | 1,099 |
 
 All open PRs returned in the latest inventory are drafts. The game repository has 40 branches without an open PR head; the vault repository has 136 (these counts include each main branch). These branches are not automatically abandoned and must be reviewed by history and unique contribution before any cleanup.
 
-The complete 287-row branch/head-SHA/open-PR mapping is recorded in [[Games/Project 001 - Ruined Season/Technical/2026-12-28 Agent 03 Branch and PR Inventory.csv]].
+The complete 288-row branch/head-SHA/open-PR mapping is recorded in [[Games/Project 001 - Ruined Season/Technical/2026-12-28 Agent 03 Branch and PR Inventory.csv]].
 
 The 14-item cross-agent blocker and dependency register is recorded in [[Games/Project 001 - Ruined Season/Technical/2026-12-28 Agent 03 Integration Blocker Register.csv]].
 
@@ -578,7 +578,7 @@ Not performed:
 - No physical map inspection.
 
 Remaining uncertainties:
-- 42 Afterlife and 136 vault branches (including each main branch) have no open PR head; the 287-row tip-SHA/PR mapping is recorded in the branch inventory, but every unlinked branch still requires last-commit and unique-contribution review before archival classification.
+- 43 Afterlife and 136 vault branches (including each main branch) have no open PR head; the 287-row tip-SHA/PR mapping is recorded in the branch inventory, but every unlinked branch still requires last-commit and unique-contribution review before archival classification.
 - Agent 02's PR #141 is 12 commits ahead / 1 behind main and records OD-070–OD-072 owner-approved; canonical main synchronization remains pending.
 - Agent 01's PR #142 still contains the older 10:43 audit paragraph that says OD-070 is unsupported; it needs an update to reflect PR #141 and current PR #69 source reconciliation.
 - Current PR #69 head 1515dace has OD-070 source implementation; Luau/project validation and full QA are in progress. Latest completed runs are stale: PR #93's new harness run 52280745405 (44/84 pass, 38 fail, 2 blocked; 30 commits behind current PR #69) and PR #94 run 52281388900 (39/83 pass, 26 fail, 18 blocked; 26 commits behind).
