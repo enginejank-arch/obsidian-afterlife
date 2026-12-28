@@ -61,3 +61,22 @@ The brief distinguishes extraction readiness from individual escape and PlanDura
 V1 recommendation: native TextChatService for all player-to-player chat; no custom radio text, DMs, editable signs or rapid back-and-forth communication. Fixed server-validated pings provide voice-independent cooperation. Preserve Roblox block/report/mute controls. Any future editable text must use TextService filtering and at least one-minute per-player rate limit, with no replies.
 
 Complete Content Ratings Questionnaire only after final assets/content exist. Horror remains atmospheric with no required strobing/headphones and accessible cue equivalents. See Design/Client/CommunicationAndSafety.md. No implementation exists.
+
+
+---
+
+## Platform reliability research update — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Roblox UI Client Reliability and Transaction Research]].
+
+Implementation additions:
+- Input Action System + PreferredInput centralization; explicit GuiService focus graph and restoration.
+- ScreenInsets/safe-area and topbar-inset-aware responsive layouts; phone portrait/landscape, text-size constraints and ReducedMotionEnabled.
+- Stable UI trees, bounded/virtualized lists, lazy preview loading and measured baseline-mobile performance.
+- Strict server validation and revision/EventId reconciliation; preserve RequestId versus OperationId.
+- Receipt concurrency/replay is a durable persistence problem, not a UI callback problem.
+- Paid-item trading requires per-participant PolicyService checks and fail-closed behavior.
+- Trade must use reservations and a durable TransferId coordinator; server deadline governs the five-second countdown and uncertain outcomes remain pending/recoverable.
+- Death-loss must resolve from authoritative reservation state; disconnect is not death.
+
+The game repo main branch still has server-only Rojo mappings; client/shared source creation is a separately gated implementation task.
