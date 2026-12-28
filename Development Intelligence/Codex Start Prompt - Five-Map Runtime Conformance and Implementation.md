@@ -316,3 +316,14 @@ Keep these domains separate unless the owner explicitly approves a combined oper
 - Proposed ITEM_WATER_CANISTER and ITEM_FIRE_SUPPRESSION_KIT (not currently emitted by any Cinderline resource node in the YAML).
 
 Do not set FirebreakActive merely because the objective progress reaches its threshold. Define the authoritative clearance operation and region state, then have both SpotIgnition and WildfireSpreadService query it. Treat optional barrier placement and water suppression as separate resource/effect transactions with deterministic acquisition/refill paths. No change to objective inventory requirements or proposed catalog approval status without a deliberate owner decision.
+
+
+## PR #21 draft review gate
+
+Read [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]] before porting any PR #21 map manifest or controller-design content.
+
+- PR #21 is an open draft on a separate branch, not the integrated runtime source.
+- Its Cinderline manifest maps all six ObjectivePoints to CR_RESTORE_WATER_PUMP / CR_WATER_TANK_CREEK even though the objective and interaction definitions are distinct and its generator has a correct objective-region lookup. Do not copy this manifest or rely on the current validator; correct each point's ObjectiveId and RegionId, then add exact interaction-to-point-to-objective-region validation.
+- PR #21 introduces an alternate SharedCatalog namespace (MAT_WOOD/TOOL_REPAIR_KIT/KIT_WATER_HOSE etc.). Reconcile this with the vault's ITEM_/BUILDABLE_/RECIPE_ schema through an explicit migration decision; do not mix both catalogs.
+- The Disaster Controller Strategic Command Deck is a proposal, not an implemented camera/UI. It can be considered as a design candidate; do not claim Tempest/Wildfire presentation is complete until approved, implemented and Studio-tested.
+- Keep PR #21 unmerged until the point defect, catalog namespace, wildfire region schema, controller UI implementation and branch overlap are resolved.
