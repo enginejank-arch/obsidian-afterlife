@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-068 are owner-approved; OD-069 remains an unapproved draft proposal  
+**Status:** OD-001 through OD-068 and OD-070 are owner-approved; OD-069 remains an unapproved draft proposal  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -129,7 +129,7 @@ A decision approval does not automatically authorize implementation, testing, St
 - [x] Recommended defaults and alternatives recorded.
 - [x] Owner-only choices separated from documented contracts.
 - [x] Numeric and implementation parameters that remain unspecified are explicitly marked TBD.
-- [x] Owner approval recorded for OD-001 through OD-068.
+- [x] Owner approval recorded for OD-001 through OD-068 and OD-070; OD-069 remains unapproved.
 - [x] OD-060 fixed 12-player maximum, exactly one Threat Controller plus 1–11 Survivors, 1v1 minimum and approximately 30-second fill behavior approved.
 - [x] OD-061 Ruined Season Art Direction Bible adapted and established as governing authority.
 - [x] OD-062 reusable material standards separated from Ruined Season-specific palette/mapping.
@@ -270,11 +270,11 @@ This authorization does not convert an implementation commit into verified runti
 
 | ID | Approved decision | Exact approved scope | Status |
 |---|---|---|---|
-| OD-067 | Atomic friend parties in public matchmaking | Friends may queue as atomic parties of 2 or 3. Parties are admitted as Survivor groups only when the complete party fits the remaining Survivor capacity. A 3-player party can fill a 9/12 match but cannot join a 10/12 match. A Forming match reserves one slot for the single Threat Controller if one has not yet been assigned. Active public-match backfill is Survivor-only and requires an explicit server-authored BackfillOpen state and exactly one existing Threat Controller. | Approved |
+| OD-067 | Atomic friend parties in public matchmaking | Friends may queue as atomic parties of 2 or 3. Parties are admitted atomically as complete groups when the complete group fits the match's available capacity; role assignment is independent and is governed by OD-070. A 3-player party can fill a 9/12 match but cannot join a 10/12 match. A Forming match reserves one slot for the single Threat Controller if one has not yet been assigned. Active public-match backfill is Survivor-only and requires an explicit server-authored BackfillOpen state and exactly one existing Threat Controller. | Approved |
 
 **Binding interpretation:**
 - Party membership and placement are server-authoritative and revisioned.
-- Premade parties of 2 or 3 are never split or assigned across Threat and Survivor roles.
+- **Superseded by OD-070:** Premade parties of 2 or 3 remain atomic queue-admission groups, but a member may be assigned Threat while the other members are Survivors in the same match.
 - A match without a Threat Controller reserves one of its 12 slots for that controller.
 - Full, private, finalizing, closed, locked or non-BackfillOpen matches are not active-backfill candidates.
 - Active backfill is not enabled merely because a match has an empty slot; the server must explicitly authorize it.
@@ -296,9 +296,27 @@ This authorization does not convert an implementation commit into verified runti
 - The original match result/reward/return aggregate remains immutable and independently recoverable.
 - If a valid composition cannot be formed, preserve the opted-in group or honor its return/leave choice.
 
-**Current approved owner-decision count:** 0 Pending / 68 Approved / 0 Rejected.
+## 18. OD-070 — party role eligibility is independent of group identity — 27 December 2026
 
-## 18. RS-EXP-001 — separate Extra Threat & Map Expansion register — 27 December 2026
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-070 | Party role eligibility independent of group identity | A member of an admitted party/group remains eligible to be selected as the match's sole human Threat Controller. Party/group identity is used for atomic queue admission and continuity, not as a Threat-role exclusion rule. When a party member is selected as Threat, the other admitted members participate as Survivors in the same match. The final roster still contains exactly one human Threat Controller and 1–11 Survivors, within the fixed 2–12 match capacity. | Approved |
+
+**Owner approval:** Project Owner, 27 December 2026, in the latest explicit implementation instruction.
+
+**Binding interpretation:**
+- Preserve OD-065 atomic group reservation: all queued members of a party/group enter the same match or the group remains deferred. OD-070 does not authorize splitting a party across matches.
+- Assign roles independently after the final admitted roster is known. A party member may be selected as Threat; every other participant, including other members of that party, is a Survivor.
+- PartyId/GroupId must not be used as a blanket Threat eligibility exclusion. Eligibility and fairness checks must use the approved role-assignment contract and authoritative roster.
+- Exactly one human Threat Controller remains mandatory; no AI replacement, second controller, match above 12 or partial-group admission is authorized.
+- OD-070 supersedes only OD-067's earlier Survivor-only party-role restriction. OD-067's atomic party size/admission and controlled-backfill rules remain in force except where directly inconsistent with this role-eligibility clarification.
+- Post-match party continuity and partial-party regrouping remain governed by OD-068 and require the applicable player opt-in.
+
+**Implementation boundary:** Update PartyService/queue/allocator/RoleService contracts and tests together. Do not infer role eligibility from a party's group label. The decision does not certify implementation or runtime behavior.
+
+**Current approved owner-decision count:** 0 Pending / 69 Approved / 0 Rejected.
+
+## 19. RS-EXP-001 — separate Extra Threat & Map Expansion register — 27 December 2026
 
 **Status:** Owner-directed register policy; established. Not a numbered OD decision.
 
