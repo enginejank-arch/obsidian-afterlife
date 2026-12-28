@@ -260,3 +260,10 @@ The Roblox Asset Privacy toggle applies only to new Images/Decals/Meshes, while 
 Every map asset also requires a render/collision separation record: collision proxy ID, CollisionFidelity/Precision, RenderFidelity and traversal evidence. CollisionFidelity Precise is still not an exact visual match and can be expensive. Inspect collision visualization and test actual route openings, shelters, resource/objective interactions, cover, extraction and high ground with the supported player rig.
 
 No map is RuntimeReady because all files imported or a thumbnail renders. Missing/denied dependencies and collision mismatch are blockers.
+
+
+## Canonical manifest pipeline and extraction-region defect — 27 December 2026
+
+See [[Development Intelligence/Deep Research - Five-Map Canonical Manifest Pipeline and Interaction Crosswalk Audit 2026-12-27]] before further map authoring or runtime integration. The latest PR #21 source review confirms 15/18 incorrect ObjectivePoint rows in Rookery, Ashglass and Cinderline; the Studio generator/validator use their own hard-coded tables rather than the YAML. PR #35's hand-authored Luau compiler projection omits Interactions, ObjectivePoints and ExtractionRegionId, so the full point/template crosswalk cannot be checked.
+
+The same audit identifies a generator extraction placement bug: the generated marker uses the last listed region, placing Forgotten Valley's marker in the Underground Shelter and Ashglass's in the Break Room Shelter rather than the intended Mountain Evac Route and Shipping Bay. The validator checks only marker count. Add an explicit ExtractionRegionId, compile it and compare every generated/server template against the same canonical manifest. All five maps remain DesignOnly / RuntimeReady=false.
