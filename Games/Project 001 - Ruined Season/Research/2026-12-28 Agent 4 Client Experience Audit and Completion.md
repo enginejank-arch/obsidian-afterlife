@@ -174,11 +174,31 @@ The current PR #69 MatchSnapshotPublisher API now matches the restored SurvivorC
 Remaining PR #69 gates confirmed from source and raised to Agent 1:
 - MatchPlaceBootstrap declares MatchSnapshotPublisher and other RequiredServiceNames as nil and does not construct them; MatchPlaceStartupCoordinator rejects nil services before admission.
 - MatchRemoteProvisioner is not called/injected. No SurvivorClientSnapshotProviders or SurvivorClientPublicationBridge is constructed/started, and no RegisterDomain calls exist. PublishAll therefore returns NoDomainsRegistered.
-- No self-only Match domain provider is registered. The client role reveal requires recipient-only Match.Payload.OwnRole; a global MatchService snapshot is not a safe substitute.
-- PR #69 MatchSnapshotPublisher notification envelopes still lack Phase and ServerTimestamp; PR #71 fixes and tests this contract.
+- PR #69 has not registered a self-only Match domain provider. PR #71 now adds MatchClientRoleSnapshotProvider, which projects only the invoking player's OwnRole at RosterRevision; Agent 1 must register it. A global MatchService snapshot is not a safe substitute.
+- The latest PR #69 MatchSnapshotPublisher includes Phase and ServerTimestamp in notification envelopes; PR #71 adds regression assertions for both fields.
 - MatchService still calls ObjectiveService:SetRoster with three arguments, while Agent 2's current PR #66 requires the fourth pinned baseContext argument.
 - PR #69 match.project.json still lacks the ThreatController mapping now included in PR #71.
 
 MatchClientState now mirrors MatchService's ALLOWED_TRANSITIONS graph. It rejects impossible/backward transitions and revision conflicts, while permitting forward skips only when a legal graph path exists and the PhaseRevision delta covers the minimum path length. Tests cover legal Active-to-FinalObjective skipping, invalid rollback, and terminal notification handling.
 
 Latest static validation: GitHub Actions run [#221](https://github.com/enginejank-arch/Afterlife/actions/runs/52273085184) passed all three Rojo builds, compiled 107 Luau files and validated 35 registered test paths. The workflow does not execute Roblox TestEZ or verify Studio/device/multiplayer/live-service behavior.
+
+
+## Latest Match role provider and phase fencing — 2026-12-28
+
+PR #71 now includes `MatchClientRoleSnapshotProvider`. It validates the invoking Player against the pinned match roster and RoleService, then emits only `Payload.OwnRole` with `DomainRevision = RosterRevision`. Its test covers Survivor and Threat self-projection, non-roster rejection, missing pinned context and unsupported roles. Agent 1 must register it as the `Match` domain; the provider is not yet composed in PR #69.
+
+The latest PR #69 MatchSnapshotPublisher already includes `Phase` and `ServerTimestamp` in notification envelopes. PR #71 imports the provider-based publisher and adds regression assertions for those fields. MatchRemoteProvisioner creates the canonical `RuinedSeasonRemotes` folder and remotes.
+
+MatchClientState mirrors MatchService.ALLOWED_TRANSITIONS for both snapshots and notifications. It rejects impossible/backward transitions and phase-revision conflicts, while accepting forward skips only when a legal graph path exists and the revision delta is sufficient.
+
+The test project now registers 36 unique test paths. GitHub Actions run [#251](https://github.com/enginejank-arch/Afterlife/actions/runs/52273620750) passed all three Rojo builds, compiled 109 Luau files and validated all 36 paths. This is static/build validation only; Roblox TestEZ, Studio, device, multiplayer and live-service verification were not run.
+
+Remaining PR #69 gates: MatchPlaceBootstrap still passes nil required services; MatchRemoteProvisioner is not called/injected; Survivor providers/bridge and MatchClientRoleSnapshotProvider are not registered; ObjectiveService:SetRoster still lacks Agent 2's fourth pinned baseContext argument; and match.project.json still omits the ThreatController mapping now present in PR #71.
+
+
+## Full player journey dependency inventory — 2026-12-28
+
+The current read-only client projections cover Match/OwnRole, SurvivorState, Combat, Inventory, Objectives and self-owned Shelters. No approved client providers are currently composed for resource collection feedback, crafting previews/results, shelter placement/repair operation status, personal extraction eligibility/progress, shared objective completion/escalation, Results, Rewards, Return transfer, or reconnect/recovery status. Agent 1, Agent 2 and Agent 3 have been asked on PRs #69, #66 and #70 to define the authorized self-only/public projections and operation status semantics. Agent 4 will build the corresponding screens after those contracts are available and will not invent payload fields or mutation behavior.
+
+Threat presentation currently includes server-projected ability/resource/cooldown/hazard state and server-confirmed movement effect results. Ongoing self-only movement state and the allowed ability phase set remain Agent 2 dependencies.
