@@ -369,3 +369,66 @@ The authoritative detail and source references are maintained in [[Research/2026
 **Symptom:** Code silently runs on the wrong side or cannot access the expected services/remotes.  
 **Control:** Inspect Script/LocalScript/ModuleScript class, exact parent and RunContext before every creation/relocation. Verify with Studio's correct Edit/Server/Client context.  
 **Proof:** DataModel inspection and runtime execution confirm the intended server/client context.
+
+
+## 12. Five-map manifest and template conformance failure modes
+
+See [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]] before changing map manifests, greybox generation, MapLoader, objective adapters, extraction, or Threat ability definitions.
+
+### F27 — Multiple hard-coded map specifications drift apart
+**Cause:** Map content exists independently in YAML, MapManifestCatalog.lua, the Studio generator's embedded map table and the validator's embedded expected table.
+**Symptom:** The generator and validator agree with each other but disagree with the canonical YAML. A self-consistent validator falsely appears to prove manifest conformance.
+**Confirmed example:** RF_RESTORE_PUBLIC_LIGHTS and AF_RESTORE_SAFETY_LIGHTS have prerequisites in YAML but the generator and validator both encode empty prerequisites.
+**Control:** One canonical typed manifest source; deterministic compiler; generator and validator consume the same compiled revision/hash. Add a direct YAML-to-output conformance check.
+**Proof:** Change an intentional source dependency and demonstrate that compiler, generated projection and validator all update or fail.
+
+### F28 — Generated ObjectivePoints lack required adapter attributes
+**Cause:** Greybox markers are treated as sufficiently authored because they carry ObjectiveId and ObjectiveRegionId.
+**Symptom:** ObjectiveInteractionAdapter rejects the marker because ProgressAmount or InteractionCooldownSeconds is absent.
+**Control:** Validate the exact runtime marker schema. Keep numeric values TBD until approved; do not invent values to make compilation pass.
+**Proof:** Marker fixture passes the adapter's initialization schema check with approved progress/cooldown definitions.
+
+### F29 — Extraction marker identifier is copied from an outdated schema
+**Cause:** Builder uses ExtractionId while EscapeCoordinator reads ExtractionMarkerId and InteractionCooldownSeconds.
+**Symptom:** EscapeCoordinator rejects the map's extraction markers at initialization.
+**Control:** One versioned extraction marker type and a compiler assertion against the exact runtime reader contract.
+**Proof:** A generated fixture initializes EscapeCoordinator; malformed/duplicate markers fail with stable reasons.
+
+### F30 — MapManifestCatalog emits an unsupported ObjectiveType
+**Cause:** Its node helper defaults to RequiredObjective while ObjectiveService accepts Primary, Secondary, Preparation, FinalEscape or Threat.
+**Symptom:** Any ordinary objective created from this projection fails InvalidObjectiveDefinition.
+**Control:** Shared enum/schema and compile-time enum validation. Do not wire the projection to runtime until each node emits a valid type and progress schema.
+**Proof:** Every compiled objective definition is accepted by ObjectiveService's schema validator; unknown enum values are rejected before Studio load.
+
+### F31 — AbilityId is mistaken for EffectDefinitionId
+**Cause:** Map-prefixed ability identities are assumed to match archetype-level effect catalog keys. Warden intel aliases are also different (HF_SCENT_TRACE/HF_ECHO_HOWL versus WARDEN_SCENT_TRACE/WARDEN_ECHO_HOWL).
+**Symptom:** Controller services treat intel abilities as effect-backed or reject abilities because their EffectDefinitionId is missing/not in the map effect catalog.
+**Control:** Explicit versioned AbilityId → effect definition / intel-action mapping. Every ability must declare phase, region, timing, cooldown, budget/cost, target policy and cleanup.
+**Proof:** For every map, enumerate every AbilityId and resolve exactly one valid action type. The compiler fails on unmapped or duplicate bindings.
+
+### F32 — Item requirements are documented but not enforced
+**Cause:** ObjectiveInteractionAdapter advances progress from marker attributes without checking/consuming the YAML itemRequirements or applying fallbackPaths.
+**Symptom:** A repair objective can progress from its prompt without the required inventory items, or partial item consumption can occur if logic is added as separate check/consume/progress operations.
+**Control:** Server-owned atomic objective operation joining inventory consumption and objective progress, with stable OperationId/replay protection and deterministic fallback validation.
+**Proof:** No-item, partial-inventory, duplicate request, concurrent request, fallback-source and disconnect/recovery cases.
+
+### F33 — Template folder name depends on branch and stale handoff text
+**Cause:** Greybox-authoring MapLoader defaults to RuinedSeasonMaps; runtime-registration MapLoader defaults to AfterlifeMaps; YAML/authoring docs/generator warning do not agree.
+**Symptom:** A valid-looking authored model exists but MapLoader reports MapTemplatesMissing.
+**Control:** One canonical template-folder constant/versioned build config across branch integration, manifests, authoring contract and tests.
+**Proof:** A test uses the canonical default and loads the correct non-prototype fixture; alternate folder names fail clearly.
+
+### F34 — Branch-local integration is mistaken for combined runtime
+**Cause:** Codex sees full MatchPlace composition on one feature branch and greybox tools/client/shop changes on another, then assumes both are present on the checked-out branch.
+**Symptom:** Startup or source references missing services, or map content is authored against a runtime composition that is absent from the integration branch.
+**Control:** Record exact branch/head per file group; reconcile branches into one integration line and inspect actual MatchPlaceBootstrap before implementation. Do not rely on branch names, PR descriptions or earlier snapshots.
+**Proof:** Branch compare plus a complete dependency/startup graph from the selected integration head; Luau/Studio startup evidence required.
+
+## 13. Map-task context loading
+
+When a task touches maps, load:
+- [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]
+- [[Development Intelligence/Deep Research - Five-Map Source Branch Reconciliation and Runtime Readiness]]
+- [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]]
+- The one map's YAML manifest/specification, corresponding controller bible, MapLoader contract, and relevant source adapter.
+Do not load all shop cosmetics or unrelated asset packs for a map-only code task.
