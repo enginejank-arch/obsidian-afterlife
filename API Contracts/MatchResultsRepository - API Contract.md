@@ -1,7 +1,7 @@
 # Ruined Season — MatchResultsRepository API Contract
 
 **Version:** 1.0  
-**Status:** Proposed contract — owner approval pending; implementation pending  
+**Status:** Aggregate ownership approved OD-013–OD-017; exact schema/key/tuple reconciliation remains pending. Source implementation exists on draft PR #18; integration and runtime verification pending.  
 **System:** Immutable Match Result / Reward Plan / Grant Delivery / Return Ledger  
 **Execution boundary:** Design only. No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
@@ -266,3 +266,14 @@ OD-013–OD-017 approve the repository's ownership model: one per-MatchId aggreg
 ## OD policy crosswalk — approved result and return aggregate — 27 December 2026
 
 OD-013–OD-017 approve the repository's ownership model: one per-MatchId aggregate owns immutable Result, immutable RewardPlan, GrantDeliveryLedger and per-player ReturnLedger; initial lobby-to-match transfer remains separate; return processing begins after the result, complete plan and return obligations are durable and does not wait for all grants to apply; return transport/orchestration is a distinct boundary; original valid/authorized lobby is preferred and public-lobby fallback is never silent; and each participant's return progresses independently without silent party merging. Exact schema/key version, eligibility snapshot, fallback destination, retry/grace values and API tuples still require reconciliation or parameter selection.
+
+
+## Source implementation addendum — 28 December 2026
+
+A source implementation now exists in `enginejank-arch/Afterlife`, branch `codex/rs-durable-results-repository`, commit `8e5ce5b989b6c37592c9b5bd12c25dc7c8fd2e9c`, draft stacked PR [#18](https://github.com/enginejank-arch/Afterlife/pull/18).
+
+The module implements one per-MatchId aggregate with immutable Result + RewardPlan, GrantDeliveryLedger, ReturnLedger, RecordRevision, per-MatchId local FIFO serialization, idempotent finalization/claim/apply/return operations, schema rejection and aggregate reconciliation. Its constructor requires injected Store, KeyBuilder, SchemaVersion, ClaimLeaseSeconds and pure/non-yielding ReturnFailurePolicy. It deliberately supplies no DataStore name/scope/key prefix, schema version, lease duration, reward policy, return destination, retry/grace or retention default.
+
+Twenty-one deterministic service-double tests are authored and registered in `test.project.json`; they are not executed. The previously reported 23 passing deterministic tests remain contract/source evidence only, not live Roblox multiplayer evidence. No live DataStore, Studio, MessagingService, TeleportService or multiplayer verification is claimed.
+
+The repository is not yet wired into MatchService, MatchPlaceBootstrap, MatchResultsService, RewardService or ReturnToHubCoordinator. MatchResultsStoreProvider and ReturnFailurePolicy are explicit MatchPlace readiness dependencies. Exact aggregate schema/key configuration and remaining policy/transport decisions remain owner gates. The tracked Obsidian Source Code snapshot has not been synchronized to this branch; see the cross-repository source register.
