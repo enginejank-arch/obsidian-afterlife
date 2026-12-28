@@ -321,3 +321,23 @@ The previous permanent-Pass assumptions and exclusion of trade/gifting are super
 ### Implementation status
 The inspected Afterlife branch still uses a Pass/Boolean-ownership model. No copy-aware inventory, death-loss or trade coordinator has been source-implemented or Studio-verified. Follow [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]] for dependency-ordered Codex/Studio MCP execution. Keep CommerceEnabled false until all source, Creator Hub, migration, asset, support and release gates pass.
 
+
+
+## 2026-12-27 addendum — earned Salvage as second cosmetic acquisition route
+
+OD-072/OD-073 add a single non-premium soft currency, Salvage. Every active, approved cosmetic row has two independent acquisition methods: the repeatable Developer Product via Robux, or an atomic in-experience Salvage purchase for the same copy.
+
+The Salvage price is exactly 100× the approved default Robux reference price in the versioned SKU crosswalk. This is a simple stable design anchor. If the platform displays a regional/optimized Robux price for a particular player, that user-specific price does not change the Salvage price. The Robux UI must still display the current platform price.
+
+The initial Salvage economy uses explicit, capped sources: eligible match completion, qualified live-match time, level-ups, daily quests and weekly quests. Quests are the primary predictable source; match-time and level-up rewards are modest supplements. No Robux-purchased Salvage bundles, premium currency, paid random rewards, currency trading, gifting or cash-out are included.
+
+Roblox Creator Hub's virtual-economy guidance makes source/sink tracking and impact estimation central to economy balance. Therefore the catalog cannot be tuned by a 100× label alone. Monitor:
+- Salvage earned by source and role;
+- Salvage spent by SKU/category;
+- average and percentile wallet balances;
+- time to first cosmetic acquisition and time between copy acquisitions;
+- Salvage versus Robux acquisition share;
+- copy consumption on death, duplicates held, gifting and trade transfer;
+- quest completion and D1/D7/D30 first-play cohort return.
+
+The detailed numerical model is [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]]; the daily/weekly objective set is [[Design/Progression/Ruined Season Daily and Weekly Quest Board Specification]]; source/sink review and stress cases are [[Production/Ruined Season Shop Catalog Expansion/Progression, Economy and Quest Balance Simulation and Adversarial Review]].
