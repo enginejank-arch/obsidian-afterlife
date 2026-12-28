@@ -245,3 +245,24 @@ It does not join the point's PointId to the Interaction record with the same ID,
 **Required fix for all five maps:** compiler output must contain one canonical tuple per point:
 `PointId/InteractionId + ObjectiveId + RegionId + WorldInstanceId + PromptContract`.
 The validator must compare the exact tuple against the generated model. A point moved to another valid objective or valid region must fail even if the IDs individually exist.
+
+
+## 10. PR #21 objective dependency and 1v1 field reconciliation
+
+### 10.1 Objective dependency comparison
+
+A three-way comparison was performed between the vault-canonical five YAML manifests, PR #21's five new manifests, and PR #21's embedded generator/validator dependency tables.
+
+| Objective | Vault YAML | PR #21 YAML | PR #21 generator + validator | Result |
+|---|---|---|---|---|
+| RF_RESTORE_PUBLIC_LIGHTS | depends on RF_RESTORE_FAIR_POWER | depends on RF_RESTORE_FAIR_POWER | empty dependencies | Generator and validator both drift from both manifests |
+| AF_RESTORE_SAFETY_LIGHTS | depends on AF_LOCATE_CONTROL_STATION | depends on AF_LOCATE_CONTROL_STATION | empty dependencies | Generator and validator both drift from both manifests |
+| All other parsed objectives | same | same | same | No dependency difference found in this comparison |
+
+These are optional objectives, so the drift does not directly gate extraction; it does alter their unlock/availability semantics. The validator duplicates the generator's empty values and therefore passes its own expectation while failing to prove conformance to either manifest. Preserve the authored dependency even though the objective is optional.
+
+### 10.2 RequiredPlayers remains unresolved in PR #21
+
+Every PR #21 manifest expresses `requiredPlayers: TBD_POSITIVE_INTEGER` for objective records, including all required objectives. The approved V1 minimum match is one Survivor against one human controller, and the vault-canonical required objective definitions use RequiredPlayers=1. PR #21 therefore has not yet encoded the approved solo semantic in its own manifest data.
+
+**Required correction:** every required objective must compile with `RequiredPlayers=1` for V1. Optional objectives should also have an explicit approved contributor rule; do not leave a required objective's player threshold as a positive-integer placeholder. Keep RequiredProgress and other unapproved numeric tuning TBD.
