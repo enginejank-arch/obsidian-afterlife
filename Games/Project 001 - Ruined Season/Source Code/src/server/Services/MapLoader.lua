@@ -175,7 +175,16 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	return true, {
 		MatchId = matchId,
 		MapId = mapId,
+		ManifestStatus = manifest.Status,
 		MapVersion = manifest.MapVersion, -- nil for Studio greyboxes; approved production maps must be version-pinned.
+		ContentRevision = manifest.ContentRevision,
+		ObjectiveGraphVersion = manifest.ObjectiveGraphVersion,
+		ItemCatalogVersion = manifest.ItemCatalogVersion,
+		ResourceNodeSetVersion = manifest.ResourceNodeSetVersion,
+		RecipeCatalogVersion = manifest.RecipeCatalogVersion,
+		ShelterRegionSetVersion = manifest.ShelterRegionSetVersion,
+		ThreatAbilityCatalogVersion = manifest.ThreatAbilityCatalogVersion,
+		MatchConfigVersion = manifest.MatchConfigVersion,
 		ControllerMode = definition.ControllerMode,
 		ThreatRole = definition.ThreatRole,
 		Model = clone,
