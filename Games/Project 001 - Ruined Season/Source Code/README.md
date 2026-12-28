@@ -80,7 +80,7 @@ That proposal introduced the initial OD-063 map registry but was not the canonic
 
 ## Canonical vault implementation increment — 27 December 2026
 
-Implementation branch: [feature/ruined-season-gameplay-foundation-20261227](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-gameplay-foundation-20261227).
+Implementation branch: [feature/ruined-season-gameplay-foundation-rebased-20261227](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-gameplay-foundation-rebased-20261227).
 
 This increment adds a canonical five-map registry and Studio-only greybox projection inputs, routes lobby validation, map voting, role assignment, match admission, objective initialization and transfer preparation through the shared registry, and supports separate embodied-hunter and environmental-controller map markers. Delayed map-vote callbacks are fenced by VoteId so an old timer cannot finalize a replacement vote.
 
