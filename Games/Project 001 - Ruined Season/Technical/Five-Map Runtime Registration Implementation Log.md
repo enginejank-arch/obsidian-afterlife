@@ -637,3 +637,30 @@ Source commits:
 - `4fa8cdf93366807035443bdd9213950dd2dbf602` — updated source validation report.
 
 Static source comparison passed for all five extraction region/required-objective pairs. No Studio execution or physical route review is claimed. The five maps remain prototype-only and RuntimeReady=false.
+
+
+### Threat/controller and extraction marker identity validation
+
+A follow-up Studio validator tranche adds explicit checks for:
+- exact ThreatId and SurvivalPillar identity on every map;
+- Monster maps' ThreatSpawn MarkerId and SpawnRole;
+- Disaster maps' ControllerAnchorId and EnvironmentController mode;
+- exact extraction marker ID, required final objective and extraction region.
+
+The extraction region is intentionally not always the final objective interaction region. Current canonical YAML/generator/validator parity is:
+- Hollow Forest: HF_EXTRACTION_CORRIDOR → HF_FINAL_ESCAPE.
+- Forgotten Valley: FV_MOUNTAIN_EVAC_ROUTE → FV_FINAL_EVAC.
+- Rookery Fairgrounds: RF_MIDWAY → RF_EXTRACTION_READY.
+- Ashglass Foundry: AF_BREAK_ROOM_SHELTER → AF_EXTRACTION_READY.
+- Cinderline Ridge: CR_LOOKOUT → CR_EXTRACTION_READY.
+
+The generator now uses explicit per-map extractionRegion values and places the extraction marker there; the validator checks the exact identity/objective/region tuple. Static source comparison passed for all five maps. This has not been run in Studio.
+
+Source commits:
+- Initial final-objective extraction-region placement correction: `77880fe32623db45c9b483c04ac6c6dbfc7bb7ce`.
+- Explicit YAML extraction-region bindings: `c0b7d4ae6e3206a64f3b59115251ad82f0768668`.
+- Threat/controller and extraction identity validator: `8d6dc649a00fa884e2e26a559fcd839f23e6eea3`.
+- Validator extraction-region parity: `9fc374bd0b3f7b31974c35f539cd45358c80508e`.
+- Updated source validation report: `4fa8cdf93366807035443bdd9213950dd2dbf602`.
+
+The latest source PR #63 head is `4fa8cdf93366807035443bdd9213950dd2dbf602`. All maps remain RuntimeReady=false.
