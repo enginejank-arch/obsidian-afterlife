@@ -190,3 +190,8 @@ The current Studio prototype places all eleven spawn markers within the first re
 The current MapLoader branch sorts markers by name and assigns the first Survivor to `_01`; the other ten positions are not exercised by minimum-roster runtime selection. Production spawn selection must use a server-generated, reproducible per-match spawn plan: choose one of eleven for a single Survivor and N unique positions for N Survivors. Never trust a client-selected marker. Record the plan so a failed spawn can be reproduced.
 
 Research authority: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
+
+
+## 14. Current greybox generator defect — extraction marker placement
+
+The current generator moves the ExtractionPoints child to the last region in the `regions` array. For Ashglass Foundry that is `AF_BREAK_ROOM_SHELTER`, while `AF_EXTRACTION_READY` and the authored exit are in `AF_SHIPPING_BAY`. This is a confirmed source-level placement defect. The generator must use an explicit `extractionRegionId = AF_SHIPPING_BAY` and validate it against the final objective's region. Do not review a marker in the break room as intended extraction. The straight center-to-center strips do not yet test furnace/casting/cooling/maintenance loops, control loft ramps, heavy cover or shipping gate clearance. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]].
