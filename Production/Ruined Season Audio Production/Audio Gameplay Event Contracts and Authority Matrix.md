@@ -166,3 +166,8 @@ Roblox Creator Hub:
 - [RemoteEvent API](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent)
 
 **Research boundary:** Proposed contract derived from vault architecture and current platform documentation. It does not prove TradeService, PurchaseService, ThreatService event adapters, Studio remotes or audio assets are implemented.
+
+
+## Five-map source reconciliation cross-reference
+
+See [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] before implementing map-specific audio. It records the verified distinction between the game's two-map default-branch MapLoader and the separate five-map implementation branch, the MapCatalog RuntimeReady/version blockers, exact objective/hazard internal event contracts, and unresolved AbilityId-to-EffectDefinitionId mappings. Do not infer runtime readiness from registry entries or a feature-branch static source review.
