@@ -23,13 +23,24 @@ end
 
 local function containsForbiddenName(name: string): boolean
     local upper = string.upper(name)
-    local forbidden = {
+    local semanticTokens = {
         "SPAWN", "OBJECTIVE", "EXTRACTION", "RESOURCE", "SHELTER",
         "HAZARD", "THREAT", "CONTROLLER", "INTERACTION",
     }
-    for _, token in ipairs(forbidden) do
-        if string.find(upper, token, 1, true) then
+    local gameplayIdentifiers = {
+        "MARKER", "VOLUME", "ZONE", "TRIGGER", "ANCHOR", "NODE",
+        "TARGET", "POINT", "PICKUP", "SPAWN", "INTERACTABLE",
+    }
+    for _, token in ipairs(semanticTokens) do
+        if upper == token then
             return true
+        end
+        if string.find(upper, token, 1, true) then
+            for _, identifier in ipairs(gameplayIdentifiers) do
+                if string.find(upper, identifier, 1, true) then
+                    return true
+                end
+            end
         end
     end
     return false
