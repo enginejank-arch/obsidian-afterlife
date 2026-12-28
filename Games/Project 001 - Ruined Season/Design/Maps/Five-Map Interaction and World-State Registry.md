@@ -217,3 +217,19 @@ The client submits InteractionId + request correlation nonce + bounded intent. S
 A prompt only exists locally when its target model is streamed to the client. On stream-out, remove the prompt/interaction affordance locally without changing authoritative state. On stream-in, query/request the current safe interaction snapshot by stable ID/revision. Do not keep the entire map persistent to preserve prompts.
 
 Use ProximityPrompt.Triggered only as an input signal, never as final authorization. Server independently validates current character, participant state, role, phase, objective dependency, registered target, distance, LOS where required, cooldown, request idempotency and rate. Do not treat hold-began/hold-ended events or client HoldDuration as proof of work time.
+
+
+## 10. Latest source and topology gate updates
+
+See [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]] and [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
+
+New hard requirements:
+- all eleven spawns/map have individual 1v1 and simultaneous 1v11 evidence;
+- 1v1 spawn assignment cannot always select the lowest lexical marker;
+- spawn plan is server-generated, reproducible and uses unique positions without replacement;
+- route metadata, Studio navmesh and actual character traversal are three separate validations;
+- pathfinding shortest-route and modifiers are diagnostic only; don't use them as proof of human fairness;
+- test dynamic route-state collision and path recovery;
+- real-device mobile test is required for final frame-time, memory, latency, input and thermal sign-off.
+
+Current code PR stacks remain draft and split; the source reconciliation audit is the current crosswalk for their status.
