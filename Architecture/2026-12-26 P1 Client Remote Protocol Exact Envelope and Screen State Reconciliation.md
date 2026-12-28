@@ -262,3 +262,16 @@ Additional protocol consumers must preserve:
 - Purchase receipt PurchaseId and trade TransferId are durable idempotency keys, not UI-local request IDs.
 - Trade confirmation is bound to canonical OfferRevision/Fingerprint; server-issued deadline drives countdown; commit and recovery are owned by a durable coordinator.
 - UI must not optimistically mutate inventory or show completed before durable reconciliation.
+
+
+## Client protocol and replication reliability research — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Client Protocol Rendering Streaming and Observability Research]].
+
+Protocol refinements:
+- A yielding RemoteFunction must not block UI input/render callbacks. Future asynchronous protocol uses stable RequestId + payload fingerprint, server OperationId, response correlation, bounded pending state and status recovery. Existing LobbyRequest remains compatible until migration approval.
+- Timeout is OutcomeUnknown, not Rejected. Retry the same RequestId and payload; changed payload under same ID is Conflict.
+- Public lobby collection and map catalog require independent server-authored revisions/version tokens; per-lobby Revision cannot order collection refreshes.
+- Stable map/objective/hazard IDs are canonical identity. Client world references must tolerate streaming and reacquisition.
+- Remote and snapshot payloads are privacy-classified; no hidden Threat data, private profile/transfer data, tokens or server-only definitions are replicated.
+- Add R17–R21 from the research report to protocol acceptance.
