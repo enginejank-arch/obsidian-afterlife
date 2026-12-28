@@ -64,6 +64,7 @@ function LobbyService.new(dependencies: any)
 	local self = setmetatable({}, LobbyService)
 	self._players = dependencies.Players
 	self._http = dependencies.HttpService
+	self._allowGreybox = dependencies.AllowGreybox == true
 	self._clock = dependencies.Clock or os.clock
 	self._wallClock = dependencies.WallClock or os.time
 	self._idGenerator = dependencies.IdGenerator
@@ -422,7 +423,7 @@ end
 function LobbyService:SetMapSelection(lobbyId: string, mapId: string)
 	if not self:_isAvailable() then return false, nil, "ServiceUnavailable" end
 	if typeof(lobbyId) ~= "string" then return false, nil, "InvalidLobbyId" end
-	if not MapCatalog.IsKnown(mapId) then
+	if not MapCatalog.IsSelectable(mapId, self._allowGreybox) then
 		return false, nil, "InvalidMapId"
 	end
 	local lobby = self._lobbies[lobbyId]
