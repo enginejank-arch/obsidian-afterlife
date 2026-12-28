@@ -327,3 +327,6 @@ Read [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and
 - PR #21 introduces an alternate SharedCatalog namespace (MAT_WOOD/TOOL_REPAIR_KIT/KIT_WATER_HOSE etc.). Reconcile this with the vault's ITEM_/BUILDABLE_/RECIPE_ schema through an explicit migration decision; do not mix both catalogs.
 - The Disaster Controller Strategic Command Deck is a proposal, not an implemented camera/UI. It can be considered as a design candidate; do not claim Tempest/Wildfire presentation is complete until approved, implemented and Studio-tested.
 - Keep PR #21 unmerged until the point defect, catalog namespace, wildfire region schema, controller UI implementation and branch overlap are resolved.
+
+
+**Updated PR #21 point-table blocker:** the full audit found 15/30 ObjectivePoints wrong in three of five manifests: RookeryFairgrounds, AshglassFoundry and CinderlineRidge (five misbound points each). HollowForest and ForgottenValley currently match. Do not patch Cinderline only. Correct every point against its matching Interaction/Objectives/expected Region and add an exact tuple validator across all five maps. The current PR validator can pass these wrong records because it checks only whether the referenced objective and region exist.
