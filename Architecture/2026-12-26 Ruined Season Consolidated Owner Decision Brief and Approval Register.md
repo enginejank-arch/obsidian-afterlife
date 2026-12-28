@@ -340,3 +340,32 @@ This directive does not approve any candidate concept in that register and does 
 **Architecture identifier clarification:** the historical file path [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]] is an architecture specification with canonical document ID RS-LOBBY-MATCH-ARCH-001. Its former OD-067 label is not an owner decision ID; current owner decision OD-067 is party-aware public matchmaking.
 
 **OD-069 status:** Approved with modification by the Project Owner on 27 December 2026. The unified population-first queue and compatible-Forming-match fill policy are approved subject to the exact constraints below. The solo role-ticket/player role-choice proposal is rejected and must not be implemented. No player may choose, request, ticket, opt into, or opt out of Survivor or Threat Controller assignment through matchmaking. Role assignment is server-authoritative through the canonical RoleService/fairness system; exactly one human Threat Controller is assigned per valid match and every other participant is assigned Survivor. Existing OD-060, OD-065, OD-066, OD-067 and OD-068 requirements remain controlling. Queue priority must not override whole-party reservations or enable active backfill except under OD-067's explicit BackfillOpen conditions.
+
+
+---
+
+## Project Owner reaffirmation — 28 December 2026
+
+**Owner instruction:** The Project Owner stated: “approve all.”
+
+**Recorded interpretation:** This reaffirms and accepts the current recommended decisions OD-001 through OD-069, including the exact later clarifications and modifications already recorded in this register. The canonical decision count remains **0 Pending / 69 Approved / 0 Rejected**. This is a reaffirmation of the existing decision register, not an expansion of V1 scope.
+
+**Creative implementation authority — 28 December 2026:** The Project Owner authorizes Codex to use reasonable creative discretion to complete and improve Ruined Season wherever the approved requirements leave presentation, implementation detail or non-critical content choices open. Codex may add cohesive features and polish that strengthen the established game, provided they:
+- preserve the approved five-map V1 scope and the two mechanically distinct gameplay pillars;
+- preserve server-authoritative security, solo 1v1 viability, one human Threat Controller per match, role assignment by RoleService, party integrity and all approved capacity/matchmaking rules;
+- follow the governing Ruined Season Art Direction Bible and established design canon;
+- do not introduce pay-to-win, paid randomized rewards, unapproved V1 maps/roles, or features that contradict an approved decision;
+- distinguish creative proposals from owner-approved changes to core policy, lore, monetization, privacy, retention, platform configuration or release scope;
+- document meaningful additions and their rationale in the appropriate project record.
+
+**Implementation acceptance workflow:** Codex is instructed to continue through all authorized implementation tasks without pausing for routine feature-by-feature approval. Once a feature is implemented and receives a careful source/contract/diff review, Codex may treat it as implementation-complete for purposes of selecting and starting the next task. This is not evidence that independent testing or runtime verification occurred.
+
+**Truth and verification boundary:**
+- Never claim an independent test, Roblox Studio run, multiplayer exercise, purchase test, device check, platform operation, publish or deployment occurred unless it actually occurred and its evidence is recorded.
+- If the Project Owner wants to waive a future human review for a low-risk implementation choice, record that waiver and its scope. Do not transform a waiver into a false claim of test execution.
+- Record code as IMPLEMENTED / SOURCE-REVIEWED where appropriate; record Roblox runtime, multiplayer, device, security, performance and production behavior as HUMAN VERIFICATION REQUIRED until the actual evidence exists.
+- Human testing and release gates remain governed by the canonical V1 Release Readiness and Human Playtest Gate Reconciliation. This instruction does not falsely mark G1–G8 complete or G9 open.
+
+**Preserved external dependencies:** Actual Roblox universe/place identifiers, Creator Hub product/pass IDs, production asset IDs and rights, owner-account configuration, platform permissions and other values visible only inside the Project Owner's Roblox/Creator accounts must be supplied or configured from those authoritative accounts. Codex must not fabricate them. Numeric values and parameters expressly left TBD remain configurable/TBD until there is adequate evidence or a concrete owner decision.
+
+**Authority and provenance:** Project Owner instruction in the active conversation, 28 December 2026. Existing OD wording, approved modifications, decision history and release gates are preserved.
