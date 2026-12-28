@@ -94,3 +94,6 @@ AF_EXTRACTION_READY enables AF_EXTRACTION_MARKER_01. Each Survivor's escape is i
 Greybox tests must measure attack-lane readability, heavy-attack response windows, cover effectiveness, vertical-route accessibility, objective-region path times, shelter value and whether the Breaker can camp without risk. Exact dimensions, elevation, geometry, spawn coordinates, machine model list, item/recipe quantities, attack cooldowns/ranges/damage, heat exposure, extraction presentation, audio/VFX timing and MapVersion remain TBD.
 
 **Status:** design-only; no map assets or runtime template exist. Existing MapLoader does not recognize AshglassFoundry.
+
+## Owning Threat art bible
+[[Art/Threat Bibles/Breaker — Threat and Character Art Bible]] — heavy silhouette, committed attack poses, impact/charge telegraphs, materials, animation, VFX/audio and Roblox production requirements.
