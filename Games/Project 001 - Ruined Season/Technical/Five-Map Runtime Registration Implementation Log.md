@@ -539,3 +539,20 @@ A further runtime gap was found: MapLoader previously required eleven distinct B
 - PR #35 owner notified in comment 8143930355.
 
 These tests are authored and statically inspected, not executed. The updated source validation report is at `d5ec9e3f8c2234f1fb8f09608c6db702f422a63e`; the source PR #63 includes this change. No map is RuntimeReady.
+
+
+### Canonical resource and shelter prototype markers
+
+The inherited greybox generator previously emitted generic resource/shelter candidates. Agent 3 has changed it to emit one named prototype marker for every resource `nodeId` and shelter `zoneId` from the five YAML manifests. The Studio validator checks exact per-map sets, known region bindings, prototype-only state, and that unapproved ResourceId/NodeInstanceId/Quantity attributes are absent.
+
+Static source comparison passed: all five maps' YAML resource-node sets match the generator and validator (7/8 nodes per map), and all shelter-zone sets match (2/3 zones per map). This has not been executed in Roblox Studio.
+
+Relevant source commits:
+- Generator canonical markers: `35b2443b8851569d0aace02e926996694dac4ba6`.
+- Validator exact IDs and prototype safeguards: `1f228d60271fb58f17138c9ba10441d96c609ac2`.
+- Malformed marker nil-safe validation: `0ecbdda1f5776959434f63b75f849b6965a2da65`.
+- Per-map validator identity-array correction: `224c925edd788212676754a142f42a564f2afb36`.
+- Studio README/authoring contract/review checklist: `9b9ccfc02020d9bcd4ce28e62f1bc57a34ca5c18`, `c02b15ff4bd77efb64009694684746d9b02f6eb4`, `06ad2688ea60e5d5745cff411abda633daf07e54`.
+- Updated source validation report: `65527b4383661c9aa9e647ae507a671cb1475a4d`.
+
+Markers remain prototype-only. Resource markers deliberately omit runtime NodeInstanceId, ResourceId and Quantity pending PR #59 owner approval. Shelter markers do not represent approved footprint volumes; PR #60 owner approval remains pending. No production resource or shelter runtime bindings are claimed.
