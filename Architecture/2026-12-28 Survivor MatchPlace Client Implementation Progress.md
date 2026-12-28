@@ -15,12 +15,12 @@ Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 ### Client state and presentation
 
 - `src/match/client/MatchClientState.lua`: validates the OD-071 snapshot, notification and response envelope baseline; rejects stale or mismatched identity/revision data; deduplicates notification EventIds; ignores duplicate domain snapshots; exposes opaque safe domain snapshots for later owner-approved presentation.
-- `src/match/client/MatchClientController.client.lua`: responsive map/phase HUD, exact remote-folder discovery, preferred-input hints and an accessibility-preferences panel.
+- `src/match/client/MatchClientController.client.lua`: responsive map/phase and self-only Survivor condition/health/status HUD, exact remote-folder discovery, preferred-input hints and an accessibility-preferences panel.
 - `src/match/client/MatchClientSettings.lua`: local-only session settings for text scale, high contrast, captions, reduced motion, low effects and audio preferences. Settings are not persisted across sessions and are not yet connected to all downstream audio/effect/caption systems.
 
 ### Server transport and self-only providers
 
-- `src/server/Services/SurvivorClientSnapshotProviders.lua`: registers service-owned self-only SurvivorState and Combat projections. Survivor state exposes participation state and revisions only; Combat exposes self health/max health, active status IDs/remaining time, participation state and revisions. Both fail closed on phase-revision mismatch.
+- `src/server/Services/SurvivorClientSnapshotProviders.lua`: provides service-owned self-only SurvivorState and Combat projections. Survivor state exposes participation state and revisions only; Combat exposes self health/max health, active status IDs/remaining time, participation state and revisions. Both fail closed on phase-revision mismatch.
 - `CombatService:GetParticipantCombatSnapshot(matchId, player)` validates the invoking player and omits internal UserId, PolicyVersion and SourceEffectId.
 - `SurvivorStateService:ApplyMatchPhase` and `CombatService:ApplyMatchPhase` now reconcile monotonic phase revisions idempotently. Survivor participant state revisions advance with phase changes. Combat effects/revives are gated to Active/Escalation/FinalObjective, and pending revives are cancelled on non-combat phase transitions.
 
@@ -77,8 +77,8 @@ These are design requirements/research findings, not proof that the maps or corr
 
 ## Verification status
 
-- PR #62 is open draft and unmerged. GitHub's latest metadata currently reports it non-mergeable; the stacked base/parent state must be reconciled before promotion.
-- GitHub compare at the latest inspected head reports 60 commits ahead, 0 behind, and 14 changed files (including the #36/#37 parent stack).
+- PR #62 is open draft and unmerged. GitHub's latest metadata reports it mergeable to its declared base #37; it remains a stacked draft and is not merged.
+- GitHub compare at the latest inspected head reports 90 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed.
