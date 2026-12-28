@@ -312,3 +312,8 @@ This branch is based on the existing OD-065/OD-067 integration branch, which sup
 **Verification boundary:** the eight new tests are not executed. The previously reported 23 passing tests are deterministic service-double contract/source checks, not live Roblox multiplayer verification. No Studio, live DataStore, MessagingService, TeleportService or multiplayer evidence is claimed.
 
 **Vault/source snapshot discrepancy:** the current tracked Obsidian Source Code tree does not yet contain PartyService or MatchmakingQueueRepository, while the project-repository implementation branch does. The vault contains both an explicit vault-canonical-code policy and a separate semantic authority conclusion that the Project 001 source repository establishes committed implementation facts. Do not silently treat these statements as reconciled or claim that the vault's canonical source snapshot has been synchronized to this branch. Preserve the conflict for owner-level source-authority reconciliation.
+
+
+### Queue invalidation follow-up — 28 December 2026
+
+Draft PR #15 advanced to commit `32033b0b318d4dc09e9501929f74ed13479e33fa`. PartyService now publishes group identity/status for party and solo invalidations; MatchmakingQueueAdmissionService removes stale unreserved durable tickets and protects reserved groups for unlock recovery. An in-flight admission fence prevents a late queue write from resurrecting a group invalidated during the write. Eleven tests are authored/registered, not executed. This remains a draft stacked PR; no live Roblox verification is claimed.
