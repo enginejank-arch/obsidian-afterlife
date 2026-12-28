@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-068 and OD-070 are owner-approved; OD-069 remains an unapproved draft proposal  
+**Status:** OD-001 through OD-068 and OD-070–OD-071 are owner-approved; OD-069 remains an unapproved draft proposal  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -213,7 +213,7 @@ The Project Owner explicitly approved OD-001 through OD-059 during the sequentia
 - OD-063 and OD-064 remain approved as detailed above.
 - OD-065 through OD-068 are owner-approved as detailed in Sections 14–17.
 
-**Current decision count:** 0 Pending / 69 Approved / 0 Rejected.
+**Current decision count:** 0 Pending / 70 Approved / 0 Rejected.
 
 Remaining TBD values are parameters or implementation/design work, not pending approval of the stated directions. No source/runtime implementation, testing, deployment or human playtesting is authorized by these documentation approvals.
 
@@ -296,7 +296,7 @@ This authorization does not convert an implementation commit into verified runti
 - The original match result/reward/return aggregate remains immutable and independently recoverable.
 - If a valid composition cannot be formed, preserve the opted-in group or honor its return/leave choice.
 
-**Current approved owner-decision count:** 0 Pending / 69 Approved / 0 Rejected.
+**Current approved owner-decision count:** 0 Pending / 70 Approved / 0 Rejected.
 
 ## 18. RS-EXP-001 — separate Extra Threat & Map Expansion register — 27 December 2026
 
@@ -340,4 +340,27 @@ This directive does not approve any candidate concept in that register and does 
 
 **Implementation boundary:** OD-070 approves this product and gameplay policy. It does not by itself publish products, change Creator Hub prices, verify any supplied ID, complete schema migration, pass Studio/purchase/trade tests, or turn `CommerceEnabled` on. Commerce remains disabled until all per-SKU and runtime release gates pass and the owner explicitly authorizes activation.
 
-**Decision-count update:** OD-070 brings the current owner register to **0 Pending / 69 Approved / 0 Rejected**. OD-069 remains an unapproved draft proposal and is not included in this count.
+**Decision-count update:** OD-070 brings the current owner register to **0 Pending / 70 Approved / 0 Rejected**. OD-069 remains an unapproved draft proposal and is not included in this count.
+
+
+## 20. OD-071 — non-forcing trade invitations and mutual five-second commit countdown — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-071 | Passive trade invitations and mutually confirmed countdown | Sending a trade/gift invite must never force the recipient's menu open, steal focus or interrupt play. The recipient may accept/decline from a compact notification or later open Exchange → Pending to manage invites. A trade may enter a five-second server-owned countdown only after both participants confirm the exact same offer revision/fingerprint. Either participant may cancel; offer or eligibility changes reset/abort the countdown. At zero, the server revalidates and commits through the durable TransferId coordinator. A timer reaching zero is not by itself proof of success. | Approved |
+
+**Binding interpretation:**
+- Invite delivery produces a non-blocking toast with Accept / Decline / Later. Later/dismiss is not a decline; the request remains in the server-backed Pending inbox until the configured expiry. Proposed default expiry is 60 seconds.
+- Recipient may open the Junction Exchange menu independently and accept/decline pending invitations. An invite arriving does not open a menu.
+- Accepting an invitation is not agreeing to the offer and does not transfer any item. It begins a focused negotiation session only after the recipient deliberately accepts.
+- Each offer edit increments OfferRevision and changes OfferFingerprint; both participants' previous readiness is cleared.
+- A countdown is permitted only when both parties confirm the same immutable OfferRevision and OfferFingerprint.
+- Server sets the five-second deadline. Clients display it using synchronized server time, but cannot decide expiry or success.
+- Either participant may cancel during countdown. Edits, disconnects, profile lease loss, friendship changes, policy denial/error, applicable price-level mismatch/error, or unavailable/changed copies cancel or abort.
+- At countdown expiry the server performs final validation. Durable transfer completion is reported only after the coordinator reaches Completed; ambiguous outcomes remain RecoveryPending and reconcile the same TransferId.
+- Trade is a Waiting Room V1 interaction; never pop a modal during a live match.
+- The canonical design/build contract is [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]] and AI-assisted execution safeguards are [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]].
+
+**Implementation boundary:** OD-071 approves the invitation and countdown UX. It does not claim that the UI, remotes, server state machine, durable coordinator, policy checks or Studio runtime tests exist. Commerce remains disabled until the implementation and release gates pass.
+
+**Decision-count update:** OD-071 brings the owner register to **0 Pending / 70 Approved / 0 Rejected**. OD-069 remains an unapproved draft proposal and is not included.
