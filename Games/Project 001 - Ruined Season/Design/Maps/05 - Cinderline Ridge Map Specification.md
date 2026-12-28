@@ -106,3 +106,8 @@ Greybox testing must measure fireline route integrity, response to wind/spot-fir
 ## Audio implementation cross-reference
 
 Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for CR region beds, objective cues, wind/fire/smoke/falling-timber events and fire-spread handling. WILDFIRE_EMBERFALL is not a verified substitute for CR_FALLING_TIMBER. Distinguish controller ignition from deterministic neighbor spread; the current source event schema does not expose CauseType/OriginEffectId/SpreadGeneration for audio routing.
+
+
+## Manifest point-integrity audit dependency
+
+See [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]. The inspected PR #21 draft manifest currently maps all six Cinderline ObjectivePoints to CR_RESTORE_WATER_PUMP / CR_WATER_TANK_CREEK. Firebreak, ridge route, evacuation signal and optional rescue/beacon points must bind to their own ObjectiveIds and authored regions. Do not use the draft point table for runtime interaction/audio wiring until it passes exact objective/interaction/region compiler checks.
