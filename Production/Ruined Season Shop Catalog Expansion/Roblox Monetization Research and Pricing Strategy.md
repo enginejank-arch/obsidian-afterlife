@@ -126,18 +126,18 @@ The following are **initial target bands for research and owner review**, not li
 
 | Product family | Initial target band (Robux) | Pricing logic |
 |---|---:|---|
-| Profile banners | 25–59 | Low-friction entry item; static 2D identity expression |
+| Profile banners | 29–49 | Low-friction entry item; static 2D identity expression |
 | Lobby emotes | 49–89 | Low-to-mid tier; animation quality, polish and loop complexity matter |
 | Survivor outfits | 99–179 | Durable full-look value; price according to authored geometry/material scope, not just a recolor |
-| Threat cosmetics — character Threats | 149–249 | Premium authored presentation for Warden, Bellman and Breaker; maintain gameplay readability |
-| Threat cosmetics — environmental Threats | 99–199 | Price by coherent environmental presentation package and QA scope; Tempest/Wildfire are not character skins |
+| Threat cosmetics — character Threats | 179–249 | Premium authored presentation for Warden, Bellman and Breaker; maintain gameplay readability |
+| Threat cosmetics — environmental Threats | 129–199 | Price by coherent environmental presentation package and QA scope; Tempest/Wildfire are not character skins |
 | Fixed-content bundles | 10–15% below the sum of individually listed contents | Only where contents are final, explicit, and the comparison is genuine; no automatic discount promise if platform behavior cannot support it |
 
 ### Price-point ladder
 
 Prefer a small, understandable set of price points rather than dozens of arbitrary values. Candidate ladder for SKU assignment after the placeholder inventory is received:
 
-**29 / 49 / 79 / 99 / 129 / 149 / 179 / 199 / 249 / 299 / 349 / 399 Robux**
+**29 / 39 / 49 / 59 / 69 / 79 / 89 / 99 / 129 / 149 / 179 / 199 / 229 / 249 Robux**
 
 Use the lowest tiers for banners and simple emotes, the middle tiers for high-quality outfits and more involved emotes, and the upper tiers only for exceptional, clearly differentiated Threat presentation or fixed-content bundles. Avoid pricing a simple recolor like a bespoke model or complex environmental package.
 
@@ -280,6 +280,6 @@ Until then, retain `CommerceEnabled = false`, empty active product maps and all 
 
 ## Owner placeholder pricing and SKU mapping — 27 December 2026
 
-The owner supplied 100 unique Product ID rows (the block was duplicated verbatim; duplicate copy discarded). All source prices were 1. A row-level proposed price and candidate crosswalk is now maintained in [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]. Codex's implementation instructions are in [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]].
+The owner supplied 114 unique Product ID rows across the original block and a later 14-ID extension. All 114 source prices were 1. The complete row-level proposed price/name/ID crosswalk is maintained in [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]. Codex's implementation instructions are in [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]].
 
-The proposed mapped rows are 30 Survivor outfits, 25 Threat cosmetics, 25 emotes and 20 profile banners. Key 69 was supplied as `##`; key 104 is absent; five retained banners RS-BANNER-021–025 have no supplied Product IDs. IDs are preserved. Product type and Creator Hub listing identity remain unverified. Proposed default prices are owner-review recommendations only; no live platform prices were changed.
+The proposed mapped catalog contains 32 Survivor outfits, 30 Threat cosmetics, 27 emotes and 25 profile banners. This comprises the 105 existing retained concepts plus nine draft extensions. Five remaining retained banners now have proposed ID mappings. Keys 10 and 104 are absent; key 69 was supplied as `##`; key 1 includes source-name alias `name`. The original 100 mapping rows and prices were preserved. The proposed default-price sum across 114 rows is 12,936 Robux; this is catalog value, not a revenue forecast. Product type and Creator Hub listing identity remain unverified. The nine extensions are unselected proposals, not owner-approved production or sale items. No live platform prices or game catalog were changed.
