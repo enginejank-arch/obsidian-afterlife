@@ -58,3 +58,6 @@ Ruined Season's production records remain project-specific. Development Intellig
 - [[Production/Ruined Season Model and Animation Production/Codex Start Prompt - Complete Models and Animations via Studio MCP]] — paste-ready Codex directive; mandatory Phase 0 reconnaissance before authoring.
 
 These are production handoffs, not evidence that binary assets, rigs, clips, uploads or runtime integrations exist. The live Studio rig, map manifests, animation registry and device budgets remain mandatory preflight inputs.
+
+## Research addendum
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]] — current Roblox Studio MCP capabilities, Codex failure controls, source-repository reconciliation and evidence requirements.
