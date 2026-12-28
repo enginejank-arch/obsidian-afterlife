@@ -41,11 +41,11 @@ In the match HUD, show only a compact progression chip when it can fit without r
 Lobby player card/nameplate may display:
 - Player display name.
 - Prestige crest and PrestigeCount.
-- CurrentLevel.
-- Optional career-level detail on focus/inspect to prevent overcrowding.
+- CareerLevel shown directly on the lobby nameplate as the permanent lifetime flex number.
+- CurrentLevel in the player's own progression panel; compact nameplate may show it secondarily only if it remains readable.
 
 Profile panel shows:
-- CareerLevel (prominent lifetime stat).
+- CareerLevel (prominent lifetime stat, matching the value shown on the lobby nameplate).
 - PrestigeCount and current cycle level.
 - XP progress and next milestone.
 - Earned titles, profile frames, crests and banners.
