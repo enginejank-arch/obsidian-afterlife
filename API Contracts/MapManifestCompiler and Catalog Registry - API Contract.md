@@ -306,3 +306,14 @@ Afterlife PR #69 requires an explicit ResolveInteractionManifest(mapData, manife
 The resolver returns a dictionary keyed by InteractionId, with each definition carrying the fields consumed by TrustedInteractionAdapter. It binds active world instances by unique MarkerId attributes, not by names. Resource interactions are checked against server-only NodeInstanceId source markers and are later resolved to active instances by ResourceService.
 
 **Outstanding:** MapManifestCompiler / MapManifestCatalog still need to emit the nonempty compiled Interactions dictionary. Numeric progress/range/cooldown values and recipe/buildable/station references remain owner-approved inputs, not Agent 3 defaults. No production interaction manifest or RuntimeReady grant is implied.
+
+
+## 2026-12-28 implementation evidence addendum — compiled interactions
+
+This addendum records draft source implementation only; the contract remains Proposed / owner approval pending.
+
+Agent 3's draft PR #72 now extends MapManifestCatalog and MapManifestCompiler to emit the keyed Interactions dictionary consumed by TrustedInteractionAdapter and MapInteractionManifestResolver. It includes six objective interaction identities per map, exact target/objective/region references, role/phase allowlists and strict objective coverage. Agent 3's draft PR #70 provides the stable MarkerId-to-instance resolver.
+
+The compiler deliberately does not invent RequiredProgress, ProgressAmount, MaxDistance or CooldownSeconds. These fields remain unset in authoring manifests and are required for Production compilation. Resource, Crafting and Shelter interaction targets still require their respective approved definitions and physical marker references; the current six-per-map projection covers objective interactions only.
+
+No source PR or passing unit test constitutes approval of this API contract or RuntimeReady status.
