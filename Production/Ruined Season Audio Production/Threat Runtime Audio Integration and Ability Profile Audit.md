@@ -252,3 +252,14 @@ Roblox Creator Hub:
 - [AudioEmitter API](https://create.roblox.com/docs/reference/engine/classes/AudioEmitter)
 
 **Boundary:** This document is a static review of draft PR source and current platform documentation. It does not prove PR merge, runtime composition, AbilityRuntime implementation, map readiness, audio event transport, imported assets, actual audio IDs, Studio execution, tests run, playtests or release.
+
+
+## 12. Manifest compiler input coverage — additional blocker
+
+The PR #40 branch's MapManifestCatalog is a hand-authored code projection of design-only YAML content, not a parser/importer of the PR #21 YAML. Its projection currently carries regions, objective nodes, ability IDs, hazard zones, resources and shelters, but not the richer YAML Interactions and ObjectivePoints arrays.
+
+The PR #40 MapManifestCompiler compiles objective nodes and their dependency graph but likewise does not output ObjectivePoints or InteractionDefinitions. Therefore it cannot validate the point/interaction ObjectiveId/RegionId crosswalk defects documented in [[PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]. Fixing PR #21 YAML without porting those structured point records into the canonical compiler input/output would not make runtime conformance true.
+
+Threat/audio implementation must wait for a single source-of-truth manifest pipeline that preserves objective points and interaction definitions and emits the exact validated crosswalk into the immutable compiled manifest / MatchContext. The objective event adapter then keys audio only from the committed ObjectiveId in that same version-pinned manifest.
+
+Do not imply that PR #21's static YAML validation is enforced by PR #35/40 production compiler. The branches are divergent and the code-side manifest projection is not lossless with respect to the YAML's interaction graph.
