@@ -399,3 +399,6 @@ PR #21's draft Cinderline manifest binds all six ObjectivePoints to the pump obj
 
 
 **PR #21 defect scope:** the manifest point-binding audit found 15/30 ObjectivePoints misbound across RookeryFairgrounds, AshglassFoundry and CinderlineRidge; HollowForest and ForgottenValley match. Fix all affected point tables and add a single exact tuple validator generated from the canonical manifest. Do not close this as a Cinderline-only defect.
+
+
+**PR #21 graph follow-up:** fix generator/validator dependency drift for RF_RESTORE_PUBLIC_LIGHTS (must depend on RF_RESTORE_FAIR_POWER) and AF_RESTORE_SAFETY_LIGHTS (must depend on AF_LOCATE_CONTROL_STATION). Both PR #21 manifests contain the intended dependencies; generator and validator both drop them. Also normalize RequiredPlayers=1 for every required objective across the five map manifests; RequiredProgress remains TBD. See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
