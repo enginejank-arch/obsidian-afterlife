@@ -91,3 +91,13 @@ The following Q_GLOBAL repository primitives are implemented in draft PR #119:
 - Regression suite FormingMatchQueueIndexTest is registered in test.project.json.
 
 **Evidence limitation:** These are source-level changes and authored tests. Luau parsing/type checking, TestService execution, concurrent DataStore UpdateAsync behavior and Roblox Studio/multiserver verification have not been run in the available environment. The MatchmakingQueueService worker and group-scoped composite transfer adapter remain unimplemented.
+
+## 9. Cancellation and lock-readiness implementation — PR #122
+
+- RemoveGroupFromFormingMatch removes one complete group only while State=Forming and only at the caller's expected revision; operation IDs make retries idempotent.
+- CohortStartedAt is recomputed from the remaining groups after removal. Removing the last group marks the record Cancelled, which is excluded from allocation and retained only for bounded terminal cleanup.
+- GetReadyReservations returns only reservations whose exact selected-group count is fully represented in LockAcks and whose worker fence is current.
+- MatchmakingAllocator is copied into the canonical runtime source tree; the queue service must invoke it per MapId because the pure planner intentionally treats MapId as an orchestration boundary.
+- Regression suite FormingMatchQueueMutationTest covers age recomputation, idempotent removal, cancellation of empty matches and all-source-lock readiness.
+
+**Evidence limitation:** Test cases are authored and registered, not executed in Roblox Studio. Cross-server MessagingService and DataStore concurrency still require integration testing.
