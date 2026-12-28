@@ -79,10 +79,11 @@ Read APIs:
 - GetQuestBoardConfigVersion() -> version metadata.
 
 Internal server-only APIs:
-- OnFinalizedMatch(matchResult, userParticipantSummary, rewardTransactionId).
-- OnCommittedProgressionReward(userId, rewardTransactionId, xpGranted).
+Pure policy helper:
 - ResolvePeriodKeys(finalizedAtUnixUTC) -> dailyKey, weeklyKey.
-- BuildQuestMutation(currentProfileSnapshot, immutableMatchEventEnvelope, questDefinitionVersion) -> deterministic profile mutation descriptor. It is evaluated against the current profile revision inside the existing per-user serialized PlayerDataService transaction path; a stale precomputed profile delta must never be committed.
+- BuildQuestMutation(currentProfileSnapshot, immutableMatchEventEnvelope, questDefinitionVersion) -> deterministic profile mutation descriptor. This helper is invoked by the PlayerDataService-owned transaction handler while the user's existing FIFO mutation is active. It receives the current authoritative profile state and an immutable server-authored match event envelope; it never writes profile data itself.
+
+There is no separate client-facing or match-runtime `OnFinalizedMatch` reward writer. Finalized match facts are pinned in the RewardPlan by MatchResultsService/RewardPolicy; RewardService later delivers the persisted envelope. This prevents a second quest path from racing or double-counting the same MatchId.
 
 Do not expose a client API that accepts a QuestId plus arbitrary progress delta. The client may request a refreshed snapshot but cannot report objective completion. Quest progress, completion, rewards and claim markers must commit together.
 
@@ -120,13 +121,16 @@ The client never sends SalvagePrice, RobuxPrice, balance, quantity or grant payl
 
 ## 8. Match reward input contract
 
-RewardService accepts only a server-finalized result reference and immutable participant summary with:
-- MatchId, ResultVersion, FinalizedAtUTC, ValidityState.
-- UserId, assigned role, join/leave timestamps or eligible seconds, active role time, result outcome.
-- Bounded server-authoritative contribution summary produced by approved role systems.
-- MapId and ThreatId for analytics only, not for daily task eligibility.
+MatchResultsService finalizes the server-authored result and invokes the pure, versioned RewardPolicy. Its immutable per-participant RewardPlan input contains:
+- MatchId, ResultVersion, FinalizedAtUTC and ValidityState.
+- UserId, assigned role, eligible seconds and active-role seconds from the locked participant roster.
+- Bounded server-authoritative contribution facts produced by approved role systems.
+- MapId and ThreatId for analytics/context only, not as mandatory daily quest eligibility filters.
+- Authoritative UTC daily and weekly period keys and pinned RewardDefinitionVersion / QuestDefinitionVersion.
 
-RewardService constructs an immutable reward plan from the configured XP/Salvage policy. PlayerDataService applies match reward, daily/weekly progress and all earned grants exactly once with a transaction key based on MatchId/UserId/RewardDefinitionVersion. A result with invalid state, missing participant proof or conflicting version grants nothing and is surfaced for reconciliation.
+RewardPolicy calculates the direct match XP/Salvage deltas and stores the immutable event facts needed for quest progression in the RewardPlan. MatchResultsRepository persists Result + RewardPlan + GrantDeliveryLedger + ReturnLedger as the canonical per-MatchId aggregate. RewardService only claims and delivers the persisted GrantDeliveryLedger envelopes through PlayerDataService under the active profile lease; it never calculates or recalculates the plan.
+
+Within the serialized PlayerDataService grant transaction, the registered pure ProgressionPolicy and QuestService policy helpers apply match XP, Salvage, level transitions, quest progress, quest completions and automatic quest XP/Salvage rewards against the current authoritative profile revision. The profile delta, MatchId grant marker, quest period progress and all due reward-claim markers commit as one idempotent profile mutation. A matching replay returns AlreadyApplied; a changed fingerprint or definition version returns Conflict. Invalid result state, missing participant proof or conflicting version grants nothing and is surfaced for reconciliation.
 
 ## 9. Remote security contract
 
