@@ -307,3 +307,10 @@ See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Stre
 - Add a versioned accessibility profile that maps to PreferredTextSize, PreferredTransparency, ReducedMotionEnabled and audio category controls.
 
 This note does not automatically amend API Version 1.0 to an approved implementation contract. A schema change requires a versioned proposal, migration/compatibility report and owner acceptance before Codex implements it.
+
+
+## Current compiler-source correction — 27 December 2026
+
+The compiler described above as a proposed contract now has a typed Luau implementation in draft PR #34 and a MatchPlace port in draft PR #35. It compiles the in-code `MapManifestCatalog` projection; it is not a YAML parser. Production compile remains fail-closed because all current map manifests/catalog versions are design-only or unresolved.
+
+The next contract change should therefore specify how canonical Obsidian YAML is generated into or checked against the Luau catalog, with full field parity and versioned migration. Do not introduce two independent manually maintained authorities. The PR stack, current source hashes and remaining requirements are recorded in [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]].
