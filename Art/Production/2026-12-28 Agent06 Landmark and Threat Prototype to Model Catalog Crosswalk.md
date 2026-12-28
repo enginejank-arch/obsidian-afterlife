@@ -9,7 +9,7 @@
 
 The 3D Model Asset Catalog currently specifies the Forgotten Valley landmark family, Hollow Forest outpost/canopy family, Warden presentation rig, shelter/resource/objective families, and shared route/interaction kits. Agent 06's first Studio prototype pass also introduces landmark families for Rookery Fairgrounds, Ashglass Foundry and Cinderline Ridge. This crosswalk connects the new prototypes to existing catalog IDs where an exact match exists and proposes stable design IDs where the catalog has a gap.
 
-A prototype assembly is not proof of an authored final mesh, approved asset, licensed deliverable, Roblox upload or runtime integration.
+A prototype assembly is not proof of an authored final mesh, approved asset, licensed deliverable, Roblox upload or runtime integration. The proposed RF/AF/CR/VAL/HFR and non-Warden Threat IDs have now been recorded in the Wave C additions to the canonical 3D Model Asset Catalog; they remain Proposed, not Approved. The Studio builders store the stable design ID in each prototype Model's ModelId attribute.
 
 ## 2. Existing catalog mappings
 
