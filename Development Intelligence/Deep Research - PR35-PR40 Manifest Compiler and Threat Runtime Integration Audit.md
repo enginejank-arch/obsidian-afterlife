@@ -287,3 +287,51 @@ A further full-tree/source search of the PR #40 `codex/rs-threat-service` branch
 ThreatService exposes server method results and status/snapshot queries (`RequestAbility`, `GetAbilityRequestStatus`, `GetAbilitySnapshot`, `GetThreatSnapshot`). Match-level revision is present, but no per-request transition EventId/RequestRevision or push publisher was found. Thus a future client would require an explicit polling contract or, preferably where approved, a server-owned transition event bridge with request identity/revision and stale-event rejection. The PR #21 Disaster Command Deck remains a proposal document, not a client implementation.
 
 Do not claim the environmental-controller/Threat HUD is implemented by the presence of the catalog or service. Define the public snapshot/transition payload, bridge, client controller, input modes, accessibility, camera/staging and cleanup, then test them on desktop/touch/gamepad in Studio.
+
+
+## 13. Follow-on PR landscape — do not combine branches by feature name
+
+A further PR search found six related changes that must be tracked as separate candidate lines:
+
+| PR | State / base → head | Changed scope | What it establishes |
+|---|---|---|---|
+| #34 — manifest compiler | Open draft; identity-parity base → manifest-compiler head | MapTemplateAuthoringContract, MapManifestCompiler, tests | Earlier compiler line. It is still the Luau catalog projection/compiler, not proof of YAML parsing. |
+| #41 — ThreatService facade | Closed, unmerged draft | ThreatService, design doc and tests | Do not treat its facade as merged or active. PR #40 is a different ThreatService orchestration line. |
+| #46 — policy/results stack | Open draft; PR #40 head → policy/results head | MatchRuntimeService, result/reward/disconnect/victory/return policies and tests | Adds significant lifecycle/policy modules. It does not change MatchPlaceBootstrap or MatchService in its file list; the new MatchRuntimeService has no composition root in that PR. |
+| #50 — MatchPlace composition contract | Open draft; PR #46 head → contract-doc head | Design/MatchPlaceCompositionContract.md only | Valuable P0 implementation order/ownership contract, explicitly not runtime implementation. |
+| #53 — all-map readiness | Open draft; separate disconnect-policy base → readiness-gate head | MatchPlaceReadinessGate and tests | Strengthens readiness to require all five maps ready, with test cases for 5/5, 4/5 and 0/5. It is a separate branch and is not the PR #46 bootstrap. |
+| #54 — objective interaction | Open draft; main → interaction-adapter head | README, InventoryService, ObjectiveInteractionAdapter | Adds a hardened ProximityPrompt adapter and atomic match-local InventoryService. It is based on main, not the PR #35/40 five-map branch. |
+
+### PR #46 and #50 composition boundary
+
+PR #46's MatchRuntimeService waits for arrival roster completion/profile readiness and calls MatchService initialization/start. This is a useful lifecycle barrier, but PR #46 does not change MatchPlaceBootstrap or MatchService in its changed-file list. PR #50 documents the intended dependency/start order: construct all downstream service owners, MatchService and MatchRuntimeService, subscribe consumers, start MatchRuntimeService last, and only then admit arrivals. That contract is not implemented by adding the document alone.
+
+### PR #53 readiness gate
+
+PR #53 checks that all five MapCatalog entries are runtime-ready and fails with `NoRuntimeReadyMaps` when none are ready. This is a sensible all-five release gate for the requested V1 set. Its test file uses a fake readiness provider and validates 5/5, 4/5 and 0/5 outcomes. The test is authored source; no Studio execution evidence was observed. Because PR #53 uses a separate base, do not assume this stricter gate exists in PR #46 or PR #40 without an explicit merge/rebase.
+
+### PR #54 objective adapter and InventoryService
+
+PR #54 adds useful defenses to an alternate `main`-based implementation:
+- objective markers must be anchored and queryable;
+- the server callback checks `prompt.Enabled`;
+- markers must remain descendants of the active map model and prompts descendants of the marker;
+- phase, alive character, range and line of sight are checked;
+- per-marker cooldown and per-player token-bucket rate limiting are enforced;
+- marker IDs are unique and progress comes from server-authored attributes;
+- `InventoryService.ApplyInventoryTransaction` supports multi-item input/output transactions, revision preconditions, operation fingerprints and idempotent per-player results.
+
+However, the adapter explicitly rejects any marker with `AfterlifeRequiredItemId` using `RequiredItemAdapterNotIntegrated`. It does not inject/call InventoryService, and ObjectiveService.UpdateProgress is still a separate operation. InventoryService exists in the PR #54 source but README states it is not constructed by MatchPlaceBootstrap; no ResourceService, CraftingService or ShelterService exists in that branch. Therefore PR #54 is safer partial code, not the atomic objective-item transaction or five-map runtime.
+
+This PR #54 security work should inform the eventual five-map adapter contract, but do not apply its `Afterlife*` marker attributes or module source to the PR #35/40 line by assumption. Reconcile marker schema, adapter ownership, MatchService injection, InventoryService operation IDs/revisions and objective progress as one integrated transaction.
+
+### Source selection rule
+
+The next integration branch must explicitly combine:
+1. PR #35/40 mode-aware MapLoader/compiler candidate and Threat catalog/service;
+2. PR #46 lifecycle/result/policy modules where approved;
+3. PR #50 composition contract as the startup ownership plan;
+4. PR #53 all-five readiness gate, if selected;
+5. PR #54 marker validation and InventoryService transaction capabilities, after schema/ownership reconciliation.
+
+No single inspected PR currently contains this complete combined stack.
