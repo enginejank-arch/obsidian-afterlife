@@ -217,7 +217,19 @@ function MapGreyboxFactory.EnsureTemplates(serverStorage: Instance): (boolean, s
 	if not root:IsA("Folder") then return false, "InvalidTemplateRoot" end
 	for _, mapId in ipairs(MapCatalog.GetIds(true)) do
 		local definition = MapCatalog.Get(mapId)
-		if root:FindFirstChild(definition.TemplateName) == nil then
+		local existing = root:FindFirstChild(definition.TemplateName)
+		if existing ~= nil then
+			if not existing:IsA("Model") then return false, "InvalidExistingMapTemplate" end
+			if existing:GetAttribute("GreyboxOnly") == true then
+				if existing:GetAttribute("GreyboxRevision") ~= 1 then
+					existing:Destroy()
+					existing = nil
+				end
+			elseif existing:GetAttribute("ProductionArtApproved") ~= true then
+				return false, "MapTemplateApprovalMetadataMissing"
+			end
+		end
+		if existing == nil then
 			local template, reason = MapGreyboxFactory.Build(mapId)
 			if template == nil then return false, reason end
 			template.Parent = root
