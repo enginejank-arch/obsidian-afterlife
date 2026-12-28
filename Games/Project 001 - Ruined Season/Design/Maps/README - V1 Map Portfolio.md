@@ -224,3 +224,8 @@ These are source-level design/authoring defects. Correct the generator, strength
 
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]] — two-adapter source conflict and TrustedInteractionAdapter integration gaps.
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]] — RequiredProgress counter vs ordered stage state, with per-map staged objective requirements.
+
+
+## 15. Threat ability research — phase and effect routing
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Threat Ability Phase, Effect Routing and Counterplay Parity Research Delta]] — generic/specialized controller architecture overlap, phase policy, effect-owner ambiguity and per-map counterplay requirements.
