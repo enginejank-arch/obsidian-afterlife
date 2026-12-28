@@ -94,6 +94,9 @@ function ShelterService:CanPlace(player: any, buildableId: string, placementRequ
 end
 
 function ShelterService:ReservePlacement(player: any, buildableId: string, placementRequest: any, requestId: string)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
+		return "Rejected", nil, "InvalidPlayer"
+	end
 	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 96 then
 		return "Rejected", nil, "InvalidRequestId"
 	end
@@ -119,6 +122,9 @@ function ShelterService:ReservePlacement(player: any, buildableId: string, place
 end
 
 function ShelterService:CommitPlacement(player: any, reservationId: string, craftRequestId: string)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
+		return "Rejected", nil, "InvalidPlayer"
+	end
 	local reservation = self._reservations[reservationId]
 	if reservation == nil then return "Rejected", nil, "ReservationNotFound" end
 	if reservation.OwnerUserId ~= player.UserId then return "Rejected", nil, "ReservationOwnerMismatch" end
@@ -180,11 +186,19 @@ function ShelterService:CommitPlacement(player: any, reservationId: string, craf
 	self._structures[structureId] = structure
 	reservation.State = "Committed"
 	reservation.StructureId = structureId
+	local requestKey = tostring(player.UserId) .. "|" .. reservation.RequestId
+	local requestRecord = self._requests[requestKey]
+	if requestRecord ~= nil then
+		requestRecord.Status = "Succeeded"
+		requestRecord.State = "Committed"
+		requestRecord.StructureId = structureId
+	end
 	self.StructureChanged:Fire("PlacementCommitted", self:_snapshot(structure))
 	return "Succeeded", self:_snapshot(structure), nil
 end
 
 function ShelterService:CancelPlacement(player: any, reservationId: string, reason: string)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") then return false, "InvalidPlayer" end
 	local reservation = self._reservations[reservationId]
 	if reservation == nil then return true, nil end
 	if reservation.OwnerUserId ~= player.UserId then return false, "ReservationOwnerMismatch" end
@@ -230,6 +244,32 @@ function ShelterService:ApplyDamage(structureId: string, effectId: string, amoun
 end
 
 function ShelterService:RepairStructure(player: any, structureId: string, requestId: string)
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
+		return "Rejected", nil, "InvalidPlayer"
+	end
+	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 96 then
+		return "Rejected", nil, "InvalidRequestId"
+	end
+	local repairKey = tostring(player.UserId) .. "|" .. requestId
+	local priorRepair = self._repairs[repairKey]
+	if priorRepair ~= nil then
+		if priorRepair.Status == "Pending" and priorRepair.ConsumeOperationId ~= nil then
+			local status = self._inventory:GetTransactionStatus(player, priorRepair.ConsumeOperationId)
+			if status == "Succeeded" or status == "AlreadyApplied" then
+				local priorStructure = self._structures[priorRepair.StructureId]
+				if priorStructure ~= nil then
+					priorStructure.Health = math.min(priorStructure.MaximumHealth, priorStructure.Health + priorRepair.RepairAmount)
+					priorStructure.State = if priorStructure.Health >= priorStructure.MaximumHealth then "Active" else "Damaged"
+					priorStructure.Revision += 1
+					priorRepair.Status = "Succeeded"
+					self.StructureChanged:Fire("StructureRepaired", self:_snapshot(priorStructure), priorRepair.ConsumeOperationId)
+					return "AlreadyApplied", self:_snapshot(priorStructure), nil
+				end
+			end
+		end
+		local priorStructure = self._structures[priorRepair.StructureId or structureId]
+		return priorRepair.Status, if priorStructure then self:_snapshot(priorStructure) else nil, priorRepair.Reason
+	end
 	local structure = self._structures[structureId]
 	if structure == nil then return "Rejected", nil, "StructureNotFound" end
 	if structure.State == "Destroyed" or structure.Health >= structure.MaximumHealth then
@@ -240,9 +280,9 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 		or typeof(definition.RepairTokenItemId) ~= "string" then
 		return "Unavailable", self:_snapshot(structure), "RepairRecipeUnavailable"
 	end
-	local repairKey = tostring(player.UserId) .. "|" .. requestId
-	local priorRepair = self._repairs[repairKey]
-	if priorRepair ~= nil then return priorRepair.Status, self:_snapshot(structure), priorRepair.Reason end
+	if not finite(definition.RepairAmount) or definition.RepairAmount <= 0 then
+		return "Unavailable", self:_snapshot(structure), "RepairAmountNotConfigured"
+	end
 	local recipeSnapshot, recipeReason = self._crafting:GetRecipeSnapshot(definition.RepairRecipeId)
 	if recipeSnapshot == nil then return "Unavailable", self:_snapshot(structure), recipeReason end
 	if #recipeSnapshot.Outputs ~= 1 or recipeSnapshot.Outputs[1].ItemId ~= definition.RepairTokenItemId
@@ -260,11 +300,14 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 		"ShelterService", { StructureId = structureId, RepairRequestId = requestId }
 	)
 	if consumeStatus ~= "Succeeded" and consumeStatus ~= "AlreadyApplied" then
-		self._repairs[repairKey] = { Status = "Pending", Reason = consumeResult }
+		self._repairs[repairKey] = {
+			Status = "Pending", Reason = consumeResult, StructureId = structureId,
+			ConsumeOperationId = consumeId, RepairAmount = definition.RepairAmount,
+		}
 		return "Pending", self:_snapshot(structure), consumeResult
 	end
-	structure.Health = structure.MaximumHealth
-	structure.State = "Active"
+	structure.Health = math.min(structure.MaximumHealth, structure.Health + definition.RepairAmount)
+	structure.State = if structure.Health >= structure.MaximumHealth then "Active" else "Damaged"
 	structure.Revision += 1
 	self.StructureChanged:Fire("StructureRepaired", self:_snapshot(structure), record.OperationId)
 	self._repairs[repairKey] = { Status = "Succeeded", Reason = nil }
