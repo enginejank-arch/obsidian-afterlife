@@ -26,7 +26,7 @@ The canonical source folder is the authority; the historic `enginejank-arch/Afte
 ### Current canonical Source Code branch
 
 - `default.project.json` and `match.project.json` map server code, not `tests/`.
-- `test.project.json` is now a separate test project that maps `src/server/Services` and six server test scripts.
+- `test.project.json` is now a separate test project that maps `src/server/Services` and six server test scripts. The previous main mapping referenced eleven other test paths that did not exist in the canonical source tree at this base; this branch removes those stale references pending integration of the real expanded Agent 5 test sources.
 - Active canonical server code contains no `RunService.Heartbeat` loop. Older audio prototype Heartbeat loops are not part of the active mapped runtime.
 - No current canonical production `src/client` tree is mapped in the reviewed Source Code baseline.
 - Canonical `MapLoader.lua` supports ForgottenValley and HollowForest only. It expects server-authored map templates with survivor spawns, a controller spawn, objective definitions, resource spawns and shelter zones.
