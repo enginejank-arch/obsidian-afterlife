@@ -138,3 +138,16 @@ For matchmaking/MatchBackend/teleport work, load [[Architecture/2026-12-26 P0-A 
 For map and visual runtime work, load [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] and the selected map's specification. Inspect actual Workspace streaming settings in Studio; do not create Luau code to set non-scriptable Workspace properties. ModelStreamingMode.Atomic applies only to initial descendants, and GameplayPaused is client streaming feedback, not authoritative match state.
 
 For character/Threat animation work, load [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]], the relevant failure/interruption and performance plans, and the specific rig/Threat contract. Confirm Animator creation/replication ownership, NPC server playback, track reuse and cleanup. Animation markers and clip completion may never grant gameplay effects.
+
+### Asset permissions, geometry and production asset handoff
+
+For any map/model/rig/animation/audio/VFX/UI or cosmetic asset work, load:
+- [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]]
+- [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]]
+- [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]
+- the applicable Audio Design Bible / cue ledger / cosmetic family brief
+- [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19
+
+Before marking any asset ready, prove exact asset type, owner/group, rights/provenance, moderation, child dependencies, privacy/access mode and target UniverseId permission. Do not treat Asset Privacy as universal; do not grant production experience permission during exploratory work because game-level Restricted grants are permanent. Inspect scripts in Creator Store models. Confirm runtime load in an isolated development universe, with Output/fallback evidence.
+
+For geometry, inspect actual MeshPart collision and render fidelity in Studio; a render mesh does not define trustworthy collision. Never assign MeshPart.MeshId in Luau. Test all route/door/cover/shelter/objective/escape geometry with the actual player rig and profile the collision choice. Do not claim uploaded, permitted, integrated or runtime-verified assets from briefs or editor previews.
