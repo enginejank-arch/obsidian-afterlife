@@ -341,3 +341,18 @@ Build decision:
 - Production mode rejects unresolved required values and emits version-pinned production data only after approval; compiler success must never set RuntimeReady itself.
 - Generate server-only Luau data, Studio authoring data, validator expectations and a source/normalized hash lock from the same typed IR.
 - Add GitHub Actions validation only after reconciling the README's "no automated test suite" policy statement with the existing test.project.json and test scripts.
+
+
+## 14. Critical controller-mode source divergence
+
+The current branch comparison establishes a direct contradiction between the five-map map contract and the greybox-authoring runtime source:
+
+- The YAML manifests encode `environment-controller`.
+- The greybox-authoring MapCatalog and MapManifestCatalog encode `EnvironmentalSystem`.
+- That branch's MapLoader unconditionally requires ThreatSpawn and calls `place(threat, ThreatSpawn)`; it has no ControllerAnchor-aware branch. This is incompatible with Forgotten Valley/Tempest and Cinderline Ridge/Wildfire.
+- The separately inspected runtime-registration branch uses `EnvironmentController` in MapCatalog and MapLoader, requires ControllerAnchor, forbids ThreatSpawn, and places a physical threat only for EmbodiedHunter.
+- The runtime-registration DisasterControllerService also requires `EnvironmentController` and a valid ControllerAnchor.
+
+This confirms that source branch reconciliation must select the **mode-aware** loader/controller implementation and normalize YAML's kebab-case `environment-controller` to one canonical code enum. Recommended internal enum is `EnvironmentController`, matching the mode-aware runtime-registration MapLoader, DisasterControllerService and its corresponding authoring contract. Do not normalize to `EnvironmentalSystem` unless every service/contract is deliberately migrated together.
+
+The greybox-authoring branch's MapLoader must not be used as the five-map integrated loader until the mode split is implemented. This is a P0 runtime blocker, not a naming-only discrepancy.
