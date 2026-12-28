@@ -31,6 +31,7 @@ The highest remaining world-system blockers are:
 - MapLoader validates the exact ThreatAbilities set against one Configuration child per AbilityId in the server-only ThreatAbilityDefinitions folder.
 - Static source parity confirms the generator's region tuple lists exactly match MapManifestCatalog for all five maps (7, 7, 8, 8 and 8 regions respectively).
 - Static source parity also confirms exact ResourceNodeIds, ThreatAbilities, ProtectedVolumes, Threat/controller start IDs, extraction marker IDs, and all 30 objective InteractionId/ObjectiveId/RegionId tuples between MapManifestCatalog and BuildFiveMapGreyboxes.lua.
+- ShelterZones have now been reconciled: MapManifestCatalog, YAML and generator agree on 2/3/2/2/2 exact ZoneId/RegionId/CandidateAllowedBuildables records. No candidate list is treated as an approved runtime allowlist.
 - The active map clone is loaded into Workspace from a ServerStorage template. Workspace.StreamingEnabled and ModelStreamingBehavior remain Studio-only settings and have not been inspected; collision groups and CanCollide/CanTouch/CanQuery behavior are also unverified.
 - MapManifestCompiler emits a frozen objective Interactions dictionary and supports Objective, Resource, Craft/CraftBegin/CraftCommit, ShelterPlace/ShelterCommit/ShelterRepair intent schemas. Only objective interactions are currently authored in the five maps.
 - RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset. Production compilation rejects missing tuning.
@@ -168,3 +169,56 @@ The generator retains ThreatAbilityDefinitions source folders with stable Abilit
 8. Execute the Studio generator and semantic validator; configure and inspect Workspace.StreamingEnabled/ModelStreamingBehavior; profile mobile streaming; inspect physical assets, collision groups, CanCollide/CanTouch/CanQuery, routes and 1v1/multiplayer behavior.
 
 No item quantities, resource yields, recipes, crafting durations, structure health, placement limits, repair distances, wildfire spread delays or ability tuning are invented by this report.
+
+
+## Shelter-zone reconciliation — 2026-12-28
+
+The initial audit found stale ShelterZones entries in MapManifestCatalog that did not match the five YAML design manifests or the procedural generator. The catalog is now reconciled to the YAML/generator definitions: HollowForest 2 zones, ForgottenValley 3, RookeryFairgrounds 2, AshglassFoundry 2 and CinderlineRidge 2. Each carries CandidateAllowedBuildables only.
+
+MapManifestCompiler preserves CandidateAllowedBuildables and requires ShelterPlace interactions to target a canonical ZoneId and select a buildable in that zone's candidate set. MapLoader validates the exact physical ZoneId/RegionId/candidate list. MapInteractionManifestResolver resolves ShelterPlace by ZoneId and checks region/buildable eligibility. Production still requires approved AllowedBuildables and PlacementValidationImplemented=true; all current zones remain PrototypeOnly.
+
+
+## Runtime reference and physical authoring reconciliation — 2026-12-28
+
+### Shelter-zone active-world references
+
+A source review found that MapLoader validated ShelterZones in the immutable ServerStorage template, then removed that folder from the active Workspace clone while leaving mapData.ShelterZones pointing at the source template. This conflicted with TrustedInteractionAdapter's active-map ancestry check for resolved ShelterPlace targets.
+
+The loader now retains ShelterZones in the active map clone and hides each anchor (Transparency=1, CanCollide=false, CanTouch=false) while keeping CanQuery=true for server raycast/spatial validation. mapData.ShelterZones now points to the active clone. The immutable template remains the source of truth for manifest compilation. ResourceSpawns, ProtectedVolumes, SurvivorSpawns, ThreatAbilityDefinitions and other server-only definition folders remain server-only.
+
+MapManifestCompiler now:
+- requires non-empty CandidateAllowedBuildables for every shelter zone;
+- rejects empty or out-of-candidate-set AllowedBuildables;
+- validates the PlacementValidationImplemented flag type;
+- requires positive PlacementBounds (CFrame + Vector3 size) and positive integer StructureLimit for Production;
+- requires each ShelterPlace interaction's region and Placement.ZoneId to match its canonical zone;
+- checks its BuildableId against the candidate list for Authoring and approved list for Production.
+
+MapInteractionManifestResolver independently requires Placement.ZoneId to equal the resolved ZoneId. Resolver and loader tests now assert active-clone ancestry and hidden/non-colliding/non-touching/queryable anchor behavior.
+
+**Remaining:** No ShelterPlace interaction is currently authored in the five canonical map manifests. Candidate buildables remain unapproved; no physical footprint bounds, structure limits or placement validation implementation exist. The hidden anchors are identity/range targets, not approved build volumes.
+
+### Studio authoring automation
+
+Three Studio scripts are now authored:
+- `InstallFiveMapGreyboxesAsTemplates.lua`: guarded, idempotent install of the five design-only greyboxes under ServerStorage.RuinedSeasonMaps. It refuses to overwrite templates not marked as AfterlifeGreybox prototypes and preserves all design-only readiness flags.
+- `ValidateFiveMapTemplateRegistration.lua`: validates the five installed model identities, required non-empty folders, eleven Survivor spawn markers, two ProtectedVolumes, six objective markers and one extraction marker per map.
+- `ValidateFiveMapTraversalPaths.lua`: checks every Survivor spawn to each objective and extraction marker, plus embodied Threat spawn to each objective, using PathfindingService defaults. This is a navigation-connectivity baseline, not production agent-fit evidence.
+
+These scripts have not been executed. No Roblox Studio integration is available in the current connected tool set, so no ServerStorage templates, generated geometry, navigation mesh, collision, streaming or playtest result is claimed.
+
+### Collision, raycast and streaming authoring changes
+
+The greybox generator now disables CanTouch on static generated geometry, keeps normal world geometry queryable, and explicitly enables CanQuery on objective and extraction interaction markers so server raycasts can resolve intended targets. The visual dressing pass disables touch and query on non-interactive decorations. Active ShelterZones anchors are hidden and queryable.
+
+The generator's semantic placement check still uses GetPartBoundsInBox with OverlapParams.RespectCanCollide and Include/Exclude filters. Roblox documents that GetPartBoundsInBox tests part bounding boxes, not exact occupied mesh geometry; this remains a conservative prototype check, not mesh-collision certification. Exact geometry checks should use GetPartsInPart only where the extra cost is justified.
+
+The Studio navigation probe uses default PathfindingService agent parameters. Production validation must repeat with approved Survivor and Threat AgentRadius/AgentHeight/jump/climb settings, inspect Navigation Mesh and modifiers, and retest after any dynamic route/hazard modification.
+
+### Newly created source artifacts
+
+- `studio/InstallFiveMapGreyboxesAsTemplates.lua`
+- `studio/ValidateFiveMapTemplateRegistration.lua`
+- `studio/ValidateFiveMapTraversalPaths.lua`
+
+All three are source artifacts only. Their execution evidence remains pending.
