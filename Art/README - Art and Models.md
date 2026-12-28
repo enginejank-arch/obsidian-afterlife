@@ -72,3 +72,5 @@ The mixed-scope [[Art/AFTERLIFE Shared Material Surface and Damage-State Library
 - [[Art/Production/2026-12-28 Agent06 Animation SVG Concept Source Technical Audit]] and [[Art/Production/2026-12-28 Agent06 Animation SVG Source Inventory.csv]] — 38-file source audit and SHA inventory.
 
 All new Agent 06 concepts remain proposals/prototypes until per-asset approval, rights/provenance review, technical acceptance and integration evidence are recorded.
+
+- [[Art/Production/2026-12-28 Agent06 Landmark and Threat Prototype to Model Catalog Crosswalk]] — maps prototype assemblies to existing model IDs and records proposed RF/AF/CR/VAL/HFR/Threat IDs without promoting them.
