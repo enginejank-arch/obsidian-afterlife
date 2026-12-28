@@ -948,3 +948,14 @@ MatchRuntimeService now destroys GameplayRuntimeService and MatchService after t
 **Test inventory correction:** `test.project.json` now contains **63 registered suites** and every mapped path exists. This is registration and static source verification only; tests have not been executed in Luau/TestEZ or Roblox Studio.
 
 The Agent 2 disconnect recovery question remains open: MatchService marks a user disconnected before HandleDisconnect can return Pending, and no bounded replay is visible. Agent 1 requested clarification on PR #66; Agent 2 owns the outcome policy.
+
+
+## Agent 4 client experience continuation — 2026-12-28
+
+- Client restoration and state reliability tranche committed to `enginejank-arch/Afterlife` branch `codex/agent4-client-experience-completion-2026-12-28`, PR #71 stacked on PR #65.
+- Restored the full PR #62 Survivor HUD, MatchClientSettings, MatchRemoteProvisioner, Survivor publication bridge/providers, two design contracts and six omitted tests. The test project registers 35 unique paths.
+- Fixed role reveal to use recipient-only OwnRole; notification rendering to use DomainType and re-render terminal phases; accepted initial Inventory DomainRevision=0; reject unknown phases; aligned publisher remote folder to `ReplicatedStorage/RuinedSeasonRemotes`.
+- Imported Agent 2's ThreatController, added its MatchPlace mapping, shared session accessibility preferences, high contrast/native text preference/transparency handling, gamepad/touch/keyboard targeting, cancel overlay and server-confirmed movement-effect result display.
+- Remaining P0: Agent 1 must reconcile SurvivorClientPublicationBridge's PublishAll(player)/PublishDomain(player,domainType) contract with MatchSnapshotPublisher's PublishAll()/PublishPlayer(player), compose the provider bridge and MatchStatusRequest recovery, and port the ThreatController mapping into PR #69. Agent 2 must confirm Threat allowed phases and decide whether to publish ongoing self-only movement state. Agent 3 must review shelter/resource map references.
+- Static verification: GitHub Actions run #176 passed; three Rojo projects built, 107 Luau files compiled and 35 test paths validated. No TestEZ, Roblox Studio, device, multiplayer, live-service, publish or deployment verification is claimed.
+- Detailed evidence: [[Research/2026-12-28 Agent 4 Client Experience Audit and Completion]] and [[Design/Agent4 Client Experience Crosswalk]].
