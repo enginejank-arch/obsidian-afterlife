@@ -251,3 +251,9 @@ The detailed authoring and QA contract is maintained in Afterlife `Design/ShopPr
 ### Preview capability correction — 27 December 2026
 
 The Afterlife implementation now includes local Survivor-compatible Accessory try-on in addition to static Model previews. The Accessory is applied only to a cloned local avatar after matching an Attachment; the live avatar and all server/profile state remain unchanged. This does not provide full outfit replacement or Threat rig try-on. The detailed canonical authoring and QA guide is [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]].
+
+## Owner approval migration — 2026-12-28
+
+The owner-approved V1 documentation record [[Architecture/2026-12-28 Ruined Season Authored V1 Documentation Cross-Reference and Blanket Approval]] and current autonomous production directive supersede older statements in this handoff that V1 shop/catalog inclusion or product presentation awaits owner approval. Complete the V1 launch catalog presentation under delegated authority, including original artwork, icons, descriptions, compatibility and preview states. Historical approval-gate wording above is not current authority.
+
+This design approval does not supply Roblox Marketplace IDs, platform prices, grant payloads or verified asset provenance. Keep purchase activation fail-closed until those actual inputs exist and are recorded. Do not leave the product presentation undesigned because external values are missing.

@@ -1073,3 +1073,9 @@ The earlier warnings in this matrix that OD-070 was absent, unapproved, or super
 Atomic party admission and whole-group fit remain required. This clarification does not enable client role choice and does not change the separately gated Survivor-only Active backfill rule. The current game source implementation and authored regression coverage are recorded in `Design/OD-070-PartyRoleEligibilityReconciliation.md`. Those suites are registered, but this entry does not claim they have executed in Roblox Studio or TestEZ. Current local automated verification is tracked in `QA/CurrentInventory.md` and `QA/ReleaseReadiness.md`.
 
 The source implementation and current integration tests therefore follow OD-070. Preserve the preceding dated entries as history; do not use their former unapproved-decision conclusion as current authority.
+
+## V1 shop/catalog approval reconciliation — 2026-12-28
+
+Older entries in the shop handoff, shop experience design and this matrix state that shop inclusion or product presentation remains an open owner decision. Those statements are superseded by the current Project Owner directive and [[Architecture/2026-12-28 Ruined Season Authored V1 Documentation Cross-Reference and Blanket Approval]] §4.5: the complete V1 shop/catalog presentation and launch catalog are approved for implementation. This authorizes the product design and presentation work; it does not mark any planning item production-complete.
+
+Real Roblox product/pass IDs, current platform prices, server grant definitions, and verified asset ownership/license provenance remain external inputs. Commerce stays fail-closed until the actual integration packet exists. Launch catalog artwork, icons, descriptions, compatibility, lifecycle and truthful unavailable states must still be authored and recorded. No product is called published or purchase-tested without its actual evidence.
