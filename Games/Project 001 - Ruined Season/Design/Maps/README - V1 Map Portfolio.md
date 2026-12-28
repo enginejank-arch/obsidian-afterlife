@@ -193,3 +193,8 @@ The five-map design portfolio remains the content authority. Current source stat
 The default Afterlife `main` branch still reflects the older two-map implementation. Feature branches contain five-map registry/controller-mode/runtime work and a separate greybox authoring pipeline, but they are divergent. The runtime branch's MapCatalog keeps all five maps `RuntimeReady=false` with version values `TBD`; do not interpret source registration or generated metadata as runtime readiness.
 
 Keep the map portfolio's design/runtime/verified-playable distinctions intact. Every map must still pass the solo 1v1 objective path, physical traversal, server-authoritative interaction, controller-mode, extraction, streaming, accessibility and device acceptance gates before it can be called playable.
+
+
+## Five-map source reconciliation cross-reference
+
+See [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] before implementing map-specific audio. It records the verified distinction between the game's two-map default-branch MapLoader and the separate five-map implementation branch, the MapCatalog RuntimeReady/version blockers, exact objective/hazard internal event contracts, and unresolved AbilityId-to-EffectDefinitionId mappings. Do not infer runtime readiness from registry entries or a feature-branch static source review.
