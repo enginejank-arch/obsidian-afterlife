@@ -400,3 +400,14 @@ MapLoader's RuntimeReady gate and PrototypeOnly rejection must remain. Do not re
 The five YAML manifests are design-only/runtimeReady=false and no complete authored templates have been verified. Do not mark five-map MapLoader complete until all five versioned templates compile, load, validate and pass Studio/runtime tests.
 
 For map audio event requirements and verified source signal gaps, see [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]]. The audio path must be downstream of validated map/hazard/objective owners and must not independently infer map or gameplay readiness.
+
+
+## Full manifest version-bundle integrity
+
+See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]].
+
+The five-map MapCatalog requires a nine-field ready bundle: MapVersion, ContentRevision, ObjectiveGraphVersion, ItemCatalogVersion, ResourceNodeSetVersion, RecipeCatalogVersion, ShelterRegionSetVersion, ThreatAbilityCatalogVersion and AccessibilityProfileVersion.
+
+The inspected five-map MapLoader reads only the template MapVersion attribute. Before a production map can load, update the contract and implementation to compare every template version field against the exact selected MapCatalog.GetVersionBundle result, together with the approved server-side manifest digest. Reject any missing/mismatched field before cloning and retain the full accepted bundle in loaded map context/match snapshot. Do not accept a same-MapVersion template with stale item, recipe, objective, resource, shelter, ability or accessibility catalogs.
+
+The full SHA-256 manifest digest belongs in server-only generated data/lock state. If the experience uses Roblox's documented server-authority attribute replication model, do not store a 64-character digest in an attribute; the documented replicated string attribute limit in that model is 50 characters.
