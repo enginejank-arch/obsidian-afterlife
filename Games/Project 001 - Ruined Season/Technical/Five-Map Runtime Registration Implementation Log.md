@@ -345,3 +345,11 @@ Added `tests/MapLoaderRuntimeReadinessTest.server.lua` and mapped it in `test.pr
 - no map data is returned for rejected requests.
 
 The test source and Rojo test-project JSON were fetched back and inspected; the JSON parses successfully. The test has **not** been executed in Roblox Studio. This is an authored regression test, not a passing runtime test report.
+
+
+## Implementation wave 13 — complete provisional version metadata
+
+The generated model root now carries all shared map version-bundle keys:
+`MapVersion`, `ContentRevision`, `ObjectiveGraphVersion`, `ItemCatalogVersion`, `ResourceNodeSetVersion`, `RecipeCatalogVersion`, `ShelterRegionSetVersion`, `ThreatAbilityCatalogVersion` and `AccessibilityProfileVersion`.
+
+Every value is explicitly `TBD`; the prototype also records its survival pillar and threat archetype identity while remaining `RuntimeReady=false`, `ManifestStatus=DesignOnly` and `NumericTuningApproved=false`. The Studio validator now checks that every version-bundle field remains TBD. This makes the authoring output compatible with the shape of the manifest contract without claiming content/version approval.
