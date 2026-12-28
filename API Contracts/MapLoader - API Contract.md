@@ -449,3 +449,10 @@ The newer source candidate `codex/rs-threat-service` includes the PR #35 mode-aw
 This is a source-branch implementation, not merged-main or Studio-verified behavior. The prior MapVersion-only comparison note applies to earlier implementation branches; it must not be generalized to the PR #35/40 candidate line.
 
 Remaining limitations: the compiler used by that branch consumes hand-maintained Luau MapManifestCatalog rather than the YAML manifests and omits Interactions, ObjectivePoints and ExtractionRegionId. MapLoader therefore has no compiled exact point/interaction/region crosswalk to compare against template markers. See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]].
+
+
+## Extraction marker region contract
+
+A map's approved manifest must declare an explicit `ExtractionRegionId` that resolves to one of its versioned Regions. The production template's ExtractionPoint must carry a stable ExtractionMarkerId and exact RegionId/WorldInstanceId association matching that contract. The FinalEscape objective declares readiness only; it is not a substitute for the physical extraction marker region or an individual Survivor escape record.
+
+Do not infer extraction location from the last entry in a Regions array or generator insertion order. PR #21's builder currently does exactly that and misplaces Forgotten Valley; its Ashglass PR manifest/generator also disagree with the canonical dossier (AF_BREAK_ROOM_SHELTER versus AF_SHIPPING_BAY). The MapLoader/compiler must validate exact marker ID, region, instance and readiness linkage before cloning. See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]] and [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]].
