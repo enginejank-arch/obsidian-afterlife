@@ -37,3 +37,5 @@ Root-level Architecture records remain canonical during Phase 1. Move bounded gr
 - [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]] — Salvage source/sink design, dual-route cosmetic acquisition, profile fields, XP, infinite CareerLevel and Prestige.
 - [[API Contracts/ProgressionService, QuestService and EconomyService - API Contract]] — economy, progression and quest service ownership and atomic transactions.
 - [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Salvage Economy, Progression, Quests and Prestige]] — implementation sequencing, schema migration and verification gates.
+
+- [[Architecture/Ruined Season Progression and Salvage Integration Crosswalk - Existing Project Authority]] — explains how the new features fit the existing Project 001 service, persistence, match result, inventory, monetization and UI contracts.
