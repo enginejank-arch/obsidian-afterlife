@@ -849,3 +849,10 @@ Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective 
 The transaction-port branch has both ObjectiveInteractionAdapter and TrustedInteractionAdapter, but MatchService is wired to the legacy prompt adapter. The compiler branch has no Interactions output; TrustedInteractionAdapter needs manifest.Interactions and injected AllowRequest/GetMatchContext policy. ReadinessGate checks module presence only.
 
 Codex must choose one canonical mutation gateway. Preferred candidate is TrustedInteractionAdapter after versioned compiler/policy integration. Extend the point/stage registry with unique TargetStableId per InteractionId (TGT_<InteractionId>); permit multiple stage targets at one station only with server-owned expected-stage validation. Prevent dual-write from legacy prompts.
+
+
+## 28. Threat ability phase/effect routing and counterplay parity — mandatory
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Threat Ability Phase, Effect Routing and Counterplay Parity Research Delta]].
+
+The 21 AbilityIds match across the vault and PR #40, but the source architecture has overlapping generic ThreatService and specialized MonsterControllerService/DisasterControllerService paths. Select one canonical mutation owner before implementing effects. Reconcile ability phase allowlists with MatchService's Active/Escalation/FinalObjective phases; do not inherit a global Active-only default if later pressure is intended. Validate effect-route ownership (Combat, ThreatIntel, Movement, MapHazard, Shelter) through public services and one EffectId/cleanup policy. Ensure every counterplay route references an actual registered interaction/target and cannot permanently block mandatory paths.
