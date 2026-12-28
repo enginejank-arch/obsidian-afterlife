@@ -36,3 +36,5 @@ The utilities expect the five-map greybox hierarchy and the existing VisualPass_
 5. Agent 06: ValidateFiveMapVisualPass.lua.
 
 The first two scripts remain maintained in Agent 03's derived Afterlife branch and are not silently copied into this Agent 06 source increment. Agent 03's canonical-vault synchronization/review is still required before this folder is a self-contained toolchain. The Agent 06 scripts are mirrored exactly between this vault branch and the derived Afterlife branch.
+
+**Placement in the run sequence:** execute the Agent 06 builders after step 4 (Agent 03 visual dressing) and before the final visual review. The Agent 03 template installer does not copy these Agent 06 folders into ServerStorage; they remain Workspace-only review studies by design. Re-run the Agent 03 validator/installer according to Agent 03's instructions if you change the underlying greybox content.
