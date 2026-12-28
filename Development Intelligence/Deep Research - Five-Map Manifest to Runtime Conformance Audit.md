@@ -435,3 +435,10 @@ The Rookery optional dependency difference remains current: YAML RF_RESTORE_PUBL
 See [[Development Intelligence/Deep Research - Five-Map Canonical Manifest Pipeline and Interaction Crosswalk Audit 2026-12-27]] for exact source SHAs, full per-map point tables, ExtractionRegionId requirements, compiler assertions, CI/Studio test plan and Codex implementation order.
 
 **Readiness impact:** all five maps remain DesignOnly / RuntimeReady=false. Static generator/validator success, compiler unit-test authoring, or a mergeable GitHub PR status is not proof of a lossless manifest pipeline or Studio runtime correctness.
+
+
+## PR #21 follow-on branch cross-reference
+
+See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
+
+The separate PR #21 draft manifest branch is not merged. A full comparison of its five point tables against their interaction records and builder objectiveRegions lookup found 15 of 30 ObjectivePoints wrong across RookeryFairgrounds, AshglassFoundry and CinderlineRidge; HollowForest and ForgottenValley match. This is distinct from the current vault YAML/generator dependency mismatch: it is a newer alternate schema branch whose validator also lacks exact interaction/objective/region tuple checks. Do not mix the PR #21 point tables into the canonical vault manifests.
