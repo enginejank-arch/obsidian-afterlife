@@ -130,3 +130,11 @@ Do not say "everything is implemented" when only some categories are complete. D
 ### Performance and asset acceptance reference
 
 For client UI, HUD, maps, animation/audio/VFX and map loading work, load [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §16. Require MicroProfiler and Script Profiler evidence in the relevant contexts, tiered asset preloading, selected-map streaming, first-minute API-load review, long-text/large-text UI validation and current May 2027 chat/Quick Words review. Do not use a single desktop FPS screenshot as proof of smoothness.
+
+### Cross-place, streaming and animation runtime references
+
+For matchmaking/MatchBackend/teleport work, load [[Architecture/2026-12-26 P0-A MatchBackend MatchRecordRepository and Transfer Contract Reconciliation]] and [[API Contracts/MatchBackend - API Contract]], plus [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §17. Test per-player TeleportInitFailed, exact retry options, group partial arrival, reserved-server routing, TeleportData trust and Studio Test/Team Test deviations.
+
+For map and visual runtime work, load [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] and the selected map's specification. Inspect actual Workspace streaming settings in Studio; do not create Luau code to set non-scriptable Workspace properties. ModelStreamingMode.Atomic applies only to initial descendants, and GameplayPaused is client streaming feedback, not authoritative match state.
+
+For character/Threat animation work, load [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]], the relevant failure/interruption and performance plans, and the specific rig/Threat contract. Confirm Animator creation/replication ownership, NPC server playback, track reuse and cleanup. Animation markers and clip completion may never grant gameplay effects.
