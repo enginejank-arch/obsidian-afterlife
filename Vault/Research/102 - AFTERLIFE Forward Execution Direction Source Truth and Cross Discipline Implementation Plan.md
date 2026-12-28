@@ -315,3 +315,35 @@ This is a direction and implementation-control document, not a release certifica
 - Player data and purchasing: https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing
 - Audio objects: https://create.roblox.com/docs/audio/objects
 - Sound groups (legacy comparison): https://create.roblox.com/docs/sound/groups
+
+
+## 18. Creator Dashboard inventory — owner-confirmed place registry
+
+**Captured:** 2026-12-27, from the owner's live Creator Dashboard URLs.  
+**Experience / Universe ID:** `10796067101`  
+**Evidence level:** Place names and PlaceIds were supplied directly by the owner through the configuration URLs. Intended purposes are owner-stated where noted; the actual contents, start-place setting, publication state and Studio hierarchy remain uninspected.
+
+| # | Place name | PlaceId | Current owner-stated purpose |
+|---:|---|---:|---|
+| 1 | RUINED SEASON | `129601452026814` | Main experience |
+| 2 | The Forgotten Valley | `70709548992582` | Production map |
+| 3 | Ashglass Foundry | `79242835386204` | Production map |
+| 4 | Rookery Fairgrounds | `87346987472056` | Production map |
+| 5 | The Hollow Forest | `120385527717327` | Production map |
+| 6 | Cinderline Ridge | `132106697538411` | Production map |
+| 7 | Unnamed place | `139728225757664` | Future map placeholder; do not include in current rotation |
+| 8 | Unnamed place | `140712902552672` | Future map placeholder; do not include in current rotation |
+
+**Correction to earlier topology assumptions:** The live Creator Dashboard inventory contains **eight places**, not six. The five named map places plus the main experience and two future-map placeholders make up the complete owner-reported registry. The earlier six-place Source Truth Packet deliverable must be renamed/reframed as an **eight-place** inventory. Do not infer that each map is a separately deployed gameplay runtime: verify whether map places are standalone destinations, development containers, or correspond to map assets loaded by a shared MatchPlace. Do not assume that the main experience is the configured start place until verified.
+
+**Configuration URLs:**
+- RUINED SEASON: https://create.roblox.com/dashboard/creations/experiences/10796067101/places/129601452026814/configure
+- The Forgotten Valley: https://create.roblox.com/dashboard/creations/experiences/10796067101/places/70709548992582/configure
+- Ashglass Foundry: https://create.roblox.com/dashboard/creations/experiences/10796067101/places/79242835386204/configure
+- Rookery Fairgrounds: https://create.roblox.com/dashboard/creations/experiences/10796067101/places/87346987472056/configure
+- The Hollow Forest: https://create.roblox.com/dashboard/creations/experiences/10796067101/places/120385527717327/configure
+- Cinderline Ridge: https://create.roblox.com/dashboard/creations/experiences/10796067101/places/132106697538411/configure
+- Future map placeholder 1: https://create.roblox.com/dashboard/creations/experiences/10796067101/places/139728225757664/configure
+- Future map placeholder 2: https://create.roblox.com/dashboard/creations/experiences/10796067101/places/140712902552672/configure
+
+**Next required verification:** For each place, inspect its Creator Dashboard status and open it in Studio. Record whether it is published, whether it is the start place, its actual hierarchy and scripts, and whether it contains a map model or runtime systems. Keep the two placeholders out of production routing and map rotation until explicitly commissioned.
