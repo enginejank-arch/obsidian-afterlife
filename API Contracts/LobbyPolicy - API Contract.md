@@ -3,7 +3,7 @@ Ruined Season — LobbyPolicy API Contract
 Module: LobbyPolicy.lua
 System: Multiplayer Foundation
 Version: 1.0
-Status: OD-060/OD-064 floor implemented in source; provisional upper envelope and runtime verification remain open
+Status: OD-060/OD-065/OD-066 approved capacity rules recorded; source integration and runtime verification pending
 
 ---
 
@@ -281,3 +281,21 @@ The current readiness-policy behavior remains independently provisional; OD-065 
 ## OD-066 owner-approved match ceiling amendment — 27 December 2026
 
 Lobby capacity remains 1–24. Match start requires 2–12 eligible players. The match ceiling is independent of lobby capacity. A lobby can have 13–24 members, but a single match may contain no more than 12. Exactly one player receives the map's Monster or Disaster threat role; all other match participants are Survivors. At 12 players the composition is 1 threat + 11 Survivors. Do not treat 24-player lobby capacity as authorization to transfer a 24-player match roster.
+
+
+---
+
+## OD-060/OD-065/OD-066 final LobbyPolicy boundary — 27 December 2026
+
+This section supersedes earlier single-capacity examples in this contract.
+
+- `LobbyMinimumPlayers = 1` and `LobbyMaximumPlayers = 24` govern social lobby occupancy.
+- `MatchMinimumPlayers = 2` and `MatchMaximumPlayers = 12` govern match-start capacity.
+- A one-player lobby is valid as a social space but cannot start a match.
+- A lobby containing 13–24 players must never be treated as one match roster.
+- `PreferredPlayers = 12` and `MatchmakingFillSeconds = 30` are matchmaking policy values; LobbyPolicy does not own the fill timer.
+- A valid full 12-player roster may start immediately. At the approximately 30-second fill-window expiry, the matchmaking owner may start a valid 2–11 roster. LobbyPolicy only validates capacity; MatchService/RoleService enforce exactly one human Threat Controller and the remaining Survivors.
+- The exact AllReady/readiness rule remains unapproved and must not be inferred from this capacity amendment.
+- Party groups remain atomic for admission. OD-070 makes party identity independent of initial Threat eligibility; active-match backfill remains Survivor-only.
+
+**Implementation status:** PR #90 contains the separate LobbyPolicy bounds on its draft branch. The canonical main source is not yet integrated or Studio-verified. The PR #90/#102 MultiplayerConfig field-name mismatch is tracked in issue #113.
