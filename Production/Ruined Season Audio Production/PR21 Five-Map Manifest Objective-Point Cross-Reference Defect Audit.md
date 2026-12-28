@@ -293,3 +293,24 @@ The current confirmed optional dependency mismatch is Rookery Fairgrounds:
 Resolve the canonical design choice and make the YAML, generated prototype and compiler share one source of truth.
 
 This update does not change the three map ObjectivePoint defects or the manifest-compiler omission documented above.
+
+
+## 9. Correction and expansion — generator extraction placement, 27 December 2026
+
+A fresh source-level inspection of PR #21 BuildFiveMapGreyboxes.lua changes the explanation in the earlier Ashglass extraction note. The map specification's intended extraction region is AF_SHIPPING_BAY, but the generator does **not** select that region through its objectiveRegions table. It assigns every generated extraction marker to the last element of the map's ordered regions array. Because AF_BREAK_ROOM_SHELTER is last in Ashglass, the generated marker is placed there. The earlier wording that attributed the AF_SHIPPING_BAY placement to the generator is inaccurate; the canonical Ashglass map specification, not the current generator placement, is the basis for AF_SHIPPING_BAY.
+
+The same last-region behavior reveals an additional Forgotten Valley defect:
+- YAML extraction marker: FV_MOUNTAIN_EVAC_ROUTE (correct).
+- Generator's last region: FV_UNDERGROUND_SHELTER (incorrect generated placement).
+- Validator: counts one extraction BasePart only; does not validate its marker ID or region.
+
+Current generator last-region comparison:
+- Hollow Forest: HF_EXTRACTION_CORRIDOR — coincides with intended extraction region.
+- Forgotten Valley: FV_UNDERGROUND_SHELTER — should be FV_MOUNTAIN_EVAC_ROUTE.
+- Rookery Fairgrounds: RF_PERIMETER_GATE — coincides with intended extraction region.
+- Ashglass Foundry: AF_BREAK_ROOM_SHELTER — should be AF_SHIPPING_BAY.
+- Cinderline Ridge: CR_EVAC_STAGING — coincides with intended extraction region.
+
+This means Ashglass has both a YAML extraction-region error and a generator placement error, while Forgotten Valley has a generator-only region mismatch in this snapshot. The prototype validator cannot detect either because it checks only extraction marker count.
+
+The PR #21 generator/validator root cause and the PR #35 compiler projection gap are documented in [[Development Intelligence/Deep Research - Five-Map Canonical Manifest Pipeline and Interaction Crosswalk Audit 2026-12-27]]. That audit supersedes the earlier assumption about the generator's extraction-region selection. Add an explicit ExtractionRegionId to the canonical typed manifest; drive generation and compile-time/template validation from that ID. Do not use ordered-array position as a semantic region selector.
