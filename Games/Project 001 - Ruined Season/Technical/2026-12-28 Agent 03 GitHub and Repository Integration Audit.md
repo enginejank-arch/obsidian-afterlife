@@ -438,32 +438,27 @@ The result/reward/return modules are present across stacked branches, but module
 
 | Branch / PR | Evidence observed | Result |
 |---|---|---|
-| Afterlife PR #69 current head | Luau compile and project manifest check | Pass |
-| Afterlife PR #69 current head | Latest full AFTERLIFE QA workflow | Queued; no completed result |
+| Afterlife PR #69 current head 1515dace | Luau syntax/project validation and AFTERLIFE QA workflows | In progress; no completed current-head result |
 | Afterlife PR #66 current head | Luau syntax and project validation | Pass |
 | Afterlife PR #71 current head | Luau compile checks | Pass |
 | Afterlife PR #74 | Luau compile check | Pass |
 | Afterlife PR #75 | Luau compile checks | Pass |
 | Afterlife PR #78 | Earlier Lune run 52277087585: 35/79 passed, 22 failed, 22 blocked | Fail; stale branch |
-| Afterlife PR #92 / Agent 08 run 185 | 37/82 passed, 24 failed, 21 blocked; three OD-070-focused test updates passed | Fail; tested source head c349b3c, 28 commits behind current PR #69 |
-| Afterlife PR #92 current head | No workflow run returned for current PR head | Unknown; rebase and rerun required |
-| Afterlife PR #79 | No current-head checks returned | Unknown |
-| Afterlife PR #80 | No current-head checks returned | Unknown |
-| Afterlife PR #81 | No current-head checks returned | Unknown |
+| Afterlife PR #92 / Agent 08 run 185 | 37/82 passed, 24 failed, 21 blocked; three OD-070-focused test updates passed | Fail; source head c349b3c, 54 commits behind current PR #69 |
+| Afterlife PR #93 / compatibility runner | Run 52280745405: 44/84 passed, 38 failed, 2 blocked | Fail; expanded emulation coverage, still NO-GO |
+| Afterlife PR #94 / OD-070 1v1 | Run 52281388900: 39/83 passed, 26 failed, 18 blocked | Fail; explicit 1v1 result case included; source branch 26 commits behind current PR #69 |
 | Obsidian PR #141 | Documentation-only owner-decision synchronization | No code CI applicable |
 | Obsidian PR #144 | Studio authoring/validation scripts and docs | No CI or Studio execution evidence |
 | Obsidian PR #146 | Performance instrumentation and queue-service changes | No workflow runs returned |
 | Obsidian PR #147 | Design/contract handoff document | No code CI applicable |
 
-Run 185 exact Lune classification:
-- 37 passed.
-- 12 assertion/contract failures.
-- 9 runtime failures.
-- 3 table-freeze/immutability failures.
-- 17 blocked by unsupported fake Roblox Instance classes.
-- 4 blocked by scheduler emulation.
+### QA failure and harness analysis
 
-The three OD-070-focused updates in MatchmakingPolicyTest, PartyContinuityPolicyTest and ResultBuilderValidatorTest passed in Lune emulation. The full suite remains NO-GO. The run tested source head c349b3c5ea5cd79c172cc4ab98a1022af726c45d, not the current PR #69 head. The complete evidence and failure lists are in [Agent 08 QA report](https://github.com/enginejank-arch/Afterlife/blob/qa/agent08-od070-verification-20261228/QA/Agent08_OD070Verification_52279809811.md) and [workflow run 52279809811](https://github.com/enginejank-arch/Afterlife/actions/runs/52279809811).
+Run 52280745405 uses the vendored lune-test 0.3.2 compatibility runner pinned to upstream commit 044b7da9c1b28f9b8a8d59d1b1e7c2f98a6f5c11, with Apache-2.0 license and upstream provenance included. It adds fake BindableEvent, ValueBase/StringValue/IntValue/BoolValue/ObjectValue, Humanoid, ParticleEmitter, Sound, PointLight and TeleportOptions behavior, plus bounded scheduler draining. It reduces blocked tests to two, but exposes 38 failures: 20 assertion/contract, 16 runtime and 2 immutability. The remaining blocked tests are MapLoaderFiveMapTemplateContractTest and ProximityPromptMovementSecurityTest. This is improved emulation coverage, not Roblox runtime fidelity.
+
+Run 52281388900 on PR #94 reports 39 passed, 26 failed and 18 blocked. Its blocked tests remain emulator limitations; the 1v1 result validation test is included. Run 52281032737 on the same test family reported 39 passed, 27 failed and 17 blocked; it is an earlier run. Run 52279809811 on PR #92 reported 37 passed, 24 failed and 21 blocked; it is older still.
+
+The latest completed QA evidence is not current-head evidence. PR #93 is 30 commits behind current PR #69, PR #94 is 26 behind, and PR #92 is 54 behind. The current PR #69 full QA workflow is in progress. Do not combine counts from different harness versions as if they were one comparable test run.
 
 No Roblox Studio, live DataStore, TeleportService, MessagingService, multiplayer, physical map, publish or deployment verification is claimed.
 
