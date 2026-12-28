@@ -110,11 +110,15 @@ for _, mapModel in ipairs(root:GetChildren()) do
     if mapModel:GetAttribute("LandmarkPassStatus") ~= "PrototypeOnly" then
         fail("LandmarkPassStatusMismatch:" .. mapId)
     end
+    if mapModel:GetAttribute("ThreatPresentationStatus") ~= "PrototypeOnly" then
+        fail("ThreatPresentationStatusMismatch:" .. mapId)
+    end
     local visualParts = validatePrototypeFolder(mapId, "VisualPass_PrototypeOnly")
     local landmarkParts = validatePrototypeFolder(mapId, "LandmarkPass_PrototypeOnly")
+    local presentationParts = validatePrototypeFolder(mapId, "ThreatPresentation_PrototypeOnly")
     print(string.format(
-        "[RuinedSeasonVisualPassValidator] %s: %d visual-pass parts; %d landmark parts; prototype-only.",
-        mapId, visualParts, landmarkParts
+        "[RuinedSeasonVisualPassValidator] %s: %d visual-pass parts; %d landmark parts; %d presentation parts; prototype-only.",
+        mapId, visualParts, landmarkParts, presentationParts
     ))
 end
 
