@@ -781,3 +781,12 @@ The generator now reports ClearCandidates and Reserved counts in a marker-alloca
 The validator now checks that the opening objective ID is exactly the first objective in that map expected objective graph and that its opening target region belongs to the map canonical region list. This protects the spawn-facing rule from drift between the builder per-map manifest mapping and the validator expected map contract.
 
 These are diagnostic/static contract checks. No actual candidate-clearance count has been observed in Studio.
+
+
+## Implementation wave 15 — MapLoader spawn-facing transform test seam
+
+The source trace confirmed `MapLoader:SpawnPlayers` selects canonical Survivor spawn parts and applies `character:PivotTo(spawnPart.CFrame * CFrame.new(0, 3, 0))`. This carries the CFrame rotation authored by the map generator into the character placement transform.
+
+That expression is now factored into `MapLoader.ComputeCharacterSpawnPivot(spawnPart)`, and the actual placement path calls this helper. `MapLoaderRuntimeReadinessTest.server.lua` adds a deterministic third case using a rotated Roblox Part; it verifies the expected offset position plus preservation of the marker's forward and up axes.
+
+This test does not create a Player or call the private `SpawnPlayers` pipeline; it validates the exact transform function used by that pipeline. It is authored but not executed here. Full Studio match placement remains outstanding.
