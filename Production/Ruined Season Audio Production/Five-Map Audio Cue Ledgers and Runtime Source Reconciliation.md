@@ -312,3 +312,25 @@ Before writing the production AudioDirector adapters:
 Creator Hub confirms that AudioPlayer is the modular playback source, AudioEmitter/AudioListener establish the 3D path through Wires, and server-to-client playback methods replicate. It also states that IsReady is not replicated and may change under memory pressure; Ended does not fire for looping playback or early Stop. The audio bridge must therefore handle per-client readiness locally and own its cleanup independently of Ended.
 
 **Final boundary:** The five ledgers are authoring and implementation requirements. They do not establish that any map is loaded, any cue is recorded/imported, any asset permission is configured, any audio adapter exists, or any match passes Studio QA.
+
+
+## 12. Newer Threat orchestration and manifest stack reconciliation — follow-up audit
+
+A newer draft implementation stack was inspected after the previous legacy effect catalog comparison. See:
+- [[Threat Runtime Audio Integration and Ability Profile Audit]]
+- [[PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]
+
+PR #40 (branch `codex/rs-threat-service`) provides a new 21-entry ThreatAbilityCatalog and a server-authoritative ThreatService. This is a different implementation path from the older PR #14 MonsterControllerService/DisasterControllerService + MonsterEffectCatalog/DisasterEffectCatalog path summarized earlier. PR #40 remains open/draft/unmerged and depends on PR #37 CombatService, itself on PR #36 SurvivorStateService and PR #35 manifest-compiler integration. Its branch is 27 commits ahead of PR #37 base, 0 behind; it is divergent from PR #21 manifest authoring branch.
+
+Important replacement/qualification:
+- The PR #40 catalog matches the 21 map AbilityIds directly. The old source-level EFFECT_* names in PR #14 are not a valid mapping for the new catalog and must not be mixed into it.
+- PR #40's EffectDefinitionId is currently a generated placeholder (EFFECT_ + AbilityId), not evidence of a concrete runtime effect.
+- Every one of the 21 AudioProfileIds is TBD. All ability definitions are DesignOnly/NumericTuningApproved=false.
+- ThreatService requires an injected AbilityRuntime with six methods; that concrete runtime is not part of PR #40's changes. It does not itself publish a client audio event stream.
+- The state EffectCommitted is set before the CommitEffect call resolves. It means commit started / outcome may be uncertain, not that the effect succeeded. Only a confirmed CommitEffect outcome or explicit owning-domain event can trigger a committed impact/success cue.
+- ThreatService snapshots do not yet provide a per-request transition EventId/RequestRevision, and the service has no event publisher. Add this before client audio integration.
+- The catalog hardcodes ActivationPhaseAllowlist to Active only; this must be reconciled against the approved phase policy.
+- EffectRoute=Shelter on FV_STRUCTURAL_SHOCK and CR_FALLING_TIMBER needs an explicit owner decision; do not assume ShelterService owns environmental structural/falling-timber effects.
+- PR #21 and PR #40 branches are divergent. Reconcile manifest schema/catalog/source ownership before wiring audio.
+
+The PR #21 manifest branch also contains ObjectivePoint records with incorrect repeated ObjectiveIds and regionIds in Rookery Fairgrounds, Ashglass Foundry and Cinderline Ridge. See the defect audit before any objective audio mapping or Studio adapter work. Wrong point mappings can award progress to the wrong objective and select the wrong sound/caption. Compiler validation must fail closed on a mismatch.
