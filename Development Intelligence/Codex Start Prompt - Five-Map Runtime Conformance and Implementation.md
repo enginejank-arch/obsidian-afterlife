@@ -383,3 +383,6 @@ But do not overstate integration:
 - Cinderline WildfireSpreadService expects FuelLoad, SpreadDelaySeconds and ConnectedRegions on every hazard-region instance; manifest compilation currently does not project this graph.
 
 Do not generalize older MapVersion-only MapLoader findings to the PR #35/40 branch. Its full version-bundle check is present, but the PRs remain unmerged/draft and are not Studio-verified.
+
+
+**Extraction placement blocker:** PR #21's builder places every extraction marker using the last element of `map.regions`, not the manifest's `extraction.regionId`. This misplaces Forgotten Valley in FV_UNDERGROUND_SHELTER instead of FV_MOUNTAIN_EVAC_ROUTE. Ashglass PR #21 YAML/builder place it in AF_BREAK_ROOM_SHELTER, while canonical map dossier/vault manifest specify AF_SHIPPING_BAY. Compile explicit ExtractionRegionId, make the builder consume it, and validate marker ID/region/world instance/readiness objective parity. A one-part extraction count is not validation.
