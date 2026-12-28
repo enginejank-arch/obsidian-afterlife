@@ -198,3 +198,7 @@ New evidence-backed work has been linked in [[Games/Project 001 - Ruined Season/
 - some Rookery/Ashglass/Cinderline map-specific items/recipes are not defined in the game SharedCatalog, and several KIT_ identifiers have no exact vault counterpart.
 
 Do not resolve by automatic rename. Require a versioned field-level parity generator and owner-reviewed typed crosswalk. This is a release blocker before map manifest production compilation.
+
+## 11. Greybox generator blockers added by static audit
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]]. Confirmed source defects: Forgotten Valley extraction marker is placed in Underground Shelter instead of Mountain Evac Route; Ashglass extraction marker is placed in Break Room Shelter instead of Shipping Bay; Rookery's shelter fallback is placed at Main Gate rather than First Aid Pavilion; opening-protection volumes do not implement gameplay protection. The current flat geometry/straight route strips are a topology prototype only. These must be corrected and then inspected in Studio before any geometry gate advances.
