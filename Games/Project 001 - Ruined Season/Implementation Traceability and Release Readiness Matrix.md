@@ -813,3 +813,29 @@ The canonical main-branch two-map allowlist finding remains accurate for main, b
 ## MatchPlace composition and canonical state audit — 27 December 2026
 
 The latest source audit confirms that MatchPlaceBootstrap still does not construct or start MatchRuntimeService or the complete gameplay/results/reward/return graph. MatchService remains on the earlier ObjectiveService escape-count model and does not consume SurvivorStateService, CombatService, SurvivorVictoryPolicy or the newer ThreatService. It uses MonsterControllerService/DisasterControllerService instead of the newer consolidated ThreatService path. Survivor disconnects currently decrement active count immediately rather than entering the candidate DisconnectPolicy grace state. Objective manifest types RequiredObjective/OptionalObjective do not match ObjectiveService's accepted runtime types; ObjectiveService parses a separate ServerStorage template ObjectiveDefinitions folder rather than the compiled Manifest.Objectives. TrustedInteractionAdapter remains unconnected and its manifest.Interactions input is still absent. MatchRuntimeService and PlayerProfileSessionService consumers must both subscribe before MatchArrivalService.Start. These are P0 composition/schema/ownership gates; see [[Production/Ruined Season Model and Animation Production/Research Addendum - MatchPlace Composition Event Ordering Canonical State and Service Ownership]] for source paths and required tests.
+
+## Global matchmaking queue and MatchPlace client source audit — 27 December 2026
+
+**Source branch audited:** `enginejank-arch/Afterlife/codex/rs-enforce-five-map-runtime-readiness`.  
+**Evidence type:** static source/directory/project-file inspection. No tests, Studio execution, staging or live multiplayer validation were run in this pass.
+
+| Requirement / system | Current source evidence | Status | Release consequence |
+|---|---|---|---|
+| Queue admission | WaitingRoomServer → MatchmakingQueueAdmissionService → PartyService → MatchmakingQueueRepository. | Partial | Durable queue ticket admission/cancel only. |
+| Queue cohort allocation | Pure MatchmakingPolicy exists; WaitingRoomBootstrap does not construct a worker or invoke the policy. | Missing composition | Public global queue cannot be called end-to-end implemented. |
+| Worker lease/recovery | QueueRepository has lease fencing, reservation, group lock, commit and outbox APIs. | Primitives only | No process owns lease renewals, lock replay, dispatch draining or unlock recovery. |
+| Queue dispatch | Dispatch outbox and claim/ack methods exist; no active worker consumes them. | Missing composition | Queue tickets are not proof of a prepared or transferred match. |
+| Manual lobby start | WaitingRoomServer StartLobby uses LobbyService and MatchCoordinator separately. | Existing separate pathway | Do not use this as an implicit substitute for global queue dispatch. |
+| Role partition | MatchmakingPolicy requires a Controller-eligible solo candidate; QueueRepository preserves eligibility only. | Partial | RoleService must commit exactly one human Threat and 1–11 Survivors. |
+| Party integrity | Party groups are 2–3 and SurvivorOnly; policy packs whole groups. | Source primitives | Needs lock/commit/dispatch integration proof. |
+| Map readiness | Five MapIds exist; all five RuntimeReady=false; PartyService and QueueRepository fail closed. | Blocked by content/readiness | Do not loosen readiness checks to simulate progress. |
+| Queue persistence scale | Repository serializes global state through one DataStore key Q_GLOBAL. | Load-test risk | Measure key throughput, payload size, request budgets and p95/p99 latency; evaluate hybrid transient queue only with migration approval. |
+| MatchPlace admission | MatchArrivalService/MatchBackend verify transfer identity and roster. | Partial | No MatchRuntimeService/gameplay composition is started by MatchPlaceBootstrap. |
+| MatchPlace client source | Lobby default.project maps src/client with ShopController only; match.project maps server services/bootstrap only; no src/shared. | Partial / absent | Match HUD, screen controllers and match remotes remain design-only. |
+| Client remote contract | MatchIntent/MatchSnapshot/MatchNotification/Status protocol remains vault design. | Design-only | Implement versioned audience-safe snapshots, RequestId/OperationId separation and revision/reconnect handling. |
+| Queue integration tests | Policy, admission and repository test suites registered. | Isolated suites only | No worker-to-transfer or live cross-server queue integration evidence. |
+| Client integration tests | No MatchPlace client implementation/test suite. | Missing | Add remote schema/privacy, snapshot race and HUD authority/device parity tests. |
+
+Primary companion: [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]].
+
+**Release verdict:** NOT LAUNCH READY. The new source evidence tightens the missing-composition boundary; it does not promote any readiness gate. No game source code was changed or merged in this vault update.
