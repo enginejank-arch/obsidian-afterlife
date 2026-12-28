@@ -72,3 +72,7 @@ Additional technical research for implementation and Codex:
 - [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]] — R22–R27, camera lifecycle, animation authority, modern audio, cross-modal cues, staged loading and localization.
 
 These are research/acceptance documents. They do not represent Studio execution, merge approval, final assets or production acceptance.
+
+
+- [[Research/2026-12-27 Ruined Season Gameplay-to-Presentation Event Contract Deep Research]] — R28–R34, source audit of ObjectiveChanged/PhaseChanged, RemoteEvent/BindableEvent/MessagingService behavior, domain-event identity, recipient projection, ordered reducer, snapshot recovery and cross-modal trace requirements.
+- [[API Contracts/Match Event and Presentation Delivery - API Contract]] — server-only DomainEvent, per-recipient MatchNotification projection, persistent MatchSnapshot, delivery/recovery rules and initial event producer matrix.
