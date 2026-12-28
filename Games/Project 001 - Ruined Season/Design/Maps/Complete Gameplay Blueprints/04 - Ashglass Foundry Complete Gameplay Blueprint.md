@@ -164,3 +164,14 @@ See [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, 
 ## Optional activities and lore
 
 The complete non-blocking optional task steps, risk/reward, failure behavior and InteractionIds are defined in [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]]. Every optional task remains outside the extraction dependency graph.
+
+
+## 12. Platform research integration — collision authority and network ownership
+
+- Freight clearance, chain hoist and shipping gate are discrete server-owned objective states. Do not use a free physics pile, client-owned parts or Touched as the proof that the route is cleared.
+- Every hard-cover surface must have a server-known collision/cover classification. Decorative mesh, client raycast or a streamed-out prop cannot independently grant cover.
+- Steam vents have a server-owned state and fixed/registered hazard footprint. Their visual/audio event can be transient, but the active boundary and expiry are reliable state.
+- If a freight or gate assembly genuinely requires dynamic physics, document its PhysicsOwnershipPolicy and assign/validate ownership intentionally; profile latency/jitter before use.
+- Test Grounding Blow, Ripper Charge and Forge Lock against authoritative collision proxies in every region; client-local geometry must not change combat/route resolution.
+
+Research authority: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]].
