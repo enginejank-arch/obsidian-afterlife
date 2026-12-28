@@ -192,3 +192,5 @@ Shared handoffs:
 **Status:** detailed design handoffs committed; manifests/compiler migration, greybox geometry, numerical tuning, runtime implementation, Studio tests and asset evidence remain separate gates.
 
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]] — detailed per-map environment kits, landmarks, interactive props, state variants, audio, VFX, HUD assets, performance and provenance requirements.
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]] — full optional objectives, environmental storytelling, risk/reward steps and non-blocking InteractionIds for all five maps.
