@@ -229,3 +229,13 @@ The PR #40 ThreatAbilityCatalog contains 21 IDs but all entries remain DesignOnl
 PR #21 latest-head dependency snapshot: RF_RESTORE_PUBLIC_LIGHTS currently depends on RF_RESTORE_FAIR_POWER in YAML while the generator/validator expect no dependency. AF_RESTORE_SAFETY_LIGHTS now has no dependency in the latest fetched YAML and matches its expected table; older audit notes about an AF dependency are stale for this snapshot. Resolve the remaining Rookery difference from canonical design.
 
 Keep all five maps RuntimeReady=false until the selected integrated branch validates the full manifest, server templates, controller modes, objective/interaction crosswalk, ability implementations, asset profiles and runtime behavior.
+
+
+## Threat ability and environment-controller experience gates
+
+Read [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]].
+
+- There are 21 manifest AbilityIds, but current source effect catalogs/aliases do not yet provide a complete approved one-to-one/action crosswalk. Do not map by similar strings or invent a missing ability effect. Create a versioned approved AbilityCatalog with explicit action/effect key, timing, phases, allowed regions, cost/budget, counterplay and cleanup; fail compilation when any ability is unresolved.
+- The current greybox generator emits ability IDs only. The runtime controllers require full effect-backed definitions; generated prototypes must remain non-runnable until these are approved.
+- EnvironmentalController's player presentation remains unresolved. MapLoader does not physically place the controller player; ControllerAnchor is validated/stored but not operationally consumed in the inspected controller module; the client only creates a fixed panel. Require an owner-approved staging/camera/presentation policy before declaring Tempest/Wildfire complete.
+- ObjectiveInteractionAdapter must check server-side ProximityPrompt.Enabled in the callback (or explicitly prove it is always enabled and domain-gated), independently verify marker/map identity, use server-side attempt rate limiting and require anchored/server-owned interaction markers.
