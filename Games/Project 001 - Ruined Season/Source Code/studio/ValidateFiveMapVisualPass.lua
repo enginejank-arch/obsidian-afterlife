@@ -1,5 +1,5 @@
 --!strict
--- RUIN SEASON | Agent 06 visual and landmark prototype safety validator
+-- RUINED SEASON | Agent 06 visual and landmark prototype safety validator
 -- Run manually from Roblox Studio Command Bar after both prototype builders.
 -- Read-only: never edits, repairs, deletes, or promotes instances.
 -- A pass proves prototype isolation only, not art quality, performance, traversal or readiness.
