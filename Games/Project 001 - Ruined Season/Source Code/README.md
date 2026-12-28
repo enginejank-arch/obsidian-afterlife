@@ -88,5 +88,6 @@ This is only the first source foundation increment. It does not create map geome
 Canonical implementation and evidence record:
 - [[Games/Project 001 - Ruined Season/Source Code/Design/Operations/PerformanceBaseline]] — source findings, diagnostic usage, proposed budgets, stress protocol and owner handoffs.
 - [[Research/2026-12-28 Agent 8 Roblox Performance Research Crosswalk]] — current Roblox Creator Hub research reconciled against OD-069 queue architecture and canonical source limitations.
+- [Canonical performance PR #146](https://github.com/enginejank-arch/obsidian-afterlife/pull/146) — draft implementation review.
 
 This increment adds disabled-by-default diagnostics, objective dependency/ledger indexing, public-lobby discovery indexing, persistence/transfer/matchmaking timings, cursor-based durable transfer FIFO queues and six mapped Studio tests. These tests are authored but remain unexecuted until a Studio/CI runner loads `test.project.json`. The full MatchPlace composition, five loadable maps, production client layer and live measurements remain open; no runtime or release claim is made.
