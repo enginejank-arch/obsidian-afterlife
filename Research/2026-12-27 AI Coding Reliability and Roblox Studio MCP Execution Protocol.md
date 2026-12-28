@@ -5,6 +5,8 @@
 **Status:** Research-backed Codex operating protocol; application to the live Studio place not yet executed  
 **Authority:** Supports the [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]] and [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]]. It does not supersede owner decisions, source contracts or release gates.
 
+**Paste-ready Codex start directive:** [[Production/Ruined Season Shop Catalog Expansion/Codex Start Prompt - Roblox Studio MCP Copy Economy and Exchange]].
+
 ## 1. Executive conclusion
 
 AI coding agents can produce useful repository changes, but long, stateful, cross-system tasks fail at the boundaries between planning, tool execution, shared state, persistence, visual runtime behavior and verification. A prompt that describes the desired feature is not an adequate implementation contract.
