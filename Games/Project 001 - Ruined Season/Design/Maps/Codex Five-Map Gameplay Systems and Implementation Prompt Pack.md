@@ -771,3 +771,7 @@ Required implementation:
 7. version all changes and keep RuntimeReady=false until owner-approved.
 
 See also [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]].
+
+# 18. Greybox generator audit — mandatory correction before first Studio review
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]]. The current prototype generator has confirmed extraction placement errors in Forgotten Valley and Ashglass Foundry, a Rookery shelter marker fallback in the wrong region, and opening-protection markers explicitly marked `GameplayProtectionImplemented=false`. It builds a flat 470×360 ground plane, 78×68 region tiles and straight 18-stud route strips; this is not production topology. Before the first meaningful map review, change extraction placement to an explicit `extractionRegionId` that matches the final objective region; use explicit `shelterRegionIds` instead of string matching; do not represent protection markers as functioning protection; and keep objective prompts disabled until the trusted interaction runtime exists. The script writes prototypes to Workspace, not production ServerStorage templates.
