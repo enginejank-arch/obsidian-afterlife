@@ -66,7 +66,7 @@
 
 ## Owner decision status update — 27 December 2026
 
-OD-060, OD-061 and OD-062 are approved and migrated into the canonical project authority. Current owner register status is **0 Pending / 68 Approved / 0 Rejected**.
+OD-060, OD-061 and OD-062 were approved and migrated in this earlier snapshot, when the register showed **0 Pending / 68 Approved / 0 Rejected**. Later decisions OD-070 and OD-071 bring the current count to 70 approved.
 
 - OD-060: two-player start (one Survivor + one human-controlled map Threat Controller) on every map, with scaling to larger populations. Exact maximum, role ratio, additional human-controller support and scaling rules remain open parameters; AI takeover and multi-threat play are not implied.
 - OD-061: [[Art/Ruined Season Art Direction Bible]] is the adapted governing art authority; historical AFTERLIFE source retained for provenance.
