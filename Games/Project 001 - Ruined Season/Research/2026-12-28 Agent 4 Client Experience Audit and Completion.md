@@ -139,3 +139,8 @@ After restoring the six omitted PR #62 tests and adding partial-domain/terminal-
 Imported the current Agent 2 `src/client/ThreatController.client.lua` source byte-for-byte (source SHA `c1b6c11c53b75e7b764385e3eda526f29ac1e0ce`) and added an explicit `RuinSeasonThreatController` mapping in `match.project.json` under MatchPlace StarterPlayerScripts. The current MonsterControllerService and DisasterControllerService snapshot handlers gate the invoking Player, match context, ThreatUserId and RoleService:IsThreat before returning Threat-only ability snapshots; those services provision their top-level ReplicatedStorage remotes.
 
 This closes the Rojo source-mapping omission on Agent 4 PR #71, not runtime composition verification. Agent 1's PR #69 branch still needs to port the script and mapping. The Survivor domain bridge/provider publisher API mismatch and lack of bridge composition in MatchPlaceBootstrap remain open.
+
+
+## Threat HUD static validation — 2026-12-28
+
+After importing Agent 2's ThreatController and adding its MatchPlace Rojo mapping, GitHub Actions run [#84](https://github.com/enginejank-arch/Afterlife/actions/runs/52270791185) passed: all three Rojo projects built, 107 Luau source/test files compiled, and 35 registered test paths validated. This verifies source inclusion and static build only; Threat role flow and remotes have not been exercised in Studio or multiplayer.
