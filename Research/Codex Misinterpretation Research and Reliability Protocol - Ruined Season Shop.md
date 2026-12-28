@@ -559,3 +559,28 @@ See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest C
 **Symptom:** Other clients see a frozen Threat, track counts grow, or old rig connections affect respawns.  
 **Control:** Server-create and replicate Animator; load/start non-player rig tracks on server; cache/reuse tracks; load after Workspace parenting; clean up by rig generation. Markers remain presentation-only.  
 **Proof:** Two-client NPC replication, repeated state update, marker omission/duplication and rig lifecycle tests.
+
+
+### F46 — Similar ability names are treated as implemented effects
+**Cause:** Codex assumes every manifest AbilityId maps to a similarly named effect key, even where only an archetype effect exists or an ability concept has no matching implementation.
+**Symptom:** A controller definition is created with the wrong EffectDefinitionId, or a service rejects initialization because the effect key is not in the map's catalog.
+**Control:** Approved versioned AbilityCatalog with explicit AbilityId -> action kind / EffectDefinitionId mapping, timing, phase, region, cost/budget, counterplay and cleanup. No string-prefix guessing. Fail compilation for unresolved/ambiguous abilities.
+**Proof:** All 21 map ability IDs have a unique approved action record and resolve to a real implementation or explicitly typed intel action.
+
+### F47 — EnvironmentController role is considered complete because the panel appears
+**Cause:** Codex treats ControllerAnchor validation and a fixed HUD panel as sufficient controller experience.
+**Symptom:** Threat player has no defined spawn/staging, camera, world awareness, character visibility or result transition; ControllerAnchor is required/stored but not operationally consumed.
+**Control:** Owner-approved remote strategy console, map-overview operator or in-world command-station policy. Implement matching spawn/staging, camera, UI, streaming, role, rejoin and cleanup contracts.
+**Proof:** Tempest/Wildfire controller player has a deliberate, accessible and testable experience; no physical monster Threat is created.
+
+### F48 — Server-disabled ProximityPrompt is trusted to suppress the callback
+**Cause:** Codex assumes ProximityPrompt.Enabled=false blocks exploit-triggered server events.
+**Symptom:** Callback can be triggered despite server-disabled prompt state; any missing independent domain gate may permit progress.
+**Control:** In the server Triggered callback, verify server prompt.Enabled, exact marker/map ownership, player role/state/phase, server distance/LOS and rate limit before domain mutation. If prompt is intentionally always enabled, document and prove the independent domain gate.
+**Proof:** Trigger a disabled prompt event from a client; it must never advance objectives or consume items.
+
+### F49 — Fixed interaction marker is allowed to become client-owned/movable
+**Cause:** Codex checks player-to-marker range but does not ensure the target marker cannot be moved by client network ownership.
+**Symptom:** An unanchored prompt parent can be moved next to the player and satisfy range checks.
+**Control:** Anchor fixed objective/extraction markers in production templates or apply explicit server network ownership and independent movement validation. Validate this in compiler/template validator.
+**Proof:** Client cannot move a critical interaction marker to the character; distance checks reject all unauthorized movement.
