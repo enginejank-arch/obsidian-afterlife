@@ -59,3 +59,6 @@ Exact numeric color/PBR values, texture sizes, shader settings, LODs, per-asset 
 - [[Art/AFTERLIFE Wave B Supporting Model Design Sheets]] → [[Art/Ruined Season Wave B Supporting Model Design Sheets]]
 
 The mixed-scope [[Art/AFTERLIFE Shared Material Surface and Damage-State Library]] is retained at its existing path as a migration/provenance index to the two canonical split records. OD-062 classification is complete; do not add new mixed-scope standards there.
+
+## Threat and disaster visual bibles
+- [[Art/Threat Bibles/README - Ruined Season Threat Art Bible Index]] — central index for all five V1 Threat design and art bibles.
