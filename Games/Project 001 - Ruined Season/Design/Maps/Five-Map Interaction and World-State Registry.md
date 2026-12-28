@@ -188,7 +188,6 @@ The following InteractionIds extend the optional ObjectiveIds. They are non-bloc
 | `FV_INT_RESCUE_COORDINATION_SIGNAL` | Forgotten Valley / `FV_RESCUE_SURVIVORS` | Broadcast optional shelter coordination |
 | `FV_INT_BEACON_DIAGNOSE` | Forgotten Valley / `FV_RESTORE_BEACONS` | Inspect an optional high-ground beacon |
 | `FV_INT_BEACON_REPAIR` | Forgotten Valley / `FV_RESTORE_BEACONS` | Restore beacon state |
-| `RF_INT_INCIDENT_LEDGER` | Rookery Fairgrounds / `RF_RECOVER_INCIDENT_LEDGER` | Recover the operator ledger |
 | `RF_INT_PUBLIC_LIGHT_PANEL` | Rookery Fairgrounds / `RF_RESTORE_PUBLIC_LIGHTS` | Restore one public-light branch |
 | `AF_INT_SAFETY_LIGHT_PANEL` | Ashglass Foundry / `AF_RESTORE_SAFETY_LIGHTS` | Restore selected safety lamps |
 | `AF_INT_SHIFT_RECORDS` | Ashglass Foundry / `AF_RECOVER_SHIFT_RECORDS` | Recover one shift record |
