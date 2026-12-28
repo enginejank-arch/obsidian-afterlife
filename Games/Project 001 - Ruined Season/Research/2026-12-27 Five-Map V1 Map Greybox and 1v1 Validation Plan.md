@@ -337,3 +337,35 @@ Before the first batch of map models, UI, animations, audio, cosmetics or VFX is
 - [ ] No production upload/permission/publish is used as an exploratory test.
 
 Operational reference: [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]] and [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]].
+
+## Studio AI generation and AssetService publish regression gate
+
+Add to map/model/animation QA before any generated item can enter runtime integration.
+
+### Model generation
+- [ ] Capture prompt, tool/version, selected bounding Part and dimensions, requested triangle setting, segmentation plan, preview decision and generated output revision.
+- [ ] Generated model is reviewed in the correct map region and at intended player camera distances.
+- [ ] If the 10,000 default triangle setting is used, record it as generation metadata only; final mesh triangle count, mesh import, collision, LOD and device budget are separately checked.
+- [ ] Generated segmentation (up to eight parts) does not change critical collision, route access, hitbox, shelter placement or objective interaction.
+- [ ] Procedural generator source/attributes and GeneratedFolder output are separately versioned; generated output is not mistaken for an immutable final asset.
+- [ ] Rejected previews and unused generation outputs are not inserted into the map or production package.
+- [ ] Procedural model generation quota is measured over the rolling 24-hour window, not reset at midnight.
+
+### AssetService publication
+- [ ] Publish operation ID and source hash are recorded.
+- [ ] AssetCreateUpdate capability and Studio MCP asset:write permission are verified.
+- [ ] Root Content URI and every nested dependency are recorded separately.
+- [ ] Studio Output is checked for skipped derived-data warnings and structured errors.
+- [ ] Failed nested upload with prior child assets remaining is reconciled before any retry.
+- [ ] UploadFailed Retryable=false and uncertain status outcomes do not trigger automatic retry.
+- [ ] Source DataModel references are separately updated to approved pinned Content URIs after publish.
+- [ ] Root model and dependencies load in the development universe, and all permissions are complete.
+
+### Animation generation
+- [ ] Target rig is confirmed standard R15 before use; Advanced R15/custom/non-humanoid targets are blocked from direct generation.
+- [ ] The clip is <=10 seconds and previewed/refined; knee/elbow deformation, foot slide, loop/stop and interruption are reviewed.
+- [ ] Save to Roblox yields a real asset ID; local preview is not registered.
+- [ ] Warden/Bellman/Breaker and Survivor replication tests pass on actual rig.
+- [ ] Tempest/Wildfire remain environment presentation and are not mapped to generated R15 animations.
+
+Detailed tool and error behavior: [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12.
