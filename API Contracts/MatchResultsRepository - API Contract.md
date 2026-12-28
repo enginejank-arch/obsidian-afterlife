@@ -328,3 +328,10 @@ The MatchPlace and WaitingRoom bootstraps still do not construct the complete cr
 Project source branch `enginejank-arch/Afterlife/codex/rs-results-reward-integration` now verifies at commit `be5e4ccbd9eeabc8089ae8346e67793c44cd9aac`; draft PR #19 head tracks this commit. The destination arrival test double now explicitly satisfies the service's idempotent continuity-policy requirement. The return coordinator test double explicitly declares its destination policy deterministic, matching the fail-closed constructor contract.
 
 The branch still registers 77 deterministic service-double cases across nine scripts. Twenty-two cases in this tranche are authored/registered but not executed. No runtime or live Roblox verification is implied.
+
+
+## MatchPlace runtime composition cross-check — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+PR #18 is a draft repository stack and PR #19/result-return ports are separate draft work; none is composed into PR #14's five-map MatchPlace bootstrap. Keep the readiness gate closed until one integrated branch constructs the same MatchResultsRepository instance for MatchResultsService, RewardService and ReturnToHubCoordinator, commits immutable result/plan/ledgers, and verifies profile-load, offline-grant, return-arrival and shutdown recovery. Preserve OD-013–017 single aggregate ownership; do not add a second authoritative reward outbox.
