@@ -2,47 +2,71 @@
 
 **Prepared:** 2026-12-28  
 **Workstream:** Agent 8 — Performance and Live Operations  
-**Source authority:** This file and the canonical modules under `Games/Project 001 - Ruined Season/Source Code/`  
-**Evidence state:** Static source review + authored stress tests + opt-in instrumentation. No Studio measurements are claimed.
+**Canonical source:** This vault's `Games/Project 001 - Ruined Season/Source Code/` tree  
+**Evidence state:** Static branch review, opt-in instrumentation and authored Studio stress tests. No runtime performance target is claimed as met.
 
 ## 1. Executive status
 
-The current canonical source is not yet suitable for an end-to-end production performance certification. The MatchPlace bootstrap still does not compose the full gameplay graph; only two map IDs are accepted by MapLoader; the five-map asset set is not present in this source package; and the production client runtime is absent from the mapped source tree.
+This branch adds disabled-by-default diagnostics, removes repeated full-graph and ledger scans from ObjectiveService, indexes public lobby discovery, instruments persistence/transfer/matchmaking hot paths, replaces the durable match-record FIFO's O(n) front-removal with head/tail cursors, and repairs the standalone QA Rojo mapping.
 
-This increment adds disabled-by-default runtime diagnostics, removes repeated scans from ObjectiveService, changes public lobby discovery to an indexed set, and adds map, remote, persistence, transfer-repository, matchmaking-worker and shutdown instrumentation. The test Rojo project was repaired to include the tests that exist.
+The wider project remains a multi-branch integration. The canonical Source Code tree reviewed here is not yet the complete gameplay runtime:
+- the canonical WaitingRoom and MatchPlace bootstraps do not yet compose the full matchmaking/MatchPlace integration now being developed on Agent 1's draft branch;
+- the canonical MapLoader still accepts only ForgottenValley and HollowForest;
+- Agent 3's five-map branch contains source manifests, content compilers and Studio greybox tooling, but its own validation report says no physical production map packages or ServerStorage templates are verified and all maps remain RuntimeReady=false;
+- Agent 4's client implementation is in a separate draft branch and is presentation-first; client device/runtime measurements are not available;
+- Agent 5's expanded test mapping is in a separate QA branch. This Agent 8 branch maps six local regression/stress tests but has not executed them in Studio;
+- Agent 7's per-UserId serialized, token-fenced persistence implementation is in a separate draft branch and is not yet the canonical Source Code copy.
 
-**No measured server frame time, client FPS, heap, map clone duration, network throughput, DataStore latency, budget headroom, or concurrency pass is available.** The new Studio tests are authored but not executed in this work environment.
+**No measured server frame time, client FPS, memory, map clone duration, network throughput, DataStore latency, budget headroom or live player concurrency result is available.**
 
-## 2. Scope and canonical source facts
+## 2. Scope and repository truth
 
-- The canonical implementation lives under this folder in the vault. The historical `enginejank-arch/Afterlife` repository is a derived export and must not override these files.
-- `default.project.json` and `match.project.json` map server source only; neither maps the `tests/` folder.
-- `test.project.json` now maps the service folder and four current server test scripts:
-  - `MatchmakingQueueServiceTest.server.lua`
-  - `PerformanceDiagnosticsTest.server.lua`
-  - `ObjectiveServicePerformanceTest.server.lua`
-  - `LobbyServicePublicIndexTest.server.lua`
-- The server runtime source contains no active `RunService.Heartbeat` loop. Heartbeat loops found in the audio prototype folder are not part of the current Rojo runtime mappings.
-- The production source package has no mapped `src/client` runtime; UI rendering, particles, animations, camera work, audio presentation and device-tier costs cannot be profiled from this server source.
-- `MapLoader.lua` accepts only `ForgottenValley` and `HollowForest`. It requires server-authored templates containing SurvivorSpawns, ThreatSpawn, ObjectiveDefinitions, ResourceSpawns and ShelterZones. The approved five-map roster and actual production assets are not currently represented as loadable content here.
-- `MatchPlaceBootstrap.server.lua` still constructs transfer admission, player profiles and monetization primitives but does not construct/start the full MatchRuntimeService/MatchService/role/map/objective/reward graph.
-- `MatchmakingQueueService.lua` is authored and tested with fake dependencies, but is not started by either place bootstrap. It uses MessagingService only as a wake-up/coordination transport; its injected durable QueueRepository and composite dispatch dependencies are not wired into the production bootstrap. Do not start it or treat it as live matchmaking.
-- No `MemoryStoreService` use was found in the active mapped source. Do not introduce a second authoritative queue store or replace the approved durable `Q_GLOBAL` contract with an ephemeral store.
+The canonical source folder is the authority; the historic `enginejank-arch/Afterlife` repository is a derived export target, not the source to author first.
 
-## 3. Implemented changes
+### Current canonical Source Code branch
 
-### 3.1 Bounded diagnostics
+- `default.project.json` and `match.project.json` map server code, not `tests/`.
+- `test.project.json` is now a separate test project that maps `src/server/Services` and six server test scripts.
+- Active canonical server code contains no `RunService.Heartbeat` loop. Older audio prototype Heartbeat loops are not part of the active mapped runtime.
+- No current canonical production `src/client` tree is mapped in the reviewed Source Code baseline.
+- Canonical `MapLoader.lua` supports ForgottenValley and HollowForest only. It expects server-authored map templates with survivor spawns, a controller spawn, objective definitions, resource spawns and shelter zones.
+- Canonical `MatchPlaceBootstrap` has not yet composed the complete gameplay factory/runtime graph.
 
-Added `src/server/Services/PerformanceDiagnostics.lua`.
+### Current Agent 1 integration branch (derived repository draft PR #69)
 
-- Disabled by default.
-- While disabled, `Measure` directly calls its callback without clocks, sample allocation or MicroProfiler calls.
-- When enabled, measures elapsed `os.clock()` time, captures MicroProfiler labels, preserves multiple return values, and rethrows callback errors.
-- Maintains a 120-sample ring per label, with count, cumulative average, retained-window p50/p95, max and last duration.
-- Supports counters and a snapshot of the current modern DataStore request budgets.
-- Does not expose diagnostics through a client remote or mutate authoritative game state.
+The newer Agent 1 draft contains a full MatchPlace startup/runtime factory and a ShutdownCoordinator. Its WaitingRoom bootstrap constructs PartyService, MatchmakingQueueRepository and MatchmakingQueueAdmissionService, but explicitly injects `DispatchConsumerReady = false` because the validated cross-lobby composite dispatch consumer is not ready. This is fail-closed behaviour: queue admission is not yet a functioning end-to-end matchmaking-to-transfer system, and the worker must not be described as live or enabled. The separate worker implementation has a two-second default poll and a bounded 24-operation cycle; measure read/write work and poll pressure before enabling it.
 
-For a controlled Studio server session, enable it from the server command bar after the matching Rojo project is loaded:
+### Current Agent 3 map integration branch (derived repository draft PR #79)
+
+Five map manifests and source tooling exist, but Agent 3's validation report says:
+- no committed production Roblox model packages or imported physical assets are available;
+- greybox generator output is provisional and not production content;
+- no physical `ServerStorage/AfterlifeMaps` templates are verified;
+- no map is RuntimeReady;
+- Studio generator, physical traversal/collision, streaming and multiplayer validation have not been executed.
+
+Do not treat a manifest, greybox script or five-map ability orchestration test as proof that five physical maps load and play.
+
+### Current Agent 4 client branch
+
+The client controller is primarily event/property-driven. A one-second ThreatController refresh loop is present; measure its work and verify it is local reconciliation rather than repeated full snapshot/remote requests. Most HUD rows are rebuilt from server-published domain updates. There is no captured mobile/PC frame profile.
+
+### Current Agent 7 persistence branch
+
+The Agent 7 draft adds per-UserId FIFO mutation queues, a unique LeaseToken per acquisition, lease-token fencing in every owned mutation, and bounded retry with randomized delay. This is the correct direction for write ordering and stale-owner prevention. It is not yet the canonical Source Code copy in this branch. Its queue currently removes the first waiter with `table.remove(queue.Waiters, 1)`; a head/tail cursor would avoid O(n) array shifting when queues become long. Its shutdown loop still walks loaded players sequentially before waiting for queues; ensure a single shutdown deadline is passed through every release, and parallelize only across different UserIds after the per-key FIFO owner is established.
+
+## 3. Implemented code changes in this branch
+
+### 3.1 Diagnostics
+
+Added `src/server/Services/PerformanceDiagnostics.lua`:
+- disabled by default; while disabled, Measure directly invokes the callback without clocks, ring-buffer writes or MicroProfiler calls;
+- when enabled, captures monotonic elapsed time, named profiler scopes, callback errors and multiple return values;
+- keeps the most recent 120 duration samples per label, and reports count, average, retained-window p50/p95, max and last duration;
+- exposes counters and a live DataStore request-budget snapshot using modern Standard*/Ordered* request types;
+- does not expose a client remote or modify gameplay state.
+
+Enable only during a controlled server/Studio capture:
 
 ```lua
 local services = game:GetService("ServerScriptService"):WaitForChild("RuinedSeasonServices")
@@ -51,136 +75,132 @@ diagnostics.Reset()
 diagnostics.Enabled = true
 ```
 
-Read measured code spans and the live DataStore budget:
+Inspect collected measurements and live request budgets:
 
 ```lua
 local DataStoreService = game:GetService("DataStoreService")
-for label, metric in pairs(diagnostics.GetSnapshot().Metrics) do
-    print(label, "n=", metric.Count, "p50=", metric.P50Ms, "p95=", metric.P95Ms, "max=", metric.MaxMs)
+local snapshot = diagnostics.GetSnapshot()
+for label, metric in pairs(snapshot.Metrics) do
+    print(label, metric.Count, metric.P50Ms, metric.P95Ms, metric.MaxMs)
 end
-for requestType, budget in pairs(diagnostics.GetDataStoreBudgetSnapshot(DataStoreService).Budgets) do
+local budgets = diagnostics.GetDataStoreBudgetSnapshot(DataStoreService)
+for requestType, budget in pairs(budgets.Budgets) do
     print(requestType, budget)
 end
 ```
 
-Disable and reset after a controlled capture. The sample ring is a debugging aid, not a durable telemetry pipeline, dashboard or production alerting system.
+Disable and reset after the controlled run. This is an in-process diagnostic surface, not a production dashboard, persistent telemetry pipeline or alerting system.
 
 ### 3.2 Objective graph and interaction ledger
 
-`ObjectiveService` previously rescanned every objective and each dependency list when an objective completed. It also recounted processed interaction IDs and contributors for accepted progress updates.
+The prior ObjectiveService completion path rescanned all objective nodes and dependency lists on each completion. It also recounted a player's processed interaction IDs and the objective contributor set during updates.
 
-It now builds reverse dependency adjacency lists during initialization and tracks remaining dependency counts. Completing a node visits only direct dependents of that node. The progress path stores incremental per-user interaction counts and objective contributor counts.
+The updated service:
+- builds reverse dependency adjacency during graph initialization;
+- tracks each objective's remaining dependency count;
+- visits only the completed node's direct dependents;
+- tracks per-player processed interaction counts and objective contributor counts incrementally.
 
-The following remain unchanged: player Instance and connected-player validation, roster eligibility, server-owned role authorization, objective state gates, stable interaction identity, duplicate rejection, the existing 256-interaction per-player limit, the 1,024-interaction per-objective limit, completion timestamps and ObjectiveChanged events.
+It retains player/roster/role/state checks, duplicate operation rejection, the current 256-interaction per-player and 1,024-interaction per-objective limits, objective events, and timestamps. The complexity improvement is structural: dependent unlock work is proportional to the completed node's out-degree, and ledger/contributor counts are O(1) rather than repeated table scans. Snapshot copying/sorting and initialization validation remain.
 
 ### 3.3 Public lobby browse index
 
-`LobbyService` now maintains `_publicLobbyIds`, synchronously reconciled in the central `_publish` path after each published lobby mutation. Only `Open` + `Public` lobbies are indexed.
+LobbyService now maintains `_publicLobbyIds`, updated synchronously in its central publish path. Only Open + Public lobby IDs are indexed.
 
-`GetPublicSnapshots` now enumerates that index instead of scanning every historical lobby record, then copies and sorts the public snapshots as before. It checks each indexed ID against the authoritative lobby object and removes a stale index entry defensively.
+Public discovery now enumerates that index, verifies each entry against the authoritative lobby object, removes stale index IDs defensively, and sorts the resulting snapshots as before. Browse work therefore scales with current indexed public lobbies rather than every retained private/closed lobby record.
 
-This improves browse work from O(all retained local lobby records) to O(current public index entries) plus result sorting. It deliberately does **not** delete closed lobby records, member references or completed-transfer idempotency records. Their safe retention horizon is an Agent 1 transfer/lifecycle decision and must not be guessed here.
-
-Regression coverage is in `LobbyServicePublicIndexTest.server.lua`.
+This does **not** delete terminal lobby records, Player references or completed-transfer idempotency tombstones. Their retention and replay horizon remain an Agent 1 lifecycle/transfer decision; pruning those records without recovery evidence would be unsafe.
 
 ### 3.4 Map, remote, persistence, transfer and queue instrumentation
 
-- `MapLoader`: clone, strip server-only folders, Workspace publish and DestroyMap durations; server-only folder names are hoisted to a module-level frozen list, avoiding per-load list allocation.
-- `WaitingRoomServer`: notification fan-out duration and recipient count. It retains the same reliable RemoteEvent, payload, order and recipients.
-- `PlayerDataService`: UpdateAsync duration per attempt, success/failure/retry counters, session renewal outcomes and shutdown release count/failures. It retains existing ordered retry attempts and sequential release; no lease, schema, idempotency or recovery semantics changed.
-- `RoleHistoryStore`: GetAsync/UpdateAsync/RemoveAsync timing plus candidate and retry/failure counters. Candidate reads remain serial and compare-and-commit logic remains unchanged.
-- `MatchRecordRepository`: GetAsync/UpdateAsync timing and success/failure counters, plus local per-LobbyId key queue waiting. Its FIFO and DataStore UpdateAsync cross-server atomic boundary are preserved.
-- `MatchmakingQueueService`: worker pass and lease acquisition counters, stage-level timings, observed queued/forming/lock/ready/dispatch work, message receive/publish outcomes. It is still not started by either place bootstrap.
+- `MapLoader`: clone, server-only folder strip, Workspace publish and map destroy spans; server-only folder names hoisted to a module-level frozen list.
+- `WaitingRoomServer`: member notification fan-out span and recipient count; same reliable RemoteEvent payload and recipients.
+- `PlayerDataService`: per-attempt UpdateAsync latency and success/failure/retry counters, session renewal outcomes, sequential shutdown profile-release count/failure and total release duration. Retry and lease semantics are unchanged.
+- `RoleHistoryStore`: GetAsync/UpdateAsync/RemoveAsync durations and candidate/read-attempt/failure counters. Candidate history reads remain serial; compare-and-commit order unchanged.
+- `MatchRecordRepository`: DataStore read/write timing and outcomes, same-LobbyId queue wait/depth observations.
+- `MatchmakingQueueService`: worker pass and lease counters, stage timing, observed queued/forming/lock/ready/dispatch counts, message receive/publish outcomes. The service is not constructed or started by the canonical bootstrap.
 
-Both place bootstrap cleanup functions now expose total cleanup duration when diagnostics are enabled; cleanup ordering and service ownership remain unchanged.
+### 3.5 Durable transfer FIFO
 
-## 4. Static bottleneck register
+The canonical MatchRecordRepository originally dequeued a FIFO waiter with `table.remove(queue.Waiters, 1)`, shifting every remaining waiter. It now keeps head/tail cursors, clears released slots, and transfers ownership to the next waiter without shifting the queue. Each LobbyId still has its own FIFO and the DataStore UpdateAsync remains the cross-server atomic boundary.
 
-| Priority | System | Static finding | Action / owner |
+A 48-operation regression harness checks no same-key concurrent overlap, progress across two independent LobbyIds and queue cleanup. It is authored but not Studio-executed.
+
+### 3.6 Test project
+
+`test.project.json` now maps the following six current tests:
+1. `MatchmakingQueueServiceTest.server.lua`
+2. `PerformanceDiagnosticsTest.server.lua`
+3. `ObjectiveServicePerformanceTest.server.lua`
+4. `LobbyServicePublicIndexTest.server.lua`
+5. `MatchmakingQueueDiagnosticsTest.server.lua`
+6. `MatchRecordRepositoryQueueTest.server.lua`
+
+A source-tree cross-check confirms all six paths exist and there are no missing/unlisted current `*.server.lua` tests within the mapped test folder. This is a mapping check, not a test execution result. The separate Agent 5 branch has a much larger test map; merge/reconciliation is required before release.
+
+## 4. Static performance and operational findings
+
+| Priority | System | Finding | Owner / action |
 |---|---|---|---|
-| P0 | MatchPlace runtime | Full gameplay dependency graph is not constructed or started by MatchPlaceBootstrap. | Agent 1 must complete composition before match-scale profiling. |
-| P0 | Maps | MapLoader accepts two maps; approved five-map content and server assets are not present as loadable templates. | Agent 3 must author/version templates and report per-map instance/physics/effect budgets. |
-| P0 | Shutdown | PlayerDataService and PlayerProfileSessionService release players sequentially. A PlayerDataService UpdateAsync may wait 1s + 2s across retries before request latency. Twelve sequential releases can consume 36s of wait alone. | Agent 7 must design a deadline-bounded drain and per-user FIFO. Do not parallelize writes for the same profile or discard unresolved durable work. |
-| P1 | Lobby browse | Historical lobby records are retained; the old public listing scanned all records. | Optimized with a public/open index; historical records remain untouched for transfer/diagnostic safety. |
-| P1 | Lobby notification | One full lobby snapshot is sent to every online member on each published mutation. | Instrument only; Agent 1/4 own any future revisioned delta protocol. Preserve reliable state/resync semantics. |
-| P1 | Profile renewal | One task per loaded profile renews at a fixed one-third lease cadence; synchronized joins can create renewal bursts. | Agent 7 to assess stagger/jitter only within the approved lease/fencing contract. |
-| P1 | Role history | Candidate history reads are sequential, up to three attempts each; at the provisional 12-candidate source envelope, up to 36 serial reads can occur. | Instrumented. Do not introduce unbounded concurrency; Agent 1/7 to profile budgets and agree bounded scheduling. |
-| P1 | Transfer repository | Same-LobbyId requests serialize through BindableEvent waiters. | Instrumented; preserve FIFO and durable UpdateAsync semantics. |
-| P1 | Lobby memory | Closed lobby objects, Member Player references and transfer tombstones are retained. | Agent 1 must decide a bounded retention horizon tied to recovery/idempotency before pruning. |
-| P1 | Coordinator memory | Prepared match records and snapshots survive successful transfer until service destruction. | Agent 1 must clean only terminal state after durable completion and watcher exit. |
-| P1 | Escape cleanup | The canonical source contains no EscapeCoordinator in the mapped service inventory; the matching runtime lifecycle is not composed. | Agent 1 owns composition and cleanup once that module is approved/added. |
-| P2 | Client | No production client source is mapped. | Agent 4 supplies client-side frame, UI, effect and input measurements. |
-| P2 | Matchmaking | Queue worker code is not started by the bootstraps; its durable repository/dispatch dependencies are not composed. | Agent 1 completes integration before queue-scale testing. MessagingService remains a best-effort hint, not durable authority. |
+| P0 | Full match lifecycle | MatchPlace composition is only in the newer Agent 1 draft; not yet merged into canonical source. | Agent 1: integrate the complete factory and startup readiness gates before full-match profiling. |
+| P0 | Five maps | Five manifests/source contracts are in Agent 3's draft; physical production assets/templates are unverified; every map remains RuntimeReady=false. | Agent 3: complete physical authoring, asset/physics budgets and Studio validation; keep matchmaking readiness fail-closed. |
+| P0 | Shutdown | Agent 1's draft has one ShutdownCoordinator and a provisional 25-second budget under Roblox's documented 30-second BindToClose limit. Agent 7's profile release remains sequential across users in its branch, though each user's operations are FIFO. | Agents 1/7: use one passed deadline; preserve per-key FIFO and token fencing; parallelize only independent UserIds if proven safe. Never claim shutdown passes until fault-injection evidence exists. |
+| P1 | Objective dependency propagation | Whole-graph repeated scans in canonical ObjectiveService. | Optimized here using reverse adjacency and remaining prerequisite counts. |
+| P1 | Objective interaction ledger | Repeated recounting of processed interactions and contributors. | Optimized here using incremental counters, validation and caps retained. |
+| P1 | Lobby discovery | Historical registry-wide scan of all lobby objects. | Optimized here with a synchronous Open/Public ID index; no terminal records deleted. |
+| P1 | Lobby memory retention | Closed lobbies, member Player references and completion idempotency keys remain in memory. | Agent 1 to define bounded retention only after recovery horizon and tombstone semantics are documented. |
+| P1 | MatchRecordRepository queue | FIFO front-removal caused O(n) shifts. | Optimized here with cursor-based queue; contention test authored. |
+| P1 | Profile serialization | Agent 7's draft has a per-user FIFO and LeaseToken fencing; waiter front-removal is still O(n). | Agent 7 to consider cursor queue and measured renewal staggering. |
+| P1 | Queue worker | Agent 1's draft worker polls every 2 seconds and defaults to up to 24 append/allocation operations per cycle; each operation can reread the single durable queue ledger. | Agent 1: capture reads/writes per cycle, cycle latency and live read/write budget before enabling. Admission remains fail-closed because dispatch consumer readiness is false. |
+| P1 | Threat self snapshot | Agent 2's ThreatAbilityRuntime snapshot scans all match cooldowns and reservations for each player projection, then sorts that player's pending operations. | Agent 2: consider per-user cooldown/reservation indexes if profiling shows this projection is material. |
+| P1 | Hazard resume | Agent 2's MapHazardService refreshes affected regions during effect resume/clear. Multiple active effects sharing a region could trigger repeated sort/aggregation work. | Agent 2: batch region refresh once per affected RegionId after the effect state transitions; retain per-effect cleanup and change events. |
+| P1 | Snapshot publication | Agent 1's MatchSnapshotPublisher recursively safe-copies and deep-freezes each per-player domain payload before FireClient. | Agent 1/4: measure payload bytes and provider/copy/freeze time per domain; avoid redundant full resyncs, preserve identity/revision fencing and recipient-specific projection. |
+| P2 | Client reconciliation | Agent 4's ThreatController has one-second periodic refresh; other client work is largely event/property driven. | Agent 4: ensure the periodic path does not issue full state requests; measure work and prefer event updates with bounded recovery fallback. |
+| P2 | Client row rebuilding | HUD/Threat/Shop UI loops rebuild rows on new domain snapshots; model preview uses GetDescendants for sanitization. | Agent 4: profile actual row/item cardinalities on low-end devices; bound lists and cache only immutable derived presentation data. |
+| P2 | Cross-server queue tech | The design crosswalk treats MessagingService as a wake-up transport and Q_GLOBAL as authoritative; MemoryStore is discussed as ephemeral coordination, not the only queue source. | Do not substitute MemoryStore for durable group-lock/outbox/recovery state. Monitor DataStore budgets and idempotent message replay. |
 
-## 5. Proposed budgets — not measured or approved
+## 5. Initial budgets — proposed, not approved or measured
 
-These are initial engineering gates for a future agreed hardware and roster matrix. They are not Roblox guarantees and no target is marked as met.
+These are start points for a controlled profiling cycle, not Roblox platform guarantees. No threshold is marked as passed.
 
-| Metric | Proposed target | Evidence required |
+| Metric | Proposed budget | Required evidence |
 |---|---:|---|
-| Client frame time | 16.67 ms p95 for 60 FPS on an agreed baseline device | Client MicroProfiler and Script Profiler captures; report p99 and low-end 30 FPS tier too. |
-| Total server Luau CPU per frame | 4 ms p95 / 8 ms p99 | Server MicroProfiler trace under full active match; aggregate all relevant scripts. |
-| ObjectiveService.UpdateProgress | 1 ms p95 / 3 ms p99 on 128-node + fan-out/fan-in stress graph | Repeated Studio test with pinned commit and sample count. |
-| Map clone/strip/publish | 250 ms p95 per production map | Each real map version with BasePart/Instance counts and physics/effect density. |
-| Public lobby listing | 5 ms p95 at the agreed maximum public lobby count | Synthetic registry load; report index count and returned snapshots. |
-| Lobby remote fan-out | 2 ms p95 at maximum allowed local lobby size | Measure real serialized snapshot bytes, recipients, message count and resync rate. |
-| Standard DataStore headroom | At least 20% of current StandardRead and StandardWrite budget during steady peak | Sample live budgets with operation latencies, retries and error classes. |
-| Cleanup | Zero retained active-map instances or service-owned event connections after match teardown | Repeated full lifecycle cycles plus memory/instance snapshots. |
-| Lobby payload | 4 KiB JSON-encoded snapshot target | Measure `HttpService:JSONEncode(snapshot)`; this is a payload proxy, not exact wire size. |
+| Client total frame time | 16.67 ms p95 at agreed 60 FPS baseline device | Client MicroProfiler and Script Profiler, p99 and low-end tier too |
+| Total server Luau CPU per frame | 4 ms p95 / 8 ms p99 | Server MicroProfiler under complete active match |
+| ObjectiveService.UpdateProgress | 1 ms p95 / 3 ms p99 | Repeated 128-node + fan-out/fan-in Studio test |
+| Map clone / server-only strip / Workspace publish | 250 ms p95 per production map | Real physical map versions with Instance/BasePart/physics counts |
+| Public lobby discovery | 5 ms p95 at agreed peak public lobby count | Synthetic local lobby volume and public-index count |
+| Lobby notifications | 2 ms p95 at maximum allowed lobby size | Actual recipient count, JSON payload bytes, update rate and resyncs |
+| Standard DataStore headroom | 20% remaining of current StandardRead and StandardWrite request budget at steady peak | Live budget samples, operation latency, retry/error rates |
+| Matchmaking queue worker | Record each poll's read/write count and cycle p95; set threshold only after Q_GLOBAL population tests | Isolated test universe, realistic groups/active reservations, fault injection |
+| Cleanup | Zero active map Instances and owned signal connections after teardown | Repeated full lifecycle cycles and retention/heap snapshots |
+| Lobby snapshot payload | 4 KiB JSON-encoded target | `HttpService:JSONEncode`; a payload proxy, not exact wire bytes |
 
-## 6. Stress and profiling protocol
+## 6. Profiling and verification protocol
 
-1. Pin source commit, Rojo project, Roblox engine version, place ID, map ID/version, device and test configuration.
-2. Confirm all required systems are composed and started. Log missing or intentionally disabled systems.
-3. Run one-player smoke, then 2/8/10/12 player source-envelope tiers only where product owner and current approved roster policies permit. Do not treat provisional config maximum as approved content scope.
-4. Capture client and server MicroProfiler; use Script Profiler for script CPU cost. Run on a baseline mobile device and reference PC, recording hardware, OS, graphics quality, region and network RTT.
-5. Capture map load, preparation, objective updates, Threat/hazard peak overlap, final objective, results, return and teardown.
-6. During load tests, export `PerformanceDiagnostics.GetSnapshot()` and live `GetDataStoreBudgetSnapshot()`; record counts, p50/p95/max, request errors, retries and queue waits.
-7. Measure lobby registry size, current public-index size, notification rate, recipients, JSON snapshot bytes and client resync frequency.
-8. Run at least 20 equivalent load → match → cleanup cycles. Compare map instance counts, connection ownership and heap snapshots after warm-up; require no monotonic retained-instance/memory trend.
-9. Exercise transient DataStore failure, retry, unknown write, transfer partial failure and shutdown under a test-only isolated universe/keyspace. Never destructive-stress production data.
-10. Compare the original canonical branch and optimized branch with the same inputs, map version, roster and device. Preserve duplicate-operation, role, roster, transfer and persistence tests.
-11. Archive raw MicroProfiler and Script Profiler exports, diagnostic snapshots, test logs, pinned commit, map/device matrix, sample counts and percentile calculation before declaring any budget passed.
+1. Pin commit, place/build version, Rojo project, Roblox engine version, map/version, device and roster.
+2. Confirm the full runtime graph and all intended systems are composed; list fail-closed/missing systems.
+3. Capture server/client MicroProfiler and Script Profiler traces around map load, preparation, objective work, peak Threat/hazard overlap, snapshots, results, rewards, return and teardown.
+4. Run agreed roster tiers (1v1 through approved max) and low-end mobile/reference PC. Do not treat provisional configuration maximum as owner-approved player population.
+5. Record diagnostic p50/p95/max with sample counts and live DataStore budgets; capture queue read/write operations, queue depth, retries and unknown outcomes.
+6. Measure remote event count, snapshot payload bytes, domain count, per-domain compute/copy/freeze duration, recipients and resync frequency.
+7. Run 20 equivalent load → match → cleanup cycles; compare active Instance counts, event connections and heap snapshots after warm-up.
+8. Test temporary DataStore failures, unknown commits, lease expiry, partial transfer, worker lease takeover and BindToClose deadlines in isolated keys/universe.
+9. Compare base and optimized commits with identical map, roster, platform, and input streams; keep all correctness/security tests.
+10. Archive raw traces, test output, environment matrix, sample counts and exact commit before assigning pass/fail.
 
-## 7. Roblox platform constraints cross-referenced
+## 7. Owner handoffs
 
-- Roblox MicroProfiler provides frame-level task timelines and can record server activity; `debug.profilebegin/profileend` add named scopes. Use this to separate engine/physics/replication/rendering cost from the measured service span: https://create.roblox.com/docs/performance-optimization/microprofiler
-- Script Profiler reports sampled script CPU cost and supports separate client/server sessions; sleeping threads are not CPU cost and should be diagnosed separately from active code: https://create.roblox.com/docs/studio/optimization/scriptprofiler
-- DataStore best practices recommend ordered retry handling per key, bounded exponential backoff with jitter, staggering recurring requests, and accounting for unknown write outcomes: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
-- DataStoreService exposes live request budgets; UpdateAsync consumes both StandardRead and StandardWrite categories. Query modern Standard*/Ordered* types, not legacy enum categories: https://create.roblox.com/docs/reference/engine/classes/DataStoreService and https://create.roblox.com/docs/reference/engine/enums/DataStoreRequestType
-- BindToClose callbacks execute in parallel and Roblox waits at most 30 seconds for them. This does not make overlapping writes for the same key safe; serialize each player key and parallelize only independent players after a per-key queue is owned: https://create.roblox.com/docs/reference/engine/classes/DataModel and https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing
-- MessagingService delivery is best-effort, has message size and rate limits, and must not carry correctness-critical state. The current queue uses it as a hint while durable queue/record repositories remain authoritative: https://create.roblox.com/docs/reference/engine/classes/MessagingService
-- MemoryStoreService is designed for high-throughput ephemeral shared coordination with TTL/eviction, including some matchmaking uses; it is not a replacement for durable transfer, reward or profile records: https://create.roblox.com/docs/cloud-services/memory-stores
-- Roblox requires server-side validation and rate-limiting for client-triggered actions, including spatial/proximity requests. Do not remove authoritative checks to reduce CPU: https://create.roblox.com/docs/scripting/security/client-server-boundary
+- **Agent 1:** merge full runtime composition from PR #69; keep QueueAdmissionService fail-closed until a durable composite dispatch consumer exists; instrument queue worker Q_GLOBAL reads/writes/cycle and shutdown drain; bound terminal lobby/MatchCoordinator retention only after recovery contracts; measure per-player snapshot projection/copy/freeze/send.
+- **Agent 2:** instrument effect count by region, pending delayed spread callbacks, ability reservation counts, snapshot scan cardinality and cleanup durations; batch hazard region refresh per affected region and consider per-user reservation indexes only after traces.
+- **Agent 3:** keep all five maps RuntimeReady=false until physical templates/assets, traversal/collision/streaming, spawn safety and multiplayer validation are evidenced; report map Instance/part/physics/effect density.
+- **Agent 4:** verify one-second ThreatController refresh does not cause repeated network/full snapshot fetches; measure client frame/UI row rebuild/preview sanitization on low-end mobile; preserve revision/event delivery semantics.
+- **Agent 5:** merge the six Agent 8 tests with the expanded QA test project, execute on the actual Rojo test mapping/Studio runner, archive test results and pinned commits.
+- **Agent 7:** complete canonical per-user FIFO/LeaseToken implementation, consider a cursor-based waiter queue, stagger renewals within lease safety, and coordinate parallel shutdown across independent UserIds under the single 25-second drain deadline; preserve same-user FIFO and uncertain-write recovery.
+- **Agent 8:** convert proposed budgets into measured gates only after the integrated runtime, physical maps and target device/roster matrix exist.
 
-## 8. Tests and evidence status
+## 8. Completion criteria
 
-Authored tests:
-- `tests/PerformanceDiagnosticsTest.server.lua`: disabled pass-through, multi-return preservation, error propagation, bounded timing ring, counters and DataStore budget adapter.
-- `tests/ObjectiveServicePerformanceTest.server.lua`: 128-node dependency chain, 64-child fan-out, two-prerequisite fan-in, duplicate interaction rejection, 256 valid ledger entries and the existing 257th rejection.
-- `tests/LobbyServicePublicIndexTest.server.lua`: create, public/private transition, close, PlayerRemoving and teardown index consistency.
-- `tests/MatchmakingQueueServiceTest.server.lua`: existing deterministic fake-dependency queue tests; added instrumentation does not start the worker in production.
+Performance certification remains open until the complete lobby-to-match-to-return lifecycle and all five approved maps are physically authored, composed and measured; server/client/map/remote/DataStore budgets have sample-backed evidence; cleanup shows no retained maps/connections/terminal state; shutdown meets its finite deadline without breaking per-key ordering/recovery; QA executes stress suites; and operations dashboards/alerts/rollback procedures are live.
 
-All tests are source-authored but unexecuted in this session. `test.project.json` now maps those four files, but a Studio or CI runner still must load that project, connect the required test player for the objective/lobby tests, and capture output. No actual performance pass/fail claim is available.
-
-## 9. Ownership handoffs and completion gates
-
-- **Agent 1:** complete MatchPlace graph; bounded lobby/MatchCoordinator terminal retention with an explicit recovery horizon; integrate approved EscapeCoordinator cleanup; complete composite queue repository/dispatch path before enabling the queue worker.
-- **Agent 2:** provide deterministic peak Threat/hazard/effect-overlap workload and concurrency envelope.
-- **Agent 3:** supply all five authored map templates, exact map versions and per-map instance/physics/effect density.
-- **Agent 4:** profile client rendering, UI, audio, particles, camera and network update behavior across baseline devices.
-- **Agent 5:** load `test.project.json` in the executable Studio/CI runner, execute all four tests, archive build/test logs and regression results.
-- **Agent 7:** design per-user ordered persistence queue, lease fencing, stagger/jitter strategy and one bounded shutdown drain; preserve unknown-write recovery and idempotency.
-- **Agent 8:** convert proposed budgets to measured gates only after the full runtime, assets and approved device/roster matrix exist; add operational dashboards/alerts only after owner approval of telemetry/event/privacy requirements.
-
-## 10. Completion criteria
-
-Performance work is not production-complete until:
-- all approved maps and the complete lobby-to-match-to-return lifecycle are composed and measured;
-- frame, service, map, remote and DataStore budgets have sample-backed pass/fail evidence on the agreed devices and worst-case roster;
-- every cleanup path proves no map instance, signal connection, or terminal coordinator state is leaked;
-- persistence/shutdown meets the finite shutdown window while preserving per-key FIFO, lease fencing and idempotent recovery;
-- QA executes all stress tests and pins raw evidence to a commit;
-- operations metrics, alerts, runbook and rollback path are operational.
-
-Current status: canonical code instrumentation, objective indexing, public-lobby indexing and test project repair are committed on an isolated feature branch. Studio, live server, device and release certification remain open.
+Current status: source optimizations, diagnostics and six mapped tests are committed on this isolated canonical-source feature branch. No Roblox Studio test, live server load test, device profile or production budget pass has been recorded.
