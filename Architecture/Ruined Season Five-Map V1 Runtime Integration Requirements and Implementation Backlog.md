@@ -208,3 +208,23 @@ No tests, Studio/runtime execution, asset import, publishing or playtesting were
 See [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]]. This is a separate social-lobby/matchmaking workstream and must be reconciled with the existing five-map runtime backlog. Social lobby capacity is 1–24; standard match capacity is 2–12, with exactly one human Threat Controller and 1–11 Survivors. Matchmaking targets 12 players over an approximately 30-second fill window, launches a valid full roster immediately, and may launch a valid underfilled roster when the window expires. Party integrity is mandatory. The five stable MapIds must be served by one shared catalog and validated consistently through voting, reservation, arrival, role context, map loading and objectives.
 
 **Execution boundary:** Architecture only. No source modules, client UI, Studio/runtime tests, publishing or deployment were changed/performed in this documentation pass. 
+
+---
+
+## Source-branch reconciliation update — 27 December 2026
+
+See [[Development Intelligence/Deep Research - Five-Map Source Branch Reconciliation and Runtime Readiness]] for the cross-repository audit.
+
+Important distinction:
+- `main` in `enginejank-arch/Afterlife` remains the older two-map baseline at the inspected source head.
+- `implementation/five-map-runtime-registration` contains five-map registry, controller-mode, MatchPlace composition, objective/escape and threat/hazard service work.
+- `implementation/five-map-greybox-authoring` contains the Studio greybox generator/validator, authoring contract and additional matchmaking/shop/party/profile source.
+- GitHub compare reports both feature branches diverged from main and from each other. Their overlapping service files must be reconciled deliberately; do not merge or cherry-pick them by assumption.
+
+The runtime branch's MapCatalog intentionally sets all five maps to `RuntimeReady=false` and all version-bundle values to `TBD`. MapLoader rejects these entries with `MapNotRuntimeReady`. This is the current fail-closed behavior and must not be bypassed.
+
+The runtime branch's MatchPlace bootstrap now constructs and starts the gameplay service graph, including MatchRuntimeService, before starting arrival admission. This is source-level branch content only; it is not evidence of a successful Studio startup, Luau compilation, live teleport, or playable match.
+
+The greybox branch includes authored generator/validator scripts and a MapLoader readiness regression test. The test source existing in GitHub does not establish that the generator, validator, or test has executed in Roblox Studio. Metadata graph validation does not prove physical route traversability.
+
+**Updated integration priority:** reconcile branches first, then verify constructor/dependency order and reverse cleanup; only then complete map catalog/compiler/template integration and the 1v1 vertical slice. Preserve all TBD and RuntimeReady=false gates until real authored content, version approval and runtime evidence exist.
