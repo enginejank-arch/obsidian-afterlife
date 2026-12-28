@@ -154,3 +154,31 @@ For a Studio MCP task using AssetService:CreatePlatformContentAsync:
 - Keep nested children as individual asset-ledger records and use the root/child version references from the published model.
 
 Detailed rules and test matrix: [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §9.
+
+## 10. Creator-tool generation and AssetService publish transaction
+
+Roblox Studio MCP currently exposes generate_mesh, generate_material, generate_procedural_model, wait_job_finished, generate_avatar and generate_animation. These are edit-time creator tools. They do not, by themselves, prove approved asset upload, integration or runtime behavior.
+
+### Candidate generation
+- Classify the task as static authored content or runtime game behavior. Assistant may create/edit objects in the Studio DataModel at edit-time; runtime behavior requires the correct scripts/services/state ownership and separate Play-mode tests.
+- For model generation, capture prompt/tool/version, input reference (if used), selected bounding Part, dimensions, triangle setting, segmentation plan, generated folder/source/output and revision.
+- The 10,000 triangle default is a generation setting, not a project budget. Procedural model generation is limited to 50 per rolling 24-hour window. Generated segmentation supports up to eight parts; imported-mesh segmentation is early preview and topology-dependent, up to five part names per run.
+- For animation generation, confirm standard R15 rig. Prompt generation is R15-only, <=10 seconds, humanoid-only; Advanced R15, arbitrary custom rigs and environmental Threats are not directly supported. The Studio Beta feature must be enabled. Save to Roblox is the separate publish action.
+
+### CreatePlatformContentAsync call contract
+Before call:
+- Verify AssetCreateUpdate capability and Studio MCP asset:write scope.
+- Select a stable immutable source snapshot and compute its hash.
+- Generate a caller-owned PublishOperationId and record expected root and child asset types.
+- Confirm target owner/group and intended development creator.
+
+During/after call:
+- Call once and capture returned version-pinned Content URI or full Structured Error. Record Code/Message/Reason/RetryAfter/Retryable and all Studio Output warnings.
+- Understand that the API copies the object and doesn't rewrite the source DataModel. The API returns only root Content; enumerate the published root's nested dependencies afterwards and create separate ledger rows.
+- Nested upload is non-atomic. Children created before a rate limit/failure remain in inventory; the root may not be uploaded. A whole-root retry uploads nested content again and can duplicate child assets.
+- UploadFailed.Retryable=false means the backend may have accepted the asset; inspect Creator Inventory before retry. Retryable=true does not prove previous nested uploads were rolled back.
+- Essential derived data skipped with warnings blocks acceptance even if root Content exists.
+- UpdateTarget for Model/Plugin/Animation is currently Studio-only. Mesh/Image versions are not yet supported. Open Cloud Luau tasks must use CreateAssetVersionAsync for supported CI/CD version updates until UpdateTarget is supported there.
+- Reconcile partial uploads and obtain owner approval before any retry or new version.
+
+No API call or generated asset is executed by this checklist.
