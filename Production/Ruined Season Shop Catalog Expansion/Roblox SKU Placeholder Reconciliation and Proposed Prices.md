@@ -3,39 +3,55 @@
 **Document ID:** RS-MON-SKU-001  
 **Date:** 2026-12-27  
 **Branch:** `production/ruined-season-shop-catalog-expansion`  
-**Status:** Proposed pricing and ID crosswalk for Codex; Creator Hub product type and ownership verification pending  
-**Source:** Owner-provided placeholder list in ChatGPT conversation, supplied twice verbatim  
+**Status:** Proposed pricing and ID crosswalk for Codex; Creator Hub product type, listing identity and ownership verification pending  
+**Source:** Owner-provided placeholder inventory: original 15–115 block (repeated once and deduplicated) plus a 0–14 extension block  
 **Authority:** This is a working reconciliation document. It does not activate commerce or authorize live Creator Hub price edits.
 
 ## 1. Parsing and reconciliation
 
-- The supplied block appears twice identically. Duplicate second copy is ignored.
-- **100 unique rows** were extracted.
-- All 100 source price fields are `1`.
-- Placeholder keys present: 15–103 and 105–115.
-- Placeholder key **104 is absent**. No Product ID is inferred for it.
-- Placeholder key **69** was supplied as `##`; Product ID `3754108510` is preserved and mapped to the 25th Threat concept based on the category block assumption. The original placeholder label remains recorded as `##`.
-- All supplied Product IDs are copied unchanged.
-- Product type (Pass vs Developer Product) has **not** been verified. An ID alone does not establish product type or grant behavior.
-- The category allocation is a provisional structural inference from the 100-row count and the 30/25/25/25 approved concept pools: keys 15–44 = Survivor; 45–69 = Threat; 70–94 = Emote; 95–103 and 105–115 = first 20 banners. It must be confirmed against Creator Hub and the owner's original SKU naming convention before live wiring.
+- The original 15–115 block appeared twice in the first submission; the repeated copy was deduplicated. The later extension block adds 14 new IDs.
+- **114 unique Product ID rows** are now reconciled: 100 original rows plus 14 extension rows. All 114 supplied source price fields are `1`.
+- Original keys present: 15–103 and 105–115. Extension keys present: 0–9 and 11–14.
+- Placeholder keys **10** and **104** are absent. No Product IDs are inferred for either.
+- Placeholder key **69** was supplied as `##`; Product ID `3754108510` is preserved and mapped to the 25th Threat concept based on the category-block assumption. The original placeholder label remains recorded as `##`.
+- Extension key **1** included the literal source name `name`; it is preserved as a source-name alias, not treated as proof of the live Creator Hub listing identity.
+- All 114 supplied Product IDs are copied unchanged and unique within the submitted inventory.
+- Product type (Pass vs Developer Product), exact listing name and experience ownership have **not** been verified. An ID alone does not establish product type or grant behavior.
+- Original category allocation is preserved: keys 15–44 = Survivor; 45–69 = Threat; 70–94 = Emote; 95–103 and 105–115 = first 20 banners.
+- Creative extension allocation: keys 0–4 provisionally fill the five remaining retained banners; keys 5–6 add two proposed Survivor concepts; keys 7–12 (excluding absent key 10) add one proposed cosmetic for each of the five Threat identities; keys 13–14 add two proposed emotes. The nine new concepts are not part of the owner-selected 105-candidate pool and are not approved for production or sale.
+- All category assignments, including the creative extension allocation, must be confirmed against Creator Hub and the owner's original naming/source convention before live wiring.
 
 ## 2. Proposed price summary
 
 | Category | Rows mapped | Proposed range | Mean proposed price |
 |---|---:|---:|---:|
-| Survivor outfits | 30 | 99–179 R$ | 138 R$ |
-| Threat cosmetics | 25 | 129–249 R$ | 189 R$ |
-| Lobby emotes | 25 | 49–89 R$ | 64 R$ |
-| Profile banners | 20 | 29–49 R$ | 43 R$ |
+| Survivor outfits | 32 | 99–179 R$ | 139 R$ |
+| Threat cosmetics | 30 | 129–249 R$ | 190 R$ |
+| Lobby emotes | 27 | 49–89 R$ | 64 R$ |
+| Profile banners | 25 | 29–49 R$ | 43 R$ |
 
-The proposed schedule uses a tiered value model: low-friction static banners and simple emotes, mid-tier full Survivor looks, and premium authored Threat presentations. Price is not a measure of gameplay power. Tempest/Wildfire remain environmental Threat systems, not character skins.
+The original 100-row mapping remains unchanged. The 14-row extension uses five IDs to finish the existing banner pool and nine IDs for clearly marked new concept proposals. Those nine proposals carry draft IDs and are not owner-selected production candidates. The schedule uses a tiered value model: low-friction static banners and simple emotes, mid-tier full Survivor looks, and premium authored Threat presentations. Price is not a measure of gameplay power. Tempest/Wildfire remain environmental Threat systems, not character skins.
 
-**Total of proposed default prices across all 100 listings:** 11,310 Robux. This is a catalog sum, not a sales forecast or expected revenue.
+**Total of proposed default prices across all 114 listings:** 12,936 Robux. The new 14-row extension contributes 1,626 Robux. These are catalog sums, not sales forecasts or expected revenue.
 
 ## 3. Complete SKU crosswalk
 
 | Placeholder key | Candidate ID | Category | Proposed display name | Supplied Product ID (unchanged) | Old price | Proposed default price (R$) |
 |---:|---|---|---|---:|---:|---:|
+| 0 | RS-BANNER-021 | Profile Banner | Field Notes | 3754100026 | 1 | 39 |
+| 1 | RS-BANNER-022 | Profile Banner | Search Grid (source name: `name`) | 3754099003 | 1 | 39 |
+| 2 | RS-BANNER-023 | Profile Banner | Night Watch | 3754099206 | 1 | 39 |
+| 3 | RS-BANNER-024 | Profile Banner | The Long Walk | 3754099298 | 1 | 49 |
+| 4 | RS-BANNER-025 | Profile Banner | No Safe Season | 3754099390 | 1 | 49 |
+| 5 | RS-SURV-031 (proposed) | Survivor Outfit | Signal-Bearer Jacket | 3754099463 | 1 | 149 |
+| 6 | RS-SURV-032 (proposed) | Survivor Outfit | Firebreak Crew Layer | 3754099543 | 1 | 149 |
+| 7 | RS-THRT-026 (proposed) | Threat Cosmetic — Warden | Mosswater Reliquary | 3754099603 | 1 | 199 |
+| 8 | RS-THRT-027 (proposed) | Threat Cosmetic — Bellman | The Closed Pavilion | 3754099868 | 1 | 229 |
+| 9 | RS-THRT-028 (proposed) | Threat Cosmetic — Breaker | Quenchline Iron | 3754099927 | 1 | 199 |
+| 11 | RS-THRT-029 (proposed) | Threat Cosmetic — Tempest | Floodplain Static | 3754100111 | 1 | 179 |
+| 12 | RS-THRT-030 (proposed) | Threat Cosmetic — Wildfire | Blackwind Afterglow | 3754100172 | 1 | 179 |
+| 13 | RS-EMOTE-026 (proposed) | Lobby Emote | Hold the Line | 3754100240 | 1 | 69 |
+| 14 | RS-EMOTE-027 (proposed) | Lobby Emote | Radio Check | 3754101140 | 1 | 59 |
 | 15 | RS-SURV-001 | Survivor Outfit | Reclaimed Field Uniform | 3754101207 | 1 | 129 |
 | 16 | RS-SURV-002 | Survivor Outfit | Evacuation Crew Jacket | 3754101282 | 1 | 149 |
 | 17 | RS-SURV-003 | Survivor Outfit | Weatherproof Salvage Kit | 3754101354 | 1 | 149 |
@@ -137,17 +153,29 @@ The proposed schedule uses a tiered value model: low-friction static banners and
 | 114 | RS-BANNER-019 | Profile Banner | Dry Ridge Grass | 3754109100 | 1 | 29 |
 | 115 | RS-BANNER-020 | Profile Banner | Firebreak | 3754108377 | 1 | 49 |
 
-## 4. Unmapped concepts / missing source rows
+## 4. Extension concepts and missing source rows
 
-The following five retained profile-banner concepts have no placeholder Product ID in the upload and are deliberately **not** assigned one:
+The five remaining retained banner concepts are now provisionally mapped to the newly supplied keys 0–4:
+- RS-BANNER-021 — Field Notes (key 0)
+- RS-BANNER-022 — Search Grid (key 1; supplied source-name alias: `name`)
+- RS-BANNER-023 — Night Watch (key 2)
+- RS-BANNER-024 — The Long Walk (key 3)
+- RS-BANNER-025 — No Safe Season (key 4)
 
-- RS-BANNER-021 — Field Notes
-- RS-BANNER-022 — Search Grid
-- RS-BANNER-023 — Night Watch
-- RS-BANNER-024 — The Long Walk
-- RS-BANNER-025 — No Safe Season
+The other nine extension IDs have been given provisional creative catalog concepts to use the owner's additional placeholders without altering the existing 105-candidate decision record:
+- RS-SURV-031 — Signal-Bearer Jacket (key 5; proposed, not owner-selected)
+- RS-SURV-032 — Firebreak Crew Layer (key 6; proposed, not owner-selected)
+- RS-THRT-026 — Mosswater Reliquary / Warden (key 7; proposed, not owner-selected)
+- RS-THRT-027 — The Closed Pavilion / Bellman (key 8; proposed, not owner-selected)
+- RS-THRT-028 — Quenchline Iron / Breaker (key 9; proposed, not owner-selected)
+- RS-THRT-029 — Floodplain Static / Tempest (key 11; proposed, not owner-selected)
+- RS-THRT-030 — Blackwind Afterglow / Wildfire (key 12; proposed, not owner-selected)
+- RS-EMOTE-026 — Hold the Line (key 13; proposed, not owner-selected)
+- RS-EMOTE-027 — Radio Check (key 14; proposed, not owner-selected)
 
-Placeholder key 104 is a missing source row, not a license to allocate an ID. If the owner later supplies it, reconcile it separately. Do not shift existing Product ID mappings.
+These nine proposals are pricing/catalog placeholders only. They need owner selection, design briefs, final assets, provenance, grant definitions and normal production/sale gates before they can be implemented or sold. Their IDs are not evidence that the live Creator Hub listings actually represent those concepts.
+
+Placeholder keys **10** and **104** are missing source rows, not licenses to allocate IDs. Do not shift any existing mapping. Placeholder key **69** remains recorded as the supplied label `##`.
 
 ## 5. Pricing rationale
 
@@ -179,16 +207,17 @@ Codex must:
 ## 7. Release status
 
 - [x] Owner-provided list parsed and duplicate block deduplicated.
-- [x] 100 Product ID strings preserved verbatim.
-- [x] Proposed prices and candidate names assigned as a working crosswalk.
-- [x] Missing key 104 and five unassigned banner concepts disclosed.
-- [ ] Verify product type and listing identity in Creator Hub.
+- [x] 114 Product ID strings preserved verbatim; no IDs changed.
+- [x] Original 100-row crosswalk and prices preserved.
+- [x] Fourteen extension IDs mapped to five retained banners and nine draft concept proposals.
+- [x] Missing keys 10 and 104, source label `name` on key 1, and anomalous key 69 label `##` disclosed.
+- [ ] Verify all 114 product types and listing identities in Creator Hub.
 - [ ] Verify each ID belongs to the correct experience.
-- [ ] Confirm placeholder-key/category mapping against original source.
+- [ ] Confirm the original placeholder-key/category mapping and creative extension allocation against the original source convention.
 - [ ] Final assets, CosmeticIds, grants and preview evidence approved.
 - [ ] Runtime price retrieval and Managed Pricing compatibility tested.
 - [ ] Purchase/receipt/ownership recovery tests passed.
 - [ ] Owner approves exact final prices and SKU activation.
 - [ ] Owner explicitly enables commerce.
 
-**No live Roblox price, Product ID, Creator Hub listing, or game source catalog has been changed by this document.**
+**No live Roblox price, Product ID, Creator Hub listing, or game source catalog has been changed by this document. The nine new concepts are draft proposals, not accepted candidates.**
