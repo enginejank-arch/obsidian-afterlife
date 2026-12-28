@@ -92,3 +92,7 @@ Creation rejects duplicate groups/users, mixed MapIds, invalid Party sizes, inco
 - Registered tests cover same-lobby multiple parties, exact group lock/attempt state, LaunchUnknown/arrival, full roster completion, invalid group/role/lock data, L_/M_ namespace isolation and no lobby-wide state transition.
 
 **Evidence limitation:** Source changes and TestService cases are authored. Luau parser/analyzer, TestService, DataStore concurrency, TeleportAsync, reserved-server and multiplayer Studio execution are unavailable in this environment. MatchPlace gameplay composition and the MatchmakingQueueService worker remain separate blockers.
+
+## 9. Roblox reserved-server API constraint
+
+The implementation uses the current Creator Hub flow: generate one server-side GUID with HttpService:GenerateGUID(false), persist it as the composite ReservedServerId, set TeleportOptions.ReservedServerId and call TeleportService:TeleportAsync(). Reuse that same ReservedServerId for every source-group dispatch to the composite match. Do not introduce deprecated ReserveServerAsync, ReservedServerAccessCode, ShouldReserveServer or TeleportToPrivateServer APIs. TeleportInitFailed provides the retry TeleportOptions; use its TeleportData only to correlate the failed attempt, then reconcile the durable M_<MatchId> state before any retry. Studio Test and Team Test have identifier limitations; see the [Roblox Teleport API verification note](../Research/Roblox%20TeleportOptions%20ReservedServerId%20and%20TeleportAsync%20API%20Verification.md).
