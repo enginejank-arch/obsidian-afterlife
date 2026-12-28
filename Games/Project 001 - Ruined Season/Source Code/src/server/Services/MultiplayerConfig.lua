@@ -10,8 +10,10 @@ local Config = {
 	-- A match requires at least one Survivor and one human-controlled Threat.
 	MatchMinimumPlayers = 2,
 	-- OD-066: one Threat Controller plus up to eleven Survivors.
+	PreferredPlayers = 12,
 	MatchMaximumPlayers = 12,
 	ThreatCount = 1,
+	MatchmakingFillSeconds = 30,
 
 	-- PROVISIONAL: selected to make the initial lobby flow explicit.
 	-- Replace only through an approved design decision.
@@ -97,8 +99,10 @@ function Config.Validate(config: any?): (boolean, string?)
 		"LobbyMinimumPlayers",
 		"LobbyMaximumPlayers",
 		"MatchMinimumPlayers",
+		"PreferredPlayers",
 		"MatchMaximumPlayers",
 		"ThreatCount",
+		"MatchmakingFillSeconds",
 		"InviteTtlSeconds",
 		"LobbyPlaceId",
 		"MatchPlaceId",
@@ -120,11 +124,13 @@ function Config.Validate(config: any?): (boolean, string?)
 		return false, "MatchMinimumMustBeTwo"
 	end
 	if value.MatchMaximumPlayers ~= 12
+		or value.PreferredPlayers ~= 12
 		or value.MatchMaximumPlayers > value.LobbyMaximumPlayers
 		or value.MatchMaximumPlayers < value.MatchMinimumPlayers
 		or value.MatchMaximumPlayers % 1 ~= 0 then
 		return false, "MatchMaximumMustBeTwelve"
 	end
+	if value.MatchmakingFillSeconds ~= 30 then return false, "InvalidMatchmakingFillWindow" end
 	if value.ThreatCount ~= 1 then return false, "InvalidThreatCount" end
 	if value.InviteTtlSeconds <= 0 then return false, "InvalidInviteTtl" end
 	if value.ReadinessPolicy ~= "AllReady" then return false, "ReadinessPolicyRequired" end
