@@ -342,3 +342,15 @@ For Ruined Season:
 - Preserve cross-cutting safety invariants wherever applicable; progressive disclosure is not permission to ignore relevant requirements.
 
 Source: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+
+## Second-pass edge-case precision — 27 December 2026
+
+See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] for verified details added after this addendum's first pass. Highest-impact refinements:
+
+- ProcessReceipt has no simple timed redelivery; callbacks can be non-deterministically ordered and the same receipt may execute on two servers concurrently. BindReceiptHandler is a newer alternative with filtered/catch-all precedence and a different return enum. Select one deliberate receipt architecture and prove per-ProductId ownership.
+- DataStore queues can drop requests at 30 queued items; the per-key value cap is 4 MiB; UpdateAsync consumes read and write budgets; unknown outcomes require idempotent same-operation retries.
+- MessagingService is best-effort and MemoryStore expires; neither may be the durable owner of inventory, transfer decisions or recovery obligations.
+- ProximityPrompt/ClickDetector and client-owned physics events are exploitable; server-validate all interaction state, distance, time, LOS and target context.
+- Custom rapid player-to-player messaging falls under TextChatService rules. Trade toasts and preset one-way notices stay non-chat; do not add free-text trade chat through ordinary remotes.
+- Roblox permits multiple BindToClose callbacks but runs them in parallel with a 30-second deadline. AFTERLIFE retains one ShutdownCoordinator for deterministic ordering, not because the platform permits only one callback.
+- Studio MCP searches are bounded; save_place does not publish; studio_id can change when a place is closed/reopened. Re-enumerate and verify target identity.
