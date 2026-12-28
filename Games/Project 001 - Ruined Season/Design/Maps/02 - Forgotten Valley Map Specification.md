@@ -105,3 +105,6 @@ Measure route choice before/after forecasts, response time to waterline and coll
 Flood/wind thresholds, hazard durations, forecast lead windows, map coordinates, shelter footprints, resource yields, objective progress, repair costs, generator/comms fiction, extraction fiction, controller energy/cooldowns, MapVersion, models and audio/VFX IDs remain TBD.
 
 **Implementation status:** design specification only. Current source recognizes ForgottenValley, but MapLoader/ObjectiveService do not implement the new versioned manifest, controller anchor, hazard state or individual escape requirements.
+
+## Owning environmental Threat art bible
+[[Art/Threat Bibles/Tempest — Environmental Threat and Art Bible]] — storm-front, flood, blackout and structural-pressure visual grammar. Tempest is an environmental controller, not a monster/avatar.
