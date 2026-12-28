@@ -311,3 +311,49 @@ A production WildfireRegionSet must define approved fuel values, spread delay, c
 - [ ] Every cleanup path restores snapshots and disconnects temporary Touched/event connections.
 
 This section is based on static handler inspection only; no actual effect objects have been authored or tested in Studio.
+
+
+## 10. Disaster effects: presentation state is not the full gameplay hazard contract
+
+A direct operation-level cross-check of the inspected DisasterEffectCatalog, MapHazardService and WildfireSpreadService shows the current implementation effects:
+
+| Threat / Ability effect | Current source mutation | Missing/unclear gameplay consequence |
+|---|---|---|
+| Tempest PressureFront | Enables WindEffects ParticleEmitters | No wind force, gust vector, Survivor movement/handling effect or route-pressure mutation in this handler |
+| Tempest FlashFlood | Tweens FloodSurface upward and enables collision/touch/query | Physical surface can obstruct or alter traversal; no current/flow, buoyancy, drowning or Survivor condition behavior in this handler |
+| Tempest GridBlackout | Disables PointLight/SpotLight/SurfaceLight descendants | Lighting change only; no power-state registry or downstream objective/device state is changed by this effect handler |
+| Tempest StructuralShock | Enables StructuralWarnings ParticleEmitters | Warning visuals only; no structure damage, falling debris, shelter damage or route collapse in this handler |
+| Wildfire WindShift | Enables WindEffects ParticleEmitters | Wind direction is not consumed by WildfireSpreadService; neighbor spread uses ConnectedRegions and SpreadDelaySeconds only |
+| Wildfire SpotIgnition | Enables Fire/Smoke/ParticleEmitter descendants in FuelNodes; triggers spread ledger | Spreads to authored connected regions, but no Survivor burn/damage/heat exposure or direct suppression action appears in the inspected effect/spread modules |
+| Wildfire SmokeWall | Enables SmokeEffects ParticleEmitters | Particle presentation only; no explicit server-owned visibility/aim/pathfinding/suffocation effect in this handler |
+| Wildfire Emberfall | Enables EmberEffects ParticleEmitters | Particle presentation only; no falling ember collision/damage effect in this handler |
+
+This does not mean these VFX are useless: telegraphs, light changes, collision surfaces and spread topology can all contribute to gameplay. It means the handler implementations do not yet satisfy every implied verb in the YAML counterplay/ability descriptions. Add an explicit **GameplayConsequenceContract** for each ability:
+- exact server-owned state/physics consequence;
+- target/region selection and eligibility;
+- how warning transitions into active gameplay;
+- survivor counterplay operation and cost;
+- effect limits that preserve at least one safe route/objective/extraction;
+- expiry, cancellation, rollback and match cleanup;
+- visual/audio/accessibility cues, with UI never claiming an uncommitted effect.
+
+Do not implement damage, forced movement, fire propagation direction, water flow or collapse by guesswork. These require approved game rules and measurable playtest thresholds.
+
+## 11. Cinderline firebreak is read but has no writer in inspected runtime source
+
+`WildfireSpreadService` skips propagation into a target region only when `FirebreakActive == true`; `DisasterControllerService` rejects SpotIgnition when the target has that flag. A direct search across the inspected runtime/map files found reads but no setter for `FirebreakActive`. The service itself sets/clears `AfterlifeFuelConsumed`, not `FirebreakActive`.
+
+The Cinderline manifest includes `CR_ESTABLISH_FIREBREAK` and the proposed catalog includes firebreak buildable/kit concepts, but the inspected runtime service tree contains no firebreak/buildable placement owner. The current ObjectiveInteractionAdapter only advances objective progress and does not consume/commit buildable kits or mutate region firebreak state.
+
+**Consequence:** a player could complete the firebreak objective's progress without creating a working firebreak. The Threat system's firebreak counterplay remains only a checked attribute, not a complete mechanic.
+
+**Required implementation:** a server-owned Firebreak placement/activation transaction must:
+1. validate map/match/player role/state and allowed placement region;
+2. reserve/consume the exact approved kit/resources atomically;
+3. verify the authored firebreak target geometry and region;
+4. create an authoritative firebreak state object/record and update the target region state;
+5. make both SpotIgnition validation and wildfire spread consult that same owner/record;
+6. expire/repair/remove the firebreak only through explicit server transitions;
+7. restore state and reconcile resources on failed placement, duplicate request or match cleanup.
+
+The objective graph must reference the committed domain action where appropriate; progress alone is not proof that a physical gameplay system was placed. Do not set `FirebreakActive=true` directly from a client or a generic objective prompt.
