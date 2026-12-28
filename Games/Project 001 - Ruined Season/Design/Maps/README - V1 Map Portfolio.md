@@ -169,3 +169,8 @@ The shared social hub's player experience, environment and five-destination pres
 - Matchmaking targets 12 participants over an approximately 30-second fill window; a valid full roster starts immediately, and a valid underfilled roster of at least 2 may start at expiry.
 - Whole queued groups remain indivisible under OD-065. Approved parties of 2 or 3 remain intact Survivor groups under OD-067. Post-match continuation is opt-in under OD-068.
 - The V1 lobby has exactly these five destination pairings. Additional threats/maps are tracked separately in [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] and are not V1 destinations or runtime-ready content.
+
+
+## Complete audio production authority
+
+All V1 map soundscapes, Threat signatures, regional emitters, ambience states, disaster warning grammar, audio accessibility equivalents and Studio MCP acceptance requirements are specified in [[Production/Ruined Season Audio Production/Ruined Season Complete Audio Design Bible and Event Catalog]]. Map-specific audio must use the approved RegionId/MapVersion and actual gameplay event contracts. Do not invent emitter placements, ability cues, timings or audio asset IDs. Audio implementation and acceptance remain separate from map design approval.
