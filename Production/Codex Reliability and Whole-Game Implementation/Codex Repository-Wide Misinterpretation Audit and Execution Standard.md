@@ -623,3 +623,19 @@ Mandatory operational references:
 - Choose a partially managed workflow as the current proposal: Git for code/config; Studio for models, terrain, UI and packages. Do not widen Rojo maps without owner approval.
 - Rojo Syncback is a one-time snapshot import that can rewrite/delete files. Narrow scope; clean disposable branch; dry-run; review binary files in Studio; full build and round-trip test.
 - Use a Git commit + Studio Version History version + asset/package registry + map/manifest digests as the release crosswalk.
+
+## 23. Creator-tool AssetService and Studio AI generation controls
+
+Detailed platform reference and regression matrix: [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12. Per-asset record: [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §9.
+
+- AssetService:CreatePlatformContentAsync requires AssetCreateUpdate and creator-tool context/permission. It is not a live match-game asset upload service. Verify exact Studio MCP asset:write permission.
+- The method returns version-pinned Content and publishes nested assets, but works on a copy; local DataModel references do not change automatically.
+- Model nested uploads are non-atomic. Children may remain in inventory when a later nested/root upload fails; a whole-model retry may create duplicate child assets. Use operation ID, immutable source hash, capture errors/output, inspect inventory/root dependencies and reconcile before retry.
+- UploadFailed.Retryable=false means backend may have accepted the request; never blindly retry. Retryable=true does not mean previously uploaded nested assets were rolled back.
+- Record Output warnings: some derived data can be skipped while root publish succeeds. Essential missing derivation blocks acceptance.
+- UpdateTarget supports Model/Plugin/Animation only in Studio context currently; Mesh/Image not yet versionable; Open Cloud Luau tasks cannot currently use UpdateTarget. Use documented CreateAssetVersionAsync for supported CI/CD version updates.
+- Studio Assistant generation is an edit-time tool unless an explicit runtime script/system is requested. Classify each task as static authored asset change or runtime behavior.
+- generate_mesh accepts either prompt or image in Assistant workflow, not both. A selected Part constrains bounding dimensions/location. The 10,000 triangle default is a generation setting, not AFTERLIFE's performance budget.
+- Procedural model quota is 50 per rolling 24 hours. GeneratedFolder and generator source/output remain separated; generated preview is not production asset.
+- Assistant model segmentation supports up to eight parts; imported mesh segmentation remains early preview, topology-dependent, up to five names per run. Do not alter collision/gameplay semantics during segmentation.
+- generate_animation currently outputs standard humanoid R15 up to 10 seconds or converts R6 to R15. It does not directly support Advanced R15/custom/non-humanoid rigs. Tempest/Wildfire stay environmental systems. Inspect actual rig, key poses, deform, loop/interruption and publish separately.
