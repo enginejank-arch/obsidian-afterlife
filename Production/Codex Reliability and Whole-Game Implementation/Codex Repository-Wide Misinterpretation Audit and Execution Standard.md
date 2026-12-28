@@ -607,3 +607,19 @@ Detailed source and test cases: [[Research/2026-12-27 Second-Pass Roblox API Edg
 - Animation Editor local Save is not a cloud asset. Only Export/Publish yields the Roblox animation asset ID. Group-owned games require the group selected as Creator.
 - Archived assets become unavailable to games; never archive until all references/dependencies have been migrated and verified.
 - Packages require explicit owner/version/PackageLink/AutoUpdate/dependency records. Ownership transfer is unsupported; changed copies disable AutoUpdate. Review child diffs and affected map regressions before update.
+
+## 22. Studio MCP session, asset API and version-control delivery rules
+
+Mandatory operational references:
+- [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]]
+- [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]]
+
+- Before writes, list Studio sessions and identify exact studio_id, UniverseId, PlaceId, place mode, Git branch/commit, Rojo mapping and MCP scopes. Re-list after place close/reopen.
+- Roblox Studio MCP can read/modify any place the connected account can open; only connect a trusted client. Codex CLI is documented as a Quick Connect client.
+- save_place creates a saved version and note but does not publish. A playtest or save is not release evidence.
+- MCP Open Cloud scopes are per game/per person. Use least privilege and approved upload folders. Full access and publish/data/monetization scopes are not defaults. Missing scopes are a stop condition.
+- execute_luau access to DataStore/MemoryStore can touch live game stores; perform writes only in an isolated development UniverseId.
+- The Open Cloud Assets API is beta and type-specific. Do not use it as a universal asset uploader/updater; follow the supported type/format/update table and resolve the published audio-quota conflict before batch planning.
+- Choose a partially managed workflow as the current proposal: Git for code/config; Studio for models, terrain, UI and packages. Do not widen Rojo maps without owner approval.
+- Rojo Syncback is a one-time snapshot import that can rewrite/delete files. Narrow scope; clean disposable branch; dry-run; review binary files in Studio; full build and round-trip test.
+- Use a Git commit + Studio Version History version + asset/package registry + map/manifest digests as the release crosswalk.
