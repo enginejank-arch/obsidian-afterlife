@@ -299,3 +299,49 @@ The detailed platform findings and implementation checklists are maintained in [
 - Do not require all 105 candidate briefs for a DataStore bug fix, or all persistence documents for a banner illustration task.
 - Do not shorten or omit hard requirements merely to save context; link to the authoritative source and load it when the task touches that domain.
 - Audit AGENTS.md and prompt files periodically for duplicated, contradictory, stale or model-specific instructions.
+
+## 12. Second-pass Roblox engine and tool edge cases
+
+The authoritative detail and source references are maintained in [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]]. Add the following failure classes to the Codex risk model:
+
+### F27 — Receipt callback assumed to retry on a timer
+**Cause:** Codex treats NotProcessedYet as a periodic queue or assumes purchase callbacks arrive in order.  
+**Symptom:** A receipt remains unresolved longer than expected, later receipt updates overtake earlier ones, or concurrent servers both grant a copy.  
+**Control:** One receipt architecture; PurchaseId tombstone and grant in a fenced atomic profile mutation; per-user FIFO; model documented redelivery opportunities; idempotent same-ID recovery.  
+**Proof:** Reverse-order, cross-server concurrent callback, acknowledgement-loss and no-timed-redelivery tests.
+
+### F28 — DataStore throttling/unknown outcome treated as a normal retry
+**Cause:** Agent ignores queue saturation, per-key throttling, UpdateAsync read+write budget use or unknown write outcomes.  
+**Symptom:** A timed-out grant or trade is applied twice, dropped requests disappear, or a tight retry loop makes throttling worse.  
+**Control:** Bounded queues, per-key ordering, request-budget telemetry, exponential backoff with jitter, operation fingerprints and explicit Pending/Unavailable states.  
+**Proof:** Queue saturation, key throttling and ambiguous commit failure tests.
+
+### F29 — MessagingService/MemoryStore elevated to durable truth
+**Cause:** Cross-server event or TTL key is treated as the permanent state of a trade, party or inventory.  
+**Symptom:** Notification loss or expiration loses a recovery decision.  
+**Control:** DataStore journal/profile is authority; MemoryStore/MessagingService only accelerate discovery/wakeup. Reconcile from durable state.  
+**Proof:** Drop messages and expire temp keys while recovery remains pending.
+
+### F30 — ProximityPrompt/Touched/physics event trusted as proof
+**Cause:** Client-controlled prompt properties, hold events, ClickDetector or network-owned parts are trusted as authorization.  
+**Symptom:** Remote pickups, instant holds, forged hits, false objective progress or physics flings.  
+**Control:** Server-validate range, LOS, state, phase, server start time, target, cooldown and resulting physics. Prompt is input only.  
+**Proof:** Forged hold events, distance manipulation, client-owned Touched spoof and invalid target tests.
+
+### F31 — Custom trade/radio text becomes an unapproved chat system
+**Cause:** A convenience text field or remote-backed message allows players to converse outside TextChatService.  
+**Symptom:** Custom DMs/radio/trade notes bypass age limits, privacy, filtering or abuse reporting.  
+**Control:** Keep trade UI to fixed status/actions/preset phrases or use TextChatService for genuine player-to-player chat. Filter and server-rate-limit public editable text at the platform-required cadence.  
+**Proof:** UI/remote inventory audit for every player-entered string shown to another player.
+
+### F32 — BindToClose platform behavior misunderstood
+**Cause:** Agent believes callbacks execute in registration order or believes Roblox allows only one callback.  
+**Symptom:** Profile release races with trade/reward drain, or multiple callbacks each assume the full shutdown window.  
+**Control:** One project-owned ShutdownCoordinator; shared deadline; ordered drain; bounded waits; unresolved operations retained. Platform callbacks otherwise execute in parallel and the server deadline is 30 seconds.  
+**Proof:** Shutdown injection in every transaction phase.
+
+### F33 — Studio MCP bounded search treated as exhaustive
+**Cause:** Agent assumes script_search and script_grep return all matches.  
+**Symptom:** An uninspected second ProcessReceipt owner, remote listener or duplicate bootstrap remains.  
+**Control:** Respect documented 10-script and 50-match caps; repeat narrower searches and inspect the DataModel/source tree. Re-list Studio IDs after place transitions.  
+**Proof:** Search evidence records query, result count, caps reached and follow-up searches.
