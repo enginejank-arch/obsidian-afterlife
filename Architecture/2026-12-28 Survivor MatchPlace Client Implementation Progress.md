@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `156827146cc7b4c5eec27133205d742eb5b1066c`  
+Current implementation head: `10dd8dd77fcde17bac34022e2551cd5593e3e8d2`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -77,8 +77,8 @@ These are design requirements/research findings, not proof that the maps or corr
 
 ## Verification status
 
-- PR #62 is open draft and unmerged. GitHub currently reports it mergeable to its declared #37 parent branch; this is only a branch-level mergeability result, not evidence of test or runtime correctness.
-- GitHub compare at the latest inspected head reports 170 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- PR #62 is open draft and unmerged. GitHub's mergeability flag has fluctuated between true and false; latest inspection reports false while compare still shows 0 commits behind the declared #37 parent. Recheck after stack reconciliation; this is not test or runtime evidence.
+- GitHub compare at the latest inspected head reports 176 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft; GitHub currently reports it mergeable against its declared #37 parent branch.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed. `test.project.json` parses with 31 unique test entries and no duplicate test paths; all Agent 4 test scripts are registered.
@@ -106,7 +106,7 @@ Additional safety:
 - CombatService now rejects effects/revives while SurvivorState and Combat phase revisions are temporarily inconsistent. Self combat snapshots already fail closed on the same drift.
 - Combat snapshot providers validate finite health bounds, known role/participation states, and active status presentation shape before projection. MatchRemoteProvisioner also rejects duplicate names for approved remotes, not just wrong classes.
 - The client shows the invoking player's server-assigned role and hides Survivor-only condition/inventory panels for Threat-role clients. Combat health/status is rendered only when its ParticipantStateRevision matches the self SurvivorState StateRevision and both domain phase revisions match the Match HUD. Cached snapshot/notification payloads are recursively frozen.
-- Inventory's initial empty snapshot remains a known contract gap: Revision=0 conflicts with the current positive DomainRevision rule. Agent 4 requested an owner decision on PR #54; no shared inventory schema was changed.
+- Inventory's initial empty snapshot remains a known contract gap: Revision=0 conflicts with the current positive DomainRevision rule. Agent 4 requested an owner decision on PR #54; no shared inventory schema was changed. The optional Inventory provider should remain unregistered until that owner/protocol decision is made.
 
 ## Immediate blockers
 
@@ -122,3 +122,10 @@ Latest client integrity additions:
 - Combat presentation waits for matching self participant and phase revisions across the SurvivorState and Combat snapshots, avoiding mixed-revision health/status display.
 - Remote provisioner fails closed on duplicate approved remote names before creating any missing remotes.
 - Numeric MapVersion notification acceptance and notification→snapshot same-revision reconciliation are covered by registered tests.
+
+
+Latest validation checkpoint:
+- Current game branch head: `10dd8dd77fcde17bac34022e2551cd5593e3e8d2`; 176 commits ahead, 0 behind, 19 changed files relative to the #37 parent branch.
+- `test.project.json` parses with 31 unique registered test entries; no duplicate paths; all seven Agent 4 test suites are registered.
+- GitHub combined status has no entries and the pull-request workflow query has no runs for this head. No CI pass is claimed.
+- No Luau execution, Rojo build or Roblox Studio test has been run.
