@@ -158,3 +158,24 @@ A connected metadata graph is not physical traversal proof. A passing semantic v
 **Definition of done:** source and generated data match one canonical manifest revision; schema checks fail closed; runtime integration is composed; one-Survivor progression and controller counterplay are verified in Studio; no required values remain TBD; physical geometry and device/performance criteria pass; and release evidence is independently reviewable.
 
 Until then, maps remain design/prototype content and non-runtime-ready.
+
+
+## Compiler pipeline requirements (mandatory)
+
+Before generating or hand-editing map data, read [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]].
+
+The compiler is not present in the inspected source tree. Treat the document as the required design target, not as an already implemented tool.
+
+Codex must:
+- Use one host-side strict YAML parser + JSON Schema 2020-12 structural validation + separate semantic validation; do not parse YAML in live Roblox runtime.
+- Add explicit Prototype and Production build modes. Prototype mode may preserve TBDs but must emit only PrototypeOnly/RuntimeReady=false greybox artifacts and must not fabricate RequiredProgress/cooldowns/yields/costs. Production mode rejects all unresolved required values.
+- Create per-map GreyboxLayoutProfiles for provisional region transforms/landmark/blockout geometry; do not hide provisional coordinates in the generator or promote them into final map balance values.
+- Generate Luau data, Studio authoring input, validator expectations and lock/report artifacts from one typed IR.
+- Keep full digests/version locks server-side; do not place full SHA-256 strings in replicated attributes. Recursively deep-freeze generated nested Luau tables.
+- Change MapLoader to compare the complete nine-field template/catalog version bundle, not MapVersion alone.
+- Reconcile the current PR #14 and #16 bases/overlapping files before selecting a branch integration head.
+- Reconcile the README testing-policy conflict before adding CI workflow files.
+
+## Current branch preflight delta
+
+PR #14 and PR #16 remain open draft PRs on different bases (main versus codex/rs-od065-queue-shop-integration-v3) and overlap in six map-authoring/runtime files. Neither has been merged. The inspected branch has no map compiler, schema, generated data directory or GitHub Actions workflow. Do not report otherwise.
