@@ -267,3 +267,9 @@ This is **identifier parity only**, not full semantic/config parity. The source 
 
 See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]]. The current generator misplaces extraction markers in Forgotten Valley and Ashglass Foundry, misplaces Rookery shelter fallback and produces only flat tiles/straight route strips. The validator checks marker counts and abstract BFS but not extraction region identity, exact spawn ID-set parity, resource/shelter folders, prompt usability or physical traversal.
 undefined
+
+## 14. Resource/shelter/point projection parity update
+
+The current source audit now includes the full comparison in [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Catalog and Manifest Projection Parity Research Delta]].
+
+Newly confirmed: the divergence includes resource grouping, resource IDs, item lists, shelter-zone counts/regions and map-specific buildable allowlists, in addition to the 11-spawn and item type mismatch. The Studio generator's hard-coded objectiveRegions table also differs from the game YAML objectivePoints in Rookery/Ashglass/Cinderline. Treat these as separate source projections and require full semantic parity before production compile.
