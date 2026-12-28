@@ -214,3 +214,8 @@ The fake Instance implementation constructs Instances as Lua tables with a custo
 Integrated AFTERLIFE workflow #52278143040 on commit 131bcfacba6d0bbe4562fb13cadc534210227ce4 completed with 36/79 Lune tests passed, 20 failed and 23 blocked. The 23 blocked cases classify as 19 unsupported fake Instance classes and 4 scheduler/yield emulation limitations. The 20 failures classify as 2 table-freeze/immutability, 11 assertion/contract and 7 runtime failures. Luau compilation, all three Rojo builds, project mapping/test registration and advisory diagnostics passed. Overall result remains NO-GO; the full artifact and per-script logs are retained in GitHub Actions run #52278143040, artifact 18041868199.
 
 A newer QA workflow #52278323908 is in progress on the next integration head 1ffcb5ca5a2ea6a6f9d6ef055357a922671bb17a; do not apply the 36/79 result to that newer commit until it completes.
+
+
+### QA refresh: latest integrated head
+
+The next integrated AFTERLIFE QA workflow #52278323908 has completed on commit 1ffcb5ca5a2ea6a6f9d6ef055357a922671bb17a. Result remains 36/79 passed, 20 failed, 23 blocked. Luau compilation, Rojo builds, project mapping/test registration and advisory diagnostics passed; Lune failed. Artifact ID 18043192073. The two Agent 1-owned runtime tests remain passing. The latest ThreatService/ThreatFiveMapOrchestration failure now reports ThreatRuntimeMissing:DestroyMatch after the Threat runtime update; Threat ability reservation tests still fail. The current integrated head remains NO-GO. Do not reuse the previous 36/79 result for any later commit without a new run.
