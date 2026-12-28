@@ -151,3 +151,7 @@ For any map/model/rig/animation/audio/VFX/UI or cosmetic asset work, load:
 Before marking any asset ready, prove exact asset type, owner/group, rights/provenance, moderation, child dependencies, privacy/access mode and target UniverseId permission. Do not treat Asset Privacy as universal; do not grant production experience permission during exploratory work because game-level Restricted grants are permanent. Inspect scripts in Creator Store models. Confirm runtime load in an isolated development universe, with Output/fallback evidence.
 
 For geometry, inspect actual MeshPart collision and render fidelity in Studio; a render mesh does not define trustworthy collision. Never assign MeshPart.MeshId in Luau. Test all route/door/cover/shelter/objective/escape geometry with the actual player rig and profile the collision choice. Do not claim uploaded, permitted, integrated or runtime-verified assets from briefs or editor previews.
+
+### Reusable asset ledger reference
+
+When a task creates/imports/integrates any production asset, use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] to record each Roblox asset and its dependency closure. Do not represent the template as actual asset inventory. It must be populated with verified owners, actual asset IDs, moderation, permission, UniverseId and runtime evidence for the specific task.
