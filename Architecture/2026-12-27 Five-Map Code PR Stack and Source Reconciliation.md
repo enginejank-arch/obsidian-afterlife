@@ -262,3 +262,7 @@ A direct ID comparison between the PR #40 `ThreatAbilityCatalog.lua` and the vau
 - Cinderline Ridge: CR_WIND_SHIFT, CR_SPOT_FIRE, CR_SMOKE_SURGE, CR_FALLING_TIMBER.
 
 This is **identifier parity only**, not full semantic/config parity. The source catalog still labels definitions DesignOnly and NumericTuningApproved=false; actual effect runtime, range, warning/cooldown, costs, concurrency, animation/audio/VFX and acceptance testing remain open. The Rookery Showtime description has been aligned in the vault to the source catalog's localized activity-sector pressure, bounded spotlight/announcer event and cover/silence/leave-area counterplay. Mirror Lure remains a non-damaging bounded decoy presentation with a server-owned lifetime and distinct shimmer/audio tell, not a real player identity.
+
+## 13. Greybox generator/validator source audit
+
+See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]]. The current generator misplaces extraction markers in Forgotten Valley and Ashglass Foundry, misplaces Rookery shelter fallback and produces only flat tiles/straight route strips. The validator checks marker counts and abstract BFS but not extraction region identity, exact spawn ID-set parity, resource/shelter folders, prompt usability or physical traversal.
