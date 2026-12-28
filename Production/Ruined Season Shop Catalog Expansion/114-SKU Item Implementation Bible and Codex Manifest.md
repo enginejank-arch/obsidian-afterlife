@@ -1612,3 +1612,11 @@ Until then: disabled SKU row, no prompt purchase, no active grant mapping and no
 ## 11. Definition of done
 
 The shop item bible is ready for Codex only when the docs above are read and reconciled; implementation is complete only when all enabled SKU rows validate, assets are real and approved, receipts/copies/transfers/death-loss are tested, UI passes visual/device QA, and commerce is separately authorized. Written specifications are not a substitute for runtime verification.
+
+
+## Candidate-level design detail and Codex reliability research
+
+- **All 105 owner-selected concept directions, expanded item by item:** [[Production/Ruined Season Shop Catalog Expansion/Item-by-Item Design Detail Addendum - 105 Selected Concepts]]. This is mandatory reading for every asset task; it contains the 30 individual Survivor briefs, 25 individual Threat briefs, 25 emote directions and 25 banner compositions.
+- **Codex misinterpretation and execution controls:** [[Research/Codex Misinterpretation Research and Reliability Protocol - Ruined Season Shop]]. This is mandatory reading before planning or using Studio MCP. It enumerates 18 project-specific failure modes, stop conditions, test scenarios, phase order and evidence rules.
+
+Do not assume the 114 item cards in this bible are all visually self-sufficient. Each card's design source must be followed to its individual detail section. The addendum is the item-level visual authority for the 105 selected concepts; the separate nine-concept addendum remains the authority for the nine proposed, unselected additions.
