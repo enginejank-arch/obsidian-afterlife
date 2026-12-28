@@ -111,3 +111,16 @@ Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and R
 ## Manifest point-integrity audit dependency
 
 See [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]. The inspected PR #21 draft manifest currently maps all six Cinderline ObjectivePoints to CR_RESTORE_WATER_PUMP / CR_WATER_TANK_CREEK. Firebreak, ridge route, evacuation signal and optional rescue/beacon points must bind to their own ObjectiveIds and authored regions. Do not use the draft point table for runtime interaction/audio wiring until it passes exact objective/interaction/region compiler checks.
+
+
+---
+
+## Runtime implementation crosswalk — fireline systems (27 December 2026)
+
+**This is an implementation reconciliation note, not a change to the approved design intent or an approval of proposed catalog entries.**
+
+The required `CR_ESTABLISH_FIREBREAK` objective, candidate `BUILDABLE_FIREBREAK_BARRIER`, and proposed `ITEM_WATER_CANISTER` / `ITEM_FIRE_SUPPRESSION_KIT` must remain distinguishable until their ownership and interaction contracts are approved. The current YAML gives the required objective Wood + RepairKit costs and a Quarry fallback; the proposed barrier uses a separate BarrierKit/recipe; the current resource node outputs do not list either proposed water/suppression item. The dossier describes the Water Tank/Creek as a deterministic water/suppression source/refill path, but the manifest does not yet specify its output or interaction.
+
+The source audit also found `FirebreakActive` read by ignition/spread validation but no writer in the inspected runtime modules. Do not set it from generic objective progress. Define an authoritative clearance operation and FirebreakRegionState, with explicit region coverage, and have ignition/spread query that owner. If the barrier remains a separate buildable, give it its own atomic placement/kit transaction and approved footprint/mitigation contract. Add a deterministic water/suppression acquisition/refill action and fallback before relying on it as SpotFire counterplay.
+
+Cross-reference: [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]]. Exact numeric tuning, material quantities, firebreak width and suppression values remain TBD.
