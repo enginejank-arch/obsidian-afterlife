@@ -656,3 +656,39 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** SpotFire counterplay says “use water/suppression,” but no Cinderline resource output/refill path grants the required item.
 **Control:** Validate complete acquisition closure: resource node output, deterministic fallback, refill interaction and capacity/cost policy. Current Cinderline nodes do not list the proposed water/suppression items.
 **Proof:** One Survivor can obtain/replenish suppression through the documented map path even when one supply node is unavailable, and the action changes authoritative hazard state without duplication/loss.
+
+### F52 — Animation Editor Save mistaken for published asset
+**Cause:** Agent treats local Animation Editor Save/KeyframeSequence as a cloud animation asset and inserts a guessed/named ID into scripts.  
+**Symptom:** Runtime AnimationId is absent/invalid or the group-owned game cannot load an animation published under the wrong creator.  
+**Control:** Distinguish local Save from Export/Publish. Only the cloud-published animation asset ID enters the registry. For group-owned experience, choose the group in Creator. Verify rig/permission and runtime load.  
+**Proof:** ServerStorage/AnimSaves is inspected; cloud asset ID and Creator owner are verified; two-client playback loads in the correct experience.
+
+### F53 — Generic mesh ceiling mistaken for avatar-item budget or project target
+**Cause:** Codex applies the generic 20,000-triangle mesh ceiling to avatar body/accessory items or designs every Mesh to approach the maximum.  
+**Symptom:** An avatar asset exceeds its own separate class-specific budget or low-end device performance is poor despite being below the generic ceiling.  
+**Control:** Classify GameOnlyMeshPart, InExperienceAccessory, AvatarMarketplaceBody or AvatarMarketplaceAccessory first. Apply the exact matching current Creator Hub spec. Treat 20,000 as an individual general-mesh ceiling, not a recommended target; project budget remains measurement-led.  
+**Proof:** Asset class recorded, applicable spec captured, triangle count and device profile reviewed.
+
+### F54 — FBX animation export contains multiple clips that are silently lost
+**Cause:** Agent assumes one mesh/FBX export carries all animation tracks.  
+**Symptom:** Only one animation clip imports or publishes, while the registry lists several.  
+**Control:** One animation track per FBX mesh/model export; export separate clips separately and maintain one registry/permission record per asset.  
+**Proof:** Export manifest maps every intended clip to its own imported and published asset ID.
+
+### F55 — Restricted archived asset remains in live dependency graph
+**Cause:** Agent archives an asset to retire it without checking models/packages/places that still reference it.  
+**Symptom:** An in-use image, mesh, animation or audio dependency stops loading in the experience.  
+**Control:** Asset archive is not a simple lifecycle status. Search source, packages, map templates and Creator Dashboard references; migrate all dependencies first, validate no production reference remains, then archive only with approval.  
+**Proof:** Dependency graph, reference scan, replacement runtime tests and archive approval.
+
+### F56 — Package update drift or broken AutoUpdate
+**Cause:** Agent changes a package copy or updates a package without inspecting child diffs and PackageLink/AutoUpdate state.  
+**Symptom:** Five maps silently acquire collision, pivots, attachments, textures or scripts that differ; modified copies stop receiving AutoUpdate.  
+**Control:** Record package owner/version/PackageLink/AutoUpdate/local modification. Review child diff and dependency permissions; update one development map, run collision/streaming/LOD regression, then promote intentionally. Package ownership transfer is not supported; create under the intended owner/group.  
+**Proof:** Before/after package version, PackageLink/AutoUpdate state, child diff and affected map acceptance evidence.
+
+### F57 — Rig export violates Roblox skinned-mesh constraints
+**Cause:** Agent imports mesh with non-frozen transforms, too many bone influences, Root weights or wrong root origin.  
+**Symptom:** Distortion, animation deformation errors, upload rejection or inconsistent runtime rig behavior.  
+**Control:** Freeze bone/joint transforms (scale 1, rotation 0), root at origin, max four influences per vertex and no Root-joint weights. Validate the exact asset class and rig with representative animations.  
+**Proof:** Export validation report and in-Studio deformation tests across approved clips.
