@@ -18,3 +18,10 @@
 Track each selected clip through concept, owner approval, rig/authoring, review, rights/provenance, import, runtime integration, accessibility/performance validation and release. Record stable identity, owning rig/character, animation priority/state, cancellation/interruption behavior, source file, asset ID, owner, dependencies and acceptance evidence.
 
 **Boundary:** Animation is presentation. It does not own movement, combat, interaction, objective progress, escape, damage, rewards or match outcomes.
+
+
+## Expanded production handoff
+- [[Production/Ruined Season Model and Animation Production/Ruined Season Complete Animation Production Matrix]] — full V1 animation families, threat/environment sequences, emote requirements and runtime controller constraints.
+- [[Production/Ruined Season Model and Animation Production/Codex Start Prompt - Complete Models and Animations via Studio MCP]] — Codex execution directive; inspect the current rig and source contracts before authoring.
+
+No clips, asset IDs, imports or runtime controller are implied by these specifications.
