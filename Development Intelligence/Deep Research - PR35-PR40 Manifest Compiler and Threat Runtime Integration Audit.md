@@ -235,3 +235,43 @@ Not verified:
 - physical map traversal, accessibility or performance.
 
 All five maps remain non-runtime-ready.
+
+
+## 11. Interaction and startup-gate precision addendum
+
+### TrustedInteractionAdapter positive controls
+
+A further direct read of PR #40 `TrustedInteractionAdapter.lua` confirms it is **not** a ProximityPrompt Triggered callback adapter. It accepts a server-side interaction request envelope and:
+- verifies the Player instance belongs to Players;
+- resolves TargetStableId in its server registry and checks IntentType;
+- rejects request-ID payload conflicts and replays the same recorded operation result for duplicate request IDs;
+- verifies the target instance remains a descendant of the active map model;
+- validates a BasePart target, server-observed distance and line of sight;
+- calls injected request policy and active match context providers;
+- validates allowed phases and roles;
+- enforces a per-player/interaction cooldown;
+- routes supported objective/resource/craft/shelter intents to server-owned services.
+
+These are valuable trusted interaction controls and should be preserved. The gaps are narrower and separate:
+- It requires `manifest.Interactions`, which the PR #35 compiler does not emit.
+- It is not constructed/injected by the inspected MatchService/bootstrap.
+- It does not verify the target BasePart is anchored or server-owned; map membership and server-observed position alone do not prevent client-owned unanchored target movement.
+- Objective intent still calls ObjectiveService.UpdateProgress without consuming manifest-required items atomically.
+
+The older ObjectiveInteractionAdapter and EscapeCoordinator remain ProximityPrompt-based and do not perform a server-side `prompt.Enabled` check in their callbacks. That prompt-specific issue applies to those legacy paths, not to TrustedInteractionAdapter, which receives a separate request envelope and has no prompt instance to query.
+
+### Readiness gate is explicitly presence-only
+
+The PR #40 `MatchPlaceReadinessGate` comment says structural module presence is necessary, not proof of runtime readiness. Its Validate method enumerates required child ModuleScripts with FindFirstChild and checks MapCatalog.IsRuntimeReady; it does not require/construct the modules, resolve their constructors or verify they are injected/started.
+
+MatchPlaceBootstrap invokes that gate, then constructs backend/profile/monetization/arrival/shutdown services. It does not instantiate MatchService/MatchRuntimeService/MapLoader/ObjectiveService/TrustedInteractionAdapter/ThreatService/AbilityRuntime or start the gameplay composition. All five MapCatalog entries currently have RuntimeReady=false and the nine version strings remain TBD, so `NoRuntimeReadyMaps` intentionally blocks startup.
+
+Do not equate:
+1. a ModuleScript exists;
+2. the gate finds it;
+3. a service instance is constructed;
+4. the service initializes for a particular match;
+5. the service is started and bound to requests/events;
+6. a live Studio match proves the end-to-end behavior.
+
+Each is a separate proof stage.
