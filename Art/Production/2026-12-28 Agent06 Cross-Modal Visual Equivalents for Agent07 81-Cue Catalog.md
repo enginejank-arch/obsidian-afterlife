@@ -142,7 +142,18 @@ These cues should use existing UI state, icon and screen specifications rather t
 | Match.Phase.Escalation | Existing match-phase/urgency state, using the approved HUD hierarchy. |
 | Match.Results.Victory; Match.Results.Defeat | Existing results screen and role/match outcome presentation. |
 
-## 7. Handoff and unresolved contracts
+
+## 7. Agent 04 UI integration constraints
+
+Agent 06 inspected Agent 04's draft client presentation components and theme:
+- Components.lua blob SHA: 7dbdb8016736471b2a85fe76fa80578e482c2915.
+- Theme.lua blob SHA: 7b88e4bb2f40e14b2ffd2b08200a4a93b7b804a2.
+- Existing primitives include Panel, Label, SectionTitle, ActionButton and Status. No dedicated semantic cue/telegraph icon component or registered visual cue-ID map was found in this component module.
+- Components.Status currently uses a narrow color marker plus text. That is not enough by itself for critical state communication; add an approved shape/icon or explicit symbol with text so meaning survives grayscale and color-vision differences.
+- Static opaque-token review recorded Danger (#BE6762) on Surface (#141D27) at 4.30:1 and Edge (#41505B) on Surface at 2.04:1. Avoid Danger as the only normal-size text color on Surface and do not use Edge as the sole essential control boundary. See [[Design/Client/2026-12-28 Agent06 UI Theme Token and Contrast Review]].
+- Use existing HUD placements and safe areas. Do not create a second banner, floating marker or new icon registry from this crosswalk; Agent 04 must approve any new component or placement.
+
+## 8. Handoff and unresolved contracts
 
 - **Agent 07:** confirm this crosswalk against the 81-cue catalog, cue recipients, VisualEquivalent semantics and event revision handling. The visual treatment descriptions are proposals, not registered visual cue IDs.
 - **Agent 05:** confirm the actual ability/phase semantics, telegraph phases, impact-confirmation conditions, hazard footprints and any safe-route guidance. Agent 06 must not infer these.
@@ -157,6 +168,6 @@ Open questions:
 4. Which event revision/state payload is authoritative for onset, active and recovery removal?
 5. Which map sectors/route footprints are already authorized for display?
 
-## 8. Verification boundary
+## 9. Verification boundary
 
 The 81-cue and 21-ability/30-phase counts were checked directly against Agent 07's draft branch source. This is a design handoff, not runtime integration. No sound asset, visual cue asset, VFX binary, animation, Roblox upload, Studio execution or playtest was created. All mappings remain ProposedOnly until Agents 04/05/07 review and the owner approves them.
