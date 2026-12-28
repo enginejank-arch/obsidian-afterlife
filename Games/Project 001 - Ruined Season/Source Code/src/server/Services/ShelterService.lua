@@ -34,6 +34,8 @@ function ShelterService.new(dependencies: any)
 	self._structures = {}
 	self._reservations = {}
 	self._requests = {}
+	self._effects = {}
+	self._repairs = {}
 	self._initialized = false
 	self._destroyed = false
 	self.StructureChanged = Instance.new("BindableEvent")
@@ -58,7 +60,7 @@ function ShelterService:Initialize(matchContext: any, mapContext: any, definitio
 		end
 		self._definitions[buildableId] = copy(definition)
 	end
-	self._context = { MatchId = self._matchId, MapId = matchContext.MapId, MapVersion = matchContext.MapVersion, Model = mapContext.Model }
+	self._context = { MatchId = self._matchId, MapId = matchContext.MapId, MapVersion = matchContext.MapVersion, Model = mapContext.Model, RegisteredDamageSources = copy(matchContext.RegisteredDamageSources or {}) }
 	self._initialized = true
 	return true, self:GetReadiness(self._matchId), nil
 end
@@ -127,6 +129,14 @@ function ShelterService:CommitPlacement(player: any, reservationId: string, craf
 	if reservation.State ~= "Reserved" then return "Conflict", nil, "ReservationNotActive" end
 	local definition = self._definitions[reservation.BuildableId]
 	if self._crafting == nil then return "Unavailable", nil, "CraftingServiceUnavailable" end
+	local tokenItemId = definition.BuildableTokenItemId
+	if typeof(tokenItemId) ~= "string" then return "Rejected", copy(reservation), "BuildableTokenNotConfigured" end
+	local recipeSnapshot, recipeReason = self._crafting:GetRecipeSnapshot(definition.RequiredRecipeId)
+	if recipeSnapshot == nil then return "Unavailable", copy(reservation), recipeReason end
+	if #recipeSnapshot.Outputs ~= 1 or recipeSnapshot.Outputs[1].ItemId ~= tokenItemId
+		or recipeSnapshot.Outputs[1].Quantity ~= 1 then
+		return "Rejected", copy(reservation), "BuildableRecipeMustGrantOneToken"
+	end
 	local craftStatus, craftRecord, craftReason = self._crafting:BeginCraft(
 		player, definition.RequiredRecipeId, reservation.Placement.StationContext, craftRequestId
 	)
@@ -138,8 +148,6 @@ function ShelterService:CommitPlacement(player: any, reservationId: string, craf
 	-- Shelter consumes that token before spawning; it never edits inventory internals.
 	local snapshot, snapshotReason = self._inventory:GetInventorySnapshot(player)
 	if snapshot == nil then reservation.State = "PendingReconciliation" return "Unavailable", copy(reservation), snapshotReason end
-	local tokenItemId = definition.BuildableTokenItemId
-	if typeof(tokenItemId) ~= "string" then return "Rejected", copy(reservation), "BuildableTokenNotConfigured" end
 	local operationId = self._matchId .. ":shelter-token:" .. reservation.ReservationId
 	local consumeStatus, newSnapshot, consumeResult = self._inventory:ApplyInventoryTransaction(
 		player, operationId, snapshot.Revision,
@@ -156,7 +164,7 @@ function ShelterService:CommitPlacement(player: any, reservationId: string, craf
 	end
 	local structureId = self._matchId .. ":structure:" .. reservation.ReservationId
 	local ok, instanceOrReason = pcall(self._spawnStructure, definition, reservation.Placement, structureId, self._context)
-	if not ok or instanceOrReason == nil then
+	if not ok or typeof(instanceOrReason) ~= "Instance" or not instanceOrReason:IsDescendantOf(self._context.Model) then
 		reservation.State = "CompensationRequired"
 		reservation.ConsumedOperationId = operationId
 		return "Pending", copy(reservation), "StructureSpawnOutcomeUncertain"
@@ -202,10 +210,18 @@ function ShelterService:ApplyDamage(structureId: string, effectId: string, amoun
 	local structure = self._structures[structureId]
 	if structure == nil then return "Rejected", nil, "StructureNotFound" end
 	local allowedSources = self._context.RegisteredDamageSources
-	if typeof(allowedSources) ~= "table" or allowedSources[sourceService] ~= true then
+	if typeof(sourceService) ~= "string" or typeof(allowedSources) ~= "table" or allowedSources[sourceService] ~= true then
 		return "Rejected", self:_snapshot(structure), "DamageSourceNotAuthorized"
 	end
+	local effectKey = structureId .. "|" .. effectId
+	local effectFingerprint = tostring(amount) .. "|" .. tostring(damageType) .. "|" .. sourceService
+	local previousEffect = self._effects[effectKey]
+	if previousEffect ~= nil then
+		if previousEffect.Fingerprint ~= effectFingerprint then return "Conflict", self:_snapshot(structure), "EffectIdPayloadMismatch" end
+		return "AlreadyApplied", self:_snapshot(structure), nil
+	end
 	structure.Health = math.max(0, structure.Health - amount)
+	self._effects[effectKey] = { Fingerprint = effectFingerprint }
 	structure.Revision += 1
 	if structure.Health <= 0 then structure.State = "Destroyed"
 	elseif structure.Health < structure.MaximumHealth then structure.State = "Damaged" end
@@ -220,15 +236,38 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 		return "Rejected", self:_snapshot(structure), "StructureNotRepairable"
 	end
 	local definition = self._definitions[structure.BuildableId]
-	if self._crafting == nil or typeof(definition.RepairRecipeId) ~= "string" then
+	if self._crafting == nil or typeof(definition.RepairRecipeId) ~= "string"
+		or typeof(definition.RepairTokenItemId) ~= "string" then
 		return "Unavailable", self:_snapshot(structure), "RepairRecipeUnavailable"
+	end
+	local repairKey = tostring(player.UserId) .. "|" .. requestId
+	local priorRepair = self._repairs[repairKey]
+	if priorRepair ~= nil then return priorRepair.Status, self:_snapshot(structure), priorRepair.Reason end
+	local recipeSnapshot, recipeReason = self._crafting:GetRecipeSnapshot(definition.RepairRecipeId)
+	if recipeSnapshot == nil then return "Unavailable", self:_snapshot(structure), recipeReason end
+	if #recipeSnapshot.Outputs ~= 1 or recipeSnapshot.Outputs[1].ItemId ~= definition.RepairTokenItemId
+		or recipeSnapshot.Outputs[1].Quantity ~= 1 then
+		return "Rejected", self:_snapshot(structure), "RepairRecipeMustGrantOneToken"
 	end
 	local status, record, reason = self._crafting:BeginCraft(player, definition.RepairRecipeId, nil, requestId)
 	if status ~= "Succeeded" and status ~= "AlreadyApplied" then return status, self:_snapshot(structure), reason end
+	local inventorySnapshot, inventoryReason = self._inventory:GetInventorySnapshot(player)
+	if inventorySnapshot == nil then return "Pending", self:_snapshot(structure), inventoryReason end
+	local consumeId = self._matchId .. ":repair-token:" .. structureId .. ":" .. requestId
+	local consumeStatus, consumeSnapshot, consumeResult = self._inventory:ApplyInventoryTransaction(
+		player, consumeId, inventorySnapshot.Revision,
+		{ { ItemId = definition.RepairTokenItemId, Quantity = 1 } }, {},
+		"ShelterService", { StructureId = structureId, RepairRequestId = requestId }
+	)
+	if consumeStatus ~= "Succeeded" and consumeStatus ~= "AlreadyApplied" then
+		self._repairs[repairKey] = { Status = "Pending", Reason = consumeResult }
+		return "Pending", self:_snapshot(structure), consumeResult
+	end
 	structure.Health = structure.MaximumHealth
 	structure.State = "Active"
 	structure.Revision += 1
 	self.StructureChanged:Fire("StructureRepaired", self:_snapshot(structure), record.OperationId)
+	self._repairs[repairKey] = { Status = "Succeeded", Reason = nil }
 	return "Succeeded", self:_snapshot(structure), nil
 end
 
@@ -275,6 +314,8 @@ function ShelterService:DestroyMatch(matchId: string, reason: string)
 	end
 	table.clear(self._structures)
 	table.clear(self._reservations)
+	table.clear(self._effects)
+	table.clear(self._repairs)
 	self._initialized = false
 	return true, nil
 end
