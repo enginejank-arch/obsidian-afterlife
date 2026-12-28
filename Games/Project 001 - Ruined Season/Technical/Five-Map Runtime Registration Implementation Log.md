@@ -894,3 +894,27 @@ These are static source inspections only. The Luau suites have not been run. The
 The connected tool inventory contains no Roblox Studio MCP or live Studio inspection action. GitHub and the Afterlife Obsidian repository are accessible, but there is no authenticated Studio session exposed in this execution environment. Therefore no Studio generation, asset import, physical inspection, publish or deployment is claimed.
 
 The repository still has no verified production map models/meshes/textures/audio. Existing Studio scripts generate prototype greyboxes only. All five manifests remain DesignOnly, RuntimeReady=false; all production readiness gates remain closed.
+
+
+## Implementation wave 18 — current-head integration consolidation
+
+**Date:** 2026-12-28  
+**Consolidated runtime handoff:** https://github.com/enginejank-arch/Afterlife/pull/79  
+**Status:** Draft, based on Agent 1 current runtime-factory branch.
+
+PR #79 consolidates the Agent 3 resolver, canonical catalog/compiler, five YAML map manifests, Studio greybox generator/visual pass/validator/runbook, exact MapLoader spawn and ProtectedVolumes validation, and the updated test registrations directly against the current Agent 1 branch. Earlier split resolver/compiler draft PRs #70, #72 and #77 were closed as superseded to avoid overlapping branches. Original Agent 3 map-content PR #63 remains the authoring/source workstream.
+
+### Version identity correction
+The MapCatalog and generated greybox template use MapVersion=TBD. The Lua MapManifestCatalog previously used GREYBOX-1, which created a manifest/template version mismatch. Agent 3 changed all five manifest catalog versions to TBD, added unconditional compiler MapVersion equality checks against MapCatalog, and added stale-version regression coverage. This is a consistent design-only placeholder, not a production version pin. Production readiness remains false until a real approved version and complete version bundle exist.
+
+### Current static checks
+- 5 canonical maps.
+- 11 exact Survivor spawn identities per map.
+- 2 ProtectedVolumes identities per map.
+- 6 objective interactions per map; 30 total.
+- All objective interactions resolve to an authored non-final objective and a known region.
+- 67 test paths are registered in test.project.json and all referenced test paths exist in the branch.
+- Repository tree contains no RBXL/RBXLX/RBXM/RBXMX, FBX/OBJ/GLTF, texture or audio asset files.
+
+### Verification boundary
+No Luau/TestEZ suite was executed. No Roblox Studio integration was available in the connected tool inventory, so the generator and validator were not run. No physical map geometry, asset import, streaming, collision/traversal, accessibility, 1v1 or multiplayer verification is claimed. All five maps remain DesignOnly, MapVersion=TBD, RuntimeReady=false.
