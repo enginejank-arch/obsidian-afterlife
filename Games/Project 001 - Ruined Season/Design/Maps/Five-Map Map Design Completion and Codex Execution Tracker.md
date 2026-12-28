@@ -242,3 +242,15 @@ Codex must fix the map YAML and create a parity test against:
 Add separate `InteractionPointId`, `InteractionId`, `ObjectiveId`, `RegionId`, and stage/commit identity. A physical station may host multiple validated interactions. Never let a client choose a stage or submit progress delta.
 
 Stop production compile while any point maps to an incorrect ObjectiveId/RegionId or any required/optional interaction remains unresolved.
+
+
+## 20. Resource/shelter/point data parity — pre-compile gate
+
+The catalog and objective-point audits now show:
+- Luau MapManifestCatalog resource groups differ from the individual resource nodes in the YAML manifests;
+- shelter-zone counts differ for Forgotten Valley, Rookery, Ashglass and Cinderline;
+- map-specific ItemIds/Kit/Buildable allowlists are not equivalent;
+- objective point ObjectiveId/RegionId rows are malformed in Rookery, Ashglass and Cinderline;
+- the Studio generator's hard-coded objectiveRegions mapping differs from those YAML rows.
+
+Before production compile, establish one canonical source and prove full field-level parity for ResourceIds/ItemIds/fallback paths, Shelter/Placement ZoneIds/Buildable allowlists, ObjectivePointId/ObjectiveId/RegionId, interactions/stages and extraction RegionIds. Read the linked parity research docs; do not hand-map by name similarity.
