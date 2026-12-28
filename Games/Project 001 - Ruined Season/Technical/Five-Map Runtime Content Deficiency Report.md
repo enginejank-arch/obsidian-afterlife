@@ -28,6 +28,7 @@ The highest remaining world-system blockers are:
 - Each map has exactly eleven canonical Survivor spawn names, one Threat/controller start identity, six objective interactions, and one extraction marker identity.
 - Each map has two stable ProtectedVolumes IDs. Their current geometry is prototype-only and GameplayProtectionImplemented=false.
 - MapLoader validates that HazardZones contains the exact manifest Regions set, with one anchored positive-size RegionVolume per region folder.
+- MapLoader validates the exact ThreatAbilities set against one Configuration child per AbilityId in the server-only ThreatAbilityDefinitions folder.
 - Static source parity confirms the generator's region tuple lists exactly match MapManifestCatalog for all five maps (7, 7, 8, 8 and 8 regions respectively).
 - MapManifestCompiler emits a frozen objective Interactions dictionary and supports Objective, Resource, Craft/CraftBegin/CraftCommit, ShelterPlace/ShelterCommit/ShelterRepair intent schemas. Only objective interactions are currently authored in the five maps.
 - RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset. Production compilation rejects missing tuning.
@@ -57,7 +58,7 @@ MapManifestCatalog contains HazardId, RegionId and HazardType. MapHazardService 
 - The map compiler preserves HazardType but strips unapproved FuelLoad, FloodEligible and FirebreakActive fields. Production compilation rejects missing EffectDefinitionId, EffectDefinitionVersion and RuntimeEffectImplemented=true.
 
 ### Threat contract
-The generator retains ThreatAbilityDefinitions source folders with stable AbilityId references. ThreatAbilityConfigProvider requires approved per-map profiles and resource policies, including MapVersion, catalog/definition versions, cooldown/resource/telegraph/active/range/target tuning, AllowedRegionIds and telegraph effect definition/version. No approved profiles or resource policies are present. The current map catalog lists ability IDs but does not provide approved per-ability target-region eligibility.
+The generator retains ThreatAbilityDefinitions source folders with stable AbilityId references, and MapLoader validates the exact per-map AbilityId set. This proves identity parity only. ThreatAbilityConfigProvider requires approved per-map profiles and resource policies, including MapVersion, catalog/definition versions, cooldown/resource/telegraph/active/range/target tuning, AllowedRegionIds and telegraph effect definition/version. No approved profiles or resource policies are present. The current map catalog lists ability IDs but does not provide approved per-ability target-region eligibility.
 
 ## Map-by-map canonical reference and deficiency ledger
 
