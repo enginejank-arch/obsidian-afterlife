@@ -401,3 +401,6 @@ Physical ShelterZones parity is also fail-closed: when PlacementBounds is approv
 
 
 The five Obsidian map manifests have also been reconciled to the current source register. They preserve design-only objective/route/resource group detail while carrying exact spawn, resource node, shelter, hazard, interaction and objective-point identity sets. ResourceGroupId remains TBD. The YAML design files are not compiler input; the implemented MapManifestCompiler consumes the server-side Lua MapManifestCatalog.
+
+
+Shelter candidate crosswalk diagnostics: `MapManifestCompiler` resolves CandidateAllowedBuildables against `GameplayCatalog.GetBuildableIds(MapId)`. Compiled zones expose CandidateBuildableCatalogComplete, CandidateBuildableCatalogStatus, UnresolvedCandidateBuildables and GameplayCatalogStatus. Production requires the GameplayCatalog itself to be Approved, RuntimeReady and NumericTuningApproved, all candidate IDs to resolve for the map, approved AllowedBuildables to be a subset of both candidates and map catalog IDs, and valid physical bounds/limits. Unknown candidate IDs remain visible in Authoring diagnostics but never become runtime permissions.
