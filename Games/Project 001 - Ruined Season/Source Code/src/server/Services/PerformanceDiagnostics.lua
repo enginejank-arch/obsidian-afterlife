@@ -73,6 +73,13 @@ function Diagnostics.Measure(label: string, operation: () -> ...any): ...any
 	return table.unpack(packed, 2, packed.n)
 end
 
+function Diagnostics.ObserveDuration(label: string, elapsedSeconds: number)
+	if not Diagnostics.Enabled then return end
+	assert(typeof(label) == "string" and #label > 0 and #label <= 80, "InvalidMetricLabel")
+	assert(finite(elapsedSeconds), "InvalidDuration")
+	recordDuration(label, math.max(0, elapsedSeconds))
+end
+
 function Diagnostics.Increment(counterName: string, amount: number?)
 	if not Diagnostics.Enabled then return end
 	assert(typeof(counterName) == "string" and #counterName > 0 and #counterName <= 80, "InvalidCounterName")
