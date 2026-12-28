@@ -801,3 +801,12 @@ ReturnTransferBackend now follows the vault contract surface: `Start`, `LaunchRe
 The branch now registers 94 deterministic service-double cases across eleven server test scripts; 39 cases were authored in this results/reward/return/requeue/readiness increment and have not been executed. The 23 previously reported passing tests remain deterministic contract/source evidence only, not live Roblox multiplayer evidence. No live DataStore, TeleportService, Roblox Studio, cross-place or multiplayer validation is claimed.
 
 The adapter is not composed by MatchPlaceBootstrap. Its approved Config/factory/classifier, ReturnFailurePolicy, StoreProvider/schema/key/lease, destination/continuity/retry policy and LobbyPlace arrival/bootstrap wiring remain gates. RequeueCoordinator is not injected into WaitingRoomServer, so RequeueMatch remains unavailable. All five maps remain not runtime-ready.
+
+
+## Current lifecycle branch audit and source provenance — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+This follow-on resolves source-state ambiguity: the directly fetched default main source at e9ec79df57bec5ebbb8c4f5fac9fdc5cd8d31708 still has the eight-player LobbyPolicy/MultiplayerConfig minimum and two-map lobby selection. The two-player floor and separated 1–24 social capacity are present on a separate matchmaking draft branch. PR #14's gameplay branch independently has MinimumPlayers=2 while its LobbyPolicy still has a minimum of 8 and its map-vote path still recognizes two maps. These snapshots must not be combined into one claimed implementation.
+
+PR #14 adds a broad gameplay composition but does not include durable result/reward/return/shutdown integration and all five maps remain not RuntimeReady. PR #17/#18/#19/#26/#27/#28 and PR #21/#33/#34/#35 are separate draft stacks. The matrix must mark integration on one coherent branch and the executed evidence as separate release gates. R35–R42 are new lifecycle gates; they are design/acceptance requirements, not completed implementation.
