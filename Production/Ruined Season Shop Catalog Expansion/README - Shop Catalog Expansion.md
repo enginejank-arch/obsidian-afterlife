@@ -22,6 +22,8 @@
 - [[Design/Progression/README - Progression Design]]
 - [[Production/Ruined Season Shop Catalog Expansion/Progression, Economy and Quest Balance Simulation and Adversarial Review]]
 
+- [[Architecture/Ruined Season Progression and Salvage Integration Crosswalk - Existing Project Authority]] — explains how the new features fit the existing Project 001 service, persistence, match result, inventory, monetization and UI contracts.
+
 ## Codex execution
 
 - [[Production/Ruined Season Shop Catalog Expansion/Codex Start Prompt - Roblox Studio MCP Copy Economy and Exchange]]
