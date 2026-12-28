@@ -20,7 +20,7 @@ The Obsidian vault is the single source of truth. Edit canonical code here first
 - Source branch: `main`.
 - Source commit: `c3ead1ce57277879550c4d96e1f05c16aef8cee3`.
 - Imported baseline: 57 Lua/Luau files plus four supporting files.
-- Runtime files: 22 (after the Phase A MatchRecordRepository addition).
+- Historical Phase A inventory: 22 runtime modules after the MatchRecordRepository addition; see the current branch inventory below for subsequent canonical additions.
 - Prototype files: 36.
 - All 57 imported code files and three JSON metadata files matched their original Git blob hashes before the rename pass. The original README is also preserved and hash-matched.
 - The subsequent Ruined Season rename is recorded as a separate vault commit; it does not alter the historical import baseline.
@@ -43,7 +43,7 @@ These are persistent storage identifiers, not the current game title. Do not ren
 The map loader now prefers `RuinedSeasonMaps` and retains a temporary fallback to `AfterlifeMaps` for old Studio-place assets. Migrate any existing map template folder before removing that fallback.
 
 ## Verification boundary
-The imported and renamed source has been statically inspected. JSON project mappings and prototype catalog are validated. No Luau parser, automated test suite, Roblox Studio session, live place, multiplayer test, publish or runtime verification was run in this migration.
+The imported and renamed source has been statically inspected. JSON project mappings and prototype catalog are validated. No Luau parser, test runner, Roblox Studio session, live place, multiplayer test, publish or runtime verification was run in this migration. Current main later added a test project and one matchmaking service test.
 
 
 ## Current source audit
@@ -55,7 +55,7 @@ The imported and renamed source has been statically inspected. JSON project mapp
 
 ## OD-064 source implementation update — 27 December 2026
 
-The canonical runtime source now supports the approved two-player minimum at the shared configuration and lobby-policy layers. `MultiplayerConfig.MinimumPlayers` and `LobbyPolicy.MIN_PLAYERS/MIN_CAPACITY` are 2; LobbyPolicy derives its limits from MultiplayerConfig. Preferred size 10 and maximum 12 remain provisional only. See [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] and [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]].
+The canonical source supports the approved two-player minimum at the shared configuration and lobby-policy layers. `MultiplayerConfig.MinimumPlayers` and `LobbyPolicy.MIN_PLAYERS/MIN_CAPACITY` are 2; LobbyPolicy derives its limits from MultiplayerConfig. Preferred size 10 and maximum 12 remain provisional only. The five-map registry/Studio greybox work is in the feature branch below; production readiness remains blocked. See [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] and [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]].
 
 This change has not been parsed, tested, run in Roblox Studio or validated in a live experience. The complete match admission path, five-map runtime, MatchPlace composition and P0 persistence/results/rewards/return systems remain incomplete.
 
@@ -64,18 +64,32 @@ This change has not been parsed, tested, run in Roblox Studio or validated in a 
 
 A new runtime module, `src/server/Services/MatchRecordRepository.lua`, has been added. It is injected into MatchBackend by both WaitingRoomBootstrap and MatchPlaceBootstrap. MatchBackend no longer opens the transfer DataStore or performs direct GetAsync/UpdateAsync calls. The existing store name, key prefix and record schema remain unchanged.
 
-Current source inventory: 58 Lua/Luau files total (22 runtime modules and 36 prototypes), plus 3 JSON metadata files. The 57-file original import baseline remains immutable provenance; the repository module is a later canonical addition.
+Current source inventory on this branch: 64 Lua/Luau files total (27 runtime files: 25 service modules and 2 bootstrap scripts; 36 prototypes; 1 test script), plus 3 JSON metadata files. The 57-file original import baseline remains immutable provenance; the repository module is a later canonical addition.
 
 The extraction is partial: MatchBackend still defines transform callbacks, and ordered retry, revision checks, unknown-write recovery and exact teleport-attempt correlation remain open. No tests, Luau parser, Studio or live platform verification was run.
 
 
-## Five-map runtime foundation — increment 01 (27 December 2026)
+## Historical derived-repository five-map proposal — 27 December 2026
 
-A draft source implementation is under review in the derived GitHub repository:
+The derived repository proposal remains available for provenance:
 - Branch: https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-five-map-runtime-foundation
 - Draft PR: https://github.com/enginejank-arch/Afterlife/pull/6
 - Source head: `818efd2540407264c1ca4db4ba198bafa9c0cd9a`
 
-The increment adds `MapCatalog.lua` for the OD-063 five-map roster and routes RoleService threat-role resolution, MapVoteService map validation/tallies, and MapLoader's map-ID admission through that registry. The catalog explicitly marks every map `RuntimeReady = false`.
+That proposal introduced the initial OD-063 map registry but was not the canonical source authority. Its contemporaneous limitations are superseded by the canonical-vault feature branch below, which adds the missing registry API expected by MapGreyboxFactory, controller-mode-aware MapLoader behavior, Studio-only greybox generation, objective markers and a Studio-only interaction adapter. The external repository remains a derived export target; it has not been updated by this branch.
 
-This is only the first source foundation increment. It does not create map geometry/assets, three missing design manifests, threat ability systems, the Disaster Controller interface, the versioned manifest compiler, trusted objective interactions, or MatchPlace composition. MapLoader still has its legacy physical ThreatSpawn template requirement and is not yet compatible with the approved environmental-system controller mode. The upstream P0 profile/results/return/composition dependencies remain open. Static source inspection only; no Luau parser, automated tests, Roblox Studio or live runtime verification was performed. Do not mark any map complete or runtime-ready.
+## Canonical vault implementation increment — 27 December 2026
+
+Implementation branch: [feature/ruined-season-gameplay-foundation-rebased-20261227](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-gameplay-foundation-rebased-20261227).
+
+This increment adds a canonical five-map registry and Studio-only greybox projection inputs, routes lobby validation, map voting, role assignment, match admission, objective initialization and transfer preparation through the shared registry, and supports separate embodied-hunter and environmental-controller map markers. LobbyService and MatchBackend reject non-runtime-ready maps outside Studio; a map cannot become runtime-ready without an Approved manifest and all nine version pins. Delayed map-vote callbacks are fenced by VoteId so an old timer cannot finalize a replacement vote.
+
+All five map definitions remain `RuntimeReady = false` and every projected manifest is `DesignOnly`. A production map requires an approved manifest status plus all nine version pins (MapVersion, ContentRevision, ObjectiveGraphVersion, ItemCatalogVersion, ResourceNodeSetVersion, RecipeCatalogVersion, ShelterRegionSetVersion, ThreatAbilityCatalogVersion and MatchConfigVersion), the readiness flag and an approved production template. MapLoader carries those pins into MapContext. The greybox catalog is not a production manifest compiler and does not resolve the authored manifests' TBD versions, balance, item requirements, asset rights or final presentation. Greybox generation and selection are restricted to Roblox Studio. Generated templates carry `GreyboxOnly`; MapLoader rejects greybox and unapproved templates in production even if a readiness flag is accidentally changed. Production map voting remains closed until a map is explicitly approved and verified as runtime-ready.
+
+The increment does not complete MatchPlace gameplay composition, the production item-aware trusted interaction system, individual escape, durable results/rewards/return, profile lease fencing, inventory/crafting/shelters, threat ability runtimes, production client UI, or release verification. No Luau parser or automated test was run; no Roblox Studio execution, teleport/DataStore integration test or playtest occurred. Mainline includes one matchmaking service test, but it was not executed.
+
+## Studio objective interaction prototype — 27 December 2026
+
+The five-map greybox increment now adds server-authored objective interaction markers and a Studio-only `ObjectiveInteractionService`. MatchService binds/unbinds the adapter with the map lifecycle and updates prompt availability with match phase/objective state. The server validates admitted player identity, Survivor role, active phase, living character, range, line of sight, map-instance ownership and a server-generated interaction nonce before applying greybox progress.
+
+This adapter deliberately uses one progress unit per prompt and has no item/inventory checks. It is a greybox prototype only. Production requires the approved item-aware trusted interaction adapter and the complete MatchPlace composition. The final `ExtractionReady` node does not commit an individual escape or Survivor victory; per-player escape remains a separate missing system.

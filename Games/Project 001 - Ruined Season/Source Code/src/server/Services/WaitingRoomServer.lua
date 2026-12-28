@@ -211,7 +211,7 @@ function WaitingRoomServer:_handle(player: any, request: any)
 			if success then
 				task.delay(request.VoteDurationSeconds, function()
 					if not self._destroyed then
-						self._mapVotes:FinalizeVote(lobbyId)
+						self._mapVotes:FinalizeVote(lobbyId, voteSnapshot.VoteId)
 					end
 				end)
 			end

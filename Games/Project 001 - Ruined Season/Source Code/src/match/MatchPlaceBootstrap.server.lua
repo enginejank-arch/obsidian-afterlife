@@ -8,6 +8,8 @@ local HttpService = game:GetService("HttpService")
 local TeleportService = game:GetService("TeleportService")
 local DataStoreService = game:GetService("DataStoreService")
 local MarketplaceService = game:GetService("MarketplaceService")
+local RunService = game:GetService("RunService")
+local ServerStorage = game:GetService("ServerStorage")
 
 local Services = ServerScriptService:WaitForChild("RuinedSeasonServices")
 local Config = require(Services:WaitForChild("MultiplayerConfig"))
@@ -18,6 +20,7 @@ local PlayerDataServiceModule = require(Services:WaitForChild("PlayerDataService
 local ProfileSessionServiceModule = require(Services:WaitForChild("PlayerProfileSessionService"))
 local MonetizationServiceModule = require(Services:WaitForChild("MonetizationService"))
 local MonetizationCatalog = require(Services:WaitForChild("MonetizationCatalog"))
+local MapGreyboxFactory = require(Services:WaitForChild("MapGreyboxFactory"))
 
 local validConfig, configReason = Config.Validate(Config)
 if not validConfig then
@@ -56,6 +59,11 @@ local function cleanup()
 end
 
 local ok, startupError = pcall(function()
+	if RunService:IsStudio() then
+		local templatesReady, templatesReason = MapGreyboxFactory.EnsureTemplates(ServerStorage)
+		if not templatesReady then error("Studio map greybox setup failed: " .. tostring(templatesReason)) end
+	end
+
 	matchRecordRepository = MatchRecordRepositoryModule.new({
 		DataStoreService = DataStoreService,
 	})

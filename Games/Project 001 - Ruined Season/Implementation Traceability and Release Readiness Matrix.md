@@ -19,15 +19,15 @@ A document, prototype or code file does not prove integration. A source module d
 | Domain | Vault source evidence | Current status | Main gap / next proof |
 |---|---|---|---|
 | Social lobby and match capacity | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua`, `MultiplayerConfig.lua` | Partial: canonical main source has a 2-player minimum and one shared 12-player ceiling; it does not yet separate 1–24 social-lobby capacity from 2–12 match capacity | OD-060/065/066 require the fixed 2–12 match roster and separate 1–24 social Waiting Room. Main-source capacity separation and full end-to-end admission remain incomplete; draft PRs are not merged verification evidence. |
-| Matchmaking and group integrity | No complete durable queue/allocator/dispatch runtime in canonical main | Partial/design-only | OD-060/065/066/067 require a 12-player target, approximately 30-second fill, valid underfilled start at expiry, whole-group placement, intact 2/3-player Survivor parties and separately gated active backfill. Durable cross-server queue, atomic reservations and dispatch outbox remain open under issue #95. |
-| Map voting | `MapVoteService.lua` | Present; server-side vote membership and finalization; legacy allowlist has two maps | Expand the allowlist to all five approved V1 MapIds in the same authorized change as MatchService/MapLoader/ObjectiveService; retain VoteId/generation, tie/no-vote and disconnect tests. |
+| Matchmaking and group integrity | `MatchmakingQueueService.lua` plus OD-067 | Partial: a worker/lock/dispatch service and one self-test now exist on main, but it is not runnable as a complete system | Missing `QueueRepository`, `PartyService`, `MatchmakingAllocator` and `MatchmakingPolicy`; `MatchBackend:PrepareCompositeMatch`/`ReconcileCompositeTransfer`, `MatchCoordinator:BeginCompositeTransfer` and composite repository operations are absent; WaitingRoomBootstrap does not construct the queue service. OD-060/065/066/067 still require 12-player target, ~30-second fill, whole-group placement, intact 2/3-player Survivor parties and separately gated active backfill. |
+| Map voting | `MapVoteService.lua`, `MapCatalog.lua` | Feature branch PR #124: catalog-driven five-map voting, dynamic tallies and VoteId-fenced delayed finalization; greybox selection is Studio-only | Production voting remains closed because every map is `RuntimeReady = false`; merge/review, then verify no-vote, tie, replacement-vote and disconnect behavior. |
 | Match transfer backend | `MatchBackend.lua`, `MatchRecordRepository.lua`, `MatchCoordinator.lua` | Partial; Phase A repository adapter now owns the legacy DataStore/key and same-LobbyId in-process FIFO; MatchBackend remains the public facade | MatchBackend no longer performs direct DataStore calls. Transform callbacks remain in MatchBackend; exact attempt correlation, ordered retry, RecordRevision, LaunchUnknown recovery, restart reconciliation and full fault verification remain open. |
 | Match arrival admission | `MatchArrivalService.lua` | Present as a service; verifies source and durable roster context | MatchPlace composition is incomplete; test source spoofing, wrong reserved server, missing/late roster members and datastore outage |
-| MatchPlace runtime composition | `MatchPlaceBootstrap.server.lua`, `MatchRuntimeService.lua`, `MatchService.lua` | Critical partial | MatchPlace bootstrap does not construct or start MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService, RewardService or DisconnectPolicy; build and test the complete composition root |
+| MatchPlace runtime composition | `MatchPlaceBootstrap.server.lua`, `MatchRuntimeService.lua`, `MatchService.lua`, `MatchmakingQueueService.lua` | Critical partial | MatchPlace bootstrap does not construct/start MatchRuntimeService or the gameplay dependency graph; WaitingRoomBootstrap also does not construct MatchmakingQueueService. Composite transfer APIs and approved RewardPolicy/DisconnectPolicy remain missing. |
 | Player profiles and leases | `PlayerDataService.lua`, `PlayerProfileSessionService.lua` | Partial; load/renew/release and UpdateAsync profile mutation exist | Lease is JobId-scoped, not per-acquisition fenced; no per-user operation queue spans writes/retries/cache publication; test overlap, same-job reacquisition, stale release and shutdown |
 | Role fairness | `RoleHistoryStore.lua`, `RoleService.lua` | Present as modules; persistent role history and assignment logic exist | Verify atomic fairness under concurrent servers, idempotent match commits and disconnect/rejoin policy |
-| Map loading | `MapLoader.lua`; five V1 design-only manifests under Design/Maps/Manifests | Partial; server-owned templates are validated and cloned for two IDs only | Current whitelist allows only ForgottenValley/HollowForest; no authored runtime map templates/assets or manifest compiler integration. Add three MapIds only with approved templates and controller-mode compatibility; version-pin map context. |
-| Objective graph/progress | `ObjectiveService.lua` | Partial; objective dependencies, cycle checks and bounded interaction IDs exist | Trusted world-interaction adapter is missing; validate distance, object identity, prompt ownership, line-of-sight, rate, role and roster before progress updates |
+| Map loading | `MapCatalog.lua`, `MapManifestCatalog.lua`, `MapGreyboxFactory.lua`, `MapLoader.lua`; five V1 design-only manifests | Feature branch supports all five IDs, embodied-hunter spawn markers, environmental controller anchors, and protected/extraction/hazard marker context; greyboxes are Studio-only | All maps remain `RuntimeReady = false`; no production manifest compiler, version pinning, approved assets or Studio verification. |
+| Objective graph/progress | `ObjectiveService.lua`, `ObjectiveInteractionService.lua` | Partial; graph/cycle checks plus a Studio-only server ProximityPrompt adapter with role/phase/range/LOS/nonce checks | Production item-aware trusted interaction, inventory requirements, per-player escape and runtime verification remain missing; ExtractionReady does not equal Escaped. |
 | Inventory/resources/crafting/shelter | No runtime modules in `src/` | Missing | Implement atomic server-owned transactions and contracts before wiring content and UI |
 | Combat/survivor state/threat abilities/escape | No complete runtime modules in `src/` | Missing | Reconcile role-specific abilities, counterplay, damage, downed/revive, individual escape and match outcomes before integration |
 | Match results and durable rewards | `RewardService.lua`, profile reward transaction code | Partial | RewardPolicy and full outcome/return composition are absent; online-session-only grant path does not provide durable disconnected-player delivery; implement immutable results and recoverable per-player grants |
@@ -39,7 +39,7 @@ A document, prototype or code file does not prove integration. A source module d
 ## Critical architecture findings
 
 ### 1. MatchPlace is not composed end-to-end
-The MatchPlace bootstrap currently creates backend, profile, monetization and arrival services. It does not create the match gameplay dependency graph. The existing MatchRuntimeService requires MatchArrivalService, ProfileSessionService and MatchService, but is not wired into the bootstrap. As a result, durable arrival admission and profile load do not demonstrate that the match is initialized or started.
+The MatchPlace bootstrap currently creates backend, profile, monetization and arrival services. It does not create the match gameplay dependency graph. The existing MatchRuntimeService requires MatchArrivalService, ProfileSessionService and MatchService, but is not wired into the bootstrap. Separately, MatchmakingQueueService exists on main but is not wired into WaitingRoomBootstrap and calls composite methods/dependencies that do not exist. Durable arrival admission and profile load therefore do not demonstrate that the match is initialized or started.
 
 **Required gate:** write a complete composition diagram and constructor table; wire the exact dependency graph; add bounded startup, player departure, shutdown and recovery behavior; then test a full reserved-server match.
 
@@ -54,7 +54,7 @@ RewardService delegates reward math to an injected RewardPolicy, which is approp
 **Required gate:** immutable match result; one durable per-player grant intent; payload fingerprint/idempotency; retry/acknowledgement/retention semantics; tests for disconnect, rejoin, duplicate processing and shutdown.
 
 ### 4. Map voting needs operation identity
-MapVoteService stores one vote state per LobbyId; WaitingRoomServer schedules delayed finalization by LobbyId. The current FinalizeVote reads the active state's EndsAt and rejects calls before that deadline, so an old callback cannot finalize a replacement vote early. It can still invoke finalization on a later, already-expired generation because VoteId/VoteRevision is not carried.
+The canonical main baseline stored one vote state per LobbyId and delayed finalization by LobbyId only. Feature branch PR #124 adds VoteId generation, passes the captured ID from WaitingRoomServer, and rejects stale finalizers. This is static source evidence only; replacement-vote behavior has not been executed.
 
 **Required gate:** generate immutable VoteId or generation; include it in scheduled finalization and compare against the currently active vote before state mutation.
 
@@ -73,7 +73,7 @@ MapLoader expects authored templates with survivor spawns, threat spawn, objecti
 6. Match result, reward and return lifecycle is incomplete; RewardPolicy/DisconnectPolicy are missing or unapproved.
 7. Production client/shared runtime is absent.
 8. Monetization catalog has no approved real product/pass identifiers or grants.
-9. No automated test suite or recorded Roblox Studio/runtime/playtest evidence is present.
+9. Main now contains `test.project.json` and one `MatchmakingQueueServiceTest.server.lua`; the project file originally referenced 11 missing test scripts, and this branch removes those broken references. The test was not executed; no Roblox Studio/runtime/playtest evidence is present.
 
 ## Required verification ladder
 
@@ -801,3 +801,17 @@ ReturnTransferBackend now follows the vault contract surface: `Start`, `LaunchRe
 The branch now registers 94 deterministic service-double cases across eleven server test scripts; 39 cases were authored in this results/reward/return/requeue/readiness increment and have not been executed. The 23 previously reported passing tests remain deterministic contract/source evidence only, not live Roblox multiplayer evidence. No live DataStore, TeleportService, Roblox Studio, cross-place or multiplayer validation is claimed.
 
 The adapter is not composed by MatchPlaceBootstrap. Its approved Config/factory/classifier, ReturnFailurePolicy, StoreProvider/schema/key/lease, destination/continuity/retry policy and LobbyPlace arrival/bootstrap wiring remain gates. RequeueCoordinator is not injected into WaitingRoomServer, so RequeueMatch remains unavailable. All five maps remain not runtime-ready.
+
+
+## Feature-branch implementation delta — PR #124
+
+The canonical-vault feature branch `feature/ruined-season-gameplay-foundation-rebased-20261227` contains 26 runtime Lua files (24 service modules and 2 bootstrap scripts) plus 36 prototypes. It adds a five-map registry, Studio-only greybox generation/loading/voting, controller-mode-aware map loading, server marker context, VoteId fencing and a Studio-only objective interaction adapter.
+
+This is a draft branch, not merged mainline evidence. All five map definitions remain `RuntimeReady = false`. The production MatchPlace composition, profile lease fencing, immutable result/reward/return pipeline, approved RewardPolicy/DisconnectPolicy, per-player escape, combat/threat/hazard services, inventory/crafting/shelter systems, production client runtime and release verification remain incomplete. No Luau parser, tests, Roblox Studio run or playtest was performed.
+
+
+## MatchmakingQueueService integration audit — current main
+
+The new `MatchmakingQueueService.lua` is a partial worker/dispatch implementation, not an operational matchmaking system. Its constructor expects queue repository, party service, allocator and policy dependencies that are not present in the runtime source tree. It calls `MatchBackend:PrepareCompositeMatch`, `MatchBackend:ReconcileCompositeTransfer` and `MatchCoordinator:BeginCompositeTransfer`; none are implemented, and MatchRecordRepository has no composite reservation/dispatch methods. WaitingRoomBootstrap does not instantiate or start the service.
+
+The new `test.project.json` initially referenced 12 test scripts while only `MatchmakingQueueServiceTest.server.lua` existed. The branch removes the 11 nonexistent mappings and retains the one real test. This repairs the project mapping, not the missing runtime dependencies. The test has not been run.
