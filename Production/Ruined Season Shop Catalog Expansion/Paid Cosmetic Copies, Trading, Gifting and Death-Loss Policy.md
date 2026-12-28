@@ -255,3 +255,18 @@ The executable engineering contract for this design is [[Production/Ruined Seaso
 For trade eligibility, Codex must retrieve GetPolicyInfoForPlayerAsync for both participants in server context. Roblox documents that a client cannot call this method for a non-local Player; client-side policy checks are limited to the local player. The server must verify both returned tables and IsPaidItemTradingAllowed. If either retrieval fails or the field is absent/false, the transfer fails closed. A client-supplied eligibility value is never accepted.
 
 Source: [Roblox PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService) and [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]].
+
+
+## Salvage acquisition and progression boundary — 27 December 2026
+
+OD-072 adds Salvage as a second acquisition route for the same repeatable cosmetic copy. A copy acquired with Salvage follows the exact same CopyId, reservation, trade/gift and death-loss lifecycle as a copy acquired through a Developer Product receipt. Acquisition route is provenance/analytics metadata, not a different entitlement class.
+
+- Robux route: repeatable Developer Product; the single ProcessReceipt owner grants one copy per unique PurchaseId.
+- Salvage route: one atomic in-experience transaction debits earned Salvage and grants one copy. Do not call MarketplaceService or a Developer Product prompt for this route.
+- Both routes allow repeated purchases. There is no AlreadyOwned lockout.
+- Salvage price is 100× the approved default Robux reference price from the versioned crosswalk; the live player's regional/optimized Robux price does not alter Salvage cost.
+- Salvage is non-premium, cannot be purchased with Robux, transferred, traded, gifted or cashed out.
+- Death-loss still consumes only the exact reserved/equipped Survivor outfit or Threat presentation copy on an authoritative death/elimination event. It does not consume stored duplicates, emotes, profile banners or milestone entitlements.
+- Prestige and career milestone rewards are separate account-bound presentation unlocks, not paid or tradeable cosmetic copy instances. They persist through death and never grant gameplay advantage.
+
+Use [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]] and [[API Contracts/ProgressionService, QuestService and EconomyService - API Contract]] for balances, source caps, XP, quests, prestige and atomic purchase rules. Use [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Salvage Economy, Progression, Quests and Prestige]] for the implementation order and migration checks.
