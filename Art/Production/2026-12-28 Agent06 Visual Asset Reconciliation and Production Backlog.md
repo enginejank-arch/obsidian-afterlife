@@ -4,7 +4,7 @@
 **Workstream:** Agent 06 — Art Direction and Visual Development  
 **Status:** Active production reconciliation; proposals and evidence separated  
 **Source of truth:** Obsidian vault for approved art direction and asset decisions; game repository for implementation and integration  
-**Branch:** `agent06/visual-asset-reconciliation-2026-12-28`
+**Branch:** `agent06/visual-asset-reconciliation-rebased-2026-12-28`
 
 ## 1. Executive result
 
@@ -302,7 +302,7 @@ The visual-pass palette values are implementation candidates only. They must not
 
 ### Agent 06 implementation added on a separate branch
 
-A separate branch, `agent06/five-map-visual-safety-2026-12-28`, was created from Agent 03's inspected branch head. It adds:
+A separate branch, `agent06/five-map-visual-safety-rebased-2026-12-28`, was created from Agent 03's inspected branch head. It adds:
 
 - `studio/ValidateFiveMapVisualPass.lua` — read-only Studio validator for five-map coverage, prototype flags, no gameplay physics/query, no prompts/click detectors/scripts/sounds, and no gameplay-like marker names in decorative folders. It reports counts but does not impose unapproved performance thresholds.
 - `Design/Agent06VisualPassValidationContract.md` — ownership, enforced invariants and explicit non-claims.
