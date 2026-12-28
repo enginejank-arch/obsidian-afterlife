@@ -254,3 +254,10 @@ Checked 2026-12-27:
 - [ ] Owner production acceptance.
 
 No source files were changed in the game repository. This is a vault research and handoff update; it does not claim Studio execution, runtime correctness or release approval.
+
+
+## Camera, animation, audio and localization follow-on — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]].
+
+The R17–R21 protocol/rendering/streaming gates are extended by R22–R27 for camera lifecycle, animation replication/authority, modern audio graph and accessibility parity, staged asset loading, asynchronous localization and cross-modal cue traces. Production presentation must follow the same event/revision and privacy rules as the UI state.
