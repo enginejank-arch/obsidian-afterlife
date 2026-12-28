@@ -41,6 +41,11 @@
 | RS-SURV-013 | Dispatch Officer's Coat | REVISE |
 | RS-SURV-014 | Cold Front Insulation | REVISE |
 | RS-SURV-015 | Last Watch Outfit | REVISE |
+| RS-SURV-016 | Rainline Courier | REVISE |
+| RS-SURV-017 | County Search Team | REVISE |
+| RS-SURV-018 | Abandoned Camp Outfit | REVISE |
+| RS-SURV-019 | Night-Route Hoodie | REVISE |
+| RS-SURV-020 | Utility Lineworker | REVISE |
 
 **Interpretation:** These fifteen concepts are not rejected. The owner wants their designs reworked before deciding whether to keep them in the final assortment. Revised visual directions and names must be presented for another decision.
 
@@ -68,11 +73,11 @@
 
 | ID | Candidate | Visual direction | Decision |
 |---|---|---|---|
-| RS-SURV-016 | Rainline Courier | Short waterproof shell, cross-body satchel styling and dark slate palette. | UNDECIDED |
-| RS-SURV-017 | County Search Team | Practical search-team layers, muted orange identifiers and reinforced knees. | UNDECIDED |
-| RS-SURV-018 | Abandoned Camp Outfit | Faded flannel, worn undershirt and patched outdoor trousers. | UNDECIDED |
-| RS-SURV-019 | Night-Route Hoodie | Heavy charcoal hoodie, layered shirt and understated reflective piping. | UNDECIDED |
-| RS-SURV-020 | Utility Lineworker | Work jacket, simple belt detailing and insulated-glove styling; no electrical resistance. | UNDECIDED |
+| RS-SURV-016 | Rainline Courier | Short waterproof shell, cross-body satchel styling and dark slate palette. | REVISE |
+| RS-SURV-017 | County Search Team | Practical search-team layers, muted orange identifiers and reinforced knees. | REVISE |
+| RS-SURV-018 | Abandoned Camp Outfit | Faded flannel, worn undershirt and patched outdoor trousers. | REVISE |
+| RS-SURV-019 | Night-Route Hoodie | Heavy charcoal hoodie, layered shirt and understated reflective piping. | REVISE |
+| RS-SURV-020 | Utility Lineworker | Work jacket, simple belt detailing and insulated-glove styling; no electrical resistance. | REVISE |
 | RS-SURV-021 | Emergency Shelter Volunteer | Plain layered clothing, rolled sleeves and a small fabric volunteer patch. | UNDECIDED |
 | RS-SURV-022 | Quarry Hauler | Dust-coated workwear, canvas apron panel and sturdy boot styling. | UNDECIDED |
 | RS-SURV-023 | Backcountry Medic | Field jacket, compact medical-pouch styling and subdued red accents; no healing bonus. | UNDECIDED |
@@ -86,8 +91,8 @@
 
 ## Current review progress
 
-- RS-SURV-001–015: REVISE (15)
-- RS-SURV-016–030: UNDECIDED (15)
+- RS-SURV-001–020: REVISE (20)
+- RS-SURV-021–030: UNDECIDED (10)
 - No Survivor outfit is approved for sale.
 
 ## Production gates before any item can become a SKU
