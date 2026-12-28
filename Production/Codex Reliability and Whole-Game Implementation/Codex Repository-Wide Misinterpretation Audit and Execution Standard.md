@@ -566,3 +566,18 @@ Detailed source and regression cases: [[Research/2026-12-27 Second-Pass Roblox A
 - If MemoryStoreQueue is used for matchmaking, read is an invisibility lease, not deletion. Items may reappear after timeout or disappear on expiry. Process by QueueEntryId + QueueGeneration, reconcile the canonical queue record and make duplicate workers harmless.
 - Animator must be server-created and replicated. Non-player Threat rigs require server-started tracks. LoadAnimation always creates a new track; cache/reuse or use GetTrackByAnimationId. Load after Animator is in Workspace. Markers are presentation-only.
 - Workspace streaming settings are inspected/configured in Studio, not Luau. Atomic only guarantees initial descendant arrival; dynamic later-added descendants need explicit handling. Test PauseOutsideLoadedArea/GameplayPaused with actual map traversal and UI.
+
+## 18. Fourth-pass asset rights, permission and geometry controls
+
+See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19 and [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]].
+
+- An asset brief, source file, imported instance, uploaded Roblox asset ID, moderation approval, experience permission, runtime load and production release are separate states.
+- Record asset owner/group, source creator, rights/provenance, exact asset type, privacy/access mode, moderation state, dependent asset IDs and target UniverseId permission evidence.
+- Asset Privacy applies only to creation defaults for newly created Images/Decals/Meshes; Audio, Animations, Models, MeshParts, Packages and Videos have separate permission workflows. It is not retroactive.
+- Restricted dependencies must be granted to the actual game/universe to load at runtime; collaborator Studio insertion rights are not sufficient.
+- A Restricted asset game grant is permanent and cannot be revoked. Test in an isolated development UniverseId and gate production access behind owner approval.
+- Inspect all Creator Store model scripts and dependencies before insertion. Disable unreviewed scripts; reject unauthorized Restricted third-party dependencies.
+- MeshPart.MeshId is not script-writable. Use imported Studio MeshParts or documented AssetService creation/ApplyMesh APIs with failure fallback.
+- Render mesh and collision proxy are separate. CollisionFidelity Precise is not a 1:1 visual match and has highest cost; test custom proxies and actual traversal, not only appearance.
+- Verify far LOD maintains map landmarks, Threat silhouettes and hazard warnings. No critical cue may vanish at automatic LOD transitions.
+- Every missing/denied asset has a safe fallback and must never block match readiness.
