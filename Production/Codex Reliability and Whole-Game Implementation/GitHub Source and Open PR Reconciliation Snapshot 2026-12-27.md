@@ -136,3 +136,38 @@ Current vault authority and required production sequence:
 7. Owner approval, integration, verification and release — separate states.
 
 See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19, [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]], [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]] and [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]].
+
+## 8. Rojo mappings and source-of-truth delivery recommendation — 27 December 2026
+
+Fresh direct inspection of the current game main files:
+- enginejank-arch/Afterlife main SHA: e9ec79df57bec5ebbb8c4f5fac9fdc5cd8d31708.
+- default.project.json blob SHA: a16712a860af11e6c1ce07522fde215b3c22935b. It maps src/server into ServerScriptService.Afterlife.
+- match.project.json blob SHA: 7cd88310c7c29165c2269447cad3e75013c8bb50. It maps src/server/Services into ServerScriptService.AfterlifeServices and src/match/MatchPlaceBootstrap.server.lua into ServerScriptService.MatchPlaceBootstrap.
+- Neither mapping includes client UI, client animation/audio presentation, map Workspace, Terrain or actual 3D asset libraries.
+- README states the project is an initial server-side foundation, not production-ready V1; map assets are not yet present in this inspected repository snapshot.
+
+### Recommended starting ownership model — proposal, not owner approval
+
+Use a partially managed file workflow unless the owner explicitly chooses full Git-managed place/asset delivery:
+- GitHub Afterlife repository owns Luau, Rojo project mappings, build/toolchain config and source contracts.
+- GitHub-backed Afterlife vault owns design/architecture/Codex specifications and production ledgers.
+- Roblox Studio place/Team Create owns authored map geometry, terrain, authored UI and Studio-native package instances while they remain Studio-managed.
+- Roblox asset records own uploaded mesh/image/audio/animation/model binaries and actual numeric IDs; Git/vault stores their registry metadata and version/permission links.
+- Packages are used for intentional reusable authored groups across places; package version/PackageLink/AutoUpdate must be tracked.
+- Version History tracks saved/published place versions independently of Git commits.
+
+Roblox's workflow comparison describes partially managed as a good fit for multi-programmer, multi-place teams and notes fully managed Rojo adds significant complexity for most teams. This is an informed starting recommendation based on the actual current project structure, not a confirmed owner decision.
+
+### Migration and synchronization boundary
+
+- Do not broaden default.project.json or match.project.json to map all of Workspace, Terrain, UI and asset binaries by guess.
+- Inspect live Studio DataModels and identify one canonical authoring owner for each domain before adding a Rojo path.
+- Pin Rojo and companion CLI versions. Add exact verified PlaceIds to servePlaceIds once published place IDs are known; this is a guard against syncing to the wrong target.
+- Rojo Syncback is a one-time snapshot import, not continuous two-way sync. It can rewrite/delete files and stale snapshots can overwrite newer source. Use a clean disposable branch, narrow mapped subtree, dry-run/list, full review, rebuilt place and second round-trip check.
+- Keep Terrain and unsupported binary data outside Syncback scope unless the pinned tool's current coverage explicitly verifies round-trip support.
+- Review binary RBXM content in Studio; do not treat a clean Git diff as a meaningful review of every model instance.
+- Record Git SHA + Studio Version History version + MapId/MapVersion + asset/package versions for every release candidate.
+
+Detailed workflow and MCP behavior: [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] and [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]].
+
+This is a static repository mapping observation and a recommended workflow. No live Studio DataModel was opened, no PlaceId/UniverseId was verified, no Rojo syncback was run, and no project mapping was changed.
