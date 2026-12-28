@@ -33,7 +33,7 @@ def main() -> int:
         if not re.match(r"^---\s*\nname: .+\ndescription: .+\n---\s*\n", content):
             print(f"FAIL: invalid skill frontmatter: {path.relative_to(ROOT)}")
             return 1
-    print("PASS: eight harness documents and five discoverable skills are present")
+    print("PASS: nine harness documents and seven discoverable skills are present")
     return 0
 
 
