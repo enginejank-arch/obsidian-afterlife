@@ -57,33 +57,35 @@ Do not merge the internal CosmeticId with the Roblox ProductId. Do not use a Pro
 
 ## Phase 2 — repeatable copy grants and receipt integrity
 
-- All confirmed SKUs are repeatable Developer Products. Each unique PurchaseId grants exactly one new CopyId linked to a stable CosmeticId and immutable grant-definition/catalog version.
-- The same CosmeticId can be purchased repeatedly without an AlreadyOwned restriction or player-level ownership cap. Remove the current Pass-era AlreadyOwned purchase blocker.
-- Duplicate PurchaseId replay returns the prior committed outcome and never increments quantity twice. A genuinely new PurchaseId for the same ProductId creates another copy.
+- All confirmed SKUs are repeatable Developer Products. Each unique PurchaseId durably increments AvailableCounts[CosmeticId] by exactly one and records its idempotent receipt grant marker.
+- The same CosmeticId can be purchased repeatedly without an AlreadyOwned restriction or player-level purchase cap. Remove the current Pass-era AlreadyOwned purchase blocker.
+- Duplicate PurchaseId replay returns the prior committed outcome and never increments quantity twice. A genuinely new PurchaseId for the same ProductId creates one additional unit.
 - Keep one ProcessReceipt owner per running server process. Reuse PurchaseFingerprint, durable receipt tombstones, profile lease-token fencing, ordered per-user mutation queues, shutdown drain and existing recovery protections.
-- Do not grant from PromptProductPurchaseFinished or any other client event. Do not acknowledge PurchaseGranted until both the receipt tombstone and copy grant are durably committed.
+- Do not grant from PromptProductPurchaseFinished or any other client event. Do not acknowledge PurchaseGranted until the receipt tombstone and one-unit inventory credit are durably committed.
 - Keep old ProductId/ProductKey/catalog/grant fingerprints available for receipt recovery when products are retired. Unknown IDs, mismatched experience/product type, duplicate IDs or changed payload fingerprints remain hard errors.
 - Do not add premium currency, paid random rewards, loot boxes, paid gameplay effects, subscriptions or paid power.
 
-## Phase 2A — copy-aware profile schema and inventory
+## Phase 2A — scalable copy-aware profile schema and inventory
 
-- Replace Boolean `OwnedCosmetics[CosmeticId] = true` with a copy-aware model. Each copy has CopyId, CosmeticId, current owner, source transaction/grant, creation catalog/grant version and lifecycle state.
-- Required copy states: Available, Equipped or MatchReserved, TransferEscrow, Consumed, and explicit RecoveryPending where the coordinator cannot yet prove the outcome. A CopyId may have exactly one owner/state at a time.
-- UI may aggregate identical Available copies as a quantity. Equipped/reserved/escrowed/consumed copies remain individually addressable and auditable by the server.
-- Equip by CopyId, not merely by CosmeticId. A specific copy cannot be simultaneously equipped, reserved for a match, escrowed for transfer, consumed or otherwise made available.
-- Plan schema-v2 to schema-v3 migration, legacy ownership interpretation, old-server drain, staged rollout, compatibility reads and rollback. Never invent purchase provenance for old Boolean ownership. Do not discard an existing legacy cosmetic merely because its receipt provenance is unknown.
+- Replace Boolean OwnedCosmetics[CosmeticId] = true with compact AvailableCounts[CosmeticId] = non-negative integer plus bounded active-copy state.
+- Available copies are fungible stacks grouped by CosmeticId. Do not store an unbounded array/object of one CopyId per un-equipped purchase.
+- Materialize a stable CopyId/ReservationId only when one unit leaves an Available stack for an individually stateful operation such as equipping or match reservation. Bind that token to CosmeticId, owner, operation ID and, when relevant, MatchId. The token is server-private and cannot occupy two states at once.
+- Transfer quantities are represented by an immutable TransferId + offer fingerprint/revision + CosmeticId + quantity. The transfer coordinator tracks escrow/commit/delivery; do not duplicate all historical units inside a player profile.
+- UI displays AvailableCounts and separate Equipped/MatchReserved/TransferPending state. Client submits CosmeticId and bounded quantity intent only; server resolves the authoritative stack balance.
+- Plan and test schema-v2 to schema-v3 migration, legacy ownership interpretation, old-server drain, staged rollout, compatibility reads and rollback. Legacy Boolean true may become one Available unit to preserve access, but do not invent a paid PurchaseId or assert purchase provenance.
 - Preserve the existing DataStore name/key, lease tokens, profile-generation fencing, ordered mutation queue, receipt fingerprints and shutdown semantics unless a separately tested migration justifies a different storage strategy.
-- The migration must be rehearsed against copied test profiles and include malformed/partial legacy profiles, duplicate receipt references, unknown CosmeticIds and rollback validation. No live profile rewrite until the migration is independently reviewed.
+- Roblox DataStore values have a 4 MiB per-key limit and per-key throughput quotas. Keep profile inventory compact. Design deterministic receipt-ledger partitions/shards and rollover before any profile/ledger approaches size or throughput budgets. Keep changes that must be atomic in one key where possible. If a receipt/inventory update must span keys, explicitly design and test an intent/apply/confirm saga; never assume cross-key atomicity.
+- Rehearse migration and scale tests using copied profiles: malformed/partial data, legacy ownership, repeated PurchaseId, 4 MiB boundary, throughput throttling, shard rollover, unknown writes and rollback. Never rewrite live profiles until independently reviewed.
 
 ## Phase 2B — match reservation and death-loss
 
-- At match loadout lock/admission, reserve at most one selected Survivor outfit CopyId and one selected Threat presentation CopyId against MatchId and the player's authoritative role.
-- Only the exact reserved Survivor outfit copy is consumed when the authoritative match result declares that Survivor dead/eliminated. A survive/escape/non-death terminal outcome returns the reserved copy to Available inventory.
-- Only the exact reserved Threat presentation copy is consumed when the authoritative result declares the assigned Threat Controller/player dead or eliminated. Do not infer death from a Survivor escape, round end, disconnect, teleport failure, shutdown or missing result.
-- Tempest and Wildfire are environmental presentation packages, not humanoid skins. Do not invent an environmental-controller death event. If the authoritative result model does not expose a corresponding Threat Controller elimination, return the reserved copy pending a separately defined rule.
-- Un-equipped duplicate copies stay in inventory after a death. Never delete the player's whole stack.
-- Emotes and profile banners are never consumed on death; their copies remain transferable and usable.
-- Consumption and return are idempotent, keyed by MatchId + UserId + CopyId + authoritative DeathEventId or terminal-result operation. Duplicate callbacks, retries and recovery must not double-consume or double-return a copy.
+- At match loadout lock/admission, reserve at most one selected Survivor outfit token and one selected Threat presentation token against MatchId and the player's authoritative role.
+- Only the exact reserved Survivor outfit token is consumed when the authoritative match result declares that Survivor dead/eliminated. A survive/escape/non-death terminal outcome returns one unit to AvailableCounts.
+- Only the exact reserved Threat presentation token is consumed when the authoritative result declares the assigned Threat Controller/player dead or eliminated. Do not infer death from a Survivor escape, round end, disconnect, teleport failure, shutdown or missing result.
+- Tempest and Wildfire are environmental presentation packages, not humanoid skins. Do not invent an environmental-controller death event. If the authoritative result model does not expose a corresponding Threat Controller elimination, return the reserved unit pending a separately defined rule.
+- Un-equipped duplicate units stay in AvailableCounts after a death. Never delete the player's whole stack.
+- Emotes and profile banners are never consumed on death; their quantities remain available.
+- Consumption and return are idempotent, keyed by MatchId + UserId + active CopyId/ReservationId + authoritative DeathEventId or terminal-result operation. Duplicate callbacks, retries and recovery must not double-consume or double-return.
 - Disconnect and uncertain match outcomes preserve the reservation until the match-result recovery path resolves it. Disconnect is not death.
 
 ## Phase 2C — friend gifts and item-for-item trades
@@ -91,15 +93,31 @@ Do not merge the internal CosmeticId with the Roblox ProductId. Do not use a Pro
 Follow [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]] and [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]] exactly.
 
 - V1 permits gifts/trades only between Roblox friends who are online in the same Ruined Season Waiting Room server. No cross-server trade, public listing, auction, currency settlement, Robux settlement or off-platform value exchange.
-- Gifts are one-way copy transfers. Trades are item-for-item only. Every outgoing copy must be Available and not Equipped, MatchReserved, escrowed, consumed or otherwise restricted.
-- On the server, call PolicyService:GetPolicyInfoForPlayerAsync for both participants and require `IsPaidItemTradingAllowed == true`. Use pcall and fail closed if either result is false, absent or unavailable.
+- Only Available stack quantities are transferable. Equipped, match-reserved, escrowed, consumed or recovery-pending units are not.
+- On the server, call PolicyService:GetPolicyInfoForPlayerAsync for both participants and require IsPaidItemTradingAllowed == true. Use pcall and fail closed if either result is false, absent or unavailable.
 - If Managed Pricing is enabled, retrieve fresh price levels for both users at final confirmation via GetUsersPriceLevelsAsync. Gift: sender level >= recipient. Trade: equal levels. Error/missing result fails closed; do not rely on stale cached levels.
-- Use a durable TransferId coordinator with immutable offer fingerprint/revision, per-copy escrow, two-party confirmation, final server validation, idempotent delivery and crash recovery. Two uncoordinated sequential profile writes are not an acceptable trade implementation.
+- Use a durable TransferId coordinator with immutable offer fingerprint/revision, quantity-based escrow, two-party confirmation, final server validation, idempotent source debit and destination credit, and crash recovery. Two uncoordinated sequential profile writes are not an acceptable trade implementation.
 - Trade invitations never force the recipient's menu open. A non-blocking toast has Accept / Decline / Later. Later/dismiss leaves the request pending in Exchange → Pending.
 - Accepting the invite is not agreeing to the items. It opens a deliberate trade session.
 - Offer edits increment OfferRevision and OfferFingerprint and clear both readiness confirmations. Countdown is permitted only after both players confirm the exact same revision/fingerprint.
-- Then server owns a five-second countdown. Either player can cancel. Any offer edit, disconnect, friendship change, profile lease loss, policy/price-level failure, or copy invalidation cancels/resets the countdown.
+- Then server owns a five-second countdown. Either player can cancel. Any offer edit, disconnect, friendship change, profile lease loss, policy/price-level failure, or quantity change cancels/resets the countdown.
 - At zero, final server validation occurs before the durable transfer commit. Timer expiry alone never means Accepted/Completed. Show success only after the TransferRecord is durably Completed. Unknown outcome shows RecoveryPending and reconciles the same TransferId.
+
+## Phase 2D — repeat purchase scale and storage constraints
+
+The intended user-facing rule is no arbitrary product-level or per-player purchase count cap. This does not mean Roblox storage has mathematically infinite capacity.
+
+- Keep Available stack quantities compact by CosmeticId.
+- Keep only active equipped/reserved tokens in the profile, with a bounded count based on actual slots.
+- Keep receipt idempotency in a bounded deterministic ledger partition strategy, and active transfer journals in a bounded transfer record store.
+- Do not put an unbounded receipt array, per-copy CopyId list or event history into one player profile.
+- Define storage growth estimates, warnings, deterministic shard/rollover policy, migration and support recovery before production.
+- When a safe durable grant cannot complete because of storage/throttling failure, keep the receipt unacknowledged and recover the same PurchaseId. Never acknowledge a missing unit or silently discard it.
+
+Official references:
+- https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits
+- https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing
 
 ## Phase 3 — dynamic price presentation
 
