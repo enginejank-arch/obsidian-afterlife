@@ -363,3 +363,10 @@ The five versioned map manifests and SharedCatalog remain design-only. MapVersio
 ## Owner-approved art and material authority — OD-061/OD-062 — 27 December 2026
 
 The map-loading and map-package validation contract uses [[Art/Ruined Season Art Direction Bible]] as the governing Ruined Season visual authority. Reusable material-family and damage-state semantics are defined by [[Shared Systems/Material Surface and Damage-State Standards]]; game-specific palette, material assignments and map surface mappings are defined by [[Art/Ruined Season Material Palette and Damage-State Mapping]]. Pin the applicable art/material mapping revision in the map package manifest alongside MapVersion and objective/catalog versions. This is a documentation authority rule; it does not imply the five map packages or their assets are implemented.
+
+
+## Five-map production readiness and branch stack audit — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+PR #14 contains a useful fail-closed MapCatalog/MapLoader version-bundle check, but all five MapCatalog entries remain RuntimeReady=false and every version bundle is TBD. PR #21/#33/#34 author and compile DesignOnly manifests; PR #35 ports compiler integration on a separate branch. Studio greybox output is Workspace-only prototype geometry, not production ServerStorage templates. Do not mark RuntimeReady or load a map until its exact manifest, version bundle, template, route graph, spawn markers, controller policy, assets and physical solo objective traversal have passed the production gates.
