@@ -116,3 +116,6 @@ All generated world geometry is provisional primitive blockout. The installer is
 The five Obsidian map manifest documents were synchronized against the current canonical source register while preserving their original design-route, objective, fallback and resource-group material. They now contain the exact 11 Survivor spawn IDs, resource node IDs and per-node item/region candidates, canonical shelter-zone candidate allowlists, hazard IDs/types/regions, six objective interaction identities and six objective point identities per map. ResourceGroupId remains `TBD_OWNER_CROSSWALK`; no item quantity/yield/respawn, shelter permission/bounds/limit or hazard numeric tuning is approved.
 
 The five map specification evidence blocks now use the correct MapId for each document. These remain design documents, not imported or runtime-ready assets. MapVersion=TBD and RuntimeReady=false.
+
+
+Two additional read-only Studio QA tools are authored: `ValidateMapStreamingConfiguration.lua` (Workspace streaming/model persistence) and `ValidateMapCollisionAndQueryFlags.lua` (anchoring, collision/touch/query flags and collision-group counts). Both are source-only and have not been run in the MatchPlace.
