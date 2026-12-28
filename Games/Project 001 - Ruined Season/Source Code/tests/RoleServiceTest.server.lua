@@ -69,7 +69,7 @@ else
 
 	local service = RoleService.new({
 		Players = Players,
-		Config = { MinimumPlayers = 2, MaximumPlayers = 12 },
+		Config = { MatchMinimumPlayers = 2, MatchMaximumPlayers = 12 },
 		HistoryStore = historyStore,
 		Clock = function() return 100 end,
 		Random = { NextInteger = function(_, minimum, _maximum) return minimum end },
