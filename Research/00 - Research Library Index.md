@@ -186,3 +186,8 @@ The complete current Research root corpus and its historical archive have now re
 - The current root Research folder therefore contains 151 Markdown paths (96 substantive + 55 compatibility stubs); the separate historical archive contains 54 Markdown files (52 source notes plus two archive index/disposition documents).
 
 This closes wiki-link resolution for the Research domain only. It does not establish Markdown local-link, external URL, embed, attachment, citation freshness, semantic claim, metadata, or live Obsidian sync completeness. Preserve the 52-note historical archive as provenance; do not silently promote its old proposals to current requirements.
+
+
+## AFTERLIFE implementation deltas — 2026-12-27
+
+- [[Research/AFTERLIFE Implementation Record - Server Validated Objective Interaction Adapter]] — records the first server-side objective interaction adapter committed to the game-source feature branch, its marker authoring contract, official Roblox security references, integration blockers and verification boundary. This is source implementation evidence only; not Studio-tested or production-approved.
