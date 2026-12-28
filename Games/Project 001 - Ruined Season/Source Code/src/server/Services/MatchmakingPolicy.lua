@@ -1,6 +1,6 @@
 --!strict
 -- RUINED SEASON | MatchmakingPolicy
--- Pure deterministic whole-party roster packing for OD-060/065/066/067.
+-- Pure deterministic whole-party roster packing for OD-060/065/066/067/070.
 -- Party/group identity is an atomic allocation unit, not a Threat-role exclusion. Every
 -- member of an admitted group remains eligible for the single Threat role.
 
