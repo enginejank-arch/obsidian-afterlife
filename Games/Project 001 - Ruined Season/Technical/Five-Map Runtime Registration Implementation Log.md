@@ -323,3 +323,14 @@ The Studio authoring validator now checks more than presence:
 
 These checks validate authored metadata and graph connectivity only. They cannot certify that physical geometry is traversable, that routes are fair, or that hazards/counterplay are balanced. Studio execution and human traversal review remain mandatory.
 
+
+
+## Implementation wave 11 — opening protection and map-boundary blockout
+
+The greybox generator now adds four provisional boundary walls and two opening review volumes per map:
+- `SurvivorOpeningPocket`
+- `FirstObjectiveInteraction`
+
+Both review volumes carry `GameplayProtectionImplemented=false` so they cannot be mistaken for active hazard immunity or a runtime safety system. The validator checks that both exist, reference valid map regions, and retain the non-enforcement flag. The greybox review checklist now explicitly requires human verification of these volumes against the approved opening rules.
+
+These are layout aids only. Actual spawn exclusion, protected opening phases, hazard filtering and ability targeting remain server-runtime work and must be implemented from approved design rules.
