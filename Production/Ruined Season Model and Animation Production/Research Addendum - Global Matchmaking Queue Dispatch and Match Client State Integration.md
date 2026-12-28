@@ -341,3 +341,35 @@ Reviewed 27 December 2026:
 **Release status remains NOT LAUNCH READY.**
 
 ---
+
+
+---
+
+## Additional map-vote source/spec reconciliation — 2026-12-27
+
+A focused follow-up inspection found a per-lobby vote implementation that must be distinguished from the missing global queue worker:
+
+| Source | SHA | Verified behavior |
+|---|---|---|
+| `src/server/Services/MapVoteService.lua` | `df2cde5fbd48376cd2a969bbb4276a79bc737d0b` | Per-lobby in-memory vote state; starts from LobbyService snapshot; clears prior map selection; counts all five MapCatalog identities. |
+| `src/server/Services/WaitingRoomServer.lua` | `dab0e380f244b014e3a5ce12697d87c8cf5fb017` | Host-only StartMapVote, member CastMapVote, GetMapVote and a task.delay callback that calls FinalizeVote. |
+
+Source-level vote behavior:
+- StartMapVote is restricted to the lobby host.
+- Vote duration validation is 5–120 seconds.
+- CastMapVote requires a Player in the same lobby, a known MapId and an unexpired, active vote.
+- Starting a vote clears the lobby's current map selection.
+- FinalizeVote counts only players still present in the lobby snapshot.
+- If there are no valid votes, FinalizeVote returns `NoVotes` and leaves SelectedMapId nil.
+- If multiple maps share the highest count, the implementation selects a random winner among the tied MapIds.
+- On a winner, MapVoteService calls LobbyService:SetMapSelection. PartyService later captures that Lobby MapId in the queue group ticket.
+
+This is a **local lobby map vote**, not a global public matchmaking preference/vote across independent lobbies. It provides the current MapId input that queue admission pins to a party/solo group.
+
+### Owner-approval conflict
+
+The vault's OD-067 architecture still marks tie-break and no-vote behavior unresolved. The source implements random tie-break and a hard `NoVotes` result, but implementation alone does not make those semantics owner-approved. Resolve the spec/code mismatch before using those rules as the V1 contract. Do not silently change the architecture to fit the current code or silently change the source to a different tie/no-vote rule.
+
+There is no dedicated MapVoteServiceTest registered in the current `test.project.json` inventory. Add tests for member eligibility, repeated vote replacement, start/clear behavior, no-vote result, random tie-break contract, non-tie winner, membership changes before finalization, duplicate delayed finalizer and lobby closure. Deterministic random selection should be injected in tests.
+
+The complete matchmaking path remains incomplete even with local map voting: lobby MapId selection → queue ticket admission is implemented; global cohort selection → durable reservation → dispatch worker → transfer remains uncomposed.
