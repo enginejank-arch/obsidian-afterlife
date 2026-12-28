@@ -918,3 +918,8 @@ The same branch integrates Phase A MatchRecordRepository injection into both Wai
 A source audit found ResultValidator still contains an explicit rule/comment permitting a party group to contain the Threat Controller. This conflicts with OD-067 and is not supported by the vault (no OD-070 exists). Agent 1 updated PartyContinuityPolicy to version `RS_PARTY_CONTINUITY_V2`, requiring every member of an intact premade party to have Role == Survivor before party requeue; solo requeue remains independent. Agent 1 posted a coordination request on PR #66 for Agent 2 to align ResultValidator. Agent 1 has not modified Agent 2's ResultValidator.
 
 **Status remains Critical partial.** Durable queue reservation and per-player Phase A transfer are integrated as code, but dispatch consumption, the Phase B transfer tuple, full bootstrap composition, result policy reconciliation, production map/config readiness and runtime verification remain blockers.
+
+
+### Verification inventory correction — PR #69 latest source
+
+The Agent 1 integration branch now registers **53 test suites** (up from the earlier 50-suite snapshot). The project JSON parses and every registered test path exists, including the new MatchBackend transfer-attempt, OD-069 queue worker/messaging, and GameplayRuntimeFactory suites. This remains registration/static source validation only; none of the suites have been executed in Luau/TestEZ or Roblox Studio.
