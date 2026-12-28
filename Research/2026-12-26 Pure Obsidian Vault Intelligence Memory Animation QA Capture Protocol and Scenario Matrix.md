@@ -232,3 +232,20 @@ A candidate is ready to leave animation review only when:
 ---
 
 **Vault note:** This is a written QA and capture protocol only. It does not claim that assets were generated, imported, executed, tested, or deployed.
+
+## Third-pass Animator replication and marker-independence scenarios — 27 December 2026
+
+Add the following implementation/Studio checks to the capture matrix. They are runtime QA requirements, not animation-editor-only review:
+
+1. **NPC replication:** play Warden/Bellman/Breaker animation from a server-created Animator and confirm two clients observe the same track/state. A locally-created Animator must not be accepted as the replication mechanism.
+2. **Player-character replication:** compare owning-client-started track replication with the approved server state snapshot and verify other clients see the intended character presentation.
+3. **Repeated snapshot:** send the same animation state/revision repeatedly; confirm LoadAnimation is not called repeatedly and no duplicate tracks accumulate.
+4. **Rig generation change:** respawn or replace the rig; confirm old track references and marker connections are cleaned up and do not affect the new character generation.
+5. **Workspace prerequisite:** confirm tracks are loaded only after the Animator is in Workspace and that missing/unauthorized assets fall back safely.
+6. **Marker omission:** disable/remove a harmless presentation marker; sound/particle feedback may be absent, but attack resolution, objective completion, resource collection and match results remain unchanged.
+7. **Marker duplication/delay:** repeat or delay a harmless marker; no gameplay effect is doubled or delayed.
+8. **Interruption and stream-out:** interrupt animation, stream the model out/in, and confirm the state snapshot reconstructs a coherent visual without replaying completed gameplay actions.
+
+Record server/client context, rig type, Animator creation location, track count before/after, asset permissions, state revision and console output. Do not mark animation runtime validated from a local editor preview alone.
+
+References: [Animator](https://create.roblox.com/docs/reference/engine/classes/Animator), [Animation events](https://create.roblox.com/docs/animation/events), [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]].
