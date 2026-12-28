@@ -462,3 +462,14 @@ The test is valid fail-closed regression coverage, but it is not positive MapLoa
 5. mode-specific threat placement tests.
 
 Consider injecting MapCatalog (or an explicit readiness/version provider) into MapLoader so tests can supply controlled map definitions without changing production catalog state. If a module replacement approach is used, isolate it in the test mapping and prove the production mapping cannot load test fixtures.
+
+
+## 15. Ability coverage and environmental-controller player experience
+
+See [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]].
+
+The five manifests contain 21 AbilityIds. The inspected runtime branch contains seven MonsterEffectCatalog effect keys, eight DisasterEffectCatalog effect keys and two Warden intel action aliases. Current map generator records carry AbilityId only; the controller services require explicit action/effect mapping, phase/region eligibility and timing fields. Several concepts are unmatched or semantically ambiguous (Rookery Ride Reversal/Showtime, Breaker ability-to-two-effect mapping, and Wildfire Falling Timber versus Emberfall). Do not create guessed aliases. Add a versioned AbilityCatalog and fail production compilation unless every AbilityId maps to one approved action/effect definition.
+
+The EnvironmentalController branch has another incomplete contract: MapLoader.SpawnPlayers skips physical Threat placement in that mode, but does not stage the Threat player elsewhere. DisasterControllerService validates/stores ControllerAnchor but does not use it further in the inspected file; ThreatController.client.lua renders a fixed HUD and does not consume the anchor. The map authoring contract already says separate staging/presentation is outstanding. The compiler can validate anchor existence and mode, but must not imply player presentation is solved. Require an owner decision for remote console, overview operator or in-world station and a matching presentation/camera/staging policy.
+
+Finally, ObjectiveInteractionAdapter does not check server-side `prompt.Enabled` inside the Triggered callback. Roblox security guidance explicitly says ProximityPrompt events can fire while server-disabled and recommends an enabled-state check, player-state checks, rate limiting and anchored/server-owned targets. Add this to the generated/production adapter conformance gate. Fixed objective/extraction marker parts should be anchored or carry equivalent server-owned movement validation.
