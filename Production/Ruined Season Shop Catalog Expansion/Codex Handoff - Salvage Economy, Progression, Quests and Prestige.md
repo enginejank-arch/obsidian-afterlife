@@ -86,7 +86,7 @@ Do not let a client choose XP amount, current level, career level, PrestigeCount
 
 ### Phase 3 — finalized match rewards
 
-RewardService must consume one immutable, server-finalized MatchResult participant summary. Before implementation, verify the actual MatchResult repository/result state exists in the active branch. Do not make RewardService infer final results from a mutable live match table or local client state.
+MatchResultsService owns immutable result finalization. During that finalization, it invokes the pure, versioned RewardPolicy to calculate the immutable RewardPlan and commits Result + RewardPlan + GrantDeliveryLedger + ReturnLedger through MatchResultsRepository. RewardService is delivery-only: it claims persisted GrantDeliveryLedger entries and applies their immutable grant envelopes through PlayerDataService under the active profile lease. It must not calculate or recalculate rewards. Before implementation, inspect the active MatchResultsService/MatchResultsRepository composition and do not assume the proposed runtime is already integrated.
 
 Initial match XP policy:
 - 80 XP for eligible match participation.
@@ -102,7 +102,7 @@ Salvage match rewards:
 - Do not require a win or role-specific action for the base participation component.
 - Do not pay for lobby, queue, spectator or paused match time.
 
-Generate a deterministic RewardPlan from MatchId, UserId, RewardDefinitionVersion and immutable participant evidence. Persist the reward transaction before reporting success. Duplicate/replayed result handling must be idempotent.
+Generate a deterministic immutable per-participant reward envelope from the finalized result, MatchId, UserId and pinned RewardDefinitionVersion / QuestDefinitionVersion. The finalized event envelope must carry server-authored contribution facts and authoritative UTC daily/weekly period keys. Persist the full MatchResultsRepository aggregate before delivery. RewardService only delivers persisted obligations. The PlayerDataService transaction then applies direct match XP/Salvage and the deterministic quest mutation against the current profile revision. Duplicate/replayed result handling must be idempotent.
 
 ### Phase 4 — daily/weekly quest service
 
@@ -111,9 +111,9 @@ Implement the exact definitions and values in the quest board document:
 - Weekly: any three of four universal challenges — 8 matches, 2,500 Match XP, 120 eligible match minutes, 12 approved contribution events. Each gives 250 Salvage +150 XP; completion adds 600 Salvage +400 XP; finishing the fourth grants its own reward too.
 - Threat specialist: 10 finalized Threat assignments, persistent across weekly periods; optional, never blocks standard weekly completion.
 
-QuestService consumes finalized reward/result events, not client RemoteEvents claiming an action. Quest definitions and reward amounts are versioned. Progress + completion + Salvage + XP + grant marker must be one atomic profile mutation. Use UTC daily and Monday-UTC weekly period keys. Auto-credit completed rewards so disconnects cannot forfeit rewards.
+QuestService supplies pure, versioned quest policy helpers to the PlayerDataService-owned transaction path; it does not create a parallel match-reward writer. The MatchResultsService/RewardPolicy-pinned envelope is the sole source of finalized match facts. Within the one PlayerDataService grant transaction, apply match XP/Salvage, quest progress/completions, all due Salvage/XP rewards and the MatchId/quest claim markers atomically against the current profile revision. Use the envelope's authoritative UTC daily and Monday-UTC weekly period keys. Auto-credit completed rewards so disconnects cannot forfeit rewards.
 
-The contribution event map must be authored from actual server systems for both roles. If those systems do not exist, implement only the match-count, XP and time objectives; do not invent fake contribution events.
+The contribution event map must be authored from actual server systems for both roles. If those systems do not exist, keep Make It Count inactive and implement only the match-count, XP and time objectives; do not invent fake contribution events.
 
 ### Phase 5 — EconomyService and two acquisition routes
 
