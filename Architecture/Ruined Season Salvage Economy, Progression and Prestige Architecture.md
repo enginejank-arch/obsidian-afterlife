@@ -143,7 +143,7 @@ Prestige rewards are earned, account-bound presentation unlocks. They are not De
 
 ## 6. Daily and weekly quests
 
-The complete quest board and exact objectives are in [[Design/Progression/Ruined Season Daily and Weekly Quest Board Specification]].
+The complete quest board and exact objectives are in [[Design/Progression/Ruined Season Daily and Weekly Quest Board Specification]]. For its 250 / 2,500 XP objectives, **Match XP** means direct XP from finalized match reward envelopes before quest-reward XP; XP from quest bonuses and milestone grants is excluded. This avoids circular quest completion.
 
 - Daily quests are short, map-neutral and role-neutral. The player does not have to be assigned Survivor or Threat, select a particular map, win, play a particular character or use a particular mechanic.
 - Weekly core quests are harder, but the player chooses any 3 of 4 broad objectives. None requires a particular role or map.
@@ -168,7 +168,7 @@ Current inspected game branch feature/ruined-season-junction-shop-area-sync is s
 
 - Robux receipt: existing singleton MonetizationService/ProcessReceipt flow; exactly one copy for every new, valid PurchaseId; retry-safe durable receipt grant.
 - Salvage purchase: one atomic mutation checks catalog version, active listing, ownership compatibility, sufficient balance and RequestId idempotency; debit Salvage and increment the CosmeticId copy count together.
-- Match reward: one immutable MatchId/UserId/RewardDefinitionVersion grant applies XP, Salvage, stats and quest progress exactly once.
+- Match reward: MatchResultsService finalizes the immutable match result and invokes pure, versioned RewardPolicy to create RewardPlan. MatchResultsRepository durably stores Result + RewardPlan + GrantDeliveryLedger + ReturnLedger. RewardService only delivers persisted grant obligations through PlayerDataService; it never calculates/recalculates rewards. The PlayerDataService transaction applies direct match XP/Salvage/stats and the deterministic QuestService mutation from the pinned event envelope exactly once.
 - Quest completion: reward state and currency/XP grant commit in the same profile transaction, keyed by QuestPeriodKey/QuestId/RewardDefinitionVersion.
 - Level-up: process every level transition deterministically, persist resulting CareerLevel and one-time rewards in the same transaction.
 - Prestige: update PrestigeCount, reset cycle state and insert milestone rewards atomically.
