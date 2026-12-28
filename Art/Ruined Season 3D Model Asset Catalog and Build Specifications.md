@@ -298,11 +298,12 @@ These values must not be silently guessed or treated as approved. Align future a
 
 ## Next authoring sequence
 
-1. Refine MOD-001 and MOD-002 landmark kits against the two map objective graphs.
-2. Refine MOD-004 shelter modules against approved buildable IDs and placement rules.
-3. Refine MOD-005 resource/pickup family against the resource catalog.
-4. Refine MOD-006 objective props against the objective graph and trusted interaction adapter.
-5. Produce per-model dimensional sheets only after scale, collision and performance budgets are owner-approved.
+1. Refine MOD-001, MOD-002, MOD-010, MOD-011 and MOD-012 landmark kits against all five map briefs and objective graphs.
+2. Refine MOD-003 and MOD-013 Threat presentation against Agent 05's approved gameplay states and telegraph semantics; preserve environmental Controller identity for Tempest/Wildfire.
+3. Refine MOD-004 shelter modules against approved buildable IDs and placement rules.
+4. Refine MOD-005 resource/pickup family against the resource catalog.
+5. Refine MOD-006 objective props against the objective graph and trusted interaction adapter.
+6. Produce per-model dimensional sheets only after scale, collision and performance budgets are owner-approved.
 
 ## Related vault documents
 
