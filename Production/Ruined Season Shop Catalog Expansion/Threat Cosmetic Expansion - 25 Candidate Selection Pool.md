@@ -29,33 +29,33 @@ No concept is approved for production acceptance or sale. Prices and Product IDs
 
 | ID | Threat | Candidate | Decision |
 |---|---|---|---|
-| RS-THRT-001 | Warden | Rainworn Pursuer | REVISE |
-| RS-THRT-002 | Warden | Bark and Iron | REVISE |
-| RS-THRT-003 | Warden | Research Perimeter Remnant | REVISE |
-| RS-THRT-004 | Warden | Winter Trace | REVISE |
-| RS-THRT-005 | Warden | Hollow Watcher | REVISE |
-| RS-THRT-006 | Bellman | Tarnished Midway Host | REVISE |
-| RS-THRT-007 | Bellman | Glasshouse Formal | REVISE |
-| RS-THRT-008 | Bellman | Last Performance | REVISE |
-| RS-THRT-009 | Bellman | Brass Tollkeeper | REVISE |
-| RS-THRT-010 | Bellman | Weathered Ticketmaster | REVISE |
-| RS-THRT-011 | Breaker | Ash-Caked Foundryman | REVISE |
-| RS-THRT-012 | Breaker | Oxide Platework | REVISE |
-| RS-THRT-013 | Breaker | Furnace Shift Relic | REVISE |
-| RS-THRT-014 | Breaker | Concrete and Rebar | REVISE |
-| RS-THRT-015 | Breaker | Tempered Iron | REVISE |
-| RS-THRT-016 | Tempest | Slatewater Front | REVISE |
-| RS-THRT-017 | Tempest | Grid-Failure Night | REVISE |
-| RS-THRT-018 | Tempest | Valley Cloud Shelf | REVISE |
-| RS-THRT-019 | Tempest | Silt and Surge | REVISE |
-| RS-THRT-020 | Tempest | Cold Rain Warning | REVISE |
-| RS-THRT-021 | Wildfire | Cinderwind Front | REVISE |
-| RS-THRT-022 | Wildfire | Charline Aftermath | REVISE |
-| RS-THRT-023 | Wildfire | Emberfall Evening | REVISE |
-| RS-THRT-024 | Wildfire | Smoke Shelf | REVISE |
-| RS-THRT-025 | Wildfire | Dry Ridge Season | REVISE |
+| RS-THRT-001 | Warden | Rainworn Pursuer | KEEP |
+| RS-THRT-002 | Warden | Bark and Iron | KEEP |
+| RS-THRT-003 | Warden | Research Perimeter Remnant | KEEP |
+| RS-THRT-004 | Warden | Winter Trace | KEEP |
+| RS-THRT-005 | Warden | Hollow Watcher | KEEP |
+| RS-THRT-006 | Bellman | Tarnished Midway Host | KEEP |
+| RS-THRT-007 | Bellman | Glasshouse Formal | KEEP |
+| RS-THRT-008 | Bellman | Last Performance | KEEP |
+| RS-THRT-009 | Bellman | Brass Tollkeeper | KEEP |
+| RS-THRT-010 | Bellman | Weathered Ticketmaster | KEEP |
+| RS-THRT-011 | Breaker | Ash-Caked Foundryman | KEEP |
+| RS-THRT-012 | Breaker | Oxide Platework | KEEP |
+| RS-THRT-013 | Breaker | Furnace Shift Relic | KEEP |
+| RS-THRT-014 | Breaker | Concrete and Rebar | KEEP |
+| RS-THRT-015 | Breaker | Tempered Iron | KEEP |
+| RS-THRT-016 | Tempest | Slatewater Front | KEEP |
+| RS-THRT-017 | Tempest | Grid-Failure Night | KEEP |
+| RS-THRT-018 | Tempest | Valley Cloud Shelf | KEEP |
+| RS-THRT-019 | Tempest | Silt and Surge | KEEP |
+| RS-THRT-020 | Tempest | Cold Rain Warning | KEEP |
+| RS-THRT-021 | Wildfire | Cinderwind Front | KEEP |
+| RS-THRT-022 | Wildfire | Charline Aftermath | KEEP |
+| RS-THRT-023 | Wildfire | Emberfall Evening | KEEP |
+| RS-THRT-024 | Wildfire | Smoke Shelf | KEEP |
+| RS-THRT-025 | Wildfire | Dry Ridge Season | KEEP |
 
-**Initial status:** 25 draft candidates; no owner decisions received; 0 approved for sale. The REVISE entries above are worksheet defaults meaning awaiting owner review, not owner-submitted decisions.
+**Owner decision update (2026-12-27):** The owner selected KEEP for all 25 candidates (RS-THRT-001 through RS-THRT-025). KEEP retains each concept for detailed design; it is not final asset, production acceptance or sale approval. Any future candidates added to this worksheet remain awaiting owner review until explicitly decided.
 
 ## 3. Detailed candidate concepts
 
@@ -150,10 +150,10 @@ Record owner decisions against the exact IDs above. Do not rename candidates or 
 
 | Decision | Count |
 |---|---:|
-| KEEP | 0 |
+| KEEP | 25 |
 | REVISE | 0 |
 | REMOVE | 0 |
-| Awaiting owner review | 25 |
+| Awaiting owner review | 0 |
 | Approved for production | 0 |
 | Approved for sale | 0 |
 
@@ -165,4 +165,4 @@ For environmental Threat presentations (Tempest, Wildfire), require forecast/war
 
 For all 25, require provenance/rights, owner concept approval, cosmetic-only verification and final acceptance evidence before any catalog or commerce work. No prices, Product IDs or grant definitions are created in this phase.
 
-**Collection status:** 25 candidate concepts authored; awaiting owner review; 0 approved for production or sale.
+**Collection status:** 25 candidate concepts authored; 25 retained by owner for detailed design; 0 approved for production acceptance or sale. Any unselected/future candidates remain awaiting owner review.
