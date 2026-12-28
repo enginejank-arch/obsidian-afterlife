@@ -38,3 +38,14 @@ The canonical Ruined Season Source Code snapshot inside the Obsidian vault does 
 A future implementation must be separately authorized, use the approved remote protocol, preserve one server-authoritative source of truth, support mobile/controller/keyboard-mouse, and pass accessibility/performance and human-playtest gates before release.
 
 Related: [[Design/Client/README - Client Experience]] · [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] · [[Architecture/2026-12-26 P1 Client Shared HUD and Accessibility Design Reconciliation]] · [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
+
+
+## 5. Complete UI/HUD production authority — 27 December 2026
+
+[[Design/Client/Ruined Season Complete UI and HUD Production Specification]] is the consolidated screen-by-screen implementation contract. It enumerates the global shell, Junction lobby, five-map browser, party/queue/vote, transfer/role reveal, shared and role-specific match HUDs, survivor panels, all five Threat controller presentations, spectator/results/rewards/return, shop/copy inventory/loadout, passive invites, trade/gift/recovery, profile/emotes, settings/accessibility, onboarding and safety.
+
+This specification consolidates existing concepts; it does not silently supersede gameplay, privacy, platform, server API, map or economy authority. If a screen requires a field or action absent from the owning contract, Codex must record a dependency and fail closed rather than inventing it.
+
+[[Production/Codex Start Prompt - Complete Ruined Season UI and HUD]] is the paste-ready execution entry point. It requires Studio MCP instance verification, source/contract crosswalk, phased implementation, multi-device and multi-client testing, screenshot evidence and independent review.
+
+**Status:** Design and Codex handoff only. Production client source, connected Studio implementation, Studio verification and owner acceptance remain separate gates.
