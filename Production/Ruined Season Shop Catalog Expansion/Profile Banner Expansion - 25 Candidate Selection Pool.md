@@ -2,14 +2,14 @@
 
 **Document ID:** RS-SHOP-BANNER-POOL-001  
 **Date:** 2026-12-27  
-**Status:** Owner selection worksheet — draft concepts; all decisions UNDECIDED  
+**Status:** Owner-selected KEEP for final-shop curation — production and sale approvals remain pending  
 **Branch:** `production/ruined-season-shop-catalog-expansion`  
 **Scope:** 25 cosmetic profile banner candidates  
 **Commerce:** Disabled; no approved assets, SKUs, Product IDs, prices or grants.
 
 ## 1. Selection rules
 
-Choose **KEEP**, **REVISE** or **REMOVE** for each candidate. **KEEP** retains a concept for detailed design only. All 25 begin UNDECIDED.
+The owner selected **KEEP** for all 25 candidates. KEEP retains each concept for final-shop curation and detailed design only; it does not approve final artwork, production acceptance or sale.
 
 Banners are static profile presentation assets. They do not affect matchmaking, player visibility, threat detection, team assignment, progression, rank, reward eligibility or gameplay. Do not imply a rank, achievement, ownership status or mastery level unless a separate verified system grants it. Avoid fake system notices, objective markers, hazard warnings, readable personal information, real-world brands and misleading UI.
 
@@ -19,31 +19,31 @@ Design for a wide, shallow crop with a strong central focal point and safe zones
 
 | ID | Candidate | Art direction | Decision |
 |---|---|---|---|
-| RS-BANNER-001 | Junction After Hours | Quiet dispatch-window silhouette under muted teal light | UNDECIDED |
-| RS-BANNER-002 | The Hollow Canopy | Layered forest canopy and a distant empty trail | UNDECIDED |
-| RS-BANNER-003 | Rookery in Ruins | Faded midway facade, closed rides and weathered bunting | UNDECIDED |
-| RS-BANNER-004 | Ashglass Shift | Foundry roofline against an ash-grey sky | UNDECIDED |
-| RS-BANNER-005 | Valley Pressure | Distant storm shelf over the valley basin | UNDECIDED |
-| RS-BANNER-006 | Cinderline Horizon | Ridge profile with a restrained ember horizon | UNDECIDED |
-| RS-BANNER-007 | Last Known Route | Folded survey map texture with an abstract route line | UNDECIDED |
-| RS-BANNER-008 | County Signal | Weathered relay mast against overcast sky | UNDECIDED |
-| RS-BANNER-009 | Shelter Lights | Small warm windows in a dark evacuation shelter | UNDECIDED |
-| RS-BANNER-010 | The Empty Platform | Abandoned rail platform, strong horizontal composition | UNDECIDED |
-| RS-BANNER-011 | Rain on Glass | Rain-streaked pane with blurred industrial lights | UNDECIDED |
-| RS-BANNER-012 | Forest Perimeter | Faded perimeter fence disappearing into trees | UNDECIDED |
-| RS-BANNER-013 | Midway Ticket Wall | Layered torn ticket shapes; no readable text | UNDECIDED |
-| RS-BANNER-014 | Brass and Velvet | Abstract aged brass detail over dark fairground fabric | UNDECIDED |
-| RS-BANNER-015 | Foundry Blueprints | Abstract technical linework on soot-dark paper | UNDECIDED |
-| RS-BANNER-016 | Oxide Layers | Weathered iron, concrete and rust material study | UNDECIDED |
-| RS-BANNER-017 | Floodline Marker | Water-stained concrete marker; no active hazard indicator | UNDECIDED |
-| RS-BANNER-018 | Cloud Shelf | Broad layered storm clouds over distant high ground | UNDECIDED |
-| RS-BANNER-019 | Dry Ridge Grass | Wind-shaped grass and muted late-season light | UNDECIDED |
-| RS-BANNER-020 | Firebreak | Aerial-style ridge firebreak geometry; no active flamefront cue | UNDECIDED |
-| RS-BANNER-021 | Field Notes | Weathered notebook, pencil marks and abstract diagrams | UNDECIDED |
-| RS-BANNER-022 | Search Grid | Topographic grid and faded field markings | UNDECIDED |
-| RS-BANNER-023 | Night Watch | Empty road disappearing into charcoal-blue distance | UNDECIDED |
-| RS-BANNER-024 | The Long Walk | Lone distant survivor silhouette on a broad empty road | UNDECIDED |
-| RS-BANNER-025 | No Safe Season | Five-map environmental collage with restrained, unified palette | UNDECIDED |
+| RS-BANNER-001 | Junction After Hours | Quiet dispatch-window silhouette under muted teal light | KEEP |
+| RS-BANNER-002 | The Hollow Canopy | Layered forest canopy and a distant empty trail | KEEP |
+| RS-BANNER-003 | Rookery in Ruins | Faded midway facade, closed rides and weathered bunting | KEEP |
+| RS-BANNER-004 | Ashglass Shift | Foundry roofline against an ash-grey sky | KEEP |
+| RS-BANNER-005 | Valley Pressure | Distant storm shelf over the valley basin | KEEP |
+| RS-BANNER-006 | Cinderline Horizon | Ridge profile with a restrained ember horizon | KEEP |
+| RS-BANNER-007 | Last Known Route | Folded survey map texture with an abstract route line | KEEP |
+| RS-BANNER-008 | County Signal | Weathered relay mast against overcast sky | KEEP |
+| RS-BANNER-009 | Shelter Lights | Small warm windows in a dark evacuation shelter | KEEP |
+| RS-BANNER-010 | The Empty Platform | Abandoned rail platform, strong horizontal composition | KEEP |
+| RS-BANNER-011 | Rain on Glass | Rain-streaked pane with blurred industrial lights | KEEP |
+| RS-BANNER-012 | Forest Perimeter | Faded perimeter fence disappearing into trees | KEEP |
+| RS-BANNER-013 | Midway Ticket Wall | Layered torn ticket shapes; no readable text | KEEP |
+| RS-BANNER-014 | Brass and Velvet | Abstract aged brass detail over dark fairground fabric | KEEP |
+| RS-BANNER-015 | Foundry Blueprints | Abstract technical linework on soot-dark paper | KEEP |
+| RS-BANNER-016 | Oxide Layers | Weathered iron, concrete and rust material study | KEEP |
+| RS-BANNER-017 | Floodline Marker | Water-stained concrete marker; no active hazard indicator | KEEP |
+| RS-BANNER-018 | Cloud Shelf | Broad layered storm clouds over distant high ground | KEEP |
+| RS-BANNER-019 | Dry Ridge Grass | Wind-shaped grass and muted late-season light | KEEP |
+| RS-BANNER-020 | Firebreak | Aerial-style ridge firebreak geometry; no active flamefront cue | KEEP |
+| RS-BANNER-021 | Field Notes | Weathered notebook, pencil marks and abstract diagrams | KEEP |
+| RS-BANNER-022 | Search Grid | Topographic grid and faded field markings | KEEP |
+| RS-BANNER-023 | Night Watch | Empty road disappearing into charcoal-blue distance | KEEP |
+| RS-BANNER-024 | The Long Walk | Lone distant survivor silhouette on a broad empty road | KEEP |
+| RS-BANNER-025 | No Safe Season | Five-map environmental collage with restrained, unified palette | KEEP |
 
 ## 3. Composition and accessibility standards
 
@@ -70,3 +70,8 @@ For every candidate advanced beyond selection:
 ## 5. Approval boundary
 
 Selection is not production acceptance. Production acceptance is not sale approval. Do not assign prices, Product IDs, acquisition routes, grant definitions or MonetizationCatalog entries. Commerce remains disabled and the live MonetizationCatalog remains empty until separate owner approval and verified platform setup.
+
+
+## 6. Owner decision record
+
+**Owner decision (2026-12-27): KEEP all 25 candidates (RS-BANNER-001–025).** All concepts are retained for final-shop curation and detailed design. This is not final artwork approval, production acceptance, sale approval, pricing approval or authorization to enable commerce.
