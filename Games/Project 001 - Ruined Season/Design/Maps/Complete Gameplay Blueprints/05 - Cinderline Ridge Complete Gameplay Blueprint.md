@@ -166,3 +166,8 @@ Measure fuel graph clarity, firebreak width comprehension, route viability, resp
 Create fuel/route graph and invariant tests before fire VFX. Implement region states and authoritative route status before smoke or flame polish. Implement water refill and suppression transactions before allowing the controller to ignite. Build the full Survivor bypass before authoring controller pressure.
 
 **Related authority:** [[Games/Project 001 - Ruined Season/Design/Maps/05 - Cinderline Ridge Map Specification]] · [[Art/Threat Bibles/Wildfire — Environmental Threat and Art Bible]] · [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]
+
+
+## Shared asset production inventory
+
+See [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]] for the full environment modular kit, landmark, objective prop, world-state variant, audio, VFX, HUD icon, LOD/streaming and provenance checklist for this map.
