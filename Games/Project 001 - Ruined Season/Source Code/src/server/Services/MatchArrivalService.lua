@@ -35,6 +35,7 @@ function MatchArrivalService.new(dependencies: any)
 	self._connection = nil
 	self._admitting = {}
 	self._rosterCompletedMatches = {}
+	self._rosterCompletingMatches = {}
 	self.PlayerAdmitted = Instance.new("BindableEvent")
 	self.RosterCompleted = Instance.new("BindableEvent")
 	self._started = false
@@ -92,10 +93,14 @@ function MatchArrivalService:HandlePlayerAdded(player: any)
 				if typeof(result) == "table" then
 					player:SetAttribute("RuinedSeasonLobbyJoinedAt", result.JoinedAt)
 					player:SetAttribute("RuinedSeasonLobbyJoinOrder", result.JoinOrder)
-					if result.Status == "Completed" and not self._rosterCompletedMatches[transferData.MatchId] then
+					if result.Status == "Completed"
+						and not self._rosterCompletedMatches[transferData.MatchId]
+						and not self._rosterCompletingMatches[transferData.MatchId] then
+						self._rosterCompletingMatches[transferData.MatchId] = true
 						local matchRecord, recordReason = self._backend:GetCompositeMatchRecord(
 							transferData.MatchId, self._privateServerId
 						)
+						self._rosterCompletingMatches[transferData.MatchId] = nil
 						if matchRecord == nil then return false, recordReason or "Pending" end
 						self._rosterCompletedMatches[transferData.MatchId] = true
 						self.RosterCompleted:Fire(matchRecord)
