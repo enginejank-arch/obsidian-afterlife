@@ -1,7 +1,7 @@
 # Ruined Season — verified project status
 
-**Canonical baseline inspected:** `enginejank-arch/obsidian-afterlife/main` @ `4708b13408afeca81df7b5400bbcb4c058093a0c`.  
-**Integrated launch gate:** [issue #105](https://github.com/enginejank-arch/obsidian-afterlife/issues/105).  
+**Canonical baseline inspected:** `enginejank-arch/obsidian-afterlife/main` @ `4708b13408afeca81df7b5400bbcb4c058093a0c`.
+**Integrated launch gate:** [issue #105](https://github.com/enginejank-arch/obsidian-afterlife/issues/105).
 **Evidence level:** GitHub source/PR inspection and structural CI only. No Roblox runtime verification is claimed.
 
 ## Current state

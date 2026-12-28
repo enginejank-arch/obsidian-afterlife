@@ -1,9 +1,9 @@
 # Ruined Season — implementation and PR inventory
 
-**Canonical repository:** `enginejank-arch/obsidian-afterlife`  
-**Canonical baseline inspected:** `main` @ `4708b13408afeca81df7b5400bbcb4c058093a0c`  
-**Integrated release gate:** [issue #105](https://github.com/enginejank-arch/obsidian-afterlife/issues/105)  
-**Derived executable repository:** `enginejank-arch/Afterlife`; subordinate to the canonical vault.  
+**Canonical repository:** `enginejank-arch/obsidian-afterlife`
+**Canonical baseline inspected:** `main` @ `4708b13408afeca81df7b5400bbcb4c058093a0c`
+**Integrated release gate:** [issue #105](https://github.com/enginejank-arch/obsidian-afterlife/issues/105)
+**Derived executable repository:** `enginejank-arch/Afterlife`; subordinate to the canonical vault.
 **Evidence rule:** all PRs below were open and draft at the inspected snapshot. Mergeability is a GitHub snapshot, not proof of semantic correctness or successful tests.
 
 ## Canonical Obsidian implementation PRs
