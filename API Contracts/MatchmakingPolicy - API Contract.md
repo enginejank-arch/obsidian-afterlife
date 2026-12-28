@@ -2,7 +2,7 @@
 
 **Project:** Project 001 — Ruined Season  
 **Version:** 1.0  
-**Status:** Owner-approved OD-060/065/066/067/070 behavior recorded; source implementation exists on the PR #102/#109 stack; integration and runtime verification pending.  
+**Status:** Owner-approved OD-060/065/066/067/070 behavior recorded; source implementation and config-schema alignment are on child PR #115 of #109; cross-stack integration and runtime verification pending.  
 **Authority:** Canonical owner decision register and current owner-approved clarifications. This contract defines deterministic roster packing only; it does not replace the queue repository, reservation backend or MatchPlace readiness gate.
 
 ## 1. Responsibility
@@ -44,13 +44,13 @@ The function is deterministic and side-effect-free. It must not yield, mutate in
 - Integer monotonic server timestamp in the same time domain as each group's `QueuedAt`.
 
 **config**
-- Current PR #102 source field names and approved values:
-  - `MinimumPlayers = 2`
+- Unified field names proposed for integration in issue #113 and implemented on child PR #115:
+  - `MatchMinimumPlayers = 2`
   - `PreferredPlayers = 12`
-  - `MaximumPlayers = 12`
+  - `MatchMaximumPlayers = 12`
   - `MatchmakingFillSeconds = 30`
 - Any missing, changed or invalid value fails closed with `InvalidMatchmakingInput`.
-- The broader MultiplayerConfig lobby fields are `LobbyMinimumMembers = 1` and `LobbyMaximumMembers = 24` on the PR #102 branch. These names currently differ from PR #90's LobbyMinimumPlayers/LobbyMaximumPlayers and MatchMinimumPlayers/MatchMaximumPlayers schema; see integration issue #113. Do not introduce further aliases or silently rename fields.
+- The unified schema candidate is `LobbyMinimumPlayers = 1`, `LobbyMaximumPlayers = 24`, and `ThreatCount = 1`. This aligns the #102 consumers with the explicit lobby/match naming in #90. Cross-stack adoption is tracked by issue #113; do not add parallel aliases or silently rename fields.
 
 **groups**
 - Candidate queue-group snapshots for the requested MapId cohort. The queue worker should partition cohorts by MapId before calling the policy.
@@ -148,7 +148,7 @@ Failure returns `false, nil, reason`. Invalid group shape, duplicate group IDs a
 - [x] Pure policy module exists on source-sync PR #102 branch.
 - [x] OD-070 party eligibility correction is implemented on child PR #109.
 - [x] MatchmakingPolicy tests include full party-only roster and legacy snapshot normalization.
-- [ ] Reconcile config field names with PR #90 through issue #113.
+- [x] Align source consumers to the proposed PR #90 lobby/match field names on PR #115; cross-stack integration remains issue #113.
 - [ ] Execute Luau parsing/type checking and TestService suite.
 - [ ] Verify durable queue worker, reservation and dispatch integration.
 - [ ] Verify exact MapId through actual Lobby → MatchPlace transfer.
