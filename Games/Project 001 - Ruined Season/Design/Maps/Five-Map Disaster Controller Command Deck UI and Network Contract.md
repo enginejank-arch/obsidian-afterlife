@@ -60,7 +60,6 @@ Do not permanently fill the screen with every hazard detail, every region statis
 
 ### 3.1 Tempest — The Forgotten Valley
 
-<text-placeholder></text-placeholder>
 **Visual language:** radar/forecast, storm-front vector, waterway, grid and structural-pressure presentation. Avoid a permanent tornado icon or Monster-style target reticle.
 
 **Region board fields**
