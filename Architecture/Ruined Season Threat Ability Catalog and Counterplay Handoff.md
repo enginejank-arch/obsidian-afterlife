@@ -29,3 +29,4 @@ Source companion: [Research/58 — Threat Ability Catalog and Counterplay Design
 Reconcile effect ownership and character-state APIs, then define survivor support/rescue, combat/downed/revive/escape contracts, numeric ability balance, client controls and accessibility. Ability names and mechanics remain proposals pending content approval.
 
 No source implementation, tests, Studio/runtime execution, publishing, deployment or human playtesting occurred.
+undefined
