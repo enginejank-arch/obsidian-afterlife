@@ -187,3 +187,14 @@ Classify request as edit-time authored content or runtime behavior. Generate one
 Publishing nested content can leave child assets behind if the root operation fails. A retry can create duplicates. Record operation ID + source hash, capture structured errors/Output warnings, reconcile child assets and root inventory before any retry. Preserve exact version-pinned Content URI and update source DataModel references as a separate reviewed step.
 
 R15 prompt generation is humanoid-only, standard R15, max 10 seconds; verify target rig. Do not use humanoid generation for Tempest/Wildfire. Generation defaults/quota are not gameplay or performance approval.
+
+### Controlled Studio AI generation and partial AssetService publishing
+
+For model/mesh/material/avatar/animation creation, load [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12 and follow the Studio MCP checklist. Treat generation as a candidate stage; don't scale to batches until one representative asset passes all checks.
+
+- State whether the task is edit-time content authoring or runtime behavior. Assistant instance edits are not a replacement for server-owned runtime state transitions.
+- generate_mesh uses either prompt or reference image in Assistant, selected Part can bound its dimensions, and 10,000 is only the default generation triangle count.
+- Procedural models have a rolling 50-per-24-hour generation quota, and generated segmentation supports up to eight parts. Keep source generator/parameters/output separate.
+- generate_animation creates standard R15 humanoid clips only, maximum 10 seconds; Advanced R15/custom/non-humanoid rigs are not directly supported. Tempest/Wildfire remain environmental systems.
+- When using CreatePlatformContentAsync, record PublishOperationId and source hash, preserve exact version-pinned Content URI, enumerate every nested child and inspect all Output warnings. Child assets can persist after a root failure; blindly replaying the same root can duplicate nested assets. Reconcile before retries.
+- The original Studio DataModel is not changed by publishing the copy. Update local references only through a separate reviewed edit.
