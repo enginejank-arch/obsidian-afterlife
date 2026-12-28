@@ -263,3 +263,17 @@ Audio readiness work is tracked in [[Production/Ruined Season Audio Production/F
 ## Codex implementation handoff
 
 Use [[Development Intelligence/Codex Start Prompt - Five-Map Runtime Conformance and Implementation]] as the task-level execution router. It requires branch preflight, single-source manifest compilation, schema alignment, one vertical slice per controller mode and evidence-based Studio verification. It does not authorize publication or bypass RuntimeReady gates.
+
+
+## Deterministic compiler and version-bundle gates
+
+See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]].
+
+Additional P0/P1 tasks:
+- Build one strict host-side manifest compiler with separate Prototype and Production modes. Do not parse YAML in Roblox runtime; do not hand-maintain parallel map tables.
+- Add strict YAML parsing, JSON Schema 2020-12 structural validation, semantic graph/reference validation, typed IR, deterministic normalized digest, generated Luau data, Studio authoring input, generated validator expectations and lock/report outputs.
+- Introduce per-map GreyboxLayoutProfiles for provisional layout/coordinates rather than embedding those values in a parallel generator-only table.
+- Update MapLoader to compare the full nine-field template/catalog version bundle. Current inspected MapLoader reads template MapVersion only, although MapCatalog readiness requires nine fields.
+- Keep compiler success separate from owner approval; never let it set RuntimeReady=true.
+- Reconcile PR #14 and #16 before integration: they are open drafts on different bases and overlap in six map-authoring/runtime files.
+- Resolve the README testing-policy statement against the existing test.project.json/test scripts before introducing GitHub Actions or a broader automated test pipeline.
