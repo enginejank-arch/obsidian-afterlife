@@ -140,10 +140,12 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 		local position = if string.find(volumeId, "FIRST_OBJECTIVE") then Vector3.new(-80, 5, -35) else Vector3.new(-175, 5, -105)
 		local part = marker(protected, volumeId, position, Vector3.new(42, 14, 42), Color3.fromRGB(80, 160, 255))
 		part.Transparency = 1
+		part.CanQuery = true
 	end
 
 	local extraction = folder(model, "ExtractionMarkers")
-	marker(extraction, manifest.ExtractionMarkerId, Vector3.new(175, 4, 92), Vector3.new(12, 2, 12), Color3.fromRGB(255, 220, 90))
+	local extractionMarker = marker(extraction, manifest.ExtractionMarkerId, Vector3.new(175, 4, 92), Vector3.new(12, 2, 12), Color3.fromRGB(255, 220, 90))
+	extractionMarker.CanQuery = true
 
 	local objectives = folder(model, "ObjectiveDefinitions")
 	for _, node in ipairs(manifest.RequiredObjectives) do
@@ -193,6 +195,7 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 			local region = marker(hazards, "HAZARD_REGION_" .. tostring(index), Vector3.new(-130 + index * 38, 5, 25), Vector3.new(52, 18, 48), palette.accent)
 			region:SetAttribute("RegionIndex", index)
 			region:SetAttribute("RegionLabel", label)
+			region.CanQuery = true
 			region:SetAttribute("HazardEligible", true)
 		end
 	end
