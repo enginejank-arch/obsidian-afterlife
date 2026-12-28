@@ -13,7 +13,7 @@ local function objective(id: string, dependencies: {string}, final: boolean?)
 		Name = string.gsub(string.lower(readable), "(%a)([%w]*)", function(first, rest)
 			return string.upper(first) .. rest
 		end),
-		ObjectiveType = if final then "ExtractionReady" else "Survivor",
+		ObjectiveType = if final then "ExtractionReady" else "Primary",
 		Dependencies = table.freeze(dependencies),
 	})
 end
