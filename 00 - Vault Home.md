@@ -129,3 +129,7 @@ The owner-selected root-level vault representation remains the current canonical
 ## Second-pass Codex and Roblox implementation research — 27 December 2026
 
 The current implementation-edge-case delta is [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]]. The concise Codex instructions are [[Production/Codex Reliability and Whole-Game Implementation/AGENTS.md Starter Draft — AFTERLIFE]]. The whole-game and copy/trade start prompts now use task-scoped progressive disclosure instead of requiring every long research and item brief to be loaded for every edit.
+
+## Third-pass Roblox runtime and five-map verification updates — 27 December 2026
+
+The edge-case research now includes cross-place teleport retry, reserved-server identity, Studio Test/Team Test differences, MemoryStoreQueue duplicate/expiry behavior, NPC Animator replication and Workspace streaming configuration. Start from [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §17, then follow the updated MatchBackend, matchmaking, map runtime and animation references. The five-map 1v1 validation plan now contains concrete streaming, partial-arrival and animation-replication regression gates.
