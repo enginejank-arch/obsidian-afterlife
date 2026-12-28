@@ -150,15 +150,17 @@ end)
 run("append rejects over-capacity whole groups without consuming queued groups", function()
 	local g1 = group("PARTY_FORM_D", "LOBBY_FORM_D", "JOB_FORM_D", 6100, 3)
 	local g2 = group("PARTY_FORM_E", "LOBBY_FORM_E", "JOB_FORM_E", 6103, 3)
+	local g3 = group("PARTY_FORM_F", "LOBBY_FORM_F", "JOB_FORM_F", 6106, 3)
 	expect(repository:EnqueueGroup(g1), true, "party D queued")
 	expect(repository:EnqueueGroup(g2), true, "party E queued")
+	expect(repository:EnqueueGroup(g3), true, "party F queued")
 	local forming = repository:GetFormingMatches()[1]
 	local appended, _, reason = repository:AppendGroupsToFormingMatch(
-		lease.OwnerId, lease.Fence, "FORMING_MATCH_A", forming.Revision, "APPEND_OVER_CAP", { "PARTY_FORM_D", "PARTY_FORM_E" }
+		lease.OwnerId, lease.Fence, "FORMING_MATCH_A", forming.Revision, "APPEND_OVER_CAP", { "PARTY_FORM_D", "PARTY_FORM_E", "PARTY_FORM_F" }
 	)
 	expect(appended, false, "over-capacity append rejected")
 	expect(reason, "FormingMatchConflict", "over-capacity reason")
-	expect(#repository:GetQueuedGroups(), 2, "rejected groups remain queued")
+	expect(#repository:GetQueuedGroups(), 3, "rejected groups remain queued")
 end)
 
 run("FormingMatch reservation commits only after exact locks and links composite record", function()
