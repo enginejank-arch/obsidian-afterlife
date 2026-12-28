@@ -1130,7 +1130,6 @@ function Repository:CommitReservation(workerId: string, fence: number, reservati
 				LockedLobbyRevision = ack.LockedLobbyRevision,
 				ExpectedGroupRevision = ack.ExpectedGroupRevision,
 				LockedGroupRevision = ack.LockedGroupRevision,
-				ReservationId = reservationId,
 				StartToken = ack.StartToken,
 				SourcePlaceId = group.SourcePlaceId,
 				SourceJobId = group.SourceJobId,
