@@ -293,39 +293,46 @@ The full-vault reorganization branch deletes 61 historical Lua/Luau copies acros
 
 ## 5. Matchmaking architecture comparison
 
-### 5.1 Approved behavior
+### 5.1 Latest owner-approved behavior
 
-OD-065 through OD-069 require:
-- atomic whole-group reservation and dispatch;
-- parties of 2 or 3 admitted as atomic Survivor groups under current canonical OD-067; the Agent 02 OD-070 proposal would allow one party member to become Threat during initial formation, but that approval is disputed and pending direct owner confirmation;
-- solo participants remain eligible for the single Threat role or Survivor role through server-side RoleService;
-- no player role choice, ticket or opt-in/out;
-- compatible Forming matches filled before creating new matches;
-- a reserved Threat slot until the single Threat Controller is assigned;
-- no active backfill unless the server explicitly opens BackfillOpen;
-- no splitting of groups larger than 12.
+OD-065 through OD-070 govern current matchmaking behavior. OD-070 is recorded as owner-approved in Agent 02 PR #141 and implemented on the current Agent 01 PR #69 source branch. Main-register synchronization remains pending.
 
-### 5.2 Afterlife PR #69 queue implementation
+- Parties of 2 or 3 remain atomic groups; any member may be selected as the single Threat Controller during initial formation, and the other members remain Survivors in the same MatchId.
+- Solo participants remain eligible for the single Threat role or Survivor role through server-side RoleService.
+- The standard roster remains exactly one human Threat Controller and 1–11 Survivors, with 2–12 total participants.
+- OD-067 party atomicity remains; OD-070 supersedes only the initial Survivor-only party-role restriction.
+- Active public backfill remains Survivor-only and requires explicit server-owned BackfillOpen, an existing sole Threat Controller and available capacity.
+- No player role choice, ticket, client preference or opt-in/out is accepted.
+- Compatible Forming matches are filled before creating new matches.
+- No party splitting or silent role reassignment is permitted.
+- OD-068 post-match continuation remains opt-in and uses fresh MatchIds and fresh role assignment.
 
-The current Agent 01 branch uses separate components:
+### 5.2 Afterlife PR #69 queue and OD-070 implementation
+
+Current Agent 01 PR #69 head: 68e6f9f6c75071b91ca282c3a8e47ba144ac9af4.
+
+The queue architecture uses separate components:
 - MatchmakingQueueRepository — durable global ledger;
 - MatchmakingQueueWorker — single-writer reservation and fill orchestration;
 - MatchmakingQueueMessagingAdapter — source-server lock/unlock transport;
 - MatchmakingQueueAdmissionService — queue admission and cancellation;
 - MatchmakingPolicy — group validation, Forming-match selection and roster construction.
 
-Source inspection confirms:
-- Party groups are 2–3 members and SurvivorOnly.
-- Solo groups are one member and ControllerOrSurvivor.
-- SelectExistingFormingMatch and durable OpenFormingReservation / AppendReservationGroups paths exist.
-- The repository uses a durable dispatch outbox and worker lease fencing.
-- MessagingService is a wake-up/transport layer, not the durable authority.
+The current PR #69 source now implements OD-070 across the cross-layer role and continuity path:
+- MatchmakingPolicy normalizes complete parties, including legacy SurvivorOnly queue tickets, to ControllerOrSurvivor for initial formation.
+- PartyService emits controller-eligible metadata while preserving GroupId, generation, revision and complete party membership.
+- MatchService validates group identity and normalizes legacy party metadata before final roster role eligibility.
+- RoleService selects exactly one Threat from the authoritative final roster using persistent role-history/fairness logic.
+- ResultValidator preserves exact PartyGroups and roster identity while allowing one Threat member inside an intact party.
+- PartyContinuityPolicy permits a complete returned party to continue regardless of whether a member was the prior Threat or Survivor; all member identities and completed return obligations remain required.
 
-The critical blocker is dispatch consumption. The current admission service defaults DispatchConsumerReady to false; WaitingRoom admission fails closed with MatchmakingDispatchConsumerUnavailable. The worker is not started as a production queue path because no complete transfer consumer is composed.
+The dedicated reconciliation document is Design/OD-070-PartyRoleEligibilityReconciliation.md. It explicitly preserves the Survivor-only active-backfill gate and does not introduce client role choice.
 
-The current MatchmakingPolicy hard-requires Party RoleEligibility=SurvivorOnly, matching canonical main OD-067. Agent 02's branch proposes/records OD-070, while Agent 01's audit disputes its approval. This queue path remains a useful durable-worker/Phase A foundation and is aligned with current main. If the owner confirms OD-070, its group role eligibility and downstream result/continuity validation must be updated as one cross-layer change.
+The remaining critical queue blocker is dispatch consumption. MatchmakingQueueAdmissionService defaults DispatchConsumerReady to false; WaitingRoom admission fails closed with MatchmakingDispatchConsumerUnavailable. The durable worker/outbox is not an operational queue path until a complete transfer consumer is composed and recovery-tested.
 
-### 5.3 Obsidian PR #118–#125 queue stack
+The current PR #69 head is 28 commits ahead of the earlier source head c349b3c5 used by Agent 08's OD-070 QA run. Luau syntax/project validation passed on the current head; its full AFTERLIFE QA workflow is queued, not completed.
+
+### 5.3 Obsidian PR #118–#126 alternative queue stack
 
 Stack:
 - PR #118 — PartyService queue and composite-transfer contracts.
@@ -333,6 +340,7 @@ Stack:
 - PR #121 — PartyService group-scoped composite transfer.
 - PR #123 — FormingMatch cancellation and allocator foundations.
 - PR #125 — PartyService group queue worker.
+- PR #126 — WaitingRoom queue wiring.
 
 Relevant links:
 - https://github.com/enginejank-arch/obsidian-afterlife/pull/118
@@ -340,20 +348,19 @@ Relevant links:
 - https://github.com/enginejank-arch/obsidian-afterlife/pull/121
 - https://github.com/enginejank-arch/obsidian-afterlife/pull/123
 - https://github.com/enginejank-arch/obsidian-afterlife/pull/125
+- https://github.com/enginejank-arch/obsidian-afterlife/pull/126
 
-The PR #125 head contains a 1,429-line MatchmakingQueueRepository, 696-line MatchmakingQueueService, 263-line MatchmakingAllocator and 502-line CompositeMatchTransfer. It adds a FormingMatch index and group-scoped composite transfer. PR #126 wires MatchmakingQueueService into WaitingRoomBootstrap, starts it, and passes it to WaitingRoomServer; this is a more complete lobby composition than the Agent 01 queue admission path currently has. PR #126's head is 145 commits ahead / 153 behind main with 60 changed files, is based on PR #125, and has no workflow runs returned for its current head.
+The PR #125 head contains a 1,429-line MatchmakingQueueRepository, 696-line MatchmakingQueueService, 263-line MatchmakingAllocator and 502-line CompositeMatchTransfer. It adds a FormingMatch index and group-scoped composite transfer. PR #126 wires MatchmakingQueueService into WaitingRoomBootstrap, starts it, and passes it to WaitingRoomServer; this is a more complete lobby composition than the Agent 01 queue admission path currently has. PR #126 is 145 commits ahead / 153 behind main with 60 changed files, is based on PR #125, and has no workflow runs returned for its current head.
 
-The PR #125 MatchmakingPolicy normalizes party groups to ControllerOrSurvivor, and its RoleService receives the final roster without excluding party members from Threat selection. This implements the OD-070 proposal but conflicts with current canonical main OD-067 until the owner resolves the approval discrepancy. The PR #125 branch does not contain ResultValidator or PartyContinuityPolicy, so it does not resolve the result snapshot and post-match requeue path. The Agent 01 branch currently enforces OD-067 consistently across MatchmakingPolicy, ResultValidator and PartyContinuityPolicy.
+The PR #125 MatchmakingPolicy and RoleService implement OD-070 party Threat eligibility. However, the stack uses CompositeMatchTransfer Version 2 and separate ReadMatch/UpdateMatch operations with PartyGroups persistence. That Phase B transfer schema is not established by the current canonical Phase A transfer contract. The PR #125 branch also does not contain ResultValidator or PartyContinuityPolicy; those responsibilities currently exist in the Agent 01 source branch.
 
-The remaining major blocker is the stack's Phase B composite MatchId/transfer schema and PartyGroups persistence, which are not established by the current canonical Phase A transfer contract. MatchBackend uses CompositeMatchTransfer Version 2 and separate ReadMatch/UpdateMatch operations. The exact Phase B identity/record schema remains an owner/architecture gate. No successful CI or runtime evidence was returned for this stack.
-
-**Integration treatment:** conflicted/blocked pending direct owner resolution of OD-070, exact Phase B transfer-schema approval, and a source-level reconciliation across queue, result and continuity services. Its FormingMatch index, allocator and queue orchestration may contain reusable work, but it is not a drop-in replacement for the current Agent 01 queue worker/admission/repository architecture.
+**Integration treatment:** blocked pending the Phase B transfer-schema decision and reconciliation with the current Agent 01 results/continuity path. The FormingMatch index, allocator and queue orchestration may contain reusable work, but this is not a drop-in replacement for the Phase A queue worker/admission/repository architecture.
 
 ### 5.4 Matchmaking recommendation
 
-Use current canonical OD-065–OD-069 behavior as the baseline until the owner resolves the OD-070 approval discrepancy. Do not select either queue architecture by filename or branch age. Agent 01 should decide with Agent 02/04 whether to extend its Phase A queue worker with a dispatch consumer, or adapt PR #125's queue orchestration while retaining an approved transfer schema. If OD-070 is confirmed, update MatchmakingPolicy, RoleService, ResultValidator and PartyContinuityPolicy together. Do not combine both repositories/workers. Compare queue state schemas, reservation transitions, lease fences, FormingMatch records, outboxes, transfer consumers and cancellation/recovery paths before selecting reusable modules.
+Treat the OD-070 role policy as owner-approved, but do not treat the Phase B CompositeMatchTransfer V2 schema as approved by implication. Agent 01 should retain one queue architecture and complete the Phase A dispatch consumer, unless the owner explicitly approves the Phase B migration. Do not run both queue services in parallel.
 
-The Obsidian PR #125 FormingMatch index and allocator are candidates for reuse, but the V2 CompositeMatchTransfer persistence model must not become canonical without the Phase B owner/architecture decision. Any selected path must preserve correct OD-068 continuation for the party as a whole and apply fresh roles only after the new MatchId is created.
+The Obsidian PR #125 FormingMatch index and allocator are candidates for reuse only after their state schema, lease fencing, reservation transitions, outbox, cancellation and recovery semantics are reconciled with the selected queue. Preserve the Agent 01 OD-070 ResultValidator and PartyContinuityPolicy behavior or port equivalent coverage into the selected implementation. Rebase PR #92's OD-070 test updates onto the current PR #69 head and rerun the full suite before claiming current verification.
 
 ## 6. Map and controller integration conflicts
 
