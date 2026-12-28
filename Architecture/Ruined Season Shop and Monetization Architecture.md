@@ -18,6 +18,9 @@ A shop is complete only when the entire transaction is correct:
 
 A UI prompt or platform callback alone is not proof of durable ownership.
 
+
+> **Current binding policy correction — OD-070/OD-071:** the earlier permanent-Pass proposal and exclusion of paid-item trading below are superseded for the current owner-directed design. The 114 owner-supplied SKUs are intended as repeatable Developer Products that grant individual cosmetic copies; copies may be gifted/traded with eligible friends; one equipped/reserved Survivor outfit or Threat presentation copy is consumed on authoritative death. Trade invites are passive, pending invites are optional to open, and a trade requires both parties to confirm the same immutable offer before a server-owned five-second countdown. See [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]] and [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]]. These decisions authorize policy direction, not live commerce or unverified source implementation.
+
 ## 2. Verified current source baseline
 
 The inspected main-branch source contains:
@@ -28,118 +31,115 @@ The inspected main-branch source contains:
 
 The source does **not** establish that a player-facing shop, client inventory, product UI, cosmetic equip UI, real product IDs, final prices, approved grants or purchase support operations exist. Research/61 and Research/72 identify receipt-concurrency and durable grant-definition/versioning gaps. Research/65 describes the wider profile lease-fencing and ordered-persistence work; do not assume those designs are implemented merely because they are documented.
 
-## 3. V1 product philosophy
+## 3. Current product philosophy — OD-070
 
-V1 should sell optional identity and expression only:
-- Survivor appearance cosmetics.
-- Cosmetic variants for Warden, Bellman, Breaker, Tempest and Wildfire.
-- Emotes and lobby gestures.
-- Profile banners, titles and frames.
-- Fixed-content cosmetic bundles.
+V1 paid catalogue candidates are copy-based cosmetics, never permanent Pass entitlements:
+- Survivor outfits;
+- presentation cosmetics for Warden, Bellman, Breaker, Tempest and Wildfire;
+- lobby emote copies;
+- profile banner copies.
 
-Explicitly excluded from V1:
-- Damage, health, speed, stealth, detection, objective speed, hazard strength, cooldown, resource capacity or other match-power upgrades.
-- Paid extra lives, revives, escape priority, required tools, objective shortcuts or map access.
-- Paid randomized items, loot boxes, paid wheels, mystery packs, paid odds modifiers or randomized paid bundles.
-- Premium currency and currency packs until a separate economy decision, earn/spend rules, sink/source analysis and policy review are approved.
-- Subscriptions and recurring benefit promises.
-- Trading/gifting of paid items until regional pricing, policy eligibility, fraud and support are designed.
+Every successful Developer Product receipt adds exactly one new CopyId. Players may repeatedly buy the same CosmeticId without an AlreadyOwned restriction or arbitrary per-player ownership cap. Each copy is individually identifiable for equip, match reservation, transfer, consumption and audit. UI may aggregate available copies into quantity.
 
-## 4. Roblox commerce mapping (conditional on Roblox remaining the target)
+Death-loss rule:
+- Reserve one selected Survivor outfit copy for the match. Consume exactly that reserved copy only when the authoritative result declares the Survivor dead/eliminated; survive/escape returns it.
+- Reserve one selected Threat presentation copy for the match. Consume it only on authoritative Threat Controller/player death/elimination. Tempest/Wildfire are environmental presentation packages; do not invent a death condition if the result contract does not expose one.
+- Stored duplicate copies remain. Disconnect or uncertain result is not death.
+- Emotes and profile banners are not death-consumed.
 
-The repository and source use Roblox/Luau/Creator Hub concepts. Treat this mapping as platform-specific and recheck the current platform documentation before release.
+Friend gifts/trades are approved only within the restrictions in the paid-copy policy: Roblox friends, same Waiting Room server for V1, both participants eligible under PolicyService, and Managed Pricing price-level safeguards when applicable. There is no Robux/currency settlement, auction house, off-platform trade or cash-convertible reward.
 
-- **Passes:** candidate for permanent one-time cosmetic entitlements and fixed permanent bundles. The server catalog maps pass ID to a stable entitlement definition. For permanent grants, use `MarketplaceService:GetPassOwnershipAsync(player, passId)` and require `Owned == true`. `UserOwnsGamePassAsync` reports active access and can return true during a free trial; it is not sufficient proof of permanent ownership. Never persist trial access as permanent inventory. Keep pass free trials disabled by default for permanent cosmetics unless a separately designed temporary-preview experience is approved.
-- **Developer Products:** repeatable purchases only. V1 does not require them unless a later approved repeatable, non-power product exists. A permanent cosmetic must not be exposed as a repeatable product that lets an already-owning player pay again accidentally.
-- **Creator Hub Shop / native Shop overlay:** configure only approved products and categories. Evaluate `MarketplaceService:OpenShop(player)` as the native purchase/discovery overlay launched from the Outfitter & Exchange. The custom Junction UI remains the curated experience layer for item previews, compatibility, owned inventory and equip state; avoid maintaining conflicting price/product catalogs. Listed passes and eligible Developer Products may also surface outside the experience, so receipt and entitlement handling must be correct before listing.
-- **Dynamic/managed pricing:** never hard-code displayed Robux prices. Resolve current product information at runtime and display the price returned for the player. Recheck pricing API behavior and regional pricing before release.
-- **Randomized items:** excluded. If ever proposed, it requires separate policy, eligibility, exact numerical odds and per-user restrictions before any implementation.
 
-Official platform references:
-- Monetization overview: https://create.roblox.com/docs/monetize-experiences
-- Passes: https://create.roblox.com/docs/production/monetization/passes
+
+## 4. Roblox commerce mapping — Developer Product copies
+
+- **Developer Products:** all 114 supplied IDs are owner-intended repeatable Developer Products, pending Creator Hub verification. One unique PurchaseId grants exactly one copy. A new PurchaseId for the same ProductId grants another copy; replaying an existing PurchaseId grants nothing more. Do not reject purchases because the player already holds copies.
+- **Passes:** these 114 SKUs are not intended to use Pass entitlements. If Creator Hub shows a supplied ID is actually a Pass, stop that row and report the mismatch. Do not silently convert the product type. Any future separate Pass decision requires its own stable entitlement mapping.
+- **Receipt authority:** one ProcessReceipt callback per server process, server-only receipt validation, immutable ProductKey/CatalogVersion/GrantDefinitionVersion/fingerprint, durable CopyId grant and PurchaseId tombstone before returning PurchaseGranted.
+- **Player-specific prices:** read runtime MarketplaceService product information. Proposed default prices in the vault are owner-review metadata, never hard-coded client transaction prices. Managed Pricing remains a separate Creator Hub enablement decision.
+- **Paid item policy:** PolicyService must return IsPaidItemTradingAllowed == true for both transfer participants. For Managed Pricing, call GetUsersPriceLevelsAsync at final confirmation: gift sender >= recipient, trade participants equal. Failure/missing data blocks the transfer.
+- **Native Shop:** use only when the current Roblox purchase surface and capabilities are validated; custom Junction UI remains responsible for product detail, inventory quantity, copy selection, compatibility, trade invitations and state feedback.
+- **Paid random items, loot boxes, premium currency, gameplay power, subscriptions and paid consumables remain excluded.**
+
+Official references:
 - Developer Products: https://create.roblox.com/docs/production/monetization/developer-products
-- Shop: https://create.roblox.com/docs/production/monetization/shop
-- Managed pricing: https://create.roblox.com/docs/production/monetization/regional-pricing
-- Paid random items policy: https://create.roblox.com/docs/production/monetization/paid-random-items
+- Player data and purchases: https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing
+- PolicyService: https://create.roblox.com/docs/reference/engine/classes/PolicyService
+- Regional pricing: https://create.roblox.com/docs/production/monetization/regional-pricing
+- Client-server security: https://create.roblox.com/docs/scripting/security/client-server-security
+
+
 
 ## 5. Logical ownership boundaries
 
 | Component | Owns | Must not own |
 |---|---|---|
-| MonetizationCatalog | Immutable, versioned product ID → grant definition mapping | Player inventory mutation |
-| CosmeticCatalog (new logical catalog) | Stable CosmeticId, asset references, compatibility, slot, presentation metadata, acquisition routes, status/version | Purchase receipts or player ownership |
-| ShopQueryService (new logical boundary) | Safe catalog filtering, current price lookup, ownership-aware presentation payload | Durable grant authority |
-| MonetizationService | Single receipt callback, pass ownership verification, platform purchase validation | Client UI state or private profile access outside public PlayerDataService APIs |
-| PlayerDataService | Durable profile, ownership, equip state, receipt/transaction ledger | Pricing, UI, platform prompts |
-| CosmeticInventoryService (new logical boundary) | Equip/unequip validation against owned catalog items and role/context compatibility | Purchase authority or arbitrary profile writes |
-| Analytics adapter | Privacy-safe shop funnel and lifecycle events | Transactional ownership, currency or receipt state |
-| Client Shop UI | Browse, preview, prompt, render server snapshots | Declaring purchase success, price, ownership or entitlement |
+| MonetizationCatalog | Immutable ProductId → copy-grant definition, versions, status, kill switch | Player-profile mutation |
+| CosmeticCatalog | CosmeticId, display metadata, compatibility, asset references, equip slot, lifecycle | Receipts or copy ownership |
+| PlayerDataService | Copy inventory, ownership, equipped/reserved/escrowed/consumed states, receipt/copy transaction ledger | Price, UI, platform prompt or cross-profile trade coordinator |
+| MonetizationService | One ProcessReceipt owner, receipt validation, fingerprint and one-copy grant orchestration | Client-confirmed purchase or arbitrary profile writes |
+| CosmeticInventory boundary | Equip/unequip, quantity-safe inventory snapshots, copy reservation/return/consume authorization | Purchase authority |
+| TradeTransferCoordinator | Invite/session/TransferId state machine, escrow/commit/delivery/recovery orchestration | Direct DataStore profile writes outside PlayerDataService |
+| ShopService / ExchangeService | Safe snapshots, remotes, request validation, policy and friendship gate orchestration, UX states | Direct profile mutation |
+| Client Shop/Exchange UI | Browse, preview, request, render safe snapshots and user intent | Granting, prices, ownership, offer fingerprint or commit authority |
+| Match result/death result owner | Authoritative death/elimination result and stable event identity | Cosmetic inventory writes |
+| Analytics adapter | Privacy-safe funnel and lifecycle telemetry | Transactional state or ownership |
 
-The final source design may combine small logical boundaries into existing modules, but it must not create multiple authorities for the same state.
+The final source design may combine logical boundaries, but it must retain one authoritative owner for each mutable state and one idempotency identity per operation.
+
+
 
 ## 6. Canonical data contracts
 
 ### 6.1 CosmeticDefinition
+- Stable CosmeticId; catalog/content version.
+- Display name/description keys.
+- Category: Survivor, Threat, Emote or Profile.
+- Compatibility: Survivor, named ThreatId, Lobby or Profile.
+- Approved asset/provenance/preview reference.
+- EquipSlot and presentation metadata.
+- Acquisition route and publication status.
+- DeathLossClass: SurvivorOutfit, ThreatPresentation, PersistentSocial (emote/banner).
+- Status: Draft, Approved, Active, Retired, RecoveryOnly.
 
-Required fields:
-- `CosmeticId`: stable immutable identifier.
-- `CatalogVersion`.
-- `DisplayNameKey` and `DescriptionKey`.
-- `Category`: Survivor, Threat, Emote, Profile, Bundle.
-- `Compatibility`: Survivor, one named ThreatId, Lobby, Profile, or explicitly enumerated contexts.
-- `AssetKey` / approved asset reference.
-- `EquipSlot` where applicable.
-- `AcquisitionType`: Earned, Pass, DeveloperProduct (only if approved), or Unavailable.
-- `ProductId` only for an approved platform SKU.
-- `Status`: Draft, Active, Retired, RecoveryOnly.
-- `ContentVersion` and approval/provenance metadata.
-
-Display names and prices are not stable identity. CosmeticId never changes when text or price changes.
-
-### 6.2 ProductDefinition
-
-Required fields:
-- Platform product ID.
-- Product type (Pass or DeveloperProduct).
-- Stable ProductKey.
-- CatalogVersion.
-- GrantDefinitionVersion.
-- Immutable grant payload or payload fingerprint.
+### 6.2 DeveloperProductDefinition
+- Exact Developer Product ID (verified in Creator Hub).
+- Immutable ProductKey, CatalogVersion and GrantDefinitionVersion.
+- CosmeticId and exact quantity grant (one copy per unique receipt).
+- Canonical payload fingerprint and source policy.
 - Status (Draft, Active, Retired, RecoveryOnly).
-- Grant type and exact CosmeticIds/entitlements.
-- Purchase support/refund/revocation policy reference.
+- Support/recovery policy reference.
 
-Never reinterpret an old receipt using a changed grant definition. A retired product may remain RecoveryOnly for resolving old receipts without appearing for sale.
+### 6.3 CosmeticCopy
+- CopyId: unique immutable instance identity.
+- CosmeticId: stable content identity shared by copies.
+- OwnerUserId.
+- Source type, PurchaseId/earned grant transaction reference and grant version.
+- Lifecycle state: Available, Equipped/MatchReserved, TransferEscrow, Consumed, RecoveryPending.
+- MatchId/death-event or TransferId references when relevant.
+- A CopyId can only belong to one user and be in one lifecycle state at a time.
 
-### 6.3 Public shop snapshot
+### 6.4 Public shop/exchange snapshot
+Expose safe fields only: catalog version, CosmeticId, approved display metadata, compatibility, preview reference, current player-specific price, available quantity, equipped/reserved indicator, invite/session state, offer revision and user-facing outcome. Never expose CopyId, PurchaseId, raw receipt, DataStore profile, lease token, internal fingerprint, hidden inventory or another player's private purchase history.
 
-Only safe fields:
-- CatalogVersion.
-- Product/Cosmetic stable IDs and display metadata.
-- Category, compatibility and preview reference.
-- Current platform price and currency label where available.
-- Acquisition route and availability.
-- Player's own ownership/equip state.
-- Bundle contents.
-- Pagination/filter state if required.
 
-Never send PurchaseId, receipt payload, DataStore profile, session lease, reserved server data, internal product grant payload or another player's purchase history.
 
 ## 7. Purchase and grant lifecycle
 
-1. Client requests a catalog snapshot or item detail by stable ID.
-2. Server returns only active and player-eligible items, current ownership and platform-derived price data.
-3. Client opens the platform-native purchase prompt for the server-approved ProductId.
-4. Client prompt completion is presentation only. It does not grant an item.
-5. Platform invokes the server receipt path for Developer Products; server validates PlayerId, ProductId and PurchaseId.
-6. Server resolves the product against the active or recovery catalog and waits for the authoritative profile session.
-7. PlayerDataService commits the grant and PurchaseId idempotency record atomically under the current fenced profile lease.
-8. Only after durable success does the receipt owner acknowledge the purchase.
-9. Client refreshes the safe ownership snapshot and shows success only after durable ownership is visible.
-10. Failed/uncertain writes remain pending and retryable. Never compensate with an untracked second grant.
+1. Client requests a safe catalogue/inventory snapshot.
+2. Server returns active, eligible items and available quantities with current player-specific price display data.
+3. Client submits intent to purchase the stable CosmeticId; server resolves the exact verified Developer Product ID.
+4. Client opens the platform-native Developer Product prompt. Prompt completion is presentation only.
+5. Roblox invokes the single ProcessReceipt owner; server validates PlayerId, ProductId and PurchaseId.
+6. Server resolves the immutable product/grant version, waits for the correct fenced profile session and creates exactly one CopyId.
+7. PlayerDataService commits the copy grant and PurchaseId tombstone atomically within the profile transaction.
+8. ProcessReceipt returns PurchaseGranted only after the durable write is confirmed; unresolved outcome remains retryable.
+9. Client refreshes from the server and displays the updated quantity only after the durable grant is visible.
+10. A genuinely new PurchaseId for the same ProductId adds a new copy. Same PurchaseId replay never adds a second copy.
 
-For passes, server verifies ownership with the platform API and maps the owned pass to a versioned entitlement. A client assertion is never sufficient.
+No client purchase-complete callback grants an item. Never use an AlreadyOwned check for these repeatable Developer Product SKUs.
+
+
 
 ## 8. Required integrity upgrades before live sale
 
@@ -157,16 +157,18 @@ The current source re-audits identify these blockers. Resolve them before config
 
 Research/61, Research/65 and Research/72 are the detailed source-of-truth engineering references in the game repository; reconcile exact contracts before changing source.
 
-## 9. Inventory and equip rules
+## 9. Copy inventory, equip and death-loss
 
-- OwnedCosmetics is the durable set of CosmeticIds.
-- EquippedCosmetics maps approved equip slots/context to owned CosmeticIds.
-- Server validates the item is active or still usable, owned, compatible with the selected role/character/context, and valid for the slot.
-- A player cannot equip a Threat cosmetic as a Survivor item or equip two mutually exclusive items into one slot.
-- A retired cosmetic remains owned and usable unless policy requires a documented revocation.
-- Preview never changes the durable profile.
-- Equipping is not a purchase and must not call ProcessReceipt.
-- Cosmetic application must not alter hitboxes, movement, visibility, sound footprint, animation timing, telegraph readability, collision, gameplay tags or network authority.
+- PlayerDataService owns the durable copy inventory. Boolean OwnedCosmetics is not sufficient.
+- Equip and match reservation identify a concrete CopyId. Available quantity snapshots may aggregate identical copies but do not replace per-copy server identity.
+- One selected Survivor outfit CopyId and one applicable Threat presentation CopyId may be reserved for a MatchId. Reserved copies cannot be traded/gifted or used in another match.
+- Authoritative Survivor death consumes exactly the reserved outfit copy; survive/escape returns it.
+- Authoritative Threat Controller/player death/elimination consumes exactly the reserved Threat presentation copy only when the match result model exposes that event. Tempest/Wildfire remain environmental. Do not invent death semantics.
+- Stored duplicate copies remain. Disconnect/uncertain result is not death. Emotes and profile banners persist through death.
+- Retired copies remain available/transferable according to policy unless a documented moderation/legal action blocks them. Consumed copies are terminal.
+- All state transitions require stable idempotency keys and ordered profile mutations. Preview never changes inventory.
+
+
 
 ## 10. Catalog versioning and rollout
 
@@ -335,3 +337,25 @@ The current pricing research and provisional Ruined Season price architecture ar
 ## Owner-supplied SKU reconciliation and Codex handoff
 
 The owner-provided 100-row placeholder inventory and proposed prices are documented in [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]. Codex execution requirements are in [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]]. The crosswalk does not establish whether a numeric ID is a Pass or Developer Product; Creator Hub verification is mandatory. Preserve IDs and keep all products Draft/hidden until exact listing type, grants, asset QA and owner approval are complete. Keep `CommerceEnabled=false`.
+
+
+## 14. OD-070/OD-071 implementation correction — copy inventory, trades and passive invitations
+
+The earlier permanent-Pass and no-trading assumptions in historical source snapshots are superseded by the current owner decisions OD-070 and OD-071. The controlling detailed specifications are:
+- [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]]
+- [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]]
+- [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]
+- [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]]
+
+Binding additions:
+- All 114 owner-supplied IDs are intended Developer Products and each unique receipt grants one new transferable copy; repeated purchase of the same SKU is allowed without a per-player AlreadyOwned blocker.
+- Copy-aware inventory and schema-v3 migration replace Boolean ownership.
+- One equipped/reserved Survivor outfit or Threat presentation copy may be consumed on authoritative death; survive/escape returns it; stored duplicates are not lost. Emotes and banners persist.
+- Gifts/trades are limited to online Roblox friends in the same Waiting Room server for V1, subject to per-user PolicyService eligibility and Managed Pricing price-level protections when applicable.
+- Trade invitations are passive. Accept/Decline/Later toast; Later leaves the invite pending in Exchange → Pending. No menu auto-opens.
+- Both users must confirm the same immutable offer revision/fingerprint. Only then server begins five-second countdown. Either may cancel; any offer edit/eligibility/state change aborts. At zero the server revalidates and commits through a durable TransferId coordinator.
+- Clean Shop, Inventory, Exchange, toast and trade surfaces share the Ruined Season UI system and pass touch/gamepad/keyboard, safe-area, latency and two-client testing.
+- The current inspected source branch remains Pass/Boolean-ownership oriented; this is a source migration requirement, not an implemented feature.
+
+**Implementation boundary:** OD-070/OD-071 approve the product and UX policies. They do not activate commerce or constitute source/runtime verification. Keep CommerceEnabled false until creator listing verification, migration, assets, transaction recovery, Studio QA and explicit release approval pass.
+
