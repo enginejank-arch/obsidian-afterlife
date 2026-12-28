@@ -94,7 +94,7 @@ The following Git blob SHAs were fetched from both repositories and confirmed id
 | File | Git blob SHA |
 |---|---|
 | BuildFiveMapLandmarkPrototype.lua | 21ae1a1c1a8bd8ddd21a2e88ff344b9fb94d2752 |
-| BuildFiveThreatPresentationPrototype.lua | e794c808d8a013255fd74cc2203624ddea1cfd7b |
+| BuildFiveThreatPresentationPrototype.lua | 0c848a63e14180f44f6b33149a26d5d8f6b918d2 |
 | ValidateFiveMapVisualPass.lua | e9f11572d72694f76973dce0c8bb99d1032b3cf3 |
 | Agent06VisualPassValidationContract.md | be46c4eb4be4d7a54d139e2f3f254dc5504b798c |
 
