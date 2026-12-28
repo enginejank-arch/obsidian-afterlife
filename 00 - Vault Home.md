@@ -141,3 +141,7 @@ Current asset work must now pass [[Research/2026-12-27 Second-Pass Roblox API Ed
 ## Reusable asset rights ledger — 27 December 2026
 
 Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] for every actual mesh, image, decal, animation, audio, model/package and dependent asset. It tracks provenance, moderation, exact UniverseId permission, Studio runtime verification, collision/LOD and explicit approval. The template is blank and does not imply assets have been created or permissioned.
+
+## Fifth-pass mesh and animation publishing safeguards — 27 December 2026
+
+The asset pipeline now distinguishes general Mesh limits from avatar-specific limits, local Animation Editor saves from cloud-published animation IDs, one-track-per-FBX export, package AutoUpdate/version drift and asset archive dependency closure. Start at [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §21 and use the [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] for every actual asset.
