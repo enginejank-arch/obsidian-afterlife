@@ -275,3 +275,15 @@ Do not equate:
 6. a live Studio match proves the end-to-end behavior.
 
 Each is a separate proof stage.
+
+
+## 12. ThreatService has no client-facing transition publisher in this branch
+
+A further full-tree/source search of the PR #40 `codex/rs-threat-service` branch found:
+- no `ThreatController.client.lua` or other Threat-specific client controller under the runtime client tree;
+- no RemoteEvent creation/FireClient/FireAllClients path in ThreatService;
+- no server-to-client transition event bridge for ability request, resource reservation, telegraph start/end, effect commit, recovery or cancellation.
+
+ThreatService exposes server method results and status/snapshot queries (`RequestAbility`, `GetAbilityRequestStatus`, `GetAbilitySnapshot`, `GetThreatSnapshot`). Match-level revision is present, but no per-request transition EventId/RequestRevision or push publisher was found. Thus a future client would require an explicit polling contract or, preferably where approved, a server-owned transition event bridge with request identity/revision and stale-event rejection. The PR #21 Disaster Command Deck remains a proposal document, not a client implementation.
+
+Do not claim the environmental-controller/Threat HUD is implemented by the presence of the catalog or service. Define the public snapshot/transition payload, bridge, client controller, input modes, accessibility, camera/staging and cleanup, then test them on desktop/touch/gamepad in Studio.
