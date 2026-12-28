@@ -78,3 +78,5 @@ All new Agent 06 concepts remain proposals/prototypes until per-asset approval, 
 - [[Art/Production/2026-12-28 Agent06 Prototype Asset Provenance Register]] — 22 stable ModelIds, source provenance, lifecycle state and acceptance gates for the 17 landmark and five Threat presentation prototypes.
 
 - [[Art/Production/2026-12-28 Agent06 Material and Damage-State Prototype Crosswalk]] — five-map material families, damage-state grammar and production gates aligned to OD-062.
+
+- [[Art/Production/2026-12-28 Agent06 Cross-Modal Visual Equivalents for Agent07 81-Cue Catalog]] — exact 81-cue visual/audio/caption handoff with 21 AbilityIds and 30 phase mappings.
