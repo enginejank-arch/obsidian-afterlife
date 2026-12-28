@@ -79,3 +79,14 @@ A draft source implementation is under review in the derived GitHub repository:
 The increment adds `MapCatalog.lua` for the OD-063 five-map roster and routes RoleService threat-role resolution, MapVoteService map validation/tallies, and MapLoader's map-ID admission through that registry. The catalog explicitly marks every map `RuntimeReady = false`.
 
 This is only the first source foundation increment. It does not create map geometry/assets, three missing design manifests, threat ability systems, the Disaster Controller interface, the versioned manifest compiler, trusted objective interactions, or MatchPlace composition. MapLoader still has its legacy physical ThreatSpawn template requirement and is not yet compatible with the approved environmental-system controller mode. The upstream P0 profile/results/return/composition dependencies remain open. Static source inspection only; no Luau parser, automated tests, Roblox Studio or live runtime verification was performed. Do not mark any map complete or runtime-ready.
+
+
+## Canonical vault implementation increment — 27 December 2026
+
+Implementation branch: [feature/ruined-season-gameplay-foundation-20261227](https://github.com/enginejank-arch/obsidian-afterlife/tree/feature/ruined-season-gameplay-foundation-20261227).
+
+This increment adds a canonical five-map registry and Studio-only greybox projection inputs, routes lobby validation, map voting, role assignment, match admission, objective initialization and transfer preparation through the shared registry, and supports separate embodied-hunter and environmental-controller map markers. Delayed map-vote callbacks are fenced by VoteId so an old timer cannot finalize a replacement vote.
+
+All five map definitions remain `RuntimeReady = false`. The greybox catalog is not a production manifest compiler and does not resolve the authored manifests' TBD versions, balance, item requirements, asset rights or final presentation. Greybox generation and selection are restricted to Roblox Studio. Production map voting remains closed until a map is explicitly approved and verified as runtime-ready.
+
+The increment does not complete MatchPlace gameplay composition, trusted objective interactions, individual escape, durable results/rewards/return, profile lease fencing, inventory/crafting/shelters, threat ability runtimes, production client UI, or release verification. No Luau parser, automated test, Roblox Studio execution, teleport/DataStore integration test or playtest was run.
