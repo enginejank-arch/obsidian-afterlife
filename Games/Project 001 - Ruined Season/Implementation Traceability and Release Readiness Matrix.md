@@ -988,4 +988,11 @@ The Agent 2 disconnect recovery question remains open: MatchService marks a user
 ## Terminal client presentation and latest validation — 2026-12-28
 
 - Threat HUD hides in-play objective/hazard/resource/target/ability controls during Results/Returning/Closed and shows a compact status panel. Survivor Results distinguishes summary pending from unavailable reward status; Returning remains pending until hub handoff.
-- GitHub Actions run #292 passed three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. TestEZ/Studio/device/multiplayer/live-service validation remains outstanding.
+- GitHub Actions run #321 passed three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. TestEZ/Studio/device/multiplayer/live-service validation remains outstanding.
+
+
+## Notification and reconnect recovery gates — 2026-12-28
+
+- Client validates notification EventType/Payload/OperationId/EventId/domain revision/phase fence/server timestamp and retains a defensive LastNotification view. GitHub Actions run #321 passed 109 Luau compiles and 36 registered test-path checks.
+- No current snapshot provider implements ProjectSafeNotification; server notification publication remains fail-closed until approved per-domain projectors exist.
+- Client listens for MatchStatusResponse but does not send MatchStatusRequest. Agent 1 must define the request envelope, server validation/handler and complete recipient-scoped recovery snapshot before client retry is wired.
