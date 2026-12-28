@@ -114,3 +114,10 @@ This is a source-level change only. No Luau parsing, automated test, Roblox Stud
 The canonical source now contains MatchRecordRepository. WaitingRoomBootstrap and MatchPlaceBootstrap each construct it and inject it into MatchBackend. The repository preserves `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>` and the existing record shape. MatchBackend delegates durable reads/writes and no longer constructs the store/key or calls DataStoreService directly.
 
 The repository serializes reads/writes by LobbyId within each process. This is a Phase A adapter, not full P0-A closure: transform callbacks remain in MatchBackend; ordered retry, stable revision checks, exact attempt-scoped TeleportInitFailed correlation, LaunchUnknown recovery, Partial/FailedAll mapping and process-restart reconciliation remain open. No tests or live platform verification were run.
+
+
+## P0 persistence and transfer source re-audit — 27 December 2026
+
+[[Research/2026-12-27 Ruined Season Profile Lease Fencing Transfer Attempt Correlation and Cross-Repository Drift Audit]] records the exact current canonical source hashes and confirms the remaining P0 gaps: JobId-only profile leases, same-server rejoin/stale load marker race, no per-UserId serialized operation queue, incomplete grant fingerprints, UserId-only TeleportInitFailed correlation, late arrival rejection after aggregate NotLaunched, ambiguous LaunchRequested recovery, partial MatchRecordRepository Phase A ownership, and duplicated shutdown/release paths.
+
+The external Afterlife main branch is eight commits ahead of the recorded import baseline, including candidate return-coordination modules and deterministic service-double tests. They have not been imported into canonical vault source or executed. No implementation or runtime verification is claimed by this audit.
