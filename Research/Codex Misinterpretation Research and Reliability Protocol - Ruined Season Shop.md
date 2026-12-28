@@ -345,3 +345,27 @@ The authoritative detail and source references are maintained in [[Research/2026
 **Symptom:** An uninspected second ProcessReceipt owner, remote listener or duplicate bootstrap remains.  
 **Control:** Respect documented 10-script and 50-match caps; repeat narrower searches and inspect the DataModel/source tree. Re-list Studio IDs after place transitions.  
 **Proof:** Search evidence records query, result count, caps reached and follow-up searches.
+
+### F34 — PolicyService check runs on client for a non-local player
+**Cause:** A client-side PolicyService check is used to validate both participants in a trade.  
+**Symptom:** The call fails for the recipient or the client supplies a forged eligibility result.  
+**Control:** The server calls GetPolicyInfoForPlayerAsync for both live Player instances, validates both result tables/IsPaidItemTradingAllowed fields, and fails closed on any error. The client may only query its local player and is never the authority.  
+**Proof:** Policy query for both players from server context; client attempt to query the other player is rejected; missing/error results block transfer.
+
+### F35 — Cached DataStore read mistaken for durable transaction truth
+**Cause:** Codex immediately calls default GetAsync after a write and assumes the cached value is the latest backend state.  
+**Symptom:** Recovery treats a committed purchase/trade as absent or replays an already-applied mutation.  
+**Control:** Use the mutation's committed result and durable operation ledger first. For a necessary immediate verification read, understand Roblox's default four-second GetAsync cache and use DataStoreGetOptions.UseCache=false where appropriate; do not poll aggressively or assume this creates cross-key atomicity.  
+**Proof:** Stale cached read after write, cache-bypassed verification, and ambiguous write recovery tests.
+
+### F36 — Attribute/property replication assumed to precede a RemoteEvent
+**Cause:** UI logic expects a server attribute or instance property to be updated whenever a corresponding RemoteEvent arrives.  
+**Symptom:** The client sees a notification but renders an older role/phase/inventory state.  
+**Control:** Include stable domain revision and safe snapshot in the notification/response; reject stale revisions and reconcile gaps by fetching a fresh snapshot. Attributes are presentation hints, not an ordering contract across replication channels.  
+**Proof:** Deliberately reorder property/attribute visibility and remote notifications; client converges to the newest server revision.
+
+### F37 — Script path mistaken for execution context
+**Cause:** Agent edits or relocates a Script without checking its class, DataModel location and RunContext.  
+**Symptom:** Code silently runs on the wrong side or cannot access the expected services/remotes.  
+**Control:** Inspect Script/LocalScript/ModuleScript class, exact parent and RunContext before every creation/relocation. Verify with Studio's correct Edit/Server/Client context.  
+**Proof:** DataModel inspection and runtime execution confirm the intended server/client context.
