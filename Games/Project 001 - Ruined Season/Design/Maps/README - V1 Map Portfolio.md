@@ -146,11 +146,15 @@ All five map manifests are RuntimeReady=false until geometry, numeric catalogs, 
 
 The shared catalog explicitly separates ItemId, KitItemId, BuildableId and RecipeId. Candidate definitions are not owner-approved numeric balance or production item grants.
 
-## 10. Validation and integration handoffs
+## 10. Codex gameplay implementation handoff
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]] — detailed gameplay loops and Codex implementation prompts for all five V1 maps, including shared interaction/security rules, controller modes, HUD/accessibility, validation and stop conditions. Design handoff only; not runtime proof.
+
+## 11. Validation and integration handoffs
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] — proposed map-by-map 1v1 greybox acceptance scenarios.
 - [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] — source and runtime integration gaps in priority order.
 
-## 11. Acceptance gates
+## 12. Acceptance gates
 
 A map can be marked authored only when its graph, regions, spawn candidates, resource fallbacks, structure rules, ability cues, extraction marker and required assets are represented in a versioned manifest. It can be marked runtime-ready only after the compiler produces a deterministic validated projection and the map is loaded through the canonical MatchPlace runtime. It can be marked playable only after server-authoritative objective interactions, combat/environment state, individual escape, disconnect/result lifecycle and platform/device behavior are verified.
 
@@ -162,7 +166,7 @@ A passing static specification review is not a passing runtime test.
 The shared social hub's player experience, environment and five-destination presentation are specified in [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Five-Map Social Lobby Design Document]]. The lobby is a separate social staging space, not a sixth gameplay map. The Junction is a working design proposal pending owner review.
 
 
-## 12. Social lobby, match capacity and expansion boundary — 27 December 2026
+## 13. Social lobby, match capacity and expansion boundary — 27 December 2026
 
 - Social Waiting Room capacity is 1–24 members under OD-066. A one-player lobby is valid but cannot start a match.
 - Standard match capacity is 2–12 under OD-060, with exactly one human Threat Controller and 1–11 Survivors.
