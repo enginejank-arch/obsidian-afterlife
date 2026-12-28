@@ -193,3 +193,18 @@ The complete current Research root corpus and its historical archive have now re
 - The current root Research folder therefore contains 151 Markdown paths (96 substantive + 55 compatibility stubs); the separate historical archive contains 54 Markdown files (52 source notes plus two archive index/disposition documents).
 
 This closes wiki-link resolution for the Research domain only. It does not establish Markdown local-link, external URL, embed, attachment, citation freshness, semantic claim, metadata, or live Obsidian sync completeness. Preserve the 52-note historical archive as provenance; do not silently promote its old proposals to current requirements.
+
+
+## 2026-12-27 progression, economy and quest research
+
+- [[Research/2026-12-27 Ruined Season Progression, Soft Currency and Quest Systems Research Delta]] — Roblox Creator Hub quest/economy/persistence evidence cross-referenced against the actual Afterlife source branch, the retention atlas, the data dictionary, competitor research and the Codex reliability protocol.
+- [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]] — canonical project design for Salvage, 100× cosmetic price reference, match XP, infinite CareerLevel and optional Prestige.
+- [[Design/Progression/Ruined Season Daily and Weekly Quest Board Specification]] — exact role/map-neutral daily objectives, flexible weekly challenges and the persistent Threat specialist contract.
+- [[Production/Ruined Season Shop Catalog Expansion/Progression, Economy and Quest Balance Simulation and Adversarial Review]] — two-pass arithmetic, economy and exploit review.
+- [[API Contracts/ProgressionService, QuestService and EconomyService - API Contract]] — service ownership, atomic transactions and remote contracts.
+- [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Salvage Economy, Progression, Quests and Prestige]] — implementation dependency order, schema migration hazards and acceptance tests.
+- [[Design/Client/Ruined Season Progression HUD, Quest Board and Dual-Route Shop UI]] — Shop, quest, progression and lobby/profile UI specification.
+
+### Research corpus integrity count correction
+
+The previous Research-domain wiki-link integrity pass on 2026-12-26 covered 96/96 substantive root Research documents, 55/55 compatibility stubs and 54/54 Legacy Source Archive files. One additional substantive Research document has since been added: the 2026-12-27 progression/economy/quest research delta. The root Research corpus therefore now contains **97 substantive documents plus 55 compatibility stubs (152 paths total)**. The new document has received a direct cross-reference review but is not included in the old 2026-12-26 full-corpus scan. Current full-vault wiki-link, URL, embed, attachment and live Obsidian sync integrity must not be inferred from the older counts.
