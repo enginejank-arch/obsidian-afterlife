@@ -798,3 +798,19 @@ AFTERLIFE rules:
 - [Roblox Asset Privacy](https://create.roblox.com/docs/projects/assets/privacy)
 
 **Status:** This is a platform-source clarification. No mesh or animation was imported, published or archived. No package was created or updated in Studio.
+
+## 23. Sixth-pass Studio MCP, asset API and source-control delivery reconciliation — 27 December 2026
+
+See the dedicated [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] for the full route matrix, current API upload limits, MCP security controls, Rojo/Synback hazards, source-of-truth proposal and end-to-end release crosswalk.
+
+New high-impact corrections:
+- Roblox's Studio MCP server has a documented Codex CLI Quick Connect route. Its session tools explicitly target a studio_id; re-list sessions after a place close/reopen because the instance ID can change.
+- save_place saves a new place version but never publishes. Studio Version History restore also does not automatically publish.
+- Open Cloud Studio MCP permissions are per game and per person. It supports specific scopes and approved local upload folders; Full access includes high-risk operations. A missing scope is a hard stop, not a reason to bypass permission.
+- DataStore/MemoryStore access through execute_luau uses real game stores. Persistence tests need an isolated development UniverseId.
+- The Open Cloud Assets API is beta and has type-specific limitations: one asset per content request; audio/image/mesh/video content updates are unavailable; mesh upload path is limited to Asset Delivery downloads; model uploads become packages; only FBX content is currently updateable through the documented content-update route.
+- Roblox's Audio Assets page and Open Cloud Assets API guide publish conflicting audio quotas for Open Cloud imports. The 2,000/100 and 100/10 figures must remain a documented conflict, not be collapsed into one universal quota.
+- Roblox identifies partially managed as a good fit for multi-programmer/multi-place projects. Given current AFTERLIFE mappings and repository contents, it is the recommended starting candidate: Git owns code/configuration; Studio owns authored map/terrain/UI content, with packages and Version History. This is a proposal, not owner approval or a change to source mappings.
+- Rojo Syncback is a one-time snapshot import that can rewrite/delete files. Use a narrow scope, clean disposable branch, dry-run and full rebuild/round-trip validation. Never use a broad unattended syncback on main or production.
+
+The operational checklist is [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]]. No MCP connection or upload was made in this pass.
