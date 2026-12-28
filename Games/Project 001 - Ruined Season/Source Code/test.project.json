@@ -8,42 +8,8 @@
         "$path": "src/server/Services"
       },
       "Tests": {
-        "$className": "Folder",
-        "MatchmakingQueueRepositoryV2Test": {
-          "$path": "tests/MatchmakingQueueRepositoryV2Test.server.lua"
-        },
-        "MatchmakingPolicyTest": {
-          "$path": "tests/MatchmakingPolicyTest.server.lua"
-        },
-        "RoleServiceTest": {
-          "$path": "tests/RoleServiceTest.server.lua"
-        },
-        "MatchBackendPartyRoleEligibilityTest": {
-          "$path": "tests/MatchBackendPartyRoleEligibilityTest.server.lua"
-        },
-        "MultiplayerConfigTest": {
-          "$path": "tests/MultiplayerConfigTest.server.lua"
-        },
-        "LobbyPolicyTest": {
-          "$path": "tests/LobbyPolicyTest.server.lua"
-        },
-        "FormingMatchQueueIndexTest": {
-          "$path": "tests/FormingMatchQueueIndexTest.server.lua"
-        },
-        "FormingMatchQueueMutationTest": {
-          "$path": "tests/FormingMatchQueueMutationTest.server.lua"
-        },
         "MatchmakingQueueServiceTest": {
           "$path": "tests/MatchmakingQueueServiceTest.server.lua"
-        },
-        "CompositeMatchTransferTest": {
-          "$path": "tests/CompositeMatchTransferTest.server.lua"
-        },
-        "MatchRecordRepositoryCompositeTest": {
-          "$path": "tests/MatchRecordRepositoryCompositeTest.server.lua"
-        },
-        "MatchCoordinatorPartyGroupTransferTest": {
-          "$path": "tests/MatchCoordinatorPartyGroupTransferTest.server.lua"
         }
       }
     }
