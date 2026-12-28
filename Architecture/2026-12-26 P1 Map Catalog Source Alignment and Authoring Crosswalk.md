@@ -235,3 +235,36 @@ The expansion does not resolve any previous runtime blocker:
 - Catalog numbers, asset IDs, coordinates and all balance values remain unresolved.
 
 See [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] for the ordered source/contract/content work and [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] for proposed greybox testing.
+
+## Live Studio and integrated QA recheck — 2026-12-28
+
+This continuation supersedes earlier notes that Studio access or execution was unavailable; it does not erase their historical evidence boundary. The source checkout observed later in this pass is `D:\Downloads\ruined season\ruined season`, branch `codex/ruin-season-integration-20261228`, HEAD `14ebfa97bad3f8a959d66350748c2ccc45838bcc`. Its shared sync advanced during this work, so the completed full QA run below was on earlier source HEAD `d6ea2f78b86e38dbb232c292d171e278ce531cdc`; the newer source head was not re-run here. Existing `.obsidian/` worktree data was left untouched.
+
+### Five live authoring places
+
+Studio Edit access was connected to all five cloud-persisted map places. Each has a matching map-specific `Greybox R1` under Workspace, a saved `VisualPass_PrototypeOnly` folder, and `RuntimeReady=false`, `ProductionArtApproved=false`, and `InteractionSystemsOperational=false`. No Studio content was edited or saved in this audit.
+
+| Map | Greybox descendant count | SpawnCandidates children |
+|---|---:|---|
+| Hollow Forest / Warden | 297 | 2 Survivor, Warden start, extraction candidate |
+| Forgotten Valley / Tempest | 204 | 2 Survivor, extraction candidate |
+| Rookery Fairgrounds / Bellman | 269 | 2 Survivor, Bellman start, extraction candidate |
+| Ashglass Foundry / Breaker | 243 | 2 Survivor, Breaker start, extraction candidate |
+| Cinderline Ridge / Wildfire | 286 | 2 Survivor, extraction candidate |
+
+This confirms a real divergence: the per-place R1 prototypes have human-readable candidate names and two Survivor candidates, while the source manifest/runtime identity contract and aggregate greybox authoring pipeline use eleven canonical `<prefix>_SURVIVOR_SPAWN_01..11` IDs. The per-place R1 models and aggregate generated package are distinct representations. Neither has been promoted to a production template. Reconcile the R1 authoring models with the canonical marker workflow before using them as templates; source parity alone does not close this physical identity gap.
+
+The check was structural only. Collision, route traversal, protected-volume enforcement, objective interaction, solo/full-roster play, accessibility, streaming, performance, and controller behavior were not tested.
+
+### Full QA on source HEAD d6ea2f78
+
+Ran `npm run qa` with local pinned tool paths (Luau 0.751, Lune 0.11.2, `lune-test` 0.3.2, Rojo 7.8.1):
+
+- Project and registration verification: PASS, 84/84 registered tests.
+- Shop artwork: PASS, 18 catalog IDs and 36 SVG assets.
+- Client contract checks: PASS.
+- Luau syntax: PASS, 233 files.
+- Rojo builds: PASS, default, MatchPlace and test projects.
+- Lune test corpus: 44 passed, 23 failed, 17 blocked by Lune emulator limitations. Exact result JSON and per-suite logs were written under `.artifacts/qa/` at that checkout. Among map/world tests, map identity and manifest catalog identity passed; the five-map template contract was blocked by unsupported fake `Configuration`; hazard pause, interaction resolver, runtime readiness and resource definition compiler suites failed in the emulator. Do not treat any of these as Roblox Studio results or as proof of physical map readiness.
+
+All five maps remain design/prototype content and `RuntimeReady=false`. This observation updates the crosswalk only; it does not approve missing catalog mappings, versions, numerical balance, assets, or production geometry.
