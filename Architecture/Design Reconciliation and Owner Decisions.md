@@ -144,3 +144,21 @@ This addendum supersedes the earlier open-population wording above. The previous
 The separate [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] is established under owner direction. It is a post-V1 register; its candidate concepts remain proposals.
 
 No owner decision or architecture document certifies implementation. Current source and runtime status remains governed by the implementation traceability matrix and open implementation issues.
+
+## Owner delegation — autonomous V1 creative and technical completion (28 December 2026)
+
+The Project Owner's latest instruction grants Codex full creative and technical authority to complete Ruin Season V1. This is a standing implementation delegation through project completion, not approval limited to one ticket or map.
+
+Within the established V1 scope, Codex is authorized to independently choose, design, author, tune, implement, revise and integrate:
+- map content, authored Studio templates, map versions and runtime dependencies;
+- objective progression, resource yields and respawn behavior, crafting quantities and durations, shelter limits and protection values;
+- threat abilities, costs, cooldowns, durations, telegraphs and counterplay;
+- match pacing, interaction ranges/cooldowns, hazard tuning, progression/reward tuning and ordinary economy balance;
+- architecture, schemas, APIs, adapters, runtime composition, UI/UX, audiovisual presentation and production tooling;
+- missing features or refinements needed to make the complete V1 experience cohesive, playable and launch-ready.
+
+**Precedence:** this newer owner delegation supersedes earlier wording in this register and its linked design documents that would require another owner approval for ordinary in-scope creative, numerical-balance, map-authoring or implementation choices. Existing approved decisions remain the baseline where coherent. If a contradiction or missing choice must be resolved to complete V1, Codex selects the strongest coherent solution, reconciles every affected consumer, records the rationale and proceeds without requesting approval.
+
+Codex must still preserve evidence integrity and external boundaries. This delegation does not invent or authorize fabricated Roblox PlaceIds, Creator Hub asset/product IDs, actual platform prices, credentials, legal/IP clearances, account-controlled actions, policy exceptions, or claims that Studio execution, playtesting, publication or deployment occurred when it did not. Build complete typed configuration and safe fallback paths around unavailable external values, isolate only the exact external action, and continue all independent work. Runtime readiness and release claims still require the relevant real validation evidence.
+
+This delegation authorizes implementation and design decisions; it does not itself certify that any feature, asset, map, test, Studio template or release gate is complete.
