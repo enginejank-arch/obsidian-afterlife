@@ -111,3 +111,7 @@ Map dimensions, coordinates, lighting/fog settings, spawn count, resource counts
 
 ## Owning Threat art bible
 [[Art/Threat Bibles/Warden — Threat and Character Art Bible]] — silhouette, anatomy, trace-reading poses, attack tells, materials, animation, VFX/audio and Roblox production requirements.
+
+## Codex gameplay implementation handoff
+
+The complete map-specific gameplay loops, mechanics, controller counterplay, HUD/accessibility requirements, shared runtime rules and phased Codex execution prompts are maintained in [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]. This handoff supplements this map's region/objective/ability specification; it does not mark the map runtime-ready.
