@@ -190,3 +190,5 @@ Shared handoffs:
 - [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]] — master Codex execution prompt and integration sequence.
 
 **Status:** detailed design handoffs committed; manifests/compiler migration, greybox geometry, numerical tuning, runtime implementation, Studio tests and asset evidence remain separate gates.
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]] — detailed per-map environment kits, landmarks, interactive props, state variants, audio, VFX, HUD assets, performance and provenance requirements.
