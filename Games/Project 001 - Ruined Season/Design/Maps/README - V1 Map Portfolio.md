@@ -219,3 +219,12 @@ Before using PR #21 manifests or PR #40 Threat source as implementation-ready in
 - [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]] — reconciles the newer 21-ID Threat catalog and ThreatService, AudioProfileId/EffectDefinitionId placeholders, missing AbilityRuntime and client transition event bridge.
 
 The PR #21 manifest/greybox branch and PR #40 Threat/MatchPlace branch are divergent. Do not infer their integration from each PR's independent static validations. All five maps remain design/prototype-only until manifests, templates, effect owners, profile bundles, route/collision traversal and runtime tests reconcile on one approved stack.
+
+
+## Runtime controller-mode contract
+
+The five approved V1 pairings divide into exactly three embodied hunters and two environmental controllers. Code-facing modes must be normalized to:
+- `EmbodiedHunter`: physical ThreatSpawn only; no ControllerAnchor.
+- `EnvironmentController`: ControllerAnchor only; no ThreatSpawn and no physical monster Threat placement.
+
+The YAML manifest value `environment-controller` maps explicitly to the internal `EnvironmentController` enum. The greybox-authoring MapLoader currently violates this split by requiring ThreatSpawn for all five maps. See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]] before accepting branch integration or Studio authoring output.
