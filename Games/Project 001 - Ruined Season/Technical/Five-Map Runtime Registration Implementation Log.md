@@ -1019,3 +1019,16 @@ The generator's ObjectivePoints markers use MarkerId=InteractionId and carry the
 - The actual Workspace streaming settings, collision groups, model decomposition, mobile budgets and traversal/LOS remain unverified because no Roblox Studio integration is available in this session.
 
 Official references are indexed in [[Games/Project 001 - Ruined Season/Research/2026-12-28 Roblox Map Streaming Collision and Spatial Validation]].
+
+
+## Implementation wave 25 — merged PR source validation
+
+**Date:** 2026-12-28  
+**Evidence:** [Afterlife GitHub Actions run #348](https://github.com/enginejank-arch/Afterlife/actions/runs/52275995691)
+
+The merged PR #79 build passed:
+- 187 Luau source/test files compiled with Luau CLI 0.751;
+- Rojo successfully built default.project.json, match.project.json and test.project.json;
+- 78 unique registered test paths were validated in the merged PR build.
+
+The PR head's own test.project.json contains 67 unique paths; the merged build includes 11 additional base-branch tests. The workflow does not execute TestEZ. No Roblox Studio generation, physical inspection, collision/streaming profile or multiplayer playtest was run.
