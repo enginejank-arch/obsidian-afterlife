@@ -101,7 +101,7 @@ Greybox tests must measure attack-lane readability, heavy-attack response window
 
 ## Implementation evidence — canonical world references (2026-12-28)
 
-- MapId: CinderlineRidge.
+- MapId: AshglassFoundry.
 - Controller mode: EmbodiedHunter; authored start/anchor identity: AF_BREAKER_START_FURNACE.
 - Survivor spawn identities: AshglassFoundry_SURVIVOR_SPAWN_01 through AshglassFoundry_SURVIVOR_SPAWN_11 (exact eleven-name set).
 - ProtectedVolumes identities: AF_SPAWN_PROTECTION_VOLUME, AF_FIRST_OBJECTIVE_PROTECTION_VOLUME.
