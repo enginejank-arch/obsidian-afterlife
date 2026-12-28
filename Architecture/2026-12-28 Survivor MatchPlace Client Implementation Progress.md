@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `b132e9a895a16be9a9dd0c2fc19acd665fa9c7d3`  
+Current implementation head: `5945f7ce9c80682ec389cb6300fb0d194fa8c023`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -78,7 +78,7 @@ These are design requirements/research findings, not proof that the maps or corr
 ## Verification status
 
 - PR #62 is open draft and unmerged. GitHub's mergeability flag has fluctuated between true and false; latest inspection reports false while compare still shows 0 commits behind the declared #37 parent. Recheck after stack reconciliation; this is not test or runtime evidence.
-- GitHub compare at the latest inspected head reports 263 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- GitHub compare at the latest inspected head reports 264 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft; GitHub currently reports it mergeable against its declared #37 parent branch.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed. `test.project.json` parses with 31 unique test entries and no duplicate test paths; all Agent 4 test scripts are registered.
@@ -249,9 +249,15 @@ Agent 4 added `SurvivorShelterSnapshotProvider` and a read-only MY SHELTERS scre
 ## Static CI verification
 
 - Added `.github/workflows/luau-validation.yml`, pinned to official Luau CLI 0.751 with a SHA-256-verified Linux archive.
-- Current head passed GitHub Actions run #2 (`52266615921`): 105 Luau files compiled; `match.project.json` and `test.project.json` parsed; 34 unique registered test paths were verified present.
+- Current head passed GitHub Actions run #3 (`52267138562`): 105 Luau files compiled; `default.project.json`, `match.project.json` and `test.project.json` all built successfully with Rojo 7.8.1; 34 unique registered test paths were verified present.
 - This is static syntax/project validation only. It does not execute Roblox server tests or replace Rojo build, Studio, multiplayer or human playtesting.
 
 Latest #62 checkpoint:
 - Head `b132e9a895a16be9a9dd0c2fc19acd665fa9c7d3`; compare 263 ahead, 0 behind declared #37 parent; 26 changed files.
 - PR mergeability latest reports true. Combined status contains no separate status entries; the Luau validation workflow completed successfully.
+
+
+Latest CI extension:
+- Pinned Rojo CLI 7.8.1 and verified the official Linux archive SHA-256 before use.
+- Run #3 successfully built all three project outputs: default 787 KB, MatchPlace 832 KB and test place 956 KB.
+- The workflow still does not execute Roblox server test scripts or Studio playtests.
