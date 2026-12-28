@@ -1,0 +1,231 @@
+# AFTERLIFE — Asset Rights, Permission and Runtime Load Ledger
+
+**Document ID:** RS-ASSET-GOV-001  
+**Status:** Reusable template; no live asset or permission records are asserted by this template.  
+**Authority:** [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19 and [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]].
+
+## 1. Purpose and mandatory rule
+
+Use one ledger record per actual Roblox asset and separate dependency records for every child asset. This is the shared handoff between art, audio, animation, map production, Codex, Studio integration and release review.
+
+The ledger prevents these identities/states from being conflated:
+- Design key vs actual Roblox asset ID.
+- Source file vs imported/uploaded asset.
+- Imported vs moderated.
+- Uploader/collaborator access vs target-experience permission.
+- Root model permission vs all dependency permissions.
+- Development UniverseId permission vs production UniverseId permission.
+- Editor preview vs runtime load.
+- Runtime load vs gameplay/visual QA.
+- Technical acceptance vs owner/release approval.
+
+**Do not insert an unverified Roblox asset ID into production source. Do not grant a Restricted asset to a production UniverseId during exploratory work. A game-level Restricted asset permission grant is permanent.**
+
+## 2. Asset record — copy one block per asset
+
+```yaml
+asset_record_id: TBD
+stable_design_id: TBD              # e.g. MOD-003 / RS-WARDEN-... / AUD-CUE-...
+roblox_asset_id: null               # Actual numeric ID only after upload/import is confirmed
+asset_type: TBD                     # Mesh | Image | Decal | Texture | Animation | Audio | Model | MeshPart | Package | Video | Font | Other
+display_name: TBD
+owning_game: AFTERLIFE / Ruined Season
+map_or_domain: TBD
+role_or_context: TBD
+
+source:
+  source_file_path: TBD
+  source_revision: TBD
+  source_hash: null
+  authored_tool: TBD
+  author_or_uploader: TBD
+  source_creator_url_or_reference: TBD
+  created_at: TBD
+  source_uri_scheme: TBD            # Do not convert without validation
+
+rights:
+  owner_type: TBD                   # Individual | Group | ThirdParty
+  owner_id: TBD
+  source_creator: TBD
+  rights_basis: TBD                 # Original | Commission | Licensed | CreatorStoreUse | Other
+  license_or_permission_evidence: []
+  derivative_or_restriction_notes: []
+  approved_for_this_experience: false
+
+roblox_state:
+  upload_status: not_uploaded       # not_uploaded | uploaded | import_failed
+  moderation_status: not_submitted  # not_submitted | pending | approved | rejected | removed | unknown
+  asset_privacy_mode: not_applicable # restricted | open_use | not_applicable | unknown
+  permission_workflow: TBD          # Asset Privacy applies only to new Images/Decals/Meshes; other types use their own workflow
+  collaborator_permission_status: unknown
+  experience_permission_status: unknown
+  permitted_universe_ids: []
+  permission_evidence: []
+  production_permission_granted: false
+  production_permission_approval: TBD
+  permission_grant_date: null
+  permission_granted_by: TBD
+
+dependencies:
+  dependency_asset_record_ids: []
+  dependency_roblox_asset_ids: []
+  dependency_permission_complete: false
+  embedded_scripts_present: unknown
+  embedded_scripts_review: not_reviewed
+  unreviewed_scripts_disabled: false
+  restricted_third_party_dependencies: unknown
+  dependency_provenance_complete: false
+
+import:
+  import_status: not_started
+  transcode_status: not_applicable
+  imported_asset_version: null
+  asset_manager_or_creator_hub_evidence: []
+  studio_instance_id: TBD
+  studio_place_id: TBD
+  universe_id: TBD
+
+runtime:
+  referenced_by_source_path: TBD
+  source_uri: TBD
+  runtime_context: TBD              # Server | OwningPlayerClient | PresentationClient | SharedAsset | NotApplicable
+  load_test_status: not_tested
+  output_diagnostics: []
+  client_server_test_places: []
+  fallback_asset_or_behavior: TBD
+  fallback_test_status: not_tested
+
+geometry:                           # Mesh / MeshPart / Model only
+  render_fidelity: not_applicable
+  collision_fidelity: not_applicable
+  collision_precision: not_applicable
+  collision_proxy_design_id: null
+  can_collide_policy: not_applicable
+  can_touch_policy: not_applicable
+  can_query_policy: not_applicable
+  traversal_test_status: not_tested
+  lod_test_status: not_tested
+
+animation:                          # Animation / rigged character only
+  rig_family: not_applicable
+  animator_owner: not_applicable
+  animator_creation_context: not_applicable
+  track_start_context: not_applicable
+  rig_generation: not_applicable
+  marker_gameplay_authority: none
+  replication_test_status: not_tested
+
+audio:                              # Audio only
+  duration_seconds: null
+  source_format: not_applicable
+  source_size_bytes: null
+  sample_rate_hz: null
+  channel_layout: not_applicable
+  audio_privacy_permission: not_applicable
+  caption_or_visual_equivalent: not_applicable
+  playback_test_status: not_tested
+
+review:
+  visual_quality_status: not_reviewed
+  performance_status: not_tested
+  accessibility_status: not_tested
+  rights_review_status: not_reviewed
+  owner_approval_status: pending
+  integration_approval_status: pending
+  release_approval_status: pending
+  reviewer: TBD
+  review_date: TBD
+  evidence_links: []
+  known_issues: []
+  release_notes: []
+```
+
+## 3. Lifecycle gates
+
+Use these separate transitions. Do not skip stages or rewrite the history.
+
+| Gate | Meaning | Required evidence |
+|---|---|---|
+| G0 Design key | A brief/candidate exists | Canonical design spec and stable design key |
+| G1 Source ready | Editable source exists | Source file/path/hash, rights provenance, author |
+| G2 Imported/uploaded | Roblox has an asset record | Actual asset ID/type, upload/import version |
+| G3 Moderated | Platform has accepted the asset | Creator Dashboard moderation state |
+| G4 Dependency complete | Every child asset is traceable | Dependency graph and each asset's owner/rights |
+| G5 Development permission | Dev universe can load it | Correct owner/group/asset permission evidence |
+| G6 Development runtime verified | Actual experience can load it | Studio/isolated published dev test, Output, client/server evidence |
+| G7 Technical QA | Quality and fallback pass | Visual, audio, animation, geometry, device, streaming and performance evidence |
+| G8 Owner accepted | Owner accepts final asset | Explicit review decision and recorded revision |
+| G9 Production permission | Production universe may access it | Separate explicit owner approval; document irreversible grant |
+| G10 Integrated/verified | Live source/Studio path references the approved asset | Diff, place, runtime logs, acceptance evidence |
+| G11 Released | Included in approved release | Release/build identifier and gate sign-off |
+
+A permission grant may be technically necessary before G6, but the grant target must be an isolated development UniverseId until G9. Do not grant production access in order to perform G6.
+
+## 4. Asset Privacy and experience permission checklist
+
+For every asset record:
+- Confirm exact asset type before applying Asset Privacy guidance.
+- Asset Privacy creation defaults apply only to newly created Images, Decals and Meshes. It is not retroactive.
+- Audio, Animations, Models, MeshParts, Packages and Videos have distinct privacy/permission workflows.
+- Open Use is irreversible; never select it merely to simplify a permission error.
+- Restricted game-level permission grants are permanent and cannot be revoked.
+- Collaborator permission to insert or edit is not the same as game-level permission to load at runtime.
+- Grant only the intended target UniverseId(s). Confirm if Waiting Room and MatchPlace share a UniverseId; do not infer it from display names or PlaceIds.
+- Confirm all dependencies individually. A mesh can still fail because a referenced image/SurfaceAppearance texture is Restricted without an experience grant.
+- Creator Store assets may contain scripts. Inspect them and disable unreviewed scripts. Review all child asset permissions and rights before using or repackaging.
+- For third-party assets, record exact source/creator and permitted scope. “Available in Creator Store” is not blanket permission to redistribute source files or include restricted dependencies in another asset for sale.
+
+## 5. Type-specific technical checks
+
+### Mesh / MeshPart / Model
+- Keep render geometry, collision proxy, interaction attachments and server gameplay geometry separate.
+- Inspect CollisionFidelity in Studio visualization. Box, Hull, Default, PreciseConvexDecomposition and Tunable trade precision/performance; PreciseConvexDecomposition is not a 1:1 visual match and has the highest compute cost.
+- Test actual traversal, doorway width, steps, cover, shelter entry, objective access and extraction routes using the player rig.
+- Record RenderFidelity; Automatic LOD can change detail with camera distance. Confirm Threat silhouettes, landmark callouts and hazard boundaries stay readable.
+- Do not set MeshPart.MeshId from Luau; it is not script-writable. Use imported Studio assets or documented AssetService creation/ApplyMesh APIs with pcall/fallback when appropriate.
+- Check CanCollide/CanTouch/CanQuery and physics ownership. Decorative geometry must not accidentally block paths or fire gameplay interactions.
+
+### Animation
+- Confirm rig compatibility and asset ownership/permissions separately from Animator replication behavior.
+- Animator must be server-created and replicated. Non-player Threat rigs require server-loaded/server-started tracks.
+- Record source rig and rig generation, track reuse policy and runtime test context.
+- Markers are presentation-only; no marker controls hit windows, damage, objectives, escape or rewards.
+
+### Audio
+- Audio privacy is separate from Asset Privacy.
+- Confirm legal rights, upload constraints, transcode, moderation and exact experience permission.
+- Missing/denied audio needs silent/caption/visual fallback and must not block match progression.
+- Test on the actual runtime owner and target clients; a local editor preview is not enough.
+
+### Images / Decals / UI textures
+- Verify Image/Decal asset type, owner, privacy state, dependency image and exact experience grant.
+- Check crop/scale/contrast and fallback for load denial.
+- Do not bake critical instructions into an image without accessible UI text.
+
+## 6. Import and verification evidence
+
+Each record must link:
+- source file, revision and hash;
+- Creator Dashboard asset details and permission page;
+- dependency asset list and each dependency record;
+- moderation/upload confirmation;
+- target development UniverseId permission evidence;
+- Studio instance ID and place ID used for the test;
+- Output errors/warnings;
+- client/server runtime test result;
+- screenshots/video for geometry, animation or audio behavior where it adds evidence;
+- target device, LOD and streaming condition;
+- fallback result when asset denied/missing;
+- owner review and release approvals.
+
+No credentials, access codes, private keys, session tokens or purchase data belong in this ledger.
+
+## 7. Current AFTERLIFE status boundary
+
+At the current inspected source snapshot:
+- model, animation and audio vault documents are primarily briefs, manifests, prototypes and cue registries;
+- the game repository main tree contains design manifests and audio/animation prototypes but no evidenced production imported asset library;
+- asset IDs, upload/moderation, permission grants, production runtime loads and release approvals must be individually proven;
+- no asset permission grant is authorized by this template.
+
+Refresh the actual GitHub branch, Studio target and Creator Dashboard records before converting this template into live asset rows.
