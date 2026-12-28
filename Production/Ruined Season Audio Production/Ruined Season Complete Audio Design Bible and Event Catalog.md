@@ -397,3 +397,7 @@ Important: a game-level Restricted-asset grant is permanent and cannot be revoke
 Creator Hub import conditions are necessary but not sufficient: legal rights, file format/size/duration/sample/channel constraints, successful transcode, moderation and exact experience permission must all pass. A private upload that has not been granted to the experience can still fail at runtime even though its ID exists.
 
 See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19.
+
+## Reusable asset ledger
+
+Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] as the row-level record for each actual Roblox asset and every dependent asset. It separates design IDs from RobloxAssetIds, source files from uploads, moderation from game permission, and development verification from production release. It is a template only; no real assets or permissions are asserted by it.
