@@ -76,3 +76,16 @@ A feature is complete only when the code, DataModel, persistent state, multiplay
 
 - [[Production/Codex Reliability and Whole-Game Implementation/Codex Repository-Wide Misinterpretation Audit and Execution Standard]] — repository/branch reconciliation, agent failure taxonomy, Roblox-specific hazards, system ownership, whole-game coverage and verification protocol.
 - [[Production/Codex Reliability and Whole-Game Implementation/Codex Start Prompt — AFTERLIFE Whole-Game Source Reconciliation and Implementation]] — paste-ready Codex instructions; source truth packet is mandatory before code generation.
+
+
+## New required workstream — Salvage, progression and quests
+
+Before generating or editing code, also read and execute [[Production/Ruined Season Shop Catalog Expansion/Codex Start Prompt - Salvage Economy and Progression Systems]]. The current approved system now includes:
+- the Salvage dual-route acquisition system and 100× price reference;
+- the daily/weekly quest board and optional persistent Threat specialist contract;
+- XP, infinite CareerLevel, optional Prestige and milestone unlocks;
+- a profile schema migration from the currently inspected v2 baseline;
+- atomic Shop, receipt, match reward, quest and prestige mutations;
+- dedicated UI/HUD requirements and full acceptance testing.
+
+Do not treat this older copy/exchange prompt as a complete inventory of current requirements. The new progression/economy prompt and consolidated handoff are mandatory.
