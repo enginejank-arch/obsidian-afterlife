@@ -539,3 +539,12 @@ PR #59 provides a parallel GameplayCatalog/MapResourceDefinitionCompiler and a s
 Do not overlay same-name modules or merge the stacks in arbitrary order. The next integration task is a reviewed canonical service contract and version migration that combines map compiler IDs and ItemCatalog normalization with stable operation idempotency, explicit MovementValidator trust, and the MatchPlace composition root. See Research/105 and Research/106.
 
 Next backward/fwd workorder: ShelterService server-owned CanPlace → ReservePlacement → CommitPlacement with stable PlacementRequestId, one BuildableKit consumption, idempotent structure creation and a linked compensation obligation only after definitive failure. Keep unresolved writes pending; never compensate a Pending/Unavailable operation. Continue B0/B2 acceptance and full MatchPlace composition.
+
+
+## 27. ShelterService placement, repair, damage and B2/B0 next lane — 2026-12-27
+
+Draft PR [#61](https://github.com/enginejank-arch/Afterlife/pull/61) adds server-owned ShelterService placement reservations, one-time BuildableKit consumption, idempotent structure creation, compensation on definitive create rejection, registered-source structure damage and RepairToken/health-revision repair operations. Pending/Unavailable writes retain their operation locks; same request/effect IDs replay. Twenty tests are authored only, not executed. The production BuildableManifest/world adapters, structure templates, repair range metadata, ItemCatalog/Rules and MatchPlace composition remain blocked. See Research/107.
+
+Next backward lane is B2 client journey acceptance and B0 terminal lifecycle: reconcile client/server remote schemas, request IDs, immutable snapshots, pending polling, inventory revisions, role/phase gates, queue cancel/recovery, individual escape, disconnect, results/rewards/return and shutdown/rejoin. The client must display Pending/Unavailable distinctly and never predict authoritative inventory/structure commits.
+
+PR #59 remains a separate integration branch with incompatible catalog output, duplicate service implementations and string MapVersion. The PR #54→#61 stack is not ready for shared bootstrap merge until a single canonical service/API/version contract is chosen.
