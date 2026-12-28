@@ -108,3 +108,7 @@ Flood/wind thresholds, hazard durations, forecast lead windows, map coordinates,
 
 ## Owning environmental Threat art bible
 [[Art/Threat Bibles/Tempest — Environmental Threat and Art Bible]] — storm-front, flood, blackout and structural-pressure visual grammar. Tempest is an environmental controller, not a monster/avatar.
+
+## Codex gameplay implementation handoff
+
+The complete map-specific gameplay loops, mechanics, controller counterplay, HUD/accessibility requirements, shared runtime rules and phased Codex execution prompts are maintained in [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]. This handoff supplements this map's region/objective/ability specification; it does not mark the map runtime-ready.
