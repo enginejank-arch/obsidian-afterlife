@@ -94,3 +94,11 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]] — reconciled implementation contract, Codex boundaries and acceptance criteria.
 
 - [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]] — local Model preview and Survivor Accessory try-on asset contract and QA.
+
+
+## Complete model and animation production handoff
+- [[Production/Ruined Season Model and Animation Production/Ruined Season Complete Model Build Matrix]]
+- [[Production/Ruined Season Model and Animation Production/Ruined Season Complete Animation Production Matrix]]
+- [[Production/Ruined Season Model and Animation Production/Codex Start Prompt - Complete Models and Animations via Studio MCP]]
+
+These define the full V1 asset scope and Codex preflight/build order; they do not assert asset creation or runtime verification.
