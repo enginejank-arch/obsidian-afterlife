@@ -60,6 +60,12 @@ function RewardService.new(dependencies: any)
 		and typeof(dependencies.RewardRetryScheduler.GetStatus) == "function"
 		and typeof(dependencies.RewardRetryScheduler.GetIntervalSeconds) == "function",
 		"RewardRetrySchedulerRequired")
+	local inbox = dependencies.RewardInboxRepository
+	if inbox ~= nil then
+		assert(typeof(inbox.GetPending) == "function"
+			and typeof(inbox.MarkApplied) == "function"
+			and typeof(inbox.MarkConflict) == "function", "RewardInboxRepositoryContractRequired")
+	end
 	assert(isFinite(dependencies.ClaimLeaseSeconds) and dependencies.ClaimLeaseSeconds > 0,
 		"ClaimLeaseSecondsRequired")
 	local retryInterval = dependencies.RewardRetryScheduler:GetIntervalSeconds()
@@ -72,6 +78,7 @@ function RewardService.new(dependencies: any)
 	self._players = dependencies.Players
 	self._http = dependencies.HttpService
 	self._retry = dependencies.RewardRetryScheduler
+	self._inbox = inbox
 	self._claimLeaseSeconds = dependencies.ClaimLeaseSeconds
 	self._clock = dependencies.Clock or os.time
 	self._activeMatches = {}
@@ -127,6 +134,31 @@ function RewardService:_releaseAndSchedule(matchId: string, grantId: string, cla
 		return false, scheduleReason or "RewardRetryUnavailable", updated
 	end
 	return true, nil, updated
+end
+
+function RewardService:_syncAppliedInboxEntries(aggregate: any)
+	if self._inbox == nil or typeof(aggregate) ~= "table" then return true end
+	local grants = aggregate.RewardPlan and aggregate.RewardPlan.Grants
+	local ledger = aggregate.GrantDeliveryLedger
+	if typeof(grants) ~= "table" or typeof(ledger) ~= "table" then return false end
+	for _, grant in ipairs(grants) do
+		local entry = ledger[grant.GrantId]
+		if typeof(entry) == "table" and entry.State == "Applied"
+			and isFinite(entry.ProfileRevision) and nonEmpty(grant.PayloadFingerprint) then
+			local ok, status = pcall(function()
+				return self._inbox:MarkApplied(
+					grant.UserId, grant.GrantId, grant.PayloadFingerprint, entry.ProfileRevision
+				)
+			end)
+			-- The match aggregate remains authoritative. A failed inbox acknowledgement
+			-- is retried on the player's next profile load and never re-grants currency.
+			if not ok or (status ~= "Applied" and status ~= "AlreadyApplied") then
+				self._lastFailure[aggregate.Result.MatchId .. ":" .. grant.GrantId] =
+					"RewardInboxAcknowledgementPending"
+			end
+		end
+	end
+	return true
 end
 
 function RewardService:_deliverGrant(matchId: string, grant: any, aggregate: any)
@@ -271,6 +303,7 @@ function RewardService:DeliverPending(matchId: string)
 			if typeof(updated) == "table" then currentAggregate = updated end
 			if grantStatus == "Applied" then
 				appliedCount += 1
+				self:_syncAppliedInboxEntries(currentAggregate)
 			elseif grantStatus == "Conflict" then
 				conflictCount += 1
 			else
@@ -301,7 +334,9 @@ function RewardService:OnProfileLoaded(player: any)
 	end
 	local attempted = 0
 	local pending = 0
+	local visited = {}
 	for matchId in pairs(self._activeMatches) do
+		visited[matchId] = true
 		local readStatus, aggregate = self._repository:GetResult(matchId)
 		if readStatus == "Found" and typeof(aggregate) == "table"
 			and aggregate.RewardPlan and typeof(aggregate.RewardPlan.Grants) == "table" then
@@ -323,9 +358,65 @@ function RewardService:OnProfileLoaded(player: any)
 			end
 		end
 	end
-	return if pending > 0 then "Pending" else "Reconciled", {
-		AttemptedMatches = attempted,
-		PendingMatches = pending,
+
+	-- Durable inbox discovery survives MatchPlace shutdown. The inbox is only an
+	-- index: never deliver until the immutable per-MatchId result/RewardPlan confirms
+	-- the same GrantId, UserId and payload fingerprint.
+	local inboxAttempted, inboxPending, inboxConflicts = 0, 0, 0
+	if self._inbox ~= nil then
+		local inboxStatus, entries = self._inbox:GetPending(player.UserId)
+		if inboxStatus == "Found" and typeof(entries) == "table" then
+			for _, inboxEntry in ipairs(entries) do
+				local matchId = inboxEntry.MatchId
+				local readStatus, aggregate = self._repository:GetResult(matchId)
+				if readStatus == "Found" and typeof(aggregate) == "table"
+					and typeof(aggregate.RewardPlan) == "table" then
+					local grant = findGrant(aggregate.RewardPlan.Grants, inboxEntry.GrantId)
+					if grant == nil then
+						-- A finalized plan is immutable: a missing indexed grant is a conflict.
+						self._inbox:MarkConflict(player.UserId, inboxEntry.GrantId,
+							inboxEntry.PayloadFingerprint, "GrantMissingFromImmutableRewardPlan")
+						inboxConflicts += 1
+					elseif grant.UserId ~= player.UserId
+						or grant.PayloadFingerprint ~= inboxEntry.PayloadFingerprint then
+						self._inbox:MarkConflict(player.UserId, inboxEntry.GrantId,
+							inboxEntry.PayloadFingerprint, "RewardInboxImmutableFingerprintMismatch")
+						inboxConflicts += 1
+					else
+						local ledger = aggregate.GrantDeliveryLedger
+						local ledgerEntry = typeof(ledger) == "table" and ledger[grant.GrantId] or nil
+						if typeof(ledgerEntry) == "table" and ledgerEntry.State == "Applied" then
+							local status = self._inbox:MarkApplied(
+								player.UserId, grant.GrantId, grant.PayloadFingerprint,
+								ledgerEntry.ProfileRevision or 0
+							)
+							if status ~= "Applied" and status ~= "AlreadyApplied" then inboxPending += 1 end
+						elseif ledgerEntry == nil then
+							self._inbox:MarkConflict(player.UserId, grant.GrantId,
+								inboxEntry.PayloadFingerprint, "ImmutableGrantLedgerEntryMissing")
+							inboxConflicts += 1
+						else
+							if not visited[matchId] then
+								visited[matchId] = true
+								self:SetActiveMatch(matchId)
+							end
+							inboxAttempted += 1
+							local deliveryStatus = self:DeliverPending(matchId)
+						if deliveryStatus ~= "Complete" then inboxPending += 1 end
+						end
+					end
+				end
+				-- NotFound/Pending reads are deliberately left unresolved. A pre-result
+				-- inbox entry is not authority to grant and may be a recoverable write.
+			end
+		end
+	end
+
+	return if pending + inboxPending > 0 then "Pending"
+		else if inboxConflicts > 0 then "RecoveryRequired" else "Reconciled", {
+		AttemptedMatches = attempted + inboxAttempted,
+		PendingMatches = pending + inboxPending,
+		Conflicts = inboxConflicts,
 	}, nil
 end
 
