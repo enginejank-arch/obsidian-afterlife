@@ -12,7 +12,7 @@
 - Prioritize clear silhouette, strong material identity, restrained palettes and recognizable practical clothing.
 - Avoid oversized props, excessive dangling parts, visual noise and accessories that obscure the avatar's outline.
 - No outfit may change hitboxes, collision, movement, stealth, visibility, detection, sound, stamina, damage, objective speed or any other gameplay variable.
-- All names and concepts are provisional. All decisions default to **UNDECIDED**.
+- All names and concepts are provisional. All decisions default to **UNDECIDED** except recorded owner decisions below.
 - Product IDs, prices, final assets, rights/provenance and acquisition routes remain TBD.
 
 ## Selection legend
@@ -22,15 +22,27 @@
 - **REVISE** — preserve the direction but change execution/name.
 - **REMOVE** — exclude from final-shop curation.
 
+## Owner decisions recorded
+
+| ID | Candidate | Owner decision |
+|---|---|---|
+| RS-SURV-001 | Reclaimed Field Uniform | REVISE |
+| RS-SURV-002 | Evacuation Crew Jacket | REVISE |
+| RS-SURV-003 | Weatherproof Salvage Kit | REVISE |
+| RS-SURV-004 | Junction Night Shift | REVISE |
+| RS-SURV-005 | Surveyor's Layer | REVISE |
+
+**Interpretation:** These five concepts are not rejected. The owner wants their designs reworked before deciding whether to keep them in the final assortment. Revised visual directions and names must be presented for another decision.
+
 ## Original 15 candidates
 
 | ID | Candidate | Visual direction | Decision |
 |---|---|---|---|
-| RS-SURV-001 | Reclaimed Field Uniform | Weathered field layers, repaired seams and practical utility details. | UNDECIDED |
-| RS-SURV-002 | Evacuation Crew Jacket | Emergency-response jacket with restrained reflective details. | UNDECIDED |
-| RS-SURV-003 | Weatherproof Salvage Kit | Rain-ready outerwear and scavenged field equipment styling. | UNDECIDED |
-| RS-SURV-004 | Junction Night Shift | Dark workwear with muted teal identification accents. | UNDECIDED |
-| RS-SURV-005 | Surveyor's Layer | Field coat, map-pocket details and worn survey accessories. | UNDECIDED |
+| RS-SURV-001 | Reclaimed Field Uniform | Weathered field layers, repaired seams and practical utility details. | REVISE |
+| RS-SURV-002 | Evacuation Crew Jacket | Emergency-response jacket with restrained reflective details. | REVISE |
+| RS-SURV-003 | Weatherproof Salvage Kit | Rain-ready outerwear and scavenged field equipment styling. | REVISE |
+| RS-SURV-004 | Junction Night Shift | Dark workwear with muted teal identification accents. | REVISE |
+| RS-SURV-005 | Surveyor's Layer | Field coat, map-pocket details and worn survey accessories. | REVISE |
 | RS-SURV-006 | Foundry Shift Gear | Heat-marked industrial workwear; no protective gameplay benefit. | UNDECIDED |
 | RS-SURV-007 | Fairground Groundskeeper | Practical maintenance clothing with faded fairground insignia. | UNDECIDED |
 | RS-SURV-008 | Forest Ranger Remnant | Weathered outdoor layers with subdued forest-green fabric. | UNDECIDED |
@@ -62,14 +74,11 @@
 | RS-SURV-029 | Winter Road Warden | Insulated parka, knit-cap styling and frost-worn neutral fabrics. | UNDECIDED |
 | RS-SURV-030 | Junction Archive Clerk | Soft cardigan under a utility vest, document-pocket details and faded ID lanyard. | UNDECIDED |
 
-## Owner selection worksheet
+## Current review progress
 
-Record one decision per candidate. Do not infer approval from inclusion in this document.
-
-| ID range | Current decision |
-|---|---|
-| RS-SURV-001–015 | UNDECIDED |
-| RS-SURV-016–030 | UNDECIDED |
+- RS-SURV-001–005: REVISE (5)
+- RS-SURV-006–030: UNDECIDED (25)
+- No Survivor outfit is approved for sale.
 
 ## Production gates before any item can become a SKU
 
