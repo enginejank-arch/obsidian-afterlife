@@ -61,3 +61,5 @@ The Obsidian vault is the canonical policy/design authority. The Afterlife GitHu
 ### Completion gate
 
 A feature is complete only when the code, DataModel, persistent state, multiplayer behavior, cross-device UI, failure recovery and evidence all agree with the canonical state machine. A local Studio playtest is not published-production verification. Keep CommerceEnabled false until explicit owner release approval.
+
+**Mandatory implementation blueprint:** Before editing, read `Production/Ruined Season Shop Catalog Expansion/Implementation Blueprint - Copy Economy Trading and UI.md` in full. It defines concrete Luau source-tree targets, profile schema, service ownership, remote contracts, durable cross-profile transfer saga, death-loss lifecycle, UI/HUD states, test matrix and release gates. Do not begin feature implementation until current game branch/PR/source and Studio DataModel have been reconciled against it. In particular, prove profile lease fencing and durable transfer recovery before enabling trade/gift.
