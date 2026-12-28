@@ -171,3 +171,24 @@ Roblox Creator Hub:
 ## Five-map source reconciliation cross-reference
 
 See [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] before implementing map-specific audio. It records the verified distinction between the game's two-map default-branch MapLoader and the separate five-map implementation branch, the MapCatalog RuntimeReady/version blockers, exact objective/hazard internal event contracts, and unresolved AbilityId-to-EffectDefinitionId mappings. Do not infer runtime readiness from registry entries or a feature-branch static source review.
+
+
+## 11. Current Threat orchestration stack and objective-point data integrity
+
+Before implementation, also read:
+- [[Threat Runtime Audio Integration and Ability Profile Audit]]
+- [[PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]
+
+The newer PR #40 ThreatAbilityCatalog/ThreatService draft replaces the earlier static AbilityId-to-EffectDefinitionId comparison as the intended Threat orchestration route, but it is not production-ready:
+- all 21 AudioProfileIds remain TBD;
+- EffectDefinitionId is an EFFECT_<AbilityId> placeholder;
+- AbilityRuntime is injected and not implemented in the PR;
+- ThreatService emits no transition event stream;
+- its EffectCommitted state precedes the actual CommitEffect result and cannot trigger impact/success audio;
+- no per-request RequestRevision/EventId currently exists;
+- all abilities currently allow only Active phase;
+- EffectRoute=Shelter is unresolved for Structural Shock and Falling Timber.
+
+Threat success cues must wait for confirmed owner-runtime result, never the pre-commit state. The server event bridge must add EventId/RequestRevision and sanitize recipients. BindableEvent is internal-only and does not cross the client/server boundary. Use reliable RemoteEvent for discrete critical ability transitions after server authorization; do not use UnreliableRemoteEvent for warning/impact/cancel/completion semantics. Keep raw ThreatService snapshots private.
+
+The PR #21 manifests contain wrong ObjectivePoint ObjectiveIds/regions for Rookery, Ashglass and Cinderline. Do not wire objective audio from those point records until the defect audit is resolved and the manifest compiler enforces exact point-to-interaction/objective/region parity.
