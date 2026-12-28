@@ -709,3 +709,16 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 
 
 **F56 scope update:** the confirmed PR #21 defect is not Cinderline-only. Full comparison finds 15 of 30 points wrong: five each in RookeryFairgrounds, AshglassFoundry and CinderlineRidge. HollowForest and ForgottenValley are correct. Codex must audit all five point tables and add exact tuple validation; do not fix only the first reported map.
+
+
+### F58 — Optional objective dependency is dropped by duplicated generator/validator tables
+**Cause:** Codex treats the generator's embedded objective table as the canonical graph and copies that table into validator expectations.
+**Symptom:** Rookery Public Lights and Ashglass Safety Lights become available without their designed prerequisites even though both YAML manifests declare prerequisites. The validator agrees with the generator and reports no mismatch.
+**Control:** Generate the code projection and validation expectations from the same canonical normalized manifest, then independently compare generated dependency tuples to the source manifest. Optional objectives preserve their dependencies; they simply do not gate extraction.
+**Proof:** Removing either prerequisite from the generated projection causes a semantic conformance failure.
+
+### F59 — Approved solo objective threshold is left as TBD
+**Cause:** Codex treats RequiredPlayers as a balance number and leaves it unresolved alongside RequiredProgress.
+**Symptom:** Required objective completion may demand more than one contributor or remain uninitializable in a 1v1 match.
+**Control:** Encode RequiredPlayers=1 for every required V1 objective. Keep RequiredProgress/cooldowns/costs as TBD until separately approved.
+**Proof:** A one-Survivor sequential objective-graph test confirms every required objective accepts one contributor and does not wait for a second Survivor.
