@@ -5,10 +5,13 @@
 local MapVoteService = {}
 MapVoteService.__index = MapVoteService
 
-local MAPS = table.freeze({
-	ForgottenValley = true,
-	HollowForest = true,
-})
+local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
+
+local function newVoteCounts(allowGreybox: boolean)
+	local counts = {}
+	for _, mapId in ipairs(MapCatalog.GetIds(allowGreybox)) do counts[mapId] = 0 end
+	return counts
+end
 
 function MapVoteService.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
@@ -20,6 +23,8 @@ function MapVoteService.new(dependencies: any)
 	self._lobbies = dependencies.LobbyService
 	self._clock = dependencies.Clock or os.clock
 	self._random = dependencies.Random or Random.new()
+	self._allowGreybox = dependencies.AllowGreybox == true
+	self._voteGeneration = 0
 	self._votes = {}
 	self._destroyed = false
 	assert(typeof(self._clock) == "function", "InvalidClock")
@@ -40,6 +45,9 @@ function MapVoteService:StartVote(lobbyId: string, durationSeconds: number)
 		or durationSeconds > 120 then
 		return false, nil, "InvalidVoteDuration"
 	end
+	if #MapCatalog.GetIds(self._allowGreybox) == 0 then
+		return false, nil, "NoRuntimeReadyMaps"
+	end
 	local snapshot, reason = self._lobbies:GetSnapshot(lobbyId)
 	if snapshot == nil then return false, nil, reason end
 	if snapshot.State ~= "Open" then return false, nil, "LobbyNotOpen" end
@@ -48,8 +56,10 @@ function MapVoteService:StartVote(lobbyId: string, durationSeconds: number)
 	end
 	local cleared, _, clearReason = self._lobbies:ClearMapSelection(lobbyId)
 	if not cleared then return false, nil, clearReason end
+	self._voteGeneration += 1
 	local state = {
 		LobbyId = lobbyId,
+		VoteId = lobbyId .. ":" .. tostring(self._voteGeneration),
 		StartedAt = self:_now(),
 		EndsAt = self:_now() + durationSeconds,
 		Votes = {},
@@ -64,7 +74,7 @@ function MapVoteService:CastVote(player: any, lobbyId: string, mapId: string)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
 		return false, nil, "InvalidPlayer"
 	end
-	if not MAPS[mapId] then return false, nil, "InvalidMapId" end
+	if not MapCatalog.IsSelectable(mapId, self._allowGreybox) then return false, nil, "InvalidMapId" end
 	local state = self._votes[lobbyId]
 	if state == nil or state.Finalized then return false, nil, "VoteNotActive" end
 	if self:_now() >= state.EndsAt then return false, nil, "VoteClosed" end
@@ -82,7 +92,7 @@ end
 function MapVoteService:GetVoteSnapshot(lobbyId: string)
 	local state = self._votes[lobbyId]
 	if state == nil then return nil, "VoteNotFound" end
-	local counts = { ForgottenValley = 0, HollowForest = 0 }
+	local counts = newVoteCounts(self._allowGreybox)
 	for _, mapId in pairs(state.Votes) do
 		if counts[mapId] ~= nil then counts[mapId] += 1 end
 	end
@@ -90,16 +100,20 @@ function MapVoteService:GetVoteSnapshot(lobbyId: string)
 		LobbyId = state.LobbyId,
 		StartedAt = state.StartedAt,
 		EndsAt = state.EndsAt,
+		VoteId = state.VoteId,
 		VoteCounts = counts,
 		Finalized = state.Finalized,
 		SelectedMapId = state.SelectedMapId,
 	}, nil
 end
 
-function MapVoteService:FinalizeVote(lobbyId: string)
+function MapVoteService:FinalizeVote(lobbyId: string, expectedVoteId: string?)
 	if self._destroyed then return false, nil, "ServiceUnavailable" end
 	local state = self._votes[lobbyId]
 	if state == nil then return false, nil, "VoteNotFound" end
+	if expectedVoteId ~= nil and expectedVoteId ~= state.VoteId then
+		return false, nil, "StaleVote"
+	end
 	if state.Finalized then return true, self:GetVoteSnapshot(lobbyId), nil end
 	if self:_now() < state.EndsAt then return false, nil, "VoteStillOpen" end
 
@@ -118,15 +132,17 @@ function MapVoteService:FinalizeVote(lobbyId: string)
 		end
 	end
 	local candidates = {}
-	local highest = math.max(counts.ForgottenValley, counts.HollowForest)
+	local highest = 0
+	for _, count in pairs(counts) do highest = math.max(highest, count) end
 	if highest == 0 then
 		state.Finalized = true
 		state.FinalizedAt = self:_now()
 		state.SelectedMapId = nil
 		return false, nil, "NoVotes"
 	end
-	if counts.ForgottenValley == highest then table.insert(candidates, "ForgottenValley") end
-	if counts.HollowForest == highest then table.insert(candidates, "HollowForest") end
+	for mapId, count in pairs(counts) do
+		if count == highest then table.insert(candidates, mapId) end
+	end
 	table.sort(candidates)
 	local winner = candidates[self._random:NextInteger(1, #candidates)]
 
