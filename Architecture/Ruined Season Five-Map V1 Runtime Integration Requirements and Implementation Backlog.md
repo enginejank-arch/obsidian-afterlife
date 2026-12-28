@@ -247,3 +247,14 @@ New P0 blockers:
 - The YAML, MapManifestCatalog, generator and validator are parallel manually maintained content lists; validator expectations must be compiled from the canonical manifest.
 
 All of these are implementation/authoring blockers, not approval to invent values. Every map remains `RuntimeReady=false`; keep all TBDs blocked until approved manifest compilation and runtime evidence exist.
+
+
+## 10. Five-map feature-branch and audio source reconciliation — 2026-12-27
+
+The source baseline and feature work must be reported as separate branches:
+- The inspected game default branch `main` still has only ForgottenValley/HollowForest in `src/server/Services/MapLoader.lua`; it lacks the five-map MapCatalog/MonsterControllerService/MapHazardService paths inspected on the feature branch.
+- `implementation/five-map-runtime-registration` contains the expanded five-map controller/effect/hazard source, but its MapCatalog keeps every version field at TBD and RuntimeReady=false. Its MapLoader explicitly rejects a map when IsRuntimeReady is false. The vault implementation log records the work as static-source-only, unmerged/unverified, with complete map templates still missing.
+- The current five-map ability manifests and effect catalogs have mismatched or absent AbilityId-to-EffectDefinitionId mappings. Do not invent aliases.
+- MapHazardService.HazardChanged and ObjectiveService.ObjectiveChanged are internal BindableEvents. Their current payloads lack stable EventId/RegionRevision/ObjectiveRevision; HazardChanged also omits clear reason and propagated-effect origin. A sanitized recipient-aware audio bridge and explicit event metadata are required before client presentation.
+
+Audio readiness work is tracked in [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]]. This is a P1 integration dependency: complete branch reconciliation, manifests/templates and event contracts before authoring production audio adapters. Registry registration alone is not playable-map readiness.
