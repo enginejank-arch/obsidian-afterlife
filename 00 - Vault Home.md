@@ -120,3 +120,8 @@ The owner-selected root-level vault representation remains the current canonical
 - [[Architecture/Pure Obsidian Vault Intelligence Memory Vault-Wide Review Workboard]] — active full-corpus audit work order.
 - [[Architecture/2026-12-27 Vault Tracked File Inventory.csv]] — tracked file inventory baseline.
 - [[Architecture/2026-12-27 Markdown Disposition Ledger.csv]] — all Markdown files tracked for review; unreviewed files remain explicitly undecided.
+
+## Codex whole-game reliability and implementation standard
+
+- [[Production/Codex Reliability and Whole-Game Implementation/Codex Repository-Wide Misinterpretation Audit and Execution Standard]] — repository/branch reconciliation, agent failure taxonomy, Roblox-specific hazards, system ownership, whole-game coverage and verification protocol.
+- [[Production/Codex Reliability and Whole-Game Implementation/Codex Start Prompt — AFTERLIFE Whole-Game Source Reconciliation and Implementation]] — paste-ready Codex instructions; source truth packet is mandatory before code generation.
