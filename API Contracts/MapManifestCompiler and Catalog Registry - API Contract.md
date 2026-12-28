@@ -360,3 +360,10 @@ This does not imply target eligibility or effect implementation. AllowedRegionId
 ## Objective interaction marker identity — 2026-12-28
 
 The generated ObjectivePoints marker for each compiled Objective interaction must have MarkerId=TargetStableId and matching ObjectiveId and RegionId. The resolver verifies unique stable marker identity in the active map clone. Static source parity confirms all 30 Objective interaction ID/objective/region tuples match the five greybox generator definitions.
+
+
+## Streaming and collision verification boundary — 2026-12-28
+
+The active map clone is loaded into Workspace from a ServerStorage template. Workspace.StreamingEnabled is a Studio-only property and cannot be set from an ordinary Script. ModelStreamingBehavior, streaming radii/integrity, model decomposition and device performance must be verified in the actual MatchPlace.
+
+Collision, touch and query behavior are independent: CanCollide, CanTouch and CanQuery must be audited separately. Server-side spatial checks must use bounded query parameters and stable IDs; client Touched/ProximityPrompt signals are not authoritative. No Workspace streaming configuration, collision-group setup or physical traversal verification is claimed by the source-only PR.
