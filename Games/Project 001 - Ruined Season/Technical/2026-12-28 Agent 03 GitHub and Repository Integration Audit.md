@@ -474,7 +474,9 @@ No Roblox Studio, live DataStore, TeleportService, MessagingService, multiplayer
 | Afterlife #74/#75 Agent 06 security | READY WITH CONDITIONS | Compile checks pass; stacked dependencies require rebase/review |
 | Afterlife #80 Agent 07 transfer | UNKNOWN | No current-head checks returned; transfer tuple remains unresolved |
 | Afterlife #81 Agent 06 composition security | UNKNOWN / STALE | No current-head checks returned; 32 ahead / 152 behind current PR #69 |
-| Afterlife #92 Agent 08 OD-070 QA | READY WITH CONDITIONS / STALE | Focused OD-070 tests pass; branch is 7 ahead / 28 behind current PR #69 and run 185 tested an older source head |
+| Afterlife #92 Agent 08 OD-070 QA | STALE / SUPERSEDED | Earlier OD-070 tests; 7 ahead / 54 behind current PR #69; PR #94 is the newer 1v1 test branch |
+| Afterlife #93 Agent 08 Lune compatibility | EXPERIMENTAL / BLOCKED | Vendored Apache-2.0 Lune harness; 44/84 passed, 38 failed, 2 blocked; 30 behind current PR #69 |
+| Afterlife #94 Agent 08 OD-070 1v1 | READY WITH CONDITIONS / STALE | 1v1 result test included; 39/83 passed, 26 failed, 18 blocked; 26 behind current PR #69 |
 | Obsidian #141 Agent 02 canon reconstruction | READY WITH CONDITIONS | OD-070–OD-072 recorded owner-approved; 12 ahead / 1 behind main; canonical main sync pending |
 | Obsidian #142 Agent 01 audit | READY WITH CONDITIONS / STALE | 8 ahead / 0 behind main, but Research/108 still contains the pre-PR141 OD-070 status |
 | Obsidian #144 Agent 06 visual assets | EXPERIMENTAL / READY WITH CONDITIONS | Studio authoring scripts and validation contract exist; no committed production model package or Studio execution evidence |
