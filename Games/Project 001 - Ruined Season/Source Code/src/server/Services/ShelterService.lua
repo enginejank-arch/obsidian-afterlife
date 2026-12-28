@@ -97,7 +97,7 @@ function ShelterService:ReservePlacement(player: any, buildableId: string, place
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
 		return "Rejected", nil, "InvalidPlayer"
 	end
-	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 96 then
+	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 90 then
 		return "Rejected", nil, "InvalidRequestId"
 	end
 	local requestKey = tostring(player.UserId) .. "|" .. requestId
@@ -121,7 +121,7 @@ function ShelterService:ReservePlacement(player: any, buildableId: string, place
 	return "Succeeded", copy(reservation), nil
 end
 
-function ShelterService:CommitPlacement(player: any, reservationId: string, craftRequestId: string)
+function ShelterService:CommitPlacement(player: any, reservationId: string)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
 		return "Rejected", nil, "InvalidPlayer"
 	end
@@ -143,9 +143,15 @@ function ShelterService:CommitPlacement(player: any, reservationId: string, craf
 		or recipeSnapshot.Outputs[1].Quantity ~= 1 then
 		return "Rejected", copy(reservation), "BuildableRecipeMustGrantOneToken"
 	end
-	local craftStatus, craftRecord, craftReason = self._crafting:BeginCraft(
+	local craftRequestId = "place:" .. reservation.RequestId
+	local beginStatus, craftPreview, beginReason = self._crafting:BeginCraft(
 		player, definition.RequiredRecipeId, reservation.Placement.StationContext, craftRequestId
 	)
+	if beginStatus ~= "Succeeded" and beginStatus ~= "AlreadyApplied" then
+		reservation.State = "Rejected"
+		return beginStatus, copy(reservation), beginReason
+	end
+	local craftStatus, craftRecord, craftReason = self._crafting:CommitCraft(player, craftRequestId)
 	if craftStatus ~= "Succeeded" and craftStatus ~= "AlreadyApplied" then
 		reservation.State = if craftStatus == "Pending" or craftStatus == "Unavailable" then "PendingReconciliation" else "Rejected"
 		return craftStatus, copy(reservation), craftReason
@@ -250,7 +256,7 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 96 then
 		return "Rejected", nil, "InvalidRequestId"
 	end
-	local repairKey = tostring(player.UserId) .. "|" .. requestId
+	local repairKey = tostring(player.UserId) .. "|" .. structureId .. "|" .. requestId
 	local priorRepair = self._repairs[repairKey]
 	if priorRepair ~= nil then
 		if priorRepair.Status == "Pending" and priorRepair.ConsumeOperationId ~= nil then
@@ -289,7 +295,10 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 		or recipeSnapshot.Outputs[1].Quantity ~= 1 then
 		return "Rejected", self:_snapshot(structure), "RepairRecipeMustGrantOneToken"
 	end
-	local status, record, reason = self._crafting:BeginCraft(player, definition.RepairRecipeId, nil, requestId)
+	local craftRequestId = "repair:" .. requestId
+	local beginStatus, craftPreview, beginReason = self._crafting:BeginCraft(player, definition.RepairRecipeId, nil, craftRequestId)
+	if beginStatus ~= "Succeeded" and beginStatus ~= "AlreadyApplied" then return beginStatus, self:_snapshot(structure), beginReason end
+	local status, record, reason = self._crafting:CommitCraft(player, craftRequestId)
 	if status ~= "Succeeded" and status ~= "AlreadyApplied" then return status, self:_snapshot(structure), reason end
 	local inventorySnapshot, inventoryReason = self._inventory:GetInventorySnapshot(player)
 	if inventorySnapshot == nil then return "Pending", self:_snapshot(structure), inventoryReason end
