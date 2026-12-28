@@ -65,6 +65,8 @@
 
 **Revision brief:** [[Production/Ruined Season Shop Catalog Expansion/Survivor Outfit Revision Design Brief - 30 Concepts]] — thirty mapped revision directions for owner review; no concepts approved.
 
+**Detailed modeling handoff:** [[Production/Ruined Season Shop Catalog Expansion/Survivor Outfit 3D Modeling Production Pack - 30 Concepts]] — per-candidate mesh, material, rig-fit and QA specifications. This is a modeling brief only; no assets, SKUs, prices or Product IDs are approved.
+
 ## Original 15 candidates
 
 | ID | Candidate | Visual direction | Decision |
