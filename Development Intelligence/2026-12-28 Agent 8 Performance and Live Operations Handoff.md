@@ -38,7 +38,7 @@ This work is authored in the canonical vault source tree. The historic `engineja
 5. `MatchRecordRepositoryQueueTest.server.lua`
 6. `MatchmakingQueueServiceTest.server.lua`
 
-The current test project mapping was checked against the branch source tree: all six mapped paths exist and no current server test file in `tests/` is omitted. This is a static path check, not a test run. The objective and lobby regression tests require a connected Studio test player.
+The current test project mapping was checked against the branch source tree: all six mapped paths exist and no current server test file in `tests/` is omitted. The prior main mapping included eleven additional test paths that were not present in the canonical source tree at this base; those stale references were removed rather than leave a broken Rojo project. Agent 5's expanded test source remains in its separate draft branch and must be reconciled when its actual test files are integrated. This is a static path check, not a test run. The objective and lobby regression tests require a connected Studio test player.
 
 ## Cross-agent performance findings
 
