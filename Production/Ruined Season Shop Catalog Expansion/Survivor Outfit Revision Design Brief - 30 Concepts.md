@@ -288,3 +288,6 @@ The canonical candidate names and ID assignments in the selection worksheet are 
 - [ ] Price approved separately; no price is proposed here.
 
 **Commerce state:** No Survivor outfit is approved for sale. Product IDs and prices remain TBD. The live MonetizationCatalog must remain empty for these candidates until all existing release gates are satisfied.
+
+
+**3D modeling handoff:** [[Production/Ruined Season Shop Catalog Expansion/Survivor Outfit 3D Modeling Production Pack - 30 Concepts]] — detailed per-ID mesh, material, fit, safety and QA briefs for all thirty canonical concepts. These are briefs only; no assets or SKUs are approved.
