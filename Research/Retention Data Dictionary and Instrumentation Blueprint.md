@@ -188,3 +188,42 @@ Sources:
 
 ### Metric integrity reminder
 Keep D1/D7/D30 as first-play cohort return metrics. Visits, concurrent users, session duration, party size, match wins, likes, favorites and video views are useful diagnostics or context, but none is a substitute for retention. D7/D30 cohorts must be fully mature before they are compared or declared improved.
+
+
+## 2026-12-27 event extensions — Salvage, progression and quest measurement
+
+The following product events are proposed additions. They must be generated server-side after the relevant durable transaction or from a validated server-owned view. They are not replacements for first-play cohort retention definitions.
+
+| Event | Trigger | Required dimensions |
+|---|---|---|
+| SalvageSourceGranted | A durable Salvage source commits | SourceId, amount, new balance, transaction ID, role, match/quest/level reference |
+| SalvageSinkCommitted | A cosmetic purchase with Salvage commits | CosmeticId, category, amount, new balance, catalog version, purchase route |
+| CosmeticAcquiredWithRobux | Developer Product receipt commits | ProductId, CosmeticId, PurchaseId, actual Robux paid where available, grant version |
+| MatchXPGranted | Finalized match XP transaction commits | MatchId, XP amount, role, map, contribution band, valid-result state |
+| DailyQuestCompleted | Daily quest reward commits | QuestId, period key, completion duration, reward definition version |
+| WeeklyBoardCompleted | Required 3-of-4 weekly objectives and completion bonus commit | Completed QuestIds, skipped QuestIds, period key, time to completion |
+| ThreatSpecialistMilestoneCompleted | Every tenth valid Threat assignment contract cycle completes | cycle number, cumulative Threat matches, completion duration |
+| CareerLevelIncreased | CareerLevel transition commits | old/new CareerLevel, CurrentLevel, PrestigeCount, XP delta |
+| PrestigeCompleted | Optional Prestige mutation commits | prior/new PrestigeCount, pre-reset CurrentLevel, CareerLevel, reward IDs |
+| CareerMilestoneUnlocked | One-time career or prestige reward commits | RewardId, milestone type, CareerLevel, PrestigeCount |
+| CosmeticCopyConsumedOnDeath | Match authority consumes the reserved copy | CopyId, CosmeticId, role, MatchId, authoritative death reason |
+| CosmeticCopyReturnedAfterEscape | Match authority returns reservation | CopyId, CosmeticId, MatchId, result version |
+| CosmeticCopyTransferred | Durable gift/trade delivery commits | TransferId, CopyId, CosmeticId, transfer type, partner cohort if permitted |
+
+### Economy source/sink dimensions
+
+Use one currency identifier, Salvage. Log every positive amount as a source and every shop debit as a sink only after the profile commit succeeds. Categorize match, time, level, daily, weekly and specialist grants separately. Distinguish Salvage acquisition from Robux IAP; never aggregate them into a single currency-acquisition number.
+
+Use Roblox AnalyticsService economy events for server-side sources/sinks in a published experience. Studio cannot emit Roblox economy/custom analytics events, so use a test sink in Studio and verify actual events in a published private test.
+
+### Retention experiment design
+
+For any quest/progression tuning experiment:
+- define the first-play cohort and treatment period before launch;
+- hold out or stagger a legitimate comparison cohort when sample size and ethics permit;
+- compare D1/D7/D30 only when cohorts are mature;
+- report role, platform, party and acquisition-source segments;
+- monitor first-session bounce, match completion, early disconnect and player satisfaction as guardrails;
+- never use more daily reward pressure as the default response to weak D7/D30.
+
+See [[Research/2026-12-27 Ruined Season Progression, Soft Currency and Quest Systems Research Delta]] for the research synthesis and [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]] for source/sink rates.
