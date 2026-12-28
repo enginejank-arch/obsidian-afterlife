@@ -630,3 +630,16 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** Unintended code executes, missing child assets fail, or a redistributed composite violates asset restrictions.  
 **Control:** Inspect every included script and dependency; disable unreviewed scripts; record creator, rights, and child asset permission closure.  
 **Proof:** Asset Explorer audit, script review and successful target-universe dependency load.
+
+
+### F52 — VFX handler is mistaken for a complete gameplay hazard
+**Cause:** Codex assumes enabling emitters, playing sounds, toggling lights or moving a flood surface fully implements a named hazard.
+**Symptom:** Pressure front has no wind behavior, smoke wall has no visibility consequence, structural shock has no collapse/damage, or wildfire has no heat/burn consequence despite the ability being marked implemented.
+**Control:** Per-ability GameplayConsequenceContract with server-authoritative effects, warning/counterplay, safety constraints, duration, cleanup and accessible cues. VFX are one presentation layer, not a substitute for gameplay state.
+**Proof:** Server-observed gameplay consequence and counterplay pass independently of visual/sound cues; cleanup restores all domain/physics state.
+
+### F53 — FirebreakActive is set by progress or assumed to be implemented
+**Cause:** Codex notices WildfireSpreadService checks FirebreakActive and assumes CR_ESTABLISH_FIREBREAK or a client marker writes it.
+**Symptom:** The objective completes but wildfire still spreads; or an untrusted client can mark a region fireproof.
+**Control:** Server-owned Firebreak/Buildable transaction service atomically validates placement and resource consumption, then owns the region state used by both spread and SpotIgnition checks. Objective progress is downstream of a committed firebreak action when the design requires one.
+**Proof:** Valid placement stops spread and rejects ignition; no-kit/invalid-region/duplicate/concurrent/failure/cleanup cases preserve both inventory and region state.
