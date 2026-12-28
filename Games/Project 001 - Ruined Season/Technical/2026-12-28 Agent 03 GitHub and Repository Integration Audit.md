@@ -104,11 +104,11 @@ The canonical owner-decision register currently records OD-001 through OD-069 as
 
 The source implementation authorization recorded in the canonical register permits canonical vault source edits for already-approved requirements, together with related contracts, traceability and source-manifest updates. It does not authorize invented unresolved parameters, Studio/live-place execution, publishing, deployment or playtesting.
 
-Agent 02's unmerged branch agent02/canon-reconstruction-od001-072-2026-12-28 (tip 2542cb50bd7f300c78085fdf9536e85a2cb8246d) records OD-070, OD-071 and OD-072 as owner-approved synchronization additions. It is 7 commits ahead of main and not diverged. Supporting draft PRs are #107 (OD-070) and #132 (OD-071); OD-072 is recorded from the latest owner instruction. Main has not yet received this controlled synchronization. The latest reconstructed title is Ruin Season; main still uses Ruined Season. Until the register is synchronized, keep both the main-branch authority state and the newer owner-approval evidence visible rather than silently rewriting either.
+Agent 02's unmerged branch agent02/canon-reconstruction-od001-072-2026-12-28 (tip 2542cb50bd7f300c78085fdf9536e85a2cb8246d) records OD-070, OD-071 and OD-072 as owner-approved synchronization additions. It is 7 commits ahead of main and not diverged. Supporting draft PRs are #107 (OD-070) and #132 (OD-071); OD-072 is recorded from the latest owner instruction. However, Agent 01's later forward-audit branch explicitly disputes OD-070 approval and says the current mobilization request does not restate that role-policy change. The canonical main register still ends at OD-069. This is conflicting owner-approval evidence, not a settled authority update. Obtain direct owner confirmation before changing runtime role policy or promoting OD-070. The latest reconstructed title is Ruin Season; main still uses Ruined Season. Keep both naming states visible until OD-072 is formally synchronized.
 
-OD-070 is recorded as owner-approved in Agent 02's unmerged OD-001–OD-072 reconstruction branch and supporting draft PR #107. It permits any member of an admitted party to become the match's sole Threat Controller during initial formation; the other party members remain Survivors in that MatchId. It supersedes only OD-067's initial Survivor-only party-role restriction. OD-067's party atomicity and Survivor-only active backfill rules remain. The approval evidence is newer than main, but the canonical main register has not yet been synchronized. Implementation must follow the latest owner-approved policy while the register update is coordinated. This creates a concrete source reconciliation task: Agent 01's current ResultValidator and PartyContinuityPolicy still enforce the former Survivor-only party rule and must be reconciled with OD-070 before the result/requeue path is considered correct.
+OD-070 is recorded as owner-approved by Agent 02's unmerged OD-001–OD-072 reconstruction branch and supporting draft PR #107, but Agent 01's audit explicitly disputes that approval and the canonical main register still ends at OD-069. OD-070 would permit any member of an admitted party to become the match's sole Threat Controller during initial formation, with the other party members remaining Survivors in the same MatchId. It would supersede OD-067's initial Survivor-only party-role restriction while retaining party atomicity and Survivor-only active backfill. Until the owner resolves the conflicting approval evidence, OD-067 remains the current canonical-main rule and production code must not silently switch to OD-070.
 
-OD-071 is also recorded as owner-approved in Agent 02's reconstruction branch and draft PR #132. It approves the existing Match Client and Remote Protocol baseline but leaves final per-domain payload schemas, RequestId retention/encoding, numeric rate limits and reason-code registry to service-owner coordination. OD-072 records the current title as Ruin Season; it does not authorize bulk path, repository, asset or persistent storage renames.
+OD-071 is recorded as owner-approved by Agent 02's reconstruction branch and draft PR #132, but remains unmerged and requires controlled canonical synchronization. It approves the existing Match Client and Remote Protocol baseline while leaving final per-domain payload schemas, RequestId retention/encoding, numeric rate limits and reason-code registry to service-owner coordination. OD-072 records the current title as Ruin Season; it does not authorize bulk path, repository, asset or persistent storage renames. The title discrepancy likewise requires controlled canon synchronization.
 
 ## 4. High-risk game repository PR and branch families
 
@@ -281,7 +281,7 @@ The full-vault reorganization branch deletes 61 historical Lua/Luau copies acros
 
 OD-065 through OD-069 require:
 - atomic whole-group reservation and dispatch;
-- parties of 2 or 3 admitted as atomic groups; under the newer OD-070 owner approval, any member may be selected as the single Threat Controller during initial formation while the remaining members stay Survivors in the same MatchId;
+- parties of 2 or 3 admitted as atomic Survivor groups under current canonical OD-067; the Agent 02 OD-070 proposal would allow one party member to become Threat during initial formation, but that approval is disputed and pending direct owner confirmation;
 - solo participants remain eligible for the single Threat role or Survivor role through server-side RoleService;
 - no player role choice, ticket or opt-in/out;
 - compatible Forming matches filled before creating new matches;
@@ -307,7 +307,7 @@ Source inspection confirms:
 
 The critical blocker is dispatch consumption. The current admission service defaults DispatchConsumerReady to false; WaitingRoom admission fails closed with MatchmakingDispatchConsumerUnavailable. The worker is not started as a production queue path because no complete transfer consumer is composed.
 
-The current MatchmakingPolicy still hard-requires Party RoleEligibility=SurvivorOnly and the repository/worker path was built against the earlier OD-067 role restriction. OD-070 is now recorded as owner-approved in Agent 02's reconstruction branch. This queue path therefore remains a useful durable-worker/Phase A foundation, but its group role eligibility and downstream result/continuity validation must be updated before it matches the latest owner-approved policy.
+The current MatchmakingPolicy hard-requires Party RoleEligibility=SurvivorOnly, matching canonical main OD-067. Agent 02's branch proposes/records OD-070, while Agent 01's audit disputes its approval. This queue path remains a useful durable-worker/Phase A foundation and is aligned with current main. If the owner confirms OD-070, its group role eligibility and downstream result/continuity validation must be updated as one cross-layer change.
 
 ### 5.3 Obsidian PR #118–#125 queue stack
 
@@ -327,17 +327,17 @@ Relevant links:
 
 The PR #125 head contains a 1,429-line MatchmakingQueueRepository, 696-line MatchmakingQueueService, 263-line MatchmakingAllocator and 502-line CompositeMatchTransfer. It adds a FormingMatch index and group-scoped composite transfer. PR #126 wires MatchmakingQueueService into WaitingRoomBootstrap, starts it, and passes it to WaitingRoomServer; this is a more complete lobby composition than the Agent 01 queue admission path currently has. PR #126's head is 145 commits ahead / 153 behind main with 60 changed files, is based on PR #125, and has no workflow runs returned for its current head.
 
-The PR #125 MatchmakingPolicy normalizes party groups to ControllerOrSurvivor, and its RoleService receives the final roster without excluding party members from Threat selection. This matches OD-070. However, the PR #125 branch does not contain ResultValidator or PartyContinuityPolicy, so it does not resolve the result snapshot and post-match requeue path. The Agent 01 branch still enforces the older Survivor-only party rule in MatchmakingPolicy, ResultValidator and PartyContinuityPolicy.
+The PR #125 MatchmakingPolicy normalizes party groups to ControllerOrSurvivor, and its RoleService receives the final roster without excluding party members from Threat selection. This implements the OD-070 proposal but conflicts with current canonical main OD-067 until the owner resolves the approval discrepancy. The PR #125 branch does not contain ResultValidator or PartyContinuityPolicy, so it does not resolve the result snapshot and post-match requeue path. The Agent 01 branch currently enforces OD-067 consistently across MatchmakingPolicy, ResultValidator and PartyContinuityPolicy.
 
 The remaining major blocker is the stack's Phase B composite MatchId/transfer schema and PartyGroups persistence, which are not established by the current canonical Phase A transfer contract. MatchBackend uses CompositeMatchTransfer Version 2 and separate ReadMatch/UpdateMatch operations. The exact Phase B identity/record schema remains an owner/architecture gate. No successful CI or runtime evidence was returned for this stack.
 
-**Integration treatment:** blocked pending controlled OD-070–OD-072 synchronization, exact Phase B transfer-schema approval, and a source-level reconciliation across queue, result and continuity services. Its FormingMatch index, allocator and queue orchestration may contain reusable work, but it is not a drop-in replacement for the current Agent 01 queue worker/admission/repository architecture.
+**Integration treatment:** conflicted/blocked pending direct owner resolution of OD-070, exact Phase B transfer-schema approval, and a source-level reconciliation across queue, result and continuity services. Its FormingMatch index, allocator and queue orchestration may contain reusable work, but it is not a drop-in replacement for the current Agent 01 queue worker/admission/repository architecture.
 
 ### 5.4 Matchmaking recommendation
 
-Use the latest owner-approved OD-065–OD-070 policy as the behavior baseline. Do not select either queue architecture by filename or branch age. Agent 01 should decide with Agent 02/04 whether to extend its Phase A queue worker with OD-070 group-role eligibility and a real dispatch consumer, or adapt the PR #125 queue orchestration while retaining an approved transfer schema. Do not combine both repositories/workers. Compare queue state schemas, reservation transitions, lease fences, FormingMatch records, outboxes, transfer consumers and cancellation/recovery paths before selecting reusable modules.
+Use current canonical OD-065–OD-069 behavior as the baseline until the owner resolves the OD-070 approval discrepancy. Do not select either queue architecture by filename or branch age. Agent 01 should decide with Agent 02/04 whether to extend its Phase A queue worker with a dispatch consumer, or adapt PR #125's queue orchestration while retaining an approved transfer schema. If OD-070 is confirmed, update MatchmakingPolicy, RoleService, ResultValidator and PartyContinuityPolicy together. Do not combine both repositories/workers. Compare queue state schemas, reservation transitions, lease fences, FormingMatch records, outboxes, transfer consumers and cancellation/recovery paths before selecting reusable modules.
 
-The Obsidian PR #125 FormingMatch index and allocator are candidates for reuse, but the V2 CompositeMatchTransfer persistence model must not become canonical without the Phase B owner/architecture decision. Any selected path must also update ResultValidator and PartyContinuityPolicy so a party member who was Threat in the prior match is not incorrectly rejected from OD-068 continuation.
+The Obsidian PR #125 FormingMatch index and allocator are candidates for reuse, but the V2 CompositeMatchTransfer persistence model must not become canonical without the Phase B owner/architecture decision. Any selected path must preserve correct OD-068 continuation for the party as a whole and apply fresh roles only after the new MatchId is created.
 
 ## 6. Map and controller integration conflicts
 
@@ -496,16 +496,17 @@ Current blocking boundaries: controller naming conflict, canonical manifest sche
 
 ## 11. Recommended coordinated actions
 
-1. **Agent 01:** designate one current integration base and publish the exact target commit SHA. Reconcile child branches before merge; PR #79, #78 and #81 are not based on the current Agent 01 head.
-2. **Agent 04:** settle the canonical ControllerMode and ThreatRole/ThreatArchetypeId projection. Use the current MapLoader API contract as the starting authority and verify against RoleService.
-3. **Agent 01 + Agent 03:** establish one canonical map-manifest schema in the vault and a deterministic projection/parity process. Do not maintain divergent root-level manifest copies in Afterlife.
-4. **Agent 01 + Agent 02:** complete the durable transfer identity decision/contract boundary and the MatchOutcomeCoordinator integration without inventing the Phase B schema or outcome policy.
-5. **Agent 01:** keep MatchmakingQueueAdmissionService fail-closed until a real dispatch consumer is composed and recovery-tested.
-6. **Agent 01 + Agent 04:** use the OD-065–OD-069-aligned queue path. Harvest any reusable FormingMatch index work only after removing OD-070 and proving party-role invariants.
-7. **Agent 02:** close the disconnect Pending/replay path and ensure ResultValidator preserves OD-067 Survivor-only premade party semantics.
-8. **Agent 05:** resolve Lune failures or classify engine-required suites with a separately executable Roblox Studio test path. Do not convert emulator blockers into passes.
-9. **Agent 06:** rebase security work onto the chosen integration head and verify recipient/roster/movement trust boundaries after composition.
-10. **Agent 08:** preserve this report, branch lineage, CI evidence and superseded implementation lessons in the correct knowledge locations.
+1. **Agent 02 + Project Owner:** resolve the OD-070/OD-071/OD-072 approval evidence against Agent 01's audit and the canonical main register. Do not change role policy or official title paths until the decision is explicitly confirmed and synchronized.
+2. **Agent 01:** designate one current integration base and publish the exact target commit SHA. Reconcile child branches before merge; PR #79, #78 and #81 are not based on the current Agent 01 head.
+3. **Agent 04:** settle the canonical ControllerMode and ThreatRole/ThreatArchetypeId projection. Use the current MapLoader API contract as the starting authority and verify against RoleService.
+4. **Agent 01 + Agent 03:** establish one canonical map-manifest schema in the vault and a deterministic projection/parity process. Do not maintain divergent root-level manifest copies in Afterlife.
+5. **Agent 01 + Agent 02:** complete the durable transfer identity decision/contract boundary and the MatchOutcomeCoordinator integration without inventing the Phase B schema or outcome policy.
+6. **Agent 01:** keep MatchmakingQueueAdmissionService fail-closed until a real dispatch consumer is composed and recovery-tested.
+7. **Agent 01 + Agent 04:** choose one queue architecture after the OD-070 decision is resolved. Do not merge the Agent 01 and PR #125 queue services as parallel systems.
+8. **Agent 02:** close the disconnect Pending/replay path and ensure ResultValidator and PartyContinuityPolicy implement the owner-confirmed party-role policy.
+9. **Agent 05:** resolve Lune failures or classify engine-required suites with a separately executable Roblox Studio test path. Do not convert emulator blockers into passes.
+10. **Agent 06:** rebase security work onto the chosen integration head and verify recipient/roster/movement trust boundaries after composition.
+11. **Agent 08:** preserve this report, branch lineage, CI evidence and superseded implementation lessons in the correct knowledge locations.
 
 ## 12. Preservation requirements
 
@@ -531,7 +532,7 @@ Not performed:
 
 Remaining uncertainties:
 - 31 Afterlife and 76 vault branches have no open PR head; the full tip-SHA/PR mapping is recorded in the branch inventory, but every unlinked branch still requires last-commit and unique-contribution review before archival classification.
-- Agent 02's OD-070–OD-072 reconstruction branch is 7 commits ahead of main and not diverged; controlled synchronization into main remains pending.
+- Agent 02's OD-070–OD-072 reconstruction branch is 7 commits ahead of main and not diverged, but Agent 01's audit disputes OD-070 approval. Direct owner confirmation and controlled synchronization remain pending.
 - The complete historical PR/commit lineage for all branches is not yet fully enumerated.
 - The current latest Lune per-script failure details were not returned by the inspected check-run metadata.
 - The nested vault corpus's intended role and provenance are not yet established.
