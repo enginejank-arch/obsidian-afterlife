@@ -377,3 +377,8 @@ Game source:
 - Client lobby/UI work: draft PRs; no complete MatchPlace HUD/input/accessibility proof.
 - Studio/automated test/multiplayer/performance verification: not performed in this pass.
 - Release acceptance: not granted by this research.
+
+
+## MatchPlace ownership and event-ordering deep dive
+
+For the detailed constructor graph, legacy-versus-canonical participant authority, competing Threat orchestration paths, objective schema/compiler/runtime mismatch, BindableEvent subscription order, PlayerAdded handling, and one-owner shutdown requirements, see [[Production/Ruined Season Model and Animation Production/Research Addendum - MatchPlace Composition Event Ordering Canonical State and Service Ownership]]. The current objective manifest has RequiredObjective/OptionalObjective types while ObjectiveService accepts Primary/Secondary/Preparation/FinalEscape/Threat and reads a separate template folder; this requires explicit schema projection and parity validation.
