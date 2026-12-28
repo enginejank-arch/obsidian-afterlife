@@ -80,3 +80,10 @@ Implementation additions:
 - Death-loss must resolve from authoritative reservation state; disconnect is not death.
 
 The game repo main branch still has server-only Rojo mappings; client/shared source creation is a separately gated implementation task.
+
+
+## Studio automation and persistence research — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Studio Automation Persistence and Adversarial QA Research]].
+
+The UI test plan now requires TestService state/integration suites, StudioTestService multi-client flows, StudioDeviceSimulatorService and VirtualInput device/input regression, plus physical-device verification. DataStore unknown outcomes must remain pending and reconcile by durable mutation ID; retry order is serialized per profile. MemoryStore is ephemeral and cannot own inventory or transfer truth. Physical shop prompts and other world interactions require server-resolved target, distance, LOS and phase validation. Parallel Luau must not split transaction authority.
