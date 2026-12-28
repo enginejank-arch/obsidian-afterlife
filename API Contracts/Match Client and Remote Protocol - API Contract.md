@@ -88,7 +88,7 @@ Approved baseline:
 - The five named Match remotes and their client/server directions.
 - Versioned intent, response, snapshot and notification envelopes.
 - Distinct client RequestId correlation and server-generated OperationId mutation identity, including retry/deduplication semantics.
-- MatchId, MapVersion, PhaseRevision and domain-revision binding; stale or mismatched data is rejected by clients.
+- MatchId, MapVersion, PhaseRevision and domain-revision binding; stale or mismatched data is rejected by clients. Snapshot DomainRevision is a non-negative integer: zero is the initial state before a domain mutation. Notification DomainRevision is positive because notifications represent committed domain events.
 - Safe self-status/reconnect recovery; no arbitrary participant-state queries.
 - Existing LobbyRequest/LobbyNotification compatibility remains. No lobby protocol migration is approved.
 - Server-authoritative routing and the forbidden-client-setter/privacy boundaries remain binding.
