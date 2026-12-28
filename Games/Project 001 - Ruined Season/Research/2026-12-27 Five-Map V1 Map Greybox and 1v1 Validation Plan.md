@@ -369,3 +369,12 @@ Add to map/model/animation QA before any generated item can enter runtime integr
 - [ ] Tempest/Wildfire remain environment presentation and are not mapped to generated R15 animations.
 
 Detailed tool and error behavior: [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12.
+
+### Generated avatar and material runtime checks
+- [ ] Generated avatar candidate matches the actual approved standard R15 rig and block-proportioned art direction; body/head/clothing are reviewed separately.
+- [ ] Avatar generation does not silently change gameplay hitboxes, collision, reach, speed, role recognition or camera framing.
+- [ ] Generated avatar is not considered a Marketplace body/accessory, published asset or final rig without separate records and verification.
+- [ ] No generated humanoid avatar or R15 animation is assigned to Tempest/Wildfire.
+- [ ] Generated MaterialVariant records base material and variant name/instance, properties and source; no fabricated Roblox AssetId is entered.
+- [ ] Material readability is checked on the actual approved map surface library, at low graphics/mobile and in relevant lighting/weather states.
+- [ ] Procedural model generator source/parameters remain available and output is reproducible; generated result alone is not accepted as source.
