@@ -42,3 +42,7 @@ The derived-source counterpart is `Design/AutonomousExecutionLedger.md`.
 ### Next implementation increment
 
 Reconcile the derived runtime graph against the canonical vault source and exact current contracts, then construct MatchPlace services through an explicit composition factory. Preserve fail-closed place configuration and map readiness. After composition is complete, author Hollow Forest's versioned template and balance/config bundle from the approved dossier, validate its marker/resource/objective crosswalk, and keep runtime readiness false until actual validation evidence exists.
+
+### QA syntax-tool handling correction — 2026-12-28
+
+The derived-checkout syntax runner now distinguishes an unavailable `luau-compile` executable from source diagnostics. It exits with status 2 and writes a single `status: blocked` artifact containing the executable lookup error; real compiler diagnostics still produce per-file failures. Verified the blocked result against all 231 scanned Lua/Luau files (`ENOENT`, zero compiler diagnostics), then reran `npm run qa:verify` successfully. All three Rojo builds remain successful. Lune and `luau-compile` are still absent, so syntax compilation and the registered test suite remain unverified.
