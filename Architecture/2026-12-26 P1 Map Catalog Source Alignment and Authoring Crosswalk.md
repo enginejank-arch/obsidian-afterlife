@@ -235,3 +235,10 @@ The expansion does not resolve any previous runtime blocker:
 - Catalog numbers, asset IDs, coordinates and all balance values remain unresolved.
 
 See [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] for the ordered source/contract/content work and [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] for proposed greybox testing.
+
+
+## Current draft branch correction — source claims are historical snapshots
+
+The 26 December source crosswalk remains valid as a record of the source inspected on that date. It is no longer an accurate description of every current draft branch. The newer PR #21/#24/#34/#35 chain now has five manifests, eleven Survivor spawn markers per map, a typed Luau compiler, a mode-aware loader and per-user escape records. See [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]].
+
+Do not repeat "MapLoader only recognizes two maps", "every map requires ThreatSpawn" or "ObjectiveService has no per-user escape records" without naming the older source snapshot. Those defects have partial draft corrections. Runtime readiness remains false; map templates/physical geometry and full MatchPlace composition are not proven.
