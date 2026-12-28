@@ -174,8 +174,8 @@ The current PR #69 MatchSnapshotPublisher API now matches the restored SurvivorC
 Remaining PR #69 gates confirmed from source and raised to Agent 1:
 - MatchPlaceBootstrap declares MatchSnapshotPublisher and other RequiredServiceNames as nil and does not construct them; MatchPlaceStartupCoordinator rejects nil services before admission.
 - MatchRemoteProvisioner is not called/injected. No SurvivorClientSnapshotProviders or SurvivorClientPublicationBridge is constructed/started, and no RegisterDomain calls exist. PublishAll therefore returns NoDomainsRegistered.
-- No self-only Match domain provider is registered. The client role reveal requires recipient-only Match.Payload.OwnRole; a global MatchService snapshot is not a safe substitute.
-- PR #69 MatchSnapshotPublisher notification envelopes still lack Phase and ServerTimestamp; PR #71 fixes and tests this contract.
+- PR #69 has not registered a self-only Match domain provider. PR #71 now adds MatchClientRoleSnapshotProvider, which projects only the invoking player's OwnRole at RosterRevision; Agent 1 must register it. A global MatchService snapshot is not a safe substitute.
+- The latest PR #69 MatchSnapshotPublisher includes Phase and ServerTimestamp in notification envelopes; PR #71 adds regression assertions for both fields.
 - MatchService still calls ObjectiveService:SetRoster with three arguments, while Agent 2's current PR #66 requires the fourth pinned baseContext argument.
 - PR #69 match.project.json still lacks the ThreatController mapping now included in PR #71.
 
