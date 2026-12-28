@@ -505,3 +505,11 @@ The refreshed Obsidian repository tree contains no binary model, texture, image,
 ### Remaining owner actions
 
 The next implementation tranche is actual Studio geometry and gameplay binding, followed by in-Studio physical traversal and 1v1/full-roster validation. Geometry, objective values, resource recovery, shelter placement, hazard envelopes, audio/visual assets and version bundles remain unapproved or unresolved. Keep every map fail-closed until Studio evidence and the relevant shared-service owners' approvals are recorded.
+
+
+### Review and coordination references
+
+- Agent 3 source draft PR: [Afterlife PR #63](https://github.com/enginejank-arch/Afterlife/pull/63), based on PR #53's branch.
+- Shared MapLoader integration owner notified in [PR #35 conversation](https://github.com/enginejank-arch/Afterlife/pull/35#issuecomment-8143850585) of the canonical spawn and template-folder corrections. The comment explicitly requests notice of any conflicting shared contract.
+- Agent 3 source branch head for this review tranche: `9d6a702fb7697c5b37f72f83ae5719548bca607a`.
+- No inherited PR has been merged by this workstream. No readiness flag has been promoted.
