@@ -1,4 +1,4 @@
-# Ruin Season — Agent 06 Visual Asset Reconciliation and Production Backlog
+# Ruined Season — Agent 06 Visual Asset Reconciliation and Production Backlog
 
 **Date:** 2026-12-28  
 **Workstream:** Agent 06 — Art Direction and Visual Development  
@@ -8,7 +8,7 @@
 
 ## 1. Executive result
 
-The project has a strong written visual foundation but does not yet have a verified production asset set integrated into the Roblox game. The current governing art authority is the Ruin Season Art Direction Bible v1.0 (OD-061). The five-map/two-pillar scope is owner-approved under OD-063; the detailed map content, character appearances, asset briefs and many production values retain their own approval gates.
+The project has a strong written visual foundation but does not yet have a verified production asset set integrated into the Roblox game. The current governing art authority is the Ruined Season Art Direction Bible v1.0 (OD-061). The five-map/two-pillar scope is owner-approved under OD-063; the detailed map content, character appearances, asset briefs and many production values retain their own approval gates.
 
 This work package establishes a cross-referenced asset reconciliation and a practical first production queue. It does not promote briefs to assets, assign fabricated Roblox IDs, claim Studio validation, or override gameplay/runtime authority.
 
@@ -16,7 +16,7 @@ This work package establishes a cross-referenced asset reconciliation and a prac
 
 ### Vault
 - `Art/Ruined Season Art Direction Bible.md` — governing art direction, OD-061.
-- `Art/Ruined Season Material Palette and Damage-State Mapping.md` — Ruin Season material mapping, under OD-062.
+- `Art/Ruined Season Material Palette and Damage-State Mapping.md` — Ruined Season material mapping, under OD-062.
 - `Art/README - Art and Models.md` — art authority, filing taxonomy and metadata rules.
 - `Art/Ruined Season 3D Model Asset Catalog and Build Specifications.md` — proposed model families and acceptance criteria.
 - `Art/Threat Bibles/README - Ruined Season Threat Art Bible Index.md` — five threat identity index.
@@ -74,7 +74,7 @@ No Roblox asset IDs are assigned by this reconciliation. Existing proposed model
 | Family / scope | Existing evidence | Game-repository evidence | Reconciliation status | Next action |
 |---|---|---|---|---|
 | Global visual identity | Approved Art Direction Bible v1.0 | No complete in-game visual implementation demonstrated | SPECIFIED | Convert approved rules into reviewable asset briefs |
-| Shared material library | Shared surface/damage standards and Ruin Season mapping | No material instances or Roblox material package verified | SPECIFIED | Create controlled material source sheet and swatches |
+| Shared material library | Shared surface/damage standards and Ruined Season mapping | No material instances or Roblox material package verified | SPECIFIED | Create controlled material source sheet and swatches |
 | Five map identities | V1 portfolio and map-specific briefs | Map runtime content remains in parallel Agent 03 work; main source lacks verified authored maps | SPECIFIED | Reconcile all map packages against MapLoader and manifests |
 | Hollow Forest | Forest/outpost, canopy, research and Warden briefs | No verified production map model in main | SPECIFIED | Landmark blockout source and foliage family |
 | Rookery Fairgrounds | Fairground identity in V1 scope | No verified production map model in main | SPECIFIED | Dedicated architecture/ride/canvas concept kit |
