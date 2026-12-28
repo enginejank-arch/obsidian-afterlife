@@ -321,3 +321,19 @@ PR #21 static audit baseline: 15 of 30 ObjectivePoints are misbound across Rooke
 - [ ] RF_RESTORE_PUBLIC_LIGHTS remains dependent on RF_RESTORE_FAIR_POWER in YAML, generated Luau, validator expectations and runtime.
 - [ ] AF_RESTORE_SAFETY_LIGHTS remains dependent on AF_LOCATE_CONTROL_STATION in YAML, generated Luau, validator expectations and runtime.
 - [ ] Optional prerequisites remain enforced even though optional objectives do not gate extraction.
+
+## Studio delivery and asset-ingestion regression gate — 27 December 2026
+
+Before the first batch of map models, UI, animations, audio, cosmetics or VFX is imported:
+- [ ] Studio MCP connection is proven with live read-only call; record Studio instance ID, PlaceId, UniverseId, owner/group and Edit/Team Create context.
+- [ ] Current Git branch/commit and exact Rojo mapping for the target place are recorded.
+- [ ] Domain source-of-truth decision is explicit; Git and Studio are not competing writers for the same DataModel content.
+- [ ] MCP scope set and approved upload folder are recorded. No broad Full access is left enabled by default.
+- [ ] One representative asset of the exact type is imported through the selected route; preview/warnings, returned IDs, owner, moderation, dependency permissions, client/server load and fallback are verified.
+- [ ] Studio save/Version History note is recorded separately from playtest and publish.
+- [ ] Any Rojo Syncback is a scoped one-time import on a disposable clean branch, with dry-run, reviewed diff, rebuild and round-trip validation.
+- [ ] Asset API restrictions are checked by type. No unsupported content update or new mesh upload is assumed.
+- [ ] Audio import quota is confirmed for the exact selected route because current official Audio Assets and Assets API docs publish conflicting quota values.
+- [ ] No production upload/permission/publish is used as an exploratory test.
+
+Operational reference: [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]] and [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]].
