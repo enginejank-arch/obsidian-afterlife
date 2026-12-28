@@ -15,7 +15,7 @@ Latest live inventory (refreshed 2026-12-28 during active branch updates):
 | Repository | Default branch | Branches | Open PRs | Draft open PRs | Default-branch blobs |
 |---|---|---:|---:|---:|---:|
 | enginejank-arch/Afterlife | main | 107 | 67 | 67 | 207 |
-| enginejank-arch/obsidian-afterlife | main | 178 | 42 | 42 | 1,098 |
+| enginejank-arch/obsidian-afterlife | main | 178 | 42 | 42 | 1,099 |
 
 All open PRs returned in the latest inventory are drafts. The game repository has 40 branches without an open PR head; the vault repository has 136 (these counts include each main branch). These branches are not automatically abandoned and must be reviewed by history and unique contribution before any cleanup.
 
@@ -26,7 +26,7 @@ The 14-item cross-agent blocker and dependency register is recorded in [[Games/P
 Main-branch commit snapshots inspected:
 
 - Afterlife main: 0016b9f2b93fc057196e621238bb911416a5853a
-- Obsidian vault main: 84e16e41624750dc9442e9523af37dbfa50cef2c
+- Obsidian vault main: 72ee67b3dc8f16fe9c344e48552d8dc9058b67eb
 
 The counts supersede the earlier quick-pass inventory. Branch and PR counts changed while the live investigation was running.
 
@@ -59,13 +59,13 @@ The repository contains no physical Roblox map packages or conventional 3D/audio
 
 Repository: https://github.com/enginejank-arch/obsidian-afterlife
 
-The current tree contains 1,098 files. Of these, 741 are at the vault root and 357 are inside the nested obsidian-afterlife/ directory.
+The current tree contains 1,099 files. Of these, 742 are at the vault root and 357 are inside the nested obsidian-afterlife/ directory.
 
 Root-level inventory:
 
 | Extension | Count |
 |---|---:|
-| Markdown | 629 |
+| Markdown | 630 |
 | Lua | 42 |
 | Luau | 19 |
 | SVG | 38 |
