@@ -392,3 +392,14 @@ The Animator replication rules above do not imply asset permission. Before a cli
 Add these fields to registry entries: asset_owner_type, asset_owner_id, source_creator, rights_provenance, moderation_state, permission_mode, allowed_universe_ids, permission_evidence, source_file_hash, source_revision, imported_asset_version, runtime_load_result and fallback_test_evidence.
 
 See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19.
+
+## Animation Editor save versus cloud publish — implementation gate
+
+For each clip, record both local authoring and cloud asset states:
+- Saving in the Animation Editor creates a local KeyframeSequence in ServerStorage and a rig AnimSaves reference. It is authoring data, not the production Animation asset ID.
+- Export/Publish to Roblox creates the cloud animation asset and actual asset ID. Only this published ID can progress to the runtime asset registry.
+- When the target is a group-owned game, select that group in the Creator field during publication. Record the exact group owner and verify asset permission for the game.
+- If animation is exported with an FBX mesh/model, only one animation track can be included per export. Additional clips require separate exports and individual registry IDs.
+- The animation registry must distinguish editor_save_state from cloud_publish_state; do not label a saved local KeyframeSequence as uploaded, moderated, permitted or integrated.
+
+This publishing lifecycle is separate from the Animator replication/track runtime rules already recorded above. See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §21 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]].
