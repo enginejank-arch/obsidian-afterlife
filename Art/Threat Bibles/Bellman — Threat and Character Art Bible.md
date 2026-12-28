@@ -84,3 +84,4 @@ Front/side/rear/three-quarter views; face/mask studies; prop close-ups; grayscal
 - [ ] Cosmetics preserve identity, fairness and counterplay.
 
 **Boundary:** This is a written production brief, not an approved final character design or proof of an existing model.
+undefined
