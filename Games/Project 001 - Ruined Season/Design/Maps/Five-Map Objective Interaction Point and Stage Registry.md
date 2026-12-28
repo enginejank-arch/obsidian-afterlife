@@ -242,3 +242,12 @@ Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stag
 The ObjectiveService currently stores scalar RequiredProgress/CurrentProgress and adds caller-supplied positive amounts. It has no ExpectedStageId/StageOrder. The current prompt-bound ObjectiveInteractionAdapter can therefore advance a multi-stage objective out of order if stage prompts are all active. Use a single server-owned ObjectiveStageService or a versioned ObjectiveService extension to own ordered stages and atomically complete an ObjectiveId only after required stages/predicate commit.
 
 Every interaction row must have a unique TargetStableId using the TGT_ + InteractionId convention. Multiple targets may resolve to one physical point/station, but only the server may determine the expected stage and permit its action. Client-supplied TargetStableId is intent, not permission.
+
+
+## 7. Adapter integration and TargetStableId contract
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]].
+
+TargetStableId convention: `TGT_<InteractionId>`. Every discrete action/stage has its own unique TargetStableId, while several TargetStableIds may point to one physical InteractionPointId/station or station model. Each target definition carries ObjectiveId, StageId/StageOrder, RegionId and server-resolved target marker identity.
+
+The client never submits StageId or ObjectiveId. Server policy checks the expected stage before each request; stage selection via a known TargetStableId is not authorization. The current TrustedInteractionAdapter needs a manifest.Interactions registry plus AllowRequest/GetMatchContext callbacks; the compiler and composition do not yet supply these.
