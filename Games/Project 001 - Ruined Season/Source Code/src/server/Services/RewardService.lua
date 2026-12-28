@@ -143,16 +143,26 @@ function RewardService:_syncAppliedInboxEntries(aggregate: any)
 	if typeof(grants) ~= "table" or typeof(ledger) ~= "table" then return false end
 	for _, grant in ipairs(grants) do
 		local entry = ledger[grant.GrantId]
-		if typeof(entry) == "table" and entry.State == "Applied"
-			and isFinite(entry.ProfileRevision) and nonEmpty(grant.PayloadFingerprint) then
-			local ok, status = pcall(function()
-				return self._inbox:MarkApplied(
-					grant.UserId, grant.GrantId, grant.PayloadFingerprint, entry.ProfileRevision
-				)
-			end)
+		if typeof(entry) == "table" and nonEmpty(grant.PayloadFingerprint) then
+			local ok, status
+			if entry.State == "Applied" and isFinite(entry.ProfileRevision) then
+				ok, status = pcall(function()
+					return self._inbox:MarkApplied(
+						grant.UserId, grant.GrantId, grant.PayloadFingerprint, entry.ProfileRevision
+					)
+				end)
+			elseif entry.State == "Conflict" then
+				ok, status = pcall(function()
+					return self._inbox:MarkConflict(
+						grant.UserId, grant.GrantId, grant.PayloadFingerprint,
+						entry.LastReason or "AuthoritativeRewardLedgerConflict"
+					)
+				end)
+			end
 			-- The match aggregate remains authoritative. A failed inbox acknowledgement
 			-- is retried on the player's next profile load and never re-grants currency.
-			if not ok or (status ~= "Applied" and status ~= "AlreadyApplied") then
+			if ok == false or (status ~= nil and status ~= "Applied" and status ~= "AlreadyApplied"
+				and status ~= "Conflict") then
 				self._lastFailure[aggregate.Result.MatchId .. ":" .. grant.GrantId] =
 					"RewardInboxAcknowledgementPending"
 			end
