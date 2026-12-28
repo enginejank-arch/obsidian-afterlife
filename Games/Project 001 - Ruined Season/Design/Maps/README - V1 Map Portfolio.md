@@ -240,3 +240,13 @@ See:
 - [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]]
 
 Treat Rookery, Ashglass and Cinderline PR #21 objective-point mappings as blocked until corrected and validated by one canonical compiler input/output. The Studio greybox validator validates generated prototype models against hard-coded expectations, not the YAML itself. A successful prototype validator result cannot approve YAML manifest conformance or runtime readiness.
+
+## Cross-map streaming and runtime animation gate — 27 December 2026
+
+All five map specifications inherit the place-level Workspace streaming and client stream-lifecycle requirements in [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]] and the detailed tests in [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]].
+
+Map authoring must identify coherent region/model groups and all required traversal, spawn, objective, shelter, resource and extraction assets, but it must not assume Workspace streaming settings can be configured from Luau. Inspect the actual MatchPlace Studio properties. ModelStreamingMode.Atomic is an initial-descendant guarantee only; late-added objects and stream-out/re-stream cycles require explicit client lifecycle handling.
+
+Threat/NPC animation integration inherits the [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]: Animator creation/replication owner is explicit, server-controlled NPC tracks are started on the server, track instances are reused, and animation markers never control combat or objective outcomes.
+
+No map is runtime-ready from these specifications alone. Physical Studio traversal, selected streaming settings, actual device profiling, two-client Threat animation replication and the five-map test packet remain required gates.
