@@ -1,0 +1,170 @@
+# Ruined Season — Five-Map Gameplay Cohesion and Codex Build Standard
+
+**Scope:** Five V1 map/threat combinations only  
+**Status:** Detailed design baseline for Codex; proposals require greybox/runtime proof  
+**Parent:** [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]  
+**Per-map blueprints:** [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/01 - The Hollow Forest Complete Gameplay Blueprint]], [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/02 - The Forgotten Valley Complete Gameplay Blueprint]], [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/03 - Rookery Fairgrounds Complete Gameplay Blueprint]], [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/04 - Ashglass Foundry Complete Gameplay Blueprint]], [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/05 - Cinderline Ridge Complete Gameplay Blueprint]]
+
+## 1. The five maps must offer five different games
+
+| Map | Unique player skill | Main source of pressure | Survivor's key counterplay | Do not turn it into |
+|---|---|---|---|---|
+| Hollow Forest / Warden | Trace-reading and route discipline | Physical pursuit and inference | Break trail continuity, use cover/decoy, punish committed attack | Generic dark forest chase |
+| Rookery Fairgrounds / Bellman | Cue verification and attention control | Bounded sensory misdirection and attraction route pressure | Verify through stable signatures and choose a different route | Random jumpscare/false UI game |
+| Ashglass Foundry / Breaker | Spatial timing and cover reading | Heavy committed attacks | Leave a marked lane, use validated hard cover and exploit recovery | Environmental disaster mode or stun-lock brawler |
+| Forgotten Valley / Tempest | Forecasting, infrastructure and elevation | Storm, flood, blackout and structural pressure | High ground, service restoration, drainage and route choice | Monster chase with weather VFX |
+| Cinderline Ridge / Wildfire | Fuel graph, wind and fireline planning | Localized ignition, wind and smoke | Water, suppression, connected firebreak and low-fuel bypass | Unbounded realistic fire simulation |
+
+A map mechanic is not unique just because it has a different skin, sound or effect. Each map must change the choices players make.
+
+## 2. Shared match contract
+
+- Minimum roster: exactly one Survivor and one human-controlled map controller. Each required task is solo sequential.
+- Scale-up uses the currently approved roster contract; do not infer another maximum or controller ratio in map-specific code.
+- Monster controllers are embodied player characters. Tempest and Wildfire are controller-only roles with command interfaces and no accidental humanoid Threat body.
+- Each map has its own MapId and versioned content manifest. A running match pins the map and catalog versions at admission.
+- Extraction readiness does not equal escape. Every Survivor has an independent escape state and idempotent commit.
+- Optional content never gates extraction. No paid entitlement, rare random drop, extra player, voice chat or simultaneous switch is required.
+- No map action may permanently destroy every critical route, all shelters or the only remaining mandatory resource path.
+- Every controller action has eligibility, warning, active state, response, recovery/expiry and cleanup.
+
+## 3. Shared encounter lifecycle
+
+| State | Survivor experience | Controller experience | Exit condition |
+|---|---|---|---|
+| Arrival | Safe spawn, map orientation, first objective and first landmark | Controller is admitted and can observe/prepare without spawn attack | Opening protection ends under approved match phase |
+| Setup | Collect basic supplies and choose an initial route | Select a legal opening position/region or first action | Survivor reaches first required task area |
+| Main objective work | Perform repair/clearance stages and manage resources | Read pressure opportunity and commit a bounded action | Required branches reach their terminal prerequisites |
+| Escalation | Complete exposed final preparation and preserve a route | Apply a higher-stakes but still counterable choice | Extraction readiness is achieved |
+| Escape | Navigate to marker and commit individually | Make a final legal pressure choice, then recover | Per-user outcome is recorded |
+| Results/cleanup | See personal result and match outcome | See controller result | All map effects and per-match state are cleaned |
+
+Do not hard-code a global timer into a map blueprint. A 8–12 minute band is an initial pacing hypothesis only; measure a complete greybox and tune in versioned configuration.
+
+## 4. Spatial and greybox content standard
+
+Every map's greybox must include:
+- Two or more authored Survivor spawn candidates; one safe candidate is selected server-side.
+- A physical controller start marker for Warden/Bellman/Breaker, or a controller-only context/anchor for Tempest/Wildfire.
+- Named regions with server-owned IDs, unique landmarks and an adjacency/route graph.
+- A main route and a viable alternate route to required late-game objectives and extraction.
+- A protected opening path and first meaningful interaction volume.
+- Protected required-objective, mandatory resource, shelter and extraction volumes.
+- Main objectives, optional objectives, resource caches, fallback sources and legal buildable placement zones.
+- Server-owned interaction markers and route/hazard state markers.
+- Streaming-safe region boundaries and low-detail distant silhouettes.
+
+**Initial content-density target (not final numeric balance):** aim for 6–8 named gameplay regions per map, 2+ Survivor spawn candidates, at least one main loop, two extraction approaches, one primary resource cache plus one deterministic fallback for each mandatory input, and at least one safe recovery/shelter option. If the greybox shows a reason to change a target, record the evidence and update the content revision instead of forcing the count.
+
+## 5. Item semantics and transaction contract
+
+Keep namespaces distinct:
+
+- `ItemId`: inventory object.
+- `KitItemId`: inventory kit consumed to place a structure.
+- `BuildableId`: world structure definition.
+- `RecipeId`: atomic recipe outputting an item or kit.
+- `ResourceId`: server-owned resource node definition.
+- `InteractionId`: registered player action against a server-owned target.
+- `ObjectiveId`: progress node in the map DAG.
+- `AbilityId`: server-owned controller action.
+
+**Proposed use semantics for content authoring**
+- Electrical component, fuel cell, metal/wood/materials, food/medical supply and water canisters are committed inputs when the objective explicitly installs or delivers them.
+- `ITEM_REPAIR_KIT` is a reusable tool requirement for repair interactions; it is not consumed on every repair stage unless the inventory contract explicitly models a charge.
+- A placed structure consumes its matching KitItemId exactly once when placement commits. Its BuildableId is the world result; RecipeId governs crafting the kit.
+- A noise decoy is a bounded consumable/utility effect and is not the same object as a placeable decoy-emitter kit.
+- Recovery supplies use the shared Survivor/combat contract; map-specific props cannot create extra health rules.
+
+**Important schema gap:** current manifests mostly express `itemRequirements`, not separate required-tool, consumed-input and optional-input lists. Codex must propose a versioned manifest/compiler extension rather than guessing consumption. Required runtime compile fails closed until every input has explicit semantics.
+
+## 6. Resource and fallback standard
+
+For each mandatory item:
+1. Define a primary server-owned source in a named region.
+2. Define a deterministic alternate source that does not depend on a rare random drop.
+3. Ensure both paths are reachable by one Survivor and cannot both be removed by one legal controller action.
+4. Define whether the source is one-time, regenerating or match-reserved; no shared mutable cache exploit.
+5. Define exact yield, capacity, claim identity and transaction semantics in versioned catalog data after inventory contract alignment.
+6. Test the match with the primary source disabled, depleted, streamed out on the client and destroyed by an invalid/untrusted request.
+
+No mandatory item should spawn exclusively in an optional high-risk or inaccessible area.
+
+## 7. Route, shelter and hazard invariants
+
+Each map compiler/test suite must calculate or verify:
+- Spawn → first objective reachability.
+- Each objective's dependency and route reachability.
+- Mandatory fallback-source → consuming-objective reachability.
+- Every required objective → extraction reachability.
+- At least one fully traversable extraction route under every legal combination of map-specific hazard/ability states.
+- At least one valid shelter/recovery location where the map design requires one.
+- No legal buildable placement intersects a spawn, objective, interaction, hazard warning, critical corridor or extraction protected volume.
+- No single controller action permanently disconnects the required graph.
+
+For monster maps, route pressure is temporary and physical; do not let traps or door locks become permanent graph edits. For disaster maps, hazard state may temporarily make a region unsafe; route geometry remains intact and returns to a known state.
+
+## 8. Map state and presentation ownership
+
+Gameplay data is authoritative; visuals project state:
+- An objective's world prop changes only after server state transitions.
+- Power lights do not imply repair completion unless the power state says Powered.
+- Water depth/collision/passability correspond to the flood state.
+- Smoke, flame and char are not authoritative proof of safe/unsafe state.
+- Attraction rotation cannot change collision while a player is occupying the segment without a safe transition.
+- Breaker cover validity is tied to authored gameplay geometry, not the decorative mesh alone.
+- Warden trace and Bellman lure data remain private to the relevant controller/interaction rules.
+
+## 9. Shared HUD and presentation
+
+All maps use one consistent HUD hierarchy:
+1. Immediate warning or current actionable objective.
+2. Current objective progress and named region.
+3. Compact map/landmark orientation.
+4. Contextual inventory and item feedback.
+5. Personal escape/result state.
+
+Context-specific additions:
+- Warden: trace feedback to Survivor; coarse evidence only to Warden.
+- Bellman: lure/attraction verification and route state.
+- Breaker: marked attack lane, impact boundary and valid-cover feedback.
+- Tempest: storm phase, wind vector, affected region, waterline and grid state.
+- Wildfire: wind, fire perimeter, fuel-region state, suppression reserve and smoke edge.
+
+Progressive disclosure keeps the HUD clean. Touch controls cannot cover the objective prompt; gamepad focus must be deterministic. Every critical cue has a caption/text and visual equivalent. Color alone is never the signal.
+
+## 10. Performance and streaming
+
+Maps should be built from streamable regions and authored distant landmark silhouettes. Keep large models grouped only where they must arrive together; avoid making the entire map one persistent model. Server gameplay logic must not assume a client has a distant Workspace Instance loaded. Server-owned IDs and state survive client stream-in/out.
+
+Do not raise streaming radii or add extra replication foci without profiling. Keep replicated storage lean and load large assets where/when needed.
+
+Roblox technical references for Codex:
+- [Instance streaming](https://create.roblox.com/docs/workspace/streaming)
+- [Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary)
+- [Proximity prompts](https://create.roblox.com/docs/ui/proximity-prompts)
+- [Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote)
+
+These references explain current platform behavior; they do not replace project API contracts or server validation.
+
+## 11. Cross-map acceptance suite
+
+Run the same suite for all five maps:
+- 1 Survivor + 1 human controller completes the full required graph.
+- Larger approved rosters do not introduce simultaneous gates or duplicate progress.
+- Primary mandatory cache unavailable; fallback works.
+- Every required item transaction is idempotent and cannot be duplicated or lost on retry.
+- Invalid role, wrong phase, stale MapVersion, wrong target, out-of-range action, malformed request and duplicate nonce are rejected.
+- Optional objectives remain optional.
+- Extraction readiness is separate from personal escape.
+- Controller disconnect, Survivor disconnect, no eligible target and cleanup follow approved policies.
+- Streaming enabled: gameplay survives client-side region stream-out/in.
+- Keyboard/mouse, touch and gamepad prompts match; safe areas and focus order work.
+- Reduced-effects and audio-muted modes preserve danger information.
+- Server/client performance is profiled on a low-end representative mobile device before final asset density lock.
+
+## 12. What is complete in design and what remains evidence-dependent
+
+**Design-complete once these documents are accepted:** map fantasy, region/route graph, required objective sequence, optional activities, controller action grammar, counterplay, resource semantics, fallback paths, HUD/audio/accessibility, asset inventory, greybox order and adversarial test plan.
+
+**Cannot be declared complete from documentation:** final coordinates, collision dimensions, traversal seconds, network/streaming profiles, final resource yields, ability damage/cooldowns, animation timings, performance thresholds, Roblox asset IDs, live Studio behavior and human playtest outcomes. These require the actual game workspace, approved source/API contracts and measurement. Treat them as evidence-dependent values, not permission for Codex to invent production constants.
