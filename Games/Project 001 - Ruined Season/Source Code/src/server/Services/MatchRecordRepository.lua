@@ -39,13 +39,21 @@ function MatchRecordRepository:_withLobbyQueue(lobbyId: string, callback: (strin
 	local key = recordKey(lobbyId)
 	local queue = self._queues[key]
 	if queue == nil then
-		queue = { Waiters = {} }
+		queue = {
+			Waiters = {},
+			Head = 1,
+			Tail = 0,
+			WaiterCount = 0,
+		}
 		self._queues[key] = queue
 	else
 		local waiter = Instance.new("BindableEvent")
-		table.insert(queue.Waiters, waiter)
+		queue.Tail += 1
+		queue.Waiters[queue.Tail] = waiter
+		queue.WaiterCount += 1
 		if PerformanceDiagnostics.Enabled then
 			PerformanceDiagnostics.Increment("MatchRecordRepository.KeyQueueWaiters")
+			PerformanceDiagnostics.Increment("MatchRecordRepository.KeyQueueDepthObserved", queue.WaiterCount)
 			PerformanceDiagnostics.Measure("MatchRecordRepository.KeyQueueWait", function()
 				waiter.Event:Wait()
 			end)
@@ -69,8 +77,11 @@ function MatchRecordRepository:_withLobbyQueue(lobbyId: string, callback: (strin
 		end
 	end
 
-	local nextWaiter = table.remove(queue.Waiters, 1)
+	local nextWaiter = queue.Waiters[queue.Head]
 	if nextWaiter ~= nil then
+		queue.Waiters[queue.Head] = nil
+		queue.Head += 1
+		queue.WaiterCount = math.max(0, queue.WaiterCount - 1)
 		nextWaiter:Fire()
 	else
 		self._queues[key] = nil
