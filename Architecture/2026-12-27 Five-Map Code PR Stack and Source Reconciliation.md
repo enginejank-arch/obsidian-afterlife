@@ -235,3 +235,17 @@ Related inspected `MapHazardService.lua` blob SHA `191da8e68e68dc662f8a5c933f95d
 **Additional hardening:** the inspected DisasterControllerService checks a per-ability cooldown and RequestId idempotency, but no explicit global/per-player request-rate limiter is visible in the inspected RequestAbility path. Add bounded request ingress/rate limiting before production. The role/phase/allowed-region checks do not replace transport flood protection.
 
 No client Command Deck was found in the inspected authoring branch client tree (ShopController only). The server service is source present on a draft PR branch; no Studio or multiplayer execution is claimed.
+
+
+## 11. Catalog and manifest projection parity blocker — 27 December 2026
+
+See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Catalog and Manifest Projection Parity Research Delta]].
+
+A further source comparison found three non-identical representations:
+- PR #21 YAML manifests: eleven numbered spawn IDs/map and MAT/SUPPLY/TOOL/KIT item identifiers.
+- PR #35 Luau MapManifestCatalog: legacy A/B spawn candidate IDs and ITEM_ resource identifiers.
+- canonical vault YAML catalog: separated ItemId, KitItemId, BuildableId and RecipeId namespaces.
+
+The compiler copies a unique, non-empty SurvivorSpawnCandidates array but does not enforce exactly eleven candidates. MapLoader separately enforces eleven template BaseParts, but the inspected path does not compare their name set with the compiled candidate array. This leaves YAML/projection/template marker parity unproven.
+
+The code-side SharedCatalog manifest also has incomplete map-specific definitions relative to the five map YAMLs. Similar KIT_ names cannot be assumed to map to vault KitItemId/BuildableId/RecipeId triples. A versioned source-generation/parity pipeline and typed item crosswalk are now production blockers.
