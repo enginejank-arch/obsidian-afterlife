@@ -24,20 +24,20 @@ local MODEL_IDS: {[string]: string} = {
 local function folder(parent:Instance,name:string):Folder
  local f=Instance.new("Folder"); f.Name=name; f.Parent=parent; return f
 end
-local function part(parent:Instance,name:string,center:Vector3,size:Vector3,color:Color3,material:Enum.Material?,rotation:Vector3?,transparency:number?)
+local function part(parent:Instance,name:string,center:Vector3,size:Vector3,color:Color3,material:Enum.Material?,rotation:Vector3?,transparency:number?,shape:Enum.PartType?)
  local p=Instance.new("Part"); p.Name=name; p.Anchored=true
  p.CanCollide=false; p.CanTouch=false; p.CanQuery=false; p.CastShadow=false
  p.Size=size; local r=rotation or Vector3.zero
  p.CFrame=CFrame.new(center)*CFrame.Angles(math.rad(r.X),math.rad(r.Y),math.rad(r.Z))
- p.Color=color; p.Material=material or Enum.Material.SmoothPlastic
+ p.Color=color; p.Material=material or Enum.Material.SmoothPlastic; if shape then p.Shape=shape end
  p.Transparency=transparency or 0; p.TopSurface=Enum.SurfaceType.Smooth; p.BottomSurface=Enum.SurfaceType.Smooth
  p:SetAttribute("PrototypeOnly",true); p.Parent=parent; return p
 end
 local function figure(parent:Instance,center:Vector3,kind:string)
  local model=Instance.new("Model"); model.Name=kind.."SilhouetteStudy"; model:SetAttribute("ModelId",MODEL_IDS[kind]); model:SetAttribute("PrototypeOnly",true)
  model:SetAttribute("RuntimeReady",false); model.Parent=parent
- local function add(n:string,o:Vector3,s:Vector3,c:Color3,rot:Vector3?)
-  part(model,n,center+o,s,c,Enum.Material.SmoothPlastic,rot)
+ local function add(n:string,o:Vector3,s:Vector3,c:Color3,rot:Vector3?,shape:Enum.PartType?)
+  part(model,n,center+o,s,c,Enum.Material.SmoothPlastic,rot,nil,shape)
  end
  if kind=="Warden" then
   -- Tall, narrow, asymmetrical; no antlers, foliage disguise or permanent glow.
@@ -56,7 +56,9 @@ local function figure(parent:Instance,center:Vector3,kind:string)
   add("Collar",Vector3.new(0,17,0),Vector3.new(8,2,4.5),palette.canvas)
   add("ArmLeft",Vector3.new(-4.4,11,0),Vector3.new(2,11,2),palette.fair,Vector3.new(0,0,5))
   add("ArmRight",Vector3.new(4.1,12,0),Vector3.new(2,10,2),palette.dark,Vector3.new(0,0,-8))
-  add("TollingProp",Vector3.new(6.5,16,0),Vector3.new(3,5,3),palette.brass)
+  add("TollingBellBody",Vector3.new(6.5,16,0),Vector3.new(2.6,3.2,2.6),palette.brass,Vector3.new(0,0,90),Enum.PartType.Cylinder)
+  add("TollingBellFlare",Vector3.new(6.5,14.4,0),Vector3.new(3.6,1.2,3.6),palette.brass,Vector3.new(0,0,90),Enum.PartType.Cylinder)
+  add("TollingBellCrown",Vector3.new(6.5,18,0),Vector3.new(1.5,1.1,1.5),palette.light)
   add("LegLeft",Vector3.new(-1.8,2,0),Vector3.new(2.5,8,3),palette.dark)
   add("LegRight",Vector3.new(1.8,2,0),Vector3.new(2.5,8,3),palette.fair)
  elseif kind=="Breaker" then
