@@ -463,3 +463,10 @@ New P0 composition finding:
 - Both ObjectiveInteractionAdapter and TrustedInteractionAdapter exist and are required by the gate. MatchService uses ObjectiveInteractionAdapter. TrustedInteractionAdapter expects manifest.Interactions, which the current compiler does not emit, and is not wired into MatchService.
 
 The candidate integration order is therefore: select #40 as base; repair/port only canonical map content; resolve one manifest and interaction schema; finish missing policies/store/schedulers; choose the Threat execution owner and implement AbilityRuntime; compose MatchService and MatchRuntimeService before MatchArrivalService starts; then run Studio and multiplayer tests. Keep all five maps RuntimeReady=false.
+
+
+## PR #35 / PR #40 branch-specific loader and compiler update
+
+See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]].
+
+The newer PR #35/40 MapLoader is not affected by the earlier MapVersion-only comparison issue: it validates the complete nine-field template/catalog version bundle and controller-mode-specific spawn contract, with positive/negative fixtures in source. Its compiler, however, still reads a hand-authored Luau MapManifestCatalog rather than YAML and omits Interactions, ObjectivePoints and ExtractionRegionId. The old marker/branch mismatches remain relevant as evidence, but the current blocker has moved to the missing compiled point/interaction crosswalk and runtime integration. Do not apply statements about the old greybox-authoring MapLoader to the PR #35/40 implementation without naming the branch.
