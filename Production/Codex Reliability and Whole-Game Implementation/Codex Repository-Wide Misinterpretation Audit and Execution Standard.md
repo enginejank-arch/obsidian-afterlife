@@ -519,3 +519,6 @@ Read the relevant documents, not just this master standard:
 - Production/Ruined Season Shop Catalog Expansion/Codex Handoff — Roblox Monetization SKU Integration.
 
 This master document governs Codex process reliability and whole-game coverage. The individual research/specification documents govern domain detail. If an item is not approved or source-verified, it remains a blocker—not a Codex invention.
+
+### Current GitHub branch/PR snapshot
+See [[Production/Codex Reliability and Whole-Game Implementation/GitHub Source and Open PR Reconciliation Snapshot 2026-12-27]] for the exact main SHA, 36 open draft PR inventory, overlap clusters and branch integration procedure. Refresh this snapshot before Codex starts; it is time-bound.
