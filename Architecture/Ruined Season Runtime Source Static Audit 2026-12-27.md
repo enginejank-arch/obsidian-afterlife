@@ -150,3 +150,12 @@ Related API contracts and the implementation traceability matrix were updated. T
 The canonical source now includes `MatchRecordRepository.lua`; both place bootstraps construct/inject it. MatchBackend no longer obtains the transfer DataStore, constructs `L_<LobbyId>`, or invokes GetAsync/UpdateAsync directly. The repository owns those operations and serializes same-LobbyId reads/writes in each process. The legacy store/key/schema and public MatchBackend facade are preserved.
 
 This does not close P0-A. MatchBackend still supplies transform callbacks; named repository transition methods, ordered retry, RecordRevision, exact TeleportOptions attempt correlation, monotonic per-player transfer state, LaunchUnknown recovery, partial-arrival handling and restart reconciliation remain incomplete. No parser, tests, Studio or live DataStore/TeleportService validation was run.
+
+
+## Cross-branch admission and lifecycle revalidation — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+**Evidence correction / branch attribution:** this follow-on fetched enginejank-arch/Afterlife default branch main at source baseline e9ec79df57bec5ebbb8c4f5fac9fdc5cd8d31708 and found LobbyPolicy MIN_PLAYERS=8, MultiplayerConfig MinimumPlayers=8/PreferredPlayers=10/MaximumPlayers=12, and LobbyService/MapVoteService restricted to ForgottenValley/HollowForest. The approved two-player floor and social 1–24 capacity are present on the separate draft branch codex/rs-matchmaking-matchplace-implementation-v4, not proven merged into main by this audit. PR #14's five-map MatchPlace branch independently has MinimumPlayers=2 while retaining LobbyPolicy's 8-player floor and two-map lobby allowlists. These are separate branch snapshots; do not label the floor change as default-main implementation until a merge is verified.
+
+PR #14 now provides a substantial MatchPlace construction graph but remains draft, diverged from main and separate from results/return/shutdown stacks. All five map catalog entries are still DesignOnly/RuntimeReady=false. The new lifecycle report is the current branch-aware follow-on; older findings remain historical evidence.
