@@ -90,3 +90,10 @@ The snapshot contains server-generated EscapeOperationId; the third field is alw
 Same ID/same fingerprint returns original outcome; same ID/different marker/context returns Conflict. Pending/Unavailable reuses the same EscapeOperationId. Final objective completion does not mark any participant escaped.
 
 See [[../Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]].
+
+
+## Escape event and recipient projection follow-on
+
+See [[Match Event and Presentation Delivery - API Contract]] and [[../Research/2026-12-27 Ruined Season Gameplay-to-Presentation Event Contract Deep Research]].
+
+ExtractionReady is an objective aggregate fact; ParticipantEscaped is a distinct SurvivorStateService participant transition. Publish the latter only after MarkEscaped commits with the stable EscapeOperationId and ParticipantRevision. Client escape animation, extraction sound or final-objective cue cannot establish escape success. Build per-recipient safe projections and reconcile reconnect from participant/outcome snapshots.
