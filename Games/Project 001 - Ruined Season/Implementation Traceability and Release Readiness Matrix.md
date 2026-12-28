@@ -659,3 +659,18 @@ This increment adds a source-server queue-admission boundary on top of the exist
 ### Queue invalidation and enqueue-race follow-up — 28 December 2026
 
 The same draft PR #15 now advances to project-repository commit `32033b0b318d4dc09e9501929f74ed13479e33fa`. PartyService publishes explicit party/solo group identity and queue status on invalidation events. MatchmakingQueueAdmissionService tracks admitted tickets, removes durable queue records after unreserved local invalidation, preserves reserved groups for reservation-unlock recovery, and fences the race where invalidation occurs while a durable enqueue is yielding. The admission test suite now contains eleven authored/registered deterministic cases, including invalidation cleanup and the enqueue/invalidation race. These tests remain unexecuted; the 23 earlier passing deterministic tests remain contract/source checks only, not live Roblox evidence.
+
+
+## MatchPlace fail-closed readiness increment — 28 December 2026
+
+**Project source branch:** `enginejank-arch/Afterlife` / `codex/rs-matchplace-runtime-composition`  
+**Current commit:** `43bd6df364fbd3cd6c415cf5f6babaa3ac1a53a8`  
+**Draft stacked PR:** [#17](https://github.com/enginejank-arch/Afterlife/pull/17), based on party queue admission PR #15.
+
+This increment adds a structural MatchPlace readiness gate requiring the declared gameplay, persistence, policy, result, reward, return and shutdown modules, plus at least one runtime-ready map. It reports missing module names and every map not yet runtime-ready. MatchBackend refuses new transfer preparation for an unready map; MatchArrivalService keeps a player unadmitted before recording arrival when the durable match record references an unready map; MapLoader refuses to access templates for an unready map. MatchPlaceBootstrap now blocks startup before creating its runtime lock or starting arrival/profile/monetization services when the gate fails.
+
+**Current observed gate:** the MapCatalog has no runtime-ready maps. Required modules still absent include MatchRecordRepository integration, inventory/resource/crafting/shelter/threat/combat/survivor-state systems, approved Reward/Disconnect/SurvivorVictory policies, MatchResultsRepository/MatchResultsService, return transport/arrival/coordinator and ShutdownCoordinator. The gate intentionally blocks startup; this is not a claim that runtime composition is complete.
+
+Seven deterministic tests for gate reporting and map-load readiness are authored and registered but not executed. The 23 previously reported passing deterministic tests remain source/contract evidence only, not live Roblox multiplayer evidence. No Studio, live DataStore, MessagingService, TeleportService or multiplayer verification is claimed.
+
+The next implementation work remains full MatchPlace service construction and event wiring, then immutable result/reward/return aggregate and party-aware requeue. Exact store/key/schema, policy versions, destination/fallback, retry/grace and retention choices remain explicit owner gates; no defaults were invented.
