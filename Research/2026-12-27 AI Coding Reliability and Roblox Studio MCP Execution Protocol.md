@@ -67,6 +67,21 @@ Ruined Season controls:
 - A timeout or disconnect never proves that a mutation did not commit.
 - All retries query/reuse the same operation identity rather than creating a new operation.
 
+### 2.4 Unbounded product repeatability versus finite persistence
+
+A common implementation error is to translate “repeatable purchase” into “store one permanent object per copy in one profile table.” Roblox DataStore values have a documented maximum size of 4 MiB per key and per-key read/write throughput quotas. Roblox recommends one or a few keys per player when data fits, splitting into a small number of deterministic keys when access patterns or size limits require it, and keeping values that must change atomically together in the same key. MemoryStore is temporary/ephemeral, not durable inventory storage.
+
+Ruined Season controls:
+- Available copies are fungible stacks: compact non-negative AvailableCounts by CosmeticId.
+- Materialize a CopyId/ReservationId only for the bounded active set that is equipped, match-reserved or otherwise individually stateful.
+- A purchase receipt increments one stack unit and records durable PurchaseId idempotency. Do not store an unbounded CopyId array or raw purchase event history in the main profile.
+- Trade moves a bounded quantity of a CosmeticId using TransferId/offer-line idempotency and a durable transfer coordinator.
+- Receipt idempotency cannot be sacrificed for storage compactness. Design deterministic receipt-ledger partitioning, rollovers, and an intent/apply/confirm saga if writes span keys. Never assume cross-key atomicity.
+- Establish storage warning thresholds and test near the 4 MiB boundary, key throughput throttling, partition rollover, ambiguous writes, replay and recovery before activating repeatable purchases.
+- Unlimited in-game repeat purchases means no arbitrary business-rule cap or AlreadyOwned blocker; it does not mean that platform storage is mathematically infinite.
+
+Official references: Roblox [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices), [DataStore limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits), and [MemoryStore](https://create.roblox.com/docs/cloud-services/memory-stores).
+
 ### 2.4 Client/server and policy security
 
 Roblox instructs developers to treat client-originated data as untrusted. Remote requests must validate type, structure, permissions, context, quantity, range and rate limits. The Roblox security documentation specifically describes NaN/infinity, malformed tables, remote spam and trading race conditions as risks. Developer Product grants must be processed through ProcessReceipt, not a client purchase-finished event.
@@ -169,9 +184,9 @@ MCP can directly edit place DataModels and scripts and execute Luau in Studio. T
 
 ### Phase 1 — Contracts and invariants
 Write the state machine and invariants before code. For trade:
-- one CopyId has exactly one owner and one lifecycle state;
+- Available copies are aggregated by CosmeticId; each active CopyId/ReservationId has exactly one owner and one lifecycle state;
 - a copy cannot be equipped, match-reserved and trade-escrowed simultaneously;
-- one PurchaseId grants one copy at most;
+- one PurchaseId increments one CosmeticId stack unit at most; distinct PurchaseIds for the same ProductId may increment again;
 - one TransferId has one immutable offer fingerprint and one terminal commit outcome;
 - both confirmations must bind to the same OfferRevision and OfferFingerprint;
 - countdown starts only after both confirmations;
@@ -180,16 +195,16 @@ Write the state machine and invariants before code. For trade:
 - only authoritative death consumes the one match-reserved outfit/Threat copy.
 
 ### Phase 2 — Durable copy inventory and schema migration
-- Design schema-v3 copy inventory and explicit equipped/reserved/escrowed/consumed states.
-- Preserve schema-v2 lease-token, queue, receipt fingerprint, PurchaseId and shutdown guarantees.
+- Design schema-v3 aggregate AvailableCounts by CosmeticId, bounded active CopyId/ReservationId state, and explicit transfer escrow/consumed state.
+- Preserve schema-v2 lease-token, queue, receipt fingerprint, PurchaseId and shutdown guarantees; validate 4 MiB key size and per-key throughput, receipt-ledger partitioning and recovery.
 - Provide read/migrate/write/rollback sequencing, version barrier and migration test fixtures.
 - Do not overwrite the v1/v2 legacy Boolean set until the migration reconciliation policy is approved and proven.
 
 ### Phase 3 — Single-player copy vertical slice
-- One Developer Product receipt grants exactly one CopyId.
+- One Developer Product receipt increments AvailableCounts[CosmeticId] by exactly one; CopyId/ReservationId is created only when a unit enters an active state such as equip or match reservation.
 - Same product can grant unlimited distinct copies through distinct PurchaseIds.
 - Duplicate PurchaseId returns the prior outcome.
-- Equip/unequip by CopyId; quantity snapshot updates.
+- Equip/unequip by a bounded active CopyId/ReservationId; Available quantity snapshots use compact stacks.
 - Reserve a Survivor/Threat copy at MatchId entry; death consumes exactly one; survival returns it; duplicate signals/retries do not double consume.
 - Emotes/banners persist through death.
 
