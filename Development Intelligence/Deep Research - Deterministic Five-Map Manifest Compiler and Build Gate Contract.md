@@ -510,3 +510,23 @@ The Cinderline design dossier and catalogs describe three related but distinct s
 Do not combine these into one `FirebreakActive` toggle. The compiler schema must model FirebreakClearance, FirebreakBarrier and WaterSuppression as distinct domain operations/states until an explicit owner decision says otherwise. One authoritative FirebreakRegionState should define the cleared line/regions that block wildfire spread; an optional barrier has a separate placement transaction; water suppression has a distinct acquisition/refill and active-effect transaction. Both ignition validation and neighbor propagation must query the same state owner.
 
 The compiler must also validate acquisition closure for every resource used as required objective cost or necessary counterplay. A valid ItemId in SharedCatalog is not enough: a map must have at least one deterministic acquisition/refill path, including fallback, or explicitly document that it is supplied by a world interaction/service rather than inventory.
+
+
+## 19. PR #21 draft-manifest conformance finding
+
+See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
+
+PR #21's new Cinderline manifest declares correct distinct interaction/objective IDs but incorrectly assigns all six ObjectivePoints to `CR_RESTORE_WATER_PUMP` in `CR_WATER_TANK_CREEK`. The builder has its own correct objective-to-region lookup table, and the validator only checks that point ObjectiveIds and regions exist in the same map. This proves existence checks and a duplicate hard-coded table are insufficient.
+
+Compiler semantic validation must compare each ObjectivePoint to the exact canonical interaction contract:
+- PointId/InteractionId;
+- ObjectiveId;
+- RegionId;
+- target marker type and world instance reference;
+- required role/phase and item/action rule.
+
+Add negative tests where a point is changed to another valid ObjectiveId or valid RegionId. The compiler must reject it.
+
+PR #21 also adds a separate `SharedCatalog.manifest.yaml` using identifiers like MAT_WOOD, TOOL_REPAIR_KIT and KIT_WATER_HOSE, while the vault's current SharedCatalog.v1 uses ITEM_WOOD, ITEM_REPAIR_KIT and other distinct names. Choose one canonical vocabulary and a formal migration/crosswalk before porting either catalog. Do not alias by string similarity.
+
+The PR's Disaster Controller Command Deck is a proposal (bounded ControllerAnchor camera) rather than implemented client code. It is a candidate design direction that still needs owner approval and implementation.
