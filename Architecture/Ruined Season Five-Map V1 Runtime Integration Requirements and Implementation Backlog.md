@@ -467,3 +467,19 @@ PR #54 still deliberately rejects required-item markers with `RequiredItemAdapte
 
 
 **Objective + Inventory transaction ownership:** InventoryService's PR #54 ApplyInventoryTransaction commits only inventory state. ObjectiveService separately commits objective progress. A sequence of those two calls is not atomic. Add a transaction coordinator with shared OperationId and prepare/commit semantics across both owners, or a durable saga/outbox with reconciliation and compensation. Required failure cases include item validation, objective state change, stale inventory revision, duplicate/conflicting request, service interruption and compensation. Keep the PR #54 RequiredItemAdapterNotIntegrated rejection until this transaction boundary exists and is tested.
+
+
+## Additional source-line reconciliation — PR #24–#27 and PR #51–#55
+
+See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]].
+
+- PR #24–#27 add a separate stack of loader, gameplay transaction service modules, results/returns, MatchService updates and shutdown coordinator, but do not change MatchPlaceBootstrap. Do not mark those service ports composed.
+- PR #33 identity test only proves the five identity fields and DesignOnly gate, not full manifest parity.
+- PR #36 SurvivorStateService and PR #37 CombatService provide candidate domain owners; PR #40 ThreatService still needs a concrete AbilityRuntime adapter.
+- PR #51 adds admission departure reconciliation and bounded match-start retries to MatchRuntimeService but does not compose bootstrap.
+- PR #52 corrects Threat disconnect idempotency commit order; add explicit failure/retry/duplicate tests because the PR adds no test file.
+- PR #53 all-five readiness gate is a separate branch and must be included in the selected release base deliberately.
+- PR #54 adds anchored/prompt-enabled/rate-limited ProximityPrompt validation and an InventoryService primitive but still rejects RequiredItem markers; it does not implement cross-domain objective/inventory atomicity.
+- PR #55 OD-069 matchmaking policy is main-based and separate.
+
+No branch is the complete implementation. The next source work must select and document one integration base, port only approved modules, resolve overlapping source contracts and add a composition-root test before map runtime work proceeds.
