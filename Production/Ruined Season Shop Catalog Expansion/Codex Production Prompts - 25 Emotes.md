@@ -263,3 +263,11 @@ Asset Privacy only changes default access for newly created Images, Decals and M
 Inspect every Creator Store model's embedded scripts and dependencies. Disable unreviewed scripts. Verify third-party rights and reject unauthorized Restricted dependencies. For meshes, keep render geometry separate from collision proxies, inspect CollisionFidelity in Studio, test with the actual rig, and profile before choosing PreciseConvexDecomposition. MeshPart.MeshId is not writable from scripts; use an imported Studio asset or documented AssetService path with error/fallback handling.
 
 A file, generated preview, import, asset ID, moderated asset, permission grant, runtime integration and production acceptance are different states. Do not claim one from another. Missing/denied assets must fall back cleanly and never be presented as uploaded or ready.
+
+## Animation Editor publishing and rig class gate
+
+A local Animation Editor Save produces a KeyframeSequence in ServerStorage/AnimSaves; it is not the cloud animation asset used at runtime. Each emote clip must be Exported/Published to Roblox; record the returned asset ID, moderation state, owner/group and target UniverseId permission. For a group-owned game, select the group in the Creator field. If an FBX mesh/model export is used, only one animation track is included per export; publish each additional clip separately.
+
+Verify the emote's actual rig class and supported avatar configuration rather than assuming one rig applies to every player. Do not use an unapproved Marketplace avatar asset path as a substitute for an in-experience animation. No local preview, saved keyframe sequence or generated clip may be described as published/usable without the actual asset record and runtime load evidence.
+
+Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] and [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19–21.
