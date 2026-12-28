@@ -140,3 +140,26 @@ AFTERLIFE is not complete when source files exist. It is complete when:
 - PR #32: OD-067/OD-070 conflict must be resolved before integration.
 
 Re-fetch these PRs and current branch state before acting; descriptions can become stale as implementation proceeds.
+
+
+## Execution update — B3 movement-trust implementation slice (2026-12-27)
+
+A source implementation slice is now authored on `enginejank-arch/Afterlife` branch `codex/afterlife-movement-validator-b3`, as draft PR [#57](https://github.com/enginejank-arch/Afterlife/pull/57), stacked on PR #54.
+
+Implemented in the child branch:
+- `MovementValidator.lua`: server-only, injected movement policy, horizontal-plane leaky-bucket budget, explicit burst reserve, finite-value validation, bounded server-authorized exemptions, trust snapshots, fail-closed invalid policy/sample handling and a fail-closed maximum observation gap.
+- `ObjectiveInteractionAdapter.lua): constructor now requires MovementValidator and fails closed unless `IsTrusted(player)` returns true before objective progress.
+- `tests/MovementValidatorTest.server.lua`: eight deterministic pure-policy cases authored.
+- README and Research/104 updated.
+
+Verification status: eight test cases are authored but not registered in an automated test runner and not executed. No Luau parser/type analysis, TestEZ, Roblox Studio, staging multiplayer, live network ownership or human playtest was run. No runtime composition or deployment occurred. PR #54 and PR #57 remain draft; neither is represented as merged or release-ready.
+
+Execution ownership evidence: the connected actions in this session expose GitHub repository operations, but no Codex agent launcher or Roblox Studio MCP action was available. Repository source work was performed directly through the GitHub connection; this is not evidence that Codex was spawned or that Roblox Studio was changed.
+
+### Re-evaluated workorder
+
+1. Continue B3 trust propagation: add the same server movement-trust precondition to resource collection, crafting, shelter placement, combat and escape once those modules exist; define per-state policy inputs from approved mechanics and staging evidence.
+2. Continue the forward F3 lane with ResourceService on top of the InventoryService transaction contract; do not invent item yields, node respawn timing or map-specific quantities.
+3. Implement CraftingService as preview-only BeginCraft followed by one atomic InventoryService input/output transaction; timed crafting remains deferred without explicit reservation/recovery semantics.
+4. Begin backward B2 player-journey acceptance in parallel: inventory the current client UI branch, screen contracts, remote schemas, queue recovery, Match HUD and accessibility, then identify the smallest end-to-end screen slice.
+5. Keep F2 MatchPlace composition and B0 terminal outcome/reward/return invariants as top-level release gates. No map becomes RuntimeReady merely because a manifest or graybox exists.
