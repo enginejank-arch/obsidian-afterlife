@@ -151,18 +151,41 @@ function ResourceService:CollectResource(player: any, nodeInstanceId: string, cl
 		return "Rejected", self:_snapshot(node), "ResourceNodeInstanceUnavailable"
 	end
 	if node.State ~= "Available" then return "Rejected", self:_snapshot(node), "ResourceNodeUnavailable" end
-	if self._validateCollector ~= nil then
-		local ok, reason = self._validateCollector(player, node)
-		if not ok then return "Rejected", self:_snapshot(node), reason or "CollectorNotEligible" end
-	end
-	local inventorySnapshot, inventoryReason = self._inventory:GetInventorySnapshot(player)
-	if inventorySnapshot == nil then return "Unavailable", nil, inventoryReason end
 
+	-- Claim before calling injected policy or inventory code. Those adapters may
+	-- yield; a second collector must observe Claimed rather than race the grant.
 	node.State = "Claimed"
 	node.Revision += 1
 	local generation = node.Generation
 	local operationId = self._matchId .. ":r:" .. node.NodeInstanceId .. ":"
 		.. tostring(generation) .. ":" .. tostring(player.UserId)
+	local record = {
+		MatchId = self._matchId, UserId = player.UserId, ClientRequestId = clientRequestId,
+		CollectionOperationId = operationId, NodeInstanceId = node.NodeInstanceId,
+		CollectionGeneration = generation, Status = "Pending", Reason = "CollectionInProgress",
+		CreatedAt = self._clock(),
+	}
+	self._requests[requestKey] = record
+
+	local function releaseClaim(status: string, reason: string)
+		if node.State == "Claimed" and node.Generation == generation then
+			node.State = "Available"
+			node.Generation += 1
+			node.Revision += 1
+		end
+		record.Status = status
+		record.Reason = reason
+		self.ResourceChanged:Fire("CollectionUpdated", self:_snapshot(node), copy(record))
+		return status, copy(record), reason
+	end
+
+	if self._validateCollector ~= nil then
+		local ok, reason = self._validateCollector(player, node)
+		if not ok then return releaseClaim("Rejected", reason or "CollectorNotEligible") end
+	end
+	local inventorySnapshot, inventoryReason = self._inventory:GetInventorySnapshot(player)
+	if inventorySnapshot == nil then return releaseClaim("Unavailable", inventoryReason or "InventoryUnavailable") end
+
 	local outputs = { { ItemId = node.ItemId, Quantity = node.Quantity } }
 	local relatedContext = { ResourceNodeId = node.NodeInstanceId, CollectionGeneration = generation }
 	local status, updatedInventory, result = self._inventory:ApplyInventoryTransaction(
@@ -177,15 +200,9 @@ function ResourceService:CollectResource(player: any, nodeInstanceId: string, cl
 			)
 		end
 	end
-	local record = {
-		MatchId = self._matchId, UserId = player.UserId, ClientRequestId = clientRequestId,
-		CollectionOperationId = operationId, NodeInstanceId = node.NodeInstanceId,
-		CollectionGeneration = generation, Status = status,
-		InventoryRevision = if updatedInventory then updatedInventory.Revision else nil,
-		Reason = if status == "Succeeded" or status == "AlreadyApplied" then nil else result,
-		CreatedAt = self._clock(),
-	}
-	self._requests[requestKey] = record
+	record.Status = status
+	record.InventoryRevision = if updatedInventory then updatedInventory.Revision else nil
+	record.Reason = if status == "Succeeded" or status == "AlreadyApplied" then nil else result
 	if status == "Succeeded" or status == "AlreadyApplied" then
 		node.State = "Depleted"
 		node.Revision += 1
@@ -196,9 +213,11 @@ function ResourceService:CollectResource(player: any, nodeInstanceId: string, cl
 			OperationId = operationId, CollectionGeneration = generation,
 		})
 	elseif status == "Rejected" then
-		node.State = "Available"
-		node.Generation += 1
-		node.Revision += 1
+		if node.State == "Claimed" and node.Generation == generation then
+			node.State = "Available"
+			node.Generation += 1
+			node.Revision += 1
+		end
 	elseif status == "Conflict" or status == "Pending" or status == "Unavailable" then
 		node.State = "Claimed"
 	end
