@@ -383,3 +383,7 @@ Before creating any asset:
 - [[Production/Ruined Season Shop Catalog Expansion/Survivor Outfit 3D Modeling Production Pack - 30 Concepts]]
 - [[Production/Ruined Season Shop Catalog Expansion/Threat Cosmetic Production Workstream]]
 - [[Production/Ruined Season Shop Catalog Expansion/Cosmetic Expansion Master Tracker - 105 Candidates]]
+
+
+## Research and implementation reliability addendum
+Before authoring or importing assets, apply [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]]. The addendum defines the Studio MCP tool surface, source-repository reality, AssetGapRegister schema, mesh/rig/replication/performance gates, Codex execution protocol and stop conditions. Treat generated output as CandidateGenerated until integrated and playtested.
