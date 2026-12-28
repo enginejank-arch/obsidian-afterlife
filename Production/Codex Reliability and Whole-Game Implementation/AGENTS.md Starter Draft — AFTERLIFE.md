@@ -86,3 +86,9 @@ Do not preload every candidate brief or research document for an unrelated task.
 - Use least-privilege MCP scopes and approved upload folders. DataStore/MemoryStore writes go to real game stores; use a separate development UniverseId.
 - Follow the Studio MCP Session Preflight checklist and Open Cloud Assets API route matrix. Do not batch-import without a representative asset proof.
 - Prefer the proposed partially managed split (Git code/config; Studio authored maps/terrain/UI/packages) until owner approves otherwise. Rojo Syncback is one-time and destructive; use a scoped disposable branch, dry-run and round-trip.
+
+- AssetService:CreatePlatformContentAsync is a creator-tool operation with AssetCreateUpdate, not ordinary live-game upload code. Verify asset:write scope in Studio MCP.
+- Preserve returned version-pinned Content URI. Publishing nested model assets does not rewrite the original DataModel. Update references separately.
+- Nested publishing is non-atomic; child assets can remain after failure and replay can duplicate them. Track publish operation ID/source hash and reconcile inventory/Output before retry. Never blind-retry UploadFailed or RateLimited.
+- Distinguish edit-time Assistant instance edits from runtime behavior requiring scripts/services.
+- generate_animation is standard R15 humanoid-only up to 10 seconds; no custom/Advanced R15 or environmental Threat rig assumption.
