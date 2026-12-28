@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-068 are owner-approved; OD-069 remains an unapproved draft proposal  
+**Status:** OD-001 through OD-069 are owner-approved (OD-069 approved with modification on 27 December 2026)  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -129,7 +129,7 @@ A decision approval does not automatically authorize implementation, testing, St
 - [x] Recommended defaults and alternatives recorded.
 - [x] Owner-only choices separated from documented contracts.
 - [x] Numeric and implementation parameters that remain unspecified are explicitly marked TBD.
-- [x] Owner approval recorded for OD-001 through OD-068.
+- [x] Owner approval recorded for OD-001 through OD-069, including OD-069's no-player-role-choice modification.
 - [x] OD-060 fixed 12-player maximum, exactly one Threat Controller plus 1–11 Survivors, 1v1 minimum and approximately 30-second fill behavior approved.
 - [x] OD-061 Ruined Season Art Direction Bible adapted and established as governing authority.
 - [x] OD-062 reusable material standards separated from Ruined Season-specific palette/mapping.
@@ -296,7 +296,38 @@ This authorization does not convert an implementation commit into verified runti
 - The original match result/reward/return aggregate remains immutable and independently recoverable.
 - If a valid composition cannot be formed, preserve the opted-in group or honor its return/leave choice.
 
-**Current approved owner-decision count:** 0 Pending / 68 Approved / 0 Rejected.
+## 19. OD-069 — unified population-first matchmaking without player role choice — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-069 | Unified population-first queue, party-safe match filling and server-assigned roles | Use one unified matchmaking system for solo players and eligible intact parties. Fill compatible existing Forming matches before creating new matches, subject to party integrity and the reserved Threat Controller slot. Target 12 total participants within the existing approximately 30-second fill window; launch immediately when a valid 12-player roster is secured, or at expiry when the roster is valid and contains at least 2 participants. Every match has exactly 1 human Threat Controller and 1–11 Survivors. Players cannot choose, request, ticket, opt into, or opt out of either role. The server assigns roles through the canonical RoleService/fairness system. | Approved with modification |
+
+**Project Owner decision:** Modified and approved, 27 December 2026.
+
+**Exact modification / binding role policy:**
+- Remove all player-facing Survivor/Threat Controller selection.
+- Do not expose Survivor or Threat Controller role tickets, role preferences, role opt-in/opt-out controls, or client-supplied role declarations in queue admission.
+- A player queues as a participant, not as a requested role.
+- RoleService is the sole authority for assigning roles. Matchmaking may request/consume an authoritative assignment but must not implement a second role-selection or fairness system.
+- The server assigns exactly one human Threat Controller and assigns every other participant as Survivor.
+- The client may display the assigned role after the server has committed it; display is informational and cannot mutate assignment.
+- No valid match may launch without one assigned Threat Controller and at least one Survivor. If RoleService cannot produce a valid assignment, matchmaking must not fabricate a role or launch an invalid roster; it must continue/re-evaluate within the approved fill lifecycle or fail closed with a clear state.
+- Role eligibility, fairness-history weighting, repeat-role avoidance and any other detailed assignment algorithm remain owned by RoleService and its separately approved policy. This decision does not invent new numeric weights or eligibility exceptions.
+
+**Unified queue and population-first behavior:**
+- Solo players and eligible parties enter the same matchmaking system.
+- Fill compatible existing Forming matches before creating new matches.
+- Preserve whole-party reservations and never split a party to fill a match.
+- A Forming match without an assigned Threat Controller must reserve one of its 12 slots for that role.
+- Target 12 participants within the existing approximately 30-second fill window. A valid full roster launches immediately; at expiry, launch any valid roster of at least 2 participants with exactly one Threat Controller and at least one Survivor.
+- Queue age may be used only as a tie-breaker among otherwise equally eligible candidates; it must not override party integrity, role validity, or an existing whole-party reservation.
+- Do not sacrifice a valid party reservation to fill a final slot.
+- Active-match backfill remains Survivor-only and is permitted only when OD-067's explicit server-authored `BackfillOpen` conditions are satisfied. An empty slot alone does not authorize backfill.
+- Existing OD-060 through OD-068 remain in force. OD-069 does not alter match capacity, the 1v1 minimum, social-lobby capacity, party size/atomicity, post-match consent, map portfolio or release gates.
+
+**Implementation boundary:** This approval authorizes the policy/specification update. It does not certify source implementation, Roblox Studio behavior, live matchmaking, testing, publishing or deployment. Update all affected contracts and traceability records before implementation is marked complete.
+
+**Current approved owner-decision count:** 0 Pending / 69 Approved / 0 Rejected.
 
 ## 18. RS-EXP-001 — separate Extra Threat & Map Expansion register — 27 December 2026
 
@@ -308,4 +339,4 @@ This directive does not approve any candidate concept in that register and does 
 
 **Architecture identifier clarification:** the historical file path [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]] is an architecture specification with canonical document ID RS-LOBBY-MATCH-ARCH-001. Its former OD-067 label is not an owner decision ID; current owner decision OD-067 is party-aware public matchmaking.
 
-**OD-069 boundary:** OD-069 appears in an unmerged draft PR and is not included in the approved baseline. Its proposed unified population-first queue, solo role-ticket and queue-priority behavior must not be treated as binding until explicitly approved by the Project Owner and recorded in the canonical register.
+**OD-069 status:** Approved with modification by the Project Owner on 27 December 2026. The unified population-first queue and compatible-Forming-match fill policy are approved subject to the exact constraints below. The solo role-ticket/player role-choice proposal is rejected and must not be implemented. No player may choose, request, ticket, opt into, or opt out of Survivor or Threat Controller assignment through matchmaking. Role assignment is server-authoritative through the canonical RoleService/fairness system; exactly one human Threat Controller is assigned per valid match and every other participant is assigned Survivor. Existing OD-060, OD-065, OD-066, OD-067 and OD-068 requirements remain controlling. Queue priority must not override whole-party reservations or enable active backfill except under OD-067's explicit BackfillOpen conditions.
