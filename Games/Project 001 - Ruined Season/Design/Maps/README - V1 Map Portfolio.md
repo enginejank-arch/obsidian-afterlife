@@ -267,3 +267,10 @@ No map is RuntimeReady because all files imported or a thumbnail renders. Missin
 See [[Development Intelligence/Deep Research - Five-Map Canonical Manifest Pipeline and Interaction Crosswalk Audit 2026-12-27]] before further map authoring or runtime integration. The latest PR #21 source review confirms 15/18 incorrect ObjectivePoint rows in Rookery, Ashglass and Cinderline; the Studio generator/validator use their own hard-coded tables rather than the YAML. PR #35's hand-authored Luau compiler projection omits Interactions, ObjectivePoints and ExtractionRegionId, so the full point/template crosswalk cannot be checked.
 
 The same audit identifies a generator extraction placement bug: the generated marker uses the last listed region, placing Forgotten Valley's marker in the Underground Shelter and Ashglass's in the Break Room Shelter rather than the intended Mountain Evac Route and Shipping Bay. The validator checks only marker count. Add an explicit ExtractionRegionId, compile it and compare every generated/server template against the same canonical manifest. All five maps remain DesignOnly / RuntimeReady=false.
+
+
+## Branch reconciliation and MatchPlace composition — 27 December 2026
+
+Before integrating five-map content into runtime, follow [[Development Intelligence/Deep Research - Five-Map Branch Stack Reconciliation and MatchPlace Runtime Composition Audit 2026-12-27]]. PR #40 is the candidate runtime base because it descends from PR #24's loader contract and the subsequent MatchPlace service lineage. PR #21's authoring branch is divergent; port its map YAML, SharedCatalog and Studio tooling selectively after repairing the data and making the canonical manifest pipeline real. PR #34's compiler code already exists byte-for-byte in the PR #35/#40 lineage.
+
+The current PR #40 bootstrap still does not compose MatchService or MatchRuntimeService, eight readiness modules are missing, ThreatService lacks AbilityRuntime and is not connected to MatchService, and the two interaction adapter paths need one canonical owner. All maps remain DesignOnly / RuntimeReady=false.
