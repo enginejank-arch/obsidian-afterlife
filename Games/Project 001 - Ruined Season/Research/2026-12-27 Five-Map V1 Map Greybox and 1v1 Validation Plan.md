@@ -211,3 +211,19 @@ For each run, record:
 - Client/server console output, frame-time/streaming observations, screenshots/video for the boundary/teleport/animation state and explicit pass/fail/not-run status.
 
 Full source semantics: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §17.
+
+
+## Ability coverage, controller staging and interaction security gates
+
+See [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]].
+
+- [ ] Every manifest AbilityId has an explicit approved AbilityCatalog action/effect mapping; no effect is inferred from similar names.
+- [ ] Runtime controller fixtures include every ability's effect/action type, allowed phase/regions, warning, active, cooldown, recovery and cleanup.
+- [ ] Rookery Ride Reversal/Showtime, Breaker ability-to-effect coverage and Wildfire Falling Timber have approved implementations rather than placeholder aliases.
+- [ ] Environmental-controller presentation is owner-approved and usable: staging, camera/overview, UI, character visibility, input accessibility, rejoin and results.
+- [ ] ControllerAnchor has a documented operational purpose or is removed from the required template contract by a versioned design change.
+- [ ] Objective/extraction prompt server callback rejects a prompt whose server Enabled property is false.
+- [ ] Objective/extraction marker parts are anchored or explicitly server-owned with movement validation.
+- [ ] Prompt spam, disabled prompt firing, client-modified prompt range/LOS/hold duration, occluded marker, moved marker, wrong role/phase, dead Survivor and repeated interaction cases are tested.
+
+A controller catalog panel appearing is not evidence of a complete controller experience. A prompt appearing on the client is not evidence of server-side permission.
