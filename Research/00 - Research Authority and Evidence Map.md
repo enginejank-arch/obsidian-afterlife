@@ -148,3 +148,17 @@ Do not treat former-title language, platform snapshots, market estimates, featur
 ## Fourth-pass asset permission and geometry research — 27 December 2026
 
 [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19 records current Creator Hub rules for Asset Privacy, Restricted asset game permissions, irreversible UniverseId grants, asset dependency closure, private audio, Creator Store embedded scripts, URI/asset identity, MeshPart.MeshId write restrictions, CollisionFidelity, RenderFidelity and production asset acceptance. Cross-referenced into the P2 production reconciliation, 3D model catalog, animation registry, audio design bible, audio authority matrix, map portfolio and five-map 1v1 validation plan. Use this as a release gate; do not grant access to a production UniverseId during exploratory Studio work.
+
+
+## Progression, Salvage economy and quest authority — 27 December 2026
+
+For Ruined Season's new earned-currency/progression work:
+- **Research authority:** [[Research/2026-12-27 Ruined Season Progression, Soft Currency and Quest Systems Research Delta]]. It records platform guidance, source-repository findings, retained research cross-references and explicit hypothesis boundaries.
+- **Owner policy authority:** [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]], decisions OD-072 and OD-073.
+- **System architecture authority:** [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]].
+- **Quest objective/reward authority:** [[Design/Progression/Ruined Season Daily and Weekly Quest Board Specification]].
+- **Balance review:** [[Production/Ruined Season Shop Catalog Expansion/Progression, Economy and Quest Balance Simulation and Adversarial Review]].
+- **API/implementation contract:** [[API Contracts/ProgressionService, QuestService and EconomyService - API Contract]] and [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Salvage Economy, Progression, Quests and Prestige]].
+- **Client presentation:** [[Design/Client/Ruined Season Progression HUD, Quest Board and Dual-Route Shop UI]].
+
+These documents contain proposed numeric tuning, not measured player-economy outcomes. The Roblox platform research supports source/sink tracking and short/medium/long goal structure; it does not prove this design will improve retention. Retention decisions continue to be governed by the [[Research/2026-12-26 Player Retention Evidence Atlas and Ruined Season Measurement Plan]] and [[Research/Retention Data Dictionary and Instrumentation Blueprint]].
