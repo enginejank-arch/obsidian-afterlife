@@ -210,3 +210,12 @@ Keep all five manifests design-only and RuntimeReady=false until the canonical m
 ## Codex implementation handoff
 
 Use [[Development Intelligence/Codex Start Prompt - Five-Map Runtime Conformance and Implementation]] for map runtime and greybox tasks. The prompt routes to the canonical portfolio, branch reconciliation and manifest conformance audit; it preserves the distinction between design, prototype, runtime-ready and verified-playable map states.
+
+
+## 9. New manifest and Threat stack audit references
+
+Before using PR #21 manifests or PR #40 Threat source as implementation-ready inputs, review:
+- [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]] — identifies repeated ObjectivePoint ObjectiveIds/regions in Rookery, Ashglass and Cinderline draft manifests, plus the Ashglass extraction-marker-region discrepancy.
+- [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]] — reconciles the newer 21-ID Threat catalog and ThreatService, AudioProfileId/EffectDefinitionId placeholders, missing AbilityRuntime and client transition event bridge.
+
+The PR #21 manifest/greybox branch and PR #40 Threat/MatchPlace branch are divergent. Do not infer their integration from each PR's independent static validations. All five maps remain design/prototype-only until manifests, templates, effect owners, profile bundles, route/collision traversal and runtime tests reconcile on one approved stack.
