@@ -84,3 +84,11 @@ No line in this proposal is an active product listing. The live MonetizationCata
 ## Pricing research cross-reference — 27 December 2026
 
 See [[Production/Ruined Season Shop Catalog Expansion/Roblox Monetization Research and Pricing Strategy]] for the current Roblox platform research, proposed Robux price bands, launch assortment, Managed Pricing/Regional Pricing guidance, analytics plan and owner-supplied placeholder reconciliation contract. The proposed bands are not approved prices. Preserve all Product IDs and existing placeholder values until the owner-supplied SKU list is reconciled. Keep the active catalog empty and `CommerceEnabled=false` until the per-SKU release gates are satisfied.
+
+
+## Owner SKU inventory and proposed prices
+
+- [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]
+- [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]]
+
+The current owner-supplied inventory contains 100 unique placeholder IDs. Proposed names/prices are documented in the reconciliation matrix, not in this planning table. The 100-row mapping is provisional until the exact Creator Hub listing identity and product type are verified. Five retained profile banners have no supplied Product IDs. No live listing or commerce setting is active.
