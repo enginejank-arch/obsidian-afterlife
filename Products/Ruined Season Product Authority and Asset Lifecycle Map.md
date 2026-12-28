@@ -36,7 +36,7 @@ All cosmetic concepts remain proposal-only. The source repository's Monetization
 
 ## 3. Written asset packs are not assets
 
-[[Products/Generated Asset Packs/README - Generated Asset Packs]] indexes 54 written pack documents plus the index. The entries are prompts, briefs, design sheets and animation concept studies. They do not prove that a binary asset exists, is original/licensed, has been imported into Roblox, or is referenced by runtime code.
+[[Products/Generated Asset Packs/README - Generated Asset Packs]] indexes 56 written pack documents (43 root-level briefs plus 13 animation-prototype notes), 40 former-title compatibility stubs and three navigation/index documents (99 Markdown files total). The entries are prompts, briefs, design sheets and animation concept studies. They do not prove that a binary asset exists, is original/licensed, has been imported into Roblox, or is referenced by runtime code.
 
 Batch numbers repeat across categories (for example, 020, 021 and 022); the batch number alone is not a globally unique asset ID. Before any asset is promoted, create a stable asset record containing:
 - stable asset ID and owning game/system;
@@ -90,3 +90,8 @@ All 54 indexed pack notes were fetched for a document-header/lifecycle sweep. Th
 ## Asset subtree inventory revalidation — 2026-12-26
 
 The current root Git tree confirms 54 canonical written pack documents plus the index, 40 verified former AFTERLIFE-path compatibility stubs, 13 animation-prototype pack notes and 38 linked SVG concept-source studies. All 38 SVGs are referenced exactly once; no missing or orphan SVG references were found. No other binary asset formats are tracked under Generated Asset Packs. These SVGs are not rigged/imported Roblox clips and no asset has been promoted to runtime production. Per-file rights/provenance, technical acceptance and owner approval remain open. See [[Products/Generated Asset Packs/README - Generated Asset Packs]] for the file-level classification.
+
+
+## Current asset subtree count reconciliation — 28 December 2026
+
+The current Generated Asset Packs index and recursive-tree reconciliation supersede the older 54-pack / 41-root-brief / 95-Markdown snapshot recorded in earlier Wave 5 notes. Current count: **99 Markdown files** = **56 canonical pack documents** (43 root-level written briefs plus 13 nested animation-prototype pack notes) + **40 former-title compatibility stubs** + **three navigation/index documents**. The 38 SVG studies are concept-source files, not additional pack documents or production Roblox assets. Earlier 54-count statements remain historical records of the prior snapshot; use the current index for present inventory status.
