@@ -244,3 +244,34 @@ Do not change the cap by guess. Derive a worst-case interaction budget from the 
 - [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]
 
 **Limitations:** Static branch/file inspection only. No policy callback, gateway remote, adapter, compiler or MatchPlace runtime was executed. No Roblox Studio or multiplayer behavior is claimed.
+
+
+## 9. Adapter request ingress, operation-key and teardown findings
+
+A second static pass over `TrustedInteractionAdapter.lua` (same PR #25 branch/blob `08444f42bd05ca750ffb53249d58f1a799173cf5`) found additional implementation details:
+
+### Request ingress
+- `RateConfig` is stored by the constructor, but the inspected source does not directly read it in the request path.
+- The adapter calls its injected `AllowRequest(player, definition, requestEnvelope)` callback before MatchContext validation and before the transaction.
+- Therefore, request ingress/rate limiting is delegated to that callback. Since no implementation/injection was found, no operational global/per-player rate policy can be claimed.
+- Per-InteractionId cooldown exists, but it does not replace ingress flood protection or stage authorization.
+- `GetMatchContext` is also injected and required, but no concrete provider/wiring was found in the inspected composition.
+
+### Request operation key
+The current request ledger key is built as:
+`UserId .. "|" .. RequestId`
+rather than including MatchId/MapVersion in the key. The canonical request fingerprint includes TargetStableId, IntentType and limited intent-specific fields. It does not include MatchId because that is derived from adapter context.
+
+If one TrustedInteractionAdapter instance is reused across more than one match:
+- the same UserId + RequestId in a later match can collide with the earlier operation key;
+- the previous operation can be returned before GetMatchContext is checked;
+- request IDs should either include MatchId/MapVersion in the ledger key or be guaranteed unique across the adapter lifetime;
+- the server must clear/prune per-match records on teardown.
+
+### DestroyMatch cleanup
+The inspected `DestroyMatch(matchId, reason)` clears `_registry` and sets `_initialized=false`, but does not clear `_operations` or `_lastAction`. The final `Destroy()` clears both. If the adapter is match-scoped and always destroyed immediately after DestroyMatch, this may be harmless; if the service is reused, it can retain stale operation/cooldown records and cross-match request-key collisions.
+
+**Required decision:** declare whether TrustedInteractionAdapter is one instance per match or a reusable long-lived service. If reusable, include MatchId/MapVersion in operation keys and clear per-match operation/cooldown records on DestroyMatch. Add lifecycle/reinitialization tests either way.
+
+### Source contract compatibility
+The vault's legacy trusted-interaction transaction design describes an InteractionInstance/ClientRequestId style entry point, while this draft module uses a bounded RequestEnvelope with RequestId, TargetStableId and IntentType. Treat the module source as a newer candidate API shape, not as proof that the existing API contract has been amended. Version the protocol and reconcile API Contracts/RemoteProtocol/MatchService before client implementation.
