@@ -324,3 +324,14 @@ Draft PR #15 advanced to commit `32033b0b318d4dc09e9501929f74ed13479e33fa`. Part
 Project source branch `codex/rs-matchplace-runtime-composition` advanced to `43bd6df364fbd3cd6c415cf5f6babaa3ac1a53a8`, draft stacked PR [#17](https://github.com/enginejank-arch/Afterlife/pull/17), based on party queue PR #15. It adds a structural startup gate, explicit not-ready map inventory, MatchBackend transfer gating, MatchArrivalService pre-admission map gating and MapLoader pre-template gating. MatchPlaceBootstrap now fails closed before runtime construction/admission if required modules or a runtime-ready map are absent.
 
 The current MapCatalog has zero runtime-ready maps and the readiness gate still reports missing gameplay, policy, durable result/reward/return and shutdown modules. Seven tests are authored/registered, not executed. This increment is a safety gate, not a completed MatchPlace composition or live multiplayer verification. The 23 previous passing tests remain deterministic contract/source checks only.
+
+
+## Durable result repository source update — 28 December 2026
+
+Project source branch `codex/rs-durable-results-repository` advanced to `8e5ce5b989b6c37592c9b5bd12c25dc7c8fd2e9c`, draft stacked PR [#18](https://github.com/enginejank-arch/Afterlife/pull/18), based on MatchPlace readiness PR #17. It adds MatchResultsRepository with one per-MatchId aggregate for immutable Result + RewardPlan, GrantDeliveryLedger and ReturnLedger; idempotent transitions; local FIFO serialization; schema validation; and aggregate reconciliation.
+
+Store, KeyBuilder, SchemaVersion, ClaimLeaseSeconds and ReturnFailurePolicy are required injected dependencies. No DataStore name/scope/key, lease, retry, reward, return destination or fallback defaults were invented. Twenty-one deterministic service-double tests are authored/registered but not executed. The 23 earlier passing tests remain source/contract checks only, not live Roblox evidence.
+
+The repository is not wired into MatchService, MatchPlaceBootstrap, MatchResultsService, RewardService or ReturnToHubCoordinator. The MatchPlace readiness gate now requires MatchResultsStoreProvider and ReturnFailurePolicy and remains closed because other modules and all map readiness are still missing.
+
+The Obsidian Source Code snapshot has not been promoted to this branch. The existing vault/source authority discrepancy remains unresolved; this record documents project-repository implementation state without claiming the vault's canonical code snapshot is synchronized.
