@@ -177,7 +177,7 @@ function MatchBackend:PrepareMatch(player: any, snapshot: any, startToken: strin
 		return false, nil, "InvalidPlayer"
 	end
 	if snapshot.HostUserId ~= player.UserId then return false, nil, "NotHost" end
-	if typeof(snapshot.MapId) ~= "string" or #snapshot.MapId > 64 or not MapCatalog.IsKnown(snapshot.MapId) then
+	if typeof(snapshot.MapId) ~= "string" or #snapshot.MapId > 64 or not MapCatalog.IsSelectable(snapshot.MapId, game:GetService("RunService"):IsStudio()) then
 		return false, nil, "MapSelectionRequired"
 	end
 	for _, userId in ipairs(roster) do
