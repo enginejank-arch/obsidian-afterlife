@@ -279,3 +279,15 @@ The field-level audit is now recorded in [[Development Intelligence/Deep Researc
 Additional source-state distinction: the inspected `implementation/five-map-greybox-authoring` MatchPlaceBootstrap still starts the old arrival/profile/monetization path only; it does not construct or start MapLoader, ObjectiveService, MatchService, RoleService, the controller services or MatchRuntimeService. The separate `implementation/five-map-runtime-registration` bootstrap contains the fuller gameplay composition. This reinforces that the two feature branches are not interchangeable and must be reconciled before integration.
 
 The new audit also identifies hard field mismatches between generated objective/extraction markers and adapter requirements, incomplete ability/effect mappings, a non-accepted ObjectiveType default in MapManifestCatalog, two optional objective dependency divergences, item requirement/fallback paths absent from the current objective adapter, and conflicting template folder names. Do not promote any map or merge a branch on the basis of the generator/validator existing.
+
+
+## Follow-on branch/mode reconciliation findings — 27 December 2026
+
+New cross-branch verification is captured in [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]].
+
+- PR #14 remains open/draft against `main`; PR #16 remains open/draft against `codex/rs-od065-queue-shop-integration-v3`. Both are unmerged and overlap in six files: GreyboxReviewChecklist, MapTemplateAuthoringContract, MapLoader, BuildFiveMapGreyboxes, studio README and ValidateFiveMapGreyboxes.
+- The greybox-authoring MapLoader requires ThreatSpawn for every map and unconditionally places a Threat rig. Its MapCatalog/MapManifestCatalog use `EnvironmentalSystem` for Tempest/Wildfire.
+- The runtime-registration branch uses a mode-aware `EnvironmentController` loader, requires ControllerAnchor, forbids ThreatSpawn for environmental maps, and places a physical Threat only for EmbodiedHunter. DisasterControllerService also expects EnvironmentController.
+- YAML uses `environment-controller`; the compiler must normalize this explicitly to the chosen internal enum. Use `EnvironmentController` for consistency with the mode-aware runtime services and contract.
+
+Do not treat PR mergeable=true as runtime integration evidence. Choose one integration base, resolve the six overlapping files, and preserve the rule that exactly three maps use ThreatSpawn and two use ControllerAnchor.
