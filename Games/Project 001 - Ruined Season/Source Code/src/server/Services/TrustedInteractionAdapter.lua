@@ -16,6 +16,30 @@ local function copy(value: any): any
 	return result
 end
 
+local function canonical(value: any): string?
+	if typeof(value) ~= "table" then
+		if typeof(value) == "string" then return "s" .. #value .. ":" .. value end
+		if typeof(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
+			return "n" .. string.format("%.17g", value)
+		end
+		if typeof(value) == "boolean" then return if value then "b1" else "b0" end
+		return nil
+	end
+	local keys = {}
+	for key in pairs(value) do
+		if typeof(key) ~= "string" then return nil end
+		table.insert(keys, key)
+	end
+	table.sort(keys)
+	local parts = {}
+	for _, key in ipairs(keys) do
+		local child = canonical(value[key])
+		if child == nil then return nil end
+		table.insert(parts, key .. "=" .. child)
+	end
+	return "{" .. table.concat(parts, ";") .. "}"
+end
+
 local function validToken(value: any, maxLength: number): boolean
 	return typeof(value) == "string" and #value > 0 and #value <= maxLength
 		and string.match(value, "^[%w_%-:%.]+$") ~= nil
@@ -27,6 +51,8 @@ function TrustedInteractionAdapter.new(dependencies: any)
 	assert(typeof(dependencies.Clock or os.clock) == "function", "InvalidClock")
 	local self = setmetatable({}, TrustedInteractionAdapter)
 	self._players = dependencies.Players
+	self._workspace = dependencies.Workspace or workspace
+	self._allowRequest = dependencies.AllowRequest
 	self._clock = dependencies.Clock or os.clock
 	self._getContext = dependencies.GetMatchContext
 	self._registry = {}
@@ -44,6 +70,7 @@ function TrustedInteractionAdapter:Initialize(matchContext: any, mapContext: any
 	objectiveService: any, resourceService: any, craftingService: any, shelterService: any)
 	if self._destroyed then return false, nil, "ServiceUnavailable" end
 	if self._initialized then return false, nil, "AlreadyInitialized" end
+	if typeof(self._getContext) ~= "function" or typeof(self._allowRequest) ~= "function" then return false, nil, "InteractionPolicyDependenciesRequired" end
 	if typeof(matchContext) ~= "table" or typeof(matchContext.MatchId) ~= "string"
 		or typeof(matchContext.MapId) ~= "string" or typeof(matchContext.MapVersion) ~= "string"
 		or typeof(mapContext) ~= "table" or typeof(mapContext.Model) ~= "Instance"
@@ -105,13 +132,16 @@ function TrustedInteractionAdapter:_validateWorld(player: any, definition: any)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { character }
-	local hit = workspace:Raycast(root.Position, delta, params)
+	local hit = self._workspace:Raycast(root.Position, delta, params)
 	if hit ~= nil and not hit.Instance:IsDescendantOf(definition.Instance) then return false, "LineOfSightBlocked" end
 	return true, nil
 end
 
 function TrustedInteractionAdapter:HandleInteraction(player: any, requestEnvelope: any)
 	if not self._initialized or self._destroyed then return "Unavailable", nil, "ServiceUnavailable" end
+	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
+		return "Rejected", nil, "InvalidPlayer"
+	end
 	if typeof(requestEnvelope) ~= "table" or not validToken(requestEnvelope.RequestId, MAX_REQUEST_ID)
 		or not validToken(requestEnvelope.TargetStableId, MAX_TARGET_ID)
 		or typeof(requestEnvelope.IntentType) ~= "string" then
@@ -121,10 +151,15 @@ function TrustedInteractionAdapter:HandleInteraction(player: any, requestEnvelop
 	if definition == nil then return "Rejected", nil, "TargetNotRegistered" end
 	if requestEnvelope.IntentType ~= definition.IntentType then return "Rejected", nil, "IntentMismatch" end
 	local key = tostring(player.UserId) .. "|" .. requestEnvelope.RequestId
+	local fingerprint = canonical({
+		TargetStableId = requestEnvelope.TargetStableId,
+		IntentType = requestEnvelope.IntentType,
+		Placement = requestEnvelope.Placement,
+	})
+	if fingerprint == nil then return "Rejected", nil, "InvalidInteractionOptions" end
 	local previous = self._operations[key]
 	if previous ~= nil then
-		if previous.TargetStableId ~= requestEnvelope.TargetStableId
-			or previous.IntentType ~= requestEnvelope.IntentType then
+		if previous.Fingerprint ~= fingerprint then
 			return "Conflict", copy(previous), "RequestPayloadMismatch"
 		end
 		return previous.Status, copy(previous), previous.Reason
@@ -134,7 +169,9 @@ function TrustedInteractionAdapter:HandleInteraction(player: any, requestEnvelop
 	if count >= MAX_OPERATIONS then return "Unavailable", nil, "InteractionLedgerFull" end
 	local worldOk, worldReason = self:_validateWorld(player, definition)
 	if not worldOk then return "Rejected", nil, worldReason end
-	local context = if self._getContext then self._getContext(player) else nil
+	local allowed, policyReason = self._allowRequest(player, definition, requestEnvelope)
+	if not allowed then return "Rejected", nil, policyReason or "InteractionRateLimited" end
+	local context = self._getContext(player)
 	if typeof(context) ~= "table" or context.MatchId ~= self._context.MatchId
 		or context.MapVersion ~= self._context.MapVersion or context.InRoster ~= true then
 		return "Rejected", nil, "PlayerNotInActiveMatch"
@@ -180,7 +217,7 @@ function TrustedInteractionAdapter:HandleInteraction(player: any, requestEnvelop
 		MatchId = self._context.MatchId, UserId = player.UserId,
 		RequestId = requestEnvelope.RequestId, OperationId = operationId,
 		TargetStableId = definition.TargetStableId, IntentType = definition.IntentType,
-		Status = status, Result = copy(result), Reason = reason, CreatedAt = now,
+		Fingerprint = fingerprint, Status = status, Result = copy(result), Reason = reason, CreatedAt = now,
 	}
 	self._operations[key] = record
 	if status == "Succeeded" or status == "AlreadyApplied" then
@@ -192,7 +229,7 @@ function TrustedInteractionAdapter:HandleInteraction(player: any, requestEnvelop
 end
 
 function TrustedInteractionAdapter:GetInteractionStatus(matchId: string, userId: number, operationId: string)
-	if matchId ~= self._context.MatchId then return "Rejected", nil, "MatchIdMismatch" end
+	if self._context == nil or matchId ~= self._context.MatchId then return "Rejected", nil, "MatchIdMismatch" end
 	for _, record in pairs(self._operations) do
 		if record.UserId == userId and record.OperationId == operationId then
 			return record.Status, copy(record), record.Reason
@@ -211,7 +248,7 @@ function TrustedInteractionAdapter:GetReadiness(matchId: string)
 end
 
 function TrustedInteractionAdapter:DestroyMatch(matchId: string, reason: string)
-	if matchId ~= self._context.MatchId then return false, "MatchIdMismatch" end
+	if self._context == nil or matchId ~= self._context.MatchId then return false, "MatchIdMismatch" end
 	self._initialized = false
 	table.clear(self._registry)
 	return true, nil
