@@ -814,3 +814,10 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** Service initialization rejects world HazardZones instances because FuelLoad, SpreadDelaySeconds or ConnectedRegions are missing; FirebreakActive catalog field is never applied to an actual region state.
 **Control:** Separate versioned WildfireRegionSet and compile/apply it to the exact map template instances. Use one authoritative FirebreakRegionState writer; ordinary player routes are not fire spread adjacency.
 **Proof:** Every Cinderline hazard region passes spread schema; every neighbor resolves; firebreak clearance changes the same server-owned region state consumed by spread and ignition.
+
+
+### F74 — Extraction marker placement inferred from last region in an array
+**Cause:** Codex uses `map.regions[#map.regions]` or another array-order convention instead of the explicit extraction RegionId.
+**Symptom:** Forgotten Valley's extraction marker is placed in FV_UNDERGROUND_SHELTER instead of FV_MOUNTAIN_EVAC_ROUTE. Ashglass PR #21 manifest/builder use AF_BREAK_ROOM_SHELTER while the canonical dossier specifies AF_SHIPPING_BAY.
+**Control:** Compile explicit ExtractionRegionId from the canonical map authority. The generator uses only that field; validator checks marker ID/region/world instance/readiness objective tuple. Ordered arrays are not semantic data.
+**Proof:** Mutating ExtractionRegionId to another valid region or reordering the Regions array does not change generated placement; invalid manifest region fails compilation.
