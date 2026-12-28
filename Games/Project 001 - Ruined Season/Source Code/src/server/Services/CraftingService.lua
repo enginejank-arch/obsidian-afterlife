@@ -234,6 +234,7 @@ function CraftingService:CommitCraft(player: any, requestId: string)
 	if record.State == "Completed" then return "AlreadyApplied", self:_operationSnapshot(record), nil end
 	if record.State == "Cancelled" then return "Rejected", self:_operationSnapshot(record), "CraftCancelled" end
 	if record.State == "Rejected" then return "Rejected", self:_operationSnapshot(record), record.Reason or "CraftRejected" end
+	if record.State == "Committing" then return "Pending", self:_operationSnapshot(record), "CraftCommitInProgress" end
 	if record.State == "PendingReconciliation" then
 		local status, snapshot, result = self._inventory:GetTransactionStatus(player, record.OperationId)
 		if status == "Succeeded" or status == "AlreadyApplied" then
@@ -254,6 +255,8 @@ function CraftingService:CommitCraft(player: any, requestId: string)
 		return "Pending", self:_operationSnapshot(record), result or "CraftOutcomeUncertain"
 	end
 	if record.State ~= "Ready" then return "Conflict", self:_operationSnapshot(record), "CraftNotCommittable" end
+	record.State = "Committing"
+	record.Status = "Pending"
 	local recipe = self._catalog[record.RecipeId]
 	if recipe == nil or recipe.RecipeVersion ~= record.RecipeVersion then
 		record.Status = "Rejected"
@@ -269,7 +272,12 @@ function CraftingService:CommitCraft(player: any, requestId: string)
 		return "Rejected", self:_operationSnapshot(record), eligibleReason
 	end
 	local snapshot, snapshotReason = self._inventory:GetInventorySnapshot(player)
-	if snapshot == nil then return "Unavailable", self:_operationSnapshot(record), snapshotReason end
+	if snapshot == nil then
+		record.Status = "Unavailable"
+		record.State = "Ready"
+		record.Reason = snapshotReason
+		return "Unavailable", self:_operationSnapshot(record), snapshotReason
+	end
 	local status, updatedSnapshot, result = self._inventory:ApplyInventoryTransaction(
 		player, record.OperationId, snapshot.Revision, recipe.Inputs, recipe.Outputs,
 		"CraftingService", { RecipeId = record.RecipeId, RecipeVersion = record.RecipeVersion }
