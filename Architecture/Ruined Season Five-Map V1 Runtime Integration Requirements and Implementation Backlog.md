@@ -457,3 +457,10 @@ See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and T
 PR #46 adds MatchRuntimeService/results/reward/disconnect policy modules but does not change MatchPlaceBootstrap; PR #50 is a design-only composition contract; PR #53 adds an all-five-map readiness gate on a separate branch; PR #54 adds an anchored/prompt-enabled/rate-limited ProximityPrompt adapter and atomic match-local InventoryService on main. PR #54's adapter explicitly rejects required-item markers until the transaction adapter is integrated, does not call InventoryService, and does not combine inventory commit with ObjectiveService progress.
 
 The integration plan should preserve PR #54's marker security checks but implement a single coordinated Objective + Inventory transaction, then compose the adapter and InventoryService into the selected five-map MatchPlace source line. Do not claim that the presence of either module closes the item requirement contract.
+
+
+## Objective interaction security controls from PR #54
+
+Preserve these candidate controls when integrating the five-map objective/extraction adapters: server-side Prompt.Enabled check; active-map/marker/prompt parent identity; anchored/queryable marker; allowed phase and living character; server range and LOS; per-marker cooldown; player token-bucket attempt limit; stable unique marker IDs; and server-authored progress/action amounts.
+
+PR #54 still deliberately rejects required-item markers with `RequiredItemAdapterNotIntegrated`. Its InventoryService has atomic multi-item transaction primitives, but the prompt adapter does not inject/call it and ObjectiveService progress remains separate. Implement a single coordinator that atomically couples inventory input/revision/OperationId and objective progress, with deterministic replay and failure rollback. Do not relax the rejection until that coordinator is composed and tested. PR #54 is main-based; reconcile its Afterlife* marker attributes with the five-map compiler/schema before porting.
