@@ -52,6 +52,7 @@ function MatchService.new(dependencies: any)
 	assert(dependencies.RoleService ~= nil, "RoleServiceRequired")
 	assert(dependencies.MapLoader ~= nil, "MapLoaderRequired")
 	assert(dependencies.ObjectiveService ~= nil, "ObjectiveServiceRequired")
+	assert(dependencies.ObjectiveInteractionService ~= nil, "ObjectiveInteractionServiceRequired")
 	assert(dependencies.RewardService ~= nil, "RewardServiceRequired")
 	assert(typeof(dependencies.DisconnectPolicy) == "function", "DisconnectPolicyRequired")
 
@@ -61,6 +62,7 @@ function MatchService.new(dependencies: any)
 	self._roles = dependencies.RoleService
 	self._mapLoader = dependencies.MapLoader
 	self._objectives = dependencies.ObjectiveService
+	self._objectiveInteractions = dependencies.ObjectiveInteractionService
 	self._rewards = dependencies.RewardService
 	self._disconnectPolicy = dependencies.DisconnectPolicy
 	self._clock = dependencies.Clock or os.time
@@ -214,6 +216,17 @@ function MatchService:InitializeMatch(matchRecord: any)
 		return false, nil, "InvalidRoleAssignments"
 	end
 
+	local interactionsBound, interactionReason = self._objectiveInteractions:BindMatch(
+		matchRecord.MatchId,
+		mapData.Model
+	)
+	if not interactionsBound then
+		self._roles:ClearAssignments(matchRecord.MatchId)
+		self._objectives:ClearObjectives(matchRecord.MatchId)
+		self._mapLoader:DestroyMap(matchRecord.MatchId)
+		return false, nil, interactionReason or "ObjectiveInteractionBindingFailed"
+	end
+
 	self._match = {
 		MatchId = matchRecord.MatchId,
 		MapId = matchRecord.MapId,
@@ -258,6 +271,7 @@ function MatchService:_setPhase(nextPhase: string)
 	match.PhaseDeadline = nil
 	self:_stopTimer()
 	self.PhaseChanged:Fire(nextPhase, self:_snapshot())
+	self._objectiveInteractions:SetPhase(nextPhase)
 
 	local timings = self._config.MatchTimings
 	if nextPhase == "Preparation" then
@@ -436,6 +450,7 @@ end
 function MatchService:_cleanupMatch()
 	if self._cleaned or self._match == nil then return true end
 	self._cleaned = true
+	pcall(function() self._objectiveInteractions:UnbindMatch(self._match.MatchId) end)
 	if typeof(self._objectives.ClearObjectives) == "function" then
 		pcall(function() self._objectives:ClearObjectives(self._match.MatchId) end)
 	end
@@ -450,6 +465,7 @@ function MatchService:Destroy()
 	self._destroyed = true
 	self:_stopTimer()
 	if self._match ~= nil and not self._cleaned then
+		pcall(function() self._objectiveInteractions:UnbindMatch(self._match.MatchId) end)
 		if typeof(self._objectives.ClearObjectives) == "function" then
 			pcall(function() self._objectives:ClearObjectives(self._match.MatchId) end)
 		end
