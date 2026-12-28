@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `3c716630d20e57a2ba5f224811082ddad311510c`  
+Current implementation head: `5c7940212b1daf94286d5bd53e017e2c2426297c`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -78,7 +78,7 @@ These are design requirements/research findings, not proof that the maps or corr
 ## Verification status
 
 - PR #62 is open draft and unmerged. GitHub currently reports it mergeable to its declared #37 parent branch; this is only a branch-level mergeability result, not evidence of test or runtime correctness.
-- GitHub compare at the latest inspected head reports 155 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- GitHub compare at the latest inspected head reports 158 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft and GitHub reports it non-mergeable against its parent stack.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed. `test.project.json` parses with 31 unique test entries and no duplicate test paths; all Agent 4 test scripts are registered.
