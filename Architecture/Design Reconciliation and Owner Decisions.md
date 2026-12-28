@@ -1,7 +1,7 @@
 # Ruined Season — Design Reconciliation and Owner Decisions Register
 
 **Date:** 2026-12-27  
-**Status:** Working design register — OD-001 through OD-068 approved; OD-060 population is fixed at 2–12; OD-069 remains unapproved  
+**Status:** Working design register — OD-001 through OD-069 approved (OD-069 modified); OD-060 population is fixed at 2–12  
 **Purpose:** Prevent older drafts, new contracts and owner-only decisions from silently contradicting one another.
 
 ---
@@ -138,8 +138,8 @@ This addendum supersedes the earlier open-population wording above. The previous
 - **OD-066 Approved:** social Waiting Rooms support 1–24 members, separately from the 2–12 match cap. A one-player lobby is valid but cannot start a match. Groups larger than 12 remain intact and deferred.
 - **OD-067 Approved:** premade parties of 2 or 3 queue as intact Survivor groups; the complete party must fit. Active backfill is Survivor-only and requires explicit server-authored BackfillOpen state and exactly one existing Threat Controller.
 - **OD-068 Approved:** per-player opt-in post-match rematch, continuation, combined queue, public-lobby return or leave; preserve intact parties unless explicit consent to leave; new MatchId and fresh role assignment.
-- **Current approved count:** 0 Pending / 68 Approved / 0 Rejected.
-- **OD-069:** appears only in an unmerged draft PR; not approved and not included in the count.
+- **Current approved count:** 0 Pending / 69 Approved / 0 Rejected.
+- **OD-069 Approved with modification:** unified population-first queue; no player role choice, role ticket, role preference or role opt-in/opt-out. RoleService alone assigns exactly one human Threat Controller; all other match participants are Survivors. See the canonical consolidated approval register and RS-LOBBY-MATCH-ARCH-001 for binding scope.
 
 The separate [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] is established under owner direction. It is a post-V1 register; its candidate concepts remain proposals.
 
