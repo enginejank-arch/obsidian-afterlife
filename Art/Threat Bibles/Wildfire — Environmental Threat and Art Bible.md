@@ -84,3 +84,8 @@ Ridge skyline and smoke-front studies; wind-direction language sheet; perimeter/
 ## Audio event implementation dependency
 
 Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for wind shift, spot ignition, spread, smoke and falling-timber cues. The current effect catalog has no verified FallingTimber effect; Emberfall is not a substitute. Add explicit cause/origin metadata to distinguish controller ignition from deterministic neighbor spread, and avoid repeating full stingers for every propagation. Preserve bounded smoke and at least one readable evacuation path.
+
+
+## Threat runtime profile and audio integration audit
+
+Before implementation, follow [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]]. PR #40 defines Wind Shift/Spot Fire/Smoke Surge/Falling Timber but has not delivered the AbilityRuntime implementation or approved audio profiles. CR_FALLING_TIMBER uses EffectRoute=Shelter and needs an explicit effect owner. Controller ignition and propagated spread need separate cause metadata and audio concurrency handling.
