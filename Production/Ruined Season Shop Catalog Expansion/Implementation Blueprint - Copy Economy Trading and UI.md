@@ -449,3 +449,11 @@ Parallelize only isolated tasks with explicit file ownership. Do not let multipl
 ## 12. Definition of done
 
 Done means the system is implemented in the actual game repo, integrated into the correct Studio places, schema migration rehearsed, all tests above pass with recorded evidence, UI is reviewed at target sizes, recovery paths are demonstrated, and the independent verifier signs off. A written spec, generated code, successful commit, or Codex claim alone is not completion.
+
+## Platform-specific persistence and replication clarifications — 27 December 2026
+
+- DataStore GetAsync has a default four-second local cache. Use the committed UpdateAsync result and durable operation ledger as the primary transaction evidence; where an immediate verification read is truly required after an uncertain write, understand and bypass the default cache with DataStoreGetOptions.UseCache=false. Do not poll or infer failure from a stale cached read.
+- DataStore queue saturation, per-key throughput and unknown write outcomes must produce explicit Pending/Unavailable states with the same operation ID/fingerprint. UpdateAsync consumes read and write budgets; do not spin on retries.
+- Property/attribute replication is not ordered relative to RemoteEvents. Every UI-affecting event should carry the authoritative domain revision and safe snapshot (or trigger a refresh); clients must reject stale revisions rather than depend on attribute arrival order.
+- Studio script placement must include class, exact DataModel parent and RunContext. Verify whether each Script actually runs on server or client after Rojo/MCP placement; file suffix alone is not proof.
+- See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] for detailed engine semantics.
