@@ -196,3 +196,24 @@ The following InteractionIds extend the optional ObjectiveIds. They are non-bloc
 | `CR_INT_LOOKOUT_BEACON_REPAIR` | Cinderline Ridge / `CR_ACTIVATE_LOOKOUT_BEACON` | Repair and activate the lookout beacon |
 
 These identifiers must be unique and included in the same versioned interaction registry as required objective interactions. Every optional objective remains `gatesExtraction=false`.
+
+
+## 11. Streaming-aware interaction and secure target resolution
+
+The registry reserves stable InteractionIds; actual client prompt instances are disposable. The manifest/compiler migration must add:
+- `interactionId`;
+- owning `mapId` and pinned `mapVersion`;
+- server marker key/target identity;
+- permitted role, participant state and match phase;
+- objective dependency/state;
+- server range and optional server LOS policy;
+- required tool and consumed-input semantics;
+- server duration/commit rule;
+- request nonce/operation idempotency;
+- client prompt verb, caption and input presentation.
+
+The client submits InteractionId + request correlation nonce + bounded intent. Server resolves the target from its own marker registry. Do not require clients to pass a BasePart, Model, path string, world coordinate or progress amount.
+
+A prompt only exists locally when its target model is streamed to the client. On stream-out, remove the prompt/interaction affordance locally without changing authoritative state. On stream-in, query/request the current safe interaction snapshot by stable ID/revision. Do not keep the entire map persistent to preserve prompts.
+
+Use ProximityPrompt.Triggered only as an input signal, never as final authorization. Server independently validates current character, participant state, role, phase, objective dependency, registered target, distance, LOS where required, cooldown, request idempotency and rate. Do not treat hold-began/hold-ended events or client HoldDuration as proof of work time.
