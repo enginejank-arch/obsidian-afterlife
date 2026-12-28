@@ -325,7 +325,7 @@ Relevant links:
 - https://github.com/enginejank-arch/obsidian-afterlife/pull/123
 - https://github.com/enginejank-arch/obsidian-afterlife/pull/125
 
-The PR #125 head contains a 1,429-line MatchmakingQueueRepository, 696-line MatchmakingQueueService, 263-line MatchmakingAllocator and 502-line CompositeMatchTransfer. It adds a FormingMatch index and group-scoped composite transfer. PR #126 wires MatchmakingQueueService into WaitingRoomBootstrap, starts it, and passes it to WaitingRoomServer; this is a more complete lobby composition than the Agent 01 queue admission path currently has.
+The PR #125 head contains a 1,429-line MatchmakingQueueRepository, 696-line MatchmakingQueueService, 263-line MatchmakingAllocator and 502-line CompositeMatchTransfer. It adds a FormingMatch index and group-scoped composite transfer. PR #126 wires MatchmakingQueueService into WaitingRoomBootstrap, starts it, and passes it to WaitingRoomServer; this is a more complete lobby composition than the Agent 01 queue admission path currently has. PR #126's head is 145 commits ahead / 153 behind main with 60 changed files, is based on PR #125, and has no workflow runs returned for its current head.
 
 The PR #125 MatchmakingPolicy normalizes party groups to ControllerOrSurvivor, and its RoleService receives the final roster without excluding party members from Threat selection. This matches OD-070. However, the PR #125 branch does not contain ResultValidator or PartyContinuityPolicy, so it does not resolve the result snapshot and post-match requeue path. The Agent 01 branch still enforces the older Survivor-only party rule in MatchmakingPolicy, ResultValidator and PartyContinuityPolicy.
 
