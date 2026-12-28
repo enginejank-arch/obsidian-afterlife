@@ -53,3 +53,6 @@ The root-level Game Design and Project Overview subject documents remain canonic
 - OD-065/066: whole-group integrity; 1–24 social Waiting Room separate from 2–12 match capacity.
 - OD-067/068: intact parties of 2 or 3, explicitly gated Survivor-only active backfill, and opt-in post-match continuation.
 - V1 remains the five OD-063 map/threat pairings. Additional threats/maps are tracked only in [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] and remain proposals.
+
+## Threat and disaster art bibles
+See [[Art/Threat Bibles/README - Ruined Season Threat Art Bible Index]] for the five individual production bibles. Each identity bible is linked directly from its owning map specification; environmental Threats remain non-creature disaster systems.
