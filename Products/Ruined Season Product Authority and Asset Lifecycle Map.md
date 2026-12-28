@@ -119,3 +119,6 @@ The five map specification evidence blocks now use the correct MapId for each do
 
 
 Two additional read-only Studio QA tools are authored: `ValidateMapStreamingConfiguration.lua` (Workspace streaming/model persistence) and `ValidateMapCollisionAndQueryFlags.lua` (anchoring, collision/touch/query flags and collision-group counts). Both are source-only and have not been run in the MatchPlace.
+
+
+Shelter candidate IDs are cross-referenced against the shared GameplayCatalog. The current map manifest candidates are design-only: HollowForest has a KIT_NOISE_DECOY versus ITEM_NOISE_DECOY naming mismatch; ForgottenValley candidates are present but Draft; RookeryFairgrounds/AshglassFoundry/CinderlineRidge contain unregistered or map-disallowed candidate IDs. Agent 3 did not invent or add catalog entries. The compiler records unresolved candidates and blocks Production.
