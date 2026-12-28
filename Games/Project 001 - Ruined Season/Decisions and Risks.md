@@ -64,9 +64,9 @@
 
 ## Owner decision status update — 27 December 2026
 
-OD-060, OD-061 and OD-062 are approved and migrated into the canonical project authority. Current owner register status is **0 Pending / 68 Approved / 0 Rejected**.
+OD-060 through OD-069 are owner-approved and recorded in the canonical project authority. Current owner register status is **0 Pending / 69 Approved / 0 Rejected**.
 
-- OD-060: two-player start (one Survivor + one human-controlled map Threat Controller) on every map, with scaling to larger populations. Exact maximum, role ratio, additional human-controller support and scaling rules remain open parameters; AI takeover and multi-threat play are not implied.
+- OD-060: standard matches contain 2–12 participants: exactly one human Threat Controller and 1–11 Survivors. The valid minimum is 1v1; target 12 players within the approximately 30-second fill window, launch a valid full roster immediately, and launch any valid roster of at least two at expiry. AI takeover and multiple Threat Controllers are not permitted.
 - OD-061: [[Art/Ruined Season Art Direction Bible]] is the adapted governing art authority; historical AFTERLIFE source retained for provenance.
 - OD-062: [[Shared Systems/Material Surface and Damage-State Standards]] and [[Art/Ruined Season Material Palette and Damage-State Mapping]] are the split canonical material records.
 
@@ -80,4 +80,4 @@ OD-060, OD-061 and OD-062 are approved and migrated into the canonical project a
 
 ## Current approval and implementation distinction
 
-Owner approvals: **0 Pending / 68 Approved / 0 Rejected**. This is a policy count, not an implementation count. The canonical main source remains behind the latest lobby/match contract in several areas; see the current implementation traceability addendum and open issues #95 and #96.
+Owner approvals: **0 Pending / 69 Approved / 0 Rejected**. This is a policy count, not an implementation count. The canonical main source remains behind the latest lobby/match contract in several areas; see the current implementation traceability addendum and open issues #95 and #96.
