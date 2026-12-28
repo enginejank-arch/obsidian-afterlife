@@ -43,10 +43,10 @@ The current MatchPlace composition work is tracked separately. Before these modu
 - Generic item effects are not implemented; UseItem fails closed until an effect owner is injected.
 - Resource node spawn/respawn scheduling is not synthesized; definitions must supply nodes and any approved respawn policy. Uncertain collection claims do not expire automatically.
 - Crafting is synchronous and atomic. Timed crafting, cancellation after reservation and asynchronous station capacity need an approved reservation protocol.
-- Shelter placement requires a server geometry validator and structure spawner. An uncertain spawn remains CompensationRequired/Pending; operator/runtime reconciliation is still required.
-- Repair currently uses a craft recipe then restores health to the definition cap; per-repair partial health values are intentionally not guessed.
-- The trusted adapter's interaction registry must be created by trusted server manifest code after ResourceService has cloned resource nodes into the active map. The current source does not create remotes or a client UI.
-- No production Item/Recipe/Buildable/Resource/Interaction catalogs are included. Numeric balance remains TBD under owner decisions.
+- Shelter placement requires a server geometry validator, structure spawner and map ShelterZones. Placement requests and commits are fenced against concurrent duplicate calls. An uncertain spawn remains CompensationRequired/Pending; a server-side structure lookup/compensation reconciler is still required.
+- Repair uses a versioned recipe that grants one repair token, consumes that token atomically, and applies the configured `RepairAmount`; no default repair amount is invented. A pending repair is fenced against duplicate health application.
+- The trusted adapter's interaction registry must be created by trusted server manifest code after ResourceService has cloned resource nodes into the active map. It requires injected match-context and rate-policy callbacks. The current source does not create remotes or a client UI.
+- No production Item/Recipe/Buildable/Resource/Interaction catalogs are included. Numeric balance remains TBD under owner decisions. Resource node definitions are cloned from MapLoader's server-only ResourceSpawns folder into the active map; the trusted interaction registry must resolve those active clones.
 - No automated tests, Luau parser/type checker, Roblox Studio run, live multi-server test or playtest has been executed in this tranche.
 
 ## Verification checklist
