@@ -156,6 +156,21 @@ function Runtime:GetRewardService()
 	return self._rewardService, nil
 end
 
+-- Server-only shared components for MatchClosureRuntime. Callers receive the same
+-- repository instances used by RewardService; no duplicate DataStore writer is created.
+function Runtime:GetComponents()
+	if self._destroyed or not self._started
+		or self._resultRepository == nil or self._inboxRepository == nil
+		or self._rewardService == nil then
+		return nil, "RewardDeliveryRuntimeNotReady"
+	end
+	return {
+		MatchResultsRepository = self._resultRepository,
+		RewardInboxRepository = self._inboxRepository,
+		RewardService = self._rewardService,
+	}, nil
+end
+
 function Runtime:GetReadiness()
 	if self._destroyed then return false, "ServiceUnavailable" end
 	if not self._started or self._rewardService == nil then
