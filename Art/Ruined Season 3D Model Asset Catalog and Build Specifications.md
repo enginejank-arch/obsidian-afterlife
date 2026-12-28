@@ -256,3 +256,16 @@ Extend the model schema above with:
 - Owner approval, integration approval and release approval as separate gates.
 
 Do not promote a MOD design key to a RobloxAssetId. Keep unverified values null/TBD. The permission closure must pass for the exact target UniverseId before runtime integration.
+
+## Platform mesh export and character rig constraints — 27 December 2026
+
+Separate Roblox platform ceilings from AFTERLIFE's still-unapproved performance budgets:
+
+- For a general individual mesh, Roblox's generic modeling specification sets a 20,000-triangle limit. Avatar body parts and accessory types have separate budgets. Codex must first classify the object as game-only MeshPart/Model, in-game accessory, or Marketplace avatar body/accessory before applying the relevant spec. Do not design to the 20,000 maximum by default; the AFTERLIFE visual/performance budget remains TBD until tested.
+- General geometry must be watertight, with no exposed holes/backfaces, no zero-thickness geometry, and N-gons avoided where possible.
+- A rigged/skinned export must use frozen bone/joint transforms (scale 1,1,1; rotation 0,0,0), root joint at 0,0,0, no more than four bone/joint influences per vertex, and no influence on the Root joint.
+- One FBX mesh/model export carries only one animation track. Export each additional animation as a separate asset; do not expect multiple clips to survive one export.
+- A character/outfit mesh with skin weights must be validated against the specific avatar/R15/rig class. A generic MeshPart import does not prove correct character deformation or animation.
+- Use separate source/asset ledger rows for geometry, textures, rigged mesh and animation clips, even when authored/exported from one modeling project.
+
+The 20,000-triangle value is a generic mesh import ceiling, not a per-character/avatar marketplace approval budget and not an AFTERLIFE optimization target. See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §21 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]].
