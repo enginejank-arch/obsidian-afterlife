@@ -99,7 +99,7 @@ Greybox tests must measure region readability, route ambiguity, cue discriminati
 
 ## Implementation evidence — canonical world references (2026-12-28)
 
-- MapId: CinderlineRidge.
+- MapId: RookeryFairgrounds.
 - Controller mode: EmbodiedHunter; authored start/anchor identity: RF_BELLMAN_START_SERVICE.
 - Survivor spawn identities: RookeryFairgrounds_SURVIVOR_SPAWN_01 through RookeryFairgrounds_SURVIVOR_SPAWN_11 (exact eleven-name set).
 - ProtectedVolumes identities: RF_SPAWN_PROTECTION_VOLUME, RF_FIRST_OBJECTIVE_PROTECTION_VOLUME.
