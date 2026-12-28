@@ -265,3 +265,19 @@ Before implementation:
 ## 17. Greybox generator review gate
 
 [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]] adds confirmed generator issues and prototype limits. Do not mark greybox review ready until the extraction marker is positioned from explicit final-objective region data; Rookery's shelter candidate is explicit at First Aid Pavilion; opening protection is either implemented by server-owned exclusion rules or visibly treated as review-only; disabled interaction prompts are not mistaken for working objectives; and the flat route strips have been replaced/refined into map-specific physical routes that pass actual character traversal.
+
+
+# 20. Greybox validator enhancement — implementation requirements
+
+Codex must read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]].
+
+The current Studio validator checks abstract region adjacency and one extraction marker count. It does not verify:
+1. extraction marker is in the explicit final objective region;
+2. exact spawn marker IDs match the map manifest/projection/template;
+3. resource/shelter folders and marker identities;
+4. objective prompts are enabled or connected to any trusted handler;
+5. physical route strips intersect region access surfaces or are physically traversable;
+6. spawn grounding, pair clearance, camera/egress or hazard/protection overlaps;
+7. route/shelter invariants under abilities/hazards.
+
+Do not broaden the current validator's PASS claim. Add these checks in a versioned validator revision and preserve separate mandatory human Studio traversal and performance gates.
