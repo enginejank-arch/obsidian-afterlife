@@ -61,3 +61,6 @@ These are production handoffs, not evidence that binary assets, rigs, clips, upl
 
 ## Research addendum
 - [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]] — current Roblox Studio MCP capabilities, Codex failure controls, source-repository reconciliation and evidence requirements.
+
+## Five-map runtime and streaming research
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Runtime Contracts Streaming and Navigation]] — reconciles the five approved MapIds against actual source allowlists; defines shared MapManifest, streaming, pathfinding, collision, interaction and five-map acceptance requirements. Read before map authoring or loader integration.
