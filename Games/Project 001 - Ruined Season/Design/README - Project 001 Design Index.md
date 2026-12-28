@@ -56,3 +56,8 @@ The root-level Game Design and Project Overview subject documents remain canonic
 
 ## Threat and disaster art bibles
 See [[Art/Threat Bibles/README - Ruined Season Threat Art Bible Index]] for the five individual production bibles. Each identity bible is linked directly from its owning map specification; environmental Threats remain non-creature disaster systems.
+
+
+## Owner approval — all authored V1 design documentation (28 December 2026)
+
+All current Ruined Season V1 authored design choices are approved, including previously proposed/provisional details. See [[Architecture/2026-12-28 Ruined Season Authored V1 Documentation Cross-Reference and Blanket Approval]] for scope, precedence, OD-070, conflict resolutions and evidence boundaries. The Extra Threat and Map Expansion Register remains post-V1.
