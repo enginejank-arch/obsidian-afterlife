@@ -77,11 +77,11 @@ These are design requirements/research findings, not proof that the maps or corr
 
 ## Verification status
 
-- PR #62 is open draft and unmerged. GitHub currently reports PR #62 non-mergeable; mergeability should be rechecked after parent-stack reconciliation.
-- GitHub compare at the latest inspected head reports 154 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- PR #62 is open draft and unmerged. GitHub currently reports it mergeable to its declared #37 parent branch; this is only a branch-level mergeability result, not evidence of test or runtime correctness.
+- GitHub compare at the latest inspected head reports 155 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft and GitHub reports it non-mergeable against its parent stack.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
-- The authored and registered contract tests have not been executed. No pass is claimed.
+- The authored and registered contract tests have not been executed. No pass is claimed. `test.project.json` parses with 31 unique test entries and no duplicate test paths; all Agent 4 test scripts are registered.
 - The remote/publisher modules and self-only Survivor/Combat/optional Inventory providers are not yet wired into MatchPlaceBootstrap; live snapshots will not arrive until Agent 1 composes them, adds the currently missing MatchService PhaseRevision, forwards committed phase transitions in SurvivorState → Combat → Threat order, registers the providers, and implements a safe initial/reconnect status recovery path.
 
 ## Re-evaluated next work order
