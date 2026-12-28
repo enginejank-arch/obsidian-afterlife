@@ -83,3 +83,4 @@ Required: front/side/rear/three-quarter orthographic views; neutral scale refere
 - [ ] Provenance, asset IDs and lifecycle state recorded.
 
 **Boundary:** This is a written production brief, not an approved final character design or proof of an existing model.
+undefined
