@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `c5882b1ce4b7070a52d7f532971b728b8838e7f7`  
+Current implementation head: `fb69b20501a8495329847f74bd759dbed09b07cc`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -69,7 +69,7 @@ These are design requirements/research findings, not proof that the maps or corr
 
 ## Coordination and blockers
 
-- PR #64 (Agent 1 forward runtime integration plan) is documentation-only at its current head. It confirms Agent 1 owns MatchPlace composition and that the service graph, results/return branches and several service schemas remain under reconciliation.
+- PR #64 (Agent 1 forward runtime integration plan) is documentation-only at its current head. It confirms Agent 1 owns MatchPlace composition and that the service graph, results/return branches and several service schemas remain under reconciliation. The inspected MatchService changes Phase but does not yet increment or publish PhaseRevision; Agent 1 has been notified.
 - Agent 4 posted implementation handoff comments on PRs #37, #59 and #64 asking Agent 1 to compose the remote/publisher modules and asking service owners for stable domain names, revision ownership and safe payload projections.
 - PR #51/#59 both modify MatchRuntimeService; Agent 1's reconciliation plan identifies this as a shared-file conflict. Agent 4 has not edited that service.
 - PR #54/#58 objective/resource transaction boundaries, #59/#60 catalog/recipe/MapVersion differences and #59/#61 shelter/buildable manifest differences remain owner-boundary conflicts. Agent 4 has not altered these services or schemas.
@@ -78,11 +78,11 @@ These are design requirements/research findings, not proof that the maps or corr
 ## Verification status
 
 - PR #62 is open draft and unmerged. GitHub's latest metadata reports it mergeable to its declared base #37; it remains a stacked draft and is not merged.
-- GitHub compare at the latest inspected head reports 90 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- GitHub compare at the latest inspected head reports 104 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed.
-- The remote/publisher modules and self-only Survivor/Combat providers are not yet wired into MatchPlaceBootstrap; live snapshots will not arrive until Agent 1 composes them, forwards committed phase transitions and registers the providers.
+- The remote/publisher modules and self-only Survivor/Combat providers are not yet wired into MatchPlaceBootstrap; live snapshots will not arrive until Agent 1 composes them, adds the currently missing MatchService PhaseRevision, forwards committed phase transitions and registers the providers.
 
 ## Re-evaluated next work order
 
