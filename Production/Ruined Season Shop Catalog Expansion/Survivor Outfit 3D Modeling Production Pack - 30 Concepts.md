@@ -491,3 +491,19 @@ Asset Privacy only changes default access for newly created Images, Decals and M
 Inspect every Creator Store model's embedded scripts and dependencies. Disable unreviewed scripts. Verify third-party rights and reject unauthorized Restricted dependencies. For meshes, keep render geometry separate from collision proxies, inspect CollisionFidelity in Studio, test with the actual rig, and profile before choosing PreciseConvexDecomposition. MeshPart.MeshId is not writable from scripts; use an imported Studio asset or documented AssetService path with error/fallback handling.
 
 A file, generated preview, import, asset ID, moderated asset, permission grant, runtime integration and production acceptance are different states. Do not claim one from another. Missing/denied assets must fall back cleanly and never be presented as uploaded or ready.
+
+## Roblox asset class, mesh and animation export compatibility — 27 December 2026
+
+Before authoring a Survivor outfit, Codex must confirm whether each piece is a game-only Model/MeshPart attached to the AFTERLIFE rig, an in-experience accessory, or a Roblox Marketplace avatar body/accessory. These asset classes have different export, attachment, rigging, budget, ownership and permission requirements. Do not choose a Marketplace avatar asset pipeline unless the owner/experience architecture calls for it.
+
+Platform checks:
+- General individual Meshes must meet Roblox's generic 20,000-triangle ceiling. Avatar body/accessory asset categories have their own separate budgets; do not apply the general ceiling as their approval budget or as the desired polygon budget.
+- General geometry must be watertight, have no exposed holes/backfaces and non-zero volume; avoid N-gons where possible.
+- Skinned rig export uses frozen bone transforms, scale 1/1/1, rotation 0/0/0, root at 0/0/0, no more than four influences per vertex and no Root-bone influence.
+- If animation is included in an FBX mesh/model export, only one animation track is supported per export. Keep every animation clip as its own independently tracked asset.
+- For group-owned target experiences, publish Animation Editor assets with the group selected in the Creator field. Local Animation Editor Save data is not a published cloud animation ID.
+- Record geometry, texture dependencies, rig compatibility, animation IDs and each permission/runtime proof as separate asset ledger rows.
+
+Do not treat these platform ceilings as the project's final polycount or runtime budget. Profile the approved rig and outfit family on representative devices; keep silhouettes and interaction/attachment points stable.
+
+References: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §21 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]].
