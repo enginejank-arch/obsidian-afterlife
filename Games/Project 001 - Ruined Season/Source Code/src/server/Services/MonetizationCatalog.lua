@@ -1,8 +1,8 @@
 --!strict
--- Product IDs are intentionally empty until the published Creator Hub products exist.
--- Never fabricate IDs or grant products that are not present in this server-owned catalog.
-
+-- Real Creator Hub IDs and grants remain intentionally absent until approved.
+-- CatalogVersion fences product definition changes and purchase fingerprints.
 return table.freeze({
+	CatalogVersion = 1,
 	DeveloperProducts = table.freeze({}),
 	GamePasses = table.freeze({}),
 })
