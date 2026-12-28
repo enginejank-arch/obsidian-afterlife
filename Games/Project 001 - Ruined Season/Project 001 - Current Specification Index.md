@@ -97,3 +97,5 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]] — local Model preview and Survivor Accessory try-on asset contract and QA.
 
 - [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]] — current draft code stack, branch-specific implementation evidence and blockers.
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Disaster Controller Command Deck UI and Network Contract]] — Tempest/Wildfire controller UI, network and acceptance specification.
