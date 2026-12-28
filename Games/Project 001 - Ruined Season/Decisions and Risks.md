@@ -76,7 +76,7 @@ OD-060, OD-061 and OD-062 are approved and migrated into the canonical project a
 - [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] is the separate post-V1 register for additional threats and dedicated maps.
 - V1 remains the five OD-063 pairings only. The four entries in the expansion register are concepts, not approved content.
 - The register is linked from the V1 Map Portfolio and does not add destination cards, map votes, active shop SKUs or runtime MapIds.
-- OD-069 remains an unapproved draft proposal and is not part of the 68 approved decisions.
+- OD-069 is approved with modification and is part of the 69 approved decisions. Players cannot choose/request either role; RoleService assigns one Threat Controller and the remaining players as Survivors.
 
 ## Current approval and implementation distinction
 
