@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-068 are owner-approved; OD-069 remains an unapproved draft proposal  
+**Status:** OD-001 through OD-068 and OD-070 are owner-approved; OD-069 remains an unapproved draft proposal  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -213,7 +213,7 @@ The Project Owner explicitly approved OD-001 through OD-059 during the sequentia
 - OD-063 and OD-064 remain approved as detailed above.
 - OD-065 through OD-068 are owner-approved as detailed in Sections 14–17.
 
-**Current decision count:** 0 Pending / 68 Approved / 0 Rejected.
+**Current decision count:** 0 Pending / 69 Approved / 0 Rejected.
 
 Remaining TBD values are parameters or implementation/design work, not pending approval of the stated directions. No source/runtime implementation, testing, deployment or human playtesting is authorized by these documentation approvals.
 
@@ -296,7 +296,7 @@ This authorization does not convert an implementation commit into verified runti
 - The original match result/reward/return aggregate remains immutable and independently recoverable.
 - If a valid composition cannot be formed, preserve the opted-in group or honor its return/leave choice.
 
-**Current approved owner-decision count:** 0 Pending / 68 Approved / 0 Rejected.
+**Current approved owner-decision count:** 0 Pending / 69 Approved / 0 Rejected.
 
 ## 18. RS-EXP-001 — separate Extra Threat & Map Expansion register — 27 December 2026
 
@@ -309,3 +309,35 @@ This directive does not approve any candidate concept in that register and does 
 **Architecture identifier clarification:** the historical file path [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]] is an architecture specification with canonical document ID RS-LOBBY-MATCH-ARCH-001. Its former OD-067 label is not an owner decision ID; current owner decision OD-067 is party-aware public matchmaking.
 
 **OD-069 boundary:** OD-069 appears in an unmerged draft PR and is not included in the approved baseline. Its proposed unified population-first queue, solo role-ticket and queue-priority behavior must not be treated as binding until explicitly approved by the Project Owner and recorded in the canonical register.
+
+
+## 19. OD-070 — repeatable cosmetic copies, friend transfers and death-loss — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-070 | Repeatable, transferable paid cosmetic copies with role-specific death-loss | The 114 owner-supplied placeholder IDs are intended to be repeatable Roblox Developer Products. Each successfully processed receipt grants one additional copy; players may purchase the same CosmeticId repeatedly without an AlreadyOwned or per-player ownership cap. Players may gift or trade available copies with Roblox friends inside Ruined Season, subject to Roblox's per-user paid-item-trading policy and the transfer safeguards below. A single equipped Survivor outfit or Threat presentation copy is at risk while reserved for a match and is consumed only on an authoritative death/elimination event. Stored duplicate copies remain. Emotes and profile banners are not lost on death. | Approved |
+
+**Binding interpretation and implementation requirements:**
+
+- Every Developer Product receipt grants exactly one copy. PurchaseId idempotency must prevent a replay from granting a second copy while allowing a genuinely new receipt for the same ProductId to add another copy.
+- A copy has a stable internal CopyId and CosmeticId. Inventory UI may aggregate identical available copies into a quantity, but equipped, reserved, escrowed and consumed instances must be unambiguous and individually auditable.
+- No AlreadyOwned purchase blocker is allowed for these repeatable products. Do not silently cap purchases or discard a grant because an inventory quantity is already non-zero.
+- Players may gift or trade available paid copies with Roblox friends. PolicyService must return `IsPaidItemTradingAllowed == true` for both parties at transfer confirmation; a false, missing or failed policy response blocks that transfer.
+- V1 transfer scope is online Roblox friends in the same server. Trades are item-for-item only; gifts are one-way item-copy transfers. No Robux/currency settlement, public auction house, off-platform exchange, third-party sales or cash-convertible rewards.
+- Where Managed Pricing is enabled, call `MarketplaceService:GetUsersPriceLevelsAsync` for both participants at transfer confirmation: gifting requires sender price level greater than or equal to recipient; trading requires equal price levels. A failed or incomplete lookup blocks transfer. Never rely on stale cached levels.
+- A Survivor outfit copy is reserved for its equipped loadout at match start. An authoritative Survivor death consumes only that reserved copy. Survival/escape returns the copy; ambiguous match end, disconnect, server shutdown or a non-death result does not automatically consume it.
+- A Threat presentation copy is similarly reserved. It is consumed only when the authoritative match contract declares that the assigned Threat Controller/player died or was eliminated. Tempest/Wildfire are environmental presentation packages, not humanoid skins; do not invent a death event for them. If no authoritative controller-death event exists, return the copy pending an owner-approved mapping.
+- An un-equipped duplicate remains in the owner's inventory after a death. This decision does not delete the player's entire stockpile.
+- Emote and profile banner copies remain in inventory on death.
+- Always keep baseline Survivor outfits and default Threat presentations available without purchase. No purchase may add gameplay advantage.
+- Creator Hub verification must confirm every supplied ID is a Developer Product in the correct experience. The owner has identified the intended product type, but the actual listing type/name/experience remains unverified. Any mismatch is a row-level hard stop.
+- The current source uses Boolean permanent-ownership state. Codex must plan and verify an explicit profile schema migration to copy-aware inventory, match reservation and transfer escrow; no live source data may be rewritten without migration, rollout and rollback evidence.
+- Friend transfers require a durable TransferId coordinator and recoverable escrow/commit/delivery flow. Direct sequential profile writes without a durable transaction state are prohibited.
+- Emotes and banners are transferable/giftable under the same paid-item eligibility rules but do not have death-loss.
+- The updated SKU price recommendations are recorded in [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]. Prices remain proposed defaults, not live Creator Hub price edits.
+
+**Evidence and references:** [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]], Roblox [Developer Products](https://create.roblox.com/docs/production/monetization/developer-products), [PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService), [Regional Pricing](https://create.roblox.com/docs/production/monetization/regional-pricing), [player data and purchasing](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing), and [client-server security](https://create.roblox.com/docs/scripting/security/client-server-boundary).
+
+**Implementation boundary:** OD-070 approves this product and gameplay policy. It does not by itself publish products, change Creator Hub prices, verify any supplied ID, complete schema migration, pass Studio/purchase/trade tests, or turn `CommerceEnabled` on. Commerce remains disabled until all per-SKU and runtime release gates pass and the owner explicitly authorizes activation.
+
+**Decision-count update:** OD-070 brings the current owner register to **0 Pending / 69 Approved / 0 Rejected**. OD-069 remains an unapproved draft proposal and is not included in this count.
