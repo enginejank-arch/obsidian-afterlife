@@ -330,3 +330,8 @@ Read [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and
 
 
 **Updated PR #21 point-table blocker:** the full audit found 15/30 ObjectivePoints wrong in three of five manifests: RookeryFairgrounds, AshglassFoundry and CinderlineRidge (five misbound points each). HollowForest and ForgottenValley currently match. Do not patch Cinderline only. Correct every point against its matching Interaction/Objectives/expected Region and add an exact tuple validator across all five maps. The current PR validator can pass these wrong records because it checks only whether the referenced objective and region exist.
+
+
+**Additional PR #21 objective graph blocker:** its YAML manifests retain the vault dependencies for RF_RESTORE_PUBLIC_LIGHTS → RF_RESTORE_FAIR_POWER and AF_RESTORE_SAFETY_LIGHTS → AF_LOCATE_CONTROL_STATION, but the PR's embedded generator and validator tables set both dependencies empty. The validator copies the generator and is not independent. Generate both from the same IR and test that optional dependencies are preserved.
+
+The PR #21 manifests still use `RequiredPlayers: TBD_POSITIVE_INTEGER` on required objectives. Normalize the approved V1 1v1 rule to `RequiredPlayers=1` for every required objective. Do not invent RequiredProgress or other numeric tuning.
