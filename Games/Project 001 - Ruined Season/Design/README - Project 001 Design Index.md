@@ -56,3 +56,11 @@ The root-level Game Design and Project Overview subject documents remain canonic
 
 ## Threat and disaster art bibles
 See [[Art/Threat Bibles/README - Ruined Season Threat Art Bible Index]] for the five individual production bibles. Each identity bible is linked directly from its owning map specification; environmental Threats remain non-creature disaster systems.
+
+
+## Progression and quest design — OD-072/OD-073
+
+- [[Design/Progression/README - Progression Design]] — CareerLevel, XP, Prestige, Salvage and quest navigation.
+- [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]] — economy/progression owner specification.
+- [[Design/Progression/Ruined Season Daily and Weekly Quest Board Specification]] — daily, weekly and long-contract rules.
+- [[Design/Client/Ruined Season Progression HUD, Quest Board and Dual-Route Shop UI]] — client-facing progression and quest presentation.
