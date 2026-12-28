@@ -170,3 +170,5 @@ Run the same suite for all five maps:
 **Cannot be declared complete from documentation:** final coordinates, collision dimensions, traversal seconds, network/streaming profiles, final resource yields, ability damage/cooldowns, animation timings, performance thresholds, Roblox asset IDs, live Studio behavior and human playtest outcomes. These require the actual game workspace, approved source/API contracts and measurement. Treat them as evidence-dependent values, not permission for Codex to invent production constants.
 
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]] — detailed per-map environment kits, landmarks, interactive props, state variants, audio, VFX, HUD assets, performance and provenance requirements.
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]] — full optional objectives, environmental storytelling, risk/reward steps and non-blocking InteractionIds for all five maps.
