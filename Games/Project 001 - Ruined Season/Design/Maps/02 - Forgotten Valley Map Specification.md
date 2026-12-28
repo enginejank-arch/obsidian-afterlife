@@ -108,3 +108,8 @@ Flood/wind thresholds, hazard durations, forecast lead windows, map coordinates,
 
 ## Owning environmental Threat art bible
 [[Art/Threat Bibles/Tempest — Environmental Threat and Art Bible]] — storm-front, flood, blackout and structural-pressure visual grammar. Tempest is an environmental controller, not a monster/avatar.
+
+
+## Audio implementation cross-reference
+
+Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for FV region beds, objective cues and Tempest hazard state transitions. Flood warning and active audio must follow the authoritative warning state and actual FloodSurface collision/passability state. Blackout may not suppress critical UI warnings; structural stress audio must not imply an actual collapse unless the world state implements one. Manifest FV_* AbilityIds still require explicit mapping to TEMPEST_* EffectDefinitionIds.
