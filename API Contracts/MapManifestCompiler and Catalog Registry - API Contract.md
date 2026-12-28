@@ -355,3 +355,8 @@ This is spatial reference validation only. It does not imply HazardWarnings/Haza
 MapLoader now validates that the server-only ThreatAbilityDefinitions folder contains exactly one Configuration for every compiled manifest ThreatAbilities entry. Name must equal the AbilityId attribute; missing, duplicate and unexpected ability identities reject the template.
 
 This does not imply target eligibility or effect implementation. AllowedRegionIds, approved per-map ability profiles, telegraph/effect definition IDs and numeric ability tuning remain Agent 2/catalog-owner requirements.
+
+
+## Objective interaction marker identity — 2026-12-28
+
+The generated ObjectivePoints marker for each compiled Objective interaction must have MarkerId=TargetStableId and matching ObjectiveId and RegionId. The resolver verifies unique stable marker identity in the active map clone. Static source parity confirms all 30 Objective interaction ID/objective/region tuples match the five greybox generator definitions.
