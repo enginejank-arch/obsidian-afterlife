@@ -257,3 +257,10 @@ OD-012–OD-014 approve the reward ownership boundary: durable reward obligation
 ## OD policy crosswalk — approved reward ownership boundary — 27 December 2026
 
 OD-012–OD-014 approve the reward ownership boundary: durable reward obligations survive disconnect; grants are applied under a valid profile lease using atomic profile-side GrantId/fingerprint idempotency; one MatchResultsRepository aggregate owns immutable Result, immutable RewardPlan, GrantDeliveryLedger and ReturnLedger; and return processing need not wait for every reward to be Applied once Result, complete RewardPlan and return obligations are durable. RewardPolicy calculation remains distinct from RewardService delivery. Product grant definitions, exact reward eligibility/amounts and retention parameters remain to be specified; do not infer them from these architecture approvals.
+
+
+## Source implementation addendum — 28 December 2026
+
+RewardService source now consumes only immutable grant envelopes already committed to MatchResultsRepository. It claims GrantDeliveryLedger entries, applies each grant through `PlayerDataService:ApplyDurableRewardGrant(player, envelope)` under the active player profile lease, then acknowledges Applied in the aggregate. PlayerDataService persists GrantId + PayloadFingerprint with the profile delta so replay after an uncertain aggregate acknowledgement is idempotent. Disconnected or unloaded participants remain pending; no bare UserId profile mutation is performed.
+
+Reward retry scheduling is injected; no new retry interval, grant amount, eligibility rule or retention policy is defaulted. RewardPolicy and MatchResultsService remain required injected dependencies. Fourteen new deterministic service-double tests across result/reward and return orchestration are authored/registered but not executed. No live Roblox profile/DataStore or multiplayer verification is claimed. See source branch `codex/rs-results-reward-integration`, commit `222ffc08d7b62d95f4261060444c96dad5b7388a`, draft PR #19.
