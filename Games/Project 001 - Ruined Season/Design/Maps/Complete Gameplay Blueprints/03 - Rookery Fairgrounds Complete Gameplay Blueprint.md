@@ -94,11 +94,11 @@ Survivors can verify by checking the reflection response, following the cue to i
 | AbilityId | Function | Telegraph and response | Hard limits |
 |---|---|---|---|
 | `RF_TOLLING_BELL` | Create temporary pressure in one broad sector | Distinct bell preparation/strike; Survivor leaves sector, takes cover or uses an optional sound control | Coarse sector only; no exact location reveal |
-| `RF_MIRROR_LURE` | Spawn a false cue at one registered lure point | Stable reflection/audio signature; Survivor verifies through second channel or reroutes | Cannot fake trusted UI, player identity, objective prompt or extraction state |
+| `RF_MIRROR_LURE` | Create a short-lived distorted reflection/decoy silhouette or false attraction cue at one registered point | Stable lure signature in reflection/audio/light behavior; Survivor verifies through a second channel, checks the actual route or chooses not to commit | Cannot impersonate a real teammate identity or authoritative player marker, objective prompt, objective completion, system warning or extraction state; lure is bounded and expires |
 | `RF_RIDE_REVERSAL` | Change one eligible attraction shutter/route segment | Motor clank, light sequence and route marker show pending change | One segment; never changes collision unexpectedly beneath a player or closes every path |
-| `RF_SHOWTIME` | Committed short-range rush from a readable lane | Spotlight/stance wind-up and attack lane; sidestep, cover or break line of sight | No instant steering through hard corners; missed attack has recovery |
+| `RF_SHOWTIME` | A bounded reveal/engagement window that makes the Bellman's staged presence or intended pressure lane conspicuous for a short authored state | Distinct start cue, spotlight/attention shift and persistent end cue; Survivor breaks the announced sightline, changes route, uses cover or waits for the window to resolve | Does not disable Survivor controls, suppress trusted HUD or create a guaranteed hit; duration, exact reveal semantics and any follow-up attack remain catalog/tuning decisions, not an assumed rush |
 
-**Bellman signature object:** one tolling instrument is the primary recognition prop. Active sound stations can echo its signature but must not visually duplicate the instrument. Keep Bellman movement physical and deliberate.
+**Bellman signature object:** one tolling instrument is the primary recognition prop. Active sound stations can echo its signature but must not visually duplicate the instrument. Keep Bellman movement physical and deliberate. The current design dossier treats Showtime as a timed reveal/engagement window, not a separate committed rush. Any follow-up attack must be defined by its own approved ability/effect state rather than smuggled into Showtime.
 
 ## 6. Optional attraction interactions
 
@@ -129,7 +129,7 @@ Candidate buildables: `BUILDABLE_PORTABLE_WORKLIGHT` and `BUILDABLE_NOISE_DAMPEN
 4. **Service Yard:** power repair; Bellman chooses route pressure, bell sector or attack threat, not all at once.
 5. **Gate release:** mechanical gate animation gives clear state; ride reversal may change one approach but alternate remains.
 6. **Rescue signal:** active beacon creates final pressure opportunity.
-7. **Perimeter escape:** use either approach; Bellman commits to one attack window and recovers.
+7. **Perimeter escape:** use either approach; Bellman may open one bounded Showtime reveal/engagement window or choose a separate committed attack opportunity, then enters its authored recovery state.
 
 ## 9. Visual, audio and UI requirements
 
@@ -200,3 +200,12 @@ The current Studio prototype places all eleven spawn markers within the first re
 The current MapLoader branch sorts markers by name and assigns the first Survivor to `_01`; the other ten positions are not exercised by minimum-roster runtime selection. Production spawn selection must use a server-generated, reproducible per-match spawn plan: choose one of eleven for a single Survivor and N unique positions for N Survivors. Never trust a client-selected marker. Record the plan so a failed spawn can be reproduced.
 
 Research authority: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
+
+
+## 13. Ability dossier cross-reference correction — Showtime and Mirror Lure
+
+The newer game-repository `Design/Maps/ThreeMapExperienceDossiers.md` and Threat identity direction define:
+- Showtime as a short, bounded reveal/engagement window with a conspicuous start and end, not automatically a short-range rush.
+- Mirror Lure as a short-lived distorted reflection/decoy silhouette or false attraction cue, never an authoritative player identity or trusted UI event.
+
+This blueprint now aligns to those concepts. Exact reveal scope, privacy, duration, attack follow-up, cooldown, telegraph timing and effect behavior remain owned by the approved ThreatAbilityCatalog and are not numerically specified here.
