@@ -3,6 +3,7 @@
 **Document ID:** RS-MON-CODEX-001  
 **Date:** 2026-12-27  
 **Status:** Owner-directed repeatable-copy/trade/death-loss policy and implementation handoff; game-source migration and Studio verification pending  
+**Start here:** [[Production/Ruined Season Shop Catalog Expansion/Codex Start Prompt - Roblox Studio MCP Copy Economy and Exchange]]  
 **Primary input:** [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]  
 **Required policy:** [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]]  
 **Trade UX:** [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]]  
