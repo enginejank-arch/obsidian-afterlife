@@ -513,3 +513,17 @@ The next implementation tranche is actual Studio geometry and gameplay binding, 
 - Shared MapLoader integration owner notified in [PR #35 conversation](https://github.com/enginejank-arch/Afterlife/pull/35#issuecomment-8143850585) of the canonical spawn and template-folder corrections. The comment explicitly requests notice of any conflicting shared contract.
 - Agent 3 source branch head for this review tranche: `9d6a702fb7697c5b37f72f83ae5719548bca607a`.
 - No inherited PR has been merged by this workstream. No readiness flag has been promoted.
+
+
+### Resource and shelter crosswalk — owner review pending
+
+A deeper manifest/service audit found additional shared-contract discrepancies; Agent 3 has not changed the shared services.
+
+- YAML resource entries use per-instance `nodeId` with item, region, yield and respawn fields. The active runtime catalog uses grouped `ResourceId` entries. PR #59's MapResourceDefinitionCompiler requires physical ResourceSpawns parts to provide `NodeInstanceId`, `ResourceId`, `ItemId` and positive `Quantity`. The `nodeId` → `NodeInstanceId` mapping and each physical node's `ResourceId` mapping need ResourceService owner approval.
+- YAML shelter zone IDs differ from the runtime catalog IDs on all five maps. Footprint bounds, allowed buildables and structure limits are unresolved; ShelterService delegates placement validation to an injected adapter. The shelter owner must confirm canonical IDs and marker/adapter requirements.
+- Rookery YAML references `ITEM_INCIDENT_LEDGER`, absent from the inspected PR #59 GameplayCatalog candidates/aliases.
+- The inspected GameplayCatalog candidate set does not yet contain the proposed Rookery, Ashglass and Cinderline buildable candidates.
+
+Crosswalk: `Design/FiveMapRuntimeContentCrosswalk.md` in Afterlife. Findings were posted to PR #59 comment 8143903209 and PR #60 comment 8143904784. No shared resource, inventory, crafting, shelter or shop catalog code was changed by Agent 3.
+
+The updated source validation report is at source commit `161e45ea67f1d54e409056e57b31c2d15b67178b`. Source PR #63 now includes this crosswalk/blocker update. The source branch remains a draft and no map is RuntimeReady.
