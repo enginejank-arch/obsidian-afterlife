@@ -22,6 +22,12 @@ local MatchRecordRepositoryModule = require(Services:WaitForChild("MatchRecordRe
 local MatchBackendModule = require(Services:WaitForChild("MatchBackend"))
 local MatchCoordinatorModule = require(Services:WaitForChild("MatchCoordinator"))
 local WaitingRoomServerModule = require(Services:WaitForChild("WaitingRoomServer"))
+local RewardDeliveryRuntimeModule = require(Services:WaitForChild("RewardDeliveryRuntime"))
+local RewardDeliveryRuntimeConfig = require(Services:WaitForChild("RewardDeliveryRuntimeConfig"))
+local MatchResultsStoreConfig = require(Services:WaitForChild("MatchResultsStoreConfig"))
+local RewardInboxStoreConfig = require(Services:WaitForChild("RewardInboxStoreConfig"))
+local ReturnFailureConfig = require(Services:WaitForChild("ReturnFailureConfig"))
+local RewardRetryConfig = require(Services:WaitForChild("RewardRetryConfig"))
 
 local runtimeLock = ServerScriptService:FindFirstChild("RUINED_SEASON_RUNTIME_LOCK")
 if runtimeLock ~= nil then
@@ -93,6 +99,24 @@ local ok, startupError = pcall(function()
 	table.insert(owned, profileSessionService)
 	local profilesStarted, profileStartReason = profileSessionService:Start()
 	if not profilesStarted then error("Player profile sessions failed: " .. tostring(profileStartReason)) end
+
+	if RewardDeliveryRuntimeConfig.Enabled == true then
+		local rewardDeliveryRuntime = RewardDeliveryRuntimeModule.new({
+			DataStoreService = DataStoreService,
+			Players = Players,
+			HttpService = HttpService,
+			PlayerDataService = playerDataService,
+			ProfileSessionService = profileSessionService,
+			ResultStoreConfig = MatchResultsStoreConfig,
+			RewardInboxStoreConfig = RewardInboxStoreConfig,
+			ReturnFailureConfig = ReturnFailureConfig,
+			RewardRetryConfig = RewardRetryConfig,
+			Clock = os.time,
+		})
+		table.insert(owned, rewardDeliveryRuntime)
+		local rewardStarted, rewardStartReason = rewardDeliveryRuntime:Start()
+		if not rewardStarted then error("Reward delivery runtime failed: " .. tostring(rewardStartReason)) end
+	end
 
 	local monetizationService = MonetizationServiceModule.new({
 		MarketplaceService = MarketplaceService,
