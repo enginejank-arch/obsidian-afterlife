@@ -844,3 +844,19 @@ Primary companion: [[Production/Ruined Season Model and Animation Production/Res
 ### Map vote source/spec conflict — 27 December 2026
 
 MapVoteService source currently clears selection at vote start, allows the host to start a 5–120 second per-lobby vote, accepts votes from current lobby members, chooses a random map among tied top results, and returns `NoVotes` when no valid vote exists. The selected MapId is committed to LobbyService and later pinned by PartyService to each queue group. OD-067 still marks tie/no-vote policy unresolved; implementation does not equal owner approval. No dedicated MapVoteServiceTest is registered. Track owner decision, code/contract alignment and deterministic tie/no-vote tests before calling map-vote policy release-ready. This per-lobby vote is not global matchmaking cohort selection.
+
+
+## Queue worker branch reconciliation and additional reliability gates — 27 December 2026
+
+The earlier “worker missing” status is branch-specific. The standalone `codex/rs-durable-matchmaking-queue-v5` branch contains a real MatchmakingQueueWorker and MatchmakingQueueDispatchService and passed GitHub Actions run #52173721526 (33 Luau files compiled, 23 deterministic contract cases, three Rojo projects built). However it is incompatible with the current PartyService/schema-v2 queue line: v5 queues the entire lobby as one group, lets any roster member be Threat, supports only two maps and uses schema-v1 repository APIs.
+
+The latest party-aware source line has the required 2–3 member SurvivorOnly / solo ControllerOrSurvivor group semantics and schema-v2 source lock/ack/unlock protocol, but it still lacks a composed worker and dispatch consumer. Keep the status **worker implementation reference available; party-aware worker/dispatch integration missing**. Do not count v5 CI evidence toward v2 integration readiness.
+
+New v5-only risk findings:
+- Party arrival is durably marked complete before a best-effort PartyArrived notification closes the source lobby; no durable completion-notification outbox/polling repair path was found.
+- Same-AttemptId duplicate dispatch delivery can be processed sequentially after the local in-flight key is cleared and can invoke TeleportAsync again before arrival.
+- Queue TeleportInitFailed is logged/cleared from an in-memory map but is not persisted as a per-attempt failure outcome.
+- CompleteReservation is implemented but not called by the result lifecycle.
+- RosterCompleted is fired by MatchArrivalService but has no MatchRuntimeService/MatchService consumer in the v5 MatchPlaceBootstrap.
+
+The target remains implementation against schema v2: whole-group source locks and acknowledgements, role eligibility preserved to RoleService, idempotent dispatch attempts, durable arrival-to-source completion acknowledgement, full MapVersion bundle pinning, and result-commit-gated reservation completion. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]] for the detailed evidence and test matrix. This is static source/CI evidence only; no Roblox live runtime or multiplayer verification is claimed.
