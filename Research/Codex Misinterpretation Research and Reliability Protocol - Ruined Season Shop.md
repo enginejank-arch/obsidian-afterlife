@@ -600,3 +600,33 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** Fire jumps across walls or fails to spread through fuel corridors because player traversal and fire propagation are not the same network.
 **Control:** Dedicated versioned WildfireRegionSet with FuelLoad, SpreadDelaySeconds, ConnectedRegions, firebreak and fuel-consumed policy. Validate every neighbor ID independently from Routes.
 **Proof:** Deterministic spread graph tests include firebreaks, consumed fuel, no-fuel regions, invalid neighbors, expiry and match cleanup.
+
+### F47 — AssetPrivacy treated as universal asset permission
+**Cause:** Agent assumes enabling Asset Privacy controls audio, animation, models, packages and MeshParts, or that older assets become restricted retroactively.  
+**Symptom:** Assets work in the uploader's Studio but fail for the published experience, or assets are unintentionally Open Use.  
+**Control:** Audit each exact asset type and permission workflow. Asset Privacy creation defaults apply only to newly created Images, Decals and Meshes; other asset types have separate access controls. Track dependency closure and exact target UniverseId.  
+**Proof:** Restricted dependency test in an isolated universe, output error and successful authorized runtime load; asset-type and universe audit.
+
+### F48 — Production asset grant performed during experimentation
+**Cause:** Agent grants a Restricted asset to the live production game simply to test runtime loading.  
+**Symptom:** An effectively irreversible game-level access grant is made without release authorization.  
+**Control:** Validate first in an isolated development universe. Game-level Restricted asset grants are permanent; require owner approval before production UniverseId permission.  
+**Proof:** Permission change log includes target universe, asset, owner approval and runtime evidence.
+
+### F49 — Mesh visual geometry mistaken for collision truth
+**Cause:** Agent chooses PreciseConvexDecomposition or uses the visible mesh as the only collision shape without testing.  
+**Symptom:** Invisible snag points, blocked routes, false cover, missed collisions or severe physics cost.  
+**Control:** Render and collision geometry are separate; inspect collision visualization, use validated helper proxies for complex critical geometry, select CollisionFidelity from gameplay and performance evidence. Precise is not exact and has highest cost.  
+**Proof:** Traversal with actual player rig, collision captures and target-device physics profile for all route-critical meshes.
+
+### F50 — Script writes MeshPart.MeshId directly
+**Cause:** Codex assumes MeshId is an ordinary writable property.  
+**Symptom:** Runtime code fails security/property access or an asset build pipeline cannot create the intended mesh.  
+**Control:** MeshPart.MeshId is not script-writable; use imported Studio assets or the documented AssetService mesh creation/ApplyMesh workflow with error handling.  
+**Proof:** Static scan rejects MeshId assignments; actual import/create/load path is verified.
+
+### F51 — Creator Store asset brings unreviewed embedded scripts or restricted children
+**Cause:** Agent inserts a composite model based only on its thumbnail and leaves included scripts/dependencies active.  
+**Symptom:** Unintended code executes, missing child assets fail, or a redistributed composite violates asset restrictions.  
+**Control:** Inspect every included script and dependency; disable unreviewed scripts; record creator, rights, and child asset permission closure.  
+**Proof:** Asset Explorer audit, script review and successful target-universe dependency load.
