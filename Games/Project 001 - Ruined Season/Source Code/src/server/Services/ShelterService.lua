@@ -366,7 +366,15 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 	local repairKey = tostring(player.UserId) .. "|" .. structureId .. "|" .. requestId
 	local priorRepair = self._repairs[repairKey]
 	if priorRepair ~= nil then
-		if priorRepair.Status == "Pending" and priorRepair.ConsumeOperationId ~= nil then
+		if priorRepair.State == "Committing" then
+			return "Pending", self._structures[structureId] and self:_snapshot(self._structures[structureId]) or nil, "RepairCommitInProgress"
+		end
+		if priorRepair.State == "Completed" then
+			local completedStructure = self._structures[priorRepair.StructureId]
+			return "AlreadyApplied", if completedStructure then self:_snapshot(completedStructure) else nil, nil
+		end
+		if priorRepair.Status == "Pending" and priorRepair.CraftCommitted == true and priorRepair.ConsumeOperationId ~= nil then
+			priorRepair.State = "Committing"
 			local status = self._inventory:GetTransactionStatus(player, priorRepair.ConsumeOperationId)
 			if status == "Succeeded" or status == "AlreadyApplied" then
 				local priorStructure = self._structures[priorRepair.StructureId]
@@ -375,10 +383,12 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 					priorStructure.State = if priorStructure.Health >= priorStructure.MaximumHealth then "Active" else "Damaged"
 					priorStructure.Revision += 1
 					priorRepair.Status = "Succeeded"
+					priorRepair.State = "Completed"
 					self.StructureChanged:Fire("StructureRepaired", self:_snapshot(priorStructure), priorRepair.ConsumeOperationId)
 					return "AlreadyApplied", self:_snapshot(priorStructure), nil
 				end
 			end
+			priorRepair.State = "PendingReconciliation"
 		end
 		local priorStructure = self._structures[priorRepair.StructureId or structureId]
 		return priorRepair.Status, if priorStructure then self:_snapshot(priorStructure) else nil, priorRepair.Reason
@@ -403,13 +413,35 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 		return "Rejected", self:_snapshot(structure), "RepairRecipeMustGrantOneToken"
 	end
 	local craftRequestId = "repair:" .. requestId
-	local beginStatus, craftPreview, beginReason = self._crafting:BeginCraft(player, definition.RepairRecipeId, nil, craftRequestId)
-	if beginStatus ~= "Succeeded" and beginStatus ~= "AlreadyApplied" then return beginStatus, self:_snapshot(structure), beginReason end
-	local status, record, reason = self._crafting:CommitCraft(player, craftRequestId)
-	if status ~= "Succeeded" and status ~= "AlreadyApplied" then return status, self:_snapshot(structure), reason end
-	local inventorySnapshot, inventoryReason = self._inventory:GetInventorySnapshot(player)
-	if inventorySnapshot == nil then return "Pending", self:_snapshot(structure), inventoryReason end
 	local consumeId = self._matchId .. ":h:" .. tostring(player.UserId) .. ":" .. requestId
+	local repairRecord = {
+		Status = "Pending", State = "Committing", StructureId = structureId,
+		RepairAmount = definition.RepairAmount, CraftRequestId = craftRequestId,
+		ConsumeOperationId = consumeId, CraftCommitted = false,
+	}
+	self._repairs[repairKey] = repairRecord
+	local beginStatus, craftPreview, beginReason = self._crafting:BeginCraft(player, definition.RepairRecipeId, nil, craftRequestId)
+	if beginStatus ~= "Succeeded" and beginStatus ~= "AlreadyApplied" then
+		repairRecord.Status = beginStatus
+		repairRecord.State = if beginStatus == "Unavailable" or beginStatus == "Pending" then "PendingReconciliation" else "Rejected"
+		repairRecord.Reason = beginReason
+		return beginStatus, self:_snapshot(structure), beginReason
+	end
+	local status, record, reason = self._crafting:CommitCraft(player, craftRequestId)
+	if status ~= "Succeeded" and status ~= "AlreadyApplied" then
+		repairRecord.Status = status
+		repairRecord.State = if status == "Unavailable" or status == "Pending" then "PendingReconciliation" else "Rejected"
+		repairRecord.Reason = reason
+		return status, self:_snapshot(structure), reason
+	end
+	repairRecord.CraftCommitted = true
+	local inventorySnapshot, inventoryReason = self._inventory:GetInventorySnapshot(player)
+	if inventorySnapshot == nil then
+		repairRecord.Status = "Pending"
+		repairRecord.State = "PendingReconciliation"
+		repairRecord.Reason = inventoryReason
+		return "Pending", self:_snapshot(structure), inventoryReason
+	end
 	local consumeStatus, consumeSnapshot, consumeResult = self._inventory:ApplyInventoryTransaction(
 		player, consumeId, inventorySnapshot.Revision,
 		{ { ItemId = definition.RepairTokenItemId, Quantity = 1 } }, {},
@@ -426,17 +458,18 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 		end
 	end
 	if consumeStatus ~= "Succeeded" and consumeStatus ~= "AlreadyApplied" then
-		self._repairs[repairKey] = {
-			Status = "Pending", Reason = consumeResult, StructureId = structureId,
-			ConsumeOperationId = consumeId, RepairAmount = definition.RepairAmount,
-		}
+		repairRecord.Status = "Pending"
+		repairRecord.State = "PendingReconciliation"
+		repairRecord.Reason = consumeResult
 		return "Pending", self:_snapshot(structure), consumeResult
 	end
 	structure.Health = math.min(structure.MaximumHealth, structure.Health + definition.RepairAmount)
 	structure.State = if structure.Health >= structure.MaximumHealth then "Active" else "Damaged"
 	structure.Revision += 1
 	self.StructureChanged:Fire("StructureRepaired", self:_snapshot(structure), record.OperationId)
-	self._repairs[repairKey] = { Status = "Succeeded", Reason = nil }
+	repairRecord.Status = "Succeeded"
+	repairRecord.State = "Completed"
+	repairRecord.Reason = nil
 	return "Succeeded", self:_snapshot(structure), nil
 end
 
