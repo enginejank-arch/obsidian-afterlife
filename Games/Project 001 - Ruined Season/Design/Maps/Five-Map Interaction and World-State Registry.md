@@ -256,3 +256,12 @@ Add field-level validator tests for all `pointId → ObjectiveId → RegionId` m
 [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Objective Interaction Point and Stage Registry]] is the proposed physical marker/stage crosswalk. It distinguishes InteractionPointId, InteractionId, ObjectiveId, RegionId, TargetMarkerId and ordered StageId. A station may host several discrete actions. This is required before any YAML objectivePoints or prompt tree is projected into runtime.
 
 Current YAML point mapping defects are recorded in [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]]. The code YAML rows for Rookery/Ashglass/Cinderline cannot be consumed as-is.
+
+
+## Sequential objective stage and TrustedInteraction contract
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Trusted Interaction Adapter Integration and Stage Enforcement Research Delta]] and [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]].
+
+The legacy ObjectiveInteractionAdapter is the path wired into MatchService; TrustedInteractionAdapter is present but not wired and its manifest/policy requirements are not currently satisfied. The schema must add compiled Interactions/TargetStableId/StageId, and the composition root must use one canonical mutation path only.
+
+The current ObjectiveService RequiredProgress/CurrentProgress counter has no ordered stage state. Add server expected-stage/prerequisite state; reject Stage N until the previous stage is committed. RequiredProgress=1 in Luau is a non-production placeholder and cannot be treated as proof that multi-stage task steps exist.
