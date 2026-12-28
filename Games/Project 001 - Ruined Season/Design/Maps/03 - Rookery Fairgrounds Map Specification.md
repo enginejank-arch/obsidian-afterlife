@@ -105,6 +105,10 @@ Greybox tests must measure region readability, route ambiguity, cue discriminati
 - ProtectedVolumes identities: RF_SPAWN_PROTECTION_VOLUME, RF_FIRST_OBJECTIVE_PROTECTION_VOLUME.
 - Objective interaction identities: INT_RF_MAINTENANCE_ACCESS, INT_RF_POWER_CONTROL, INT_RF_PERIMETER_RELEASE, INT_RF_RESCUE_SIGNAL, INT_RF_INCIDENT_LEDGER, INT_RF_PUBLIC_LIGHTS.
 - Extraction marker identity: RF_EXTRACTION_MARKER_01.
+- Resource node identities: RF_NODE_WOOD_01, RF_NODE_SCRAP_01, RF_NODE_METAL_01, RF_NODE_CLOTH_01, RF_NODE_MEDICAL_01, RF_NODE_ELECTRICAL_01, RF_NODE_LEDGER_01.
+- Shelter zone identities: RF_SHELTER_MAIN, RF_SHELTER_SERVICE.
+- Hazard identities: RF_RESONANCE_MIDWAY, RF_MIRROR_LURE_FIELD.
+- Threat ability identities: RF_TOLLING_BELL, RF_MIRROR_LURE, RF_RIDE_REVERSAL, RF_SHOWTIME.
 - MapVersion remains TBD and must match MapCatalog; no production version is approved.
 
 The interaction compiler projection is source-authored, but RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset until owner approval. Resource/Crafting/Shelter bindings remain subject to shared catalog reconciliation. The generated ProtectedVolumes are prototype-only and do not implement safe-zone effects. No physical model, collision/traversal, streaming, accessibility, playtest or Studio evidence is claimed. RuntimeReady remains false.
