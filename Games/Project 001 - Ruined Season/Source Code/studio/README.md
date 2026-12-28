@@ -9,7 +9,8 @@ This folder contains manual Roblox Studio authoring/validation utilities. These 
 ## Current Agent 06 utilities
 
 - BuildFiveMapLandmarkPrototype.lua — creates map-specific, non-interactive landmark silhouette studies under LandmarkPass_PrototypeOnly.
-- ValidateFiveMapVisualPass.lua — read-only validation of visual and landmark prototype isolation.
+- BuildFiveThreatPresentationPrototype.lua — creates three embodied-hunter silhouette studies and two environmental-controller presentation studies, without gameplay logic.
+- ValidateFiveMapVisualPass.lua — read-only validation of visual, landmark and Threat presentation prototype isolation.
 
 ## Prerequisites and source reconciliation
 
