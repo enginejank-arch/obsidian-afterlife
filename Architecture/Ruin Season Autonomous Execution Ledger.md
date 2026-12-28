@@ -54,9 +54,23 @@ The first bounded comparison confirms the current composition factory is not a d
 
 This was a static filename, require, and content-hash comparison only. Constructor field-by-field and event-order compatibility remains unverified. No module was copied, no code test was run, and no Studio/runtime claim is made. The earlier “same local commit” observation refers to repository commit identity; it does not make the separately stored canonical project snapshot byte-identical to the root derived `src/` files.
 
+The public API comparison now establishes these concrete deltas:
+
+| Module | Canonical vault API | Derived checkout API | Compatibility finding |
+|---|---|---|---|
+| `RoleHistoryStore` | `GetSnapshot`, `GetMatchSelection`, `CommitSelection`, `GetHistory`, `ClearMatchSelection`, `Destroy` | Same named public methods | Names/signatures align in static inspection; 0-byte-hash match still means internals require review. |
+| `RoleService` | `AssignRoles(players, mapId, matchId, waitingSinceByUserId?)` | Adds `roleEligibilityByUserId?` | Derived API reflects later party-role eligibility; vault implementation needs the OD-070 trace and tests before use. |
+| `MapLoader` | `LoadMap`, `GetTemplate`, `GetLoadedMap`, `DestroyMap`, `Destroy` | Adds manifest compilation/readiness, `SpawnPlayers`, and `GetLoadedMapData` | Derived callers rely on map context and spawn behavior absent from the vault API. |
+| `ObjectiveService` | `SetRoster(matchId, userIds)` | Adds pause state, objective dependency failure propagation, and `MarkEscaped` | Derived match lifecycle/outcome callers need methods the vault service does not expose. |
+| `MatchService` | Requires `DisconnectPolicy`; owns basic phase, result/reward resolution and cleanup | Requires hazard/controller, survivor/combat/threat, results, return, outcome and retry dependencies; adds disconnect/rejoin recovery and pending-finalization methods | This is a different service boundary, not a constructor-only wrapper change. |
+| `RewardService` | `PlayerDataService + RewardPolicy`; `AwardMatchRewards(...)` | Durable results repository claims, fenced grant delivery, profile-load retry and grant status APIs | The reward data model and persistence ownership differ; adapting by renaming calls would break durability semantics. |
+| `MatchRuntimeService` | Requires arrival, profile session and `MatchService` | Also requires `GameplayRuntimeService` and start-retry scheduler; manages gameplay publication and unwind | Canonical runtime lacks the derived graph and pre-start lifecycle dependencies. |
+
+Static startup review found an immediate defect in the derived checkout's bootstrap: its `MatchPlaceStartupCoordinator` `Services` table omits `MatchThreatControllers` and `ReturnTransferBackend`, while `RequiredServiceNames` includes both. `MatchPlaceStartupCoordinator:Start()` rejects any missing required service before starting the order, so this graph cannot pass its own readiness check as written. The factory does return both objects in `composition.Services`; the bootstrap simply does not forward them. This is source-reviewed only; no execution or test reproduction was run. Independently, its `Config.MatchPlaceId` startup guard and private binding/readiness gates still fail closed until real PlaceId and approved content/bindings exist.
+
 ### Next exact action
 
-Reconcile the seven same-name factory dependencies and the bootstrap/startup contracts field-by-field, then decide whether a minimal compatible composition slice can be ported or whether the canonical runtime must first receive a staged dependency migration. Preserve provenance for each imported file and keep PlaceId sentinels and all map `RuntimeReady=false` gates intact. Recheck remote heads/PR/CI when GitHub access is restored.
+Use the source traceability matrix and MatchPlace contract to stage a canonical import plan for the incompatible seven-module core and its 54 missing factory dependencies. The derived coordinator omission is a contained candidate correction, but it must be made in the selected integration lineage and accompanied by a canonical equivalent only after that lineage is reconciled. Preserve provenance and keep PlaceId sentinels and map `RuntimeReady=false` gates intact. Recheck remote heads/PR/CI when GitHub access is restored.
 
 ## Active continuation checkpoint — 2026-12-28
 
