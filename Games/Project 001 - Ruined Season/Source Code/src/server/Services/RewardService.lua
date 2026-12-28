@@ -1,87 +1,363 @@
 --!strict
--- RUINED_SEASON | RewardService
--- Idempotent per-player reward orchestration. Currency/XP values are owned by
--- an injected server-only RewardPolicy; this module never invents reward amounts.
+-- RUINED SEASON | Durable RewardPlan outbox dispatcher.
+-- MatchResultsRepository owns grant delivery claims; PlayerDataService owns the
+-- profile lease and idempotent GrantId + PayloadFingerprint application.
+-- This service never recalculates reward values or writes directly to profiles.
 
 local RewardService = {}
 RewardService.__index = RewardService
 
-local VALID_OUTCOMES = table.freeze({
-	SurvivorVictory = true,
-	ThreatVictory = true,
-	Draw = true,
-	InvalidMatch = true,
+local RETRYABLE_APPLY_FAILURES = table.freeze({
+	ProfileNotLoaded = true,
+	ProfileSessionNotOwned = true,
+	ProfileLeaseLost = true,
+	PersistencePending = true,
+	DataStoreUnavailable = true,
+	ProfileLocked = true,
 })
 
-local function isNonNegativeFinite(value: any): boolean
-	return typeof(value) == "number"
-		and value == value
-		and value ~= math.huge
-		and value ~= -math.huge
-		and value >= 0
+local function nonEmpty(value: any): boolean
+	return typeof(value) == "string" and value ~= ""
+end
+
+local function isPositiveInteger(value: any): boolean
+	return typeof(value) == "number" and value == value
+		and value > 0 and value < math.huge and value % 1 == 0
+end
+
+local function isFinite(value: any): boolean
+	return typeof(value) == "number" and value == value
+		and value ~= math.huge and value ~= -math.huge
+end
+
+local function findGrant(grants: any, grantId: string): any?
+	if typeof(grants) ~= "table" then return nil end
+	for _, grant in ipairs(grants) do
+		if typeof(grant) == "table" and grant.GrantId == grantId then
+			return grant
+		end
+	end
+	return nil
 end
 
 function RewardService.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
-	assert(dependencies.PlayerDataService ~= nil, "PlayerDataServiceRequired")
-	assert(dependencies.RewardPolicy ~= nil, "RewardPolicyRequired")
+	assert(dependencies.Repository ~= nil, "MatchResultsRepositoryRequired")
+	assert(typeof(dependencies.Repository.GetResult) == "function", "MatchResultsRepositoryGetResultRequired")
+	assert(typeof(dependencies.Repository.ClaimGrant) == "function", "MatchResultsRepositoryClaimGrantRequired")
+	assert(typeof(dependencies.Repository.MarkGrantApplied) == "function", "MatchResultsRepositoryMarkGrantAppliedRequired")
+	assert(typeof(dependencies.Repository.MarkGrantConflict) == "function", "MatchResultsRepositoryMarkGrantConflictRequired")
+	assert(typeof(dependencies.Repository.ReleaseGrantClaim) == "function", "MatchResultsRepositoryReleaseGrantClaimRequired")
+	assert(dependencies.PlayerDataService ~= nil
+		and typeof(dependencies.PlayerDataService.ApplyDurableRewardGrant) == "function",
+		"DurableProfileRewardGrantRequired")
+	assert(dependencies.Players ~= nil and typeof(dependencies.Players.GetPlayerByUserId) == "function",
+		"PlayersServiceRequired")
+	assert(dependencies.HttpService ~= nil
+		and typeof(dependencies.HttpService.GenerateGUID) == "function", "HttpServiceRequired")
+	assert(dependencies.RewardRetryScheduler ~= nil
+		and typeof(dependencies.RewardRetryScheduler.ScheduleRewardRetry) == "function"
+		and typeof(dependencies.RewardRetryScheduler.GetStatus) == "function"
+		and typeof(dependencies.RewardRetryScheduler.GetIntervalSeconds) == "function",
+		"RewardRetrySchedulerRequired")
+	assert(isFinite(dependencies.ClaimLeaseSeconds) and dependencies.ClaimLeaseSeconds > 0,
+		"ClaimLeaseSecondsRequired")
+	local retryInterval = dependencies.RewardRetryScheduler:GetIntervalSeconds()
+	assert(isFinite(retryInterval) and retryInterval >= dependencies.ClaimLeaseSeconds,
+		"RewardRetryIntervalMustCoverClaimLease")
+
 	local self = setmetatable({}, RewardService)
+	self._repository = dependencies.Repository
 	self._playerData = dependencies.PlayerDataService
-	self._policy = dependencies.RewardPolicy
+	self._players = dependencies.Players
+	self._http = dependencies.HttpService
+	self._retry = dependencies.RewardRetryScheduler
+	self._claimLeaseSeconds = dependencies.ClaimLeaseSeconds
+	self._clock = dependencies.Clock or os.time
+	self._activeMatches = {}
+	self._delivering = {}
+	self._lastFailure = {}
 	self._destroyed = false
 	return self
 end
 
-function RewardService:AwardMatchRewards(matchId: string, outcome: string, matchSnapshot: any)
+function RewardService:SetActiveMatch(matchId: string)
 	if self._destroyed then return false, "ServiceUnavailable" end
-	if typeof(matchId) ~= "string" or matchId == "" or #matchId > 64
-		or not VALID_OUTCOMES[outcome]
-		or typeof(matchSnapshot) ~= "table"
-		or typeof(matchSnapshot.Assignments) ~= "table"
-		or next(matchSnapshot.Assignments) == nil then
-		return false, "InvalidRewardRequest"
-	end
-
-	local failures = 0
-	for userId, assignment in pairs(matchSnapshot.Assignments) do
-		if typeof(userId) ~= "number" or userId <= 0 or userId % 1 ~= 0
-			or typeof(assignment) ~= "table"
-			or (assignment.Role ~= "Threat" and assignment.Role ~= "Survivor") then
-			return false, "InvalidRewardParticipant"
-		end
-		local policyOk, grant, policyReason = pcall(function()
-			return self._policy:CalculateMatchReward(
-				userId,
-				assignment.Role,
-				outcome,
-				matchSnapshot
-			)
-		end)
-		if not policyOk or typeof(grant) ~= "table"
-			or not isNonNegativeFinite(grant.Currency or 0)
-			or not isNonNegativeFinite(grant.Experience or 0) then
-			return false, policyReason or "RewardPolicyFailed"
-		end
-
-		local transactionId = matchId .. ":" .. tostring(userId)
-		local grantOk, granted, grantReason = pcall(function()
-			return self._playerData:GrantRewardTransaction(
-				userId,
-				transactionId,
-				grant
-			)
-		end)
-		if not grantOk or not granted then
-			failures += 1
-			self._lastFailure = grantReason or "RewardPending"
-		end
-	end
-	if failures > 0 then return false, "RewardPending" end
+	if not nonEmpty(matchId) or #matchId > 64 then return false, "InvalidMatchId" end
+	self._activeMatches[matchId] = true
 	return true, nil
 end
 
+function RewardService:_schedule(matchId: string, grantId: string)
+	if self._destroyed then return false, "ServiceUnavailable" end
+	local retryStatusOk, retryStatus = pcall(function()
+		return self._retry:GetStatus(matchId, grantId)
+	end)
+	if not retryStatusOk or typeof(retryStatus) ~= "table" then
+		return false, "RewardRetryStatusUnavailable"
+	end
+	local nextAttempt = (retryStatus.LastAttempt or 0) + 1
+	local scheduled, reason = self._retry:ScheduleRewardRetry(
+		matchId,
+		grantId,
+		nextAttempt,
+		function()
+			if not self._destroyed then
+				self:DeliverPending(matchId)
+			end
+		end
+	)
+	if scheduled ~= true then
+		self._lastFailure[matchId .. ":" .. grantId] = reason or "RewardRetryUnavailable"
+		return false, reason or "RewardRetryUnavailable"
+	end
+	return true, nil
+end
+
+function RewardService:_releaseAndSchedule(matchId: string, grantId: string, claimIdentity: string, aggregate: any, reasonCode: string)
+	local released, updated, releaseReason = self._repository:ReleaseGrantClaim(
+		matchId, grantId, claimIdentity, reasonCode, aggregate.RecordRevision
+	)
+	if released == "AlreadyApplied" then return true, nil, updated end
+	if released ~= "Released" or typeof(updated) ~= "table" then
+		return false, releaseReason or released or "RewardClaimReleasePending", updated
+	end
+	local scheduled, scheduleReason = self:_schedule(matchId, grantId)
+	if not scheduled then
+		return false, scheduleReason or "RewardRetryUnavailable", updated
+	end
+	return true, nil, updated
+end
+
+function RewardService:_deliverGrant(matchId: string, grant: any, aggregate: any)
+	local grantId = grant.GrantId
+	if not nonEmpty(grantId) or not isPositiveInteger(grant.UserId)
+		or not nonEmpty(grant.PayloadFingerprint) or typeof(grant.Payload) ~= "table" then
+		return "Conflict", aggregate, "InvalidDurableRewardEnvelope"
+	end
+	local ledger = aggregate.GrantDeliveryLedger and aggregate.GrantDeliveryLedger[grantId]
+	if typeof(ledger) ~= "table" then return "Conflict", aggregate, "RewardGrantLedgerEntryMissing" end
+	if ledger.State == "Applied" then return "Applied", aggregate, nil end
+	if ledger.State == "Conflict" then return "Conflict", aggregate, ledger.LastReason or "RewardGrantConflict" end
+
+	local player = self._players:GetPlayerByUserId(grant.UserId)
+	if player == nil or player.Parent ~= self._players then
+		local scheduled, reason = self:_schedule(matchId, grantId)
+		return "Pending", aggregate, reason or (if scheduled then "ParticipantOffline" else "RewardRetryUnavailable")
+	end
+	if ledger.State == "Claimed" and isFinite(ledger.ClaimUntil) and ledger.ClaimUntil > self._clock() then
+		local scheduled, reason = self:_schedule(matchId, grantId)
+		return "Pending", aggregate, reason or (if scheduled then "GrantClaimHeldByAnotherWorker" else "RewardRetryUnavailable")
+	end
+
+	local claimIdentityOk, claimIdentity = pcall(function()
+		return self._http:GenerateGUID(false)
+	end)
+	if not claimIdentityOk or not nonEmpty(claimIdentity) then
+		return "Pending", aggregate, "RewardClaimIdentityUnavailable"
+	end
+	local claimStatus, claimed, claimReason = self._repository:ClaimGrant(
+		matchId, grantId, claimIdentity, aggregate.RecordRevision
+	)
+	if claimStatus == "Applied" or claimStatus == "AlreadyApplied" then
+		return "Applied", claimed or aggregate, nil
+	end
+	if claimStatus == "AlreadyClaimed" then
+		local scheduled, scheduleReason = self:_schedule(matchId, grantId)
+		return "Pending", claimed or aggregate, scheduleReason or (if scheduled then "GrantClaimHeldByAnotherWorker" else "RewardRetryUnavailable")
+	end
+	if claimStatus == "Conflict" and claimReason == "RevisionMismatch" then
+		local scheduled, scheduleReason = self:_schedule(matchId, grantId)
+		return "Pending", claimed or aggregate, scheduleReason or "RewardAggregateRevisionChanged"
+	end
+	if claimStatus == "Pending" or claimStatus == "Unavailable" then
+		local scheduled, scheduleReason = self:_schedule(matchId, grantId)
+		return "Pending", claimed or aggregate, scheduleReason or claimReason or "RewardClaimPersistencePending"
+	end
+	if claimStatus ~= "Claimed" or typeof(claimed) ~= "table" then
+		return "Conflict", claimed or aggregate, claimReason or claimStatus or "RewardClaimRejected"
+	end
+	local claimedEntry = claimed.GrantDeliveryLedger and claimed.GrantDeliveryLedger[grantId]
+	if typeof(claimedEntry) ~= "table" or claimedEntry.ClaimIdentity ~= claimIdentity
+		or claimedEntry.State ~= "Claimed" then
+		return "Pending", claimed, "RewardClaimIdentityMismatch"
+	end
+
+	local currentGrant = findGrant(claimed.RewardPlan and claimed.RewardPlan.Grants, grantId)
+	if currentGrant == nil
+		or currentGrant.UserId ~= grant.UserId
+		or currentGrant.PayloadFingerprint ~= grant.PayloadFingerprint then
+		local status, updated = self._repository:MarkGrantConflict(
+			matchId, grantId, "ImmutableRewardEnvelopeMismatch", claimed.RecordRevision
+		)
+		return "Conflict", updated or claimed, status
+	end
+
+	local applyOk, applied, profileRevision, applyReason = pcall(function()
+		return self._playerData:ApplyDurableRewardGrant(player, {
+			GrantId = currentGrant.GrantId,
+			UserId = currentGrant.UserId,
+			PayloadFingerprint = currentGrant.PayloadFingerprint,
+			Payload = currentGrant.Payload,
+		})
+	end)
+	if not applyOk then
+		applyReason = "ProfileGrantCallFailed"
+		applied = false
+	end
+	if applied ~= true then
+		if applyReason == "DurableGrantFingerprintConflict"
+			or applyReason == "InvalidDurableGrant"
+			or applyReason == "InvalidDurableGrantPayload" then
+			local conflictStatus, updated, conflictReason = self._repository:MarkGrantConflict(
+				matchId, grantId, applyReason, claimed.RecordRevision
+			)
+			return "Conflict", updated or claimed, conflictReason or conflictStatus
+		end
+		if RETRYABLE_APPLY_FAILURES[applyReason] then
+			local released, releaseReason, updated = self:_releaseAndSchedule(
+				matchId, grantId, claimIdentity, claimed, applyReason
+			)
+			if not released then return "Pending", updated or claimed, releaseReason or applyReason end
+			return "Pending", updated or claimed, applyReason
+		end
+		-- Unknown outcomes are ambiguous: the profile transaction may have committed.
+		-- Keep the claim until its lease expires, then replay the same GrantId and
+		-- PayloadFingerprint. Never release an unclassified outcome as definitely unapplied.
+		local scheduled, scheduleReason = self:_schedule(matchId, grantId)
+		return "Pending", claimed, applyReason or scheduleReason or "ProfileGrantOutcomeUncertain"
+	end
+	if not isFinite(profileRevision) or profileRevision < 0 then
+		-- Profile application may already have committed. Keep the claim until lease
+		-- expiry so the next worker can replay safely through GrantId/fingerprint.
+		local scheduled, reason = self:_schedule(matchId, grantId)
+		return "Pending", claimed, reason or (if scheduled then "ProfileRevisionUnavailable" else "RewardRetryUnavailable")
+	end
+
+	local appliedStatus, updated, appliedReason = self._repository:MarkGrantApplied(
+		matchId, grantId, claimIdentity, profileRevision, claimed.RecordRevision
+	)
+	if appliedStatus == "Applied" or appliedStatus == "AlreadyApplied" then
+		return "Applied", updated or claimed, nil
+	end
+	-- The profile transaction is idempotent. Keep the durable claim to expire and
+	-- let a later worker replay the same fingerprint before completing the ledger.
+	local scheduled, scheduleReason = self:_schedule(matchId, grantId)
+	return "Pending", updated or claimed, appliedReason or scheduleReason or appliedStatus or "RewardLedgerCompletionPending"
+end
+
+function RewardService:DeliverPending(matchId: string)
+	if self._destroyed then return "Unavailable", nil, "ServiceUnavailable" end
+	if not nonEmpty(matchId) or #matchId > 64 then return "Invalid", nil, "InvalidMatchId" end
+	if not self._activeMatches[matchId] then return "Unavailable", nil, "MatchNotActivated" end
+	if self._delivering[matchId] then return "Pending", nil, "DeliveryAlreadyRunning" end
+	self._delivering[matchId] = true
+
+	local ok, status, summary, reason = pcall(function()
+		local readStatus, aggregate, readReason = self._repository:GetResult(matchId)
+		if readStatus ~= "Found" or typeof(aggregate) ~= "table" then
+			return "Pending", nil, readReason or readStatus or "RewardAggregateUnavailable"
+		end
+		local grants = aggregate.RewardPlan and aggregate.RewardPlan.Grants
+		local ledger = aggregate.GrantDeliveryLedger
+		if typeof(grants) ~= "table" or typeof(ledger) ~= "table" then
+			return "Conflict", nil, "RewardAggregateContractInvalid"
+		end
+
+		local appliedCount, pendingCount, conflictCount = 0, 0, 0
+		local currentAggregate = aggregate
+		for _, grant in ipairs(grants) do
+			local grantStatus, updated, grantReason = self:_deliverGrant(matchId, grant, currentAggregate)
+			if typeof(updated) == "table" then currentAggregate = updated end
+			if grantStatus == "Applied" then
+				appliedCount += 1
+			elseif grantStatus == "Conflict" then
+				conflictCount += 1
+			else
+				pendingCount += 1
+			end
+			if grantReason ~= nil then self._lastFailure[matchId .. ":" .. tostring(grant.GrantId)] = grantReason end
+		end
+		local result = {
+			MatchId = matchId,
+			Total = #grants,
+			Applied = appliedCount,
+			Pending = pendingCount,
+			Conflicts = conflictCount,
+			RecordRevision = currentAggregate.RecordRevision,
+		}
+		if conflictCount > 0 then return "RecoveryRequired", result, "RewardGrantConflict" end
+		if pendingCount > 0 then return "Pending", result, "RewardDeliveryPending" end
+		return "Complete", result, nil
+	end)
+	self._delivering[matchId] = nil
+	if not ok then return "Pending", nil, "RewardDeliveryCoordinatorFailed" end
+	return status, summary, reason
+end
+
+function RewardService:OnProfileLoaded(player: any)
+	if self._destroyed or player == nil or player.Parent ~= self._players then
+		return "Unavailable", nil, "ProfileSessionUnavailable"
+	end
+	local attempted = 0
+	local pending = 0
+	for matchId in pairs(self._activeMatches) do
+		local readStatus, aggregate = self._repository:GetResult(matchId)
+		if readStatus == "Found" and typeof(aggregate) == "table"
+			and aggregate.RewardPlan and typeof(aggregate.RewardPlan.Grants) == "table" then
+			local hasGrant = false
+			for _, grant in ipairs(aggregate.RewardPlan.Grants) do
+				if grant.UserId == player.UserId then
+					local entry = aggregate.GrantDeliveryLedger
+						and aggregate.GrantDeliveryLedger[grant.GrantId]
+					if typeof(entry) == "table" and entry.State ~= "Applied" then
+						hasGrant = true
+						break
+					end
+				end
+			end
+			if hasGrant then
+				attempted += 1
+				local status = self:DeliverPending(matchId)
+				if status ~= "Complete" then pending += 1 end
+			end
+		end
+	end
+	return if pending > 0 then "Pending" else "Reconciled", {
+		AttemptedMatches = attempted,
+		PendingMatches = pending,
+	}, nil
+end
+
+function RewardService:GetStatus(matchId: string, grantId: string?)
+	if not nonEmpty(matchId) then return nil end
+	if grantId ~= nil then
+		return self._lastFailure[matchId .. ":" .. grantId]
+	end
+	local readStatus, aggregate = self._repository:GetResult(matchId)
+	if readStatus ~= "Found" or aggregate == nil then return nil end
+	local total, applied, pending, conflicts = 0, 0, 0, 0
+	for _, entry in pairs(aggregate.GrantDeliveryLedger or {}) do
+		total += 1
+		if entry.State == "Applied" then applied += 1
+		elseif entry.State == "Conflict" then conflicts += 1
+		else pending += 1 end
+	end
+	return { Total = total, Applied = applied, Pending = pending, Conflicts = conflicts }
+end
+
+function RewardService:DestroyMatch(matchId: string)
+	if not nonEmpty(matchId) then return true end
+	self._activeMatches[matchId] = nil
+	self._delivering[matchId] = nil
+	return true
+end
+
 function RewardService:Destroy()
+	if self._destroyed then return true end
 	self._destroyed = true
+	table.clear(self._activeMatches)
+	table.clear(self._delivering)
 	return true
 end
 
