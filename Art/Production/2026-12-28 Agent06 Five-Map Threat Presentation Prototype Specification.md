@@ -81,3 +81,15 @@ Agent 06 checked the exact region IDs against Agent 03's current studio/BuildFiv
 | Cinderline Ridge | CR_RANGER_STATION; CR_WATER_TANK_CREEK; CR_LOOKOUT; CR_NORTH_FIREBREAK |
 
 The Threat presentation anchors are HF_DEEP_WOODLAND, RF_MIDWAY, AF_FURNACE_HALL, FV_FLOOD_CORRIDOR and CR_RIDGE_ROAD, respectively. All five are present in the same generator source.
+
+## Threat Art Bible reconciliation
+
+The prototype silhouettes are constrained by the five canonical Threat Art Bibles:
+
+- **Warden:** tall/narrow upper silhouette, compact center, long deliberate reach, clear head/neck and shoulder/arm separation. Trace-read is an attention pose, not a wallhack. Pounce requires visible load, facing/launch direction and recovery; traps require a discoverable ground tell. Avoid foliage camouflage, permanent glowing eyes and antler/branch shorthand.
+- **Bellman:** narrow upright silhouette with a distinct signature tolling prop. Keep head, attack arm and direction readable against ride frames, canvas and mirror panels. Lures must be fair and learnable; never fake objective UI or make decorative bells resemble active sources. Showtime has a visible committed stance/lane and recovery.
+- **Breaker:** broad top-heavy mass, planted lower body, visible head/forearms and clear braced/loaded/recovery poses. Grounding Blow and Ripper Charge need gameplay-owned bounded lane/impact cues; Forge Lock needs a visible registered mechanism; Tempered Hide is a defensive/reduced-mobility state, not a glowing armor or hidden-invulnerability effect.
+- **Tempest:** environmental storm system only. Its phase grammar is forecast → warning → active → recovery, using cloud/front, wind, water, electrical and structural cues. Water appearance must match actual passability; blackout must preserve navigation; no creature body or permanent tornado.
+- **Wildfire:** environmental fire system only. Its grammar is perimeter, wind, fuel, localized ignition, smoke and firebreak. Char is material history, not active danger; smoke must preserve route/objective readability; at least one viable evacuation route remains open. No fire creature.
+
+The current Studio studies are static silhouette/field blockouts. They do not implement the complete ability phase sequences, hazard boundaries, warning windows, collision or counterplay described in the bibles.
