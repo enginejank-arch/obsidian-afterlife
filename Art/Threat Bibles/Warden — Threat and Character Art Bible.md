@@ -83,3 +83,7 @@ Required: front/side/rear/three-quarter orthographic views; neutral scale refere
 - [ ] Provenance, asset IDs and lifecycle state recorded.
 
 **Boundary:** This is a written production brief, not an approved final character design or proof of an existing model.
+
+## Generated animation candidate — 2026-12-28
+
+Roblox Studio AnimationGen produced the original Warden attack-anticipation candidate recorded in the source repository at `Art/Threats/Warden/animations.json` (`RS_WARDEN_THREAT_TELEGRAPH_PRIMARY_R01`, `rbxassetid://104516195399261`). The generated clip is approximately 10.97 seconds and contains 330 keyframes. This is generation evidence only: the clip has not been previewed, retargeted to an approved runtime rig, checked in gameplay framing, or integrated. It does not establish a complete Warden presentation package or production readiness.
