@@ -829,3 +829,14 @@ Before implementing objective interactions or enabling any map:
 - add per-objective progress rule/stage definitions and prove one Survivor can complete each graph.
 
 A passing MapManifestCompiler test alone does not prove the graph used in a match is the graph it validated.
+
+
+## 26. Multi-stage objective progress — hard source/runtime gate
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]].
+
+Many map tasks require ordered actions. The current ObjectiveService only accumulates ProgressAmount toward RequiredProgress; it has no StageId or expected-stage owner. The old prompt adapter connects ProximityPrompts directly and advances progress without a stage sequence. A RequiredProgress counter cannot enforce action order.
+
+Codex must implement a single server-owned stage-state owner (new ObjectiveStageService or a versioned ObjectiveService extension). The owner derives the only allowed next StageId, commits it once, then updates objective completion when all required stages/predicates pass. Future-stage TargetStableIds must be rejected even if the client submits them. No client StageId or progress delta is accepted.
+
+The current game source contains both ObjectiveInteractionAdapter and TrustedInteractionAdapter. MatchService is wired to the legacy prompt adapter; TrustedInteractionAdapter is not wired, requires a compiled manifest.Interactions field that the current compiler does not emit, and depends on AllowRequest/GetMatchContext policy callbacks not found in the inspected composition. Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]] before selecting the canonical adapter.
