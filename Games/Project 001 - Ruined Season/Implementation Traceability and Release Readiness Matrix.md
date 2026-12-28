@@ -860,3 +860,10 @@ New v5-only risk findings:
 - RosterCompleted is fired by MatchArrivalService but has no MatchRuntimeService/MatchService consumer in the v5 MatchPlaceBootstrap.
 
 The target remains implementation against schema v2: whole-group source locks and acknowledgements, role eligibility preserved to RoleService, idempotent dispatch attempts, durable arrival-to-source completion acknowledgement, full MapVersion bundle pinning, and result-commit-gated reservation completion. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]] for the detailed evidence and test matrix. This is static source/CI evidence only; no Roblox live runtime or multiplayer verification is claimed.
+
+
+### v5 worker cadence and invalid PlaceId startup gate — 27 December 2026
+
+The separate v5 prototype config sets a five-second worker interval and 30-second lease, and every Waiting Room server starts a worker that scans two map queues. There is no randomized initial delay/poll jitter in the inspected worker. Approximate lease-acquisition attempts are `S × Q × 60/I` per minute, where S is active source servers, Q is configured queue IDs and I is the polling interval in seconds; current v5 settings yield `24 × S` across two queue keys. This is not a benchmark; test request budgets and synchronized polling under realistic lobby counts.
+
+The v5 config also sets LobbyPlaceId=0 and MatchPlaceId=0 and Config.Validate rejects these values before either bootstrap starts. CI build/test success therefore does not establish operational startup. Published PlaceIds and actual multi-place configuration remain required. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]].
