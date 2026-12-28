@@ -105,3 +105,10 @@ Greybox testing must measure fireline route integrity, response to wind/spot-fir
 ## Codex gameplay implementation handoff
 
 The complete map-specific gameplay loops, mechanics, controller counterplay, HUD/accessibility requirements, shared runtime rules and phased Codex execution prompts are maintained in [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]. This handoff supplements this map's region/objective/ability specification; it does not mark the map runtime-ready.
+
+
+## Complete gameplay blueprint and interaction registry
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/05 - Cinderline Ridge Complete Gameplay Blueprint]] — complete gameplay, area layout, objective steps, controller counterplay, resources, HUD/audio direction, greybox and map-specific QA.
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Interaction and World-State Registry]] — stable InteractionIds, world-state commit rules and placement-zone definitions.
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Gameplay Cohesion and Codex Build Standard]] — shared objective, inventory, routing, streaming and acceptance contracts.
