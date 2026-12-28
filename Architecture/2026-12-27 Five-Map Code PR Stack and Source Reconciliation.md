@@ -273,3 +273,4 @@ undefined
 The current source audit now includes the full comparison in [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Catalog and Manifest Projection Parity Research Delta]].
 
 Newly confirmed: the divergence includes resource grouping, resource IDs, item lists, shelter-zone counts/regions and map-specific buildable allowlists, in addition to the 11-spawn and item type mismatch. The Studio generator's hard-coded objectiveRegions table also differs from the game YAML objectivePoints in Rookery/Ashglass/Cinderline. Treat these as separate source projections and require full semantic parity before production compile.
+undefined
