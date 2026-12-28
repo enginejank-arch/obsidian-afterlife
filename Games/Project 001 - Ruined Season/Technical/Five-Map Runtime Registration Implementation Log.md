@@ -739,3 +739,21 @@ The deterministic perimeter search was increased from 24 samples to 72 evenly sp
 ## Implementation wave 11 — one-time per-region candidate cache
 
 The generator now computes the 72 bounds-clear perimeter candidates once per region, caches that list, and performs subsequent 10-stud spacing selection against the growing set of reserved markers. This prevents the same static greybox bounds queries from being repeated for every semantic marker in a region while keeping deterministic selection and fail-closed exhaustion behavior.
+
+
+## Implementation wave 12 — explicit opening-objective spawn orientation
+
+**Date:** 2026-12-28  
+**Source branch:** `agent3/five-map-production-content`  
+**Status:** Prototype orientation authoring implemented; sightline and gameplay validation outstanding.
+
+The eleven Survivor spawn markers in each map are now oriented toward the region containing the first required objective. Canonical targets:
+- Hollow Forest: `HF_DISCOVER_ACCESS` in `HF_FOREST_EDGE`.
+- Forgotten Valley: `FV_RESTORE_POWER` in `FV_UTILITY_DISTRICT`.
+- Rookery Fairgrounds: `RF_FIND_MAINTENANCE_ACCESS` in `RF_MAINTENANCE_TUNNEL`.
+- Ashglass Foundry: `AF_LOCATE_CONTROL_STATION` in `AF_CONTROL_LOFT`.
+- Cinderline Ridge: `CR_RESTORE_WATER_PUMP` in `CR_WATER_TANK_CREEK`.
+
+Each marker stores `FacingObjectiveId`, `FacingRegionId`, and `SpawnFacingStatus=PrototypeFacing`; the validator checks those values and the spawn's horizontal LookVector dot product against the target region center (minimum 0.98). This proves only deterministic orientation metadata and source math, not visibility, safe arrival, concealment or counterplay.
+
+All maps remain prototype-only; sightline review, solo critical-path tests and 11-Survivor multiplayer evidence remain outstanding.
