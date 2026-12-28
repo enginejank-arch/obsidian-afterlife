@@ -419,3 +419,10 @@ Integrated QA workflow **#52282020629** on PR #88 head `0656a5983705399a5c0aaa60
 Both changed regression suites pass: GameplayRuntimeFactoryTest 10/10 and MapManifestCompilerTest self-test. The 21 remaining failures include map context/cleanup, MatchBackend failed-player retry, outcome/results/reward/phase contracts, snapshot publication, MovementValidator input, Threat ability/runtime and the OD-067 role policy conflict. The 18 blocked cases remain unsupported fake Instance classes and scheduler emulation. Owners were notified on PRs #66, #71, #78, #79, #80 and #81.
 
 At the latest comparison, PR #88 is 18 commits ahead / 1 behind current Agent 1 PR #69; the only base-side change since the tested base is SurvivorStateServiceTest, which does not overlap the four changed files. PR #88 remains draft and unmerged. No merge into PR #69 or main is being performed without explicit owner authorization under the existing Codex PR-stack rule. The latest Agent 1 base head is `1515dacef45d99291a40c791f9bff240fc9d2269`; the tested PR #88 head is `0656a5983705399a5c0aaa6058787d2c92f7b1c6`.
+
+
+## Current branch comparison — 2026-12-28 11:08 UTC
+
+The current Agent 1 PR #69 head is `1515dacef45d99291a40c791f9bff240fc9d2269`. Its latest integrated QA run #52282120056 completed with 43/83 passed, 22 failed, 18 blocked. Luau compilation, all three Rojo builds, mapping/test inventory and advisory diagnostics passed; Lune failed. Artifact ID 18042939130.
+
+The selective PR #88 head `0656a5983705399a5c0aaa6058787d2c92f7b1c6` has the better targeted result: 44/83 passed, 21 failed, 18 blocked in run #52282020629, with GameplayRuntimeFactory 10/10 and MapManifestCompiler self-test passing. Current compare is 18 commits ahead / 1 behind the moving #69 branch; the one base-side change is SurvivorStateServiceTest and does not overlap the four changed paths. PR #88 remains a draft and is not merged. This is a one-test net improvement on the same 83-test inventory, not release readiness.
