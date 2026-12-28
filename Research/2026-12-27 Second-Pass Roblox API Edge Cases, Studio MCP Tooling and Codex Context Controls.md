@@ -829,3 +829,20 @@ The 16 December 2026 full-release announcement states:
 - Current limitations: Mesh/Image versioning unavailable until early 2027; UpdateTarget unsupported in Open Cloud Luau tasks (use CreateAssetVersionAsync for CI/CD until fixed); Studio-only AudioTextToSpeech is unsupported in Open Cloud tasks and has a lower limit.
 
 This Studio-side API does not remove the HTTP Assets API route-specific constraints or the need for rights, moderation and experience permission. See [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §11.
+
+## 24. Sixth-pass AssetService, partial-upload and Studio generation controls
+
+The detailed new reference is [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12. Current Creator Hub docs add important corrections beyond the initial 16 December announcement:
+
+- AssetService:CreatePlatformContentAsync requires AssetCreateUpdate and returns version-pinned Content. It raises structured errors; fields can include Code, Message, Reason, RetryAfter and Retryable. Wrong capabilities/types may fail before the API call.
+- It operates on a copy and returns only the root Content. Original DataModel references are not rewritten. The uploaded root's nested references must be inspected, and source instances must be updated as a separate reviewed integration step.
+- Model nested content is published before root. Children can remain in inventory if root upload fails or the per-minute limit is reached. A retry uploads all nested content again. Do not assume rollback, atomicity or idempotency.
+- Studio rate limiting is shared by Studio asset upload callers; each nested asset counts separately, and Audio has a lower limit. Current release FAQ text includes conflicting 200/min and 300/min figures, so do not hard-code a rate; follow the API's RetryAfter when present and reconcile child assets before retry.
+- UploadFailed.Retryable=false means backend may have accepted the asset. Inspect inventory/operation outcome before another create request. Even Retryable=true requires child reconciliation where nested content was already created.
+- Some derived data can be skipped with Output warnings while the root successfully uploads. Essential missing derived data blocks acceptance.
+- UpdateTarget support is type/context-specific: Model, Plugin and Animation versions currently Studio-only; Mesh and Image versions are not yet supported; Open Cloud Luau tasks must use CreateAssetVersionAsync for supported CI/CD version updates until UpdateTarget is supported there.
+- Studio generation tools have precise limits: /generate_mesh prompt/image choice, selected-Part size bounds, 10,000 default triangle count, procedural model quota 50 per rolling 24 hours, up to eight generated segments; imported mesh segmentation is early-preview/topology-dependent, with up to five named parts per run.
+- MCP generate_animation produces standard R15 humanoid clips up to 10 seconds, or converts R6 to R15. It does not directly target Advanced R15, arbitrary custom rigs or non-humanoid environments. The Studio Beta must be enabled; Save to Roblox is a separate publish action.
+- Assistant may edit the Studio DataModel at edit time when the intended behavior actually requires a runtime service/state machine. Every prompt must explicitly classify static authoring versus runtime behavior.
+
+The Asset Rights ledger and Studio MCP session checklist now contain the exact operation/retry and permission fields.
