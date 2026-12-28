@@ -1032,3 +1032,28 @@ The merged PR #79 build passed:
 - 78 unique registered test paths were validated in the merged PR build.
 
 The PR head's own test.project.json contains 67 unique paths; the merged build includes 11 additional base-branch tests. The workflow does not execute TestEZ. No Roblox Studio generation, physical inspection, collision/streaming profile or multiplayer playtest was run.
+
+
+## Implementation wave 26 — active shelter anchors, placement compiler and Studio authoring pipeline
+
+**Date:** 2026-12-28  
+**Repository branch:** `agent3/map-content-runtime-integration-20261228`
+
+Implemented in source:
+- MapLoader retains the validated ShelterZones folder in the active Workspace clone; mapData.ShelterZones now resolves to that clone rather than the immutable ServerStorage template.
+- Active shelter anchors are hidden, non-colliding, non-touching and queryable. This satisfies the active-map ancestry requirement used by TrustedInteractionAdapter while keeping prototype anchors out of traversal.
+- MapInteractionManifestResolver requires ShelterPlace Placement.ZoneId to match the canonical zone.
+- MapManifestCompiler now validates candidate/approved buildable separation, allowed-buildable subset membership, PlacementValidationImplemented type, positive CFrame/Vector3 placement bounds, positive integer StructureLimit, zone/region equality and interaction Placement.ZoneId equality.
+- Compiler/resolver/loader tests cover region mismatch, cross-zone placement, candidate buildable rejection, active clone ancestry and query/touch/collision flags.
+- The resolver test's expected buildable ID was corrected to the actual candidate `KIT_NOISE_DECOY`.
+
+Studio authoring scripts added:
+- `studio/InstallFiveMapGreyboxesAsTemplates.lua` — guarded prototype-only installation to ServerStorage/RuinedSeasonMaps; refuses to overwrite non-greybox templates.
+- `studio/ValidateFiveMapTemplateRegistration.lua` — verifies the canonical five model registrations and required content folders/marker counts.
+- `studio/ValidateFiveMapTraversalPaths.lua` — baseline path connectivity for all Survivor spawn→objective/extraction pairs and embodied Threat spawn→objective pairs.
+
+The greybox generator now disables touch on static geometry and explicitly keeps objective/extraction marker targets queryable. The visual dressing pass disables touch/query on non-interactive decorations.
+
+**Verification boundary:** Source files and tests have been committed to the Agent 3 branch. No Studio integration is available in the connected tool set; none of the three new Studio scripts has been executed. The five physical ServerStorage templates, navigation mesh, collisions, streaming settings and multiplayer traversal remain unverified. Every map remains DesignOnly, MapVersion=TBD and RuntimeReady=false.
+
+Roblox research is indexed in [[Games/Project 001 - Ruined Season/Research/2026-12-28 Roblox Map Streaming Collision and Spatial Validation]], including the AABB-versus-exact-volume distinction, CanQuery/CanTouch/CanCollide separation, PathfindingService navmesh validation and low-end performance guidance.
