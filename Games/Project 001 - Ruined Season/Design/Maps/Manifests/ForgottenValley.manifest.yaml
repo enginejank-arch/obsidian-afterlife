@@ -200,18 +200,30 @@ shelterZones:
   - zoneId: FV_SHELTER_RESIDENTIAL
     regionId: FV_RESIDENTIAL_DISTRICT
     candidateAllowedBuildables: [KIT_FLOOD_BARRIER, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER]
+    candidateBuildableCatalogStatus: DraftOnly
+    candidateBuildableCatalogComplete: true
+    unresolvedCandidateBuildables: []
+    gameplayCatalogStatus: OwnerReviewRequired
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
   - zoneId: FV_SHELTER_HIGH_GROUND
     regionId: FV_HIGH_GROUND_SHELTER_ZONES
     candidateAllowedBuildables: [KIT_SIGNAL_BEACON, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER]
+    candidateBuildableCatalogStatus: DraftOnly
+    candidateBuildableCatalogComplete: true
+    unresolvedCandidateBuildables: []
+    gameplayCatalogStatus: OwnerReviewRequired
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
   - zoneId: FV_SHELTER_UNDERGROUND
     regionId: FV_UNDERGROUND_SHELTER
     candidateAllowedBuildables: [KIT_FLOOD_BARRIER, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER]
+    candidateBuildableCatalogStatus: DraftOnly
+    candidateBuildableCatalogComplete: true
+    unresolvedCandidateBuildables: []
+    gameplayCatalogStatus: OwnerReviewRequired
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
