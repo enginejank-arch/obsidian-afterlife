@@ -15,6 +15,7 @@
 6. Reworked MapLoader to validate embodied monster spawn markers separately from environmental controller anchors. It returns ControllerMode, ThreatRole, ThreatSpawn and ControllerAnchor in MapContext.
 7. Restricted non-runtime-ready greybox loading and voting to Roblox Studio. Production map selection returns no runtime-ready map until a map receives an explicit readiness grant.
 8. Updated MatchPlaceBootstrap to generate missing greybox templates in Studio only.
+9. Added server-authored objective interaction markers and a Studio-only ObjectiveInteractionService. MatchService binds/unbinds it with the match/map lifecycle; prompts are phase/objective-state aware and validate player identity, Survivor role, living character, range, line of sight, marker ownership and server-generated interaction nonce.
 
 ## Important readiness boundary
 
@@ -35,8 +36,9 @@ All five map catalog entries remain `RuntimeReady = false`. The authored YAML ma
 - RewardPolicy and DisconnectPolicy are not available as approved runtime implementations.
 - Durable immutable match results, reward plans, grant delivery and return transfer are not integrated.
 - Profile lease token/generation fencing and per-user serialized mutation remain incomplete.
-- No trusted world interaction adapter, inventory/resource/crafting/shelter runtime, threat ability service, per-player escape coordinator or production client runtime is integrated.
+- The Studio-only greybox prompt adapter is not the approved production trusted interaction system and does not enforce item requirements. Inventory/resource/crafting/shelter runtime, threat ability service, per-player escape coordinator and production client runtime remain absent.
 - The five map manifests are design-only; map geometry is greybox, not approved final content.
+- ExtractionReady marks team objective readiness only. It does not commit an individual player's escape or a Survivor victory.
 - LobbyPlaceId and MatchPlaceId remain zero sentinels until actual published Roblox place IDs are supplied.
 
 ## Release disposition
