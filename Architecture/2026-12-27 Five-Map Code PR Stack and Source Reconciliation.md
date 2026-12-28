@@ -278,3 +278,20 @@ undefined
 ## 12. Objective graph source-of-truth gap — 27 December 2026
 
 New research [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Runtime Projection and Solo Completion Parity Research Delta]] finds the draft compiler checks RequiredPlayers=1, but the runtime ObjectiveService still reads template ObjectiveDefinitions independently. MapLoader stores compiled Manifest plus raw template definition folder without proving exact graph parity. The production integration must bind ObjectiveService to the compiled per-match graph or compare all objective attributes/IDs exactly before use. The YAML's RequiredPlayers is still TBD while the Luau projection hardcodes 1; RequiredProgress=1 is only a greybox placeholder and cannot become production tuning.
+
+
+## 13. Interaction adapter and objective stage integration correction — 27 December 2026
+
+See:
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]]
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]]
+
+Current PR #25/#35 source:
+- MatchService injects/initializes the legacy ObjectiveInteractionAdapter.
+- TrustedInteractionAdapter exists but is not wired in MatchService/Bootstrap.
+- MatchPlaceReadinessGate requires both module names but verifies presence, not the canonical adapter wiring.
+- TrustedInteractionAdapter requires manifest.Interactions and AllowRequest/GetMatchContext callbacks not present in the inspected compiler/composition.
+- ObjectiveService is a scalar progress counter; no ExpectedStageId/StageOrder owner was found.
+- Therefore, the detailed multi-stage registry is not runtime-supported yet.
+
+Codex must select one canonical adapter, compile the point/action/stage manifest, implement the server policy and stage-state owner, and prevent dual-write. The legacy prompt adapter must not be allowed to mutate objectives in parallel with the new trusted transaction path.
