@@ -26,6 +26,9 @@
         },
         "LobbyPolicyTest": {
           "$path": "tests/LobbyPolicyTest.server.lua"
+        },
+        "FormingMatchQueueIndexTest": {
+          "$path": "tests/FormingMatchQueueIndexTest.server.lua"
         }
       }
     }
