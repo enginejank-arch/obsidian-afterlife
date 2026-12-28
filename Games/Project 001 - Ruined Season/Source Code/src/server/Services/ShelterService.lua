@@ -16,6 +16,32 @@ local function copy(value: any): any
 	return result
 end
 
+local function canonical(value: any): string?
+	if value == nil then return "nil" end
+	local kind = typeof(value)
+	if kind == "string" then return "s" .. #value .. ":" .. value end
+	if kind == "number" then
+		if value ~= value or value == math.huge or value == -math.huge then return nil end
+		return "n" .. string.format("%.17g", value)
+	end
+	if kind == "boolean" then return if value then "b1" else "b0" end
+	if kind == "Vector3" or kind == "CFrame" then return kind .. ":" .. tostring(value) end
+	if kind ~= "table" then return nil end
+	local keys = {}
+	for key in pairs(value) do
+		if typeof(key) ~= "string" then return nil end
+		table.insert(keys, key)
+	end
+	table.sort(keys)
+	local parts = {}
+	for _, key in ipairs(keys) do
+		local child = canonical(value[key])
+		if child == nil then return nil end
+		table.insert(parts, key .. "=" .. child)
+	end
+	return "{" .. table.concat(parts, ";") .. "}"
+end
+
 function ShelterService.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
 	assert(dependencies.Players ~= nil, "PlayersRequired")
@@ -113,14 +139,31 @@ function ShelterService:ReservePlacement(player: any, buildableId: string, place
 	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 40 then
 		return "Rejected", nil, "InvalidRequestId"
 	end
+	local requestFingerprint = canonical({ BuildableId = buildableId, Placement = placementRequest })
+	if requestFingerprint == nil then return "Rejected", nil, "InvalidPlacementRequest" end
 	local requestKey = tostring(player.UserId) .. "|" .. requestId
 	local prior = self._requests[requestKey]
 	if prior ~= nil then
-		if prior.BuildableId ~= buildableId then return "Conflict", copy(prior), "RequestPayloadMismatch" end
+		if prior.Fingerprint ~= requestFingerprint then return "Conflict", copy(prior), "RequestPayloadMismatch" end
+		if prior.State == "Validating" then return "Pending", copy(prior), "PlacementValidationInProgress" end
 		return prior.Status, copy(prior), prior.Reason
 	end
+
+	-- Reserve the request identity before calling injected geometry policy, which
+	-- may yield. Concurrent duplicates see this same in-flight request.
+	local requestRecord = {
+		BuildableId = buildableId, Fingerprint = requestFingerprint,
+		Status = "Pending", State = "Validating", RequestId = requestId,
+		OwnerUserId = player.UserId, CreatedAt = self._clock(),
+	}
+	self._requests[requestKey] = requestRecord
 	local placementStatus, validated, reason = self:CanPlace(player, buildableId, placementRequest)
-	if placementStatus ~= "Allowed" then return "Rejected", nil, reason end
+	if placementStatus ~= "Allowed" then
+		requestRecord.Status = "Rejected"
+		requestRecord.State = "Rejected"
+		requestRecord.Reason = reason
+		return "Rejected", copy(requestRecord), reason
+	end
 	local reservationId = self._matchId .. ":p:" .. tostring(player.UserId) .. ":" .. requestId
 	local reservation = {
 		ReservationId = reservationId, RequestId = requestId, BuildableId = buildableId,
@@ -128,8 +171,10 @@ function ShelterService:ReservePlacement(player: any, buildableId: string, place
 		CreatedAt = self._clock(), Revision = 1,
 	}
 	self._reservations[reservationId] = reservation
-	local record = { BuildableId = buildableId, Status = "Succeeded", ReservationId = reservationId, State = "Reserved" }
-	self._requests[requestKey] = record
+	requestRecord.Status = "Succeeded"
+	requestRecord.State = "Reserved"
+	requestRecord.ReservationId = reservationId
+	requestRecord.Reason = nil
 	self.StructureChanged:Fire("PlacementReserved", copy(reservation))
 	return "Succeeded", copy(reservation), nil
 end
@@ -153,13 +198,27 @@ function ShelterService:CommitPlacement(player: any, reservationId: string)
 		return "Conflict", nil, "ReservationNotActive"
 	end
 	local definition = self._definitions[reservation.BuildableId]
-	if self._crafting == nil then return "Unavailable", nil, "CraftingServiceUnavailable" end
+	if self._crafting == nil then
+		reservation.State = "Reserved"
+		self:_updatePlacementRecord(reservation, "Unavailable", "CraftingServiceUnavailable")
+		return "Unavailable", copy(reservation), "CraftingServiceUnavailable"
+	end
 	local tokenItemId = definition.BuildableTokenItemId
-	if typeof(tokenItemId) ~= "string" then return "Rejected", copy(reservation), "BuildableTokenNotConfigured" end
+	if typeof(tokenItemId) ~= "string" then
+		reservation.State = "Rejected"
+		self:_updatePlacementRecord(reservation, "Rejected", "BuildableTokenNotConfigured")
+		return "Rejected", copy(reservation), "BuildableTokenNotConfigured"
+	end
 	local recipeSnapshot, recipeReason = self._crafting:GetRecipeSnapshot(definition.RequiredRecipeId)
-	if recipeSnapshot == nil then return "Unavailable", copy(reservation), recipeReason end
+	if recipeSnapshot == nil then
+		reservation.State = "Reserved"
+		self:_updatePlacementRecord(reservation, "Unavailable", recipeReason)
+		return "Unavailable", copy(reservation), recipeReason
+	end
 	if #recipeSnapshot.Outputs ~= 1 or recipeSnapshot.Outputs[1].ItemId ~= tokenItemId
 		or recipeSnapshot.Outputs[1].Quantity ~= 1 then
+		reservation.State = "Rejected"
+		self:_updatePlacementRecord(reservation, "Rejected", "BuildableRecipeMustGrantOneToken")
 		return "Rejected", copy(reservation), "BuildableRecipeMustGrantOneToken"
 	end
 	local craftRequestId = "place:" .. reservation.RequestId
@@ -167,13 +226,14 @@ function ShelterService:CommitPlacement(player: any, reservationId: string)
 		player, definition.RequiredRecipeId, reservation.Placement.StationContext, craftRequestId
 	)
 	if beginStatus ~= "Succeeded" and beginStatus ~= "AlreadyApplied" then
-		reservation.State = "Rejected"
+		reservation.State = if beginStatus == "Unavailable" then "Reserved" else "Rejected"
 		self:_updatePlacementRecord(reservation, beginStatus, beginReason)
 		return beginStatus, copy(reservation), beginReason
 	end
 	local craftStatus, craftRecord, craftReason = self._crafting:CommitCraft(player, craftRequestId)
 	if craftStatus ~= "Succeeded" and craftStatus ~= "AlreadyApplied" then
-		reservation.State = if craftStatus == "Pending" or craftStatus == "Unavailable" then "PendingReconciliation" else "Rejected"
+		reservation.State = if craftStatus == "Pending" or craftStatus == "Unavailable" then "PendingReconciliation"
+			elseif craftStatus == "Conflict" then "Reserved" else "Rejected"
 		self:_updatePlacementRecord(reservation, craftStatus, craftReason)
 		return craftStatus, copy(reservation), craftReason
 	end
