@@ -7,7 +7,7 @@
 **Authority:** Obsidian vault is canonical. This document applies approved lobby, match, and five-map decisions; it does not certify runtime readiness.  
 > **Identifier correction — 27 December 2026:** This architecture document was initially labeled “OD-067” as a design handoff. The owner-decision sequence now uses OD-067 for party-aware public matchmaking. This file is an architecture specification, not an owner decision; its canonical document identity is RS-LOBBY-MATCH-ARCH-001. The historical filename is retained for link compatibility.
 
-**Related authority:** OD-060, OD-063 through OD-068; V1 Map Portfolio; LobbyService API Contract; Five-Map V1 Runtime Integration Requirements and Implementation Backlog; Implementation Traceability and Release Readiness Matrix.
+**Related authority:** OD-060, OD-063 through OD-070; V1 Map Portfolio; LobbyService API Contract; Five-Map V1 Runtime Integration Requirements and Implementation Backlog; Implementation Traceability and Release Readiness Matrix.
 
 ## 1. Decision and intent
 
@@ -40,7 +40,7 @@ The lobby must represent all five V1 map IDs, with the canonical map portfolio a
 
 The three monster destinations and two disaster destinations must be visually grouped by pillar while remaining individually selectable and recognizable. Map IDs are stable machine identities. Display names, descriptions, art, and lore can evolve through approved content revisions without changing stable IDs.
 
-The three additional map/threat concepts are working content identities in the canonical portfolio; their final narrative, visual assets, numerical tuning, and runtime readiness remain subject to their own gates. The lobby must not imply that a map is playable merely because its destination card or portal exists.
+All five map names and threat pairings are owner-approved V1 identities. Detailed narrative, visual assets, numerical tuning, and runtime readiness remain subject to their own gates. The lobby must not imply that a map is playable merely because its destination card or portal exists.
 
 ## 3. Social hub experience
 
@@ -113,11 +113,11 @@ Party membership is an atomic matchmaking unit unless the user explicitly leaves
 - Never exceed 12 participants or exceed 11 Survivors.
 - Provide a clear reason when a party is deferred or a queue cannot form a valid role composition.
 
-The party maximum is not separately established by this document. It cannot exceed the 24-member social-lobby capacity, and it must be bounded by the 12-player match capacity for a single match cohort.
+OD-067 fixes approved premade party size at 2–3 members. A party is an atomic queue-admission unit and may not be split across different matches. The 24-member social-lobby capacity and 12-player match cap are separate limits.
 
 ### 4.4 Role assignment and fairness
 
-Exactly one player is assigned as Threat Controller. Role assignment must be server-authoritative and use the canonical role/fairness system. The matchmaker may not treat a party leader's UI selection as authoritative role assignment. The queue must ensure at least one eligible controller candidate and at least one eligible Survivor candidate before launch.
+Exactly one player is assigned as Threat Controller. Role assignment must be server-authoritative and use the canonical role/fairness system. The matchmaker may not treat a party leader's UI selection as authoritative role assignment. Under OD-070, the complete final roster is the Threat candidate set: party membership/GroupId is not an exclusion, and one party member may be Threat while other party members are Survivors in the same MatchId. Active-match backfill remains Survivor-only under OD-067.
 
 The detailed controller preference, opt-in/opt-out, fairness history, and role reassignment policy must reconcile with RoleService and its persistent role history. Do not create a second independent role-selection authority inside LobbyService or the client.
 
@@ -259,7 +259,9 @@ Track queue time distributions, 12-player fill rate, underfilled launch rate, in
 - [ ] A valid 12-player roster launches immediately when secured before timeout.
 - [ ] A valid underfilled roster launches at the approximately 30-second window expiry.
 - [ ] An invalid or under-two-player roster does not launch at expiry.
-- [ ] A party is never silently split.
+- [ ] A party is never silently split across different matches.
+- [ ] A member of a party can be selected as Threat while other party members are Survivors in the same match.
+- [ ] Four intact three-member parties can fill a 12-player roster, with exactly one party member selected as Threat.
 - [ ] Queue-generation tests prove stale timers cannot launch a later cohort.
 - [ ] Map and role are validated at queue, reservation, transfer, arrival and runtime start.
 - [ ] Match transfer contains only the frozen roster.
@@ -342,11 +344,11 @@ Static review of the canonical source on 2026-12-27 found:
 - `WaitingRoomBootstrap` composes the existing lobby services; no production client/shared tree was found in the reviewed source layout.
 - The canonical map portfolio and runtime backlog say all five manifests remain design-only and runtime-ready=false until their content/compiler/runtime gates pass.
 
-This is a static source snapshot, not a test report. The Obsidian vault remains the source of truth. Before any code patch, refresh the exact source branch and reconcile the later canonical source changes to avoid overwriting the approved 2-player floor.
+This is a static source snapshot, not a test report. The Obsidian vault remains the source of truth. The five-map registry branch is unmerged; reconcile it with later source-sync and OD-070 child PRs before integrating shared files. Preserve the approved 2-player floor.
 
 ## 15. Completion truth
 
-This document establishes the target architecture and acceptance criteria. It does not mean the lobby UI, physical hub, five-map catalog, party integrity, matchmaking queue, transfer path, maps, or tests are implemented. Mark each phase complete only with source diff plus relevant automated/Studio/runtime evidence.
+This document establishes the target architecture and acceptance criteria. The five-map catalog/compiler scaffolding exists in this draft branch, but that does not mean the lobby UI, physical hub, production maps, party integrity, matchmaking queue, transfer path, or tests are production complete. Mark each phase complete only with source diff plus relevant automated/Studio/runtime evidence.
 
 
 ## Execution tracking
@@ -373,3 +375,15 @@ Implementation tracker: https://github.com/enginejank-arch/Afterlife/issues/4. T
 The lobby source branch now adds `JunctionShopAreaService`, wired after `ShopService` startup in `WaitingRoomBootstrap`. It preserves an authored `Workspace.JunctionShopArea` or an already tagged `JunctionShopCounter`; otherwise it generates a lightweight open-front Outfitter & Exchange greybox and tags its counter for the existing ShopService prompt adapter. A designer-authored `JunctionShopAreaAnchor` BasePart is the exact placement override. Without it, placement is derived from the lobby spawn/SpawnLocation with a conservative offset (or a warned world-origin fallback if the project has no lobby spawn object).
 
 This implements the physical shop-area scaffold only. It does not implement or modify the store catalog, items, prices, purchase logic or entitlement behavior. Final positioning/crowd-flow/art review remains gated on the actual Junction greybox. Source branch: https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-junction-shop-area. No Studio/runtime/device verification is claimed.
+
+
+---
+
+## OD-070 — party identity is independent of initial Threat role eligibility — owner-approved revision
+
+- OD-065/OD-067 atomic group admission remains binding: never split an admitted party across different matches or admit only part of a party. Premade parties are 2–3 members.
+- For initial match formation, RoleService receives the complete locked roster. Every member is eligible for the sole Threat role, including members of an admitted party.
+- If one party member is selected as Threat, the other members of that same party become Survivors in the same MatchId. PartyId/GroupId is not a Threat-role exclusion.
+- Role selection remains server-authoritative and uses the canonical fairness/history policy. No party member is forced into Threat.
+- Active-match public backfill remains Survivor-only under OD-067; that distinct backfill rule does not constrain initial role selection.
+- Acceptance tests must cover one party member selected as Threat, the remaining party members as Survivors, no cross-match party split, and four intact three-member parties filling a 12-player roster.
