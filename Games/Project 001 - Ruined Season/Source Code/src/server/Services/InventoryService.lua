@@ -35,7 +35,7 @@ local function copyValue(value: any, depth: number?): any
 	if typeof(value) ~= "table" then return value end
 	local result = {}
 	for key, child in pairs(value) do
-		if typeof(key) ~= "string" and typeof(key) ~= "number" then return nil end
+		if typeof(key) ~= "string" then return nil end
 		local copied = copyValue(child, level + 1)
 		if copied == nil and child ~= nil then return nil end
 		result[key] = copied

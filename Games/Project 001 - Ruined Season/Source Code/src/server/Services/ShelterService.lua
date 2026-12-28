@@ -51,7 +51,7 @@ function ShelterService:Initialize(matchContext: any, mapContext: any, definitio
 	if typeof(matchContext) ~= "table" or matchContext.MatchId ~= self._matchId
 		or typeof(matchContext.MapId) ~= "string" or typeof(matchContext.MapVersion) ~= "string"
 		or typeof(mapContext) ~= "table" or typeof(mapContext.Model) ~= "Instance"
-		or typeof(definitions) ~= "table" then
+		or typeof(mapContext.ShelterZones) ~= "Instance" or typeof(definitions) ~= "table" then
 		return false, nil, "InvalidShelterContext"
 	end
 	for buildableId, definition in pairs(definitions) do
@@ -63,7 +63,7 @@ function ShelterService:Initialize(matchContext: any, mapContext: any, definitio
 		end
 		self._definitions[buildableId] = copy(definition)
 	end
-	self._context = { MatchId = self._matchId, MapId = matchContext.MapId, MapVersion = matchContext.MapVersion, Model = mapContext.Model, RegisteredDamageSources = copy(matchContext.RegisteredDamageSources or {}) }
+	self._context = { MatchId = self._matchId, MapId = matchContext.MapId, MapVersion = matchContext.MapVersion, Model = mapContext.Model, ShelterZones = mapContext.ShelterZones, RegisteredDamageSources = copy(matchContext.RegisteredDamageSources or {}) }
 	self._initialized = true
 	return true, self:GetReadiness(self._matchId), nil
 end
@@ -396,7 +396,8 @@ function ShelterService:GetProtectionSnapshot(context: any)
 			table.insert(structures, self:_snapshot(structure))
 		end
 	end
-	return { MatchId = self._matchId, Context = copy(context), Structures = structures }, nil
+	return { MatchId = self._matchId, Context = copy(context), Structures = structures,
+		ProtectionEvaluated = false, Reason = "ProtectionEvaluatorUnavailable" }, nil
 end
 
 function ShelterService:GetReadiness(matchId: string)

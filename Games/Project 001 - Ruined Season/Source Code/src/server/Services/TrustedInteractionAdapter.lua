@@ -144,7 +144,7 @@ function TrustedInteractionAdapter:_validateWorld(player: any, definition: any)
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { character }
 	local hit = self._workspace:Raycast(root.Position, delta, params)
-	if hit ~= nil and not hit.Instance:IsDescendantOf(definition.Instance) then return false, "LineOfSightBlocked" end
+	if hit ~= nil and hit.Instance ~= definition.Instance and not hit.Instance:IsDescendantOf(definition.Instance) then return false, "LineOfSightBlocked" end
 	return true, nil
 end
 

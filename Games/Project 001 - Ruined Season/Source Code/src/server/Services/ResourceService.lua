@@ -57,10 +57,11 @@ function ResourceService:Initialize(matchContext: any, mapContext: any, definiti
 	if typeof(matchContext) ~= "table" or matchContext.MatchId ~= self._matchId
 		or typeof(matchContext.MapId) ~= "string" or typeof(matchContext.MapVersion) ~= "string"
 		or typeof(mapContext) ~= "table" or typeof(mapContext.Model) ~= "Instance"
-		or typeof(mapContext.ResourceSpawns) ~= "Instance" or typeof(definitions) ~= "table" then
+		or typeof(mapContext.ResourceSpawns) ~= "Instance" or not mapContext.ResourceSpawns:IsA("Folder") or typeof(definitions) ~= "table" then
 		return false, nil, "InvalidResourceContext"
 	end
 	local nodes = {}
+	local createdInstances = {}
 	local activeFolder = mapContext.Model:FindFirstChild("ResourceNodes")
 	if activeFolder == nil then
 		activeFolder = Instance.new("Folder")
@@ -75,10 +76,14 @@ function ResourceService:Initialize(matchContext: any, mapContext: any, definiti
 			or not definition.Instance:IsA("BasePart")
 			or not definition.Instance:IsDescendantOf(mapContext.ResourceSpawns)
 			or nodes[definition.NodeInstanceId] ~= nil then
+			for _, created in ipairs(createdInstances) do
+				if created.Parent ~= nil then created:Destroy() end
+			end
 			return false, nil, "InvalidResourceNodeDefinition"
 		end
 		local activeInstance = definition.Instance:Clone()
 		activeInstance.Parent = activeFolder
+		table.insert(createdInstances, activeInstance)
 		nodes[definition.NodeInstanceId] = {
 			NodeInstanceId = definition.NodeInstanceId, ItemId = definition.ItemId,
 			Quantity = definition.Quantity, Instance = activeInstance,
