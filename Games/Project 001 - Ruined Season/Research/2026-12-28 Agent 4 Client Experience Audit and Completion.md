@@ -108,3 +108,10 @@ Next work:
 7. Run CI, then Studio/TestEZ, device and multiplayer verification when integrations are available.
 
 No Studio, device, multiplayer or deployment success is claimed. GitHub vault repository updates are a version-controlled vault mirror; this does not independently verify a local Obsidian app sync.
+
+
+## Additional stack reconciliation findings — 2026-12-28
+
+A full tree comparison found that PR #65's head omitted 14 files present on PR #62's head, despite the branch relationship label: MatchClientSettings, MatchRemoteProvisioner, SurvivorClientPublicationBridge, SurvivorClientSnapshotProviders, SurvivorObjectiveSnapshotProvider, SurvivorShelterSnapshotProvider, two design contracts and six associated tests. These files are restored on the Agent 4 continuation branch. The test project now registers 35 unique tests (29 previously retained plus the six omitted client/provider tests) and maps MatchClientSettings into ReplicatedStorage.
+
+The restored SurvivorClientPublicationBridge expects Publisher.PublishAll(player) and Publisher.PublishDomain(player, domainType), but current MatchSnapshotPublisher exposes PublishAll() and PublishPlayer(player) and has no PublishDomain method. Agent 1 was notified on PR #69. This is a blocking server/client interface reconciliation; Agent 4 did not create a competing publication protocol.
