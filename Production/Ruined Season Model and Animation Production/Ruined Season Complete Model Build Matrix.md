@@ -394,3 +394,7 @@ Before authoring or importing assets, apply [[Production/Ruined Season Model and
 ## Branch reconciliation and runtime readiness
 
 Before model batches or map template authoring, apply [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Branch Reconciliation Objective Transactions and Runtime Readiness]]. It distinguishes main from divergent five-map implementation branches and records the confirmed manifest/interaction, spawn-marker, Threat runtime and MatchPlace composition blockers. Model generation must not be used to imply a map is RuntimeReady.
+
+## MatchPlace composition prerequisite
+
+Before map-template folders and interaction targets are authored, read [[Production/Ruined Season Model and Animation Production/Research Addendum - MatchPlace Composition Event Ordering Canonical State and Service Ownership]]. Its objective compiler/runtime parity findings mean a model folder hierarchy is not sufficient: every objective, resource, shelter, hazard and extraction target must bind to the selected compiled-manifest/runtime schema and one trusted server interaction gateway.
