@@ -801,3 +801,7 @@ ReturnTransferBackend now follows the vault contract surface: `Start`, `LaunchRe
 The branch now registers 94 deterministic service-double cases across eleven server test scripts; 39 cases were authored in this results/reward/return/requeue/readiness increment and have not been executed. The 23 previously reported passing tests remain deterministic contract/source evidence only, not live Roblox multiplayer evidence. No live DataStore, TeleportService, Roblox Studio, cross-place or multiplayer validation is claimed.
 
 The adapter is not composed by MatchPlaceBootstrap. Its approved Config/factory/classifier, ReturnFailurePolicy, StoreProvider/schema/key/lease, destination/continuity/retry policy and LobbyPlace arrival/bootstrap wiring remain gates. RequeueCoordinator is not injected into WaitingRoomServer, so RequeueMatch remains unavailable. All five maps remain not runtime-ready.
+
+
+## Five-map runtime and streaming research
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Runtime Contracts Streaming and Navigation]] — reconciles the five approved MapIds against actual source allowlists; defines shared MapManifest, streaming, pathfinding, collision, interaction and five-map acceptance requirements. Read before map authoring or loader integration.
