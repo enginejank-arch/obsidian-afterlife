@@ -124,3 +124,76 @@ Additional compare evidence refines the graph above:
 - PR #14 is a separate five-map runtime/greybox branch based on main. PR #20, on the #13 lobby branch, records the older `EmbodiedMonster` identifier. Prefer the canonical `EmbodiedHunter` contract established in the later MatchPlace loader reconciliation (#24/#35) only after checking the exact map catalog/manifest consumers.
 
 These comparisons establish ancestry and file overlap, not runtime compatibility or test success.
+
+
+## Follow-up live baseline and active swarm reconciliation — 2026-12-28
+
+**Refreshed live refs:** canonical vault `main` @ `84e16e41624750dc9442e9523af37dbfa50cef2c` (2026-12-28 10:32:42 UTC); derived executable repository `Afterlife/main` @ `0016b9f2b93fc057196e621238bb911416a5853a` (2026-12-28 09:46:27 UTC). These supersede the older commit snapshots above for current-state claims. The current vault has 35 open PRs and 172 branches across the first two branch pages (100 + 72). The current derived game repository has 61 open PRs and 93 branches on its first page.
+
+### Canonical vault queue/transfer stack
+
+The live open-PR graph now includes the following linear draft stack (all unmerged):
+
+`#102 → #109 → #115 → #118 → #119 → #121 → #123 → #125 → #126`
+
+- #102 is the source-sync/party queue foundation.
+- #109 contains the OD-070 role eligibility source proposal.
+- #115 reconciles config and party admission.
+- #118 defines the queue/transfer v2 contracts.
+- #119 adds durable FormingMatch create/append/index operations.
+- #121 adds PartyService group-scoped composite transfer (M_<MatchId>) while preserving V1 L_<LobbyId>.
+- #123 adds FormingMatch removal/cancellation/readiness and allocator foundations.
+- #125 adds the MatchmakingQueueService worker and queue orchestration.
+- #126 wires QueueGroup/UnqueueGroup remote actions and starts the worker in WaitingRoomBootstrap.
+
+PRs #125 and #126 are significant source implementation, not just design proposals. Their descriptions and source contain queue allocation, whole-group reservation, per-group dispatch outbox, source-server locking, wake-up plus durable polling, and worker recovery. They remain draft and have no demonstrated Roblox runtime verification. PR #126 explicitly leaves lobby client queue controls/status presentation incomplete.
+
+**Fail-closed map gate:** current MapCatalog on the #126 stack declares all five V1 maps `RuntimeReady=false`. QueueGroup rejects a map that is not runtime-ready, and the worker excludes non-ready maps. This is consistent with the existing release gate: matchmaking is not yet operational for V1 until map readiness is genuinely established. Do not flip these flags to enable testing.
+
+### Derived executable repository — active specialist integration
+
+The latest live Afterlife PR inventory shows active work across the specialist streams:
+
+- Agent 1: PR #69 assembles the per-match gameplay runtime graph; PR #64 is a separate forward-integration plan.
+- Agent 2: PR #66 builds five-map Threat runtime and match completion on a policy/results stack.
+- Agent 3: PR #79 integrates five-map content contracts and interaction resolution on PR #69.
+- Agent 4: PR #71 restores Survivor/client experience on a snapshot-publisher branch.
+- Agent 5: PR #78 adds reproducible QA, build, syntax and test gates.
+- Agent 6: PR #81 binds movement trust and roster authorization to runtime composition.
+- Agent 7: PR #80 hardens persistence idempotency and transfer recovery.
+- Agent 8: PR #73 adds performance diagnostics and objective-update optimization.
+
+These are parallel workstreams, not eight independently verified agents. PR ancestry and changed-file overlap still govern safe integration.
+
+### Current CI evidence
+
+- Afterlife PR #69 head `415a1f3bd4f9df6b36e792e4e1498239b329979e`: the observed workflow `Luau syntax and project validation` completed successfully. No QA test workflow or Roblox runtime proof was observed for this head.
+- PR #79 head `df30ff16d225adfb5a6533fdad97e560eeff6447`: the observed syntax/project-validation workflow completed successfully. This is not map/runtime verification.
+- PR #81 head `f746bcede450d66562a922845a46d7358aec2bdb`: no workflow run was returned; GitHub reports mergeable=false. Its base SHA differs from the current PR #69 head. Resolve ancestry/conflicts before integration.
+- PR #78 head `d12a889975602c9aaa1ae8dfa7e1a5bbe92c1cc2`: Luau syntax and all three Rojo project builds passed; source/test registration inventory passed; advisory lint/format/type diagnostics completed. The Lune test job failed: **33/78 passed, 25 failed, 20 blocked by emulator limitations**. The run is a NO-GO, not a partial test pass. The run log names failures across combat, gameplay catalog, map loader/compiler, MatchBackend, publication, outcomes, matchmaking, party snapshots, returns, rewards, role assignment, survivor state and Threat systems. The QA report classifies known emulator limits separately, but every failed or blocked suite remains unresolved.
+- PR #81 has no CI evidence in the retrieved run list. No empty status or missing workflow is a pass.
+
+### Decision authority conflict — OD-070 and OD-071
+
+The refreshed canonical `main` owner register still records OD-001 through OD-069 as approved and retains OD-067's Survivor-only role eligibility for premade parties. Draft PR #107 proposes OD-070 to supersede only that restriction, but is not merged into canonical `main`. PR #109 and dependent branches implement that proposal. Do not treat draft PR #107 as current canonical approval until its owner authorization is reconciled into the canonical register. The current user request to mobilize development does not itself restate or approve this role-policy change.
+
+Draft PR #132 states OD-071 approval for the Match Client/Remote Protocol baseline, but it too is unmerged. Treat its stated approval as pending canonical synchronization; do not silently make it a main-branch authority.
+
+### Integration and execution order
+
+1. Preserve the full queue stack #102/#109/#115/#118/#119/#121/#123/#125/#126; do not merge the child PRs independently or out of order.
+2. Resolve OD-070 against the owner register before promoting the role eligibility behavior in #109 and downstream stacks.
+3. Review PR #125/#126 source and authored tests against queue/outbox contracts; keep all maps fail-closed.
+4. Rebase/reconcile Agent 3 PR #79 against the current Agent 1 PR #69 head before accepting overlapping MapLoader/compiler edits.
+5. Resolve PR #81's non-mergeable state against current PR #69, then run the full QA suite; security changes must not be integrated by file overwrite.
+6. Triage PR #78's 25 failed and 20 blocked suites with the owning specialists; distinguish product defects, stale test contracts and Lune emulator limitations. Do not weaken assertions to obtain a green build.
+7. Reconcile Agent 4 PR #71 with the client publication/snapshot interfaces in #69 and latest client protocol authority.
+8. Reconcile Agent 2 #66 and Agent 7 #80 with #69's outcome, results, reward and persistence contracts.
+9. Preserve Agent 8 performance work as measurement/optimization evidence; require baseline and regression comparisons.
+10. Keep the integrated release gate blocked until Studio/multiplayer, map-content, security, persistence, commerce and complete player-journey evidence exists.
+
+### Verified limits and unperformed actions
+
+This pass inspected live GitHub metadata, selected PR source files, changed-file lists, current main commits, selected workflow results and the QA failure log. It did not execute Roblox Studio, run Luau/Lune locally, test live DataStore/MessagingService/TeleportService, publish, deploy, merge any PR, or inspect the live Obsidian application. No independent agent launcher was exposed in this session; the specialist PRs above are observed repository work, not agent invocations by this orchestrator. The current vault GitHub repository is the inspected knowledge surface; live-app synchronization remains unverified.
+
+**One-time discretionary override:** not used. No operating rule was overridden.
