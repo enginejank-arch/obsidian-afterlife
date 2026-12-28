@@ -79,6 +79,8 @@ function RewardService.new(dependencies: any)
 	self._http = dependencies.HttpService
 	self._retry = dependencies.RewardRetryScheduler
 	self._inbox = inbox
+	self._closureCoordinator = dependencies.MatchClosureCoordinator
+	self._finalizationContextProvider = dependencies.MatchFinalizationContextProvider
 	self._claimLeaseSeconds = dependencies.ClaimLeaseSeconds
 	self._clock = dependencies.Clock or os.time
 	self._activeMatches = {}
@@ -86,6 +88,47 @@ function RewardService.new(dependencies: any)
 	self._lastFailure = {}
 	self._destroyed = false
 	return self
+end
+
+function RewardService:SetMatchClosureCoordinator(coordinator: any, contextProvider: any)
+	if self._destroyed then return false, "ServiceUnavailable" end
+	if coordinator == nil or typeof(coordinator.FinalizeMatch) ~= "function"
+		or contextProvider == nil or typeof(contextProvider.BuildFinalizationContext) ~= "function" then
+		return false, "ImmutableMatchClosureDependenciesRequired"
+	end
+	if self._closureCoordinator ~= nil or self._finalizationContextProvider ~= nil then
+		return false, "MatchClosureAlreadyConfigured"
+	end
+	self._closureCoordinator = coordinator
+	self._finalizationContextProvider = contextProvider
+	return true, nil
+end
+
+-- Compatibility boundary for MatchService. RewardService never calculates a
+-- result from its mutable HUD snapshot; an injected context provider must return
+-- the immutable, server-authored MatchRecord + terminal result facts.
+function RewardService:AwardMatchRewards(matchId: string, outcome: string, matchSnapshot: any)
+	if self._destroyed then return false, "ServiceUnavailable" end
+	if not nonEmpty(matchId) or not nonEmpty(outcome) or typeof(matchSnapshot) ~= "table" then
+		return false, "InvalidMatchFinalizationRequest"
+	end
+	if self._closureCoordinator == nil or self._finalizationContextProvider == nil then
+		return false, "ImmutableMatchClosureNotConfigured"
+	end
+	local contextOk, contextStatus, matchRecord, terminalSnapshot, contextReason = pcall(function()
+		return self._finalizationContextProvider:BuildFinalizationContext(matchId, outcome, matchSnapshot)
+	end)
+	if not contextOk then return false, "MatchFinalizationContextProviderFailed" end
+	if contextStatus ~= "Ready" or typeof(matchRecord) ~= "table"
+		or typeof(terminalSnapshot) ~= "table" or matchRecord.MatchId ~= matchId then
+		return false, contextReason or "MatchFinalizationContextUnavailable"
+	end
+	local closureOk, closureStatus, _, closureReason = pcall(function()
+		return self._closureCoordinator:FinalizeMatch(matchRecord, outcome, terminalSnapshot)
+	end)
+	if not closureOk then return false, "ImmutableMatchClosureFailed" end
+	if closureStatus == "PlanDurable" then return true, nil end
+	return false, closureReason or closureStatus or "ImmutableMatchClosurePending"
 end
 
 function RewardService:SetActiveMatch(matchId: string)
