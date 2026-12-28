@@ -1,53 +1,66 @@
-# Ruined Season — Match Outcome V1 Implementation Clarification
+# Ruined Season — Match Outcome Implementation Note
 
 **Date:** 28 December 2026  
-**Authority:** Explicit project-owner instruction in the Agent 2 Threat Systems & Complete Match Experience execution brief, including permission to make creative decisions where the existing approved direction leaves an implementation choice.  
-**Record type:** Owner-directed implementation clarification; **not a numbered OD decision**. The consolidated register remains 0 Pending / 69 Approved / 0 Rejected.
+**Record type:** Implementation status and provisional technical option; **not an owner decision**.  
+**Authority:** Canonical owner-decision register only: OD-001 through OD-069 are approved. This note does not amend that register or approve any open policy parameter.
 
-## Selected V1 team victory rule
+> **Correction / supersession:** An earlier version of this note described AtLeastOneEscaped as the selected V1 team victory rule and attributed that selection to the broad Agent 2 implementation instruction. That attribution was incorrect. The instruction to use creative judgement does not select an OD-020 victory threshold. The earlier selection language is withdrawn and must not be treated as owner approval.
 
-Use **AtLeastOneEscaped** as the V1 team Survivor victory rule.
+## Current approved boundaries
 
-- An individual Survivor is Escaped only after the trusted EscapeCoordinator validates the exact map-version-pinned extraction marker and SurvivorStateService commits that participant's terminal state as Escaped.
-- One or more individually Escaped Survivors produce team-level SurvivorVictory.
-- Other participants keep their own individual states. A Survivor who did not escape is never rewritten to Escaped merely because the team won.
-- ExtractionReady, objective completion, entering an extraction area or a client claim is not an individual escape.
-- If the terminal extraction deadline is reached with no individual escape, the outcome is ThreatVictory.
-- If every Survivor is terminal and none escaped, the outcome is ThreatVictory.
-- A pending downed transition, reconnect, disconnect grace interval or infrastructure recovery blocks finalization until reconciled.
-- A verified Threat forfeit produces SurvivorVictory. A pre-start roster/initialization abort is AbortedNoContest, not a normal win/loss.
-- Infrastructure terminal failure may produce AbortedNoContest; uncertain infrastructure state remains Pending and is reconciled.
+- **OD-020:** Record individual escapes separately and evaluate the team outcome from a canonical participant snapshot. The specific threshold (including AtLeastOneEscaped versus a threshold-based rule) remains unselected.
+- **OD-021:** A Survivor disconnect is not automatically an escape or elimination; pending state must resolve through policy/deadline.
+- **OD-022:** A Threat disconnect uses an explicit grace/pause and a policy-defined forfeit outcome; no AI replacement is the V1 default.
+- **OD-023:** Rejoin requires a new verified MatchReconnect admission and fresh profile lease; terminal participant states remain terminal.
+- **OD-024:** Downed/revive remains optional/unapproved until the full combat/revive policy is separately resolved.
+- **OD-025:** Threat cooldown/resource charge must use one explicit lifecycle point across both archetypes; the exact point comes from approved configuration.
+- **OD-067:** Premade parties of 2–3 are intact Survivor groups. A Threat Controller may be assigned from a solo candidate; a premade party must not contain the Threat Controller. OD-070 is not present in the canonical register.
 
-This chooses one of the options already documented under OD-020 while preserving the approved ownership boundary: MatchService owns the final winner; SurvivorStateService owns individual participant states; EscapeCoordinator owns individual extraction; ObjectiveService owns extraction readiness only.
+## Provisional implementation option — not production enabled
 
-## Disconnect and pause contract
+The Agent 2 source currently contains an **AtLeastOneEscaped candidate algorithm** for test and interface development. It models a useful policy option:
 
-- Survivor disconnect transitions to DisconnectedPending. It does not count as an escape or immediate elimination.
-- The match continues while the Survivor reconnect policy is unresolved; the participant remains pending for outcome purposes.
-- Threat disconnect pauses the match simulation and preserves the remaining phase time. The Threat's configured grace window is authoritative.
-- A verified rejoin requires exact MatchId, TransferId, MapVersion and RosterRevision, dedicated MatchReconnect admission and a fresh profile lease. A successful Threat rejoin resumes the same phase with its remaining time.
-- On configured grace expiry, Threat forfeit yields SurvivorVictory. Survivor grace expiry terminalizes only that individual participant, then the canonical outcome policy is reevaluated.
-- No AI takeover or replacement Threat is introduced in V1.
+- Only a successful, server-validated per-player extraction committed by EscapeCoordinator → SurvivorStateService counts as an individual escape.
+- ExtractionReady is shared objective readiness, not an escape record.
+- Other players retain their actual participant states if one Survivor escapes.
+- Pending disconnect/reconnect, downed-state resolution (if enabled), infrastructure recovery and unresolved domain operations block outcome finalization.
+- A configured timeout with no escaped Survivor could produce ThreatVictory; a configured Threat forfeit could produce SurvivorVictory.
+- A pre-start abort is AbortedNoContest, not a normal match win/loss.
 
-## Numeric and economy boundaries remain closed
+These are implementation/test semantics for the candidate, **not an approved V1 victory rule**. The production policy provider must reject the candidate version. MatchPlace must remain fail-closed until the owner-approved versioned SurvivorVictoryPolicy and DisconnectPolicy values are supplied.
 
-This clarification does not set a duration, grace interval, cooldown, range, damage amount, resource amount, reward amount, contribution weight, grant cap, retry count, retention period or asset ID. Those values continue to come from explicitly versioned, approved server configuration. Missing configuration remains fail-closed.
+## Pause and disconnect implementation boundary
 
-Ordinary rewards still require complete immutable result facts, authoritative reward eligibility and validated contribution metrics. AFK/meaningful-participation eligibility is not inferred from match presence or elapsed time. If those facts or the approved RewardPolicy configuration are unavailable, result/reward finalization remains Pending and is retried through the canonical durable lifecycle; no incomplete RewardPlan is committed.
+The Agent 2 source includes a coordinated pause interface for ThreatService, ThreatAbilityRuntime, embodied movement, objective mutations, individual extraction, combat/revive timers, MapHazardService expiries, and Wildfire spread scheduling. It preserves remaining phase/effect durations on resume and exposes failed propagation as pending recovery.
+
+This source structure does not approve a numeric grace duration or prove that the entire service graph is constructed by MatchPlace. MatchPlace composition remains Agent 1 ownership. Production use still requires:
+- approved policy versions and numeric grace configuration;
+- complete service construction/injection for the same MatchId / MapVersion / RosterRevision;
+- runtime and retry reconciliation tests;
+- Roblox Studio / multi-client verification.
+
+## Result and reward facts
+
+The result builder derives immutable individual/team outcome facts and contribution summaries from server-owned participant, objective-contributor and committed Threat-operation snapshots. It does not own the winner or invent reward amounts.
+
+RewardPolicy must receive an explicitly approved definition of role/outcome bonuses, contribution weights, eligibility criteria and caps. Test fixtures use visibly test-only values and are not production balance recommendations. AFK/meaningful-participation rules, exact contribution weights and grant amounts remain unapproved. Incomplete or unconfigured reward facts must block durable result/reward finalization rather than create a guessed RewardPlan.
 
 ## Ownership and integration
 
-- **MatchService:** sole phase and final outcome authority; calls MatchOutcomeCoordinator and commits only a policy decision.
-- **MatchOutcomeCoordinator:** obtains one canonical participant/objective snapshot and applies versioned outcome/disconnect policies.
-- **SurvivorStateService:** canonical per-participant state and revisions.
-- **EscapeCoordinator:** individual escape validation/commit.
-- **ThreatService:** server-authoritative ability lifecycle only; does not write outcomes.
-- **MatchResultsService / MatchResultsRepository:** immutable result, RewardPlan, grant-delivery and return ledgers.
-- **RewardService:** delivers persisted grant obligations; it does not calculate or invent reward values.
-- **Agent 1 MatchPlace composition:** constructs/injects services and approved policy/config providers.
-- **Agent 3 map production:** authors exact extraction, hazard, spawn/anchor and ability-region references.
-- **Agent 4 Survivor client:** presents warnings, counterplay, escape and final outcomes.
+- **MatchService:** sole phase and final winner authority.
+- **MatchOutcomeCoordinator:** reads canonical participant/objective snapshots and calls versioned policies.
+- **SurvivorStateService:** sole per-participant state and revision owner.
+- **EscapeCoordinator:** validates individual extraction and requests the participant-state transition.
+- **ThreatService / ThreatAbilityRuntime:** server-authoritative Threat ability lifecycle; no direct winner or participant-state writes.
+- **CombatService:** character effects and revive operations, subject to OD-024.
+- **MapHazardService / ShelterService:** domain-specific environmental and structure state.
+- **MatchResultsService / MatchResultsRepository:** immutable Result, RewardPlan, grant-delivery and return obligations.
+- **Agent 1:** MatchPlace composition and lifecycle wiring.
+- **Agent 3:** five-map content, canonical references and templates.
+- **Agent 4:** Survivor warning/counterplay, escape and outcome presentation.
 
-## Verification truth
+## Verification status
 
-This is an implementation policy clarification, not proof of runtime readiness. The five maps remain individually gated by map assets, canonical references, versioned profiles and Studio verification. Tests must separately prove 1v1 on every map, full 1v11 Survivor rosters, individual escape states, timeout, both disconnect paths, uncertain result persistence, rewards and return. Source tests authored or registered are not considered executed until run; Studio and multiplayer status require actual Roblox evidence.
+Source modules and regression test files are present on the Agent 2 draft branch. Tests have been authored and registered but have **not** been executed in this pass. No Luau parser/type check, Rojo build, Roblox Studio, multiplayer, DataStore, TeleportService, publish or deployment pass is claimed.
+
+All five maps remain gated by their actual authored templates, approved version bundles, effect regions, approved tuning and Studio verification. Keep every map RuntimeReady=false until its full checklist is evidenced.
