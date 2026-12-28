@@ -358,3 +358,10 @@ Add these cases to the Studio matrix:
 - ContentProvider and preload status: https://create.roblox.com/docs/reference/engine/classes/ContentProvider
 
 **Research status:** API/documentation review only. No Studio runtime measurements, asset permission tests, audio recordings or performance profiles have been performed.
+
+
+## 20. Existing vault prototype cross-reference
+
+The vault contains two legacy audio prototypes: ThreatAudioDirector.lua and ObjectiveAudioDirector.lua. Their static findings and required migration gates are recorded in [[Production/Ruined Season Audio Production/Legacy Audio Prototype Audit and Migration Checklist]]. They are documentation-vault prototypes and have not been verified as active runtime modules in the game repository.
+
+Codex must inspect whether either file is referenced by active source before creating or migrating an AudioDirector. Do not copy either prototype unchanged: both use legacy Sound, placeholder IDs and incomplete authority/lifecycle contracts. The Objective prototype also has global progress milestone state and FIFO voice eviction; the Threat prototype has a delayed loop-stop race and multiplicative volume-slider behavior. Resolve these classes of defects in tests before production acceptance.
