@@ -74,3 +74,8 @@ Do not preload every candidate brief or research document for an unrelated task.
 - No asset ID/upload/permission/runtime success may be claimed without evidence.
 
 - For every Roblox asset and dependency, use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] to track exact IDs, rights, moderation, permissions, UniverseId, runtime load and release approvals. The template is not evidence that assets exist.
+
+- Classify mesh asset type before applying limits: 20,000 triangles is a general Mesh ceiling; avatar bodies/accessories use separate specifications. Keep it as a platform maximum, not an optimization target.
+- Animation Editor Save is local KeyframeSequence data; only cloud Publish supplies the runtime asset ID. Select the group Creator for group-owned game assets.
+- One FBX mesh/model export has one animation track. Track each clip separately.
+- Record package owner/version/PackageLink/AutoUpdate/dependencies. Review changed package children before promotion; never archive referenced assets.
