@@ -98,4 +98,4 @@ The following Git blob SHAs were fetched from both repositories and confirmed id
 | ValidateFiveMapVisualPass.lua | e9f11572d72694f76973dce0c8bb99d1032b3cf3 |
 | Agent06VisualPassValidationContract.md | 19c9a0fac3924d0a491d4bc0c8e6f25d9a11fe96 |
 
-Vault branch: agent06/visual-asset-reconciliation-2026-12-28. Derived Afterlife branch: agent06/five-map-visual-safety-current-2026-12-28. These hashes identify source versions; they do not establish execution or production approval.
+Vault branch: agent06/visual-asset-reconciliation-rebased-2026-12-28. Derived Afterlife branch: agent06/five-map-visual-safety-rebased-2026-12-28. These hashes identify source versions; they do not establish execution or production approval.
