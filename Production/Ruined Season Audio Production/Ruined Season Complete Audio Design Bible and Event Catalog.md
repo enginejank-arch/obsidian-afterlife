@@ -401,3 +401,9 @@ See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling 
 ## Reusable asset ledger
 
 Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] as the row-level record for each actual Roblox asset and every dependent asset. It separates design IDs from RobloxAssetIds, source files from uploads, moderation from game permission, and development verification from production release. It is a template only; no real assets or permissions are asserted by it.
+
+## Asset lifecycle and archive safety extension
+
+For every audio cue, record local source file, hash/revision, rights, actual Audio asset ID, owner/group, moderation, permission for each target UniverseId, and runtime load evidence. A local import/Studio preview is not published experience availability. Private audio must be explicitly permitted for the correct experience. Game-level Restricted grants are permanent; validate in a development universe and require separate owner approval for production grants.
+
+Do not archive or remove an audio asset while any AudioKey, package, map manifest, source module or active place references it. Before retiring a cue, migrate each runtime mapping to a verified replacement or silence fallback, verify client load/playback in every required place, and close the dependency graph.
