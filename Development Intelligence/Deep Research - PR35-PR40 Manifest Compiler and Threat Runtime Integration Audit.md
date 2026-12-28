@@ -350,3 +350,21 @@ The PR #54 source snapshot demonstrates a better fail-closed ProximityPrompt ada
 Its marker schema is PR-specific (`AfterlifeObjectiveId`, `AfterlifeMarkerId`, `AfterlifeActionId`, `AfterlifeProgress`, `AfterlifeAllowedPhases`, `AfterlifeInteractionRadius`, `AfterlifeCooldownSeconds`). It is not automatically compatible with PR #35 compiler/template fields. Migrate schema deliberately and generate/validate it from the canonical manifest.
 
 PR #54's adapter explicitly rejects required-item markers with `RequiredItemAdapterNotIntegrated`. The adjacent InventoryService exposes atomic input/output transactions with revision preconditions and idempotent per-player OperationId fingerprints, but the adapter does not depend on it and still calls ObjectiveService.UpdateProgress separately. Preserve the fail-closed rejection until one transaction coordinator atomically couples inventory consumption and objective progress; do not replace it with a standalone HasItem test or a sequence of separate mutation calls.
+
+
+### 14.1 Inventory atomicity is local to InventoryService, not cross-domain
+
+PR #54's `ApplyInventoryTransaction` commits the inventory item table/revision/ledger atomically inside InventoryService. ObjectiveService owns its own separate objective progress, contributor set and idempotency ledger. The adapter currently calls only ObjectiveService.UpdateProgress; it does not coordinate the two services.
+
+Calling `ApplyInventoryTransaction` first and then `ObjectiveService.UpdateProgress` would still be two separate commits. A failure or rejection between them can consume items without objective progress; reversing the order can award progress without successful item consumption.
+
+The required objective contract needs a transaction coordinator with an explicit two-domain commit protocol:
+- validate current objective identity/state/phase/role/progress and required dependency;
+- reserve or validate exact inventory revision/items under a stable OperationId;
+- commit item consumption and objective progress under the same operation identity and deterministic completion result;
+- define recovery/compensation if either owner rejects or the process interrupts;
+- make duplicate and conflicting payloads idempotent across both ledgers.
+
+A true atomic single-process operation can be achieved only if both state changes are owned by one serialized coordinator with no yield between validation and commit and both mutations expose prepare/commit semantics, or by an explicitly designed durable saga/outbox with reconciliation. Do not describe two sequential service calls as atomic merely because the inventory sub-call is atomic.
+
+PR #54 changes no automated test file in its changed-file list. Its new adapter and InventoryService source are not accompanied by a new integration test proving the cross-domain objective/item transaction. No Studio run evidence was retrieved.
