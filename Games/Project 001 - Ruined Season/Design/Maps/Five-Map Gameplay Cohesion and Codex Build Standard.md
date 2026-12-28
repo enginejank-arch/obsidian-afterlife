@@ -313,3 +313,10 @@ Every required multi-stage objective has an ordered server stage sequence. The c
 See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]].
 
 Both ObjectiveInteractionAdapter and TrustedInteractionAdapter source modules exist in the transaction-port and compiler-integration branches. MatchService is wired to the older ObjectiveInteractionAdapter, not TrustedInteractionAdapter. The compiler branch still lacks Interactions output; the readiness gate only checks the module names. The Trusted adapter's policy and context callbacks are not supplied in the inspected composition. No client gateway is implemented. This is an outstanding integration blocker, not a solved boundary.
+
+
+## 19. Threat ability runtime and effect-owner reconciliation
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Threat Ability Phase, Effect Routing and Counterplay Parity Research Delta]].
+
+The 21 IDs match the vault, but the implementation source has overlapping orchestration modules. Resolve generic ThreatService versus specialized Monster/Disaster controller service ownership, MatchService phase propagation and AbilityRuntime injection. Author per-ability phase allowlists for Active/Escalation/FinalObjective; clarify Shelter vs MapHazard ownership for structural shock/falling timber; ensure every counterplay interaction is registered. Do not treat an EffectRoute string or catalog entry as implemented gameplay.
