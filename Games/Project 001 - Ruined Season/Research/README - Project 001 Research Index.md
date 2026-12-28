@@ -51,3 +51,6 @@ The root Research corpus remains the canonical evidence source. Move only projec
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]] — static audit of the Studio greybox generator; extraction/shelter placement defects, flat geometry, eleven-spawn ring and prototype-only interaction/protection markers.
 
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]] — current YAML point/region mismatches and point-vs-interaction identity design requirement.
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Objective Interaction Point and Stage Registry]] — proposed physical target/stage registry for all maps.
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]] — YAML point/region defects.
