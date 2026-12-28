@@ -195,3 +195,22 @@ The five V1 MapCatalog entries on this stack remain `RuntimeReady=false`. The qu
 - [Roblox Creator Hub — GlobalDataStore](https://create.roblox.com/docs/reference/engine/classes/GlobalDataStore)
 
 **Evidence boundary:** official API documentation was reviewed. No live service call, DataStore concurrency test, MessagingService delivery test, TeleportAsync execution or Roblox Studio test was performed by this research refresh.
+
+
+## 2026-12-28 QA emulator boundary refresh
+
+The current AFTERLIFE QA workflow uses the third-party [pigxity-games/lune-test](https://github.com/pigxity-games/lune-test) runner. Its own documentation describes a fake Roblox environment and explicitly warns that some classes do not fully imitate Roblox counterparts, not all Instance subclasses are supported, and it is not the Studio runtime (no physics simulation or real networking/replication). See its [README and limitations](https://github.com/pigxity-games/lune-test) and [fake Instance implementation](https://github.com/pigxity-games/lune-test/blob/main/src/fake/Instance.lua).
+
+The fake Instance implementation constructs Instances as Lua tables with a custom metatable. It does not define an Instance __type override on that metatable. Therefore a production check that depends on Roblox typeof(instance) == Instance can reject a fake Model in this emulator even when IsA(Model) is supported. This was observed in Agent 1's GameplayRuntimeFactory test: the test received MapTemplateUnavailableForResourceCompilation until the trusted MapLoader return was checked through its IsA(Model) contract inside pcall. Production still fails closed for nil/non-Model templates; no client input controls this object.
+
+**Test classification rule:**
+- Missing fake classes and scheduler/yield failures are blocked by emulator capability, not passed.
+- A source/test assertion failure remains failed until a source defect, fixture mismatch or harness limitation is proven.
+- Do not weaken production validation simply to make a fake environment green. Prefer narrow dependency injection or a trusted API contract when the emulator representation differs from the Roblox engine.
+- Use Roblox Studio for real Instance class behavior, BindableEvent/StringValue/DataStoreGetOptions, scheduler/event ordering, physics, teleport, DataStore and MessagingService behavior. Studio tests themselves still require explicit environment configuration and evidence.
+
+### Current QA evidence
+
+Integrated AFTERLIFE workflow #52278143040 on commit 131bcfacba6d0bbe4562fb13cadc534210227ce4 completed with 36/79 Lune tests passed, 20 failed and 23 blocked. The 23 blocked cases classify as 19 unsupported fake Instance classes and 4 scheduler/yield emulation limitations. The 20 failures classify as 2 table-freeze/immutability, 11 assertion/contract and 7 runtime failures. Luau compilation, all three Rojo builds, project mapping/test registration and advisory diagnostics passed. Overall result remains NO-GO; the full artifact and per-script logs are retained in GitHub Actions run #52278143040, artifact 18041868199.
+
+A newer QA workflow #52278323908 is in progress on the next integration head 1ffcb5ca5a2ea6a6f9d6ef055357a922671bb17a; do not apply the 36/79 result to that newer commit until it completes.
