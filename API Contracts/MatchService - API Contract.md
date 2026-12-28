@@ -587,3 +587,15 @@ MatchPlaceBootstrap must construct and subscribe the profile-session, reward-dis
 ## OD policy crosswalk — approved match outcome and result boundary — 27 December 2026
 
 OD-013–OD-014 and OD-020–OD-023/OD-042 approve the match outcome boundaries: individual Survivor escape is separately recorded; team victory is evaluated from the canonical participant snapshot under an explicit team rule; disconnect does not automatically imply escape or elimination; Survivor rejoin requires fresh server-verified admission and a valid lease; Threat Controller disconnect follows grace then explicit forfeit without automatic AI replacement; and downed/revive is in V1 with a server-authoritative lifecycle. Result + complete RewardPlan + per-player return obligations are durably owned by MatchResultsRepository; return can proceed without waiting for every grant to apply. Exact phase/API tuple and downed/revive mechanics remain contract/design work.
+
+
+## Phase, participant and result sequencing audit — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+Required reconciliation:
+- Add PhaseRevision to every committed transition and safe phase snapshot; do not emit RewardRecoveryExhausted through PhaseChanged.
+- Make one canonical participant-state service own Active/Downed/Revived/Escaped/Eliminated/Disconnected and ParticipantRevision. Remove duplicate mutable ActiveSurvivorCount ownership.
+- Keep ExtractionReady distinct from individual escape and final outcome. Do not embed individual escape ledger in ObjectiveService in the target architecture.
+- Commit immutable Result/RewardPlan/GrantDeliveryLedger/ReturnLedger before asynchronous grant delivery; do not hold Results phase on every participant's profile grant.
+- R35–R42 cover roster generation, policy parity, phase causality, participant ownership, role-history fairness, results/reward/return, disconnect retry and shutdown.
