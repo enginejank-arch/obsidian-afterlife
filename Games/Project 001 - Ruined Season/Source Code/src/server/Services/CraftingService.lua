@@ -196,7 +196,9 @@ function CraftingService:BeginCraft(player: any, recipeId: string, stationContex
 	local previous = self._operations[key]
 	if previous ~= nil then
 		if previous.Fingerprint ~= fingerprint then return "Conflict", self:_operationSnapshot(previous), "RequestPayloadMismatch" end
-		return "AlreadyApplied", self:_operationSnapshot(previous), nil
+		local replayStatus = if previous.State == "Ready" or previous.State == "Completed" or previous.State == "Cancelled"
+			then "AlreadyApplied" else previous.Status
+		return replayStatus, self:_operationSnapshot(previous), previous.Reason
 	end
 	local count = 0
 	for _ in pairs(self._operations) do count += 1 end
@@ -231,6 +233,7 @@ function CraftingService:CommitCraft(player: any, requestId: string)
 	if record == nil then return "Rejected", nil, "CraftOperationNotFound" end
 	if record.State == "Completed" then return "AlreadyApplied", self:_operationSnapshot(record), nil end
 	if record.State == "Cancelled" then return "Rejected", self:_operationSnapshot(record), "CraftCancelled" end
+	if record.State == "Rejected" then return "Rejected", self:_operationSnapshot(record), record.Reason or "CraftRejected" end
 	if record.State == "PendingReconciliation" then
 		local status, snapshot, result = self._inventory:GetTransactionStatus(player, record.OperationId)
 		if status == "Succeeded" or status == "AlreadyApplied" then

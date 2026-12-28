@@ -83,7 +83,7 @@ function TrustedInteractionAdapter:Initialize(matchContext: any, mapContext: any
 	local registry = {}
 	for interactionId, definition in pairs(manifest.Interactions) do
 		if not validToken(interactionId, MAX_TARGET_ID) or typeof(definition) ~= "table"
-			or typeof(definition.TargetStableId) ~= "string"
+			or not validToken(definition.TargetStableId, MAX_TARGET_ID)
 			or typeof(definition.IntentType) ~= "string" then
 			return false, nil, "InvalidInteractionDefinition"
 		end
@@ -133,7 +133,7 @@ function TrustedInteractionAdapter:_validateWorld(player: any, definition: any)
 		return false, "CharacterUnavailable"
 	end
 	local maxDistance = definition.MaxDistance
-	if typeof(maxDistance) ~= "number" or maxDistance <= 0 or maxDistance ~= maxDistance then
+	if typeof(maxDistance) ~= "number" or maxDistance <= 0 or maxDistance ~= maxDistance or maxDistance == math.huge then
 		return false, "InvalidInteractionRange"
 	end
 	local targetPart = if definition.Instance:IsA("BasePart") then definition.Instance else definition.Instance:FindFirstChildWhichIsA("BasePart", true)
@@ -200,7 +200,7 @@ function TrustedInteractionAdapter:HandleInteraction(player: any, requestEnvelop
 	local now = self._clock()
 	local playerState = self._lastAction[player.UserId] or {}
 	local cooldown = definition.CooldownSeconds or 0
-	if typeof(cooldown) ~= "number" or cooldown < 0 then return "Rejected", nil, "InvalidCooldown" end
+	if typeof(cooldown) ~= "number" or cooldown < 0 or cooldown ~= cooldown or cooldown == math.huge then return "Rejected", nil, "InvalidCooldown" end
 	local lastAt = playerState[definition.InteractionId] or 0
 	if now - lastAt < cooldown then return "Rejected", nil, "InteractionCoolingDown" end
 

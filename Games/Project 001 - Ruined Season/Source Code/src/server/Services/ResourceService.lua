@@ -249,8 +249,7 @@ end
 
 function ResourceService:ApplyPhaseModifier(matchId: string, phase: string, configRevision: number)
 	if matchId ~= self._matchId then return false, "MatchIdMismatch" end
-	-- Resource timing is data-driven; this service does not invent phase multipliers.
-	return true, nil
+	return false, "PhaseModifiersNotConfigured"
 end
 
 function ResourceService:GetReadiness(matchId: string)
@@ -266,7 +265,9 @@ end
 function ResourceService:DestroyMatch(matchId: string, reason: string)
 	if matchId ~= self._matchId then return false, "MatchIdMismatch" end
 	for _, node in pairs(self._nodes) do
-		if node.State ~= "Depleted" then node.State = "Disabled" node.Revision += 1 end
+		node.State = "Disabled"
+		node.Revision += 1
+		if node.Instance.Parent ~= nil then node.Instance:Destroy() end
 	end
 	self._initialized = false
 	return true, nil
@@ -275,6 +276,9 @@ end
 function ResourceService:Destroy()
 	if self._destroyed then return true end
 	self._destroyed = true
+	for _, node in pairs(self._nodes) do
+		if node.Instance.Parent ~= nil then node.Instance:Destroy() end
+	end
 	table.clear(self._nodes)
 	table.clear(self._requests)
 	self.ResourceChanged:Destroy()

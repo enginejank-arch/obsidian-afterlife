@@ -426,6 +426,13 @@ end
 function ShelterService:Destroy()
 	if self._destroyed then return true end
 	self._destroyed = true
+	for _, structure in pairs(self._structures) do
+		if structure.Instance ~= nil and structure.Instance.Parent ~= nil then structure.Instance:Destroy() end
+	end
+	table.clear(self._structures)
+	table.clear(self._reservations)
+	table.clear(self._effects)
+	table.clear(self._repairs)
 	table.clear(self._definitions)
 	table.clear(self._requests)
 	self.StructureChanged:Destroy()
