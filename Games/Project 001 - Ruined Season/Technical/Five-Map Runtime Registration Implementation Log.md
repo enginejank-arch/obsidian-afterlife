@@ -402,3 +402,12 @@ All 15 selected source assertions passed:
 GitHub compare confirms PR #16 is 28 commits ahead / 0 behind its PR #10 base head; GitHub reports the draft PR mergeable. PR #14 remains a separate draft runtime branch and is still diverged from the PR #10 and PR #13 lines.
 
 **Important:** These are source/static checks. The generator, semantic validator and regression test have not been executed in Roblox Studio. No generated map has been physically inspected or traversed; no Luau compilation, multiplayer/device test, publish or deployment is claimed.
+
+
+## Match lifecycle and branch integration audit — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+PR #14 remains an open draft on implementation/five-map-runtime-registration, based on main and divergent from the newer matchmaking/lobby-client stack. It adds a real service construction graph and starts MatchRuntimeService before MatchArrivalService, but all five map definitions remain RuntimeReady=false with TBD version bundles. Its generated geometry remains Workspace prototype-only; no production ServerStorage map templates or physical traversal verification are claimed.
+
+The separate matchmaking-v4 branch has the 1–24 social lobby / 2–12 match capacity and pre-start RosterInvalidated handling but still has two-map LobbyService/MapVoteService allowlists and no durable abort/return consumer. Results/reward/return and ShutdownCoordinator work is in separate draft stacks. Do not merge PR #14 directly into those branches; select and reconcile one integration base first.
