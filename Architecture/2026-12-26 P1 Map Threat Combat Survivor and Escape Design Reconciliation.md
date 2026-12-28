@@ -246,3 +246,17 @@ See [[2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Recon
 ## ObjectiveService source audit cross-reference
 
 See [[../API Contracts/ObjectiveService - API Contract.]] revision 1.2 for current source trust/failure findings and the required changes to trusted progress, dependency failure propagation, ExtractionReady naming and MapVersion binding.
+
+
+## Current draft source reconciliation — 27 December 2026
+
+This document's earlier source audit is retained as a historical source snapshot. Newer PR #24/#35 loader code is mode-aware:
+- EmbodiedHunter requires ThreatSpawn and rejects ControllerAnchor.
+- EnvironmentController requires ControllerAnchor and rejects ThreatSpawn.
+- Exactly eleven distinct Survivor spawn parts are required.
+- MapVersion and full version bundle are validated.
+- PR #35 also calls the typed manifest compiler before map cloning.
+
+The PR #35 ObjectiveService source exposes per-UserId escaped records and EscapeOperationIds; the newer SurvivorStateService branch provides a broader canonical participant state model. Do not state that the newer branches still lack all per-user escape records. Their composition and canonical ownership are not yet complete.
+
+See [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]] for branch-specific SHAs, lineage and remaining gaps. All PR changes remain draft and map RuntimeReady remains false.
