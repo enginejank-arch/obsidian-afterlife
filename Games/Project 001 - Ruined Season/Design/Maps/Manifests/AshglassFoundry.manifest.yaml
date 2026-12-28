@@ -148,6 +148,106 @@ shelterZones:
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
+interactions:
+  - interactionId: INT_AF_CONTROL_STATION
+    actionType: Interact
+    objectiveId: AF_LOCATE_CONTROL_STATION
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_AF_FURNACE_STABILIZE
+    actionType: Repair
+    objectiveId: AF_STABILIZE_FURNACE
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_AF_CLEAR_SHIPPING
+    actionType: Repair
+    objectiveId: AF_CLEAR_SHIPPING_ROUTE
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_AF_SHIPPING_GATE
+    actionType: Interact
+    objectiveId: AF_RELEASE_SHIPPING_GATE
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [FinalObjective]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_AF_SAFETY_LIGHTS
+    actionType: Repair
+    objectiveId: AF_RESTORE_SAFETY_LIGHTS
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_AF_SHIFT_RECORDS
+    actionType: Interact
+    objectiveId: AF_RECOVER_SHIFT_RECORDS
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+
+objectivePoints:
+  - pointId: INT_AF_CONTROL_STATION
+    objectiveId: AF_LOCATE_CONTROL_STATION
+    regionId: AF_CONTROL_LOFT
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_AF_FURNACE_STABILIZE
+    objectiveId: AF_STABILIZE_FURNACE
+    regionId: AF_FURNACE_HALL
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_AF_CLEAR_SHIPPING
+    objectiveId: AF_CLEAR_SHIPPING_ROUTE
+    regionId: AF_SHIPPING_BAY
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_AF_SHIPPING_GATE
+    objectiveId: AF_RELEASE_SHIPPING_GATE
+    regionId: AF_SHIPPING_BAY
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_AF_SAFETY_LIGHTS
+    objectiveId: AF_RESTORE_SAFETY_LIGHTS
+    regionId: AF_CASTING_FLOOR
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_AF_SHIFT_RECORDS
+    objectiveId: AF_RECOVER_SHIFT_RECORDS
+    regionId: AF_BREAK_ROOM_SHELTER
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+
 extraction:
   markerId: AF_EXTRACTION_MARKER_01
   regionId: AF_SHIPPING_BAY
