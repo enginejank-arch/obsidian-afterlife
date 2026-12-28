@@ -1,0 +1,177 @@
+# Ruined Season — Five-Map Code PR Stack and Source Reconciliation
+
+**Date:** 27 December 2026  
+**Project:** 001 — Ruined Season  
+**Scope:** Actual Roblox code repository branch/PR reconciliation for map authoring, manifest compiler, loader/controller mode, objectives, Survivor state, combat, Threat abilities and MatchPlace composition  
+**Status:** Static GitHub source/PR audit; no merge, Studio execution, tests or deployment performed  
+**Vault authority:** Obsidian is canonical design/research. Game repository remains `enginejank-arch/Afterlife`.
+
+## 1. Executive summary
+
+There is meaningful new implementation work beyond the original five-map registration branch. The current GitHub state contains:
+- a Studio-only five-map greybox generator and structural validator;
+- five design-only manifest files with eleven Survivor spawn IDs apiece;
+- an asset-free prototype visual dressing script;
+- source changes for a mode-aware MapLoader that distinguishes embodied hunters from environment controllers;
+- a typed, fail-closed MapManifestCompiler;
+- five-map catalog/identity parity validation;
+- a per-user SurvivorStateService, CombatService foundations and a 21-ability Threat catalog/orchestration branch;
+- inventory/resource/crafting/shelter/trusted-interaction ports;
+- result/reward/return service ports; and
+- a MatchPlace readiness gate and later composition lifecycle contract.
+
+However, the implementation remains split among multiple open/draft PR lineages. The maps remain DesignOnly/RuntimeReady=false, the current source MapCatalog has no RuntimeReady map, and no Studio run or physical traversal evidence was found. The full MatchPlace composition root is still an identified gap.
+
+**Do not describe the five maps as implemented or playable.** Describe the state as source work authored in draft branches, fail-closed and awaiting reconciliation/integration plus Studio verification.
+
+## 2. Draft PR stack map
+
+All PRs below were open/draft at inspection. Branch ancestry matters; a matching filename or similar code does not mean two branches are integrated.
+
+| PR | Head branch | Base | Main scope | State / boundary |
+|---|---|---|---|---|
+| [#16 — greybox authoring](https://github.com/enginejank-arch/Afterlife/pull/16) | `implementation/five-map-greybox-authoring` | `codex/rs-od065-queue-shop-integration-v3` | Studio greybox generator, structural validator, authoring contract and review checklist | Draft; scripts must be manually run in Studio; no physical review |
+| [#21 — five-map manifests](https://github.com/enginejank-arch/Afterlife/pull/21) | `codex/rs-three-map-manifest-authoring` | #16 head | 5 map YAML files, 11 spawn IDs/map, 3-map experience dossiers, asset-free visual pass and Strategic Command Deck proposal | Draft; manifests design-only; visual pass prototype |
+| [#33 — identity parity](https://github.com/enginejank-arch/Afterlife/pull/33) | `codex/rs-map-manifest-identity-parity` | #21 head | Canonical Pillar/SurvivalPillar/ControllerMode parity between code MapManifestCatalog and MapCatalog | Draft; tests registered, not run |
+| [#34 — compiler](https://github.com/enginejank-arch/Afterlife/pull/34) | `codex/rs-map-manifest-compiler` | #33 head | Deterministic typed manifest compiler over Luau MapManifestCatalog; authoring compile + fail-closed production gate | Draft; production compile remains blocked |
+| [#17 — MatchPlace readiness](https://github.com/enginejank-arch/Afterlife/pull/17) | `codex/rs-matchplace-runtime-composition` | `codex/rs-party-queue-admission` | Structural readiness gate, map admission fail-closed and module prerequisites | Draft; does not compose gameplay runtime |
+| [#24 — loader contract](https://github.com/enginejank-arch/Afterlife/pull/24) | `codex/rs-matchplace-five-map-loader-contract` | #17 head | 11 distinct spawns, controller-mode marker contract, full version bundle check, controller anchor in MapData | Draft; no Studio test |
+| [#25 — gameplay transactions](https://github.com/enginejank-arch/Afterlife/pull/25) | `codex/rs-matchplace-gameplay-transaction-port` | #24 head | Inventory, Resource, Crafting, Shelter, TrustedInteractionAdapter ports | Draft; services not yet constructed/wired; catalogs/tuning remain unresolved |
+| [#26 — results/return](https://github.com/enginejank-arch/Afterlife/pull/26) | `codex/rs-matchplace-results-return-port` | #25 head | Results, rewards, return/requeue and persistence service ports | Draft; 16 modules remain absent in the described branch; no runtime composition |
+| [#32 — party continuity snapshot](https://github.com/enginejank-arch/Afterlife/pull/32) | `codex/rs-party-continuity-snapshot` | Separate later matchmaking/results base | Party/continuity foundation used by the alternate compiler integration lineage | Draft |
+| [#35 — compiler into MatchPlace](https://github.com/enginejank-arch/Afterlife/pull/35) | `codex/rs-matchplace-manifest-compiler-integration` | #32 head | Ports compiler to MatchPlace and requires production compile before MapLoader loads | Draft; fail-closed; not yet a composition root |
+| [#36 — Survivor state](https://github.com/enginejank-arch/Afterlife/pull/36) | `codex/rs-survivor-state-service` | #35 head | Canonical 1–11 Survivor states and roster coverage | Draft; tests not executed |
+| [#37 — CombatService](https://github.com/enginejank-arch/Afterlife/pull/37) | `codex/rs-combat-service` | #36 head | Server-owned damage/status/down/revive effects and idempotency | Draft; tuning/runtime not verified |
+| [#40 — ThreatService](https://github.com/enginejank-arch/Afterlife/pull/40) | `codex/rs-threat-service` | #37 head | 21-ability catalog and authoritative Threat orchestration | Draft; all abilities DesignOnly, injected AbilityRuntime remains missing |
+| [#50 — composition contract](https://github.com/enginejank-arch/Afterlife/pull/50) | `codex/rs-matchplace-composition-contract` | Later policy/results stack | P0 MatchPlace service composition/lifecycle contract | Draft documentation only; explicitly not a composition implementation |
+| [#51 — admission departure race](https://github.com/enginejank-arch/Afterlife/pull/51) | `codex/rs-match-runtime-admission-race` | #50 head | Departure during match admission and bounded startup retry behavior | Draft; no Studio/Luau checks reported |
+
+### 2.1 Integration rule
+
+There are at least two overlapping loader/compiler histories:
+- #17 → #24 has the mode-aware loader and 11-spawn/version-bundle contract.
+- #32 → #35 has compiler integration and its current MapLoader source also includes mode-aware ControllerAnchor behavior.
+
+PR #35's MapLoader contains both the controller mode check and the compiler call. It should be evaluated as a candidate integration baseline with the intended current matchmaking/shop/results stack. Do not merge PR #24 and #35 mechanically; compare their head/base diffs and preserve one canonical loader/readiness implementation.
+
+PR #14's older five-map runtime draft is based on main and predates the current shop/queue/continuity branch stack. Do not use it as a drop-in replacement for the newer work.
+
+## 3. Verified current source behaviors
+
+### 3.1 MapCatalog and MapLoader
+
+On the PR #35 integration branch:
+- `MapCatalog.lua` registers all five MapIds.
+- `ControllerMode` uses `EmbodiedHunter` for Warden/Bellman/Breaker and `EnvironmentController` for Tempest/Wildfire.
+- `MapLoader.lua` requires exactly eleven distinct direct Survivor spawn BaseParts.
+- Monster maps require `ThreatSpawn` and reject `ControllerAnchor`.
+- Disaster maps require `ControllerAnchor` and reject `ThreatSpawn`.
+- The loader validates MapVersion plus the complete version bundle.
+- The loader rejects `PrototypeOnly=true`.
+- It calls `MapManifestCompiler.Compile(mapId, {Purpose="Production"})` before cloning/loading.
+- It stores compiled Manifest, ControllerMode, ControllerAnchor and version data in server MapData.
+- `SpawnPlayers` physically places the Threat character only for `EmbodiedHunter`; Disaster Controller mode does not teleport a monster character to a ThreatSpawn.
+
+This fixes the universal ThreatSpawn requirement in the older loader snapshot. It does **not** mean controller UI/staging is complete. The ControllerAnchor is retained in server MapData; a separate authorized controller presentation payload and Strategic Command Deck are still needed.
+
+### 3.2 MapManifestCompiler is a typed Luau projection, not a YAML parser
+
+PR #34/#35 add a deterministic MapManifestCompiler that imports `MapManifestCatalog.lua`. It validates:
+- exact map identity and controller mode;
+- unique/dense IDs and references;
+- objective dependency DAG and exactly one terminal FinalEscape;
+- required objectives not depending on optional objectives;
+- solo-completion constraints;
+- hazard/resource/shelter region references;
+- controller marker mode (ThreatStartMarker vs ControllerAnchor);
+- production status and complete version bundle before RuntimeReady compilation.
+
+**Important:** the compiler compiles a Luau table projection. It does not read the Obsidian YAML files. The YAML and code-side Luau catalog can therefore drift unless a versioned generator/parity tool or strict source comparison is implemented and tested. PR #33 adds identity parity; that is not full field-level YAML projection parity.
+
+The production compile intentionally fails closed while manifests remain DesignOnly, MapVersion/catalog bundle values are TBD, or numeric tuning is unapproved.
+
+### 3.3 ObjectiveService already contains per-user escape records on the newer branch
+
+The PR #21/PR #35 ObjectiveService source:
+- initializes for `MapCatalog.IsSupportedMap(mapId)`, not a fixed two-map allowlist;
+- creates `EscapedUserIds` and `EscapeOperationIds`;
+- exposes `MarkEscaped(matchId, userId, escapeOperationId)`;
+- validates roster membership and ExtractionReady;
+- rejects operation-ID reuse for a different user;
+- records the UserId once and reports EscapedUserIds/EscapedCount;
+- sets a match-level FinalEscapeComplete only when escaped count reaches the full SurvivorCount.
+
+Therefore, the earlier two-map/absence-of-user-ledger statement is a stale older-source snapshot, not the only current source state. This is still not proof that SurvivorStateService and ObjectiveService have been composed into one canonical runtime owner. PR #36 introduces canonical participant states; #50 says the full composition root remains outstanding.
+
+### 3.4 Threat/controller work
+
+PR #40 defines all 21 map ability IDs and adds ThreatService orchestration:
+- exact map/archetype/controller validation;
+- role, phase and phase-revision fences;
+- request idempotency and server-issued AbilityRequestId/EffectId;
+- validation/reservation → telegraph → effect commit → recovery orchestration.
+
+All ability definitions remain DesignOnly/NumericTuningApproved=false. Cooldown, range, costs, concurrency, warning duration, damage/effect magnitude, animation, audio and VFX profiles remain unresolved. ThreatService requires an injected AbilityRuntime for actual effects. No ability is proven playable.
+
+### 3.5 Transaction/runtime composition
+
+PR #25 ports InventoryService, ResourceService, CraftingService, ShelterService and TrustedInteractionAdapter. Its body explicitly says these are not yet constructed/wired by MatchPlace composition; catalogs, quantities, resource respawn and shelter values remain unresolved.
+
+PR #26 ports results, reward, return and requeue services, but lists missing readiness dependencies. PR #50 adds a composition contract only and explicitly does not implement the root. PR #51 fixes match admission departure/race handling in a later draft stack.
+
+The current MatchPlace bootstrap branch applies a structural gate and fail-closed startup. It does not yet prove a fully constructed gameplay runtime or a successful live match.
+
+## 4. Studio prototype boundaries
+
+PR #16/#21 include:
+- `studio/BuildFiveMapGreyboxes.lua`: creates `Workspace/AfterlifeGreyboxMaps` with anchored placeholder geometry, floor tiles, route corridors, landmarks, markers and state folders. It does not write production ServerStorage templates.
+- `studio/ValidateFiveMapGreyboxes.lua`: validates folder presence, IDs, abstract route metadata connectivity, objective DAG, ability IDs, spawn count and marker metadata. It explicitly does not validate physical traversal, collision/fairness, accessibility, performance, final geometry or runtime readiness.
+- `studio/BuildFiveMapVisualPass.lua`: adds deterministic asset-free non-colliding visual dressing. It is not a final asset pack.
+- `Design/DisasterControllerStrategicCommandDeckProposal.md`: proposes the command-only controller interface and bounded map camera. It is not implemented client UI.
+
+No Studio execution, map visual inspection, physical traversal, full-roster test or multiplayer playtest was reported by these PR descriptions.
+
+## 5. Map source consistency issues
+
+1. **Spawn marker names:** older map specs use named A/B candidates. PR #21 manifest/generator uses numbered `*_SURVIVOR_SPAWN_01..11`. A versioned migration is required.
+2. **Spawn assignment:** PR #35 MapLoader sorts markers by name and pairs sorted users to the first N markers. One Survivor always receives `01`. Add a reproducible server-seeded spawn plan for 1v1 rotation/coverage.
+3. **Spawn geometry:** the current greybox generator places all eleven spawn markers in the first region using a shared ring of provisional offsets. This is not proven safe or fair; validate all eleven independently and simultaneously.
+4. **Item/catalog namespace:** code manifests use `MAT_*`, `SUPPLY_*`, `TOOL_*` and `KIT_*`, while the vault catalog uses `ITEM_*`, `KitItemId`, `BuildableId` and `RecipeId`. Add explicit field/ID crosswalk and parity tests; do not conflate a placeable kit item with the resulting world structure.
+5. **Disaster controller presentation:** ControllerAnchor is not a player spawn. The command deck proposal specifies bounded camera, region board and ability console. No client implementation has been verified.
+6. **Rookery Showtime:** the richer map dossier defines Showtime as a time-bounded reveal/engagement window with conspicuous start/end. The earlier vault blueprint described it as a committed short-range rush. Align the design to the existing dossier/catalog; do not add a rush attack unless separately approved.
+
+## 6. Current status and Codex acceptance
+
+### Design/source work present in draft branches
+- five MapIds and role/controller-mode identity;
+- eleven spawn marker IDs per map;
+- design-only manifests and a typed Luau compiler;
+- greybox generator, structural validator and asset-free visual pass;
+- mode-aware loader and ControllerAnchor data path;
+- per-user escape ledger in ObjectiveService;
+- SurvivorStateService, CombatService and ThreatService source branches;
+- transaction service ports and MatchPlace readiness/composition contracts.
+
+### Evidence-dependent / not complete
+- merge/rebase to one intended current source branch;
+- YAML-to-Luau projection generation/parity for every field;
+- approved MapVersion and all catalog version values;
+- item/kit/buildable/recipe crosswalk;
+- 11-spawn assignment rotation and physical spawn review;
+- final map geometry, collision, traversal and hazard/state synchronization;
+- Disaster Controller Strategic Command Deck implementation and teardown;
+- complete MatchPlace runtime composition;
+- actual inventory/resource/shelter/ability runtimes and policies;
+- tests executed in Studio, Luau static analysis and multiplayer coverage;
+- physical 1v1 and 1v11 playtest, device performance and asset provenance approval.
+
+**Codex instruction:** use the linked PR stacks as source evidence, not implicit merge authorization. Re-fetch the current PR head and base SHAs; select one integration lineage; write a source-to-requirement diff; reconcile every conflict; then execute tests in the actual Roblox Studio workspace. Never turn "present in an open PR" into "implemented on the active production branch."
+
+## 7. Related vault authorities
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Map Design Completion and Codex Execution Tracker]]
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]]
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]]
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]]
