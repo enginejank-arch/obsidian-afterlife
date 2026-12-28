@@ -32,7 +32,7 @@
 
 The original 100-row mapping remains unchanged. The 14-row extension uses five IDs to finish the existing banner pool and nine IDs for clearly marked new concept proposals. Those nine proposals carry draft IDs and are not owner-selected production candidates. The schedule uses a tiered value model: low-friction static banners and simple emotes, mid-tier full Survivor looks, and premium authored Threat presentations. Price is not a measure of gameplay power. Tempest/Wildfire remain environmental Threat systems, not character skins.
 
-**Total of proposed default prices across all 114 listings:** 12,936 Robux. The new 14-row extension contributes 1,626 Robux. These are catalog sums, not sales forecasts or expected revenue.
+**Total of proposed default prices across all 114 mapped SKU rows:** 12,936 Robux. The new 14-row extension contributes 1,626 Robux. These are catalog sums, not sales forecasts or expected revenue.
 
 ## 3. Complete SKU crosswalk
 
