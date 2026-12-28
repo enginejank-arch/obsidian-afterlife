@@ -801,3 +801,50 @@ ReturnTransferBackend now follows the vault contract surface: `Start`, `LaunchRe
 The branch now registers 94 deterministic service-double cases across eleven server test scripts; 39 cases were authored in this results/reward/return/requeue/readiness increment and have not been executed. The 23 previously reported passing tests remain deterministic contract/source evidence only, not live Roblox multiplayer evidence. No live DataStore, TeleportService, Roblox Studio, cross-place or multiplayer validation is claimed.
 
 The adapter is not composed by MatchPlaceBootstrap. Its approved Config/factory/classifier, ReturnFailurePolicy, StoreProvider/schema/key/lease, destination/continuity/retry policy and LobbyPlace arrival/bootstrap wiring remain gates. RequeueCoordinator is not injected into WaitingRoomServer, so RequeueMatch remains unavailable. All five maps remain not runtime-ready.
+
+
+## Draft source implementation update — 27 December 2026
+
+GitHub PR [#38 — versioned disconnect and survivor-victory policy foundations](https://github.com/enginejank-arch/Afterlife/pull/38), stacked on PR #36, now contains a draft implementation of:
+
+- DisconnectPolicy for disconnect, verified rejoin, grace expiry, pre-start abort and infrastructure recovery.
+- SurvivorVictoryPolicy over canonical individual participant states.
+- SurvivorStateService pending/terminal disconnect transitions and persisted disconnect correlation metadata.
+- Registered deterministic policy tests.
+
+This is a **draft feature-branch update**, not merged canonical-main implementation. The AtLeastOneEscaped victory threshold is labeled a candidate and is not activated; exact threshold approval remains separate. The code has not been executed in Roblox Studio, and no test pass is claimed.
+
+The MatchService legacy team-escape/mutable-counter path and incomplete MatchPlace composition remain open. These changes do not alter the matrix's release verdict or verify any map, shop, gameplay or results/return journey.
+
+
+## Consolidated code checkpoint — 27 December 2026
+
+Active integration review: [enginejank-arch/Afterlife PR #46](https://github.com/enginejank-arch/Afterlife/pull/46), branch `codex/rs-policy-results-stack-on-threat-orchestrator`, based on PR #40's full five-map ThreatService/ThreatAbilityCatalog. Dependency chain: PR #36 → #37 → #40 → #46. Earlier duplicate sibling source PRs #38–#45 are closed as superseded and the non-duplicate work is carried forward.
+
+The current MatchPlaceReadinessGate's named service module list is structurally complete at **43/43** on the PR #46 branch. That number is specifically module-path presence, not service construction, successful startup, gameplay readiness or launch certification.
+
+### Additional code present in PR #46
+- DisconnectPolicy, candidate SurvivorVictoryPolicy, explicit disconnected-pending/terminal SurvivorStateService transitions.
+- MatchResultsStoreProvider, ReturnFailurePolicy, BoundedRetryScheduler and Result/Reward/Return adapters.
+- RewardPolicy, pending-preserving MatchResultsService integration, durable RewardService dispatcher, and claim-identity-guarded ReleaseGrantClaim.
+- Registered deterministic test suites for the above source additions.
+
+### Mandatory unresolved integration/release gates
+| Gate | State | Evidence / remaining work |
+|---|---|---|
+| MatchPlace bootstrap | Open | It still does not construct/start MatchRuntimeService or the full gameplay/results/reward/return service graph. |
+| MatchService participant lifecycle | Open | Legacy team-escape boolean and mutable ActiveSurvivorCount path remain; canonical per-participant outcomes and disconnect policy are not wired. |
+| Reward delivery composition | Open | RewardService source exists but is not yet constructed/injected by MatchPlaceBootstrap. |
+| Production storage/retry configuration | Open | Store identity/schema/lease, failure mapping and retry version/interval/ceilings remain unconfigured. |
+| Reward definition | Open | Amounts, outcome bonuses, contribution weights/caps and eligibility/AFK producer remain unapproved/unconfigured. |
+| Five production maps | Release blocker | All remain DesignOnly / RuntimeReady=false; complete templates, geometry, art, objectives, version bundles and Studio validation remain. |
+| Full launch shop | Release blocker | Full catalog, platform products, validated purchases, durable grants/ownership/equip, receipt recovery and tests remain. |
+| End-to-end journey | Not verified | Lobby → exact selected map → gameplay → results/rewards → return to lobby has not passed acceptance. |
+| Runtime tests / deployment | Not run | New tests are authored/registered only; no Roblox Studio, live persistence/teleport, multiplayer, publish or deploy result is claimed. |
+
+Do not promote PR #46 module presence or authored test count into launch-complete status. The release verdict remains **NOT LAUNCH READY** until every mandatory user-visible journey and production acceptance gate passes.
+
+
+## Reward outbox ambiguity hardening — latest source update
+
+PR #46 now releases a reward claim only for an explicitly recognized transient failure. An unclassified profile-application outcome keeps the claim until lease expiry and schedules replay of the same GrantId + PayloadFingerprint; it is never treated as definitely unapplied. RewardService has a deterministic lease-expiry replay regression test. This is authored source/test coverage only; no profile DataStore or Studio execution is claimed.
