@@ -1,0 +1,165 @@
+# Rookery Fairgrounds — Complete Gameplay and Greybox Blueprint
+
+**MapId:** `RookeryFairgrounds` · **Controller:** Bellman · **Pillar:** Monster survival  
+**Status:** Full design handoff proposal; greybox, numeric tuning and runtime verification outstanding  
+**Stable objective IDs:** `RF_FIND_MAINTENANCE_ACCESS`, `RF_RESTORE_FAIR_POWER`, `RF_RELEASE_PERIMETER_GATE`, `RF_ACTIVATE_RESCUE_SIGNAL`, `RF_EXTRACTION_READY`
+
+## 1. Experience definition
+
+Rookery Fairgrounds is a shuttered midway with attractions that still move, ring and reflect after the public has gone. The Bellman is a physical hunter who stages a hunt by manipulating sound sources, reflections and one-at-a-time route changes. The Survivor must verify cues, restore fairground power and open the perimeter.
+
+**Player promise:** “The fairground is trying to make me look the wrong way. I can learn its rules and verify what is real.”
+
+**Core verbs**
+- Survivor: orient, listen, inspect reflection, verify, silence, reroute sound, scavenge, repair, release gate, signal, escape.
+- Bellman: place lure, toll bell, pressure a sector, reverse one attraction route segment, commit to an attack, recover.
+
+The Bellman is not a clown, jester or teleporting magician. Deception must be bounded, learnable and separate from trusted UI.
+
+## 2. Spatial composition
+
+Use a recognizable midway loop with a service bypass. The fairground must read as a place, not a sequence of unrelated attraction rooms.
+
+```mermaid
+flowchart TD
+  A[Main Gate] --> B[Midway Loop]
+  B --> C[Carousel and Grandstand]
+  B --> D[Mirror Pavilion]
+  C --> E[Service Yard]
+  D --> E
+  A --> F[Maintenance Tunnel]
+  F --> E
+  E --> G[Perimeter Gate]
+  B --> G
+  B --> H[First Aid Pavilion]
+  H --> E
+```
+
+| Region | Landmark and layout | Gameplay purpose | Required authoring |
+|---|---|---|---|
+| `RF_MAIN_GATE` | Ticket arch, shuttered box office, fair map board | Arrival and orientation | 2+ safe spawn candidates; first clue; protected opening |
+| Main Gate — Ticket Court | Ticket booths, queue rails and staff notice board | Find maintenance access | Visible clue chain; low-risk supplies |
+| `RF_MIDWAY` | Stall row, bunting, central fountain/clock and light strings | Primary route loop | At least two exits, readable stall landmarks and sound-source sockets |
+| Midway — Prize Row | Closed booths, prize shelves and service hatch | Optional salvage and cue teaching | No lootbox-like reward mechanics; fixed non-random pickup props |
+| `RF_MIRROR_PAVILION` | Mirror maze with distinct central axis and service door | Bellman misdirection arena | Limited, consistent mirror rules; safe exits; no confusing duplicate objective panels |
+| `RF_CAROUSEL_GRANDSTAND` | Carousel platform, ticket rail and seating | Exposed encounter space | Cover islands, obvious exits and non-moving safe walk surfaces |
+| `RF_SERVICE_YARD` | Generator shed, switch room, maintenance board | Required power and gate-control | Two approaches, clear system state indicators |
+| `RF_MAINTENANCE_TUNNEL` | Low service passage from gate court to yard | Alternate route | Readable entrance/exit, no crawl-only mobile bottleneck or precision jump |
+| `RF_FIRST_AID_PAVILION` | First aid room and staff rest shelter | Optional recovery/resources | Legal shelter/utility placement, optional supplies |
+| `RF_PERIMETER_GATE` | Vehicle gate, signal post and outer road | Exit staging and extraction | Main route plus Midway bypass; protected marker and staging space |
+
+**Fairground route identity**
+- Midway route: broader, several sightline breaks, more sound sources and more exposure to Bellman staging.
+- Maintenance route: narrow and more predictable, lower sound clutter, fewer concealment opportunities.
+- Both must remain viable. Neither should be categorically safest.
+- Mirror Pavilion is optional; required power and exit access cannot depend on solving its reflection layout.
+- Do not use moving ride platforms as mandatory traversal. Attraction movement is a presentation/route-state change, not a physics precision challenge.
+
+## 3. Objective experience
+
+| ObjectiveId | Task | Interaction sequence | Inputs/fallback | Completion feedback |
+|---|---|---|---|---|
+| `RF_FIND_MAINTENANCE_ACCESS` | Find access to the service yard | Inspect staff board → follow staff-only floor marking → interact with shutter/service latch | No item gate; alternate clue is a signed maintenance tunnel hatch | Service routes appear on map and yard access opens |
+| `RF_RESTORE_FAIR_POWER` | Restore essential fairground power | Inspect generator → install electrical component → use repair kit on breaker panel → start/confirm generator | `ITEM_ELECTRICAL_COMPONENT` + `ITEM_REPAIR_KIT`; main cache in service yard, fallback in first-aid staff locker | Generator enters Powered; selected work lights illuminate; gate control becomes available |
+| `RF_RELEASE_PERIMETER_GATE` | Release the vehicle gate | Inspect counterweight lock → operate registered release winch → confirm gate travel and safe-open latch | No two-person winch. Use one server-authorized interaction sequence and an emergency manual release if power state is lost | Gate state Locked → Releasing → Open; route indicator updates |
+| `RF_ACTIVATE_RESCUE_SIGNAL` | Activate rescue signal | Reach signal post → connect powered circuit → activate beacon/siren test → confirm outbound signal | No new mandatory item; power is the prerequisite. If signal prop fails, fixed alternate signal control is registered at gatehouse | Beacon/signal becomes active; escape marker is enabled |
+| `RF_EXTRACTION_READY` | Extraction ready | Activates `RF_EXTRACTION_MARKER_01`; each Survivor separately commits escape | Personal escape remains separate from readiness | Server records each user independently |
+
+**Interaction clarity:** every panel has Off / Damaged / Repairing / Powered / Locked / Open status as appropriate. Do not require arbitrary fuse colors, random wire paths or sound-only sequence memory. Use labels and schematic silhouettes. Lure behavior never changes the real objective state.
+
+## 4. Fairground cue verification system
+
+The core Survivor skill is not “guess which sound is fake.” It is verify a signal using consistent authored rules.
+
+**Real Survivor evidence**
+- Comes from the actual character position and registered surface/interaction source.
+- Has coherent direction, material response and spatial continuity.
+- Never fabricates a fake objective event or false completion signal.
+
+**Bellman lure evidence**
+- Generated only at registered lure sockets or ability-approved points.
+- Has a stable visual motif (small repeated light pulse / mechanical rhythm) and a distinct audio signature.
+- Does not produce a genuine footstep trail, actual player silhouette, trusted HUD marker or objective completion event.
+- Expires and is removed from gameplay state at the end of its lifetime.
+
+**Environmental audio**
+- Decorative ride noises and wind-up mechanisms are authored separately from active lure state.
+- Active lure sources have clear in-world state and a separate controller cooldown state.
+- Captions identify “lure bell — midway” or “ride mechanism — pavilion” without revealing a player's location.
+
+Survivors can verify by checking the reflection response, following the cue to its registered source, reading the light signature or choosing not to commit. Include an optional tutorial board that demonstrates one real sound and one lure safely.
+
+## 5. Bellman ability grammar
+
+| AbilityId | Function | Telegraph and response | Hard limits |
+|---|---|---|---|
+| `RF_TOLLING_BELL` | Create temporary pressure in one broad sector | Distinct bell preparation/strike; Survivor leaves sector, takes cover or uses an optional sound control | Coarse sector only; no exact location reveal |
+| `RF_MIRROR_LURE` | Spawn a false cue at one registered lure point | Stable reflection/audio signature; Survivor verifies through second channel or reroutes | Cannot fake trusted UI, player identity, objective prompt or extraction state |
+| `RF_RIDE_REVERSAL` | Change one eligible attraction shutter/route segment | Motor clank, light sequence and route marker show pending change | One segment; never changes collision unexpectedly beneath a player or closes every path |
+| `RF_SHOWTIME` | Committed short-range rush from a readable lane | Spotlight/stance wind-up and attack lane; sidestep, cover or break line of sight | No instant steering through hard corners; missed attack has recovery |
+
+**Bellman signature object:** one tolling instrument is the primary recognition prop. Active sound stations can echo its signature but must not visually duplicate the instrument. Keep Bellman movement physical and deliberate.
+
+## 6. Optional attraction interactions
+
+These are optional, non-blocking map activities:
+- **Public Lights:** restore selected midway light strings for better navigation. Does not gate power/gate/rescue objectives.
+- **Incident Ledger:** collect a fixed record from the ticket office or operator booth. Story/contribution only.
+- **Sound Board:** silence or redirect one optional mechanical source, producing a small tactical effect or clue.
+- **First Aid Cache:** recover optional medical supplies.
+None should introduce paid keys, random rewards or unique mandatory materials.
+
+## 7. Resources and structures
+
+| Region | Candidate resources | Guarantees |
+|---|---|---|
+| Main Gate / Midway | `ITEM_SCRAP`, `ITEM_CLOTH`, `ITEM_FOOD` | Basic supplies and one clue source |
+| First Aid Pavilion | `ITEM_MEDICAL_SUPPLY`, cloth | Optional healing and repair fallback |
+| Service Yard | `ITEM_ELECTRICAL_COMPONENT`, `ITEM_METAL`, `ITEM_REPAIR_KIT` | Mandatory power inputs and deterministic fallback |
+| Maintenance Tunnel | Utility salvage | Alternate source; not unique random drop |
+| Carousel / Grandstand | Optional salvage / incident ledger | No mandatory input |
+
+Candidate buildables: `BUILDABLE_PORTABLE_WORKLIGHT` and `BUILDABLE_NOISE_DAMPENING_SCREEN` under the existing map catalog definitions. A noise screen dampens a bounded environmental source, not the Bellman's ability globally. Buildables cannot block ride paths, objectives, gate approaches or marker volumes.
+
+## 8. Encounter pacing
+
+1. **Ticket Court:** Survivor learns the fairground map and maintenance clue; Bellman cannot pressure the opening.
+2. **Midway choice:** Survivor commits to Midway or maintenance bypass; Bellman may stage one sound lure.
+3. **Verification lesson:** Survivor learns the lure signature without a damage trap.
+4. **Service Yard:** power repair; Bellman chooses route pressure, bell sector or attack threat, not all at once.
+5. **Gate release:** mechanical gate animation gives clear state; ride reversal may change one approach but alternate remains.
+6. **Rescue signal:** active beacon creates final pressure opportunity.
+7. **Perimeter escape:** use either approach; Bellman commits to one attack window and recovers.
+
+## 9. Visual, audio and UI requirements
+
+- Palette: weathered carnival paint, faded canvas, charcoal, dark timber and restrained antique brass/amber. Avoid saturated clown red/white striping.
+- Landmarking: ticket arch, midway clock/fountain, carousel silhouette, mirror pavilion frame, service-yard transformer and perimeter gate.
+- Audio: distant ride motor, banner flap, loose ticket paper, generator hum, bell strike and lure signature. Do not saturate the mix with constant carnival music.
+- HUD: current objective; map board with 8 regions; real route state; lure/cue hints; power state; personal extraction.
+- Controller UI: eligible lure sockets, one-segment route-state opportunity, bell sector eligibility and attack cooldown/recovery.
+- Mirror reflections may stylize the room but must not create fake player silhouettes or hide Bellman body/attack direction.
+- Color-independent cue symbols and captions are mandatory.
+
+## 10. Greybox and validation
+
+Greybox order: Ticket Court → Midway loop → Service Yard → Perimeter Gate → Maintenance Tunnel → Carousel arena → Mirror Pavilion → First Aid Pavilion.
+
+Measure region readability, midpoint loop and bypass travel, lure verification rate, false-positive/false-negative cue interpretation, line-of-sight breaks, attack lane clarity, gate route redundancy and objective completion time.
+
+**Adversarial tests**
+- Mirror Pavilion unavailable; Survivor still completes all required tasks.
+- Every lure socket tested at every permitted state; false cue never impersonates authoritative UI.
+- Ride Reversal on each eligible segment; no route graph disconnection and no mid-step collision trap.
+- Disable generator after repair; state recovery follows the approved service contract and does not duplicate items.
+- Remove each salvage cache; fallback remains.
+- Trigger Showtime during each interaction phase; cancel/commit behavior is deterministic and no stun chain occurs.
+- Extraction before signal/ready, wrong user or stale map version is rejected.
+
+**Definition of design-complete:** full region/route graph, attraction list, objective sequence, all active/fake cue rules, controller actions, resource fallback, UI/audio language, asset inventory and acceptance cases are specified.
+
+## 11. Codex build order
+
+Greybox sightlines and sound sockets first; then service/gate objective state; then lure system and route-state transitions; finally mirrors, ride animation and polish. Do not use final mirror VFX to mask a missing cue-verification mechanic. Keep trusted objective UI outside the deception system.
+
+**Related authority:** [[Games/Project 001 - Ruined Season/Design/Maps/03 - Rookery Fairgrounds Map Specification]] · [[Art/Threat Bibles/Bellman — Threat and Character Art Bible]] · [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]
