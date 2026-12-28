@@ -1084,3 +1084,18 @@ MapLoader validates exact physical ShelterZones marker names, ZoneId, RegionId, 
 Static comparison confirms exact shelter zone/region/candidate-list parity across MapManifestCatalog, all five YAML manifests and BuildFiveMapGreyboxes.lua. Test suites now contain 33 MapLoader contract cases and 15 interaction resolver cases; these source tests have not been executed by TestEZ.
 
 All shelter zones remain PrototypeOnly. GameplayCatalog compatibility, approved AllowedBuildables, placement validation, footprint bounds, structure limits/health, repair metadata and repair distances remain owner approval gates.
+
+
+## Implementation wave 27 — exact cross-agent interaction contract
+
+**Date:** 2026-12-28
+
+Added `Design/MapInteractionManifestContract.md` to the Afterlife repository and synced it to the Agent 3 production-content branch. It documents:
+- Exact MapData references: active Workspace clone versus immutable ServerStorage source folders.
+- The ShelterZones exception: hidden active-clone anchors are used for stable ShelterPlace target ancestry; resource and protected-volume definitions remain server-only.
+- Compiled ShelterZones fields, approved versus candidate buildables, placement bounds and structure limits.
+- ShelterPlace target ZoneId, RegionId and Placement.ZoneId equality requirements.
+- Objective marker resolution by MarkerId, Resource resolution by NodeInstanceId, and Craft station context.
+- Agent 1's remaining requirement to pin client-supplied Placement.ZoneId to the server-authored definition.
+
+Cross-agent handoffs were posted to PR #69 (Agent 1) and PR #66 (Agent 2). The adapter's client ZoneId override is a security follow-up for Agent 1; no ShelterPlace interactions are currently authored, so this remains a future integration gate.
