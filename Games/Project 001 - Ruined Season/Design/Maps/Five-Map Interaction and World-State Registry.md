@@ -174,3 +174,26 @@ These zones are map-authored, server-validated placement areas. They are distinc
 
 All zones must include an authored footprint, slope/grounding limits, collision rule, structure cap, team/owner policy, lifetime/damage policy and route/objective/extraction exclusion check. Use server-side overlap/footprint validation. The visual placement preview is advisory only.
 
+
+
+## 10. Optional activities and lore interactions
+
+The following InteractionIds extend the optional ObjectiveIds. They are non-blocking and documented in [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]].
+
+| InteractionId | Map / Optional ObjectiveId | Action |
+|---|---|---|
+| `HF_INT_RESEARCH_ARCHIVE` | Hollow Forest / `HF_RECOVER_RESEARCH` | Recover one fixed underground archive record |
+| `HF_INT_SAFE_ROUTE_RELAY` | Hollow Forest / `HF_ESTABLISH_SAFE_ROUTE` | Restore one optional trail relay |
+| `FV_INT_SHELTER_STATUS_BOARD` | Forgotten Valley / `FV_RESCUE_SURVIVORS` | Check a fixed civic shelter status |
+| `FV_INT_RESCUE_COORDINATION_SIGNAL` | Forgotten Valley / `FV_RESCUE_SURVIVORS` | Broadcast optional shelter coordination |
+| `FV_INT_BEACON_DIAGNOSE` | Forgotten Valley / `FV_RESTORE_BEACONS` | Inspect an optional high-ground beacon |
+| `FV_INT_BEACON_REPAIR` | Forgotten Valley / `FV_RESTORE_BEACONS` | Restore beacon state |
+| `RF_INT_INCIDENT_LEDGER` | Rookery Fairgrounds / `RF_RECOVER_INCIDENT_LEDGER` | Recover the operator ledger |
+| `RF_INT_PUBLIC_LIGHT_PANEL` | Rookery Fairgrounds / `RF_RESTORE_PUBLIC_LIGHTS` | Restore one public-light branch |
+| `AF_INT_SAFETY_LIGHT_PANEL` | Ashglass Foundry / `AF_RESTORE_SAFETY_LIGHTS` | Restore selected safety lamps |
+| `AF_INT_SHIFT_RECORDS` | Ashglass Foundry / `AF_RECOVER_SHIFT_RECORDS` | Recover one shift record |
+| `CR_INT_CAMPER_SHELTER_BOARD` | Cinderline Ridge / `CR_RESCUE_CAMPERS` | Check the campground shelter status |
+| `CR_INT_CAMPER_RESCUE_SIGNAL` | Cinderline Ridge / `CR_RESCUE_CAMPERS` | Transmit optional rescue-ready signal |
+| `CR_INT_LOOKOUT_BEACON_REPAIR` | Cinderline Ridge / `CR_ACTIVATE_LOOKOUT_BEACON` | Repair and activate the lookout beacon |
+
+These identifiers must be unique and included in the same versioned interaction registry as required objective interactions. Every optional objective remains `gatesExtraction=false`.
