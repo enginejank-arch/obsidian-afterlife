@@ -79,3 +79,9 @@ The current client implementation validates that the Accessory Handle is a BaseP
 
 - [Humanoid:AddAccessory](https://create.roblox.com/docs/reference/engine/classes/Humanoid#AddAccessory) — attachment matching and the client-side weld caveat; the implementation verifies the resulting weld and attempts `BuildRigFromAttachments()` on the clone when necessary.
 - [WorldModel](https://create.roblox.com/docs/reference/engine/classes/WorldModel) — local ViewportFrame character/model presentation and lifecycle considerations.
+
+## Owner approval and source artwork update — 2026-12-28
+
+The current owner-approved V1 directive supersedes the older sentence above that all 18 planning entries remain Draft as a design-approval state. Their catalog presentation is approved for production work. The source repository has begun that work in `Art/Shop/V1`: 18 stable CosmeticIds each have an original square icon, landscape thumbnail, description, compatibility record, alt text, provenance statement and content hashes. See the canonical source manifest `Art/Shop/V1/catalog.json`.
+
+These SVGs are source presentation artifacts only. They have not been uploaded to Roblox, inserted into `ReplicatedStorage.ShopPreviewAssets`, or integrated into ShopService snapshots. No Roblox asset/product IDs, sale state, grant definitions or purchase evidence are claimed. Keep the live UI's unavailable fallback until the actual import and runtime integration steps are complete.
