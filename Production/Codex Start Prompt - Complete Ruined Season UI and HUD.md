@@ -166,3 +166,19 @@ R22–R27 are binding:
 - R27: end-to-end semantic cue trace across HUD, caption, audio, animation and accessibility fallback, including duplicate/stale/cancel/reconnect cases.
 
 The vault-side AFTERLIFEAudioController prototype is not production-ready. Its single-Sound one-shot model is not polyphonic; critical duck delayed restores can race; cleanup leaves SoundGroups and pending tweens/tasks; MasterVolume does not cover the Critical group; and exact distance input can leak hidden Threat information. Do not copy this prototype directly into runtime source.
+
+
+## Additional mandatory research: authoritative event delivery and cross-modal projection
+
+Read [[Research/2026-12-27 Ruined Season Gameplay-to-Presentation Event Contract Deep Research]] and [[../API Contracts/Match Event and Presentation Delivery - API Contract]] before building client or presentation systems.
+
+R28–R34 are binding:
+- R28: keep RequestId, OperationId, EffectId, EventId, CueId, AssetId, DomainRevision, PhaseRevision and MapVersion distinct and typed.
+- R29: only the owning server domain emits immutable EventId/fingerprint after commit; required cross-domain consumers use retryable idempotent outbox delivery.
+- R30: bind state-bearing projections to MatchId, MapVersion, PhaseRevision and aggregate DomainRevision; reject stale/mismatched state.
+- R31: server selects recipients and sanitizes each projection before sending; never broadcast hidden roles/positions or private trade/inventory/profile state.
+- R32: one per-match server dispatcher; one non-yielding client RemoteEvent intake callback; one FIFO reducer; no reliance on property/Instance replication order.
+- R33: reconnect restores persistent snapshots and unresolved operation statuses, not expired audiovisual cues; deduplicate EventId and enforce expiry.
+- R34: trace every critical EventId/CueId through HUD, caption, audio, animation, VFX and accessibility variants with test evidence.
+
+Do not create a generic client-writable event bus. Clients submit intents; server domain services publish facts. Preserve existing LobbyRequest/LobbyNotification compatibility until a separately approved migration. No production MatchNotification subscriber exists in the reviewed main branch.
