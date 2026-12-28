@@ -169,3 +169,8 @@ The shared social hub's player experience, environment and five-destination pres
 - Matchmaking targets 12 participants over an approximately 30-second fill window; a valid full roster starts immediately, and a valid underfilled roster of at least 2 may start at expiry.
 - Whole queued groups remain indivisible under OD-065. Approved parties of 2 or 3 remain intact Survivor groups under OD-067. Post-match continuation is opt-in under OD-068.
 - The V1 lobby has exactly these five destination pairings. Additional threats/maps are tracked separately in [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] and are not V1 destinations or runtime-ready content.
+
+
+## Owner ratification — detailed five-map design documentation (28 December 2026)
+
+The Project Owner approves the authored V1 five-map design portfolio, all five map specifications, threat kits, objective/resource/shelter concepts, solo-completion requirements and authored manifest direction. Previously proposed details are approved as V1 design direction; Codex may complete TBD values and tune the coherent implementation without further routine approval. This does not mark any map runtime-ready or certify actual Studio templates, assets, builds or tests. See [[Architecture/2026-12-28 Ruined Season Authored V1 Documentation Cross-Reference and Blanket Approval]].
