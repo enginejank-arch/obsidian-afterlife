@@ -174,3 +174,8 @@ The shared social hub's player experience, environment and five-destination pres
 ## Complete audio production authority
 
 All V1 map soundscapes, Threat signatures, regional emitters, ambience states, disaster warning grammar, audio accessibility equivalents and Studio MCP acceptance requirements are specified in [[Production/Ruined Season Audio Production/Ruined Season Complete Audio Design Bible and Event Catalog]]. Map-specific audio must use the approved RegionId/MapVersion and actual gameplay event contracts. Do not invent emitter placements, ability cues, timings or audio asset IDs. Audio implementation and acceptance remain separate from map design approval.
+
+
+## Audio research and prototype audit update
+
+The current audio implementation authority includes verified AudioPlayer/AudioEmitter/AudioListener lifecycle, permission, spatialization, loading and acceptance details. Before implementation, Codex must also read [[Production/Ruined Season Audio Production/Legacy Audio Prototype Audit and Migration Checklist]] and must not copy the legacy vault prototypes unchanged. UI and map audio success cues remain gated by authoritative state; critical information must retain visual/text equivalents.
