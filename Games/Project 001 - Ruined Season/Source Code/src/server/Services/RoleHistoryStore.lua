@@ -94,6 +94,9 @@ function RoleHistoryStore:GetSnapshot(candidateUserIds: {number})
 	local histories = {}
 	local versions = {}
 	local seen = {}
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Increment("RoleHistoryStore.SnapshotCandidates", #candidateUserIds)
+	end
 	for _, userId in ipairs(candidateUserIds) do
 		if typeof(userId) ~= "number" or userId <= 0 or userId % 1 ~= 0 or seen[userId] then
 			return nil, "InvalidCandidates"
@@ -102,6 +105,9 @@ function RoleHistoryStore:GetSnapshot(candidateUserIds: {number})
 		local record = nil
 		local lastError = nil
 		for attempt = 1, 3 do
+			if PerformanceDiagnostics.Enabled then
+				PerformanceDiagnostics.Increment("RoleHistoryStore.SnapshotReadAttempts")
+			end
 			local ok, result = self:_getAsync(keyFor(userId))
 			if ok then
 				record = result
@@ -109,6 +115,9 @@ function RoleHistoryStore:GetSnapshot(candidateUserIds: {number})
 				break
 			end
 			lastError = result
+			if PerformanceDiagnostics.Enabled then
+				PerformanceDiagnostics.Increment("RoleHistoryStore.SnapshotReadFailures")
+			end
 			if attempt < 3 then task.wait(attempt) end
 		end
 		if lastError ~= nil then return nil, "RoleHistoryUnavailable" end
@@ -149,20 +158,19 @@ function RoleHistoryStore:CommitSelection(expectedVersion: number, selectedUserI
 	local claimError = nil
 	local claimAllowed = false
 	local claimOk, claimResult = self:_updateAsync(matchKey, function(previous)
-			claimAllowed = false
-			if previous == nil or previous.State == "Retryable" then
-				claimAllowed = true
-				return {
-					UserId = selectedUserId,
-					State = "Pending",
-					CreatedAt = assignedAt,
-				}
-			end
-			if previous.UserId == selectedUserId then
-				claimAllowed = true
-			end
-			return previous
-		end)
+		claimAllowed = false
+		if previous == nil or previous.State == "Retryable" then
+			claimAllowed = true
+			return {
+				UserId = selectedUserId,
+				State = "Pending",
+				CreatedAt = assignedAt,
+			}
+		end
+		if previous.UserId == selectedUserId then
+			claimAllowed = true
+		end
+		return previous
 	end)
 	if claimOk then
 		claim = claimResult
@@ -185,22 +193,21 @@ function RoleHistoryStore:CommitSelection(expectedVersion: number, selectedUserI
 	for attempt = 1, 3 do
 		versionConflict = false
 		local ok, result = self:_updateAsync(keyFor(selectedUserId), function(previous)
-				versionConflict = false
-				local current = copyRecord(previous)
-				if current.LastThreatMatchId == matchId then
-					return current
-				end
-				if current.Version ~= expectedVersion then
-					versionConflict = true
-					return current
-				end
-				current.Version += 1
-				current.ThreatCount += 1
-				current.LastThreatAt = assignedAt
-				current.LastThreatMatchId = matchId
-				current.WaitingSince = assignedAt
+			versionConflict = false
+			local current = copyRecord(previous)
+			if current.LastThreatMatchId == matchId then
 				return current
-			end)
+			end
+			if current.Version ~= expectedVersion then
+				versionConflict = true
+				return current
+			end
+			current.Version += 1
+			current.ThreatCount += 1
+			current.LastThreatAt = assignedAt
+			current.LastThreatMatchId = matchId
+			current.WaitingSince = assignedAt
+			return current
 		end)
 		if ok then
 			latest = result
@@ -214,27 +221,26 @@ function RoleHistoryStore:CommitSelection(expectedVersion: number, selectedUserI
 	if latest.LastThreatMatchId ~= matchId then
 		if versionConflict then
 			self:_updateAsync(matchKey, function(previous)
-					if previous and previous.UserId == selectedUserId and previous.State == "Pending" then
-						local nextRecord = table.clone(previous)
-						nextRecord.State = "Retryable"
-						return nextRecord
-					end
-					return previous
-				end)
+				if previous and previous.UserId == selectedUserId and previous.State == "Pending" then
+					local nextRecord = table.clone(previous)
+					nextRecord.State = "Retryable"
+					return nextRecord
+				end
+				return previous
+			end)
 			return false, nil, "VersionConflict"
 		end
 		return false, nil, "PersistencePending"
 	end
 
 	local finalizedOk, finalized = self:_updateAsync(matchKey, function(previous)
-			if previous and previous.UserId == selectedUserId then
-				local nextRecord = table.clone(previous)
-				nextRecord.State = "Committed"
-				nextRecord.CommittedAt = assignedAt
-				return nextRecord
-			end
-			return previous
-		end)
+		if previous and previous.UserId == selectedUserId then
+			local nextRecord = table.clone(previous)
+			nextRecord.State = "Committed"
+			nextRecord.CommittedAt = assignedAt
+			return nextRecord
+		end
+		return previous
 	end)
 	if finalizedOk and finalized and finalized.UserId == selectedUserId and finalized.State == "Committed" then
 		return true, selectedUserId, nil
