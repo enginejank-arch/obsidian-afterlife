@@ -220,3 +220,14 @@ Before building a Threat cosmetic, identify its representation type:
 - Animation Editor local Save is not a cloud asset. Publish each clip and select the correct group Creator for a group-owned experience.
 - Packages require exact owner/version/PackageLink/AutoUpdate and child permission records. Never archive a mesh/texture/animation still referenced by a map or package.
 - Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] and [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19–21.
+
+## AI generation and Threat-specific rig boundary
+
+Use Studio AI generation only for controlled candidate prototyping; identify the exact target representation first.
+- Warden, Bellman and Breaker are embodied hunters. Generated R15 animation is usable only if the approved production rig is standard R15 and the result passes proportions, deformation, animation and replication review. Otherwise use an appropriate manual/custom-rig authoring workflow.
+- Tempest and Wildfire are environmental Threats, not humanoid actors. Do not use generate_avatar or generate_animation to make them humanoid. Use procedural models, mesh/material generation, wind/rain/fire/water/lighting/structural environmental assets and authoritative hazard-phase presentation.
+- Mesh generation can use prompt or reference image in Assistant; selected Part bounds output; 10,000 triangles is a generation default only; up to eight generated segments. No generation result changes gameplay collision, damage, hitbox, ability warning or visibility.
+- Publishing any generated model with nested content follows AssetService operation logging and partial-upload reconciliation in [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §9.
+- One proof per embodied/environmental class precedes batch production. No generated preview is an accepted or sale-approved cosmetic.
+
+See [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12.
