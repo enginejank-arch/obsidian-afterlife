@@ -63,3 +63,12 @@ Do not delete these aliases until inbound links, embeds, external references and
 ## Current research and production handoff
 
 - [[Research/2026-12-27 Ruined Season Roblox UI Client Reliability and Transaction Research]] — current Roblox platform/API research, source reconciliation, AI-assisted failure-mode register and mandatory R1–R10 gates.
+
+
+Additional technical research for implementation and Codex:
+- [[Research/2026-12-27 Ruined Season Roblox UI Client Reliability and Transaction Research]] — R1–R10, remote protocol, UI input/accessibility and transaction reliability.
+- [[Research/2026-12-27 Ruined Season Studio Automation Persistence and Adversarial QA Research]] — R11–R16, Studio automation, persistence recovery and adversarial QA.
+- [[Research/2026-12-27 Ruined Season Client Protocol Rendering Streaming and Observability Research]] — R17–R21, request lifecycle, incremental rendering, streaming, confidentiality, latency and Observability.
+- [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]] — R22–R27, camera lifecycle, animation authority, modern audio, cross-modal cues, staged loading and localization.
+
+These are research/acceptance documents. They do not represent Studio execution, merge approval, final assets or production acceptance.
