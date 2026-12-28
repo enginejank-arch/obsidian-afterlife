@@ -195,3 +195,10 @@ MatchClientState mirrors MatchService.ALLOWED_TRANSITIONS for both snapshots and
 The test project now registers 36 unique test paths. GitHub Actions run [#251](https://github.com/enginejank-arch/Afterlife/actions/runs/52273620750) passed all three Rojo builds, compiled 109 Luau files and validated all 36 paths. This is static/build validation only; Roblox TestEZ, Studio, device, multiplayer and live-service verification were not run.
 
 Remaining PR #69 gates: MatchPlaceBootstrap still passes nil required services; MatchRemoteProvisioner is not called/injected; Survivor providers/bridge and MatchClientRoleSnapshotProvider are not registered; ObjectiveService:SetRoster still lacks Agent 2's fourth pinned baseContext argument; and match.project.json still omits the ThreatController mapping now present in PR #71.
+
+
+## Full player journey dependency inventory — 2026-12-28
+
+The current read-only client projections cover Match/OwnRole, SurvivorState, Combat, Inventory, Objectives and self-owned Shelters. No approved client providers are currently composed for resource collection feedback, crafting previews/results, shelter placement/repair operation status, personal extraction eligibility/progress, shared objective completion/escalation, Results, Rewards, Return transfer, or reconnect/recovery status. Agent 1, Agent 2 and Agent 3 have been asked on PRs #69, #66 and #70 to define the authorized self-only/public projections and operation status semantics. Agent 4 will build the corresponding screens after those contracts are available and will not invent payload fields or mutation behavior.
+
+Threat presentation currently includes server-projected ability/resource/cooldown/hazard state and server-confirmed movement effect results. Ongoing self-only movement state and the allowed ability phase set remain Agent 2 dependencies.
