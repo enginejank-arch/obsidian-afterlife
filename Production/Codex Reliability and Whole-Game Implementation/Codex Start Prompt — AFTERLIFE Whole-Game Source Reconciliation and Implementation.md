@@ -161,3 +161,13 @@ When a task creates/imports/integrates any production asset, use [[Production/As
 For asset work, load [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19–21 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]].
 
 Classify asset types before using platform limits. The 20,000-triangle ceiling is per general Mesh; avatar body/accessory classes have separate budgets. Local Animation Editor Save is not cloud publish; publish the asset and select the group Creator for group-owned experiences. One FBX mesh/model export contains one animation track. Record package owner/version/PackageLink/AutoUpdate/dependencies; review child diffs and regression-test before updates. Never archive a dependency still used by a place/package/source reference.
+
+### Mandatory Studio MCP and asset delivery preflight
+
+Before any Studio mutation or asset upload, load [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]] and [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]].
+
+Verify exact Studio session, PlaceId, UniverseId, Game owner/group, Git branch/commit, Rojo mapping and MCP permissions. Codex CLI is supported by Roblox Studio MCP Quick Connect, but the connection must be proven with a live read-only call. Reacquire studio_id after switching places.
+
+Use the proposed partially managed source split unless the owner approves another: Git for code/config; Studio for authored maps/terrain/UI and Packages. Save/Playtest/Publish are different. Never treat save_place as publish. Do not use broad Rojo Syncback; use clean disposable branch + narrow map + dry-run + reviewed diff + full build/round-trip.
+
+For Assets API uploads, consult the type-specific route/limit matrix. One representative asset must pass import, moderation, permission, runtime and fallback checks before a batch. The official audio upload quota documentation conflicts between the Audio Assets page and Assets API guide; do not assume a quota until the exact path/account is verified.
