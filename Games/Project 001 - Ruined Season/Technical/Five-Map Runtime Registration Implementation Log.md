@@ -1057,3 +1057,30 @@ The greybox generator now disables touch on static geometry and explicitly keeps
 **Verification boundary:** Source files and tests have been committed to the Agent 3 branch. No Studio integration is available in the connected tool set; none of the three new Studio scripts has been executed. The five physical ServerStorage templates, navigation mesh, collisions, streaming settings and multiplayer traversal remain unverified. Every map remains DesignOnly, MapVersion=TBD and RuntimeReady=false.
 
 Roblox research is indexed in [[Games/Project 001 - Ruined Season/Research/2026-12-28 Roblox Map Streaming Collision and Spatial Validation]], including the AABB-versus-exact-volume distinction, CanQuery/CanTouch/CanCollide separation, PathfindingService navmesh validation and low-end performance guidance.
+
+
+## Implementation wave 26 — canonical shelter zone reconciliation and resolver integration
+
+**Date:** 2026-12-28  
+**Source handoff:** Afterlife draft PR #79
+
+The audit found stale ShelterZones entries in MapManifestCatalog that did not match the canonical YAML manifests or the greybox generator. Reconciled the Lua catalog to the exact authored definitions:
+- HollowForest: 2 zones;
+- ForgottenValley: 3 zones;
+- RookeryFairgrounds: 2 zones;
+- AshglassFoundry: 2 zones;
+- CinderlineRidge: 2 zones.
+
+Each zone now carries CandidateAllowedBuildables. This field is explicitly not an approved permission. The generator writes CandidateAllowedBuildables as a separate attribute and the Studio validator rejects a premature AllowedBuildables attribute.
+
+MapManifestCompiler now:
+- compiles CandidateAllowedBuildables while preserving the approved AllowedBuildables field separately;
+- requires ShelterPlace.TargetStableId to reference a canonical ZoneId;
+- requires Placement.ZoneId to match TargetStableId;
+- requires BuildableId to be in the zone candidate list during Authoring, and the approved list during Production.
+
+MapLoader validates exact physical ShelterZones marker names, ZoneId, RegionId, CandidateAllowedBuildables and approved list parity. MapInteractionManifestResolver indexes server-only shelter zone markers by ZoneId and resolves ShelterPlace interactions with region/buildable checks.
+
+Static comparison confirms exact shelter zone/region/candidate-list parity across MapManifestCatalog, all five YAML manifests and BuildFiveMapGreyboxes.lua. Test suites now contain 33 MapLoader contract cases and 15 interaction resolver cases; these source tests have not been executed by TestEZ.
+
+All shelter zones remain PrototypeOnly. GameplayCatalog compatibility, approved AllowedBuildables, placement validation, footprint bounds, structure limits/health, repair metadata and repair distances remain owner approval gates.
