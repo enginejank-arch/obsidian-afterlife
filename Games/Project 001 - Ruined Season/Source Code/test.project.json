@@ -17,6 +17,15 @@
         },
         "RoleServiceTest": {
           "$path": "tests/RoleServiceTest.server.lua"
+        },
+        "MatchBackendPartyRoleEligibilityTest": {
+          "$path": "tests/MatchBackendPartyRoleEligibilityTest.server.lua"
+        },
+        "MultiplayerConfigTest": {
+          "$path": "tests/MultiplayerConfigTest.server.lua"
+        },
+        "LobbyPolicyTest": {
+          "$path": "tests/LobbyPolicyTest.server.lua"
         }
       }
     }

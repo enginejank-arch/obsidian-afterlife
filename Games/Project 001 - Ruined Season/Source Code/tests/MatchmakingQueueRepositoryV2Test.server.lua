@@ -1,5 +1,5 @@
 --!strict
--- OD-065/066/067 durable party queue repository contract tests.
+-- OD-060/065/066/067/070 durable party queue repository contract tests.
 -- Run with test.project.json in Roblox Studio; no production DataStore is touched.
 
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -21,7 +21,7 @@ function dataStoreService:GetDataStore(_name: string)
 	return store
 end
 
-local config = { MinimumPlayers = 2, MaximumPlayers = 12 }
+local config = { MatchMinimumPlayers = 2, MatchMaximumPlayers = 12 }
 local repository = RepositoryModule.new({
 	DataStoreService = dataStoreService,
 	Config = config,
@@ -52,7 +52,7 @@ local function group(groupId: string, lobbyId: string, jobId: string, userId: nu
 		GroupKind = kind,
 		GroupGeneration = 1,
 		GroupRevision = 2,
-		RoleEligibility = if kind == "Solo" then "ControllerOrSurvivor" else "SurvivorOnly",
+		RoleEligibility = "ControllerOrSurvivor",
 		LobbyId = lobbyId,
 		LobbyRevision = 4,
 		MapId = mapId or "HollowForest",
@@ -95,6 +95,20 @@ run("party and solo queue groups are stored independently from their social lobb
 	expect(#queued, 2, "two independent groups")
 	expect(queued[1].LobbyId, "LOBBY_SHARED", "social lobby identity")
 	expect(queued[1].GroupId ~= queued[1].LobbyId, true, "party id differs from lobby id")
+	expect(queued[1].RoleEligibility, "ControllerOrSurvivor", "party is initially Threat-eligible")
+end)
+
+run("legacy SurvivorOnly party metadata is accepted and normalized for initial role selection", function()
+	local legacy = group("PARTY_LEGACY", "LOBBY_LEGACY", "JOB_LEGACY", 3500, 2, "HollowForest")
+	legacy.RoleEligibility = "SurvivorOnly"
+	expect(repository:EnqueueGroup(legacy), true, "legacy party enqueue")
+	local queued = repository:GetQueuedGroups()
+	local normalized = nil
+	for _, candidate in ipairs(queued) do
+		if candidate.GroupId == "PARTY_LEGACY" then normalized = candidate end
+	end
+	expect(normalized ~= nil, true, "legacy party stored")
+	expect(normalized.RoleEligibility, "ControllerOrSurvivor", "legacy party normalized")
 end)
 
 run("social lobby cannot be enqueued as a 24-member matchmaking group", function()

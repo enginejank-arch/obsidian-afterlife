@@ -122,8 +122,8 @@ function MatchService:InitializeMatch(matchRecord: any)
 		or typeof(matchRecord.Roster) ~= "table" then
 		return false, nil, "InvalidMatchRecord"
 	end
-	if #matchRecord.RosterUserIds < self._config.MinimumPlayers
-		or #matchRecord.RosterUserIds > self._config.MaximumPlayers
+	if #matchRecord.RosterUserIds < self._config.MatchMinimumPlayers
+		or #matchRecord.RosterUserIds > self._config.MatchMaximumPlayers
 		or #matchRecord.Roster ~= #matchRecord.RosterUserIds then
 		return false, nil, "InvalidMatchSize"
 	end

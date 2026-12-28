@@ -9,11 +9,11 @@ local LobbyPolicy = {}
 
 -- Social lobby membership and match roster capacity are separate contracts.
 -- OD-060/OD-066 approve 1–24 social members and 2–12 match participants.
-LobbyPolicy.MIN_PLAYERS = Config.MinimumPlayers
+LobbyPolicy.MIN_PLAYERS = Config.MatchMinimumPlayers
 LobbyPolicy.PREFERRED_PLAYERS = Config.PreferredPlayers
-LobbyPolicy.MAX_PLAYERS = Config.MaximumPlayers
-LobbyPolicy.MIN_CAPACITY = Config.LobbyMinimumMembers
-LobbyPolicy.MAX_CAPACITY = Config.LobbyMaximumMembers
+LobbyPolicy.MAX_PLAYERS = Config.MatchMaximumPlayers
+LobbyPolicy.MIN_CAPACITY = Config.LobbyMinimumPlayers
+LobbyPolicy.MAX_CAPACITY = Config.LobbyMaximumPlayers
 LobbyPolicy.THREAT_COUNT = 1
 
 LobbyPolicy.STATES = table.freeze({

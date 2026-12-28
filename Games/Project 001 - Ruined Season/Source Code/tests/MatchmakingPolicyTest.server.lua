@@ -3,7 +3,7 @@
 local ServerScriptService = game:GetService("ServerScriptService")
 local Policy = require(ServerScriptService:WaitForChild("RuinedSeasonServices"):WaitForChild("MatchmakingPolicy"))
 
-local Config = { MinimumPlayers = 2, PreferredPlayers = 12, MaximumPlayers = 12, MatchmakingFillSeconds = 30 }
+local Config = { MatchMinimumPlayers = 2, PreferredPlayers = 12, MatchMaximumPlayers = 12, MatchmakingFillSeconds = 30 }
 local passed = 0
 local function expect(actual: any, expected: any, label: string)
 	if actual ~= expected then error(string.format("%s: expected %s, got %s", label, tostring(expected), tostring(actual))) end

@@ -3,7 +3,7 @@ Ruined Season — MultiplayerConfig API Contract
 Module: MultiplayerConfig.lua
 System: Multiplayer Foundation
 Version: 1.0
-Status: Source floor updated for OD-060/OD-064; broader population envelope remains provisional and runtime-unverified
+Status: Owner-approved OD-060/065/066 values recorded; unified config field names proposed in issue #113 and implemented on child PR #115; runtime-unverified
 
 ---
 
@@ -355,3 +355,26 @@ No production PlaceId, retry budget, lease duration, match timing or rate limit 
 ## OD-060 configuration implications — 27 December 2026
 
 Configuration must not enforce a minimum above two players for a V1 match. It must represent the one-Survivor/one-human-controller floor and leave room for an approved scale-up policy. Exact maximums, role ratios, additional controller count and balancing curves remain TBD. This owner decision does not validate the current config or authorize source changes; runtime enforcement and tests remain outstanding.
+
+
+---
+
+## Unified MultiplayerConfig schema candidate — issue #113 / PR #115
+
+Owner-approved values remain: social lobby 1–24, standard match 2–12, exactly one Threat, 1–11 Survivors, preferred roster 12 and approximately 30-second fill.
+
+The integration candidate uses one field per semantic value:
+
+| Field | Value | Consumer |
+|---|---:|---|
+| `LobbyMinimumPlayers` | 1 | LobbyPolicy |
+| `LobbyMaximumPlayers` | 24 | LobbyPolicy |
+| `MatchMinimumPlayers` | 2 | LobbyPolicy, MatchmakingPolicy, MatchBackend, MatchService, RoleService, QueueRepository |
+| `PreferredPlayers` | 12 | MatchmakingPolicy |
+| `MatchMaximumPlayers` | 12 | LobbyPolicy, MatchmakingPolicy, MatchBackend, MatchService, RoleService, QueueRepository |
+| `ThreatCount` | 1 | MatchService/RoleService composition validation |
+| `MatchmakingFillSeconds` | 30 | MatchmakingPolicy/queue worker |
+
+This schema aligns the explicit lobby/match naming used by PR #90 with the preferred roster/fill fields implemented by PR #102. The field names are an engineering proposal, not a new gameplay decision. Issue #113 tracks cross-stack adoption.
+
+`Config.Validate` must fail closed on missing, mistyped, contradictory or non-approved values. Do not retain separate aliases such as LobbyMinimumMembers or generic MinimumPlayers unless they are strictly equality-validated and marked for removal. No independent sources of truth are allowed.
