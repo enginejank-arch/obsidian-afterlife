@@ -290,3 +290,8 @@ The current ObjectiveService is a scalar progress counter with no ordered stage 
 See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]].
 
 The current game repository has two adapter modules; MatchService still wires the legacy prompt-based ObjectiveInteractionAdapter. TrustedInteractionAdapter is present, but its manifest.Interactions field and injected AllowRequest/GetMatchContext dependencies are not yet integrated. The compiler branch omits Interactions. ReadinessGate checks ModuleScript presence, not runtime wiring. Do not enable prompts until one canonical server interaction path, policy and stage enforcement are active and tested.
+
+
+## 27. Threat runtime architecture and ability phase parity — blocker
+
+[[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Threat Ability Phase, Effect Routing and Counterplay Parity Research Delta]] finds overlapping generic ThreatService and specialized controller services, an ability catalog phase default that needs alignment with match lifecycle, ambiguous Shelter-vs-MapHazard routing for structural shock/timber, and a missing injected AbilityRuntime. All abilities remain DesignOnly/NumericTuningApproved=false. Codex must choose one canonical controller/ability owner and validate telegraph → effect → recovery → cleanup and counterplay per map before advancing runtime status.
