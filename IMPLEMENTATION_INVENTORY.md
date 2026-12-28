@@ -13,7 +13,7 @@
 | Issue | Responsibility | Current evidence / dependency | Status |
 |---|---|---|---|
 | [#94](https://github.com/enginejank-arch/obsidian-afterlife/issues/94) | OD-065/066 group-integrity matchmaking umbrella | Draft PR #93 supplies allocator/composite V2 foundations; PR #102 supplies party groups and queue primitives | Open; integration required |
-| [#95](https://github.com/enginejank-arch/obsidian-afterlife/issues/95) | Durable cross-server queue, atomic reservations and dispatch outbox | PR #102 has Q_GLOBAL repository primitives; no MatchmakingQueueService worker is wired; PR #93 has allocator/composite transfer pieces | Open; operational orchestration missing |
+| [#95](https://github.com/enginejank-arch/obsidian-afterlife/issues/95) | Durable cross-server queue, atomic reservations and dispatch outbox | PR #102 has Q_GLOBAL repository primitives; no worker or durable FormingMatch append index; PR #93 has allocator/composite transfer pieces but uses lobby-wide state | Open; worker, FormingMatch append and group-scoped transfer missing |
 | [#96](https://github.com/enginejank-arch/obsidian-afterlife/issues/96) | MatchPlace runtime composition and admission | Canonical bootstrap does not compose MatchRuntimeService/MatchService/RoleService/MapLoader/ObjectiveService; derived ports are not canonical | Open; critical launch blocker |
 | [#105](https://github.com/enginejank-arch/obsidian-afterlife/issues/105) | Integrated V1 launch gate and complete player journey | Five maps, lobby routing, gameplay, results/returns and complete shop; derived stack reports 28/40 structural modules, 12 missing | Open; release gate |
 | [#110](https://github.com/enginejank-arch/obsidian-afterlife/issues/110) | Provision verified Codex/Roblox test environment | Codex checkout, pinned toolchain, Studio, staging place IDs, multi-client/multiserver and service access | Open; external environment blocker |
@@ -127,6 +127,14 @@ PR #90 and PR #102 use incompatible MultiplayerConfig field names for the same o
 - **Transactions:** WS-05 owns service internals; reconcile canonical #103 with derived #25.
 - **Results/returns:** WS-06 owns aggregate and return lifecycle; reconcile #18/#19/#26.
 - **No merge order is authorized by this inventory.** First compare patches, contract versions, tests and ancestry; then propose an explicit integration order.
+
+
+### Additional hard integration gaps
+
+- **FormingMatch persistence:** PR #93 `MatchmakingAllocator.Plan` returns `ExistingMatchAssignments`, but PR #102 Q_GLOBAL has no durable FormingMatch index and `BeginReservation` only reserves queued groups. There is no atomic append-to-existing-match transaction that validates the combined roster and updates the composite record/outbox. Existing-match fill is not executable yet.
+- **Party-group transfer:** PR #93 `MatchCoordinator:BeginCompositeTransfer` calls `LobbyService:ValidateStartToken` and `MarkTransferring`; `MatchBackend:LaunchCompositeGroup` requires a lobby-wide `Transferring` snapshot; `_completeLobby` completes the whole lobby. PR #102 `PartyService:LockQueueGroup` locks one group, creates a group StartToken and revisions, and leaves the social lobby Open. Porting V2 unchanged would block multiple parties in one lobby or incorrectly transition the entire lobby.
+- **Required contract:** transfer a trusted group-lock snapshot (GroupId, LobbyId, MapId, source JobId/PlaceId, group StartToken, expected/locked lobby and group revisions, generation and exact locked members); validate/teleport only that local group; keep the lobby Open; reconcile group dispatch/arrival through Q_GLOBAL and M_<MatchId>.
+- **QueueService v1 is stale:** it describes LobbyService QueueLobby/UnqueueLobby, whole-lobby locks and provisional 12-player groups. Replace with a PartyService group-based v2 contract before implementing the worker.
 
 ## Known evidence gaps
 

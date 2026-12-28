@@ -17,13 +17,13 @@ This is an execution index, not a new product specification. Sequence is depende
 
 ## Phase 2 — shared foundations
 
-- Stabilize capacity/role/group contracts; integrate PR #93 MatchmakingAllocator/CompositeMatchTransfer V2 with PR #102 PartyService/Q_GLOBAL MatchmakingQueueRepository/MatchmakingPolicy; implement MatchmakingQueueService worker/outbox; resolve config issue #113; preserve profile lease fencing, exact MapId and versioned MatchContext.
+- Stabilize capacity/role/group contracts; integrate PR #93 MatchmakingAllocator/CompositeMatchTransfer V2 with PR #102 PartyService/Q_GLOBAL MatchmakingQueueRepository/MatchmakingPolicy; implement MatchmakingQueueService worker/outbox, durable FormingMatch index/append and PartyService group-scoped composite transfer adapter; resolve config issue #113; preserve profile lease fencing, exact MapId and versioned MatchContext.
 - Depends on Phase 0 contract reconciliation.
 - Exit: policy and repository tests cover races, retries, duplicates and compatibility.
 
 ## Phase 3 — MatchPlace composition
 
-- Integrate composite MatchArrivalService V2 and compose required services in dependency order; subscribe to roster completion before arrival starts; require complete roster/profile/map/objective/controller readiness.
+- Integrate PartyService group-scoped composite MatchArrivalService V2 (no lobby-wide Transferring state) and compose required services in dependency order; subscribe to roster completion before arrival starts; require complete roster/profile/map/objective/controller readiness.
 - Preserve MatchArrivalService as admission gate and MatchBackend as transfer facade.
 - Exit: bootstrap/order/race tests and reserved-server verification pass.
 
