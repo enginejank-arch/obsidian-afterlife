@@ -297,3 +297,38 @@ Add to the existing test matrix:
 - [[Production/Ruined Season Shop Catalog Expansion/114-SKU Item Implementation Bible and Codex Manifest]]
 
 **Research status:** primary API and developer documentation reviewed on 27 December 2026. Project controls remain design/implementation requirements until verified against the connected Studio engine, current game branch and runtime tests.
+
+## 15. Additional source precision — policy queries, cache staleness and replication ordering
+
+### PolicyService query scope
+
+The PolicyService API reference documents GetPolicyInfoForPlayerAsync(player) and identifies the exception that a client cannot call it for a non-local Player. A client-side check can query only the local player; the trade coordinator must perform the eligibility query on the server for both participants. Wrap calls in pcall, validate the returned table/field, and fail closed when the result is absent or unavailable. Never accept a client-reported policy boolean.
+
+### DataStore read cache and immediate verification
+
+Roblox documents a default four-second local cache for GetAsync. A normal read immediately after a write can return a stale cached value. For a critical immediate verification read, Roblox documents DataStoreGetOptions.UseCache = false. This does not make separate keys atomic and should not be used to poll aggressively; prefer the committed result returned from the durable mutation and operation ledger. When an ambiguous write must be investigated, ensure the verification read is not accidentally satisfied by stale local cache.
+
+Test: commit or simulate a transaction; read immediately through default GetAsync and cache-bypassed GetAsync; ensure production logic does not treat a cached stale read as proof that the grant/transfer failed or should be replayed.
+
+### Script location and RunContext
+
+Roblox scripts can execute on the server or client according to script type, Explorer location and Script.RunContext. The same source moved to a different DataModel parent can change where it runs or which objects it can access. Codex must inspect Script/LocalScript/ModuleScript type, exact parent path and RunContext before editing, creating or relocating scripts. Verify runtime execution in the intended Edit/Server/Client context; do not infer behavior from file suffix alone.
+
+### Property/attribute replication versus RemoteEvents
+
+Roblox does not guarantee that instance/property/attribute changes replicate to a client in the same order as RemoteEvents. A remote can arrive before an associated property/attribute change is visible. Do not send a RemoteEvent and assume a preceding server attribute write has already replicated.
+
+AFTERLIFE rules:
+- Put authoritative state revisions and the safe payload in the same versioned snapshot/notification envelope where practical.
+- Client controllers reject stale revisions and reconcile state rather than depending on incidental cross-channel ordering.
+- Use WaitForChild and streaming-aware resolution for replicated instances, but do not assume that WaitForChild proves the object's gameplay state is current.
+- If attributes are used as client-facing presentation state, treat them as eventually replicated hints; the server snapshot/revision remains the consistency contract.
+
+### Additional test cases
+
+- Client requests PolicyService information for the recipient and is rejected as unable to query a non-local player; server retrieves both parties' policy flags and fails closed if either is unavailable.
+- Immediate DataStore GetAsync returns cached prior state after a successful/uncertain write; recovery logic uses a non-cached verification read only where required and never double-applies the operation.
+- RemoteEvent notification arrives before the associated replicated attribute/property; client remains correct through revisioned snapshot data.
+- A Script with the same code is moved between ServerScriptService, Workspace and a client container with different RunContext; Codex proves the actual runtime side and dependencies before accepting it.
+
+Primary sources: [PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService), [DataStore versioning/listing/caching](https://create.roblox.com/docs/cloud-services/data-stores/versioning-listing-and-caching), [Roblox attributes and replication order](https://create.roblox.com/docs/scripting/attributes), and [Script types and locations](https://create.roblox.com/docs/scripting/locations).
