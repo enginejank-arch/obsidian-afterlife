@@ -8,10 +8,13 @@
 ## 1. Catalog rules
 
 - Stable CosmeticIds are internal content identity; they are not Roblox product IDs.
-- Product IDs remain blank until created in the real Creator Hub experience.
-- Prices remain TBD until asset scope, price research, platform configuration and owner approval.
-- Each sellable SKU needs final asset, rights/provenance, role/context compatibility, exact grant contents, entitlement model, localization, icon/thumbnail, support policy and QA evidence.
-- V1 is deterministic cosmetic commerce only. No premium currency, paid random items, loot boxes, paid power, paid consumables, subscriptions or trading.
+- The owner has supplied 114 placeholder Product IDs and instructed that they are intended repeatable Developer Products. Preserve IDs exactly; Creator Hub listing identity/type/experience verification remains mandatory for each row.
+- Proposed default prices are in [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]. They are not live platform prices or sale approval.
+- Every successful unique Developer Product receipt grants one additional copy unit. Repeat purchase of the same CosmeticId is allowed; there is no AlreadyOwned restriction or arbitrary per-player purchase cap.
+- Survivor outfit and Threat presentation copies use match reservation and authoritative death-loss. Only the equipped/reserved unit is consumed; stored duplicates remain. Emotes and profile banners persist through death.
+- Gifts/trades of Available copies are permitted with eligible Roblox friends under PolicyService and applicable Managed Pricing safeguards. V1 transfers are same Waiting Room server, online and friend-only.
+- Each sellable SKU still needs final asset, rights/provenance, role/context compatibility, exact one-copy grant, stable CosmeticId, storage-safe copy inventory, localization, icon/thumbnail, support policy and QA evidence.
+- No premium currency, paid random items, loot boxes, paid power, paid consumables, subscriptions, Robux/currency settlement, auctions or off-platform trade.
 
 ## 2. Proposed launch assortment
 
@@ -19,14 +22,14 @@ These are planning slots, not approved items or final names.
 
 | Planning ID | Category | Concept | Compatibility | Acquisition proposal | Product ID | Price |
 |---|---|---|---|---|---|---|
-| RS-COS-SURV-OUTFIT-01 | Survivor | Reclaimed field uniform | Survivor | Direct permanent cosmetic entitlement | TBD | TBD |
-| RS-COS-SURV-OUTFIT-02 | Survivor | Evacuation crew jacket | Survivor | Direct permanent cosmetic entitlement | TBD | TBD |
-| RS-COS-SURV-OUTFIT-03 | Survivor | Weatherproof salvage kit | Survivor | Direct permanent cosmetic entitlement | TBD | TBD |
-| RS-COS-THREAT-WARDEN-01 | Threat | Warden alternate presentation | Warden | Direct permanent cosmetic entitlement | TBD | TBD |
-| RS-COS-THREAT-BELLMAN-01 | Threat | Bellman alternate presentation | Bellman | Direct permanent cosmetic entitlement | TBD | TBD |
-| RS-COS-THREAT-BREAKER-01 | Threat | Breaker alternate presentation | Breaker | Direct permanent cosmetic entitlement | TBD | TBD |
-| RS-COS-THREAT-TEMPEST-01 | Threat | Tempest alternate presentation | Tempest | Direct permanent cosmetic entitlement | TBD | TBD |
-| RS-COS-THREAT-WILDFIRE-01 | Threat | Wildfire alternate presentation | Wildfire | Direct permanent cosmetic entitlement | TBD | TBD |
+| RS-COS-SURV-OUTFIT-01 | Survivor | Reclaimed field uniform | Survivor | Repeatable Developer Product copy; death-loss on authoritative death | Placeholder mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-SURV-OUTFIT-02 | Survivor | Evacuation crew jacket | Survivor | Repeatable Developer Product copy; death-loss on authoritative death | Placeholder mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-SURV-OUTFIT-03 | Survivor | Weatherproof salvage kit | Survivor | Repeatable Developer Product copy; death-loss on authoritative death | Placeholder mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-THREAT-WARDEN-01 | Threat | Warden alternate presentation | Warden | Repeatable Developer Product copy; death-loss on authoritative controller death | Placeholder mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-THREAT-BELLMAN-01 | Threat | Bellman alternate presentation | Bellman | Repeatable Developer Product copy; death-loss on authoritative controller death | Placeholder mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-THREAT-BREAKER-01 | Threat | Breaker alternate presentation | Breaker | Repeatable Developer Product copy; death-loss on authoritative controller death | Placeholder mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-THREAT-TEMPEST-01 | Threat | Tempest alternate presentation | Tempest | Repeatable Developer Product copy; death-loss on authoritative controller death | Placeholder mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-THREAT-WILDFIRE-01 | Threat | Wildfire alternate presentation | Wildfire | Repeatable Developer Product copy; death-loss on authoritative controller death | Placeholder mapped in SKU crosswalk | Proposed in SKU crosswalk |
 | RS-COS-EMOTE-01 | Emote | Acknowledgement gesture | Lobby | Direct cosmetic entitlement or earned unlock | TBD | TBD |
 | RS-COS-EMOTE-02 | Emote | Quiet salute | Lobby | Direct cosmetic entitlement or earned unlock | TBD | TBD |
 | RS-COS-EMOTE-03 | Emote | Sit / rest gesture | Lobby | Direct cosmetic entitlement or earned unlock | TBD | TBD |
