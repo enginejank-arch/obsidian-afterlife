@@ -29,8 +29,17 @@ controller:
   startMarkerId: HF_WARDEN_START_DEN
   controlMode: WorldCharacter
 survivorSpawnCandidates:
-  - HF_SURVIVOR_SPAWN_EDGE_A
-  - HF_SURVIVOR_SPAWN_EDGE_B
+  - HF_SURVIVOR_SPAWN_01
+  - HF_SURVIVOR_SPAWN_02
+  - HF_SURVIVOR_SPAWN_03
+  - HF_SURVIVOR_SPAWN_04
+  - HF_SURVIVOR_SPAWN_05
+  - HF_SURVIVOR_SPAWN_06
+  - HF_SURVIVOR_SPAWN_07
+  - HF_SURVIVOR_SPAWN_08
+  - HF_SURVIVOR_SPAWN_09
+  - HF_SURVIVOR_SPAWN_10
+  - HF_SURVIVOR_SPAWN_11
 protectedVolumes:
   - HF_SPAWN_PROTECTION_VOLUME
   - HF_FIRST_OBJECTIVE_PROTECTION_VOLUME
@@ -100,6 +109,14 @@ objectives:
     - objectiveId: HF_ESTABLISH_SAFE_ROUTE
       dependencies: [HF_DISCOVER_ACCESS]
       gatesExtraction: false
+resourceNodeIds:
+  - HF_NODE_WOOD_01
+  - HF_NODE_SCRAP_01
+  - HF_NODE_METAL_01
+  - HF_NODE_CLOTH_01
+  - HF_NODE_MEDICAL_01
+  - HF_NODE_ELECTRICAL_01
+  - HF_NODE_RESEARCH_01
 resources:
   - resourceId: HF_WOOD_CACHE
     regionId: HF_FOREST_EDGE
@@ -126,15 +143,15 @@ resources:
     yield: TBD
     fallback: true
 shelterZones:
-  - zoneId: HF_SHELTER_CLEARING_A
-    regionId: HF_SHELTER_CLEARINGS
-    allowedBuildables: [BUILDABLE_CONCEALED_SHELTER, BUILDABLE_NOISE_DAMPENING_SCREEN]
+  - zoneId: HF_SHELTER_FOREST_EDGE
+    regionId: HF_FOREST_EDGE
+    candidateAllowedBuildables: [KIT_NOISE_DECOY, KIT_NOISE_DAMPENER, KIT_CONCEALED_SHELTER]
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
-  - zoneId: HF_SHELTER_CLEARING_B
-    regionId: HF_FOREST_EDGE
-    allowedBuildables: [BUILDABLE_CONCEALED_SHELTER]
+  - zoneId: HF_SHELTER_CLEARING
+    regionId: HF_SHELTER_CLEARINGS
+    candidateAllowedBuildables: [KIT_NOISE_DECOY, KIT_NOISE_DAMPENER, KIT_CONCEALED_SHELTER]
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
@@ -144,6 +161,17 @@ extraction:
   readinessObjectiveId: HF_FINAL_ESCAPE
   perPlayerValidation: required
   physicalPresentation: TBD
+hazardZones:
+  - hazardId: HF_WARDEN_TERRITORY
+    regionId: HF_DEEP_WOODLAND
+    hazardType: MonsterTerritory
+    effectDefinition: TBD_OWNER_APPROVAL
+    numericTuning: TBD_OWNER_APPROVAL
+  - hazardId: HF_ROOT_SNARE_FIELD
+    regionId: HF_FOREST_EDGE
+    hazardType: TrapField
+    effectDefinition: TBD_OWNER_APPROVAL
+    numericTuning: TBD_OWNER_APPROVAL
 threatAbilities:
   - abilityId: HF_SCENT_TRACE
     telegraph: sector-warning
@@ -172,19 +200,31 @@ soloAcceptance:
   simultaneousPlayersRequired: 1
   aiThreatReplacement: false
   optionalObjectivesGateExtraction: false
+canonicalSourceRegister:
+  mapId: HollowForest
+  survivorSpawnCount: 11
+  objectiveInteractionCount: 6
+  resourceNodeIdentityCount: 7
+  shelterZoneCount: 2
+  hazardZoneCount: 2
+  mapVersion: TBD
+  runtimeReady: false
 assets:
   mapModel: TBD
   audioVisualCues: TBD
   rightsAndApproval: TBD
 compatibility:
-  expectedTemplateFolder: RuinedSeasonMaps
   currentMapLoaderRecognizesMapId: true
-  currentObjectiveServiceSupportsTrustedInteraction: false
-  currentRuntimePinsMapVersion: false
-  currentEscapeIsPerPlayer: false
-  manifestCompilerImplemented: false
-
-
+  currentObjectiveServiceSupportsTrustedInteraction: true
+  currentRuntimePinsMapVersion: true
+  currentEscapeIsPerPlayer: true
+  manifestCompilerImplemented: true
+  yamlManifestConsumedByCompiler: false
+  currentMapLoaderSupportsCanonicalShelterZones: true
+  currentMapRuntimeReady: false
+  studioTemplateInstalled: false
+  studioTemplateRegistrationValidated: false
+  navigationProbeExecuted: false
 fallbackPaths:
   - pathId: HF_FACILITY_REPAIR_FALLBACK
     type: guaranteed-alternate-source
