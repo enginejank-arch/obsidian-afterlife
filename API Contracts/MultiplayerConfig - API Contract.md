@@ -355,3 +355,12 @@ No production PlaceId, retry budget, lease duration, match timing or rate limit 
 ## OD-060 configuration implications — 27 December 2026
 
 Configuration must not enforce a minimum above two players for a V1 match. It must represent the one-Survivor/one-human-controller floor and leave room for an approved scale-up policy. Exact maximums, role ratios, additional controller count and balancing curves remain TBD. This owner decision does not validate the current config or authorize source changes; runtime enforcement and tests remain outstanding.
+
+
+## Source-ref parity audit — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+The approved two-player match floor and separate social lobby capacity are present on the draft branch codex/rs-matchmaking-matchplace-implementation-v4, not in the current default main snapshot audited in this pass. Main still showed the prior 8/10/12 config. PR #14's MatchPlace config has MinimumPlayers=2 but its LobbyPolicy remains hard-coded at 8. Record values only with the repository/ref/head SHA; never infer main was updated merely because an implementation branch exists.
+
+OD-067's social capacity 1–24 and standard match 2–12 are separate configuration domains. Keep max/scale policy tied to the approved decision register and validate all consumers on the same chosen integration branch.
