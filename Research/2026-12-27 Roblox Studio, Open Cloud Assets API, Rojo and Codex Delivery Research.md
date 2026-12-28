@@ -253,3 +253,95 @@ A release is not reproducible if these records are not cross-linked. Never infer
 - [Rokit](https://github.com/rojo-rbx/rokit)
 
 **Status:** Research and proposed process only. No Studio MCP connection, permissions grant, asset import/upload, Rojo Syncback, place save/publish, asset update, DataStore write or deployment was performed.
+
+## 11. New Studio-side Luau asset creation APIs and MCP generation tools — 27 December 2026
+
+### 11.1 Full-release update: AssetService creator tooling
+
+Roblox announced on 16 December 2026 that Luau asset creation APIs are out of beta for Creator Store plugins, Studio MCP and Assistant. The modern unified API is AssetService:CreatePlatformContentAsync. The older CreateAssetAsync and CreateAssetVersionAsync also remain available; new Studio-side workflows should prefer CreatePlatformContentAsync unless an explicitly documented limitation requires the older method.
+
+This is a **different path** from the Open Cloud HTTP Assets API content endpoints described in §6.2. Do not apply the HTTP endpoint's one-file upload table to Studio MCP Luau asset creation without checking the creator-tool API.
+
+Documented supported AssetService CreatePlatformContentAsync asset types:
+- Model
+- Plugin
+- Animation
+- EditableMesh
+- EditableImage
+- Studio-only Audio from AudioTextToSpeech
+
+The API requires the AssetCreateUpdate capability. For Studio MCP, Roblox documents that Publish & manage assets / asset:write permission must be granted in the game's MCP permissions. The default Balanced preset currently includes asset:write, but a project-specific least-privilege policy still applies. Local plugins have a separate opt-in and store plugins have per-plugin upload permission. Asset creation APIs are for creator tooling (Studio plugins, command bar, Studio MCP, Assistant and Open Cloud Luau tasks), not ordinary live game scripts.
+
+### 11.2 Nested content publishing and version-pinned result
+
+CreatePlatformContentAsync can publish a Model plus unpublished nested content referenced by it, including EditableMesh, EditableImage, unions, SurfaceAppearance, texture packs, WrapDeformers and opaque content. It returns Content pinned to the exact created asset version, such as an rbxassetid URI with an explicit version query.
+
+Important:
+- The API works on a copy of the object; it does not rewrite the source object or automatically replace its references inside the Studio DataModel.
+- A model upload can therefore return a published model that references the uploaded nested assets while the original DataModel still refers to its local EditableMesh/EditableImage instances.
+- Assign or migrate the returned pinned Content references as a separate reviewed step. Do not assume upload automatically converts the live model to the newly published assets.
+- Record the root Model asset and every resulting nested asset ID/version/owner/permission in the Asset Rights ledger.
+- Prefer version-pinned Content references for deterministic release records; a latest-version bare ID can drift independently from the model's approved QA state.
+
+### 11.3 UpdateTarget and current limitations
+
+CreatePlatformContentAsync can create a new asset or create a new version of an existing asset by passing UpdateTarget. New versions retain the asset creator, name, description and package setting.
+
+Current documented limitations from the 16 December full-release announcement:
+- UpdateTarget with Mesh or Image currently raises InvalidArgument until platform versioning for those types ships in early 2027.
+- UpdateTarget in Open Cloud Luau tasks currently raises UnsupportedContext. For CI/CD version updates in that context, continue using CreateAssetVersionAsync until Roblox changes the limitation.
+- Studio-only Audio creation from AudioTextToSpeech raises UnsupportedContext in Open Cloud Luau tasks, has a lower upload limit and does not apply the Name option.
+- CreateAssetAsync and CreateAssetVersionAsync remain supported and now also publish nested content; they are planned for future deprecation only after Open Cloud Luau UpdateTarget works, with advance notice promised.
+
+This does not contradict the HTTP Assets API table in §6.2: they are different creator-tool and HTTP API surfaces. Always verify the exact context and method before generating an update request.
+
+### 11.4 Asset generation tools available through Studio MCP
+
+The current Studio MCP tool list documents:
+- generate_mesh — textured 3D mesh from prompt.
+- generate_material — custom material variant.
+- generate_procedural_model — parameterized model built from primitive parts.
+- wait_job_finished — waits for procedural model generation status.
+- generate_avatar — rigged, animatable R15 body/head/clothing.
+- generate_animation — R15 animation from prompt or R6-to-R15 conversion.
+- search_asset / insert_asset — search Creator Store or creator inventory and insert by exact returned ID.
+- store_image — load local image file for generation reference; upload_image is available for URL-hosted images.
+
+Mesh generation constraints from the current Assistant guide:
+- Use either a text prompt or a reference image in one generate_mesh request, not both.
+- A selected Part can act as a bounding box to constrain generated mesh dimensions/location.
+- An optional maximum triangle count can be specified; documented default is 10,000.
+- Mesh/procedural segmentation can divide output into up to eight separately editable parts; the guide describes preview selection before adding the final generated result.
+- The generated result is still a candidate requiring geometry, collision, LOD, rights/permission, moderation and gameplay readability review.
+
+Procedural model limit: up to 50 generations in a rolling 24-hour window (not a fixed midnight reset). Procedural models support edit-time and runtime parametric generation through a generator ModuleScript and attributes. For reusable AFTERLIFE map props, keep generator source, parameters, generated output and final approved asset separate; GeneratedFolder should not be mistaken for a production asset library.
+
+Animation generation:
+- Current Studio MCP generate_animation generates R15 clips or converts R6 animation by asset ID to R15; supported duration up to 10 seconds.
+- The Animation Generation Beta feature must be enabled in Studio.
+- The current guide says it works best with everyday humanoid motion; complex swimming/sport movement remains challenging.
+- Prompt guidance: specify actor and body feeling; use “then” for sequential actions and “while” for simultaneous actions; state the stop/end pose; add “in place” to prevent travel or “loop” for sustained loops; describe body movement rather than prop interaction.
+- Generated clips need manual review/edit, actual rig compatibility, correct group Creator, cloud publish, actual asset ID/version, asset permission, track replication and gameplay-state isolation.
+- Do not apply humanoid animation generation to Tempest/Wildfire; these are environmental systems. Do not let generated animation author hit windows, objectives, resource effects, extraction, damage or rewards.
+
+### 11.5 AFTERLIFE generation strategy
+
+Use generation tools as controlled prototyping/production accelerators, not a replacement for approved design or validation:
+1. Pick one representative prop or environment object and one representative humanoid animation as a proof of the pipeline.
+2. Generate several alternatives but do not immediately upload each alternative.
+3. Review silhouette, proportions, palette, Roblox scale, collision separation, material fidelity, rigging and map-specific readability.
+4. Keep one approved editable source and one chosen output; discard/revise rejected previews before any upload.
+5. If building a segmented model, name parts according to the asset contract and confirm the segmentation did not change collision, hitbox or interaction semantics.
+6. Use CreatePlatformContentAsync in Studio MCP only after permission and owner approval. Capture returned Content URI/version and nested child asset IDs. Never re-publish the whole model on every minor edit without a version/release decision.
+7. Run in the isolated development place, test dependencies/fallbacks, and update the asset ledger before scaling to map families or the 105 selected shop candidates.
+8. Owner review/technical acceptance/commerce approval remain separate.
+
+Primary sources:
+- [16 December 2026 Luau Asset Creation APIs full-release announcement](https://devforum.roblox.com/t/full-release-luau-asset-creation-apis-for-plugins-mcp-open-cloud/5035325)
+- [AssetService API](https://create.roblox.com/docs/reference/engine/classes/AssetService)
+- [Roblox Studio MCP tool list](https://create.roblox.com/docs/studio/mcp)
+- [Assistant for Studio — mesh and procedural model generation](https://create.roblox.com/docs/assistant/guide)
+- [ProceduralModels](https://create.roblox.com/docs/reference/engine/classes/ProceduralModel)
+- [Prompt-to-R15 animation generation announcement](https://devforum.roblox.com/t/studio-beta-generate-r15-animations-from-a-prompt-plus-optional-r6-motion-rebuilder/4977709)
+
+**Status:** This is current platform research. No asset was generated, uploaded, updated or published in Studio during this pass.
