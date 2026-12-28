@@ -249,3 +249,16 @@ Existing event candidates include hud_viewed, objective_prompt_shown, interactio
 - [ ] Verification separately authorized.
 
 No client/shared source, remotes, assets, tests or playtests were created.
+
+
+## Roblox client reliability research update — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Roblox UI Client Reliability and Transaction Research]].
+
+Additional protocol consumers must preserve:
+- Server validation of every client field, permission, phase, role, range/LOS, rate and inventory/policy condition.
+- EventId deduplication and MatchId/MapVersion/PhaseRevision/domain revision rejection of stale or mismatched snapshots.
+- Accepted is not committed; Pending/Unavailable remain uncertain; retry uses the same operation identity/fingerprint.
+- Purchase receipt PurchaseId and trade TransferId are durable idempotency keys, not UI-local request IDs.
+- Trade confirmation is bound to canonical OfferRevision/Fingerprint; server-issued deadline drives countdown; commit and recovery are owned by a durable coordinator.
+- UI must not optimistically mutate inventory or show completed before durable reconciliation.
