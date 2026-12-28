@@ -402,3 +402,8 @@ All 15 selected source assertions passed:
 GitHub compare confirms PR #16 is 28 commits ahead / 0 behind its PR #10 base head; GitHub reports the draft PR mergeable. PR #14 remains a separate draft runtime branch and is still diverged from the PR #10 and PR #13 lines.
 
 **Important:** These are source/static checks. The generator, semantic validator and regression test have not been executed in Roblox Studio. No generated map has been physically inspected or traversed; no Luau compilation, multiplayer/device test, publish or deployment is claimed.
+
+
+## Five-map source reconciliation cross-reference
+
+See [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] before implementing map-specific audio. It records the verified distinction between the game's two-map default-branch MapLoader and the separate five-map implementation branch, the MapCatalog RuntimeReady/version blockers, exact objective/hazard internal event contracts, and unresolved AbilityId-to-EffectDefinitionId mappings. Do not infer runtime readiness from registry entries or a feature-branch static source review.
