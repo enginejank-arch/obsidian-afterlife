@@ -1,0 +1,96 @@
+# AFTERLIFE Implementation Record — Server-Validated Objective Interaction Adapter
+
+**Date:** 27 December 2026  
+**Scope:** First executable gameplay implementation slice in `enginejank-arch/Afterlife`.  
+**Status:** Source committed to a feature branch; not integrated into the MatchPlace bootstrap, not Studio-tested, and not production-ready.
+
+## 1. Source change
+
+A new module was added:
+
+- Repository: [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife)
+- Branch: `codex/implementation-objective-interaction-adapter`
+- File: `src/server/Services/ObjectiveInteractionAdapter.lua`
+- Initial implementation commit: `a83b73a46d0fcb97395c7931345a1ff7dc83ed4a`
+- README integration-status commit: `dad57f0c4cabf224fc82d1b7426c0797e048f049`
+
+The adapter is deliberately a server-side module. It listens to server-observed `ProximityPrompt.Triggered` events on authored map markers and calls the existing `ObjectiveService:UpdateProgress` only after validating:
+
+1. The exact Player is still in the server's Players service.
+2. The marker and prompt are descendants of the active server-loaded map.
+3. The current MatchService snapshot belongs to the active MatchId.
+4. The current match phase is in the marker's server-authored allowed-phase list.
+5. The character has a living Humanoid and HumanoidRootPart.
+6. The player is within the marker's server-configured distance.
+7. A server raycast has line of sight to the anchored, queryable marker.
+8. Per-marker cooldown and per-player token-bucket limits permit the interaction.
+9. Progress amount, objective ID, marker ID and action ID are read from server-authored attributes, never from client arguments.
+
+Interaction IDs are generated server-side. The adapter rejects markers that specify a required item because the inventory transaction service is not yet implemented and a required-item action must not be allowed to grant progress without consuming its cost.
+
+## 2. Marker authoring contract
+
+A map's cloned runtime model must contain anchored, queryable BaseParts with a ProximityPrompt descendant and these attributes:
+
+| Attribute | Type | Constraint |
+|---|---|---|
+| `AfterlifeObjectiveId` | string | 1–64 characters; must exist in ObjectiveService |
+| `AfterlifeMarkerId` | string | 1–64 characters; unique within the map |
+| `AfterlifeActionId` | string | 1–64 characters; stable semantic action label |
+| `AfterlifeProgress` | number | finite, greater than 0, at most 1,000 per activation |
+| `AfterlifeAllowedPhases` | string | comma-separated supported phases |
+| `AfterlifeInteractionRadius` | number | 1–18 studs |
+| `AfterlifeCooldownSeconds` | number | 0.5–30 seconds |
+
+Supported phases: `Preparation`, `Active`, `Escalation`, `FinalObjective`.
+
+These values are implementation guardrails, not approved balance values. The marker's prompt presentation (text, icon, hold duration) is not authorization. Server-side distance, visibility, phase, role and objective checks remain authoritative.
+
+## 3. Research cross-reference
+
+The implementation follows and narrows the existing project contract:
+
+- Research/56 identifies that ObjectiveService accepts progress from an internal caller but does not validate world-instance identity, distance, line of sight, phase, cooldown or prompt provenance. It specifies the trusted adapter as the only bridge from world intent to objective progress.
+- Research/89 establishes the transaction envelope and requires required-item actions to use an atomic InventoryService transaction; this implementation therefore fails closed for required-item markers.
+- Research/67 requires consumer-before-producer startup and MatchPlace composition ordering. The adapter is designed to start before match gameplay begins and bind when MatchService enters Preparation.
+- Research/68 explicitly keeps numeric reward values and reconnect/disconnect grace durations owner-pending. This implementation does not invent those values or policies.
+- Research/100 says client audio/UI presentation must consume server-confirmed semantic events and that AudioController remains a vault-only prototype. This adapter does not emit client presentation events or assume audio assets exist.
+
+## 4. Official Roblox platform references
+
+- [Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary): validate all client-triggered actions on the server; verify context, permissions, values, and instance structure; ProximityPrompt is not a trust boundary.
+- [Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote): RemoteEvents are communication primitives, not authorization; server must remain authoritative.
+- [Server authority model](https://create.roblox.com/docs/projects/server-authority): server is the source of truth for gameplay state.
+- [Luau documentation](https://create.roblox.com/docs/luau): strict typing and runtime type checks are appropriate for critical boundaries.
+
+## 5. Integration and verification status
+
+| Gate | Status | Evidence / remaining work |
+|---|---|---|
+| Source module authored | Complete | Feature-branch file exists |
+| Existing ObjectiveService API matched | Static match | Calls existing `UpdateProgress(player, objectiveId, amount, interactionId, matchId)` |
+| MatchService API matched | Static match | Uses `PhaseChanged` and `GetMatchSnapshot()` |
+| MapLoader API matched | Static match | Uses `GetLoadedMap(matchId)` |
+| MatchPlace bootstrap composition | Not done | Bootstrap still lacks MatchService, ObjectiveService, MapLoader, RoleService, RewardService and policy construction |
+| Authored map markers | Missing | No authored runtime map templates/assets are present in the inspected source tree |
+| Required-item interactions | Blocked | InventoryService transaction module not implemented |
+| Individual escape | Not implemented | Requires EscapeCoordinator and SurvivorStateService |
+| Luau typecheck / runtime tests | Not run | No Roblox Studio MCP session was available in this implementation pass |
+| Studio multiplayer verification | Not run | Requires the connected Roblox Studio workflow and authored map assets |
+
+Do not describe this module as an integrated feature or playable gameplay loop yet. It is the first source implementation slice and a dependency for later map interaction work.
+
+## 6. Next implementation order
+
+1. Reconcile MatchPlace bootstrap with the exact constructors and startup event order.
+2. Implement versioned RewardPolicy, DisconnectPolicy and SurvivorVictoryPolicy behind explicit owner-approval gates; do not silently approve provisional values.
+3. Add immutable match result and durable reward outbox ownership before profile release.
+4. Implement individual survivor state and trusted extraction/escape flow.
+5. Implement InventoryService transaction core, then ResourceService, CraftingService and ShelterService against Research/89.
+6. Add authored map marker sets and versioned objective graph manifests for Forgotten Valley and Hollow Forest.
+7. Add client/shared source, remote snapshots and UI/input/accessibility systems from the current vault contracts.
+8. Integrate and verify the full graph in Roblox Studio; do not equate GitHub source commits with Studio verification.
+
+## 7. Evidence boundary
+
+This record is an implementation delta, not a claim of completion. The GitHub feature-branch write confirms source synchronization only. It does not prove successful Luau compilation, Roblox runtime behavior, Studio place connectivity, asset availability, or game readiness.
