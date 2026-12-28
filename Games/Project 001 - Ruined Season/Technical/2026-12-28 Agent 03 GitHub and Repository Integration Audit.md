@@ -255,6 +255,7 @@ The Afterlife repository has multiple unlinked Agent 03 map branches:
 - codex/rs-three-map-manifest-authoring — 270 ahead / 11 behind main, 61 changed files.
 - implementation/five-map-runtime-registration — 118 ahead / 11 behind main, 23 changed files.
 - implementation/five-map-greybox-authoring — 222 ahead / 11 behind main, 51 changed files.
+- agent06/five-map-visual-safety-2026-12-28 — 557 ahead / 11 behind main, 145 changed files; 214 ahead / 468 behind PR #79, 67 changed files. It contains a separate visual-safety validation contract and content-deficiency reports, not physical map assets or Studio validation.
 
 These are separate branch tips, not a single linear history. Pairwise comparisons show the current PR #79 branch is a later map-content tranche relative to the manifest/compiler branches, but it has diverged from the current Agent 01 base. Preserve all branches and reuse only after file-level provenance comparison.
 
