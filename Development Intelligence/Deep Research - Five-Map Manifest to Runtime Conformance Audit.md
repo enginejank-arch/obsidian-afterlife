@@ -318,3 +318,5 @@ The correct next technical artifact is not a manually expanded fifth copy of the
 - a hard fail on unresolved required TBDs, missing effect mappings, missing item transactions or incompatible runtime schema.
 
 This compilation contract is the prerequisite for safe Codex-driven batch generation across all five maps.
+
+- [[Development Intelligence/Codex Start Prompt - Five-Map Runtime Conformance and Implementation]]
