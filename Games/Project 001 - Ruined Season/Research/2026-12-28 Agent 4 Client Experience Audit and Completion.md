@@ -127,3 +127,8 @@ GitHub Actions run [#53](https://github.com/enginejank-arch/Afterlife/actions/ru
 - PR #69's MatchPlaceBootstrap constructs MatchSnapshotPublisher but does not construct SurvivorClientSnapshotProviders or SurvivorClientPublicationBridge. The bridge cannot be composed until Agent 1 resolves the Publisher.PublishAll(player)/PublishDomain(player, domainType) versus PublishAll()/PublishPlayer(player) mismatch.
 - PR #69's ThreatController source is `src/client/ThreatController.client.lua`, while `match.project.json` maps only `src/match/client` into MatchPlace StarterPlayerScripts. The Threat controller is therefore not included in the MatchPlace Rojo project unless an explicit mapping is added or the source is relocated. Its top-level Monster/Disaster remotes also require MatchPlace provisioning.
 - Agent 1 was notified on PR #69. No alternate publisher or Threat remote protocol was invented by Agent 4.
+
+
+## Regression-test validation update — 2026-12-28
+
+After restoring the six omitted PR #62 tests and adding partial-domain/terminal-notification cases, GitHub Actions run [#72](https://github.com/enginejank-arch/Afterlife/actions/runs/52270561985) passed on the updated source/test head. It built all three Rojo projects, compiled 106 Luau files, and validated 35 registered test paths. The workflow compiles and registers tests but does not execute them in Roblox Studio/TestEZ.
