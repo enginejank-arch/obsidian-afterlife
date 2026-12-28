@@ -89,7 +89,21 @@ performance:
 review_evidence: []
 known_risks: []
 open_questions: []
-asset_id: null
+asset_id: null # Roblox asset ID; never substitute animation_key
+asset_owner_type: TBD # individual | group
+asset_owner_id: null
+source_creator: TBD
+rights_provenance: TBD
+moderation_state: not_uploaded
+permission_mode: TBD # restricted | open_use | owner_game_access | other verified mode
+allowed_universe_ids: []
+permission_evidence: []
+dependency_asset_ids: []
+source_file_hash: null
+source_revision: null
+imported_asset_version: null
+runtime_load_result: not_tested
+fallback_test_evidence: []
 upload_status: not_created
 integration_status: not_integrated
 ```
