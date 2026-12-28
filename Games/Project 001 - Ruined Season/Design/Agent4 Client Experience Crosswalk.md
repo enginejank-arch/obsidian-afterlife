@@ -33,7 +33,7 @@ Do not enable an interaction because a RemoteEvent exists. Each mutation require
 | Combat / condition | Health and status projection accepted only when Survivor/Combat revisions agree. | Agent 2: safe telegraph, revive and effect detail contracts. |
 | Downed / revive | Server-confirmed Downed state is visible; no client-inferred revive eligibility or progress. | Agent 2: per-player revive UI projection and approved revive intent if enabled. |
 | Survivor threat warnings | No generic hidden-intelligence or raw threat telemetry is exposed. | Agent 2: sanitized telegraph/hazard/counterplay projection for Survivors. |
-| Threat role / abilities | PR #71 imports Agent 2's ThreatController, maps it into MatchPlace StarterPlayerScripts, shares session accessibility settings, adds touch/mouse/gamepad/keyboard targeting, uses the server-published ActivationPhaseAllowlist for ability availability, presents server-confirmed movement-result feedback, and hides in-play controls during Results/Returning/Closed. PR #69 still lacks this mapping and does not provision/compose the Threat remotes. | Agent 1: port mapping/provisioning into MatchPlace. Agent 2: confirm allowed ability phases and publish ongoing self-only movement state if intended. |
+| Threat role / abilities | PR #71 imports Agent 2's ThreatController, maps it into MatchPlace StarterPlayerScripts, shares session accessibility settings, adds touch/mouse/gamepad/keyboard targeting, uses the server-published ActivationPhaseAllowlist for ability availability, presents server-confirmed movement-result feedback, and hides in-play controls during Results/Returning/Closed. A server-reported Threat provider-unavailable state is shown as a compact, actionable status panel; non-Threat NotFound remains hidden. PR #69 still lacks this mapping and does not provision/compose the Threat remotes. | Agent 1: port mapping/provisioning into MatchPlace. Agent 2: confirm allowed ability phases and publish ongoing self-only movement state if intended. |
 | Individual extraction | No attempt button or success state is fabricated. | Agent 2: EscapeCoordinator safe self projection and approved attempt transaction. |
 | Shared objective completion | Read-only objective state only. | Agent 2/objective owner: canonical completion and final outcome publication. |
 | Match results | Truthful RESULTS pending state; reward status is explicitly unavailable until a durable per-player delivery projection arrives. Survivor and Threat in-play panels are hidden. | Agent 2: durable per-player result and reward projection/schema. |
@@ -191,3 +191,10 @@ Server-side notification projection is still incomplete: none of SurvivorClientS
 ## Threat ability phase presentation — 2026-12-28
 
 ThreatController now gates ability-button availability from each ability's server-published `ActivationPhaseAllowlist`, rather than assuming every ability is Active-only. The current catalog allows Active only; the UI will reflect future server-approved allowlists without authoritatively deciding activation. Server validation, target validity, resource spending and cooldown enforcement remain server-owned.
+
+
+## Provider-unavailable presentation — 2026-12-28
+
+ThreatController now distinguishes a server-reported Unavailable/Rejected snapshot response from NotFound. For a Threat player whose provider is unavailable, it shows a compact `THREAT CONTROLS UNAVAILABLE · REJOIN IF THIS PERSISTS` status, hides in-play controls and restores the player camera. NotFound remains hidden for non-Threat players. The Survivor HUD uses concise player-facing connection-unavailable/incomplete guidance and explicitly states that other domains synchronize independently after the Match snapshot arrives.
+
+GitHub Actions run [#372](https://github.com/enginejank-arch/Afterlife/actions/runs/52276401472) passed three Rojo builds, compiled 109 Luau files and validated 36 registered test paths.

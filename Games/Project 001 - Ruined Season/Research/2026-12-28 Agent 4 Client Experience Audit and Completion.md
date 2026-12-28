@@ -208,7 +208,7 @@ Threat presentation currently includes server-projected ability/resource/cooldow
 
 Threat HUD now switches to a compact MATCH STATUS panel during Results, Returning and Closed, hiding in-play objective/hazard/resource/target/ability controls and cancelling active target selection. Survivor Results separates `RESULTS · PENDING` from `REWARD STATUS UNAVAILABLE`; Returning separates `RETURNING · PENDING` from `WAITING FOR HUB HANDOFF`. No result, reward grant or teleport completion is inferred.
 
-Latest static validation after the terminal presentation and test cleanup: GitHub Actions run [#342](https://github.com/enginejank-arch/Afterlife/actions/runs/52275877178) passed all three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. This does not execute TestEZ or verify Studio/device/multiplayer behavior.
+Latest static validation after the terminal presentation and test cleanup: GitHub Actions run [#372](https://github.com/enginejank-arch/Afterlife/actions/runs/52276401472) passed all three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. This does not execute TestEZ or verify Studio/device/multiplayer behavior.
 
 
 ## Notification and recovery client contract audit — 2026-12-28
@@ -219,11 +219,18 @@ The latest PR #69 publisher includes Phase and ServerTimestamp, but none of the 
 
 The client listens for MatchStatusResponse but does not send MatchStatusRequest; the remote provisioner creates both channels, but the request schema and server handler are not composed in PR #69. Reconnect/status recovery remains incomplete until Agent 1 defines and wires that contract. The client must not send speculative request payloads.
 
-Latest static validation: GitHub Actions run [#342](https://github.com/enginejank-arch/Afterlife/actions/runs/52275877178) passed all three Rojo builds, compiled 109 Luau files and validated 36 unique registered test paths. No TestEZ/Studio/device/multiplayer/live-service verification is claimed.
+Latest static validation: GitHub Actions run [#372](https://github.com/enginejank-arch/Afterlife/actions/runs/52276401472) passed all three Rojo builds, compiled 109 Luau files and validated 36 unique registered test paths. No TestEZ/Studio/device/multiplayer/live-service verification is claimed.
 
 
 ## Threat ability phase availability update — 2026-12-28
 
 ThreatController now uses the server-published ActivationPhaseAllowlist on each ability definition to determine whether its button is available in the current phase. The current ThreatAbilityCatalog allows Active only; the client no longer hard-codes that policy and remains non-authoritative. Server validation still decides every activation, target, resource spend and cooldown.
 
-Latest static validation for this code: GitHub Actions run [#342](https://github.com/enginejank-arch/Afterlife/actions/runs/52275877178) passed three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. No Studio/TestEZ/device/multiplayer/live-service verification is claimed.
+Latest static validation for this code: GitHub Actions run [#372](https://github.com/enginejank-arch/Afterlife/actions/runs/52276401472) passed three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. No Studio/TestEZ/device/multiplayer/live-service verification is claimed.
+
+
+## Provider-unavailable and connection recovery UX — 2026-12-28
+
+ThreatController now distinguishes server-reported Unavailable/Rejected from NotFound. A Threat player with an unavailable provider receives a compact actionable status, in-play controls are hidden and the player camera is restored; NotFound remains hidden for non-Threat players. Survivor connection failures use concise player-facing unavailable/incomplete guidance, and partial publication explicitly states that other domains synchronize independently.
+
+Latest static validation: GitHub Actions run [#372](https://github.com/enginejank-arch/Afterlife/actions/runs/52276401472) passed three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. No TestEZ/Studio/device/multiplayer/live-service verification is claimed.

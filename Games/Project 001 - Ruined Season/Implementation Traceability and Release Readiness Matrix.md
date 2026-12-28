@@ -988,12 +988,12 @@ The Agent 2 disconnect recovery question remains open: MatchService marks a user
 ## Terminal client presentation and latest validation — 2026-12-28
 
 - Threat HUD hides in-play objective/hazard/resource/target/ability controls during Results/Returning/Closed and shows a compact status panel. Survivor Results distinguishes summary pending from unavailable reward status; Returning remains pending until hub handoff.
-- GitHub Actions run #342 passed three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. TestEZ/Studio/device/multiplayer/live-service validation remains outstanding.
+- GitHub Actions run #372 passed three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. TestEZ/Studio/device/multiplayer/live-service validation remains outstanding.
 
 
 ## Notification and reconnect recovery gates — 2026-12-28
 
-- Client validates notification EventType/Payload/OperationId/EventId/domain revision/phase fence/server timestamp and retains a defensive LastNotification view. GitHub Actions run #342 passed 109 Luau compiles and 36 registered test-path checks.
+- Client validates notification EventType/Payload/OperationId/EventId/domain revision/phase fence/server timestamp and retains a defensive LastNotification view. GitHub Actions run #372 passed 109 Luau compiles and 36 registered test-path checks.
 - No current snapshot provider implements ProjectSafeNotification; server notification publication remains fail-closed until approved per-domain projectors exist.
 - Client listens for MatchStatusResponse but does not send MatchStatusRequest. Agent 1 must define the request envelope, server validation/handler and complete recipient-scoped recovery snapshot before client retry is wired.
 
@@ -1001,4 +1001,11 @@ The Agent 2 disconnect recovery question remains open: MatchService marks a user
 ## Threat ability availability contract — 2026-12-28
 
 - Threat HUD gates ability presentation using the server-published ActivationPhaseAllowlist from GetAbilitySnapshot; the current catalog allows Active only. Client remains non-authoritative for activation, targets, resource spending and cooldowns.
-- GitHub Actions run #342 passed three Rojo builds, 109 Luau compiles and 36 registered test-path checks.
+- GitHub Actions run #372 passed three Rojo builds, 109 Luau compiles and 36 registered test-path checks.
+
+
+## Provider-unavailable and connection recovery UX — 2026-12-28
+
+- ThreatController distinguishes server-reported Unavailable/Rejected from NotFound and shows a compact actionable unavailable state for Threat players, restoring the player camera and hiding in-play controls. Non-Threat NotFound remains hidden.
+- Survivor connection failures use concise player-facing unavailable/incomplete guidance; partial publication states that other domains synchronize independently.
+- GitHub Actions run #372 passed three Rojo builds, 109 Luau compiles and 36 registered test-path checks. No Studio/TestEZ/device/multiplayer/live-service verification is claimed.
