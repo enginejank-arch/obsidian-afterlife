@@ -173,3 +173,20 @@ The shared social hub's player experience, environment and five-destination pres
 - Matchmaking targets 12 participants over an approximately 30-second fill window; a valid full roster starts immediately, and a valid underfilled roster of at least 2 may start at expiry.
 - Whole queued groups remain indivisible under OD-065. Approved parties of 2 or 3 remain intact Survivor groups under OD-067. Post-match continuation is opt-in under OD-068.
 - The V1 lobby has exactly these five destination pairings. Additional threats/maps are tracked separately in [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] and are not V1 destinations or runtime-ready content.
+
+
+## 14. Complete map gameplay production handoffs
+
+The five standalone, detailed gameplay blueprints are the map-specific build authorities for greybox and Codex:
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/01 - The Hollow Forest Complete Gameplay Blueprint]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/02 - The Forgotten Valley Complete Gameplay Blueprint]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/03 - Rookery Fairgrounds Complete Gameplay Blueprint]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/04 - Ashglass Foundry Complete Gameplay Blueprint]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/05 - Cinderline Ridge Complete Gameplay Blueprint]]
+
+Shared handoffs:
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Gameplay Cohesion and Codex Build Standard]] — shared match lifecycle, 1v1 rules, item semantics, resource fallback, route/shelter invariants, HUD, streaming and acceptance.
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Interaction and World-State Registry]] — stable interaction IDs, commit states and placement-zone registry.
+- [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]] — master Codex execution prompt and integration sequence.
+
+**Status:** detailed design handoffs committed; manifests/compiler migration, greybox geometry, numerical tuning, runtime implementation, Studio tests and asset evidence remain separate gates.
