@@ -117,6 +117,51 @@ resourceNodeIds:
   - HF_NODE_MEDICAL_01
   - HF_NODE_ELECTRICAL_01
   - HF_NODE_RESEARCH_01
+resourceNodeDefinitions:
+  nodes:
+    - nodeId: HF_NODE_WOOD_01
+      itemId: MAT_WOOD
+      regionId: HF_FOREST_EDGE
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: HF_NODE_SCRAP_01
+      itemId: MAT_SCRAP
+      regionId: HF_FACILITY_EXTERIOR
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: HF_NODE_METAL_01
+      itemId: MAT_METAL
+      regionId: HF_UNDERGROUND_FACILITY
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: HF_NODE_CLOTH_01
+      itemId: MAT_CLOTH
+      regionId: HF_FACILITY_INTERIOR
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: HF_NODE_MEDICAL_01
+      itemId: SUPPLY_MEDICAL
+      regionId: HF_FACILITY_INTERIOR
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: HF_NODE_ELECTRICAL_01
+      itemId: MAT_ELECTRICAL
+      regionId: HF_UNDERGROUND_FACILITY
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: HF_NODE_RESEARCH_01
+      itemId: ITEM_RESEARCH_SAMPLE
+      regionId: HF_FACILITY_INTERIOR
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+
 resources:
   - resourceId: HF_WOOD_CACHE
     regionId: HF_FOREST_EDGE
