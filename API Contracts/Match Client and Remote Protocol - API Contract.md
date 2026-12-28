@@ -1,6 +1,6 @@
 # Ruined Season Match Client and Remote Protocol — API Contract
 
-**Date:** 2026-12-26 | **Status:** Proposed; no client source/remotes exist.
+**Date:** 2026-12-26 | **Status:** Owner-approved baseline implementation contract (OD-071, 2026-12-28); no client source/remotes are implied by this approval.
 
 ## Remote set
 - MatchIntent: RemoteEvent client -> server.
@@ -40,7 +40,7 @@ Use InputContext/InputAction/InputBinding/PreferredInput. One semantic action su
 
 ## Exact identity, status and snapshot reconciliation — proposed revision 1.1
 
-**Status:** Proposed; owner approval pending.
+**Status:** Owner-approved baseline implementation contract under OD-071; see the scope and unresolved schema gates below.
 
 RequestId and OperationId are distinct:
 - RequestId is a bounded client-generated correlation nonce, stable across transport retries of the same request.
@@ -69,10 +69,29 @@ See [[../Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Sc
 
 ## Ping and item-use route readiness clarification — proposed revision 1.2
 
-**Status:** Proposed; owner approval pending.
+**Status:** Owner-approved baseline implementation contract under OD-071; see the scope and unresolved schema gates below.
 
 Ping routes to [[PingService - API Contract]] only when the PingService is constructed, ready and enabled by the pinned map/role policy. PingService is communication-only and never advances objectives or reveals hidden positions.
 
 ItemUse routes to a named UseItemCoordinator only when an item definition has an explicit approved effect owner, operation tuple and accessibility/fairness contract. Until then, generic ItemUse is disabled/rejected; no client-supplied item effect is executed.
 
 TrustedInteractionAdapter is the only server-side route from a client world-interaction intent to ObjectiveService/ResourceService/CraftingService/ShelterService. ThreatAbility and AttemptEscape use their dedicated owning services.
+
+
+---
+
+## Owner approval — OD-071 — 2026-12-28
+
+**Decision:** Approved. The existing Match Client and Remote Protocol contract, including exact identity/status/snapshot reconciliation (revision 1.1) and Ping/ItemUse route-readiness clarification (revision 1.2), is the baseline implementation contract for the Survivor/client workstream.
+
+Approved baseline:
+- The five named Match remotes and their client/server directions.
+- Versioned intent, response, snapshot and notification envelopes.
+- Distinct client RequestId correlation and server-generated OperationId mutation identity, including retry/deduplication semantics.
+- MatchId, MapVersion, PhaseRevision and domain-revision binding; stale or mismatched data is rejected by clients.
+- Safe self-status/reconnect recovery; no arbitrary participant-state queries.
+- Existing LobbyRequest/LobbyNotification compatibility remains. No lobby protocol migration is approved.
+- Server-authoritative routing and the forbidden-client-setter/privacy boundaries remain binding.
+- Ping is usable only when PingService is composed, ready and enabled by pinned policy. Generic ItemUse remains disabled until an approved UseItemCoordinator and item-effect contract exist.
+
+Approval is not permission to invent missing domain payload schemas, numerical limits, rate limits, RequestId encoding/retention, exact snapshot payload fields, or service-specific reason codes. These require agreement with the owning service/runtime agents and a versioned contract update before those routes are implemented. The approval also does not itself create remotes, publish MatchPlace snapshots, alter Rojo mappings, or authorize a lobby migration. Those remain coordinated implementation tasks.
