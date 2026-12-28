@@ -390,3 +390,8 @@ MapManifestCompiler requires:
 - ShelterPlace target ZoneId and Placement.ZoneId equality, and interaction RegionId equality with the zone.
 
 MapInteractionManifestResolver independently checks Placement.ZoneId against the canonical ZoneId. CandidateAllowedBuildables remains design metadata and does not grant placement permission. No current map has an authored ShelterPlace intent or production-approved footprint bounds/limits.
+
+
+## Full active-world interaction schema
+
+The repository contract is maintained at [Design/MapInteractionManifestContract.md](https://github.com/enginejank-arch/Afterlife/blob/agent3/map-content-runtime-integration-20261228/Design/MapInteractionManifestContract.md). It specifies the MapData active-clone/server-only reference split, compiled ShelterZones schema, ShelterPlace schema, Objective/Resource/Craft target resolution, and the Agent 1 client ZoneId fencing requirement. The map-specific interaction catalog currently authors only six Objective interactions per map; no ShelterPlace/Craft/Resource intent is approved.
