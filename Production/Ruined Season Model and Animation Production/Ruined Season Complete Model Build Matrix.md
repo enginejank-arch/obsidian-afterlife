@@ -387,3 +387,6 @@ Before creating any asset:
 
 ## Research and implementation reliability addendum
 Before authoring or importing assets, apply [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]]. The addendum defines the Studio MCP tool surface, source-repository reality, AssetGapRegister schema, mesh/rig/replication/performance gates, Codex execution protocol and stop conditions. Treat generated output as CandidateGenerated until integrated and playtested.
+
+## Five-map runtime and streaming research
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Runtime Contracts Streaming and Navigation]] — reconciles the five approved MapIds against actual source allowlists; defines shared MapManifest, streaming, pathfinding, collision, interaction and five-map acceptance requirements. Read before map authoring or loader integration.
