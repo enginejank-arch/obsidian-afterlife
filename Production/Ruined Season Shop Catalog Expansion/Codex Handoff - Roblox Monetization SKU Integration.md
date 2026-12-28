@@ -312,3 +312,12 @@ Return:
 ## Latest platform-source corrections — 27 December 2026
 
 Before implementing the 114 repeatable SKUs and exchange, read [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]]. In particular: one deliberate receipt-processing architecture (legacy ProcessReceipt or newer BindReceiptHandler), same-PurchaseId concurrent cross-server delivery and no timed ProcessReceipt retry guarantee, bounded per-key DataStore queues/unknown outcomes, session-fenced profile updates, server-side PolicyService checks for both trade users, Managed Pricing price-level refresh, and non-authoritative MemoryStore/MessagingService notifications. The updated [[Production/Ruined Season Shop Catalog Expansion/Implementation Blueprint - Copy Economy Trading and UI]] contains the implementation and verification requirements.
+
+
+## OD-072/OD-073 addendum — Salvage, quests and progression
+
+The new end-to-end Codex contract supersedes any interpretation that Robux receipts are the only cosmetic acquisition route: [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Salvage Economy, Progression, Quests and Prestige]]. It defines the second, atomic Salvage purchase route, one currency, level/XP policy, daily and weekly quest service, optional Prestige, infinite CareerLevel, new profile fields, UI, migration, staged rollout and adversarial acceptance tests.
+
+For the typed remote/API boundary, read [[API Contracts/ProgressionService, QuestService and EconomyService - API Contract]]. For exact UI layout, read [[Design/Client/Ruined Season Progression HUD, Quest Board and Dual-Route Shop UI]]. For numeric source/sink rates and the 100× per-row Salvage column, read [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]] and the updated SKU crosswalk.
+
+The previous SKU-only handoff remains useful for receipt, copy, trade, death-loss, policy and ProductId verification. It is not the sole execution prompt; the new consolidated handoff is required.
