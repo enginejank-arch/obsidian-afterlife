@@ -168,7 +168,7 @@ PR #71: https://github.com/enginejank-arch/Afterlife/pull/71
 - Head: codex/agent4-client-experience-completion-2026-12-28
 - Head SHA inspected: e065d53d71355601e9441b4f60a05b06f26a6bdf
 - Draft, open.
-- Compare against main: 533 commits ahead and 11 behind, 129 changed files; 151 ahead / 520 behind current Agent 01 head, 31 changed files.
+- Compare against main: 533 commits ahead and 11 behind, 129 changed files; 151 ahead / 546 behind current Agent 01 head, 31 changed files.
 - Latest observed compile checks passed.
 
 The branch contains Survivor and Threat client experience, role-reveal, notification and state-fencing improvements. The vault traceability record says the latest client work still needs integration into Agent 01's MatchPlace composition, including remote provisioning, providers and publication bridge setup.
