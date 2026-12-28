@@ -291,3 +291,30 @@ Not verified:
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]]
 - [[Architecture/Map Manifest and Objective Graph Design]]
 - [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/SharedCatalog.v1]]
+
+
+## 10. Additional route and dependency comparison result
+
+A direct static comparison was run across the five YAML route records and the greybox generator's region-link graph:
+- All 20 named YAML route endpoint pairs are connected in the generated undirected metadata graph.
+- Greybox metadata graph edge counts in the inspected generator are 8 for Hollow Forest, 8 for Forgotten Valley, and 10 each for Rookery Fairgrounds, Ashglass Foundry and Cinderline Ridge.
+- This does not prove physical path clearance, meaningful alternate-route separation, route travel time or hazard-safe traversal. Those remain Studio/human validation gates.
+
+A second direct comparison of all 35 objective dependency lists found **exactly two mismatches** between YAML and generator:
+1. Rookery Fairgrounds — RF_RESTORE_PUBLIC_LIGHTS: YAML requires RF_RESTORE_FAIR_POWER; generator uses no dependency.
+2. Ashglass Foundry — AF_RESTORE_SAFETY_LIGHTS: YAML requires AF_LOCATE_CONTROL_STATION; generator uses no dependency.
+
+The validator's own expected dependency entries also use the generator's empty values, confirming the validator is self-consistent with the generator but not yet authoritative against the YAML. These discrepancies must be fixed from the canonical manifest before any generated content is considered schema-conformant.
+
+## 11. Corrected integration decision
+
+The correct next technical artifact is not a manually expanded fifth copy of the map tables. It is a deterministic **manifest compilation contract** with:
+- one versioned source manifest;
+- schema validation and canonical normalized hash;
+- typed map/objective/route/resource/shelter/ability records;
+- generated Luau projection and generated Studio authoring input;
+- validator expectations derived from the same compilation output;
+- generated traceability showing each runtime attribute/instance back to its manifest field;
+- a hard fail on unresolved required TBDs, missing effect mappings, missing item transactions or incompatible runtime schema.
+
+This compilation contract is the prerequisite for safe Codex-driven batch generation across all five maps.
