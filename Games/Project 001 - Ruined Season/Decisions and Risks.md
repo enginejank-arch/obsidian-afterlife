@@ -24,6 +24,7 @@
 - OD-067 approves intact 2- or 3-player Survivor parties and explicitly gated Survivor-only active backfill.
 - OD-068 approves per-player opt-in post-match continuation and regrouping with fresh roles and MatchIds.
 - OD-070 approves repeatable Developer Product copies, friend gifting/trading with per-user PolicyService and (when Managed Pricing applies) price-level safeguards, and death-loss of only the equipped/reserved Survivor outfit or Threat presentation copy. Stored duplicates remain; emotes and banners survive death. [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]] is the detailed implementation authority.
+- OD-071 approves passive, non-forcing trade invitations and a server-owned five-second countdown after both players confirm the same immutable offer. The recipient may accept from a toast or later through Exchange → Pending; no menu is forced open. [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]] is the detailed implementation authority.
 - OD-060 fixes standard matches at 2–12 participants: exactly one human Threat Controller and 1–11 Survivors. Matchmaking targets 12 over an approximately 30-second fill window, starts a valid full roster immediately, and starts any valid roster of at least 2 at expiry, including 1v1.
 - [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] is the canonical V1 map authoring entry point.
 
@@ -77,8 +78,8 @@ OD-060, OD-061 and OD-062 are approved and migrated into the canonical project a
 - [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] is the separate post-V1 register for additional threats and dedicated maps.
 - V1 remains the five OD-063 pairings only. The four entries in the expansion register are concepts, not approved content.
 - The register is linked from the V1 Map Portfolio and does not add destination cards, map votes, active shop SKUs or runtime MapIds.
-- OD-069 remains an unapproved draft proposal and is not part of the 68 approved decisions.
+- OD-069 remains an unapproved draft proposal and is not part of the 70 approved decisions.
 
 ## Current approval and implementation distinction
 
-Owner approvals: **0 Pending / 69 Approved / 0 Rejected**. OD-070 approves repeatable paid cosmetic copies, friend-only gifting/trading subject to Roblox policy, and one equipped Survivor/Threat copy consumed on authoritative death. This is a policy count, not an implementation count. The canonical main source remains behind the latest lobby/match contract in several areas; see the current implementation traceability addendum and open issues #95 and #96.
+Owner approvals: **0 Pending / 70 Approved / 0 Rejected**. OD-070 and OD-071 approve the repeatable-copy/death-loss model and passive friend-trade UX; their policy and implementation gates remain separate from source completion. OD-070 approves repeatable paid cosmetic copies, friend-only gifting/trading subject to Roblox policy, and one equipped Survivor/Threat copy consumed on authoritative death. This is a policy count, not an implementation count. The canonical main source remains behind the latest lobby/match contract in several areas; see the current implementation traceability addendum and open issues #95 and #96.
