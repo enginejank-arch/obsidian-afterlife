@@ -256,3 +256,34 @@ Read the gameplay consequence and firebreak sections of [[Development Intelligen
 
 - Do not equate particle emitters, sound playback or map attributes with a complete gameplay ability. For each Tempest/Wildfire ability, require a server-owned GameplayConsequenceContract specifying actual movement/physics/route/condition/objective impact, warning, counterplay, safe-route bound, expiry and cleanup. Any direct damage, wind force, water flow, smoke visibility effect, structural damage or falling-object collision requires approved rules; do not invent it.
 - Cinderline SpreadService and DisasterControllerService read FirebreakActive but no writer is present in the inspected runtime/map source. Implement an authoritative firebreak placement/activation domain owner that atomically handles resource/kit consumption and region state. Do not set FirebreakActive from ObjectiveInteractionAdapter progress or client requests.
+
+
+## Canonical manifest pipeline and extraction-region blockers — mandatory preflight
+
+Before editing any five-map runtime, read [[Development Intelligence/Deep Research - Five-Map Canonical Manifest Pipeline and Interaction Crosswalk Audit 2026-12-27]].
+
+The current source is not one pipeline:
+- PR #21 YAML manifests contain the authored Interactions and ObjectivePoints.
+- PR #21 Studio generator and validator use independent hard-coded map/objective/region tables and do not parse the YAML.
+- PR #35 MapManifestCatalog/MapManifestCompiler is another hand-authored Luau projection. It omits Interactions, ObjectivePoints and ExtractionRegionId.
+- MapLoader retains template marker folders separately from compiled manifest data and does not establish complete template-to-manifest point parity.
+
+Verified current-head state:
+1. Rookery, Ashglass and Cinderline have 15/18 ObjectivePoint rows with the wrong ObjectiveId and RegionId. Their InteractionDefinition ObjectiveIds are individually correct; the points are the incorrect side of the crosswalk.
+2. Generated objective markers are built from the generator's table, not the YAML. The validator tests those generated objects against its own expected table, not the YAML.
+3. The extraction generator uses the last region in the ordered region array. Forgotten Valley therefore places the marker in FV_UNDERGROUND_SHELTER instead of FV_MOUNTAIN_EVAC_ROUTE. Ashglass places it in AF_BREAK_ROOM_SHELTER instead of AF_SHIPPING_BAY. Its YAML extraction region is also currently wrong. The validator only counts extraction BaseParts.
+4. Rookery RF_RESTORE_PUBLIC_LIGHTS currently has a YAML dependency on RF_RESTORE_FAIR_POWER while the generator and validator expect no dependency. Latest Ashglass AF_RESTORE_SAFETY_LIGHTS dependency is empty and matches the generator/validator; do not reuse stale earlier claims about AF dependency drift.
+
+Required Codex behavior:
+- Treat the vault YAML manifests and SharedCatalog as the authored source unless an explicit owner decision changes this.
+- Build one strict parser/schema validation step in CI/build tooling, then generate a normalized typed manifest and its Luau/Studio projections from the same parsed data. Do not assume runtime Luau should parse YAML.
+- Carry source revision, schema version and normalized content hash into generated artifacts. CI must fail if generated Luau or Studio inputs drift from YAML.
+- Add explicit ExtractionRegionId to the schema and compiler. Never derive extraction semantics from the last ordered region.
+- Compile Interactions, ObjectivePoints and ExtractionRegionId into immutable output. Validate PointId, InteractionId, ObjectiveId, RegionId, required/optional classification, and exact point-to-interaction-to-objective identity.
+- Validate every ServerStorage marker against the compiled output, including marker names/attributes, world instance identity, progress/cooldown fields, and extraction identity/region.
+- Add negative tests that mutate point ObjectiveId, RegionId, InteractionId and ExtractionRegionId independently and prove rejection.
+- Run TestService checks in Studio Play/Run or Team Test, not Edit mode. Use StudioTestService when scripted multi-client tests are needed. Record test mode, place identity, source commit and output.
+- Treat ProximityPrompt as UI/input only. Server validates permission, phase, active map/version, marker identity, distance, cooldown, rate, ownership/anchoring and required resource transaction.
+- Distinguish static parser/compiler/validator evidence from Roblox Studio runtime and physical traversal evidence.
+
+Do not fix the source by making only the validator's expected table agree with the generator. Remove duplicated semantic tables or generate them from the canonical normalized manifest. Keep all five maps DesignOnly / RuntimeReady=false until compiler, generated templates, runtime adapters and Studio tests agree.
