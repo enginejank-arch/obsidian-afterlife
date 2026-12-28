@@ -216,11 +216,11 @@ function MatchService:InitializeMatch(matchRecord: any)
 		return false, nil, "InvalidRoleAssignments"
 	end
 
-	local interactionsBound, interactionReason = self._objectiveInteractions:BindMatch(
-		matchRecord.MatchId,
-		mapData.Model
-	)
-	if not interactionsBound then
+	local bindCallOk, interactionsBound, interactionReason = pcall(function()
+		return self._objectiveInteractions:BindMatch(matchRecord.MatchId, mapData.Model)
+	end)
+	if not bindCallOk or interactionsBound ~= true then
+		self._objectiveInteractions:UnbindMatch(matchRecord.MatchId)
 		self._roles:ClearAssignments(matchRecord.MatchId)
 		self._objectives:ClearObjectives(matchRecord.MatchId)
 		self._mapLoader:DestroyMap(matchRecord.MatchId)
