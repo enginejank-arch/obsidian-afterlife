@@ -314,3 +314,19 @@ Relevant source:
 See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]]. This follow-on audit distinguishes the real PR #35 improvements (mode-aware loader, full nine-field version bundle and positive template fixtures) from the remaining gaps: the compiler reads hand-maintained Luau rather than YAML, omits Interactions/ObjectivePoints/ExtractionRegionId, TrustedInteractionAdapter is not injected into MatchService, and PR #40 ThreatService is not wired to MatchService/bootstrap or a concrete AbilityRuntime. It also records the Cinderline WildfireRegionSet initialization contract and test evidence boundary.
 
 The earlier section 5's MapVersion-only concern applies to the older greybox-authoring/runtime-registration branches, not the PR #35/40 MapLoader. Do not generalize that old defect to the newer source line: PR #35/40 compares all nine version-bundle attributes.
+
+
+## 14. Extraction marker placement must use an explicit ExtractionRegionId
+
+The current PR #21 generator places every extraction marker at the last region in `map.regions` (`map.regions[#map.regions][1]`) instead of reading `extraction.regionId`. The current validator checks only that one ExtractionPoint BasePart exists; it does not compare marker identity or actual region to the manifest.
+
+Latest PR #21 point-region comparison:
+- HollowForest: HF_EXTRACTION_CORRIDOR — builder coincides.
+- ForgottenValley: YAML declares FV_MOUNTAIN_EVAC_ROUTE; builder places at FV_UNDERGROUND_SHELTER — mismatch.
+- RookeryFairgrounds: RF_PERIMETER_GATE — builder coincides.
+- AshglassFoundry: PR #21 YAML declares AF_BREAK_ROOM_SHELTER and builder places there, but the canonical Ashglass dossier and vault YAML identify AF_SHIPPING_BAY as the extraction approach — cross-authority mismatch.
+- CinderlineRidge: CR_EVAC_STAGING — builder coincides.
+
+This confirms two actual design/placement problems: Forgotten Valley's generated marker is placed in the wrong region relative to its own manifest; Ashglass's PR #21 manifest is not aligned with its canonical map dossier. Coincidence in the other three maps does not make last-array-element placement a safe contract.
+
+**Required fix:** compile explicit `ExtractionRegionId` and validate the ExtractionMarkerId/RegionId/world instance tuple against the approved map design. Generator must place the marker from that field. Add wrong-but-valid-region fixtures for each map; existence/count checks are insufficient.
