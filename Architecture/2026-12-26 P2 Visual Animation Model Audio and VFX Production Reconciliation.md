@@ -223,3 +223,7 @@ Do not treat Roblox Asset Privacy as a universal permission switch: it sets crea
 - Use stable symbolic IDs in design/gameplay contracts; only the validated asset registry maps these to actual Roblox asset IDs.
 
 Do not promote a written spec, generated preview, imported asset or editor preview to Integrated/Verified/Released without the appropriate permission and runtime evidence.
+
+## Reusable asset ledger
+
+Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] as the row-level record for each actual Roblox asset and every dependent asset. It separates design IDs from RobloxAssetIds, source files from uploads, moderation from game permission, and development verification from production release. It is a template only; no real assets or permissions are asserted by it.
