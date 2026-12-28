@@ -989,3 +989,17 @@ MapLoader now requires the server-only ThreatAbilityDefinitions folder to contai
 The procedural generator already creates one Configuration per map ability ID. The MapLoader contract suite now contains 31 cases, including four Threat ability identity failures. This identity check gives Agent 2 a deterministic map-to-ability reference boundary.
 
 Target-region eligibility, approved AllowedRegionIds, ability profile versions, resource/cooldown policy, telegraph/effect definitions and numeric tuning remain unapproved and are not inferred from these identity markers.
+
+
+## Implementation wave 23 — full source identity crosswalk
+
+Static comparison between MapManifestCatalog and BuildFiveMapGreyboxes.lua now confirms exact per-map parity for:
+- ResourceNodeIds;
+- ThreatAbilities;
+- Regions;
+- ProtectedVolumes;
+- Threat/controller start or controller-anchor identity;
+- extraction marker identity;
+- all six objective InteractionId/ObjectiveId/RegionId tuples per map (30 total).
+
+The generator's ObjectivePoints markers use MarkerId=InteractionId and carry the corresponding ObjectiveId/RegionId. MapInteractionManifestResolver resolves these IDs in the active map clone. This is source-level parity only; physical marker placement and visibility still require Studio inspection.
