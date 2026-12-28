@@ -847,3 +847,16 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** No Threat-specific client controller or RemoteEvent publisher exists in the inspected PR #40 branch; telegraph/effect/recovery state has no connected live client delivery path. A panel mock can exist without authoritative transition updates.
 **Control:** Define one server-to-client snapshot/transition contract with match/MapVersion/request identity, event/revision ordering, stale-event rejection and recovery polling. Implement and compose the RemoteEvent bridge and Threat client controller; keep domain success server-authoritative.
 **Proof:** Real 1v1 ability request drives telegraph and committed result to client in correct revision order; reconnect/poll recovery restores current state; no client can claim effect success from local animation.
+
+
+### F79 — Related PR branches are treated as one integrated source tree
+**Cause:** Codex sees PR #46, #50, #53 and #54 discuss MatchPlace/interaction/readiness and assumes their changes all coexist.
+**Symptom:** Runtime code references modules absent from the selected branch, tests validate a separate base, or PR #54 marker attributes are used with PR #35 compiler data without a migration.
+**Control:** Record exact PR number, base/head SHA and changed files for each subsystem. PR #46 extends PR #40; PR #50 is documentation only on PR #46; PR #53 uses a separate base; PR #54 is based on main. Build one intentional integration branch and prove each dependency is present.
+**Proof:** One merged/integration commit contains the complete composition graph, schema, adapter and test mappings; source SHA comparison proves no required module came only from another branch.
+
+### F80 — Required-item interaction is considered implemented because InventoryService exists
+**Cause:** Codex sees PR #54 InventoryService atomic transactions and assumes the objective prompt adapter consumes required items.
+**Symptom:** ObjectiveInteractionAdapter explicitly rejects markers containing AfterlifeRequiredItemId with RequiredItemAdapterNotIntegrated; InventoryService is not injected, and objective progress remains a separate call.
+**Control:** Preserve PR #54's fail-closed rejection and anchored/prompt/rate-limit checks, then add an owner-approved transaction coordinator that atomically commits item consumption and ObjectiveService progress under one OperationId/revision/failure policy. Do not add a separate HasItem check followed by unrelated consume/progress calls.
+**Proof:** Required-item interaction succeeds only after a single coordinated transaction; duplicate, concurrent, insufficient-item, objective-failure and disconnect cases leave inventory and objective state consistent.
