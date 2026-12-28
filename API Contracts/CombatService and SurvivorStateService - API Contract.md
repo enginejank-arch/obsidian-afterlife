@@ -201,3 +201,10 @@ Downed/revive inclusion and numeric values remain owner decisions.
 EffectId/ReviveOperationId and canonical payload fingerprints provide idempotency. Same ID/different payload returns Conflict. ParticipantRevision increments once per committed transition. Escaped/Eliminated are terminal; Disconnected is not implicitly terminal without the approved DisconnectPolicy.
 
 MatchService consumes GetOutcomeSnapshot and does not maintain a duplicate ActiveSurvivorCount. See [[../Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]].
+
+
+## Combat event and participant projection follow-on
+
+See [[Match Event and Presentation Delivery - API Contract]] and [[../Research/2026-12-27 Ruined Season Gameplay-to-Presentation Event Contract Deep Research]].
+
+CombatService emits EffectApplied only after the authoritative effect commit, keyed by stable EffectId/EventId and the appropriate aggregate revision. SurvivorStateService emits participant transition facts only after ParticipantRevision commits. Duplicate notifications cannot apply damage or repeat a participant transition. Client-facing projection is audience-filtered; raw health/effect and hidden participant state must not be broadcast indiscriminately. Reconnect restores current participant/combat snapshots, not expired impact cues.
