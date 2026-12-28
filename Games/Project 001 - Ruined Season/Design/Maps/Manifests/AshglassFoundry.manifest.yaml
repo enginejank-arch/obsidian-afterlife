@@ -116,6 +116,51 @@ resourceNodeIds:
   - AF_NODE_MEDICAL_01
   - AF_NODE_ELECTRICAL_01
   - AF_NODE_FUEL_01
+resourceNodeDefinitions:
+  nodes:
+    - nodeId: AF_NODE_WOOD_01
+      itemId: MAT_WOOD
+      regionId: AF_RECEIVING_YARD
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: AF_NODE_SCRAP_01
+      itemId: MAT_SCRAP
+      regionId: AF_RECEIVING_YARD
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: AF_NODE_METAL_01
+      itemId: MAT_METAL
+      regionId: AF_CASTING_FLOOR
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: AF_NODE_CLOTH_01
+      itemId: MAT_CLOTH
+      regionId: AF_BREAK_ROOM_SHELTER
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: AF_NODE_MEDICAL_01
+      itemId: SUPPLY_MEDICAL
+      regionId: AF_BREAK_ROOM_SHELTER
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: AF_NODE_ELECTRICAL_01
+      itemId: MAT_ELECTRICAL
+      regionId: AF_CONTROL_LOFT
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: AF_NODE_FUEL_01
+      itemId: MAT_FUEL
+      regionId: AF_PUMP_COOLING_PLANT
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+
 resources:
   - resourceId: AF_RECEIVING_SALVAGE
     regionId: AF_RECEIVING_YARD
