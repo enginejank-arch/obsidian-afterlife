@@ -121,6 +121,10 @@ Map dimensions, coordinates, lighting/fog settings, spawn count, resource counts
 - ProtectedVolumes identities: HF_SPAWN_PROTECTION_VOLUME, HF_FIRST_OBJECTIVE_PROTECTION_VOLUME.
 - Objective interaction identities: INT_HF_FACILITY_ACCESS, INT_HF_FACILITY_SYSTEM, INT_HF_EXTRACTION_PREP, INT_HF_EXTRACTION_ACTIVATE, INT_HF_RESEARCH_CACHE, INT_HF_SAFE_ROUTE.
 - Extraction marker identity: HF_EXTRACTION_MARKER_01.
+- Resource node identities: HF_NODE_WOOD_01, HF_NODE_SCRAP_01, HF_NODE_METAL_01, HF_NODE_CLOTH_01, HF_NODE_MEDICAL_01, HF_NODE_ELECTRICAL_01, HF_NODE_RESEARCH_01.
+- Shelter zone identities: HF_SHELTER_FOREST_EDGE, HF_SHELTER_CLEARING.
+- Hazard identities: HF_WARDEN_TERRITORY, HF_ROOT_SNARE_FIELD.
+- Threat ability identities: HF_SCENT_TRACE, HF_POUNCE, HF_ROOT_SNARE, HF_ECHO_HOWL, HF_SHADOW_STEP.
 - MapVersion remains TBD and must match MapCatalog; no production version is approved.
 
 The interaction compiler projection is source-authored, but RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset until owner approval. Resource/Crafting/Shelter bindings remain subject to shared catalog reconciliation. The generated ProtectedVolumes are prototype-only and do not implement safe-zone effects. No physical model, collision/traversal, streaming, accessibility, playtest or Studio evidence is claimed. RuntimeReady remains false.
