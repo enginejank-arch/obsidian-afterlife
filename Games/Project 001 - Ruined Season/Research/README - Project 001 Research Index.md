@@ -47,3 +47,5 @@ The root Research corpus remains the canonical evidence source. Move only projec
 - [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]] — current code PR stack, source reconciliation and remaining runtime gates.
 
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Catalog and Manifest Projection Parity Research Delta]] — game YAML/Luau/vault item and manifest parity research.
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]] — static audit of the Studio greybox generator; extraction/shelter placement defects, flat geometry, eleven-spawn ring and prototype-only interaction/protection markers.
