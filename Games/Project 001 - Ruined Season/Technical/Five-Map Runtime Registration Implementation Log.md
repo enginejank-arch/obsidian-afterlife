@@ -402,3 +402,64 @@ All 15 selected source assertions passed:
 GitHub compare confirms PR #16 is 28 commits ahead / 0 behind its PR #10 base head; GitHub reports the draft PR mergeable. PR #14 remains a separate draft runtime branch and is still diverged from the PR #10 and PR #13 lines.
 
 **Important:** These are source/static checks. The generator, semantic validator and regression test have not been executed in Roblox Studio. No generated map has been physically inspected or traversed; no Luau compilation, multiplayer/device test, publish or deployment is claimed.
+
+
+## Agent 3 ownership transfer — production content workstream
+
+**Date:** 2026-12-28  
+**Source repository branch:** `enginejank-arch/Afterlife:agent3/five-map-production-content`  
+**Runtime integration base:** PR #53 head `4859bfeec80ea7dc915451d33913e00634fceddc` (descends from PR #35 head `90940915911d9ef73f5a4f4962f2d5cecd6c2d26`).  
+**Status:** Ownership branch created; initial source-contract reconciliation committed. Physical production environments and Studio execution remain outstanding.
+
+### Inherited PR state
+
+The six inherited PRs were refreshed on GitHub and remain open draft work:
+- #16 greybox authoring workflow — `implementation/five-map-greybox-authoring` at `01930339c25ceb065c74e8f9c4bc3eceb51b83c3`.
+- #21 five-map manifest authoring — `codex/rs-three-map-manifest-authoring` at `92efc7b42a6d92a02b9b9416400ab1e131758505`.
+- #33 manifest identity parity — `codex/rs-map-manifest-identity-parity` at `5e11b06599b690d5a9113f6acf5846fbb7500a69`.
+- #34 manifest compiler — `codex/rs-map-manifest-compiler` at `95582912191cf7ca8bd25ced071fdff4eece3921`.
+- #35 MatchPlace compiler integration — `codex/rs-matchplace-manifest-compiler-integration` at `90940915911d9ef73f5a4f4962f2d5cecd6c2d26`.
+- #53 five-map runtime-readiness enforcement — `codex/rs-enforce-five-map-runtime-readiness` at `4859bfeec80ea7dc915451d33913e00634fceddc`.
+
+PR #16 → #21 → #33 → #34 is a separate authoring/compiler stack. PR #35 and #53 are the runtime integration stack. Do not merge these stacks blindly or overwrite runtime-owned services with the parallel compiler projection.
+
+### Agent 3 branch and source changes
+
+Branch: `agent3/five-map-production-content`, based on PR #53 head `4859bfeec80ea7dc915451d33913e00634fceddc`.
+
+Commits:
+- `145518797f7b71a46c73dbb78abbbf4e869c3ae5` — runtime manifest catalog now enumerates the canonical eleven Survivor spawn IDs for each map:
+  - Hollow Forest: `HF_SURVIVOR_SPAWN_01` … `HF_SURVIVOR_SPAWN_11`
+  - Forgotten Valley: `FV_SURVIVOR_SPAWN_01` … `FV_SURVIVOR_SPAWN_11`
+  - Rookery Fairgrounds: `RF_SURVIVOR_SPAWN_01` … `RF_SURVIVOR_SPAWN_11`
+  - Ashglass Foundry: `AF_SURVIVOR_SPAWN_01` … `AF_SURVIVOR_SPAWN_11`
+  - Cinderline Ridge: `CR_SURVIVOR_SPAWN_01` … `CR_SURVIVOR_SPAWN_11`
+- `9d18156480419657855e4a623bc1962ff8089826` — MapLoader default template folder changed to `ServerStorage/AfterlifeMaps`, matching the authoring contract.
+- `51d764c0fbd070800eedf8bc64a0d25d90b6ce47` — template-contract test now uses the canonical folder and verifies the default rather than passing an override.
+- `39d3b0e53a4ef82e406ddf196996e6085351fbec` — manifest identity test asserts exactly eleven canonical, ordered spawn IDs for all five maps.
+
+### Discrepancies resolved in source; still require runtime verification
+
+1. The runtime catalog previously listed only two provisional Survivor spawn candidates per map, while MapLoader required exactly eleven unique BaseParts and the authoring manifests defined eleven canonical IDs. The runtime catalog now matches the eleven canonical IDs.
+2. MapLoader defaulted to `RuinedSeasonMaps`, while the authoring contract specifies `AfterlifeMaps`. The default and contract test now use `AfterlifeMaps`.
+
+The changes are committed but no Luau/TestEZ or Studio execution has been recorded in this wave. These changes do not make any map RuntimeReady.
+
+### Asset inventory and production boundary
+
+The Afterlife repository tree contains source code and test files but no committed Roblox model packages, meshes, textures, images, or audio binaries. The Obsidian generated-asset-pack records inspected for landmark models, Hollow Forest underground structures, Forgotten Valley emergency infrastructure, floodwater transitions, and hazard/threat effects are written model specifications only. Their own execution boundaries explicitly state that no meshes, textures, Roblox instances, imports, tests, or published assets were created.
+
+The existing Studio generator and visual dressing scripts are greybox/prototype tools, not production environments. They must not be represented as completed maps or copied into ServerStorage as production assets without actual authoring and review.
+
+### Outstanding Agent 3 work
+
+- Reconcile all five current YAML manifests and the shared authoring contract with the active runtime compiler projection without replacing the runtime owner’s services.
+- Update the authoring contract’s stale two-candidate prose to reference the eleven canonical spawn IDs and the single `AfterlifeMaps` folder contract.
+- Build actual production map geometry, region/route volumes, 11 validated spawn markers, correct Monster ThreatSpawn or Disaster ControllerAnchor, objective points, extraction points, resource spawns, shelters, hazard zones, and ability-definition bindings for all five maps.
+- Replace placeholder objective/resource/ability definitions with approved, fully resolved values and cross-reference the existing owner-managed item, recipe, shelter, Threat, disaster, combat, objective, and extraction services.
+- Import or create approved art assets; asset-pack documents are not binary deliverables.
+- Validate solo critical-path completion, deterministic resource fallbacks, opening safety, eleven-Survivor spawn coverage, route preservation, counterplay, accessibility, streaming, and device performance in Roblox Studio.
+- Record Studio evidence and authorized human multiplayer evidence for each map.
+- Keep every map and the MatchPlace five-map gate fail-closed until all production requirements genuinely pass.
+
+**Evidence classification:** Branch created; source changes committed; tests authored/updated; tests not executed; production maps not delivered; Studio evidence none; human playtest evidence none; no map marked RuntimeReady.
