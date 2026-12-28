@@ -26,3 +26,13 @@ The utilities expect the five-map greybox hierarchy and the existing VisualPass_
 - Do not copy output into production templates.
 - All maps remain RuntimeReady=false.
 - A validator pass is not evidence of visual quality, performance, traversal, multiplayer correctness or release readiness.
+
+## Run order (Studio, disposable greybox only)
+
+1. Agent 03: BuildFiveMapGreyboxes.lua.
+2. Agent 03: BuildFiveMapVisualPass.lua.
+3. Agent 06: BuildFiveMapLandmarkPrototype.lua.
+4. Agent 06: BuildFiveThreatPresentationPrototype.lua.
+5. Agent 06: ValidateFiveMapVisualPass.lua.
+
+The first two scripts remain maintained in Agent 03's derived Afterlife branch and are not silently copied into this Agent 06 source increment. Agent 03's canonical-vault synchronization/review is still required before this folder is a self-contained toolchain. The Agent 06 scripts are mirrored exactly between this vault branch and the derived Afterlife branch.
