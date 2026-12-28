@@ -2,7 +2,7 @@
 
 **Project:** 001 — Ruined Season  
 **Scope:** current vault-canonical source snapshot and its matching contracts/design indexes  
-**Review date:** 2026-12-27  
+**Review date:** 2026-12-28  
 **Status:** Static evidence only. This is not an owner-approved specification, test report or release certification.
 
 ## Truth labels
@@ -828,3 +828,33 @@ The worker is composed but must not be treated as operational matchmaking: actua
 
 
 **Cross-branch authority warning:** source PR #32 claims OD-070 party-member Threat eligibility, but OD-070 is absent from the canonical owner-decision register and conflicts with OD-067's Survivor-only premade-party rule. This implementation branch follows canonical OD-067 until the Project Owner records/resolves OD-070. OD-069's prohibition on player role choice is independent and remains binding.
+
+
+## Live GitHub reconciliation — 2026-12-28 (Agent 1)
+
+**Authority and evidence note:** This addendum records the current GitHub implementation review. It does not silently promote any open PR to merged or any authored test to executed evidence. GitHub remains the executable implementation authority; this vault remains the design/decision authority.
+
+### MatchPlace five-map gate update
+
+- Agent 1 opened draft PR [#68 — enforce exact canonical five-map catalog](https://github.com/enginejank-arch/Afterlife/pull/68), stacked on PR #59. PR #68 is open and unmerged.
+- The change adds an explicit canonical MapId set: `AshglassFoundry`, `CinderlineRidge`, `ForgottenValley`, `HollowForest`, and `RookeryFairgrounds`.
+- MatchPlace readiness now reports missing canonical IDs and unexpected/duplicate catalog IDs and blocks when the catalog is not exactly the five-map V1 set.
+- Two regression cases were added to `MatchPlaceReadinessGateTest`; the suite now contains eight authored cases. The existing `test.project.json` mapping was checked and remains registered.
+- Verification level: source review and test registration only. The eight cases have **not** been executed. No Roblox Studio, reserved-server, multiplayer, DataStore, MessagingService, TeleportService or human-playtest verification is claimed.
+
+### Unchanged release blockers
+
+- The MatchPlace bootstrap still requires a complete, source-verified service composition root and ordered startup wiring. PR #68 is a narrow map-catalog gate improvement, not completion of that composition.
+- All five maps remain non-production-ready until Agent 3's physical content, approved version bundles, exact markers, runtime map validation and required external assets are complete.
+- Production PlaceIds remain external configuration and must not be fabricated.
+- Open PRs remain proposals until merged and their integrated checks/evidence are verified. Draft/mergeable status is not production verification.
+
+### Agent 1 next integration sequence
+
+1. Reconcile the PR #59 MatchPlace composition stack against the live main branch and current PR head/base SHAs; do not assume unrelated branches share a common base.
+2. Resolve exact constructor signatures and adapter ownership for MatchService, MatchRuntimeService, RoleService, map loading, results/rewards/return and shutdown.
+3. Construct the MatchPlace graph before starting arrival event producers; wire MatchRuntimeService to RosterCompleted and ProfileLoaded before MatchArrivalService starts.
+4. Keep the map-version bundle, roster revision and transfer identity pinned through arrival and map loading.
+5. Add executable integration tests and record Studio/multiplayer evidence separately.
+
+**Current status:** MatchPlace composition remains **Critical partial**. PR #68 tightens one readiness boundary; it does not close P0-D or authorize G9 human playtesting.
