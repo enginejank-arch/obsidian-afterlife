@@ -19,7 +19,7 @@
 ## Owner decision reconciliation
 
 - OD-001 through OD-068 remain approved; OD-069 remains unapproved.
-- The latest explicit owner instruction clarifies that party/group identity is an atomic queue-admission/continuity unit, not a Threat-role exclusion. The canonical decision-register amendment is draft PR [#107](https://github.com/enginejank-arch/obsidian-afterlife/pull/107) (OD-070). Until merged, the latest explicit owner instruction still governs implementation; update PartyService/allocator/RoleService contracts together.
+- The latest explicit owner instruction clarifies that party/group identity is an atomic queue-admission/continuity unit, not a Threat-role exclusion. The canonical decision-register amendment is draft, mergeable-clean PR [#107](https://github.com/enginejank-arch/obsidian-afterlife/pull/107) (OD-070). Until merged, the latest explicit owner instruction still governs implementation; update PartyService/allocator/RoleService contracts together.
 - OD-070 preserves whole-group admission and the exact one-Threat/1–11 Survivor match composition. If one party member is Threat, other admitted members are Survivors in the same match.
 - The older Obsidian Library notes named "Ruin Season" and dated 26 December are historical context. The current canonical repository identity and latest decision register take precedence. Their knowledge-preservation rule remains applicable: retain original context, provenance, tested status and transferability in Game Development Intelligence.
 - Do not implement OD-069 or infer unapproved queue priorities, product data or numeric balance.
@@ -34,7 +34,7 @@ Critical current findings:
 - Canonical #99 and #102 are dirty, overlap shared map/matchmaking source and use stale bases. #101 is stacked on #99.
 - Canonical #103 is clean against the inspected current main SHA. #104 is clean but stale-base.
 - Derived Afterlife PRs #5–#28 are open drafts. Their declared parent stacks must be preserved; #28 is stacked on #27 and wires centralized shutdown ownership.
-- Harness PR [#106](https://github.com/enginejank-arch/obsidian-afterlife/pull/106) is clean; initial structural CI passed and the expanded workflow is rerunning after inventory/skill additions.
+- Harness PR [#106](https://github.com/enginejank-arch/obsidian-afterlife/pull/106) is clean; latest expanded CI run [52203608917](https://github.com/enginejank-arch/obsidian-afterlife/actions/runs/52203608917) passed patch hygiene, Python syntax compilation and all three structural validators.
 - Decision PR #107 is open; no merge or runtime behavior change has occurred.
 
 ## Verification ledger

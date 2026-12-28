@@ -20,7 +20,7 @@
 | [#103](https://github.com/enginejank-arch/obsidian-afterlife/pull/103) | `feat/ruined-season-gameplay-transactions-foundation` | current main `4708b13` | 6 | Clean | Inventory/resource/crafting/shelter/trusted interaction foundation | Review service contracts and tests; compose only through MatchPlace owner |
 | [#104](https://github.com/enginejank-arch/obsidian-afterlife/pull/104) | `codex/rs-full-launch-catalog-gate` | main at `eb33f53` | 1 | Clean, stale base | Complete V1 launch catalog release gate | Rebase only if needed; preserve designated store-agent ownership |
 | [#106](https://github.com/enginejank-arch/obsidian-afterlife/pull/106) | `codex/ruined-season-project-harness` | current main `4708b13` | 20 | Clean; CI passed | Codex harness, project docs, skills, structural validation | Review/merge independently when ready |
-| [#107](https://github.com/enginejank-arch/obsidian-afterlife/pull/107) | `docs/ruined-season-party-threat-eligibility` | current main `4708b13` | 1 | Open; mergeability/checks not yet established | OD-070 owner clarification | Review/merge decision record before dependent role/party changes |
+| [#107](https://github.com/enginejank-arch/obsidian-afterlife/pull/107) | `docs/ruined-season-party-threat-eligibility` | current main `4708b13` | 1 | Clean; documentation-only, no runtime checks | OD-070 owner clarification | Review/merge decision record before dependent role/party changes |
 
 ### Canonical branch observations
 
