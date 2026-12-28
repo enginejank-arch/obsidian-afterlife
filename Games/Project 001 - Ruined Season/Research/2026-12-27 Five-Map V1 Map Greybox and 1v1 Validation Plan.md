@@ -312,3 +312,12 @@ See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and 
 
 
 PR #21 static audit baseline: 15 of 30 ObjectivePoints are misbound across RookeryFairgrounds, AshglassFoundry and CinderlineRidge; HollowForest and ForgottenValley match their interaction and generator tables. The current validator's existence-only checks allow the defect. All five maps must pass exact tuple validation before Studio authoring is treated as semantically conformant.
+
+
+## RequiredPlayers and optional dependency conformance
+
+- [ ] Every required objective in all five manifests compiles with `RequiredPlayers=1`.
+- [ ] RequiredProgress remains separately unresolved until approved; never use that to leave RequiredPlayers unknown.
+- [ ] RF_RESTORE_PUBLIC_LIGHTS remains dependent on RF_RESTORE_FAIR_POWER in YAML, generated Luau, validator expectations and runtime.
+- [ ] AF_RESTORE_SAFETY_LIGHTS remains dependent on AF_LOCATE_CONTROL_STATION in YAML, generated Luau, validator expectations and runtime.
+- [ ] Optional prerequisites remain enforced even though optional objectives do not gate extraction.
