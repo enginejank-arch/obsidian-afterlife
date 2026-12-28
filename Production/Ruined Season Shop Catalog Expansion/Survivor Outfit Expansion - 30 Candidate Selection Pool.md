@@ -2,7 +2,7 @@
 
 **Document ID:** RS-SHOP-SURV-EXP-001  
 **Date:** 2026-12-27  
-**Status:** Draft concepts for owner selection — none approved for sale  
+**Status:** Owner-selected KEEP for final-shop curation — production and sale approvals remain pending  
 **Parent:** 90-candidate shop catalog expansion  
 **Selection pool:** 30 Survivor outfit candidates (15 original concepts + 15 additions)
 
@@ -12,7 +12,7 @@
 - Prioritize clear silhouette, strong material identity, restrained palettes and recognizable practical clothing.
 - Avoid oversized props, excessive dangling parts, visual noise and accessories that obscure the avatar's outline.
 - No outfit may change hitboxes, collision, movement, stealth, visibility, detection, sound, stamina, damage, objective speed or any other gameplay variable.
-- All names and concepts are provisional. All decisions default to **UNDECIDED** except recorded owner decisions below.
+- All names and concepts remain subject to final design approval. Owner decisions are recorded below; KEEP retains a concept for final-shop curation and does not itself authorize 3D production acceptance or sale.
 - Product IDs, prices, final assets, rights/provenance and acquisition routes remain TBD.
 
 ## Selection legend
@@ -26,38 +26,38 @@
 
 | ID | Candidate | Owner decision |
 |---|---|---|
-| RS-SURV-001 | Reclaimed Field Uniform | REVISE |
-| RS-SURV-002 | Evacuation Crew Jacket | REVISE |
-| RS-SURV-003 | Weatherproof Salvage Kit | REVISE |
-| RS-SURV-004 | Junction Night Shift | REVISE |
-| RS-SURV-005 | Surveyor's Layer | REVISE |
-| RS-SURV-006 | Foundry Shift Gear | REVISE |
-| RS-SURV-007 | Fairground Groundskeeper | REVISE |
-| RS-SURV-008 | Forest Ranger Remnant | REVISE |
-| RS-SURV-009 | Valley Relay Technician | REVISE |
-| RS-SURV-010 | Ridge Firewatch Coat | REVISE |
-| RS-SURV-011 | Floodline Wader Set | REVISE |
-| RS-SURV-012 | Salvage Depot Coveralls | REVISE |
-| RS-SURV-013 | Dispatch Officer's Coat | REVISE |
-| RS-SURV-014 | Cold Front Insulation | REVISE |
-| RS-SURV-015 | Last Watch Outfit | REVISE |
-| RS-SURV-016 | Rainline Courier | REVISE |
-| RS-SURV-017 | County Search Team | REVISE |
-| RS-SURV-018 | Abandoned Camp Outfit | REVISE |
-| RS-SURV-019 | Night-Route Hoodie | REVISE |
-| RS-SURV-020 | Utility Lineworker | REVISE |
-| RS-SURV-021 | Emergency Shelter Volunteer | REVISE |
-| RS-SURV-022 | Quarry Hauler | REVISE |
-| RS-SURV-023 | Backcountry Medic | REVISE |
-| RS-SURV-024 | Signal Hill Operator | REVISE |
-| RS-SURV-025 | Boardwalk Custodian | REVISE |
-| RS-SURV-026 | Ashfall Drifter | REVISE |
-| RS-SURV-027 | River Survey Crew | REVISE |
-| RS-SURV-028 | Timber Crew Flannel | REVISE |
-| RS-SURV-029 | Winter Road Warden | REVISE |
-| RS-SURV-030 | Junction Archive Clerk | REVISE |
+| RS-SURV-001 | Reclaimed Field Uniform | KEEP |
+| RS-SURV-002 | Evacuation Crew Jacket | KEEP |
+| RS-SURV-003 | Weatherproof Salvage Kit | KEEP |
+| RS-SURV-004 | Junction Night Shift | KEEP |
+| RS-SURV-005 | Surveyor's Layer | KEEP |
+| RS-SURV-006 | Foundry Shift Gear | KEEP |
+| RS-SURV-007 | Fairground Groundskeeper | KEEP |
+| RS-SURV-008 | Forest Ranger Remnant | KEEP |
+| RS-SURV-009 | Valley Relay Technician | KEEP |
+| RS-SURV-010 | Ridge Firewatch Coat | KEEP |
+| RS-SURV-011 | Floodline Wader Set | KEEP |
+| RS-SURV-012 | Salvage Depot Coveralls | KEEP |
+| RS-SURV-013 | Dispatch Officer's Coat | KEEP |
+| RS-SURV-014 | Cold Front Insulation | KEEP |
+| RS-SURV-015 | Last Watch Outfit | KEEP |
+| RS-SURV-016 | Rainline Courier | KEEP |
+| RS-SURV-017 | County Search Team | KEEP |
+| RS-SURV-018 | Abandoned Camp Outfit | KEEP |
+| RS-SURV-019 | Night-Route Hoodie | KEEP |
+| RS-SURV-020 | Utility Lineworker | KEEP |
+| RS-SURV-021 | Emergency Shelter Volunteer | KEEP |
+| RS-SURV-022 | Quarry Hauler | KEEP |
+| RS-SURV-023 | Backcountry Medic | KEEP |
+| RS-SURV-024 | Signal Hill Operator | KEEP |
+| RS-SURV-025 | Boardwalk Custodian | KEEP |
+| RS-SURV-026 | Ashfall Drifter | KEEP |
+| RS-SURV-027 | River Survey Crew | KEEP |
+| RS-SURV-028 | Timber Crew Flannel | KEEP |
+| RS-SURV-029 | Winter Road Warden | KEEP |
+| RS-SURV-030 | Junction Archive Clerk | KEEP |
 
-**Interpretation:** These thirty concepts are not rejected. The owner wants their designs reworked before deciding whether to keep them in the final assortment. Revised visual directions and names must be presented for another decision.
+**Owner decision (2026-12-27):** The owner selected KEEP for all 30 Survivor outfit candidates (RS-SURV-001 through RS-SURV-030). All 30 are retained for final-shop curation. This is not approval of final models, production acceptance, SKUs, prices, Product IDs, acquisition routes or sale.
 
 
 
@@ -71,41 +71,41 @@
 
 | ID | Candidate | Visual direction | Decision |
 |---|---|---|---|
-| RS-SURV-001 | Reclaimed Field Uniform | Weathered field layers, repaired seams and practical utility details. | REVISE |
-| RS-SURV-002 | Evacuation Crew Jacket | Emergency-response jacket with restrained reflective details. | REVISE |
-| RS-SURV-003 | Weatherproof Salvage Kit | Rain-ready outerwear and scavenged field equipment styling. | REVISE |
-| RS-SURV-004 | Junction Night Shift | Dark workwear with muted teal identification accents. | REVISE |
-| RS-SURV-005 | Surveyor's Layer | Field coat, map-pocket details and worn survey accessories. | REVISE |
-| RS-SURV-006 | Foundry Shift Gear | Heat-marked industrial workwear; no protective gameplay benefit. | REVISE |
-| RS-SURV-007 | Fairground Groundskeeper | Practical maintenance clothing with faded fairground insignia. | REVISE |
-| RS-SURV-008 | Forest Ranger Remnant | Weathered outdoor layers with subdued forest-green fabric. | REVISE |
-| RS-SURV-009 | Valley Relay Technician | Utility jacket and radio-technician visual language; no communication advantage. | REVISE |
-| RS-SURV-010 | Ridge Firewatch Coat | Soot-marked field coat with restrained ember-orange details. | REVISE |
-| RS-SURV-011 | Floodline Wader Set | Rolled waterproof layers and visual waterline wear; no movement benefit. | REVISE |
-| RS-SURV-012 | Salvage Depot Coveralls | Patched mechanic coveralls with tool-loop detailing. | REVISE |
-| RS-SURV-013 | Dispatch Officer's Coat | Long practical coat with archive tags and subdued dispatch markings. | REVISE |
-| RS-SURV-014 | Cold Front Insulation | Layered cold-weather clothing with storm-grey fabric. | REVISE |
-| RS-SURV-015 | Last Watch Outfit | Minimal dark survival clothing with a distinctive repaired shoulder panel. | REVISE |
+| RS-SURV-001 | Reclaimed Field Uniform | Weathered field layers, repaired seams and practical utility details. | KEEP |
+| RS-SURV-002 | Evacuation Crew Jacket | Emergency-response jacket with restrained reflective details. | KEEP |
+| RS-SURV-003 | Weatherproof Salvage Kit | Rain-ready outerwear and scavenged field equipment styling. | KEEP |
+| RS-SURV-004 | Junction Night Shift | Dark workwear with muted teal identification accents. | KEEP |
+| RS-SURV-005 | Surveyor's Layer | Field coat, map-pocket details and worn survey accessories. | KEEP |
+| RS-SURV-006 | Foundry Shift Gear | Heat-marked industrial workwear; no protective gameplay benefit. | KEEP |
+| RS-SURV-007 | Fairground Groundskeeper | Practical maintenance clothing with faded fairground insignia. | KEEP |
+| RS-SURV-008 | Forest Ranger Remnant | Weathered outdoor layers with subdued forest-green fabric. | KEEP |
+| RS-SURV-009 | Valley Relay Technician | Utility jacket and radio-technician visual language; no communication advantage. | KEEP |
+| RS-SURV-010 | Ridge Firewatch Coat | Soot-marked field coat with restrained ember-orange details. | KEEP |
+| RS-SURV-011 | Floodline Wader Set | Rolled waterproof layers and visual waterline wear; no movement benefit. | KEEP |
+| RS-SURV-012 | Salvage Depot Coveralls | Patched mechanic coveralls with tool-loop detailing. | KEEP |
+| RS-SURV-013 | Dispatch Officer's Coat | Long practical coat with archive tags and subdued dispatch markings. | KEEP |
+| RS-SURV-014 | Cold Front Insulation | Layered cold-weather clothing with storm-grey fabric. | KEEP |
+| RS-SURV-015 | Last Watch Outfit | Minimal dark survival clothing with a distinctive repaired shoulder panel. | KEEP |
 
 ## 15 additional candidates
 
 | ID | Candidate | Visual direction | Decision |
 |---|---|---|---|
-| RS-SURV-016 | Rainline Courier | Short waterproof shell, cross-body satchel styling and dark slate palette. | REVISE |
-| RS-SURV-017 | County Search Team | Practical search-team layers, muted orange identifiers and reinforced knees. | REVISE |
-| RS-SURV-018 | Abandoned Camp Outfit | Faded flannel, worn undershirt and patched outdoor trousers. | REVISE |
-| RS-SURV-019 | Night-Route Hoodie | Heavy charcoal hoodie, layered shirt and understated reflective piping. | REVISE |
-| RS-SURV-020 | Utility Lineworker | Work jacket, simple belt detailing and insulated-glove styling; no electrical resistance. | REVISE |
-| RS-SURV-021 | Emergency Shelter Volunteer | Plain layered clothing, rolled sleeves and a small fabric volunteer patch. | REVISE |
-| RS-SURV-022 | Quarry Hauler | Dust-coated workwear, canvas apron panel and sturdy boot styling. | REVISE |
-| RS-SURV-023 | Backcountry Medic | Field jacket, compact medical-pouch styling and subdued red accents; no healing bonus. | REVISE |
-| RS-SURV-024 | Signal Hill Operator | Weatherproof vest over a long-sleeve base layer, antenna-map motif kept on fabric. | REVISE |
-| RS-SURV-025 | Boardwalk Custodian | Faded maintenance shirt, work trousers and old fairground staff badge. | REVISE |
-| RS-SURV-026 | Ashfall Drifter | Dust-grey layered coat, scarf-like collar and ash-weathered fabric. | REVISE |
-| RS-SURV-027 | River Survey Crew | Waterproof bib-overall styling, rolled cuffs and muted river-blue accents. | REVISE |
-| RS-SURV-028 | Timber Crew Flannel | Heavy checked overshirt, worn denim and practical work gloves. | REVISE |
-| RS-SURV-029 | Winter Road Warden | Insulated parka, knit-cap styling and frost-worn neutral fabrics. | REVISE |
-| RS-SURV-030 | Junction Archive Clerk | Soft cardigan under a utility vest, document-pocket details and faded ID lanyard. | REVISE |
+| RS-SURV-016 | Rainline Courier | Short waterproof shell, cross-body satchel styling and dark slate palette. | KEEP |
+| RS-SURV-017 | County Search Team | Practical search-team layers, muted orange identifiers and reinforced knees. | KEEP |
+| RS-SURV-018 | Abandoned Camp Outfit | Faded flannel, worn undershirt and patched outdoor trousers. | KEEP |
+| RS-SURV-019 | Night-Route Hoodie | Heavy charcoal hoodie, layered shirt and understated reflective piping. | KEEP |
+| RS-SURV-020 | Utility Lineworker | Work jacket, simple belt detailing and insulated-glove styling; no electrical resistance. | KEEP |
+| RS-SURV-021 | Emergency Shelter Volunteer | Plain layered clothing, rolled sleeves and a small fabric volunteer patch. | KEEP |
+| RS-SURV-022 | Quarry Hauler | Dust-coated workwear, canvas apron panel and sturdy boot styling. | KEEP |
+| RS-SURV-023 | Backcountry Medic | Field jacket, compact medical-pouch styling and subdued red accents; no healing bonus. | KEEP |
+| RS-SURV-024 | Signal Hill Operator | Weatherproof vest over a long-sleeve base layer, antenna-map motif kept on fabric. | KEEP |
+| RS-SURV-025 | Boardwalk Custodian | Faded maintenance shirt, work trousers and old fairground staff badge. | KEEP |
+| RS-SURV-026 | Ashfall Drifter | Dust-grey layered coat, scarf-like collar and ash-weathered fabric. | KEEP |
+| RS-SURV-027 | River Survey Crew | Waterproof bib-overall styling, rolled cuffs and muted river-blue accents. | KEEP |
+| RS-SURV-028 | Timber Crew Flannel | Heavy checked overshirt, worn denim and practical work gloves. | KEEP |
+| RS-SURV-029 | Winter Road Warden | Insulated parka, knit-cap styling and frost-worn neutral fabrics. | KEEP |
+| RS-SURV-030 | Junction Archive Clerk | Soft cardigan under a utility vest, document-pocket details and faded ID lanyard. | KEEP |
 
 ## Current review progress
 
@@ -114,7 +114,7 @@
 
 ## Production gates before any item can become a SKU
 
-- [ ] Owner selects KEEP or requests REVISE.
+- [x] Owner selected KEEP for all 30 concepts for final-shop curation.
 - [ ] Final outfit design and naming approved.
 - [ ] Outfit built and previewed on the actual survivor rig(s).
 - [ ] Fit, clipping, animation deformation and accessory attachment tested.
