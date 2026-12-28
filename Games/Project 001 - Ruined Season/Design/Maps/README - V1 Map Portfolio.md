@@ -209,3 +209,6 @@ MapLoader now requires the HazardZones folder to contain exactly one region fold
 
 
 Static source comparison on 2026-12-28 confirms that BuildFiveMapGreyboxes.lua region tuples exactly match MapManifestCatalog.Regions for all five maps (7, 7, 8, 8 and 8 regions). MapLoader now validates the same region set against HazardZones folders and RegionVolume parts. This does not replace Studio inspection of the actual generated bounds.
+
+
+MapLoader also validates the exact per-map ThreatAbilities identity set against the server-only ThreatAbilityDefinitions Configurations (Name=AbilityId). This closes the map identity boundary for Agent 2, but does not provide AllowedRegionIds, target eligibility, effect assets or numeric ability tuning.
