@@ -30,6 +30,7 @@ The highest remaining world-system blockers are:
 - MapLoader validates that HazardZones contains the exact manifest Regions set, with one anchored positive-size RegionVolume per region folder.
 - MapLoader validates the exact ThreatAbilities set against one Configuration child per AbilityId in the server-only ThreatAbilityDefinitions folder.
 - Static source parity confirms the generator's region tuple lists exactly match MapManifestCatalog for all five maps (7, 7, 8, 8 and 8 regions respectively).
+- Static source parity also confirms exact ResourceNodeIds, ThreatAbilities, ProtectedVolumes, Threat/controller start IDs, extraction marker IDs, and all 30 objective InteractionId/ObjectiveId/RegionId tuples between MapManifestCatalog and BuildFiveMapGreyboxes.lua.
 - MapManifestCompiler emits a frozen objective Interactions dictionary and supports Objective, Resource, Craft/CraftBegin/CraftCommit, ShelterPlace/ShelterCommit/ShelterRepair intent schemas. Only objective interactions are currently authored in the five maps.
 - RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset. Production compilation rejects missing tuning.
 - ResourceNodeIds are now explicit in MapManifestCatalog and compiled manifests. Greybox ResourceSpawns carry NodeInstanceId equal to ManifestNodeId, tagged CanonicalDesignIdentityOnly. ResourceId and Quantity remain absent.
