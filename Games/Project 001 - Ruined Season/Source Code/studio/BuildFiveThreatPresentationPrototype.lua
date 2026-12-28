@@ -87,7 +87,7 @@ local function environmentalStudy(parent:Instance,center:Vector3,kind:string)
   part(model,"FlameMassC",center+Vector3.new(9,7,-1),Vector3.new(5,12,4),palette.ember)
   part(model,"SmokeLayerA",center+Vector3.new(-6,21,-2),Vector3.new(20,8,12),palette.smoke,Enum.Material.SmoothPlastic,nil,0.35)
   part(model,"SmokeLayerB",center+Vector3.new(10,27,-5),Vector3.new(24,7,14),palette.dark,Enum.Material.SmoothPlastic,nil,0.42)
-  part(model,"WindVectorBand",center+Vector3.new(7,15,8),Vector3.new(32,1,3),palette.ash or palette.mid,Enum.Material.SmoothPlastic,Vector3.new(0,0,-10),0.18)
+  part(model,"WindVectorBand",center+Vector3.new(7,15,8),Vector3.new(32,1,3),palette.mid,Enum.Material.SmoothPlastic,Vector3.new(0,0,-10),0.18)
  end
 end
 local CONFIG={
