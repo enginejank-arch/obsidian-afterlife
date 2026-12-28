@@ -496,3 +496,17 @@ The effect asset registry is not enough by itself. See [[Development Intelligenc
 The inspected Tempest/Wildfire effect handlers currently mutate ParticleEmitter/light/surface properties and a wildfire region spread ledger. They do not implement all implied gameplay consequences such as wind force, flood flow, Survivor heat/burn exposure, smoke visibility effects, structure damage or ember collision. Each ability therefore needs a separate approved GameplayConsequenceContract. Do not infer these from telegraph/counterplay prose.
 
 A concrete ownership gap exists for Cinderline firebreaks: DisasterControllerService and WildfireSpreadService read `FirebreakActive`, but no writer appears in the inspected runtime/map modules. The current objective adapter only increments objective progress. Add a server-owned firebreak/buildable transaction service that creates the state consumed by both ignition validation and spread. It must reserve/consume resources atomically and support rollback/cleanup. A completed objective must not be treated as proof that a firebreak exists.
+
+
+## 18. Cinderline fireline objective/catalog split
+
+See [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]].
+
+The Cinderline design dossier and catalogs describe three related but distinct systems:
+- Required `CR_ESTABLISH_FIREBREAK` objective: dossier says cleared ground/water/approved tools; YAML requires Wood + RepairKit with a Quarry fallback; generator places its prototype interaction in CR_NORTH_FIREBREAK.
+- Candidate `BUILDABLE_FIREBREAK_BARRIER`: SharedCatalog status proposed, with proposed `ITEM_FIREBREAK_BARRIER_KIT` and `RECIPE_FIREBREAK_BARRIER_KIT`; the required objective does not require this kit.
+- Proposed `ITEM_WATER_CANISTER` and `ITEM_FIRE_SUPPRESSION_KIT`: neither is listed in current Cinderline resource output nodes, despite the dossier's deterministic water/suppression source/refill intent.
+
+Do not combine these into one `FirebreakActive` toggle. The compiler schema must model FirebreakClearance, FirebreakBarrier and WaterSuppression as distinct domain operations/states until an explicit owner decision says otherwise. One authoritative FirebreakRegionState should define the cleared line/regions that block wildfire spread; an optional barrier has a separate placement transaction; water suppression has a distinct acquisition/refill and active-effect transaction. Both ignition validation and neighbor propagation must query the same state owner.
+
+The compiler must also validate acquisition closure for every resource used as required objective cost or necessary counterplay. A valid ItemId in SharedCatalog is not enough: a map must have at least one deterministic acquisition/refill path, including fallback, or explicitly document that it is supplied by a world interaction/service rather than inventory.
