@@ -288,3 +288,16 @@ See [[../API Contracts/MatchResultsRepository - API Contract]], [[../API Contrac
 ## OD policy crosswalk — approved result/reward/return baseline — 27 December 2026
 
 OD-013–OD-017 approve a single MatchResultsRepository aggregate owning immutable Result + RewardPlan + GrantDeliveryLedger + ReturnLedger; initial transfer records remain separate; return begins once durable result/plan/return obligations exist, independent of reward Applied status; and return transport is separate with per-player progress, original valid/authorized lobby preference and explicit fallback only. Do not silently route private parties to public lobbies or merge parties. Exact API tuples and unresolved fallback/retry parameters remain to be reconciled.
+
+
+## Source implementation addendum — 28 December 2026
+
+A partial orchestration implementation now exists in project source branch `codex/rs-results-reward-integration`, commit `222ffc08d7b62d95f4261060444c96dad5b7388a`, draft stacked PR [#19](https://github.com/enginejank-arch/Afterlife/pull/19).
+
+MatchResultsService requires injected BuildCandidate, ValidateCandidate, RewardPolicy.BuildRewardPlan and OperationIdFactory dependencies. MatchService now enters Results only after MatchResultsRepository confirms Finalized/AlreadyFinalized for the immutable Result + complete RewardPlan. Pending/Unavailable persistence outcomes use an injected retry scheduler; Invalid/Conflict outcomes remain blocked rather than being blindly retried.
+
+ReturnToHubCoordinator creates the per-player ReturnLedger through MatchResultsRepository, requires a versioned injected DestinationPolicy and injected transfer backend, and only completes a participant after a verified destination-arrival handoff is persisted. MatchService enters Returning after durable obligations exist and does not close/clean up until every result participant's return is Completed.
+
+This is not a complete production return flow. ReturnTransferBackend and ReturnArrivalService source implementations and their source/destination event wiring are absent. The coordinator intentionally does not call TeleportService. Original-lobby/private-party continuity, public fallback, partial-return, retry/grace and retention remain explicit owner gates; no default destination, silent public fallback or party merge is implemented. MatchPlaceBootstrap remains uncomposed and startup remains blocked by missing dependencies and zero runtime-ready maps.
+
+Fourteen deterministic service-double tests are authored/registered but not executed. No live Roblox or DataStore verification is claimed.
