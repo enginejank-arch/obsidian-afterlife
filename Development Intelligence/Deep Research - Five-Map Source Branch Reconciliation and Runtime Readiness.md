@@ -300,3 +300,8 @@ See [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage 
 All five YAML map manifests currently omit EffectDefinitionId, AllowedRegionIds, CooldownSeconds, WarningSeconds, ActiveSeconds and the effect handler's required target hierarchy. They specify presentation intent (telegraph/counterplay/hardLimit) but do not yet satisfy the controller service input schema.
 
 Cinderline has an additional deterministic initialization blocker: WildfireSpreadService requires FuelLoad, SpreadDelaySeconds and ConnectedRegions on every HazardZones child. The current greybox generator emits only RegionId/PrototypeOnly for those containers. MatchService invokes WildfireSpreadService.Initialize during Cinderline match initialization; generated hazard-zone folders without the required attributes fail with InvalidWildfireRegion. A separate versioned WildfireRegionSet is required; do not infer its adjacency from normal traversal routes.
+
+
+## PR #21 manifest authoring branch — review boundary
+
+PR #21 (`codex/rs-three-map-manifest-authoring` over `implementation/five-map-greybox-authoring`) remains open/draft/unmerged. See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]]. It introduces a new manifest/catalog schema, but 15 of 30 ObjectivePoints are misbound across Rookery, Ashglass and Cinderline; its validator checks existence rather than exact tuple equality. It also includes a proposed, not implemented, Disaster Controller Strategic Command Deck. Do not treat this PR as an integrated source of truth or copy its manifests without migration and conformance fixes.
