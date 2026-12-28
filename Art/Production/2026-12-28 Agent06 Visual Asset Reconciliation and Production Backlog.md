@@ -1,0 +1,281 @@
+# Ruin Season — Agent 06 Visual Asset Reconciliation and Production Backlog
+
+**Date:** 2026-12-28  
+**Workstream:** Agent 06 — Art Direction and Visual Development  
+**Status:** Active production reconciliation; proposals and evidence separated  
+**Source of truth:** Obsidian vault for approved art direction and asset decisions; game repository for implementation and integration  
+**Branch:** `agent06/visual-asset-reconciliation-2026-12-28`
+
+## 1. Executive result
+
+The project has a strong written visual foundation but does not yet have a verified production asset set integrated into the Roblox game. The current governing art authority is the Ruin Season Art Direction Bible v1.0 (OD-061). The five-map/two-pillar scope is owner-approved under OD-063; the detailed map content, character appearances, asset briefs and many production values retain their own approval gates.
+
+This work package establishes a cross-referenced asset reconciliation and a practical first production queue. It does not promote briefs to assets, assign fabricated Roblox IDs, claim Studio validation, or override gameplay/runtime authority.
+
+## 2. Evidence reviewed
+
+### Vault
+- `Art/Ruined Season Art Direction Bible.md` — governing art direction, OD-061.
+- `Art/Ruined Season Material Palette and Damage-State Mapping.md` — Ruin Season material mapping, under OD-062.
+- `Art/README - Art and Models.md` — art authority, filing taxonomy and metadata rules.
+- `Art/Ruined Season 3D Model Asset Catalog and Build Specifications.md` — proposed model families and acceptance criteria.
+- `Art/Threat Bibles/README - Ruined Season Threat Art Bible Index.md` — five threat identity index.
+- `Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio.md` — five-map scope and shared map package contract.
+- `Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard.md` — animation lifecycle and naming contract.
+- `Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation.md` — cross-modal production constraints.
+- `Products/Ruined Season Product Authority and Asset Lifecycle Map.md` — canonical asset lifecycle.
+- `Products/Generated Asset Packs/README - Generated Asset Packs.md` — written pack inventory and animation concept-source index.
+- `Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix.md` — implementation and release gaps.
+
+### Game repository and parallel branches
+- `main/README.md` — current source and execution boundary.
+- `main/src/server/Services/MapLoader.lua` — runtime map loading contract.
+- `agent3/five-map-production-content` — newer map/content workstream; MapLoader revision includes catalog/compiler and strict template validation.
+- `codex/agent4-client-experience-completion-2026-12-28` — newer client experience workstream; README lists match client state/controller additions.
+- `agent02/canon-reconstruction-od001-072-2026-12-28` — active canon reconstruction workstream.
+
+The workstreams are parallel branches. Their existence does not mean their changes have been merged to main or verified in Roblox Studio.
+
+## 3. Governing visual rules
+
+1. Cinematic stylized survival horror; no generic simulator, neon cyberpunk or arcade treatment.
+2. Silhouette and value hierarchy before material micro-detail.
+3. Grounded damaged infrastructure, deliberate environmental storytelling and restrained weathering.
+4. Practical atmospheric lighting; bloom and particles remain subordinate to gameplay.
+5. Map identity must be readable from landmark shapes, architecture and material language, not only hue.
+6. Monster threats are embodied physical hunters; Tempest and Wildfire remain environmental controllers.
+7. Gameplay-critical geometry, markers, telegraphs and interaction affordances are separate from decorative meshes.
+8. Critical cues remain understandable with audio disabled, reduced effects, grayscale/color-vision variation and mobile framing.
+9. Cosmetic changes cannot alter apparent reach, hitboxes, attack timing, visibility, role recognition or counterplay.
+10. Exact PBR, texture, LOD, dimensions and performance values remain TBD until evidence and responsible approvals exist.
+
+## 4. Asset lifecycle and status vocabulary
+
+Use the canonical lifecycle:
+
+**Idea → Research → Candidate → Specification → Prototype → Owner-approved → Integrated → Verified → Released**
+
+For the operational register below, use these evidence labels:
+
+- **SPECIFIED** — a written brief or contract exists.
+- **SOURCE-CONCEPT** — an editable concept source exists (for example, SVG); not a Roblox asset.
+- **BINARY-UNVERIFIED** — a binary may exist elsewhere, but no authoritative source/provenance record was found.
+- **NOT-FOUND-IN-REVIEWED-SOURCE** — not present in the inspected repository scope.
+- **INTEGRATED-UNVERIFIED** — source references suggest integration, but no Studio/runtime evidence was reviewed.
+- **VERIFIED** — only when a recorded, reproducible verification artifact exists.
+- **RETIRED/SUPERSEDED** — preserve history; do not silently reuse IDs.
+
+Do not collapse these states into a single “done” checkbox.
+
+## 5. Asset register — current evidence
+
+No Roblox asset IDs are assigned by this reconciliation. Existing proposed model IDs in the catalog remain design identifiers, not Roblox IDs.
+
+| Family / scope | Existing evidence | Game-repository evidence | Reconciliation status | Next action |
+|---|---|---|---|---|
+| Global visual identity | Approved Art Direction Bible v1.0 | No complete in-game visual implementation demonstrated | SPECIFIED | Convert approved rules into reviewable asset briefs |
+| Shared material library | Shared surface/damage standards and Ruin Season mapping | No material instances or Roblox material package verified | SPECIFIED | Create controlled material source sheet and swatches |
+| Five map identities | V1 portfolio and map-specific briefs | Map runtime content remains in parallel Agent 03 work; main source lacks verified authored maps | SPECIFIED | Reconcile all map packages against MapLoader and manifests |
+| Hollow Forest | Forest/outpost, canopy, research and Warden briefs | No verified production map model in main | SPECIFIED | Landmark blockout source and foliage family |
+| Rookery Fairgrounds | Fairground identity in V1 scope | No verified production map model in main | SPECIFIED | Dedicated architecture/ride/canvas concept kit |
+| Ashglass Foundry | Foundry identity in V1 scope | No verified production map model in main | SPECIFIED | Furnace, gantry, duct and industrial landmark concept kit |
+| Forgotten Valley | Flooded settlement, civic infrastructure and evacuation direction | No verified production map model in main | SPECIFIED | Reconcile with existing map manifest and flood-state visuals |
+| Cinderline Ridge | Fire-affected ridgeline and evacuation direction | No verified production map model in main | SPECIFIED | Dedicated terrain, firebreak and evacuation landmark kit |
+| Warden | Threat art bible and model brief | No verified production rig/model in main | SPECIFIED | Silhouette sheet, base rig brief and telegraph pose sheet |
+| Bellman | Threat art bible | No verified production rig/model in main | SPECIFIED | Fairground-separation silhouette and pose sheet |
+| Breaker | Threat art bible | No verified production rig/model in main | SPECIFIED | Weight/stance silhouette and committed-attack pose sheet |
+| Tempest | Environmental threat bible | No verified production effect package in main | SPECIFIED | Forecast, wind, rain, flood and recovery cue family |
+| Wildfire | Environmental threat bible | No verified production effect package in main | SPECIFIED | Ignition, spread, smoke, containment and recovery cue family |
+| Survivor identity | Character/visual briefs | No complete client character presentation verified | SPECIFIED | Establish role-neutral silhouette and equipment rules |
+| Animation | Wave 1 matrix, registry, timing and interruption references | Agent 04 branch lists client match state/controller; no production clip IDs verified | SPECIFIED | Crosswalk semantic animation keys to actual rig/state contracts |
+| UI and HUD | UI design system and client architecture docs | Agent 04 branch includes client state/controller; main baseline lacks production client | SPECIFIED / PARALLEL IMPLEMENTATION | Bind visual tokens to Agent 04 component contracts |
+| Critical VFX | Cross-modal cue and hazard specifications | No complete verified VFX asset library | SPECIFIED | Author telegraph shape/state library before decorative effects |
+| Audio-linked visual equivalents | Cross-modal cue requirements | Agent 07 owns audio implementation | SPECIFIED | Establish shared semantic cue IDs and caption/HUD mapping |
+| Generated asset packs | 56 pack documents indexed; prompts and briefs | No binary pack outputs proven by the pack index | SPECIFIED | Reconcile individual pack IDs to files and provenance |
+| Animation SVG studies | 38 linked SVG concept-source studies recorded in lifecycle index | Editable concept sources, not Roblox rig animations | SOURCE-CONCEPT | Validate each file, provenance and conversion needs |
+| Roblox meshes/textures | No general verified inventory record found in reviewed scope | No authored map models in current main readiness evidence | NOT-FOUND-IN-REVIEWED-SOURCE | Binary/tree inventory and Studio source handoff |
+| Uploaded Roblox assets | No confirmed IDs in reviewed records | No verified asset IDs | NOT-FOUND-IN-REVIEWED-SOURCE | Only record after real upload and ownership verification |
+
+### Evidence caution
+
+The Generated Asset Packs index currently describes 56 pack documents, while an older product lifecycle passage records 54. The index is the newer inventory reference in the reviewed context; reconcile the count against the actual recursive tree before treating either count as a final file-level audit. The 38 SVG figure is an existing index assertion and must be rechecked against the current branch tree before file-by-file promotion.
+
+## 6. Map visual production matrix
+
+### The Hollow Forest — The Warden
+- **Primary read:** damp woodland layered around abandoned research infrastructure.
+- **Landmark family:** research outpost, relay antenna, stone ring, facility access, extraction preparation equipment.
+- **Material language:** damp timber, dark soil, wet stone, stained concrete, oxidized hardware and restrained research-infrastructure paint.
+- **Lighting:** broken canopy shafts, low-contrast ambient forest fill, controlled practical facility light.
+- **Risk:** foliage density and darkness can hide threat silhouettes and routes.
+- **Required variants:** dry/wet surface presentation, facility power states only where defined by approved gameplay, low-effects fog fallback.
+
+### Rookery Fairgrounds — The Bellman
+- **Primary read:** abandoned midway with rides, canvas, faded signage and weathered structures.
+- **Landmark family:** central ride silhouette, ticket/canopy structures, midway gate, service sheds, stage/performance shell.
+- **Material language:** faded painted metal, weathered canvas, damp timber, cracked paving and restrained carnival color remnants.
+- **Lighting:** practical ride/service lights only where the design calls for them; no neon arcade palette.
+- **Risk:** Bellman silhouette can merge with ride supports, hanging decoration and signage.
+- **Required variants:** intact/damaged dressing states that do not imply new traversal or hazard semantics.
+
+### Ashglass Foundry — The Breaker
+- **Primary read:** industrial foundry with furnace systems, weathered metal and heavy architecture.
+- **Landmark family:** furnace stack, casting hall, gantry, loading bay, cooling/slag route markers.
+- **Material language:** soot-darkened steel, oxidized metal, stained concrete, refractory brick, glass and limited hot emissive accents.
+- **Lighting:** furnace/practical pools with controlled exposure; preserve readable dark-to-light transitions.
+- **Risk:** excessive sparks, smoke and glowing surfaces can obscure attack tells and collision edges.
+- **Required variants:** cold/hot visual states only when mapped to authoritative environmental state.
+
+### Forgotten Valley — The Tempest
+- **Primary read:** flooded settlement with civic infrastructure, storm and evacuation systems.
+- **Landmark family:** water tower, flood gate, ranger station, broken bridge, signal mast, civic/commercial frontage.
+- **Material language:** flood-stained timber, oxidized steel, faded municipal paint, wet concrete and sediment marks.
+- **Lighting:** overcast storm fill, emergency practicals and readable sheltered interiors.
+- **Risk:** reflective water, rain and fog can flatten route depth or hide flood boundaries.
+- **Required variants:** dry/wet, rising/flooded, powered/unpowered only where tied to approved map state.
+
+### Cinderline Ridge — The Wildfire
+- **Primary read:** fire-affected ridgeline with evacuation infrastructure, smoke and containment routes.
+- **Landmark family:** ridge road, evacuation sign/assembly point, firebreak, lookout, utility corridor and safe-route beacon.
+- **Material language:** scorched timber, ash-coated soil, weathered concrete, galvanized emergency infrastructure and smoke-softened vegetation.
+- **Lighting:** restrained ember sources, warm firelight against cool ambient smoke; avoid full-screen orange wash.
+- **Risk:** smoke opacity and flame brightness can conceal routes and overstate safe/unsafe boundaries.
+- **Required variants:** unignited, warning, active spread, contained and recovery visuals only when each state is contract-backed.
+
+## 7. Threat presentation matrix
+
+| Threat | Required silhouette | Animation/VFX language | Prohibited implication |
+|---|---|---|---|
+| Warden | Tall, narrow, controlled asymmetry | deliberate tracking, restrained anticipation, directional attack tell, readable recovery | supernatural teleportation or unapproved reach |
+| Bellman | Distinct from ride/sign/canvas silhouettes | staged, rhythmic, misdirection-readable movement; clear attack commitment | decorative bell/ride motion mistaken for attack |
+| Breaker | Heavy, broad, top-weighted | planted locomotion, weight transfer, committed wind-up, recovery | instant acceleration or reach not in mechanics |
+| Tempest | Environmental system, not humanoid body | forecast fields, wind vectors, water pressure, storm/flood transition | monster body/avatar or unavoidable global damage |
+| Wildfire | Environmental system, not humanoid body | ignition fronts, smoke columns, wind/fuel cues, containment feedback | monster body/avatar or visually safe active fire |
+
+All animation markers are presentation-only. Server-authoritative state controls gameplay success, hit windows, damage, objectives, extraction and shelter placement.
+
+## 8. Cross-modal critical cue standard
+
+For every critical event, the owning gameplay contract must supply the authoritative event/state and timing. Agent 06 owns visual shape, value, motion and placement; Agent 07 owns sound/caption handoff; Agent 04 owns client/runtime presentation; Agent 05 owns gameplay meaning and fairness.
+
+Minimum fields per cue:
+- stable semantic cue key;
+- source service/event and revision;
+- map/role applicability;
+- warning onset, active state, recovery/expiry and cleanup;
+- visual shape, direction, region and intensity;
+- audio cue and caption key;
+- HUD/interaction equivalent;
+- reduced-effects and audio-off fallback;
+- color-independent state distinction;
+- mobile framing and performance fallback;
+- review evidence and owner approval.
+
+No visual cue may independently create damage, objective progress, hazard state or safe-state transitions.
+
+## 9. First production wave
+
+### Wave A — build the visual grammar
+1. Shared grayscale/value and silhouette test sheet.
+2. Shared map landmark scale/shape sheet.
+3. Threat telegraph shape grammar: warning, active, recovery, cancelled/expired.
+4. Shared interaction/marker icon and affordance grammar.
+5. Shared material/damage-state swatch atlas tied to the approved mapping.
+6. UI visual tokens and state examples aligned with Agent 04's component architecture.
+
+### Wave B — map identity prototypes
+1. Hollow Forest outpost and canopy cluster.
+2. Rookery Fairgrounds central ride silhouette and midway gate.
+3. Ashglass Foundry furnace stack and casting hall.
+4. Forgotten Valley water tower and flood gate.
+5. Cinderline Ridge lookout and evacuation corridor landmark.
+
+### Wave C — character/environment presentation
+1. Warden base silhouette and attack/recovery pose sheet.
+2. Bellman silhouette separation sheet.
+3. Breaker weight/stance sheet.
+4. Tempest forecast/wind/flood cue board.
+5. Wildfire ignition/spread/smoke/containment cue board.
+6. Survivor equipment silhouette and interaction pose sheet.
+
+### Wave D — integration handoff
+- Export formats and source locations.
+- Asset IDs only after actual upload.
+- MapVersion/catalog references from approved manifest.
+- Studio hierarchy and naming from Agent 04/Agent 03 contracts.
+- LOD/collision/material metadata.
+- Runtime consumer and rollback/supersession references.
+- Device and readability evidence.
+
+## 10. Production-ready acceptance checklist
+
+An asset is not production-ready until all applicable checks are recorded:
+
+- [ ] Exact source file and stable asset key.
+- [ ] Owner-approved brief and design authority.
+- [ ] Original creator/source, creation date and rights/license.
+- [ ] Editable source and final binary both identified.
+- [ ] Dimensions, scale, pivot and orientation documented.
+- [ ] Rig/attachment requirements documented where applicable.
+- [ ] Collision and interaction ownership documented.
+- [ ] Material/texture/shader requirements documented.
+- [ ] LOD/streaming and memory/performance class documented.
+- [ ] Grayscale and phone-scale readability reviewed.
+- [ ] Color-independent meaning verified.
+- [ ] Reduced-effects/audio-off fallback reviewed.
+- [ ] Gameplay state and server authority mapping reviewed.
+- [ ] MapVersion/catalog dependency recorded.
+- [ ] Roblox asset ID recorded only after upload.
+- [ ] Runtime consumer path recorded only after integration.
+- [ ] Verification evidence attached.
+- [ ] Retire/rollback path documented.
+
+## 11. Collaboration and parallel work handoff
+
+- **Agent 01:** coordinate dependency order, owner questions and production blockers.
+- **Agent 02:** maintain approval and provenance; do not convert this work package into canon without explicit decision.
+- **Agent 03:** supply map manifests, template hierarchy, asset file inventory and branch integration status.
+- **Agent 04:** supply UI component contracts, client state identifiers, streaming/LOD and runtime asset hierarchy.
+- **Agent 05:** supply authoritative threat state, attack timing, hazard telegraphs, interaction affordances and map visibility requirements.
+- **Agent 07:** supply audio cue IDs, captions and cross-modal parity mapping.
+- **Agent 08:** define static review evidence and later authorized verification; do not treat this document as execution permission.
+
+## 12. Open risks
+
+1. Main and active branches may diverge; all integration must be based on exact commit/branch and not assumed merge state.
+2. Map and client work can progress faster than authored binary art; placeholder visuals must remain explicitly labeled.
+3. Asset names and design IDs may collide with older AFTERLIFE compatibility records; preserve provenance and do not silently rename.
+4. Generated imagery may contain unlicensed, derivative or inconsistent content; provenance and rights review precede production promotion.
+5. Dense foliage, weather, fire, smoke, water and transparent materials can exceed mobile budgets.
+6. Telegraphed threats may be visually attractive but mechanically misleading unless linked to approved state/timing.
+7. A map can be visually complete but still fail its runtime package contract (spawn, objective, resource, shelter, hazard and extraction structures).
+8. Exact device targets, LOD budgets, polygon/texture budgets and material values remain unresolved.
+9. The 56-versus-54 written-pack count and 38-SVG claim need current-tree reconciliation.
+10. No Roblox Studio execution or human playtest evidence is established by this work package.
+
+## 13. Decisions and permissions
+
+This work package is a production planning and asset-reconciliation artifact. The user has requested Agent 06 to proceed with creative development and implementation. That request is recorded as task direction, not as a retroactive modification of canonical owner decisions or other agents' design-only restrictions.
+
+Before any asset is promoted to approved production or integrated runtime state, retain the relevant project approval and evidence. No external publishing, Roblox upload, live deployment, destructive repository cleanup, or gameplay-authority changes are performed by this document.
+
+## 14. Current completion state
+
+- [x] Current art authority identified.
+- [x] Core lifecycle and asset truth rules reconciled.
+- [x] Five-map visual identity matrix established from approved scope and current briefs.
+- [x] Threat visual responsibility matrix established.
+- [x] Cross-modal cue handoff defined.
+- [x] First production wave prioritized.
+- [x] Integration and acceptance checklist established.
+- [ ] File-by-file recursive inventory of every current branch completed.
+- [ ] Every existing SVG individually checked for source and rights.
+- [ ] Every binary file in both repositories individually inventoried.
+- [ ] Exact five map dossiers reconciled against the latest Agent 03 branch.
+- [ ] Agent 04 UI implementation reconciled against visual token specs.
+- [ ] Individual asset IDs/provenance records created for real assets.
+- [ ] Approved source assets authored.
+- [ ] Roblox imports and runtime integration.
+- [ ] Authorized Studio/mobile verification.
+
+**No claim of production completion, Roblox upload, runtime integration, Studio verification or release is made.**
