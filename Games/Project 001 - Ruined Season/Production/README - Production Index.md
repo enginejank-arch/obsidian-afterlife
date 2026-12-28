@@ -70,3 +70,6 @@ These are production handoffs, not evidence that binary assets, rigs, clips, upl
 
 ## MatchPlace composition and lifecycle
 - [[Production/Ruined Season Model and Animation Production/Research Addendum - MatchPlace Composition Event Ordering Canonical State and Service Ownership]] — constructor ownership graph, canonical participant state, competing Threat orchestration paths, objective compiler/runtime mismatch, admission event ordering and shutdown requirements.
+
+## Global matchmaking and MatchPlace client integration research
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]] — current source-to-vault reconciliation for durable queue admission, missing queue worker/dispatch path, role/map gates, MatchPlace handoff, client project mapping and remote/HUD state contract.
