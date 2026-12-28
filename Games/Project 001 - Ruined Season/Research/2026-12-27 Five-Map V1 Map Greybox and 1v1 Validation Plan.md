@@ -227,3 +227,13 @@ See [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage 
 - [ ] Prompt spam, disabled prompt firing, client-modified prompt range/LOS/hold duration, occluded marker, moved marker, wrong role/phase, dead Survivor and repeated interaction cases are tested.
 
 A controller catalog panel appearing is not evidence of a complete controller experience. A prompt appearing on the client is not evidence of server-side permission.
+
+
+## Effect asset hierarchy and wildfire propagation gates
+
+- [ ] Every effect-backed AbilityId resolves to an approved EffectDefinitionId and EffectAssetContract.
+- [ ] All warning folders/emitters and effect-specific target descendants exist with the correct classes and required attributes before a match starts.
+- [ ] Ability warning, activation, expiry and cleanup restore all changed parts, lights, emitters, sounds and collision states.
+- [ ] Inject missing/empty target folders and verify MapLoader/template validation blocks the map before admission.
+- [ ] Cinderline Ridge has a separate WildfireRegionSet with FuelLoad, SpreadDelaySeconds and ConnectedRegions for every region.
+- [ ] Validate fire propagation graph independently from player Routes, including firebreak interruption, fuel consumption, expired source effect and disconnected/invalid neighbors.
