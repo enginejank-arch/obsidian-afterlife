@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `10dd8dd77fcde17bac34022e2551cd5593e3e8d2`  
+Current implementation head: `d307e07621ed68668d7c776de6881969d3ddebbc`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -72,13 +72,13 @@ These are design requirements/research findings, not proof that the maps or corr
 - PR #64 (Agent 1 forward runtime integration plan) is documentation-only at its current head. It confirms Agent 1 owns MatchPlace composition and that the service graph, results/return branches and several service schemas remain under reconciliation. The inspected MatchService changes Phase but does not yet increment or publish PhaseRevision; Agent 1 has been notified.
 - Agent 4 posted implementation handoff comments on PRs #37, #59 and #64 asking Agent 1 to compose the remote/publisher modules and asking service owners for stable domain names, revision ownership and safe payload projections.
 - PR #51/#59 both modify MatchRuntimeService; Agent 1's reconciliation plan identifies this as a shared-file conflict. Agent 4 has not edited that service.
-- PR #54/#58 objective/resource transaction boundaries, #59/#60 catalog/recipe/MapVersion differences and #59/#61 shelter/buildable manifest differences remain owner-boundary conflicts. The read-only Inventory projection uses the byte-identical GetInventorySnapshot API present on #37/#59 and is awaiting #54 owner confirmation; Agent 4 has not altered InventoryService or its schema. Inventory starts at Revision=0 while the current positive DomainRevision envelope rejects zero, so its initial empty snapshot is not published until the owner/protocol resolves the revision boundary.
+- PR #54/#58 objective/resource transaction boundaries, #59/#60 catalog/recipe/MapVersion differences and #59/#61 shelter/buildable manifest differences remain owner-boundary conflicts. The read-only Inventory projection uses the byte-identical GetInventorySnapshot API present on #37/#59 and is awaiting #54 owner confirmation; Agent 4 has not altered InventoryService or its schema. Inventory starts at Revision=0; the snapshot protocol now accepts non-negative DomainRevision values, so the empty inventory is published at revision 0. InventoryService and its expectedRevision semantics are unchanged; notifications remain positive-revision committed events.
 - Agent 3's PR #63 identifies unresolved physical resource-node to ResourceId mapping and Rookery ITEM_INCIDENT_LEDGER catalog meaning. Do not create resource/crafting UI around unresolved IDs.
 
 ## Verification status
 
 - PR #62 is open draft and unmerged. GitHub's mergeability flag has fluctuated between true and false; latest inspection reports false while compare still shows 0 commits behind the declared #37 parent. Recheck after stack reconciliation; this is not test or runtime evidence.
-- GitHub compare at the latest inspected head reports 176 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- GitHub compare at the latest inspected head reports 184 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft; GitHub currently reports it mergeable against its declared #37 parent branch.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed. `test.project.json` parses with 31 unique test entries and no duplicate test paths; all Agent 4 test scripts are registered.
@@ -106,7 +106,7 @@ Additional safety:
 - CombatService now rejects effects/revives while SurvivorState and Combat phase revisions are temporarily inconsistent. Self combat snapshots already fail closed on the same drift.
 - Combat snapshot providers validate finite health bounds, known role/participation states, and active status presentation shape before projection. MatchRemoteProvisioner also rejects duplicate names for approved remotes, not just wrong classes.
 - The client shows the invoking player's server-assigned role and hides Survivor-only condition/inventory panels for Threat-role clients. Combat health/status is rendered only when its ParticipantStateRevision matches the self SurvivorState StateRevision and both domain phase revisions match the Match HUD. Cached snapshot/notification payloads are recursively frozen.
-- Inventory's initial empty snapshot remains a known contract gap: Revision=0 conflicts with the current positive DomainRevision rule. Agent 4 requested an owner decision on PR #54; no shared inventory schema was changed. The optional Inventory provider should remain unregistered until that owner/protocol decision is made.
+- Inventory's initial empty snapshot is now supported at DomainRevision=0 without changing InventoryService. The optional Inventory provider may be registered when its owning service is ready.
 
 ## Immediate blockers
 
@@ -129,3 +129,10 @@ Latest validation checkpoint:
 - `test.project.json` parses with 31 unique registered test entries; no duplicate paths; all seven Agent 4 test suites are registered.
 - GitHub combined status has no entries and the pull-request workflow query has no runs for this head. No CI pass is claimed.
 - No Luau execution, Rojo build or Roblox Studio test has been run.
+
+
+Zero-based initial revision clarification:
+- MatchSnapshot DomainRevision accepts non-negative integers; 0 is a valid initial snapshot before the first domain mutation.
+- MatchNotification DomainRevision remains positive because notifications represent committed domain events.
+- This resolves InventoryService's initial empty snapshot without changing its revision or transaction semantics.
+- Regression tests cover state reducer acceptance, publisher delivery and the self-inventory provider at revision 0.
