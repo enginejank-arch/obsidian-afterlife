@@ -407,3 +407,15 @@ Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]]
 For every audio cue, record local source file, hash/revision, rights, actual Audio asset ID, owner/group, moderation, permission for each target UniverseId, and runtime load evidence. A local import/Studio preview is not published experience availability. Private audio must be explicitly permitted for the correct experience. Game-level Restricted grants are permanent; validate in a development universe and require separate owner approval for production grants.
 
 Do not archive or remove an audio asset while any AudioKey, package, map manifest, source module or active place references it. Before retiring a cue, migrate each runtime mapping to a verified replacement or silence fallback, verify client load/playback in every required place, and close the dependency graph.
+
+## Studio AI audio generation is not the production SFX import route
+
+AssetService:CreatePlatformContentAsync's Audio support currently accepts AudioTextToSpeech in Studio only. It is not a general raw-audio file upload method for the authored Ruined Season cue library. The documented route is unavailable in Open Cloud Luau tasks, has a lower upload limit and currently does not apply the Name option.
+
+AFTERLIFE audio remains governed by the Audio Design Bible:
+- Original recording, commissioned sound, user-provided file or licensed Creator Store asset with verified rights/provenance.
+- Explicit audio file import path, actual AssetId, owner/group, moderation and target UniverseId permission.
+- Exact cue mapping, event authority, priority/concurrency/spatial behavior, captions/visual equivalent, accessibility and playback fallback.
+- Studio TTS may only be used for a separately owner-approved text-to-speech use case; do not use it to replace authored creature Foley, environmental effects, warnings, music or designed sound textures.
+
+The current Audio Assets and Assets API quota conflict remains separate from the Studio-only AudioTextToSpeech constraint. Follow [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §§6 and 12 before planning any audio batch.
