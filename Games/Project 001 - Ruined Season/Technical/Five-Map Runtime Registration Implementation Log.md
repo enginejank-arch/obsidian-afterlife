@@ -664,3 +664,6 @@ Source commits:
 - Updated source validation report: `4fa8cdf93366807035443bdd9213950dd2dbf602`.
 
 The latest source PR #63 head is `4fa8cdf93366807035443bdd9213950dd2dbf602`. All maps remain RuntimeReady=false.
+
+
+The validator's fail-closed report was expanded to list the remaining production blockers explicitly: missing/unverified production models, textures and audio; unapproved objective/resource/shelter/hazard runtime bindings; unverified Threat/EnvironmentController effects; unexecuted solo critical path; unexecuted eleven-Survivor/full-roster spawn/traversal; missing Studio/human multiplayer evidence; and unresolved map-version/runtime approval. Commits: `3953ed8a0edb63cf2c5a45ac2e9533f6da51f8b8` (validator) and `65c65b5ba64aa4e5a62ca9d6c7aa95cf14e93f8c` (Studio README). These blockers remain open and the validator cannot promote RuntimeReady.
