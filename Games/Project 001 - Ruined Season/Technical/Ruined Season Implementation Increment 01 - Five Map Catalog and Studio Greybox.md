@@ -24,7 +24,7 @@ All five map catalog entries remain `RuntimeReady = false`. The authored YAML ma
 ## Static inspection performed
 
 - Confirmed all five map IDs and their intended threat/controller pairings in the canonical registry.
-- Checked the 24 runtime Lua/Luau files under the current Project 001 `src/` tree for direct sibling `script.Parent` module imports; the inspected imports resolve to tracked modules.
+- Checked all 26 Lua files under the current Project 001 `src/` tree (24 service modules and 2 bootstrap scripts) for direct sibling `script.Parent` imports and stale two-map allowlists; the inspected imports resolve to tracked modules and no hard-coded two-map gate remains in the runtime source. The new objective adapter adds no sibling-module imports.
 - Rechecked map vote generation, map tally construction, map loader controller-mode branching and the map readiness gate after implementation.
 - No Luau parser was available in the execution environment.
 - No automated test suite was added or run, consistent with the current project development directive.
