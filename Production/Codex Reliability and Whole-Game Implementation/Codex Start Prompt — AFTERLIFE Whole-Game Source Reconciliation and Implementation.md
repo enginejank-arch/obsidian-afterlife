@@ -155,3 +155,9 @@ For geometry, inspect actual MeshPart collision and render fidelity in Studio; a
 ### Reusable asset ledger reference
 
 When a task creates/imports/integrates any production asset, use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] to record each Roblox asset and its dependency closure. Do not represent the template as actual asset inventory. It must be populated with verified owners, actual asset IDs, moderation, permission, UniverseId and runtime evidence for the specific task.
+
+### Mesh export, animation publishing and package maintenance references
+
+For asset work, load [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19–21 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]].
+
+Classify asset types before using platform limits. The 20,000-triangle ceiling is per general Mesh; avatar body/accessory classes have separate budgets. Local Animation Editor Save is not cloud publish; publish the asset and select the group Creator for group-owned experiences. One FBX mesh/model export contains one animation track. Record package owner/version/PackageLink/AutoUpdate/dependencies; review child diffs and regression-test before updates. Never archive a dependency still used by a place/package/source reference.
