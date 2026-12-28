@@ -5,7 +5,10 @@
 **Branch:** `production/ruined-season-shop-catalog-expansion`  
 **Status:** Owner selection complete — KEEP 105/105 for final-shop curation; production and sale approvals remain pending  
 **Target:** 105 candidate concepts across four cosmetic families  
-**Commerce:** Disabled. No approved sale items, prices, Roblox Product IDs or grant definitions.
+**Commerce:** Disabled. 105 concepts are owner-selected KEEP for curation; 114 supplied Product IDs are mapped in a separate proposed SKU crosswalk with recommended prices and unverified Creator Hub identity/type. No production asset or sale approval is implied.
+
+**Codex item bible:** [[Production/Ruined Season Shop Catalog Expansion/114-SKU Item Implementation Bible and Codex Manifest]] — per-SKU mapping, grant/lifecycle/UI contract and family-specific build requirements.
+**Nine extension concepts:** [[Production/Ruined Season Shop Catalog Expansion/Shop Extension Concepts - Nine Proposed Items]] — proposals only; not owner-selected.
 
 ## 1. Expansion inventory
 
