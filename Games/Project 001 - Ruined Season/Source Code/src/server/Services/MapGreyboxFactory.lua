@@ -122,6 +122,8 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 
 	local model = Instance.new("Model")
 	model.Name = definition.TemplateName
+	model:SetAttribute("GreyboxOnly", true)
+	model:SetAttribute("GreyboxRevision", 1)
 	model:SetAttribute("MapId", mapId)
 	model:SetAttribute("GreyboxRevision", 1)
 	model:SetAttribute("ProductionArtApproved", false)
