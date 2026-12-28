@@ -22,6 +22,12 @@ local CLIENT_REASONS = table.freeze({
 	PartyMemberNotInLobby = true,
 	TargetNotInLobby = true,
 	PartyQueueRequired = true,
+	QueueUnavailable = true,
+	QueueRejected = true,
+	AlreadyQueued = true,
+	QueueTransitionInProgress = true,
+	NotQueued = true,
+	MapNotRuntimeReady = true,
 	NotInLobby = true,
 	LobbyNotFound = true,
 	LobbyFull = true,
@@ -81,6 +87,7 @@ function WaitingRoomServer.new(dependencies: any)
 	assert(dependencies.LobbyService ~= nil, "LobbyServiceRequired")
 	assert(dependencies.PartyService ~= nil, "PartyServiceRequired")
 	assert(dependencies.MatchCoordinator ~= nil, "MatchCoordinatorRequired")
+	assert(dependencies.MatchmakingQueueService ~= nil, "MatchmakingQueueServiceRequired")
 	assert(dependencies.MapVoteService ~= nil, "MapVoteServiceRequired")
 	assert(dependencies.ProfileSessionService ~= nil, "ProfileSessionServiceRequired")
 	assert(typeof(dependencies.Config) == "table", "ConfigRequired")
@@ -91,6 +98,7 @@ function WaitingRoomServer.new(dependencies: any)
 	self._lobbies = dependencies.LobbyService
 	self._parties = dependencies.PartyService
 	self._coordinator = dependencies.MatchCoordinator
+	self._queue = dependencies.MatchmakingQueueService
 	self._mapVotes = dependencies.MapVoteService
 	self._profileSessions = dependencies.ProfileSessionService
 	self._config = dependencies.Config
@@ -176,6 +184,8 @@ function WaitingRoomServer:_handle(player: any, request: any)
 		GetPublicLobbies = { Action = true },
 		GetLobbySnapshot = { Action = true, LobbyId = true },
 		StartLobby = { Action = true },
+		QueueGroup = { Action = true },
+		UnqueueGroup = { Action = true },
 		CancelStart = { Action = true, ExpectedRevision = true },
 	}
 	local schema = allowedFields[action]
@@ -301,6 +311,12 @@ function WaitingRoomServer:_handle(player: any, request: any)
 			-- A 1–24 member social lobby is not a match roster. The party-aware
 			-- allocator must construct a 2–12 roster before any transfer begins.
 			return response(false, nil, "PartyQueueRequired")
+		elseif action == "QueueGroup" then
+			local success, snapshot, reason = self._queue:QueueGroup(player)
+			return response(success, snapshot, reason)
+		elseif action == "UnqueueGroup" then
+			local success, snapshot, reason = self._queue:UnqueueGroup(player)
+			return response(success, snapshot, reason)
 		elseif action == "CancelStart" then
 			if typeof(request.ExpectedRevision) ~= "number"
 				or request.ExpectedRevision % 1 ~= 0
