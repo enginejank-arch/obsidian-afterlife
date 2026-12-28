@@ -127,3 +127,25 @@ For every slice: greybox, server markers, objective DAG, resources/fallbacks, co
 - [ ] Owner acceptance of runtime evidence and asset provenance.
 
 **Current conclusion:** the five maps now have a complete design handoff package for Codex to start implementation without inventing their core gameplay. They are not yet complete Roblox maps or playable V1 content. The remaining work is manifest migration, source implementation, geometry/assets and measured runtime proof.
+
+
+## 8. Roblox streaming, security and accessibility test extension — 27 December research delta
+
+Append this to the existing minimum-roster validation matrix. It does not replace the original map-specific scenarios.
+
+| Scenario | Setup | Pass condition |
+|---|---|---|
+| Streaming interaction lifecycle | Set StreamingTargetRadius to 64; walk into each required interaction, leave region, return | Prompt appears only when target is streamed; authoritative objective state persists; no missed/duplicated commit |
+| Streamed target remote | Send a request while the client target is absent or the prompt has just streamed out | Stable InteractionId resolves safely; no nil/Instance-reference dependency |
+| Prompt spoof | Locally change Enabled, MaxActivationDistance, RequiresLineOfSight and HoldDuration; fire trigger/hold events out of range | Server rejects and leaves progress/items/route unchanged |
+| Spatial query mismatch | Client query omits a streamed-out obstacle/part | Server raycast/overlap is authoritative |
+| Physics ownership | Attempt to reposition unanchored freight, timber, gate, trap, pickup or hazard assembly from a client | No critical route/objective/hazard state is altered |
+| Touched spoof | Fire or suppress Touched on player-owned assemblies | No critical pickup/damage/clearance/extraction depends only on Touched |
+| Event loss/order | Suppress transient effects and force a missed UnreliableRemoteEvent | State snapshot/revision reconstructs current warning/route/objective state |
+| Private threat data | Inspect replicas from Survivor and controller clients | Exact private trace/evidence/target state is not replicated to unauthorized users |
+| Preference test | PreferredTextSize Largest, PreferredTransparency low, ReducedMotionEnabled true | No clipping/hidden text; cues remain legible; UI motion is reduced without removing warning timing |
+| Audio group test | Independently mute/adjust ambience, music, effects and speech | Critical meaning remains accessible through approved visual/text alternative |
+| Revisit after stream-out | Complete an interaction then leave and revisit its region | World shows current authoritative state and does not replay completion or reset the objective |
+| Peak performance | Run largest hazard/effect state on low-end mobile and desktop baseline | Record frame-time distribution, client memory, server time, replication and streaming behavior; no unsupported pass claim |
+
+A test must record exact device/profile, streaming properties, MapVersion/content revision and evidence. This extension is proposed and unexecuted.
