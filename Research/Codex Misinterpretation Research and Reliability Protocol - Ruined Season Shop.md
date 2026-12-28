@@ -706,3 +706,6 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** Tempest/Wildfire player still has no implemented camera, UI payload, input handling, reset/rejoin or cleanup despite a design proposal.
 **Control:** Label the PR #21 command deck as proposed only. Track owner approval, code implementation and Studio verification as separate gates.
 **Proof:** Exact client source, server payload and Studio device tests exist for the approved design before the controller experience is marked implemented.
+
+
+**F56 scope update:** the confirmed PR #21 defect is not Cinderline-only. Full comparison finds 15 of 30 points wrong: five each in RookeryFairgrounds, AshglassFoundry and CinderlineRidge. HollowForest and ForgottenValley are correct. Codex must audit all five point tables and add exact tuple validation; do not fix only the first reported map.
