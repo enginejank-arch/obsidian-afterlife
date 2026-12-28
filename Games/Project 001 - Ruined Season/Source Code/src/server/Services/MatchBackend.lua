@@ -48,6 +48,8 @@ local function preparedMatch(record: any): any
 	return {
 		MatchId = record.MatchId,
 		PlaceId = record.PlaceId,
+		SourcePlaceId = record.SourcePlaceId,
+		SourceJobId = record.SourceJobId,
 		ReservedServerId = record.ReservedServerId,
 		MapId = record.MapId,
 		RosterUserIds = copyArray(record.RosterUserIds),
@@ -71,6 +73,8 @@ function MatchBackend.new(dependencies: any)
 	self._http = dependencies.HttpService
 	self._clock = dependencies.Clock or os.time
 	self._config = dependencies.Config
+	self._sourcePlaceId = dependencies.SourcePlaceId or game.PlaceId
+	self._sourceJobId = dependencies.SourceJobId or game.JobId
 	self._logger = dependencies.Logger
 	self._repository = dependencies.MatchRecordRepository
 	self._inFlight = {}
@@ -191,6 +195,8 @@ function MatchBackend:PrepareMatch(player: any, snapshot: any, startToken: strin
 		StartToken = startToken,
 		MatchId = self._http:GenerateGUID(false),
 		PlaceId = self._config.MatchPlaceId,
+		SourcePlaceId = self._sourcePlaceId,
+		SourceJobId = self._sourceJobId,
 		ReservedServerId = self._http:GenerateGUID(false),
 		MapId = snapshot.MapId,
 		RosterUserIds = roster,
@@ -500,6 +506,8 @@ function MatchBackend:GetMatchRecord(lobbyId: string, matchId: string, privateSe
 		LobbyId = record.LobbyId,
 		MapId = record.MapId,
 		PlaceId = record.PlaceId,
+		SourcePlaceId = record.SourcePlaceId,
+		SourceJobId = record.SourceJobId,
 		RosterUserIds = copyArray(record.RosterUserIds),
 		Roster = copyRoster(record.Roster),
 		Arrivals = copyMap(record.Arrivals),
