@@ -507,3 +507,18 @@ Immediate blockers:
 - PR #54/#57 remain draft and must be reconciled into the single integration branch with correct stack order.
 
 Next order: continue B3 trust propagation into each spatially sensitive gameplay mutation; in parallel implement ResourceService from Research/57 and /89 without guessing item yields or respawn settings; proceed to CraftingService; begin B2 client journey acceptance review; keep F2 MatchPlace composition and B0 result/reward/return integrity as release blockers. The current session has GitHub operations but no Codex launch or Roblox Studio MCP action, so no live deployment is claimed.
+
+
+## 25. F3 ResourceService implementation and production manifest gap — 2026-12-27
+
+Draft PR [#58](https://github.com/enginejank-arch/Afterlife/pull/58) adds the match-local atomic ResourceService on a child of PR #57 and PR #54. It requires a production-ready map/resource manifest, resolves live anchored/queryable node markers under the active map, validates MovementValidator trust and server-derived range/LOS/context, claims each generation before a stable InventoryService transaction, retains claims under uncertain outcomes, and emits ResourceCollected through a stable idempotency ID. Fifteen schema cases are authored, not executed.
+
+The five-map authoring stack is not directly compatible with the runtime API:
+- PR #21 manifest YAML resource nodes are `nodeId/itemId/regionId` with `yield` and `respawn` still TBD.
+- PR #34 compiler output is `Resources[]: ResourceId/RegionId/ItemIds`; it does not emit concrete node-instance IDs, output quantities, phases or interaction ranges.
+- Greybox resource markers remain PrototypeOnly/TBD.
+- Compiler MapVersion is string-valued; the current InventoryService context is integer-valued.
+
+No direct conversion or balance guess is permitted. A compiler/resource adapter must emit the versioned enriched production node manifest, with explicit owner-approved quantities and map identity. ResourceService fails closed unless manifest status/readiness/numeric tuning/purpose/version bundle are production-approved.
+
+Next unblocked forward slice: CraftingService over InventoryService's atomic transaction, with BeginCraft as a non-mutating preview and CommitCraft as one stable-ID transaction. Timed reservations remain deferred until expiry, cancellation and recovery semantics are approved. Continue B3 trust propagation, F2 MatchPlace composition, B0 lifecycle and B2 client acceptance in parallel. See Research/105.
