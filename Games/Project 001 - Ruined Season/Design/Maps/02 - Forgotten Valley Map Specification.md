@@ -112,7 +112,7 @@ Flood/wind thresholds, hazard durations, forecast lead windows, map coordinates,
 
 ## Implementation evidence — canonical world references (2026-12-28)
 
-- MapId: CinderlineRidge.
+- MapId: ForgottenValley.
 - Controller mode: EnvironmentController; authored start/anchor identity: FV_CONTROLLER_ANCHOR.
 - Survivor spawn identities: ForgottenValley_SURVIVOR_SPAWN_01 through ForgottenValley_SURVIVOR_SPAWN_11 (exact eleven-name set).
 - ProtectedVolumes identities: FV_SPAWN_PROTECTION_VOLUME, FV_FIRST_OBJECTIVE_PROTECTION_VOLUME.
