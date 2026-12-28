@@ -3,8 +3,8 @@
 **Project:** Project 001 — Ruined Season  
 **Document ID:** RS-MAP-PORTFOLIO-001  
 **Version:** 1.0  
-**Status:** Owner-approved content scope; detailed map content proposed; implementation not authorized by this document  
-**Authority:** Obsidian vault. This file is the design navigation and shared map contract.
+**Status:** Owner-approved five-map identity/pairing and V1 implementation scope; detailed map content and runtime readiness remain gated  
+**Authority:** Obsidian vault and owner-approved V1 map identity/pairing decisions. This file is the design navigation and shared map contract.
 
 ## 1. V1 scope decision
 
@@ -18,7 +18,7 @@ Ruined Season V1 targets five dedicated threat/map combinations across two mecha
 | ForgottenValley | The Forgotten Valley | Disaster survival | The Tempest / Disaster Controller | Restore services and evacuate while storm, flood and infrastructure failures reshape routes |
 | CinderlineRidge | Cinderline Ridge | Disaster survival | The Wildfire / Disaster Controller | Control fire spread and smoke routes while establishing a viable evacuation corridor |
 
-The five-map total and two-pillar split are V1 scope requirements. The three new names and detailed threat/map concepts are accepted working design proposals for content authoring; final narrative, visual assets and numeric tuning remain subject to their specific approval gates.
+The five-map total, all five MapIds/display names and all five threat pairings are owner-approved V1 scope. Detailed narrative, environment geometry, visual assets, ability content, numeric tuning and production readiness remain subject to their specific approval gates.
 
 ## 2. Minimum match-start requirement
 
@@ -118,7 +118,7 @@ A kit item and the structure it creates are separate definitions joined by an ex
 
 ## 8. Runtime compatibility and implementation gaps
 
-The current canonical MapLoader statically allows only ForgottenValley and HollowForest, and its map template expects SurvivorSpawns, one ThreatSpawn BasePart, ObjectiveDefinitions, ResourceSpawns and ShelterZones. New map IDs are therefore not runtime-ready.
+Canonical main still statically allows only ForgottenValley and HollowForest. The open five-map runtime foundation branch adds the five-map registry/compiler path, but it is unmerged and its map template/runtime validation remains incomplete. The manifests are not runtime-ready.
 
 The existing source does not yet pin MapVersion or ObjectiveGraphVersion in MapContext. The rich manifest fields are not consumed by MapLoader. The current ObjectiveService accepts caller-supplied progress amounts through its legacy method, does not itself validate the actual world interaction/range/line-of-sight/phase, caps interaction ledgers at fixed counts, and stores a team-level final-escape boolean rather than individual escape outcomes.
 
@@ -167,7 +167,7 @@ The shared social hub's player experience, environment and five-destination pres
 - Social Waiting Room capacity is 1–24 members under OD-066. A one-player lobby is valid but cannot start a match.
 - Standard match capacity is 2–12 under OD-060, with exactly one human Threat Controller and 1–11 Survivors.
 - Matchmaking targets 12 participants over an approximately 30-second fill window; a valid full roster starts immediately, and a valid underfilled roster of at least 2 may start at expiry.
-- Whole queued groups remain indivisible under OD-065. Approved parties of 2 or 3 remain intact Survivor groups under OD-067. Post-match continuation is opt-in under OD-068.
+- Whole queued groups remain indivisible under OD-065. Approved parties contain 2–3 members under OD-067 and remain intact within one MatchId. Under OD-070, group identity does not restrict initial Threat selection: any party member may be selected as the sole Threat, with the other members as Survivors. Active-match backfill remains Survivor-only; post-match continuation is opt-in under OD-068.
 - The V1 lobby has exactly these five destination pairings. Additional threats/maps are tracked separately in [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] and are not V1 destinations or runtime-ready content.
 
 ## 12. Runtime source implementation update — increment 01
