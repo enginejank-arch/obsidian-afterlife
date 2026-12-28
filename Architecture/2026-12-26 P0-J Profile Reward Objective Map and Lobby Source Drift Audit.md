@@ -181,3 +181,12 @@ A committed module is not a complete system. A contract is not an implementation
 - Current chat/content-maturity rules are documented in [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]], section 14.
 
 **Decision status:** no owner choice is changed. OD-001–OD-059 remain as recorded in the owner decision register; recommended defaults remain Pending. No source implementation or testing was performed.
+
+
+## Full lifecycle branch stack follow-on — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+New source review compared the broad PR #14 MatchPlace graph, the separate matchmaking-v4 branch and the results/return/shutdown PR stacks. The principal added findings are: pre-start loss is only partially fixed on matchmaking-v4; RoleHistoryStore can commit ThreatCount before Active and some initialization-failure paths never FinalizeMatch; PR #14 still couples Results to a whole-roster reward grant batch; its phase signal mixes reward recovery; and the disconnect idempotency marker can suppress retry after policy failure. These are static branch findings, not runtime race/test results.
+
+The five-map code stack remains separate from the newer lobby-client, result/return and centralized shutdown stacks. Do not present a module existing on one branch as a complete integrated release system.
