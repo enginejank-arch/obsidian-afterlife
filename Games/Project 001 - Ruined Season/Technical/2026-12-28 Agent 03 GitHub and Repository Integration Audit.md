@@ -235,7 +235,7 @@ The latest open draft PR graph now includes parallel agent deliverables:
 | Obsidian #141 | Agent 02 | 12 ahead / 1 behind main; 6 files | OD-070–OD-072 owner-decision reconstruction. Main sync pending; current authority update candidate. |
 | Obsidian #142 | Agent 01 | 8 ahead / 0 behind main; 3 files | Live integration audit. Its Research/108 file still carries the 10:43 OD-070-unsupported status and predates PR #141 and current PR #69 source reconciliation; update before treating it as current. |
 | Obsidian #144 | Agent 06 | 52 ahead / 1 behind main; 16 files | Visual asset reconciliation, Studio-only landmark/Threat prototype builders and validator, visual safety contract. No production model package or Studio execution evidence. |
-| Obsidian #145 | Agent 03 | 36 ahead / 1 behind main; 4 files | This repository audit, 287-row branch inventory and 14-item blocker register. Draft, not merged. |
+| Obsidian #145 | Agent 03 | 56 ahead / 1 behind main; 4 files | This repository audit, 287-row branch inventory and 14-item blocker register. Draft, not merged. |
 | Obsidian #146 | Agent 08 | 38 ahead / 1 behind main; 24 files | Performance diagnostics, objective/lobby indexing and operational instrumentation. Tests authored, not executed; no measured performance baseline. Queue service remains unintegrated. |
 | Obsidian #147 | Agent 05 | 1 ahead / 1 behind main; 1 file | Five-map objective parity and runtime gameplay contract. Explicitly a handoff proposal, not canon amendment or test authorization. |
 | Afterlife #92 | Agent 08 QA | CLOSED UNMERGED; 7 ahead / 54 behind current PR #69; 6 files | Earlier OD-070 focused test/document changes; closed 11:03 UTC and superseded by newer PR #94 test update. Branch preserved in inventory. |
