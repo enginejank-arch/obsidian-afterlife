@@ -323,3 +323,44 @@ The complete tracked tree contains Markdown, Lua, Luau, JSON and SVG files only.
 ### Pack-note reference integrity
 
 The 13 Markdown pack notes collectively reference all 38 SVG filenames exactly once: 38 distinct references, zero missing source files, zero unreferenced SVGs, and zero duplicate references. This is a filename/path check, not semantic approval or production import. All 13 notes retain explicit design-only/non-runtime guardrails.
+
+## Platform animation replication and track-lifecycle addendum — 27 December 2026
+
+Before an animation asset is approved for integration, its runtime owner and replication route must be explicit.
+
+### Animator ownership and replication
+
+Roblox requires the Animator instance to be created on the server and replicated to clients. A locally-created Animator does not replicate AnimationTracks.
+
+- Player character: when the Animator is under a Humanoid or AnimationController in the player's Player.Character, animations started by that player's client can replicate to the server and other clients. The local presentation system may own the local locomotion/interaction request, but gameplay state remains server-owned.
+- Non-player character / Threat actor: if the Animator is not under a player's character, its tracks must be loaded and started on the server to replicate. Warden, Bellman, Breaker and any server-controlled NPC actor must not rely on a locally-created Animator or one client's local animation.
+- Environmental Threats Tempest/Wildfire do not become humanoid rigs because this rule is added. Their authored wind, rain, debris, water, fire, smoke, lighting and structural state remains environment presentation driven by server-approved hazard phases.
+- The Animator must be in Workspace before calling LoadAnimation; otherwise the AnimationClipProvider may be unavailable.
+- LoadAnimation always creates a new AnimationTrack. It is not a track lookup API. Reuse/cache tracks or call GetTrackByAnimationId when a track has already been loaded; avoid repeated loading on every snapshot/state update.
+- Clear track caches/connections when a rig is destroyed, respawned, reparented or replaced. Do not let stale tracks or marker handlers survive into a new character generation.
+
+### Marker boundary
+
+Roblox animation markers are timeline presentation events. Marker names and parameter strings are author-defined and are not a security or gameplay protocol.
+
+Allowed marker uses: footstep or cloth sounds, particles, authored hand/prop contact visuals, camera-independent presentation accents and harmless local effect synchronization.
+
+Disallowed marker uses: opening/closing hit windows, validating hits, applying damage/stun, moving collision/hitboxes, awarding objective progress, granting resources, confirming extraction/rescue, consuming an inventory copy, or ending a match action.
+
+Server gameplay phases use authoritative server time/state and explicit phase transitions. A marker can be skipped, duplicated, delayed, observed after interruption or not observed due to asset/evaluation/LOD/client lifecycle. The gameplay outcome must remain identical in every case.
+
+### New registry fields
+
+Add to each record:
+- animator_owner: Server | OwningPlayerClient | PresentationClientOnly | NotApplicable
+- animator_creation: ServerRequired | NotApplicable
+- track_load_context: Server | OwningPlayerClient | ClientPresentation | TBD
+- rig_replication_class: PlayerCharacter | ServerNPC | EnvironmentModel | UIOnly
+- track_reuse_policy: CacheByAssetAndRigGeneration | GetTrackByAnimationId | OneShotBounded | TBD
+- markers_gameplay_authority: None
+- workspace_residency_requirement: WorkspaceBeforeLoad | TBD
+- lifecycle_cleanup: rig generation, track stop, connection cleanup and fallback behavior
+
+Unknown values remain TBD; do not infer a rig type or permission from an animation filename.
+
+Primary sources: [Animator API](https://create.roblox.com/docs/reference/engine/classes/Animator), [Animation API](https://create.roblox.com/docs/reference/engine/classes/Animation), [Animation events](https://create.roblox.com/docs/animation/events).
