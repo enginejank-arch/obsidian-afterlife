@@ -155,3 +155,8 @@ Agent 06 checked the exact region IDs against Agent 03's current studio/BuildFiv
 | Cinderline Ridge | CR_RANGER_STATION; CR_WATER_TANK_CREEK; CR_LOOKOUT; CR_NORTH_FIREBREAK |
 
 The Threat presentation anchors are HF_DEEP_WOODLAND, RF_MIDWAY, AF_FURNACE_HALL, FV_FLOOD_CORRIDOR and CR_RIDGE_ROAD, respectively. All five are present in the same generator source.
+
+
+## Catalog identity handoff
+
+Prototype assembly IDs are mapped to the existing 3D Model Asset Catalog or explicitly marked as proposals in [[Art/Production/2026-12-28 Agent06 Landmark and Threat Prototype to Model Catalog Crosswalk]]. The Forgotten Valley floodgate study uses the existing design ID VAL_Landmark_FloodGate and the generated brief ENV3D-FV-001; OBJ_VAL_FloodGateControl remains a separate objective interaction prop. New Rookery, Ashglass, Cinderline, and additional Valley/Forest IDs remain proposals until the catalog owner reviews them.
