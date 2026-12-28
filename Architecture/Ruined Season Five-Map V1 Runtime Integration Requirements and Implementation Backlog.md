@@ -277,3 +277,27 @@ Additional P0/P1 tasks:
 - Keep compiler success separate from owner approval; never let it set RuntimeReady=true.
 - Reconcile PR #14 and #16 before integration: they are open drafts on different bases and overlap in six map-authoring/runtime files.
 - Resolve the README testing-policy statement against the existing test.project.json/test scripts before introducing GitHub Actions or a broader automated test pipeline.
+
+
+## 11. New branch-stack and authoring-integrity blockers — ThreatService / PR21 audit
+
+Two draft stacks were inspected after the prior source reconciliation:
+
+1. PR #40, branch `codex/rs-threat-service`, adds ThreatAbilityCatalog and ThreatService above PR #37 CombatService / PR #36 SurvivorStateService / PR #35 manifest-compiler integration. The 21 ability IDs now have a catalog, but all definitions remain DesignOnly, all nine execution/presentation profile classes (including AudioProfileId) remain TBD, EffectDefinitionId values are generated placeholders, and the injected AbilityRuntime implementation is still a required dependency. ThreatService has no client-facing transition event stream or per-request EventId/RequestRevision. Its state EffectCommitted precedes the actual effect commit result; it must not be interpreted as success.
+2. PR #21, branch `codex/rs-three-map-manifest-authoring`, adds the five manifests and Studio greybox authoring, but its branch is divergent from PR #40's stack. Static review found ObjectivePoint records in Rookery, Ashglass and Cinderline that repeat the first required ObjectiveId and region instead of each point's matching ObjectiveId/region. Ashglass extraction marker region also differs from the map-spec/generator route region. These defects can produce wrong objective progress and wrong audio cue selection.
+
+Required actions before manifest/runtime/audio integration:
+- Reconcile the PR #21 / PR #35 / PR #40 branch ancestry and source ownership; do not treat draft PRs as a single integrated codebase.
+- Correct and validate all Rookery/Ashglass/Cinderline point ObjectiveId and RegionId values; align Ashglass extraction marker to the approved final route.
+- Add compiler assertions for ObjectivePoint ↔ InteractionDefinition ↔ ObjectiveId ↔ canonical ObjectiveRegionId, including optional-objective parity and extraction marker region.
+- Validate exact 21 ThreatAbilityCatalog IDs against the compiled manifest and require each ability's EffectDefinitionId to resolve to a real versioned AbilityRuntime implementation.
+- Implement and compose the six required AbilityRuntime methods; don't satisfy the dependency with placeholders.
+- Add EventId and per-request RequestRevision for Threat transitions, plus an authorized bridge from owning services to clients.
+- Resolve the active Phase allowlist and EffectRoute owner for FV_STRUCTURAL_SHOCK and CR_FALLING_TIMBER.
+- Require AudioProfileId and the remaining profiles to be approved/versioned before ThreatAbilityCatalog readiness can pass.
+
+Detailed evidence:
+- [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]]
+- [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]
+
+All related PRs remain draft/unmerged. No Studio execution, tests, audio assets, map runtime readiness or release verification is claimed.
