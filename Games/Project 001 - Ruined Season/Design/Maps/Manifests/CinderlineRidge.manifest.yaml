@@ -116,6 +116,12 @@ resources:
     nodeCount: TBD
     yield: TBD
     fallback: true
+  - resourceId: CR_WATER_SUPPRESSION_CACHE
+    regionId: CR_WATER_TANK_CREEK
+    itemIds: [ITEM_WATER_CANISTER, ITEM_FIRE_SUPPRESSION_KIT]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
   - resourceId: CR_QUARRY_SALVAGE
     regionId: CR_QUARRY
     itemIds: [ITEM_WOOD, ITEM_SCRAP, ITEM_METAL]
@@ -197,5 +203,12 @@ fallbackPaths:
     objectiveId: CR_CLEAR_RIDGE_ROUTE
     sourceRegionId: CR_QUARRY
     requiredItemIds: [ITEM_REPAIR_KIT, ITEM_METAL]
+    deterministic: true
+    quantityAndInteraction: TBD
+  - pathId: CR_WATER_SUPPLY_FALLBACK
+    type: guaranteed-alternate-source
+    objectiveId: CR_ESTABLISH_FIREBREAK
+    sourceRegionId: CR_QUARRY
+    requiredItemIds: [ITEM_WATER_CANISTER, ITEM_FIRE_SUPPRESSION_KIT]
     deterministic: true
     quantityAndInteraction: TBD
