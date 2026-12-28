@@ -114,3 +114,55 @@ Sources:
 - https://create.roblox.com/docs/workspace/collisions
 - https://create.roblox.com/docs/projects/server-authority
 
+
+
+### 7. Spatial queries, collision fidelity and pathfinding validation
+
+Roblox documents an important distinction between broad-phase and exact spatial checks:
+- `WorldRoot:GetPartBoundsInBox()` and `GetPartBoundsInRadius()` compare bounding boxes and can produce false positives for irregular MeshParts, cylinders and other non-box shapes.
+- `WorldRoot:GetPartsInPart()` performs an exact occupied-volume geometry check, but is more expensive. Use it selectively after a cheaper bounds query where exact fit matters.
+- `OverlapParams` supports IncludeInstances/ExcludeInstances, CollisionGroup, MaxParts and RespectCanCollide. A bounded MaxParts value and explicit filters avoid unbounded result collection. Do not use BruteForceAllSlow in live loops.
+- `BasePart.CanQuery` controls spatial-query eligibility. Roblox documents that CanQuery only takes effect when CanCollide=false; CanTouch independently gates Touched/TouchEnded; CanCollide independently controls physical collision.
+- Static geometry that does not need touch events should have CanTouch=false. Non-interactive decoration should also have CanQuery=false. Interaction targets that are raycast targets must remain queryable.
+
+**Afterlife cross-reference:** BuildFiveMapGreyboxes uses GetPartBoundsInBox with IncludeInstances/ExcludeInstances and RespectCanCollide to allocate semantic marker slots. This is a conservative AABB overlap check, not exact mesh collision validation. The generator now disables touch on static geometry and keeps objective/extraction markers queryable for the server-side TrustedInteractionAdapter line-of-sight raycast. Visual-only dressing disables touch/query. Active ShelterZones anchors are hidden, non-colliding, non-touching and queryable.
+
+Pathfinding guidance:
+- Use PathfindingService:CreatePath with agent parameters matching the actual character/Threat dimensions and locomotion capabilities; default agent settings are only a baseline.
+- Inspect the Studio Navigation Mesh and Pathfinding Modifiers. Material costs and PathfindingModifier labels can make hazards or regions expensive/non-traversable.
+- Recompute paths when a blocked waypoint lies ahead of the agent; streaming and dynamic geometry can block/unblock paths.
+- Roblox documents path request limits (3,000 studs) and node-budget limitations (20,000 nodes). The current greybox maps are substantially smaller, but complexity can still exhaust the node budget.
+- Server-side path computation can use the full Workspace even when parts are streamed out on a client. Client-side scripts must not assume streamed destinations are present.
+
+**Afterlife cross-reference:** A new Studio-only ValidateFiveMapTraversalPaths script probes every Survivor spawn to all six objective markers and extraction, plus ThreatSpawn to objectives for embodied-hunter maps. It uses PathfindingService defaults and is not a substitute for production AgentRadius/AgentHeight/jump/climb profiles or human traversal tests. It has not been executed.
+
+Performance guidance:
+- Instance streaming is a primary lever for large-world memory/load-time optimization; keep persistent models rare and organize spatially coherent models rather than one monolithic map container.
+- Roblox's performance guide recommends testing a baseline low-end device, measuring Render/Draw/Memory/PhysicsParts, reusing mesh/texture assets, and avoiding excess unique imported geometry.
+- Mesh collision fidelity affects physics memory; Box is cheaper than Default/Precise for simple props, while complex large meshes may need custom collision meshes.
+- Roblox recommends avoiding partial transparency overdraw where possible; prefer opaque or fully transparent decoration unless the visual effect justifies intermediate transparency.
+
+**Afterlife cross-reference:** The current generator creates primitive greybox parts and no imported production mesh assets. The visual pass adds non-colliding prototype dressing. Studio mobile profiling, draw-call/triangle budgets, physics memory, mesh collision fidelity and streaming radii remain unverified.
+
+Sources:
+- https://create.roblox.com/docs/reference/engine/classes/WorldRoot
+- https://create.roblox.com/docs/reference/engine/datatypes/OverlapParams
+- https://create.roblox.com/docs/reference/engine/classes/BasePart
+- https://create.roblox.com/docs/workspace/collisions
+- https://create.roblox.com/docs/characters/pathfinding
+- https://create.roblox.com/docs/reference/engine/classes/PathfindingService
+- https://create.roblox.com/docs/performance-optimization
+- https://create.roblox.com/docs/performance-optimization/design
+- https://create.roblox.com/docs/performance-optimization/improve
+- https://create.roblox.com/docs/workspace/streaming
+- https://create.roblox.com/docs/workspace/streaming/techniques
+
+### 8. Map runtime reference reconciliation
+
+The Afterlife source audit found that MapLoader previously removed ShelterZones from the active Workspace clone while returning the immutable ServerStorage folder as mapData.ShelterZones. This conflicted with TrustedInteractionAdapter's active-map ancestry check for resolved ShelterPlace targets.
+
+MapLoader now retains the ShelterZones marker folder in the active clone, hides the markers, disables collision/touch and retains CanQuery for server-side target validation. mapData.ShelterZones points to the active clone. Candidate buildable metadata remains unapproved design metadata, not a gameplay permission.
+
+MapManifestCompiler now enforces candidate/approved buildable separation, region and Placement.ZoneId equality, and requires actual CFrame/Size placement bounds plus a positive integer StructureLimit before Production. The interaction resolver independently fences Placement.ZoneId to the canonical ZoneId.
+
+The five maps still have no authored ShelterPlace intents, no approved buildable IDs, no footprint bounds and no placement validation implementation. This source change closes the active-reference mismatch; it does not make shelter placement production-ready.
