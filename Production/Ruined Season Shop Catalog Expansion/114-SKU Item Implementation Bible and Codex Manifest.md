@@ -39,7 +39,7 @@ Use schema-validated typed Luau definitions. Fail startup validation for duplica
 
 - Every successful, unique Developer Product receipt PurchaseId grants exactly one additional copy. The central receipt owner may use legacy ProcessReceipt or the newer BindReceiptHandler DeveloperProduct route after verifying engine support; do not create duplicate grant owners. A genuinely new PurchaseId for the same DeveloperProductId grants another copy even if the player already has copies.
 - A replayed PurchaseId grants nothing extra and returns the previously committed receipt outcome.
-- Never grant from client purchase-finished events. The server's single ProcessReceipt owner is authoritative.
+- Never grant from client purchase-finished events. The server's single central receipt-processing architecture is authoritative; the current source baseline uses ProcessReceipt, while BindReceiptHandler is a documented alternative with a distinct return enum and filtered/catch-all precedence.
 - No AlreadyOwned block, Boolean ownership set, arbitrary purchase cap or copy deletion on re-purchase.
 - Aggregate identical Available copies for UI display, but keep individually addressable CopyIds for equipped, match-reserved, escrowed and consumed units.
 - Available copies may be gifted/traded only after both players pass all policy, friendship, same-server and regional-price gates.
