@@ -986,7 +986,7 @@ Combined with MapLoader's exact HazardZones/RegionVolume check, the spatial regi
 
 MapLoader now requires the server-only ThreatAbilityDefinitions folder to contain exactly one Configuration per compiled manifest ThreatAbilities ID. Each Configuration must have Name=AbilityId; missing, duplicate and unexpected IDs reject the map template.
 
-The procedural generator already creates one Configuration per map ability ID. The MapLoader contract suite now contains 27 cases, including four Threat ability identity failures. This identity check gives Agent 2 a deterministic map-to-ability reference boundary.
+The procedural generator already creates one Configuration per map ability ID. The MapLoader contract suite now contains 33 cases: 14 original, 4 resource identity, 5 hazard region, 4 Threat ability identity and 6 shelter-zone identity/placement cases. This identity check gives Agent 2 a deterministic map-to-ability reference boundary.
 
 Target-region eligibility, approved AllowedRegionIds, ability profile versions, resource/cooldown policy, telegraph/effect definitions and numeric tuning remain unapproved and are not inferred from these identity markers.
 
@@ -1081,7 +1081,7 @@ MapManifestCompiler now:
 
 MapLoader validates exact physical ShelterZones marker names, ZoneId, RegionId, CandidateAllowedBuildables and approved list parity. MapInteractionManifestResolver indexes server-only shelter zone markers by ZoneId and resolves ShelterPlace interactions with region/buildable checks.
 
-Static comparison confirms exact shelter zone/region/candidate-list parity across MapManifestCatalog, all five YAML manifests and BuildFiveMapGreyboxes.lua. Test suites now contain 33 MapLoader contract cases and 15 interaction resolver cases; these source tests have not been executed by TestEZ.
+Static comparison confirms exact shelter zone/region/candidate-list parity across MapManifestCatalog, all five YAML manifests and BuildFiveMapGreyboxes.lua. Test suites now contain 33 MapLoader contract cases and 19 interaction resolver cases; these source tests have not been executed by TestEZ.
 
 All shelter zones remain PrototypeOnly. GameplayCatalog compatibility, approved AllowedBuildables, placement validation, footprint bounds, structure limits/health, repair metadata and repair distances remain owner approval gates.
 
