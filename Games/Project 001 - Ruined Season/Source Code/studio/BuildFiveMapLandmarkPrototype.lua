@@ -75,6 +75,13 @@ local S: {[string]:{[string]:Spec}} = {
    {name="BeaconTower",offset=Vector3.new(0,12,0),size=Vector3.new(5,20,5),material=Enum.Material.Metal,color=C.valley},
    {name="BeaconHead",offset=Vector3.new(0,23,0),size=Vector3.new(9,3,9),material=Enum.Material.Metal,color=C.water},
    {name="NoticeWing",offset=Vector3.new(10,6,0),size=Vector3.new(2,12,8),material=Enum.Material.Concrete,color=C.concrete}}},
+  FV_FLOOD_CORRIDOR={id="FV_FLOODGATE_CONTROL_HOUSE",pieces={
+   {name="GateHouseBase",offset=Vector3.new(0,4,0),size=Vector3.new(18,8,14),material=Enum.Material.Concrete,color=C.valley},
+   {name="RaisedControlRoom",offset=Vector3.new(0,13,0),size=Vector3.new(13,8,10),material=Enum.Material.Concrete,color=C.concrete},
+   {name="Roofline",offset=Vector3.new(0,18,0),size=Vector3.new(17,2,14),material=Enum.Material.Metal,color=C.foundry},
+   {name="GateMachineryHousing",offset=Vector3.new(-12,7,0),size=Vector3.new(5,14,5),material=Enum.Material.Metal,color=C.steel},
+   {name="PipeRun",offset=Vector3.new(11,6,0),size=Vector3.new(3,12,3),material=Enum.Material.Metal,color=C.water},
+   {name="FloodGaugePlate",offset=Vector3.new(8,8,8),size=Vector3.new(2,10,1),material=Enum.Material.Metal,color=C.timber}}},
   FV_UTILITY_DISTRICT={id="FV_PUMP_STATION",pieces={
    {name="PumpHouse",offset=Vector3.new(0,6,0),size=Vector3.new(16,12,12),material=Enum.Material.Concrete,color=C.valley},
    {name="PipeRise",offset=Vector3.new(-8,12,0),size=Vector3.new(3,24,3),material=Enum.Material.Metal,color=C.metal},
