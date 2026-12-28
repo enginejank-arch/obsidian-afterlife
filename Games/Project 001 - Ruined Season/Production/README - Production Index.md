@@ -77,3 +77,7 @@ These are production handoffs, not evidence that binary assets, rigs, clips, upl
 
 ## Queue worker and dispatch branch reconciliation
 - [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]] — detailed branch/version truth for the existing v5 worker prototype versus the newer party-aware schema-v2 implementation, verified CI evidence, transfer completion/retry risks and the correct v2 implementation target.
+
+
+## Composite matchmaking queue integration gates
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Composite Queue Service Cross Server Dispatch Role Assignment Partial Arrival and Map Version Gates]] — newest composite QueueService and MatchPlace source audit, including P0 role/dispatch/retry/retention defects, P1 source admission and version-bundle gaps, required tests and verification boundary.
