@@ -279,3 +279,12 @@ The module implements one per-MatchId aggregate with immutable Result + RewardPl
 Twenty-one deterministic service-double tests are authored and registered in `test.project.json`; they are not executed. The previously reported 23 passing deterministic tests remain contract/source evidence only, not live Roblox multiplayer evidence. No live DataStore, Studio, MessagingService, TeleportService or multiplayer verification is claimed.
 
 The repository is not yet wired into MatchService, MatchPlaceBootstrap, MatchResultsService, RewardService or ReturnToHubCoordinator. MatchResultsStoreProvider and ReturnFailurePolicy are explicit MatchPlace readiness dependencies. Exact aggregate schema/key configuration and remaining policy/transport decisions remain owner gates. The tracked Obsidian Source Code snapshot has not been synchronized to this branch; see the cross-repository source register.
+
+
+## Source orchestration integration addendum — 28 December 2026
+
+Project source branch `codex/rs-results-reward-integration`, commit `222ffc08d7b62d95f4261060444c96dad5b7388a`, draft stacked PR [#19](https://github.com/enginejank-arch/Afterlife) adds MatchResultsService, durable RewardService delivery, profile-side GrantId/fingerprint idempotency and a policy-gated ReturnToHubCoordinator on top of the aggregate repository in PR #18.
+
+The aggregate remains the sole durable owner. MatchService waits for atomic Result + RewardPlan finalization before Results; return obligations are created in the same aggregate before Returning; each participant's return is completed only by a verified arrival handoff. Reward application does not block return once the plan and return obligations are durable.
+
+The integration is partial. ReturnTransferBackend and ReturnArrivalService are not implemented or wired, and MatchPlaceBootstrap does not yet compose the runtime. Exact StoreProvider/schema/key/lease, reward/result policy versions, return destination/party continuity/fallback/retry/grace/retention and shutdown recovery remain explicit gates. Fourteen deterministic tests are authored/registered but not executed. No live Roblox or DataStore verification is claimed.
