@@ -179,3 +179,17 @@ Codex must:
 ## Current branch preflight delta
 
 PR #14 and PR #16 remain open draft PRs on different bases (main versus codex/rs-od065-queue-shop-integration-v3) and overlap in six map-authoring/runtime files. Neither has been merged. The inspected branch has no map compiler, schema, generated data directory or GitHub Actions workflow. Do not report otherwise.
+
+
+## Controller-mode branch blocker
+
+The current `implementation/five-map-greybox-authoring` MapLoader is not a valid five-map runtime loader: it requires ThreatSpawn for every map and unconditionally places a physical Threat there. This contradicts the two environmental-controller maps.
+
+Use the mode-aware implementation as the basis for integration:
+- Internal enum: `EmbodiedHunter` or `EnvironmentController`.
+- YAML `environment-controller` must be explicitly normalized to `EnvironmentController`.
+- EmbodiedHunter: require ThreatSpawn; reject ControllerAnchor; physical Threat placement is allowed.
+- EnvironmentController: require ControllerAnchor; reject ThreatSpawn; never place a monster Threat rig.
+- Align MapCatalog, MapManifestCatalog/generated IR, MapLoader, DisasterControllerService, authoring contract, template validator and MatchPlace composition on this one enum.
+
+Do not merge the current greybox-authoring MapLoader as-is. The mode-aware loader still needs the complete nine-field template/catalog version-bundle comparison described above.
