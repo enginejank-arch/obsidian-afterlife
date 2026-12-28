@@ -191,3 +191,12 @@ The approved lifecycle boundary is: PlayerProfileSessionService orchestrates pla
 ## OD policy crosswalk — approved profile lifecycle boundary — 27 December 2026
 
 OD-008–OD-011 and OD-018–OD-019 approve this lifecycle boundary: PlayerProfileSessionService orchestrates player session lifecycle; PlayerDataService owns token/generation-fenced durable profile mutation and release through the per-UserId FIFO; legacy JobId-only writers are drained before fencing authority; and ShutdownCoordinator alone owns process-wide shutdown and BindToClose. This service participates in shutdown but does not own a competing global deadline or release path. Bounded queue/retry/shutdown values remain TBD under OD-010/OD-019. Exact constructor and participant tuple reconciliation remains required.
+
+
+## Canonical source race addendum — 27 December 2026 (RS-PERSISTENCE-RESEARCH-008)
+
+The current _loading map is keyed only by UserId. PlayerRemoving clears _loading[UserId] immediately, while the prior async _load worker also clears that same key when it completes. If a new Player instance joins before the old worker completes, the old worker may clear the new instance's in-flight marker. A late successful old load also calls PlayerDataService.ReleaseProfile(oldPlayer), which is unsafe until PlayerDataService release is fenced by exact durable LeaseToken/LeaseGeneration.
+
+Required: coalesce only requests for the same Player instance and local generation; never let an older worker clear a newer marker; treat PlayerRemoving as a departure/drain transition rather than an unconditional uncoordinated release; delegate exact token-fenced release through PlayerDataService's per-UserId FIFO. Global shutdown order remains owned by one ShutdownCoordinator.
+
+The source behavior is a static race inference; it was not reproduced. See [[Research/2026-12-27 Ruined Season Profile Lease Fencing Transfer Attempt Correlation and Cross-Repository Drift Audit]].
