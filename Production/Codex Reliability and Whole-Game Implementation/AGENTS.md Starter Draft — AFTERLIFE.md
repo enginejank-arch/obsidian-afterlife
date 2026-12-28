@@ -1,0 +1,50 @@
+# AFTERLIFE — AGENTS.md Starter Draft
+
+**Status:** Vault-controlled draft. Copy into the game repository only after owner approval of the test-workflow conflict and a clean source-branch review. This is intentionally a concise router, not the full project specification.
+
+## Project identity
+AFTERLIFE / Ruined Season is a Roblox asymmetric survival-horror experience. Preserve the approved five-map roster and Threat identities. Do not invent balance numbers, asset IDs, PlaceIds, product IDs, mechanics or policy decisions.
+
+## Repository and Studio safety
+- Before edits, confirm repository, branch, HEAD SHA, working tree and relevant open PR dependencies. Never overwrite user changes.
+- Before Studio MCP writes, call list_roblox_studios and verify the exact studio_id, universe/game identity, PlaceId, place purpose and DataModel. Re-enumerate after a place closes/reopens.
+- Keep production publishing, Creator Hub changes, live data migration, commerce activation and destructive DataModel edits behind explicit approval.
+- Prefer the smallest complete patch. Do not reformat unrelated files or create duplicate services/screens.
+- One writer owns each shared file at a time. Coordinate changes to PlayerDataService, shared types, remotes, catalog/manifest compilers, bootstraps, result repositories and transaction coordinators.
+
+## Authority and invariants
+- Owner-approved decisions and the canonical vault contracts govern intended behavior; source and Studio prove what is actually implemented.
+- If source, PRs, Studio or vault conflict, record the conflict and stop behavior-changing edits until reconciled.
+- Server owns gameplay, economy, inventory, prices, receipts, role, match state, objectives, damage, escape, results, rewards and transfers. Clients send intents and render authoritative snapshots.
+- Every durable mutation needs stable operation identity, idempotency, validation and recovery.
+- DataStore is durable truth; MemoryStore is temporary; MessagingService notifications are best effort.
+- Never assume two player-profile keys commit atomically.
+- UI never reports transaction/gameplay success before server acknowledgement.
+- Never claim code generation, a commit, MCP edit or screenshot alone proves completion.
+
+## Documentation router — load only what the task touches
+- Repository/PR/Studio integration: read the Source Truth Packet, branch/PR snapshot and source-reconciliation section of the Codex reliability standard.
+- Persistence, receipts, rewards, trades: read the relevant profile/receipt/transfer contract and second-pass Roblox edge-case research.
+- Lobby/matchmaking/teleport: read the lobby, queue, MatchBackend and MatchPlace composition contracts.
+- Maps/objectives/Threat/combat: read the canonical map manifest, selected map, objective, combat and Threat contracts.
+- Client/UI/HUD/input: read the remote protocol, screen-state, UI design and accessibility contracts.
+- Models/animation/audio/VFX: read the exact asset family, registry, rig/event ownership and selected map/role production brief.
+- Analytics/operations/compliance: read the event dictionary, privacy, content maturity and incident runbook.
+Do not preload every candidate brief or research document for an unrelated task. Preserve relevant hard requirements by loading the corresponding authoritative contract.
+
+## Roblox-specific traps
+- Verify current Creator Hub API signatures. ProcessReceipt and BindReceiptHandler are distinct receipt APIs with different return enums and handler precedence.
+- ProcessReceipt can be retried across servers, concurrently, and out of purchase order. NotProcessedYet has no simple timed redelivery guarantee.
+- UpdateAsync callbacks must not yield and may be retried. Failed writes can have unknown outcomes. Preserve per-key ordering and operation fingerprints.
+- ProximityPrompt, ClickDetector, Touched and client-owned physics are not proof of valid interaction/damage.
+- Workspace instances can stream out on clients; resolve stable IDs and handle stream lifecycle.
+- Interactive ScreenGui uses CoreUISafeInsets unless an intentional validated exception applies.
+- Player-to-player chat under 60 seconds must use TextChatService. Do not build custom rapid chat over ordinary remotes.
+- BindToClose callbacks run in parallel with a 30-second platform deadline; Afterlife uses one coordinator for deterministic ordered drain.
+
+## Execution and reporting
+- Use the active phase task packet: goal, context, allowed files, constraints, dependencies, done criteria and rollback plan.
+- Run relevant checks and tests available in the approved environment. Never claim a test ran without command/output and exit status.
+- Report separate states: specified, authored, static checked, automated tested, Studio verified, published verified.
+- Stop and report if a policy, numeric value, API signature, asset, PlaceId, migration, source ownership or transfer outcome is uncertain.
+- Finish the requested workstream's acceptance criteria and evidence; do not stop at the first code generation pass.
