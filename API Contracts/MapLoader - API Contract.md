@@ -434,3 +434,18 @@ Fixed ObjectivePoint and ExtractionPoint BaseParts must be anchored in productio
 The same server-side prompt Enabled/marker-identity and anchored target requirements apply to EscapeCoordinator ExtractionPoints, not only ObjectiveInteractionAdapter ObjectivePoints. The current inspected EscapeCoordinator callback also lacks a server-side Prompt.Enabled check. See [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]].
 
 Environmental ControllerAnchor validation is not player staging. The current loader skips physical Threat placement in EnvironmentController mode, while no inspected service/client uses the anchor to establish camera or staging. The separate controller presentation policy must be resolved before Tempest/Wildfire player experience is considered complete.
+
+
+## Current PR #35/40 implementation snapshot
+
+The newer source candidate `codex/rs-threat-service` includes the PR #35 mode-aware MapLoader improvements:
+- compares template MapVersion and every field in the nine-field MapCatalog version bundle;
+- requires eleven unique Survivor spawn candidates;
+- EmbodiedHunter requires ThreatSpawn and forbids ControllerAnchor;
+- EnvironmentController requires ControllerAnchor and forbids ThreatSpawn;
+- rejects PrototypeOnly templates;
+- preserves the compiled manifest and version bundle in map data.
+
+This is a source-branch implementation, not merged-main or Studio-verified behavior. The prior MapVersion-only comparison note applies to earlier implementation branches; it must not be generalized to the PR #35/40 candidate line.
+
+Remaining limitations: the compiler used by that branch consumes hand-maintained Luau MapManifestCatalog rather than the YAML manifests and omits Interactions, ObjectivePoints and ExtractionRegionId. MapLoader therefore has no compiled exact point/interaction/region crosswalk to compare against template markers. See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]].
