@@ -189,3 +189,14 @@ See [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, 
 ## Optional activities and lore
 
 The complete non-blocking optional task steps, risk/reward, failure behavior and InteractionIds are defined in [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]]. Every optional task remains outside the extraction dependency graph.
+
+
+## 12. Platform research integration — streaming, interactions and private trace state
+
+- The forest must be streamable. Do not make the entire woodland/facility persistent to preserve one prompt or sound emitter. Use stable server-side marker IDs and client prompt projection only while the corresponding target is streamed.
+- Root Snare is an anchored/server-authored state object. Armed, triggered, disarmed and expired are durable states; stream-out/in must not re-arm or duplicate it.
+- Scent Trace/Echo Howl evidence remains server-owned. Replicate only the coarse, authorized controller-facing sector/inference; do not expose exact trace positions or evidence records to Survivor clients.
+- Facility doors, generator state and extraction readiness are discrete server transitions. Do not rely on client-owned door physics or Touched for objective completion.
+- Test each required interaction after leaving the region, allowing stream-out, then returning; current state must be reconstructed without replaying effects or resetting work.
+
+Research authority: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]].
