@@ -50,3 +50,15 @@ No ResourceId or region is silently reassigned. These discrepancies require map/
 Crafting remains unapproved: no map-authored CraftingStations folder or station identities exist, and no station-tag/recipe compatibility is approved. Shelter zone IDs exist, but the generator's allowed buildable IDs do not fully match GameplayCatalog candidates; Rookery, Ashglass and Cinderline have no approved buildable candidates. Structure health, repair amount, placement bounds/limits and repair distance remain unapproved.
 
 GameplayCatalog remains Draft / RuntimeReady=false / NumericTuningApproved=false. Resource yields, quantities, recipes, craft durations, structure health, repair amounts, placement limits and repair distances remain unset. The five-map deficiency ledger is [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]].
+
+
+### Shelter zone registry reconciliation — 2026-12-28
+
+The audit found stale ShelterZones entries in MapManifestCatalog. The runtime catalog has now been reconciled to the five YAML manifests and generator:
+- HollowForest: HF_SHELTER_FOREST_EDGE, HF_SHELTER_CLEARING.
+- ForgottenValley: FV_SHELTER_RESIDENTIAL, FV_SHELTER_HIGH_GROUND, FV_SHELTER_UNDERGROUND.
+- RookeryFairgrounds: RF_SHELTER_MAIN, RF_SHELTER_SERVICE.
+- AshglassFoundry: AF_SHELTER_BREAKROOM, AF_SHELTER_CONTROL.
+- CinderlineRidge: CR_SHELTER_CAMPGROUND, CR_SHELTER_RANGER.
+
+Each zone now carries CandidateAllowedBuildables in the manifest. These are not approved buildable permissions. MapLoader validates exact ZoneId/RegionId/candidate-list markers, and MapInteractionManifestResolver resolves ShelterPlace by ZoneId and checks BuildableId against the candidate list. Production still requires an owner-approved AllowedBuildables list and PlacementValidationImplemented=true; those fields remain absent.
