@@ -129,7 +129,7 @@ Notification:
 - sanitized Payload.
 
 Rules:
-- Domain revisions are monotonic within the owning domain.
+- Domain revisions are monotonic within the owning domain. Snapshot DomainRevision is a non-negative integer; zero is a valid initial snapshot before the first mutation. Notification DomainRevision is positive because a notification represents a committed event.
 - Client ignores lower revisions and mismatched MatchId/MapId/MapVersion/MatchConfigVersion; notifications from a future PhaseRevision are rejected until a matching snapshot arrives.
 - EventId deduplicates replayed notifications.
 - A full safe snapshot can resynchronize after stream/connection loss.
