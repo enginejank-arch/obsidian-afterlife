@@ -38,6 +38,10 @@ Do not preload every candidate brief or research document for an unrelated task.
 - UpdateAsync callbacks must not yield and may be retried. Failed writes can have unknown outcomes. Preserve per-key ordering and operation fingerprints.
 - ProximityPrompt, ClickDetector, Touched and client-owned physics are not proof of valid interaction/damage.
 - Workspace instances can stream out on clients; resolve stable IDs and handle stream lifecycle.
+- PolicyService eligibility for both trade participants is queried from the server; a client can query only its local player.
+- Default DataStore GetAsync has a four-second cache; immediate verification may require DataStoreGetOptions.UseCache=false. Unknown write outcomes still require idempotent operation identity.
+- Property/attribute replication is not ordered relative to RemoteEvents; use versioned snapshots/revisions.
+- Inspect Script/LocalScript/ModuleScript type, parent and Script.RunContext before moving or creating scripts.
 - Interactive ScreenGui uses CoreUISafeInsets unless an intentional validated exception applies.
 - Player-to-player chat under 60 seconds must use TextChatService. Do not build custom rapid chat over ordinary remotes.
 - BindToClose callbacks run in parallel with a 30-second platform deadline; Afterlife uses one coordinator for deterministic ordered drain.
