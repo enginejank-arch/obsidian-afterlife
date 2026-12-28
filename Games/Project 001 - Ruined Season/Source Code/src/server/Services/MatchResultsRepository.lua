@@ -140,7 +140,11 @@ end
 function Repository:_read(matchId: string)
 	local key = self:_key(matchId)
 	if key == nil then return "Invalid", nil, "InvalidAggregateKey" end
-	local ok, record = pcall(function() return self._store:GetAsync(key) end)
+	-- Bypass Roblox's four-second local GetAsync cache for reconciliation reads.
+	-- A cached absence immediately after an ambiguous UpdateAsync failure is not authoritative.
+	local options = Instance.new("DataStoreGetOptions")
+	options.UseCache = false
+	local ok, record = pcall(function() return self._store:GetAsync(key, options) end)
 	if not ok then return "Pending", nil, "StoreReadUnavailable" end
 	if record == nil then return "NotFound", nil, nil end
 	if typeof(record) ~= "table" or record.MatchId ~= matchId then
