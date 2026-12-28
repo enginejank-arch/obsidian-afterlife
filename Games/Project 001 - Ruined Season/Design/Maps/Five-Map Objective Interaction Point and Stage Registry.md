@@ -233,3 +233,12 @@ The injected `AllowRequest` callback in TrustedInteractionAdapter is a candidate
 - AllowRequest/GetMatchContext must be explicit, tested dependencies. It must enforce roster/role/participant state, MatchId, MapId, MapVersion, phase, expected stage, per-action cooldown and request ingress/rate bounds.
 - The 512-operation adapter ledger is a match-level capacity cap; derive worst-case request count for 1v11 and add safe record-retention/pruning behavior before setting production policy.
 
+
+
+## Objective progress and sequential stage runtime contract
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]].
+
+The ObjectiveService currently stores scalar RequiredProgress/CurrentProgress and adds caller-supplied positive amounts. It has no ExpectedStageId/StageOrder. The current prompt-bound ObjectiveInteractionAdapter can therefore advance a multi-stage objective out of order if stage prompts are all active. Use a single server-owned ObjectiveStageService or a versioned ObjectiveService extension to own ordered stages and atomically complete an ObjectiveId only after required stages/predicate commit.
+
+Every interaction row must have a unique TargetStableId using the TGT_ + InteractionId convention. Multiple targets may resolve to one physical point/station, but only the server may determine the expected stage and permit its action. Client-supplied TargetStableId is intent, not permission.
