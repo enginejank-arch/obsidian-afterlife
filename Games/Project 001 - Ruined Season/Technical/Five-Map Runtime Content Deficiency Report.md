@@ -31,6 +31,7 @@ The highest remaining world-system blockers are:
 - MapLoader validates the exact ThreatAbilities set against one Configuration child per AbilityId in the server-only ThreatAbilityDefinitions folder.
 - Static source parity confirms the generator's region tuple lists exactly match MapManifestCatalog for all five maps (7, 7, 8, 8 and 8 regions respectively).
 - Static source parity also confirms exact ResourceNodeIds, ThreatAbilities, ProtectedVolumes, Threat/controller start IDs, extraction marker IDs, and all 30 objective InteractionId/ObjectiveId/RegionId tuples between MapManifestCatalog and BuildFiveMapGreyboxes.lua.
+- The active map clone is loaded into Workspace from a ServerStorage template. Workspace.StreamingEnabled and ModelStreamingBehavior remain Studio-only settings and have not been inspected; collision groups and CanCollide/CanTouch/CanQuery behavior are also unverified.
 - MapManifestCompiler emits a frozen objective Interactions dictionary and supports Objective, Resource, Craft/CraftBegin/CraftCommit, ShelterPlace/ShelterCommit/ShelterRepair intent schemas. Only objective interactions are currently authored in the five maps.
 - RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset. Production compilation rejects missing tuning.
 - ResourceNodeIds are now explicit in MapManifestCatalog and compiled manifests. Greybox ResourceSpawns carry NodeInstanceId equal to ManifestNodeId, tagged CanonicalDesignIdentityOnly. ResourceId and Quantity remain absent.
@@ -150,6 +151,7 @@ The generator retains ThreatAbilityDefinitions source folders with stable Abilit
 | Hazards | Hazard IDs/types and exact region volumes; effect assets and lifecycle data missing | No |
 | Threat targeting | Ability IDs exist; approved profiles/target regions/effect definitions missing | No |
 | Lighting/atmosphere | Visual pass only; no approved Lighting/Atmosphere/Sky profile | No |
+| Streaming/collision | Studio-only Workspace streaming settings and physical collision groups not inspected | No |
 | Collision/traversal | Static bounds checks only; Studio/nav/playtest absent | No |
 | Cleanup/restoration | Runtime services exist; map-specific physical effect restore not verified | No |
 | RuntimeReady | False | No |
@@ -163,6 +165,6 @@ The generator retains ThreatAbilityDefinitions source folders with stable Abilit
 5. Supply hazard effect definitions/assets and wildfire FuelLoad, SpreadDelaySeconds and ConnectedRegions through Agent 2/owner approval.
 6. Supply per-map Threat ability profiles, AllowedRegionIds, target/effect eligibility and telegraph effect definitions through Agent 2.
 7. Author map-specific Lighting/Atmosphere/Sky settings from approved art direction.
-8. Execute the Studio generator and semantic validator, then inspect physical assets, collision, routes, streaming and 1v1/multiplayer behavior.
+8. Execute the Studio generator and semantic validator; configure and inspect Workspace.StreamingEnabled/ModelStreamingBehavior; profile mobile streaming; inspect physical assets, collision groups, CanCollide/CanTouch/CanQuery, routes and 1v1/multiplayer behavior.
 
 No item quantities, resource yields, recipes, crafting durations, structure health, placement limits, repair distances, wildfire spread delays or ability tuning are invented by this report.
