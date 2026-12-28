@@ -91,3 +91,26 @@ Current Afterlife source evidence:
 - [ ] Verify server environmental modifications restore correctly on pause, abort, match completion and cleanup.
 
 No Studio inspection, Luau execution, device profiling, publish or deployment is claimed by this research update.
+
+
+### 6. Network ownership and server-side interaction validation
+
+Roblox automatically assigns network ownership of unanchored assemblies to nearby clients in common cases. A client that owns a part can influence its physics simulation and may manipulate Touched behavior. Roblox security guidance also warns that clients can invoke RemoteEvents/RemoteFunctions with arbitrary arguments and trigger prompts/events at arbitrary ranges or frequencies.
+
+**Implementation consequence for Ruined Season:**
+- Keep gameplay-critical world state server-owned. Anchor static map geometry, resource identity markers, objective markers, extraction anchors, hazard region volumes and ProtectedVolumes.
+- For any intentionally movable gameplay structure, explicitly decide its network-ownership policy; do not leave it to proximity defaults without threat analysis.
+- Treat ProximityPrompt, Touched, client-supplied Instance references, position claims and effect requests as untrusted signals.
+- Resolve stable IDs on the server, verify active MapId/MapVersion, role, phase, distance, target ancestry, cooldown, eligibility and current authoritative state before mutation.
+- Use server-side overlap/raycast queries with explicit filters. Bound query result sizes with OverlapParams.MaxParts and select CollisionGroup/IncludeInstances/ExcludeInstances intentionally.
+- Do not use OverlapParams.BruteForceAllSlow in live map loops; Roblox documents that it checks every part and negatively affects performance.
+- Set CanTouch=false on static map objects that do not require touch events; retain CanQuery only where spatial queries need those parts. Collision, touch and query eligibility must be reviewed independently.
+
+Sources:
+- https://create.roblox.com/docs/scripting/security/network-ownership
+- https://create.roblox.com/docs/scripting/security/security-tactics
+- https://create.roblox.com/docs/scripting/security/access-control
+- https://create.roblox.com/docs/reference/engine/datatypes/OverlapParams
+- https://create.roblox.com/docs/workspace/collisions
+- https://create.roblox.com/docs/projects/server-authority
+
