@@ -483,3 +483,12 @@ The source register must distinguish the separate v5 worker prototype from the l
 The v5 source also exposes a completion reliability gap: PartyArrived is published after the durable arrival update but the source lobby completion has no durable notification outbox/polling recovery; MessagingService is best effort. Same-AttemptId sequential duplicate dispatch can pass the source's process-local in-flight guard and repeat TeleportAsync. The companion research addendum records these details and the required v2 implementation plan.
 
 See [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]].
+
+
+---
+
+## Queue worker cadence and v5 startup validation — 2026-12-27
+
+The v5 prototype's source config sets a 5-second worker poll, 30-second lease and two legacy queue IDs. Every Waiting Room server starts a worker and attempts lease acquisition for both IDs each cycle. No randomized initial poll delay/jitter was found. Model source-server count against DataStore request and per-key throughput budgets before adopting this scheduling design.
+
+The same v5 config sets LobbyPlaceId/MatchPlaceId to zero sentinels; Config.Validate rejects them. Its green CI workflow verifies compilation, deterministic contracts and Rojo builds, not successful live bootstrap. Keep real PlaceIds, map readiness and live service access as separate gates. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]].
