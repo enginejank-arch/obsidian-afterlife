@@ -45,3 +45,5 @@ The root Research corpus remains the canonical evidence source. Move only projec
 - [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]] — candidate player-experience implications and test hypotheses; not approved requirements.
 
 - [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]] — current code PR stack, source reconciliation and remaining runtime gates.
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Catalog and Manifest Projection Parity Research Delta]] — game YAML/Luau/vault item and manifest parity research.
