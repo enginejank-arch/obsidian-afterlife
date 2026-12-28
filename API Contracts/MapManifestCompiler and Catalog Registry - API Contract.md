@@ -341,3 +341,10 @@ Draft PR #79 now implements the following source contracts:
 - MapVersion is TBD consistently across MapCatalog, MapManifestCatalog, YAML and generated templates. Compiler equality is enforced even in authoring mode.
 
 The per-map source/content gaps are recorded in [Five-Map Runtime Content Deficiency Report](https://github.com/enginejank-arch/Afterlife/blob/agent3/map-content-runtime-integration-20261228/Design/FiveMapRuntimeContentDeficiencyReport.md). The API contract remains Proposed and no map is RuntimeReady.
+
+
+## Hazard region volume runtime contract — 2026-12-28
+
+MapLoader now validates the exact compiled manifest Regions set against the physical HazardZones hierarchy. Every region must resolve to one uniquely named child folder whose RegionId attribute matches and which contains an anchored, positive-size RegionVolume BasePart. This rejects missing, duplicate, unexpected and unbounded region references before the template is admitted.
+
+This is spatial reference validation only. It does not imply HazardWarnings/HazardEffects exist or that disaster/wildfire effects can run. Production hazard readiness still requires approved effect definition IDs/versions, runtime effect implementation and wildfire connectivity/tuning where applicable.
