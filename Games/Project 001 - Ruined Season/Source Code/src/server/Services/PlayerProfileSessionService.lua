@@ -1,5 +1,5 @@
 --!strict
--- RUINED_SEASON | PlayerProfileSessionService
+-- AFTERLIFE | PlayerProfileSessionService
 -- Coordinates profile leases with LobbyPlace join and verified MatchPlace admission.
 
 local PlayerProfileSessionService = {}
@@ -36,7 +36,7 @@ end
 function PlayerProfileSessionService:_load(player: any)
 	if self._destroyed or player.Parent ~= self._players or self._loading[player.UserId] then return end
 	if self._playerData:IsLoaded(player) then
-		player:SetAttribute("RuinedSeasonProfileLoaded", true)
+		player:SetAttribute("AfterlifeProfileLoaded", true)
 		return
 	end
 	self._loading[player.UserId] = true
@@ -52,7 +52,7 @@ function PlayerProfileSessionService:_load(player: any)
 					break
 				end
 				loaded = true
-				player:SetAttribute("RuinedSeasonProfileLoaded", true)
+				player:SetAttribute("AfterlifeProfileLoaded", true)
 				self.ProfileLoaded:Fire(player, profile)
 				break
 			end
@@ -65,7 +65,7 @@ function PlayerProfileSessionService:_load(player: any)
 			if RETRYABLE[lastReason] then
 				-- Keep the player out of lobby/match actions while persistence is
 				-- unavailable. A later server rejoin can recover the profile.
-				player:SetAttribute("RuinedSeasonProfileLoaded", false)
+				player:SetAttribute("AfterlifeProfileLoaded", false)
 				player:Kick("Your profile could not be loaded. Please rejoin.")
 			else
 				player:Kick("Your profile could not be loaded.")
@@ -98,7 +98,7 @@ function PlayerProfileSessionService:Start()
 
 	table.insert(self._connections, self._players.PlayerRemoving:Connect(function(player)
 		self._loading[player.UserId] = nil
-		player:SetAttribute("RuinedSeasonProfileLoaded", false)
+		player:SetAttribute("AfterlifeProfileLoaded", false)
 		self._playerData:ReleaseProfile(player)
 	end))
 	return true, nil
@@ -111,13 +111,8 @@ function PlayerProfileSessionService:Destroy()
 		connection:Disconnect()
 	end
 	table.clear(self._connections)
-	local loadedPlayers = {}
-	for _, player in ipairs(self._players:GetPlayers()) do
-		if self._playerData:IsLoaded(player) then table.insert(loadedPlayers, player) end
-	end
-	for _, player in ipairs(loadedPlayers) do
-		self._playerData:ReleaseProfile(player)
-	end
+	-- PlayerDataService is the single owner of profile/lease release during
+	-- shutdown. This listener service only stops new PlayerAdded/Removing work.
 	table.clear(self._loading)
 	self.ProfileLoaded:Destroy()
 	return true
