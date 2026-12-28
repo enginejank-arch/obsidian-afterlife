@@ -309,3 +309,17 @@ The port also aligns prototype controller-mode labels with the PR #10 MapCatalog
 PR #14 remains the separate five-map runtime integration branch based on `main`; it is not reconciled with PR #10/PR #13 and must not be merged directly. PR #13's lobby-client work remains a separate integration dependency.
 
 **Execution boundary:** The generator has still not been executed in Roblox Studio. No generated models exist in a verified Studio session, and no geometry, traversal, performance, multiplayer or device test is claimed.
+
+
+## Implementation wave 10 — graph and topology validation hardening
+
+The Studio authoring validator now checks more than presence:
+- Each generated route part records its `FromRegionId` and `ToRegionId`.
+- The validator constructs the region adjacency graph and verifies every region is connected to the prototype graph.
+- Every objective's exact dependency string is checked against the canonical map-specific dependency table, not merely checked for valid references.
+- Objective marker region IDs must resolve to a region in the same map.
+- Unknown objective marker references are rejected.
+- The objective graph must remain acyclic, and FinalEscape remains separate from generic objective interaction markers.
+
+These checks validate authored metadata and graph connectivity only. They cannot certify that physical geometry is traversable, that routes are fair, or that hazards/counterplay are balanced. Studio execution and human traversal review remain mandatory.
+
