@@ -578,11 +578,11 @@ Not performed:
 - No physical map inspection.
 
 Remaining uncertainties:
-- 42 Afterlife and 136 vault branches (including each main branch) have no open PR head; the full tip-SHA/PR mapping is recorded in the branch inventory, but every unlinked branch still requires last-commit and unique-contribution review before archival classification.
+- 42 Afterlife and 136 vault branches (including each main branch) have no open PR head; the 287-row tip-SHA/PR mapping is recorded in the branch inventory, but every unlinked branch still requires last-commit and unique-contribution review before archival classification.
 - Agent 02's PR #141 is 12 commits ahead / 1 behind main and records OD-070–OD-072 owner-approved; canonical main synchronization remains pending.
 - Agent 01's PR #142 still contains the older 10:43 audit paragraph that says OD-070 is unsupported; it needs an update to reflect PR #141 and current PR #69 source reconciliation.
-- Current PR #69 head has OD-070 source implementation and passed Luau/project validation, but its full QA workflow is queued. The latest completed run 185 tested earlier source head c349b3c and is 28 commits behind current PR #69.
-- PR #92 test changes are 7 commits ahead / 28 behind current PR #69; no current-head workflow run was returned.
+- Current PR #69 head 1515dace has OD-070 source implementation; Luau/project validation and full QA are in progress. Latest completed runs are stale: PR #93's new harness run 52280745405 (44/84 pass, 38 fail, 2 blocked; 30 commits behind current PR #69) and PR #94 run 52281388900 (39/83 pass, 26 fail, 18 blocked; 26 commits behind).
+- PR #92 test changes are 7 commits ahead / 54 behind current PR #69; PR #94 is a newer 1v1 test branch but remains 26 commits behind. No completed QA result is current to PR #69 head.
 - The source-authority direction between Afterlife and the Obsidian vault remains unresolved; canonical vault main still has the older source tree.
 - The nested vault corpus's intended role and provenance are not yet established.
 - Exact Phase B transfer schema remains outside Agent 03's authority.
