@@ -179,3 +179,53 @@ Each map gets Configuration entries with AbilityId and `AuthoringStatus="NeedsAp
 - [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]]
 
 **Limitations:** this audit reads code and map data only. The generator was not run; positions, geometry, navmesh, collision, camera, device layout, physical traversal and all Studio behavior remain unverified.
+
+
+## 11. Validator audit — checks that are present and gaps that remain
+
+The companion script `studio/ValidateFiveMapGreyboxes.lua` was inspected at blob SHA `335854727b3ecfc088a672126d94dd1ae99b1587`. It correctly declares in its header that it checks structure/stable IDs only and does not validate geometry, traversal, balance, accessibility, performance, runtime or production readiness.
+
+### Checks that are actually implemented
+- Exactly five named map models are expected under Workspace.AfterlifeGreyboxMaps.
+- Model attributes must remain PrototypeOnly=true and RuntimeReady=false; MapVersion and catalog versions must remain TBD; NumericTuningApproved=false.
+- ControllerMode and expected controller marker presence are checked.
+- Required prototype folders include geometry, regions, boundaries, opening protection, hazard zones, objective definitions/points, extraction points, SurvivorSpawns and ability definitions.
+- Each expected region must have a region folder, floor tile, landmark base and hazard RegionVolume.
+- Abstract route attributes FromRegionId/ToRegionId are used to build undirected adjacency and BFS checks that all region IDs are connected.
+- Exactly four map boundary parts are required.
+- Opening protection marker kinds and region IDs are checked, and the validator explicitly requires GameplayProtectionImplemented=false for prototype volumes.
+- Exactly eleven Survivor spawn children are checked by count, each must be a BasePart with SpawnRole=Survivor and PrototypeOnly=true, names must be unique.
+- Objective definitions, RequiredPlayers=1, dependency strings and exactly one FinalEscape definition are checked.
+- Objective DAG cycles/unknown edges are checked.
+- ObjectivePoints must have unique ObjectiveId, valid ObjectiveRegionId, a known objective, and a ProximityPrompt child.
+- FinalEscape must not use a generic ObjectivePoint marker.
+- Exactly one ExtractionPoints BasePart is checked.
+- Required AbilityIds must be present; missing cooldown/warning/active/effect/allowed-region attributes are reported as blockers.
+- Geometry/traversal human review and version/readiness are always reported as blockers.
+
+### Important gaps that the current validator does not check
+1. **Extraction region identity:** it checks one extraction part exists, but does not compare the marker's RegionId or position against the final objective's declared extraction region. This is why the Forgotten Valley/Ashglass placement bug can pass structural validation.
+2. **Exact spawn-ID set:** it checks 11 unique BaseParts, but not exact membership in the compiled/YAML eleven-ID candidate list. An arbitrary set of 11 unique names can pass. It does not test 1v1 spawn selection fairness.
+3. **Objective prompt usability:** it checks that a ProximityPrompt child exists, but does not check Enabled, correct action text, input mode, hold semantics or that a server interaction handler exists. The generator disables every prototype prompt, so a structurally present prompt is not a usable objective.
+4. **Resource folder:** the required semantic folder check does not include `ResourceSpawns`; the current generic placeholder resource nodes are not checked for count, region, ResourceId, ItemId, fallback, enabled/disabled state or transaction behavior.
+5. **Shelter folder:** the required semantic folder check does not include `ShelterZones`; the generic shelter placeholder markers are not checked for count, region, BuildableId, placement footprint or protected-volume overlap.
+6. **Route physical geometry:** BFS uses only the route part's FromRegionId/ToRegionId attributes. It does not verify corridor overlap with region floors, actual touching/connection, width, floor continuity, slopes, collision, headroom or physical character traversal.
+7. **Spawn placement quality:** it does not check spawn floor grounding, avatar bounding-box separation, camera/egress clearance, protected zone coverage, controller line of sight or route-to-first-objective from each marker.
+8. **Opening protection implementation:** it confirms markers are explicitly not implemented; it does not and cannot certify runtime ability/hazard exclusion.
+9. **Hazard bounds:** it checks presence of a RegionVolume but not hazard footprint, overlaps with objective/spawn/extraction zones, route invariant or safe shelter invariant.
+10. **Extraction readiness:** it checks the marker count only, not final objective/marker linkage, marker placement, protected approach or per-user escape behavior.
+11. **Ability profile completeness:** it only records missing attributes as blockers; it does not validate positive/finite ranges, warning/active/cooldown values, counterplay, region eligibility parity or implemented effects.
+12. **Streaming/device/accessibility:** no stream-out/revisit, mobile, gamepad, PreferredTextSize, ReducedMotion, low-graphics or real-device performance checks exist.
+
+### Required validator revision before claiming a useful greybox pass
+- Add `expectedSpawnMarkerIds` and require exact set equality between eleven expected IDs, manifest IDs and actual template children.
+- Add `extractionRegionId`; require the final objective's objectiveRegions entry and extraction marker RegionId to match exactly.
+- Add explicit `shelterRegionIds` per map; require at least the intended shelter markers in those named regions, no heuristic string matching.
+- Require `ResourceSpawns` and `ShelterZones` folders and validate all placeholder/resource/placement markers are accounted for and explicitly prototype-only.
+- Report disabled prompts as "interaction not implemented"; do not count them as usable objectives. On production templates, validate the stable InteractionId and trusted server interaction binding instead of prompt properties alone.
+- Validate route geometry AABB/overlap and floor continuity as a static preflight, then require Studio navmesh and actual Survivor traversal.
+- Add spawn floor/clearance/egress and spawn-pair line-of-sight checks.
+- Validate protected volume, hazard, objective, resource, shelter, route and extraction overlaps.
+- Keep the existing unconditional blocker output for geometry/traversal, versions and runtime approval until human evidence is attached.
+
+**Conclusion:** the existing validator is a useful structural smoke check, not a map topology or gameplay validator. It can pass while extraction/shelter placements are wrong and objective prompts remain disabled.
