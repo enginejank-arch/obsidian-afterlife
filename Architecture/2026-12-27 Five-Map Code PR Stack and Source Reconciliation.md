@@ -317,3 +317,8 @@ The legacy ObjectiveInteractionAdapter uses ProximityPrompt.Triggered, marker Ob
 See:
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]]
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]]
+
+
+## 9. ThreatAbilityCatalog cross-reference
+
+The V1 ThreatAbilityCatalog source and vault art/design bibles have matching AbilityIds, but the runtime is not proven. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Threat Ability Phase, Effect Routing and Counterplay Parity Research Delta]] for phase eligibility, overlapping controller orchestration services, effect-route ownership and counterplay target gaps. Keep all 21 abilities DesignOnly/NumericTuningApproved=false until the canonical runtime, effect owners and Studio tests pass.
