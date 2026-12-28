@@ -140,3 +140,10 @@ Do not produce a final asset before its gameplay state and map/content dependenc
 - [ ] Source integration and verification separately authorized.
 
 No binary assets, source code, tests or uploads were created.
+
+
+## Presentation synchronization and asset loading addendum — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]].
+
+Extend the cross-modal asset contract with a shared CueId/EventId, audience/visibility class, authoritative source event, localization key, caption/visual equivalent, audio graph/asset, animation marker/track, VFX, expiry/cancel policy and reduced-motion/low-effects alternative. Keep gameplay authority on the server. Asset loading is staged: critical first-spawn/UI assets only, optional shop/profile previews on demand, explicit failed-asset fallback and no blocking of client input.
