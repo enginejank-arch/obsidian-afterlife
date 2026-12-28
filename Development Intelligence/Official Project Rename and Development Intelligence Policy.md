@@ -96,3 +96,16 @@ The map loader now prefers `RuinedSeasonMaps` and temporarily falls back to `Aft
 - Former Project 001 paths remain compatibility redirects or historical source folders until backlink and alias checks justify archival.
 
 These compatibility exceptions do not change the official current title: **Ruined Season**.
+
+
+---
+
+## 11. Superseding owner naming instruction — OD-072 (2026-12-28)
+
+**Current game name:** **Ruin Season**. This is the latest explicit Project Owner instruction and supersedes the earlier current-title wording in this policy and DI-DEC-0002.
+
+**Historical names:** Ruined Season is the superseded current title; Afterlife remains historical repository identity and provenance. Preserve old document titles, paths, commit references, source identifiers and persistent storage namespaces unless a separate compatibility-safe migration is approved.
+
+Use Ruin Season in all new/current-facing documentation. Do not perform global text replacement or mass path renames. First audit Obsidian backlinks/embeds, GitHub paths, Rojo mappings, source references, Roblox assets, product metadata and persistent data identifiers. Record any migration separately with rollback and verification evidence.
+
+**Authority:** Project Owner, explicit instruction in the 28 December 2026 Agent 02 execution conversation. **Status:** APPROVED. See [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] and [[Games/Project 001 - Ruined Season/Ruin Season Canon Reconstruction and OD-001-072 Decision Crosswalk]].
