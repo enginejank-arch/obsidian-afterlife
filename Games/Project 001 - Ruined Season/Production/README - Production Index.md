@@ -67,3 +67,6 @@ These are production handoffs, not evidence that binary assets, rigs, clips, upl
 
 ## Five-map implementation reconciliation
 - [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Branch Reconciliation Objective Transactions and Runtime Readiness]] — current divergent branch audit, objective graphs, interaction-registry mismatch, version readiness, Threat AbilityRuntime and MatchPlace composition blockers.
+
+## MatchPlace composition and lifecycle
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - MatchPlace Composition Event Ordering Canonical State and Service Ownership]] — constructor ownership graph, canonical participant state, competing Threat orchestration paths, objective compiler/runtime mismatch, admission event ordering and shutdown requirements.
