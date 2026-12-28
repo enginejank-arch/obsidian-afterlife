@@ -448,3 +448,12 @@ PR #21's builder currently places extraction markers in the last ordered map reg
 
 
 **Threat UI/presentation integration:** PR #40 adds server request/status methods but no Threat-specific client controller or RemoteEvent transition publisher was found in that branch. Add a versioned snapshot/event bridge (match/map identity, request ID, revision, stale-event handling and reconnect recovery) plus the approved Disaster/Threat UI, camera and input controller. Keep a UI design proposal separate from actual client and server implementation evidence.
+
+
+## Follow-on PR landscape and interaction transaction evidence
+
+See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]].
+
+PR #46 adds MatchRuntimeService/results/reward/disconnect policy modules but does not change MatchPlaceBootstrap; PR #50 is a design-only composition contract; PR #53 adds an all-five-map readiness gate on a separate branch; PR #54 adds an anchored/prompt-enabled/rate-limited ProximityPrompt adapter and atomic match-local InventoryService on main. PR #54's adapter explicitly rejects required-item markers until the transaction adapter is integrated, does not call InventoryService, and does not combine inventory commit with ObjectiveService progress.
+
+The integration plan should preserve PR #54's marker security checks but implement a single coordinated Objective + Inventory transaction, then compose the adapter and InventoryService into the selected five-map MatchPlace source line. Do not claim that the presence of either module closes the item requirement contract.
