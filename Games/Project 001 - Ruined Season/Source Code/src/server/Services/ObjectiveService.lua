@@ -13,6 +13,7 @@ local OBJECTIVE_TYPES = table.freeze({
 	Secondary = true,
 	Preparation = true,
 	FinalEscape = true,
+	ExtractionReady = true,
 	Threat = true,
 })
 
