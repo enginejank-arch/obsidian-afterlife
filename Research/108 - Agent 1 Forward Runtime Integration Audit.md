@@ -403,3 +403,19 @@ The current Agent 01 prompt defines Agent 02–08 as canon historian, repository
 ### Current Codex readiness decision
 
 Do not merge PR #106 or claim a clean-checkout handoff is ready yet. Its project instructions and skill architecture are valuable, but the status, PR inventory, workstream ownership and current test evidence must be refreshed. The existing harness's fail-closed authority rules remain consistent with the current project canon and should be preserved.
+
+
+## Selective map compiler implementation — 2026-12-28 11:08 UTC
+
+Agent 01 created draft Afterlife PR #88, `fix(maps): port design-only interaction manifest compiler`, targeting Agent 1 PR #69. This is a selective port from Agent 3 PR #79, not a wholesale merge of the highly divergent Agent 3 branch. It changes four files: MapManifestCompiler.lua, GameplayRuntimeFactory.lua, GameplayRuntimeFactoryTest.server.lua and MapManifestCompilerTest.server.lua. MapManifestCatalog was already present at the same content in the integration base. The compiler preserves Objective, Resource, CraftBegin and ShelterPlace interaction intents, validates stable identity and shelter candidate restrictions, and keeps design-only content separate from RuntimeReady. The factory validates the trusted MapLoader template through a protected IsA("Model") contract; the test fixture injects server RunService, movement validator and approved test-only movement policy.
+
+Integrated QA workflow **#52282020629** on PR #88 head `0656a5983705399a5c0aaa6058787d2c92f7b1c6` completed:
+- Luau parser/bytecode compilation: pass.
+- Rojo builds for all three projects: pass.
+- Rojo mapping and registered-test inventory: pass.
+- Advisory lint/format/type diagnostics: pass (advisory only).
+- Lune: **44/83 passed, 21 failed, 18 blocked** — overall NO-GO. Artifact ID 18044831404.
+
+Both changed regression suites pass: GameplayRuntimeFactoryTest 10/10 and MapManifestCompilerTest self-test. The 21 remaining failures include map context/cleanup, MatchBackend failed-player retry, outcome/results/reward/phase contracts, snapshot publication, MovementValidator input, Threat ability/runtime and the OD-067 role policy conflict. The 18 blocked cases remain unsupported fake Instance classes and scheduler emulation. Owners were notified on PRs #66, #71, #78, #79, #80 and #81.
+
+At the latest comparison, PR #88 is 18 commits ahead / 1 behind current Agent 1 PR #69; the only base-side change since the tested base is SurvivorStateServiceTest, which does not overlap the four changed files. PR #88 remains draft and unmerged. No merge into PR #69 or main is being performed without explicit owner authorization under the existing Codex PR-stack rule. The latest Agent 1 base head is `1515dacef45d99291a40c791f9bff240fc9d2269`; the tested PR #88 head is `0656a5983705399a5c0aaa6058787d2c92f7b1c6`.
