@@ -75,3 +75,9 @@ Selection is not production acceptance. Production acceptance is not sale approv
 ## 6. Owner decision record
 
 **Owner decision (2026-12-27): KEEP all 25 candidates (RS-BANNER-001–025).** All concepts are retained for final-shop curation and detailed design. This is not final artwork approval, production acceptance, sale approval, pricing approval or authorization to enable commerce.
+
+
+## Production handoffs
+
+- [[Production/Ruined Season Shop Catalog Expansion/Profile Banner Visual Design and Asset Production Brief - 25 Concepts]] — per-candidate visual direction, UI crop, source-art, export, accessibility and QA requirements.
+- [[Production/Ruined Season Shop Catalog Expansion/Codex Production Prompts - 25 Profile Banners]] — master Codex pipeline prompt plus 25 candidate-specific build prompts for editable layered artwork, responsive exports, previews, manifests and validation.
