@@ -86,7 +86,7 @@ This increment adds a canonical five-map registry and Studio-only greybox projec
 
 All five map definitions remain `RuntimeReady = false`. The greybox catalog is not a production manifest compiler and does not resolve the authored manifests' TBD versions, balance, item requirements, asset rights or final presentation. Greybox generation and selection are restricted to Roblox Studio. Production map voting remains closed until a map is explicitly approved and verified as runtime-ready.
 
-The increment does not complete MatchPlace gameplay composition, trusted objective interactions, individual escape, durable results/rewards/return, profile lease fencing, inventory/crafting/shelters, threat ability runtimes, production client UI, or release verification. No Luau parser, automated test, Roblox Studio execution, teleport/DataStore integration test or playtest was run.
+The increment does not complete MatchPlace gameplay composition, the production item-aware trusted interaction system, individual escape, durable results/rewards/return, profile lease fencing, inventory/crafting/shelters, threat ability runtimes, production client UI, or release verification. No Luau parser, automated test, Roblox Studio execution, teleport/DataStore integration test or playtest was run.
 
 ## Studio objective interaction prototype — 27 December 2026
 
