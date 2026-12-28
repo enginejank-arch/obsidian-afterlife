@@ -462,3 +462,56 @@ Do not load all shop cosmetics or unrelated asset packs for a map-only code task
 **Symptom:** Delayed first interaction and more non-asset API calls than asset delivery in first-minute analytics.  
 **Control:** Gate only on required profile/security/admission; defer noncritical details and load only selected map/role assets. Do not weaken mandatory policy gates.  
 **Proof:** First-60-second API call distribution, join-ready latency and asset load timing.
+
+
+## 14. Additional compiler/build and branch-integration failure modes
+
+See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]].
+
+### F35 — MapVersion is mistaken for a complete content version pin
+**Cause:** Codex sees MapCatalog's nine-field version bundle but only checks the template MapVersion attribute.
+**Symptom:** A template with the expected MapVersion but stale objective/item/resource/recipe/shelter/ability/accessibility catalogs is accepted as the same map revision.
+**Control:** Require MapLoader to compare every field from MapCatalog.GetVersionBundle against its template/server-side release identity before clone/admission; retain the complete accepted bundle in map context and match snapshot.
+**Proof:** Mutate each template bundle field separately while MapVersion remains equal; all mismatches must fail before a loaded map context exists.
+
+### F36 — Prototype TBDs are either blocking all greybox work or silently promoted
+**Cause:** One permissive/strict switch is used for every build, or Codex replaces unresolved numbers with guessed placeholders.
+**Symptom:** Either greybox authoring cannot proceed, or provisional progress/cooldown/yield/layout data is mistaken for production tuning.
+**Control:** One compiler with separate Prototype and Production modes. Prototype emits Workspace-only PrototypeOnly=true, RuntimeReady=false assets and preserves unresolved fields; Production rejects all required TBDs and unapproved data. Neither compiler mode can set RuntimeReady=true.
+**Proof:** Prototype succeeds with documented unresolved fields and remains unloadable; Production rejects the same inputs with stable structured diagnostics.
+
+### F37 — A frozen generated catalog is assumed deeply immutable
+**Cause:** Codex calls table.freeze only on the root table and assumes child tables/arrays are locked.
+**Symptom:** A consumer mutates nested objective/resource/ability definitions and changes shared runtime configuration.
+**Control:** Generate recursive deepFreeze or return defensive deep copies; add nested mutation tests for all generated tables.
+**Proof:** Mutation of the outer catalog and every nested map/objective/ability/array fails or changes only an isolated deep copy.
+
+### F38 — Branch PR mergeability is mistaken for integrated source compatibility
+**Cause:** Codex assumes all changes exist in one branch because separate PRs say mergeable.
+**Symptom:** Duplicate/conflicting MapLoader, generator, validator and MapTemplateAuthoringContract edits are lost or the gameplay bootstrap from another branch is missing.
+**Control:** Inspect PR base/head, changed filenames and exact overlap; record the integrated base and resolve overlapping files deliberately. PR #14 and PR #16 are open draft PRs on different bases and overlap in six map files.
+**Proof:** One selected integration branch has the full composed runtime graph and one set of generated authoring contracts; compare it to the intended base and verify each overlapping file.
+
+### F39 — No CI/build gate is mistaken for passing validation
+**Cause:** Codex sees test.project.json or a successful GitHub commit and assumes the compiler/schema/test checks ran.
+**Symptom:** YAML changes or generated code drift reach a branch without parser/schema checks, deterministic rebuilds, Luau/Rojo builds or Studio evidence.
+**Control:** Verify workflow files and actual run status for the exact commit. Current inspected source has no .github/workflows directory and no manifest compiler/test suite. Reconcile the README testing-policy statement with the existing test.project.json/test sources before adding CI.
+**Proof:** A workflow run attached to the exact commit records all configured non-deployment build gates; Studio TestService remains separately evidenced by actual Studio output.
+
+### F40 — Provisional greybox coordinates become final map tuning
+**Cause:** Coordinates and blockout geometry stay embedded in the generator while the YAML leaves them TBD.
+**Symptom:** Codex treats the generator's hardcoded region positions, paths or landmark categories as approved gameplay geometry/travel balance.
+**Control:** Move provisional spatial layout into per-map GreyboxLayoutProfiles, versioned against the source manifest digest and marked PrototypeOnly. Keep final approved dimensions/coordinates in the proper production authoring authority.
+**Proof:** Generated prototypes record GreyboxRevision and input manifest digest; no profile can be accepted as production MapVersion or RuntimeReady evidence.
+
+### F41 — Full manifest digest is written into replicated attributes
+**Cause:** Codex stores a full 64-character SHA-256 directly on a replicated Instance attribute.
+**Symptom:** In Roblox's documented server-authority attribute replication model, string attribute values over 50 characters do not replicate as expected.
+**Control:** Keep full digests in server-only generated data/lock records. Use only an approved short revision token for any model attribute, and verify whether the experience uses that server-authority attribute model before applying its limit as a universal rule.
+**Proof:** Full hash is validated server-side; replicated attributes remain within documented model constraints and are not used as sole integrity evidence.
+
+### F42 — Server-only gameplay definitions are replicated to solve client UI needs
+**Cause:** Codex places the compiled manifest in ReplicatedStorage so all client scripts can easily read it.
+**Symptom:** Private item requirements, fallbacks, controller tuning or internal map metadata become client-visible and may be treated as authority.
+**Control:** Keep full compiled manifest server-only. Expose a deliberately minimal, versioned public snapshot through the established server-to-client protocol; clients never decide objectives, resources, role abilities, extraction or match outcomes.
+**Proof:** Client-facing snapshots contain only approved display state; server services remain authoritative for all mutation/validation.
