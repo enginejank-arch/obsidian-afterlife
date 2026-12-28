@@ -970,3 +970,10 @@ MapLoader now validates HazardZones against the exact compiled manifest Regions 
 The Studio generator already creates the region folders and RegionVolume markers. The MapLoader contract test now includes 23 cases, including five hazard-region failure cases. The same validation was ported to Agent 3 source PR #63.
 
 This validates spatial region references only. It does not create HazardWarnings/HazardEffects, implement disaster effect lifecycles, or provide WildfireSpreadService's FuelLoad/SpreadDelaySeconds/ConnectedRegions. Hazard effect assets and numeric lifecycle tuning remain unapproved and production readiness remains false.
+
+
+## Implementation wave 21 — region source parity
+
+Static cross-reference of the five map region tuples in BuildFiveMapGreyboxes.lua against MapManifestCatalog.Regions now confirms exact ordered parity for all five maps: HollowForest 7/7, ForgottenValley 7/7, RookeryFairgrounds 8/8, AshglassFoundry 8/8 and CinderlineRidge 8/8.
+
+Combined with MapLoader's exact HazardZones/RegionVolume check, the spatial region identity chain is now source-consistent from catalog to generator to loader. This remains static source verification; no generated Studio instances or physical bounds have been inspected.
