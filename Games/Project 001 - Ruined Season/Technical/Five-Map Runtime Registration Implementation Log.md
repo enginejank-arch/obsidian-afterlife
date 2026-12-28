@@ -214,3 +214,21 @@ Static GitHub source assertions passed for:
 - RoleService and MatchService controller-mode propagation.
 
 These checks establish source presence and selected structural invariants only. They do not prove Luau compilation or runtime behavior.
+
+
+## Implementation wave 5 — per-map authoring crosswalk
+
+**Date:** 2026-12-27  
+**Source branch:** `implementation/five-map-runtime-registration`  
+**Status:** Design-to-source authoring crosswalk committed; no map geometry or numeric tuning invented.
+
+Expanded `Design/MapTemplateAuthoringContract.md` with map-specific stable authoring candidates transcribed from the canonical Obsidian map specifications:
+
+- All five maps' region IDs and candidate spawn/controller/extraction marker IDs.
+- Required objective IDs and dependency branches.
+- Optional objective IDs, explicitly kept outside the extraction prerequisite chain.
+- The Warden, Tempest, Bellman, Breaker and Wildfire ability ID sets.
+- Crosswalk validation rules requiring each region, ability, objective and interaction marker to resolve to exactly one server-owned authored definition.
+
+The crosswalk preserves the approved one-Survivor sequential-completion requirement. It does not fabricate dimensions, coordinates, progress thresholds, cooldowns, warning/active durations, resource yields, health, costs, or asset IDs. Those remain TBD and prevent RuntimeReady until authored and tested.
+
