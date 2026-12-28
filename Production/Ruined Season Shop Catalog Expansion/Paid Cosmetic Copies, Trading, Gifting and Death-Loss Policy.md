@@ -249,3 +249,9 @@ This document records the owner-directed model and Codex requirements. It does n
 ## Implementation blueprint cross-reference
 
 The executable engineering contract for this design is [[Production/Ruined Season Shop Catalog Expansion/Implementation Blueprint - Copy Economy Trading and UI]]. It defines Luau module ownership, server remote contracts, persistence semantics, cross-profile transfer recovery, match reservation/death-loss operations, client screen states, accessibility requirements and mandatory Studio/test acceptance gates. This document remains the product/design authority; the implementation blueprint supplies the coding contract.
+
+## Platform-source precision — PolicyService query context
+
+For trade eligibility, Codex must retrieve GetPolicyInfoForPlayerAsync for both participants in server context. Roblox documents that a client cannot call this method for a non-local Player; client-side policy checks are limited to the local player. The server must verify both returned tables and IsPaidItemTradingAllowed. If either retrieval fails or the field is absent/false, the transfer fails closed. A client-supplied eligibility value is never accepted.
+
+Source: [Roblox PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService) and [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]].
