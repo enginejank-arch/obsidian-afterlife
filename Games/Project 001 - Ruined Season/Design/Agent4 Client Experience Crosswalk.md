@@ -33,7 +33,7 @@ Do not enable an interaction because a RemoteEvent exists. Each mutation require
 | Combat / condition | Health and status projection accepted only when Survivor/Combat revisions agree. | Agent 2: safe telegraph, revive and effect detail contracts. |
 | Downed / revive | Server-confirmed Downed state is visible; no client-inferred revive eligibility or progress. | Agent 2: per-player revive UI projection and approved revive intent if enabled. |
 | Survivor threat warnings | No generic hidden-intelligence or raw threat telemetry is exposed. | Agent 2: sanitized telegraph/hazard/counterplay projection for Survivors. |
-| Threat role / abilities | PR #71 imports Agent 2's ThreatController, maps it into MatchPlace StarterPlayerScripts, shares session accessibility settings, adds touch/mouse/gamepad/keyboard targeting and server-confirmed movement-result feedback, and hides in-play controls during Results/Returning/Closed. PR #69 still lacks this mapping and does not provision/compose the Threat remotes. | Agent 1: port mapping/provisioning into MatchPlace. Agent 2: confirm allowed ability phases and publish ongoing self-only movement state if intended. |
+| Threat role / abilities | PR #71 imports Agent 2's ThreatController, maps it into MatchPlace StarterPlayerScripts, shares session accessibility settings, adds touch/mouse/gamepad/keyboard targeting, uses the server-published ActivationPhaseAllowlist for ability availability, presents server-confirmed movement-result feedback, and hides in-play controls during Results/Returning/Closed. PR #69 still lacks this mapping and does not provision/compose the Threat remotes. | Agent 1: port mapping/provisioning into MatchPlace. Agent 2: confirm allowed ability phases and publish ongoing self-only movement state if intended. |
 | Individual extraction | No attempt button or success state is fabricated. | Agent 2: EscapeCoordinator safe self projection and approved attempt transaction. |
 | Shared objective completion | Read-only objective state only. | Agent 2/objective owner: canonical completion and final outcome publication. |
 | Match results | Truthful RESULTS pending state; reward status is explicitly unavailable until a durable per-player delivery projection arrives. Survivor and Threat in-play panels are hidden. | Agent 2: durable per-player result and reward projection/schema. |
@@ -178,7 +178,7 @@ MatchClientState now mirrors the current MatchService ALLOWED_TRANSITIONS graph.
 
 Threat HUD now switches to a compact MATCH STATUS panel in Results, Returning and Closed. It hides objective, hazard, resource, target and ability controls, cancels any active target selection, and shows truthful result/reward/return/session-cleanup pending or unavailable status. Survivor Results now separates `RESULTS · PENDING` from `REWARD STATUS UNAVAILABLE`; Returning shows `RETURNING · PENDING` and `WAITING FOR HUB HANDOFF`. No result, reward grant or teleport completion is fabricated.
 
-GitHub Actions run [#321](https://github.com/enginejank-arch/Afterlife/actions/runs/52275378975) passed: three Rojo builds, 109 Luau files compiled and 36 unique test paths validated. No Studio/TestEZ or device runtime validation is claimed.
+GitHub Actions run [#342](https://github.com/enginejank-arch/Afterlife/actions/runs/52275877178) passed: three Rojo builds, 109 Luau files compiled and 36 unique test paths validated. No Studio/TestEZ or device runtime validation is claimed.
 
 
 ## Notification projection contract audit — 2026-12-28
@@ -186,3 +186,8 @@ GitHub Actions run [#321](https://github.com/enginejank-arch/Afterlife/actions/r
 Client notification handling now validates non-empty EventType, table Payload, optional non-empty OperationId, event identity, domain revision, phase transition and server timestamp. LastNotification retains EventType/OperationId/projected Payload and ServerTimestamp through a defensive view copy. MatchClientStateTest covers missing event metadata and verifies the view cannot mutate internal notification state.
 
 Server-side notification projection is still incomplete: none of SurvivorClientSnapshotProviders, SurvivorObjectiveSnapshotProvider, SurvivorShelterSnapshotProvider or MatchClientRoleSnapshotProvider currently implements ProjectSafeNotification, which MatchSnapshotPublisher.PublishNotification requires. The publisher will fail closed with NotificationProjectionUnavailable. Agent 1 has been asked to coordinate approved event projections with the domain owners; until then, use authoritative domain snapshots and do not invent event payload fields.
+
+
+## Threat ability phase presentation — 2026-12-28
+
+ThreatController now gates ability-button availability from each ability's server-published `ActivationPhaseAllowlist`, rather than assuming every ability is Active-only. The current catalog allows Active only; the UI will reflect future server-approved allowlists without authoritatively deciding activation. Server validation, target validity, resource spending and cooldown enforcement remain server-owned.
