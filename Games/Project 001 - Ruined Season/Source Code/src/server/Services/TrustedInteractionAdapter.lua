@@ -17,6 +17,8 @@ local function copy(value: any): any
 end
 
 local function canonical(value: any): string?
+	if value == nil then return "nil" end
+	if typeof(value) == "Vector3" or typeof(value) == "CFrame" then return typeof(value) .. ":" .. tostring(value) end
 	if typeof(value) ~= "table" then
 		if typeof(value) == "string" then return "s" .. #value .. ":" .. value end
 		if typeof(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
