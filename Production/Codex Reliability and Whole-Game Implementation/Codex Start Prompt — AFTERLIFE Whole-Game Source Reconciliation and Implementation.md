@@ -171,3 +171,9 @@ Verify exact Studio session, PlaceId, UniverseId, Game owner/group, Git branch/c
 Use the proposed partially managed source split unless the owner approves another: Git for code/config; Studio for authored maps/terrain/UI and Packages. Save/Playtest/Publish are different. Never treat save_place as publish. Do not use broad Rojo Syncback; use clean disposable branch + narrow map + dry-run + reviewed diff + full build/round-trip.
 
 For Assets API uploads, consult the type-specific route/limit matrix. One representative asset must pass import, moderation, permission, runtime and fallback checks before a batch. The official audio upload quota documentation conflicts between the Audio Assets page and Assets API guide; do not assume a quota until the exact path/account is verified.
+
+### Studio MCP session and asset delivery checklist — mandatory
+
+Before any Studio mutation, import, asset upload or publish, read [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]] and [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]].
+
+The preflight requires exact studio_id, PlaceId, UniverseId, owner/group, Git branch/commit, Rojo mapping, MCP scope state and approved upload folder. It also defines the one-asset proof, route-specific upload rules, Version History, staging and publish gates. Do not infer a Studio MCP connection from configuration; verify a live read-only call. Use the proposed partially managed workflow unless the owner approves a different source-of-truth model.
