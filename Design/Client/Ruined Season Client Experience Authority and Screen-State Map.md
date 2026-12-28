@@ -49,3 +49,10 @@ This specification consolidates existing concepts; it does not silently supersed
 [[Production/Codex Start Prompt - Complete Ruined Season UI and HUD]] is the paste-ready execution entry point. It requires Studio MCP instance verification, source/contract crosswalk, phased implementation, multi-device and multi-client testing, screenshot evidence and independent review.
 
 **Status:** Design and Codex handoff only. Production client source, connected Studio implementation, Studio verification and owner acceptance remain separate gates.
+
+
+## 6. Roblox platform reliability research authority — 27 December 2026
+
+[[Research/2026-12-27 Ruined Season Roblox UI Client Reliability and Transaction Research]] is now the technical research companion for the complete UI/HUD production specification. It adds verified current Creator Hub constraints for Input Action System, PreferredInput, gamepad focus, safe areas, adaptive layout, UI rendering performance, remote security, ProcessReceipt concurrency, paid-item trade eligibility and durable two-party transfer.
+
+This report refines implementation constraints; it does not supersede the approved screen-state/API/economy authorities. Codex must consume the report and satisfy R1–R10 evidence gates before any screen is marked Studio-Verified.
