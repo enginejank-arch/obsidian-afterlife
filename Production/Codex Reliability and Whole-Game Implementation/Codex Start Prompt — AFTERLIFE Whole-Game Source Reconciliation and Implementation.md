@@ -126,3 +126,7 @@ Separate these categories:
 8. Known defects/risks.
 
 Do not say "everything is implemented" when only some categories are complete. Do not claim continuous/background execution. Work in bounded, reviewable increments.
+
+### Performance and asset acceptance reference
+
+For client UI, HUD, maps, animation/audio/VFX and map loading work, load [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §16. Require MicroProfiler and Script Profiler evidence in the relevant contexts, tiered asset preloading, selected-map streaming, first-minute API-load review, long-text/large-text UI validation and current May 2027 chat/Quick Words review. Do not use a single desktop FPS screenshot as proof of smoothness.
