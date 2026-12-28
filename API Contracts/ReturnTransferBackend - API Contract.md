@@ -122,3 +122,14 @@ OD-015–OD-017 approve a separate return orchestration/transport boundary and i
 ## OD policy crosswalk — approved return transport boundary — 27 December 2026
 
 OD-015–OD-017 approve a separate return orchestration/transport boundary and independent per-player ReturnLedger progress. Prefer the original lobby when valid and authorized; otherwise use only an explicit approved fallback. Never silently move a private party into a public lobby or silently merge parties. One participant's return must not indefinitely block another's. Exact fallback destination, party restoration mechanics, retry/grace budgets and transport tuple details remain TBD; this adapter must not become a second owner of the durable return ledger.
+
+
+## Source implementation addendum — 28 December 2026
+
+A transport adapter now exists in project source branch `enginejank-arch/Afterlife/codex/rs-results-reward-integration`, draft PR #19. It follows the proposed public API: `Start`, `LaunchReturn(player, returnSnapshot, attemptIdentity)`, `GetAttemptStatus(returnId, returnAttemptId)`, `OnTeleportInitFailed` and `Destroy`.
+
+The adapter requires TeleportService, Players, HttpService, Clock, Logger and an approved Config containing LobbyPlaceId, an explicit destination allowlist, a TeleportOptions factory and a failure classifier. The factory/classifier are required injected Config functions; no public/private/reserved destination option or failure class is defaulted. TeleportData contains only the non-secret MatchId/ResultId/ReturnId/UserId/ReturnAttemptId/policy-version tuple. TeleportInitFailed is correlated to the exact TeleportOptions instance and tuple so stale events cannot poison a newer attempt. The adapter does not access DataStore or mutate ReturnLedger.
+
+ReturnToHubCoordinator consumes GetAttemptStatus and writes classified failures only through MatchResultsRepository.RecordReturnFailure. TeleportRequested is not arrival. LaunchUnknown, process-restart NotFound and unclassified failures remain unresolved; they are not treated as safe-to-relaunch. This avoids duplicate transport but means cross-process transport recovery still needs an approved reconciliation/lease/grace policy.
+
+Seven deterministic service-double tests are authored/registered but not executed. The adapter is not constructed by MatchPlaceBootstrap, no approved Config/factory/classifier is wired, and no live TeleportService or cross-place arrival test has been performed. OD-015–OD-017 destination/fallback, private-party continuity and retry/grace gates remain unresolved.
