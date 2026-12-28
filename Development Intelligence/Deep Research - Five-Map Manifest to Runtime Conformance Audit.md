@@ -356,3 +356,10 @@ The current branch comparison establishes a direct contradiction between the fiv
 This confirms that source branch reconciliation must select the **mode-aware** loader/controller implementation and normalize YAML's kebab-case `environment-controller` to one canonical code enum. Recommended internal enum is `EnvironmentController`, matching the mode-aware runtime-registration MapLoader, DisasterControllerService and its corresponding authoring contract. Do not normalize to `EnvironmentalSystem` unless every service/contract is deliberately migrated together.
 
 The greybox-authoring branch's MapLoader must not be used as the five-map integrated loader until the mode split is implemented. This is a P0 runtime blocker, not a naming-only discrepancy.
+
+
+## 15. Manifest metadata and readiness-test blind spot
+
+The `compatibility` fields embedded in the YAML manifests are branch-relative code status, not map content. The first two map manifests declare `expectedTemplateFolder: RuinedSeasonMaps` and MapLoader recognition true; the later three use a false recognition value and omit that folder setting. These values vary with source branch and become stale as code changes. Move them to a branch/commit-stamped ManifestCompatibilityReport and define the template folder once at project/runtime config level. The `unresolvedRequiredValues` prose list is author guidance, not a reliable machine validation source; generate concrete unresolved field paths from the parsed IR.
+
+The current MapLoaderRuntimeReadinessTest uses a MapCatalog where every map has RuntimeReady=false. MapLoader returns MapNotRuntimeReady before checking template hierarchy/controller mode. The test only proves fail-closed admission. It cannot validate successful template loading, the EnvironmentalController/EmbodiedHunter split or the full template bundle. Add a controlled/injected catalog and positive fixtures for both controller modes, while retaining the existing readiness rejection test.
