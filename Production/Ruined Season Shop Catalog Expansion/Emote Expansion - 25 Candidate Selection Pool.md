@@ -2,14 +2,14 @@
 
 **Document ID:** RS-SHOP-EMOTE-POOL-001  
 **Date:** 2026-12-27  
-**Status:** Owner selection worksheet — draft concepts; all decisions UNDECIDED  
+**Status:** Owner-selected KEEP for final-shop curation — production and sale approvals remain pending  
 **Branch:** `production/ruined-season-shop-catalog-expansion`  
 **Scope:** 25 cosmetic emote candidates for lobby/social use  
 **Commerce:** Disabled; no approved assets, SKUs, Product IDs, prices or grants.
 
 ## 1. Selection rules
 
-Choose **KEEP**, **REVISE** or **REMOVE** for each candidate. **KEEP** retains a concept for detailed design; it does not approve animation production, production acceptance or sale. All 25 begin UNDECIDED.
+The owner selected **KEEP** for all 25 candidates. KEEP retains each concept for final-shop curation and detailed design; it does not approve animation/art production, production acceptance or sale.
 
 Emotes are expressive cosmetics, not gameplay actions. Unless a later design gate explicitly approves a safe context, emotes are lobby/social-only. They must never:
 - Move the character from its authoritative position or alter movement, hitboxes, collision, posture-based visibility, detection, stamina, damage or objective interaction.
@@ -24,31 +24,31 @@ Animation requirements: use the canonical Roblox avatar rig; preserve block-prop
 
 | ID | Candidate | Primary expression | Decision |
 |---|---|---|---|
-| RS-EMOTE-001 | Quiet Acknowledgement | Small nod and brief hand lift | UNDECIDED |
-| RS-EMOTE-002 | Two-Finger Salute | Restrained two-finger salute | UNDECIDED |
-| RS-EMOTE-003 | The Long Exhale | Shoulders settle; controlled exhale pose | UNDECIDED |
-| RS-EMOTE-004 | Check the Map | Brief folded-map mime; no actual map or UI | UNDECIDED |
-| RS-EMOTE-005 | Stay Close | Small inward hand gesture | UNDECIDED |
-| RS-EMOTE-006 | Noted | Short writing-on-palm mime | UNDECIDED |
-| RS-EMOTE-007 | Nervous Glance | Quick side glance, then neutral | UNDECIDED |
-| RS-EMOTE-008 | Hands Up | Brief open-palms gesture | UNDECIDED |
-| RS-EMOTE-009 | Cold Hands | Rub hands together, restrained | UNDECIDED |
-| RS-EMOTE-010 | Shoulder Roll | One compact shoulder roll | UNDECIDED |
-| RS-EMOTE-011 | Sit and Rest | Controlled sit pose on a non-interactive invisible pose anchor | UNDECIDED |
-| RS-EMOTE-012 | Knees Up | Compact seated rest pose | UNDECIDED |
-| RS-EMOTE-013 | Crossed Arms | Brief guarded stance, no intimidation hitbox | UNDECIDED |
-| RS-EMOTE-014 | Pocket Check | Pat jacket pockets, no item retrieval | UNDECIDED |
-| RS-EMOTE-015 | Dust Off | Brush dust from sleeves | UNDECIDED |
-| RS-EMOTE-016 | Small Wave | Restrained one-hand wave | UNDECIDED |
-| RS-EMOTE-017 | Back Again | Short tired half-wave | UNDECIDED |
-| RS-EMOTE-018 | Thank You | Hand-to-chest acknowledgement | UNDECIDED |
-| RS-EMOTE-019 | After You | Small open-hand courteous gesture | UNDECIDED |
-| RS-EMOTE-020 | Fairground Bow | Brief, understated formal bow | UNDECIDED |
-| RS-EMOTE-021 | Foundry Wipe | Wipe brow with forearm; no tool | UNDECIDED |
-| RS-EMOTE-022 | Rain Shake | Brief shake of sleeves, no droplets/effects | UNDECIDED |
-| RS-EMOTE-023 | Listening | Hand near ear, no audio/range effect | UNDECIDED |
-| RS-EMOTE-024 | Resolve | Small fist close at chest, then relax | UNDECIDED |
-| RS-EMOTE-025 | Lights Out | A restrained end-of-day head dip; no lights or screen fade | UNDECIDED |
+| RS-EMOTE-001 | Quiet Acknowledgement | Small nod and brief hand lift | KEEP |
+| RS-EMOTE-002 | Two-Finger Salute | Restrained two-finger salute | KEEP |
+| RS-EMOTE-003 | The Long Exhale | Shoulders settle; controlled exhale pose | KEEP |
+| RS-EMOTE-004 | Check the Map | Brief folded-map mime; no actual map or UI | KEEP |
+| RS-EMOTE-005 | Stay Close | Small inward hand gesture | KEEP |
+| RS-EMOTE-006 | Noted | Short writing-on-palm mime | KEEP |
+| RS-EMOTE-007 | Nervous Glance | Quick side glance, then neutral | KEEP |
+| RS-EMOTE-008 | Hands Up | Brief open-palms gesture | KEEP |
+| RS-EMOTE-009 | Cold Hands | Rub hands together, restrained | KEEP |
+| RS-EMOTE-010 | Shoulder Roll | One compact shoulder roll | KEEP |
+| RS-EMOTE-011 | Sit and Rest | Controlled sit pose on a non-interactive invisible pose anchor | KEEP |
+| RS-EMOTE-012 | Knees Up | Compact seated rest pose | KEEP |
+| RS-EMOTE-013 | Crossed Arms | Brief guarded stance, no intimidation hitbox | KEEP |
+| RS-EMOTE-014 | Pocket Check | Pat jacket pockets, no item retrieval | KEEP |
+| RS-EMOTE-015 | Dust Off | Brush dust from sleeves | KEEP |
+| RS-EMOTE-016 | Small Wave | Restrained one-hand wave | KEEP |
+| RS-EMOTE-017 | Back Again | Short tired half-wave | KEEP |
+| RS-EMOTE-018 | Thank You | Hand-to-chest acknowledgement | KEEP |
+| RS-EMOTE-019 | After You | Small open-hand courteous gesture | KEEP |
+| RS-EMOTE-020 | Fairground Bow | Brief, understated formal bow | KEEP |
+| RS-EMOTE-021 | Foundry Wipe | Wipe brow with forearm; no tool | KEEP |
+| RS-EMOTE-022 | Rain Shake | Brief shake of sleeves, no droplets/effects | KEEP |
+| RS-EMOTE-023 | Listening | Hand near ear, no audio/range effect | KEEP |
+| RS-EMOTE-024 | Resolve | Small fist close at chest, then relax | KEEP |
+| RS-EMOTE-025 | Lights Out | A restrained end-of-day head dip; no lights or screen fade | KEEP |
 
 ## 3. Detailed concept guardrails
 
@@ -73,3 +73,8 @@ For every candidate advanced beyond selection:
 ## 5. Approval boundary
 
 Selection is not production acceptance. Production acceptance is not sale approval. Do not assign prices, Product IDs, acquisition routes, grant definitions or MonetizationCatalog entries. Commerce remains disabled and the live MonetizationCatalog remains empty until separate owner approval and verified platform setup.
+
+
+## 6. Owner decision record
+
+**Owner decision (2026-12-27): KEEP all 25 candidates (RS-EMOTE-001–025).** All concepts are retained for final-shop curation and detailed design. This is not final animation approval, production acceptance, sale approval, pricing approval or authorization to enable commerce.
