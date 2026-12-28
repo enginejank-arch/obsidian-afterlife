@@ -88,3 +88,8 @@ Required: front/side/rear/three-quarter orthographic views; neutral scale refere
 ## Audio event implementation dependency
 
 Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] to bind Warden's cues to validated states. Current feature-branch source treats Scent Trace and Echo Howl as Intel-only private hint results; the map specification requests a directional audio/visual tell for Echo Howl, so the reveal/audience contract must be resolved before wiring. Root Snare contact needs a dedicated server outcome signal. Pounce, Root Snare and Shadow Step need explicit manifest AbilityId-to-effect mappings. Preserve coarse information, committed recovery and no-omniscience fairness.
+
+
+## Threat runtime profile and audio integration audit
+
+Before implementation, follow [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]]. PR #40 now contains the 21-ability design catalog and ThreatService orchestration, but the catalog's AudioProfileIds remain TBD and the AbilityRuntime is still an injected dependency. Scent Trace/Echo Howl audience policy, ability lifecycle EventId/RequestRevision, and telegraph-versus-confirmed-effect audio stages must be resolved there. This art brief does not imply those runtime events or audio assets exist.
