@@ -117,7 +117,7 @@ This does **not** delete terminal lobby records, Player references or completed-
 - `WaitingRoomServer`: member notification fan-out span and recipient count; same reliable RemoteEvent payload and recipients.
 - `PlayerDataService`: per-attempt UpdateAsync latency and success/failure/retry counters, session renewal outcomes, sequential shutdown profile-release count/failure and total release duration. Retry and lease semantics are unchanged.
 - `RoleHistoryStore`: GetAsync/UpdateAsync/RemoveAsync durations and candidate/read-attempt/failure counters. Candidate history reads remain serial; compare-and-commit order unchanged.
-- `MatchRecordRepository`: DataStore read/write timing and outcomes, same-LobbyId queue wait/depth observations.
+- `MatchRecordRepository`: DataStore read/write timing and outcomes, same-LobbyId queue wait/depth observations. Wait latency is recorded with an elapsed-duration observation after the yielding BindableEvent resumes, not a MicroProfiler scope held across the yield.
 - `MatchmakingQueueService`: worker pass and lease counters, stage timing, observed queued/forming/lock/ready/dispatch counts, message receive/publish outcomes. The service is not constructed or started by the canonical bootstrap.
 
 ### 3.5 Durable transfer FIFO
@@ -128,7 +128,7 @@ A 48-operation regression harness checks no same-key concurrent overlap, progres
 
 ### 3.6 Test project
 
-`test.project.json` now maps the following six current tests:
+`test.project.json` now maps the following six current tests. It intentionally removes eleven stale main-branch test references that did not exist in the canonical `tests/` tree at this base; Agent 5's expanded tests remain to be reconciled when their source files are integrated:
 1. `MatchmakingQueueServiceTest.server.lua`
 2. `PerformanceDiagnosticsTest.server.lua`
 3. `ObjectiveServicePerformanceTest.server.lua`
