@@ -269,3 +269,9 @@ Research sources:
 - Roblox Creator Hub, *Gamepad input* — https://create.roblox.com/docs/input/gamepad
 
 **Research conclusion:** the highest-leverage reliability improvement is not a longer prompt. It is the combination of a versioned source-of-truth contract, dependency-ordered edits, explicit single-writer ownership, durable idempotent state, fault-injection tests, MCP runtime inspection and independent evidence-based acceptance.
+
+## Second-pass platform edge-case research and context-loading update — 27 December 2026
+
+The current second-pass findings are consolidated in [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]]. Important new Codex controls: use one deliberately chosen receipt API architecture (ProcessReceipt or BindReceiptHandler); model out-of-order/concurrent receipt callbacks and no timed retry guarantee; respect DataStore 30-request queue caps, 4 MiB key cap, read/write budget and stale GetAsync cache; keep MemoryStore/MessagingService non-authoritative; validate ProximityPrompt/physics signals; query both paid-item policies server-side; use CoreUISafeInsets and TextChatService correctly; inspect script RunContext and cross-channel replication ordering; treat Studio MCP search result caps and changing studio_id as explicit constraints.
+
+The whole-game and copy/trade start prompts now use progressive disclosure rather than requiring every long document to be preloaded for every task, consistent with current OpenAI Codex guidance. See [[Production/Codex Reliability and Whole-Game Implementation/AGENTS.md Starter Draft — AFTERLIFE]] for the concise router pattern.
