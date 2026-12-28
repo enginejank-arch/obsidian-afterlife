@@ -305,3 +305,14 @@ Current source audit findings are documented in [[Research/2026-12-27 Ruined Sea
 - [ ] Owner production acceptance.
 
 No runtime implementation, tests, Studio execution, publishing or deployment is claimed.
+
+
+## Outbox lifetime and persistence boundary clarification — proposed revision 0.2
+
+The word outbox here describes an owning service's bounded delivery/reconciliation record; it does not automatically mandate a DataStore write for every match event.
+
+- Match-scoped events needed only by in-process match consumers may use a bounded server-memory outbox/ledger for the lifetime of that match, with stable EventId/fingerprint and idempotent retry.
+- Persist an event/outbox obligation only when its owning domain contract requires recovery across server shutdown, place transfer or profile/session change. Reuse the appropriate existing repository/ledger (for example match result/reward, profile receipt or future authoritative invitation store); do not invent a parallel generic DataStore event log.
+- High-frequency/transient presentation cues do not enter a durable outbox. MatchNotification is best-effort presentation after recipient projection; MatchSnapshot and operation-status APIs are the recovery path.
+- If a match-server shutdown makes an unresolved in-memory cross-domain operation unrecoverable, follow the match abort/recovery policy rather than pretending the event was durably delivered.
+- MessagingService never replaces a persistent invitation or transaction record.
