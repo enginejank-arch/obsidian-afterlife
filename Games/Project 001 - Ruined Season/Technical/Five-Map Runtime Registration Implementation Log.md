@@ -127,3 +127,43 @@ Additional authored content/tuning required:
 ### Verification truth
 
 The feature branch files were fetched back after writes and checked for expected integration anchors. This is source-presence verification only; it is not syntax validation, unit testing, runtime validation or acceptance testing. Keep the branch unmerged until the missing policies, five map templates, client input, combat/participant services and Studio multiplayer tests are completed.
+
+
+## Implementation wave 3 — explicit controller-mode and map-template boundary
+
+**Date:** 2026-12-27  
+**Source branch:** `implementation/five-map-runtime-registration`  
+**Status:** Source edits committed; static retrieval/contract checks only. Not Studio-verified.
+
+### Implemented
+
+- Added `ControllerMode` to all five MapCatalog definitions:
+  - HollowForest / Warden, RookeryFairgrounds / Bellman, AshglassFoundry / Breaker: `EmbodiedMonster`.
+  - ForgottenValley / Tempest, CinderlineRidge / Wildfire: `EnvironmentController`.
+- Updated MapLoader validation and spawn routing:
+  - Monster maps require a `ThreatSpawn` BasePart and reject a `ControllerAnchor`.
+  - Disaster maps reject `ThreatSpawn` and require a `ControllerAnchor` BasePart.
+  - The controller anchor is removed from the replicated map clone and retained only in server map context.
+  - Only embodied monster threats are teleported to `ThreatSpawn`; environment controllers are not treated as physical monster characters.
+- Updated DisasterControllerService to reject non-disaster controller modes and require the server-owned `ControllerAnchor` in its map context.
+- Updated MonsterControllerService to reject non-monster modes and require a valid server-owned `ThreatSpawn`.
+- Added `Design/MapTemplateAuthoringContract.md` to the source repository with the five-map matrix, required hierarchy, marker ownership, stable-ID rules, solo objective constraints, and runtime readiness gates.
+
+### Design evidence checked
+
+The canonical Obsidian map portfolio and individual map specifications confirm the two distinct controller models:
+- Monster maps use an embodied hunter and a physical monster start marker.
+- Forgotten Valley and Cinderline Ridge use command-only environment controllers with a server-owned `ControllerAnchor`; the controller is not a melee monster avatar.
+- The portfolio requires one Survivor to complete all required objective work sequentially, optional objectives to remain non-blocking, and the final objective to represent extraction readiness rather than an individual escape.
+
+### Remaining boundary
+
+- The controller anchor is now validated and retained in server context, but a complete player-facing controller staging/presentation policy and accessible client command UI are not yet implemented.
+- No authored map templates, final geometry, resource/shelter content, or approved numeric tuning were added. Existing map specifications still contain TBD values and proposed content.
+- This wave does not make any map RuntimeReady. RewardPolicy, DisconnectPolicy, PlaceIds, CombatService/SurvivorStateService, client ability controls, Studio testing and multiplayer verification remain blockers.
+
+### Verification
+
+- Re-fetched the changed MapCatalog, MapLoader, DisasterControllerService, MonsterControllerService and authoring contract from the feature branch.
+- Static source assertions confirmed both controller modes, disaster ThreatSpawn exclusion, controller-anchor requirement, conditional monster spawning and matching controller-service validation.
+- No Luau compiler/type checker, automated Luau tests, Roblox Studio execution, publish or deployment was run.
