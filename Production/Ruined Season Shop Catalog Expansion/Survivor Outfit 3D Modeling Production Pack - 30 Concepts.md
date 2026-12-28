@@ -507,3 +507,14 @@ Platform checks:
 Do not treat these platform ceilings as the project's final polycount or runtime budget. Profile the approved rig and outfit family on representative devices; keep silhouettes and interaction/attachment points stable.
 
 References: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §21 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]].
+
+## Generated avatar and MaterialVariant compatibility boundary
+
+Roblox Studio MCP can generate rigged/animatable R15 avatars and MaterialVariants, but these outputs are candidates only.
+- A generated R15 avatar cannot silently replace the established Survivor block-proportioned rig. Compare skeleton hierarchy, proportions, scale, part names, joint setup, accessory attachments, animation and collision against the approved project rig.
+- Treat generated avatar body/head/clothing as separate visual/rigging outputs; do not assume it has become a Marketplace body/accessory asset or cloud-published asset merely because it appears in Studio.
+- Any outfit model must preserve the actual player rig and gameplay hitbox/collision. Do not add unapproved body proportions, reach, speed or role silhouette changes.
+- Generated MaterialVariant results must be recorded as MaterialVariant instance/name plus base material/properties; they are not a numeric Roblox asset ID by themselves. Test on weathered wood, damp timber, oxidized metal, stained concrete, wet stone and other approved surfaces, with low graphics/mobile contrast review.
+- Preserve generator source/parameters and generated output separately. A generated folder or local material variant is not a released reusable asset.
+
+See [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §10.
