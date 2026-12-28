@@ -253,3 +253,17 @@ Before any asset enters a gameplay template:
 - Final asset count and performance budgets are measured, not guessed.
 
 **Related authority:** [[Art/Ruined Season Art Direction Bible]] · [[Art/Ruined Season Material Palette and Damage-State Mapping]] · five individual Threat Art Bibles · five Complete Gameplay Blueprints.
+
+
+## 11. Gameplay asset collision and network ownership metadata
+
+The asset manifest must add the following fields before any gameplay-relevant assembly enters a map template:
+- `CollisionAuthority`: ServerGameplayProxy / ServerWorldCollision / ClientPresentationOnly / None.
+- `PhysicsOwnershipPolicy`: AnchoredServer / ServerNetworkOwned / AutomaticNonCritical / ClientCosmeticOnly.
+- `StateAuthority`: owning service and stable state ID.
+- `InteractionAnchorKey`: stable server marker key where a prompt/action applies.
+- `StreamingPolicy`: Default / Atomic / Persistent / PersistentPerPlayer, with a written reason for any Persistent choice.
+- `ReplicationClass`: CriticalState / NearbyPresentation / EphemeralEffect / ServerOnly.
+- `RevisitBehavior`: restore current snapshot / no replay / respawn only on match reset.
+
+No gameplay-critical objective, pickup, damage, route, trap, extraction or hazard result may depend solely on client-owned unanchored physics or Touched. Prefer anchored collision proxies and discrete server-owned transitions. If a dynamic assembly is required, declare the policy and validate its physics/latency behavior. Roblox warns that SetNetworkOwner(nil) may make motion jittery, so do not apply it indiscriminately.
