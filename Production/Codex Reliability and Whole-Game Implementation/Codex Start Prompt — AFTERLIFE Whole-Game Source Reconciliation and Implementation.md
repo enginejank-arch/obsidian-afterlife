@@ -177,3 +177,13 @@ For Assets API uploads, consult the type-specific route/limit matrix. One repres
 Before any Studio mutation, import, asset upload or publish, read [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]] and [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]].
 
 The preflight requires exact studio_id, PlaceId, UniverseId, owner/group, Git branch/commit, Rojo mapping, MCP scope state and approved upload folder. It also defines the one-asset proof, route-specific upload rules, Version History, staging and publish gates. Do not infer a Studio MCP connection from configuration; verify a live read-only call. Use the proposed partially managed workflow unless the owner approves a different source-of-truth model.
+
+### Studio AI generation and AssetService publication — mandatory reference
+
+Before using generate_mesh, generate_procedural_model, generate_material, generate_avatar, generate_animation or AssetService:CreatePlatformContentAsync, load [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §9.
+
+Classify request as edit-time authored content or runtime behavior. Generate one proof only, review it against the actual rig/map/asset contract, and do not assume generation publishes or integrates it. The new creator AssetService requires AssetCreateUpdate and the correct Studio MCP asset:write permission.
+
+Publishing nested content can leave child assets behind if the root operation fails. A retry can create duplicates. Record operation ID + source hash, capture structured errors/Output warnings, reconcile child assets and root inventory before any retry. Preserve exact version-pinned Content URI and update source DataModel references as a separate reviewed step.
+
+R15 prompt generation is humanoid-only, standard R15, max 10 seconds; verify target rig. Do not use humanoid generation for Tempest/Wildfire. Generation defaults/quota are not gameplay or performance approval.
