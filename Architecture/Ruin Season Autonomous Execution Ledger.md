@@ -30,6 +30,20 @@
 
 The derived-source counterpart is `Design/AutonomousExecutionLedger.md`.
 
+## Source-checkout reconciliation — 2026-12-28
+
+This checkpoint records the source state visible in the current local workspace; it supersedes older claims above about the derived checkout branch and head where they conflict. No implementation was copied or promoted during this reconciliation.
+
+- The canonical vault Git checkout is `D:\Downloads\afterlife`, remote `enginejank-arch/obsidian-afterlife`, branch `main`, commit `3a6a7ddd7a6d0a0c025257cad0cb183d429671e1`. Its tracked working tree is clean; `.obsidian/` is untracked and was left untouched.
+- The separate derived source checkout is `D:\Downloads\ruined season\ruined season`, remote `enginejank-arch/Afterlife`, branch `main`, at the same local commit `3a6a7ddd7a6d0a0c025257cad0cb183d429671e1`. Its tracked working tree is clean; `.obsidian/` is untracked and was left untouched. The repository owner differs from the sandbox user, so Git inspection used a command-local `safe.directory` exception; no global Git configuration was changed.
+- A read-only inventory found the derived checkout has a much larger runtime graph, including `MatchPlaceCompositionFactory`, `MatchPlaceStartupCoordinator`, `GameplayRuntimeService`, results/return services, and additional gameplay modules. The canonical vault source snapshot still has the smaller 22-runtime-module baseline and its MatchPlace bootstrap only constructs backend, profile, monetization, and arrival services. Presence in the derived checkout is not evidence of compatibility, approval, vault integration, or runtime readiness.
+- A remote heads refresh was attempted with `git ls-remote` but failed because the environment could not connect to `github.com:443`. Therefore current remote branch heads, PR state, issues, and Actions results were not refreshed and must not be inferred from local `main` or older ledger entries.
+- The derived checkout's composition factory and exact constructor graph have not yet been reconciled against canonical vault contracts, owner decisions, or source hashes. Bulk copying it would cross the documented vault-authority boundary and could import incompatible contracts. The source decision remains blocked pending a local exact API/dependency comparison and current remote evidence when network access is available.
+
+### Next exact action
+
+Build a bounded file-by-file compatibility table for the derived composition factory's required modules against canonical vault source and the current MatchPlace API contract. For each dependency, record path, constructor signature, contract/version evidence, current source status, and whether a safe port exists. Only after this table identifies a coherent minimal slice should canonical source be changed; keep PlaceId sentinels and all map `RuntimeReady=false` gates intact. Recheck remote heads/PR/CI when GitHub access is restored.
+
 ## Active continuation checkpoint — 2026-12-28
 
 - Reconfirmed the canonical vault source and derived checkout are different revisions. The derived checkout is `D:\Downloads\ruined season\ruined season`, branch `codex/ruin-season-integration-20261228`, based on `origin/agent01/map-manifest-compiler-port-2026-12-28`; it reports 17 local commits ahead. The inherited untracked `.obsidian/` directory was left untouched.
