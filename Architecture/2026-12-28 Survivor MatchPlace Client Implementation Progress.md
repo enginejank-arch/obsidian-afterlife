@@ -8,26 +8,26 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `bbc931880ca02147d8adfa1b659237db5cb9dfd8`  
+Current implementation head: `3c716630d20e57a2ba5f224811082ddad311510c`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
 ### Client state and presentation
 
-- `src/match/client/MatchClientState.lua`: validates the OD-071 snapshot, notification and response envelope baseline; rejects stale or mismatched identity/revision data; deduplicates notification EventIds; ignores duplicate domain snapshots; exposes opaque safe domain snapshots for later owner-approved presentation.
+- `src/match/client/MatchClientState.lua`: validates the OD-071 snapshot, notification and response envelope baseline; rejects stale or mismatched identity/revision data; deduplicates notification EventIds; rejects future-phase notifications; accepts a same-revision snapshot after a notification when the stored snapshot is older; preserves numeric/string MapVersion values.
 - `src/match/client/MatchClientController.client.lua`: responsive map/phase, server-assigned self role/participation, condition/health/status and read-only inventory/carry HUD, exact remote-folder discovery, preferred-input hints and an accessibility-preferences panel.
 - `src/match/client/MatchClientSettings.lua`: local-only session settings for text scale, high contrast, captions, reduced motion, low effects and audio preferences. Settings are not persisted across sessions and are not yet connected to all downstream audio/effect/caption systems.
 
 ### Server transport and self-only providers
 
 - `src/server/Services/SurvivorClientSnapshotProviders.lua`: provides service-owned self-only SurvivorState and Combat projections plus an optional read-only Inventory projection. Survivor state exposes self role/participation/revisions; Combat exposes self health/max health/status IDs/remaining time; Inventory exposes ItemId/Quantity/carry weight/revision only. Providers omit UserId, UniqueId, metadata, policy and internal effect IDs, and fail closed on phase-revision mismatch.
-- `CombatService:GetParticipantCombatSnapshot(matchId, player)` validates the invoking player and omits internal UserId, PolicyVersion and SourceEffectId.
-- `SurvivorStateService:ApplyMatchPhase` and `CombatService:ApplyMatchPhase` now reconcile monotonic phase revisions idempotently. Survivor participant state revisions advance with phase changes. Combat effects/new revives are gated to Active/Escalation/FinalObjective, and pending revives are cancelled on non-combat phase transitions. Previously committed effects and cancelled revive request IDs remain idempotent across phase changes.
+- `CombatService:GetParticipantCombatSnapshot(matchId, player)` validates the invoking player and omits internal UserId, PolicyVersion and SourceEffectId. Snapshot projection validates health bounds, participation state and active status presentation fields.
+- `SurvivorStateService:ApplyMatchPhase` and `CombatService:ApplyMatchPhase` now reconcile monotonic phase revisions idempotently. Survivor participant state revisions advance with phase changes. Combat effects/new revives are gated to Active/Escalation/FinalObjective, and pending revives are cancelled on non-combat phase transitions. Effects, revives and self snapshots fail closed during Survivor/Combat phase fan-out drift. Previously committed effects and cancelled revive request IDs remain idempotent across phase changes.
 
 ### Server transport foundation
 
 - `src/server/Services/MatchRemoteProvisioner.lua`: idempotently provisions the five OD-071 RemoteEvents under the protocol document's proposed `ReplicatedStorage/RuinedSeasonRemotes` folder. It validates all existing names/classes before creating missing instances and fails closed on collisions.
-- `src/server/Services/MatchSnapshotPublisher.lua`: creates versioned snapshots from server-derived match context and registered domain providers. Notifications require a domain-owner `ProjectSafeNotification` projection; raw state cannot be forwarded directly.
+- `src/server/Services/MatchSnapshotPublisher.lua`: creates versioned snapshots from server-derived match context and registered domain providers. Notifications require a domain-owner `ProjectSafeNotification` projection; raw state cannot be forwarded directly. Notification envelopes now include complete pinned MatchId/MapId/MapVersion/MatchConfigVersion/PhaseRevision identity. `PublishAll` continues independent domains after a provider gap and reports all failures instead of starving later providers.
 - The modules are reusable and mapped into MatchPlace through the existing services folder. They are **not yet composed by MatchPlaceBootstrap**.
 
 ### Screen crosswalk
@@ -50,7 +50,7 @@ Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 - Client never sends a mutation intent in this increment.
 - Only explicit service-owned self-only SurvivorState/Combat and read-only Inventory projections are rendered. The invoking player's server-assigned Role is displayed; Threat-role clients hide Survivor-only condition/inventory panels. All other domain payloads remain opaque until their owners provide safe schemas; no guessed objective, resource, crafting, shelter, hazard, extraction, result or reward fields are displayed.
 - The publisher only accepts registered server-side domain providers. Each provider must return a safe projection; notification projection is domain-owner controlled.
-- MatchIntent and MatchStatusRequest are provisioned but currently have no handlers. They must not be treated as implemented request paths.
+- MatchIntent and MatchStatusRequest are provisioned but currently have no handlers. The client cannot yet request a recovery snapshot if its initial server push is missed; no request envelope or RequestId encoding has been guessed. They must not be treated as implemented request paths.
 - Ping remains gated on PingService composition/readiness/policy. Generic ItemUse remains disabled pending an approved UseItemCoordinator and effect contract.
 - No hidden positions, private transfer data, profile/lease tokens or arbitrary participant state may be published.
 - The settings module is local session state only. It does not persist preferences. Text scale and contrast affect the current HUD; Music/SFX preferences apply when matching SoundGroups exist. Captions/reduced-motion/low-effects preferences are stored for downstream systems, but those full presentation pipelines are not yet integrated.
@@ -72,17 +72,17 @@ These are design requirements/research findings, not proof that the maps or corr
 - PR #64 (Agent 1 forward runtime integration plan) is documentation-only at its current head. It confirms Agent 1 owns MatchPlace composition and that the service graph, results/return branches and several service schemas remain under reconciliation. The inspected MatchService changes Phase but does not yet increment or publish PhaseRevision; Agent 1 has been notified.
 - Agent 4 posted implementation handoff comments on PRs #37, #59 and #64 asking Agent 1 to compose the remote/publisher modules and asking service owners for stable domain names, revision ownership and safe payload projections.
 - PR #51/#59 both modify MatchRuntimeService; Agent 1's reconciliation plan identifies this as a shared-file conflict. Agent 4 has not edited that service.
-- PR #54/#58 objective/resource transaction boundaries, #59/#60 catalog/recipe/MapVersion differences and #59/#61 shelter/buildable manifest differences remain owner-boundary conflicts. The read-only Inventory projection uses the byte-identical GetInventorySnapshot API present on #37/#59 and is awaiting #54 owner confirmation; Agent 4 has not altered InventoryService or its schema.
+- PR #54/#58 objective/resource transaction boundaries, #59/#60 catalog/recipe/MapVersion differences and #59/#61 shelter/buildable manifest differences remain owner-boundary conflicts. The read-only Inventory projection uses the byte-identical GetInventorySnapshot API present on #37/#59 and is awaiting #54 owner confirmation; Agent 4 has not altered InventoryService or its schema. Inventory starts at Revision=0 while the current positive DomainRevision envelope rejects zero, so its initial empty snapshot is not published until the owner/protocol resolves the revision boundary.
 - Agent 3's PR #63 identifies unresolved physical resource-node to ResourceId mapping and Rookery ITEM_INCIDENT_LEDGER catalog meaning. Do not create resource/crafting UI around unresolved IDs.
 
 ## Verification status
 
 - PR #62 is open draft and unmerged. GitHub currently reports PR #62 non-mergeable; mergeability should be rechecked after parent-stack reconciliation.
-- GitHub compare at the latest inspected head reports 144 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
-- No GitHub status checks or workflow runs have been reported for the latest inspected head.
+- GitHub compare at the latest inspected head reports 154 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft and GitHub reports it non-mergeable against its parent stack.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed.
-- The remote/publisher modules and self-only Survivor/Combat providers are not yet wired into MatchPlaceBootstrap; live snapshots will not arrive until Agent 1 composes them, adds the currently missing MatchService PhaseRevision, forwards committed phase transitions in SurvivorState → Combat → Threat order, and registers the providers.
+- The remote/publisher modules and self-only Survivor/Combat/optional Inventory providers are not yet wired into MatchPlaceBootstrap; live snapshots will not arrive until Agent 1 composes them, adds the currently missing MatchService PhaseRevision, forwards committed phase transitions in SurvivorState → Combat → Threat order, registers the providers, and implements a safe initial/reconnect status recovery path.
 
 ## Re-evaluated next work order
 
@@ -93,3 +93,25 @@ These are design requirements/research findings, not proof that the maps or corr
 5. Complete touch/gamepad/keyboard interaction, captions, audio, reduced-effects and focus navigation; connect session preferences to actual presentation systems.
 6. Run the full registered test harness, Luau analysis and Rojo builds, then execute 1v1 and 1–11 Survivor Studio scenarios on all five maps.
 7. Reconcile the final source stack and verify all test mappings before promoting PR #62 beyond draft.
+
+
+## Latest implementation audit — 2026-12-28
+
+The latest pass corrected three transport/state issues:
+1. MatchNotification previously omitted MapId and MatchConfigVersion even though the client validates the pinned identity. Publisher now includes both fields; client also accepts numeric MapVersion notifications without coercion.
+2. A notification could advance a domain revision before its corresponding snapshot arrived. The reducer now accepts the same revision snapshot if its stored snapshot is older, while preserving duplicate-snapshot idempotency and rejecting future-phase notifications.
+3. MatchSnapshotPublisher:PublishAll previously stopped at the first unavailable provider. It now attempts every registered domain, aggregates failures, and does not claim full success when one provider is unavailable.
+
+Additional safety:
+- CombatService now rejects effects/revives while SurvivorState and Combat phase revisions are temporarily inconsistent. Self combat snapshots already fail closed on the same drift.
+- Combat snapshot providers validate finite health bounds, known participation states, and active status presentation shape before projection.
+- The client shows the invoking player's server-assigned role and hides Survivor-only condition/inventory panels for Threat-role clients.
+- Inventory's initial empty snapshot remains a known contract gap: Revision=0 conflicts with the current positive DomainRevision rule. Agent 4 requested an owner decision on PR #54; no shared inventory schema was changed.
+
+## Immediate blockers
+
+- Agent 1 still owns MatchPlaceBootstrap and MatchService composition. PhaseRevision fan-out, provider registration, remote lifecycle and status recovery must be implemented in the canonical composition branch.
+- OD-071 does not define an exact MatchStatusRequest envelope or RequestId encoding/retention. The client must not invent one. The composition owner must either implement a server push lifecycle that cannot race the client subscription or request an owner-approved request schema.
+- Inventory owner must reconcile initial Revision=0 with positive DomainRevision.
+- Objective/resource/crafting/shelter/hazard/escape/results/reward safe projections and domain revisions remain service-owner gates.
+- No Luau test runner or Studio environment is available in this execution; authored/registered tests remain unexecuted.
