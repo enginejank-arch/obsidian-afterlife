@@ -14,12 +14,12 @@ Latest live inventory:
 
 | Repository | Default branch | Branches | Open PRs | Draft open PRs | Default-branch blobs |
 |---|---|---:|---:|---:|---:|
-| enginejank-arch/Afterlife | main | 96 | 65 | 65 | 207 |
-| enginejank-arch/obsidian-afterlife | main | 100 | 39 | 39 | 1,098 |
+| enginejank-arch/Afterlife | main | 102 | 66 | 66 | 207 |
+| enginejank-arch/obsidian-afterlife | main | 178 | 42 | 42 | 1,098 |
 
-All open PRs returned in the current inventory are drafts. The game repository has 31 branches without an open PR head; the vault repository has 76. These branches are not automatically abandoned and must be reviewed by history and unique contribution before any cleanup.
+All open PRs returned in the latest inventory are drafts. The game repository has 36 branches without an open PR head; the vault repository has 136. These branches are not automatically abandoned and must be reviewed by history and unique contribution before any cleanup.
 
-The complete 196-row branch/head-SHA/open-PR mapping is recorded in [[Games/Project 001 - Ruined Season/Technical/2026-12-28 Agent 03 Branch and PR Inventory.csv]].
+The complete 280-row branch/head-SHA/open-PR mapping is recorded in [[Games/Project 001 - Ruined Season/Technical/2026-12-28 Agent 03 Branch and PR Inventory.csv]].
 
 The 14-item cross-agent blocker and dependency register is recorded in [[Games/Project 001 - Ruined Season/Technical/2026-12-28 Agent 03 Integration Blocker Register.csv]].
 
@@ -117,12 +117,12 @@ OD-071 is recorded as owner-approved by Agent 02's reconstruction branch and dra
 PR #69: https://github.com/enginejank-arch/Afterlife/pull/69
 
 - Head: codex/agent1-gameplay-runtime-factory-20261228
-- Head SHA inspected: 9a06a730ba3c2794cc886e54ff43a7c08ea8c0bc
+- Head SHA inspected: b95797ff2a63658eebf19751b50757c97416fa20
 - Base: codex/afterlife-policy-results-port-v1
 - Draft, open, unmerged.
 - GitHub reports the branch mergeable against its declared base.
-- Latest check run compiled Luau and validated project manifests successfully.
-- Compare against main: 778 commits ahead and 11 behind, 215 changed files.
+- Latest Luau syntax and project validation check passed; the latest AFTERLIFE QA workflow on this head was cancelled, so no current full QA pass is established.
+- Compare against main: 864 commits ahead and 11 behind, 251 changed files.
 
 This is a large stacked integration branch, not a small standalone PR. It includes MatchPlace startup coordination, GameplayRuntimeFactory, MatchRuntimeService, durable transfer-attempt work, selected matchmaking worker modules and imports from Agent 02.
 
@@ -135,9 +135,9 @@ The MatchPlaceReadinessGate also requires the complete module graph and runtime-
 PR #66: https://github.com/enginejank-arch/Afterlife/pull/66
 
 - Head: codex/agent2-threat-runtime-match-completion
-- Head SHA inspected: 52f32868352661525a0c023330b96ef736629629
+- Head SHA inspected: 042d9e7b014898b72868d262798f80e689df322d
 - Draft, open.
-- Compare against main: 788 commits ahead and 11 behind, 162 changed files.
+- Compare against main: 803 commits ahead and 11 behind, 162 changed files.
 - Latest observed Luau validation checks were still in progress.
 
 The branch contains Threat ability/runtime work, combat and Survivor state services, match outcome and result-related modules. Agent 01 has selectively imported parts of this work. The source conflict register still records unresolved outcome-authority and disconnect-replay issues.
@@ -149,10 +149,10 @@ Agent 03 does not approve combat policy, outcome semantics or numeric tuning. Ag
 PR #79: https://github.com/enginejank-arch/Afterlife/pull/79
 
 - Head: agent3/map-content-runtime-integration-20261228
-- Head SHA inspected: 7e06bda508f6560e084acf442534082114e2e8d6
+- Head SHA inspected: f0b5c3f987d2189526a64683a27e3ed05fdb21b7
 - Base: codex/agent1-gameplay-runtime-factory-20261228 at an older base SHA.
 - Draft, open; no check runs were returned for the current head.
-- Compared with the current PR #69 head: 71 commits ahead and 105 behind, 24 changed files.
+- Compared with the current PR #69 head: 112 commits ahead and 175 behind, 29 changed files. GitHub currently reports this PR branch non-mergeable.
 
 The PR adds a large map-content tranche: map manifest projection, compiler, resource definition compiler, interaction resolver, MapLoader validation, Studio greybox authoring scripts and associated tests. It does not provide physical Roblox map assets or Studio verification.
 
@@ -165,7 +165,9 @@ The PR body explicitly states that all five maps remain DesignOnly, MapVersion i
 PR #71: https://github.com/enginejank-arch/Afterlife/pull/71
 
 - Head: codex/agent4-client-experience-completion-2026-12-28
+- Head SHA inspected: bd4c12c362cc328fc5a226d650b61cc741d8ab9f
 - Draft, open.
+- Compare against main: 528 commits ahead and 11 behind, 129 changed files.
 - Latest observed compile checks passed.
 
 The branch contains Survivor and Threat client experience, role-reveal, notification and state-fencing improvements. The vault traceability record says the latest client work still needs integration into Agent 01's MatchPlace composition, including remote provisioning, providers and publication bridge setup.
@@ -179,7 +181,7 @@ PR #78: https://github.com/enginejank-arch/Afterlife/pull/78
 - Head: qa/agent5-release-validation-20261228
 - Head SHA inspected: 91c6c7bccecf0dbc781cbc100446975fd7a31035
 - Draft, open.
-- Compared with current PR #69 head: 3 commits ahead and 32 behind, 18 changed files.
+- Compared with current PR #69 head: 0 commits ahead and 99 behind; this QA branch is a stale snapshot of Agent 01 integration.
 
 Latest observed checks:
 - Rojo mapping and registered-test inventory: passed.
@@ -531,7 +533,7 @@ Not performed:
 - No physical map inspection.
 
 Remaining uncertainties:
-- 31 Afterlife and 76 vault branches have no open PR head; the full tip-SHA/PR mapping is recorded in the branch inventory, but every unlinked branch still requires last-commit and unique-contribution review before archival classification.
+- 36 Afterlife and 136 vault branches have no open PR head; the full tip-SHA/PR mapping is recorded in the branch inventory, but every unlinked branch still requires last-commit and unique-contribution review before archival classification.
 - Agent 02's OD-070–OD-072 reconstruction branch is 7 commits ahead of main and not diverged, but Agent 01's audit disputes OD-070 approval. Direct owner confirmation and controlled synchronization remain pending.
 - The complete historical PR/commit lineage for all branches is not yet fully enumerated.
 - The current latest Lune per-script failure details were not returned by the inspected check-run metadata.
