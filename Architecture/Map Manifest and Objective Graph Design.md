@@ -402,3 +402,12 @@ The minimum-roster greybox acceptance suite is [[Games/Project 001 - Ruined Seas
 ## Audio event contract cross-reference
 
 See [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts and Authority Matrix]] for authoritative sound-trigger semantics. Audio is presentation only and consumes safe, server-authoritative, revisioned outcomes. Never treat a client intent, UI click, local countdown, prompt completion or animation marker as proof of gameplay success. Success cues follow committed domain state; stale revisions and duplicate EventIds/OperationIds are ignored. Critical audio retains visual/text equivalents.
+
+
+## Manifest/compiler-to-runtime conformance correction — 27 December 2026
+
+The field-level source comparison is maintained in [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]]. It qualifies the older source-status summary above: source behavior is branch-specific, and the five-map runtime-registration and greybox-authoring branches are not interchangeable.
+
+One important contract gap: the design above requires the trusted interaction boundary to validate item requirements, but the inspected greybox-authoring branch's ObjectiveInteractionAdapter currently derives progress from the ObjectivePoint and calls ObjectiveService.UpdateProgress; it does not validate or consume the manifest's itemRequirements or execute fallbackPaths. Do not treat the design requirement as an implemented capability. A future production adapter needs an authoritative atomic inventory/objective operation with stable idempotency.
+
+The audit also records marker-field mismatches, objective enum drift, missing ability-to-effect mappings, two optional-objective dependency drifts, and template-folder disagreement. The YAML manifest remains the canonical content authority; MapManifestCatalog, the embedded Studio generator map table and validator expected table must not become independent sources of truth. The manifest/compiler/adapter contracts must be reconciled before a map is called authored or runtime-ready.
