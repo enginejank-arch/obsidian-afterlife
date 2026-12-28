@@ -122,3 +122,6 @@ The complete map-specific gameplay loops, mechanics, controller counterplay, HUD
 - [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/01 - The Hollow Forest Complete Gameplay Blueprint.md]] — detailed gameplay, area layout, objective steps, counterplay, resources, HUD/audio direction, greybox and map-specific QA.
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Interaction and World-State Registry]] — stable InteractionIds and world-state commit rules.
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Gameplay Cohesion and Codex Build Standard]] — shared item, transaction, routing, streaming and acceptance contracts.
+
+
+**Shared production inventory:** [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]].
