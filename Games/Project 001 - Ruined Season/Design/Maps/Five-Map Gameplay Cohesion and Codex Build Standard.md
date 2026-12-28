@@ -172,3 +172,22 @@ Run the same suite for all five maps:
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]] — detailed per-map environment kits, landmarks, interactive props, state variants, audio, VFX, HUD assets, performance and provenance requirements.
 
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]] — full optional objectives, environmental storytelling, risk/reward steps and non-blocking InteractionIds for all five maps.
+
+
+## 13. Roblox streaming, interaction security, physics ownership and accessibility — 27 December research update
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]] before implementation.
+
+**Binding implementation requirements added by this research**
+- Every client-facing prompt is a local/presentation surface for a stable server-owned InteractionId. Client stream-out removes only the local affordance; it does not remove or reset server interaction state.
+- Remote payloads use stable IDs and revisions, not arbitrary target Instances or hierarchy paths. Server resolves marker/target using pinned MapId + MapVersion.
+- All interaction requests are server-validated for admitted participant, role, phase, objective state, target ID, server-measured range, LOS where specified, item/tool semantics, cooldown, rate limit, nonce/idempotency and server-derived progress.
+- ProximityPrompt Enabled, MaxActivationDistance, RequiresLineOfSight and HoldDuration are not authorization. Do not use PromptButtonHoldBegan or TriggerEnded as trusted proof of range or elapsed work.
+- Client spatial queries are presentation hints. Server queries decide authoritative LOS, cover, hazard overlap and route/placement rules.
+- Every gameplay-relevant prop declares collision class, physics ownership policy and state authority. Prefer anchored, discrete server state transitions. Use SetNetworkOwner(nil) only for assemblies that truly require physics simulation and after responsiveness profiling.
+- Reliable state events/snapshots carry objective, route, hazard, interaction, inventory, extraction and result revisions. Unreliable events may carry only ephemeral VFX/audio/interpolation whose loss is safe.
+- Validate each map under streaming stress: minimum StreamingTargetRadius 64, full route traversal, stream out/in, region revisit and interaction retry. Persistent models are rare exceptions, never a map-wide workaround.
+- UI must respect PreferredTextSize, PreferredTransparency and ReducedMotionEnabled; provide text/symbol equivalents and audio category controls.
+- Performance claims require MicroProfiler and memory evidence from representative low-end devices.
+
+Do not mark these requirements as runtime implemented until source, Studio behavior and test evidence exist.
