@@ -197,3 +197,63 @@ Draft PR #132 states OD-071 approval for the Match Client/Remote Protocol baseli
 This pass inspected live GitHub metadata, selected PR source files, changed-file lists, current main commits, selected workflow results and the QA failure log. It did not execute Roblox Studio, run Luau/Lune locally, test live DataStore/MessagingService/TeleportService, publish, deploy, merge any PR, or inspect the live Obsidian application. No independent agent launcher was exposed in this session; the specialist PRs above are observed repository work, not agent invocations by this orchestrator. The current vault GitHub repository is the inspected knowledge surface; live-app synchronization remains unverified.
 
 **One-time discretionary override:** not used. No operating rule was overridden.
+
+
+## Branch ancestry and QA artifact deep dive — 2026-12-28
+
+### Exact comparison against Agent 1 PR #69
+
+GitHub compare was run with PR #69's current branch `codex/agent1-gameplay-runtime-factory-20261228` as base:
+
+| Specialist PR | Compare status | Ahead | Behind | Interpretation |
+|---|---:|---:|---:|---|
+| Agent 3 #79 | Diverged | 66 | 96 | Substantial independent history; shared map files need deliberate port/rebase. |
+| Agent 6 #81 | Diverged | 32 | 36 | Not a simple child of current #69; GitHub also reports non-mergeable. |
+| Agent 5 #78 | Diverged | 1 | 24 | QA branch is materially behind current #69. |
+| Agent 4 #71 | Diverged | 119 | 404 | Separate older client/snapshot ancestry; reconcile by contract and file ownership, not merge. |
+| Agent 2 #66 | Diverged | 441 | 443 | Independent large stack based on a different results/threat branch. |
+
+These are Git commit ancestry counts, not estimates of code quality. The branches must not be merged wholesale into #69. The PR #69 head has advanced after several child branches were created; use exact per-file comparisons and current source contracts.
+
+### PR #78 full Lune artifact inspection
+
+The QA artifact `afterlife-qa-lune-tests.zip` from workflow run `52275567925` was downloaded and its `lune-test-results.json` and per-script logs were inspected.
+
+Exact classification:
+- 33 passed.
+- 25 failed: 16 assertion/contract, 6 runtime, 3 table-freeze/immutability.
+- 20 blocked by emulator limitations: 17 unsupported fake Roblox Instance classes and 3 scheduler/yield emulation cases.
+
+Representative concrete failures (not all are necessarily product defects; they require owner triage):
+- `RewardPolicyTest`: `table.freeze` called on an already-frozen table.
+- `ReturnServiceAdaptersTest`: attempted mutation of a readonly table during `Destroy`.
+- `RewardServiceTest`: expected durable reward state `Complete`, observed `RecoveryRequired`.
+- `MatchOutcomeCoordinatorTest`: candidate algorithm readiness expected true, observed false.
+- `MapInteractionManifestResolverTest`: objective marker resolution assertion failed.
+- `MapLoaderRuntimeReadinessTest`: ready-map template validation assertion failed.
+- `MapResourceDefinitionCompilerTest`: emitted ResourceService tuple assertion failed.
+- `MatchResultsRewardIntegrationTest`: result/reward-plan commit assertion failed.
+- `MatchmakingPolicyTest`: one or more policy assertions failed after earlier 12-player/1v1 cases passed.
+- `MatchmakingQueueMessagingAdapterTest`: source JobId lock-topic payload assertion failed.
+- `ReturnFailurePolicyTest`: malformed failure-rule set assertion failed.
+- `ThreatAbilityAllRoutesTest` and `ThreatAbilityRuntimeTest`: expected reservation Succeeded, observed Rejected.
+- `ThreatFiveMapOrchestrationTest`: initialization failed because runtime map-readiness validation was missing.
+- `SurvivorStateServiceTest` and `ThreatServiceTest`: valid match initialization failed.
+- Several suites could not start because the Lune fake DataModel does not implement BindableEvent, StringValue, ParticleEmitter or Humanoid; scheduler-dependent suites yielded outside the managed Lune thread.
+
+**Triage rule:** Do not classify all 25 failures as confirmed production defects, and do not dismiss them all as emulator limitations. The 3 immutability errors and 16 assertion/contract failures are real test failures in this harness. The 6 runtime failures need source/test inspection. The 20 blocked cases require either a sound emulator extension or Roblox Studio engine execution. Every category remains unresolved until the relevant owner provides a fix or a justified engine-only classification with alternate evidence.
+
+### Immediate work ownership derived from evidence
+
+- Agent 1 / integration: reconcile MatchBackend/transfer, MatchRuntimeService, matchmaking policy and queue messaging assertions; preserve exact authority and fail-closed semantics.
+- Agent 2 / gameplay: inspect outcome, reward, survivor and Threat initialization failures against current contracts and owner-approved policy.
+- Agent 3 / map content: reconcile marker IDs, map manifest/compiler/runtime readiness and resource compiler outputs.
+- Agent 4 / client: coordinate BindableEvent-dependent publication suites with QA; verify through Studio if the emulator cannot represent engine semantics.
+- Agent 5 / QA: retain the complete artifact, add a machine-readable failure triage record, separate product/test-contract failures from emulator blockers, and rerun on the current integration head.
+- Agent 6 / security: resolve non-mergeable ancestry before code review; validate trusted interactions and movement/roster authorization against the integrated factory.
+- Agent 7 / persistence: review RewardPolicy immutability, ReturnService adapter cleanup and reward recovery findings; do not hide unresolved durable obligations.
+- Agent 8 / performance: keep optimization work behind reproducible baseline and regression evidence.
+
+### Immediate integration decision
+
+PR #69 remains the proposed integration spine, not an approved release branch. Do not merge #79, #81, #78, #71 or #66 into it wholesale. Require each workstream to reconcile onto the current #69 head with a small, reviewable handoff and then rerun the complete QA workflow. The canonical vault's main branch remains authoritative; derived Afterlife code is an export implementation surface.
