@@ -21,6 +21,10 @@ end
 local valid, reason = Config.Validate(validConfig())
 expect(valid, true, "approved config values")
 expect(reason, nil, "approved config reason")
+expect(Config.RateLimits.QueueGroup.Capacity, 2, "queue action rate limit capacity")
+expect(Config.RateLimits.QueueGroup.RefillPerSecond, 1 / 10, "queue action refill rate")
+expect(Config.RateLimits.UnqueueGroup.Capacity, 2, "unqueue action rate limit capacity")
+expect(Config.RateLimits.UnqueueGroup.RefillPerSecond, 1 / 5, "unqueue action refill rate")
 
 local cases = {
 	{ Field = "LobbyMinimumPlayers", Value = 0, Reason = "InvalidLobbyCapacityBounds" },
