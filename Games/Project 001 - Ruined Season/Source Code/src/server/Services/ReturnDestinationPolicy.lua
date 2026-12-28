@@ -1,8 +1,8 @@
 --!strict
 -- RUINED SEASON | ReturnDestinationPolicy
 -- Deterministic server-only destination policy. No destination is accepted from a client.
--- Original lobby continuity wins when its PlaceId is recorded and allowlisted.
--- Public-lobby fallback is disabled unless explicitly configured and allowlisted.
+-- Return to the exact source Waiting Room server when that identity is present and allowlisted.
+-- A public-lobby fallback is never implicit: it must be separately configured and approved.
 
 local Policy = {}
 Policy.Version = "RS_RETURN_DESTINATION_V1"
@@ -12,11 +12,9 @@ local function positiveInteger(value: any): boolean
 	return typeof(value) == "number" and value == value and value > 0
 		and value < math.huge and value % 1 == 0
 end
-
 local function nonEmpty(value: any): boolean
 	return typeof(value) == "string" and value ~= ""
 end
-
 local function allowlisted(config: any, placeId: number): boolean
 	local list = config.ApprovedDestinationPlaceIds
 	if typeof(list) ~= "table" then return false end
@@ -40,55 +38,55 @@ function Policy.new(config: any)
 		assert(allowlisted(config, config.FallbackPublicLobbyPlaceId), "FallbackPlaceMustBeAllowlisted")
 	end
 
+	local approved = table.clone(config.ApprovedDestinationPlaceIds)
 	local instance = {
 		Version = Policy.Version,
 		Deterministic = true,
 		_LobbyPlaceId = config.LobbyPlaceId,
 		_MatchPlaceId = config.MatchPlaceId,
-		_approved = table.clone(config.ApprovedDestinationPlaceIds),
+		_approved = approved,
 		_allowPublicFallback = config.AllowPublicFallback,
 		_fallbackPlaceId = config.FallbackPublicLobbyPlaceId,
 	}
 
 	function instance:ResolveDestination(matchRecord: any, participant: any, aggregate: any)
 		if typeof(matchRecord) ~= "table" or not nonEmpty(matchRecord.MatchId)
-			or typeof(participant) ~= "table" or not positiveInteger(participant.UserId)
+			or not positiveInteger(participant and participant.UserId)
 			or typeof(aggregate) ~= "table" or typeof(aggregate.Result) ~= "table"
 			or aggregate.Result.MatchId ~= matchRecord.MatchId then
 			return nil, "InvalidReturnDestinationContext"
 		end
-
-		local memberFound = false
-		for _, resultParticipant in ipairs(aggregate.Result.Participants or {}) do
-			if typeof(resultParticipant) == "table" and resultParticipant.UserId == participant.UserId then
-				memberFound = true
+		local participantFound = false
+		for _, item in ipairs(aggregate.Result.Participants or {}) do
+			if typeof(item) == "table" and item.UserId == participant.UserId then
+				participantFound = true
 				break
 			end
 		end
-		if not memberFound then return nil, "ReturnParticipantNotInResult" end
+		if not participantFound then return nil, "ReturnParticipantNotInResult" end
 
-		local originalPlaceId = matchRecord.OriginalLobbyPlaceId
-			or matchRecord.LobbyPlaceId
-			or matchRecord.SourcePlaceId
-		local destinationPlaceId = nil
-		local destinationKind = nil
-		if positiveInteger(originalPlaceId) and self._approved[originalPlaceId] == true then
-			destinationPlaceId = originalPlaceId
-			destinationKind = "OriginalLobby"
-		elseif self._allowPublicFallback and positiveInteger(self._fallbackPlaceId)
-			and self._approved[self._fallbackPlaceId] == true then
-			destinationPlaceId = self._fallbackPlaceId
-			destinationKind = "ApprovedPublicFallback"
-		else
-			return nil, "OriginalLobbyUnavailableAndFallbackNotApproved"
+		local sourcePlaceId = matchRecord.SourcePlaceId or matchRecord.OriginalLobbyPlaceId or matchRecord.LobbyPlaceId
+		local sourceJobId = matchRecord.SourceJobId or matchRecord.OriginalLobbyJobId
+		if positiveInteger(sourcePlaceId) and self._approved[sourcePlaceId] == true
+			and nonEmpty(sourceJobId) then
+			return {
+				Approved = true,
+				DestinationPlaceId = sourcePlaceId,
+				ServerInstanceId = sourceJobId,
+				DestinationKind = "OriginalLobbyServer",
+				PolicyVersion = self.Version,
+			}, nil
 		end
-
-		return {
-			Approved = true,
-			DestinationPlaceId = destinationPlaceId,
-			PolicyVersion = self.Version,
-			DestinationKind = destinationKind,
-		}, nil
+		if self._allowPublicFallback and positiveInteger(self._fallbackPlaceId)
+			and self._approved[self._fallbackPlaceId] == true then
+			return {
+				Approved = true,
+				DestinationPlaceId = self._fallbackPlaceId,
+				DestinationKind = "ApprovedPublicFallback",
+				PolicyVersion = self.Version,
+			}, nil
+		end
+		return nil, "OriginalLobbyServerUnavailableAndFallbackNotApproved"
 	end
 
 	function instance:ValidateArrival(context: any, entry: any, aggregate: any)
@@ -111,13 +109,16 @@ function Policy.new(config: any)
 			return false, "ReturnDestinationPolicyVersionMismatch"
 		end
 		if entry.State ~= "Claimed" then return false, "ReturnNotInFlight" end
+		if context.DestinationPlaceId ~= entry.TargetDestinationPlaceId
+			or context.DestinationJobId ~= entry.TargetDestinationServerId then
+			return false, "ReturnDestinationSnapshotMismatch"
+		end
 		if not positiveInteger(context.DestinationPlaceId)
 			or self._approved[context.DestinationPlaceId] ~= true then
 			return false, "ReturnDestinationNotAllowlisted"
 		end
-		if context.DestinationPlaceId ~= self._LobbyPlaceId
-			and (not self._allowPublicFallback or context.DestinationPlaceId ~= self._fallbackPlaceId) then
-			return false, "ReturnDestinationNotApprovedByPolicy"
+		if context.DestinationPlaceId == self._fallbackPlaceId and not self._allowPublicFallback then
+			return false, "PublicFallbackNotApproved"
 		end
 		return true, nil
 	end
