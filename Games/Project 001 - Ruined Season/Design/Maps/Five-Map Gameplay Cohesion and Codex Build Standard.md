@@ -288,3 +288,9 @@ Do not broaden the current validator's PASS claim. Add these checks in a version
 [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]] records three confirmed source defects: the Rookery, Ashglass and Cinderline YAML objectivePoints arrays copy the first objective/region across all six points. Their objective DAGs remain broadly aligned, but the world target points would be misowned/misplaced. Hollow Forest preparation point has an unresolved Radio Room vs exterior antenna region split.
 
 Require a schema distinction between physical InteractionPointId and discrete InteractionId, because a single station can host several sequential interactions. No production map compile should consume these point rows until corrected and parity-tested against the approved blueprint and target marker manifest.
+
+
+## 15. Physical point and multi-stage interaction registry
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Objective Interaction Point and Stage Registry]] — proposed InteractionPointId/InteractionId/ObjectiveId/RegionId/StageId crosswalk across all five maps.
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]] — confirmed YAML point ownership/region defects and unresolved point sublocations.
