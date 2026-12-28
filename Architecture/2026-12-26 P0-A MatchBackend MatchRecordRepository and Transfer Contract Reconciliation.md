@@ -313,3 +313,18 @@ The approved facade/repository boundary is now partially implemented in canonica
 **Not yet complete:** MatchBackend still defines and passes UpdateAsync transform callbacks; repository named transition methods, ordered retry, stable RecordRevision, deterministic transform relocation, exact TeleportOptions attempt correlation, LaunchUnknown/Partial/FailedAll semantics and process-restart recovery remain open. The adapter's private constructor currently requires DataStoreService only; the broader proposed Config/Clock/metrics contract needs a separate source/contract reconciliation.
 
 No Luau parser, tests, Studio session, live DataStore/TeleportService exercise or playtest was run.
+
+## Third-pass platform behavior and test-mode correction — 27 December 2026
+
+The transfer identity proposal in §7 already requires the fifth TeleportInitFailed argument and per-player attempt IDs. The current Roblox docs add these specific implementation constraints:
+
+- TeleportInitFailed fires once for each player who failed in a group teleport, not once for the group. It supplies a retry-ready TeleportOptions object; this may be a new instance containing the exact destination route. The source coordinator must correlate each callback independently and inspect GetTeleportData plus route fields from that fifth argument.
+- A synchronous TeleportAsync pcall failure and a later TeleportInitFailed event are separate failure surfaces. Both must enter the same attempt ledger without duplicate retrying.
+- Only the failed player may be considered for per-player retry. Keep MatchId/TransferId/ReservedServerId and create a new PlayerTransferAttemptId. Do not re-send players with monotonic ArrivalVerified.
+- Roblox's TeleportAsync maximum is 50 players per call; validate this in a reusable helper even though Afterlife's approved V1 roster is currently smaller.
+- TeleportData is visible and unencrypted; use only permitted primitive/value/table data and non-secret correlation hints. Destination admission must consult the durable MatchRecord and exact roster, map/version, source place and attempt state.
+- Only one routing field may be set in TeleportOptions. ReservedServerId, destination PrivateServerId, JobId, legacy ReservedServerAccessCode and VipServerId are different identifiers. Never substitute JobId for the reserved destination identity.
+- Studio Test mode leaves JobId and PrivateServerId empty; Team Test makes every server appear private, even when testing a public route. ReservedServerId can differ from PrivateServerId in Team Test. Reuse the original ReservedServerId, not the Team Test PrivateServerId.
+- Studio teleport testing supports TeleportAsync only and requires the source/destination places to share the same GameId. A Team Test result is not a production reserved-server verification.
+
+Additional regression scenarios are listed in [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §17. Do not replace the current unknown-outcome/reconciliation rules with a generic retry loop.
