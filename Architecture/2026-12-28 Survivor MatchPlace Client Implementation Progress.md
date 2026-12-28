@@ -228,3 +228,8 @@ Latest #62 checkpoint:
 - Head `37a1fa938f908d35f53d88d73c0ddd577cfd75a8`; compare 243 ahead, 0 behind declared #37 parent; 23 changed files.
 - PR mergeability latest reports false. Test project parses with 33 unique entries, no duplicate paths; all nine Agent 4 suites are registered.
 - Combined status has no entries and no pull-request workflow runs found. No CI, Luau, Rojo or Roblox Studio execution is claimed.
+
+
+Obsidian documentation synchronization:
+- OD-071 and this Agent 4 progress record are carried on current-main draft PR #132: https://github.com/enginejank-arch/obsidian-afterlife/pull/132
+- Earlier behind-main PR #129 was closed as superseded; no owner decision or progress record was dropped.
