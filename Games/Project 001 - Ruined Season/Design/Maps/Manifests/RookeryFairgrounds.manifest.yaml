@@ -27,8 +27,17 @@ controller:
   controlMode: WorldCharacter
   startMarkerId: RF_BELLMAN_START_SERVICE
 survivorSpawnCandidates:
-  - RF_SURVIVOR_SPAWN_GATE_A
-  - RF_SURVIVOR_SPAWN_GATE_B
+  - RF_SURVIVOR_SPAWN_01
+  - RF_SURVIVOR_SPAWN_02
+  - RF_SURVIVOR_SPAWN_03
+  - RF_SURVIVOR_SPAWN_04
+  - RF_SURVIVOR_SPAWN_05
+  - RF_SURVIVOR_SPAWN_06
+  - RF_SURVIVOR_SPAWN_07
+  - RF_SURVIVOR_SPAWN_08
+  - RF_SURVIVOR_SPAWN_09
+  - RF_SURVIVOR_SPAWN_10
+  - RF_SURVIVOR_SPAWN_11
 protectedVolumes:
   - RF_SPAWN_PROTECTION_VOLUME
   - RF_FIRST_OBJECTIVE_PROTECTION_VOLUME
@@ -98,6 +107,14 @@ objectives:
     - objectiveId: RF_RESTORE_PUBLIC_LIGHTS
       dependencies: [RF_RESTORE_FAIR_POWER]
       gatesExtraction: false
+resourceNodeIds:
+  - RF_NODE_WOOD_01
+  - RF_NODE_SCRAP_01
+  - RF_NODE_METAL_01
+  - RF_NODE_CLOTH_01
+  - RF_NODE_MEDICAL_01
+  - RF_NODE_ELECTRICAL_01
+  - RF_NODE_LEDGER_01
 resources:
   - resourceId: RF_MIDWAY_SALVAGE
     regionId: RF_MIDWAY
@@ -118,9 +135,15 @@ resources:
     yield: TBD
     fallback: true
 shelterZones:
-  - zoneId: RF_FIRST_AID_SHELTER
+  - zoneId: RF_SHELTER_MAIN
     regionId: RF_FIRST_AID_PAVILION
-    allowedBuildables: [BUILDABLE_PORTABLE_WORKLIGHT, BUILDABLE_REINFORCED_COVER]
+    candidateAllowedBuildables: [KIT_CROWD_BARRIER, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER]
+    footprint: TBD
+    structureLimit: TBD
+    excludesObjectivesAndRoutes: true
+  - zoneId: RF_SHELTER_SERVICE
+    regionId: RF_SERVICE_YARD
+    candidateAllowedBuildables: [KIT_CROWD_BARRIER, KIT_EMERGENCY_LIGHT]
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
@@ -130,6 +153,17 @@ extraction:
   readinessObjectiveId: RF_EXTRACTION_READY
   perPlayerValidation: required
   physicalPresentation: TBD
+hazardZones:
+  - hazardId: RF_RESONANCE_MIDWAY
+    regionId: RF_MIDWAY
+    hazardType: SoundField
+    effectDefinition: TBD_OWNER_APPROVAL
+    numericTuning: TBD_OWNER_APPROVAL
+  - hazardId: RF_MIRROR_LURE_FIELD
+    regionId: RF_MIRROR_PAVILION
+    hazardType: DecoyField
+    effectDefinition: TBD_OWNER_APPROVAL
+    numericTuning: TBD_OWNER_APPROVAL
 threatAbilities:
   - abilityId: RF_TOLLING_BELL
     telegraph: bell-strike-and-broad-sector-pulse
@@ -154,18 +188,31 @@ soloAcceptance:
   simultaneousPlayersRequired: 1
   aiThreatReplacement: false
   optionalObjectivesGateExtraction: false
+canonicalSourceRegister:
+  mapId: RookeryFairgrounds
+  survivorSpawnCount: 11
+  objectiveInteractionCount: 6
+  resourceNodeIdentityCount: 7
+  shelterZoneCount: 2
+  hazardZoneCount: 2
+  mapVersion: TBD
+  runtimeReady: false
 assets:
   mapModel: TBD
   audioVisualCues: TBD
   rightsAndApproval: TBD
 compatibility:
-  currentMapLoaderRecognizesMapId: false
-  currentObjectiveServiceSupportsTrustedInteraction: false
-  currentRuntimePinsMapVersion: false
-  currentEscapeIsPerPlayer: false
-  manifestCompilerImplemented: false
-
-
+  currentMapLoaderRecognizesMapId: true
+  currentObjectiveServiceSupportsTrustedInteraction: true
+  currentRuntimePinsMapVersion: true
+  currentEscapeIsPerPlayer: true
+  manifestCompilerImplemented: true
+  yamlManifestConsumedByCompiler: false
+  currentMapLoaderSupportsCanonicalShelterZones: true
+  currentMapRuntimeReady: false
+  studioTemplateInstalled: false
+  studioTemplateRegistrationValidated: false
+  navigationProbeExecuted: false
 fallbackPaths:
   - pathId: RF_POWER_REPAIR_FALLBACK
     type: guaranteed-alternate-source
