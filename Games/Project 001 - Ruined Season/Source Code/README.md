@@ -79,3 +79,12 @@ A draft source implementation is under review in the derived GitHub repository:
 The increment adds `MapCatalog.lua` for the OD-063 five-map roster and routes RoleService threat-role resolution, MapVoteService map validation/tallies, and MapLoader's map-ID admission through that registry. The catalog explicitly marks every map `RuntimeReady = false`.
 
 This is only the first source foundation increment. It does not create map geometry/assets, three missing design manifests, threat ability systems, the Disaster Controller interface, the versioned manifest compiler, trusted objective interactions, or MatchPlace composition. MapLoader still has its legacy physical ThreatSpawn template requirement and is not yet compatible with the approved environmental-system controller mode. The upstream P0 profile/results/return/composition dependencies remain open. Static source inspection only; no Luau parser, automated tests, Roblox Studio or live runtime verification was performed. Do not mark any map complete or runtime-ready.
+
+
+## External repository drift — 27 December 2026 (RS-PERSISTENCE-RESEARCH-008)
+
+A direct compare of enginejank-arch/Afterlife from the recorded import baseline c3ead1ce57277879550c4d96e1f05c16aef8cee3 to current main returned 8 commits ahead and 0 behind. The external repository now contains candidate return-coordination work, including ReturnToHubCoordinator.lua, ReturnArrivalService.lua and deterministic service-double test files.
+
+These are not automatically canonical source. The vault remains the canonical source-of-truth location; external main is a derived export/synchronization target. Review each candidate file against this vault's MatchResultsRepository, ReturnToHubCoordinator, MatchArrivalService, destination policy and ShutdownCoordinator contracts before importing. Do not replace canonical source from external main or treat service-double test files as executed coverage. The candidate source hashes and review findings are in [[Research/2026-12-27 Ruined Season Profile Lease Fencing Transfer Attempt Correlation and Cross-Repository Drift Audit]].
+
+This comparison does not alter the immutable 57-file original import provenance or imply that the later external commits have been synchronized into this vault.
