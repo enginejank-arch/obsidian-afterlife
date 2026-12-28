@@ -23,6 +23,7 @@
 - OD-066 separates the 1–24 social Waiting Room from the 2–12 match roster.
 - OD-067 approves intact 2- or 3-player Survivor parties and explicitly gated Survivor-only active backfill.
 - OD-068 approves per-player opt-in post-match continuation and regrouping with fresh roles and MatchIds.
+- OD-070 approves repeatable Developer Product copies, friend gifting/trading with per-user PolicyService and (when Managed Pricing applies) price-level safeguards, and death-loss of only the equipped/reserved Survivor outfit or Threat presentation copy. Stored duplicates remain; emotes and banners survive death. [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]] is the detailed implementation authority.
 - OD-060 fixes standard matches at 2–12 participants: exactly one human Threat Controller and 1–11 Survivors. Matchmaking targets 12 over an approximately 30-second fill window, starts a valid full roster immediately, and starts any valid roster of at least 2 at expiry, including 1v1.
 - [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] is the canonical V1 map authoring entry point.
 
@@ -80,4 +81,4 @@ OD-060, OD-061 and OD-062 are approved and migrated into the canonical project a
 
 ## Current approval and implementation distinction
 
-Owner approvals: **0 Pending / 68 Approved / 0 Rejected**. This is a policy count, not an implementation count. The canonical main source remains behind the latest lobby/match contract in several areas; see the current implementation traceability addendum and open issues #95 and #96.
+Owner approvals: **0 Pending / 69 Approved / 0 Rejected**. OD-070 approves repeatable paid cosmetic copies, friend-only gifting/trading subject to Roblox policy, and one equipped Survivor/Threat copy consumed on authoritative death. This is a policy count, not an implementation count. The canonical main source remains behind the latest lobby/match contract in several areas; see the current implementation traceability addendum and open issues #95 and #96.
