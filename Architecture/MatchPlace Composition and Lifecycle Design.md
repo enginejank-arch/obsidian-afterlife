@@ -336,3 +336,17 @@ The prior discovery/onboarding wording referred to a two-map asymmetric fantasy.
 OD-064 requires every map to support one Survivor + one human-controlled controller. This changes lobby capacity, role assignment, MatchPlace admission, objective graph assumptions, map loading, UI readiness and disconnect/outcome behavior. The current lobby source still enforces an eight-player minimum and current map services recognize only two maps; this is a product/source mismatch, not a completed implementation.
 
 See [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] and [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
+
+
+---
+
+## Global matchmaking to MatchPlace handoff cross-reference — 2026-12-27
+
+The MatchPlace admission/runtime barrier begins only after a queue allocator has committed an immutable roster and the source transfer backend has issued the corresponding transfer. The reviewed global queue source currently stops at admission/repository primitives: no worker is wired to select groups, lock whole parties, commit a cohort, drain dispatch outbox or bridge the resulting group transfer to MatchCoordinator.
+
+The current MatchPlace source branch also does not construct MatchRuntimeService or the full gameplay/results/reward/return composition. Thus two distinct gates must not be collapsed into one:
+
+1. **Lobby queue/dispatch gate:** queue admission → worker lease → deterministic whole-party selection → source locks → reservation commit → durable dispatch → transfer.
+2. **MatchPlace runtime gate:** trusted arrival → complete durable roster → all profile leases → versioned map/role/gameplay initialization → authoritative Active state.
+
+No client should render the active match HUD or enable gameplay before the second gate is satisfied. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]] and [[Production/Ruined Season Model and Animation Production/Research Addendum - MatchPlace Composition Event Ordering Canonical State and Service Ownership]].
