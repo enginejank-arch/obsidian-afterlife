@@ -52,3 +52,10 @@ Do not preload every candidate brief or research document for an unrelated task.
 - Report separate states: specified, authored, static checked, automated tested, Studio verified, published verified.
 - Stop and report if a policy, numeric value, API signature, asset, PlaceId, migration, source ownership or transfer outcome is uncertain.
 - Finish the requested workstream's acceptance criteria and evidence; do not stop at the first code generation pass.
+
+## Performance and future communication
+- Measure frame-time consistency with MicroProfiler and script CPU with Script Profiler in both Client and Server; average FPS alone is insufficient.
+- Preload only essential loading/start-area assets; never preload the entire Workspace/five maps. Use streaming/on-demand for noncritical content and bounded loading fallback.
+- Keep first-60-second join API calls lean without bypassing required profile/policy gates.
+- Test AutomaticSize/layout constraints with long content, large text and all target devices.
+- Pings are not chat. For future preset chat phrases, use Roblox Quick Words; for conversation, use TextChatService/platform-integrated chat. Re-check May 2027 requirements before release.
