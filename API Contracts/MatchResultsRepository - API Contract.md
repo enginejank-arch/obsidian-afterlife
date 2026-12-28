@@ -3,7 +3,7 @@
 **Version:** 1.0  
 **Status:** Aggregate ownership approved OD-013–OD-017; exact schema/key/tuple reconciliation remains pending. Source implementation exists on draft PR #18; integration and runtime verification pending.  
 **System:** Immutable Match Result / Reward Plan / Grant Delivery / Return Ledger  
-**Execution boundary:** Design only. No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting.
+**Execution boundary:** Contract plus partial source implementation in draft PR #18. Twenty-one deterministic service-double tests are authored/registered but not executed. No Studio/runtime execution, live DataStore, publishing, deployment or multiplayer verification is claimed.
 
 ## 1. Purpose
 
@@ -249,11 +249,13 @@ ShutdownCoordinator freezes new aggregate mutations, preserves result/plan/ledge
 - [x] Per-player ReturnLedger specified.
 - [x] MatchRecordRepository boundary separated.
 - [x] Return transport adapter boundary identified.
-- [ ] Owner approval of aggregate ownership and key/schema.
-- [ ] MatchResults/Reward/Return contracts reconciled.
+- [x] Owner approval of aggregate ownership (OD-013–OD-017).
+- [ ] Exact schema/key and StoreProvider configuration approved.
+- [ ] MatchResults/Reward/Return contracts reconciled end-to-end.
 - [ ] Retention and correction policy approved.
-- [ ] Source implementation separately authorized.
-- [ ] Verification separately authorized.
+- [x] Source implementation authorized by the owner's current priority.
+- [ ] Deterministic repository tests executed.
+- [ ] Live Roblox runtime verification authorized and performed.
 
 No implementation or tests were performed.
 
