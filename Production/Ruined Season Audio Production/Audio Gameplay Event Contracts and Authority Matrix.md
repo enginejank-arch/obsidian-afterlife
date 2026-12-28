@@ -206,3 +206,7 @@ Before any AudioKey can be mapped to a real asset:
 - Missing/denied/removed audio falls back safely. Critical threat audio always has the visual/caption equivalent already defined in the cue contract.
 
 Primary details and source links: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19.
+
+## Reusable asset ledger
+
+Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] as the row-level record for each actual Roblox asset and every dependent asset. It separates design IDs from RobloxAssetIds, source files from uploads, moderation from game permission, and development verification from production release. It is a template only; no real assets or permissions are asserted by it.
