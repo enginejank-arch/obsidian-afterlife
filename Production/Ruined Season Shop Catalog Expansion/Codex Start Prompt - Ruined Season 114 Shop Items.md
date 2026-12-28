@@ -111,3 +111,14 @@ Before producing a model, outfit, rig, animation or reusable package, classify t
 - Packages require owner, version, PackageLink, AutoUpdate and dependency records. Do not update across maps without child diff and regression.
 - Do not archive referenced assets. Migrate and verify all dependencies first.
 - Use the asset ledger; never invent asset IDs or claim publish/runtime proof from local editor state.
+
+## Studio MCP, asset upload and release scope — mandatory preflight
+
+Before any asset build/import/Studio edit, use [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]] and [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]].
+
+- Verify exact Studio session, PlaceId, UniverseId, Git branch/commit, source mapping and owner/group before writing.
+- Use least-privilege MCP permissions and only a task-specific approved upload folder; never default to Full access.
+- Choose Importer/Animation Editor/Audio Import/Open Cloud API by exact asset type. The Open Cloud Assets API is not a universal upload/update route; content types and updates are restricted and its endpoints are beta.
+- Perform one representative item proof before batch production. Confirm actual asset IDs, moderation, rights, all dependencies, permission, runtime load and fallback before scaling to 114 items.
+- Keep save, playtest, publish and sale approval separate. A Studio save is not published, an uploaded cosmetic is not sale-approved, and CommerceEnabled=false remains the source-code guard until the separate commercial gates close.
+- Roblox's Audio Assets and Open Cloud Assets API pages currently publish conflicting audio import quotas. Verify the exact route/account before planning the audio asset batch.
