@@ -213,7 +213,7 @@ The Project Owner explicitly approved OD-001 through OD-059 during the sequentia
 - OD-063 and OD-064 remain approved as detailed above.
 - OD-065 through OD-068 are owner-approved as detailed in Sections 14–17.
 
-**Current decision count:** 0 Pending / 68 Approved / 0 Rejected.
+**Current decision count:** 0 Pending / 69 Approved / 0 Rejected.
 
 Remaining TBD values are parameters or implementation/design work, not pending approval of the stated directions. No source/runtime implementation, testing, deployment or human playtesting is authorized by these documentation approvals.
 
