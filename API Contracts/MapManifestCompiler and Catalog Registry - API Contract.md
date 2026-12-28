@@ -367,3 +367,12 @@ The generated ObjectivePoints marker for each compiled Objective interaction mus
 The active map clone is loaded into Workspace from a ServerStorage template. Workspace.StreamingEnabled is a Studio-only property and cannot be set from an ordinary Script. ModelStreamingBehavior, streaming radii/integrity, model decomposition and device performance must be verified in the actual MatchPlace.
 
 Collision, touch and query behavior are independent: CanCollide, CanTouch and CanQuery must be audited separately. Server-side spatial checks must use bounded query parameters and stable IDs; client Touched/ProximityPrompt signals are not authoritative. No Workspace streaming configuration, collision-group setup or physical traversal verification is claimed by the source-only PR.
+
+
+## Shelter zone candidate and resolver contract — 2026-12-28
+
+The five canonical map ShelterZones records are now reconciled across MapManifestCatalog, YAML and the procedural generator: HollowForest 2, ForgottenValley 3, RookeryFairgrounds 2, AshglassFoundry 2 and CinderlineRidge 2. Each record includes ZoneId, RegionId and CandidateAllowedBuildables.
+
+CandidateAllowedBuildables is design metadata only. It is not a gameplay permission. MapManifestCompiler copies the candidate list, requires ShelterPlace.TargetStableId to match a canonical ZoneId, requires Placement.ZoneId to match the target and verifies BuildableId belongs to the zone's candidate list during Authoring. Production requires a separately approved AllowedBuildables list and PlacementValidationImplemented=true.
+
+MapLoader validates exact physical ShelterZones markers (Name/ZoneId, RegionId, candidate list, approved list when present). MapInteractionManifestResolver resolves ShelterPlace by ZoneId and checks the same region/buildable constraints. The physical marker stores CandidateAllowedBuildables; the Approved AllowedBuildables attribute must remain absent until owner approval.
