@@ -1139,3 +1139,19 @@ Added two read-only Studio validation scripts:
 - `studio/ValidateMapCollisionAndQueryFlags.lua` audits anchoring, CanCollide/CanTouch/CanQuery, interaction target queryability, active ShelterZones flags, visual decoration flags, server-only volume/resource flags and collision-group usage.
 
 Both scripts are synchronized to the map-content PR #63 and runtime integration PR #79 branches. The Studio README and deficiency report now include both checks. They remain unexecuted because no Roblox Studio integration is connected; the MatchPlace streaming configuration and physical collision matrix are still unverified.
+
+
+## Implementation wave 31 — GameplayCatalog shelter candidate crosswalk
+
+**Date:** 2026-12-28
+
+MapManifestCompiler now cross-references every ShelterZone CandidateAllowedBuildables entry against `GameplayCatalog.GetBuildableIds(MapId)`. Authoring compilation retains explicit `CandidateBuildableCatalogComplete`, `CandidateBuildableCatalogStatus`, `UnresolvedCandidateBuildables` and `GameplayCatalogStatus` diagnostics. Production requires an approved/runtime-ready/numeric-tuning-approved GameplayCatalog, map-resolved candidate IDs, an approved AllowedBuildables subset, physical PlacementBounds and a positive StructureLimit. Approved IDs outside the candidate list, GameplayCatalog map allowlist or malformed/empty lists fail closed.
+
+Crosswalk result:
+- HollowForest: `KIT_NOISE_DECOY` unresolved; catalog has `ITEM_NOISE_DECOY` instead. Naming/identity decision belongs to the GameplayCatalog owner. Other candidates are present but Draft.
+- ForgottenValley: all four candidates exist and are map-allowed; all remain Draft/OwnerReviewRequired.
+- RookeryFairgrounds: `KIT_CROWD_BARRIER` unregistered; `KIT_EMERGENCY_LIGHT` and `KIT_REINFORCED_SHELTER` map-disallowed.
+- AshglassFoundry: `KIT_COOLANT_LINE` and `KIT_WORKLIGHT` unregistered; `KIT_REINFORCED_SHELTER` map-disallowed.
+- CinderlineRidge: `KIT_SMOKE_FILTER`, `KIT_WATER_HOSE`, `KIT_EMERGENCY_BEACON` unregistered; `KIT_REINFORCED_SHELTER` map-disallowed.
+
+No GameplayCatalog entries were added or changed by Agent 3. The repository and Obsidian map manifests now record the unresolved candidate IDs and statuses explicitly. No ShelterPlace interaction or approved placement permission has been invented.
