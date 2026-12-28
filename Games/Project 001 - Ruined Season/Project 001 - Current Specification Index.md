@@ -117,3 +117,7 @@ These define the full V1 asset scope and Codex preflight/build order; they do no
 
 ## Global matchmaking dispatch and Match client state
 - [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]] — cross-repository audit of queue admission versus missing worker/dispatch composition, party/role/map readiness, DataStore/MemoryStore fit, MatchPlace runtime barrier, corrected Rojo/client source truth, protocol/HUD requirements and mandatory integration tests.
+
+
+## Queue worker branch reconciliation
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]] — corrects the worker status across divergent branches; compares the v5 worker/dispatch prototype with the newer PartyService/schema-v2 queue; verifies GitHub Actions; identifies party eligibility, attempt idempotency, completion-outbox, MatchPlace runtime and storage scaling gates.
