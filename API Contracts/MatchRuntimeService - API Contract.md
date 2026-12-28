@@ -151,3 +151,12 @@ Required contract alignment:
 - Match activation occurs only after durable roster, all profile leases, map provenance and every required service readiness acknowledgement agree on MatchId/context revision.
 
 Do not choose partial-roster policy, retry budgets or abort deadlines without owner approval. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+
+## Admission causality, pre-start loss and branch status follow-on — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+R35 requires an immutable locked roster/context and lifecycle generation. RosterCompleted is not ProfileLoaded; every exact roster Player must be present, admitted and have a valid profile lease before initialization/activation. The PR #14 branch composes this module before arrival starts but still uses the older pre-start departure behavior. The separate matchmaking-v4 branch adds a RosterInvalidated guard, but no durable abort/return consumer or generation fencing. These branch changes must be reconciled rather than assumed to coexist.
+
+Every yield boundary in match initialization, map loading, controller setup and character spawn must revalidate lifecycle generation, MatchId, roster revision, Player membership and profile lease before proceeding. Initialization failure requires partial cleanup plus an approved durable abort/return, not just Kick.
