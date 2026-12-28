@@ -4,6 +4,7 @@
 **Authority:** dated source evidence remains in the Research corpus; project-specific interpretation and tests are linked here. This page is navigation only.
 
 ## Current project research
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]] — eleven-spawn contract, 1v1 spawn rotation, physical route validation and active draft PR stack reconciliation.
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]] — current Creator Hub research translated into map streaming, prompt trust, physics ownership, network reliability, accessibility and 1v1 validation requirements.
 - [[Development Intelligence/Deep Research - Ruined Season Five-Map V1 Scope Expansion 2026-12-27]] — five-map scope, 1v1 acceptance contract, map differentiation, official platform requirements and implementation gaps.
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] — proposed per-map test matrix and greybox measurement plan.
