@@ -8,7 +8,8 @@
 ## 1. Ownership and authority
 
 - PlayerDataService: sole writer of durable profile state, schema migration, serialization, profile leases and atomic transactions.
-- RewardService: consumes finalized MatchResult participant summaries and constructs a deterministic reward plan.
+- MatchResultsService + RewardPolicy: MatchResultsService finalizes the immutable result and invokes the pure, versioned RewardPolicy to construct and persist the immutable RewardPlan through MatchResultsRepository. The plan pins reward/quest definition versions and contains server-authored participant facts and finalized UTC period keys.
+- RewardService: delivery only. It claims persisted MatchResultsRepository GrantDeliveryLedger obligations and applies their immutable envelopes through PlayerDataService under the active profile lease. It does not calculate or recalculate rewards.
 - ProgressionPolicy: pure, deterministic XP/level/prestige rules; no DataStore or Roblox Instance calls.
 - ProgressionService: validates progression requests and delegates atomic profile mutations.
 - QuestService: owns immutable quest definitions, period keys and progress/reward policy; delegates persistence to PlayerDataService.
@@ -81,7 +82,7 @@ Internal server-only APIs:
 - OnFinalizedMatch(matchResult, userParticipantSummary, rewardTransactionId).
 - OnCommittedProgressionReward(userId, rewardTransactionId, xpGranted).
 - ResolvePeriodKeys(finalizedAtUnixUTC) -> dailyKey, weeklyKey.
-- BuildQuestGrant(profileSnapshot, eventSummary, periodKeys, questDefinitionVersion) -> deterministic grant plan.
+- BuildQuestMutation(currentProfileSnapshot, immutableMatchEventEnvelope, questDefinitionVersion) -> deterministic profile mutation descriptor. It is evaluated against the current profile revision inside the existing per-user serialized PlayerDataService transaction path; a stale precomputed profile delta must never be committed.
 
 Do not expose a client API that accepts a QuestId plus arbitrary progress delta. The client may request a refreshed snapshot but cannot report objective completion. Quest progress, completion, rewards and claim markers must commit together.
 
