@@ -238,3 +238,7 @@ Apply [[Production/Ruined Season Model and Animation Production/Research Addendu
 ## Objective, Threat and MatchPlace branch reconciliation
 
 Apply [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Branch Reconciliation Objective Transactions and Runtime Readiness]] before implementing map-specific clips or controller UI. ThreatService orchestration exists in draft source, but the concrete AbilityRuntime, numeric tuning and full MatchPlace composition remain unresolved. Animation markers remain presentation-only; authoritative ability phases, telegraph timing, effect commits and extraction outcomes belong to server services.
+
+## MatchPlace authority prerequisite
+
+Before animation event markers or map-specific Threat sequences are wired, read [[Production/Ruined Season Model and Animation Production/Research Addendum - MatchPlace Composition Event Ordering Canonical State and Service Ownership]]. Animation markers are presentation cues only; the canonical participant/combat state owner and selected Threat orchestration service determine the authoritative state transition, telegraph, effect commit and recovery.
