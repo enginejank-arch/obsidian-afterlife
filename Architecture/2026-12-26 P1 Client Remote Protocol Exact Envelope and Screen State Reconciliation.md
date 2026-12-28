@@ -249,3 +249,20 @@ Existing event candidates include hud_viewed, objective_prompt_shown, interactio
 - [ ] Verification separately authorized.
 
 No client/shared source, remotes, assets, tests or playtests were created.
+
+
+---
+
+## Source-tree correction — lobby client exists, MatchPlace client remains absent — 2026-12-27
+
+The statement in §1 that the source repository has no `src/client` tree is stale for the audited branch `codex/rs-enforce-five-map-runtime-readiness`.
+
+Current source mapping:
+- Lobby `default.project.json` maps `src/client`, which currently contains only `ShopController.client.lua`.
+- MatchPlace `match.project.json` contains only server services and the MatchPlace bootstrap; it does not map client or shared modules.
+- No `src/shared` tree exists on that branch.
+- Existing `LobbyRequest` / `LobbyNotification` are lobby remotes. The proposed `MatchIntent`, `MatchSnapshot`, `MatchNotification`, `MatchStatusRequest` and `MatchStatusResponse` remain design-only.
+
+This narrows, rather than removes, the implementation gap: lobby shop client code exists, but the 17-screen MatchPlace client and match protocol are not implemented. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]].
+
+The protocol rules in this document remain the design target: RequestId is correlation, OperationId is the server-side mutation identity; Pending/Unavailable are not success; snapshots are audience-safe and revisioned. No client or remote source was created by this correction.
