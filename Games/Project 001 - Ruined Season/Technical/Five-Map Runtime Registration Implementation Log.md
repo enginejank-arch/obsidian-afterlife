@@ -1003,3 +1003,19 @@ Static comparison between MapManifestCatalog and BuildFiveMapGreyboxes.lua now c
 - all six objective InteractionId/ObjectiveId/RegionId tuples per map (30 total).
 
 The generator's ObjectivePoints markers use MarkerId=InteractionId and carry the corresponding ObjectiveId/RegionId. MapInteractionManifestResolver resolves these IDs in the active map clone. This is source-level parity only; physical marker placement and visibility still require Studio inspection.
+
+
+## Implementation wave 24 — Roblox streaming, collision and network-ownership research
+
+**Date:** 2026-12-28  
+**Evidence:** Current Roblox Creator Hub documentation cross-referenced against Afterlife source.
+
+- Instance streaming applies to Workspace descendants; Workspace.StreamingEnabled is Studio-only. The MatchPlace must be inspected and configured in Studio.
+- Roblox recommends ModelStreamingBehavior.Improved for eligible models, spatial/logical decomposition and minimizing Persistent models. Do not mark a full map Persistent.
+- CanCollide, CanTouch and CanQuery are separate controls. Disable CanTouch on static parts that do not need touch events; audit CanQuery for spatial-query targets.
+- OverlapParams supports Include/Exclude filters, CollisionGroup and MaxParts. Avoid BruteForceAllSlow in live loops.
+- Client network ownership can influence unanchored physics and Touched behavior. Gameplay-critical environmental state and interaction eligibility remain server-owned; prompts/touch/client requests are untrusted inputs.
+- Afterlife's ServerStorage template → Workspace active clone model is compatible with streaming, provided clients tolerate streamed-out descendants and server code resolves stable IDs.
+- The actual Workspace streaming settings, collision groups, model decomposition, mobile budgets and traversal/LOS remain unverified because no Roblox Studio integration is available in this session.
+
+Official references are indexed in [[Games/Project 001 - Ruined Season/Research/2026-12-28 Roblox Map Streaming Collision and Spatial Validation]].
