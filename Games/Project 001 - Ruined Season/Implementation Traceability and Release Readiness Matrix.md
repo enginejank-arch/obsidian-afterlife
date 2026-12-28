@@ -801,3 +801,25 @@ ReturnTransferBackend now follows the vault contract surface: `Start`, `LaunchRe
 The branch now registers 94 deterministic service-double cases across eleven server test scripts; 39 cases were authored in this results/reward/return/requeue/readiness increment and have not been executed. The 23 previously reported passing tests remain deterministic contract/source evidence only, not live Roblox multiplayer evidence. No live DataStore, TeleportService, Roblox Studio, cross-place or multiplayer validation is claimed.
 
 The adapter is not composed by MatchPlaceBootstrap. Its approved Config/factory/classifier, ReturnFailurePolicy, StoreProvider/schema/key/lease, destination/continuity/retry policy and LobbyPlace arrival/bootstrap wiring remain gates. RequeueCoordinator is not injected into WaitingRoomServer, so RequeueMatch remains unavailable. All five maps remain not runtime-ready.
+
+
+## OD-069 existing-Forming-match implementation increment — 27 December 2026
+
+**Draft source PR:** [Afterlife #56](https://github.com/enginejank-arch/Afterlife/pull/56), based on queue-admission PR #15 and durable queue PR #10.
+
+Implemented:
+- MatchmakingPolicy.SelectExistingFormingMatch prioritizes compatible existing Forming reservations before new-roster creation, uses queue age/stable tie-breaks, and rejects player role-choice fields.
+- MatchmakingQueueRepository adds one-player-capable initial reservation, OpenFormingReservation, atomic AppendReservationGroups, stable queue generation, worker lease re-fencing and deadline-aware commit.
+- Full 12-player commit is immediate; valid 2–11 player commit is blocked until the original 30-second deadline. Whole parties remain intact and the final Threat-candidate slot is protected.
+
+Authored/registered tests: 13 policy cases and 10 repository cases. **Not executed** in Roblox Studio or a Luau runtime.
+
+Still blocked:
+- No queue worker invokes the new Forming-match APIs.
+- MessagingService source-server lock/unlock RPC, durable polling and restart recovery are absent.
+- Composite MatchId record storage, MatchBackend V2 subset-roster transfer and dispatch outbox consumption are absent.
+- Production client queue controls and MatchPlace runtime composition are incomplete.
+- All five V1 map entries remain RuntimeReady=false.
+- No live DataStore, MessagingService, TeleportService, multi-server, published test-universe or human playtest evidence exists.
+
+The new policy/repository APIs must not be treated as operational matchmaking until the worker, transfer path, MatchPlace readiness and required verification gates are complete. Research and official platform cross-references: [[Research/101 - OD-069 Existing Forming Match Fill Roblox Cross-Reference]].
