@@ -210,3 +210,9 @@ Primary details and source links: [[Research/2026-12-27 Second-Pass Roblox API E
 ## Reusable asset ledger
 
 Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] as the row-level record for each actual Roblox asset and every dependent asset. It separates design IDs from RobloxAssetIds, source files from uploads, moderation from game permission, and development verification from production release. It is a template only; no real assets or permissions are asserted by it.
+
+## AudioTextToSpeech boundary
+
+The current Creator-tool AssetService Audio option creates Studio-only Audio from an AudioTextToSpeech object. It is not a general audio file importer and is not available in Open Cloud Luau tasks. Do not use it as the default path for authored SFX, creature Foley, hazard cues, ambience or music. Use supported audio import, source rights/provenance, moderation, experience permission and runtime playback validation. Any text-to-speech use requires a separate explicit product/audio owner decision.
+
+Detailed source: [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12.
