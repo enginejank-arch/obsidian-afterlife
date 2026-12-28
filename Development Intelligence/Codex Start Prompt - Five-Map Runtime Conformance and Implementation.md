@@ -304,3 +304,15 @@ EscapeCoordinator requires ExtractionMarkerId, InteractionCooldownSeconds and a 
 Do not rely on ProximityPrompt.Enabled as the security gate. Roblox documents that exploiters can fire prompt events even when server Enabled is false and can manipulate client-visible properties. Preserve independent server state, permission, distance, line-of-sight, phase and cooldown validation; additionally enforce exact point/interaction/map/version identity, marker ownership/anchoring and bounded request rates.
 
 Keep runtime-required ProgressAmount and InteractionCooldownSeconds unresolved until approved. Attribute presence is not numeric approval and must not be fabricated to make Initialize succeed.
+
+
+## Cinderline firebreak and suppression must not be conflated
+
+Before implementing Cinderline, read section 12 of [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]].
+
+Keep these domains separate unless the owner explicitly approves a combined operation:
+- Required CR_ESTABLISH_FIREBREAK clearance objective (YAML costs Wood + RepairKit; fallback from Quarry; dossier describes cleared ground/water/approved tools).
+- Proposed BUILDABLE_FIREBREAK_BARRIER (separate proposed BuildableId, BarrierKit and recipe).
+- Proposed ITEM_WATER_CANISTER and ITEM_FIRE_SUPPRESSION_KIT (not currently emitted by any Cinderline resource node in the YAML).
+
+Do not set FirebreakActive merely because the objective progress reaches its threshold. Define the authoritative clearance operation and region state, then have both SpotIgnition and WildfireSpreadService query it. Treat optional barrier placement and water suppression as separate resource/effect transactions with deterministic acquisition/refill paths. No change to objective inventory requirements or proposed catalog approval status without a deliberate owner decision.
