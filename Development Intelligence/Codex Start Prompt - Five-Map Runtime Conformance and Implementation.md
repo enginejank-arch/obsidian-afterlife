@@ -335,3 +335,30 @@ Read [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and
 **Additional PR #21 objective graph blocker:** its YAML manifests retain the vault dependencies for RF_RESTORE_PUBLIC_LIGHTS → RF_RESTORE_FAIR_POWER and AF_RESTORE_SAFETY_LIGHTS → AF_LOCATE_CONTROL_STATION, but the PR's embedded generator and validator tables set both dependencies empty. The validator copies the generator and is not independent. Generate both from the same IR and test that optional dependencies are preserved.
 
 The PR #21 manifests still use `RequiredPlayers: TBD_POSITIVE_INTEGER` on required objectives. Normalize the approved V1 1v1 rule to `RequiredPlayers=1` for every required objective. Do not invent RequiredProgress or other numeric tuning.
+
+
+## Branch-stack and MatchPlace composition preflight — mandatory
+
+Read [[Development Intelligence/Deep Research - Five-Map Branch Stack Reconciliation and MatchPlace Runtime Composition Audit 2026-12-27]] before creating an integration branch or editing bootstrap code.
+
+Use the PR #40 head lineage as the candidate runtime base: PR #24 → #25 → #26 → #27 → #28 → #29 → #30 → #31 → #32 → #35 → #36 → #37 → #40. The map-authoring lineage PR #16 → #21 → #33 → #34 is divergent. Do not merge PR #21 wholesale into #40. Port only map YAML/SharedCatalog, Studio authoring tooling and non-duplicated design documents after repairing their schema/content. Preserve PR #40's MapLoader/compiler integration. PR #34's compiler/catalog blobs are identical to PR #35/#40; do not merge them twice. MapCatalog.lua is byte-identical between PR #21 and #40.
+
+Current bootstrap/runtime blockers:
+- PR #40 MatchPlaceBootstrap calls the readiness gate and starts admission/profile/monetization/shutdown services, but does not construct or start MatchService or MatchRuntimeService.
+- MatchRuntimeService exists but is not listening to RosterCompleted/ProfileLoaded. Construct and start all runtime consumers before MatchArrivalService can emit admission events.
+- MatchPlaceReadinessGate requires 43 modules; 8 are missing: RewardPolicy, ResultRetryScheduler, RewardRetryScheduler, ReturnRetryScheduler, DisconnectPolicy, SurvivorVictoryPolicy, MatchResultsStoreProvider and ReturnFailurePolicy.
+- The gate only checks ModuleScript presence and MapCatalog runtime readiness; it does not prove that dependencies are constructed or the runtime graph is operational.
+- MatchService uses MonsterControllerService/DisasterControllerService and their legacy effect catalogs. It does not invoke ThreatService.
+- ThreatService requires an AbilityRuntime dependency exposing six methods, but no AbilityRuntime module or bootstrap injection exists. The readiness gate does not list AbilityRuntime.
+- ObjectiveInteractionAdapter and TrustedInteractionAdapter are both present/required. MatchService wires ObjectiveInteractionAdapter; TrustedInteractionAdapter's manifest.Interactions contract is not emitted by the current MapManifestCompiler and it is not wired to MatchService. Choose one canonical interaction route before implementing more prompts or clients.
+
+Required implementation sequence:
+1. Freeze the PR #40 candidate base and produce a selective content integration from #21; preserve the newer #33/#35 code projection until it is generated from canonical YAML.
+2. Complete YAML schema, ObjectivePoint/Interaction/ExtractionRegionId compiler parity and deterministic generated outputs.
+3. Select and implement one interaction adapter contract; include map/version/region identity, safe request IDs, permissions, rate controls and objective/resource transaction semantics.
+4. Select one Threat execution owner or explicit migration adapter; implement AbilityRuntime and connect ThreatService to MatchService/runtime lifecycle.
+5. Supply and test all eight missing readiness dependencies.
+6. Construct MatchService and MatchRuntimeService. Start MatchRuntimeService subscriptions before MatchArrivalService starts. Add bounded rollback and shutdown ownership for every constructed service.
+7. Run parser/compiler/static tests, then Studio TestService Play/Run and multi-client tests, then physical map traversal/accessibility/device tests. Do not infer runtime correctness from PR mergeability or file presence.
+
+Do not promote any map or start a live match from the current source snapshot. The maps remain DesignOnly / RuntimeReady=false and the readiness gate is intentionally blocking.
