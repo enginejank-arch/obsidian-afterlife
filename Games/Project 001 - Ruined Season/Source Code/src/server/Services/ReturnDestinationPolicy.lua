@@ -109,9 +109,15 @@ function Policy.new(config: any)
 			return false, "ReturnDestinationPolicyVersionMismatch"
 		end
 		if entry.State ~= "Claimed" then return false, "ReturnNotInFlight" end
-		if context.DestinationPlaceId ~= entry.TargetDestinationPlaceId
-			or context.DestinationJobId ~= entry.TargetDestinationServerId then
+		if context.DestinationPlaceId ~= entry.TargetDestinationPlaceId then
 			return false, "ReturnDestinationSnapshotMismatch"
+		end
+		if entry.TargetDestinationServerId ~= nil then
+			if context.DestinationJobId ~= entry.TargetDestinationServerId then
+				return false, "ReturnDestinationServerMismatch"
+			end
+		elseif not nonEmpty(context.DestinationJobId) then
+			return false, "ReturnDestinationServerMissing"
 		end
 		if not positiveInteger(context.DestinationPlaceId)
 			or self._approved[context.DestinationPlaceId] ~= true then
