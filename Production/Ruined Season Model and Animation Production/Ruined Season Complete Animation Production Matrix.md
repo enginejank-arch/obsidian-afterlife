@@ -231,3 +231,6 @@ Acceptance requires:
 
 ## Research and transition verification addendum
 Apply [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]] before animation generation. Add state-transition tests—not just per-clip previews—for interruption, cancellation, respawn, death, asset load failure, replication and reduced-motion. Animation markers remain presentation-only.
+
+## Map runtime, streaming and navigation constraints
+Apply [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Runtime Contracts Streaming and Navigation]] to all environmental Threat sequences and map-specific animation/VFX. Environmental state presentation must use stable MapId/MapVersion and authoritative hazard revisions; client effects must tolerate streaming and must never imply a hazard state that the server has not committed. Smoke, flood, fire, wind and storm visuals must preserve readable hazard boundaries, escape routes and counterplay.
