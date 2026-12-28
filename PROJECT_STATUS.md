@@ -68,6 +68,7 @@ Critical current findings:
 3. Five maps remain design-only until production content, version pins, controller/objective runtime and Studio acceptance are complete.
 4. MatchPlace composition, cross-server matchmaking and end-to-end returns remain critical integration paths.
 5. Structural validators do not execute Luau or Roblox engine behavior.
+6. Environment provisioning is tracked in [issue #110](https://github.com/enginejank-arch/obsidian-afterlife/issues/110): Codex checkout, pinned toolchain, Studio, staging place identifiers, multi-client TestService and authorized external-service test access.
 
 ## Resume protocol
 
