@@ -179,3 +179,5 @@ New evidence-backed work has been linked in [[Games/Project 001 - Ruined Season/
 **New branch state:** draft PR #16/#21/#33/#34 cover greybox and manifest authoring; PR #17/#24 cover loader contract; PR #35/#36/#37/#40 form a separate compiler/participant/combat/Threat chain; PR #50 is a composition contract; PR #51 is admission departure handling. None has merged into one verified production chain. The exact branch stack and source hashes must be inspected before Codex edits.
 
 **Still not proven:** Studio generator run, final geometry, physical traversal, UI/controller deck, Luau test execution, full MatchPlace composition, runtime readiness or published assets.
+
+- [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]] — current draft PR lineage, loader/compiler/ObjectiveService source corrections, controller modes and remaining integration gaps.
