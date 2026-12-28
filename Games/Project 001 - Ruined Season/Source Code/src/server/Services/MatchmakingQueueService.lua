@@ -139,10 +139,20 @@ function QueueService:_newId()
 end
 
 function QueueService:_publish(topic: string, payload: any): boolean
-	local ok, reason = pcall(function()
-		self._messaging:PublishAsync(topic, payload)
-	end)
-	if not ok then self:_log("MessagePublishFailed", topic .. ":" .. tostring(reason)) end
+	local ok, reason
+	if PerformanceDiagnostics.Enabled then
+		ok, reason = PerformanceDiagnostics.Measure("MatchmakingQueue.PublishAsync", function()
+			return pcall(function()
+				self._messaging:PublishAsync(topic, payload)
+			end)
+		end)
+		PerformanceDiagnostics.Increment(if ok then "MatchmakingQueue.MessagesPublished" else "MatchmakingQueue.MessagePublishFailures")
+	else
+		ok, reason = pcall(function()
+			self._messaging:PublishAsync(topic, payload)
+		end)
+	end
+	if not ok then self:_log("MessagePublishFailed", topic .. ": " .. tostring(reason)) end
 	return ok
 end
 
