@@ -330,3 +330,22 @@ The owner-approved profile protocol is OD-008–OD-012: each successful acquisit
 ## OD policy crosswalk — approved profile protocol — 27 December 2026
 
 OD-008–OD-012 approve the profile protocol: each successful acquisition receives a unique opaque LeaseToken and monotonically increasing LeaseGeneration; renewal, mutation and release verify both; legacy JobId-only writers are drained before token fencing becomes authoritative; all profile mutation categories share one FIFO queue per UserId; retries remain inside the queued operation with stable operation identity/fingerprint; and durable reward grants apply atomically with a stable GrantId/fingerprint under a valid lease. Numeric lease/queue/retry/retention values remain configurable TBDs and must be chosen from operational evidence. No source implementation is implied.
+
+
+## Canonical source re-audit addendum — 27 December 2026 (RS-PERSISTENCE-RESEARCH-008)
+
+The current canonical source does not yet satisfy the contract's proposed exact lease protocol. Its durable SessionLock contains JobId + ExpiresAt only; normalization drops any LeaseToken/LeaseGeneration. LoadProfile may replace an unexpired same-JobId lock. _updateOwnedSession captures time before yielding UpdateAsync. RenewSession compares only JobId and may renew an expired matching lock. ReleaseProfile clears any same-JobId lock without exact acquisition identity and clears local maps even when persistence is unresolved.
+
+The local post-call Player-map check in _updateOwnedSession is useful but insufficient: an operation's UpdateAsync transform may already have changed durable state before that check rejects its result. The old Player's delayed ReleaseProfile can also clear a newer same-server acquisition because durable identity is still just JobId.
+
+PlayerDataService currently has no per-UserId FIFO covering acquisition, mutation, retries, cache publication and release. Its retry waits are fixed incremental delays, not bounded exponential backoff with jitter. GrantRewardTransaction records Type/AppliedAt but no canonical payload fingerprint/reward version; same transaction ID with a changed payload is not reliably rejected. GrantPurchase has no immutable grant-version/payload fingerprint check.
+
+Required source convergence:
+- persist a LeaseToken and LeaseGeneration per acquisition; generate once outside UpdateAsync and reuse across that acquisition's retries;
+- compare exact JobId + LeaseToken + LeaseGeneration and evaluate expiry inside every transform;
+- prevent expired-token renewal and fence cache publication/release;
+- put all per-UserId profile operations and their full retry/reconciliation/cache lifecycle in one FIFO;
+- atomically commit grant/purchase mutations with stable identity and canonical payload fingerprints;
+- drain legacy JobId-only writers before enabling token enforcement.
+
+See [[Research/2026-12-27 Ruined Season Profile Lease Fencing Transfer Attempt Correlation and Cross-Repository Drift Audit]]. Numeric lease, retry, queue, retention and drain values remain owner-controlled. No implementation or test execution is claimed.
