@@ -79,3 +79,7 @@ Tempest and Wildfire are environmental systems. Their IDs must not be placed in 
 4. Add approved IDs to the canonical catalog only after owner review.
 5. Update the prototype's LandmarkId attributes to match the accepted catalog record.
 6. Do not mark any proposed ID Approved or Integrated from the existence of the greybox assembly.
+
+## Static mapping verification
+
+The current Studio builders assign 22 unique ModelId values across the 17 landmark assemblies and five Threat presentation assemblies. All 22 identifiers were checked against the canonical 3D Model Asset Catalog and found present. This confirms identifier consistency only; all Wave C IDs remain Proposed and no final asset, upload or runtime integration is implied.
