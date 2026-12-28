@@ -445,3 +445,6 @@ Do not mark these closed until one integrated branch contains generated manifest
 ## Extraction marker region is a first-class manifest field
 
 PR #21's builder currently places extraction markers in the last ordered map region, while the validator checks only one marker count. This misplaces Forgotten Valley relative to its manifest; Ashglass PR #21 YAML/builder also conflicts with the canonical dossier (AF_BREAK_ROOM_SHELTER vs AF_SHIPPING_BAY). Add explicit `ExtractionRegionId` to the compiled manifest, use it for generation and validate the marker ID/region/world instance/readiness objective tuple. See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
+
+
+**Threat UI/presentation integration:** PR #40 adds server request/status methods but no Threat-specific client controller or RemoteEvent transition publisher was found in that branch. Add a versioned snapshot/event bridge (match/map identity, request ID, revision, stale-event handling and reconnect recovery) plus the approved Disaster/Threat UI, camera and input controller. Keep a UI design proposal separate from actual client and server implementation evidence.
