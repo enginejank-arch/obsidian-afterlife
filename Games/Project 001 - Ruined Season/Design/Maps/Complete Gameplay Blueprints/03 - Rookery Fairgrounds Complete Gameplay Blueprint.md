@@ -163,3 +163,8 @@ Measure region readability, midpoint loop and bypass travel, lure verification r
 Greybox sightlines and sound sockets first; then service/gate objective state; then lure system and route-state transitions; finally mirrors, ride animation and polish. Do not use final mirror VFX to mask a missing cue-verification mechanic. Keep trusted objective UI outside the deception system.
 
 **Related authority:** [[Games/Project 001 - Ruined Season/Design/Maps/03 - Rookery Fairgrounds Map Specification]] · [[Art/Threat Bibles/Bellman — Threat and Character Art Bible]] · [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]
+
+
+## Shared asset production inventory
+
+See [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]] for the full environment modular kit, landmark, objective prop, world-state variant, audio, VFX, HUD icon, LOD/streaming and provenance checklist for this map.
