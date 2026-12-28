@@ -33,10 +33,10 @@ Do not enable an interaction because a RemoteEvent exists. Each mutation require
 | Combat / condition | Health and status projection accepted only when Survivor/Combat revisions agree. | Agent 2: safe telegraph, revive and effect detail contracts. |
 | Downed / revive | Server-confirmed Downed state is visible; no client-inferred revive eligibility or progress. | Agent 2: per-player revive UI projection and approved revive intent if enabled. |
 | Survivor threat warnings | No generic hidden-intelligence or raw threat telemetry is exposed. | Agent 2: sanitized telegraph/hazard/counterplay projection for Survivors. |
-| Threat role / abilities | PR #71 imports Agent 2's ThreatController, maps it into MatchPlace StarterPlayerScripts, shares session accessibility settings, and adds touch/mouse/gamepad/keyboard target presentation plus server-confirmed movement-result feedback. PR #69 still lacks this mapping and does not provision/compose the Threat remotes. | Agent 1: port mapping/provisioning into MatchPlace. Agent 2: confirm allowed ability phases and publish ongoing self-only movement state if intended. |
+| Threat role / abilities | PR #71 imports Agent 2's ThreatController, maps it into MatchPlace StarterPlayerScripts, shares session accessibility settings, adds touch/mouse/gamepad/keyboard targeting and server-confirmed movement-result feedback, and hides in-play controls during Results/Returning/Closed. PR #69 still lacks this mapping and does not provision/compose the Threat remotes. | Agent 1: port mapping/provisioning into MatchPlace. Agent 2: confirm allowed ability phases and publish ongoing self-only movement state if intended. |
 | Individual extraction | No attempt button or success state is fabricated. | Agent 2: EscapeCoordinator safe self projection and approved attempt transaction. |
 | Shared objective completion | Read-only objective state only. | Agent 2/objective owner: canonical completion and final outcome publication. |
-| Match results | Truthful RESULTS waiting-for-player-summary placeholder; in-play panels are hidden. | Agent 2: durable per-player result projection and result schema. |
+| Match results | Truthful RESULTS pending state; reward status is explicitly unavailable until a durable per-player delivery projection arrives. Survivor and Threat in-play panels are hidden. | Agent 2: durable per-player result and reward projection/schema. |
 | Rewards | No reward amount or grant success is displayed without a durable self-only delivery projection. | Agent 2: reward status projection and retry semantics. |
 | Returning | Truthful RETURNING waiting-for-hub-handoff placeholder; in-play panels are hidden. | Agent 1/2: return attempt status, destination policy, retry and arrival confirmation. |
 | Reconnection / recovery | Fresh PlayerAdded snapshot can rehydrate state; revision and identity fencing rejects stale messages. | Agent 1: implement MatchStatusRequest handler, RequestId contract and authoritative recovery response. |
@@ -172,3 +172,10 @@ MatchClientState now mirrors the current MatchService ALLOWED_TRANSITIONS graph.
 - No safe resource, crafting, extraction, results, rewards, return or reconnect/recovery client provider contract is currently composed. Agent 1/2/3 have been asked to publish only approved self-only/public projections; Agent 4 will not invent payload fields or mutation semantics.
 - Threat HUD currently displays server-projected abilities/resources/cooldowns/hazards and movement effect results. Ongoing movement state and the allowed phase set remain Agent 2 dependencies.
 - GitHub Actions run #251 passed three Rojo builds, 109 Luau compiles and 36 registered test-path checks. No TestEZ, Studio, device, multiplayer or live-service verification is claimed.
+
+
+## Terminal presentation refinement — 2026-12-28
+
+Threat HUD now switches to a compact MATCH STATUS panel in Results, Returning and Closed. It hides objective, hazard, resource, target and ability controls, cancels any active target selection, and shows truthful result/reward/return/session-cleanup pending or unavailable status. Survivor Results now separates `RESULTS · PENDING` from `REWARD STATUS UNAVAILABLE`; Returning shows `RETURNING · PENDING` and `WAITING FOR HUB HANDOFF`. No result, reward grant or teleport completion is fabricated.
+
+GitHub Actions run [#292](https://github.com/enginejank-arch/Afterlife/actions/runs/52274669249) passed: three Rojo builds, 109 Luau files compiled and 36 unique test paths validated. No Studio/TestEZ or device runtime validation is claimed.

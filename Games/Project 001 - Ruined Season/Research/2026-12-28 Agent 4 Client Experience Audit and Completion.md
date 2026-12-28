@@ -202,3 +202,10 @@ Remaining PR #69 gates: MatchPlaceBootstrap still passes nil required services; 
 The current read-only client projections cover Match/OwnRole, SurvivorState, Combat, Inventory, Objectives and self-owned Shelters. No approved client providers are currently composed for resource collection feedback, crafting previews/results, shelter placement/repair operation status, personal extraction eligibility/progress, shared objective completion/escalation, Results, Rewards, Return transfer, or reconnect/recovery status. Agent 1, Agent 2 and Agent 3 have been asked on PRs #69, #66 and #70 to define the authorized self-only/public projections and operation status semantics. Agent 4 will build the corresponding screens after those contracts are available and will not invent payload fields or mutation behavior.
 
 Threat presentation currently includes server-projected ability/resource/cooldown/hazard state and server-confirmed movement effect results. Ongoing self-only movement state and the allowed ability phase set remain Agent 2 dependencies.
+
+
+## Terminal Results/Returning presentation — 2026-12-28
+
+Threat HUD now switches to a compact MATCH STATUS panel during Results, Returning and Closed, hiding in-play objective/hazard/resource/target/ability controls and cancelling active target selection. Survivor Results separates `RESULTS · PENDING` from `REWARD STATUS UNAVAILABLE`; Returning separates `RETURNING · PENDING` from `WAITING FOR HUB HANDOFF`. No result, reward grant or teleport completion is inferred.
+
+Latest static validation after the terminal presentation and test cleanup: GitHub Actions run [#292](https://github.com/enginejank-arch/Afterlife/actions/runs/52274669249) passed all three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. This does not execute TestEZ or verify Studio/device/multiplayer behavior.
