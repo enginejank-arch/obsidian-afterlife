@@ -373,3 +373,22 @@ The vault's OD-067 architecture still marks tie-break and no-vote behavior unres
 There is no dedicated MapVoteServiceTest registered in the current `test.project.json` inventory. Add tests for member eligibility, repeated vote replacement, start/clear behavior, no-vote result, random tie-break contract, non-tie winner, membership changes before finalization, duplicate delayed finalizer and lobby closure. Deterministic random selection should be injected in tests.
 
 The complete matchmaking path remains incomplete even with local map voting: lobby MapId selection → queue ticket admission is implemented; global cohort selection → durable reservation → dispatch worker → transfer remains uncomposed.
+
+
+---
+
+## Branch-level queue worker correction — v5 worker exists, but is not compatible with party-aware schema v2 — 2026-12-27
+
+The previous finding that no queue worker was present applies specifically to `codex/rs-enforce-five-map-runtime-readiness` and the PR #10/#15 party-aware source line. It is not true of every development branch.
+
+A separate implementation exists on `codex/rs-durable-matchmaking-queue-v5` and has been inspected in the companion [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]].
+
+- The v5 branch contains MatchmakingQueueWorker, MatchmakingQueueDispatchService, schema-v1 MatchmakingQueueRepository, queue-specific MatchBackend transport and queue-aware MatchArrivalService.
+- Its WaitingRoomBootstrap constructs and starts both worker and dispatcher.
+- Its GitHub Actions run #52173721526 passed 33 Luau compilations, 23 deterministic contract cases and all three Rojo project builds.
+- It is an earlier divergent branch: its queue ticket treats the entire locked lobby as one party; its role selector considers all roster members; queue allowlist is only ForgottenValley/HollowForest; it does not satisfy PartyService's newer 2–3 member SurvivorOnly / Solo ControllerOrSurvivor group model.
+- The v5 branch uses a different schema-v1 per-map repository and old queue/transfer interfaces. The newer PartyService/schema-v2 branch has explicit per-group lock acknowledgements and unlock outbox, but the worker/dispatch consumer is missing there.
+
+Therefore the correct implementation finding is **worker implementation exists on a stale incompatible branch; the latest party-aware queue line still needs a worker/dispatch implementation written against schema v2**. Do not cherry-pick v5 wholesale or regress shop bootstrap, party eligibility, map versioning or newer MatchPlace contracts.
+
+The v5 branch also reveals additional reliability gaps: same-AttemptId duplicate notifications can reach TeleportAsync again after the process-local in-flight guard clears, and the durable party-arrival record can complete before its best-effort PartyArrived source notification is processed. See the companion addendum for exact source SHAs, sequence, CI logs, official platform references and proposed v2 worker architecture.
