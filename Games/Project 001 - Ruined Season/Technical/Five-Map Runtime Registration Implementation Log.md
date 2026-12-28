@@ -353,3 +353,15 @@ The generated model root now carries all shared map version-bundle keys:
 `MapVersion`, `ContentRevision`, `ObjectiveGraphVersion`, `ItemCatalogVersion`, `ResourceNodeSetVersion`, `RecipeCatalogVersion`, `ShelterRegionSetVersion`, `ThreatAbilityCatalogVersion` and `AccessibilityProfileVersion`.
 
 Every value is explicitly `TBD`; the prototype also records its survival pillar and threat archetype identity while remaining `RuntimeReady=false`, `ManifestStatus=DesignOnly` and `NumericTuningApproved=false`. The Studio validator now checks that every version-bundle field remains TBD. This makes the authoring output compatible with the shape of the manifest contract without claiming content/version approval.
+
+
+## Implementation wave 14 — map-specific landmark blockout pass
+
+Expanded the generator beyond generic region pads with map-specific greybox landmark families:
+- Hollow Forest: research facility interior, underground access/lab block, clearing shelter and extraction corridor.
+- Forgotten Valley: flood channel, mountain evacuation road, elevated shelter platform/ramp and underground refuge entrance.
+- Rookery Fairgrounds: main/perimeter gate arches, carousel/grandstand, maintenance tunnel and first-aid pavilion.
+- Ashglass Foundry: receiving/shipping docks, maintenance tunnel, control loft with access ramp and break-room shelter.
+- Cinderline Ridge: firebreak clearing, ridge road/guardrails, campground shelter and evacuation staging.
+
+Every region now receives a distinct named floor and landmark base tagged with its RegionId and LandmarkKind. The Studio validator requires those region-to-landmark references alongside the hazard volumes. All generated dimensions and placements remain provisional, and visual inspection/traversal has not occurred.
