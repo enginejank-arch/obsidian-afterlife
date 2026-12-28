@@ -140,3 +140,17 @@ Codex must report:
 
 Use separate states: Not started, Blocked, Implemented, Saved, Playtested, Published, Verified and Released. Never compress these into a generic “Done”.
 
+## 9. AssetService partial-publish and generated content verification
+
+For a Studio MCP task using AssetService:CreatePlatformContentAsync:
+- Verify AssetCreateUpdate capability and the relevant asset:write permission before calling. The creator-tool API is not a game runtime upload mechanism.
+- Record one immutable source snapshot hash and caller-generated PublishOperationId before the call.
+- A successful result is a version-pinned Content URI, not a claim that the original Studio instance now references the uploaded asset.
+- For a model, the API may create nested mesh/image/texture assets before the root. A nested failure/rate limit can leave child assets behind while root creation fails. Replaying the same source can create duplicates.
+- The root Content is the only returned Content; inspect the published root to enumerate child dependencies. Update the source DataModel references separately after review.
+- Record Output warnings. Some optional derived data may be skipped even though the root call succeeds; essential missing derived data blocks acceptance.
+- Use the structured error Code/Message/Reason/RetryAfter/Retryable fields. Do not blindly retry UploadFailed with Retryable=false; backend may have accepted it. Even Retryable=true requires child-asset reconciliation before resubmission.
+- For UpdateTarget, verify exact context support: Model/Plugin/Animation Studio only; Mesh/Image unsupported pending platform delivery; Open Cloud Luau tasks currently unsupported for UpdateTarget. Continue using CreateAssetVersionAsync for CI/CD version updates where required by the current docs.
+- Keep nested children as individual asset-ledger records and use the root/child version references from the published model.
+
+Detailed rules and test matrix: [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §9.
