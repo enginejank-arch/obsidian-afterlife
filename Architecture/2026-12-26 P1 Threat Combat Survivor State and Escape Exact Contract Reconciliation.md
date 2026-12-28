@@ -209,3 +209,10 @@ Every ability defines wind-up, active effect, recovery, counterplay and accessib
 - [ ] Verification separately authorized.
 
 **No source implementation, tests, Studio/runtime execution, publishing, deployment or playtesting occurred.**
+
+
+## Domain event publication and recipient projection — 27 December 2026
+
+See [[../API Contracts/Match Event and Presentation Delivery - API Contract]] and [[../Research/2026-12-27 Ruined Season Gameplay-to-Presentation Event Contract Deep Research]].
+
+The event publisher is downstream of domain ownership: ThreatService owns ability lifecycle, effect owner owns applied effect, SurvivorStateService owns participant transition and ObjectiveService owns objective graph. EventId records a committed fact; EffectId/OperationId identify the cause; CueId selects presentation. Revisions fence stale delivery. Role-specific client payloads are built after audience filtering, and client notifications never mutate the owning domain.
