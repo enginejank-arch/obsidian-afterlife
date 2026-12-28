@@ -442,3 +442,24 @@ See [[Development Intelligence/Deep Research - Five-Map Canonical Manifest Pipel
 See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
 
 The separate PR #21 draft manifest branch is not merged. A full comparison of its five point tables against their interaction records and builder objectiveRegions lookup found 15 of 30 ObjectivePoints wrong across RookeryFairgrounds, AshglassFoundry and CinderlineRidge; HollowForest and ForgottenValley match. This is distinct from the current vault YAML/generator dependency mismatch: it is a newer alternate schema branch whose validator also lacks exact interaction/objective/region tuple checks. Do not mix the PR #21 point tables into the canonical vault manifests.
+
+
+## 18. Branch-stack reconciliation and MatchPlace composition — 27 December 2026
+
+See [[Development Intelligence/Deep Research - Five-Map Branch Stack Reconciliation and MatchPlace Runtime Composition Audit 2026-12-27]] for the verified PR ancestry, blob SHA comparisons, safe integration strategy and exact module gaps.
+
+The five-map source and runtime changes are not one linear PR stack:
+- Map authoring: PR #16 → #21 → #33 → #34.
+- MatchPlace/runtime: PR #24 → #25 → #26 → #27 → #28 → #29 → #30 → #31 → #32 → #35 → #36 → #37 → #40.
+
+PR #40 is the candidate runtime integration base because it descends from PR #24's loader/controller contract and carries the #25–#37 runtime service work. PR #21 is a divergent content-authoring lineage; do not merge it wholesale. PR #34's MapManifestCompiler and MapManifestCatalog blobs are identical to those already present in PR #35/#40, so do not merge the compiler code twice. Port map YAML/SharedCatalog/Studio authoring deliverables selectively after the canonical pipeline is repaired. MapCatalog.lua is already byte-identical on the PR #21 and #40 heads; preserve the runtime copy.
+
+New P0 composition finding:
+- PR #40's MatchPlaceBootstrap calls the readiness gate and constructs/starts backend, player data, arrival, profile-session, monetization and shutdown services. It does not construct MatchService or MatchRuntimeService.
+- MatchRuntimeService exists but its RosterCompleted/ProfileLoaded consumer is not started. MatchArrivalService is started without the gameplay runtime consumer.
+- The readiness gate lists 43 required modules; 35 exist and eight are absent: RewardPolicy, ResultRetryScheduler, RewardRetryScheduler, ReturnRetryScheduler, DisconnectPolicy, SurvivorVictoryPolicy, MatchResultsStoreProvider and ReturnFailurePolicy.
+- The gate checks module presence and map catalog readiness; it does not prove construction, dependency compatibility, or runtime composition.
+- MatchService still uses the legacy Monster/Disaster controllers and their effect catalogs. It does not call the new ThreatService. ThreatService requires injected AbilityRuntime methods, but no AbilityRuntime module or bootstrap injection exists. The gate does not list AbilityRuntime.
+- Both ObjectiveInteractionAdapter and TrustedInteractionAdapter exist and are required by the gate. MatchService uses ObjectiveInteractionAdapter. TrustedInteractionAdapter expects manifest.Interactions, which the current compiler does not emit, and is not wired into MatchService.
+
+The candidate integration order is therefore: select #40 as base; repair/port only canonical map content; resolve one manifest and interaction schema; finish missing policies/store/schedulers; choose the Threat execution owner and implement AbilityRuntime; compose MatchService and MatchRuntimeService before MatchArrivalService starts; then run Studio and multiplayer tests. Keep all five maps RuntimeReady=false.
