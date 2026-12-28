@@ -1,0 +1,274 @@
+# Ruin Season — Canon Reconstruction and Decision Crosswalk (OD-001–OD-072)
+
+**Project:** 001 — Ruin Season  
+**Audit date:** 2026-12-28  
+**Prepared by:** Agent 02 — Project Canon & Decision Historian  
+**Status:** Reconstruction baseline; owner-approved decisions are distinguished from source implementation and verification.  
+**Vault snapshot:** `main` @ `50cf87ba245bcf7be000a4894aeb49953682833c`  
+**Game source snapshot:** `enginejank-arch/Afterlife` `main` @ `0016b9f2b93fc057196e621238bb911416a5853a`
+
+## Executive determination
+
+The Obsidian vault is the canonical knowledge and source authority. GitHub repositories and pull requests are evidence and synchronization surfaces; open branches do not replace main or prove integration. The current canonical decision register on vault main contains OD-001–OD-069. Subsequent owner approvals are recorded in open draft PRs #107 (OD-070) and #132 (OD-071), and the Project Owner's explicit 2026-12-28 instruction in the current execution conversation establishes OD-072. The current reconstructed owner-decision set is therefore OD-001–OD-072, with OD-070/071 awaiting controlled synchronization into the canonical main register.
+
+**Current title:** Ruin Season. OD-072 is the latest explicit owner instruction and supersedes the earlier title decision DI-DEC-0002 and conflicting current-facing "Ruined Season" labels. The old folder paths, backlinks, historical document titles, repository name "Afterlife", and persistent compatibility identifiers are not to be bulk-renamed. Their migration requires a separate link, asset, source, and data compatibility audit.
+
+**Release status:** NOT READY / NO-GO. Approved design scope, open draft implementation branches, structural checks, and authored tests do not establish a playable, verified, monetized, or releasable V1.
+
+## 1. Authority and evidence model
+
+Apply this order: latest explicit owner instruction; explicit owner-approved decision; current authoritative Project Canon; approved feature specification; verified implementation evidence; earlier documentation; research; agent proposal.
+
+For every subject, preserve three independent axes:
+
+- **Design authority:** what the owner approved or the canon establishes.
+- **Implementation status:** what is present in the canonical source branch or a clearly identified PR branch.
+- **Verification status:** what tests or runtime evidence actually executed and passed.
+
+An implementation can be present without being approved. An approved requirement can remain unimplemented. An authored or registered test is not an executed test. A draft PR is not merged implementation evidence.
+
+Decision statuses used in this audit: APPROVED, CANONICAL, PROPOSED, EXPERIMENTAL, REJECTED, SUPERSEDED, IMPLEMENTED, UNVERIFIED and BLOCKED. Multiple attributes may apply.
+
+## 2. Reconstructed original vision and evolution
+
+### Original AFTERLIFE concept
+
+The preserved early overview describes a Roblox asymmetric multiplayer survival-horror game. Survivors gather resources, repair infrastructure, build protection/shelter, withstand environmental danger and complete evacuation objectives while facing a player-controlled threat. The initial two experiences were:
+
+- **The Forgotten Valley:** abandoned mountain town, storm/flood disaster, survivor resource gathering, infrastructure repair, defense/shelter and evacuation.
+- **The Hollow Forest:** dangerous forest and player-controlled monster; survival, resources and protection, with objectives and victory conditions still requiring definition.
+
+The original required systems included resource collection, shelter/housing, day/night protection, inventory, environmental events, player-controlled threats and multiplayer win/loss conditions. This is historical vision evidence, not a complete current specification.
+
+### Evolution
+
+The project expanded from two initial map concepts into five dedicated V1 map/threat combinations and two mechanically distinct survival pillars. Historical 5–9 and 8–12 participant proposals were preserved, not silently promoted. OD-060 later fixed the match population and role composition. OD-063/064 fixed the five-map scope and 1v1 support floor. OD-065–069 established group-safe matchmaking and role assignment. OD-070 changed one party-role eligibility rule without changing party atomicity. OD-071 approved the match client/remote protocol baseline. OD-072 corrects the current game title.
+
+## 3. Current canon — product and gameplay
+
+### V1 map/threat portfolio
+
+| Map | Threat | Pillar | Scope |
+|---|---|---|---|
+| Hollow Forest | Warden | Monster survival | APPROVED V1 scope |
+| Rookery Fairgrounds | Bellman | Monster survival | APPROVED V1 scope |
+| Ashglass Foundry | Breaker | Monster survival | APPROVED V1 scope |
+| Forgotten Valley | Tempest | Disaster survival | APPROVED V1 scope |
+| Cinderline Ridge | Wildfire | Disaster survival | APPROVED V1 scope |
+
+Monster survival uses an intelligent embodied hunter. Disaster survival uses a player-directed environmental threat. The two pillars must remain mechanically distinct. Each map must support one Survivor against one human-controlled Threat Controller, including required objective completion and counterplay.
+
+The map/threat names and five-map scope are approved. Final lore, geometry, asset rights, coordinates, detailed ability behavior, numerical tuning, map version pins and runtime readiness remain separate work and verification gates. All five are not to be described as production-ready solely because specifications, manifests, greyboxes or source catalog entries exist.
+
+### Matchmaking and roles
+
+- Social Waiting Room: 1–24 members.
+- Standard match: 2–12 participants.
+- Exactly one human-controlled Threat Controller; 1–11 Survivors.
+- Target a full 12-player roster over approximately 30 seconds.
+- Start immediately when a valid full 12-player roster is secured.
+- At fill-window expiry, start any valid available roster of at least two, including 1v1.
+- Queue groups remain indivisible. Fill compatible existing Forming matches before creating new matches; groups that do not fit remain intact and deferred.
+- Friends may queue as intact parties of two or three. No automatic party splitting.
+- One unified population-first queue; no player role selection, request, ticket, opt-in or opt-out. Server RoleService assigns roles.
+- **OD-070 supersession:** any member of an admitted party may be selected as the match's sole Threat Controller during initial match formation; the other members remain Survivors in that same match. Party identity remains atomic for admission and continuity. Active-match public backfill remains Survivor-only under OD-067.
+- Post-match continuation is an individual opt-in decision; new matches use fresh role assignment and a new MatchId.
+
+The phrase "lobby minimum one" does not mean a one-player match may start. Social staging and match admission are separate contracts.
+
+### High-level player journey
+
+The intended journey is social lobby/waiting room → party and map selection → unified matchmaking → durable transfer and reserved-server admission → map-specific match and role reveal → explore/gather/repair/craft/shelter/objectives/threat counterplay → individual extraction and match outcome → durable result/reward/return → optional continuation or lobby return.
+
+This is a high-level journey assembled from approved architecture and launch-gate records. It does not freeze exact match duration, phase timers, objective graphs, extraction fiction, balance, or every UX state. Those details must be read from their subject specifications and must not be invented by this index.
+
+### Progression, economy and monetization
+
+- The approved monetization direction is cosmetics and expression, not gameplay advantage.
+- Paid randomized items are excluded from V1.
+- The complete V1 launch catalog is a launch gate; the existing 18 catalog rows are planning slots, not approved final SKUs.
+- Real Creator Hub identifiers, exact grant definitions, asset provenance, compatibility, purchase paths, ownership/equip behavior and recovery must be verified. Do not fabricate IDs or grant payloads.
+- Owner clarification permits manually reviewable hardcoded prices; record and review them rather than silently treating research prices as approved.
+- Keep live commerce fail-closed until real product configuration and approvals are present.
+- Match-local shelters and persistent personal homes are different systems. Do not expand ShelterService into persistent housing without its own scope/architecture.
+- Resource quantities, recipes, stack/weight limits, yields, costs, durations, shelter health/protection and other balance values remain TBD where their owner-approved decision explicitly defers numbers.
+
+### Client, accessibility and communication
+
+OD-043 supports keyboard/mouse, gamepad and touch through a semantic action map. OD-044 requires purpose-driven accessibility, not indiscriminate feature additions. OD-045 requires responsive, safe-area-aware layouts and dynamic input awareness. Critical information must not depend exclusively on audio; approved direction includes captions/visual equivalents and reduced motion/shake where appropriate. OD-071 approves the match remote names/directions, versioned envelopes, RequestId/OperationId separation, deduplication/retry semantics, MatchId/MapVersion/revision binding, safe status/reconnect behavior, server-authoritative routing/privacy and lobby-remote compatibility. Per-domain payload details, encoding/retention, numeric/rate limits and reason-code registry remain service-owner work. Generic ItemUse remains disabled until an approved effect owner and contract exist.
+
+## 4. Owner decision crosswalk
+
+The detailed wording, alternatives and rationale for OD-001–OD-069 remain in the Consolidated Owner Decision Brief and Approval Register. This crosswalk is an index, not a replacement.
+
+| ID | Subject | Current classification |
+|---|---|---|
+| OD-001 | MatchBackend facade and MatchRecordRepository sole writer | APPROVED |
+| OD-002 | Phase A durable transfer migration | APPROVED |
+| OD-003 | Phase B attempt-history shape | APPROVED |
+| OD-004 | Full-group launch uncertainty | APPROVED |
+| OD-005 | Partial initial roster arrival | APPROVED |
+| OD-006 | Per-player retry policy | APPROVED |
+| OD-007 | Lobby record/attempt retention | APPROVED |
+| OD-008 | Profile lease protocol | APPROVED |
+| OD-009 | Legacy profile-lock migration | APPROVED |
+| OD-010 | Lease duration, renewal, queue and retry budgets | APPROVED; values configurable/TBD |
+| OD-011 | Profile mutation ordering | APPROVED |
+| OD-012 | Disconnected reward delivery | APPROVED |
+| OD-013 | Unified result/reward/return aggregate | APPROVED |
+| OD-014 | Reward completion versus return start | APPROVED |
+| OD-015 | Return transport boundary | APPROVED |
+| OD-016 | Return destination | APPROVED |
+| OD-017 | Partial return and party continuity | APPROVED |
+| OD-018 | Shutdown ownership | APPROVED |
+| OD-019 | Shutdown deadline, queue limits and retention | APPROVED; values configurable/TBD |
+| OD-020 | Survivor victory policy | APPROVED |
+| OD-021 | Survivor disconnect policy | APPROVED |
+| OD-022 | Threat disconnect policy | APPROVED |
+| OD-023 | Rejoin support | APPROVED |
+| OD-024 | Downed/revive mechanic | APPROVED direction; OD-042 later revises V1 inclusion; lifecycle design required |
+| OD-025 | Threat ability cooldown charge point | APPROVED |
+| OD-026 | AI threat fallback | APPROVED to defer from V1 absent explicit addition |
+| OD-027 | Persistent personal housing scope | APPROVED to separate/defer from match-local shelter unless separately approved |
+| OD-028 | Two-player item transfer | APPROVED to disable until atomic commit boundary exists |
+| OD-029 | Generic item-use effects | APPROVED to disable until effect owner and reservation/replay contract exist |
+| OD-030 | Forgotten Valley objective graph | APPROVED direction; candidate chain remains draft |
+| OD-031 | Hollow Forest extraction fiction | APPROVED requirement for one clear server-authored mechanism; exact fiction remains design work |
+| OD-032 | Required objective failure propagation | APPROVED |
+| OD-033 | Objective RequiredPlayers semantics | APPROVED direction; distinct contributors over objective lifetime |
+| OD-034 | Item/buildable/recipe identifier namespaces | APPROVED |
+| OD-035 | Hollow Forest item candidates | APPROVED categories/consumers; content remains subject to catalog validation |
+| OD-036 | Resource/recipe/shelter numerical balance | APPROVED to keep unspecified values TBD until authored |
+| OD-037 | MapVersion/catalog migration | APPROVED |
+| OD-038 | Map asset hierarchy and streaming budget | APPROVED to defer until real templates/geometry exist |
+| OD-039 | Match remote protocol names/versioning | APPROVED; expanded by OD-071 |
+| OD-040 | RequestId/OperationId semantics | APPROVED; expanded by OD-071 |
+| OD-041 | Ping catalog and recipient policy | APPROVED |
+| OD-042 | Downed/revive screen scope | APPROVED clarification; downed/revive included in V1, full lifecycle design required |
+| OD-043 | Device support | APPROVED |
+| OD-044 | Accessibility defaults | APPROVED with purpose-driven limitation |
+| OD-045 | Client layout/orientation | APPROVED |
+| OD-046 | Monetization scope | APPROVED |
+| OD-047 | Paid randomized items | APPROVED to exclude from V1 |
+| OD-048 | Product catalog | APPROVED; complete worthwhile real launch catalog required, no placeholders |
+| OD-049 | Product price/currency/region | APPROVED; manually reviewable hardcoded prices permitted by owner clarification |
+| OD-050 | Receipt callback model | APPROVED |
+| OD-051 | Analytics event/property budget | APPROVED |
+| OD-052 | Data retention/deletion | APPROVED direction; per-data-class policy required |
+| OD-053 | Feature kill-switch authority | APPROVED |
+| OD-054 | Incident response | APPROVED |
+| OD-055 | Asset production priority | APPROVED |
+| OD-056 | Audio rights/accessibility | APPROVED |
+| OD-057 | Model/animation budgets | APPROVED to defer numeric budgets until geometry/rig/device tiers are known |
+| OD-058 | V1 operational readiness | APPROVED; all G1–G8 gates require evidence |
+| OD-059 | Human playtest entry | APPROVED to keep closed until conditions and separate owner authorization are met |
+| OD-060 | Fixed 2–12 roster, exactly one Threat Controller, 1–11 Survivors and ~30-second fill | APPROVED |
+| OD-061 | Ruined Season Art Direction Bible | APPROVED historically; current-facing title references are subject to OD-072 |
+| OD-062 | Shared material standards versus project mapping | APPROVED historically; current-facing title references are subject to OD-072 |
+| OD-063 | Five V1 map/threat pairings across two pillars | APPROVED |
+| OD-064 | 1 Survivor + 1 human Threat Controller minimum on every V1 map | APPROVED |
+| OD-065 | Whole-group match allocation | APPROVED |
+| OD-066 | 1–24 social Waiting Room capacity, separate from match capacity | APPROVED |
+| OD-067 | Atomic 2/3-player parties and Survivor-only active backfill | APPROVED; initial Threat eligibility restriction superseded only by OD-070 |
+| OD-068 | Per-player post-match continuation/rematch/regroup/return | APPROVED |
+| OD-069 | Unified population-first queue and server-assigned roles | APPROVED WITH MODIFICATION |
+| OD-070 | Party-independent initial Threat eligibility | APPROVED in owner instruction evidence recorded by open vault PR #107; canonical main synchronization pending |
+| OD-071 | Match Client and Remote Protocol baseline | APPROVED in owner approval evidence recorded by open vault PR #132; canonical main synchronization pending |
+| OD-072 | Current game title is Ruin Season | APPROVED by the Project Owner's explicit 2026-12-28 instruction; supersedes DI-DEC-0002's Ruined Season title only |
+
+### Approval and implementation counts
+
+- Canonical vault main register snapshot: OD-001–OD-069 (69 entries).
+- Additional owner-approved decision evidence: OD-070 and OD-071 in open draft PRs #107 and #132 respectively.
+- Latest explicit owner title instruction: OD-072.
+- Reconstructed decision total: 72 owner-approved entries; 0 known rejected entries. The main-branch register is not yet synchronized to this total.
+- Implementation and verification counts are not implied by the decision count.
+
+## 5. Canonical authority and source map
+
+| Subject | Current authority |
+|---|---|
+| Project identity and entry point | Project 001 README, current specification index, this OD-072 amendment |
+| Original vision and legacy history | AFTERLIFE Legacy overview and initial GDD; historical only |
+| Owner decisions | Consolidated Owner Decision Brief and Approval Register, amended by OD-070–OD-072 |
+| Decision navigation | Project 001 Decisions and Risks |
+| Architecture conflict routing | Ruin Season Architecture Canonical Authority and Conflict Register |
+| Game design | Root Game Design and Project Overview authorities, Project 001 design index and subject specifications |
+| V1 map scope | V1 Map Portfolio and five map specifications/manifests |
+| Client/remote contract | Match Client and Remote Protocol API Contract, with OD-071 |
+| Source code | Canonical source snapshot in Obsidian vault Source Code folder |
+| Implementation status | Implementation Traceability and Release Readiness Matrix plus dated implementation records |
+| Release gate | V1 Release Readiness and Human Playtest Gate Reconciliation |
+| Portfolio-wide reusable knowledge | Development Intelligence and Shared Systems; no automatic adoption by the game |
+
+The vault subject crosswalk states that root-level Design, Architecture, API Contracts and Production folders still contain canonical working material pending bounded migrations. Project 001 indexes are navigation, not duplicate specifications. Do not move or consolidate those folders in this pass.
+
+## 6. Implementation and swarm reconciliation
+
+The current Afterlife game repository main snapshot is not the same as the latest multi-agent PR stack. The following open draft PRs are work-in-progress evidence, not merged or verified release state:
+
+| Agent/workstream | Current source PR | Reported scope | Canonical concern |
+|---|---|---|---|
+| Agent 01 — orchestration/composition | #69 | MatchPlace gameplay runtime factory, exact admission and transfer integration | PR body reports required composition services still nil in bootstrap; readiness gate can fail before admission |
+| Agent 02 — threat/match outcome | #66 | Five-map threat runtime, combat, survivor state, outcome/recovery | Its current ResultValidator still enforces OD-067's Survivor-only party rule; conflicts with OD-070 until reconciled |
+| Agent 03 — map/content | #79 | Five-map manifests, content identities, map compiler and interaction resolution | Maps remain DesignOnly/RuntimeReady=false; MapVersion and numeric/content approval gates remain |
+| Agent 04 — client | #71 | Survivor/Threat client experience and presentation sync | Requires complete Agent 01 composition and server publication; no Studio/device verification claimed |
+| Agent 05 — QA | #78 | Pinned QA toolchain, CI, project audits, compilation and test execution | Reported first run includes compile failure and 46 non-passing Lune suites; later run queued; Studio remains external |
+| Agent 06 — security | #81 | Movement trust, roster authorization, interaction replay hardening | Requires Agent 01 wiring and approved movement policy; tests registered, not Studio-executed |
+| Agent 07 — persistence | #80 | Attempt-fenced transfer, ambiguous writes, reward/return recovery | Open follow-ups include durable replay/discovery, policy and migration/retention decisions; no live-service verification |
+| Agent 08 — performance | #73 | Diagnostics, objective dependency indexing and stress harnesses | Studio performance measurements not captured; tests not yet integrated/executed in the described stack |
+
+Related source branches and older draft PRs may be stacked, stale, superseded or incomplete. Do not merge or cherry-pick them independently without checking base/head ancestry and current integration state. A PR description is not proof that its branch is current, merged or executable.
+
+### Confirmed integration contradictions
+
+1. **OD-067/OD-070 role eligibility:** PR #66 still validates premade parties as Survivor-only. OD-070 permits any admitted party member to be selected as the sole Threat Controller in initial role assignment. Update the runtime, ResultValidator, tests, party policy contracts and result schema together. Keep group admission atomic and active-match public backfill Survivor-only.
+2. **MatchPlace composition:** PR #69's own description reports required services still nil and the startup coordinator failing before admission. Source presence of the gameplay graph is not successful composition.
+3. **Five-map readiness:** PR #79 reports map identity and compiler integration work, but all maps remain DesignOnly and RuntimeReady=false until production content, versioned approvals and physical/Studio validation gates pass.
+4. **QA truth:** PR #78 reports actual compile/test non-passes. Preserve those failures; do not relabel authored tests as passed or suppress fake-engine limitations.
+5. **OD-070/071 main synchronization:** owner-approved records exist in draft vault PRs #107 and #132, but the canonical main decision register remains OD-001–OD-069. Integrate these as reviewed changes, not as already-merged facts.
+6. **Title authority:** old current-facing documents still say Ruined Season. OD-072 changes current title to Ruin Season, but does not authorize destructive path/identifier renames.
+
+## 7. Open questions and blocked parameters
+
+These are unresolved design or implementation details, not invitations for agents to invent owner approval:
+
+- Final phase/match duration and numerical pacing.
+- MapVersion and full version-bundle values.
+- Map geometry, authored production assets, exact coordinates and asset licensing/provenance.
+- Per-map objective details, extraction presentation, threat ability tuning and hazard parameters.
+- Resource node quantities, recipes, item weights/stacks, shelter costs/health/protection and progression values.
+- Exact disconnect grace/deadline and result-policy parameters where not specified.
+- Durable matchmaking reservation/dispatch and restart recovery evidence.
+- Profile lease fencing, ordered mutations and staged legacy-writer migration.
+- MatchPlace full runtime composition and LobbyPlace return/requeue integration.
+- Complete 18-slot launch catalog, real IDs, grant definitions, prices and purchase QA.
+- Analytics, privacy, retention, support and kill-switch operational evidence.
+- Roblox Studio, device, multiplayer, live DataStore/MessagingService/TeleportService and performance verification.
+- Human playtest authorization and G1–G8 release gate completion.
+
+## 8. Minimum documentation changes in this campaign
+
+1. Append OD-070, OD-071 and OD-072 to the owner decision register without deleting the historical 69-entry record.
+2. Add this audit/crosswalk as the reconstruction report and link it from Project 001 navigation.
+3. Amend current-facing identity policy and project landing/index pages for Ruin Season; preserve legacy paths and historical references.
+4. Add OD-070 to decision navigation and explicitly mark the OD-067 exception as superseded only for initial Threat eligibility.
+5. Leave implementation traceability and release verdict unchanged until new source commits and executed verification evidence are available.
+
+## 9. Agent 01 handoff
+
+**Immediate P0:** reconcile OD-070 into Agent 02/Agent 01 runtime and all role/result validators; reconcile the Agent 01 bootstrap graph; retain exact roster and map/version fencing.
+
+**P0/P1:** reconcile OD-071 protocol baseline with Agent 04 publication/consumer implementation and Agent 05 test registration. Keep lobby remotes backward compatible.
+
+**Content:** keep five maps blocked from RuntimeReady until physical authored content and map-specific acceptance evidence exist.
+
+**QA:** consume actual current CI artifacts; report compile/test non-passes as failures/blocked, not passes. Do not open human playtest or release gates.
+
+**Governance:** merge OD-070/071 decision records only after reviewing their owner evidence and source ancestry; apply OD-072 as the latest owner title instruction. No creative proposal is promoted to canon by agent discretion.
+
+## 10. Change log
+
+- 2026-12-28 — Initial full-corpus reconstruction from vault main, source main, legacy overview, decision register, subject crosswalk, implementation traceability, and current agent PR descriptions.
+- 2026-12-28 — OD-070 and OD-071 recovered from owner-approval evidence in open vault PRs; main synchronization explicitly marked pending.
+- 2026-12-28 — OD-072 records the latest explicit owner title instruction, Ruin Season.
