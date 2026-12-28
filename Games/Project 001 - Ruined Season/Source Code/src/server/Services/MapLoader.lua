@@ -58,7 +58,7 @@ end
 function MapLoader:_resolveTemplate(mapId: string)
 	local definition = MapCatalog.Get(mapId)
 	if definition == nil then return nil, nil, "InvalidMap" end
-	if definition.RuntimeReady ~= true and not self._allowGreybox then
+	if not MapCatalog.IsRuntimeReady(mapId) and not self._allowGreybox then
 		return nil, nil, "MapNotRuntimeReady"
 	end
 	local templates = self:_getTemplates()
@@ -175,7 +175,7 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	return true, {
 		MatchId = matchId,
 		MapId = mapId,
-		MapVersion = nil, -- Manifest versions are unresolved; greyboxes are never version-pinned.
+		MapVersion = manifest.MapVersion, -- nil for Studio greyboxes; approved production maps must be version-pinned.
 		ControllerMode = definition.ControllerMode,
 		ThreatRole = definition.ThreatRole,
 		Model = clone,
