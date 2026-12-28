@@ -23,6 +23,8 @@
 | [#107](https://github.com/enginejank-arch/obsidian-afterlife/pull/107) | `docs/ruined-season-party-threat-eligibility` | current main `4708b13` | 1 | Clean; documentation-only, no runtime checks | OD-070 owner clarification | Review/merge decision record before dependent role/party changes |
 | [#108](https://github.com/enginejank-arch/obsidian-afterlife/pull/108) | `docs/od070-party-role-contract-reconciliation` | #91 head `f3d399c` | 4 | Open; mergeability pending | PartyService, party matchmaking and continuity contracts | Preserve #91 stack; clarifies initial role selection vs active Survivor-only backfill |
 | [#109](https://github.com/enginejank-arch/obsidian-afterlife/pull/109) | `codex/rs-od070-party-role-runtime` | #102 head `ab4cd3f` | 9 | Clean; draft child | PartyService, MatchmakingPolicy, MatchService, RoleService and tests | Preserve #102 stack; review role candidate and five-map mapping tests; Studio run pending |
+| [#111](https://github.com/enginejank-arch/obsidian-afterlife/pull/111) | `docs/od060-v1-lobby-map-bootstrap-contracts` | #107 head `ac5218e` | 4 | Clean; draft child | LobbyService, MatchPlaceBootstrap, MapLoader and MapVoteService contracts | Preserve #107 stack; review exact MapId propagation and underfilled start boundary |
+| [#112](https://github.com/enginejank-arch/obsidian-afterlife/pull/112) | `docs/od070-five-map-portfolio-approval-reconciliation` | #99 head `6c7dc6d` | 2 | Clean; draft child | Five-map portfolio and matchmaking architecture | Preserve #99 stack; names/pairings approved, detailed content and RuntimeReady remain gated |
 
 ### Canonical branch observations
 
@@ -84,6 +86,10 @@ MatchPlace:
 ```
 
 All listed derived PRs are open drafts at the inspected snapshot. #1 and #6 are older overlapping slices; #5–#31 form the active implementation chains. "Clean" means GitHub reported no merge conflict against the declared base; it does not mean the PR is safe to merge without respecting its parent stack.
+
+## Cross-branch contract blocker
+
+PR #90 and PR #102 use incompatible MultiplayerConfig field names for the same owner-approved lobby/match bounds. See issue [#113](https://github.com/enginejank-arch/obsidian-afterlife/issues/113). The recommended unified schema is documented there as a proposal; do not merge the branches independently or add aliases without equality validation and a migration plan.
 
 ## Ownership and integration rules
 

@@ -21,6 +21,7 @@
 - OD-001 through OD-068 remain approved; OD-069 remains unapproved.
 - The latest explicit owner instruction clarifies that party/group identity is an atomic queue-admission/continuity unit, not a Threat-role exclusion. The canonical decision-register amendment is draft, mergeable-clean PR [#107](https://github.com/enginejank-arch/obsidian-afterlife/pull/107) (OD-070). Until merged, the latest explicit owner instruction still governs implementation; update PartyService/allocator/RoleService contracts together.
 - OD-070 preserves whole-group admission and the exact one-Threat/1–11 Survivor match composition. If one party member is Threat, other admitted members are Survivors in the same match.
+- Contract reconciliation is being carried in separate stacked PRs: #108 updates party/continuity contracts on #91; #111 updates lobby/MatchPlace/map contracts on #107; #112 updates the five-map portfolio/architecture on #99. All are draft, mergeable-clean children; none is merged.
 - The older Obsidian Library notes named "Ruin Season" and dated 26 December are historical context. The current canonical repository identity and latest decision register take precedence. Their knowledge-preservation rule remains applicable: retain original context, provenance, tested status and transferability in Game Development Intelligence.
 - Do not implement OD-069 or infer unapproved queue priorities, product data or numeric balance.
 
@@ -92,6 +93,7 @@ PR #29 fixes a critical shutdown false-success path in PlayerDataService: unreso
 4. MatchPlace composition, cross-server matchmaking and end-to-end returns remain critical integration paths.
 5. Structural validators do not execute Luau or Roblox engine behavior.
 6. Environment provisioning is tracked in [issue #110](https://github.com/enginejank-arch/obsidian-afterlife/issues/110): Codex checkout, pinned toolchain, Studio, staging place identifiers, multi-client TestService and authorized external-service test access.
+7. Config schema reconciliation is tracked in [issue #113](https://github.com/enginejank-arch/obsidian-afterlife/issues/113); the proposed field names are an engineering recommendation, not a new gameplay decision.
 
 ## Resume protocol
 

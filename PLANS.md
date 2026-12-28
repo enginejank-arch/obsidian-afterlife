@@ -17,7 +17,7 @@ This is an execution index, not a new product specification. Sequence is depende
 
 ## Phase 2 — shared foundations
 
-- Stabilize capacity/role/group contracts, profile lease fencing, durable queue records, atomic group reservation, transfer correlation, map registry and versioned MatchContext.
+- Stabilize capacity/role/group contracts, resolve MultiplayerConfig schema conflict #113, profile lease fencing, durable queue records, atomic group reservation, transfer correlation, map registry and versioned MatchContext.
 - Depends on Phase 0 contract reconciliation.
 - Exit: policy and repository tests cover races, retries, duplicates and compatibility.
 

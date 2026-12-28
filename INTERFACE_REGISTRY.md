@@ -5,6 +5,7 @@ This is a navigation/ownership index, not a duplicate API specification. The mat
 | Contract / boundary | Current source or consumer | Required invariant | Owner |
 |---|---|---|---|
 | LobbyPolicy / LobbyService | `src/server/Services/LobbyPolicy.lua`, `LobbyService.lua` | 1–24 social lobby; authoritative revisioned lobby snapshot | WS-03 |
+| MultiplayerConfig | `MultiplayerConfig.lua`; consumers in LobbyPolicy, MatchmakingPolicy, MatchBackend, MatchmakingQueueRepository, MatchService and RoleService | One source of truth for lobby 1–24, match 2–12, one Threat, preferred 12 and 30-second fill; PR #90/#102 field-name conflict tracked in issue #113 | WS-03; WS-01 integrates |
 | Party/group contract | PartyService and queue admission | Group identity and atomic admission are distinct from role eligibility | WS-03; WS-01 integrates |
 | Map identity/catalog | MapCatalog, MapVoteService, MapLoader and five manifests | Stable MapId; exact selection preserved; no fallback substitution | WS-02 owns content; integration owner owns shared catalog/loader |
 | Queue repository/allocator | MatchmakingQueueRepository, allocator, worker, dispatch outbox | Durable queue age/revision, atomic whole-group reservation, fencing and restart recovery | WS-03 |
@@ -20,6 +21,10 @@ This is a navigation/ownership index, not a duplicate API specification. The mat
 | Results aggregate | MatchResultsRepository | One durable MatchId aggregate for result, reward plan, grant ledger and return ledger | WS-06 |
 | Purchase/entitlement | Store-owned ShopService/MonetizationService + profile | Platform receipt validation, idempotent durable grant and ownership refresh | Store agent; WS-06 profile integration |
 | Return transport | ReturnTransferBackend / ReturnArrivalService | Per-player durable return state; no silent party merge | WS-06 |
+
+## Active schema conflict
+
+PR #90 uses `LobbyMinimumPlayers`/`LobbyMaximumPlayers`/`MatchMinimumPlayers`/`MatchMaximumPlayers`/`ThreatCount`; PR #102 uses `LobbyMinimumMembers`/`LobbyMaximumMembers`/`MinimumPlayers`/`MaximumPlayers`/`PreferredPlayers`/`MatchmakingFillSeconds`. The values are aligned, but the schemas are not. See issue #113. Proposed field names there are not an owner-approved gameplay decision.
 
 ## Contract change procedure
 
