@@ -166,3 +166,16 @@ New requirements now explicitly include:
 - 1v1 route/sightline/chokepoint/reprieve/spawn-pair evidence.
 
 These are design and QA requirements only. No map templates, code implementation, Studio session, performance profile or playtest is newly claimed by this research update.
+
+
+## 9. Latest topology and source-stack research — 27 December 2026
+
+New evidence-backed work has been linked in [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
+
+**New map design requirement:** every map needs exactly eleven distinct Survivor spawn markers, not only two or more candidates. All eleven need 1v1 spawn-pair validation; full-roster tests must place all eleven simultaneously. The current source branch assignment always gives the lone Survivor the lowest marker ID, so the production spawn selector needs a reproducible server-owned rotation/seed.
+
+**New geometry requirement:** abstract route-edge BFS is not physical traversal. Every critical route requires Studio navmesh review plus actual character traversal, slope/clearance/collision/streaming and hazard-state testing. Record route travel time, objective exposure, choke-point campability and reprieve opportunities without inventing thresholds.
+
+**New branch state:** draft PR #16/#21/#33/#34 cover greybox and manifest authoring; PR #17/#24 cover loader contract; PR #35/#36/#37/#40 form a separate compiler/participant/combat/Threat chain; PR #50 is a composition contract; PR #51 is admission departure handling. None has merged into one verified production chain. The exact branch stack and source hashes must be inspected before Codex edits.
+
+**Still not proven:** Studio generator run, final geometry, physical traversal, UI/controller deck, Luau test execution, full MatchPlace composition, runtime readiness or published assets.
