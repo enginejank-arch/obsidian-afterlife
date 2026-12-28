@@ -120,3 +120,10 @@ The restored SurvivorClientPublicationBridge expects Publisher.PublishAll(player
 ## Latest static validation — 2026-12-28
 
 GitHub Actions run [#53](https://github.com/enginejank-arch/Afterlife/actions/runs/52270358261) completed successfully on the latest Agent 4 branch head. It built all three Rojo projects, compiled 106 Luau source/test files with pinned Luau CLI 0.751, and validated 35 unique registered test paths. Registered Roblox tests were not executed; this is not Studio/device/multiplayer/live-service validation.
+
+
+## MatchPlace composition blockers confirmed against PR #69 — 2026-12-28
+
+- PR #69's MatchPlaceBootstrap constructs MatchSnapshotPublisher but does not construct SurvivorClientSnapshotProviders or SurvivorClientPublicationBridge. The bridge cannot be composed until Agent 1 resolves the Publisher.PublishAll(player)/PublishDomain(player, domainType) versus PublishAll()/PublishPlayer(player) mismatch.
+- PR #69's ThreatController source is `src/client/ThreatController.client.lua`, while `match.project.json` maps only `src/match/client` into MatchPlace StarterPlayerScripts. The Threat controller is therefore not included in the MatchPlace Rojo project unless an explicit mapping is added or the source is relocated. Its top-level Monster/Disaster remotes also require MatchPlace provisioning.
+- Agent 1 was notified on PR #69. No alternate publisher or Threat remote protocol was invented by Agent 4.
