@@ -74,8 +74,8 @@ end
 
 function Policy.BuildRoster(groups: {any}, mapId: string, now: number, config: any)
 	if typeof(groups) ~= "table" or not MapCatalog.IsKnown(mapId) or not isInteger(now)
-		or typeof(config) ~= "table" or config.MinimumPlayers ~= 2
-		or config.MaximumPlayers ~= 12 or config.PreferredPlayers ~= 12
+		or typeof(config) ~= "table" or config.MatchMinimumPlayers ~= 2
+		or config.MatchMaximumPlayers ~= 12 or config.PreferredPlayers ~= 12
 		or config.MatchmakingFillSeconds ~= 30 then
 		return false, nil, "InvalidMatchmakingInput"
 	end
@@ -100,7 +100,7 @@ function Policy.BuildRoster(groups: {any}, mapId: string, now: number, config: a
 
 	local cohortStartedAt = nil
 	for _, group in ipairs(normalized) do
-		if #group.Members <= config.MaximumPlayers then
+		if #group.Members <= config.MatchMaximumPlayers then
 			cohortStartedAt = if cohortStartedAt == nil then group.QueuedAt else math.min(cohortStartedAt, group.QueuedAt)
 		end
 	end
@@ -114,8 +114,8 @@ function Policy.BuildRoster(groups: {any}, mapId: string, now: number, config: a
 	}
 	for index, group in ipairs(normalized) do
 		local groupSize = #group.Members
-		if groupSize <= config.MaximumPlayers then
-			for total = config.MaximumPlayers - groupSize, 0, -1 do
+		if groupSize <= config.MatchMaximumPlayers then
+			for total = config.MatchMaximumPlayers - groupSize, 0, -1 do
 				local states = bestBySize[total]
 				if states ~= nil then
 					for hasController, previous in pairs(states) do
@@ -140,7 +140,7 @@ function Policy.BuildRoster(groups: {any}, mapId: string, now: number, config: a
 	end
 
 	local bestSize, best, bestNoControllerSize = 0, nil, 0
-	for size = config.MaximumPlayers, 1, -1 do
+	for size = config.MatchMaximumPlayers, 1, -1 do
 		local states = bestBySize[size]
 		if states ~= nil then
 			if best == nil and states[true] ~= nil then
@@ -152,7 +152,7 @@ function Policy.BuildRoster(groups: {any}, mapId: string, now: number, config: a
 			end
 		end
 	end
-	if bestSize < config.MinimumPlayers then
+	if bestSize < config.MatchMinimumPlayers then
 		bestSize, best = 0, nil
 	end
 
@@ -190,9 +190,9 @@ function Policy.BuildRoster(groups: {any}, mapId: string, now: number, config: a
 
 	local elapsed = if cohortStartedAt == nil then 0 else math.max(0, now - cohortStartedAt)
 	local expired = cohortStartedAt ~= nil and elapsed >= config.MatchmakingFillSeconds
-	local full = #roster == config.MaximumPlayers
-	local launch = full or (expired and #roster >= config.MinimumPlayers)
-	local noController = best == nil and bestNoControllerSize >= config.MinimumPlayers
+	local full = #roster == config.MatchMaximumPlayers
+	local launch = full or (expired and #roster >= config.MatchMinimumPlayers)
+	local noController = best == nil and bestNoControllerSize >= config.MatchMinimumPlayers
 	local deferred = {}
 	for _, group in ipairs(normalized) do
 		if not selectedIds[group.GroupId] then table.insert(deferred, group.GroupId) end
