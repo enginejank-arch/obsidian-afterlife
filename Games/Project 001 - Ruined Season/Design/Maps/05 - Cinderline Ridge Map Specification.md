@@ -124,3 +124,10 @@ The required `CR_ESTABLISH_FIREBREAK` objective, candidate `BUILDABLE_FIREBREAK_
 The source audit also found `FirebreakActive` read by ignition/spread validation but no writer in the inspected runtime modules. Do not set it from generic objective progress. Define an authoritative clearance operation and FirebreakRegionState, with explicit region coverage, and have ignition/spread query that owner. If the barrier remains a separate buildable, give it its own atomic placement/kit transaction and approved footprint/mitigation contract. Add a deterministic water/suppression acquisition/refill action and fallback before relying on it as SpotFire counterplay.
 
 Cross-reference: [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]]. Exact numeric tuning, material quantities, firebreak width and suppression values remain TBD.
+
+
+### PR #21 draft point-table warning
+
+The open PR #21 draft Cinderline manifest currently assigns all six ObjectivePoints to `CR_RESTORE_WATER_PUMP` at `CR_WATER_TANK_CREEK`, including firebreak, ridge route, evacuation signal, rescue and lookout points. This conflicts with this dossier's objective regions and the PR's own generator mapping. The PR validator only checks that referenced IDs/regions exist, so this is not caught by its current semantic checks. Do not use those draft point records for runtime interaction or audio routing until every point's exact ObjectiveId and RegionId are validated against the canonical interaction table.
+
+See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
