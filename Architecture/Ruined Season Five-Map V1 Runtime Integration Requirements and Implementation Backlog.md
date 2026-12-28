@@ -258,3 +258,8 @@ The source baseline and feature work must be reported as separate branches:
 - MapHazardService.HazardChanged and ObjectiveService.ObjectiveChanged are internal BindableEvents. Their current payloads lack stable EventId/RegionRevision/ObjectiveRevision; HazardChanged also omits clear reason and propagated-effect origin. A sanitized recipient-aware audio bridge and explicit event metadata are required before client presentation.
 
 Audio readiness work is tracked in [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]]. This is a P1 integration dependency: complete branch reconciliation, manifests/templates and event contracts before authoring production audio adapters. Registry registration alone is not playable-map readiness.
+
+
+## Codex implementation handoff
+
+Use [[Development Intelligence/Codex Start Prompt - Five-Map Runtime Conformance and Implementation]] as the task-level execution router. It requires branch preflight, single-source manifest compilation, schema alignment, one vertical slice per controller mode and evidence-based Studio verification. It does not authorize publication or bypass RuntimeReady gates.
