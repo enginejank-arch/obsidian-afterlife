@@ -394,3 +394,32 @@ Not verified:
 - RuntimeReady, publishing, deployment or production behavior.
 
 **Status remains:** design/authoring groundwork only; every map is non-runtime-ready.
+
+
+## 13. Additional P0 controller-mode branch incompatibility
+
+A fresh direct source comparison found a more severe mismatch than the earlier folder/version findings:
+
+| Artifact | Environmental map mode |
+|---|---|
+| YAML manifests | `environment-controller` |
+| `MapCatalog.lua` on greybox-authoring branch | `EnvironmentalSystem` |
+| `MapManifestCatalog.lua` on greybox-authoring branch | `EnvironmentalSystem` |
+| `MapLoader.lua` on greybox-authoring branch | Requires `ThreatSpawn` and unconditionally places the Threat model there |
+| `MapCatalog.lua` on runtime-registration branch | `EnvironmentController` |
+| `MapLoader.lua` on runtime-registration branch | Requires ControllerAnchor and forbids ThreatSpawn for EnvironmentController |
+| `DisasterControllerService.lua` on runtime-registration branch | Requires `EnvironmentController` and a ControllerAnchor |
+| `Design/MapTemplateAuthoringContract.md` on runtime-registration branch | Uses `EnvironmentController` |
+
+Consequences:
+- The greybox-authoring branch cannot correctly load Forgotten Valley or Cinderline Ridge under its current MapLoader implementation: it requires a physical ThreatSpawn for every map and places a Threat character there.
+- The same branch's catalog uses `EnvironmentalSystem`, which is not the enum expected by the runtime-registration branch's MapLoader/DisasterControllerService.
+- The YAML's kebab-case `environment-controller` is not explicitly normalized by a compiler; code-facing enum mapping is currently branch-dependent.
+
+**P0 correction:** choose one internal runtime enum, recommended `EnvironmentController` to align with the mode-aware runtime-registration MapLoader, DisasterControllerService and its matching authoring contract. The compiler should explicitly normalize the YAML `environment-controller` value to this code enum. Use `EmbodiedHunter` for the other mode. Add cross-branch tests proving:
+- HollowForest/RookeryFairgrounds/AshglassFoundry require ThreatSpawn and forbid ControllerAnchor.
+- ForgottenValley/CinderlineRidge require ControllerAnchor and forbid ThreatSpawn.
+- Only EmbodiedHunter mode places a physical Threat character.
+- EnvironmentController startup consumes ControllerAnchor and does not clone, teleport or require a monster rig.
+
+Do not accept the greybox-authoring MapLoader as the integrated runtime mode contract. Reconcile it with the mode-aware runtime-registration implementation before selecting the final source branch.
