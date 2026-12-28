@@ -80,9 +80,9 @@ local function deriveMatchState(record: any): string
 	return "Prepared"
 end
 
-local function indexGroups(groups: any, expectedMapId: string)
+local function indexGroups(groups: any, expectedMapId: string, expectedReservationId: string)
 	if typeof(groups) ~= "table" or #groups < 1 or #groups > 12 then return nil, "InvalidGroups" end
-	local groupIds, userToGroup, roster = {}, {}, {}
+	local groupIds, userToGroup, roster, groupById = {}, {}, {}, {}
 	for _, group in ipairs(groups) do
 		if typeof(group) ~= "table"
 			or not textValue(group.GroupId, 64)
@@ -95,7 +95,7 @@ local function indexGroups(groups: any, expectedMapId: string)
 			or not integer(group.LockedLobbyRevision) or group.LockedLobbyRevision < group.ExpectedLobbyRevision
 			or not integer(group.ExpectedGroupRevision) or group.ExpectedGroupRevision < 1
 			or not integer(group.LockedGroupRevision) or group.LockedGroupRevision <= group.ExpectedGroupRevision
-			or not textValue(group.ReservationId, 96)
+			or not textValue(group.ReservationId, 96) or group.ReservationId ~= expectedReservationId
 			or not textValue(group.StartToken, 128) or #group.StartToken < 16
 			or not textValue(group.SourceJobId, 128)
 			or not integer(group.SourcePlaceId) or group.SourcePlaceId <= 0
@@ -106,6 +106,7 @@ local function indexGroups(groups: any, expectedMapId: string)
 		end
 		if groupIds[group.GroupId] then return nil, "DuplicateGroupId" end
 		groupIds[group.GroupId] = true
+		groupById[group.GroupId] = group
 		local expectedSize = if group.GroupKind == "Solo" then 1 else #group.UserIds
 		if (group.GroupKind == "Solo" and expectedSize ~= 1)
 			or (group.GroupKind == "Party" and (expectedSize < 2 or expectedSize > 3)) then
@@ -132,21 +133,22 @@ local function indexGroups(groups: any, expectedMapId: string)
 		end
 	end
 	table.sort(roster)
-	return { UserToGroup = userToGroup, RosterUserIds = roster }, nil
+	return { UserToGroup = userToGroup, RosterUserIds = roster, GroupById = groupById }, nil
 end
 
 function CompositeMatchTransfer.Create(input: any)
 	if typeof(input) ~= "table"
 		or not textValue(input.MatchId, 48)
 		or not textValue(input.AllocationId, 128)
+		or not textValue(input.ReservationId, 96)
 		or not integer(input.PlaceId) or input.PlaceId <= 0
 		or not textValue(input.ReservedServerId, 128)
 		or not textValue(input.MapId, 64)
-		or not integer(input.MaximumPlayers) or input.MaximumPlayers < 2
+		or input.MaximumPlayers ~= 12
 		or not integer(input.CreatedAt) or input.CreatedAt <= 0 then
 		return false, nil, "InvalidCompositeIdentity"
 	end
-	local indexed, reason = indexGroups(input.Groups, input.MapId)
+	local indexed, reason = indexGroups(input.Groups, input.MapId, input.ReservationId)
 	if indexed == nil then return false, nil, reason end
 	local roster = indexed.RosterUserIds
 	if #roster < 2 or #roster > input.MaximumPlayers then return false, nil, "InvalidRosterSize" end
@@ -212,7 +214,7 @@ function CompositeMatchTransfer.Create(input: any)
 	table.sort(groups, function(a, b) return a.GroupId < b.GroupId end)
 	return true, {
 		Version = 2, Schema = "CompositeMatchTransfer",
-		MatchId = input.MatchId, AllocationId = input.AllocationId,
+		MatchId = input.MatchId, AllocationId = input.AllocationId, ReservationId = input.ReservationId,
 		PlaceId = input.PlaceId, ReservedServerId = input.ReservedServerId,
 		MapId = input.MapId, MaximumPlayers = input.MaximumPlayers,
 		RosterUserIds = roster, Roster = rosterEntries,
@@ -227,11 +229,12 @@ function CompositeMatchTransfer.Validate(record: any, expectedMatchId: string?, 
 		or not textValue(record.MatchId, 48)
 		or (expectedMatchId ~= nil and record.MatchId ~= expectedMatchId)
 		or not textValue(record.AllocationId, 128)
+		or not textValue(record.ReservationId, 96)
 		or not integer(record.PlaceId) or record.PlaceId <= 0
 		or not textValue(record.ReservedServerId, 128)
 		or (expectedPrivateServerId ~= nil and record.ReservedServerId ~= expectedPrivateServerId)
 		or not textValue(record.MapId, 64)
-		or not integer(record.MaximumPlayers) or record.MaximumPlayers < 2
+		or record.MaximumPlayers ~= 12
 		or not integer(record.RecordRevision) or record.RecordRevision < 1
 		or not MATCH_STATES[record.State]
 		or not integer(record.CreatedAt) or not integer(record.UpdatedAt)
@@ -239,7 +242,7 @@ function CompositeMatchTransfer.Validate(record: any, expectedMatchId: string?, 
 		or typeof(record.Roster) ~= "table" or typeof(record.Players) ~= "table" then
 		return false, "InvalidCompositeRecord"
 	end
-	local indexed, reason = indexGroups(record.Groups, record.MapId)
+	local indexed, reason = indexGroups(record.Groups, record.MapId, record.ReservationId)
 	if indexed == nil then return false, reason end
 	local roster = indexed.RosterUserIds
 	if #roster < 2 or #roster > record.MaximumPlayers
@@ -255,6 +258,9 @@ function CompositeMatchTransfer.Validate(record: any, expectedMatchId: string?, 
 		if record.RosterUserIds[index] ~= userId
 			or typeof(entry) ~= "table" or entry.UserId ~= userId
 			or entry.GroupId ~= indexed.UserToGroup[userId]
+			or entry.GroupKind ~= indexed.GroupById[entry.GroupId].GroupKind
+			or entry.GroupGeneration ~= indexed.GroupById[entry.GroupId].GroupGeneration
+			or entry.RoleEligibility ~= indexed.GroupById[entry.GroupId].RoleEligibility
 			or not integer(entry.JoinOrder) or entry.JoinOrder < 1
 			or not integer(entry.JoinedAt) or entry.JoinedAt <= 0
 			or typeof(player) ~= "table" or player.UserId ~= userId
