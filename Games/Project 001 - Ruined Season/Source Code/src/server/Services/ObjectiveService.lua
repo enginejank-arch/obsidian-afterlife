@@ -118,7 +118,7 @@ end
 
 function ObjectiveService:InitializeObjectives(mapId: string, matchId: string)
 	if self._destroyed then return false, "ServiceUnavailable" end
-	if typeof(mapId) ~= "string" or (mapId ~= "ForgottenValley" and mapId ~= "HollowForest")
+	if typeof(mapId) ~= "string" or not MapCatalog.IsKnown(mapId)
 		or typeof(matchId) ~= "string" or matchId == "" then
 		return false, "InvalidMatchIdentity"
 	end
