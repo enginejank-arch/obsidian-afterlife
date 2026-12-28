@@ -72,3 +72,8 @@ Read [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts 
 Respect RequestId/OperationId deduplication, MatchId/MapVersion/PhaseRevision/DomainRevision, stable ObjectiveId/RegionId/SourceStableId and recipient audience policy. The matrix defines sound behavior for objective commits, Threat telegraphs/impacts, environmental hazard transitions, trade invite/ready/countdown/cancel/commit, gifting, receipt/grant, death item loss, escape and results. If the owning domain service or event is missing, mark the adapter blocked; do not invent a replacement event in UI code.
 
 The matrix requires a data-model distinction between permanent account entitlements and temporary match item instances before any death-loss cue is authored. Confirm approved semantics; never imply a permanent account item was revoked when only a match instance was lost.
+
+
+## Five-map source reconciliation cross-reference
+
+See [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] before implementing map-specific audio. It records the verified distinction between the game's two-map default-branch MapLoader and the separate five-map implementation branch, the MapCatalog RuntimeReady/version blockers, exact objective/hazard internal event contracts, and unresolved AbilityId-to-EffectDefinitionId mappings. Do not infer runtime readiness from registry entries or a feature-branch static source review.
