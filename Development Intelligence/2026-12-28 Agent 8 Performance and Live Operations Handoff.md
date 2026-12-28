@@ -7,7 +7,7 @@
 
 ## Code work
 
-The source work is isolated in [`enginejank-arch/Afterlife`](https://github.com/enginejank-arch/Afterlife/tree/agent-8/performance-baseline-objective-index), branch `agent-8/performance-baseline-objective-index`.
+The source work is isolated in [`enginejank-arch/Afterlife`](https://github.com/enginejank-arch/Afterlife/tree/agent-8/performance-baseline-objective-index), branch `agent-8/performance-baseline-objective-index`; draft review: [Pull Request #73](https://github.com/enginejank-arch/Afterlife/pull/73).
 
 Changed:
 - `src/server/Services/PerformanceDiagnostics.lua`: disabled-by-default bounded timing samples, MicroProfiler labels, counters and live DataStore budget snapshots.
@@ -18,7 +18,7 @@ Changed:
 - `tests/PerformanceDiagnosticsTest.server.lua` and `tests/ObjectiveServicePerformanceTest.server.lua`: diagnostic contract and 128-objective/interaction-ledger stress harnesses.
 - `Design/Operations/PerformanceBaseline.md`: source baseline, bottleneck register, proposed budgets and profiling protocol.
 
-The branch is ten commits ahead of game-repository `main` at review time, with no divergence from that base. These are committed changes on a feature branch, not a merged or deployed release.
+The branch is a clean feature branch based on the inspected game-repository `main` head. It is available for review in the pull request linked below; it is not a merged or deployed release. These are committed changes on a feature branch, not a merged or deployed release.
 
 ## Source-backed findings
 
@@ -32,7 +32,7 @@ The branch is ten commits ahead of game-repository `main` at review time, with n
 
 ## Proposed budgets
 
-The code baseline sets starting targets only; they are not engine guarantees and have not been measured:
+The code baseline sets starting targets only; they are not engine guarantees and have not been measured. The added stress harness now includes both a 128-node dependency chain and a 64-child direct fan-out graph:
 - Client frame time: 16.67 ms p95 for a 60 FPS target on the agreed baseline device.
 - Total server Luau frame work: 4 ms p95 / 8 ms p99.
 - Objective progress: 1 ms p95 / 3 ms p99 on a 128-node stress graph.
