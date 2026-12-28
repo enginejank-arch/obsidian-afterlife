@@ -5,7 +5,7 @@
 **Status:** Research-backed 114-row price proposal and OD-070/OD-071 repeatable-copy/trade model documented; Creator Hub verification, source migration and release gates remain open  
 **Authority:** Obsidian vault is canonical. This document supplements the Shop Catalog Proposal, Shop Experience Design, Shop and Monetization Architecture, and 105-Candidate Cosmetic Expansion Tracker.
 
-> **Truth boundary:** This is a pricing and monetization recommendation, not approval to activate commerce. It does not change Product IDs, grant definitions, catalog activation, or `CommerceEnabled`. Existing placeholder names, prices and IDs must be reconciled from the owner-supplied source before SKU-level edits.
+> **Truth boundary:** This is a pricing and monetization recommendation, not approval to activate commerce. The owner-supplied 114-row placeholder inventory has been reconciled in [[Roblox SKU Placeholder Reconciliation and Proposed Prices]] and expanded into [[114-SKU Item Implementation Bible and Codex Manifest]]. Product IDs remain unchanged; proposed prices are recommendations only. Creator Hub verification, grant definitions, catalog activation and `CommerceEnabled` remain gated.
 
 ## 1. Executive recommendation
 
