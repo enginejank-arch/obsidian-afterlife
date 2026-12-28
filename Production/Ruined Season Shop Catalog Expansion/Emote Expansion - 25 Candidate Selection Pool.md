@@ -78,3 +78,9 @@ Selection is not production acceptance. Production acceptance is not sale approv
 ## 6. Owner decision record
 
 **Owner decision (2026-12-27): KEEP all 25 candidates (RS-EMOTE-001–025).** All concepts are retained for final-shop curation and detailed design. This is not final animation approval, production acceptance, sale approval, pricing approval or authorization to enable commerce.
+
+
+## Production handoffs
+
+- [[Production/Ruined Season Shop Catalog Expansion/Emote Revision and Animation Design Brief - 25 Concepts]] — per-candidate animation design, rig, runtime, accessibility and QA requirements.
+- [[Production/Ruined Season Shop Catalog Expansion/Codex Production Prompts - 25 Emotes]] — master Codex pipeline prompt plus 25 candidate-specific build prompts for editable animation sources, Roblox exports, previews, manifests and validation.
