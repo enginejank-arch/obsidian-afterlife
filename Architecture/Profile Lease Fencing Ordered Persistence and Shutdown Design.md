@@ -172,3 +172,14 @@ Key requirements:
 - One shutdown coordinator owns persistence drain; multiple BindToClose callbacks run in parallel.
 
 Exact lease/queue/retention/shutdown values remain owner decisions. No code was implemented or tested.
+
+
+## Canonical source re-audit — 27 December 2026 (RS-PERSISTENCE-RESEARCH-008)
+
+The latest canonical vault source was fetched directly. PlayerDataService persists only JobId + ExpiresAt; LoadProfile permits same-JobId lock replacement; _updateOwnedSession captures time before yielding UpdateAsync; RenewSession compares JobId but not durable acquisition identity or current expiry; ReleaseProfile clears any same-JobId lock. _updateOwnedSession does perform a post-call exact Player-map check, but this cannot reverse a durable transform already committed under the weak JobId-only fence.
+
+PlayerProfileSessionService adds a same-UserId load-marker race: PlayerRemoving clears _loading[UserId] immediately, and an older async _load completion later clears the same key. A stale old Player release can therefore race a new same-server acquisition. The race is static inference, not a reproduced runtime failure.
+
+The transfer side has a parallel stale-operation issue: MatchBackend ignores TeleportInitFailed's fifth TeleportOptions parameter and uses _activeByUserId[UserId]. The aggregate failure path can set NotLaunched before delayed arrival evidence is recorded; RecordArrival rejects NotLaunched. LaunchRequested/Pending can also remain ambiguous after a crash between the durable claim and TeleportAsync outcome.
+
+See [[Research/2026-12-27 Ruined Season Profile Lease Fencing Transfer Attempt Correlation and Cross-Repository Drift Audit]] for the complete file hashes, source interleavings, exact correction invariants, upstream repository drift, Roblox references and acceptance matrix. No source code or tests were changed/executed.
