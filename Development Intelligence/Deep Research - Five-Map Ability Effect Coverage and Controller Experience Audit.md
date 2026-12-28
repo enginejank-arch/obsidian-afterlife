@@ -220,3 +220,10 @@ Not verified:
 - whether any ability mapping is already owner-approved outside the inspected manifests/source. No such approval is assumed by this report.
 
 All five maps remain non-runtime-ready.
+
+
+### Extraction prompt has the same enabled-state and marker-ownership gap
+
+A separate read of `EscapeCoordinator.lua` confirms it connects `prompt.Triggered` and validates Survivor role, match phase, extraction readiness, alive character, server distance and line of sight, but does not check `marker.Prompt.Enabled` server-side in the callback. The template contract and validator also need to enforce anchored/server-owned ExtractionPoint BaseParts just as for ObjectivePoints.
+
+Apply the prompt.Enabled check and marker-parent/active-map identity check to **both** ObjectiveInteractionAdapter and EscapeCoordinator. Keep extraction-specific idempotency and per-player escape state separate from objective progress. The existing EscapeCoordinator cooldown is not a substitute for server-side Enabled-state or marker-integrity validation.
