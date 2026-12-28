@@ -111,6 +111,10 @@ Greybox testing must measure fireline route integrity, response to wind/spot-fir
 - ProtectedVolumes identities: CR_SPAWN_PROTECTION_VOLUME, CR_FIRST_OBJECTIVE_PROTECTION_VOLUME.
 - Objective interaction identities: INT_CR_WATER_PUMP, INT_CR_FIREBREAK, INT_CR_RIDGE_ROUTE, INT_CR_EVAC_SIGNAL, INT_CR_RESCUE_CAMPERS, INT_CR_LOOKOUT_BEACON.
 - Extraction marker identity: CR_EXTRACTION_MARKER_01.
+- Resource node identities: CR_NODE_WOOD_01, CR_NODE_SCRAP_01, CR_NODE_METAL_01, CR_NODE_CLOTH_01, CR_NODE_FOOD_01, CR_NODE_MEDICAL_01, CR_NODE_FUEL_01, CR_NODE_ELECTRICAL_01.
+- Shelter zone identities: CR_SHELTER_CAMPGROUND, CR_SHELTER_RANGER.
+- Hazard identities: CR_RANGER_FUEL_ZONE, CR_QUARRY_FUEL_ZONE, CR_RIDGE_FIREBREAK.
+- Threat ability identities: CR_WIND_SHIFT, CR_SPOT_FIRE, CR_SMOKE_SURGE, CR_FALLING_TIMBER.
 - MapVersion remains TBD and must match MapCatalog; no production version is approved.
 
 The interaction compiler projection is source-authored, but RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset until owner approval. Resource/Crafting/Shelter bindings remain subject to shared catalog reconciliation. The generated ProtectedVolumes are prototype-only and do not implement safe-zone effects. No physical model, collision/traversal, streaming, accessibility, playtest or Studio evidence is claimed. RuntimeReady remains false.
