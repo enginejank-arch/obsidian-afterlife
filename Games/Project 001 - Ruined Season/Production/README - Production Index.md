@@ -64,3 +64,6 @@ These are production handoffs, not evidence that binary assets, rigs, clips, upl
 
 ## Five-map runtime and streaming research
 - [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Runtime Contracts Streaming and Navigation]] — reconciles the five approved MapIds against actual source allowlists; defines shared MapManifest, streaming, pathfinding, collision, interaction and five-map acceptance requirements. Read before map authoring or loader integration.
+
+## Five-map implementation reconciliation
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Branch Reconciliation Objective Transactions and Runtime Readiness]] — current divergent branch audit, objective graphs, interaction-registry mismatch, version readiness, Threat AbilityRuntime and MatchPlace composition blockers.
