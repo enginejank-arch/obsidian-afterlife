@@ -2,7 +2,7 @@
 
 **Document ID:** RS-MON-RESEARCH-001  
 **Date:** 2026-12-27  
-**Status:** Research-backed pricing proposal; exact SKU prices and platform IDs await owner-supplied placeholder inventory and final approval  
+**Status:** Research-backed pricing proposal and 114-row owner-inventory crosswalk completed; exact SKU mapping and prices remain subject to Creator Hub verification and owner release approval  
 **Authority:** Obsidian vault is canonical. This document supplements the Shop Catalog Proposal, Shop Experience Design, Shop and Monetization Architecture, and 105-Candidate Cosmetic Expansion Tracker.
 
 > **Truth boundary:** This is a pricing and monetization recommendation, not approval to activate commerce. It does not change Product IDs, grant definitions, catalog activation, or `CommerceEnabled`. Existing placeholder names, prices and IDs must be reconciled from the owner-supplied source before SKU-level edits.
@@ -122,7 +122,7 @@ Official references:
 
 ## 4. Proposed Ruined Season price architecture
 
-The following are **initial target bands for research and owner review**, not live prices and not a substitute for the owner-supplied placeholder sheet. The final SKU mapping must account for the actual asset scope, visual quality, rig complexity, production cost, compatibility and existing product type.
+The following are **initial target bands for research and owner review**. A first-pass 114-row crosswalk has now assigned proposed default prices, but these are not live prices or verified Creator Hub listing settings. Final approval must account for actual asset scope, visual quality, rig complexity, production cost, compatibility and the existing product type.
 
 | Product family | Initial target band (Robux) | Pricing logic |
 |---|---:|---|
