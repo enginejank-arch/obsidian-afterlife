@@ -276,3 +276,10 @@ Until then, retain `CommerceEnabled = false`, empty active product maps and all 
 ---
 
 **Current disposition:** pricing research and initial price architecture documented; exact placeholder-to-SKU reconciliation and price changes pending owner upload. No live Roblox catalog changes, Product ID changes, or commerce activation are claimed.
+
+
+## Owner placeholder pricing and SKU mapping — 27 December 2026
+
+The owner supplied 100 unique Product ID rows (the block was duplicated verbatim; duplicate copy discarded). All source prices were 1. A row-level proposed price and candidate crosswalk is now maintained in [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]. Codex's implementation instructions are in [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]].
+
+The proposed mapped rows are 30 Survivor outfits, 25 Threat cosmetics, 25 emotes and 20 profile banners. Key 69 was supplied as `##`; key 104 is absent; five retained banners RS-BANNER-021–025 have no supplied Product IDs. IDs are preserved. Product type and Creator Hub listing identity remain unverified. Proposed default prices are owner-review recommendations only; no live platform prices were changed.
