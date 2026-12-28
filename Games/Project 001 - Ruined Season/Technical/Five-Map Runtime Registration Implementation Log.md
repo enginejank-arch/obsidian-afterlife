@@ -954,3 +954,19 @@ MapManifestCompiler now preserves and validates the supported intent schemas: Ob
 - No Studio generation, physical traversal/collision inspection or playtest evidence exists.
 
 The full map-by-map ledger is [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]]. All maps remain DesignOnly, MapVersion=TBD and RuntimeReady=false.
+
+
+## Implementation wave 20 — exact hazard region volume validation
+
+**Date:** 2026-12-28  
+**Source handoff:** Afterlife draft PR #79
+
+MapLoader now validates HazardZones against the exact compiled manifest Regions set:
+- every expected RegionId has exactly one child Folder;
+- child folder Name and RegionId attribute must match;
+- every region folder contains an anchored, positive-size RegionVolume BasePart;
+- missing, duplicate, unexpected or unbounded region volumes reject the template.
+
+The Studio generator already creates the region folders and RegionVolume markers. The MapLoader contract test now includes 23 cases, including five hazard-region failure cases. The same validation was ported to Agent 3 source PR #63.
+
+This validates spatial region references only. It does not create HazardWarnings/HazardEffects, implement disaster effect lifecycles, or provide WildfireSpreadService's FuelLoad/SpreadDelaySeconds/ConnectedRegions. Hazard effect assets and numeric lifecycle tuning remain unapproved and production readiness remains false.
