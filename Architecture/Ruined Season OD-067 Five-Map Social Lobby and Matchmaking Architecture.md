@@ -398,3 +398,20 @@ The current project source branch head is `697c0fadc99aaa58eaadc7aa050e5cb7668d7
 The requeue coordinator and eight deterministic service-double cases are committed and registered, but WaitingRoomBootstrap does not inject the coordinator. RequeueMatch therefore remains fail-closed as RequeueUnavailable until the MatchResultsRepository store provider and deterministic PartyContinuityPolicy are supplied. There is no client requeue control. The durable queue ticket remains owned by the existing queue admission repository; no separate requeue ledger is invented.
 
 Current source branch: 85 registered deterministic service-double cases across ten server test scripts. Thirty newly authored cases in the result/reward/return/requeue/readiness increment remain unexecuted. The 23 previously reported passing tests remain contract/source evidence only, not live Roblox multiplayer evidence.
+
+
+---
+
+## Source implementation reconciliation — global queue admission vs worker/dispatch — 2026-12-27
+
+Static source review of `enginejank-arch/Afterlife/codex/rs-enforce-five-map-runtime-readiness` confirms that the QueueGroup/UnqueueGroup adapter, QueueAdmissionService and durable QueueRepository are constructed in WaitingRoomBootstrap. The repository contains worker leases, reservation, group locks, committed roster and dispatch/unlock outbox APIs; however no worker/allocator is constructed by the bootstrap or present in the reviewed queue service inventory. The pure `MatchmakingPolicy.BuildRoster` is present but is not wired to a caller in that bootstrap.
+
+The current public queue path therefore ends at durable queue admission. It does not yet prove cohort allocation, exact one-Threat role assignment, reserved-server dispatch or MatchPlace admission. The separate host-authorized `StartLobby` / `MatchCoordinator` flow is not an automatic consumer of global QueueGroup tickets.
+
+PartyService groups parties of 2–3 as SurvivorOnly and solos as ControllerOrSurvivor. Queue tickets pin the lobby MapId at enqueue. Every MapCatalog entry remains RuntimeReady=false, and PartyService/QueueRepository recheck readiness; current source must remain fail-closed.
+
+The queue repository uses a single DataStore key (`Q_GLOBAL`) for its mutable global queue/reservation/outbox aggregate. Review load, key throughput, request budget, payload size and failure recovery before scale approval. Roblox identifies MemoryStoreService as a fit for ephemeral matchmaking queue state while DataStore remains the persistent authority; a hybrid is an evaluation option, not an approved rewrite.
+
+The current source directory contains only isolated queue policy/admission/repository tests. They do not execute a worker-to-transfer path. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]] for source SHAs, worker lifecycle, platform citations and required integration suites.
+
+No queue worker, dispatch adapter, map assets, client UI or live test was created by this audit.
