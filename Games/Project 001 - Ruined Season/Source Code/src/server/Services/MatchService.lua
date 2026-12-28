@@ -36,6 +36,23 @@ local function isInteger(value: any): boolean
 		and value % 1 == 0
 end
 
+local function cloneSerializable(value: any, ancestors: {[table]: boolean}?): any
+	if typeof(value) ~= "table" then return value end
+	local seen = ancestors or {}
+	if seen[value] then error("CyclicMatchRecord") end
+	seen[value] = true
+	local result = {}
+	for key, child in pairs(value) do
+		local keyType = typeof(key)
+		if keyType ~= "string" and keyType ~= "number" then
+			error("InvalidMatchRecordKey")
+		end
+		result[key] = cloneSerializable(child, seen)
+	end
+	seen[value] = nil
+	return result
+end
+
 local function safeAssignments(assignments: any): any
 	local result = {}
 	for userId, assignment in pairs(assignments) do
@@ -68,6 +85,7 @@ function MatchService.new(dependencies: any)
 	self._disconnectPolicy = dependencies.DisconnectPolicy
 	self._clock = dependencies.Clock or os.time
 	self._match = nil
+	self._matchRecord = nil
 	self._timerGeneration = 0
 	self._destroyed = false
 	self._resolving = false
@@ -217,6 +235,9 @@ function MatchService:InitializeMatch(matchRecord: any)
 		return false, nil, "InvalidRoleAssignments"
 	end
 
+	-- Keep the exact durable admission record for immutable results and return routing.
+	-- It is never exposed through the client-facing match snapshot.
+	self._matchRecord = cloneSerializable(matchRecord)
 	self._match = {
 		MatchId = matchRecord.MatchId,
 		MapId = matchRecord.MapId,
@@ -436,6 +457,15 @@ function MatchService:GetMatchSnapshot()
 	return self:_snapshot(), nil
 end
 
+-- Server-only bridge for result finalization. Returns a copied durable admission record,
+-- not the client snapshot and not mutable internal state.
+function MatchService:GetFinalizationMatchRecord()
+	if self._match == nil or self._matchRecord == nil then
+		return nil, "MatchNotInitialized"
+	end
+	return cloneSerializable(self._matchRecord), nil
+end
+
 function MatchService:_cleanupMatch()
 	if self._cleaned or self._match == nil then return true end
 	self._cleaned = true
@@ -462,6 +492,7 @@ function MatchService:Destroy()
 		pcall(function() self._mapLoader:DestroyMap(self._match.MatchId) end)
 	end
 	self._match = nil
+	self._matchRecord = nil
 	if self._objectiveConnection then
 		self._objectiveConnection:Disconnect()
 		self._objectiveConnection = nil
