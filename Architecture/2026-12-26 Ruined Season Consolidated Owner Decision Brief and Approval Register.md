@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-068 and OD-070–OD-071 are owner-approved; OD-069 remains an unapproved draft proposal  
+**Status:** OD-001 through OD-068 and OD-070–OD-073 are owner-approved; OD-069 remains an unapproved draft proposal  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -364,3 +364,43 @@ This directive does not approve any candidate concept in that register and does 
 **Implementation boundary:** OD-071 approves the invitation and countdown UX. It does not claim that the UI, remotes, server state machine, durable coordinator, policy checks or Studio runtime tests exist. Commerce remains disabled until the implementation and release gates pass.
 
 **Decision-count update:** OD-071 brings the owner register to **0 Pending / 70 Approved / 0 Rejected**. OD-069 remains an unapproved draft proposal and is not included.
+
+
+## 21. OD-072 — earned Salvage and dual-route repeatable cosmetic acquisition — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-072 | Earned Salvage currency and parallel Robux/Salvage purchase routes | Add one non-premium in-game currency named Salvage. Players earn it from valid match participation, qualified live-match time, level progression, daily quests and weekly quests. Every approved cosmetic SKU has a Robux Developer Product route and a separate in-experience Salvage route to the same repeatable cosmetic copy. Set the initial Salvage price at 100 times the approved default Robux reference price for each SKU. Salvage is not a way to pay MarketplaceService for a Developer Product. Salvage itself is not Robux-purchasable, giftable, tradeable or convertible. | Approved |
+
+**Binding interpretation:**
+- The Robux route is a repeatable Developer Product and grants one copy per unique, durably processed PurchaseId.
+- The Salvage route is an atomic in-experience transaction. It debits Salvage and grants one copy in the same durable PlayerDataService mutation.
+- Both acquisition routes grant the same CosmeticId and copy lifecycle. New successful purchases create additional copies; no AlreadyOwned blocker is allowed.
+- Price formula: SalvagePrice = ApprovedDefaultRobuxPrice × 100. The default price is versioned and server-owned. If Roblox personalized or regional pricing changes the Robux price displayed to a player, the Salvage price remains anchored to the approved default reference unless a new catalog version is reviewed.
+- Initial economy tuning values and exact quest definitions are specified in [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]] and [[Design/Progression/Ruined Season Daily and Weekly Quest Board Specification]].
+- Daily quests must not require a specific role, map, win, character, party or gameplay style. Standard weekly completion remains role-neutral. The 10-Threat-match objective is an optional persistent specialist contract, not a mandatory weekly gate.
+- One currency is sufficient; do not create premium currency, Robux Salvage packs, paid random rewards or currency trading.
+- Currency rates are proposed V1 defaults for implementation/testing. They must be instrumented and tuned with real economy and retention data before production release.
+
+**Implementation boundary:** OD-072 approves the economy and acquisition policy. It does not activate CommerceEnabled, verify the 114 supplied Creator Hub IDs, modify live prices, migrate player data or certify the source implementation. Those remain separate verification and release gates.
+
+## 22. OD-073 — infinite CareerLevel, optional Prestige and role-flexible quest progression — 27 December 2026
+
+| ID | Approved decision | Exact approved scope | Status |
+|---|---|---|---|
+| OD-073 | Infinite career progression and optional Prestige | Add a permanent CareerLevel that increases with every level and never resets. CurrentLevel may continue above 100 indefinitely if the player declines Prestige. At CurrentLevel 100 or higher, Prestige becomes an optional player-initiated action that increments PrestigeCount by one and resets only CurrentLevel/current-cycle XP. CareerLevel, LifetimeXP, Salvage, cosmetics, inventory and durable unlocks are preserved. Grant distinct account-bound profile/lobby rewards at selected career levels and prestige counts. Daily quests are role/map-neutral; weekly objectives are harder and flexible, with role-specific mastery optional. | Approved |
+
+**Binding interpretation:**
+- The initial XP curve is XPRequired(L) = 150 + 3 × (L - 1) + floor(0.02 × (L - 1)²). The first 99 level transitions require 35,729 XP.
+- Every CareerLevel transition awards 25 Salvage once. CurrentLevel and CareerLevel are separate persisted values.
+- Level 25/50/75/100 unlock the specified career presentation rewards; Prestige 1/2/3/5/10/15/20/25/50/100 have the distinct presentation milestones in the architecture specification.
+- Prestige is never automatic. A player at Level 150 who presses Prestige receives exactly one prestige and must complete another cycle before a second prestige. A player who declines can continue to Level 151, 200, 1,000 and beyond.
+- Prestige unlocks are account-bound profile/lobby presentation. They are not cosmetic inventory copies, not tradeable, not consumed on death and never grant gameplay advantage.
+- Daily board: complete one valid match, earn 250 Match XP and accumulate 15 eligible live-match minutes. Each pays 100 Salvage +60 XP; completing all three adds 150 Salvage +100 XP.
+- Weekly board: any 3 of 4 standard universal challenges (8 matches, 2,500 Match XP, 120 eligible match minutes, 12 approved role-normalized contribution events). Each pays 250 Salvage +150 XP; completion adds 600 Salvage +400 XP.
+- Completing 10 valid Threat matches is an optional long-form specialist contract with progress retained across weekly resets. It does not block the standard weekly reward. Revisit a time-limited version only if actual role-assignment data or a validated role-preference queue proves it fair.
+- All quest, match and progression rewards are server-authoritative, idempotent and persistent.
+
+**Implementation boundary:** OD-073 approves the feature policy and initial tunable design values. It does not claim progression/quest modules, profile migration, reward integration, UI, Studio tests, published analytics or production release are complete.
+
+**Decision-count update:** OD-072 and OD-073 bring the current owner register to **0 Pending / 72 Approved / 0 Rejected**. OD-069 remains an unapproved draft proposal and is not included in this count.
