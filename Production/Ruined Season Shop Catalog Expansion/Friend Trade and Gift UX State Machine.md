@@ -259,3 +259,11 @@ This document is the Codex implementation contract. It does not claim that the t
 ## Implementation blueprint cross-reference
 
 The executable engineering contract for this design is [[Production/Ruined Season Shop Catalog Expansion/Implementation Blueprint - Copy Economy Trading and UI]]. It defines Luau module ownership, server remote contracts, persistence semantics, cross-profile transfer recovery, match reservation/death-loss operations, client screen states, accessibility requirements and mandatory Studio/test acceptance gates. This document remains the product/design authority; the implementation blueprint supplies the coding contract.
+
+## Current Roblox policy and pricing API clarification — 27 December 2026
+
+- The server calls PolicyService:GetPolicyInfoForPlayerAsync for both participants. A client cannot query policy for a non-local Player; never accept a client-reported IsPaidItemTradingAllowed value. Fail closed on exception, missing field or false for either party.
+- For Developer Product Managed Pricing, GetUsersPriceLevelsAsync returns PriceLevel values from 1–1000 (1000 = full global price; 500 = 50%). Obtain the levels at join for the session and re-fetch at final transfer confirmation; Roblox warns that levels can change and should not be cached across sessions.
+- Preserve the approved transfer rule: gift sender price level >= recipient; item-for-item trade requires equal levels. Missing/invalid results block transfer.
+- Trade invitation, Accept/Decline/Later and fixed status toasts are action UI, not chat. Do not add a fast free-text trade message/DM feature using ordinary remotes. Any genuine player-to-player conversation must use TextChatService and its privacy, filtering and abuse-reporting behavior.
+- See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] for platform details and test cases.
