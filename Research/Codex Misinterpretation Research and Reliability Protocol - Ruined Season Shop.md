@@ -758,3 +758,21 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** Studio changes current light property once, but no server-owned blackout system controls it during a match.  
 **Control:** Classify each request as authored Studio-time content or runtime system behavior. For runtime behavior, implement a server-authoritative state/event contract and client presentation; for edit-time content, avoid adding unnecessary scripts.  
 **Proof:** Edit-mode result and Play-mode behavior tested separately; required state owner and server/client path are named.
+
+### F64 — Version-pinned Content URI mistaken for a version branch
+**Cause:** Agent passes a version-pinned Content URI as UpdateTarget and assumes the URI's version selects a historical base or creates a branch.  
+**Symptom:** The API uses only the asset ID (ignores the version query) and writes a new version into the asset's existing version line.  
+**Control:** Treat UpdateTarget as an asset-ID target, not a version-fork or rollback mechanism. Verify target ownership/edit permission, supported asset type/context and current asset history before update. Preserve previous Content/version URI in the release ledger.  
+**Proof:** UpdateTarget test with a versioned URI confirms target asset ID and newly returned version are recorded; no mistaken fork is claimed.
+
+### F65 — AudioTextToSpeech misused as the authored sound library importer
+**Cause:** Agent sees AssetType.Audio in CreatePlatformContentAsync and assumes arbitrary WAV/OGG/MP3 cues can be uploaded through this method.  
+**Symptom:** Unsupported object/type/context, low TTS quota or invalid asset provenance replaces the actual sound import workflow.  
+**Control:** Current CreatePlatformContentAsync Audio input is Studio-only AudioTextToSpeech, not a raw audio file importer; Open Cloud Luau task context is unsupported. Use the documented audio import route for authored recordings and keep any TTS use separately owner-approved.  
+**Proof:** Audio source path/import route, actual AudioId, rights/moderation/permission and playback are verified independently.
+
+### F66 — Generated R15 avatar treated as the approved AFTERLIFE character rig
+**Cause:** Agent generates an R15 avatar from a prompt and assumes it can replace the established block-proportioned survivor or embodied Threat rig.  
+**Symptom:** Rig proportions, body parts, scale, accessories, movement, hitbox, animation or role silhouette no longer match contracts.  
+**Control:** generate_avatar outputs a rigged/animatable R15 candidate, not an approved project rig. Inspect exact rig hierarchy, scale, proportions, attachments, skinning, animation and collision on the approved gameplay character. Preserve block-proportioned art direction and server authority.  
+**Proof:** Owner-approved rig comparison, asset/rig compatibility matrix and Studio replication/appearance evidence before integration.
