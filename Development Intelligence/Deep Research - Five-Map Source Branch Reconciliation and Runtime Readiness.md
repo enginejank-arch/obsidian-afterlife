@@ -305,3 +305,12 @@ Cinderline has an additional deterministic initialization blocker: WildfireSprea
 ## PR #21 manifest authoring branch — review boundary
 
 PR #21 (`codex/rs-three-map-manifest-authoring` over `implementation/five-map-greybox-authoring`) remains open/draft/unmerged. See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]]. It introduces a new manifest/catalog schema, but 15 of 30 ObjectivePoints are misbound across Rookery, Ashglass and Cinderline; its validator checks existence rather than exact tuple equality. It also includes a proposed, not implemented, Disaster Controller Strategic Command Deck. Do not treat this PR as an integrated source of truth or copy its manifests without migration and conformance fixes.
+
+
+## Newer PR #35 / PR #40 candidate source line
+
+See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]].
+
+PR #35 and PR #40 are open draft/unmerged PRs on separate base branches. PR #40's head is 46 commits ahead/0 behind PR #35's head, so its source contains the compiler/MapLoader candidate plus ThreatService additions. This does not make either PR a merged or Studio-tested integration.
+
+The PR #35/40 MapLoader adds full nine-field version-bundle comparison, eleven distinct Survivor spawn validation and mode-aware ThreatSpawn/ControllerAnchor exclusivity. Preserve these improvements. The compiler is still a hand-authored Luau MapManifestCatalog projection (not YAML), omits Interactions/ObjectivePoints/ExtractionRegionId, and the active MatchService still uses legacy objective/monster/disaster controllers. PR #40 ThreatService is not wired into that composition and requires a concrete AbilityRuntime. Cinderline still lacks a complete compiled WildfireRegionSet.
