@@ -330,3 +330,21 @@ A static mockup is not state integration. A Studio screenshot is not proof of li
 Workstream is incomplete until every screen ID has source owner and evidence; critical states pass; no introduced client/server errors; no duplicate listeners/ScreenGuis/input bindings/state authorities; all five map variants preserve gameplay readability; keyboard/mouse, gamepad and touch work; accessibility passes; commerce/trade/gift/death-loss UI matches authoritative contracts; and separate production gates remain respected.
 
 **Current status:** design handoff only. No runtime readiness is implied.
+
+
+## 12. Platform reliability research addendum — 27 December 2026
+
+Read [[Research/2026-12-27 Ruined Season Roblox UI Client Reliability and Transaction Research]] before implementation. It is a required technical companion to this screen specification.
+
+Additional binding requirements:
+- Use Roblox Input Action System semantic actions and one central PreferredInput observer; do not create separate drifting per-device action logic.
+- Use ScreenInsets/safe-area-aware interactive layouts, responsive containers, content wrapping and size/text constraints. Treat phone portrait and landscape as different layout targets where needed.
+- Define gamepad focus entry, traversal, modal return focus and dynamic-list focus recovery with GuiService/GuiObject selection facilities.
+- Keep ScreenGui trees stable; do not rebuild whole trees or all inventory cards every frame/snapshot. Lazy-load previews and profile actual baseline mobile devices.
+- Preserve RequestId/OperationId, revision and EventId reconciliation from the API contract. Stale results must not overwrite newer snapshots.
+- Developer Product prompt closure is not a grant. Only the single server receipt owner can grant after durable PurchaseId-idempotent processing.
+- Paid-item trading eligibility is server-checked for both users; fail closed if either policy check fails.
+- Trade countdown is displayed from server deadline. At zero, server revalidates and runs a durable idempotent transfer coordinator; UI says Completed only after both inventories reconcile.
+- Death-loss presentation follows authoritative reservation resolution; disconnect or unresolved result is not death.
+
+See the research report for current official API references, AI-assisted failure-mode register and R1–R10 implementation gates.
