@@ -411,3 +411,14 @@ The five-map MapCatalog requires a nine-field ready bundle: MapVersion, ContentR
 The inspected five-map MapLoader reads only the template MapVersion attribute. Before a production map can load, update the contract and implementation to compare every template version field against the exact selected MapCatalog.GetVersionBundle result, together with the approved server-side manifest digest. Reject any missing/mismatched field before cloning and retain the full accepted bundle in loaded map context/match snapshot. Do not accept a same-MapVersion template with stale item, recipe, objective, resource, shelter, ability or accessibility catalogs.
 
 The full SHA-256 manifest digest belongs in server-only generated data/lock state. If the experience uses Roblox's documented server-authority attribute replication model, do not store a 64-character digest in an attribute; the documented replicated string attribute limit in that model is 50 characters.
+
+
+## Canonical controller-mode and spawn contract
+
+The five-map contract uses exactly two internal runtime values:
+- `EmbodiedHunter`: ThreatSpawn BasePart required; ControllerAnchor forbidden; only this mode may physically place the threat character.
+- `EnvironmentController`: ControllerAnchor BasePart required; ThreatSpawn forbidden; controller issues validated environment commands and is not a monster character.
+
+YAML's `environment-controller` value must be normalized explicitly to `EnvironmentController`. Do not use `EnvironmentalSystem` in one code branch while other runtime services expect `EnvironmentController`.
+
+The inspected greybox-authoring MapLoader currently requires ThreatSpawn for every map and unconditionally places a physical Threat. It is incompatible with the two environmental maps and cannot be the integrated five-map loader as-is. The separate runtime-registration branch has the mode-aware loader and is the starting point for reconciliation, but its current version comparison still checks only MapVersion. Both mode handling and full nine-field version-bundle comparison are required.
