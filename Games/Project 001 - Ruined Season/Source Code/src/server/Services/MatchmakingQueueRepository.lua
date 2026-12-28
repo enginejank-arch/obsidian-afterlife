@@ -12,6 +12,7 @@ Repository.__index = Repository
 local STORE_NAME = "RUINED_SEASON_MatchmakingGlobal_v2"
 local STATE_KEY = "Q_GLOBAL"
 local MAX_GROUPS = 128
+local MAX_FORMING_MATCHES = 32
 local MAX_RESERVATIONS = 32
 local MAX_OUTBOX = 64
 local MAX_UNLOCK_OUTBOX = 64
@@ -102,6 +103,7 @@ local function emptyState(now: number)
 		CreatedAt = now,
 		UpdatedAt = now,
 		Groups = {},
+		FormingMatches = {},
 		Reservations = {},
 		DispatchOutbox = {},
 		UnlockOutbox = {},
@@ -137,10 +139,28 @@ local function cloneReservation(reservation: any)
 	return result
 end
 
+local function cloneFormingMatch(formingMatch: any)
+	local result = table.clone(formingMatch)
+	result.Groups = {}
+	for _, group in ipairs(formingMatch.Groups or {}) do table.insert(result.Groups, cloneGroup(group)) end
+	result.UserIds = table.clone(formingMatch.UserIds or {})
+	result.CreateGroupIds = table.clone(formingMatch.CreateGroupIds or {})
+	result.AppendOperations = {}
+	for operationId, operation in pairs(formingMatch.AppendOperations or {}) do
+		result.AppendOperations[operationId] = table.clone(operation)
+		result.AppendOperations[operationId].GroupIds = table.clone(operation.GroupIds or {})
+	end
+	return result
+end
+
 local function cloneState(source: any)
 	local state = table.clone(source)
 	state.Groups = {}
 	for _, group in ipairs(source.Groups or {}) do table.insert(state.Groups, cloneGroup(group)) end
+	state.FormingMatches = {}
+	for matchId, formingMatch in pairs(source.FormingMatches or {}) do
+		state.FormingMatches[matchId] = cloneFormingMatch(formingMatch)
+	end
 	state.Reservations = {}
 	for id, reservation in pairs(source.Reservations or {}) do
 		state.Reservations[id] = cloneReservation(reservation)
@@ -195,7 +215,50 @@ local function compactTerminalRecords(state: any, now: number)
 		if not removeSet[item.ReservationId] then table.insert(unlocks, item) end
 	end
 	state.UnlockOutbox = unlocks
+	for matchId, formingMatch in pairs(state.FormingMatches) do
+		local terminalAt = formingMatch.DispatchedAt or formingMatch.AbortedAt
+		local terminal = formingMatch.State == "Dispatched" or formingMatch.State == "Aborted"
+		local reservationRemoved = formingMatch.ReservationId == nil or removeSet[formingMatch.ReservationId]
+		if terminal and reservationRemoved and isInteger(terminalAt)
+			and terminalAt <= now - TERMINAL_RETENTION_SECONDS then
+			state.FormingMatches[matchId] = nil
+		end
+	end
 	return #removable
+end
+
+local function normalizeGroupIds(source: any)
+	if typeof(source) ~= "table" or #source < 1 or #source > 12 then return nil end
+	local result, seen = {}, {}
+	for _, groupId in ipairs(source) do
+		if not validId(groupId) or seen[groupId] then return nil end
+		seen[groupId] = true
+		table.insert(result, groupId)
+	end
+	table.sort(result)
+	return result
+end
+
+local function sameStringArray(a: any, b: any): boolean
+	if typeof(a) ~= "table" or typeof(b) ~= "table" or #a ~= #b then return false end
+	for index, value in ipairs(a) do if value ~= b[index] then return false end end
+	return true
+end
+
+local function collectFormingMembers(groups: any)
+	local users, userIds = {}, {}
+	local total, cohortStartedAt = 0, nil
+	for _, group in ipairs(groups) do
+		for _, member in ipairs(group.Members) do
+			if users[member.UserId] then return nil, nil, nil end
+			users[member.UserId] = true
+			table.insert(userIds, member.UserId)
+			total += 1
+		end
+		if cohortStartedAt == nil or group.QueuedAt < cohortStartedAt then cohortStartedAt = group.QueuedAt end
+	end
+	table.sort(userIds)
+	return userIds, total, cohortStartedAt
 end
 
 local function sameMembers(a: any, b: any): boolean
@@ -246,10 +309,11 @@ function Repository:Read()
 	if typeof(result) ~= "table" or result.SchemaVersion ~= 2
 		or typeof(result.Groups) ~= "table" or typeof(result.Reservations) ~= "table"
 		or typeof(result.DispatchOutbox) ~= "table" or typeof(result.UnlockOutbox) ~= "table"
+		or (result.FormingMatches ~= nil and typeof(result.FormingMatches) ~= "table")
 		or typeof(result.WorkerLease) ~= "table" then
 		return nil, "MalformedQueueState"
 	end
-	return result, nil
+	return cloneState(result), nil
 end
 
 function Repository:EnqueueGroup(groupInput: any)
@@ -293,6 +357,15 @@ function Repository:EnqueueGroup(groupInput: any)
 					for _, member in ipairs(group.Members or {}) do users[member.UserId] = true end
 				end
 				for _, member in ipairs(reservation.Roster or {}) do users[member.UserId] = true end
+			end
+		end
+		for _, formingMatch in pairs(state.FormingMatches) do
+			if formingMatch.State == "Forming" or formingMatch.State == "Reserving"
+				or formingMatch.State == "Aborting" or formingMatch.State == "Dispatching" then
+				for _, existingGroup in ipairs(formingMatch.Groups) do
+					if existingGroup.GroupId == proposed.GroupId then return state end
+					for _, member in ipairs(existingGroup.Members) do users[member.UserId] = true end
+				end
 			end
 		end
 		for _, member in ipairs(proposed.Members) do
@@ -341,6 +414,236 @@ function Repository:GetQueuedGroups()
 	local groups = {}
 	for _, group in ipairs(state.Groups) do table.insert(groups, cloneGroup(group)) end
 	return groups, nil
+end
+
+function Repository:GetFormingMatches(mapId: string?)
+	if mapId ~= nil and (not validId(mapId, 64) or not MapCatalog.IsKnown(mapId)) then
+		return nil, "InvalidMapId"
+	end
+	local state, reason = self:Read()
+	if state == nil then return nil, reason end
+	local matches = {}
+	for _, formingMatch in pairs(state.FormingMatches) do
+		if formingMatch.State == "Forming" and (mapId == nil or formingMatch.MapId == mapId) then
+			table.insert(matches, cloneFormingMatch(formingMatch))
+		end
+	end
+	table.sort(matches, function(a, b)
+		if a.CohortStartedAt == b.CohortStartedAt then return a.MatchId < b.MatchId end
+		return a.CohortStartedAt < b.CohortStartedAt
+	end)
+	return matches, nil
+end
+
+function Repository:CreateFormingMatch(workerId: string, fence: number, input: any)
+	if typeof(input) == "table" and validId(input.MapId, 64) and not self._isMapRuntimeReady(input.MapId) then
+		return false, nil, "MapNotRuntimeReady"
+	end
+	if not validId(workerId) or not isInteger(fence) or typeof(input) ~= "table"
+		or not validId(input.MatchId) or not validId(input.MapId, 64)
+		or not validId(input.OperationId) then
+		return false, nil, "InvalidFormingMatch"
+	end
+	local groupIds = normalizeGroupIds(input.GroupIds)
+	if groupIds == nil then return false, nil, "InvalidFormingMatchGroups" end
+	local created, saved = false, nil
+	local result, reason = self:_update(function(previous, now)
+		created, saved = false, nil
+		local state = cloneState(previous)
+		local lease = state.WorkerLease
+		if lease.OwnerId ~= workerId or lease.Fence ~= fence or lease.LeaseUntil <= now then return state end
+		compactTerminalRecords(state, now)
+		local existing = state.FormingMatches[input.MatchId]
+		if existing ~= nil then
+			created = existing.CreateOperationId == input.OperationId
+				and existing.MapId == input.MapId and sameStringArray(existing.CreateGroupIds, groupIds)
+			saved = existing
+			return state
+		end
+		local formingCount = 0
+		for _ in pairs(state.FormingMatches) do formingCount += 1 end
+		if formingCount >= MAX_FORMING_MATCHES then return state end
+		local requested, selected = {}, {}
+		for _, groupId in ipairs(groupIds) do requested[groupId] = true end
+		for _, group in ipairs(state.Groups) do
+			if requested[group.GroupId] then
+				if group.MapId ~= input.MapId then return state end
+				table.insert(selected, cloneGroup(group))
+			end
+		end
+		if #selected ~= #groupIds then return state end
+		local userIds, rosterSize, cohortStartedAt = collectFormingMembers(selected)
+		if userIds == nil or rosterSize == nil or rosterSize > self._config.MatchMaximumPlayers then return state end
+		local existingGroupIds, existingUsers = {}, {}
+		for _, formingMatch in pairs(state.FormingMatches) do
+			if formingMatch.State == "Forming" or formingMatch.State == "Reserving"
+				or formingMatch.State == "Aborting" or formingMatch.State == "Dispatching" then
+				for _, group in ipairs(formingMatch.Groups) do
+					existingGroupIds[group.GroupId] = true
+					for _, member in ipairs(group.Members) do existingUsers[member.UserId] = true end
+				end
+			end
+		end
+		for _, group in ipairs(selected) do
+			if existingGroupIds[group.GroupId] then return state end
+			for _, member in ipairs(group.Members) do if existingUsers[member.UserId] then return state end end
+		end
+		local formingMatch = {
+			SchemaVersion = 1,
+			MatchId = input.MatchId,
+			MapId = input.MapId,
+			State = "Forming",
+			Capacity = self._config.MatchMaximumPlayers,
+			CohortStartedAt = cohortStartedAt,
+			CreatedAt = now,
+			UpdatedAt = now,
+			Revision = 1,
+			Groups = selected,
+			UserIds = userIds,
+			RosterSize = rosterSize,
+			CreateOperationId = input.OperationId,
+			CreateGroupIds = groupIds,
+			AppendOperations = {},
+		}
+		state.FormingMatches[input.MatchId] = formingMatch
+		local remaining = {}
+		for _, group in ipairs(state.Groups) do
+			if not requested[group.GroupId] then table.insert(remaining, group) end
+		end
+		state.Groups = remaining
+		state.Revision += 1
+		state.UpdatedAt = now
+		created, saved = true, formingMatch
+		return state
+	end)
+	if result == nil then return false, nil, reason end
+	if not created then return false, nil, "FormingMatchConflict" end
+	return true, cloneFormingMatch(saved), nil
+end
+
+function Repository:AppendGroupsToFormingMatch(workerId: string, fence: number, matchId: string,
+	expectedRevision: number, operationId: string, groupIdsInput: any)
+	if not validId(workerId) or not isInteger(fence) or not validId(matchId)
+		or not isInteger(expectedRevision) or not validId(operationId) then
+		return false, nil, "InvalidFormingMatchAppend"
+	end
+	local groupIds = normalizeGroupIds(groupIdsInput)
+	if groupIds == nil then return false, nil, "InvalidFormingMatchAppendGroups" end
+	local appended, saved = false, nil
+	local result, reason = self:_update(function(previous, now)
+		appended, saved = false, nil
+		local state = cloneState(previous)
+		local lease = state.WorkerLease
+		if lease.OwnerId ~= workerId or lease.Fence ~= fence or lease.LeaseUntil <= now then return state end
+		local formingMatch = state.FormingMatches[matchId]
+		if formingMatch == nil then return state end
+		local priorOperation = formingMatch.AppendOperations[operationId]
+		if priorOperation ~= nil then
+			appended = sameStringArray(priorOperation.GroupIds, groupIds)
+			saved = formingMatch
+			return state
+		end
+		if formingMatch.State ~= "Forming" or formingMatch.Revision ~= expectedRevision then return state end
+		if not self._isMapRuntimeReady(formingMatch.MapId) then return state end
+		local requested, selected = {}, {}
+		for _, groupId in ipairs(groupIds) do
+			requested[groupId] = true
+			for _, existingGroup in ipairs(formingMatch.Groups) do
+				if existingGroup.GroupId == groupId then return state end
+			end
+		end
+		for _, group in ipairs(state.Groups) do
+			if requested[group.GroupId] then
+				if group.MapId ~= formingMatch.MapId then return state end
+				table.insert(selected, cloneGroup(group))
+			end
+		end
+		if #selected ~= #groupIds then return state end
+		local combined = {}
+		for _, group in ipairs(formingMatch.Groups) do table.insert(combined, cloneGroup(group)) end
+		for _, group in ipairs(selected) do table.insert(combined, group) end
+		local userIds, rosterSize = collectFormingMembers(combined)
+		if userIds == nil or rosterSize == nil or rosterSize > self._config.MatchMaximumPlayers then return state end
+		local remaining = {}
+		for _, group in ipairs(state.Groups) do
+			if not requested[group.GroupId] then table.insert(remaining, group) end
+		end
+		state.Groups = remaining
+		formingMatch.Groups = combined
+		formingMatch.UserIds = userIds
+		formingMatch.RosterSize = rosterSize
+		formingMatch.AppendOperations[operationId] = {
+			GroupIds = groupIds,
+			AppliedAt = now,
+			Revision = formingMatch.Revision + 1,
+		}
+		formingMatch.Revision += 1
+		formingMatch.UpdatedAt = now
+		state.Revision += 1
+		state.UpdatedAt = now
+		appended, saved = true, formingMatch
+		return state
+	end)
+	if result == nil then return false, nil, reason end
+	if not appended then return false, nil, "FormingMatchConflict" end
+	return true, cloneFormingMatch(saved), nil
+end
+
+function Repository:BeginFormingMatchReservation(workerId: string, fence: number, matchId: string,
+	expectedRevision: number, reservationId: string)
+	if not validId(workerId) or not isInteger(fence) or not validId(matchId)
+		or not isInteger(expectedRevision) or not validId(reservationId) then
+		return false, nil, "InvalidFormingMatchReservation"
+	end
+	local begun, saved = false, nil
+	local result, reason = self:_update(function(previous, now)
+		begun, saved = false, nil
+		local state = cloneState(previous)
+		local lease = state.WorkerLease
+		if lease.OwnerId ~= workerId or lease.Fence ~= fence or lease.LeaseUntil <= now then return state end
+		local existingReservation = state.Reservations[reservationId]
+		if existingReservation ~= nil then
+			begun = existingReservation.FormingMatchId == matchId and existingReservation.State ~= "Aborted"
+			saved = existingReservation
+			return state
+		end
+		if #state.Reservations >= MAX_RESERVATIONS then return state end
+		local formingMatch = state.FormingMatches[matchId]
+		if formingMatch == nil or formingMatch.State ~= "Forming"
+			or formingMatch.Revision ~= expectedRevision
+			or formingMatch.RosterSize < self._config.MatchMinimumPlayers
+			or formingMatch.RosterSize > self._config.MatchMaximumPlayers
+			or not self._isMapRuntimeReady(formingMatch.MapId) then
+			return state
+		end
+		local reservation = {
+			SchemaVersion = 1,
+			ReservationId = reservationId,
+			MatchId = formingMatch.MatchId,
+			FormingMatchId = formingMatch.MatchId,
+			MapId = formingMatch.MapId,
+			QueueFence = fence,
+			State = "Reserving",
+			CreatedAt = now,
+			Revision = 1,
+			SelectedGroups = {},
+			LockAcks = {},
+			Roster = {},
+		}
+		for _, group in ipairs(formingMatch.Groups) do table.insert(reservation.SelectedGroups, cloneGroup(group)) end
+		state.Reservations[reservationId] = reservation
+		formingMatch.State = "Reserving"
+		formingMatch.ReservationId = reservationId
+		formingMatch.Revision += 1
+		formingMatch.UpdatedAt = now
+		state.Revision += 1
+		state.UpdatedAt = now
+		begun, saved = true, reservation
+		return state
+	end)
+	if result == nil then return false, nil, reason end
+	if not begun then return false, nil, "FormingMatchNotReadyOrRevisionChanged" end
+	return true, cloneReservation(saved), nil
 end
 
 function Repository:AcquireWorkerLease(workerId: string, leaseSeconds: number)
@@ -559,7 +862,7 @@ function Repository:AcknowledgeGroupLock(workerId: string, fence: number, reserv
 	return acknowledged, if acknowledged then nil else "GroupLockConflict"
 end
 
-function Repository:CommitReservation(workerId: string, fence: number, reservationId: string, rosterInput: any)
+function Repository:CommitReservation(workerId: string, fence: number, reservationId: string, rosterInput: any, compositeMetadata: any?)
 	if not validId(workerId) or not validId(reservationId) or typeof(rosterInput) ~= "table" then
 		return false, nil, "InvalidReservationCommit"
 	end
@@ -572,7 +875,14 @@ function Repository:CommitReservation(workerId: string, fence: number, reservati
 		local reservation = state.Reservations[reservationId]
 		if reservation == nil then return state end
 		if reservation.State == "Committed" then
-			committed, saved = true, reservation
+			if reservation.FormingMatchId ~= nil then
+				committed = typeof(compositeMetadata) == "table"
+					and reservation.CompositeRecordRevision == compositeMetadata.CompositeRecordRevision
+					and reservation.ReservedServerId == compositeMetadata.ReservedServerId
+			else
+				committed = true
+			end
+			saved = reservation
 			return state
 		end
 		if reservation.State ~= "Reserving" then return state end
@@ -629,10 +939,31 @@ function Repository:CommitReservation(workerId: string, fence: number, reservati
 		end
 		if not hasControllerCandidate then return state end
 		if #state.DispatchOutbox + #reservation.SelectedGroups > MAX_OUTBOX then return state end
+		local formingMatch = nil
+		if reservation.FormingMatchId ~= nil then
+			if typeof(compositeMetadata) ~= "table"
+				or not isInteger(compositeMetadata.CompositeRecordRevision) or compositeMetadata.CompositeRecordRevision < 1
+				or typeof(compositeMetadata.ReservedServerId) ~= "string" or #compositeMetadata.ReservedServerId < 1
+				or #compositeMetadata.ReservedServerId > 96 then return state end
+			formingMatch = state.FormingMatches[reservation.FormingMatchId]
+			if formingMatch == nil or formingMatch.State ~= "Reserving"
+				or formingMatch.ReservationId ~= reservationId then return state end
+		end
 		reservation.Roster = roster
+		if compositeMetadata ~= nil then
+			reservation.CompositeRecordRevision = compositeMetadata.CompositeRecordRevision
+			reservation.ReservedServerId = compositeMetadata.ReservedServerId
+		end
 		reservation.State = "Committed"
 		reservation.CommittedAt = now
 		reservation.Revision += 1
+		if formingMatch ~= nil then
+			formingMatch.State = "Dispatching"
+			formingMatch.CompositeRecordRevision = compositeMetadata.CompositeRecordRevision
+			formingMatch.ReservedServerId = compositeMetadata.ReservedServerId
+			formingMatch.Revision += 1
+			formingMatch.UpdatedAt = now
+		end
 		for _, group in ipairs(reservation.SelectedGroups) do
 			local ack = reservation.LockAcks[group.GroupId]
 			table.insert(state.DispatchOutbox, {
@@ -650,6 +981,8 @@ function Repository:CommitReservation(workerId: string, fence: number, reservati
 				GroupKind = group.GroupKind,
 				RoleEligibility = group.RoleEligibility,
 				MapId = reservation.MapId,
+				ReservedServerId = reservation.ReservedServerId,
+				CompositeRecordRevision = reservation.CompositeRecordRevision,
 				State = "Pending",
 				Attempts = 0,
 				CreatedAt = now,
@@ -664,6 +997,14 @@ function Repository:CommitReservation(workerId: string, fence: number, reservati
 	if result == nil then return false, nil, reason end
 	if not committed then return false, nil, "ReservationNotReadyOrInvalidRoster" end
 	return true, cloneReservation(saved), nil
+end
+
+function Repository:CommitFormingMatchReservation(workerId: string, fence: number, reservationId: string,
+	rosterInput: any, compositeRecordRevision: number, reservedServerId: string)
+	return self:CommitReservation(workerId, fence, reservationId, rosterInput, {
+		CompositeRecordRevision = compositeRecordRevision,
+		ReservedServerId = reservedServerId,
+	})
 end
 
 function Repository:AbortReservation(workerId: string, fence: number, reservationId: string, reasonCode: string)
@@ -702,6 +1043,15 @@ function Repository:AbortReservation(workerId: string, fence: number, reservatio
 		reservation.State = "Aborting"
 		reservation.AbortReason = reasonCode
 		reservation.Revision += 1
+		if reservation.FormingMatchId ~= nil then
+			local formingMatch = state.FormingMatches[reservation.FormingMatchId]
+			if formingMatch ~= nil then
+				formingMatch.State = "Aborting"
+				formingMatch.AbortReason = reasonCode
+				formingMatch.Revision += 1
+				formingMatch.UpdatedAt = now
+			end
+		end
 		state.Revision += 1
 		state.UpdatedAt = now
 		aborted = true
@@ -786,7 +1136,20 @@ function Repository:AcknowledgeDispatch(sourceJobId: string, outboxId: string, a
 						for _, candidate in ipairs(state.DispatchOutbox) do
 							if candidate.ReservationId == item.ReservationId and candidate.State ~= "Completed" then complete = false break end
 						end
-						if complete then reservation.State = "Dispatched"; reservation.DispatchedAt = now; reservation.Revision += 1 end
+						if complete then
+							reservation.State = "Dispatched"
+							reservation.DispatchedAt = now
+							reservation.Revision += 1
+							if reservation.FormingMatchId ~= nil then
+								local formingMatch = state.FormingMatches[reservation.FormingMatchId]
+								if formingMatch ~= nil then
+									formingMatch.State = "Dispatched"
+									formingMatch.DispatchedAt = now
+									formingMatch.Revision += 1
+									formingMatch.UpdatedAt = now
+								end
+							end
+						end
 					end
 					state.Revision += 1
 					state.UpdatedAt = now
@@ -880,6 +1243,15 @@ function Repository:AcknowledgeUnlock(sourceJobId: string, unlockId: string, sta
 							reservation.State = "Aborted"
 							reservation.AbortedAt = now
 							reservation.Revision += 1
+							if reservation.FormingMatchId ~= nil then
+								local formingMatch = state.FormingMatches[reservation.FormingMatchId]
+								if formingMatch ~= nil then
+									formingMatch.State = "Aborted"
+									formingMatch.AbortedAt = now
+									formingMatch.Revision += 1
+									formingMatch.UpdatedAt = now
+								end
+							end
 						end
 					end
 					acked = true
