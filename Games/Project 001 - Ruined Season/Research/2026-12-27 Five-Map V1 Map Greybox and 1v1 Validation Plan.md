@@ -140,3 +140,20 @@ Add these checks to the future authorized validation run:
 - [ ] Source branch under test contains the actual full MatchPlace composition and starts the gameplay services before arrival admission.
 
 These are schema/conformance acceptance criteria, not authorization to run a test. The current generated greyboxes remain Workspace-only prototypes with disabled prompts, PrototypeOnly=true and RuntimeReady=false. Metadata validation must be followed by physical Studio traversal, 1v1 match flow, interaction/item/ability testing, streaming/device checks and recorded evidence.
+
+
+## Compiler and version integrity test gates
+
+See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]].
+
+Before Studio traversal, future source/build validation must demonstrate:
+- [ ] Strict YAML parser rejects duplicate keys and malformed/unsupported values.
+- [ ] JSON Schema and semantic checks cover all five manifests and SharedCatalog.
+- [ ] Prototype compilation preserves TBDs without producing production-loadable definitions.
+- [ ] Production compilation rejects every unresolved required TBD and never self-grants RuntimeReady.
+- [ ] Generated Luau, Studio input and validator expectations come from one typed IR and reproduce byte-for-byte across clean runs.
+- [ ] MapLoader rejects a template when any of the nine catalog/template version fields differs, even when MapVersion matches.
+- [ ] Nested generated Luau records/arrays are deeply immutable.
+- [ ] GreyboxLayoutProfiles are tagged provisional and carry the source manifest digest.
+
+These compiler checks do not replace physical Studio traversal, 1v1 gameplay testing, streaming/device profiling or owner-approved runtime release evidence.
