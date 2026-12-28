@@ -1,0 +1,129 @@
+# Ruined Season — Five-Map Map Design Completion and Codex Execution Tracker
+
+**Date:** 27 December 2026  
+**Project:** 001 — Ruined Season  
+**Status:** Detailed map design handoff assembled; implementation/runtime gates remain open  
+**Vault branch:** `production/ruined-season-map-gameplay-expansion`  
+**Code-repository candidate:** `enginejank-arch/Afterlife`, `feature/ruined-season-five-map-runtime-foundation`
+
+## 1. What this tracker means
+
+“Design complete” means Codex has a coherent map-specific definition to build from: spatial graph, required/optional objective flow, interaction IDs, controller mechanics, counterplay, resource semantics, fallback, buildable placement, world-state rules, visual/audio assets, UI, accessibility and acceptance tests.
+
+It does **not** mean the Roblox templates, assets, systems or live matches exist. Runtime-ready and playable remain separate verification gates.
+
+## 2. Map-by-map content completion
+
+| Map | Core gameplay identity | Required graph and optional play | Controller/world-state design | Greybox and acceptance | Design handoff |
+|---|---|---|---|---|---|
+| The Hollow Forest / Warden | Trace-reading, route discipline, facility repair | Required access → power → relay prep → rescue signal → individual escape; research archive and safe-route relay optional | 5 Warden abilities; coarse trace evidence, decoy, trap, committed pounce and recovery | Forest loop, facility interior loop, two extraction approaches, trap/pounce/fallback tests | Documented |
+| Rookery Fairgrounds / Bellman | Cue verification, sound and controlled misdirection | Staff access → fair power → perimeter gate → rescue signal → individual escape; ledger and public lights optional | 4 Bellman abilities; verified lure signature, bounded attraction route change, committed rush | Midway loop and service bypass, mirror cue tests, gate recovery, no fake authoritative UI | Documented |
+| Ashglass Foundry / Breaker | Heavy-attack timing, hard cover and industrial controls | Control station → furnace stabilization + route clearance → gate → individual escape; safety lights and shift records optional | 4 Breaker abilities; validated hard-cover classes, steam states, route lock and attack recovery | Layered but accessible industrial graph, collision/cover tests, attack-lane and hazard-combination tests | Documented |
+| The Forgotten Valley / Tempest | Forecasting, high ground and service restoration | Power → comms plus independent route clearance → evacuation staging → individual escape; civic shelter and beacons optional | 4 bounded storm/flood/grid/structure actions; discrete recoverable state machines | Valley bowl/high-ground route, flood bypass, blackout readability, route/shelter invariant | Documented |
+| Cinderline Ridge / Wildfire | Fuel graph, wind, water, firebreak and route planning | Pump → firebreak + route clearance → evacuation signal → individual escape; campground and lookout optional | 4 bounded wind/fire/smoke/timber actions; deterministic fuel-region graph and suppression | Ridge road + low-fuel quarry bypass, firebreak graph, smoke and route invariant tests | Documented |
+
+## 3. Shared design package
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]] — master Codex instruction and phased execution.
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Gameplay Cohesion and Codex Build Standard]] — shared match, 1v1, resource, transaction, route, shelter, HUD, streaming and acceptance rules.
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Interaction and World-State Registry]] — stable InteractionIds, commit states and buildable placement zones.
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]] — all non-blocking content and story beats.
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]] — per-map environment kits, objective props, state variants, audio, VFX, UI assets, LOD and provenance.
+- Five standalone blueprints are under [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints]].
+
+## 4. Known design-to-manifest migration work
+
+The five existing YAML map manifests remain `design-only` and `runtimeReady: false`. The following additions are required before deterministic production compilation:
+
+1. **Versioned interaction registry:** add all required and optional InteractionIds with owning ObjectiveId, target marker, interaction stage, commit rule, role/phase, tool/input semantics and idempotency.
+2. **Buildable placement zones:** add the `buildablePlacementZones` schema with region, allowed BuildableIds, footprint, slope/ground constraints, collision class, cap and protected-volume exclusions.
+3. **Item semantics:** separate reusable tool requirements from consumed input quantities and optional materials. The shared design proposal treats Repair Kit as a reusable tool and installed/delivered components as consumed inputs.
+4. **State-machine catalogs:** encode Tempest storm/flood/grid/structure states and Wildfire fuel/wind/smoke states as server-owned, versioned data.
+5. **Optional nodes:** ensure every optional ObjectiveId is explicitly `gatesExtraction=false`.
+6. **Placement and resource crosswalk:** validate that each BuildableId is allowed on the map and each required ItemId has a primary and deterministic fallback source.
+7. **Version pinning:** populate MapVersion and all required catalog/graph revisions only after the schema and source contract are agreed.
+
+Do not add unrecognized fields to a runtime template and assume they are compiled. The manifest/compiler contract itself must be migrated and tested.
+
+## 5. Known code-repository integration blockers
+
+Inspection of the found code branch `feature/ruined-season-five-map-runtime-foundation` established:
+
+| Area | Observed branch state | Required Codex work |
+|---|---|---|
+| MapCatalog | Registers all five V1 MapIds, each RuntimeReady=false | Preserve the five map/controller entries and compare latest branch tip |
+| MapLoader | Uses MapCatalog but requires physical ThreatSpawn BasePart and template folders | Add explicit controller-only context/anchor support for Tempest/Wildfire; build actual templates and server markers |
+| ObjectiveService | Hardcodes ForgottenValley and HollowForest only | Move validation to versioned registry/compiler and support all five maps |
+| Trusted interactions | Progress requires a trusted adapter upstream | Implement server-resolved target/range/role/phase/item/nonce validation |
+| Inventory/resources/crafting/shelters | Not complete as end-to-end map gameplay | Implement atomic transactions and map-specific catalog consumption |
+| Threat abilities | No complete set of map controllers proven | Implement Warden/Bellman/Breaker effect ownership and bounded controller/hazard actions |
+| Individual escape | Match-wide final-complete flag exists in inspected ObjectiveService | Add per-user escape state and immutable result integration |
+| MatchPlace bootstrap | Does not build the complete gameplay service graph | Compose match/runtime/role/map/objective/escape/effect services and cleanup |
+| Map templates/assets | README reports actual map assets absent | Create map models, geometry, markers and assets with provenance |
+
+These are snapshots from the branch above. Codex must re-fetch current files and verify branch tip before implementation. A branch existing in GitHub does not prove it is open in the user's local Codex workspace or connected to Roblox Studio MCP.
+
+## 6. Ordered Codex production gates
+
+### Gate A — source and contract reconciliation
+- Confirm the intended writable game repository/branch and Studio MCP session.
+- Inspect live source, Rojo projects, packages, API contracts, tests and current catalog.
+- Produce source-to-requirement mapping and identify incompatible signatures.
+
+### Gate B — shared runtime foundation
+- Versioned manifest compiler and immutable MatchContext.
+- Explicit embodied-hunter vs environment-controller role context.
+- Trusted interactions and objective DAG.
+- Atomic inventory/resource/crafting/buildable transactions.
+- Threat/effect owners and environmental MapHazardService.
+- Survivor state, individual escape and result ownership.
+- Shared map HUD and accessibility telegraphs.
+- MatchPlace composition and match cleanup.
+
+### Gate C — representative vertical slices
+1. Hollow Forest + Warden.
+2. Forgotten Valley + Tempest.
+3. Rookery Fairgrounds + Bellman.
+4. Ashglass Foundry + Breaker.
+5. Cinderline Ridge + Wildfire.
+
+For every slice: greybox, server markers, objective DAG, resources/fallbacks, controller state machine, HUD/audio, automated tests, Studio tests, 1v1 walkthrough and versioned evidence.
+
+### Gate D — full five-map evidence
+- All maps support one Survivor against one human controller.
+- Required resources have deterministic alternate acquisition.
+- Route and shelter invariants hold for every legal controller state.
+- Optional content does not gate extraction.
+- Individual escape, results and disconnect handling work.
+- Mobile/gamepad/keyboard, streaming, reduced effects and audio-muted comprehension pass.
+- Performance and memory are profiled on a representative low-end mobile device.
+- Every shipped asset has provenance, approval and an actual asset ID.
+
+## 7. Completion checklist
+
+### Design/documentation
+- [x] Five unique map fantasies and mechanic pillars documented.
+- [x] Region and route graphs authored for each map.
+- [x] Required objective steps and dependency logic documented.
+- [x] Optional activities and environmental storytelling documented.
+- [x] Controller ability/hazard telegraphs, counterplay and hard limits documented.
+- [x] Stable interaction ID registry created.
+- [x] Shared item/tool semantics and deterministic fallback rules documented.
+- [x] Buildable placement zones specified.
+- [x] Map-specific prop/audio/VFX/UI asset inventory created.
+- [x] 1v1 adversarial test and greybox measurement plans documented.
+- [x] Codex master prompt and map-specific blueprints linked.
+
+### Implementation and proof — not yet complete
+- [ ] Manifest/compiler schema migration and reference validation.
+- [ ] Actual map templates, greybox geometry and protected volumes.
+- [ ] Objective/interaction/resource/buildable runtime.
+- [ ] Warden, Bellman and Breaker controller runtime.
+- [ ] Tempest and Wildfire controller-only runtime and MapHazardService.
+- [ ] Shared HUD, map boards, prompts, captions and input support.
+- [ ] Per-user escape/results and complete MatchPlace lifecycle.
+- [ ] Automated tests and Roblox Studio evidence.
+- [ ] Device/performance validation.
+- [ ] Owner acceptance of runtime evidence and asset provenance.
+
+**Current conclusion:** the five maps now have a complete design handoff package for Codex to start implementation without inventing their core gameplay. They are not yet complete Roblox maps or playable V1 content. The remaining work is manifest migration, source implementation, geometry/assets and measured runtime proof.
