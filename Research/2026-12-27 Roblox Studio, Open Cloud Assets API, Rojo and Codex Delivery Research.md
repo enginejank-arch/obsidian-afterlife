@@ -131,7 +131,7 @@ Do not blindly enable immediate “Upload To Roblox” on every exploratory impo
 The Open Cloud Assets API supports new asset creation, metadata updates, version inspection/rollback, checking operations and some content-version updates. The endpoints are currently documented as beta and may change.
 
 Current content-upload rules:
-- One asset per create/update content request; maximum file size 20 MB.
+- The usage guide's overview says one asset per create/update content request, up to 20 MB. Its Video row separately lists a 3.75 GB ceiling, so the same page contains an apparent overall-size contradiction for video. Do not rely on the 3.75 GB figure for an API upload until the exact endpoint and request limits are verified; for non-video content, use the 20 MB stated cap unless the current endpoint documentation says otherwise.
 - Audio: MP3/OGG/WAV/FLAC; up to 7 minutes; Open Cloud Assets API quota currently says 100 uploads/month if ID-verified and 10/month if unverified; content update is unavailable.
 - Image/Decal: PNG/JPEG/BMP/TGA and under 8000×8000. Upload as Image when a texture Image ID is needed. Decal upload also creates a separate Image asset; content update is unavailable.
 - Mesh: content endpoint accepts only model/x-file-mesh-data downloaded from the Asset Delivery API. Use Studio Importer for new custom meshes. Content update is unavailable.
@@ -146,7 +146,7 @@ Do not conflate two different documented quota schedules:
 - The Roblox Audio Assets page documents Studio/Asset Manager/Creator Dashboard imports at 2,000 free audio assets per 30 days if ID-verified and 100 per 30 days if unverified.
 - The Open Cloud Assets API usage guide separately documents 100 audio uploads/month if ID-verified and 10/month if unverified.
 
-These are path-specific published quotas. Do not apply one quota to the other upload route. Re-check both official pages before planning a large batch. This is a material constraint for the Ruined Season sound library.
+The two official pages conflict about the quota for Open Cloud uploads: the Audio Assets page lists 2,000/100 per 30 days and says its import options include Open Cloud, while the Assets API guide's Audio row lists 100/10 per month. These figures may reflect different endpoints, account/verification states or documentation lag; current documentation does not reconcile the difference. Do not present either as a universal quota or plan a large batch around the higher figure. Confirm the actual quota shown for the exact upload route/account or run a small approved upload test before estimating the production audio batch. This is a live documentation conflict and must remain flagged until Roblox clarifies it.
 
 ### 6.4 Asset ownership and identifiers
 
