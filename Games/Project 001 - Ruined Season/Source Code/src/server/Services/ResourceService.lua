@@ -257,7 +257,7 @@ function ResourceService:ReconcilePendingCollections()
 						ItemId = node.ItemId, Quantity = node.Quantity, NodeRevision = node.Revision,
 						OperationId = record.CollectionOperationId, CollectionGeneration = record.CollectionGeneration,
 					})
-				elseif status == "Rejected" and result ~= "OperationNotFound" then
+				elseif status == "Rejected" then
 					node.State = "Available"
 					node.Generation += 1
 					node.Revision += 1

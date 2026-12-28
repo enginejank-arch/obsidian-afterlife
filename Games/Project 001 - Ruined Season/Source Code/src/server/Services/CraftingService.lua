@@ -246,7 +246,13 @@ function CraftingService:CommitCraft(player: any, requestId: string)
 			self.CraftChanged:Fire("CraftCompleted", self:_operationSnapshot(record))
 			return "AlreadyApplied", self:_operationSnapshot(record), nil
 		end
-		if status == "Rejected" and result ~= "OperationNotFound" then
+		if status == "Rejected" and result == "OperationNotFound" then
+			record.Status = "Succeeded"
+			record.State = "Ready"
+			record.Reason = nil
+			return self:CommitCraft(player, requestId)
+		end
+		if status == "Rejected" then
 			record.Status = "Rejected"
 			record.State = "Rejected"
 			record.Reason = result
@@ -349,7 +355,11 @@ function CraftingService:ReconcilePendingOperations()
 					record.InventoryRevision = if snapshot then snapshot.Revision else record.InventoryRevision
 					record.CompletedAt = self._clock()
 					record.Reason = nil
-				elseif status == "Rejected" and result ~= "OperationNotFound" then
+				elseif status == "Rejected" and result == "OperationNotFound" then
+					record.Status = "Succeeded"
+					record.State = "Ready"
+					record.Reason = nil
+				elseif status == "Rejected" then
 					record.Status = "Rejected"
 					record.State = "Rejected"
 					record.Reason = result
