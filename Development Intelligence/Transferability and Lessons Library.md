@@ -362,3 +362,28 @@ These are constraint-bearing design/engineering lessons from static evidence and
 ## Project 001 owner-decision status correction — 27 December 2026
 
 The current Project 001 owner register is **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves a two-player minimum and scaling to larger populations, while leaving exact population and role distribution parameters open. OD-061 establishes [[Art/Ruined Season Art Direction Bible]] as the adapted game-specific visual authority. OD-062 separates reusable material standards from Ruined Season-specific mapping. These remain Project 001 decisions, not portfolio defaults; future games must adopt or adapt shared standards deliberately.
+
+
+## RS-IMPL-2026-12-27-01 — Separate embodied threats from environment-controller roles
+
+- **Origin project:** Ruined Season, Project 001.
+- **Origin artifact:** `enginejank-arch/Afterlife`, draft PR [#14](https://github.com/enginejank-arch/Afterlife/pull/14), branch `implementation/five-map-runtime-registration`; MapCatalog, MapLoader, RoleService, MatchService, DisasterControllerService, MonsterControllerService and MatchPlace threat-controller client.
+- **Captured:** 2026-12-27.
+- **Status:** Source implementation present; unverified in Luau/Roblox runtime.
+- **Transferability:** Adaptable pattern; project-bound implementation; unverified.
+
+### Pattern
+
+Do not represent every opposing player as an embodied character merely because the match schema has one controller role. Store controller mode explicitly in the map/threat registry. Validate the mode at map load and controller initialization:
+- embodied hunters require a physical server-authored threat spawn;
+- environment operators require a server-authored controller anchor and must not be teleported to a monster spawn.
+
+Publish a sanitized ability catalog from the server's initialized match context. The client receives only ability IDs, allowed regions/phases and authored display timing, then submits intent (ability ID, selected region ID and opaque nonce). The server retains authority over role, phase, cooldown, target allowlist, idempotency and effect creation.
+
+### What transfers
+
+This separation is useful in asymmetric games where the opposing role may be a creature, vehicle operator, director, weather system, trap network or other non-embodied controller. It prevents map-loading assumptions from leaking into role identity and reduces the amount of trusted client input.
+
+### Limitations and evidence
+
+The Ruined Season implementation currently covers three embodied monster pairings and two environment-controller pairings. The controller anchor is retained in server map context; a final player-facing staging policy is still open. The client control panel is a first functional surface, not a validated final HUD. No Luau parser, Roblox Studio, multiplayer, touch/gamepad, publish or deployment test has been run. Do not treat the pattern as production-proven until those checks pass.
