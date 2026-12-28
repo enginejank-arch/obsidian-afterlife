@@ -56,3 +56,7 @@ The root-level Game Design and Project Overview subject documents remain canonic
 
 ## Threat and disaster art bibles
 See [[Art/Threat Bibles/README - Ruined Season Threat Art Bible Index]] for the five individual production bibles. Each identity bible is linked directly from its owning map specification; environmental Threats remain non-creature disaster systems.
+
+
+## Official cinematic reveal production
+- [[Production/Ruined Season Official Cinematic Reveal/README - Official Cinematic Reveal Production Plan]] — researched 49-second, eight-sequence announcement plan, art-bible continuity constraints, five-map/two-pillar structure, editorial/audio direction and production acceptance gates. Generated media and final edit remain pending.
