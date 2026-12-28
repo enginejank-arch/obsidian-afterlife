@@ -100,3 +100,9 @@ P0-I confirms the next boundary is also absent: even after the entire roster arr
 - [ ] Owner approval of abort/return and profile-readiness policies.
 
 **No source files were changed. No tests or runtime execution were performed.**
+
+## Draft gameplay composition verification — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+PR #14 now constructs a broad gameplay dependency graph, starts MatchRuntimeService before MatchArrivalService, and only then starts arrival production. That correct ordering closes the historical no-RosterCompleted-consumer gap on this branch. It does not close the full composition gate: result/reward/return/shutdown owners are absent from that bootstrap; pre-start roster invalidation is not durable; RewardPolicy/DisconnectPolicy are required but not supplied in the PR patch; and all map entries remain design-only. The default-main bootstrap remains a separate source snapshot. Preserve exact branch/ref attribution in all implementation claims.
