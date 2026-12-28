@@ -51,3 +51,11 @@ Use one coherent design system and existing project architecture. Shop, item det
 Run Luau/static checks, catalog schema validation, duplicate ID validation, grant completeness, purchase replay/fault injection, data migration rollback, inventory concurrency, match death/survival, two-client transfer and disconnect tests, price/policy denial tests, UI visual review, mobile/gamepad/accessibility checks, five-map visual checks and performance profiling. Independent verification must review the diff and evidence. Do not claim implementation complete based on authored files alone. Report exact blockers, test logs, Studio screenshots and commit/PR links.
 
 Begin with reconnaissance and the 114-row reconciliation report. Do not modify production data or enable commerce during this first pass.
+
+
+## Mandatory interpretation and reliability references
+- [[Production/Ruined Season Shop Catalog Expansion/Item-by-Item Design Detail Addendum - 105 Selected Concepts]] — mandatory candidate-level art direction for every selected item. Do not substitute generic family output.
+- [[Research/Codex Misinterpretation Research and Reliability Protocol - Ruined Season Shop]] — mandatory failure-mode controls, phase gates, scenario tests and evidence requirements.
+- [[Production/Ruined Season Shop Catalog Expansion/Shop Extension Concepts - Nine Proposed Items]] — nine proposals only; remain disabled pending owner selection.
+
+Before any asset batch, demonstrate a vertical slice and independent review for all five asset families. No bulk generation based only on item names. Treat every unknown numeric spec, rig, UI breakpoint, API or asset ID as a discovery task or blocker, never a guess.
