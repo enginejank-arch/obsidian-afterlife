@@ -283,3 +283,18 @@ Add these cases to the five-map Studio validation packet; they are release tests
 - [ ] Proposed ITEM_WATER_CANISTER / ITEM_FIRE_SUPPRESSION_KIT have a deterministic Cinderline supply/refill or fallback route before they are used as required counterplay.
 - [ ] Water suppression applies a server-owned mitigation operation; possession of an item or objective progress alone is not proof of suppression.
 - [ ] One Survivor can restore the pump, obtain supplies, clear a firebreak, clear the ridge route, signal evacuation and escape sequentially.
+
+### E. Mesh export, animation publishing and package regression
+
+For each production mesh/rig/animation/package family:
+- [ ] Asset class recorded: general game mesh, in-experience accessory, AvatarMarketplaceBody or AvatarMarketplaceAccessory.
+- [ ] Each general Mesh is within 20,000 triangles; avatar asset is checked against its own current asset-class specification. This ceiling is not treated as an AFTERLIFE performance target.
+- [ ] Geometry is watertight, no exposed holes/backfaces, non-zero thickness/volume; N-gon review recorded.
+- [ ] Rigged mesh export freezes bone/joint transforms (scale 1, rotation 0), root at 0/0/0, no more than four weights per vertex, and no Root-joint weights.
+- [ ] Mesh, textures, SurfaceAppearance/PBR maps, decals, rig dependencies and animations have separate asset IDs/permission records.
+- [ ] FBX export manifest maps each intended clip to a separate export (one animation track per FBX mesh/model export).
+- [ ] Animation Editor local Save is not counted as published; cloud Publish yields the exact asset ID, Creator is the intended individual/group owner and runtime permission/load passes.
+- [ ] Package owner/version/PackageLink/AutoUpdate and all restricted dependencies are recorded.
+- [ ] Any package update has a reviewed child diff and regression passes for collision, route traversal, attachments, streaming, LOD and client state.
+- [ ] Asset archive is blocked while any map, package, source or runtime reference remains. Replacements are loaded/verified before archive.
+- [ ] Missing or denied asset fallback is tested and never blocks map/match readiness.
