@@ -276,3 +276,10 @@ Before any runtime-ready gate:
 3. RequiredPlayers=1 is set in canonical YAML and compiler projection;
 4. RequiredProgress=1 stays a placeholder until authored/tested progress rules are approved;
 5. a real 1-Survivor integration test completes all required graphs for all five maps.
+
+
+## 24. Objective interaction architecture and multi-stage state — new blocker
+
+The current code has two adapters but only the prompt-bound ObjectiveInteractionAdapter is wired into MatchService. TrustedInteractionAdapter is not wired; its manifest.Interactions compiler field and injected AllowRequest/GetMatchContext policies are absent/unproven. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]].
+
+The current ObjectiveService is a scalar progress counter with no ordered stage owner. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]]. Implement one canonical interaction gateway and server-owned StageState before enabling any multi-stage prompts.
