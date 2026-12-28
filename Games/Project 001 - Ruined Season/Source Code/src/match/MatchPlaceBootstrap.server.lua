@@ -18,6 +18,12 @@ local PlayerDataServiceModule = require(Services:WaitForChild("PlayerDataService
 local ProfileSessionServiceModule = require(Services:WaitForChild("PlayerProfileSessionService"))
 local MonetizationServiceModule = require(Services:WaitForChild("MonetizationService"))
 local MonetizationCatalog = require(Services:WaitForChild("MonetizationCatalog"))
+local RewardDeliveryRuntimeModule = require(Services:WaitForChild("RewardDeliveryRuntime"))
+local RewardDeliveryRuntimeConfig = require(Services:WaitForChild("RewardDeliveryRuntimeConfig"))
+local MatchResultsStoreConfig = require(Services:WaitForChild("MatchResultsStoreConfig"))
+local RewardInboxStoreConfig = require(Services:WaitForChild("RewardInboxStoreConfig"))
+local ReturnFailureConfig = require(Services:WaitForChild("ReturnFailureConfig"))
+local RewardRetryConfig = require(Services:WaitForChild("RewardRetryConfig"))
 
 local validConfig, configReason = Config.Validate(Config)
 if not validConfig then
@@ -44,8 +50,10 @@ local playerDataService = nil
 local arrivalService = nil
 local profileSessionService = nil
 local monetizationService = nil
+local rewardDeliveryRuntime = nil
 
 local function cleanup()
+	if rewardDeliveryRuntime then pcall(function() rewardDeliveryRuntime:Destroy() end) end
 	if monetizationService then pcall(function() monetizationService:Destroy() end) end
 	if profileSessionService then pcall(function() profileSessionService:Destroy() end) end
 	if arrivalService then pcall(function() arrivalService:Destroy() end) end
@@ -92,6 +100,23 @@ local ok, startupError = pcall(function()
 	})
 	local profilesStarted, profileStartReason = profileSessionService:Start()
 	if not profilesStarted then error("Player profile sessions failed: " .. tostring(profileStartReason)) end
+
+	if RewardDeliveryRuntimeConfig.Enabled == true then
+		rewardDeliveryRuntime = RewardDeliveryRuntimeModule.new({
+			DataStoreService = DataStoreService,
+			Players = Players,
+			HttpService = HttpService,
+			PlayerDataService = playerDataService,
+			ProfileSessionService = profileSessionService,
+			ResultStoreConfig = MatchResultsStoreConfig,
+			RewardInboxStoreConfig = RewardInboxStoreConfig,
+			ReturnFailureConfig = ReturnFailureConfig,
+			RewardRetryConfig = RewardRetryConfig,
+			Clock = os.time,
+		})
+		local rewardStarted, rewardStartReason = rewardDeliveryRuntime:Start()
+		if not rewardStarted then error("Reward delivery runtime failed: " .. tostring(rewardStartReason)) end
+	end
 
 	monetizationService = MonetizationServiceModule.new({
 		MarketplaceService = MarketplaceService,
