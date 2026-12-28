@@ -17,6 +17,9 @@
         },
         "ObjectiveServicePerformanceTest": {
           "$path": "tests/ObjectiveServicePerformanceTest.server.lua"
+        },
+        "LobbyServicePublicIndexTest": {
+          "$path": "tests/LobbyServicePublicIndexTest.server.lua"
         }
       }
     }
