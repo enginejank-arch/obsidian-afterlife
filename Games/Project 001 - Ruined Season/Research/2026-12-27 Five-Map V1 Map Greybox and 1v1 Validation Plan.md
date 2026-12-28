@@ -119,3 +119,19 @@ This document authorizes no tests. Before a test is run, separately authorize th
 - [ ] Studio/runtime tests performed and evidence recorded.
 - [ ] Five maps independently pass the minimum match floor.
 undefined
+
+## 4. 1v1 spatial fairness and map-comprehension research extension
+
+This extension complements the existing scenario matrix. It translates qualitative asymmetric-horror developer design commentary into tests for Ruined Season's different 1v1 minimum.
+
+For each valid spawn candidate pair and each map, record:
+- first landmark identification and first objective discovery;
+- route choice under no pressure and after first controller warning;
+- controller's time and route access to pressure each mandatory interaction;
+- Survivor's opportunity to disengage/reorient after each counterable ability;
+- open-space exposure, cover/sightline breaks and whether cover functions as visually promised;
+- chokepoint alternatives and whether a controller can camp the only mandatory passage;
+- whether optional detours have a measurable risk/reward rather than being mandatory or pointless;
+- whether each map's core mechanic changes player choices rather than merely changing VFX or environment art.
+
+A map variant is not approved for V1 simply because it is visually distinct. It must preserve stable objective IDs, protected volumes, deterministic fallback sources, complete solo paths, extraction routes and the map's signature spatial identity. Keep V1 layouts authored and stable until their baseline is validated.
