@@ -203,8 +203,6 @@ function CraftingService:BeginCraft(player: any, recipeId: string, stationContex
 	local count = 0
 	for _ in pairs(self._operations) do count += 1 end
 	if count >= MAX_OPERATIONS then return "Unavailable", nil, "CraftLedgerFull" end
-	local eligible, eligibleReason = self:_eligible(player, recipe, stationContext)
-	if not eligible then return "Rejected", nil, eligibleReason end
 	local canCraft, canReason = self:CanCraft(player, recipeId, stationContext)
 	if not canCraft then return "Rejected", nil, canReason end
 	local inventorySnapshot, snapshotReason = self._inventory:GetInventorySnapshot(player)

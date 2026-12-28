@@ -327,11 +327,13 @@ end
 
 function ShelterService:ApplyStructureDamage(structureId: string, effectId: string, amount: number, damageType: string, sourceService: string)
 	if not self._initialized or self._destroyed then return "Unavailable", nil, "ServiceUnavailable" end
-	if typeof(effectId) ~= "string" or #effectId == 0 or not finite(amount) or amount <= 0 then
+	if typeof(effectId) ~= "string" or #effectId == 0 or #effectId > 128
+		or typeof(damageType) ~= "string" or not finite(amount) or amount <= 0 then
 		return "Rejected", nil, "InvalidDamage"
 	end
 	local structure = self._structures[structureId]
 	if structure == nil then return "Rejected", nil, "StructureNotFound" end
+	if structure.State == "Destroyed" then return "Rejected", self:_snapshot(structure), "StructureAlreadyDestroyed" end
 	local allowedSources = self._context.RegisteredDamageSources
 	if typeof(sourceService) ~= "string" or typeof(allowedSources) ~= "table" or allowedSources[sourceService] ~= true then
 		return "Rejected", self:_snapshot(structure), "DamageSourceNotAuthorized"
@@ -363,9 +365,10 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 40 then
 		return "Rejected", nil, "InvalidRequestId"
 	end
-	local repairKey = tostring(player.UserId) .. "|" .. structureId .. "|" .. requestId
+	local repairKey = tostring(player.UserId) .. "|" .. requestId
 	local priorRepair = self._repairs[repairKey]
 	if priorRepair ~= nil then
+		if priorRepair.StructureId ~= structureId then return "Conflict", nil, "RepairRequestPayloadMismatch" end
 		if priorRepair.State == "Committing" then
 			return "Pending", self._structures[structureId] and self:_snapshot(self._structures[structureId]) or nil, "RepairCommitInProgress"
 		end
