@@ -98,17 +98,17 @@ function ObjectiveService:_getMatch(matchId: string)
 end
 
 function ObjectiveService:_unlockDependents(match: any, completedObjectiveId: string)
+	local dependentIds = match.Dependents[completedObjectiveId]
+	if dependentIds == nil or #dependentIds == 0 then return end
 	if not PerformanceDiagnostics.Enabled then
-		return self:_unlockDependentsCore(match, completedObjectiveId)
+		return self:_unlockDependentsCore(match, dependentIds)
 	end
 	return PerformanceDiagnostics.Measure("ObjectiveService.UnlockDependents", function()
-		return self:_unlockDependentsCore(match, completedObjectiveId)
+		return self:_unlockDependentsCore(match, dependentIds)
 	end)
 end
 
-function ObjectiveService:_unlockDependentsCore(match: any, completedObjectiveId: string)
-	local dependentIds = match.Dependents[completedObjectiveId]
-	if dependentIds == nil then return end
+function ObjectiveService:_unlockDependentsCore(match: any, dependentIds: {string})
 	for _, dependentId in ipairs(dependentIds) do
 		local objective = match.Objectives[dependentId]
 		if objective ~= nil and objective.State == "Locked" then
