@@ -150,6 +150,10 @@ local function cloneFormingMatch(formingMatch: any)
 		result.AppendOperations[operationId] = table.clone(operation)
 		result.AppendOperations[operationId].GroupIds = table.clone(operation.GroupIds or {})
 	end
+	result.RemoveOperations = {}
+	for operationId, operation in pairs(formingMatch.RemoveOperations or {}) do
+		result.RemoveOperations[operationId] = table.clone(operation)
+	end
 	return result
 end
 
@@ -216,8 +220,8 @@ local function compactTerminalRecords(state: any, now: number)
 	end
 	state.UnlockOutbox = unlocks
 	for matchId, formingMatch in pairs(state.FormingMatches) do
-		local terminalAt = formingMatch.DispatchedAt or formingMatch.AbortedAt
-		local terminal = formingMatch.State == "Dispatched" or formingMatch.State == "Aborted"
+		local terminalAt = formingMatch.DispatchedAt or formingMatch.AbortedAt or formingMatch.CancelledAt
+		local terminal = formingMatch.State == "Dispatched" or formingMatch.State == "Aborted" or formingMatch.State == "Cancelled"
 		local reservationRemoved = formingMatch.ReservationId == nil or removeSet[formingMatch.ReservationId]
 		if terminal and reservationRemoved and isInteger(terminalAt)
 			and terminalAt <= now - TERMINAL_RETENTION_SECONDS then
@@ -510,6 +514,7 @@ function Repository:CreateFormingMatch(workerId: string, fence: number, input: a
 			CreateOperationId = input.OperationId,
 			CreateGroupIds = groupIds,
 			AppendOperations = {},
+			RemoveOperations = {},
 		}
 		state.FormingMatches[input.MatchId] = formingMatch
 		local remaining = {}
@@ -602,6 +607,60 @@ function Repository:AppendGroupsToFormingMatch(workerId: string, fence: number, 
 	end)
 	if result == nil then return false, nil, reason end
 	if not appended then return false, nil, "FormingMatchConflict" end
+	return true, cloneFormingMatch(saved), nil
+end
+
+function Repository:RemoveGroupFromFormingMatch(workerId: string, fence: number, matchId: string,
+	expectedRevision: number, operationId: string, groupId: string)
+	if not validId(workerId) or not isInteger(fence) or not validId(matchId)
+		or not isInteger(expectedRevision) or not validId(operationId) or not validId(groupId) then
+		return false, nil, "InvalidFormingMatchRemoval"
+	end
+	local removed, saved = false, nil
+	local result, reason = self:_update(function(previous, now)
+		removed, saved = false, nil
+		local state = cloneState(previous)
+		local lease = state.WorkerLease
+		if lease.OwnerId ~= workerId or lease.Fence ~= fence or lease.LeaseUntil <= now then return state end
+		local formingMatch = state.FormingMatches[matchId]
+		if formingMatch == nil then return state end
+		local priorOperation = formingMatch.RemoveOperations[operationId]
+		if priorOperation ~= nil then
+			removed = priorOperation.GroupId == groupId
+			saved = formingMatch
+			return state
+		end
+		if formingMatch.State ~= "Forming" or formingMatch.Revision ~= expectedRevision then return state end
+		local found = false
+		local remaining = {}
+		for _, group in ipairs(formingMatch.Groups) do
+			if group.GroupId == groupId then found = true else table.insert(remaining, cloneGroup(group)) end
+		end
+		if not found then return state end
+		local userIds, rosterSize, cohortStartedAt = collectFormingMembers(remaining)
+		if userIds == nil then return state end
+		formingMatch.Groups = remaining
+		formingMatch.UserIds = userIds
+		formingMatch.RosterSize = rosterSize
+		formingMatch.CohortStartedAt = cohortStartedAt
+		formingMatch.RemoveOperations[operationId] = {
+			GroupId = groupId,
+			RemovedAt = now,
+			Revision = formingMatch.Revision + 1,
+		}
+		if #remaining == 0 then
+			formingMatch.State = "Cancelled"
+			formingMatch.CancelledAt = now
+		end
+		formingMatch.Revision += 1
+		formingMatch.UpdatedAt = now
+		state.Revision += 1
+		state.UpdatedAt = now
+		removed, saved = true, formingMatch
+		return state
+	end)
+	if result == nil then return false, nil, reason end
+	if not removed then return false, nil, "FormingMatchRemovalConflict" end
 	return true, cloneFormingMatch(saved), nil
 end
 
@@ -787,6 +846,27 @@ function Repository:BeginReservation(workerId: string, fence: number, reservatio
 	if result == nil then return false, nil, reason end
 	if not begun then return false, nil, "ReservationConflict" end
 	return true, cloneReservation(saved), nil
+end
+
+function Repository:GetReadyReservations(workerId: string, fence: number)
+	local state, reason = self:Read()
+	if state == nil then return nil, reason end
+	local lease = state.WorkerLease
+	if lease.OwnerId ~= workerId or lease.Fence ~= fence or lease.LeaseUntil <= self._clock() then
+		return nil, "WorkerFenceRejected"
+	end
+	local ready = {}
+	for _, reservation in pairs(state.Reservations) do
+		if reservation.State == "Reserving" and reservation.QueueFence == fence
+			and countEntries(reservation.LockAcks) == #reservation.SelectedGroups then
+			table.insert(ready, cloneReservation(reservation))
+		end
+	end
+	table.sort(ready, function(a, b)
+		if a.CreatedAt == b.CreatedAt then return a.ReservationId < b.ReservationId end
+		return a.CreatedAt < b.CreatedAt
+	end)
+	return ready, nil
 end
 
 function Repository:GetPendingLockRequests(workerId: string, fence: number)
