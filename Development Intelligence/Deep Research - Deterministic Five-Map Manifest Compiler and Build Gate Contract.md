@@ -423,3 +423,42 @@ Consequences:
 - EnvironmentController startup consumes ControllerAnchor and does not clone, teleport or require a monster rig.
 
 Do not accept the greybox-authoring MapLoader as the integrated runtime mode contract. Reconcile it with the mode-aware runtime-registration implementation before selecting the final source branch.
+
+
+## 14. Manifest status metadata and positive loader-test coverage
+
+### 14.1 Runtime compatibility fields are not map content
+
+The five YAML manifests contain `compatibility` fields such as:
+- `expectedTemplateFolder`;
+- `currentMapLoaderRecognizesMapId`;
+- `currentObjectiveServiceSupportsTrustedInteraction`;
+- `currentRuntimePinsMapVersion`;
+- `currentEscapeIsPerPlayer`;
+- `manifestCompilerImplemented`.
+
+These are branch-/commit-dependent implementation status observations, not durable map design. They are inconsistent across the five manifest files: the first two include a `RuinedSeasonMaps` expected folder and mark MapLoader recognition true, while the newer three report false and omit the same folder field. The statement "current MapLoader recognizes this MapId" changes depending on whether the reader means main, runtime-registration or greybox-authoring branch.
+
+**Correction:** move compatibility facts into a generated `ManifestCompatibilityReport` with explicit source repository, branch, commit SHA, audit time and checked module contract. Remove `expectedTemplateFolder` from per-map content; keep one project-level template-folder configuration. The compiler must not hash branch-local compatibility status into the canonical map-content digest or treat it as gameplay semantics.
+
+The current `unresolvedRequiredValues` is also free-form explanatory text. It can assist authors but must not be the compiler's validation source. Generate a field-path list of unresolved placeholders from the typed IR and schema validation itself. Never parse the prose to determine whether production can build.
+
+### 14.2 Current readiness test cannot exercise the successful loader path
+
+The existing MapLoaderRuntimeReadinessTest uses the real MapCatalog, whose five maps are all RuntimeReady=false. MapLoader checks IsRuntimeReady before inspecting the template hierarchy. Thus the test's MapNotRuntimeReady result is expected before it reaches:
+- ThreatSpawn versus ControllerAnchor conditions;
+- full template version-bundle comparison;
+- ObjectivePoint/ExtractionPoint schemas;
+- resource/shelter/hazard folder validation;
+- controller placement behavior.
+
+The test is valid fail-closed regression coverage, but it is not positive MapLoader contract coverage and cannot expose the current greybox branch's unconditional ThreatSpawn requirement.
+
+**Correction:** split loader tests into:
+1. readiness rejection tests (retain current behavior);
+2. injected/fake catalog tests with an approved fixture version bundle and synthetic templates for both controller modes;
+3. full bundle mismatch tests (mutate each field with MapVersion held constant);
+4. marker/ability adapter contract tests;
+5. mode-specific threat placement tests.
+
+Consider injecting MapCatalog (or an explicit readiness/version provider) into MapLoader so tests can supply controlled map definitions without changing production catalog state. If a module replacement approach is used, isolate it in the test mapping and prove the production mapping cannot load test fixtures.
