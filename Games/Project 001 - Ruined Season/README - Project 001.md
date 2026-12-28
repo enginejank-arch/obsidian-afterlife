@@ -43,6 +43,7 @@ Ruined Season may contribute lessons to [[Development Intelligence/Transferabili
 - [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]
 
 ## Implementation status
+- [[Games/Project 001 - Ruined Season/Technical/README - Technical Implementation Evidence]] — source implementation logs and verification boundaries.
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — source coverage, architecture gaps and release gates.
 - [[Development Intelligence/Deep Research - Ruined Season Project Audit]] — static source, platform and research audit.
 
