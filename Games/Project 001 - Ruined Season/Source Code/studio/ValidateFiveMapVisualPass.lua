@@ -38,11 +38,12 @@ end
 local totalParts, totalLights, totalGui, totalTransparentParts, totalDescendants = 0, 0, 0, 0, 0
 local seenMaps: {[string]: boolean} = {}
 
-local function validatePrototypeFolder(mapId: string, folderName: string): number
-    local folder = root:FindFirstChild(mapId):FindFirstChild(folderName)
-    if folder == nil or not folder:IsA("Folder") then
+local function validatePrototypeFolder(mapModel: Model, mapId: string, folderName: string): number
+    local candidate = mapModel:FindFirstChild(folderName)
+    if candidate == nil or not candidate:IsA("Folder") then
         fail("PrototypeFolderMissing:" .. mapId .. "/" .. folderName)
     end
+    local folder = candidate :: Folder
     if folder:GetAttribute("PrototypeOnly") ~= true then
         fail("PrototypeFlagMissing:" .. mapId .. "/" .. folderName)
     end
@@ -113,9 +114,9 @@ for _, mapModel in ipairs(root:GetChildren()) do
     if mapModel:GetAttribute("ThreatPresentationStatus") ~= "PrototypeOnly" then
         fail("ThreatPresentationStatusMismatch:" .. mapId)
     end
-    local visualParts = validatePrototypeFolder(mapId, "VisualPass_PrototypeOnly")
-    local landmarkParts = validatePrototypeFolder(mapId, "LandmarkPass_PrototypeOnly")
-    local presentationParts = validatePrototypeFolder(mapId, "ThreatPresentation_PrototypeOnly")
+    local visualParts = validatePrototypeFolder(mapModel, mapId, "VisualPass_PrototypeOnly")
+    local landmarkParts = validatePrototypeFolder(mapModel, mapId, "LandmarkPass_PrototypeOnly")
+    local presentationParts = validatePrototypeFolder(mapModel, mapId, "ThreatPresentation_PrototypeOnly")
     print(string.format(
         "[RuinedSeasonVisualPassValidator] %s: %d visual-pass parts; %d landmark parts; %d presentation parts; prototype-only.",
         mapId, visualParts, landmarkParts, presentationParts
