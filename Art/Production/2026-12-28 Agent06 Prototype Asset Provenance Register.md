@@ -96,6 +96,6 @@ The following Git blob SHAs were fetched from both repositories and confirmed id
 | BuildFiveMapLandmarkPrototype.lua | 21ae1a1c1a8bd8ddd21a2e88ff344b9fb94d2752 |
 | BuildFiveThreatPresentationPrototype.lua | e794c808d8a013255fd74cc2203624ddea1cfd7b |
 | ValidateFiveMapVisualPass.lua | e9f11572d72694f76973dce0c8bb99d1032b3cf3 |
-| Agent06VisualPassValidationContract.md | 7e0c7c3d3c3fab50f726f5f9f803de1590894f30 |
+| Agent06VisualPassValidationContract.md | b8a1af6c0c2b05df3ad959ad419da41927cf4cb4 |
 
 Vault branch: agent06/visual-asset-reconciliation-2026-12-28. Derived Afterlife branch: agent06/five-map-visual-safety-current-2026-12-28. These hashes identify source versions; they do not establish execution or production approval.
