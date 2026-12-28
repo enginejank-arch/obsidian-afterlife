@@ -58,3 +58,20 @@ These are design and execution instructions, not proof that 55 final assets have
 ## 6. Execution integrity
 
 This tracker does not run in the background. Each production batch must be executed in an active workspace and reported with exact candidate IDs, changed files, commit references, tool versions, validation results, evidence links and unresolved blockers. Never mark a prompt, request or unverified render as a completed asset.
+
+
+## 7. Emote and profile banner production handoffs
+
+### Emotes — RS-EMOTE-001–025
+- [[Production/Ruined Season Shop Catalog Expansion/Emote Revision and Animation Design Brief - 25 Concepts]]
+- [[Production/Ruined Season Shop Catalog Expansion/Codex Production Prompts - 25 Emotes]]
+
+The prompt pack includes a master Codex reconnaissance/build prompt and 25 candidate-specific animation prompts. Required outputs include editable animation sources, verified Roblox exports where available, pose previews, timing sheets, root-motion/joint audits, runtime manifests, interruption/replication tests and QA evidence. Emotes are lobby/social-only and must not create gameplay signals or alter gameplay state.
+
+### Profile banners — RS-BANNER-001–025
+- [[Production/Ruined Season Shop Catalog Expansion/Profile Banner Visual Design and Asset Production Brief - 25 Concepts]]
+- [[Production/Ruined Season Shop Catalog Expansion/Codex Production Prompts - 25 Profile Banners]]
+
+The prompt pack includes a master Codex reconnaissance/build prompt and 25 candidate-specific artwork prompts. Required outputs include editable layered sources, high-resolution masters, verified runtime exports, responsive crops based on actual profile UI geometry, thumbnails, light/dark composites, grayscale proofs, provenance manifests and QA evidence. Banners remain static 2D artwork; no runtime 3D models or animation are authorized for this family.
+
+These documents are written handoffs only. Actual generation, export, import, runtime integration and validation must be executed in the real development workspace and verified before status changes.
