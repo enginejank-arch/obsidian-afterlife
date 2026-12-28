@@ -536,3 +536,12 @@ The detailed primary-source delta is maintained in [[Research/2026-12-27 Second-
 - Roblox permits multiple BindToClose registrations but invokes them in parallel under a 30-second shutdown ceiling. One Afterlife ShutdownCoordinator remains a project-level ordering requirement.
 - Studio MCP search tools are bounded (script_search up to 10; script_grep up to 50); treat capped results as incomplete. save_place does not publish; studio_id can change after close/reopen.
 - Apply progressive disclosure. The whole-game source audit is broad, but ordinary tasks load only the domain contracts they touch. The updated start prompts and [[Production/Codex Reliability and Whole-Game Implementation/AGENTS.md Starter Draft — AFTERLIFE]] are the concise router; this 46 KB standard is reference material, not a mandatory context dump for every edit.
+
+## 15. Additional replication, cache and script-context controls
+
+See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] for source references and exact test details.
+
+- PolicyService GetPolicyInfoForPlayerAsync can query a non-local player only from the server. The trade coordinator must retrieve and validate both participants' IsPaidItemTradingAllowed results server-side; client data is not authoritative.
+- Roblox GetAsync has a default four-second local cache. An immediate verification read can be stale; use the committed mutation result/ledger and, only when needed, DataStoreGetOptions.UseCache=false for a fresh read.
+- Roblox does not guarantee property/attribute updates are replicated in the same order as RemoteEvents. Carry domain revisions and safe snapshots in protocol messages; clients reconcile by revision, not by assumptions about replication order.
+- Inspect Script/LocalScript/ModuleScript type, DataModel location and Script.RunContext before moving or creating scripts. Run Luau in the intended Edit, Server or Client context.
