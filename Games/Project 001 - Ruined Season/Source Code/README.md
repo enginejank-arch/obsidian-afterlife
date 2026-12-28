@@ -6,6 +6,8 @@
 
 ## Folder map
 - `src/` — runtime-mapped server implementation.
+- `tests/` — server-side regression and stress tests, loaded by the separate `test.project.json` mapping.
+- `test.project.json` — QA project mapping; not loaded by production place projects.
 - `prototypes/` — experimental modules, not runtime-integrated by default.
 - `default.project.json` and `match.project.json` — separate LobbyPlace and MatchPlace project mappings, both using Ruined Season identifiers.
 - `prototypes/catalog.json` — prototype lifecycle and provenance catalog.
@@ -79,3 +81,12 @@ A draft source implementation is under review in the derived GitHub repository:
 The increment adds `MapCatalog.lua` for the OD-063 five-map roster and routes RoleService threat-role resolution, MapVoteService map validation/tallies, and MapLoader's map-ID admission through that registry. The catalog explicitly marks every map `RuntimeReady = false`.
 
 This is only the first source foundation increment. It does not create map geometry/assets, three missing design manifests, threat ability systems, the Disaster Controller interface, the versioned manifest compiler, trusted objective interactions, or MatchPlace composition. MapLoader still has its legacy physical ThreatSpawn template requirement and is not yet compatible with the approved environmental-system controller mode. The upstream P0 profile/results/return/composition dependencies remain open. Static source inspection only; no Luau parser, automated tests, Roblox Studio or live runtime verification was performed. Do not mark any map complete or runtime-ready.
+
+
+## Agent 8 — Performance and live operations (28 December 2026)
+
+Canonical implementation and evidence record:
+- [[Games/Project 001 - Ruined Season/Source Code/Design/Operations/PerformanceBaseline]] — source findings, diagnostic usage, proposed budgets, stress protocol and owner handoffs.
+- [[Research/2026-12-28 Agent 8 Roblox Performance Research Crosswalk]] — current Roblox Creator Hub research reconciled against OD-069 queue architecture and canonical source limitations.
+
+This increment adds disabled-by-default diagnostics, objective dependency/ledger indexing, public-lobby discovery indexing, persistence/transfer/matchmaking timings, cursor-based durable transfer FIFO queues and six mapped Studio tests. These tests are authored but remain unexecuted until a Studio/CI runner loads `test.project.json`. The full MatchPlace composition, five loadable maps, production client layer and live measurements remain open; no runtime or release claim is made.
