@@ -159,7 +159,13 @@ assets:
   audioVisualCues: TBD
   rightsAndApproval: TBD
 compatibility:
-  currentMapLoaderRecognizesMapId: false
+  inspectedSourceRepository: enginejank-arch/Afterlife
+  inspectedSourceBranch: feature/ruined-season-five-map-runtime-foundation
+  mapCatalogRegistersMapId: true
+  controllerSpawnContractCompatible: true
+  mapTemplatePresent: false
+  currentObjectiveServiceSupportsMapId: false
+  currentMapLoaderRecognizesMapId: true
   currentObjectiveServiceSupportsTrustedInteraction: false
   currentRuntimePinsMapVersion: false
   currentEscapeIsPerPlayer: false
