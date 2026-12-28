@@ -35,6 +35,9 @@
         },
         "MatchRecordRepositoryCompositeTest": {
           "$path": "tests/MatchRecordRepositoryCompositeTest.server.lua"
+        },
+        "MatchCoordinatorPartyGroupTransferTest": {
+          "$path": "tests/MatchCoordinatorPartyGroupTransferTest.server.lua"
         }
       }
     }
