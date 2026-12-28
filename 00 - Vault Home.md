@@ -149,3 +149,7 @@ The asset pipeline now distinguishes general Mesh limits from avatar-specific li
 ## Sixth-pass Studio MCP and GitHub delivery workflow — 27 December 2026
 
 Start with [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] and the operational [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]]. The current AFTERLIFE mapping baseline and proposed partially managed source split are documented in [[Production/Codex Reliability and Whole-Game Implementation/GitHub Source and Open PR Reconciliation Snapshot 2026-12-27]]. The Studio MCP connection remains unverified until a live read-only Codex call is observed.
+
+## Seventh-pass Studio creator tools and safe AssetService publishing — 27 December 2026
+
+Roblox's new Studio creator APIs and generation tools are now documented in [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12. The key additional guardrail: AssetService model publishing can leave nested assets behind when the root upload fails, so Codex must reconcile before retrying. Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §9 and the [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]] before asset generation or publication. Generated meshes and R15 clips remain candidates until the exact map/rig, permission and runtime tests pass.
