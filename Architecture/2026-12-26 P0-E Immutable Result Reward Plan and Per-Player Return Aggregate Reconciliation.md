@@ -3,7 +3,7 @@
 **Date:** 26 December 2026  
 **Status:** Aggregate ownership approved OD-013–OD-017; exact schema/key, policy and return transport parameters remain owner gates; source implementation increment in draft PR #18.  
 **Source baseline:** MatchService.ResolveMatch, RewardService, PlayerDataService, MatchBackend and current result/return contracts  
-**Execution boundary:** Vault-only design/documentation. No game source edits, tests, Studio/runtime execution, publishing, deployment or playtesting.
+**Execution boundary:** Original 26 December audit was vault-only. A partial project-source repository implementation is now tracked in the 28 December addendum. Twenty-one deterministic service-double tests are authored/registered but not executed; no Studio/runtime, live DataStore, publishing, deployment or multiplayer verification is claimed.
 
 ## 1. Current source truth
 
@@ -34,7 +34,7 @@ These are alternative persistence shapes. They must not all become competing dur
 
 This follows source Research/88 and minimizes cross-key atomicity windows. MatchRecordRepository remains the separate sole writer for initial lobby-to-match transfer records. It does not own result, grant or return state.
 
-Owner approval is pending.
+Aggregate ownership is approved under OD-013–OD-017; exact schema/key, policy and return-transport parameters remain owner gates.
 
 ## 3. Single-owner lifecycle
 
@@ -249,7 +249,7 @@ The newly drafted RewardOutboxRepository/Dispatcher contract is a valid alternat
 
 ## Exact tuple and return transport follow-on
 
-See [[2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]] for exact MatchService finalization statuses, ResultId/fingerprint replay, RewardPolicy/RewardService separation, ReturnTransferBackend and ReturnArrivalService boundaries, and destination-confirmed per-player return. The current source does not implement these APIs.
+See [[2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]] for exact MatchService finalization statuses, ResultId/fingerprint replay, RewardPolicy/RewardService separation, ReturnTransferBackend and ReturnArrivalService boundaries, and destination-confirmed per-player return. At the time of the original 26 December audit, the source did not implement these APIs. A partial MatchResultsRepository implementation now exists in draft PR #18; MatchResultsService orchestration, RewardService integration and return-transfer APIs remain unimplemented.
 
 
 ## Source implementation addendum — 28 December 2026
