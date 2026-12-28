@@ -105,6 +105,9 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	local controllerAnchor = nil
 	local hazardRegions = nil
 	if definition.ControllerMode == "EmbodiedHunter" then
+		if definition.ThreatStartMarkerId ~= manifest.ThreatStartMarkerId then
+			return false, nil, "MapControllerCatalogMismatch"
+		end
 		local directSpawn = findBasePart(template, "ThreatSpawn")
 		local spawnFolder = template:FindFirstChild("ThreatSpawnMarkers")
 		local markerSpawn = if spawnFolder ~= nil and spawnFolder:IsA("Folder")
@@ -113,6 +116,9 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		threatSpawn = directSpawn or markerSpawn
 		if threatSpawn == nil then return false, nil, "ThreatSpawnMarkerMissing" end
 	elseif definition.ControllerMode == "EnvironmentalSystem" then
+		if definition.ControllerAnchorMarkerId ~= manifest.ControllerAnchorMarkerId then
+			return false, nil, "MapControllerCatalogMismatch"
+		end
 		controllerAnchor = findBasePart(template, definition.ControllerAnchorMarkerId)
 		if controllerAnchor == nil then return false, nil, "ControllerAnchorMissing" end
 		local hazardFolderName = manifest.HazardRegionFolder or "HazardRegions"
