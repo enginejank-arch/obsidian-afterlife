@@ -54,7 +54,7 @@ Use one coherent design system and existing project architecture. Shop, item det
 - Studio MCP writes require verified studio_id, universe/place identity and isolated environment; publishing and production data changes remain separate approval gates.
 - Unique ProcessReceipt PurchaseId grants exactly one copy; replay grants none; new receipt grants another copy.
 - One exact reserved outfit/Threat copy is consumed only on authoritative death; stored duplicates remain. Emotes/banners persist.
-- Paid item transfers require both users' PolicyService eligibility and friendship; if Managed Pricing is enabled, apply fresh regional price-level rules at final confirmation.
+- Paid item transfers require friendship and server-queried PolicyService eligibility for both users; clients cannot query a non-local player. If Managed Pricing is enabled, fetch price levels at join and re-fetch at final confirmation: gift sender level >= recipient; item-for-item trade requires equal levels. Fail closed on any missing/error result.
 - No direct uncoordinated two-profile trade writes. Durable escrow, TransferId, idempotent delivery and crash recovery required.
 - Never hard-code live price; use platform price APIs.
 - No pay-to-win, paid random rewards, fake scarcity, misleading discounts or purchase pressure.
