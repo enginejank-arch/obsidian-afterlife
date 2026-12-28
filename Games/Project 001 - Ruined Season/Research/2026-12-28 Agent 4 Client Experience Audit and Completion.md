@@ -144,3 +144,12 @@ This closes the Rojo source-mapping omission on Agent 4 PR #71, not runtime comp
 ## Threat HUD static validation — 2026-12-28
 
 After importing Agent 2's ThreatController and adding its MatchPlace Rojo mapping, GitHub Actions run [#84](https://github.com/enginejank-arch/Afterlife/actions/runs/52270791185) passed: all three Rojo projects built, 107 Luau source/test files compiled, and 35 registered test paths validated. This verifies source inclusion and static build only; Threat role flow and remotes have not been exercised in Studio or multiplayer.
+
+
+## Threat presentation and Agent 2 contract review — 2026-12-28
+
+The imported ThreatController now consumes the same session-only MatchClientSettings instance as the Survivor HUD. It honors native GuiService.PreferredTextSize, PreferredTransparency and HighContrast; observes PreferredInput; exposes selectable gamepad ability controls; supports touch/mouse target selection and gamepad/keyboard center-screen targeting; supports B/Escape/tapping the target button to cancel; scales to viewport; and presents server-returned EffectSnapshot.Movement results without computing movement outcomes locally.
+
+Two Agent 2 contracts remain open and were raised on PR #66:
+- Current Threat ability snapshots include Resource, Cooldowns, PendingOperations and IsPaused, but no ongoing self-only movement state. The HUD can show movement effect results, not current movement state between effects. A safe server projection is needed if that state should be visible.
+- ThreatController disables abilities unless Phase == Active, but the current ThreatService/ThreatAbilityRuntime snapshot does not expose an allowed-phase set or CanActivate projection. Agent 2 must confirm whether this is intentionally Active-only or whether Escalation/FinalObjective are supported. Agent 4 will not invent a field or override server policy.
