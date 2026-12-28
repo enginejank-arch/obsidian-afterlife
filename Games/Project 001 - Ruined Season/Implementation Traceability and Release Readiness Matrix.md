@@ -900,3 +900,8 @@ A fresh constructor audit of the live PR #67 integration stack found that the re
 - MatchService depends on ReturnToHubCoordinator, so these mismatches block the complete MatchService and MatchPlace composition graph.
 
 Agent 1 has recorded this as C8 in PR #69's conflict register. The reconciliation must preserve one durable return attempt identity, bounded retries and idempotent completion; no new return schema or PlaceId policy is being invented. The core bootstrap remains blocked until the existing owner contracts are reconciled.
+
+
+### Owner-decision integrity check — PR #32 OD-070 claim
+
+PR #32's description calls its PartyGroups/member-generation implementation an owner-approved OD-070 contract. A fresh search of the canonical Obsidian decision register found approved decisions through OD-069 and no approved OD-070 entry. The PR claim is therefore not accepted as design authority. Agent 1 posted a clarification request on PR #32 and recorded this as C9 in PR #69's conflict register. Until the exact approved vault decision path/commit is supplied or the PR claim is corrected, party continuity remains governed by OD-065, OD-067 and OD-068; no OD-070 behavior or additional MatchRecord schema is treated as approved.
