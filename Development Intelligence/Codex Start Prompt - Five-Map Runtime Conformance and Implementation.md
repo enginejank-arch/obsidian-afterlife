@@ -193,3 +193,10 @@ Use the mode-aware implementation as the basis for integration:
 - Align MapCatalog, MapManifestCatalog/generated IR, MapLoader, DisasterControllerService, authoring contract, template validator and MatchPlace composition on this one enum.
 
 Do not merge the current greybox-authoring MapLoader as-is. The mode-aware loader still needs the complete nine-field template/catalog version-bundle comparison described above.
+
+
+## Manifest-status and loader-test rules
+
+- Do not treat YAML `compatibility` fields as map design. Move branch-relative status into a compatibility report keyed by exact branch/commit. Keep one project-level template-folder config.
+- Do not parse `unresolvedRequiredValues` prose to decide Production readiness. Compute unresolved typed field paths from the normalized IR.
+- The current MapLoaderRuntimeReadinessTest returns at the RuntimeReady gate and proves only fail-closed behavior. Add controlled-catalog positive fixtures for both EmbodiedHunter and EnvironmentController, plus one-field-at-a-time full version-bundle mismatch tests. Preserve the existing fail-closed test.
