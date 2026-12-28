@@ -102,3 +102,6 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - [[Production/Ruined Season Model and Animation Production/Codex Start Prompt - Complete Models and Animations via Studio MCP]]
 
 These define the full V1 asset scope and Codex preflight/build order; they do not assert asset creation or runtime verification.
+
+## Production research and Codex reliability
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]] — latest Studio MCP tool capabilities, implementation risk controls, cross-repository facts and mandatory Codex execution protocol.
