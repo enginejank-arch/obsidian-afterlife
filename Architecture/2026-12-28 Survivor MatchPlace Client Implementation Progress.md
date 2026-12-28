@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `f754934498e57d63fe9f9a9b84f233b1bdb134e8`  
+Current implementation head: `2158e7c7ca6a7967955b9f823eb39ba0e7a37d22`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -23,6 +23,10 @@ Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 - `src/server/Services/MatchRemoteProvisioner.lua`: idempotently provisions the five OD-071 RemoteEvents under the protocol document's proposed `ReplicatedStorage/RuinedSeasonRemotes` folder. It validates all existing names/classes before creating missing instances and fails closed on collisions.
 - `src/server/Services/MatchSnapshotPublisher.lua`: creates versioned snapshots from server-derived match context and registered domain providers. Notifications require a domain-owner `ProjectSafeNotification` projection; raw state cannot be forwarded directly.
 - The modules are reusable and mapped into MatchPlace through the existing services folder. They are **not yet composed by MatchPlaceBootstrap**.
+
+### Screen crosswalk
+
+- `Design/SurvivorClientScreenContract.md` maps all 17 planned screens to their authoritative service owners, privacy boundaries, map-specific presentation requirements and current blockers. It distinguishes proposed mechanics from approved runtime behavior.
 
 ### Registered tests
 
@@ -66,7 +70,7 @@ These are design requirements/research findings, not proof that the maps or corr
 ## Verification status
 
 - PR #62 is open draft and currently reported mergeable to its declared base #37. It remains unmerged.
-- GitHub compare at the latest inspected head reports 37 commits ahead, 0 behind, and 11 changed files (including the #36/#37 parent stack).
+- GitHub compare at the latest inspected head reports 42 commits ahead, 0 behind, and 13 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed.
