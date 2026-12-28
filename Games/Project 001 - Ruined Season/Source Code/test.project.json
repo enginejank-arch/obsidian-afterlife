@@ -20,6 +20,9 @@
         },
         "LobbyServicePublicIndexTest": {
           "$path": "tests/LobbyServicePublicIndexTest.server.lua"
+        },
+        "MatchmakingQueueDiagnosticsTest": {
+          "$path": "tests/MatchmakingQueueDiagnosticsTest.server.lua"
         }
       }
     }
