@@ -287,3 +287,20 @@ Required Codex behavior:
 - Distinguish static parser/compiler/validator evidence from Roblox Studio runtime and physical traversal evidence.
 
 Do not fix the source by making only the validator's expected table agree with the generator. Remove duplicated semantic tables or generate them from the canonical normalized manifest. Keep all five maps DesignOnly / RuntimeReady=false until compiler, generated templates, runtime adapters and Studio tests agree.
+
+
+## Runtime marker adapter cross-check — do not stop at attribute presence
+
+Also inspect the current runtime-registration source branch before creating or binding markers:
+- ObjectiveInteractionAdapter.lua SHA f0f1616e4bcdbf9642706bf63173d886c9df991e
+- EscapeCoordinator.lua SHA 7ab7b4fd24ffffd80f7ad99dc4f0c60312ca0d1b
+
+The adapter currently requires ObjectiveId, positive finite ProgressAmount, non-negative InteractionCooldownSeconds and a ProximityPrompt for every non-final ObjectivePoint. It rejects points on FinalEscape objectives and requires every non-final objective to be represented by at least one point. It then checks match phase, Survivor role, living character, distance, server raycast line of sight and cooldown before progress is committed.
+
+However, this adapter does not consume InteractionId or RegionId from the point, compare it against an InteractionDefinition, verify template MapVersion, or explicitly validate marker anchoring/server ownership. It cannot prove a point is the correct authored interaction in the correct map region. The server-side range/raycast checks are valuable but not a replacement for the compiler's complete ID/region authorization.
+
+EscapeCoordinator requires ExtractionMarkerId, InteractionCooldownSeconds and a ProximityPrompt; it validates role, match, phase, readiness, marker ID, distance, raycast LOS and cooldown. It does not compare extraction RegionId/ExtractionRegionId to the canonical map contract. PR #21 generator currently writes ExtractionId and omits the required cooldown, which is incompatible with this runtime adapter.
+
+Do not rely on ProximityPrompt.Enabled as the security gate. Roblox documents that exploiters can fire prompt events even when server Enabled is false and can manipulate client-visible properties. Preserve independent server state, permission, distance, line-of-sight, phase and cooldown validation; additionally enforce exact point/interaction/map/version identity, marker ownership/anchoring and bounded request rates.
+
+Keep runtime-required ProgressAmount and InteractionCooldownSeconds unresolved until approved. Attribute presence is not numeric approval and must not be fabricated to make Initialize succeed.
