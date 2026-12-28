@@ -2,6 +2,8 @@
 -- RUINED_SEASON | WaitingRoomServer
 -- Strict client adapter. All lobby state and authorization remain in server services.
 
+local PerformanceDiagnostics = require(script.Parent:WaitForChild("PerformanceDiagnostics"))
+
 local WaitingRoomServer = {}
 WaitingRoomServer.__index = WaitingRoomServer
 
@@ -119,6 +121,16 @@ end
 
 function WaitingRoomServer:_notifyMembers(changeType: string, snapshot: any)
 	if self._destroyed or self._notificationRemote == nil then return end
+	if not PerformanceDiagnostics.Enabled then
+		return self:_notifyMembersCore(changeType, snapshot, false)
+	end
+	return PerformanceDiagnostics.Measure("WaitingRoomServer.NotifyMembers", function()
+		return self:_notifyMembersCore(changeType, snapshot, true)
+	end)
+end
+
+function WaitingRoomServer:_notifyMembersCore(changeType: string, snapshot: any, collectMetrics: boolean)
+	local recipientCount = 0
 	for _, member in ipairs(snapshot.Members) do
 		local player = self._players:GetPlayerByUserId(member.UserId)
 		if player ~= nil then
@@ -126,8 +138,13 @@ function WaitingRoomServer:_notifyMembers(changeType: string, snapshot: any)
 				Type = changeType,
 				Snapshot = snapshot,
 			})
+			recipientCount += 1
 		end
 	end
+	if collectMetrics then
+		PerformanceDiagnostics.Increment("WaitingRoomServer.NotificationRecipients", recipientCount)
+	end
+	return recipientCount
 end
 
 function WaitingRoomServer:_handle(player: any, request: any)
