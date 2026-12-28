@@ -64,3 +64,11 @@ Do not preload every candidate brief or research document for an unrelated task.
 - For group teleport, handle TeleportInitFailed once per failed Player with its fifth retry-ready TeleportOptions. Preserve reserved match routing and never relaunch successful arrivals.
 - For NPC Threat animation, server-create Animator and server-play tracks; cache LoadAnimation results. Marker events are presentation only.
 - Inspect Workspace streaming properties in Studio; they are not Luau runtime configuration. Atomic does not guarantee late-added descendants arrive atomically.
+
+## Asset permission and mesh safety
+- Keep StableDesignId separate from RobloxAssetId. Audit owner, source rights, moderation, exact asset type, all child dependencies and target UniverseId permission.
+- Asset Privacy applies only to newly created Images, Decals and Meshes; other types use separate permission workflows. Restricted game grants are permanent: test in development universe and seek explicit approval before production grant.
+- Inspect Creator Store child scripts/dependencies before insertion; disable unreviewed scripts.
+- Never assign MeshPart.MeshId from Luau; use imported asset or documented AssetService APIs with failure handling.
+- Render mesh is not collision truth. Inspect collision fidelity in Studio; test routes/cover/doors using actual player rig. Precise collision is costly and not exact.
+- No asset ID/upload/permission/runtime success may be claimed without evidence.
