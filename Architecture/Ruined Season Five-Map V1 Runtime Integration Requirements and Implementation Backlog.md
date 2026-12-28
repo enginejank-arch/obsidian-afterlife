@@ -306,3 +306,21 @@ All related PRs remain draft/unmerged. No Studio execution, tests, audio assets,
 ### P0 — controller-mode loader reconciliation
 
 The greybox-authoring MapLoader requires ThreatSpawn and unconditionally places a physical Threat. This is incompatible with Forgotten Valley/Tempest and Cinderline Ridge/Wildfire. The runtime-registration branch contains the mode-aware loader using `EnvironmentController`/ControllerAnchor versus `EmbodiedHunter`/ThreatSpawn. The greybox branch's `EnvironmentalSystem` enum differs. Reconcile on one internal enum, normalize manifest values explicitly, and retain the full version-bundle check. See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]].
+
+
+## 12. Manifest point graph compiler coverage — P0/P1 integration blocker
+
+Static inspection of PR #40's MapManifestCatalog and MapManifestCompiler found that the runtime code-side manifest projection/compiler currently carries objective nodes and graph dependencies but does not carry the PR #21 YAML's Interactions or ObjectivePoints arrays. Consequently, it cannot validate the point → interaction → ObjectiveId → RegionId relationships documented in [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]].
+
+This is separate from fixing the YAML rows. The canonical manifest pipeline must preserve these records into immutable compiled output, bind the same MapVersion/ObjectiveGraphVersion into runtime context, and fail closed when any point has a wrong ObjectiveId, missing InteractionId, wrong RegionId, optional/required classification mismatch or extraction-region mismatch.
+
+Add to the P1 compiler/template exit criteria:
+- Interactions and ObjectivePoints are typed, versioned compiler inputs and outputs, not discarded YAML-only metadata.
+- Every ObjectivePoint resolves to one server-owned world marker and one InteractionDefinition.
+- Point.ObjectiveId = InteractionDefinition.ObjectiveId = existing compiled ObjectiveId.
+- Point.RegionId = canonical ObjectiveRegionId and a valid region in the same MapVersion.
+- Required and optional point sets are distinguished; optional points never satisfy a required node or unlock extraction.
+- Compiler output contains a deterministic crosswalk/hash used by ObjectiveInteractionAdapter and audio event adapters.
+- Negative tests prove wrong ID/region, missing interaction, duplicate point, sparse IDs, optional/required mismatch and wrong extraction marker region fail compilation.
+
+Do not authorize ObjectiveInteractionAdapter or objective AudioKey routing from the YAML files alone. The runtime compiled manifest must contain the exact validated bindings.
