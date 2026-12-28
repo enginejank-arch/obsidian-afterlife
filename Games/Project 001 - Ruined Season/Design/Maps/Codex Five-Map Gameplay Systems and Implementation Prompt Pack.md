@@ -747,3 +747,27 @@ Reference: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spaw
 ## Disaster Controller Command Deck — required implementation authority
 
 Before implementing Tempest or Wildfire, read [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Disaster Controller Command Deck UI and Network Contract]]. It reconciles the PR #21 proposal with the PR #40 DisasterControllerService source branch and specifies the required client snapshot/recovery gap. The Command Deck must be a controller-only context, never a physical Monster spawn.
+
+
+# 16. Catalog, spawn and projection parity — hard Codex gate
+
+Before building map templates or enabling production compilation, Codex MUST read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Catalog and Manifest Projection Parity Research Delta]] and the current source-stack audit.
+
+The current draft source contains a material parity mismatch:
+- YAML maps have 11 numbered Survivor spawns per map and MAT/SUPPLY/TOOL/KIT identifiers.
+- The typed Luau MapManifestCatalog still uses two legacy A/B spawn candidate IDs per map and ITEM_ resource identifiers.
+- The compiler validates a non-empty unique candidate array, not an exact count of eleven.
+- MapLoader checks eleven template spawn parts but does not assert their ID set equals the compiled manifest candidate set.
+- The code-side SharedCatalog does not define every map-specific item/recipe in the five map YAMLs.
+- The vault catalog uses separate ItemId, KitItemId, BuildableId and RecipeId types; code KIT_ prefixes cannot be assumed to represent the same type.
+
+Required implementation:
+1. establish one canonical source and a versioned YAML-to-Luau generator or full field-level parity checker;
+2. migrate A/B candidates to numbered IDs 01 through 11 with an explicit versioned alias table;
+3. enforce exactly eleven unique candidate IDs with correct map prefixes in compiler;
+4. enforce exact equality between candidate IDs and actual template spawn marker IDs in MapLoader;
+5. build a complete typed crosswalk for shared/map-specific inventory, tools, consumables, collectibles, placement kits, BuildableIds and recipes;
+6. reject any missing, ambiguous or type-conflicting identifier before production compile;
+7. version all changes and keep RuntimeReady=false until owner-approved.
+
+See also [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]].
