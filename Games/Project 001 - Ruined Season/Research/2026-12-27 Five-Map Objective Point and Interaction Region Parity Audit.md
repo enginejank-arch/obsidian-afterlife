@@ -199,3 +199,24 @@ No automatic mass rewrite should be applied without a versioned migration and re
 - [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]]
 
 **Limitations:** YAML files and vault design documents were statically inspected. The source has not been migrated, compiled or executed. World coordinates, authored part references and physical interaction positions are TBD.
+
+
+## 9. Generator hard-coded point-region table compared with malformed YAML
+
+A further inspection of `studio/BuildFiveMapGreyboxes.lua` on PR #21 shows it has a separate `map.objectiveRegions` table and uses that table to place each generated `ObjectivePoints` marker. For Rookery, Ashglass and Cinderline, this table contains the intended per-objective region assignments even though the corresponding YAML `objectivePoints` arrays are malformed.
+
+This means the four representations currently disagree:
+1. vault blueprint/interaction registries;
+2. game-repository YAML `objectivePoints`;
+3. code-side Luau `MapManifestCatalog` (which has no full InteractionPoint/ObjectivePoint projection);
+4. Studio generator's hard-coded `objectiveRegions` mapping.
+
+**Important:** the generator's embedded table is not proof that the YAML is correct or that the final template marker is approved. It is a separate prototype implementation. Codex must not simply copy its table into YAML without comparing it to the vault's approved point/stage registry and resolving the documented region ambiguities.
+
+Recommended workflow:
+- make the new [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Objective Interaction Point and Stage Registry]] the reviewed point/stage source;
+- generate YAML objectivePoints and Studio prototype marker attributes from that data;
+- project the same field into Luau MapManifestCatalog;
+- compile and validate exact set/value equality across all four representations;
+- do not hand-maintain a second `objectiveRegions` map in the generator once generated point metadata is available.
+
