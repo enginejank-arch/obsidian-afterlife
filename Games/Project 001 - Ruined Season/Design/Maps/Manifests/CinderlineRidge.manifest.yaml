@@ -121,6 +121,57 @@ resourceNodeIds:
   - CR_NODE_MEDICAL_01
   - CR_NODE_FUEL_01
   - CR_NODE_ELECTRICAL_01
+resourceNodeDefinitions:
+  nodes:
+    - nodeId: CR_NODE_WOOD_01
+      itemId: MAT_WOOD
+      regionId: CR_CAMPGROUND_SHELTER
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: CR_NODE_SCRAP_01
+      itemId: MAT_SCRAP
+      regionId: CR_RANGER_STATION
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: CR_NODE_METAL_01
+      itemId: MAT_METAL
+      regionId: CR_QUARRY
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: CR_NODE_CLOTH_01
+      itemId: MAT_CLOTH
+      regionId: CR_RANGER_STATION
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: CR_NODE_FOOD_01
+      itemId: SUPPLY_FOOD
+      regionId: CR_CAMPGROUND_SHELTER
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: CR_NODE_MEDICAL_01
+      itemId: SUPPLY_MEDICAL
+      regionId: CR_RANGER_STATION
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: CR_NODE_FUEL_01
+      itemId: MAT_FUEL
+      regionId: CR_RANGER_STATION
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: CR_NODE_ELECTRICAL_01
+      itemId: MAT_ELECTRICAL
+      regionId: CR_WATER_TANK_CREEK
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+
 resources:
   - resourceId: CR_RANGER_SUPPLY_CACHE
     regionId: CR_RANGER_STATION
