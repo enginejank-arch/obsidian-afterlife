@@ -69,7 +69,7 @@ The canonical source has two substantial, overlapping draft stacks. Treat them a
 - Adds PartyService solo/party group snapshots, queue/lock/release APIs, MatchmakingQueueRepository Q_GLOBAL durable ledger, worker lease/fencing, two-phase reservation and per-group dispatch-outbox primitives, plus MatchmakingPolicy.
 - Adds MapCatalog/five-map identity, role mapping, map voting/loader and store source integration.
 - Does not yet compose/start MatchmakingQueueService, allocator or MessagingService worker in WaitingRoomBootstrap.
-- Draft PR #119 adds the durable Q_GLOBAL FormingMatch index, atomic whole-group append, revision fencing and FormingMatch reservation transition. The queue worker still must invoke the allocator and policy against those primitives.
+- Draft PR #119 adds the durable Q_GLOBAL FormingMatch index, atomic whole-group append, revision fencing and reservation transition. PR #123 adds cancellation, cohort-age recomputation, all-lock readiness and the allocator module. The queue worker still must invoke the allocator and policy per MapId.
 - Its MatchBackend, MatchRecordRepository, MatchCoordinator and MatchArrivalService remain on the V1 single-lobby transfer path; CompositeMatchTransfer V2 is not integrated.
 
 ### Shared-file conflict
@@ -80,12 +80,12 @@ PR #93 and #102 both edit LobbyPolicy, LobbyService, MatchBackend, MultiplayerCo
 
 1. PartyService produces trusted solo/2–3-member group snapshots with exact revisions and MapId.
 2. MatchmakingQueueRepository persists Q_GLOBAL queue, reservation, outbox and fencing state.
-3. PR #119 implements the durable FormingMatch index and atomic whole-group append; the queue worker must use it to commit allocator ExistingMatchAssignments.
-4. MatchmakingAllocator performs cross-match allocation, filling compatible existing Forming matches first and packing whole groups.
+3. PR #119/#123 implement durable FormingMatch create/append/remove/reservation/readiness primitives; the queue worker must use them to commit allocator ExistingMatchAssignments.
+4. PR #123 adds MatchmakingAllocator; the worker must invoke it separately for each MapId, filling compatible existing Forming matches first and packing whole groups.
 5. MatchmakingPolicy validates one exact MapId roster, 2–12 total, preferred 12, approximately 30-second fill and valid underfilled expiry.
 6. MatchmakingQueueService still must own polling/wakeup, source-server group-lock requests/acknowledgements, atomic commit/abort, per-group dispatch outbox, LaunchUnknown and restart recovery.
 7. PR #121 adapts MatchBackend + MatchRecordRepository to the sole V2 composite transfer writer, with M_<MatchId> additive to V1 L_<LobbyId>; it validates a PartyService group lock, not a lobby-wide Transferring state.
 8. Each source server dispatches only its own locked group; it must not transition or complete the whole social lobby. MatchArrivalService validates exact durable composite membership.
 9. MatchPlaceBootstrap still must start the gameplay runtime only after the full committed roster, profiles and exact map/controller/objective readiness are ready.
 
-Draft PR #118 records the v2 contracts; PR #119 implements the FormingMatch repository primitives and PR #121 implements group-scoped composite transfer. These remain unmerged and unexecuted in Studio. MessagingService is wake-up only; durable queue/outbox and transfer records remain authoritative.
+Draft PR #118 records the v2 contracts; PR #119/#123 implement FormingMatch repository primitives and PR #121 implements group-scoped composite transfer. These remain unmerged and unexecuted in Studio. MessagingService is wake-up only; durable queue/outbox and transfer records remain authoritative.
