@@ -340,3 +340,105 @@ The Obsidian Source Code snapshot has not been promoted to this branch. The exis
 ## Combined branch verification snapshot — 28 December 2026
 
 The implementation stack is PR #15 (party queue admission) → PR #17 (MatchPlace readiness) → PR #18 (durable result aggregate). All are open draft PRs and GitHub currently reports them clean/mergeable; none is merged to `main`. The stack registers 55 cases across six server test scripts, including 39 newly authored cases across the three increments. The new cases are not executed. The 23 previously reported passing tests remain deterministic service-double contract/source checks only, not live Roblox evidence.
+
+
+## Durable result/reward/return integration source update — 28 December 2026
+
+The project implementation repository `enginejank-arch/Afterlife` now has branch `codex/rs-results-reward-integration`, commit `222ffc08d7b62d95f4261060444c96dad5b7388a`, with draft stacked PR [#19](https://github.com/enginejank-arch/Afterlife/pull/19) based on PR #18.
+
+Source additions/changes:
+- `MatchResultsService.lua`: injected candidate builder, validator, RewardPolicy and operation identity; immutable Result + RewardPlan finalization and uncertain-write verification through MatchResultsRepository.
+- `MatchService.lua`: requires MatchResultsService and ReturnToHubCoordinator; enters Results only after durable Result + complete RewardPlan; enters Returning only after durable per-player return obligations; cleanup waits for verified completion of every participant's return. Result retry scheduling is injected; conflicting/invalid finalization is not blindly retried.
+- `RewardService.lua`: delivers only persisted GrantDeliveryLedger envelopes, claims before profile application, marks Applied after profile confirmation, and uses an injected retry scheduler.
+- `PlayerDataService.lua`: adds lease-bound `ApplyDurableRewardGrant(player, envelope)`, persisting GrantId + payload fingerprint with the profile delta.
+- `ReturnToHubCoordinator.lua`: per-player ReturnLedger orchestration, injected destination policy and transfer backend, attempt reconciliation and verified-arrival handoff. It never calls TeleportService directly.
+
+Fourteen deterministic service-double cases are authored/registered, not executed. The 23 previously reported passing tests remain deterministic contract/source checks only, not live Roblox multiplayer evidence. No live DataStore, Studio, TeleportService, MessagingService or multiplayer verification is claimed.
+
+**Not complete / explicit gates:** MatchPlaceBootstrap does not yet construct or wire these services. ResultBuilder, ResultValidator, RewardPolicy, result/operation versioning and retry scheduler remain required injected dependencies. StoreProvider, exact DataStore name/scope/key/schema, claim lease and ReturnFailurePolicy remain unresolved. ReturnTransferBackend and ReturnArrivalService are not implemented. Destination policy, original-lobby/private-party continuity, fallback, retry/grace and retention decisions remain owner gates. The five maps remain not runtime-ready and MatchPlace must remain fail-closed.
+
+The project-repository implementation branch is not merged to `main`. The Obsidian Source Code snapshot has not been synchronized to this branch. The earlier conflict between vault-canonical-code wording and the semantic authority register remains unresolved; this addendum records the committed implementation facts without claiming source-snapshot synchronization.
+
+
+## Follow-on return-arrival and retry hardening — 28 December 2026
+
+The same draft PR #19 branch now advances to `enginejank-arch/Afterlife/codex/rs-results-reward-integration`, commit `23954c45179ba1c06a61154fe74ec060ca1e8b95`. GitHub reports PR #19 open, draft and mergeable; it is stacked on PR #18 and is not merged.
+
+The increment now also includes LobbyPlace-side ReturnArrivalService. It validates MatchPlace source PlaceId/GameId, MatchId/ResultId/ReturnId/UserId/ReturnAttemptId, destination policy version and approved destination; it requires an injected idempotent continuity restoration policy before writing the verified arrival to MatchResultsRepository. Continuity and arrival-write retries use an injected scheduler. MatchService waits for the coordinator's ReturnReady signal before entering Returning when return-obligation creation is uncertain. Result-finalization retries are also injected; deterministic Invalid/Conflict outcomes are blocked rather than blindly retried.
+
+The branch now registers 75 deterministic service-double cases across nine server test scripts. Twenty new cases are authored in this result/reward/return increment; none has been executed. The 23 previously reported passing deterministic tests remain contract/source checks only, not live Roblox multiplayer evidence. The repository has no GitHub Actions workflow in this branch, and no Luau analyzer, Studio, live DataStore, TeleportService, MessagingService or multiplayer verification is claimed.
+
+Remaining gates are unchanged: neither place bootstrap constructs the full runtime; ReturnTransferBackend and complete cross-place wiring are absent; ResultBuilder/Validator/RewardPolicy and storage/retry configuration remain injected; private-party continuity, fallback, retry/grace and retention remain owner decisions; five maps remain not runtime-ready. The MatchPlace readiness gate must remain closed.
+
+
+## Follow-on return-arrival and retry hardening — 28 December 2026
+
+The same draft PR #19 branch now advances to `enginejank-arch/Afterlife/codex/rs-results-reward-integration`, commit `23954c45179ba1c06a61154fe74ec060ca1e8b95`. GitHub reports PR #19 open, draft and mergeable; it is stacked on PR #18 and is not merged.
+
+The increment now also includes LobbyPlace-side ReturnArrivalService. It validates MatchPlace source PlaceId/GameId, MatchId/ResultId/ReturnId/UserId/ReturnAttemptId, destination policy version and approved destination; it requires an injected idempotent continuity restoration policy before writing verified arrival to MatchResultsRepository. Continuity and arrival-write retries use an injected scheduler. MatchService waits for the coordinator's ReturnReady signal before entering Returning when return-obligation creation is uncertain. Result-finalization retries are also injected; deterministic Invalid/Conflict outcomes are blocked rather than blindly retried.
+
+The branch now registers 75 deterministic service-double cases across nine server test scripts. Twenty new cases are authored in this result/reward/return increment; none has been executed. The 23 previously reported passing deterministic tests remain contract/source checks only, not live Roblox multiplayer evidence. The repository has no GitHub Actions workflow in this branch, and no Luau analyzer, Studio, live DataStore, TeleportService, MessagingService or multiplayer verification is claimed.
+
+Remaining gates are unchanged: neither place bootstrap constructs the full runtime; ReturnTransferBackend and complete cross-place wiring are absent; ResultBuilder/Validator/RewardPolicy and storage/retry configuration remain injected; private-party continuity, fallback, retry/grace and retention remain owner decisions; five maps remain not runtime-ready. The MatchPlace readiness gate must remain closed.
+
+
+## Follow-on per-player return hardening — 28 December 2026
+
+Project source branch `enginejank-arch/Afterlife/codex/rs-results-reward-integration` advanced to commit `ef1883f2265443d22afb595bcec3e4907a566c11`; draft stacked PR [#19](https://github.com/enginejank-arch/Afterlife/pull/19) is open and GitHub reports it clean/mergeable against PR #18.
+
+ReturnToHubCoordinator now requires a deterministic, versioned destination policy, independently tracks retryable participants, and does not let one blocked destination suppress another participant's progress. Uncertain failure writes are reconciled before retry. ReturnArrivalService requires an idempotent continuity-restoration policy and an injected retry scheduler; pending continuity and arrival-ledger writes are retried without marking return complete prematurely. MatchService waits for durable return obligations and all verified arrivals before cleanup.
+
+The branch now registers 76 deterministic service-double cases across nine server test scripts; 21 cases were added in this tranche. None of these new cases has been executed. The 23 previously reported passing tests remain deterministic contract/source checks only, not live Roblox multiplayer evidence. No Luau analyzer, Roblox Studio, live DataStore, TeleportService, MessagingService or multiplayer validation is claimed.
+
+No bootstrap wiring, ReturnTransferBackend, complete cross-place event path, ResultBuilder/Validator/RewardPolicy, storage provider or map readiness has been added. Owner decisions for destination continuity/fallback/retry/grace/retention remain gates; all five maps remain not runtime-ready. Do not merge or treat MatchPlace as production-ready on this evidence alone.
+
+
+## Follow-on readiness gate hardening — 28 December 2026
+
+Project source branch `enginejank-arch/Afterlife/codex/rs-results-reward-integration` advanced to commit `c6c3fcfe6c902cc68ae4fc4c8e6e99a8c07c9ebd`; draft stacked PR [#19](https://github.com/enginejank-arch/Afterlife/pull/19) remains open against PR #18.
+
+MatchPlaceReadinessGate now explicitly requires ResultBuilder, ResultValidator, ResultRetryScheduler, RewardRetryScheduler, ReturnDestinationPolicy, ReturnContinuityPolicy and ReturnRetryScheduler in addition to the existing result/reward/return repository and transport modules. This makes unresolved policy/config dependencies visible as exact startup blockers rather than allowing partial composition to pass.
+
+The current branch registers 77 deterministic service-double cases across nine test scripts. Twenty-two cases are newly authored in the result/reward/return/readiness increment; they are not executed. The 23 previously reported passing tests remain deterministic service-double contract/source evidence only, not live Roblox multiplayer evidence.
+
+The MatchPlace and WaitingRoom bootstraps still do not construct the complete cross-place result/reward/return runtime. ReturnTransferBackend, result builder/validator/policy, store provider and retry/policy implementations remain absent. All five maps remain not runtime-ready. Keep MatchPlace fail-closed; do not represent this branch as production-ready.
+
+
+## Source/test fixture reconciliation — 28 December 2026
+
+Project source branch `enginejank-arch/Afterlife/codex/rs-results-reward-integration` now verifies at commit `be5e4ccbd9eeabc8089ae8346e67793c44cd9aac`; draft PR #19 head tracks this commit. The destination arrival test double now explicitly satisfies the service's idempotent continuity-policy requirement. The return coordinator test double explicitly declares its destination policy deterministic, matching the fail-closed constructor contract.
+
+The branch still registers 77 deterministic service-double cases across nine scripts. Twenty-two cases in this tranche are authored/registered but not executed. No runtime or live Roblox verification is implied.
+
+
+## Party-aware requeue source increment — 28 December 2026
+
+Project source branch `enginejank-arch/Afterlife/codex/rs-results-reward-integration` now includes `RequeueCoordinator.lua` and an optional WaitingRoomServer `RequeueMatch` action. Current source head at this increment: `6185f5aac60101ca967b03d31b2ab85498b5ded3`; draft stacked PR [#19](https://github.com/enginejank-arch/Afterlife/pull/19).
+
+The coordinator accepts an explicit post-return requeue request only when the caller belongs to the immutable result, every current party member is also in that result and has a Completed ReturnLedger entry, the caller is the current party leader, and an injected deterministic PartyContinuityPolicy validates the original party identity. It delegates the actual durable ticket to QueueAdmissionService/PartyService; duplicate requests replay the same queue ticket. It does not create invites, merge parties, split parties, automatically requeue, or choose a fallback destination.
+
+The WaitingRoomServer action is optional and uses the existing QueueGroup rate-limit policy. WaitingRoomBootstrap does not yet construct/inject RequeueCoordinator, so the action currently fails closed with RequeueUnavailable. There is no production client requeue control. The new RequeueCoordinator test suite has eight deterministic service-double cases, authored/registered but not executed.
+
+The source branch now registers 85 deterministic cases across ten server test scripts. Thirty cases are newly authored in the result/reward/return/requeue/readiness tranche and remain unexecuted. The 23 previously reported passing tests remain deterministic service-double contract/source evidence only, not live Roblox multiplayer evidence.
+
+PartyContinuityPolicy, MatchResultsRepository StoreProvider/schema/key/lease, ReturnTransferBackend, ReturnArrivalService bootstrap wiring, ResultBuilder/Validator/RewardPolicy, destination/fallback/retry/grace/retention and map runtime readiness remain explicit gates. All five maps remain not runtime-ready. No live Roblox or cross-server party continuity verification is claimed.
+
+
+## Requeue action source checkpoint — 28 December 2026
+
+The current project source branch head is `697c0fadc99aaa58eaadc7aa050e5cb7668d76f3` on `codex/rs-results-reward-integration`; draft stacked PR #19 is open, clean/mergeable against PR #18. WaitingRoomServer now exposes the optional RequeueMatch request with MatchId/ResultId validation and reuses the existing QueueGroup rate-limit policy. Safe validation reasons are preserved for client responses.
+
+The requeue coordinator and eight deterministic service-double cases are committed and registered, but WaitingRoomBootstrap does not inject the coordinator. RequeueMatch therefore remains fail-closed as RequeueUnavailable until the MatchResultsRepository store provider and deterministic PartyContinuityPolicy are supplied. There is no client requeue control. The durable queue ticket remains owned by the existing queue admission repository; no separate requeue ledger is invented.
+
+Current source branch: 85 registered deterministic service-double cases across ten server test scripts. Thirty newly authored cases in the result/reward/return/requeue/readiness increment remain unexecuted. The 23 previously reported passing tests remain contract/source evidence only, not live Roblox multiplayer evidence.
+
+
+## Return transport contract implementation checkpoint — 28 December 2026
+
+Project source branch `enginejank-arch/Afterlife/codex/rs-results-reward-integration` now includes ReturnTransferBackend following the existing vault contract API (`Start`, `LaunchReturn`, `GetAttemptStatus`, `OnTeleportInitFailed`, `Destroy`). Current source commit: `bbc1c5c53691f61a0623a994919118ac8c2f4275`; draft stacked PR #19 remains open on top of PR #18.
+
+The adapter validates destination PlaceId against an explicit Config allowlist, requires injected TeleportOptions construction and failure classification, includes only non-secret attempt correlation in TeleportData, and correlates TeleportInitFailed to the exact options/attempt. It does not mutate ReturnLedger or access DataStore. ReturnToHubCoordinator records classified failures through MatchResultsRepository. Unknown or process-restart-missing attempt state remains unresolved and is not relaunched blindly.
+
+Seven ReturnTransferBackend deterministic service-double cases are authored/registered but not executed. The current source branch registers 93 cases across eleven server test scripts. The 23 previously reported passing tests remain deterministic contract/source evidence only, not live Roblox multiplayer evidence.
+
+The adapter is not wired into MatchPlaceBootstrap; its approved Config, TeleportOptions factory, failure classifier, ReturnFailurePolicy, StoreProvider, destination policy and retry/grace decisions remain gates. ReturnArrivalService is not wired into WaitingRoomBootstrap. No live TeleportService or cross-place return validation is claimed.
