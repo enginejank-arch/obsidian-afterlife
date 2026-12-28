@@ -36,8 +36,13 @@
 | RS-SURV-008 | Forest Ranger Remnant | REVISE |
 | RS-SURV-009 | Valley Relay Technician | REVISE |
 | RS-SURV-010 | Ridge Firewatch Coat | REVISE |
+| RS-SURV-011 | Floodline Wader Set | REVISE |
+| RS-SURV-012 | Salvage Depot Coveralls | REVISE |
+| RS-SURV-013 | Dispatch Officer's Coat | REVISE |
+| RS-SURV-014 | Cold Front Insulation | REVISE |
+| RS-SURV-015 | Last Watch Outfit | REVISE |
 
-**Interpretation:** These ten concepts are not rejected. The owner wants their designs reworked before deciding whether to keep them in the final assortment. Revised visual directions and names must be presented for another decision.
+**Interpretation:** These fifteen concepts are not rejected. The owner wants their designs reworked before deciding whether to keep them in the final assortment. Revised visual directions and names must be presented for another decision.
 
 ## Original 15 candidates
 
@@ -53,11 +58,11 @@
 | RS-SURV-008 | Forest Ranger Remnant | Weathered outdoor layers with subdued forest-green fabric. | REVISE |
 | RS-SURV-009 | Valley Relay Technician | Utility jacket and radio-technician visual language; no communication advantage. | REVISE |
 | RS-SURV-010 | Ridge Firewatch Coat | Soot-marked field coat with restrained ember-orange details. | REVISE |
-| RS-SURV-011 | Floodline Wader Set | Rolled waterproof layers and visual waterline wear; no movement benefit. | UNDECIDED |
-| RS-SURV-012 | Salvage Depot Coveralls | Patched mechanic coveralls with tool-loop detailing. | UNDECIDED |
-| RS-SURV-013 | Dispatch Officer's Coat | Long practical coat with archive tags and subdued dispatch markings. | UNDECIDED |
-| RS-SURV-014 | Cold Front Insulation | Layered cold-weather clothing with storm-grey fabric. | UNDECIDED |
-| RS-SURV-015 | Last Watch Outfit | Minimal dark survival clothing with a distinctive repaired shoulder panel. | UNDECIDED |
+| RS-SURV-011 | Floodline Wader Set | Rolled waterproof layers and visual waterline wear; no movement benefit. | REVISE |
+| RS-SURV-012 | Salvage Depot Coveralls | Patched mechanic coveralls with tool-loop detailing. | REVISE |
+| RS-SURV-013 | Dispatch Officer's Coat | Long practical coat with archive tags and subdued dispatch markings. | REVISE |
+| RS-SURV-014 | Cold Front Insulation | Layered cold-weather clothing with storm-grey fabric. | REVISE |
+| RS-SURV-015 | Last Watch Outfit | Minimal dark survival clothing with a distinctive repaired shoulder panel. | REVISE |
 
 ## 15 additional candidates
 
@@ -81,8 +86,8 @@
 
 ## Current review progress
 
-- RS-SURV-001–010: REVISE (10)
-- RS-SURV-011–030: UNDECIDED (20)
+- RS-SURV-001–015: REVISE (15)
+- RS-SURV-016–030: UNDECIDED (15)
 - No Survivor outfit is approved for sale.
 
 ## Production gates before any item can become a SKU
