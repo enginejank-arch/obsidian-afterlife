@@ -249,3 +249,10 @@ The current game YAML uses `pointId` and `interactionId` nearly interchangeably;
 - server progress/commit/cancel/idempotency rules.
 
 Add field-level validator tests for all `pointId → ObjectiveId → RegionId` mappings. The current YAML is wrong for all Rookery/Ashglass/Cinderline point entries and must not be projected into runtime as-is. Use the audit's corrected intended targets and record unresolved sublocation decisions before generation.
+
+
+## 13. Objective point and stage registry — new contract dependency
+
+[[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Objective Interaction Point and Stage Registry]] is the proposed physical marker/stage crosswalk. It distinguishes InteractionPointId, InteractionId, ObjectiveId, RegionId, TargetMarkerId and ordered StageId. A station may host several discrete actions. This is required before any YAML objectivePoints or prompt tree is projected into runtime.
+
+Current YAML point mapping defects are recorded in [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]]. The code YAML rows for Rookery/Ashglass/Cinderline cannot be consumed as-is.
