@@ -271,3 +271,26 @@ Every PR #21 manifest expresses `requiredPlayers: TBD_POSITIVE_INTEGER` for obje
 ### 10.3 Latest-source correction
 
 The current source snapshots are PR #21 head `92efc7b42a6d92a02b9b9416400ab1e131758505` and the vault-canonical YAML blobs fetched on 27 December. The Ashglass status above supersedes earlier pass notes that said PR #21 YAML itself retained the AF_LOCATE_CONTROL_STATION prerequisite. The current PR #21 row is empty; the vault canonical row still carries the prerequisite. This is a cross-authority design change that requires an owner decision, not a self-inconsistent PR #21 generated dependency.
+
+
+## 11. Extraction marker region is derived from ordered-array position
+
+The current PR #21 `BuildFiveMapGreyboxes.lua` assigns every extraction point to:
+
+`centers[map.regions[#map.regions][1]]`
+
+It does not read the map manifest's `extraction.regionId`. This makes the ordered region array an accidental gameplay selector. The current PR #21 `ValidateFiveMapGreyboxes.lua` only counts that exactly one extraction BasePart exists; it does not compare its marker ID or actual RegionId to the map manifest.
+
+Direct comparison of the five PR #21 YAML extraction regions with the builder's last-region placement:
+
+| Map | Manifest extraction RegionId | Builder placement region | Result |
+|---|---|---|---|
+| HollowForest | HF_EXTRACTION_CORRIDOR | HF_EXTRACTION_CORRIDOR | Matches by coincidence |
+| ForgottenValley | FV_MOUNTAIN_EVAC_ROUTE | FV_UNDERGROUND_SHELTER | Wrong |
+| RookeryFairgrounds | RF_PERIMETER_GATE | RF_PERIMETER_GATE | Matches by coincidence |
+| AshglassFoundry | AF_BREAK_ROOM_SHELTER | AF_BREAK_ROOM_SHELTER | Internally matches PR #21, but conflicts with canonical map dossier |
+| CinderlineRidge | CR_EVAC_STAGING | CR_EVAC_STAGING | Matches by coincidence |
+
+The Ashglass dossier assigns AF_SHIPPING_BAY as the exit route and extraction approach; AF_BREAK_ROOM_SHELTER is a regroup/shelter region outside mandatory lanes. The vault-canonical Ashglass manifest also declares AF_SHIPPING_BAY for extraction. Therefore the current PR #21 Ashglass manifest and generator agree with each other but disagree with the canonical map design.
+
+**Required correction:** add a canonical `ExtractionRegionId` to the typed manifest, validate it against approved extraction-route semantics, and place the generated marker using that exact ID. Add negative tests that change the marker region to another valid map region and assert rejection. Do not use the last region in a list as semantic meaning. The extraction marker identity and readiness objective remain separate from each player's individual escape outcome.
