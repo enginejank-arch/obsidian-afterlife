@@ -707,7 +707,7 @@ The source report was updated in commit `3ecdc05acc46c9bda199abe7eefc780d3b2dc5a
 The previous greybox generator placed multiple objective prompts at their region center. In some regions, objectives and extraction therefore shared identical coordinates. Fixed resource marker offsets could also approach the eleven-player Survivor spawn ring.
 
 The updated generator now:
-- allocates all eleven Survivor spawn positions and each map's ThreatSpawn or EnvironmentController anchor using a deterministic 24-candidate perimeter search;
+- allocates all eleven Survivor spawn positions and each map's ThreatSpawn or EnvironmentController anchor using a deterministic 72-candidate perimeter search;
 - rejects candidate locations whose 8×6×8-stud placement volume overlaps collidable greybox geometry;
 - enforces at least 10 studs between semantic markers within a region;
 - sorts objective points by canonical marker ID before allocation, followed by extraction, resource and shelter markers;
@@ -729,3 +729,8 @@ References:
 - https://create.roblox.com/docs/reference/engine/classes/WorldRoot
 
 All five maps remain prototype-only and `RuntimeReady=false`; Studio execution and human playtesting remain outstanding.
+
+
+## Implementation wave 10 — denser spawn/marker candidate perimeter
+
+The deterministic perimeter search was increased from 24 samples to 72 evenly spaced samples while keeping the same 32×28-stud ellipse, 8×6×8-stud bounds query and 10-stud minimum center separation. This provides more alternate clear slots for the eleven Survivor spawn points and later semantic markers when landmark or route bounding boxes block sections of the perimeter. Candidate density does not guarantee usable player spawns; Studio execution and avatar review are still mandatory.
