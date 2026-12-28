@@ -228,3 +228,22 @@ The runtime branch's MatchPlace bootstrap now constructs and starts the gameplay
 The greybox branch includes authored generator/validator scripts and a MapLoader readiness regression test. The test source existing in GitHub does not establish that the generator, validator, or test has executed in Roblox Studio. Metadata graph validation does not prove physical route traversability.
 
 **Updated integration priority:** reconcile branches first, then verify constructor/dependency order and reverse cleanup; only then complete map catalog/compiler/template integration and the 1v1 vertical slice. Preserve all TBD and RuntimeReady=false gates until real authored content, version approval and runtime evidence exist.
+
+
+## Manifest-to-runtime conformance audit — 27 December 2026
+
+See [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]] for the field-level cross-check.
+
+New P0 blockers:
+- Template folder name is inconsistent: the greybox-authoring MapLoader default and two YAML manifests say `RuinedSeasonMaps`, while the authoring contract/generator handoff say `AfterlifeMaps`; the other runtime branch has its own default. Select one canonical name.
+- Generated ObjectivePoints omit `ProgressAmount` and `InteractionCooldownSeconds` required by ObjectiveInteractionAdapter.
+- Generated ExtractionPoints use `ExtractionId` and omit `InteractionCooldownSeconds`; EscapeCoordinator requires `ExtractionMarkerId` and cooldown.
+- ObjectiveDefinitions omit RequiredProgress by design; ObjectiveService requires a finite positive value.
+- Generated ability definitions omit effect mapping, cooldown, warning/active duration, allowed phases and allowed regions required by controller services.
+- MapManifestCatalog's default `ObjectiveType="RequiredObjective"` is not accepted by ObjectiveService's enum.
+- Current objective adapter does not enforce/consume the YAML itemRequirements or fallbackPaths.
+- RF_RESTORE_PUBLIC_LIGHTS and AF_RESTORE_SAFETY_LIGHTS dependencies differ between canonical YAML and generator/validator tables.
+- AbilityId-to-EffectDefinitionId and Warden intel ID aliases are not fully mapped.
+- The YAML, MapManifestCatalog, generator and validator are parallel manually maintained content lists; validator expectations must be compiled from the canonical manifest.
+
+All of these are implementation/authoring blockers, not approval to invent values. Every map remains `RuntimeReady=false`; keep all TBDs blocked until approved manifest compilation and runtime evidence exist.
