@@ -362,3 +362,17 @@ New acceptance requirements:
 - Unknown persistence outcomes display RecoveryPending, never false failure or success. UI refreshes only from durable reconciled snapshots.
 - Keep profile mutations serialized; MemoryStore is ephemeral coordination only, never inventory/receipt/transfer authority.
 - Add R11–R16 from the research report to the Codex acceptance checklist.
+
+
+## Client protocol, rendering and observability addendum — 27 December 2026
+
+Read [[Research/2026-12-27 Ruined Season Client Protocol Rendering Streaming and Observability Research]] with the UI reliability and Studio automation reports.
+
+New requirements:
+- Do not block input/render callbacks on yielding RemoteFunction calls. Preserve legacy LobbyRequest until a reviewed migration; future async requests require stable RequestId and payload fingerprint.
+- Timeout/transport loss is OutcomeUnknown, not rejection or rollback.
+- Routine snapshot/status updates must patch a stable UI hierarchy; do not rebuild full screen subtrees or lose focus, scroll position and text entry.
+- Public lobby list and map catalog require independent server-authored CollectionRevision/CatalogVersion.
+- Map/objective/hazard markers resolve through stable IDs and tolerate Workspace stream-out/in.
+- Client replication audit must exclude hidden Threat state, server logic, secrets and private transaction/profile data.
+- Add R17–R21 to the Codex acceptance checklist; production Observability is separate from Studio test evidence.
