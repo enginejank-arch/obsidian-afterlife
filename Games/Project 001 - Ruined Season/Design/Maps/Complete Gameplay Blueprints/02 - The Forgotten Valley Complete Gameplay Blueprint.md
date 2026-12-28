@@ -159,3 +159,8 @@ Build the command-only Controller context before hazard UI; create the region/fl
 **Stop conditions:** missing environment-controller API, no authoritative route-state owner, inability to preserve one full evacuation path, uncertain flood collision semantics, missing version pinning or no Studio evidence. Report, do not improvise.
 
 **Related authority:** [[Games/Project 001 - Ruined Season/Design/Maps/02 - Forgotten Valley Map Specification]] · [[Art/Threat Bibles/Tempest — Environmental Threat and Art Bible]] · [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]
+
+
+## Shared asset production inventory
+
+See [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]] for the full environment modular kit, landmark, objective prop, world-state variant, audio, VFX, HUD icon, LOD/streaming and provenance checklist for this map.
