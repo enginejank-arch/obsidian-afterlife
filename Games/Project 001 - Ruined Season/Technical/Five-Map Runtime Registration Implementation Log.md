@@ -623,3 +623,17 @@ No actual model binaries exist yet. A 3D asset-generation integration will be ne
 - Source validation report: `Design/FiveMapProductionContentValidationReport.md` at source commit `745a10a5b5c25bc6b0e26e041d371201fbe92974`.
 
 Both PRs remain drafts. No inherited PR was merged. No Roblox Studio execution, production map delivery, imported binary asset, solo pass, full-roster pass, or human multiplayer evidence is claimed.
+
+
+### Extraction-region and Threat-start identity audit
+
+A placement audit found that the inherited generator placed all extraction markers in the last listed region. That did not match the YAML extraction region on Forgotten Valley, Rookery Fairgrounds and Cinderline Ridge. The generator now uses an explicit per-map extractionRegion copied from each YAML extraction block and binds the extraction marker to the correct required final objective. The Studio validator checks exact extraction ID, objective ID, region ID, canonical Threat start/controller-anchor ID, ThreatId and SurvivalPillar.
+
+Source commits:
+- `77880fe32623db45c9b483c04ac6c6dbfc7bb7ce` — initial extraction placement correction.
+- `c0b7d4ae6e3206a64f3b59115251ad82f0768668` — explicit extraction region per map.
+- `8d6dc649a00fa884e2e26a559fcd839f23e6eea3` — Threat/controller and extraction identity validation.
+- `9fc374bd0b3f7b31974c35f539cd45358c80508e` — exact validator extraction-region mapping.
+- `4fa8cdf93366807035443bdd9213950dd2dbf602` — updated source validation report.
+
+Static source comparison passed for all five extraction region/required-objective pairs. No Studio execution or physical route review is claimed. The five maps remain prototype-only and RuntimeReady=false.
