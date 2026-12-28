@@ -713,9 +713,9 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 
 ### F58 — Optional objective dependency is dropped by duplicated generator/validator tables
 **Cause:** Codex treats the generator's embedded objective table as the canonical graph and copies that table into validator expectations.
-**Symptom:** Rookery Public Lights and Ashglass Safety Lights become available without their designed prerequisites even though both YAML manifests declare prerequisites. The validator agrees with the generator and reports no mismatch.
+**Symptom:** Rookery Public Lights can become available without its YAML-declared RF_RESTORE_FAIR_POWER prerequisite. Ashglass is a different cross-authority issue: current PR #21 YAML/generator/validator all use no prerequisite, while the vault-canonical manifest still requires AF_LOCATE_CONTROL_STATION. The validator agrees with the generator and reports no mismatch.
 **Control:** Generate the code projection and validation expectations from the same canonical normalized manifest, then independently compare generated dependency tuples to the source manifest. Optional objectives preserve their dependencies; they simply do not gate extraction.
-**Proof:** Removing either prerequisite from the generated projection causes a semantic conformance failure.
+**Proof:** For Rookery, removing the YAML prerequisite from generated projection must fail conformance. For Ashglass, compilation must report the source-authority discrepancy until the canonical design decision is resolved; after approval, all three artifacts must agree.
 
 ### F59 — Approved solo objective threshold is left as TBD
 **Cause:** Codex treats RequiredPlayers as a balance number and leaves it unresolved alongside RequiredProgress.
@@ -776,3 +776,10 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** Rig proportions, body parts, scale, accessories, movement, hitbox, animation or role silhouette no longer match contracts.  
 **Control:** generate_avatar outputs a rigged/animatable R15 candidate, not an approved project rig. Inspect exact rig hierarchy, scale, proportions, attachments, skinning, animation and collision on the approved gameplay character. Preserve block-proportioned art direction and server authority.  
 **Proof:** Owner-approved rig comparison, asset/rig compatibility matrix and Studio replication/appearance evidence before integration.
+
+
+### F60 — A design dependency is silently removed during manifest-branch migration
+**Cause:** Codex treats a newer PR manifest as automatically superseding the vault-canonical specification without recording an approved design change.
+**Symptom:** Ashglass Safety Lights loses its AF_LOCATE_CONTROL_STATION prerequisite because PR #21 changed the optional dependency to empty, while the vault canonical manifest still retains the edge. A local generator/validator pair passes because both copy the newer value.
+**Control:** Compare every design revision against the vault-canonical dossier/manifests and record the owner-approved migration/change decision. Optional dependencies are still gameplay semantics. Do not infer that a PR branch's change is approved because its generator and validator agree.
+**Proof:** A cross-authority change log identifies the prior and new dependency, approved rationale and migrated source hashes before the compiler accepts the new graph.
