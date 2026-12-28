@@ -339,3 +339,11 @@ Treat streaming as a place-level Studio configuration plus a per-model authoring
 - Test Tempest/Wildfire movement, knockback/flow, pursuit, escape corridors and high-ground routes at the boundary of streamed regions. No movement/ability is allowed to create an unfair state where a player must interact with unstreamed critical geometry.
 
 Source and test matrix: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §17.
+
+
+## Effect asset and wildfire-region implementation tasks
+
+- Add a versioned `EffectAssetContract` keyed by EffectDefinitionId. It must declare exact required child instances/classes/counts/attributes in each target HazardZone, shared warning assets, anchoring/server ownership, cleanup and asset provenance.
+- Expand the five map manifests beyond descriptive ability telegraph/counterplay text to include approved effect/action mapping, allowed regions/phases, warning/active/cooldown and cleanup semantics.
+- Require template validation to inspect effect descendants and child classes before RuntimeReady; MapHazardService currently discovers some missing effect assets only when the player invokes an ability.
+- Add a separate Cinderline Ridge `WildfireRegionSet` with FuelLoad, SpreadDelaySeconds and ConnectedRegions on every HazardZones region. Current MatchService calls WildfireSpreadService.Initialize for Cinderline, and that service rejects region data without these fields. Fire propagation is not the same graph as player travel Routes.
