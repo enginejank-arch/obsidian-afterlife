@@ -279,3 +279,43 @@ Before any asset is promoted to approved production or integrated runtime state,
 - [ ] Authorized Studio/mobile verification.
 
 **No claim of production completion, Roblox upload, runtime integration, Studio verification or release is made.**
+
+
+## 15. Parallel-branch source reconciliation — 2026-12-28
+
+The Agent 03 five-map branch was inspected at commit `ca054e7ed66be531f47ec0c1a49591f4e1f938f5` (branch head at time of inspection). It contains five design-only YAML map manifests, the shared catalog manifest, map authoring contracts, Studio greybox and visual-pass scripts, and source-level map validation assets.
+
+### Newly verified source artifacts
+
+| Artifact | Branch/path | Status |
+|---|---|---|
+| Five map YAML manifests | `Design/Maps/{HollowForest,ForgottenValley,RookeryFairgrounds,AshglassFoundry,CinderlineRidge}.manifest.yaml` | Present; design/runtime contract source, not physical map assets |
+| Greybox generator | `studio/BuildFiveMapGreyboxes.lua` | Present; Studio-only prototype generator |
+| Visual dressing pass | `studio/BuildFiveMapVisualPass.lua` | Present; deterministic, asset-free, prototype-only dressing |
+| Greybox validator | `studio/ValidateFiveMapGreyboxes.lua` | Present; source only, not executed |
+| Five-map validation report | `Design/FiveMapProductionContentValidationReport.md` | Present; explicitly reports no physical production maps and no Studio validation |
+| Runtime content crosswalk | `Design/FiveMapRuntimeContentCrosswalk.md` | Present; resource/shelter/buildable identity discrepancies remain |
+
+The visual pass uses map-specific candidate palettes and creates signs, lamps, trees, pipes, tanks, stalls, mirrors, gauges, boulders and related set dressing. It creates a `VisualPass_PrototypeOnly` folder and marks the map `RuntimeReady=false`. Its parts are non-collidable, non-touchable and non-queryable. These are positive prototype-isolation properties, not proof of production quality.
+
+The visual-pass palette values are implementation candidates only. They must not be treated as approved final color/PBR values; the governing art bible leaves exact numeric values to later review.
+
+### Agent 06 implementation added on a separate branch
+
+A separate branch, `agent06/five-map-visual-safety-2026-12-28`, was created from Agent 03's inspected branch head. It adds:
+
+- `studio/ValidateFiveMapVisualPass.lua` — read-only Studio validator for five-map coverage, prototype flags, no gameplay physics/query, no prompts/click detectors/scripts/sounds, and no gameplay-like marker names in decorative folders. It reports counts but does not impose unapproved performance thresholds.
+- `Design/Agent06VisualPassValidationContract.md` — ownership, enforced invariants and explicit non-claims.
+
+This validator has not been run in Roblox Studio. It does not change the existing greybox or visual pass, create production assets, or promote any map.
+
+### Agent 04 client presentation reconciliation
+
+The Agent 04 branch `codex/agent4-client-experience-completion-2026-12-28` contains a client theme and reusable UI primitives under `prototypes/client/ui`, plus a match client controller/state path and an Agent 04 audit. The theme uses dark navy/charcoal surfaces, muted teal, amber, muted danger red, moonlight-neutral text and a focus color. This aligns broadly with the Art Direction Bible's UI palette.
+
+The theme values are code implementation candidates, not final design tokens approved by Agent 06. Agent 04 owns runtime behavior; Agent 06 owns visual review and should provide a non-breaking token/contrast/readability crosswalk rather than fork or duplicate client screens.
+
+### Corrected implementation statement
+
+Earlier statements that there were no visual-pass scripts must be read as “no verified production map assets or Studio execution.” The Agent 03 branch does contain prototype authoring scripts. No physical production environments in `ServerStorage/AfterlifeMaps` were verified, and the Agent 03 report explicitly says no map is RuntimeReady.
+
