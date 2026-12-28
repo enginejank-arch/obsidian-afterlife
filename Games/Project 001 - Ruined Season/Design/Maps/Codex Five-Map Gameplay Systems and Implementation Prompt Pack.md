@@ -742,3 +742,8 @@ Before declaring any map greybox complete, Codex MUST:
 6. use physical low-end mobile hardware for final performance sign-off, including frame time, memory, load, input/latency and sustained-session thermal effects.
 
 Reference: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
+
+
+## Disaster Controller Command Deck — required implementation authority
+
+Before implementing Tempest or Wildfire, read [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Disaster Controller Command Deck UI and Network Contract]]. It reconciles the PR #21 proposal with the PR #40 DisasterControllerService source branch and specifies the required client snapshot/recovery gap. The Command Deck must be a controller-only context, never a physical Monster spawn.
