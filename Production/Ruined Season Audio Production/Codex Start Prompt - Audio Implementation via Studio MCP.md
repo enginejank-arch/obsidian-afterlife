@@ -63,3 +63,12 @@ Read [[Production/Ruined Season Audio Production/Legacy Audio Prototype Audit an
 - Games/Project 001 - Ruined Season/Source Code/prototypes/audio/ObjectiveAudioDirector.lua
 
 Determine whether they are referenced by active game source. They are legacy Sound-based prototypes with placeholder IDs and known design defects. Do not copy them unchanged or create a second competing director. Specifically test/fix: Threat loop-stop delayed callback race; volume slider multiplicative gain; objective progress milestone keyed globally instead of per ObjectiveId; FIFO eviction of critical cues; client-supplied progress used for completion; per-cue rather than per-source cooldown; early-stop cleanup and source-removal cleanup. Replace generic threat states with actual approved per-Threat contracts only after source reconciliation.
+
+
+## Gameplay event contract — mandatory dependency
+
+Read [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts and Authority Matrix]] before writing event adapters. Bind audio only to authoritative domain outcomes and safe revisioned notifications. Never use raw client intent, UI click, animation marker, local countdown or client purchase prompt completion as proof of success.
+
+Respect RequestId/OperationId deduplication, MatchId/MapVersion/PhaseRevision/DomainRevision, stable ObjectiveId/RegionId/SourceStableId and recipient audience policy. The matrix defines sound behavior for objective commits, Threat telegraphs/impacts, environmental hazard transitions, trade invite/ready/countdown/cancel/commit, gifting, receipt/grant, death item loss, escape and results. If the owning domain service or event is missing, mark the adapter blocked; do not invent a replacement event in UI code.
+
+The matrix requires a data-model distinction between permanent account entitlements and temporary match item instances before any death-loss cue is authored. Confirm approved semantics; never imply a permanent account item was revoked when only a match instance was lost.
