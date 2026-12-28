@@ -7,7 +7,7 @@
 ## Folder map
 - `src/` — runtime-mapped server implementation.
 - `prototypes/` — experimental modules, not runtime-integrated by default.
-- `studio/` — manual Roblox Studio authoring and validation utilities; never runtime-mapped.
+- `studio/` — manual Roblox Studio authoring and validation utilities; never runtime-mapped. See its README and validation contract.
 - `default.project.json` and `match.project.json` — separate LobbyPlace and MatchPlace project mappings, both using Ruined Season identifiers.
 - `prototypes/catalog.json` — prototype lifecycle and provenance catalog.
 - [[Games/Project 001 - Ruined Season/Source Code/README - Imported Source Snapshot]] — original source README, preserved as historical evidence.
