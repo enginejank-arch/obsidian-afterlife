@@ -261,3 +261,18 @@ Before production compile, establish one canonical source and prove full field-l
 Read [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Objective Interaction Point and Stage Registry]]. The registry separates a physical InteractionPointId from its discrete InteractionIds and ordered stages. This prevents client-selected stage progression and supports multiple interactions at one panel/console/gate.
 
 The current game YAML objectivePoints rows for Rookery/Ashglass/Cinderline are wrong; do not treat the prototype generator's separate hard-coded `objectiveRegions` table as authoritative. The vault-approved point/stage registry must generate YAML, Luau projection and prototype marker attributes, with full-field parity tests.
+
+
+## 22. Objective runtime source-of-truth blocker
+
+[[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Runtime Projection and Solo Completion Parity Research Delta]] records a critical code-path gap:
+- MapManifestCompiler validates a Luau graph with RequiredPlayers=1.
+- MapLoader stores that compiled manifest in MapData but also retains ObjectiveDefinitions template folder.
+- ObjectiveService independently reads template ObjectiveDefinitions attributes from GetTemplate(mapId); no full graph parity check or compiled-manifest consumption is present in the inspected source.
+
+Before any runtime-ready gate:
+1. objective service consumes the per-match compiled graph, or MapLoader proves exact template/manifest parity;
+2. RequiredPlayers, RequiredProgress, dependencies, objective types and terminal extraction flags match exactly;
+3. RequiredPlayers=1 is set in canonical YAML and compiler projection;
+4. RequiredProgress=1 stays a placeholder until authored/tested progress rules are approved;
+5. a real 1-Survivor integration test completes all required graphs for all five maps.
