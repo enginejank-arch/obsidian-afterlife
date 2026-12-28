@@ -220,3 +220,10 @@ Checked 2026-12-27:
 - [ ] Owner production acceptance.
 
 This is a research and Codex planning update. It does not claim source implementation, Studio MCP execution, runtime test success, or publishing.
+
+
+## Client protocol and production observability follow-on — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Client Protocol Rendering Streaming and Observability Research]].
+
+The Studio QA matrix now includes network simulation (50–150 ms each direction), stale collection-response races, yielding remote timeout/recovery, stable UI tree/focus preservation, Workspace stream-out/in, replication confidentiality and privacy-safe live-session Observability. These are additional to R11–R16; see R17–R21 in the follow-on report.
