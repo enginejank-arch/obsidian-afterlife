@@ -40,3 +40,5 @@
 
 ## Known composition gap
 MatchPlaceBootstrap currently does not instantiate MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService or RewardService. See [[Development Intelligence/Deep Research - Ruined Season Project Audit]].
+
+- PerformanceDiagnostics.lua — opt-in diagnostics for server hot paths; disabled by default.
