@@ -10,7 +10,7 @@ Read this file first. Keep it concise; detailed authority lives in the linked ca
 4. Current source on this repository's `main`, then current GitHub issues/PRs and verified tests.
 5. Proposals and external research are advisory only.
 
-Before changing a subsystem, read its contract, implementation, tests, owning workstream and active PR stack. If this is a continuation, read [PROJECT_STATUS.md](PROJECT_STATUS.md), [PLANS.md](PLANS.md) and [WORKSTREAMS.md](WORKSTREAMS.md).
+Before changing a subsystem, read its contract, implementation, tests, owning workstream and active PR stack. Load the relevant skill under `.agents/skills/`; use `config-schema-reconciliation` whenever branches or consumers disagree on shared configuration fields. If this is a continuation, read [PROJECT_STATUS.md](PROJECT_STATUS.md), [PLANS.md](PLANS.md) and [WORKSTREAMS.md](WORKSTREAMS.md).
 
 ## Non-negotiable project constraints
 
