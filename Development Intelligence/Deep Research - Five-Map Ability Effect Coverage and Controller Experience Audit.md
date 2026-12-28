@@ -227,3 +227,87 @@ All five maps remain non-runtime-ready.
 A separate read of `EscapeCoordinator.lua` confirms it connects `prompt.Triggered` and validates Survivor role, match phase, extraction readiness, alive character, server distance and line of sight, but does not check `marker.Prompt.Enabled` server-side in the callback. The template contract and validator also need to enforce anchored/server-owned ExtractionPoint BaseParts just as for ObjectivePoints.
 
 Apply the prompt.Enabled check and marker-parent/active-map identity check to **both** ObjectiveInteractionAdapter and EscapeCoordinator. Keep extraction-specific idempotency and per-player escape state separate from objective progress. The existing EscapeCoordinator cooldown is not a substitute for server-side Enabled-state or marker-integrity validation.
+
+
+## 9. Effect handler asset hierarchy — required map content
+
+A deeper read of both effect catalogs confirms that most handlers require specific child instances under their target HazardZone. The current `BuildFiveMapGreyboxes.lua` creates each HazardZone with a RegionVolume only; it does not create the required effect target folders/nodes. The YAML manifests describe threat telegraphs/counterplay but do not yet enumerate this runtime asset hierarchy.
+
+### 9.1 Shared warning assets
+
+Every effect uses a staged warning phase. Both MonsterEffectCatalog.staged and DisasterEffectCatalog.stagedEffect read a descendant named `HazardWarnings` and require at least one eligible ParticleEmitter/BasePart target (MonsterEffects toggles BasePart state; DisasterEffects enables ParticleEmitter). The current helper implementations do not silently skip an empty folder; they raise a missing-node/no-target error.
+
+Per-map HazardZones therefore need approved `HazardWarnings` contents appropriate to the relevant effect handler, not just a RegionVolume.
+
+### 9.2 Active-effect assets
+
+| Map / effect key | Required target under the relevant HazardZone | Runtime requirement |
+|---|---|---|
+| HollowForest — WARDEN_ROOT_SNARE | `RootSnareTraps` | At least one BasePart; handler connects Touched and applies its approved TargetWalkSpeed |
+| HollowForest — WARDEN_POUNCE | No fixed target folder | Requires valid target UserIds and TargetWalkSpeed in the server envelope |
+| HollowForest — WARDEN_SHADOW_STEP | No fixed map target folder | Requires SourceUserId resolving to the living Threat character |
+| RookeryFairgrounds — BELLMAN_FALSE_CALL | `FalseCallSound` | Must be a Sound |
+| RookeryFairgrounds — BELLMAN_RESONANCE_PULSE | `ResonanceNodes` | At least one ParticleEmitter or Sound descendant |
+| AshglassFoundry — BREAKER_BREACH_CHARGE | `BreakableObstacles` | At least one BasePart descendant; handler snapshots/restores collision/transparency |
+| AshglassFoundry — BREAKER_SHATTER_GRIP | `ReinforcedBarriers` | At least one BasePart descendant; handler snapshots/restores collision/transparency |
+| ForgottenValley — TEMPEST_PRESSURE_FRONT | `WindEffects` | At least one ParticleEmitter descendant |
+| ForgottenValley — TEMPEST_FLASH_FLOOD | `FloodSurface` | BasePart with positive numeric FloodRiseStuds and FloodRiseSeconds attributes |
+| ForgottenValley — TEMPEST_GRID_BLACKOUT | `PowerLights` | At least one PointLight, SpotLight or SurfaceLight descendant |
+| ForgottenValley — TEMPEST_STRUCTURAL_SHOCK | `StructuralWarnings` | At least one ParticleEmitter descendant |
+| CinderlineRidge — WILDFIRE_WIND_SHIFT | `WindEffects` | At least one ParticleEmitter descendant |
+| CinderlineRidge — WILDFIRE_SPOT_IGNITION | `FuelNodes` | At least one Fire, Smoke or ParticleEmitter descendant |
+| CinderlineRidge — WILDFIRE_SMOKE_WALL | `SmokeEffects` | At least one ParticleEmitter descendant |
+| CinderlineRidge — WILDFIRE_EMBERFALL | `EmberEffects` | At least one ParticleEmitter descendant |
+
+The warning node requirement applies in addition to the listed active target. Handler implementation must be checked again when effect code changes; this table is the contract observed in the inspected source snapshot.
+
+### 9.3 Current failure path
+
+- MapLoader currently checks that HazardZones exists and contains children; it does not check effect-specific children.
+- MapHazardService.Initialize checks the effect definition shape and region IDs; it does not preflight every handler's required descendant folders.
+- MonsterControllerService/DisasterControllerService validate ability metadata and allowed regions; they do not validate effect-specific target hierarchies.
+- At ability application time, the handler's `findRequired`/target collection throws if a required node is missing or empty. MapHazardService catches the failed Apply call and returns an effect-application failure.
+- The greybox validator currently checks region/hazard folders and RegionVolume structure but not the effect-specific nodes.
+
+**Consequence:** an environment can pass current structural admission/initialization checks while a selected ability fails only when the player activates it.
+
+### 9.4 Required compiler and Studio contract
+
+The versioned AbilityCatalog should declare an `EffectAssetContractId` for each effect-backed ability. That contract defines:
+- exact HazardZone RegionId scope;
+- required descendant name and class;
+- minimum descendant count;
+- required attributes and numeric bounds;
+- whether target parts are anchored;
+- whether descendants are server-only or replicated presentation;
+- warning/active/clear state behavior;
+- asset provenance and approval state.
+
+The compiler must validate the mapping against a versioned effect-handler registry. The template validator must check real descendant objects and classes, not just folder names. The map generator can emit labeled placeholder geometry only in Prototype mode; it must not fabricate functional assets or numeric tuning. Production promotion requires approved assets and actual application/clear/recovery tests.
+
+### 9.5 Cinderline Ridge has a second independent missing region schema
+
+`WildfireSpreadService.Initialize` requires **every** child of the Cinderline Ridge HazardZones folder to include:
+- FuelLoad (number, non-negative);
+- SpreadDelaySeconds (number, positive);
+- ConnectedRegions (non-empty list of existing region IDs).
+
+The inspected greybox generator creates only RegionId and PrototypeOnly attributes for each HazardZone folder/volume. The five YAML manifests do not yet carry a complete per-region wildfire fuel/spread graph. The current named route graph is not a substitute: travel routes and fire-propagation adjacency are different networks.
+
+A production WildfireRegionSet must define approved fuel values, spread delay, connected fire regions, suppression/firebreak semantics and safe-route constraints separately from ordinary traversal links. Do not reuse route edges as fire spread edges without explicit design approval.
+
+### 9.6 Effect asset validation tests
+
+- [ ] Missing HazardWarnings fails compilation/template validation, not first live ability use.
+- [ ] Each effect has the required target object and at least one correctly typed child.
+- [ ] FloodSurface has approved positive FloodRiseStuds/FloodRiseSeconds and restore behavior.
+- [ ] Warden RootSnare trap markers are anchored/server-owned and each connection is cleaned on effect expiry/match destroy.
+- [ ] Bellman FalseCallSound and ResonanceNodes exist and restore/stop correctly.
+- [ ] Breaker target geometry restores exact pre-effect collision/transparency state.
+- [ ] Tempest lights/flood/wind/structural effect objects exist and clear/restore correctly.
+- [ ] Wildfire WindEffects/FuelNodes/SmokeEffects/EmberEffects all exist with appropriate child classes.
+- [ ] Every Cinderline region has FuelLoad, SpreadDelaySeconds and ConnectedRegions; every neighbor resolves, and firebreak/fuel-consumed state prevents propagation.
+- [ ] Warning -> Active -> Expired/Cleared cycle succeeds; injected effect failure leaves no partially changed geometry or enabled emitters.
+- [ ] Every cleanup path restores snapshots and disconnects temporary Touched/event connections.
+
+This section is based on static handler inspection only; no actual effect objects have been authored or tested in Studio.
