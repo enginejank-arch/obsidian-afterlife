@@ -39,7 +39,7 @@ V1 paid catalogue candidates are copy-based cosmetics, never permanent Pass enti
 - lobby emote copies;
 - profile banner copies.
 
-Every successful Developer Product receipt adds exactly one new CopyId. Players may repeatedly buy the same CosmeticId without an AlreadyOwned restriction or arbitrary per-player ownership cap. Each copy is individually identifiable for equip, match reservation, transfer, consumption and audit. UI may aggregate available copies into quantity.
+Every unique Developer Product receipt increments AvailableCounts[CosmeticId] by exactly one. Players may repeatedly buy the same CosmeticId without an AlreadyOwned restriction or arbitrary per-player business-rule cap. Available copies are fungible stack quantities; only the bounded active equipped/match-reserved units need CopyId/ReservationId tokens. Transfers move stack quantities under durable TransferIds.
 
 Death-loss rule:
 - Reserve one selected Survivor outfit copy for the match. Consume exactly that reserved copy only when the authoritative result declares the Survivor dead/eliminated; survive/escape returns it.
@@ -55,7 +55,7 @@ Friend gifts/trades are approved only within the restrictions in the paid-copy p
 
 - **Developer Products:** all 114 supplied IDs are owner-intended repeatable Developer Products, pending Creator Hub verification. One unique PurchaseId grants exactly one copy. A new PurchaseId for the same ProductId grants another copy; replaying an existing PurchaseId grants nothing more. Do not reject purchases because the player already holds copies.
 - **Passes:** these 114 SKUs are not intended to use Pass entitlements. If Creator Hub shows a supplied ID is actually a Pass, stop that row and report the mismatch. Do not silently convert the product type. Any future separate Pass decision requires its own stable entitlement mapping.
-- **Receipt authority:** one ProcessReceipt callback per server process, server-only receipt validation, immutable ProductKey/CatalogVersion/GrantDefinitionVersion/fingerprint, durable CopyId grant and PurchaseId tombstone before returning PurchaseGranted.
+- **Receipt authority:** one ProcessReceipt callback per server process, server-only receipt validation, immutable ProductKey/CatalogVersion/GrantDefinitionVersion/fingerprint, exactly one durable AvailableCounts increment and PurchaseId tombstone before returning PurchaseGranted.
 - **Player-specific prices:** read runtime MarketplaceService product information. Proposed default prices in the vault are owner-review metadata, never hard-coded client transaction prices. Managed Pricing remains a separate Creator Hub enablement decision.
 - **Paid item policy:** PolicyService must return IsPaidItemTradingAllowed == true for both transfer participants. For Managed Pricing, call GetUsersPriceLevelsAsync at final confirmation: gift sender >= recipient, trade participants equal. Failure/missing data blocks the transfer.
 - **Native Shop:** use only when the current Roblox purchase surface and capabilities are validated; custom Junction UI remains responsible for product detail, inventory quantity, copy selection, compatibility, trade invitations and state feedback.
@@ -111,13 +111,11 @@ The final source design may combine logical boundaries, but it must retain one a
 - Support/recovery policy reference.
 
 ### 6.3 CosmeticCopy
-- CopyId: unique immutable instance identity.
-- CosmeticId: stable content identity shared by copies.
-- OwnerUserId.
-- Source type, PurchaseId/earned grant transaction reference and grant version.
-- Lifecycle state: Available, Equipped/MatchReserved, TransferEscrow, Consumed, RecoveryPending.
-- MatchId/death-event or TransferId references when relevant.
-- A CopyId can only belong to one user and be in one lifecycle state at a time.
+- AvailableCounts[CosmeticId]: compact non-negative integer for fungible Available units.
+- CopyId/ReservationId: unique active token created when one unit leaves the Available stack for equip/match reservation or another individually stateful operation.
+- Active token binds CosmeticId, owner, grant/source operation reference where available, lifecycle state and MatchId/death event.
+- TransferRecord: stable TransferId, immutable offer fingerprint, CosmeticId/quantity lines, escrow/commit/delivery state and idempotency references.
+- Do not store an unbounded row per un-equipped purchased copy inside a player profile.
 
 ### 6.4 Public shop/exchange snapshot
 Expose safe fields only: catalog version, CosmeticId, approved display metadata, compatibility, preview reference, current player-specific price, available quantity, equipped/reserved indicator, invite/session state, offer revision and user-facing outcome. Never expose CopyId, PurchaseId, raw receipt, DataStore profile, lease token, internal fingerprint, hidden inventory or another player's private purchase history.
@@ -131,7 +129,7 @@ Expose safe fields only: catalog version, CosmeticId, approved display metadata,
 3. Client submits intent to purchase the stable CosmeticId; server resolves the exact verified Developer Product ID.
 4. Client opens the platform-native Developer Product prompt. Prompt completion is presentation only.
 5. Roblox invokes the single ProcessReceipt owner; server validates PlayerId, ProductId and PurchaseId.
-6. Server resolves the immutable product/grant version, waits for the correct fenced profile session and creates exactly one CopyId.
+6. Server resolves the immutable product/grant version, waits for the correct fenced profile session and increments AvailableCounts[CosmeticId] by one under a durable PurchaseId idempotency operation.
 7. PlayerDataService commits the copy grant and PurchaseId tombstone atomically within the profile transaction.
 8. ProcessReceipt returns PurchaseGranted only after the durable write is confirmed; unresolved outcome remains retryable.
 9. Client refreshes from the server and displays the updated quantity only after the durable grant is visible.
@@ -157,11 +155,20 @@ The current source re-audits identify these blockers. Resolve them before config
 
 Research/61, Research/65 and Research/72 are the detailed source-of-truth engineering references in the game repository; reconcile exact contracts before changing source.
 
+### Storage growth and receipt ledger
+
+Roblox documents a 4 MiB maximum DataStore value per key plus per-key throughput quotas. Keep Available inventory as compact stack counts and bound active CopyId/ReservationId records by actual equip/match slots. Do not persist an ever-growing array of one object per purchased copy in the player profile.
+
+Keep receipt PurchaseId replay protection durable. If receipt markers approach the profile key-size budget, Codex must design and test deterministic receipt-ledger partitions/shards with an explicit intent/apply/confirm recovery protocol before splitting writes across keys. Keep data that must mutate atomically together in one key where possible. Roblox DataStore does not provide a transaction across arbitrary keys. MemoryStore may coordinate short-lived presence/locks but is not the durable receipt or transfer ledger.
+
+Roblox references: https://create.roblox.com/docs/cloud-services/data-stores/best-practices · https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits · https://create.roblox.com/docs/cloud-services/memory-stores.
+
+
 ## 9. Copy inventory, equip and death-loss
 
 - PlayerDataService owns the durable copy inventory. Boolean OwnedCosmetics is not sufficient.
-- Equip and match reservation identify a concrete CopyId. Available quantity snapshots may aggregate identical copies but do not replace per-copy server identity.
-- One selected Survivor outfit CopyId and one applicable Threat presentation CopyId may be reserved for a MatchId. Reserved copies cannot be traded/gifted or used in another match.
+- Equip and match reservation identify a bounded active CopyId/ReservationId token. Available inventory is represented by compact CosmeticId stack counts.
+- One selected Survivor outfit unit and one applicable Threat presentation unit may be reserved for a MatchId using an active CopyId/ReservationId. Reserved units cannot be traded/gifted or used in another match. Consuming a reserved token decrements the active reservation; returning it increments AvailableCounts exactly once.
 - Authoritative Survivor death consumes exactly the reserved outfit copy; survive/escape returns it.
 - Authoritative Threat Controller/player death/elimination consumes exactly the reserved Threat presentation copy only when the match result model exposes that event. Tempest/Wildfire remain environmental. Do not invent death semantics.
 - Stored duplicate copies remain. Disconnect/uncertain result is not death. Emotes and profile banners persist through death.
