@@ -490,3 +490,14 @@ The repository acquires the existing `AFTERLIFE_MatchTransfers_v1` DataStore, co
 This is deliberately a compatibility extraction, not implementation of the full proposed attempt-index/MatchId record model. The existing schema/key/caller behavior is retained; no second store, dual-write, or destructive migration was introduced.
 
 **Known gaps:** MatchBackend still supplies transformation callbacks; repository does not yet own named state-transition methods, RecordRevision, retry/backoff, attempt-specific teleport correlation or unknown-write recovery. The current local FIFO does not replace cross-server UpdateAsync atomicity and is not a shutdown drain coordinator. No tests, parser, Studio or live platform execution were run.
+
+
+## Canonical Phase A repository source re-audit — 27 December 2026 (RS-PERSISTENCE-RESEARCH-008)
+
+The vault source's Phase A extraction is present: MatchBackend receives MatchRecordRepository and no longer constructs the transfer DataStore directly. The repository preserves AFTERLIFE_MatchTransfers_v1, L_<LobbyId> and the legacy record shape. It serializes by LobbyId inside one server process, while UpdateAsync remains the cross-server atomic boundary.
+
+Remaining implementation gaps are material: MatchBackend still supplies transform callbacks and domain transitions; repository operations do not yet provide the full named transition API, stable RecordRevision/expected-revision conflict contract, bounded ordered retries, cache-bypassing verification of unknown write outcomes, or durable attempt-specific teleport correlation. The local FIFO is not a cross-server lease and does not establish a shutdown drain.
+
+Do not move direct durable writes to another service or add a second writer. Preserve Phase A storage identity while extracting repository-owned transition methods. MatchBackend remains the public facade; MatchRecordRepository remains its sole private durable writer; MatchCoordinator and MatchArrivalService call the facade only.
+
+See [[Research/2026-12-27 Ruined Season Profile Lease Fencing Transfer Attempt Correlation and Cross-Repository Drift Audit]] for full detail.
