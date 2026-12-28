@@ -363,3 +363,14 @@ The current party-aware branch still lacks a worker/dispatch consumer for its Be
 Even v5's MatchPlaceBootstrap does not construct MatchRuntimeService, MatchService, MapLoader, ObjectiveService or the full result/reward/return graph. Its queue MatchArrivalService can emit RosterCompleted, but the bootstrap has no gameplay consumer. Queue completion and playable MatchPlace readiness remain separate gates.
 
 See [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]] for exact branch comparison, v5 CI evidence, source completion-notification gap, duplicate dispatch risk and the v2 integration target.
+
+
+---
+
+## OD-067 composite transfer branch — full MatchPlace consumer is composed, but role parity is broken — 27 December 2026
+
+A newer composite queue branch now starts MatchRuntimeService before MatchArrivalService and constructs the gameplay, results, rewards and return graph. This corrects the earlier missing MatchPlace RosterCompleted consumer in the older queue prototypes.
+
+However, static source inspection found a fatal handoff defect: MatchService passes roleEligibilityByUserId into RoleService, which properly excludes SurvivorOnly Party members from Threat candidacy, but RoleService then only emits assignments for candidateUserIds. Those omitted Party members are not spawned by MapLoader and are omitted from the ObjectiveService survivor roster. MatchService then rejects the full roster as InvalidRoleAssignments. Full MatchPlace composition is not operational until assignments include all players while Threat selection remains restricted to solo candidates.
+
+Other composite queue blockers include global dispatch outbox claims before source-server validation, no retry path for per-player InitFailed, 24-hour compaction of Dispatched-but-unresolved reservations and incomplete VersionBundle enforcement. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Composite Queue Service Cross Server Dispatch Role Assignment Partial Arrival and Map Version Gates]].
