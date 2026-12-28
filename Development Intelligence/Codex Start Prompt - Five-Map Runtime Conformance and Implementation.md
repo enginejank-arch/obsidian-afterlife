@@ -420,3 +420,17 @@ PR #54 is based on main and must be reconciled with the PR #35/40 five-map compi
 
 
 **Atomicity clarification:** PR #54's InventoryService transaction is atomic only for its own inventory state/revision/ledger. ObjectiveService has a separate state owner and progress ledger. Two sequential calls (consume inventory, then update objective, or vice versa) are not an atomic Objective+Inventory transaction. Implement a transaction coordinator with shared stable OperationId, prepare/commit semantics or a documented durable saga/reconciliation protocol. It must handle either domain rejecting, retry, duplicate/conflicting payload, interruption and rollback/compensation. The PR #54 changed-file list contains no new integration test for that cross-domain operation.
+
+
+## Additional implementation branches found after PR #54
+
+Read section 15–16 of [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]] before selecting source.
+
+- PR #24–#27 form a separate stack: PR #24 mode-aware loader, PR #25 Inventory/Resource/Crafting/Shelter/TrustedInteraction modules, PR #26 results/return/MatchService changes, PR #27 ShutdownCoordinator. These PRs do not change MatchPlaceBootstrap; module ports still require composition. The PR #25 TrustedInteractionAdapter requires manifest interactions and its objective action still does not atomically consume RequiredItems.
+- PR #33 adds identity-only MapManifestCatalog parity (MapId/Pillar/SurvivalPillar/Threat/ControllerMode) while leaving runtime unready; it does not prove YAML/content/point parity.
+- PR #36 adds SurvivorStateService; PR #37 adds CombatService and is on the PR #40 ThreatService lineage. CombatService is not the six-method AbilityRuntime interface. Do not infer that ThreatService can run merely because CombatService is present.
+- PR #51 improves MatchRuntimeService's PlayerRemoving race handling during initialization and adds a bounded retry scheduler/tests; it does not compose MatchPlaceBootstrap.
+- PR #52 delays Threat-disconnect idempotency marking until the disconnect policy returns a valid outcome; it adds no test file in its changed-file list. Add explicit policy-failure/retry/duplicate tests.
+- PR #55 is a separate main-based OD-069 matchmaking policy; do not assume it is integrated with the map/runtime branch.
+
+No reviewed branch currently contains the full combined stack. Select one integration base and deliberately port/resolve overlapping files; never infer composition from Git history alone.
