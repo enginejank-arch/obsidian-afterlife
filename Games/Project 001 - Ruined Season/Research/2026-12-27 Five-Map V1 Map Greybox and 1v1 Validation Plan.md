@@ -273,3 +273,13 @@ Add these cases to the five-map Studio validation packet; they are release tests
 - [ ] Cinderline firebreak placement commits an authoritative region firebreak state and resource/kit transaction; objective progress alone cannot activate it.
 - [ ] FirebreakActive blocks both new SpotIgnition and wildfire neighbor propagation in the intended affected area.
 - [ ] Firebreak removal/expiry, fuel consumption, effect expiry and match cleanup restore exact state without a permanently safe or permanently blocked route.
+
+
+## Cinderline fireline domain separation
+
+- [ ] Required CR_ESTABLISH_FIREBREAK clearing action is separate from optional BUILDABLE_FIREBREAK_BARRIER placement.
+- [ ] Clearance consumes exactly its approved manifest costs (currently Wood + RepairKit in design-only YAML), not the proposed BarrierKit unless separately approved.
+- [ ] Both wildfire ignition and spread query the same authoritative FirebreakRegionState produced by a committed server-side clearance operation.
+- [ ] Proposed ITEM_WATER_CANISTER / ITEM_FIRE_SUPPRESSION_KIT have a deterministic Cinderline supply/refill or fallback route before they are used as required counterplay.
+- [ ] Water suppression applies a server-owned mitigation operation; possession of an item or objective progress alone is not proof of suppression.
+- [ ] One Survivor can restore the pump, obtain supplies, clear a firebreak, clear the ridge route, signal evacuation and escape sequentially.
