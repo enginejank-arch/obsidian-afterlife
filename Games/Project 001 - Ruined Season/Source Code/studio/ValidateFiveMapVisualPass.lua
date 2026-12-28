@@ -83,6 +83,11 @@ local function validatePrototypeFolder(mapModel: Model, mapId: string, folderNam
             fail("AudioInstanceInPrototype:" .. mapId .. "/" .. instance:GetFullName())
         elseif instance:IsA("Humanoid") or instance:IsA("AnimationController") or instance:IsA("Animator") then
             fail("CharacterRuntimeControllerInPrototype:" .. mapId .. "/" .. instance:GetFullName())
+        elseif instance:IsA("Model") and folderName ~= "VisualPass_PrototypeOnly" then
+            local modelId = instance:GetAttribute("ModelId")
+            if type(modelId) ~= "string" or modelId == "" then
+                fail("PrototypeModelIdMissing:" .. mapId .. "/" .. instance:GetFullName())
+            end
         elseif instance:IsA("BasePart") then
             partCount += 1
             totalParts += 1
