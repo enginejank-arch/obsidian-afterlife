@@ -25,14 +25,14 @@
 
 | Category | Rows mapped | Proposed range | Mean proposed price |
 |---|---:|---:|---:|
-| Survivor outfits | 32 | 99–179 R$ | 139 R$ |
-| Threat cosmetics | 30 | 129–249 R$ | 190 R$ |
+| Survivor outfits | 32 | 39–79 R$ | 55 R$ |
+| Threat cosmetics | 30 | 59–99 R$ | 84 R$ |
 | Lobby emotes | 27 | 49–89 R$ | 64 R$ |
 | Profile banners | 25 | 29–49 R$ | 43 R$ |
 
-The original 100-row mapping remains unchanged. The 14-row extension uses five IDs to finish the existing banner pool and nine IDs for clearly marked new concept proposals. Those nine proposals carry draft IDs and are not owner-selected production candidates. The schedule uses a tiered value model: low-friction static banners and simple emotes, mid-tier full Survivor looks, and premium authored Threat presentations. Price is not a measure of gameplay power. Tempest/Wildfire remain environmental Threat systems, not character skins.
+The original 100-row names, Product IDs and source prices remain unchanged; the proposed default prices are revised for the repeatable-copy/death-loss model. The 14-row extension still uses five IDs to finish the retained banner pool and nine IDs for clearly marked draft concept proposals. The nine proposals remain unselected. Survivor outfits and Threat presentations are priced as replaceable copies because the equipped/reserved copy can be consumed on death; un-equipped duplicates remain. Emotes and profile banners persist through death. Price does not convey gameplay power. Tempest/Wildfire remain environmental Threat presentation packages, not character skins.
 
-**Total of proposed default prices across all 114 mapped SKU rows:** 12,936 Robux. The new 14-row extension contributes 1,626 Robux. These are catalog sums, not sales forecasts or expected revenue.
+**Total of proposed default prices across all 114 mapped SKU rows:** 7,086 Robux. The 14-row extension contributes 896 Robux. These are catalog sums, not sales forecasts or expected revenue.
 
 ## 3. Complete SKU crosswalk
 
@@ -43,70 +43,70 @@ The original 100-row mapping remains unchanged. The 14-row extension uses five I
 | 2 | RS-BANNER-023 | Profile Banner | Night Watch | 3754099206 | 1 | 39 |
 | 3 | RS-BANNER-024 | Profile Banner | The Long Walk | 3754099298 | 1 | 49 |
 | 4 | RS-BANNER-025 | Profile Banner | No Safe Season | 3754099390 | 1 | 49 |
-| 5 | RS-SURV-031 (proposed) | Survivor Outfit | Signal-Bearer Jacket | 3754099463 | 1 | 149 |
-| 6 | RS-SURV-032 (proposed) | Survivor Outfit | Firebreak Crew Layer | 3754099543 | 1 | 149 |
-| 7 | RS-THRT-026 (proposed) | Threat Cosmetic — Warden | Mosswater Reliquary | 3754099603 | 1 | 199 |
-| 8 | RS-THRT-027 (proposed) | Threat Cosmetic — Bellman | The Closed Pavilion | 3754099868 | 1 | 229 |
-| 9 | RS-THRT-028 (proposed) | Threat Cosmetic — Breaker | Quenchline Iron | 3754099927 | 1 | 199 |
-| 11 | RS-THRT-029 (proposed) | Threat Cosmetic — Tempest | Floodplain Static | 3754100111 | 1 | 179 |
-| 12 | RS-THRT-030 (proposed) | Threat Cosmetic — Wildfire | Blackwind Afterglow | 3754100172 | 1 | 179 |
+| 5 | RS-SURV-031 (proposed) | Survivor Outfit | Signal-Bearer Jacket | 3754099463 | 1 | 59 |
+| 6 | RS-SURV-032 (proposed) | Survivor Outfit | Firebreak Crew Layer | 3754099543 | 1 | 59 |
+| 7 | RS-THRT-026 (proposed) | Threat Cosmetic — Warden | Mosswater Reliquary | 3754099603 | 1 | 89 |
+| 8 | RS-THRT-027 (proposed) | Threat Cosmetic — Bellman | The Closed Pavilion | 3754099868 | 1 | 99 |
+| 9 | RS-THRT-028 (proposed) | Threat Cosmetic — Breaker | Quenchline Iron | 3754099927 | 1 | 89 |
+| 11 | RS-THRT-029 (proposed) | Threat Cosmetic — Tempest | Floodplain Static | 3754100111 | 1 | 79 |
+| 12 | RS-THRT-030 (proposed) | Threat Cosmetic — Wildfire | Blackwind Afterglow | 3754100172 | 1 | 79 |
 | 13 | RS-EMOTE-026 (proposed) | Lobby Emote | Hold the Line | 3754100240 | 1 | 69 |
 | 14 | RS-EMOTE-027 (proposed) | Lobby Emote | Radio Check | 3754101140 | 1 | 59 |
-| 15 | RS-SURV-001 | Survivor Outfit | Reclaimed Field Uniform | 3754101207 | 1 | 129 |
-| 16 | RS-SURV-002 | Survivor Outfit | Evacuation Crew Jacket | 3754101282 | 1 | 149 |
-| 17 | RS-SURV-003 | Survivor Outfit | Weatherproof Salvage Kit | 3754101354 | 1 | 149 |
-| 18 | RS-SURV-004 | Survivor Outfit | Junction Night Shift | 3754101419 | 1 | 129 |
-| 19 | RS-SURV-005 | Survivor Outfit | Surveyor's Layer | 3754101479 | 1 | 149 |
-| 20 | RS-SURV-006 | Survivor Outfit | Foundry Shift Gear | 3754101539 | 1 | 149 |
-| 21 | RS-SURV-007 | Survivor Outfit | Fairground Groundskeeper | 3754101619 | 1 | 129 |
-| 22 | RS-SURV-008 | Survivor Outfit | Forest Ranger Remnant | 3754101714 | 1 | 149 |
-| 23 | RS-SURV-009 | Survivor Outfit | Valley Relay Technician | 3754101882 | 1 | 149 |
-| 24 | RS-SURV-010 | Survivor Outfit | Ridge Firewatch Coat | 3754101942 | 1 | 149 |
-| 25 | RS-SURV-011 | Survivor Outfit | Floodline Wader Set | 3754102007 | 1 | 179 |
-| 26 | RS-SURV-012 | Survivor Outfit | Salvage Depot Coveralls | 3754102105 | 1 | 129 |
-| 27 | RS-SURV-013 | Survivor Outfit | Dispatch Officer's Coat | 3754102174 | 1 | 149 |
-| 28 | RS-SURV-014 | Survivor Outfit | Cold Front Insulation | 3754102352 | 1 | 149 |
-| 29 | RS-SURV-015 | Survivor Outfit | Last Watch Outfit | 3754102414 | 1 | 179 |
-| 30 | RS-SURV-016 | Survivor Outfit | Rainline Courier | 3754102483 | 1 | 129 |
-| 31 | RS-SURV-017 | Survivor Outfit | County Search Team | 3754102533 | 1 | 149 |
-| 32 | RS-SURV-018 | Survivor Outfit | Abandoned Camp Outfit | 3754102617 | 1 | 99 |
-| 33 | RS-SURV-019 | Survivor Outfit | Night-Route Hoodie | 3754102662 | 1 | 99 |
-| 34 | RS-SURV-020 | Survivor Outfit | Utility Lineworker | 3754104769 | 1 | 149 |
-| 35 | RS-SURV-021 | Survivor Outfit | Emergency Shelter Volunteer | 3754108230 | 1 | 99 |
-| 36 | RS-SURV-022 | Survivor Outfit | Quarry Hauler | 3754108233 | 1 | 149 |
-| 37 | RS-SURV-023 | Survivor Outfit | Backcountry Medic | 3754108237 | 1 | 149 |
-| 38 | RS-SURV-024 | Survivor Outfit | Signal Hill Operator | 3754108251 | 1 | 149 |
-| 39 | RS-SURV-025 | Survivor Outfit | Boardwalk Custodian | 3754108262 | 1 | 99 |
-| 40 | RS-SURV-026 | Survivor Outfit | Ashfall Drifter | 3754108267 | 1 | 129 |
-| 41 | RS-SURV-027 | Survivor Outfit | River Survey Crew | 3754108273 | 1 | 149 |
-| 42 | RS-SURV-028 | Survivor Outfit | Timber Crew Flannel | 3754108278 | 1 | 99 |
-| 43 | RS-SURV-029 | Survivor Outfit | Winter Road Warden | 3754108284 | 1 | 179 |
-| 44 | RS-SURV-030 | Survivor Outfit | Junction Archive Clerk | 3754108296 | 1 | 99 |
-| 45 | RS-THRT-001 | Threat Cosmetic — Warden | Rainworn Pursuer | 3754108310 | 1 | 199 |
-| 46 | RS-THRT-002 | Threat Cosmetic — Warden | Bark and Iron | 3754108315 | 1 | 179 |
-| 47 | RS-THRT-003 | Threat Cosmetic — Warden | Research Perimeter Remnant | 3754108321 | 1 | 199 |
-| 48 | RS-THRT-004 | Threat Cosmetic — Warden | Winter Trace | 3754108327 | 1 | 179 |
-| 49 | RS-THRT-005 | Threat Cosmetic — Warden | Hollow Watcher | 3754108333 | 1 | 229 |
-| 50 | RS-THRT-006 | Threat Cosmetic — Bellman | Tarnished Midway Host | 3754108340 | 1 | 199 |
-| 51 | RS-THRT-007 | Threat Cosmetic — Bellman | Glasshouse Formal | 3754108355 | 1 | 199 |
-| 52 | RS-THRT-008 | Threat Cosmetic — Bellman | Last Performance | 3754108367 | 1 | 229 |
-| 53 | RS-THRT-009 | Threat Cosmetic — Bellman | Brass Tollkeeper | 3754108372 | 1 | 249 |
-| 54 | RS-THRT-010 | Threat Cosmetic — Bellman | Weathered Ticketmaster | 3754108385 | 1 | 179 |
-| 55 | RS-THRT-011 | Threat Cosmetic — Breaker | Ash-Caked Foundryman | 3754108392 | 1 | 199 |
-| 56 | RS-THRT-012 | Threat Cosmetic — Breaker | Oxide Platework | 3754108403 | 1 | 199 |
-| 57 | RS-THRT-013 | Threat Cosmetic — Breaker | Furnace Shift Relic | 3754108416 | 1 | 229 |
-| 58 | RS-THRT-014 | Threat Cosmetic — Breaker | Concrete and Rebar | 3754108430 | 1 | 179 |
-| 59 | RS-THRT-015 | Threat Cosmetic — Breaker | Tempered Iron | 3754108443 | 1 | 229 |
-| 60 | RS-THRT-016 | Threat Cosmetic — Tempest | Slatewater Front | 3754108451 | 1 | 149 |
-| 61 | RS-THRT-017 | Threat Cosmetic — Tempest | Grid-Failure Night | 3754108462 | 1 | 179 |
-| 62 | RS-THRT-018 | Threat Cosmetic — Tempest | Valley Cloud Shelf | 3754108468 | 1 | 149 |
-| 63 | RS-THRT-019 | Threat Cosmetic — Tempest | Silt and Surge | 3754108475 | 1 | 179 |
-| 64 | RS-THRT-020 | Threat Cosmetic — Tempest | Cold Rain Warning | 3754108485 | 1 | 129 |
-| 65 | RS-THRT-021 | Threat Cosmetic — Wildfire | Cinderwind Front | 3754108490 | 1 | 179 |
-| 66 | RS-THRT-022 | Threat Cosmetic — Wildfire | Charline Aftermath | 3754108493 | 1 | 149 |
-| 67 | RS-THRT-023 | Threat Cosmetic — Wildfire | Emberfall Evening | 3754108499 | 1 | 179 |
-| 68 | RS-THRT-024 | Threat Cosmetic — Wildfire | Smoke Shelf | 3754108505 | 1 | 199 |
-| 69 | RS-THRT-025 | Threat Cosmetic — Wildfire | Dry Ridge Season | 3754108510 | 1 | 149 |
+| 15 | RS-SURV-001 | Survivor Outfit | Reclaimed Field Uniform | 3754101207 | 1 | 49 |
+| 16 | RS-SURV-002 | Survivor Outfit | Evacuation Crew Jacket | 3754101282 | 1 | 59 |
+| 17 | RS-SURV-003 | Survivor Outfit | Weatherproof Salvage Kit | 3754101354 | 1 | 59 |
+| 18 | RS-SURV-004 | Survivor Outfit | Junction Night Shift | 3754101419 | 1 | 49 |
+| 19 | RS-SURV-005 | Survivor Outfit | Surveyor's Layer | 3754101479 | 1 | 59 |
+| 20 | RS-SURV-006 | Survivor Outfit | Foundry Shift Gear | 3754101539 | 1 | 59 |
+| 21 | RS-SURV-007 | Survivor Outfit | Fairground Groundskeeper | 3754101619 | 1 | 49 |
+| 22 | RS-SURV-008 | Survivor Outfit | Forest Ranger Remnant | 3754101714 | 1 | 59 |
+| 23 | RS-SURV-009 | Survivor Outfit | Valley Relay Technician | 3754101882 | 1 | 59 |
+| 24 | RS-SURV-010 | Survivor Outfit | Ridge Firewatch Coat | 3754101942 | 1 | 59 |
+| 25 | RS-SURV-011 | Survivor Outfit | Floodline Wader Set | 3754102007 | 1 | 79 |
+| 26 | RS-SURV-012 | Survivor Outfit | Salvage Depot Coveralls | 3754102105 | 1 | 49 |
+| 27 | RS-SURV-013 | Survivor Outfit | Dispatch Officer's Coat | 3754102174 | 1 | 59 |
+| 28 | RS-SURV-014 | Survivor Outfit | Cold Front Insulation | 3754102352 | 1 | 59 |
+| 29 | RS-SURV-015 | Survivor Outfit | Last Watch Outfit | 3754102414 | 1 | 79 |
+| 30 | RS-SURV-016 | Survivor Outfit | Rainline Courier | 3754102483 | 1 | 49 |
+| 31 | RS-SURV-017 | Survivor Outfit | County Search Team | 3754102533 | 1 | 59 |
+| 32 | RS-SURV-018 | Survivor Outfit | Abandoned Camp Outfit | 3754102617 | 1 | 39 |
+| 33 | RS-SURV-019 | Survivor Outfit | Night-Route Hoodie | 3754102662 | 1 | 39 |
+| 34 | RS-SURV-020 | Survivor Outfit | Utility Lineworker | 3754104769 | 1 | 59 |
+| 35 | RS-SURV-021 | Survivor Outfit | Emergency Shelter Volunteer | 3754108230 | 1 | 39 |
+| 36 | RS-SURV-022 | Survivor Outfit | Quarry Hauler | 3754108233 | 1 | 59 |
+| 37 | RS-SURV-023 | Survivor Outfit | Backcountry Medic | 3754108237 | 1 | 59 |
+| 38 | RS-SURV-024 | Survivor Outfit | Signal Hill Operator | 3754108251 | 1 | 59 |
+| 39 | RS-SURV-025 | Survivor Outfit | Boardwalk Custodian | 3754108262 | 1 | 39 |
+| 40 | RS-SURV-026 | Survivor Outfit | Ashfall Drifter | 3754108267 | 1 | 49 |
+| 41 | RS-SURV-027 | Survivor Outfit | River Survey Crew | 3754108273 | 1 | 59 |
+| 42 | RS-SURV-028 | Survivor Outfit | Timber Crew Flannel | 3754108278 | 1 | 39 |
+| 43 | RS-SURV-029 | Survivor Outfit | Winter Road Warden | 3754108284 | 1 | 79 |
+| 44 | RS-SURV-030 | Survivor Outfit | Junction Archive Clerk | 3754108296 | 1 | 39 |
+| 45 | RS-THRT-001 | Threat Cosmetic — Warden | Rainworn Pursuer | 3754108310 | 1 | 89 |
+| 46 | RS-THRT-002 | Threat Cosmetic — Warden | Bark and Iron | 3754108315 | 1 | 79 |
+| 47 | RS-THRT-003 | Threat Cosmetic — Warden | Research Perimeter Remnant | 3754108321 | 1 | 89 |
+| 48 | RS-THRT-004 | Threat Cosmetic — Warden | Winter Trace | 3754108327 | 1 | 79 |
+| 49 | RS-THRT-005 | Threat Cosmetic — Warden | Hollow Watcher | 3754108333 | 1 | 99 |
+| 50 | RS-THRT-006 | Threat Cosmetic — Bellman | Tarnished Midway Host | 3754108340 | 1 | 89 |
+| 51 | RS-THRT-007 | Threat Cosmetic — Bellman | Glasshouse Formal | 3754108355 | 1 | 89 |
+| 52 | RS-THRT-008 | Threat Cosmetic — Bellman | Last Performance | 3754108367 | 1 | 99 |
+| 53 | RS-THRT-009 | Threat Cosmetic — Bellman | Brass Tollkeeper | 3754108372 | 1 | 99 |
+| 54 | RS-THRT-010 | Threat Cosmetic — Bellman | Weathered Ticketmaster | 3754108385 | 1 | 79 |
+| 55 | RS-THRT-011 | Threat Cosmetic — Breaker | Ash-Caked Foundryman | 3754108392 | 1 | 89 |
+| 56 | RS-THRT-012 | Threat Cosmetic — Breaker | Oxide Platework | 3754108403 | 1 | 89 |
+| 57 | RS-THRT-013 | Threat Cosmetic — Breaker | Furnace Shift Relic | 3754108416 | 1 | 99 |
+| 58 | RS-THRT-014 | Threat Cosmetic — Breaker | Concrete and Rebar | 3754108430 | 1 | 79 |
+| 59 | RS-THRT-015 | Threat Cosmetic — Breaker | Tempered Iron | 3754108443 | 1 | 99 |
+| 60 | RS-THRT-016 | Threat Cosmetic — Tempest | Slatewater Front | 3754108451 | 1 | 69 |
+| 61 | RS-THRT-017 | Threat Cosmetic — Tempest | Grid-Failure Night | 3754108462 | 1 | 79 |
+| 62 | RS-THRT-018 | Threat Cosmetic — Tempest | Valley Cloud Shelf | 3754108468 | 1 | 69 |
+| 63 | RS-THRT-019 | Threat Cosmetic — Tempest | Silt and Surge | 3754108475 | 1 | 79 |
+| 64 | RS-THRT-020 | Threat Cosmetic — Tempest | Cold Rain Warning | 3754108485 | 1 | 59 |
+| 65 | RS-THRT-021 | Threat Cosmetic — Wildfire | Cinderwind Front | 3754108490 | 1 | 79 |
+| 66 | RS-THRT-022 | Threat Cosmetic — Wildfire | Charline Aftermath | 3754108493 | 1 | 69 |
+| 67 | RS-THRT-023 | Threat Cosmetic — Wildfire | Emberfall Evening | 3754108499 | 1 | 79 |
+| 68 | RS-THRT-024 | Threat Cosmetic — Wildfire | Smoke Shelf | 3754108505 | 1 | 89 |
+| 69 | RS-THRT-025 | Threat Cosmetic — Wildfire | Dry Ridge Season | 3754108510 | 1 | 69 |
 | 70 | RS-EMOTE-001 | Lobby Emote | Quiet Acknowledgement | 3754108516 | 1 | 49 |
 | 71 | RS-EMOTE-002 | Lobby Emote | Two-Finger Salute | 3754108521 | 1 | 49 |
 | 72 | RS-EMOTE-003 | Lobby Emote | The Long Exhale | 3754108534 | 1 | 59 |
@@ -177,32 +177,36 @@ These nine proposals are pricing/catalog placeholders only. They need owner sele
 
 Placeholder keys **10** and **104** are missing source rows, not licenses to allocate IDs. Do not shift any existing mapping. Placeholder key **69** remains recorded as the supplied label `##`.
 
-## 5. Pricing rationale
+## 5. Pricing rationale — repeatable copies and death-loss
 
-- **Survivor outfits:** 99 R$ entry points for simpler/less elaborate looks; 129–149 R$ for standard authored outfit sets; 179 R$ for more distinctive layered or specialized visual construction. No gameplay/statistical effect.
-- **Character Threat cosmetics:** 179–249 R$ depending on material/prop/visual authoring scope. The premium tier is reserved for the most distinct, high-effort variants. Warden/Bellman/Breaker identity and attack readability remain intact.
-- **Environmental Threat presentations:** 129–199 R$ for a coherent environment-wide visual presentation with state parity and extensive readability QA. The lower 129 R$ tier is for restrained variants; the 199 R$ tier is reserved for the most elaborate presentation. Never change hazard bounds, warning windows, damage, routes or counterplay.
-- **Emotes:** 49 R$ for simple social gestures; 59–69 R$ for moderate acting; 79–89 R$ for more involved poses/loops requiring additional animation and interruption QA.
-- **Profile banners:** 29–49 R$ for static artwork, with the most distinctive map/identity compositions at 49 R$.
+- **Survivor outfits (39–79 R$):** lower replacement-stock pricing. One copy is reserved for the match and consumed only if its wearer is authoritatively declared dead. Survive/escape returns it; stored duplicates are unaffected.
+- **Character Threat cosmetics (79–99 R$):** Warden, Bellman and Breaker copies are premium role-expression stock but remain exposed to death-loss while equipped/reserved. The upper price tier is reserved for the most distinctive authored materials/props and additional readability QA.
+- **Environmental Threat presentations (59–89 R$):** Tempest and Wildfire are environment-wide presentation packages, not character skins. The reserved copy is consumed only on an authoritative Threat Controller/player death or elimination event.
+- **Emotes (49–89 R$):** persistent, repeatable and transferable social-expression copies. They are not lost on death.
+- **Profile banners (29–49 R$):** persistent, repeatable and transferable static identity copies. They are not lost on death.
 
-These are initial owner-review prices, not data-optimized values. Revisit after actual shop funnel and retention evidence exists. Avoid fake discounts, false scarcity and pressure timers.
+Every successfully processed new Developer Product receipt grants one additional copy, even when the player already has copies. The price total is one copy of each catalog SKU, not expected revenue or a sales forecast. These are recommended default prices only; Creator Hub prices remain unchanged until separately approved and manually updated. Revisit the bands using purchase conversion, repurchase frequency, death-loss rate, gifting/trading volume, retention and refund/support data after a sufficiently large live sample exists.
 
 ## 6. Codex integration contract
 
 Codex must:
 
-1. Inspect the actual checked-out game repository, active branch, current Shop/CosmeticCatalog, MonetizationCatalog, ShopService, MonetizationService, PlayerDataService, receipt path, profile schema, UI price display and Rojo mappings before editing.
-2. Confirm every supplied Product ID in the correct Creator Hub experience and record whether it is a Game Pass or Developer Product. Never infer type from numeric ID format.
-3. Reconcile the source key and Product ID to the exact intended candidate and exact grant. If Creator Hub name/type disagrees with this mapping, stop that row and report the conflict; do not silently remap.
-4. Treat proposed prices in this file as default-price recommendations only. Do not call Roblox APIs to alter Creator Hub prices. That is a separate owner-authorized platform action.
-5. For permanent cosmetic ownership, prefer the existing pass-backed permanent entitlement architecture where the verified product type is a Pass. Do not turn a Developer Product into a permanent cosmetic grant without an explicitly designed, idempotent receipt grant.
-6. If any Developer Product is used, use the existing single ProcessReceipt owner, exact ProductId-to-versioned-grant mapping, durable PurchaseId idempotency, replay/conflict checks, and profile lease/ordered-write protections. Never grant from client-side purchase-finished events.
-7. Use runtime MarketplaceService product information to display player-specific current prices. Never hard-code the default price in client UI; Managed Pricing/regional price can differ.
-8. Preserve unknown, duplicate, missing, retired and out-of-pool rows in a reconciliation report. Do not fabricate Product IDs, grant definitions, asset IDs or purchase status.
-9. Keep all catalog rows Draft/hidden until final assets, stable CosmeticIds, exact grants, verified IDs/types, receipt/ownership QA and owner approval are complete.
-10. Keep `CommerceEnabled = false` and active product maps empty until all release gates pass and the owner explicitly authorizes activation.
-11. Add tests for unknown IDs, wrong product type, duplicate ProductId, mismatched grant, missing profile, receipt replay, changed payload fingerprint, already-owned pass, cancellation, pending receipt, reconnect, multi-server recovery and price/UI parity.
-12. Return a row-by-row audit with changed files, test commands/results, unresolved rows and evidence. Static source inspection is not a substitute for Luau analysis, Studio runtime, sandbox purchase and published verification.
+1. Inspect the current game repository, current source branch and latest shop PR before editing. Reconcile the vault against `enginejank-arch/Afterlife`, especially `feature/ruined-season-junction-shop-area-sync`, rather than assuming `main` is current.
+2. Verify all 114 supplied IDs in the correct Creator Hub experience. The owner intends all supplied IDs to be repeatable Developer Products. Record exact listing name, type, experience, sale state and current price. Any Pass, unknown listing, or wrong-experience ID is a hard stop for that row.
+3. Preserve every supplied Product ID. Never convert a Developer Product ID into a Pass ID or silently remap a listing.
+4. Implement one-copy-per-receipt grants through the existing single ProcessReceipt owner. PurchaseId idempotency must prevent replay duplication while allowing genuinely new receipts for the same ProductId to grant additional copies. Remove AlreadyOwned purchase blocking.
+5. Replace Boolean permanent ownership with copy-aware inventory: CopyId, CosmeticId, available/reserved/equipped/escrowed/consumed state, source transaction and versioned provenance. Quantity displays may aggregate identical available copies; server records remain individually addressable.
+6. Plan and test the existing schema-v2 to copy-aware schema-v3 migration with explicit rollback/drain/compatibility strategy. Never invent provenance for legacy Boolean ownership or rewrite live profiles without a proven migration.
+7. Reserve one selected Survivor outfit or Threat presentation copy against a MatchId. Consume only that exact copy on an authoritative death/elimination event. Return it after survival/escape. Disconnect, uncertain result, or server shutdown is not death. Stored duplicate copies remain. Emotes and banners are never death-consumed.
+8. Implement gifts/trades only between Roblox friends in the same Waiting Room server for V1. Require `PolicyService:GetPolicyInfoForPlayerAsync` to return `IsPaidItemTradingAllowed == true` for both parties at final confirmation. Fail closed on false, missing or failed results.
+9. If Managed Pricing is enabled, obtain fresh `GetUsersPriceLevelsAsync` results at final confirmation: gift sender price level must be greater than or equal to recipient; item-for-item trade participants must have equal levels. Fail closed on errors/missing values and do not rely on stale cache.
+10. Use a durable TransferId state machine with immutable offer revision/fingerprint, escrow, two-party agreement, five-second server countdown, final validation, idempotent recipient delivery and crash recovery. No direct pair of uncoordinated profile writes.
+11. **Trade invitations must not forcibly open a menu.** Deliver a small non-blocking invite toast with Accept, Decline and Later. Dismissing/Later leaves the invite pending until expiry. A persistent Exchange icon/tab exposes pending invitations and lets the recipient accept later. Accepting is an explicit player action; only then does a focused trade panel open.
+12. A trade countdown begins only after both players have confirmed the exact same offer revision. The server owns the five-second deadline. Either party may cancel. Any offer edit, disconnect, policy failure, friendship change, invalid copy, profile lease loss or eligibility change cancels/resets the countdown. At zero, the server revalidates all conditions and commits; the timer reaching zero alone is not success.
+13. Keep the Exchange menu, shop, inventory, invite toast and trade panel inside the shared Ruined Season UI design system. Do not add competing visual languages. Support touch, gamepad, keyboard/mouse, preferred input switching, safe areas, narrow aspect ratios, readable text and deterministic focus order.
+14. Display current player-specific platform prices; the proposed default prices in the crosswalk are not runtime price values and do not authorize Creator Hub edits.
+15. Keep all catalog rows Draft/hidden until verified IDs, final assets, copy grants, schema migration, transfer/death-loss logic, UI and device QA, support/recovery and owner release gates pass.
+16. Keep `CommerceEnabled = false` and active product maps empty until all verification and release gates pass and the owner explicitly authorizes commerce activation.
 
 ## 7. Release status
 
