@@ -364,3 +364,17 @@ Add to each record:
 Unknown values remain TBD; do not infer a rig type or permission from an animation filename.
 
 Primary sources: [Animator API](https://create.roblox.com/docs/reference/engine/classes/Animator), [Animation API](https://create.roblox.com/docs/reference/engine/classes/Animation), [Animation events](https://create.roblox.com/docs/animation/events).
+
+## Roblox asset permission and provenance gate — 27 December 2026
+
+The Animator replication rules above do not imply asset permission. Before a clip is integrated:
+- Verify the actual Roblox Animation asset ID, owner account/group, source file/revision, moderation status, rights/provenance and exact target experience permission.
+- Asset Privacy's default toggle applies only to newly created Images, Decals and Meshes; Animation assets use their own permission workflow. Restricted animation assets must be granted to the game/universe before they can be used at runtime.
+- Confirm the animator/rig owner and intended target experience. A clip uploaded under a different creator/group must not be assumed usable in the game's owner context.
+- Confirm every required mesh/texture dependency of the animated rig is permitted as well.
+- Record runtime load result and Output diagnostics in a development experience first. Missing or denied animation resolves to the approved fallback pose/state, not a stuck readiness barrier.
+- Production game access to a Restricted asset is permanent; do not grant a production UniverseId during exploratory asset validation.
+
+Add these fields to registry entries: asset_owner_type, asset_owner_id, source_creator, rights_provenance, moderation_state, permission_mode, allowed_universe_ids, permission_evidence, source_file_hash, source_revision, imported_asset_version, runtime_load_result and fallback_test_evidence.
+
+See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19.
