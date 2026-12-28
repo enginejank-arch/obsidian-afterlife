@@ -1060,3 +1060,7 @@ This improves greybox visual identity for review. It does not supply production 
 ### Repeated Studio structural smoke check — 2026-12-28
 
 A repeated Edit-mode check passed for all five saved prototype passes. Each map retained `RuntimeReady=false`; each child `VisualPass_PrototypeOnly` folder retained `PrototypeOnly=true` and `RuntimeReady=false`; every generated BasePart was non-colliding and prototype-marked. Generated BasePart counts were Hollow Forest 38, Forgotten Valley 25, Rookery Fairgrounds 40, Ashglass Foundry 38, and Cinderline Ridge 38. The check verifies structure and prototype fences only, not traversal, runtime loading, gameplay, or production art quality.
+
+### Current branch build and configuration check — 2026-12-28
+
+On the current local source branch head, Rojo 7.8.1 successfully built `default.project.json`, `match.project.json`, and `test.project.json`. Static consistency checks found all five V1 map IDs in both runtime catalogs, all five YAML manifests present with `runtimeReady: false`, the confirmed UniverseId `10796067101`, and both PlaceID values still at zero fail-closed sentinels. This is not Luau test execution or live-service verification.
