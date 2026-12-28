@@ -3,6 +3,8 @@
 -- Persistent per-user threat history with compare-and-commit selection.
 -- A stale concurrent match cannot commit the same candidate from an old version.
 
+local PerformanceDiagnostics = require(script.Parent:WaitForChild("PerformanceDiagnostics"))
+
 local RoleHistoryStore = {}
 RoleHistoryStore.__index = RoleHistoryStore
 
@@ -59,12 +61,42 @@ function RoleHistoryStore.new(dependencies: any)
 	return self
 end
 
+function RoleHistoryStore:_getAsync(key: string)
+	if PerformanceDiagnostics.Enabled then
+		return PerformanceDiagnostics.Measure("RoleHistoryStore.GetAsync", function()
+			return pcall(function() return self._store:GetAsync(key) end)
+		end)
+	end
+	return pcall(function() return self._store:GetAsync(key) end)
+end
+
+function RoleHistoryStore:_updateAsync(key: string, transform: (any) -> any)
+	if PerformanceDiagnostics.Enabled then
+		return PerformanceDiagnostics.Measure("RoleHistoryStore.UpdateAsync", function()
+			return pcall(function() return self._store:UpdateAsync(key, transform) end)
+		end)
+	end
+	return pcall(function() return self._store:UpdateAsync(key, transform) end)
+end
+
+function RoleHistoryStore:_removeAsync(key: string)
+	if PerformanceDiagnostics.Enabled then
+		return PerformanceDiagnostics.Measure("RoleHistoryStore.RemoveAsync", function()
+			return pcall(function() self._store:RemoveAsync(key) end)
+		end)
+	end
+	return pcall(function() self._store:RemoveAsync(key) end)
+end
+
 function RoleHistoryStore:GetSnapshot(candidateUserIds: {number})
 	if self._destroyed then return nil, "StoreUnavailable" end
 	if typeof(candidateUserIds) ~= "table" then return nil, "InvalidCandidates" end
 	local histories = {}
 	local versions = {}
 	local seen = {}
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Increment("RoleHistoryStore.SnapshotCandidates", #candidateUserIds)
+	end
 	for _, userId in ipairs(candidateUserIds) do
 		if typeof(userId) ~= "number" or userId <= 0 or userId % 1 ~= 0 or seen[userId] then
 			return nil, "InvalidCandidates"
@@ -73,15 +105,19 @@ function RoleHistoryStore:GetSnapshot(candidateUserIds: {number})
 		local record = nil
 		local lastError = nil
 		for attempt = 1, 3 do
-			local ok, result = pcall(function()
-				return self._store:GetAsync(keyFor(userId))
-			end)
+			if PerformanceDiagnostics.Enabled then
+				PerformanceDiagnostics.Increment("RoleHistoryStore.SnapshotReadAttempts")
+			end
+			local ok, result = self:_getAsync(keyFor(userId))
 			if ok then
 				record = result
 				lastError = nil
 				break
 			end
 			lastError = result
+			if PerformanceDiagnostics.Enabled then
+				PerformanceDiagnostics.Increment("RoleHistoryStore.SnapshotReadFailures")
+			end
 			if attempt < 3 then task.wait(attempt) end
 		end
 		if lastError ~= nil then return nil, "RoleHistoryUnavailable" end
@@ -98,9 +134,7 @@ end
 function RoleHistoryStore:GetMatchSelection(matchId: string)
 	if self._destroyed then return nil, "StoreUnavailable" end
 	if typeof(matchId) ~= "string" or matchId == "" then return nil, "InvalidMatchId" end
-	local ok, record = pcall(function()
-		return self._store:GetAsync("M_" .. matchId)
-	end)
+	local ok, record = self:_getAsync("M_" .. matchId)
 	if not ok then return nil, "RoleHistoryUnavailable" end
 	if typeof(record) ~= "table" then return nil, nil end
 	return {
@@ -123,22 +157,20 @@ function RoleHistoryStore:CommitSelection(expectedVersion: number, selectedUserI
 	local claim = nil
 	local claimError = nil
 	local claimAllowed = false
-	local claimOk, claimResult = pcall(function()
-		return self._store:UpdateAsync(matchKey, function(previous)
-			claimAllowed = false
-			if previous == nil or previous.State == "Retryable" then
-				claimAllowed = true
-				return {
-					UserId = selectedUserId,
-					State = "Pending",
-					CreatedAt = assignedAt,
-				}
-			end
-			if previous.UserId == selectedUserId then
-				claimAllowed = true
-			end
-			return previous
-		end)
+	local claimOk, claimResult = self:_updateAsync(matchKey, function(previous)
+		claimAllowed = false
+		if previous == nil or previous.State == "Retryable" then
+			claimAllowed = true
+			return {
+				UserId = selectedUserId,
+				State = "Pending",
+				CreatedAt = assignedAt,
+			}
+		end
+		if previous.UserId == selectedUserId then
+			claimAllowed = true
+		end
+		return previous
 	end)
 	if claimOk then
 		claim = claimResult
@@ -160,24 +192,22 @@ function RoleHistoryStore:CommitSelection(expectedVersion: number, selectedUserI
 	local versionConflict = false
 	for attempt = 1, 3 do
 		versionConflict = false
-		local ok, result = pcall(function()
-			return self._store:UpdateAsync(keyFor(selectedUserId), function(previous)
-				versionConflict = false
-				local current = copyRecord(previous)
-				if current.LastThreatMatchId == matchId then
-					return current
-				end
-				if current.Version ~= expectedVersion then
-					versionConflict = true
-					return current
-				end
-				current.Version += 1
-				current.ThreatCount += 1
-				current.LastThreatAt = assignedAt
-				current.LastThreatMatchId = matchId
-				current.WaitingSince = assignedAt
+		local ok, result = self:_updateAsync(keyFor(selectedUserId), function(previous)
+			versionConflict = false
+			local current = copyRecord(previous)
+			if current.LastThreatMatchId == matchId then
 				return current
-			end)
+			end
+			if current.Version ~= expectedVersion then
+				versionConflict = true
+				return current
+			end
+			current.Version += 1
+			current.ThreatCount += 1
+			current.LastThreatAt = assignedAt
+			current.LastThreatMatchId = matchId
+			current.WaitingSince = assignedAt
+			return current
 		end)
 		if ok then
 			latest = result
@@ -190,31 +220,27 @@ function RoleHistoryStore:CommitSelection(expectedVersion: number, selectedUserI
 	if lastError ~= nil or latest == nil then return false, nil, "PersistencePending" end
 	if latest.LastThreatMatchId ~= matchId then
 		if versionConflict then
-			pcall(function()
-				self._store:UpdateAsync(matchKey, function(previous)
-					if previous and previous.UserId == selectedUserId and previous.State == "Pending" then
-						local nextRecord = table.clone(previous)
-						nextRecord.State = "Retryable"
-						return nextRecord
-					end
-					return previous
-				end)
+			self:_updateAsync(matchKey, function(previous)
+				if previous and previous.UserId == selectedUserId and previous.State == "Pending" then
+					local nextRecord = table.clone(previous)
+					nextRecord.State = "Retryable"
+					return nextRecord
+				end
+				return previous
 			end)
 			return false, nil, "VersionConflict"
 		end
 		return false, nil, "PersistencePending"
 	end
 
-	local finalizedOk, finalized = pcall(function()
-		return self._store:UpdateAsync(matchKey, function(previous)
-			if previous and previous.UserId == selectedUserId then
-				local nextRecord = table.clone(previous)
-				nextRecord.State = "Committed"
-				nextRecord.CommittedAt = assignedAt
-				return nextRecord
-			end
-			return previous
-		end)
+	local finalizedOk, finalized = self:_updateAsync(matchKey, function(previous)
+		if previous and previous.UserId == selectedUserId then
+			local nextRecord = table.clone(previous)
+			nextRecord.State = "Committed"
+			nextRecord.CommittedAt = assignedAt
+			return nextRecord
+		end
+		return previous
 	end)
 	if finalizedOk and finalized and finalized.UserId == selectedUserId and finalized.State == "Committed" then
 		return true, selectedUserId, nil
@@ -229,9 +255,7 @@ function RoleHistoryStore:GetHistory(userId: number)
 	if typeof(userId) ~= "number" or userId <= 0 or userId % 1 ~= 0 then
 		return nil, "InvalidUserId"
 	end
-	local ok, record = pcall(function()
-		return self._store:GetAsync(keyFor(userId))
-	end)
+	local ok, record = self:_getAsync(keyFor(userId))
 	if not ok then return nil, "RoleHistoryUnavailable" end
 	return copyRecord(record), nil
 end
@@ -239,9 +263,7 @@ end
 function RoleHistoryStore:ClearMatchSelection(matchId: string)
 	if self._destroyed then return false, "StoreUnavailable" end
 	if typeof(matchId) ~= "string" or matchId == "" then return false, "InvalidMatchId" end
-	local ok, err = pcall(function()
-		self._store:RemoveAsync("M_" .. matchId)
-	end)
+	local ok, err = self:_removeAsync("M_" .. matchId)
 	if not ok then return false, "PersistencePending" end
 	return true, nil
 end
