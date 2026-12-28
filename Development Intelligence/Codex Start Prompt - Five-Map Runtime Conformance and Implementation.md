@@ -402,3 +402,18 @@ Before borrowing new source, read section 13 of [[Development Intelligence/Deep 
 - PR #41 is closed/unmerged and is not an active integration target.
 
 Build one explicit integration branch. Preserve PR #54's fail-closed interaction security principles, but reconcile its Afterlife* marker schema and transaction API with the canonical five-map manifest/compiler before porting.
+
+
+## PR #54 objective prompt hardening — preserve controls, do not overstate completion
+
+The main-based PR #54 adapter provides useful candidate controls. Preserve these when reconciling the five-map implementation:
+- server checks `prompt.Enabled == true`;
+- target marker remains under active map model and ProximityPrompt remains a child of that marker;
+- fixed target BasePart is Anchored and CanQuery;
+- allowed match phase, living character, server-measured range and server raycast line of sight;
+- per-marker cooldown and per-player token-bucket rate limiting;
+- unique marker IDs and server-authored progress/action values.
+
+But PR #54 explicitly returns `RequiredItemAdapterNotIntegrated` when a marker contains `AfterlifeRequiredItemId`. Its ObjectiveInteractionAdapter does not inject/call its new InventoryService, and objective progress remains a separate ObjectiveService call. Do not simply remove that fail-closed rejection or add a separate HasItem check followed by inventory consumption and progress update. Implement one transaction coordinator with a stable OperationId and expected inventory revision that atomically coordinates item consumption and objective progress/rollback, then wire it into the actual MatchService and MatchPlace composition.
+
+PR #54 is based on main and must be reconciled with the PR #35/40 five-map compiler/MapLoader schema. Do not copy its `Afterlife*` marker attributes into the five-map template without a deliberate schema migration and generated validator update.
