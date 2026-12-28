@@ -574,3 +574,23 @@ References:
 - https://create.roblox.com/docs/reference/engine/classes/MessagingService
 - https://create.roblox.com/docs/projects/teleport
 - https://create.roblox.com/docs/reference/engine/classes/TeleportService
+
+
+---
+
+## Newer OD-067 composite QueueService branch found — source implementation exists, but P0 defects block promotion — 27 December 2026
+
+The previous branch reconciliation identified an older v5 worker and a newer party-aware schema-v2 queue without a composed worker. A still newer branch is now audited: `codex/rs-od067-composite-matchmaking-worker-v1`. It contains a party-aware MatchmakingQueueService, schema-v2 QueueRepository, source group locks, composite MatchBackend, per-player arrival records and a full MatchPlace gameplay consumer. Do not continue to state that no newer worker exists.
+
+This candidate is not ready for promotion. The latest audit found:
+1. **P0 role omission:** RoleService filters Threat candidates to ControllerOrSurvivor, but then only creates assignments for those eligible users. SurvivorOnly premade Party members receive no Survivor assignment, are not spawned by MapLoader and are omitted from the objective survivor roster. MatchService later fails its full-roster role-count check.
+2. **P0 wrong-server dispatch claim:** every lobby server subscribes to the same global Dispatch topic. _handleDispatch claims the durable outbox before checking the returned SourceJobId/SourcePlaceId. An unrelated server can consume the 30-second dispatch lease and prevent the actual source server from claiming until expiry.
+3. **P0 failed-player retry missing:** MatchBackend records per-user InitFailed and successful arrivals, but no composite retry method consumes InitFailed. Queue dispatch outbox can be completed once TeleportAsync is initiated even while individual group members remain in the source server. The full MatchPlace roster cannot become admitted.
+4. **P0 retention contradiction:** QueueRepository reservationActive treats Dispatched as active, but compactTerminalRecords treats Dispatched as terminal and compacts it after 24 hours. Dispatched only means group dispatch calls were initiated; the composite transfer may still be partial/unknown. This can erase the durable participant-exclusion and reconciliation reference.
+5. **P1 uncertain enqueue rollback:** QueueService immediately unqueues PartyService when EnqueueGroup returns false, including PersistencePending/unknown outcome. The durable enqueue may have succeeded despite the lost response.
+6. **P1 last-mile source lock:** MatchCoordinator checks lobby state/revision and membership, but does not ask PartyService to validate exact current group ReservationId/StartToken/Generation/LockedGroupRevision before transport.
+7. **P1 version bundle enforcement:** composite record stores the full VersionBundle, but MatchService validates only MapVersion and MatchConfigVersion. MapLoader receives only MapId/MatchId and does not compare template/catalog versions against the frozen bundle.
+
+The candidate includes a correctly ordered MatchPlace consumer startup: MatchRuntimeService subscribes before MatchArrivalService.Start. That is a positive correction to earlier MatchPlace event-ordering concerns.
+
+See [[Production/Ruined Season Model and Animation Production/Research Addendum - Composite Queue Service Cross Server Dispatch Role Assignment Partial Arrival and Map Version Gates]] for source SHAs, exact sequences, correction requirements and mandatory tests. This branch has no Actions run or associated PR found; it has not been executed in Studio or live multi-server Roblox.
