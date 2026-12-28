@@ -219,8 +219,10 @@ function LobbyService:_getPublicSnapshots()
 	table.sort(snapshots, function(a, b)
 		return a.Id < b.Id
 	end)
-	PerformanceDiagnostics.Increment("LobbyService.LobbiesScanned", scannedCount)
-	PerformanceDiagnostics.Increment("LobbyService.PublicSnapshotsReturned", #snapshots)
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Increment("LobbyService.LobbiesScanned", scannedCount)
+		PerformanceDiagnostics.Increment("LobbyService.PublicSnapshotsReturned", #snapshots)
+	end
 	return true, snapshots, nil
 end
 
