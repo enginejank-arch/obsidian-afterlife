@@ -363,3 +363,31 @@ The greybox-authoring branch's MapLoader must not be used as the five-map integr
 The `compatibility` fields embedded in the YAML manifests are branch-relative code status, not map content. The first two map manifests declare `expectedTemplateFolder: RuinedSeasonMaps` and MapLoader recognition true; the later three use a false recognition value and omit that folder setting. These values vary with source branch and become stale as code changes. Move them to a branch/commit-stamped ManifestCompatibilityReport and define the template folder once at project/runtime config level. The `unresolvedRequiredValues` prose list is author guidance, not a reliable machine validation source; generate concrete unresolved field paths from the parsed IR.
 
 The current MapLoaderRuntimeReadinessTest uses a MapCatalog where every map has RuntimeReady=false. MapLoader returns MapNotRuntimeReady before checking template hierarchy/controller mode. The test only proves fail-closed admission. It cannot validate successful template loading, the EnvironmentalController/EmbodiedHunter split or the full template bundle. Add a controlled/injected catalog and positive fixtures for both controller modes, while retaining the existing readiness rejection test.
+
+
+## 17. Latest PR #21 source snapshot correction and ObjectivePoint audit — 27 December 2026
+
+A fresh fetch of the current PR #21 head branch `codex/rs-three-map-manifest-authoring` (PR #21 head commit reported as `92efc7b42a6d92a02b9b9416400ab1e131758505`) was compared again against its current generator and validator source.
+
+### 17.1 Optional dependency snapshot correction
+
+Earlier sections of this audit recorded two optional-objective dependency mismatches (Rookery Public Lights and Ashglass Safety Lights). The latest fetched PR #21 Ashglass YAML now sets `AF_RESTORE_SAFETY_LIGHTS.dependencies: []`, matching the current generator and validator expectation. That older Ashglass dependency discrepancy is therefore a stale finding for this latest snapshot; preserve the historical note but do not treat it as a current PR #21 head defect.
+
+The latest fetched PR #21 Rookery YAML still sets `RF_RESTORE_PUBLIC_LIGHTS.dependencies: [RF_RESTORE_FAIR_POWER]`, while the current generator and validator expect no dependency. This is the confirmed current optional dependency mismatch. Resolve it from the canonical map design rather than changing only one duplicate source.
+
+### 17.2 Current ObjectivePoint integrity findings
+
+The newly created [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]] records current point-to-objective and point-to-region defects:
+- Rookery Fairgrounds: six points reuse RF_FIND_MAINTENANCE_ACCESS / RF_MAINTENANCE_TUNNEL.
+- Ashglass Foundry: six points reuse AF_LOCATE_CONTROL_STATION / AF_CONTROL_LOFT; AF extraction marker region disagrees with the map-spec/generator route.
+- Cinderline Ridge: six points reuse CR_RESTORE_WATER_PUMP / CR_WATER_TANK_CREEK.
+- The Studio greybox validator checks Workspace-generated prototype instances against its own hard-coded expectation table. It does not read/parse the YAML manifests and therefore cannot detect a YAML ObjectivePoint mapping defect.
+- The PR #21 YAML point schema and generator can agree separately or diverge separately; neither one alone proves runtime compiler parity.
+
+### 17.3 Runtime compiler coverage omission
+
+The separate PR #40 code-side MapManifestCatalog/MapManifestCompiler projection has no ObjectivePoints or Interactions arrays in the inspected compiled schema/output. It cannot validate the richer PR #21 YAML point/interaction crosswalk even if those YAML rows are corrected. The current branch stacks are also divergent.
+
+The production path therefore needs one canonical typed manifest source that includes both Interactions and ObjectivePoints, a lossless compiler projection and strict one-to-one ID/region/dependency validation. See [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]] for the branch/runtime evidence.
+
+**Status remains blocked:** no map is RuntimeReady; no PR #21 YAML or game source was modified by this audit; no validator/compiler/Studio test was executed.
