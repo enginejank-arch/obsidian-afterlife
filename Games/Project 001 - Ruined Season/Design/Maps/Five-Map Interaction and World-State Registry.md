@@ -152,3 +152,25 @@ Client request contains intent plus opaque nonce only. Server resolves target an
 - Every ability and hazard state has telegraph, active resolution, response, recovery/expiry and cleanup.
 
 **Schema note:** the current design manifests do not yet enumerate this full registry. Codex must extend the manifest/compiler contract by versioned migration and validate the registry at compile time; do not append unrecognized attributes to a runtime template and assume they are consumed.
+
+
+## 9. Buildable placement-zone registry
+
+These zones are map-authored, server-validated placement areas. They are distinct from general shelter regions. The current manifest schema does not yet express all of these zones; add them through an explicit versioned manifest/compiler migration. Do not assume that a BuildableId allowed on a map can be placed anywhere.
+
+| Map | PlacementZoneId | Region | Allowed BuildableIds | Placement purpose / exclusions |
+|---|---|---|---|---|
+| Hollow Forest | `HF_ZONE_SHELTER_CLEARING_A` | `HF_SHELTER_CLEARINGS` | `BUILDABLE_CONCEALED_SHELTER`, `BUILDABLE_NOISE_DAMPENING_SCREEN` | Concealment/shelter pad away from required paths |
+| Hollow Forest | `HF_ZONE_TRAIL_UTILITY` | `HF_DEEP_WOODLAND` | `BUILDABLE_DECOY_EMITTER`, `BUILDABLE_ROUTE_MARKER` | Bounded tactical utility; not inside trap/protected/objective volumes |
+| Forgotten Valley | `FV_ZONE_HIGH_GROUND_A` | `FV_HIGH_GROUND_SHELTER_ZONES` | `BUILDABLE_REINFORCED_SHELTER`, `BUILDABLE_EMERGENCY_LIGHT` | Above flood envelope; not on the mountain evacuation route |
+| Forgotten Valley | `FV_ZONE_FLOOD_CONTROL` | `FV_FLOOD_CORRIDOR` | `BUILDABLE_FLOOD_BARRIER` | Registered channel edge only; cannot block both channels |
+| Forgotten Valley | `FV_ZONE_RIDGE_BEACON` | `FV_MOUNTAIN_EVAC_ROUTE` | `BUILDABLE_SIGNAL_BEACON` | Optional navigation aid outside the extraction approach |
+| Rookery Fairgrounds | `RF_ZONE_FIRST_AID_UTILITY` | `RF_FIRST_AID_PAVILION` | `BUILDABLE_PORTABLE_WORKLIGHT`, `BUILDABLE_NOISE_MASKING_SCREEN` | Local lighting and one bounded sound treatment; no gate/route obstruction |
+| Ashglass Foundry | `AF_ZONE_BREAK_ROOM_COVER` | `AF_BREAK_ROOM_SHELTER` | `BUILDABLE_HEAT_SHIELD_BARRIER`, `BUILDABLE_REINFORCED_COVER` | Utility/cover pad outside objective and traffic lanes |
+| Cinderline Ridge | `CR_ZONE_CAMPGROUND_SHELTER` | `CR_CAMPGROUND_SHELTER` | `BUILDABLE_EMERGENCY_SHELTER` | Recovery pad outside firebreak and route graph |
+| Cinderline Ridge | `CR_ZONE_WATER_CACHE` | `CR_WATER_TANK_CREEK` | `BUILDABLE_WATER_CACHE` | Water reserve point outside pump intake and protected volumes |
+| Cinderline Ridge | `CR_ZONE_FIREBREAK_UTILITY` | `CR_NORTH_FIREBREAK` | `BUILDABLE_FIREBREAK_BARRIER` | Local mitigation only; cannot replace required connected firebreak |
+| Cinderline Ridge | `CR_ZONE_LOOKOUT_BEACON` | `CR_LOOKOUT` | `BUILDABLE_ROUTE_BEACON` | Optional direction aid; never sole source of extraction information |
+
+All zones must include an authored footprint, slope/grounding limits, collision rule, structure cap, team/owner policy, lifetime/damage policy and route/objective/extraction exclusion check. Use server-side overlap/footprint validation. The visual placement preview is advisory only.
+
