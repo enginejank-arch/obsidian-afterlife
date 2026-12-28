@@ -191,12 +191,20 @@ shelterZones:
   - zoneId: HF_SHELTER_FOREST_EDGE
     regionId: HF_FOREST_EDGE
     candidateAllowedBuildables: [KIT_NOISE_DECOY, KIT_NOISE_DAMPENER, KIT_CONCEALED_SHELTER]
+    candidateBuildableCatalogStatus: UnresolvedCandidateIds
+    candidateBuildableCatalogComplete: false
+    unresolvedCandidateBuildables: [KIT_NOISE_DECOY]
+    gameplayCatalogStatus: OwnerReviewRequired
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
   - zoneId: HF_SHELTER_CLEARING
     regionId: HF_SHELTER_CLEARINGS
     candidateAllowedBuildables: [KIT_NOISE_DECOY, KIT_NOISE_DAMPENER, KIT_CONCEALED_SHELTER]
+    candidateBuildableCatalogStatus: UnresolvedCandidateIds
+    candidateBuildableCatalogComplete: false
+    unresolvedCandidateBuildables: [KIT_NOISE_DECOY]
+    gameplayCatalogStatus: OwnerReviewRequired
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
