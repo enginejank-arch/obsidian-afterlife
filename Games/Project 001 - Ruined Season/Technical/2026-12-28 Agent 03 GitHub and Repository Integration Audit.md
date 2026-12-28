@@ -1,0 +1,474 @@
+# Agent 03 — GitHub and Repository Integration Audit
+
+**Project:** Project 001 — Ruined Season (formerly Afterlife)  
+**Audit date:** 2026-12-28  
+**Owner:** Agent 03 — GitHub and Repository Auditor  
+**Status:** Initial comprehensive inventory and high-risk integration review; follow-up branch-level reviews remain open  
+**Authority:** Obsidian vault is canonical for project requirements, decisions, research and executable source. The Afterlife repository is a derived export/synchronization target.
+
+## 1. Executive finding
+
+The development organization has substantial implementation work, but the two repositories are not synchronized and the open pull-request graph is heavily stacked.
+
+Latest live inventory:
+
+| Repository | Default branch | Branches | Open PRs | Draft open PRs | Default-branch blobs |
+|---|---|---:|---:|---:|---:|
+| enginejank-arch/Afterlife | main | 96 | 65 | 65 | 207 |
+| enginejank-arch/obsidian-afterlife | main | 100 | 39 | 39 | 1,098 |
+
+All open PRs returned in the current inventory are drafts. The game repository has 31 branches without an open PR head; the vault repository has 76. These branches are not automatically abandoned and must be reviewed by history and unique contribution before any cleanup.
+
+Main-branch commit snapshots inspected:
+
+- Afterlife main: 0016b9f2b93fc057196e621238bb911416a5853a
+- Obsidian vault main: 84e16e41624750dc9442e9523af37dbfa50cef2c
+
+The counts supersede the earlier quick-pass inventory. Branch and PR counts changed while the live investigation was running.
+
+## 2. Repository authority and inventory
+
+### 2.1 Game repository
+
+Repository: https://github.com/enginejank-arch/Afterlife
+
+The main tree contains 207 files:
+
+| Root path / extension | Count |
+|---|---:|
+| Design | 15 |
+| Research | 113 |
+| prototypes | 46 |
+| src | 24 |
+| tests | 6 |
+| Markdown | 133 |
+| Lua | 47 |
+| Luau | 19 |
+| YAML | 5 |
+| JSON | 3 |
+
+The default branch contains no .github workflow directory. CI and QA workflows are present on development branches, not on main.
+
+The repository contains no physical Roblox map packages or conventional 3D/audio source assets in its current default-branch tree. The current files are primarily source, documentation, configuration and prototypes.
+
+### 2.2 Obsidian vault repository
+
+Repository: https://github.com/enginejank-arch/obsidian-afterlife
+
+The current tree contains 1,098 files. Of these, 741 are at the vault root and 357 are inside the nested obsidian-afterlife/ directory.
+
+Root-level inventory:
+
+| Extension | Count |
+|---|---:|
+| Markdown | 629 |
+| Lua | 42 |
+| Luau | 19 |
+| SVG | 38 |
+| YAML | 6 |
+| JSON | 4 |
+| CSV | 3 |
+| Total | 741 |
+
+The nested obsidian-afterlife/ tree contains 357 files. Every nested path has a corresponding root-level path. Only 3 of the 357 file pairs have identical Git blob hashes; 354 pairs differ. This is a divergent second corpus, not a byte-identical mirror.
+
+**Preservation decision:** do not delete, overwrite or bulk-consolidate the nested corpus. Its intended lifecycle and unique historical value require a separate content and provenance audit. The canonicalization register's 353-file count is a dated historical baseline, not the current root inventory.
+
+### 2.3 Authority boundary
+
+The vault's canonicalization register and Source Code README establish:
+
+- Canonical executable source is under Games/Project 001 - Ruined Season/Source Code/.
+- The external Afterlife repository is a derived export/synchronization target.
+- A commit in Afterlife is not proof that the canonical vault source was updated.
+- A static source audit is not runtime verification.
+- A prototype or design-only manifest is not a production-ready map.
+
+All source synchronization must proceed vault-first, then export to Afterlife with provenance and matching commit evidence.
+
+## 3. Approved requirements governing implementation
+
+The canonical owner-decision register currently records OD-001 through OD-069 as approved. The relevant matchmaking and map decisions are:
+
+- OD-063: five V1 map/threat combinations across distinct Monster and Disaster pillars.
+- OD-064: every map supports one Survivor against one human Threat Controller.
+- OD-065: whole queued groups remain indivisible; compatible Forming matches are filled before new matches.
+- OD-066: social lobby capacity is 1–24, separate from match capacity.
+- OD-067: parties of 2 or 3 are atomic Survivor groups; active backfill is Survivor-only and explicitly server-authorized.
+- OD-068: post-match continuation and regrouping are opt-in and per-player.
+- OD-069: one unified population-first queue, server-assigned roles, a target 12-player fill within approximately 30 seconds, and launch of a valid roster of at least two at fill-window expiry.
+
+The source implementation authorization recorded in the canonical register permits canonical vault source edits for already-approved requirements, together with related contracts, traceability and source-manifest updates. It does not authorize invented unresolved parameters, Studio/live-place execution, publishing, deployment or playtesting.
+
+PR #107 proposes OD-070, allowing a member of an intact party to be selected as Threat. OD-070 is not in the canonical main decision register. Its draft text supersedes the OD-067 Survivor-only party-role restriction and therefore conflicts with the current canonical approved decision. Do not treat PR #107 or branches based on it as authority until the owner decision is explicitly promoted into the canonical register.
+
+## 4. High-risk game repository PR and branch families
+
+### 4.1 Agent 01 — runtime integration
+
+PR #69: https://github.com/enginejank-arch/Afterlife/pull/69
+
+- Head: codex/agent1-gameplay-runtime-factory-20261228
+- Head SHA inspected: 9a06a730ba3c2794cc886e54ff43a7c08ea8c0bc
+- Base: codex/afterlife-policy-results-port-v1
+- Draft, open, unmerged.
+- GitHub reports the branch mergeable against its declared base.
+- Latest check run compiled Luau and validated project manifests successfully.
+- Compare against main: 778 commits ahead and 11 behind, 215 changed files.
+
+This is a large stacked integration branch, not a small standalone PR. It includes MatchPlace startup coordination, GameplayRuntimeFactory, MatchRuntimeService, durable transfer-attempt work, selected matchmaking worker modules and imports from Agent 02.
+
+The latest MatchPlaceBootstrap still declares the core runtime, publisher, results, reward, return and gameplay runtime variables without constructing them. MatchPlaceStartupCoordinator requires those services and fails closed when they are absent. This is an intentional safety gate, not proof of a completed MatchPlace runtime.
+
+The MatchPlaceReadinessGate also requires the complete module graph and runtime-ready map catalog. The five map entries remain not runtime-ready, so the destination is not launchable.
+
+### 4.2 Agent 02 — Threat and match completion
+
+PR #66: https://github.com/enginejank-arch/Afterlife/pull/66
+
+- Head: codex/agent2-threat-runtime-match-completion
+- Head SHA inspected: 52f32868352661525a0c023330b96ef736629629
+- Draft, open.
+- Compare against main: 788 commits ahead and 11 behind, 162 changed files.
+- Latest observed Luau validation checks were still in progress.
+
+The branch contains Threat ability/runtime work, combat and Survivor state services, match outcome and result-related modules. Agent 01 has selectively imported parts of this work. The source conflict register still records unresolved outcome-authority and disconnect-replay issues.
+
+Agent 03 does not approve combat policy, outcome semantics or numeric tuning. Agent 02 owns those decisions; Agent 01 owns runtime composition.
+
+### 4.3 Agent 03 — five-map implementation
+
+PR #79: https://github.com/enginejank-arch/Afterlife/pull/79
+
+- Head: agent3/map-content-runtime-integration-20261228
+- Head SHA inspected: 7e06bda508f6560e084acf442534082114e2e8d6
+- Base: codex/agent1-gameplay-runtime-factory-20261228 at an older base SHA.
+- Draft, open; no check runs were returned for the current head.
+- Compared with the current PR #69 head: 71 commits ahead and 105 behind, 24 changed files.
+
+The PR adds a large map-content tranche: map manifest projection, compiler, resource definition compiler, interaction resolver, MapLoader validation, Studio greybox authoring scripts and associated tests. It does not provide physical Roblox map assets or Studio verification.
+
+The PR body explicitly states that all five maps remain DesignOnly, MapVersion is TBD and RuntimeReady is false. Resource, shelter, hazard, ability and physical asset gaps remain.
+
+**Integration treatment:** conflicted/stale base. Reconcile against the current Agent 01 head before proposing any merge. Do not merge it directly into the older base SHA.
+
+### 4.4 Agent 04 — client experience
+
+PR #71: https://github.com/enginejank-arch/Afterlife/pull/71
+
+- Head: codex/agent4-client-experience-completion-2026-12-28
+- Draft, open.
+- Latest observed compile checks passed.
+
+The branch contains Survivor and Threat client experience, role-reveal, notification and state-fencing improvements. The vault traceability record says the latest client work still needs integration into Agent 01's MatchPlace composition, including remote provisioning, providers and publication bridge setup.
+
+Client code is not integrated merely because the branch compiles.
+
+### 4.5 Agent 05 — QA and release validation
+
+PR #78: https://github.com/enginejank-arch/Afterlife/pull/78
+
+- Head: qa/agent5-release-validation-20261228
+- Head SHA inspected: 91c6c7bccecf0dbc781cbc100446975fd7a31035
+- Draft, open.
+- Compared with current PR #69 head: 3 commits ahead and 32 behind, 18 changed files.
+
+Latest observed checks:
+- Rojo mapping and registered-test inventory: passed.
+- Luau parser and bytecode compilation: passed.
+- Rojo builds for all three projects: passed.
+- Advisory static diagnostics: completed.
+- Lune script execution: failed.
+
+The QA branch's release-readiness report records a NO-GO assessment. Its earlier 76-suite run had 30 passing and 46 non-passing scripts: 17 unsupported fake Roblox Instance classes, 3 scheduler/yield emulation limitations, 2 source parse failures, 3 table-freeze/immutability failures and 21 other assertion/runtime failures. The current PR head still has a failed Lune gate; the detailed per-script result for the latest head was not available in the inspected response.
+
+No TestEZ, Roblox Studio, device, multiplayer, live-service, publish or deployment verification is established by the CI evidence.
+
+### 4.6 Agent 06 — security and composition hardening
+
+Relevant PRs:
+- PR #74: https://github.com/enginejank-arch/Afterlife/pull/74
+- PR #75: https://github.com/enginejank-arch/Afterlife/pull/75
+- PR #81: https://github.com/enginejank-arch/Afterlife/pull/81
+
+PR #74 and PR #75 have successful compile checks. PR #81 has no check run returned for its inspected head and is 32 commits ahead / 44 behind the current Agent 01 head.
+
+These are stacked security changes, not independent merge candidates. Preserve their exact parent relationships and re-evaluate them after Agent 01's composition branch is reconciled.
+
+### 4.7 Agent 07 — persistence and transfer recovery
+
+PR #80: https://github.com/enginejank-arch/Afterlife/pull/80
+
+- Head: codex/agent7-transfer-attempt-hardening-2026-12-28
+- Base: codex/rs-matchplace-results-return-port
+- Draft, open.
+- No check run returned for the inspected head.
+
+This branch must be reconciled with the existing Phase A transfer-attempt identity and the still-unresolved Phase B durable map/roster identity tuple. Do not overwrite or re-key existing transfer data.
+
+## 5. Matchmaking architecture comparison
+
+### 5.1 Approved behavior
+
+OD-065 through OD-069 require:
+- atomic whole-group reservation and dispatch;
+- parties of 2 or 3 admitted as Survivor groups;
+- solo participants eligible for the single Threat role or Survivor role through server-side RoleService;
+- no player role choice, ticket or opt-in/out;
+- compatible Forming matches filled before creating new matches;
+- a reserved Threat slot until the single Threat Controller is assigned;
+- no active backfill unless the server explicitly opens BackfillOpen;
+- no splitting of groups larger than 12.
+
+### 5.2 Afterlife PR #69 queue implementation
+
+The current Agent 01 branch uses separate components:
+- MatchmakingQueueRepository — durable global ledger;
+- MatchmakingQueueWorker — single-writer reservation and fill orchestration;
+- MatchmakingQueueMessagingAdapter — source-server lock/unlock transport;
+- MatchmakingQueueAdmissionService — queue admission and cancellation;
+- MatchmakingPolicy — group validation, Forming-match selection and roster construction.
+
+Source inspection confirms:
+- Party groups are 2–3 members and SurvivorOnly.
+- Solo groups are one member and ControllerOrSurvivor.
+- SelectExistingFormingMatch and durable OpenFormingReservation / AppendReservationGroups paths exist.
+- The repository uses a durable dispatch outbox and worker lease fencing.
+- MessagingService is a wake-up/transport layer, not the durable authority.
+
+The critical blocker is dispatch consumption. The current admission service defaults DispatchConsumerReady to false; WaitingRoom admission fails closed with MatchmakingDispatchConsumerUnavailable. The worker is not started as a production queue path because no complete transfer consumer is composed.
+
+This implementation is policy-aligned with OD-067 and OD-069 but is not operational.
+
+### 5.3 Obsidian PR #118–#125 queue stack
+
+Stack:
+- PR #118 — PartyService queue and composite-transfer contracts.
+- PR #119 — durable FormingMatch index and append transactions.
+- PR #121 — PartyService group-scoped composite transfer.
+- PR #123 — FormingMatch cancellation and allocator foundations.
+- PR #125 — PartyService group queue worker.
+
+Relevant links:
+- https://github.com/enginejank-arch/obsidian-afterlife/pull/118
+- https://github.com/enginejank-arch/obsidian-afterlife/pull/119
+- https://github.com/enginejank-arch/obsidian-afterlife/pull/121
+- https://github.com/enginejank-arch/obsidian-afterlife/pull/123
+- https://github.com/enginejank-arch/obsidian-afterlife/pull/125
+
+The PR #125 head contains a 1,429-line MatchmakingQueueRepository, 696-line MatchmakingQueueService, 263-line MatchmakingAllocator and 502-line CompositeMatchTransfer. It adds a FormingMatch index and group-scoped composite transfer.
+
+However, its branch ancestry passes through PR #107 / PR #109 OD-070 work. The source explicitly permits a party member to become Threat, which conflicts with canonical OD-067's Survivor-only premade parties. Its queue repository header also lists OD-070.
+
+**Integration treatment:** conflicted. Do not merge the stack as-is. Its FormingMatch index and allocator may contain reusable work, but any reuse requires Agent 01/04 review, removal of unapproved OD-070 behavior, and tests proving whole-party Survivor-only composition.
+
+### 5.4 Matchmaking recommendation
+
+Use the OD-065–OD-069-aligned behavior in the Agent 01 branch as the policy baseline. Do not combine the two queue repositories or queue orchestrators by filename similarity. Compare their state schemas, reservation transitions, lease fences, forming-match records, outboxes and transfer consumers before selecting reusable modules.
+
+The Obsidian PR #125 FormingMatch index may be considered as a source of ideas or isolated components after the OD-070 dependency is removed and its state model is reconciled. It is not a drop-in replacement for the Agent 01 queue.
+
+## 6. Map and controller integration conflicts
+
+### 6.1 Canonical target vocabulary
+
+The current Obsidian MapLoader API contract defines:
+- EmbodiedHunter for Warden, Bellman and Breaker.
+- EnvironmentController for Tempest and Wildfire.
+
+The current canonical main RoleService maps ForgottenValley to DisasterController and HollowForest to Warden. The five-map registry must preserve the distinction between:
+- broad role: Threat;
+- controller role/type: DisasterController for both disaster maps;
+- threat archetype: TEMPEST or WILDFIRE;
+- controller mode: EnvironmentController.
+
+### 6.2 Conflicting source implementations
+
+Obsidian PR #127's MapCatalog:
+- uses ThreatRole=DisasterController for both disaster maps;
+- uses ControllerMode=EnvironmentalSystem, which differs from the current MapLoader API contract's EnvironmentController.
+
+Afterlife PR #79's MapCatalog:
+- uses ControllerMode=EnvironmentController;
+- uses ThreatRole=Tempest and ThreatRole=Wildfire for disaster maps, which differs from the current canonical RoleService's DisasterController mapping.
+
+These are two competing interpretations. Do not merge either catalog without reconciling both fields. The likely safe contract shape is one shared DisasterController role plus a separate ThreatArchetypeId for Tempest/Wildfire, with EnvironmentController as the mode name; Agent 04 should confirm the exact architecture before source integration.
+
+### 6.3 Manifest authority mismatch
+
+The canonical vault main contains five design-only manifests under:
+Games/Project 001 - Ruined Season/Design/Maps/Manifests/
+
+All five have RuntimeReady=false and unresolved version, tuning, asset and content values.
+
+Afterlife PR #79 adds a separate root-level Design/Maps manifest set with a different schema and substantially different contents. The external files are roughly 313–326 lines each, while the canonical vault files are roughly 177–209 lines each. They must not be treated as synchronized copies.
+
+The vault's MapManifestCompiler API contract remains Proposed / owner approval pending and states design-only. PR #79 contains a partial compiler implementation in the derived repository. This is an authority mismatch: implementation exists outside the canonical source while the canonical contract and source remain unpromoted.
+
+**Required action:** Agent 03 and Agent 04 must establish one canonical manifest schema and a deterministic YAML-to-Lua projection/parity check. Do not silently replace the vault manifests with the derived repository versions.
+
+### 6.4 Physical map readiness
+
+The five map entries are not production-ready. The repositories do not contain physical Roblox map model packages. The PR #79 Studio scripts are authoring tools, not evidence that greyboxes were generated or inspected.
+
+No map can be represented as playable because a MapCatalog entry, manifest, lobby card or greybox generator exists.
+
+## 7. MatchPlace, results, rewards and return lifecycle
+
+The default-branch MatchPlaceBootstrap constructs transfer repository/backend, player data, arrival, profile session and monetization services. It does not construct the complete gameplay runtime.
+
+The Agent 01 branch contains:
+- MatchPlaceStartupCoordinator;
+- MatchRuntimeService;
+- GameplayRuntimeFactory;
+- GameplayRuntimeService;
+- a structural MatchPlaceReadinessGate.
+
+The bootstrap currently leaves core MatchService, MatchRuntimeService, MatchSnapshotPublisher, MatchResultsService, RewardService, ReturnToHubCoordinator and GameplayRuntimeService unconstructed. StartupCoordinator requires them and blocks startup.
+
+The Agent 01 conflict register records:
+- C1: Phase A transfer attempt identity exists, but durable MapVersion, MapVersionBundle and RosterRevision are absent. The exact Phase B transfer tuple remains unresolved; the factory fails closed.
+- C2: source-template versus active-clone ownership required reconciliation for ResourceSpawns and ProtectedVolumes.
+- C3: interaction manifests must resolve stable authored markers to actual server-owned instances; client-provided world instances are not accepted.
+- C4: combat revive-validator function/object shape mismatch needs a composition adapter and Agent 02 confirmation.
+- C5: MatchOutcomeCoordinator exists but is not yet the canonical MatchService outcome authority.
+- C6: MatchPlaceBootstrap does not yet construct and wire the complete runtime graph.
+
+The current Agent 01 GameplayRuntimeFactory is designed to own the auxiliary Inventory, Resource, Crafting, Shelter and TrustedInteraction graph. MatchService.InitializeMatch owns the core role, combat, Survivor, Threat, objective, hazard, controller and outcome initialization. Avoid constructing duplicate core services in the factory.
+
+The result/reward/return modules are present across stacked branches, but module presence and registered tests do not prove runtime composition or durable end-to-end behavior.
+
+## 8. CI and verification evidence
+
+| Branch / PR | Evidence observed | Result |
+|---|---|---|
+| Afterlife PR #69 | Luau compile and project manifest check | Pass |
+| Afterlife PR #66 | Latest compile checks | In progress at inspection |
+| Afterlife PR #71 | Luau compile checks | Pass |
+| Afterlife PR #74 | Luau compile check | Pass |
+| Afterlife PR #75 | Luau compile checks | Pass |
+| Afterlife PR #78 | Inventory, parser, Rojo builds, advisory diagnostics | Pass |
+| Afterlife PR #78 | Lune registered-script execution | Fail |
+| Afterlife PR #79 | No current-head checks returned | Unknown |
+| Afterlife PR #80 | No current-head checks returned | Unknown |
+| Afterlife PR #81 | No current-head checks returned | Unknown |
+
+No Roblox Studio, live DataStore, TeleportService, MessagingService, multiplayer, physical map, publish or deployment verification is claimed.
+
+## 9. Integration classification
+
+| PR / branch | Classification | Reason |
+|---|---|---|
+| Afterlife #69 Agent 01 runtime | READY WITH CONDITIONS | Static compile pass; large stacked branch; MatchPlace composition and Phase B identity remain blocked |
+| Afterlife #66 Agent 02 Threat/runtime | BLOCKED | Checks in progress; outcome/disconnect integration remains unresolved |
+| Afterlife #71 Agent 04 client | READY WITH CONDITIONS | Compile passes; not yet composed into current Agent 01 MatchPlace branch |
+| Afterlife #78 Agent 05 QA | BLOCKED | Lune execution gate fails; external Studio/service gates remain open |
+| Afterlife #79 Agent 03 maps | CONFLICTED | Stale parent branch; controller role/mode mismatch; manifest divergence from vault |
+| Afterlife #74/#75 Agent 06 security | READY WITH CONDITIONS | Compile checks pass; stacked dependencies require rebase/review |
+| Afterlife #80 Agent 07 transfer | UNKNOWN | No current-head checks returned; transfer tuple remains unresolved |
+| Afterlife #81 Agent 06 composition security | UNKNOWN | No current-head checks returned; diverged from current Agent 01 head |
+| Obsidian #125 queue stack | CONFLICTED | Includes unpromoted OD-070 behavior that conflicts with OD-067 |
+| Obsidian #127 five-map foundation | CONFLICTED | Stale branch; EnvironmentalSystem mode differs from canonical contract |
+| Obsidian #130 Agent 03 content log | READY WITH CONDITIONS | Documentation evidence useful; base is behind current main and requires rebase |
+| Obsidian #90–#93 policy branches | ARCHIVAL / REFERENCE | Their approved OD-065–OD-069 requirements are now in canonical main; source branches remain unmerged |
+| Obsidian #132 OD-071 protocol | UNKNOWN / PENDING PROMOTION | Draft owner-decision PR; not part of current main authority |
+
+Classification does not authorize a merge.
+
+## 10. Dependency and conflict map
+
+### Matchmaking dependency chain
+
+PartyService and LobbyService
+→ queue admission and party revision snapshot
+→ durable queue repository
+→ worker lease and reservation
+→ source-group lock acknowledgements
+→ FormingMatch fill / whole-group allocation
+→ immutable roster and RoleService assignment
+→ durable transfer preparation
+→ dispatch consumer
+→ MatchPlace arrival verification
+→ complete roster/profile readiness
+→ MatchRuntimeService and gameplay initialization.
+
+Current blocking boundary: dispatch consumer and complete transfer/runtime integration. Do not activate queue admission before the dispatch consumer is ready.
+
+### MatchPlace dependency chain
+
+MatchRecordRepository / MatchBackend
+→ MatchArrivalService
+→ profile session readiness
+→ complete roster event
+→ MatchService.InitializeMatch
+→ core gameplay services and map context
+→ GameplayRuntimeFactory auxiliary services
+→ client-safe snapshot publication
+→ results and reward finalization
+→ per-player return obligations
+→ return arrival and opt-in continuation.
+
+Current blocking boundaries: missing durable Phase B map/roster identity, missing complete bootstrap composition, missing outcome authority integration, map content readiness and QA execution.
+
+### Map dependency chain
+
+Approved map portfolio and canonical map manifests
+→ MapCatalog identity/role/mode registry
+→ manifest projection/compiler and parity check
+→ MapLoader template and marker validation
+→ map-specific objective/resource/shelter/hazard/interaction services
+→ MatchService initialization barrier
+→ Studio physical validation
+→ production readiness approval.
+
+Current blocking boundaries: controller naming conflict, canonical manifest schema parity, unresolved values/assets, no physical map models and no Studio verification.
+
+## 11. Recommended coordinated actions
+
+1. **Agent 01:** designate one current integration base and publish the exact target commit SHA. Reconcile child branches before merge; PR #79, #78 and #81 are not based on the current Agent 01 head.
+2. **Agent 04:** settle the canonical ControllerMode and ThreatRole/ThreatArchetypeId projection. Use the current MapLoader API contract as the starting authority and verify against RoleService.
+3. **Agent 01 + Agent 03:** establish one canonical map-manifest schema in the vault and a deterministic projection/parity process. Do not maintain divergent root-level manifest copies in Afterlife.
+4. **Agent 01 + Agent 02:** complete the durable transfer identity decision/contract boundary and the MatchOutcomeCoordinator integration without inventing the Phase B schema or outcome policy.
+5. **Agent 01:** keep MatchmakingQueueAdmissionService fail-closed until a real dispatch consumer is composed and recovery-tested.
+6. **Agent 01 + Agent 04:** use the OD-065–OD-069-aligned queue path. Harvest any reusable FormingMatch index work only after removing OD-070 and proving party-role invariants.
+7. **Agent 02:** close the disconnect Pending/replay path and ensure ResultValidator preserves OD-067 Survivor-only premade party semantics.
+8. **Agent 05:** resolve Lune failures or classify engine-required suites with a separately executable Roblox Studio test path. Do not convert emulator blockers into passes.
+9. **Agent 06:** rebase security work onto the chosen integration head and verify recipient/roster/movement trust boundaries after composition.
+10. **Agent 08:** preserve this report, branch lineage, CI evidence and superseded implementation lessons in the correct knowledge locations.
+
+## 12. Preservation requirements
+
+- Preserve all 96 Afterlife branches and 100 vault branches until history and unique functionality are reviewed.
+- Preserve every open PR and its branch ancestry.
+- Do not force-push, delete, close or merge any branch as part of this audit.
+- Preserve legacy DataStore names, keys and schemas.
+- Keep design-only map manifests and prototypes visibly non-production.
+- Preserve the nested 357-file vault corpus pending a separate provenance audit.
+- Keep the failed QA evidence and CI logs; do not replace failed evidence with source-presence claims.
+
+## 13. Verification and remaining uncertainties
+
+Verified through live GitHub repository metadata, recursive trees, branch inventories, PR metadata, PR file lists, selected source-file reads, compare-commit results and CI check-run metadata.
+
+Not performed:
+- No code changes in either game source repository.
+- No merge, close, delete, branch rewrite or force-push.
+- No automated test execution from this audit.
+- No Luau/Studio execution outside the existing GitHub Actions evidence.
+- No live service or multiplayer testing.
+- No physical map inspection.
+
+Remaining uncertainties:
+- 31 Afterlife and 76 vault branches have no open PR head; each requires last-commit and unique-contribution review before archival classification.
+- The complete historical PR/commit lineage for all branches is not yet fully enumerated.
+- The current latest Lune per-script failure details were not returned by the inspected check-run metadata.
+- The nested vault corpus's intended role and provenance are not yet established.
+- Exact Phase B transfer schema and remaining runtime policy parameters remain outside Agent 03's authority.
+
+## 14. Agent 03 disposition
+
+The highest-risk integration issue is not a lack of code. It is competing implementations and divergent histories across two repositories with a strict canonical-source boundary.
+
+Agent 03 recommends preserving the existing work, choosing one integration base, reconciling policy and API ownership, and promoting source from the vault before exporting it to Afterlife.
+
+No one-time discretionary override has been used.
