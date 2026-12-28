@@ -327,7 +327,7 @@ Earlier statements that there were no visual-pass scripts must be read as “no 
 
 Canonical source mirrors now exist under [[Games/Project 001 - Ruined Season/Source Code/studio/README]]:
 - BuildFiveMapLandmarkPrototype.lua — 17 map-specific landmark assemblies / 72 static Parts, including the Forgotten Valley floodgate control house aligned to ENV3D-FV-001.
-- BuildFiveThreatPresentationPrototype.lua — five static presentation assemblies / 40 Parts: Warden, Bellman, Breaker, Tempest and Wildfire.
+- BuildFiveThreatPresentationPrototype.lua — five static presentation assemblies / 42 Parts: Warden, Bellman, Breaker, Tempest and Wildfire.
 - ValidateFiveMapVisualPass.lua — read-only validation of visual, landmark and Threat presentation prototype isolation.
 - Agent06VisualPassValidationContract.md — explicit invariants and non-claims.
 
