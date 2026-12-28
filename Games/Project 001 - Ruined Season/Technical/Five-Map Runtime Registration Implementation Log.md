@@ -577,3 +577,17 @@ Source commits:
 - Updated source validation report: `9ea69bbf0397c15eb3b2a02a890caf26e977aeae`.
 
 PR #21 authoring owner was notified in comment 8144083105. PR #59 interaction adapter owner was asked to confirm pointId → MarkerId in comment 8144083725. No owner approval or Studio evidence is recorded. Source PR #63 remains draft; no map is RuntimeReady.
+
+
+### Map-specific 3D asset coverage audit
+
+The Generated Asset Packs index describes its 56 pack documents as written briefs/generation prompts, not automatically generated or imported assets.
+
+Inspected map-specific briefs exist for:
+- Hollow Forest: understory/forest floor (Batch 014), underground facility/utility structures (015), extraction preparation equipment (017), research evidence artifacts (018).
+- Forgotten Valley: emergency infrastructure/evacuation routes (013), mountain evacuation terrain/vista (016), flooded residential shells/salvage (019), floodwater/shoreline transitions (020), civic/commercial frontage (021).
+- Shared kits: landmarks (005), shelter/objective props (006), resource/crafting/survivor equipment (007), hazard/threat effects (008), environmental storytelling/route framing (009), door/gate/hatch components (012/022), plus shared materials, decals, lighting, weather and audio.
+
+No dedicated map-specific 3D environment pack documents were found for Rookery Fairgrounds, Ashglass Foundry or Cinderline Ridge in the current pack index. These maps have design specifications and generic shared kits, but need approved map-specific model briefs and actual asset deliverables.
+
+No binary meshes, textures, Roblox model files, images or audio assets were found in either repository. SVG animation prototypes are not environment geometry. There are no generated models available to import into Studio. The source validation report now records this gap at commit `7661300c553282ba22dd1040eccd0f1717805b1c`.
