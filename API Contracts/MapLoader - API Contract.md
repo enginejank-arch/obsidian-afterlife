@@ -387,3 +387,16 @@ Do not treat the five-map greybox generator output as a MapLoader template:
 - Generated ability definitions omit EffectDefinitionId, timing, phase and region fields required by the corresponding controller service.
 
 MapLoader's RuntimeReady gate and PrototypeOnly rejection must remain. Do not relax them to admit the greybox output.
+
+
+---
+
+## 14. Five-map branch reconciliation — 2026-12-27
+
+**Default-branch source fact:** the inspected `enginejank-arch/Afterlife` main MapLoader still contains only ForgottenValley and HollowForest in its allowlist.
+
+**Feature-branch source fact:** `implementation/five-map-runtime-registration` adds MapCatalog with all five IDs and a new version-gated MapLoader, but MapCatalog currently sets RuntimeReady=false and leaves all version-bundle fields as TBD. The feature-branch loader returns MapNotRuntimeReady until the version bundle is complete. It is a partial static source implementation, not a merged or Studio-verified five-map runtime.
+
+The five YAML manifests are design-only/runtimeReady=false and no complete authored templates have been verified. Do not mark five-map MapLoader complete until all five versioned templates compile, load, validate and pass Studio/runtime tests.
+
+For map audio event requirements and verified source signal gaps, see [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]]. The audio path must be downstream of validated map/hazard/objective owners and must not independently infer map or gameplay readiness.
