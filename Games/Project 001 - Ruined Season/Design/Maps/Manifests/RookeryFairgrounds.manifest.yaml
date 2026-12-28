@@ -120,7 +120,7 @@ resources:
 shelterZones:
   - zoneId: RF_FIRST_AID_SHELTER
     regionId: RF_FIRST_AID_PAVILION
-    allowedBuildables: [BUILDABLE_PORTABLE_WORKLIGHT, BUILDABLE_REINFORCED_COVER]
+    allowedBuildables: [BUILDABLE_PORTABLE_WORKLIGHT, BUILDABLE_NOISE_MASKING_SCREEN]
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
