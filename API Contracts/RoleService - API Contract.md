@@ -39,8 +39,11 @@ Exactly one player per match.
 
 The threat role is map-dependent:
 
-- The Forgotten Valley: Disaster Controller.
-- The Hollow Forest: Warden.
+- Hollow Forest: Warden.
+- Forgotten Valley: Tempest (DisasterController role type).
+- Rookery Fairgrounds: Bellman.
+- Ashglass Foundry: Breaker.
+- Cinderline Ridge: Wildfire (DisasterController role type).
 
 Survivor
 
@@ -139,8 +142,8 @@ Requirements:
 7. Assign every remaining player as a survivor.
 8. GroupId/PartyId is allocation metadata only. The complete final roster is the Threat-selection candidate set; a party member may be selected as Threat while the other party members are Survivors in the same match.
 9. Validate the final assignments.
-9. Commit the assignments atomically.
-10. Record the assignment history.
+10. Commit the assignments atomically.
+11. Record the assignment history.
 
 The service must not partially finalize an invalid assignment.
 
