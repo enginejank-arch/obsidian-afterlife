@@ -840,3 +840,10 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** Wrong security patch or false claim that the legacy ProximityPrompt callbacks have been secured by the new request adapter.
 **Control:** Keep the paths distinct. TrustedInteractionAdapter validates its request envelope/TargetStableId and active map instance. ObjectiveInteractionAdapter and EscapeCoordinator are the older ProximityPrompt paths; their callbacks need server-side prompt.Enabled validation plus independent match/role/phase/distance/LOS checks.
 **Proof:** Tests separately exercise request-envelope attacks and prompt-trigger attacks; neither test suite is used as a substitute for the other.
+
+
+### F78 — Server ability orchestration is mistaken for a complete controller UI
+**Cause:** Codex sees ThreatService request/status/snapshot methods and assumes the Threat HUD receives live transitions.
+**Symptom:** No Threat-specific client controller or RemoteEvent publisher exists in the inspected PR #40 branch; telegraph/effect/recovery state has no connected live client delivery path. A panel mock can exist without authoritative transition updates.
+**Control:** Define one server-to-client snapshot/transition contract with match/MapVersion/request identity, event/revision ordering, stale-event rejection and recovery polling. Implement and compose the RemoteEvent bridge and Threat client controller; keep domain success server-authoritative.
+**Proof:** Real 1v1 ability request drives telegraph and committed result to client in correct revision order; reconnect/poll recovery restores current state; no client can claim effect success from local animation.
