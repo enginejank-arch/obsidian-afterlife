@@ -1027,7 +1027,9 @@ Release assessment: **not launch-ready**. The hard blockers remain production Pl
 
 ## Current source integration checkpoint — 2026-12-28
 
-The earlier local-source reconciliation above is superseded. A local branch `codex/ruin-season-integration-20261228` now tracks the newest coherent local integration candidate found in the fetched source refs: `origin/agent01/map-manifest-compiler-port-2026-12-28`. It preserves the five-map compiler, MatchPlace composition, gameplay/client/shop integrations, OD-070 reconciliation, and the Agent 08 QA artifacts as source history. This branch is separate from `main`; no blind merge was performed because merge preview showed conflicts in core service, map manifest, bootstrap and project-mapping files. The candidate remains a local integration branch and has not been published.
+The earlier local-source reconciliation above is superseded. A local branch `codex/ruin-season-integration-20261228` now tracks the newest coherent local integration candidate found in the fetched source refs: `origin/agent01/map-manifest-compiler-port-2026-12-28`. It preserves the five-map compiler, MatchPlace startup scaffolding, gameplay/client/shop modules, OD-070 reconciliation, and the Agent 08 QA artifacts as source history. This branch is separate from `main`; no blind merge was performed because merge preview showed conflicts in core service, map manifest, bootstrap and project-mapping files. The candidate remains a local integration branch and has not been published.
+
+**MatchPlace correction:** `MatchPlaceBootstrap.server.lua` leaves `MatchService`, `MatchRuntimeService`, `MatchSnapshotPublisher`, results/reward/return services, and `GameplayRuntimeService` nil before passing them to `MatchPlaceStartupCoordinator`. The configured zero PlaceID sentinels also stop startup before graph construction. The MatchPlace player journey is therefore not operational, regardless of the broad module coverage in this integration branch.
 
 Implemented on this branch:
 
