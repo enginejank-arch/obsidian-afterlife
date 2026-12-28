@@ -545,3 +545,12 @@ See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling 
 - Roblox GetAsync has a default four-second local cache. An immediate verification read can be stale; use the committed mutation result/ledger and, only when needed, DataStoreGetOptions.UseCache=false for a fresh read.
 - Roblox does not guarantee property/attribute updates are replicated in the same order as RemoteEvents. Carry domain revisions and safe snapshots in protocol messages; clients reconcile by revision, not by assumptions about replication order.
 - Inspect Script/LocalScript/ModuleScript type, DataModel location and Script.RunContext before moving or creating scripts. Run Luau in the intended Edit, Server or Client context.
+
+## 16. Smoothness and future communication release controls
+
+The new performance and future policy details are maintained in [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §16. For whole-game UI, map, animation/audio and effects work:
+- Judge smoothness by consistent frame times and profiler evidence, not a single average FPS screenshot. Use MicroProfiler and Script Profiler in Client and Server contexts.
+- Preload only boot-critical and selected starting-area assets; never PreloadAsync the whole Workspace/all five maps. Use stream/on-demand for distant/optional assets and a bounded loading fallback.
+- Prioritize first-60-second asset delivery. Defer noncritical friend/shop/social enrichment until the lobby is responsive, without weakening required profile/policy checks.
+- Stress-test AutomaticSize, layout constraints, large text and empty/maximum UI states across phone, tablet, desktop and gamepad.
+- World pings remain non-chat. Any preset phrases must be reviewed against Roblox Quick Words requirements; any genuine player conversation uses TextChatService/platform-integrated chat. Re-check May 2027 requirements before release.
