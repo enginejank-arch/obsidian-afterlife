@@ -398,3 +398,6 @@ The repository contract is maintained at [Design/MapInteractionManifestContract.
 
 
 Physical ShelterZones parity is also fail-closed: when PlacementBounds is approved, the active marker BasePart.CFrame and Size must exactly equal PlacementBounds.CFrame/Size; the marker StructureLimit attribute must equal the compiled StructureLimit. MapLoader and MapInteractionManifestResolver independently validate this. Current prototype markers have no approved bounds/limit and remain identity/range anchors only.
+
+
+The five Obsidian map manifests have also been reconciled to the current source register. They preserve design-only objective/route/resource group detail while carrying exact spawn, resource node, shelter, hazard, interaction and objective-point identity sets. ResourceGroupId remains TBD. The YAML design files are not compiler input; the implemented MapManifestCompiler consumes the server-side Lua MapManifestCatalog.
