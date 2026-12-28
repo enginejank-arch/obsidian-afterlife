@@ -158,3 +158,10 @@ Two Agent 2 contracts remain open and were raised on PR #66:
 ## Threat accessibility and movement-result validation — 2026-12-28
 
 After shared settings, Threat HUD input/accessibility changes and server-confirmed movement-result presentation were added, GitHub Actions run [#147](https://github.com/enginejank-arch/Afterlife/actions/runs/52271574767) passed: all three Rojo projects built, 107 Luau files compiled, and 35 unique test paths validated. The workflow does not execute Roblox tests or verify actual controller/touch behavior.
+
+
+## Threat target-selection UX refinement — 2026-12-28
+
+Target selection now temporarily suppresses the Survivor HUD while the Threat target overlay is active, preventing overlapping client panels from intercepting touch/mouse world selection. The Threat HUD shows a dedicated prompt and 44px cancel control; touch can cancel by tapping the target button/cancel control, keyboard can cancel with Escape, and gamepad can cancel with ButtonB. Gamepad/keyboard center-ray targeting bypasses UI hit-testing while touch/mouse rejects any visible GUI hit. Target raycast failure is reported in the visible prompt. This remains client-side aim feedback; server validation remains authoritative.
+
+GitHub Actions run [#176](https://github.com/enginejank-arch/Afterlife/actions/runs/52271963469) passed on the latest code head: three Rojo builds, 107 Luau files compiled and 35 registered test paths validated. No runtime input/device behavior is claimed.
