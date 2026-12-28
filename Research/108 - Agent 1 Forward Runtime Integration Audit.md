@@ -426,3 +426,10 @@ At the latest comparison, PR #88 is 18 commits ahead / 1 behind current Agent 1 
 The current Agent 1 PR #69 head is `1515dacef45d99291a40c791f9bff240fc9d2269`. Its latest integrated QA run #52282120056 completed with 43/83 passed, 22 failed, 18 blocked. Luau compilation, all three Rojo builds, mapping/test inventory and advisory diagnostics passed; Lune failed. Artifact ID 18042939130.
 
 The selective PR #88 head `0656a5983705399a5c0aaa6058787d2c92f7b1c6` has the better targeted result: 44/83 passed, 21 failed, 18 blocked in run #52282020629, with GameplayRuntimeFactory 10/10 and MapManifestCompiler self-test passing. Current compare is 18 commits ahead / 1 behind the moving #69 branch; the one base-side change is SurvivorStateServiceTest and does not overlap the four changed paths. PR #88 remains a draft and is not merged. This is a one-test net improvement on the same 83-test inventory, not release readiness.
+
+
+## Latest moving-head checkpoint — 2026-12-28 11:10 UTC
+
+After the last completed QA runs, Agent 1 PR #69 advanced again to `b378d8c1f30dc50357ba39575cbce508829a2671` with changes in MapHazardService, MatchResultsRepository, RoleService and MatchOutcomeCoordinator tests. No completed workflow run was returned yet for this exact head. The last completed #69 QA remains #52282120056 at 43/83 pass, 22 fail, 18 blocked; do not attribute it to b378d8.
+
+PR #88 remains at tested head `0656a5983705399a5c0aaa6058787d2c92f7b1c6` with 44/83 pass, 21 fail, 18 blocked. Compared with current #69, it is 18 commits ahead / 12 behind; the four base-side commits since #69 head 1515dace change MapHazardService, MatchResultsRepository, RoleService and MatchOutcomeCoordinatorTest, not the four PR #88 changed files. No merge or rebase has been performed after the explicit Codex handoff boundary was identified. Keep the PR draft until the owner authorizes integration and the moving-base QA is refreshed.
