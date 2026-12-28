@@ -169,3 +169,18 @@ The shared social hub's player experience, environment and five-destination pres
 - Matchmaking targets 12 participants over an approximately 30-second fill window; a valid full roster starts immediately, and a valid underfilled roster of at least 2 may start at expiry.
 - Whole queued groups remain indivisible under OD-065. Approved parties of 2 or 3 remain intact Survivor groups under OD-067. Post-match continuation is opt-in under OD-068.
 - The V1 lobby has exactly these five destination pairings. Additional threats/maps are tracked separately in [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] and are not V1 destinations or runtime-ready content.
+
+
+## 2026-12-28 — Canonical ProtectedVolumes identities
+
+The runtime catalog and Agent 1 PR #69 require two stable protected-volume references per map. Agent 3 has aligned the greybox authoring source with these exact IDs:
+
+| MapId | Survivor opening volume | First-objective volume |
+|---|---|---|
+| HollowForest | HF_SPAWN_PROTECTION_VOLUME | HF_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+| ForgottenValley | FV_SPAWN_PROTECTION_VOLUME | FV_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+| RookeryFairgrounds | RF_SPAWN_PROTECTION_VOLUME | RF_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+| AshglassFoundry | AF_SPAWN_PROTECTION_VOLUME | AF_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+| CinderlineRidge | CR_SPAWN_PROTECTION_VOLUME | CR_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+
+These IDs identify prototype-only BaseParts generated from the existing opening region and first-objective region centers. They do not approve the current greybox dimensions, establish live gameplay protection, or satisfy physical clearance review. All map versions and RuntimeReady flags remain unapproved/false.
