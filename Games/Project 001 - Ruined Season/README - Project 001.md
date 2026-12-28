@@ -1,14 +1,15 @@
-# Project 001 — Ruined Season
+# Project 001 — Ruin Season
 
 **Portfolio:** Development Intelligence Game Portfolio  
 **Project ID:** 001  
 **Goal ID:** 001  
+**Current title authority:** OD-072 (28 December 2026) — Ruin Season. Earlier Ruined Season naming remains historical in legacy paths and records.
 **Status:** Active project; V1 is not yet a functional, operational or monetized release  
 **Platform:** Roblox  
 **Former title:** Afterlife (historical provenance only)
 
 ## Purpose
-This is the canonical landing page for Ruined Season. The game is one independent project inside a larger multi-game portfolio. Its design, mechanics, code, assets, requirements, risks and decisions remain game-scoped.
+This is the canonical landing page for Ruin Season. The game is one independent project inside a larger multi-game portfolio. Its design, mechanics, code, assets, requirements, risks and decisions remain game-scoped.
 
 ## Read in order
 1. [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]]
@@ -69,3 +70,7 @@ Ruined Season may contribute lessons to [[Development Intelligence/Transferabili
 - [[Art/Ruined Season Art Direction Bible]] — governing Ruined Season visual identity and art-production constraints (OD-061, approved 27 December 2026).
 - [[Art/Ruined Season Material Palette and Damage-State Mapping]] — five-map material and surface mapping.
 - [[Shared Systems/Material Surface and Damage-State Standards]] — reusable portfolio-wide material standards.
+
+
+## Current naming amendment — OD-072
+The Project Owner's latest explicit instruction sets the current title to **Ruin Season**, superseding earlier current-title references to **Ruined Season**. The existing folder path and historical Afterlife/Ruined Season filenames are preserved until a separately reviewed migration proves backlinks and compatibility safe.
