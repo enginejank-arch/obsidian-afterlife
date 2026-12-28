@@ -263,3 +263,30 @@ This closes a fail-open gap where a map could be admitted merely because its ID 
 PR #14 is still based directly on `main`. The active matchmaking/shop branch for PR #10 is `codex/rs-od065-queue-shop-integration-v3`, and the lobby-client branch for PR #13 is `codex/rs-production-lobby-client-runtime`. GitHub compare reports the five-map MatchPlace branch as diverged from both (99 commits ahead / 194 behind PR #10 head; 99 ahead / 211 behind PR #13 head at the current check).
 
 The PR #10 MapCatalog contains the runtime-readiness/version-bundle contract. The MatchPlace branch has now added compatible readiness/version API names and keeps all five maps unready, but this does not resolve the broader source divergence. Do not merge PR #14 directly over these branches. Reconcile/stack the implementation on the latest shop/matchmaking base and preserve the lobby client work before integration.
+
+
+## Implementation wave 8 — five-map Studio greybox generator
+
+**Date:** 2026-12-28  
+**Branch:** `implementation/five-map-runtime-registration`  
+**Status:** Generator and semantic validator committed; Studio execution pending.
+
+Added:
+- `studio/BuildFiveMapGreyboxes.lua`: manual Roblox Studio Command Bar generator for all five V1 map prototypes.
+- `studio/ValidateFiveMapGreyboxes.lua`: semantic structure/ID/graph validator.
+- `studio/README.md`: execution instructions and production boundary.
+- `Design/GreyboxReviewChecklist.md`: map-specific route, solo traversal, spawn, hazard, shelter, accessibility and counterplay acceptance gates.
+
+The generator creates a distinct blockout composition for each map and includes:
+- All 38 canonical region identities and explicit provisional route-link graphs.
+- Region and hazard volumes.
+- Map-specific landmark blockouts (forest/research facility, valley civic/utility blocks, fairground attractions, foundry machinery, ridge/ranger/water/quarry landmarks).
+- Survivor spawn candidates and the correct embodied ThreatSpawn versus command-only ControllerAnchor.
+- Objective definition stubs preserving all five canonical objective graphs, optional nodes and dependency branches.
+- Objective interaction markers, dedicated extraction markers, disabled prototype prompts, resource candidates, shelter candidates and threat ability-definition stubs.
+
+All generated models are marked `PrototypeOnly=true`, `RuntimeReady=false`, `MapVersion="TBD"` and `NumericTuningApproved=false`. The output is created only in `Workspace/AfterlifeGreyboxMaps`; it is not mapped by runtime Rojo projects and is not a production ServerStorage template. MapLoader now also rejects non-runtime-ready catalog entries and any PrototypeOnly template.
+
+The validator checks stable IDs, semantic folders, controller markers, objective/ability presence, non-final objective markers, dedicated final escape, dependency references and objective graph acyclicity. It intentionally reports missing numeric tuning, ability effect definitions, approved version bundle and human geometry/traversal review as blockers.
+
+**Execution status:** Source and static assertions were checked from GitHub. The scripts have not been run in Roblox Studio, and no generated Workspace models have been inspected or playtested. This wave creates the repeatable authoring tool, not verified map geometry.
