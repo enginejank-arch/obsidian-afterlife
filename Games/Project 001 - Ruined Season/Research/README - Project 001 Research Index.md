@@ -56,3 +56,6 @@ The root Research corpus remains the canonical evidence source. Move only projec
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]] — YAML point/region defects.
 
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Runtime Projection and Solo Completion Parity Research Delta]] — solo objective enforcement and compiled/template graph parity audit.
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]] — current adapter wiring, policy and manifest integration gaps.
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]] — staged objective completion semantics and source/runtime tests.
