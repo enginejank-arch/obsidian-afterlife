@@ -292,3 +292,17 @@ The current source YAML drafts are design-only/runtimeReady=false. They contain 
 - [ ] Verification separately authorized.
 
 No source files, map assets, compiler code or tests were created.
+
+
+## 2026-12-28 implementation evidence addendum — Agent 3 resolver
+
+This addendum records a draft source implementation; it does not change this contract's Proposed / owner-approval-pending status.
+
+Afterlife PR #69 requires an explicit ResolveInteractionManifest(mapData, manifest) factory binding. Agent 3 has implemented the resolver in draft child PR #70:
+- Source module: src/server/Services/MapInteractionManifestResolver.lua.
+- Contract: Design/MapInteractionManifestResolverContract.md.
+- Entry point: MapInteractionManifestResolver.Resolve(mapData, compiledManifest).
+
+The resolver returns a dictionary keyed by InteractionId, with each definition carrying the fields consumed by TrustedInteractionAdapter. It binds active world instances by unique MarkerId attributes, not by names. Resource interactions are checked against server-only NodeInstanceId source markers and are later resolved to active instances by ResourceService.
+
+**Outstanding:** MapManifestCompiler / MapManifestCatalog still need to emit the nonempty compiled Interactions dictionary. Numeric progress/range/cooldown values and recipe/buildable/station references remain owner-approved inputs, not Agent 3 defaults. No production interaction manifest or RuntimeReady grant is implied.
