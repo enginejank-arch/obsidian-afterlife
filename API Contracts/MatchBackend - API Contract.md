@@ -609,3 +609,23 @@ The canonical vault source now contains `src/server/Services/MatchRecordReposito
 The repository preserves `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>` and the existing record schema. It serializes reads/writes per LobbyId within each server process. It does not add a second store, dual-write, attempt-index migration or MatchId-keyed records.
 
 **Remaining Phase A gaps:** MatchBackend still defines the transform callbacks; the full repository operation API, ordered retry, stable RecordRevision, deterministic transform relocation, unknown-write recovery and exact attempt-correlated TeleportInitFailed semantics are not complete. No Luau parsing, automated tests, Studio execution, live DataStore/TeleportService exercise or playtest was run.
+
+
+## Canonical source transfer-attempt audit — 27 December 2026 (RS-PERSISTENCE-RESEARCH-008)
+
+The canonical MatchBackend handler currently ignores the fifth TeleportInitFailed argument (TeleportOptions) and maps a callback through _activeByUserId[UserId]. TeleportData contains MatchId + LobbyId only. A delayed failure callback from an earlier teleport can therefore be associated with a later retry for the same UserId.
+
+The source aggregate failure path can set NotLaunched when all roster users appear failed and no arrivals are yet recorded, while RecordArrival accepts only LaunchRequested, Launched or Pending. This permits a late-arrival race. LaunchRequested is also ambiguous after a server crash between the durable claim and TeleportAsync/result persistence; ReconcileTransfer returns Pending and does not provide a complete LaunchUnknown recovery protocol.
+
+Required source contract:
+- Durable LaunchAttemptId and per-player PlayerTransferAttemptId.
+- Read and validate the event's TeleportOptions/TeleportData; correlate exact MatchId, StartToken, launch attempt, player attempt and destination.
+- TeleportData contains non-secret correlation only; destination validates the durable record and actual server/place context.
+- Per-player arrival facts are monotonic; failure facts are exact-attempt scoped.
+- Aggregate FailedAll only after durable reconciliation proves all current attempts failed and no arrivals exist.
+- No blind full-group relaunch from LaunchUnknown/Pending.
+- Retry only the exact definitively failed player, preserving MatchId and ReservedServerId with a new player-attempt ID.
+
+Roblox's current API lists TeleportInitFailed(player, teleportResult, errorMessage, placeId, teleportOptions): https://create.roblox.com/docs/reference/engine/classes/TeleportService. TeleportAsync is server-only; place access control is a security boundary: https://create.roblox.com/docs/projects/teleport.
+
+See [[Research/2026-12-27 Ruined Season Profile Lease Fencing Transfer Attempt Correlation and Cross-Repository Drift Audit]]. No source implementation or runtime validation is claimed.
