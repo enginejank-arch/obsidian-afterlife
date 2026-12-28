@@ -410,6 +410,7 @@ function MatchBackend:LaunchCompositeGroup(matchId: string, sourceGroupSnapshot:
 		matchId, group.GroupId, self._jobId, launchAttemptId, transferAttemptIds
 	)
 	if not claimed then return false, claimReason or "Pending" end
+	-- Current Creator Hub flow: persisted server-generated ReservedServerId + TeleportAsync.
 	local options = Instance.new("TeleportOptions")
 	options.ReservedServerId = record.ReservedServerId
 	options:SetTeleportData({
