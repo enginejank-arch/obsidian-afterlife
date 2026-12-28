@@ -1,13 +1,13 @@
 # Ruined Season Animation Asset Registry, Naming Standard, and Handoff Contract
 
-**Status:** Design proposal for the vault  
+**Status:** Active project handoff standard; detailed clip approval and integration remain evidence-gated.  
 **Scope:** Documentation only. This file does not create Roblox assets, upload animations, assign asset IDs, or authorize implementation.
 
 ## 1. Purpose
 
 Give every future animation a stable, searchable identity from brief through review and eventual integration. The registry is intended to prevent duplicate clips, ambiguous names, accidental gameplay authority, and handoff gaps between animation design, character rigging, UI/audio presentation, and engineering.
 
-This standard is a proposal. Existing approved gameplay contracts and project architecture take precedence. Unknown rig names, ability identifiers, asset IDs, owners, and timing values remain explicit placeholders until confirmed in the vault.
+Existing approved gameplay contracts and project architecture take precedence. The owner's autonomous production directive authorizes authored in-scope clip creation. Individual clips still require evidence before they can be marked approved for integration. Unknown rig names, ability identifiers, owners, and timing values remain explicit placeholders until confirmed. The separately recorded Warden candidate's real asset ID is provenance evidence, not clip approval.
 
 ## 2. Non-negotiable boundaries
 

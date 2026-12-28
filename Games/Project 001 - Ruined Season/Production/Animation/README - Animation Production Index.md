@@ -7,6 +7,7 @@
 
 - [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]] — proposed identity, naming, handoff and validation standard. It does not authorize asset IDs, upload, implementation or runtime integration.
 - `D:/Downloads/ruined season/ruined season/Art/Threats/Warden/animations.json` — source-side generated-asset record for `RS_WARDEN_THREAT_TELEGRAPH_PRIMARY_R01`, including asset ID, provenance and remaining review gates.
+- The Warden R15+ modular avatar candidate is still being generated in Studio job `27611aa5-e8f6-4042-8303-9a35c31d4432`; it has no verified result or asset ID yet.
 
 ## Concept source library
 
