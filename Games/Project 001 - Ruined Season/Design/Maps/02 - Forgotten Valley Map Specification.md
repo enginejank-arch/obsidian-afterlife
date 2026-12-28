@@ -118,6 +118,6 @@ Flood/wind thresholds, hazard durations, forecast lead windows, map coordinates,
 - ProtectedVolumes identities: FV_SPAWN_PROTECTION_VOLUME, FV_FIRST_OBJECTIVE_PROTECTION_VOLUME.
 - Objective interaction identities: INT_FV_POWER_PANEL, INT_FV_COMMS_CONSOLE, INT_FV_ROUTE_DEBRIS, INT_FV_EVAC_STAGING, INT_FV_RESCUE, INT_FV_BEACON.
 - Extraction marker identity: FV_EXTRACTION_MARKER_01.
-- Source catalog MapVersion is GREYBOX-1; this is a prototype source version, not an approved production version.
+- MapVersion remains TBD and must match MapCatalog; no production version is approved.
 
 The interaction compiler projection is source-authored, but RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset until owner approval. Resource/Crafting/Shelter bindings remain subject to shared catalog reconciliation. The generated ProtectedVolumes are prototype-only and do not implement safe-zone effects. No physical model, collision/traversal, streaming, accessibility, playtest or Studio evidence is claimed. RuntimeReady remains false.
