@@ -858,3 +858,33 @@ The worker is composed but must not be treated as operational matchmaking: actua
 5. Add executable integration tests and record Studio/multiplayer evidence separately.
 
 **Current status:** MatchPlace composition remains **Critical partial**. PR #68 tightens one readiness boundary; it does not close P0-D or authorize G9 human playtesting.
+
+
+## Agent 1 integration update — 2026-12-28 (second live reconciliation)
+
+### New implementation PR
+
+- Draft PR [#69 — assemble per-match gameplay runtime graph](https://github.com/enginejank-arch/Afterlife/pull/69) is open, unmerged and based on PR #67's MatchPlace lifecycle head.
+- PR #69 selectively imports Agent 2's Threat ability runtime/config/target/movement modules and PR #59's GameplayCatalog, MapResourceDefinitionCompiler and ResourceService work. It does not replace the Agent 2/3/4 ownership boundaries.
+- Added `GameplayRuntimeFactory`: validates durable match/roster/map identity, rechecks the authoritative MatchService snapshot, compiles approved gameplay definitions, constructs SurvivorState/Combat/Inventory/Resource/Crafting/Shelter/Threat/interaction services in order, checks service readiness and unwinds in reverse order.
+- MatchPlace readiness now requires the exact canonical five-map set, all five maps runtime-ready, and the additional runtime factory/Threat/catalog/compiler modules.
+- Added exact ProtectedVolumes stable-ID validation to MapLoader. Resource definitions compile against the immutable ServerStorage template; runtime services initialize against the active map clone.
+- Added a source conflict register at `Design/Agent1RuntimeIntegrationConflictRegister.md` in PR #69.
+
+### Critical source/contract blockers
+
+- The current MatchBackend/GetMatchRecord source still returns MapId and roster but does not durably carry MapVersion, MapVersionBundle or RosterRevision. TeleportData still carries MatchId/LobbyId only. The factory requires those durable fields and rejects incomplete records; it does not reconstruct a version bundle from the current catalog.
+- The current MatchBackend and MatchRecordRepository API contracts are proposed/implementation-pending. The P0-A reconciliation says the exact new transfer schema/API tuple remains pending owner approval and Phase A must preserve the existing store/key/schema. No new transfer schema, StartAttemptId/TransferId migration or PlayerTransferAttemptId implementation is claimed here.
+- Agent 3 must confirm and author exact ProtectedVolumes IDs for the maps, and provide the stable interaction-marker-to-active-instance mapping. MapManifestCompiler does not currently emit manifest.Interactions; the factory therefore requires an explicit ResolveInteractionManifest binding.
+- Agent 2's MatchOutcomeCoordinator is present but is not yet the canonical MatchService outcome path; Agent 2 must finish that lifecycle integration.
+- The MatchPlace bootstrap still does not construct the core MatchService/results/reward/return/publisher graph or wire GameplayRuntimeFactory into GameplayRuntimeService. PR #69 is a per-match factory integration tranche, not completion of the bootstrap.
+- GameplayCatalog and ThreatAbilityCatalog remain design-only/unapproved; no production item, recipe, buildable, ability or balance defaults have been invented.
+
+### Verification and release status
+
+- `test.project.json` contains 50 registered suites; every mapped test file exists.
+- Source and project mapping were inspected. The tests have not been executed; no Luau/TestEZ runner or GitHub Actions workflow was available on the inspected branch.
+- No Roblox Studio, reserved-server, multiplayer, DataStore, MessagingService, TeleportService, deployment or human-playtest verification is claimed.
+- PR #68 is a separate draft five-map readiness-gate change stacked on PR #59. PR #69 is a separate draft runtime-factory integration stacked on PR #67. Both remain unmerged.
+
+**Status remains Critical partial.** The factory is fail-closed against the current incomplete transfer record and unapproved runtime configuration. It must not be described as a complete, constructible production runtime until the transfer tuple is approved/implemented, the core bootstrap graph is wired, the map/interaction interfaces are complete, and executable/runtime verification is obtained.
