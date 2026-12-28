@@ -98,3 +98,6 @@ CR_EXTRACTION_READY activates CR_EXTRACTION_MARKER_01. Each Survivor independent
 Greybox testing must measure fireline route integrity, response to wind/spot-fire cues, smoke navigation success, water-source redundancy, hazard/route overlap, controller action choice and individual escape completion. Exact spread rules, wind strength, smoke density, suppression quantities, objective progress, firebreak width, hazard durations, coordinates, spawn counts, models, VFX/audio timing, MapVersion and catalog values remain TBD.
 
 **Status:** design-only; no model assets, manifest compiler or runtime map template exists. Current MapLoader does not recognize CinderlineRidge and current runtime has no complete disaster-controller context.
+
+## Owning environmental Threat art bible
+[[Art/Threat Bibles/Wildfire — Environmental Threat and Art Bible]] — wind, fireline, spot-fire, smoke, firebreak and falling-timber visual grammar. Wildfire is an environmental controller, not a monster/avatar.
