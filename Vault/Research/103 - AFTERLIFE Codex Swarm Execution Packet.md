@@ -207,3 +207,22 @@ Open PR #59 is a concurrent branch from the separate MatchPlace composition stac
 4. Build the final MatchPlace composition root only after dependencies, item/recipe catalog and map manifests share one canonical contract.
 5. Continue B0 outcome/reward/return fault-injection and B2 client journey acceptance in parallel.
 6. No RuntimeReady map, production catalog, Studio deployment or production merge is asserted.
+
+
+## Execution update — B3 ShelterService placement, repair and damage (2026-12-27)
+
+Draft PR [#61](https://github.com/enginejank-arch/Afterlife/pull/61) adds `ShelterService.lua` on child branch `codex/afterlife-shelter-service-f3`, stacked after #60 → #58 → #57 → #54.
+
+The service implements read-only placement validation, slot reservations, source CraftOperationId proof for one BuildableKit, atomic kit consumption, idempotent structure creation, linked compensation after definitive create rejection, server-owned health/revision state, registered-source damage operations, RepairToken transaction/health CAS, repair-token compensation and Pending recovery. It requires explicit server geometry/structure adapters, a production BuildableManifest, structure templates, PrimaryPart/repair-range metadata, ItemCatalog/InventoryRules, and canonical integration with PR #59. Twenty schema/state classifier tests are authored; not registered or executed.
+
+Source review corrections include post-yield damage-ledger race revalidation, mutation locks for same-effect damage and structure repair writes, strict terminal rejected damage IDs, request-ID payload binding, same-map CraftOperation proof, final repair trust/range/LOS revalidation, explicit AlreadyApplied state-write acceptance, and a persistent CompensationRequired state after uncertain repair compensation.
+
+No Luau parser/type tests, Studio, multiplayer, fault injection, actual placement/repair/damage or compensation were run. No Studio deployment or Codex spawn is claimed.
+
+### Re-evaluated next workorder (backward B2 / B0)
+
+1. Inventory and compare client/UI branches against server APIs just authored: interaction request/response, idempotency IDs, Pending/Unavailable polling, inventory revisions, crafting previews, placement reservations, repair/damage state, results, queue cancel/recovery and role/phase gates.
+2. Build the smallest end-to-end client journey slice with strict server-generated snapshots and safe status polling; never let UI optimistically claim a committed inventory/structure state.
+3. In parallel continue B0 terminal lifecycle acceptance: disconnect during objective/escape, result/reward/return ledger uncertain-write recovery, player departure, server shutdown and rejoin reconciliation.
+4. Continue F2 canonical dependency composition only after reconciling the PR #54→#61 stack against PR #59's catalog/compiler/MapVersion and duplicate service files.
+5. Do not merge/publish or mark any map RuntimeReady without full evidence.
