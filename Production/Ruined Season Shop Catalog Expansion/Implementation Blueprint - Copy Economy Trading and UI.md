@@ -148,8 +148,8 @@ This is a logical schema. Keep persisted state compact. Do not create one persis
 2. Client requests purchase of a listed CosmeticId; server verifies catalog status Active and ProductId association.
 3. Server sends the current ProductId to `MarketplaceService:PromptProductPurchase` through the client-side purchase prompt path only after server validation.
 4. Client purchase completion events are UX signals only; they do not grant inventory.
-5. Roblox invokes the single server-owned `MarketplaceService.ProcessReceipt`.
-6. MonetizationService validates receipt fields, maps ProductId to a versioned grant, waits for the correct loaded profile/lease, then calls the durable purchase-grant transaction.
+5. Roblox invokes the one chosen server-owned receipt-processing architecture. The current source uses MarketplaceService.ProcessReceipt; current Creator Hub also documents MarketplaceService:BindReceiptHandler(Enum.ReceiptType.DeveloperProduct). Codex must verify current engine support and choose deliberately. The two APIs return different enums; filtered bound handlers take precedence over catch-all handlers and unclaimed receipts can fall through to ProcessReceipt. Do not register overlapping grant owners.
+6. MonetizationService validates receipt fields, maps ProductId to a versioned grant, waits for the correct loaded profile/lease, then calls the durable purchase-grant transaction. ProcessReceipt callbacks can arrive out of order, may run concurrently on two servers for the same PurchaseId, and NotProcessedYet has no simple timed redelivery guarantee.
 7. PlayerDataService applies exactly +1 AvailableCounts[CosmeticId] and writes the PurchaseId tombstone/fingerprint in the same atomic profile-key UpdateAsync transaction where feasible.
 8. Return PurchaseGranted only after durable grant + tombstone are committed. Otherwise return NotProcessedYet and let Roblox retry.
 
