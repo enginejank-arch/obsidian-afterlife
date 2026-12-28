@@ -90,3 +90,9 @@ This increment adds a canonical five-map registry and Studio-only greybox projec
 All five map definitions remain `RuntimeReady = false`. The greybox catalog is not a production manifest compiler and does not resolve the authored manifests' TBD versions, balance, item requirements, asset rights or final presentation. Greybox generation and selection are restricted to Roblox Studio. Production map voting remains closed until a map is explicitly approved and verified as runtime-ready.
 
 The increment does not complete MatchPlace gameplay composition, trusted objective interactions, individual escape, durable results/rewards/return, profile lease fencing, inventory/crafting/shelters, threat ability runtimes, production client UI, or release verification. No Luau parser, automated test, Roblox Studio execution, teleport/DataStore integration test or playtest was run.
+
+## Studio objective interaction prototype — 27 December 2026
+
+The five-map greybox increment now adds server-authored objective interaction markers and a Studio-only `ObjectiveInteractionService`. MatchService binds/unbinds the adapter with the map lifecycle and updates prompt availability with match phase/objective state. The server validates admitted player identity, Survivor role, active phase, living character, range, line of sight, map-instance ownership and a server-generated interaction nonce before applying greybox progress.
+
+This adapter deliberately uses one progress unit per prompt and has no item/inventory checks. It is a greybox prototype only. Production requires the approved item-aware trusted interaction adapter and the complete MatchPlace composition. The final `ExtractionReady` node does not commit an individual escape or Survivor victory; per-player escape remains a separate missing system.
