@@ -584,3 +584,6 @@ See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest C
 **Symptom:** An unanchored prompt parent can be moved next to the player and satisfy range checks.
 **Control:** Anchor fixed objective/extraction markers in production templates or apply explicit server network ownership and independent movement validation. Validate this in compiler/template validator.
 **Proof:** Client cannot move a critical interaction marker to the character; distance checks reject all unauthorized movement.
+
+
+F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCoordinator extraction markers. Codex must not fix only ObjectiveInteractionAdapter. Both Triggered callbacks must check the server-side prompt.Enabled property, exact active-map marker identity and server-owned target integrity. Both ObjectivePoint and ExtractionPoint BaseParts must be anchored or have an explicit server-authority movement policy validated by the template validator.
