@@ -248,3 +248,18 @@ Verified parity for all five:
 The vault compatibility flags now reflect source implementation: MapLoader recognizes all five IDs and pins MapVersion/version bundle; ObjectiveInteractionAdapter supports trusted objective interactions; EscapeCoordinator commits individual escapes; MapManifestCompiler exists for the Lua catalog. The authored YAML remains a design source and is not directly consumed by MapManifestCompiler (`yamlManifestConsumedByCompiler=false`).
 
 All five vault manifests continue to state MapVersion=TBD and RuntimeReady=false. No resource group crosswalk, quantity/yield/respawn, shelter approval/bounds/limits, hazard numeric tuning, or physical Studio verification is inferred from this parity audit.
+
+
+## GameplayCatalog shelter candidate crosswalk — 2026-12-28
+
+A direct cross-reference against `GameplayCatalog.GetBuildableIds(MapId)` found that several shelter candidate IDs are not currently registered for their intended maps. MapManifestCompiler now retains authoring diagnostics per shelter zone (`CandidateBuildableCatalogComplete`, `CandidateBuildableCatalogStatus`, `UnresolvedCandidateBuildables`, `GameplayCatalogStatus`) rather than silently treating the candidates as valid. Production requires GameplayCatalog.Status=Approved, RuntimeReady=true, NumericTuningApproved=true, all candidate identities resolved for the map, approved AllowedBuildables, physical bounds and a positive StructureLimit.
+
+| Map | Candidate crosswalk result |
+|---|---|
+| HollowForest | `KIT_NOISE_DECOY` is unresolved; GameplayCatalog has `ITEM_NOISE_DECOY` instead. Owner must decide whether this is a rename or a distinct item. `KIT_NOISE_DAMPENER` and `KIT_CONCEALED_SHELTER` exist but remain Draft. |
+| ForgottenValley | `KIT_FLOOD_BARRIER`, `KIT_SIGNAL_BEACON`, `KIT_EMERGENCY_LIGHT`, `KIT_REINFORCED_SHELTER` all exist and are map-allowed, but remain Draft/OwnerReviewRequired. |
+| RookeryFairgrounds | `KIT_CROWD_BARRIER` is unregistered; `KIT_EMERGENCY_LIGHT` and `KIT_REINFORCED_SHELTER` are registered only for ForgottenValley. |
+| AshglassFoundry | `KIT_COOLANT_LINE` and `KIT_WORKLIGHT` are unregistered; `KIT_REINFORCED_SHELTER` is registered only for ForgottenValley. |
+| CinderlineRidge | `KIT_SMOKE_FILTER`, `KIT_WATER_HOSE`, `KIT_EMERGENCY_BEACON` are unregistered; `KIT_REINFORCED_SHELTER` is registered only for ForgottenValley. |
+
+No GameplayCatalog entries were invented or changed by Agent 3. These exact candidates remain in the design register with owner-review diagnostics; no ShelterPlace interaction or production allowlist is authored.
