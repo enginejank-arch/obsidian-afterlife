@@ -390,3 +390,7 @@ Before authoring or importing assets, apply [[Production/Ruined Season Model and
 
 ## Five-map runtime and streaming research
 - [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Runtime Contracts Streaming and Navigation]] — reconciles the five approved MapIds against actual source allowlists; defines shared MapManifest, streaming, pathfinding, collision, interaction and five-map acceptance requirements. Read before map authoring or loader integration.
+
+## Branch reconciliation and runtime readiness
+
+Before model batches or map template authoring, apply [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Branch Reconciliation Objective Transactions and Runtime Readiness]]. It distinguishes main from divergent five-map implementation branches and records the confirmed manifest/interaction, spawn-marker, Threat runtime and MatchPlace composition blockers. Model generation must not be used to imply a map is RuntimeReady.
