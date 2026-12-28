@@ -463,3 +463,31 @@ This section supersedes earlier statements in this document that described PR #7
 ### 12.9 Head refresh — 28 December 2026, 10:54 UTC
 
 A final live re-fetch after the preceding audit shows Agent 01 PR #69 has advanced again to head `f6c7d6d6051048f984cbdfa2e2ea3cf70debe5be`. GitHub reports it mergeable against its declared integration base, but it remains open, draft and unmerged. The latest inspected MatchPlace bootstrap blob is unchanged: the seven required runtime references are still nil and passed to the startup coordinator. QA run #52278323908 remains attached to older commit `1ffcb5ca5a2ea6a6f9d6ef055357a922671bb17a`; no run for `f6c7d6d` was found in this pass. Therefore the latest Agent 01 head remains unverified by that QA run.
+
+
+### 12.10 Exact OD-070 source-contract trace — 28 December 2026, 10:57 UTC
+
+The source conflict is confirmed at four distinct layers in the current Afterlife PR branches:
+
+| Layer | Current source evidence | OD-070 consequence |
+|---|---|---|
+| MatchmakingPolicy on PR #69 | Party groups are accepted only when `RoleEligibility == "SurvivorOnly"`; solo groups require `"ControllerOrSurvivor"`. The party validation rejects any other eligibility value. | An admitted party member cannot reach the complete initial Threat candidate set through this policy. |
+| PartyContinuityPolicy on PR #69 | Requeue validation rejects a party result participant whose role is not Survivor, returning `PartyContinuitySurvivorsOnly`. | A party member selected as initial Threat would be rejected by post-match continuity unless this is deliberately reconciled with OD-068/070. |
+| ResultValidator on PR #66 | Party member result roles are checked and any non-Survivor party participant is rejected with `ThreatRoleCannotJoinPremadeSurvivorParty`. | Immutable result finalization cannot accept the owner-approved party-Threat assignment. |
+| ResultBuilderValidatorTest on PR #66 | Test comments and assertions explicitly encode OD-067's original Survivor-only party group behavior. | Tests are stale relative to OD-070 and must be updated with the policy and result contract—not merely deleted or weakened. |
+
+RoleService is server-authoritative and builds assignments from a supplied candidate list. The integration must ensure that the complete final roster, including eligible members of intact parties, is supplied as candidates under the approved fairness policy. Do not infer from RoleService's generic assignment helper that party candidates are already admitted by matchmaking.
+
+Vault PR #109 changes PartyService/MatchmakingPolicy/RoleService and their API contracts/tests to permit ControllerOrSurvivor eligibility for party groups and final-roster candidate selection. Its own description says the remaining MatchmakingQueueRepository, MatchBackend, and unified configuration normalization work is in child PR #115. PR #115 is also open/draft/unmerged. These vault source branches are based on the separate `codex/rs-od065-canonical-source-sync-v3` stack, not on the current Afterlife PR #69 integration ancestry. They are useful implementation references, not safe direct merge candidates. Agent 01/02 must selectively reconcile the contracts and tests against the current source stack.
+
+**Minimum OD-070 acceptance matrix:**
+1. Solo group may be selected as Threat or Survivor by RoleService.
+2. Any one member of an intact 2- or 3-person party may be the sole Threat at initial formation; all remaining party members are Survivors in the same MatchId.
+3. A full 12-player roster composed entirely of intact parties remains valid when exactly one party member is selected as Threat.
+4. ResultValidator accepts the immutable party-group snapshot with exactly one party Threat and remaining party Survivors.
+5. PartyContinuityPolicy validates each player's party identity/generation/roster without imposing Survivor-only role history on the initial-match Threat member.
+6. Active-match public backfill remains Survivor-only under OD-067; OD-070 does not widen backfill.
+7. No client role preference, ticket, opt-in/out, party-leader privilege or client-supplied role declaration is introduced.
+8. Every invalid roster remains fail-closed: fewer than two participants, no Threat, multiple Threats, more than twelve participants, split party identity or mismatched result group snapshot must be rejected.
+
+This matrix defines the implementation/test target derived from approved OD-070 and unchanged OD-060/065/067/068. It does not supply new fairness weights or numeric policy values.
