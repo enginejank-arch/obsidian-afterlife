@@ -515,3 +515,10 @@ See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest C
 **Symptom:** Private item requirements, fallbacks, controller tuning or internal map metadata become client-visible and may be treated as authority.
 **Control:** Keep full compiled manifest server-only. Expose a deliberately minimal, versioned public snapshot through the established server-to-client protocol; clients never decide objectives, resources, role abilities, extraction or match outcomes.
 **Proof:** Client-facing snapshots contain only approved display state; server services remain authoritative for all mutation/validation.
+
+
+### F43 — Environmental controller is loaded as an embodied Threat
+**Cause:** Codex sees the five-map catalog but uses a MapLoader from the greybox-authoring branch that requires ThreatSpawn and unconditionally places a Threat rig. The same branch uses `EnvironmentalSystem`, while the runtime-registration branch expects `EnvironmentController`.
+**Symptom:** Forgotten Valley/Tempest or Cinderline Ridge/Wildfire is treated as a physical monster, rejected for missing ThreatSpawn or starts with an invalid controller anchor/mode.
+**Control:** Canonical code enum `EnvironmentController` + `EmbodiedHunter`, explicit YAML enum normalization, mode-conditional template schema, and only place a physical Threat for EmbodiedHunter. Reconcile MapCatalog, MapLoader, DisasterControllerService and authoring contract together.
+**Proof:** Positive/negative template fixtures for all five maps; assert two environmental maps require ControllerAnchor and have no ThreatSpawn; assert three monster maps require ThreatSpawn and have no ControllerAnchor; assert no physical Threat placement occurs for environmental mode.
