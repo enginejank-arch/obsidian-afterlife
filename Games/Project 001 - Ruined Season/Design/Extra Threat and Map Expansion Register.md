@@ -419,11 +419,11 @@ A state cannot be skipped. A written map specification is not an authored map; a
 
 See [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]], [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]], [[Architecture/Ruined Season Shop and Monetization Architecture]] and [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]].
 
-## 11. Explicitly unapproved proposal
+## 11. OD-069 matchmaking authority boundary
 
-OD-069 appears in an open draft pull request as a proposed unified population-first lobby/queue/requeue policy. It is not included in the approved owner baseline in this register. Do not treat its proposed solo role-ticket, active safe-backfill priority or unified queue behavior as binding until the Project Owner explicitly approves it and the canonical register is updated.
+OD-069 was approved with modification by the Project Owner on 27 December 2026. Its unified population-first matchmaking behavior is part of the approved baseline, subject to party integrity, the existing match capacity/fill rules and OD-067's controlled backfill conditions. The proposed solo role-ticket/player role-choice behavior was rejected: players cannot choose, request, ticket, prefer, opt into or opt out of Survivor or Threat Controller. RoleService alone assigns exactly one human Threat Controller; all other participants are Survivors.
 
-The approved OD-065 through OD-068 requirements remain controlling.
+This decision does not change the five V1 map/threat pairings or approve any expansion candidate. OD-065 through OD-068 remain controlling wherever their specific requirements apply.
 
 ## 12. Register maintenance protocol
 
