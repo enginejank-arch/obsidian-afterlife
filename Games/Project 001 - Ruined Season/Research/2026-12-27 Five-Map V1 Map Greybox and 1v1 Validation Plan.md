@@ -309,3 +309,6 @@ See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and 
 - [ ] A point mapped to another valid objective or another valid region fails validation; existence alone is not a pass.
 - [ ] Optional objective points map to their own optional ObjectiveIds and never advance a required objective.
 - [ ] Extraction points remain separate from ObjectivePoints and map to the final readiness objective only through the explicit escape contract.
+
+
+PR #21 static audit baseline: 15 of 30 ObjectivePoints are misbound across RookeryFairgrounds, AshglassFoundry and CinderlineRidge; HollowForest and ForgottenValley match their interaction and generator tables. The current validator's existence-only checks allow the defect. All five maps must pass exact tuple validation before Studio authoring is treated as semantically conformant.
