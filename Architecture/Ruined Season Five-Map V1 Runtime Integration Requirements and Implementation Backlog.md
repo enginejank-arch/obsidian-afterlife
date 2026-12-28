@@ -396,3 +396,6 @@ Extend the P0 exit gate to require:
 ## Exact ObjectivePoint cross-reference gate
 
 PR #21's draft Cinderline manifest binds all six ObjectivePoints to the pump objective and water-tank region even though its own interaction records are distinct. The PR validator checks only ID/region existence, so this can pass. Add one compiler-generated point contract requiring exact PointId/InteractionId → ObjectiveId → RegionId → world-instance mapping for all five maps. Mutating a point to a different but valid ID must fail. Review [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]] before importing any PR #21 manifest.
+
+
+**PR #21 defect scope:** the manifest point-binding audit found 15/30 ObjectivePoints misbound across RookeryFairgrounds, AshglassFoundry and CinderlineRidge; HollowForest and ForgottenValley match. Fix all affected point tables and add a single exact tuple validator generated from the canonical manifest. Do not close this as a Cinderline-only defect.
