@@ -76,3 +76,15 @@ Ping routes to [[PingService - API Contract]] only when the PingService is const
 ItemUse routes to a named UseItemCoordinator only when an item definition has an explicit approved effect owner, operation tuple and accessibility/fairness contract. Until then, generic ItemUse is disabled/rejected; no client-supplied item effect is executed.
 
 TrustedInteractionAdapter is the only server-side route from a client world-interaction intent to ObjectiveService/ResourceService/CraftingService/ShelterService. ThreatAbility and AttemptEscape use their dedicated owning services.
+
+
+## Reliability and replication addendum — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Client Protocol Rendering Streaming and Observability Research]].
+
+- All future asynchronous intent envelopes require stable RequestId, canonical payload fingerprint, server-generated OperationId and domain revision.
+- Transport timeout is OutcomeUnknown; retry/status query reuses the same identity and payload.
+- Collection snapshots require independent CollectionRevision/CatalogVersion; reject older responses even if they arrive later.
+- Stable IDs, not client-held Workspace Instance references, identify objectives, hazards and interactables across streaming.
+- Replicate only sanitized client-safe fields. Hidden Threat state, server logic, private profile/transfer records and tokens remain server-only.
+- Existing WaitingRoom LobbyRequest/LobbyNotification compatibility remains until a separately approved protocol migration.
