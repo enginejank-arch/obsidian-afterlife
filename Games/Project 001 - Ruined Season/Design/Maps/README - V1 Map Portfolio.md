@@ -202,3 +202,5 @@ Shared handoffs:
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]] — 11-spawn distribution, branch reconciliation, physical route validation and encounter fairness protocol.
 undefined
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Disaster Controller Command Deck UI and Network Contract]] — controller-only client experience and network protocol for the two disaster maps.
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Catalog and Manifest Projection Parity Research Delta]] — three-source YAML/Luau/vault catalog parity, eleven-spawn mismatch and item/kit/buildable/recipe crosswalk.
