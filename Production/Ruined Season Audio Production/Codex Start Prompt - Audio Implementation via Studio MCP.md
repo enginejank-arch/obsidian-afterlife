@@ -39,3 +39,18 @@ Run the full acceptance matrix in the Audio Bible: asset/permission/moderation a
 Use small reviewable commits and explicit file ownership. Parallelize independent asset research or region manifests only after interfaces stabilize. Never allow multiple agents to edit AudioDirector, registry, mixer graph or settings contract concurrently. Inspect diffs, run checks, test in Studio, inspect logs and update evidence after each change. Missing assets remain symbolic pending keys, never fake IDs. Preserve rollback. Report separately: specified, coded, Studio-tested, asset-verified and owner-accepted. Do not claim background execution or completion without evidence.
 
 **First action:** Stage 0 reconnaissance and a gap report. Do not begin broad implementation until actual event contracts and proof architecture are verified.
+
+
+## Current API verification addendum — mandatory checks before coding
+
+The current Creator Hub API reference marks AudioPlayer.AssetId deprecated; prefer AudioPlayer.Asset. AudioPlayer.IsReady is read-only and not replicated, and may become false under memory pressure. Ended does not fire for looping playback or early Stop. Never make cleanup depend on Ended alone.
+
+Spatial setup requires a valid emitter parent (Attachment, Camera or PVInstance), a valid listener/output path and connected Wire pins. SoundService.ListenerLocation may create listener/output automatically for Camera or Character; inspect before manual setup. Emitter and listener attenuation multiply. Acoustic simulation requires all three of SoundService, AudioEmitter and AudioListener acoustic-simulation flags enabled.
+
+AudioListener:GetAudibilityFor() is presentation telemetry only; never use it as server authority for detection, stealth, damage, AI, hit registration or fairness.
+
+Before asset imports, verify legal rights, moderation, creator/group experience permissions and actual published-test loading. Current Creator Hub import guidance lists MP3/OGG/WAV/FLAC, under 20 MB, under 7 minutes, sample rate ≤48 kHz and a monthly quota dependent on ID verification. Re-check current limits at execution time.
+
+Add to Stage 0/1: inspect ListenerLocation, existing listener/output graph, current Asset vs deprecated AssetId use, actual Wire pins, emitter parent types, attenuation on both sides, AudioInteractionGroup, acoustic-simulation flags and local IsReady behavior. Add Studio audio viewport captures and published private-experience permission tests to Stage 5.
+
+Do not treat a successful preload call or a prior IsReady=true as permanent availability. Inspect each ContentProvider fetch status, bound retries, tolerate later unload and fail silent without blocking match flow. Test natural Ended, early Stop, cancellation and Looping separately.
