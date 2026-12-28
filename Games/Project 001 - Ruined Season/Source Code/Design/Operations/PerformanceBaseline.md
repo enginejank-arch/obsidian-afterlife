@@ -3,6 +3,8 @@
 **Prepared:** 2026-12-28  
 **Workstream:** Agent 8 — Performance and Live Operations  
 **Canonical source:** This vault's `Games/Project 001 - Ruined Season/Source Code/` tree  
+**Implementation branch:** `agent-8/canonical-performance-implementation-v2`  
+**Draft review:** [PR #146 — Agent 8 performance diagnostics and live-ops baseline](https://github.com/enginejank-arch/obsidian-afterlife/pull/146)  
 **Evidence state:** Static branch review, opt-in instrumentation and authored Studio stress tests. No runtime performance target is claimed as met.
 
 ## 1. Executive status
