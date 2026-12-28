@@ -23,6 +23,9 @@ local validConfig, configReason = Config.Validate(Config)
 if not validConfig then
 	error("RUINED_SEASON MatchPlace configuration blocks startup: " .. tostring(configReason))
 end
+if game.GameId ~= Config.UniverseId then
+	error("RUINED_SEASON MatchPlace is running in the wrong experience UniverseId")
+end
 if game.PlaceId ~= Config.MatchPlaceId then
 	error("MatchPlaceBootstrap is running in the wrong PlaceId")
 end
