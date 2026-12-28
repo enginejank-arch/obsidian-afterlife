@@ -4,6 +4,7 @@
 -- Transfer durability/recovery belongs to MatchCoordinator + MatchBackend.
 
 local LobbyPolicy = require(script.Parent.LobbyPolicy)
+local PerformanceDiagnostics = require(script.Parent:WaitForChild("PerformanceDiagnostics"))
 
 local LobbyService = {}
 LobbyService.__index = LobbyService
@@ -70,6 +71,7 @@ function LobbyService.new(dependencies: any)
 	self._inviteTtl = dependencies.InviteTtlSeconds or 120
 	self._readinessPolicy = dependencies.ReadinessPolicy
 	self._lobbies = {}
+	self._publicLobbyIds = {}
 	self._playerToLobby = {}
 	self._invitations = {}
 	self._destroyed = false
@@ -107,6 +109,14 @@ function LobbyService:_isAvailable(): boolean
 end
 
 function LobbyService:_publish(changeType: string, lobby: any)
+	-- Keep the public browse set synchronized after every published lobby mutation.
+	-- This removes historical private/closed lobbies from the browse hot path without
+	-- deleting authoritative lobby or transfer-idempotency records.
+	if lobby.State == "Open" and lobby.Privacy == "Public" then
+		self._publicLobbyIds[lobby.Id] = true
+	else
+		self._publicLobbyIds[lobby.Id] = nil
+	end
 	local snapshot = copySnapshot(lobby)
 	task.defer(function()
 		if self._destroyed then return end
@@ -195,18 +205,42 @@ function LobbyService:GetPlayerLobbyId(player: any)
 end
 
 function LobbyService:GetPublicSnapshots()
+	if not PerformanceDiagnostics.Enabled then
+		return self:_getPublicSnapshots()
+	end
+	return PerformanceDiagnostics.Measure("LobbyService.GetPublicSnapshots", function()
+		return self:_getPublicSnapshots()
+	end)
+end
+
+function LobbyService:_getPublicSnapshots()
 	if not self:_isAvailable() then
 		return false, nil, "ServiceUnavailable"
 	end
 	local snapshots = {}
-	for _, lobby in pairs(self._lobbies) do
-		if lobby.State == "Open" and lobby.Privacy == "Public" then
+	local trackMetrics = PerformanceDiagnostics.Enabled
+	local scannedCount = 0
+	for lobbyId in pairs(self._publicLobbyIds) do
+		if trackMetrics then scannedCount += 1 end
+		local lobby = self._lobbies[lobbyId]
+		if lobby ~= nil and lobby.State == "Open" and lobby.Privacy == "Public" then
 			table.insert(snapshots, copySnapshot(lobby))
+		else
+			-- Defensive self-healing for an index entry left stale by an unexpected
+			-- future mutation path; authoritative lobby state remains the source.
+			self._publicLobbyIds[lobbyId] = nil
+			if PerformanceDiagnostics.Enabled then
+				PerformanceDiagnostics.Increment("LobbyService.StalePublicIndexEntries")
+			end
 		end
 	end
 	table.sort(snapshots, function(a, b)
 		return a.Id < b.Id
 	end)
+	if trackMetrics then
+		PerformanceDiagnostics.Increment("LobbyService.PublicIndexEntriesScanned", scannedCount)
+		PerformanceDiagnostics.Increment("LobbyService.PublicSnapshotsReturned", #snapshots)
+	end
 	return true, snapshots, nil
 end
 
@@ -532,6 +566,7 @@ function LobbyService:Destroy(shutdownAuthorized: boolean?)
 	if shutdownAuthorized ~= true then return false, "ShutdownAuthorizationRequired" end
 	self._destroyed = true
 	table.clear(self._invitations)
+	table.clear(self._publicLobbyIds)
 	-- Pending transfer records are deliberately not marked complete here.
 	self.LobbyChanged:Destroy()
 	return true

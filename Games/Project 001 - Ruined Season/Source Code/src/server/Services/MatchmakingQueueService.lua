@@ -1,6 +1,8 @@
 --!strict
 -- Durable PartyService group queue orchestration. MessagingService is a wake-up
 -- transport only; Q_GLOBAL and M_<MatchId> remain authoritative.
+local PerformanceDiagnostics = require(script.Parent:WaitForChild("PerformanceDiagnostics"))
+
 local QueueService = {}
 QueueService.__index = QueueService
 
@@ -137,10 +139,20 @@ function QueueService:_newId()
 end
 
 function QueueService:_publish(topic: string, payload: any): boolean
-	local ok, reason = pcall(function()
-		self._messaging:PublishAsync(topic, payload)
-	end)
-	if not ok then self:_log("MessagePublishFailed", topic .. ":" .. tostring(reason)) end
+	local ok, reason
+	if PerformanceDiagnostics.Enabled then
+		ok, reason = PerformanceDiagnostics.Measure("MatchmakingQueue.PublishAsync", function()
+			return pcall(function()
+				self._messaging:PublishAsync(topic, payload)
+			end)
+		end)
+		PerformanceDiagnostics.Increment(if ok then "MatchmakingQueue.MessagesPublished" else "MatchmakingQueue.MessagePublishFailures")
+	else
+		ok, reason = pcall(function()
+			self._messaging:PublishAsync(topic, payload)
+		end)
+	end
+	if not ok then self:_log("MessagePublishFailed", topic .. ": " .. tostring(reason)) end
 	return ok
 end
 
@@ -267,6 +279,9 @@ end
 
 function QueueService:_handleMessage(topic: string, data: any)
 	if typeof(data) ~= "table" or self._destroyed then return end
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Increment("MatchmakingQueue.MessagesReceived")
+	end
 	if topic == LOCK_TOPIC then
 		self:_handleLockGroup(data)
 	elseif topic == LOCK_FAILURE_TOPIC then
@@ -279,32 +294,61 @@ function QueueService:_handleMessage(topic: string, data: any)
 end
 
 function QueueService:RunWorkerOnce()
+	if not PerformanceDiagnostics.Enabled then
+		return self:_runWorkerOnce()
+	end
+	return PerformanceDiagnostics.Measure("MatchmakingQueue.RunWorkerOnce", function()
+		return self:_runWorkerOnce()
+	end)
+end
+
+function QueueService:_runWorkerOnce()
 	if self._destroyed then return false, "ServiceDestroyed" end
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Increment("MatchmakingQueue.WorkerPasses")
+	end
 	local now = self._clock()
 	if not self._isLeader or self._fence == nil or now >= self._leaseRenewAt or now >= self._leaseUntil then
 		local acquired, lease, leaseReason = self._queueRepository:AcquireWorkerLease(
 			self._workerId, WORKER_LEASE_SECONDS
 		)
 		if not acquired or lease == nil then
+			if PerformanceDiagnostics.Enabled then
+				PerformanceDiagnostics.Increment("MatchmakingQueue.WorkerLeaseAcquireFailures")
+			end
 			self._isLeader = false
 			self._fence = nil
 			self._leaseUntil = 0
 			return false, leaseReason or "LeaseHeld"
 		end
 		self._isLeader = true
+		if PerformanceDiagnostics.Enabled then
+			PerformanceDiagnostics.Increment("MatchmakingQueue.WorkerLeaseAcquisitions")
+		end
 		self._fence = lease.Fence
 		self._leaseUntil = lease.LeaseUntil
 		self._leaseRenewAt = now + WORKER_LEASE_RENEW_SECONDS
 	end
 
-	self:_allocateQueuedGroups()
-	self:_beginFormingReservations()
-	self:_processPendingLockRequests()
-	self:_abortTimedOutReservations()
-	self:_processReadyReservations()
-	self:_processPendingUnlocks()
-	self:_processPendingDispatches()
-	self:_reconcileCommittedReservations()
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Measure("MatchmakingQueue.AllocateGroups", function() self:_allocateQueuedGroups() end)
+		PerformanceDiagnostics.Measure("MatchmakingQueue.BeginReservations", function() self:_beginFormingReservations() end)
+		PerformanceDiagnostics.Measure("MatchmakingQueue.ProcessLockRequests", function() self:_processPendingLockRequests() end)
+		PerformanceDiagnostics.Measure("MatchmakingQueue.AbortTimedOutReservations", function() self:_abortTimedOutReservations() end)
+		PerformanceDiagnostics.Measure("MatchmakingQueue.ProcessReadyReservations", function() self:_processReadyReservations() end)
+		PerformanceDiagnostics.Measure("MatchmakingQueue.ProcessUnlocks", function() self:_processPendingUnlocks() end)
+		PerformanceDiagnostics.Measure("MatchmakingQueue.ProcessDispatches", function() self:_processPendingDispatches() end)
+		PerformanceDiagnostics.Measure("MatchmakingQueue.ReconcileCommitted", function() self:_reconcileCommittedReservations() end)
+	else
+		self:_allocateQueuedGroups()
+		self:_beginFormingReservations()
+		self:_processPendingLockRequests()
+		self:_abortTimedOutReservations()
+		self:_processReadyReservations()
+		self:_processPendingUnlocks()
+		self:_processPendingDispatches()
+		self:_reconcileCommittedReservations()
+	end
 	return true, nil
 end
 
@@ -312,6 +356,10 @@ function QueueService:_allocateQueuedGroups()
 	local queued = self._queueRepository:GetQueuedGroups()
 	if typeof(queued) ~= "table" or #queued == 0 then return end
 	local forming = self._queueRepository:GetFormingMatches() or {}
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Increment("MatchmakingQueue.QueuedGroupsObserved", #queued)
+		PerformanceDiagnostics.Increment("MatchmakingQueue.FormingMatchesObserved", #forming)
+	end
 	local queuedByMap, formingByMap, formingById = {}, {}, {}
 
 	for _, group in ipairs(queued) do
@@ -349,6 +397,9 @@ function QueueService:_allocateQueuedGroups()
 	local mapIds = {}
 	for mapId in pairs(queuedByMap) do table.insert(mapIds, mapId) end
 	table.sort(mapIds)
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Increment("MatchmakingQueue.MapAllocationPasses", #mapIds)
+	end
 	for _, mapId in ipairs(mapIds) do
 		local mapGroups = queuedByMap[mapId]
 		local ok, plan, reason = self._allocator.Plan(
@@ -416,6 +467,9 @@ function QueueService:_processPendingLockRequests()
 	end
 	local state = self._queueRepository:Read()
 	if state == nil then return end
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Increment("MatchmakingQueue.PendingLockRequestsObserved", #requests)
+	end
 	for _, request in ipairs(requests) do
 		local reservation = state.Reservations[request.ReservationId]
 		local group = reservation and findByGroupId(reservation.SelectedGroups, request.GroupId) or nil
@@ -513,6 +567,9 @@ function QueueService:_processReadyReservations()
 	if typeof(reservations) ~= "table" then
 		if reason ~= nil then self:_log("ReadyReservationReadFailed", tostring(reason)) end
 		return
+	end
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Increment("MatchmakingQueue.ReadyReservationsObserved", #reservations)
 	end
 	for _, reservation in ipairs(reservations) do
 		local policyOk, policy, policyReason = self._policy.BuildRoster(

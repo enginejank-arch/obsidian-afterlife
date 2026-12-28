@@ -2,6 +2,8 @@
 -- RUINED_SEASON | MapLoader
 -- Clones server-authored map templates into the match server.
 
+local PerformanceDiagnostics = require(script.Parent:WaitForChild("PerformanceDiagnostics"))
+
 local MapLoader = {}
 MapLoader.__index = MapLoader
 
@@ -15,12 +17,27 @@ local function isFolder(parent: Instance, name: string): boolean
 	return child ~= nil and child:IsA("Folder")
 end
 
+local SERVER_ONLY_CONTENT_NAMES = table.freeze({
+	"SurvivorSpawns",
+	"ThreatSpawn",
+	"ObjectiveDefinitions",
+	"ResourceSpawns",
+	"ShelterZones",
+})
+
 local function countBaseParts(folder: Instance): number
 	local count = 0
 	for _, child in ipairs(folder:GetChildren()) do
 		if child:IsA("BasePart") then count += 1 end
 	end
 	return count
+end
+
+local function stripServerOnlyFolders(model: Model)
+	for _, serverOnlyName in ipairs(SERVER_ONLY_CONTENT_NAMES) do
+		local serverOnlyChild = model:FindFirstChild(serverOnlyName)
+		if serverOnlyChild ~= nil then serverOnlyChild:Destroy() end
+	end
 end
 
 local function safeMatchSuffix(matchId: string): string?
@@ -76,19 +93,30 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		return false, nil, "InvalidMapTemplate"
 	end
 
-	local clone = template:Clone()
-	clone.Name = "RUINED_SEASON_ACTIVE_MAP_" .. suffix
-	for _, serverOnlyName in ipairs({
-		"SurvivorSpawns",
-		"ThreatSpawn",
-		"ObjectiveDefinitions",
-		"ResourceSpawns",
-		"ShelterZones",
-	}) do
-		local serverOnlyChild = clone:FindFirstChild(serverOnlyName)
-		if serverOnlyChild ~= nil then serverOnlyChild:Destroy() end
+	local clone
+	if PerformanceDiagnostics.Enabled then
+		clone = PerformanceDiagnostics.Measure("MapLoader.CloneTemplate", function()
+			return template:Clone()
+		end)
+	else
+		clone = template:Clone()
 	end
-	clone.Parent = self._workspace
+	clone.Name = "RUINED_SEASON_ACTIVE_MAP_" .. suffix
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Measure("MapLoader.StripServerOnlyFolders", function()
+			stripServerOnlyFolders(clone)
+		end)
+	else
+		stripServerOnlyFolders(clone)
+	end
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Measure("MapLoader.PublishToWorkspace", function()
+			clone.Parent = self._workspace
+		end)
+	else
+		clone.Parent = self._workspace
+	end
+	if PerformanceDiagnostics.Enabled then PerformanceDiagnostics.Increment("MapLoader.MapsCloned") end
 	self._loaded[matchId] = clone
 	return true, {
 		MatchId = matchId,
@@ -122,7 +150,16 @@ function MapLoader:DestroyMap(matchId: string)
 	local map = self._loaded[matchId]
 	if map == nil then return true, nil end
 	self._loaded[matchId] = nil
-	if map.Parent ~= nil then map:Destroy() end
+	if map.Parent ~= nil then
+		if PerformanceDiagnostics.Enabled then
+			PerformanceDiagnostics.Measure("MapLoader.DestroyMap", function()
+				map:Destroy()
+			end)
+		else
+			map:Destroy()
+		end
+	end
+	if PerformanceDiagnostics.Enabled then PerformanceDiagnostics.Increment("MapLoader.MapsDestroyed") end
 	return true, nil
 end
 

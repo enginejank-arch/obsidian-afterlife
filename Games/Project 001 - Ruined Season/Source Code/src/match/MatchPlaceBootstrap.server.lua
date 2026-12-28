@@ -10,6 +10,7 @@ local DataStoreService = game:GetService("DataStoreService")
 local MarketplaceService = game:GetService("MarketplaceService")
 
 local Services = ServerScriptService:WaitForChild("RuinedSeasonServices")
+local PerformanceDiagnostics = require(Services:WaitForChild("PerformanceDiagnostics"))
 local Config = require(Services:WaitForChild("MultiplayerConfig"))
 local MatchRecordRepositoryModule = require(Services:WaitForChild("MatchRecordRepository"))
 local MatchBackendModule = require(Services:WaitForChild("MatchBackend"))
@@ -45,7 +46,7 @@ local arrivalService = nil
 local profileSessionService = nil
 local monetizationService = nil
 
-local function cleanup()
+local function cleanupCore()
 	if monetizationService then pcall(function() monetizationService:Destroy() end) end
 	if profileSessionService then pcall(function() profileSessionService:Destroy() end) end
 	if arrivalService then pcall(function() arrivalService:Destroy() end) end
@@ -53,6 +54,14 @@ local function cleanup()
 	if backend then pcall(function() backend:Destroy() end) end
 	if matchRecordRepository then pcall(function() matchRecordRepository:Destroy() end) end
 	if runtimeLock.Parent ~= nil then runtimeLock:Destroy() end
+end
+
+local function cleanup()
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Measure("MatchPlaceBootstrap.Cleanup", cleanupCore)
+	else
+		cleanupCore()
+	end
 end
 
 local ok, startupError = pcall(function()

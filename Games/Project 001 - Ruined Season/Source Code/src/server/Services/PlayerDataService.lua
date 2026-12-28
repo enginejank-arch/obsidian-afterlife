@@ -2,6 +2,8 @@
 -- RUINED_SEASON | PlayerDataService
 -- Versioned profile storage, session leases, and idempotent reward/purchase grants.
 
+local PerformanceDiagnostics = require(script.Parent:WaitForChild("PerformanceDiagnostics"))
+
 local PlayerDataService = {}
 PlayerDataService.__index = PlayerDataService
 
@@ -140,23 +142,51 @@ function PlayerDataService:_update(userId: number, transform: (any) -> any)
 	local lastError = nil
 	for attempt = 1, MAX_RETRIES do
 		local normalizeFailure = nil
-		local ok, result = pcall(function()
-			return self._store:UpdateAsync(userKey(userId), function(previous)
-				normalizeFailure = nil
-				local profile, reason = normalizeProfile(previous)
-				if profile == nil then
-					normalizeFailure = reason or "CorruptProfile"
-					return previous
-				end
-				return transform(profile)
+		local ok, result
+		if PerformanceDiagnostics.Enabled then
+			ok, result = PerformanceDiagnostics.Measure("PlayerDataService.UpdateAsync", function()
+				return pcall(function()
+					return self._store:UpdateAsync(userKey(userId), function(previous)
+						normalizeFailure = nil
+						local profile, reason = normalizeProfile(previous)
+						if profile == nil then
+							normalizeFailure = reason or "CorruptProfile"
+							return previous
+						end
+						return transform(profile)
+					end)
+				end)
 			end)
-		end)
+		else
+			ok, result = pcall(function()
+				return self._store:UpdateAsync(userKey(userId), function(previous)
+					normalizeFailure = nil
+					local profile, reason = normalizeProfile(previous)
+					if profile == nil then
+						normalizeFailure = reason or "CorruptProfile"
+						return previous
+					end
+					return transform(profile)
+				end)
+			end)
+		end
 		if ok then
+			if PerformanceDiagnostics.Enabled then
+				PerformanceDiagnostics.Increment("PlayerDataService.UpdateAsyncSuccesses")
+			end
 			if normalizeFailure ~= nil then return nil, normalizeFailure end
 			return result, nil
 		end
+		if PerformanceDiagnostics.Enabled then
+			PerformanceDiagnostics.Increment("PlayerDataService.UpdateAsyncFailures")
+		end
 		lastError = result
-		if attempt < MAX_RETRIES then task.wait(attempt) end
+		if attempt < MAX_RETRIES then
+			if PerformanceDiagnostics.Enabled then
+				PerformanceDiagnostics.Increment("PlayerDataService.UpdateAsyncRetries")
+			end
+			task.wait(attempt)
+		end
 	end
 	return nil, "DataStoreUnavailable"
 end
@@ -202,6 +232,9 @@ function PlayerDataService:_startHeartbeat(player: any)
 				break
 			end
 			local renewed, reason = self:RenewSession(player)
+			if PerformanceDiagnostics.Enabled then
+				PerformanceDiagnostics.Increment(if renewed then "PlayerDataService.SessionRenewalSuccesses" else "PlayerDataService.SessionRenewalFailures")
+			end
 			if renewed then
 				lastSuccessfulRenewal = self:_now()
 				waitSeconds = self._leaseSeconds / 3
@@ -493,14 +526,31 @@ function PlayerDataService:EquipCosmetic(userId: number, slot: string, cosmeticI
 	return true, nil
 end
 
-function PlayerDataService:Destroy()
-	if self._destroyed then return true end
+function PlayerDataService:_releaseLoadedProfiles()
 	local loadedPlayers = {}
 	for _, player in pairs(self._playersByUserId) do
 		table.insert(loadedPlayers, player)
 	end
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Increment("PlayerDataService.ShutdownProfilesToRelease", #loadedPlayers)
+	end
 	for _, player in ipairs(loadedPlayers) do
-		self:ReleaseProfile(player)
+		local released = self:ReleaseProfile(player)
+		if PerformanceDiagnostics.Enabled and not released then
+			PerformanceDiagnostics.Increment("PlayerDataService.ShutdownProfileReleaseFailures")
+		end
+	end
+	return true
+end
+
+function PlayerDataService:Destroy()
+	if self._destroyed then return true end
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Measure("PlayerDataService.DestroyReleaseProfiles", function()
+			self:_releaseLoadedProfiles()
+		end)
+	else
+		self:_releaseLoadedProfiles()
 	end
 	self._destroyed = true
 	table.clear(self._profiles)
