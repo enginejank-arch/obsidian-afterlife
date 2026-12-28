@@ -13,12 +13,13 @@ Changed:
 - `src/server/Services/PerformanceDiagnostics.lua`: disabled-by-default bounded timing samples, MicroProfiler labels, counters and live DataStore budget snapshots.
 - `MapLoader.lua`: measure clone, server-only folder removal, Workspace publish and destruction.
 - `ObjectiveService.lua`: reverse dependency adjacency and incremental dependency/contributor/interaction counts; retain duplicate checks and all current player/roster/role/ledger gates.
-- `LobbyService.lua`: measure public lobby enumeration/copy/sort.
+- `LobbyService.lua`: measure public lobby enumeration/copy/sort and count all lobby records scanned.
 - `WaitingRoomServer.lua`: measure notification fan-out and recipient count.
-- `tests/PerformanceDiagnosticsTest.server.lua` and `tests/ObjectiveServicePerformanceTest.server.lua`: diagnostic contract and 128-objective/interaction-ledger stress harnesses.
+- `EscapeCoordinator.lua`: disconnect already-connected extraction prompt handlers if a later marker makes initialization fail.
+- `tests/PerformanceDiagnosticsTest.server.lua` and `tests/ObjectiveServicePerformanceTest.server.lua`: diagnostic contract, 128-objective dependency chain, 64-child fan-out graph and bounded interaction-ledger stress harnesses.
 - `Design/Operations/PerformanceBaseline.md`: source baseline, bottleneck register, proposed budgets and profiling protocol.
 
-The branch is a clean feature branch based on the inspected game-repository `main` head. It is available for review in the pull request linked below; it is not a merged or deployed release. These are committed changes on a feature branch, not a merged or deployed release.
+The branch is a feature branch based on the inspected game-repository `main` head. It is available for review in the draft pull request linked below; it is not merged or deployed.
 
 ## Source-backed findings
 
@@ -46,12 +47,12 @@ All thresholds require owner agreement and calibration after full runtime, maps 
 
 ## Handoffs
 
-- Agent 1: wire the complete MatchPlace runtime; profile full lifecycle and cleanup.
+- Agent 1: wire the complete MatchPlace runtime; profile full lifecycle; design bounded lobby terminal-record/idempotency tombstone retention; clear completed MatchCoordinator prepared/snapshot state only after durable completion; and call EscapeCoordinator:DestroyMatch during success/abort cleanup.
 - Agent 2: provide bounded Threat/hazard peak-overlap scenarios and effect counters.
 - Agent 3: author/version the five maps and supply per-map Instance/part counts and cleanup ownership.
 - Agent 4: profile client rendering, UI, audio, particles and replication on baseline mobile/PC devices.
 - Agent 5: make the added stress tests executable; attach Studio/CI evidence.
-- Agent 7: add persistence operation latency/retry and lease-renewal telemetry without weakening ordered writes, fencing, idempotency or shutdown recovery.
+- Agent 7: instrument persistence latency/retries and lease renewals; resolve sequential profile release against Roblox's 30-second BindToClose window using a bounded drain, without weakening ordered writes, fencing, idempotency or shutdown recovery.
 
 ## Evidence boundary
 
