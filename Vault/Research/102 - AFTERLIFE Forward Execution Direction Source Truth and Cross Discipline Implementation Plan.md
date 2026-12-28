@@ -492,3 +492,18 @@ This is a task allocation plan, not a claim that parallel agents have already ru
 - Never describe authored tests as passing tests. Never describe static review as Luau analysis or Studio verification.
 - No merge to main, production publishing, live commerce enablement or production data migration without explicit release authorization.
 - Continue repository work if Studio MCP is unavailable, but report Studio deployment as blocked; do not hand deployment work to the owner.
+
+
+## 24. B3 movement-trust source implementation and current gates — 2026-12-27
+
+Draft PR [#57](https://github.com/enginejank-arch/Afterlife/pull/57) adds `MovementValidator.lua` on a child branch of PR #54 and changes ObjectiveInteractionAdapter to require movement trust before objective progress. It adds eight authored deterministic policy tests, not executed tests. The child branch is not merged and is not a live deployment.
+
+The validator uses server-observed character root samples, an injected server-owned horizontal movement policy and a leaky-bucket burst reserve. It does not use client-replicated Humanoid.WalkSpeed as an authority; it does not invent movement values; vertical movement needs a separate state-aware model; observation gaps and unavailable policies fail closed; authorized exemptions and resets are server-only; no kick/ban is automatic. Roblox's current guidance and project-specific cross-reference are captured in Research/104.
+
+Immediate blockers:
+- MatchPlaceBootstrap does not construct/inject MovementValidator or ObjectiveInteractionAdapter.
+- No approved policy supplies movement limits for Survivor/Threat states, sprint/crouch/downed/carried/slowed/knockback/ability travel/respawn/spectator.
+- No automated test runner, Luau validation, Studio verification or staging multiplayer evidence exists for this slice.
+- PR #54/#57 remain draft and must be reconciled into the single integration branch with correct stack order.
+
+Next order: continue B3 trust propagation into each spatially sensitive gameplay mutation; in parallel implement ResourceService from Research/57 and /89 without guessing item yields or respawn settings; proceed to CraftingService; begin B2 client journey acceptance review; keep F2 MatchPlace composition and B0 result/reward/return integrity as release blockers. The current session has GitHub operations but no Codex launch or Roblox Studio MCP action, so no live deployment is claimed.
