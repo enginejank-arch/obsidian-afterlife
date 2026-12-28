@@ -596,3 +596,14 @@ The detailed platform research and release tests are in [[Research/2026-12-27 Se
 - Render mesh is not physical collision truth. CollisionFidelity PreciseConvexDecomposition is not exact and has highest cost; use Studio collision visualization, player-rig traversal and custom collision proxies where validated.
 - Verify RenderFidelity/LOD boundaries preserve landmarks, Threat silhouettes, objective/route affordances and environmental hazard warnings.
 - Every absent/denied/removed asset resolves to safe fallback and cannot block matchmaking or match readiness.
+
+## 20. Fifth-pass mesh, animation publishing and package controls
+
+Detailed source and test cases: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §21. Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] for actual records.
+
+- Roblox's 20,000-triangle cap applies to each general Mesh. Avatar body/accessory classes have separate budgets. Classify first; do not treat the cap as a project target. AFTERLIFE's actual budget remains TBD pending device profiling.
+- General mesh geometry must be watertight, no exposed holes/backfaces, non-zero thickness/volume; avoid N-gons where possible. Rigged mesh transforms are frozen, root at 0/0/0, max four influences per vertex and no Root-joint weights.
+- One FBX mesh/model export contains one animation track; separate clips need separate exports and registry IDs.
+- Animation Editor local Save is not a cloud asset. Only Export/Publish yields the Roblox animation asset ID. Group-owned games require the group selected as Creator.
+- Archived assets become unavailable to games; never archive until all references/dependencies have been migrated and verified.
+- Packages require explicit owner/version/PackageLink/AutoUpdate/dependency records. Ownership transfer is unsupported; changed copies disable AutoUpdate. Review child diffs and affected map regressions before update.
