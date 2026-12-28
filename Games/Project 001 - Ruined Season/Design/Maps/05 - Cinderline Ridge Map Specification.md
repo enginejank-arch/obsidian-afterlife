@@ -112,3 +112,6 @@ The complete map-specific gameplay loops, mechanics, controller counterplay, HUD
 - [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/05 - Cinderline Ridge Complete Gameplay Blueprint]] — complete gameplay, area layout, objective steps, controller counterplay, resources, HUD/audio direction, greybox and map-specific QA.
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Interaction and World-State Registry]] — stable InteractionIds, world-state commit rules and placement-zone definitions.
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Gameplay Cohesion and Codex Build Standard]] — shared objective, inventory, routing, streaming and acceptance contracts.
+
+
+**Shared production inventory:** [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]].
