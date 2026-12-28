@@ -556,3 +556,26 @@ The PR #21 audit in [[Development Intelligence/Deep Research - PR21 Five-Map Man
 Compile the objective graph from one source and compare generated output against the exact normalized YAML dependencies. Optional status does not permit dropping a dependency; it only means the node does not gate extraction.
 
 Every PR #21 manifest also leaves `RequiredPlayers` as `TBD_POSITIVE_INTEGER`. This conflicts with the approved one-Survivor completion floor. Require RequiredPlayers=1 on every required node in Production and Prototype semantic validation; do not relax this into a guessed value because the solo rule is already approved. RequiredProgress and other numerical tuning remain separate TBD blockers.
+
+
+## 22. PR #35 / PR #40 implementation status — branch-specific correction
+
+See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]].
+
+The inspected PR #35/40 source line now has genuine improvements that should be preserved:
+- MapLoader performs full nine-field template/catalog version-bundle comparison.
+- It enforces eleven distinct Survivor spawns and the correct EmbodiedHunter/EnvironmentController spawn exclusivity.
+- MapLoader positive/negative template fixtures cover both controller modes and version-bundle mismatch.
+- The Luau MapManifestCompiler validates objective DAGs, RequiredPlayers=1, positive progress and final-extraction readiness.
+- PR #40 adds a 21-entry ThreatAbilityCatalog and a ThreatService request/telegraph/recovery orchestration API.
+
+These do **not** complete the canonical pipeline or runtime:
+- The compiler reads hand-maintained Luau MapManifestCatalog, not YAML. It does not parse or hash the actual YAML inputs.
+- Compiled output omits Interactions, ObjectivePoints, exact point/objective/region/world-instance tuples and ExtractionRegionId.
+- TrustedInteractionAdapter exists but needs manifest.Interactions, which the compiler does not emit; MatchService still injects/uses ObjectiveInteractionAdapter instead.
+- Objective interaction progress still lacks the required atomic inventory-cost transaction.
+- ThreatService is not wired to MatchService or MatchPlaceBootstrap; it requires a six-method AbilityRuntime adapter that is not implemented in the inspected service tree. Its tests inject a fake runtime.
+- ThreatAbilityCatalog uses generic EFFECT_<AbilityId> strings and TBD profiles, not approved EffectDefinitionIds resolved to actual Monster/Disaster/Combat handlers.
+- Cinderline WildfireSpreadService requires FuelLoad, SpreadDelaySeconds and ConnectedRegions on every hazard region; these are not fully represented in MapManifestCatalog/compiler output or applied to the region instances.
+
+Do not say the newer loader still checks MapVersion only: that defect belongs to the earlier branches. For PR #35/40, full bundle comparison is present. It remains an unmerged candidate and has no Studio test execution evidence in this audit.
