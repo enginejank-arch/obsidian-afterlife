@@ -270,11 +270,11 @@ This authorization does not convert an implementation commit into verified runti
 
 | ID | Approved decision | Exact approved scope | Status |
 |---|---|---|---|
-| OD-067 | Atomic friend parties in public matchmaking | Friends may queue as atomic parties of 2 or 3. Parties are admitted as Survivor groups only when the complete party fits the remaining Survivor capacity. A 3-player party can fill a 9/12 match but cannot join a 10/12 match. A Forming match reserves one slot for the single Threat Controller if one has not yet been assigned. Active public-match backfill is Survivor-only and requires an explicit server-authored BackfillOpen state and exactly one existing Threat Controller. | Approved |
+| OD-067 | Atomic friend parties in public matchmaking | Friends may queue as atomic parties of 2 or 3. Parties are admitted atomically as complete groups when the complete group fits the match's available capacity; role assignment is independent and is governed by OD-070. A 3-player party can fill a 9/12 match but cannot join a 10/12 match. A Forming match reserves one slot for the single Threat Controller if one has not yet been assigned. Active public-match backfill is Survivor-only and requires an explicit server-authored BackfillOpen state and exactly one existing Threat Controller. | Approved |
 
 **Binding interpretation:**
 - Party membership and placement are server-authoritative and revisioned.
-- Premade parties of 2 or 3 are never split or assigned across Threat and Survivor roles.
+- **Superseded by OD-070:** Premade parties of 2 or 3 remain atomic queue-admission groups, but a member may be assigned Threat while the other members are Survivors in the same match.
 - A match without a Threat Controller reserves one of its 12 slots for that controller.
 - Full, private, finalizing, closed, locked or non-BackfillOpen matches are not active-backfill candidates.
 - Active backfill is not enabled merely because a match has an empty slot; the server must explicitly authorize it.
