@@ -357,3 +357,64 @@ The Cinderline manifest includes `CR_ESTABLISH_FIREBREAK` and the proposed catal
 7. restore state and reconcile resources on failed placement, duplicate request or match cleanup.
 
 The objective graph must reference the committed domain action where appropriate; progress alone is not proof that a physical gameplay system was placed. Do not set `FirebreakActive=true` directly from a client or a generic objective prompt.
+
+
+## 12. Cinderline design-to-catalog crosswalk — three distinct fireline systems
+
+A direct comparison of the Cinderline map dossier, Cinderline YAML and SharedCatalog reveals an important semantic distinction. Do not collapse the following into one generic “firebreak” implementation:
+
+### 12.1 Required firebreak clearance objective
+
+The map dossier says:
+- `CR_ESTABLISH_FIREBREAK` is a required solo objective after `CR_RESTORE_WATER_PUMP`;
+- the objective uses “cleared ground/water/approved tools”;
+- the region allocation names `CR_NORTH_FIREBREAK` as the required firebreak construction/clearing area;
+- the greybox generator maps the objective point for `CR_ESTABLISH_FIREBREAK` to `CR_NORTH_FIREBREAK`.
+
+The current Cinderline YAML objective requires `ITEM_WOOD` and `ITEM_REPAIR_KIT`, with deterministic fallback path `CR_FIREBREAK_FALLBACK` sourcing those items from `CR_QUARRY`. That is an item path for the objective, but it does not define the physical clearance operation, what geometry/fuel changes, which region(s) receive the cleared-line state, or how the spread simulator consumes that committed state.
+
+### 12.2 Proposed buildable barrier is a separate system
+
+The dossier also names `BUILDABLE_FIREBREAK_BARRIER` as a candidate structure. SharedCatalog marks it **proposed**, using:
+- `ITEM_FIREBREAK_BARRIER_KIT` (proposed);
+- `RECIPE_FIREBREAK_BARRIER_KIT` (proposed);
+- allowed map CinderlineRidge.
+
+The objective does not require `ITEM_FIREBREAK_BARRIER_KIT`; it lists `ITEM_WOOD` and `ITEM_REPAIR_KIT`. Do not silently change the objective's required inventory to the proposed kit or assume completing the clearance objective places a physical barrier. The barrier may be an optional mitigation structure, an additional line-strengthening action, or an alternative placement method; this is not decided in the current YAML.
+
+### 12.3 Water and suppression inventory is also unresolved
+
+SharedCatalog contains proposed map-specific:
+- `ITEM_WATER_CANISTER`;
+- `ITEM_FIRE_SUPPRESSION_KIT`.
+
+But the current Cinderline YAML resource outputs list only:
+- Ranger Station: food, cloth and repair kit;
+- Water Tank/Creek: electrical component and metal;
+- Quarry: wood, scrap and metal.
+
+Neither proposed water/suppression item currently appears in those Cinderline resource output lists. The map dossier describes the Water Tank/Creek as a deterministic water/suppression source/refill path, but the current manifest has no resource node that emits a water/suppression item or specifies an authoritative refill interaction. `CR_RESTORE_WATER_PUMP` has electrical component and repair kit requirements; completing it alone is not an explicit definition of inventory refill quantities, carry limits or a server-owned suppression action.
+
+### 12.4 Required state separation and owner decision
+
+The next schema revision must distinguish at least:
+1. **FirebreakClearance** — an objective/domain action that clears an authored line/region and creates a bounded, server-owned low-fuel or cleared-ground state.
+2. **FirebreakBarrier** — a separately placed Buildable using its own proposed kit/recipe, footprint, health, expiry/repair and blocking/masking behavior.
+3. **WaterSuppression** — a replenishable supply/action that suppresses eligible active fire through its own resource and effect transaction.
+
+Do not assume these are interchangeable. The owner must approve whether FirebreakClearance alone sets the spread-protection state, whether a barrier adds strength/coverage, and how WaterSuppression is acquired and applied.
+
+The existing `FirebreakActive` boolean is too underspecified to safely represent all three. Replace or formally define it through one authoritative FirebreakRegionState owner, with explicit fields such as cleared-line completion, eligible spread edges/regions, barrier coverage/strength and active suppression state as approved. The exact model, numeric thresholds and expiry rules remain TBD until approved.
+
+Both `WildfireSpreadService` and `DisasterControllerService` must query the same authoritative region state; they must not independently interpret different attributes. A required objective completes only after its committed clearance action succeeds. Barrier placement and suppression are separate operations unless the owner explicitly merges a specific one into the required objective.
+
+### 12.5 Required acceptance evidence
+
+- [ ] CR_ESTABLISH_FIREBREAK is a real server-authoritative clearance operation, not only ObjectiveService progress.
+- [ ] Its objective item costs remain consistent with the approved ItemId list; no proposed barrier kit is silently substituted.
+- [ ] The committed clearance has explicit world/region scope and updates the same state queried by ignition validation and spread.
+- [ ] Optional BUILDABLE_FIREBREAK_BARRIER, if retained, has an independent atomic kit transaction and approved footprint/mitigation rules.
+- [ ] Water/suppression item acquisition/refill is deterministic, including a fallback if the primary node is unavailable.
+- [ ] A water/suppression interaction changes active hazard state through a server-owned action and is replay-safe.
+- [ ] One Survivor can restore the pump, acquire tools/suppression, clear the firebreak, clear the ridge route and escape sequentially.
+- [ ] Firebreak state is not client-settable, cannot cover all routes unfairly, and is correctly cleaned/reconciled on match end or failed operation.
