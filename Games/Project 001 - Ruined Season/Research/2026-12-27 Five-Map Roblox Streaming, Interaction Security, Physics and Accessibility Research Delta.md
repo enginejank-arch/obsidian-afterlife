@@ -260,3 +260,20 @@ All platform pages below are official Roblox Creator Hub material. Accessed 27 D
 7. Audit all warning cues against PreferredTextSize, PreferredTransparency and ReducedMotionEnabled.
 
 **Conclusion:** the five-map designs remain structurally sound, but Codex needs streaming-aware interaction, explicit physics ownership, reliable state reconciliation and platform-preference-aware accessibility requirements before map implementation is safe to scale across all five maps.
+
+
+## 10. Verified game-source branch snapshot — 27 December 2026
+
+The separate Roblox game repository was re-fetched during this research pass. The selected discovery branch is `enginejank-arch/Afterlife` / `feature/ruined-season-five-map-runtime-foundation`. The latest commit returned by GitHub's recent-commit query for that repository was `e9ec79df57bec5ebbb8c4f5fac9fdc5cd8d31708`; file-level blob IDs are recorded below. This is a static GitHub snapshot, not proof of a local Codex workspace or active Roblox Studio MCP session.
+
+| Source file | Blob SHA | Research-relevant observation |
+|---|---|---|
+| `src/server/Services/MapCatalog.lua` | `e8bc1f7ed9662081b2dd28152bc6fd4a5871f899` | Registers all five V1 MapIds and correctly distinguishes EmbodiedHunter from EnvironmentalSystem; every entry remains RuntimeReady=false. |
+| `src/server/Services/MapLoader.lua` | `2fa0f32808f7f6edabbd164262f2673f24a3a6ff` | Calls MapCatalog.IsKnown, but still requires a direct `ThreatSpawn` BasePart and legacy template folders. Controller-only Tempest/Wildfire need an explicit map-context/template contract; template assets are not verified present. |
+| `src/server/Services/ObjectiveService.lua` | `6cf58331294e03b98fd484dea1b0fa542c2a438e` | Still accepts only ForgottenValley and HollowForest in InitializeObjectives; receives caller-supplied progress amount after an upstream trusted adapter; keeps match-wide FinalEscapeComplete rather than a per-user escape ledger. |
+| `src/match/MatchPlaceBootstrap.server.lua` | `8aee581b83a69bb0595d82bdfaa2f8f2ffb87f15` | Constructs admission/profile/monetization services, but not the complete match gameplay composition (MapLoader, ObjectiveService, RoleService, MatchService, MatchRuntimeService and related effect/escape owners). |
+| `README.md` | `c8c3e82f6090956450b7b7f6ec471630cc099a1d` | States actual map assets are absent and full MatchPlace gameplay runtime is not integrated. |
+
+**Important correction:** this branch's MapCatalog already registers all five maps. Do not repeat the stale claim that MapLoader's known-map allowlist is only the original two maps. The current blocker is the mismatch between ObjectiveService's two-map objective allowlist, MapLoader's physical ThreatSpawn assumption, absent map templates and absent end-to-end MatchPlace composition.
+
+Re-fetch these files before implementation because branch tips can change. Do not update this note to "implemented" from static source presence alone.
