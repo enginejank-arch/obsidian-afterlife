@@ -324,3 +324,31 @@ The structured Error Code/Message may include Reason, RetryAfter or Retryable:
 - Wrong capability or argument types may produce string errors before a structured API error. Record exact error and correct the scope/schema, do not bypass it.
 
 No undocumented idempotency key is assumed. Use a unique caller-generated operation ID and immutable source hash, capture the exact result/error, enumerate any already-created assets and explicitly approve any reattempt.
+
+## 10. AI-generated asset provenance and reproducibility fields
+
+For generated meshes, materials, procedural models, avatars, animations or reference-based artwork, add a generation record separate from the uploaded Roblox asset record:
+
+- generation_record_id: null
+- generation_tool: TBD (Studio Assistant, Studio MCP generate_mesh/generate_material/generate_procedural_model/generate_avatar/generate_animation, or external tool)
+- generation_tool_version: TBD
+- generation_feature_status: TBD (stable, beta, preview, unknown)
+- generation_date and generation_context: TBD
+- generation_prompt_exact and generation_prompt_revision: TBD
+- reference_input_path/hash and reference_input_rights: null/TBD
+- selected_bounding_part_path, bounding_part_size and transform: null/TBD
+- requested_triangle_limit and actual_triangle_count: null
+- procedural_parameters: empty until recorded
+- procedural_generator_source_path/hash: null
+- generated_folder_path: null
+- segmentation_plan and preview_selection_evidence: empty until recorded
+- generated_output_path/hash: null
+- manual_edit_source_path/hash: null
+- rejected_generation_variants: empty list
+- generation_quota_window_observed: null
+
+For a generated R15 animation also record rig target, duration, source R6 AnimationId (if converted), clip-editor revision, key-pose edits, Save-to-Roblox result, actual cloud AnimationId and rig-compatibility evidence.
+
+For a procedural model, preserve generator module/source and parameter schema separately from generated output. A GeneratedFolder location is not an asset ID, package or production approval.
+
+A prompt or reference image can contain protected/third-party material. Verify rights for the reference image before generation and preserve its provenance; generated output does not erase rights obligations from the input.
