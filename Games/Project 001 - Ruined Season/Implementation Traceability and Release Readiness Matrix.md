@@ -674,3 +674,18 @@ This increment adds a structural MatchPlace readiness gate requiring the declare
 Seven deterministic tests for gate reporting and map-load readiness are authored and registered but not executed. The 23 previously reported passing deterministic tests remain source/contract evidence only, not live Roblox multiplayer evidence. No Studio, live DataStore, MessagingService, TeleportService or multiplayer verification is claimed.
 
 The next implementation work remains full MatchPlace service construction and event wiring, then immutable result/reward/return aggregate and party-aware requeue. Exact store/key/schema, policy versions, destination/fallback, retry/grace and retention choices remain explicit owner gates; no defaults were invented.
+
+
+## Durable result aggregate repository increment — 28 December 2026
+
+**Project source branch:** `enginejank-arch/Afterlife/codex/rs-durable-results-repository`  
+**Current commit:** `8e5ce5b989b6c37592c9b5bd12c25dc7c8fd2e9c`  
+**Draft stacked PR:** [#18](https://github.com/enginejank-arch/Afterlife/pull/18), based on MatchPlace readiness PR #17.
+
+Adds MatchResultsRepository as the single per-MatchId aggregate writer: immutable Result + RewardPlan, GrantDeliveryLedger, per-player ReturnLedger and monotonic RecordRevision. It provides idempotent finalization, per-MatchId FIFO serialization, grant claim/apply/conflict, return-obligation creation/claim/arrival/failure, schema checks and ledger reconciliation.
+
+No storage or policy defaults are invented. The constructor requires injected Store, KeyBuilder, SchemaVersion, ClaimLeaseSeconds and pure/non-yielding ReturnFailurePolicy. The MatchPlace gate now also requires MatchResultsStoreProvider and ReturnFailurePolicy.
+
+Twenty-one deterministic service-double tests are authored/registered but not executed. The 23 earlier passing tests remain contract/source checks only. No live DataStore, Studio, MessagingService, TeleportService or multiplayer verification is claimed.
+
+**Integration remains incomplete:** MatchResultsRepository is not yet wired to MatchService, MatchPlaceBootstrap, MatchResultsService, RewardService or ReturnToHubCoordinator. RewardPolicy, MatchResultsService, StoreProvider, ReturnFailurePolicy, return transport/arrival, ShutdownCoordinator and several gameplay services remain required. The MatchPlace gate remains closed; no runtime-ready maps are currently registered. Exact schema/key, reward policy, destination/fallback, retry/grace and retention remain owner gates.
