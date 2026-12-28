@@ -327,3 +327,133 @@ Open decisions are intentionally not guessed here: exact color values, type scal
 ## Remote protocol source alignment — 26 December 2026
 
 The screen set and UI behavior depend on [[../../API Contracts/Match Client and Remote Protocol - API Contract]] and [[../../Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]]. UI must distinguish client RequestId from server OperationId, Accepted from Succeeded, and Pending/Unavailable from failure. Every display uses a MatchId/MapVersion/domain-revision snapshot. No local animation or prompt may claim success without authoritative confirmation.
+
+
+
+## Ruined Season Shop / Exchange UI addendum — OD-070/OD-071
+
+**Date:** 2026-12-27  
+**Status:** Owner-directed design contract; UI implementation and Studio validation pending  
+**Related:** [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Experience Design]], [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]], [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]], [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]]
+
+### 1. Visual system reuse
+
+The Shop and Exchange must be built from the existing Ruined Season design tokens and component grammar in this document. Do not create a separate neon/arcade/gacha visual language.
+
+- Canvas: midnight blue/deep charcoal.
+- Secondary surfaces: storm grey, ash grey and weathered green.
+- Quiet status: muted teal and neutral values.
+- Attention: restrained amber.
+- Error/blocked: muted red, paired with shape and explanatory text.
+- Typography: compact hierarchy with legible item names, quantity and action labels; no decorative font for transaction detail.
+- Motion: purposeful, short state transitions only. No attention-looping glows, fake urgency, strobing or celebratory effects before durable completion.
+- No state relies on color alone. Use text, icon/shape and clear status labels together.
+
+### 2. Persistent Shop surface
+
+Shop opens only after explicit user action from persistent lobby navigation or the physical Outfitter & Exchange. It remains a non-blocking, focused panel.
+
+Required regions:
+- category navigation: Survivors, Threats, Emotes, Profiles, Owned/Inventory; Featured only when there is genuine approved content;
+- item grid/list with stable card height, predictable thumbnail aspect ratio and readable name;
+- detail panel with approved preview, compatibility, current player-specific price, available copy quantity, equip/reserved state and purchase CTA;
+- clear purchase pending, cancelled, grant pending, confirmed, unavailable and recovery states.
+
+Quantity UX:
+- show Available quantity for each CosmeticId;
+- distinguish Equipped/MatchReserved from Available copies;
+- show TransferEscrow and Consumed state only where it is meaningful to the current player's own inventory;
+- do not display raw CopyId, PurchaseId or internal transaction details;
+- one completed purchase creates +1 copy, even when the player already owns copies;
+- show the death-loss disclosure before purchase: Survivor outfits/Threat presentations may lose the equipped/reserved copy on authoritative death; stored duplicates remain; emotes/banners persist.
+
+### 3. Exchange navigation and invitation notification
+
+- Persistent Exchange entry is visible in the Waiting Room UI, with an unread/pending count sourced from a safe server snapshot.
+- A received invitation must never auto-open the Exchange menu, modal, overlay or focused window.
+- Do not steal keyboard/controller focus, move camera, block movement, freeze the recipient, or cover core HUD/party/matchmaking controls.
+- Use one compact toast per new invitation, edge-positioned and non-blocking. It shows sender, request type (Trade/Gift), a short expiry hint and Accept / Decline / Later.
+- Later/dismiss only hides the toast. It does not decline or remove the pending invite.
+- The optional Exchange → Pending inbox lists active invites and lets the recipient accept or decline later.
+- The Pending count is server-backed; toast visibility/dismiss state is client presentation only and cannot mutate invite status.
+- No repeated toast spam for the same InviteId. Rate limits and expiry are server-owned.
+- Trade/Gift is available in the Waiting Room only. Never interrupt active match HUD with a trade invite.
+
+### 4. Trade session UI
+
+After the recipient explicitly accepts an invitation:
+- open one focused session for both participants;
+- show both player names/avatars and the session type;
+- show two clear columns/panes: **You give** and **You receive**;
+- each line displays item name, icon/preview, category, quantity and applicable death-loss/persistence disclosure;
+- only Available copies may be selected; server resolves quantities to concrete CopyIds;
+- make item movement and offer ownership obvious; no ambiguous center pile;
+- gift mode visually shows one-way giving and a recipient summary, not a fake item-for-item exchange;
+- trade mode shows both outgoing and incoming contents;
+- never hide a last-second edit, attach extra contents or mutate the offer after final confirmation.
+
+Offer revision/status:
+- show whether you are editing, waiting for the other player, ready, or the offer changed;
+- every server-accepted edit changes OfferRevision and OfferFingerprint and clears both ready confirmations;
+- an explicit **Confirm Offer** button binds agreement to the exact current offer revision/fingerprint;
+- one player's readiness never starts countdown;
+- visible offer changes must land for both clients in revision order.
+
+### 5. Five-second countdown, cancellation and completion
+
+- Countdown starts only after both participants confirmed the exact same offer revision/fingerprint and the server's preflight checks passed.
+- Use a clear stable 5-second count and progress ring/bar; it must be visible to both clients and derived from the server deadline.
+- Client UI may use the synchronized server-time deadline to animate the displayed countdown, but only the server owns state and commit.
+- Either participant has a continuously visible **Cancel Trade** action.
+- Offer edits, cancellation, disconnect, friendship/policy/price-level failure, profile lease loss or copy invalidation cancel/reset the countdown.
+- When countdown reaches zero, show **Completing trade…**, not success. The server revalidates and commits through the durable TransferId coordinator.
+- Show **Trade complete** only when the server reports durable Completed.
+- Unknown write outcome shows **Trade pending recovery**. Never imply success, failure or release escrow until the same TransferId has been reconciled.
+- Reduced-motion mode shows static countdown state text and progress without pulsing/scale effects.
+
+### 6. Notification, menu and HUD hierarchy
+
+Priority for the Waiting Room:
+1. Core party and matchmaking status.
+2. Player action currently selected or required.
+3. Passive Exchange notification/toast.
+4. Secondary shop/owned inventory state.
+5. Decorative/ambient content.
+
+Priority during match:
+1. Threat telegraph and actionable danger.
+2. Player role/state.
+3. Objective and valid interaction.
+4. Teammate state and match phase.
+5. Secondary/optional panels.
+
+Trade is not available as an overlay during a live match. Shop/Exchange notification must never cover primary objective, threat warning, downed/revive or core input regions. One passive notification is preferable to a stack; additional invites are summarized by the Exchange badge/inbox.
+
+### 7. Responsive layout and input behavior
+
+- Touch: large separated Accept / Decline / Later, thumb-reachable Confirm/Cancel, vertical trade rows on narrow screens, no overlapping movement/camera controls.
+- Gamepad: deterministic focus order, visible focus state, semantic input hints, reliable back/cancel and no mouse-hover-only affordances.
+- Keyboard/mouse: direct navigation with clear focus/hover, but essential text and options remain visible without hover.
+- PreferredInput switching must not reset the selected offer, clear a valid server confirmation without reason, or lose focus.
+- Safe-area and orientation-aware layout; long names, item names, quantities and status strings must not clip or overlap.
+- Text/UI scale, color contrast, localization, reduced motion, low-effects and audio-muted modes preserve the same meaning.
+- Use flexible layouts and constraints rather than a single fixed desktop coordinate layout. Validate in Roblox Studio at actual target viewport sizes; do not invent a minimum pixel size before the device matrix is agreed.
+
+### 8. Studio MCP visual verification capture list
+
+Use the Studio MCP playtest and capture process defined in [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]].
+
+Required static screenshots:
+- Shop category and detail view;
+- inventory quantity with Available and Equipped/MatchReserved states;
+- invite toast with menu closed;
+- Exchange → Pending inbox;
+- one-ready/waiting state;
+- both-ready state before countdown;
+- countdown at 5 and mid-count;
+- countdown cancelled by offer edit and by user action;
+- Completing, Completed and RecoveryPending;
+- gift one-way layout and item-for-item trade layout;
+- the same states on touch, gamepad and keyboard/mouse layouts.
+
+Use short video capture for countdown synchronization, toast entrance/dismissal and menu transitions where screenshots cannot verify timing. Record server + both client console logs with the two-client scenarios. UI acceptance requires visual inspection and interaction tests; a successful script compile is not UI proof.
