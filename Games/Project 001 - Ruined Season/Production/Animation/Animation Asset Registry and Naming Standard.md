@@ -403,3 +403,25 @@ For each clip, record both local authoring and cloud asset states:
 - The animation registry must distinguish editor_save_state from cloud_publish_state; do not label a saved local KeyframeSequence as uploaded, moderated, permitted or integrated.
 
 This publishing lifecycle is separate from the Animator replication/track runtime rules already recorded above. See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §21 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]].
+
+## Studio Prompt-to-Animation generation constraints — 27 December 2026
+
+Studio MCP currently exposes generate_animation to create R15 animation from text or convert an R6 clip to R15. Treat it as a prototype/authoring accelerator only.
+
+- The feature is still described as Studio Beta and requires Animation Generation enabled under File > Beta Features.
+- It generates standard R15 humanoid clips only, up to 10 seconds. It does not directly target R6, Advanced R15, arbitrary custom rigs or non-humanoid environmental models.
+- R6 conversion returns a new R15 animation and leaves the source R6 animation unchanged. This does not prove compatibility with AFTERLIFE custom rigs or block-proportioned characters.
+- Known limitations include knee/elbow direction errors, stretching on skinned characters and lower reliability for complex actions such as swimming or sports movement.
+- The Clip Editor/key-pose refinement and Save to Roblox steps are required before a published animation asset ID exists. The generated preview or Studio rig state is not the runtime AnimationId.
+- Prompt guidance: identify the moving actor and body feeling; use then for sequential actions and while for simultaneous movement; state the stop and ending pose; include in place when no travel is desired and loop for a repeating clip; describe body motion rather than prop contact.
+- Do not let generated timing define gameplay action windows. Markers, clip end, keyframes and animation time remain presentation-only.
+
+AFTERLIFE decisions:
+1. Confirm the exact role rig is standard R15 before requesting generation.
+2. Create one short sample matching the canonical brief, then inspect contact poses, torso/limb silhouette, foot slide, root drift, loop seam, interruption, avatar proportions and accessories.
+3. Validate on the exact Warden/Bellman/Breaker or Survivor rig intended by the source spec. Do not substitute a mannequin preview for production rig validation.
+4. Use manually authored or other suitable rigs/techniques for nonstandard rigs.
+5. Tempest and Wildfire are environmental systems. Their wind/fire/water/storm/lighting/structure presentation must not be replaced by humanoid R15 clips.
+6. Publish and permission the chosen clip separately, update the asset ledger and test server/client replication; owner acceptance and integration remain separate.
+
+Sources: [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12, [Studio MCP](https://create.roblox.com/docs/studio/mcp), [Prompt-to-Animation beta announcement](https://devforum.roblox.com/t/studio-beta-generate-r15-animations-from-a-prompt-plus-optional-r6-motion-rebuilder/4977709).
