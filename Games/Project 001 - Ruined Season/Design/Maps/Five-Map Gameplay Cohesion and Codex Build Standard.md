@@ -301,3 +301,8 @@ Require a schema distinction between physical InteractionPointId and discrete In
 The PR #35 source audit shows that MapManifestCompiler validates the typed Luau objective graph with RequiredPlayers=1, but ObjectiveService independently constructs its active graph from template ObjectiveDefinitions attributes. The MapLoader does not compare the exact graph/attribute set in the inspected branch. Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Runtime Projection and Solo Completion Parity Research Delta]].
 
 Do not assume compiler solo checks protect runtime. Use the MatchId-pinned compiled graph as ObjectiveService input or fail closed on a complete objective/template parity check. Verify one Survivor can finish every required objective in a real integration test.
+
+
+## 18. Multi-stage objective execution
+
+Every required multi-stage objective has an ordered server stage sequence. The current ObjectiveService progress counter does not enforce order; the legacy prompt adapter can add ProgressAmount directly for any active objective point. Production must include an ExpectedStageId/StageOrder owner, atomic item + stage commit, retry idempotency and a sanitized state snapshot. Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]].
