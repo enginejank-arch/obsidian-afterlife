@@ -1,0 +1,63 @@
+# RUINED SEASON — Codex Start Prompt: Roblox Studio MCP Copy Economy and Exchange
+
+**Document ID:** RS-MON-CODEX-START-001  
+**Date:** 2026-12-27  
+**Status:** Paste-ready execution directive; Codex/Studio MCP connection and implementation not yet executed
+
+## Use this prompt in Codex after Roblox Studio MCP is connected
+
+You are implementing the Ruined Season Shop, copy inventory, friend gifts/trades, death-loss and Shop/Exchange UI in the actual Roblox Afterlife repository and the explicitly selected Roblox Studio development place.
+
+The Obsidian vault is the canonical policy/design authority. The Afterlife GitHub repository is the source authority. The connected Roblox Studio DataModel is the runtime/artifact authority. These three must be reconciled; do not assume any one is automatically synchronized with the others.
+
+### Read these files first, in this order
+
+1. [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] — OD-070 and OD-071 are owner-approved.
+2. [[Architecture/Ruined Season Shop and Monetization Architecture]]
+3. [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Experience Design]]
+4. [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]]
+5. [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]
+6. [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]]
+7. [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]]
+8. [[Design/Client/Ruined Season UI Design System and Screen Concepts]]
+9. [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]]
+10. [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]]
+
+### Non-negotiable owner decisions
+
+- All 114 supplied product IDs are intended repeatable Developer Products. Verify all 114 in Creator Hub, in the correct experience. Any Pass, missing listing, unexpected name or wrong-experience ID is a hard stop for that row. Do not convert or remap IDs.
+- One unique PurchaseId grants exactly one additional unit of the mapped CosmeticId. The same ProductId may be purchased repeatedly with distinct PurchaseIds. Same PurchaseId replay grants nothing additional. Never block because the player already owns a copy.
+- Available units are compact AvailableCounts stacks keyed by CosmeticId. Do not write one permanent object per un-equipped copy into the player profile. Create CopyId/ReservationId only for bounded active equipped/match-reserved units. Use quantity-based TransferId offers/escrow/delivery.
+- Roblox DataStore has a 4 MiB per-key value limit and throughput quotas. Design a compact profile plus deterministic durable receipt-ledger partition/rollover and recovery. Never assume DataStore writes across keys are atomic. Never acknowledge PurchaseGranted until the one-unit credit and idempotency marker are durable.
+- On authoritative Survivor death, consume only the one reserved Survivor outfit unit. Survival/escape returns it. Disconnect or uncertain result is not death.
+- On authoritative Threat Controller/player death or elimination, consume only the one reserved Threat presentation unit. Tempest/Wildfire are environmental presentations; do not invent death semantics if the match-result contract has no authoritative controller elimination. Stored duplicates remain. Emotes and profile banners persist through death.
+- Gifts/trades are V1-limited to online Roblox friends in the same Waiting Room server. Gift is one-way; trade is item-for-item. No Robux/currency settlement, auction house, cross-server trade or off-platform settlement.
+- PolicyService must report IsPaidItemTradingAllowed true for both parties. If Managed Pricing is enabled, use fresh GetUsersPriceLevelsAsync results at final confirmation: gift sender level >= recipient; item-for-item trade requires equal price levels. Any false/error/missing result blocks transfer.
+- A trade invite never opens the recipient's menu. Use a compact non-blocking toast with Accept / Decline / Later. Later/dismiss leaves the invite pending in Exchange → Pending.
+- Acceptance of an invite opens the negotiation session but does not accept the offer. Both parties must confirm the exact same OfferRevision and OfferFingerprint before the server starts a five-second countdown. Either party can cancel. Any offer edit, disconnect or eligibility change resets/aborts the countdown. At zero, the server revalidates and commits through the durable TransferId coordinator. Timer expiry alone is not success.
+- Shop, Inventory, Exchange, invite toast, trade panel, countdown, completion and recovery UI reuse the existing Ruined Season UI design system and work on touch, gamepad, keyboard/mouse, safe areas, text scale and reduced motion. Never obscure active-match HUD; trading is Waiting Room-only.
+- Keep `CommerceEnabled = false`, active product maps empty and draft listings hidden until all source, platform, asset, migration, receipt, transfer, death-loss, UI, device and support gates pass and the owner explicitly authorizes activation.
+
+### Required execution protocol
+
+1. Enumerate GitHub branches, latest commits and open shop PRs. Inspect the latest active shop source branch; do not assume `main` is current.
+2. Connect Roblox Studio's built-in MCP server from Codex. Call `list_roblox_studios`, select the correct `studio_id`, call `get_studio_state`, verify universe/place/DataModel identity, and save a recoverable development-place checkpoint. Re-enumerate Studio IDs after restart.
+3. Map the live Studio DataModel to GitHub source paths and Rojo mappings. Inspect all relevant service scripts, remotes, UI controllers, profile schema, match result/death lifecycle, bootstraps and console output. Do not write yet.
+4. Produce a concise preflight report: current source/Studio facts, conflicts with the vault, product verification status, API/state ownership matrix, dependencies, migration/rollback plan, test runner/tool capability, missing MCP capabilities and release blockers.
+5. Implement in dependency order with bounded commits and one integration owner for shared state:
+   - schema-v3 compact quantity inventory, receipt idempotency and storage partition plan;
+   - one-copy-per-receipt vertical slice;
+   - equip/reserve/return/death-consume;
+   - durable TransferId coordinator and policy/price-level checks;
+   - pending-invite/toast/inbox and trade session/countdown;
+   - Shop/Inventory/Exchange screens and clean HUD integration;
+   - device, latency, fault-injection and recovery QA.
+6. Do not assign parallel agents overlapping write ownership of PlayerDataService, schema migration, ProcessReceipt, inventory, transfer coordinator or shared UI controllers. Parallel work is limited to read-only audits or isolated files/branches with an explicit integration owner.
+7. Use Studio MCP to inspect and edit exact instances. Re-read scripts after each edit. Run Luau/static/unit/integration tests available in the real repository. Use two-client Studio playtests, inspect server and both client consoles, capture screenshots for static states and short video for countdown/notification timing, and test touch/gamepad/keyboard/mouse plus network latency/disconnect.
+8. Test every receipt, migration, death and transfer interruption. Use stable PurchaseId/OperationId/TransferId identities on retry; unknown outcomes remain pending and are reconciled, never guessed.
+9. Return an evidence-based report with branch/commit, Studio ID/place, changed files/DataModel objects, migration/rollback, tests actually run, test results, server/client console output, screenshot/video evidence, failures, NOT RUN checks and unresolved blockers.
+10. Do not claim a feature is complete because code was generated, a tool edit succeeded, or the agent says it is done. Do not publish, edit live Creator Hub prices, create/modify product listings, upload paid assets or enable commerce without separate explicit owner authorization.
+
+### Completion gate
+
+A feature is complete only when the code, DataModel, persistent state, multiplayer behavior, cross-device UI, failure recovery and evidence all agree with the canonical state machine. A local Studio playtest is not published-production verification. Keep CommerceEnabled false until explicit owner release approval.
