@@ -94,8 +94,10 @@ run("PublishPlan fans immutable grants into independent user inboxes", function(
 	local status, summary = repository:PublishPlan("MATCH_A", plan)
 	expect(status, "Published", "status")
 	expect(summary.Published, 2, "published count")
-	expect(repository:GetPending(101)[1], "Found", "user 101 inbox")
-	expect(repository:GetPending(202)[1], "Found", "user 202 inbox")
+	local firstStatus = repository:GetPending(101)
+	local secondStatus = repository:GetPending(202)
+	expect(firstStatus, "Found", "user 101 inbox")
+	expect(secondStatus, "Found", "user 202 inbox")
 	repository:Destroy()
 end)
 
