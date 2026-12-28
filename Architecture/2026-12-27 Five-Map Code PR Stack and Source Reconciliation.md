@@ -175,3 +175,39 @@ No Studio execution, map visual inspection, physical traversal, full-roster test
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]]
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]]
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]]
+
+
+## 8. Further cross-reference corrections — map experience and player-facing controller
+
+### Rookery Fairgrounds — Showtime and Mirror Lure
+
+The newer game-repository dossier `Design/Maps/ThreeMapExperienceDossiers.md` (PR #21 branch) defines Showtime as a time-bounded reveal/engagement window with a conspicuous start and end. It does not prescribe a committed rush. The earlier vault blueprint's "committed short-range rush" therefore over-specifies the ability and risks inventing a new attack.
+
+Until the owner approves a separate attack concept, use the dossier-level behavior:
+- a short, bounded reveal/engagement state;
+- distinct activation and end cues;
+- no disabling of Survivor controls or trusted UI;
+- counterplay through route choice, cover and timing;
+- exact reveal semantics, private-information scope and duration remain part of the ThreatAbilityCatalog approval.
+
+Mirror Lure may use a brief distorted/decoy reflection or attraction cue. Its signature must never impersonate an actual teammate identity, authoritative Survivor marker, objective marker or trusted system warning. A false silhouette can be an authored visual illusion only if it is explicitly labeled by a consistent verification signature and cannot create a replicated player identity.
+
+### Disaster Controller strategic presentation
+
+The PR #21 proposal `Design/DisasterControllerStrategicCommandDeckProposal.md` remains the current design input for Tempest/Wildfire presentation. It calls for a command-only role, bounded strategic camera, server-provided region/ability cards and client requests containing AbilityId + RegionId + RequestId only. It forbids arbitrary world coordinates and client-side hazard mutation.
+
+PR #35's server MapLoader retains ControllerAnchor in server MapData but does not teleport an embodied Threat character for EnvironmentalController maps. That is the correct role separation, but does not itself implement the client command deck or the private presentation payload. The controller-facing UI and teardown/reconnect lifecycle remain release blockers.
+
+## 9. Evidence semantics for future status updates
+
+Use these terms consistently:
+- **Source present:** a module/script/manifest exists on a named branch or PR.
+- **Draft PR authored:** changes exist on an open PR branch; they are not integrated into the selected production branch.
+- **Static contract checked:** code/document fields were inspected without running the game.
+- **Test authored/registered:** a test file is present in the branch; it has not necessarily executed.
+- **Studio-generated prototype:** only after the generator is actually run in Studio and output is inspected.
+- **Physically traversed:** only after a person walks the route with the actual rig in Studio.
+- **Runtime-tested:** only after a recorded Studio/server-client test run.
+- **RuntimeReady:** only after the approved map manifest, content/version bundle, assets, required services, automated checks and Studio evidence satisfy the release gate.
+
+No open PR, source file, or structural validator alone proves a map is playable.
