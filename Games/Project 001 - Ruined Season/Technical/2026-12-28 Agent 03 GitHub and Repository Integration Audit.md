@@ -268,8 +268,8 @@ The full-vault reorganization branch deletes 61 historical Lua/Luau copies acros
 
 OD-065 through OD-069 require:
 - atomic whole-group reservation and dispatch;
-- parties of 2 or 3 admitted as Survivor groups;
-- solo participants eligible for the single Threat role or Survivor role through server-side RoleService;
+- parties of 2 or 3 admitted as atomic groups; under the newer OD-070 owner approval, any member may be selected as the single Threat Controller during initial formation while the remaining members stay Survivors in the same MatchId;
+- solo participants remain eligible for the single Threat role or Survivor role through server-side RoleService;
 - no player role choice, ticket or opt-in/out;
 - compatible Forming matches filled before creating new matches;
 - a reserved Threat slot until the single Threat Controller is assigned;
@@ -294,7 +294,7 @@ Source inspection confirms:
 
 The critical blocker is dispatch consumption. The current admission service defaults DispatchConsumerReady to false; WaitingRoom admission fails closed with MatchmakingDispatchConsumerUnavailable. The worker is not started as a production queue path because no complete transfer consumer is composed.
 
-This implementation is policy-aligned with OD-067 and OD-069 but is not operational.
+The current MatchmakingPolicy still hard-requires Party RoleEligibility=SurvivorOnly and the repository/worker path was built against the earlier OD-067 role restriction. OD-070 is now recorded as owner-approved in Agent 02's reconstruction branch. This queue path therefore remains a useful durable-worker/Phase A foundation, but its group role eligibility and downstream result/continuity validation must be updated before it matches the latest owner-approved policy.
 
 ### 5.3 Obsidian PR #118–#125 queue stack
 
@@ -312,17 +312,19 @@ Relevant links:
 - https://github.com/enginejank-arch/obsidian-afterlife/pull/123
 - https://github.com/enginejank-arch/obsidian-afterlife/pull/125
 
-The PR #125 head contains a 1,429-line MatchmakingQueueRepository, 696-line MatchmakingQueueService, 263-line MatchmakingAllocator and 502-line CompositeMatchTransfer. It adds a FormingMatch index and group-scoped composite transfer.
+The PR #125 head contains a 1,429-line MatchmakingQueueRepository, 696-line MatchmakingQueueService, 263-line MatchmakingAllocator and 502-line CompositeMatchTransfer. It adds a FormingMatch index and group-scoped composite transfer. PR #126 wires MatchmakingQueueService into WaitingRoomBootstrap, starts it, and passes it to WaitingRoomServer; this is a more complete lobby composition than the Agent 01 queue admission path currently has.
 
-However, its branch ancestry passes through PR #107 / PR #109 OD-070 work. That role rule is now recorded as owner-approved in Agent 02's unmerged OD-001–OD-072 reconstruction branch; it should not be treated as an unauthorized code path. The remaining major blocker is the stack's Phase B composite MatchId/transfer schema and PartyGroups persistence, which are not established by the current canonical Phase A transfer contract. The branch must also be reconciled with Agent 01's ResultValidator and PartyContinuityPolicy, which still enforce the superseded Survivor-only party rule.
+The PR #125 MatchmakingPolicy normalizes party groups to ControllerOrSurvivor, and its RoleService receives the final roster without excluding party members from Threat selection. This matches OD-070. However, the PR #125 branch does not contain ResultValidator or PartyContinuityPolicy, so it does not resolve the result snapshot and post-match requeue path. The Agent 01 branch still enforces the older Survivor-only party rule in MatchmakingPolicy, ResultValidator and PartyContinuityPolicy.
 
-**Integration treatment:** blocked pending controlled OD-070–OD-072 synchronization, exact Phase B transfer-schema approval, and a source-level reconciliation with Agent 01's current branch. Its FormingMatch index, allocator and composite-transfer modules may contain reusable work, but they are not drop-in replacements for the current queue worker/admission/repository architecture.
+The remaining major blocker is the stack's Phase B composite MatchId/transfer schema and PartyGroups persistence, which are not established by the current canonical Phase A transfer contract. MatchBackend uses CompositeMatchTransfer Version 2 and separate ReadMatch/UpdateMatch operations. The exact Phase B identity/record schema remains an owner/architecture gate. No successful CI or runtime evidence was returned for this stack.
+
+**Integration treatment:** blocked pending controlled OD-070–OD-072 synchronization, exact Phase B transfer-schema approval, and a source-level reconciliation across queue, result and continuity services. Its FormingMatch index, allocator and queue orchestration may contain reusable work, but it is not a drop-in replacement for the current Agent 01 queue worker/admission/repository architecture.
 
 ### 5.4 Matchmaking recommendation
 
-Use the OD-065–OD-069-aligned behavior in the Agent 01 branch as the policy baseline. Do not combine the two queue repositories or queue orchestrators by filename similarity. Compare their state schemas, reservation transitions, lease fences, forming-match records, outboxes and transfer consumers before selecting reusable modules.
+Use the latest owner-approved OD-065–OD-070 policy as the behavior baseline. Do not select either queue architecture by filename or branch age. Agent 01 should decide with Agent 02/04 whether to extend its Phase A queue worker with OD-070 group-role eligibility and a real dispatch consumer, or adapt the PR #125 queue orchestration while retaining an approved transfer schema. Do not combine both repositories/workers. Compare queue state schemas, reservation transitions, lease fences, FormingMatch records, outboxes, transfer consumers and cancellation/recovery paths before selecting reusable modules.
 
-The Obsidian PR #125 FormingMatch index may be considered as a source of ideas or isolated components after the OD-070 dependency is removed and its state model is reconciled. It is not a drop-in replacement for the Agent 01 queue.
+The Obsidian PR #125 FormingMatch index and allocator are candidates for reuse, but the V2 CompositeMatchTransfer persistence model must not become canonical without the Phase B owner/architecture decision. Any selected path must also update ResultValidator and PartyContinuityPolicy so a party member who was Threat in the prior match is not incorrectly rejected from OD-068 continuation.
 
 ## 6. Map and controller integration conflicts
 
