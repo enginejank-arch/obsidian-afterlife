@@ -335,7 +335,11 @@ function QueueService:_allocateQueuedGroups()
 		end
 	end
 
-	for mapId, mapGroups in pairs(queuedByMap) do
+	local mapIds = {}
+	for mapId in pairs(queuedByMap) do table.insert(mapIds, mapId) end
+	table.sort(mapIds)
+	for _, mapId in ipairs(mapIds) do
+		local mapGroups = queuedByMap[mapId]
 		local ok, plan, reason = self._allocator.Plan(
 			mapGroups, formingByMap[mapId] or {}, self._config.MatchMaximumPlayers
 		)
