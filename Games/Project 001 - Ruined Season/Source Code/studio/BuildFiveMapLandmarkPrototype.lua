@@ -1,5 +1,5 @@
 --!strict
--- RUIN SEASON | Agent 06 landmark silhouette prototype
+-- RUINED SEASON | Agent 06 landmark silhouette prototype
 -- Studio-only, decorative-only visual study. Not production art or gameplay geometry.
 -- Run after BuildFiveMapGreyboxes.lua. Replaces only LandmarkPass_PrototypeOnly.
 local RunService = game:GetService("RunService")
