@@ -109,7 +109,7 @@ local function normalizeLines(lines: any, definitions: any, allowEmpty: boolean)
 		local metadata = line.Metadata
 		if metadata ~= nil and typeof(metadata) ~= "table" then return nil, "InvalidMetadata" end
 		local copied = if metadata == nil then nil else copyValue(metadata)
-		if copied == nil then return nil, "InvalidMetadata" end
+		if metadata ~= nil and copied == nil then return nil, "InvalidMetadata" end
 		local metaKey = canonical(copied)
 		if metaKey == nil then return nil, "InvalidMetadata" end
 		local key = line.ItemId .. "|" .. metaKey
