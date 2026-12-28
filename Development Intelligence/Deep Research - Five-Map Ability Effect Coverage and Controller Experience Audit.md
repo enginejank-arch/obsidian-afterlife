@@ -1,0 +1,222 @@
+# Deep Research — Five-Map Ability Effect Coverage and Controller Experience Audit
+
+**Date:** 2026-12-27  
+**Status:** Static cross-branch source audit. No Luau, Studio, multiplayer or device tests executed. No game source changed in this pass.  
+**Source branch inspected:** `enginejank-arch/Afterlife` / `implementation/five-map-runtime-registration`  
+**Manifest authority:** Five map YAML manifests and SharedCatalog on the Afterlife vault research branch.  
+**Related:** [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]], [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]], [[Development Intelligence/Codex Start Prompt - Five-Map Runtime Conformance and Implementation]].
+
+## 1. Executive result
+
+The runtime-registration branch has the correct high-level distinction between three embodied Threat maps and two environmental-controller maps. It also contains server-side controller services and per-map effect catalog modules. However, the five YAML manifests' 21 ability IDs are not yet backed by a complete explicit ID-to-action/effect crosswalk, and the greybox generator emits ability IDs without the definition fields required by the controller services.
+
+A second gap exists for environmental-controller presentation: MapLoader deliberately does not place an EnvironmentController player's character at ControllerAnchor; DisasterControllerService validates and stores the anchor but does not otherwise use it in the inspected implementation; the only client module is a fixed HUD panel that does not consume the anchor. The map-template contract itself says a controller staging/presentation policy remains outstanding. This is an incomplete player-experience contract, not proof that a specific incorrect teleport happens.
+
+A third issue exists at objective interaction security: ObjectiveInteractionAdapter performs useful server-side checks, but it does not check the server-side ProximityPrompt.Enabled property before processing the event. Roblox explicitly documents that an exploiter can trigger a ProximityPrompt even when Enabled=false and recommends checking server-side enabled state, player state, rate limits and anchored/network-owned target parts.
+
+## 2. Static source evidence
+
+### Runtime-registration branch inspected
+
+| File | Blob SHA | Relevant contract |
+|---|---|---|
+| `src/server/Services/MonsterControllerService.lua` | `16fef4ed9585e18406e6370251655aa31b3069c8` | AbilityId, EffectDefinitionId, cooldown, warning, active duration, phases, regions, Warden movement constraints, and an intel-action allowlist |
+| `src/server/Services/MonsterEffectCatalog.lua` | `43c748c77e0a5e01c320021f7df5ff8b408d3b11` | Seven map-specific effect definition keys |
+| `src/server/Services/DisasterControllerService.lua` | `754c03503c33932f95683046c1b28ad78031ba8f` | EffectDefinitionId, cooldown, warning, active duration, allowed phases and regions; verifies environmental mode and ControllerAnchor |
+| `src/server/Services/DisasterEffectCatalog.lua` | `344bfab4e5335cc1b6dda9614c07c2cabca0bcf` | Eight map-specific effect definition keys |
+| `src/server/Services/MapLoader.lua` | `7cdc7b7283240f4085407ad1cf3dbd182c26e414` | Controller mode and spawn exclusivity; only compares template MapVersion |
+| `src/server/Services/RoleService.lua` | `6a5b0505768188dbe49d2d51ebef0ccd86bf064c` | Assigns ThreatRole and ControllerMode to Threat player attributes |
+| `src/match/client/ThreatController.client.lua` | `0f91150e936e9e499ad849df33cded2d5cdf1d6e` | Builds a fixed ability/region command panel from server catalog snapshots |
+| `studio/BuildFiveMapGreyboxes.lua` | `7ac30044dbfdca6cbff5bc2b4a3032c7683ed39b` | Emits prototype AbilityId records only; numeric/effect data deliberately omitted |
+
+These are file snapshots from the named branch, not merged-main evidence.
+
+## 3. Ability inventory and effect-handler coverage
+
+The five current manifests define 21 map-prefixed AbilityIds. The runtime effect catalogs expose 15 effect keys (7 monster + 8 disaster), while MonsterControllerService additionally recognizes 2 Warden intel action IDs. The identifiers are not interchangeable: the services require a concrete definition record and exact EffectDefinitionId for each effect-backed ability.
+
+### 3.1 Map-by-map crosswalk
+
+| Map | Manifest AbilityId | Current code evidence | Status |
+|---|---|---|---|
+| Hollow Forest | HF_SCENT_TRACE | MonsterControllerService recognizes WARDEN_SCENT_TRACE as intel | Alias required; no explicit mapping record |
+| Hollow Forest | HF_POUNCE | WARDEN_POUNCE effect key exists | Candidate semantic match; explicit AbilityId binding missing |
+| Hollow Forest | HF_ROOT_SNARE | WARDEN_ROOT_SNARE effect key exists | Candidate semantic match; explicit AbilityId binding missing |
+| Hollow Forest | HF_ECHO_HOWL | MonsterControllerService recognizes WARDEN_ECHO_HOWL as intel | Alias required; no explicit mapping record |
+| Hollow Forest | HF_SHADOW_STEP | WARDEN_SHADOW_STEP effect key exists | Candidate semantic match; explicit AbilityId binding missing |
+| Rookery Fairgrounds | RF_TOLLING_BELL | BELLMAN_RESONANCE_PULSE effect key exists | Candidate semantic match only; approval/mapping absent |
+| Rookery Fairgrounds | RF_MIRROR_LURE | BELLMAN_FALSE_CALL effect key exists | Candidate semantic match only; approval/mapping absent |
+| Rookery Fairgrounds | RF_RIDE_REVERSAL | No correspondingly named effect key | Unresolved; no exact implementation key |
+| Rookery Fairgrounds | RF_SHOWTIME | No correspondingly named effect key | Unresolved; no exact implementation key |
+| Ashglass Foundry | AF_GROUNDING_BLOW | BREAKER_BREACH_CHARGE and BREAKER_SHATTER_GRIP exist | No approved one-to-one semantic binding |
+| Ashglass Foundry | AF_RIPPER_CHARGE | BREAKER_BREACH_CHARGE and BREAKER_SHATTER_GRIP exist | No approved one-to-one semantic binding |
+| Ashglass Foundry | AF_FORGE_LOCK | BREAKER_BREACH_CHARGE and BREAKER_SHATTER_GRIP exist | No approved one-to-one semantic binding |
+| Ashglass Foundry | AF_TEMPERED_HIDE | BREAKER_BREACH_CHARGE and BREAKER_SHATTER_GRIP exist | No approved one-to-one semantic binding |
+| Forgotten Valley | FV_PRESSURE_FRONT | TEMPEST_PRESSURE_FRONT exists | Candidate semantic match; explicit AbilityId binding missing |
+| Forgotten Valley | FV_FLASH_FLOOD | TEMPEST_FLASH_FLOOD exists | Candidate semantic match; explicit AbilityId binding missing |
+| Forgotten Valley | FV_GRID_BLACKOUT | TEMPEST_GRID_BLACKOUT exists | Candidate semantic match; explicit AbilityId binding missing |
+| Forgotten Valley | FV_STRUCTURAL_SHOCK | TEMPEST_STRUCTURAL_SHOCK exists | Candidate semantic match; explicit AbilityId binding missing |
+| Cinderline Ridge | CR_WIND_SHIFT | WILDFIRE_WIND_SHIFT exists | Candidate semantic match; explicit AbilityId binding missing |
+| Cinderline Ridge | CR_SPOT_FIRE | WILDFIRE_SPOT_IGNITION exists | Candidate semantic match; explicit AbilityId binding missing |
+| Cinderline Ridge | CR_SMOKE_SURGE | WILDFIRE_SMOKE_WALL exists | Candidate semantic match only; explicit binding absent |
+| Cinderline Ridge | CR_FALLING_TIMBER | WILDFIRE_EMBERFALL exists, but is a different hazard concept | Do not map by similarity; falling-timber effect remains unresolved |
+
+**Important:** The crosswalk above is not an owner-approved mapping table. Candidate matches only describe similarly intended names/concepts; Codex must not commit them as final without a deliberate ability catalog decision. In particular, a Bellman resonance effect is not automatically a bell strike, a Breaker barrier effect is not automatically a physical attack, and emberfall is not falling timber.
+
+### 3.2 Current definition record requirements
+
+MonsterControllerService requires:
+- AbilityId;
+- EffectDefinitionId except for the two exact Warden intel IDs;
+- finite positive CooldownSeconds;
+- finite non-negative WarningSeconds;
+- finite positive ActiveSeconds;
+- non-empty AllowedPhases;
+- non-empty AllowedRegionIds;
+- for WARDEN_POUNCE and WARDEN_ROOT_SNARE, finite positive TargetWalkSpeed.
+
+DisasterControllerService requires:
+- AbilityId;
+- EffectDefinitionId resolvable in DisasterEffectCatalog for this MapId;
+- finite positive cooldown;
+- finite non-negative warning;
+- finite positive active duration;
+- non-empty allowed phase and region sets.
+
+Both services reject missing or invalid definitions during match initialization. They do not derive an effect mapping from AbilityId prefixes.
+
+### 3.3 Current greybox generator behavior
+
+The inspected generator creates a Configuration for each map ability with only:
+- AbilityId;
+- PrototypeOnly=true;
+- AuthoringStatus=NeedsApprovedEffectAndNumericTuning.
+
+It does not create EffectDefinitionId, cooldown, warning, active duration, phases, allowed regions or Warden TargetWalkSpeed. The validator correctly blocks these incomplete definitions. This is expected for prototypes, but it means no generated greybox is a runnable controller configuration.
+
+## 4. ControllerAnchor is currently a validated placeholder, not a completed controller experience
+
+### What the mode-aware code does
+
+- MapCatalog assigns EnvironmentController for Tempest and Wildfire.
+- MapLoader requires ControllerAnchor and forbids ThreatSpawn for these maps.
+- MapLoader stores ControllerAnchor in the server-only map context and removes it from the replicated Workspace clone.
+- RoleService places ControllerMode on the assigned Threat player's attributes.
+- DisasterControllerService requires a valid ControllerAnchor BasePart and stores it in its match context.
+- ThreatController.client.lua sees EnvironmentController and renders a fixed-screen Disaster Control panel with ability and region selection.
+
+### What the inspected code does not do
+
+- MapLoader.SpawnPlayers requires one Threat player for every mode, but only teleports that player when mode is EmbodiedHunter. For EnvironmentController it deliberately skips physical placement.
+- The DisasterControllerService references ControllerAnchor at initialization and stores it in context; the inspected file contains no later operational use of that anchor.
+- ThreatController.client.lua does not read ControllerAnchor or establish a controller camera, staging point, spectating mode, avatar visibility policy or world-presence representation.
+- The runtime-registration branch contains one match client controller module, ThreatController.client.lua; no separate environment-controller camera/staging module is in its current client folder.
+
+The template contract explicitly says a separate controller presentation/staging policy remains to be authored. Therefore the mode-aware loader is better than the greybox-authoring loader, but the environmental-controller player experience is still incomplete.
+
+### Required owner/design decision
+
+Choose and document one intentional product behavior before implementing:
+- **Remote strategy console:** the environmental controller remains outside the active map and operates through the command HUD; define where their avatar is, what camera they see, how spatial awareness works and whether the anchor is only a server-side world-origin/reference.
+- **Map overview operator:** the player receives a dedicated camera/overview view anchored to an approved observation position; define camera bounds, map visibility, streaming and anti-wallhack policy, accessible controls and transition to/from results.
+- **In-world command station:** the controller is placed at an authored operator station; define physical avatar vulnerability/interaction restrictions, camera, movement lock, visibility to Survivors and anti-camping rules.
+
+These are options for an owner decision, not an implicit recommendation. Do not use an invisible/unattackable humanoid as a fallback for Tempest or Wildfire.
+
+Until selected, ControllerAnchor should remain a server-side marker used only for validation, and the missing player presentation should remain a release blocker.
+
+## 5. ProximityPrompt security cross-check
+
+### Positive controls already present
+
+The runtime ObjectiveInteractionAdapter:
+- checks match identity and an allowed gameplay phase;
+- requires Survivor role;
+- requires a living Humanoid and HumanoidRootPart;
+- checks server-observed distance against the prompt's server MaxActivationDistance;
+- performs a server raycast for line of sight;
+- enforces per-player/objective cooldown after successful progress;
+- calls ObjectiveService rather than trusting a client-provided progress amount.
+
+This is significantly stronger than trusting the prompt alone.
+
+### Remaining gap: server Enabled state
+
+The current callback does not check `prompt.Enabled` on the server before progressing. Roblox's current security guidance states that an exploiter can fire ProximityPrompt events even when `Enabled=false` on the server, and explicitly recommends checking the enabled state server-side. If the game uses prompt.Enabled to gate a mechanic that is not already fully represented by the objective graph and match phase, a client may bypass that presentation/state gate.
+
+**Correction:** inside the server callback, require the same prompt instance to remain parented to the expected marker/map and require `prompt.Enabled == true` on the server before doing expensive checks or calling ObjectiveService. If the objective is intentionally always-enabled, document that; do not use Enabled as the sole security authority.
+
+### Rate limiting and world-instance protection
+
+Roblox also recommends explicit server rate limits and anchoring or server ownership for critical prompt parents. The current adapter only advances its cooldown after a successful objective update; invalid/failed prompt attempts can still perform the callback's validation work repeatedly. Use a separate small server-side attempt limiter before expensive raycasts, with its thresholds injected/configured rather than guessed inside the adapter.
+
+Production template validation should require objective/extraction interaction BaseParts to be anchored (preferred for fixed map markers) or explicitly server-owned with equivalent movement validation. The final Studio template validator should check this, not only ProximityPrompt presence.
+
+Keep the current server distance/LOS checks; do not replace them with client MaxActivationDistance/RequiresLineOfSight settings.
+
+## 6. Required Codex changes and validation matrix
+
+### Ability catalog
+1. Create one versioned map ability catalog that explicitly declares AbilityId, action kind, EffectDefinitionId (if effect-backed), map, controller mode, phases, allowed regions, cooldown, warning, active duration, recovery/expiry, cost/budget, target policy, counterplay and accessible telegraph alternatives.
+2. Add exact approved aliases for Warden intel actions. Do not rename map-facing AbilityIds to make them match implementation symbols.
+3. Add missing semantic effects or remove/replace an ability concept only through an approved design decision. In particular resolve Rookery Ride Reversal/Showtime, Breaker ability coverage and Wildfire Falling Timber.
+4. Compile all ability definitions from this catalog into ThreatAbilityDefinitions. Validator must check exactly one mapping per AbilityId and resolve every EffectDefinitionId against the corresponding map's code catalog.
+5. Ensure generated config includes all service-required fields. Missing field must stop controller initialization before match admission.
+
+### Environment controller presentation
+- [ ] Owner approves Remote Strategy Console, Map Overview Operator, or In-World Command Station behavior.
+- [ ] Define ControllerAnchor semantics in the chosen behavior.
+- [ ] Define player spawn/character/camera/visibility/interaction rules.
+- [ ] Define what Survivor can and cannot observe about the environmental controller.
+- [ ] Define touch/gamepad/keyboard support, camera controls, map navigation and accessibility.
+- [ ] Add map-load, role attribute, spawn, rejoin, results and cleanup behavior.
+- [ ] Prove no physical monster rig or ThreatSpawn exists/appears for Tempest/Wildfire.
+
+### Prompt interaction security
+- [ ] Add server-side `prompt.Enabled` validation or document the interaction as always-enabled and independently gated by domain state.
+- [ ] Verify prompt remains under the same server map/marker instance.
+- [ ] Enforce configurable server attempt-rate limit before raycasting.
+- [ ] Keep post-success action cooldown separate from attempt throttling.
+- [ ] Validate marker anchoring/network ownership in template compiler/validator.
+- [ ] Test disabled prompt, client-modified distance/LOS/hold duration, remote prompt trigger, moved/unanchored target, occluded target, dead player, wrong role, wrong phase, duplicate operation and high-frequency spam.
+
+### Ability/experience acceptance
+| Scenario | Expected result |
+|---|---|
+| Ability ID missing from compiled catalog | Compile fails; controller service never starts |
+| EffectDefinitionId does not exist for current MapId | Compile and initialization fail with stable diagnostic |
+| Intel action uses wrong ID alias | Compile fails; no silent effect fallback |
+| Ability target region not in active map version | Compile and service initialization fail |
+| Runtime ability definition lacks cooldown/warning/active/phase/region | Controller service initialization fails before admission |
+| Environmental map includes ThreatSpawn | MapLoader rejects |
+| Environmental map lacks ControllerAnchor | MapLoader rejects |
+| EnvironmentController player start | Uses owner-approved staging/presentation policy; no physical monster teleport |
+| Anchor marker is unanchored or not server-owned | Template validation blocks |
+| ProximityPrompt server Disabled | Interaction rejected even if client fires Triggered |
+| Prompt target moved by client network ownership | Impossible for anchored target; otherwise server ownership/position validation rejects |
+| Disabled prompt, wrong role, dead player, wrong phase or occluded marker | No objective progress |
+| Client changes local prompt distance/LOS/hold time | Server distance/LOS/time rules remain authoritative |
+
+## 7. Platform/security references
+
+- [Roblox — Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary): ProximityPrompt may be triggered when server-disabled; client can alter local prompt Enabled/distance/LOS/hold duration; server should independently check enabled state, player state and rate limits; only Triggered has a built-in server distance check; unanchored prompt parents can be moved by client network ownership.
+- [Roblox — Proximity prompts](https://create.roblox.com/docs/ui/proximity-prompts): prompt supports keyboard/gamepad/touch interactions; it is a presentation and input surface, not server-authoritative gameplay state.
+- [Roblox — Server authority model](https://create.roblox.com/docs/projects/server-authority): server is the source of truth; clients report input, server validates authoritative gameplay state.
+
+## 8. Evidence boundary
+
+Verified through current branch file reads:
+- 21 map AbilityIds across the five current YAML manifests.
+- 7 monster effect catalog keys, 8 disaster effect catalog keys, and 2 separately recognized Warden intel action aliases.
+- Controller service attribute requirements.
+- Greybox generator emits only AbilityId + prototype status fields.
+- EnvironmentController spawn is intentionally skipped in MapLoader.SpawnPlayers.
+- ControllerAnchor is checked/stored by MapLoader/DisasterControllerService but not consumed by any further code in those modules.
+- ThreatController client panel is fixed-screen and does not reference ControllerAnchor.
+- ObjectiveInteractionAdapter validates role/living character/match phase/distance/LOS but does not check server prompt.Enabled in the callback.
+
+Not verified:
+- actual Studio execution, Luau compilation, ability behavior, HUD usability, controller camera/staging, ProximityPrompt exploit behavior, physical marker anchoring in production templates, or playtest fairness.
+- whether any ability mapping is already owner-approved outside the inspected manifests/source. No such approval is assumed by this report.
+
+All five maps remain non-runtime-ready.
