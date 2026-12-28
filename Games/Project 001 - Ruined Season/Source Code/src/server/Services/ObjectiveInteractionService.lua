@@ -180,7 +180,7 @@ function ObjectiveInteractionService:BindMatch(matchId: string, mapModel: Model)
 	return true, nil
 end
 
-function ObjectiveInteractionService:UnbindMatch(matchId: string)
+function ObjectiveInteractionService:UnbindMatch(matchId: string?)
 	if self._matchId == nil then return true, nil end
 	if matchId ~= nil and matchId ~= self._matchId then return false, "MatchIdMismatch" end
 	for _, entry in ipairs(self._prompts) do
