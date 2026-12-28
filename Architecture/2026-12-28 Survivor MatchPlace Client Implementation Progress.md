@@ -8,14 +8,14 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `13efeb78237b7b09e002450ccdb2b860b4cce6c1`  
+Current implementation head: `bbc931880ca02147d8adfa1b659237db5cb9dfd8`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
 ### Client state and presentation
 
 - `src/match/client/MatchClientState.lua`: validates the OD-071 snapshot, notification and response envelope baseline; rejects stale or mismatched identity/revision data; deduplicates notification EventIds; ignores duplicate domain snapshots; exposes opaque safe domain snapshots for later owner-approved presentation.
-- `src/match/client/MatchClientController.client.lua`: responsive map/phase, self-only Survivor condition/health/status and read-only inventory/carry HUD, exact remote-folder discovery, preferred-input hints and an accessibility-preferences panel.
+- `src/match/client/MatchClientController.client.lua`: responsive map/phase, server-assigned self role/participation, condition/health/status and read-only inventory/carry HUD, exact remote-folder discovery, preferred-input hints and an accessibility-preferences panel.
 - `src/match/client/MatchClientSettings.lua`: local-only session settings for text scale, high contrast, captions, reduced motion, low effects and audio preferences. Settings are not persisted across sessions and are not yet connected to all downstream audio/effect/caption systems.
 
 ### Server transport and self-only providers
@@ -48,7 +48,7 @@ Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
 - Client never creates remotes or writes role, health, damage, inventory, item count, objective progress, resource yield, placement success, escape, winner, reward, profile, lease or transfer state.
 - Client never sends a mutation intent in this increment.
-- Only explicit service-owned self-only SurvivorState/Combat and read-only Inventory projections are rendered. Threat-role clients hide Survivor-only condition/inventory panels; role assignment remains server-owned. All other domain payloads remain opaque until their owners provide safe schemas; no guessed objective, resource, crafting, shelter, hazard, role, extraction, result or reward fields are displayed.
+- Only explicit service-owned self-only SurvivorState/Combat and read-only Inventory projections are rendered. The invoking player's server-assigned Role is displayed; Threat-role clients hide Survivor-only condition/inventory panels. All other domain payloads remain opaque until their owners provide safe schemas; no guessed objective, resource, crafting, shelter, hazard, extraction, result or reward fields are displayed.
 - The publisher only accepts registered server-side domain providers. Each provider must return a safe projection; notification projection is domain-owner controlled.
 - MatchIntent and MatchStatusRequest are provisioned but currently have no handlers. They must not be treated as implemented request paths.
 - Ping remains gated on PingService composition/readiness/policy. Generic ItemUse remains disabled pending an approved UseItemCoordinator and effect contract.
@@ -72,13 +72,13 @@ These are design requirements/research findings, not proof that the maps or corr
 - PR #64 (Agent 1 forward runtime integration plan) is documentation-only at its current head. It confirms Agent 1 owns MatchPlace composition and that the service graph, results/return branches and several service schemas remain under reconciliation. The inspected MatchService changes Phase but does not yet increment or publish PhaseRevision; Agent 1 has been notified.
 - Agent 4 posted implementation handoff comments on PRs #37, #59 and #64 asking Agent 1 to compose the remote/publisher modules and asking service owners for stable domain names, revision ownership and safe payload projections.
 - PR #51/#59 both modify MatchRuntimeService; Agent 1's reconciliation plan identifies this as a shared-file conflict. Agent 4 has not edited that service.
-- PR #54/#58 objective/resource transaction boundaries, #59/#60 catalog/recipe/MapVersion differences and #59/#61 shelter/buildable manifest differences remain owner-boundary conflicts. Agent 4 has not altered these services or schemas.
+- PR #54/#58 objective/resource transaction boundaries, #59/#60 catalog/recipe/MapVersion differences and #59/#61 shelter/buildable manifest differences remain owner-boundary conflicts. The read-only Inventory projection uses the byte-identical GetInventorySnapshot API present on #37/#59 and is awaiting #54 owner confirmation; Agent 4 has not altered InventoryService or its schema.
 - Agent 3's PR #63 identifies unresolved physical resource-node to ResourceId mapping and Rookery ITEM_INCIDENT_LEDGER catalog meaning. Do not create resource/crafting UI around unresolved IDs.
 
 ## Verification status
 
-- PR #62 is open draft and unmerged. GitHub currently reports PR #62 non-mergeable; it remains a stacked draft and is not merged. It remains a stacked draft and is not merged.
-- GitHub compare at the latest inspected head reports 136 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- PR #62 is open draft and unmerged. GitHub currently reports PR #62 non-mergeable; mergeability should be rechecked after parent-stack reconciliation.
+- GitHub compare at the latest inspected head reports 144 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed.
@@ -86,8 +86,8 @@ These are design requirements/research findings, not proof that the maps or corr
 
 ## Re-evaluated next work order
 
-1. Agent 1 composes MatchRemoteProvisioner and MatchSnapshotPublisher into the canonical MatchPlace root after confirming lifecycle and dependency ordering; register the two self-only providers after SurvivorStateService and CombatService are ready.
-2. Domain owners provide versioned safe snapshot and notification projections for Objectives, Inventory, Resources, Crafting, Shelter, Hazards, Role, Escape, Results and Rewards. SurvivorState and Combat self-only projections are now implemented.
+1. Agent 1 composes MatchRemoteProvisioner and MatchSnapshotPublisher into the canonical MatchPlace root after confirming lifecycle and dependency ordering; register the self-only SurvivorState and Combat providers, plus Inventory when its service is ready.
+2. Domain owners provide versioned safe snapshot and notification projections for Objectives, Resources, Crafting, Shelter, Hazards, Escape, Results and Rewards. SurvivorState, Combat and read-only Inventory projections are implemented; Role is included only for the invoking player.
 3. Build Survivor HUD panels from those exact projections, preserving map-specific Monster/Disaster differences and privacy rules.
 4. Add MatchIntent and MatchStatusRequest handlers only after payload, authorization, retry, idempotency, reason-code and rate-limit contracts are finalized.
 5. Complete touch/gamepad/keyboard interaction, captions, audio, reduced-effects and focus navigation; connect session preferences to actual presentation systems.
