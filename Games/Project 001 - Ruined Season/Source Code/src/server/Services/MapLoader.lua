@@ -7,6 +7,7 @@ local MapLoader = {}
 MapLoader.__index = MapLoader
 
 local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
+local MapManifestCatalog = require(script.Parent:WaitForChild("MapManifestCatalog"))
 
 local function countBaseParts(folder: Instance): number
 	local count = 0
@@ -77,21 +78,31 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 
 	local template, definition, templateReason = self:_resolveTemplate(mapId)
 	if template == nil then return false, nil, templateReason end
+	local manifest = MapManifestCatalog.Get(mapId)
+	if manifest == nil then return false, nil, "MapManifestProjectionMissing" end
 
 	local survivorSpawns = template:FindFirstChild("SurvivorSpawns")
 	local objectiveDefinitions = template:FindFirstChild("ObjectiveDefinitions")
 	local resourceSpawns = template:FindFirstChild("ResourceSpawns")
 	local shelterZones = template:FindFirstChild("ShelterZones")
+	local protectedVolumes = template:FindFirstChild("ProtectedVolumes")
+	local extractionMarkers = template:FindFirstChild("ExtractionMarkers")
 	if survivorSpawns == nil or not survivorSpawns:IsA("Folder")
 		or countBaseParts(survivorSpawns) < 1
 		or objectiveDefinitions == nil or not objectiveDefinitions:IsA("Folder")
 		or resourceSpawns == nil or not resourceSpawns:IsA("Folder")
-		or shelterZones == nil or not shelterZones:IsA("Folder") then
+		or shelterZones == nil or not shelterZones:IsA("Folder")
+		or protectedVolumes == nil or not protectedVolumes:IsA("Folder")
+		or extractionMarkers == nil or not extractionMarkers:IsA("Folder") then
 		return false, nil, "InvalidMapTemplate"
 	end
 
+	local extractionMarker = findBasePart(extractionMarkers, manifest.ExtractionMarkerId)
+	if extractionMarker == nil then return false, nil, "ExtractionMarkerMissing" end
+
 	local threatSpawn = nil
 	local controllerAnchor = nil
+	local hazardRegions = nil
 	if definition.ControllerMode == "EmbodiedHunter" then
 		local directSpawn = findBasePart(template, "ThreatSpawn")
 		local spawnFolder = template:FindFirstChild("ThreatSpawnMarkers")
@@ -103,6 +114,11 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	elseif definition.ControllerMode == "EnvironmentalSystem" then
 		controllerAnchor = findBasePart(template, definition.ControllerAnchorMarkerId)
 		if controllerAnchor == nil then return false, nil, "ControllerAnchorMissing" end
+		local hazardFolderName = manifest.HazardRegionFolder or "HazardRegions"
+		hazardRegions = template:FindFirstChild(hazardFolderName)
+		if hazardRegions == nil or not hazardRegions:IsA("Folder") or countBaseParts(hazardRegions) < 1 then
+			return false, nil, "HazardRegionsMissing"
+		end
 	else
 		return false, nil, "InvalidControllerMode"
 	end
@@ -140,6 +156,10 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		SurvivorSpawns = survivorSpawns,
 		ThreatSpawn = threatSpawn,
 		ControllerAnchor = controllerAnchor,
+		ProtectedVolumes = protectedVolumes,
+		ExtractionMarkers = extractionMarkers,
+		ExtractionMarker = extractionMarker,
+		HazardRegions = hazardRegions,
 		ObjectiveDefinitions = objectiveDefinitions,
 		ResourceSpawns = resourceSpawns,
 		ShelterZones = shelterZones,
