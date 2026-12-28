@@ -372,3 +372,18 @@ The implementation branch now contains a MapCatalog-backed five-map registry, Ma
 The feature branch intentionally keeps every map `RuntimeReady=false` while version fields are `TBD`; MapLoader returns `MapNotRuntimeReady`. The new behavior is a fail-closed implementation gate, not proof that maps load. The branch also has no authority to silently approve version values or production assets.
 
 See [[Development Intelligence/Deep Research - Five-Map Source Branch Reconciliation and Runtime Readiness]] for exact branch comparisons, overlapping-file risks and the integration sequence. Do not merge feature branches or mark this contract implemented until the selected source is reconciled, Studio startup is verified and a full 1v1 map vertical slice passes.
+
+
+## Five-map manifest-to-loader conformance audit — 27 December 2026
+
+See [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]].
+
+Do not treat the five-map greybox generator output as a MapLoader template:
+- It creates `Workspace.AfterlifeGreyboxMaps`, not the configured ServerStorage template folder.
+- Generated models are PrototypeOnly and RuntimeReady=false.
+- MapLoader branch defaults conflict: `RuinedSeasonMaps` in the greybox-authoring branch and `AfterlifeMaps` in the separately inspected runtime-registration branch. The authoring contract/generator handoff and YAML manifests are also inconsistent. Resolve one canonical folder constant before promotion.
+- Generated objective markers omit ProgressAmount/InteractionCooldownSeconds expected by ObjectiveInteractionAdapter.
+- Generated extraction markers use ExtractionId rather than ExtractionMarkerId and omit InteractionCooldownSeconds expected by EscapeCoordinator.
+- Generated ability definitions omit EffectDefinitionId, timing, phase and region fields required by the corresponding controller service.
+
+MapLoader's RuntimeReady gate and PrototypeOnly rejection must remain. Do not relax them to admit the greybox output.
