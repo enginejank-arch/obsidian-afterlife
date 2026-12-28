@@ -205,3 +205,8 @@ See [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and R
 The next implementation handoff is [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]]. It records exact mismatches among the five YAML manifests, SharedCatalog, MapManifestCatalog, greybox generator/validator and server adapters. Do not treat map ID/reference coverage as proof of runtime compatibility: generated objective/extraction markers and ability definitions currently omit fields required by runtime adapters, and the validator's hard-coded expected dependency table misses two YAML optional-objective dependencies.
 
 Keep all five manifests design-only and RuntimeReady=false until the canonical manifest compiler, marker adapters, item-consumption transaction, effect bindings, template hierarchy and physical traversal checks agree.
+
+
+## Codex implementation handoff
+
+Use [[Development Intelligence/Codex Start Prompt - Five-Map Runtime Conformance and Implementation]] for map runtime and greybox tasks. The prompt routes to the canonical portfolio, branch reconciliation and manifest conformance audit; it preserves the distinction between design, prototype, runtime-ready and verified-playable map states.
