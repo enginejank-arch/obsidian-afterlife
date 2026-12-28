@@ -267,3 +267,60 @@ For every asset record, add:
 - asset_update_supported_by_route: unknown
 
 Do not assume that a route which supports new-asset creation also supports content update. The current Assets API does not support content update for audio, images/decals, meshes or video; the documented content update currently supports FBX model content. Verify the current endpoint before creating an update job.
+
+## 9. Studio Luau AssetService publication and partial-upload reconciliation
+
+Use this section when publishing through AssetService:CreatePlatformContentAsync from Studio MCP, Assistant, a permitted plugin or another documented creator-tool context. Do not use it for an ordinary runtime game script.
+
+Add these fields to the relevant asset operation record:
+```yaml
+publish_api: AssetService.CreatePlatformContentAsync
+publish_context: StudioMCP | StudioAssistant | StudioPlugin | OpenCloudLuauTask | OtherVerified
+asset_create_update_capability: verified | denied | unknown
+asset_write_scope: verified | denied | unknown
+publish_operation_id: null        # Caller-generated, unique for one immutable source snapshot
+publish_attempt_id: null
+source_snapshot_hash: null
+root_asset_type: TBD
+root_asset_id: null
+root_asset_content_uri: null      # Exact version-pinned Content URI returned
+root_asset_version: null
+update_target_asset_id: null
+update_target_context_support: not_applicable | verified | unsupported | unknown
+nested_asset_records: []
+nested_asset_publish_complete: unknown
+derived_data_warnings: []
+structured_error_code: null
+structured_error_message: null
+structured_error_reason: null
+structured_error_retry_after_seconds: null
+structured_error_retryable: unknown
+partial_upload_possible: false
+partial_upload_reconciliation_status: not_required
+automatic_retry_permitted: false
+retry_approval_record: null
+original_datamodel_references_updated: false
+published_root_reopened_and_inspected: false
+```
+
+### Non-atomic publishing rules
+
+- CreatePlatformContentAsync publishes nested EditableMesh/EditableImage/opaque content before the root model. If a nested upload fails or a rate limit is reached, the root may not be created while earlier child assets remain in the creator's inventory.
+- Retrying the whole source model republishes nested content. Do not assume retries are idempotent or that child asset uploads are rolled back.
+- The method returns only the root Content URI; do not assume it returns a complete nested asset ID list. Inspect the published root/dependency closure and populate one row per child.
+- It operates on a copy. It does not rewrite the original Studio DataModel's local EditableMesh/EditableImage references. Update those references as a separate reviewed change after validating exact returned child/root Content URIs.
+- Some derived data may be skipped with Output warnings while the root still uploads. Essential skipped data blocks acceptance.
+- A Content URI is version-pinned; preserve the exact URI in the ledger. Do not replace it with an unversioned asset ID without a documented decision.
+- UpdateTarget for Model/Plugin/Animation is Studio-only in the current matrix. Mesh/Image UpdateTarget is not yet supported. UpdateTarget in Open Cloud Luau tasks is currently UnsupportedContext; CI/CD versioning uses the documented legacy CreateAssetVersionAsync route until the platform limitation changes.
+- UpdateTarget on the root can still publish nested assets as new assets rather than update their existing child versions.
+
+### Retry safety
+
+The structured Error Code/Message may include Reason, RetryAfter or Retryable:
+- NotAllowed/Prompted: wait for a new user-initiated action; no automatic prompt loop.
+- RateLimited: respect RetryAfter if present, but reconcile any previously created nested assets before repeating the root operation.
+- UploadFailed/Retryable=false: backend may have accepted the upload. Do not retry until Creator Inventory/asset state is reconciled.
+- UploadFailed/Retryable=true: the root request may not have been accepted, but earlier nested children may still exist. Reconcile them before resubmitting the entire object.
+- Wrong capability or argument types may produce string errors before a structured API error. Record exact error and correct the scope/schema, do not bypass it.
+
+No undocumented idempotency key is assumed. Use a unique caller-generated operation ID and immutable source hash, capture the exact result/error, enumerate any already-created assets and explicitly approve any reattempt.
