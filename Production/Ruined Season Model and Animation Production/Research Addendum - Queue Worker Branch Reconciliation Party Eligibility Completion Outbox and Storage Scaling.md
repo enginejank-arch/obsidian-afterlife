@@ -499,3 +499,78 @@ Related vault references:
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]]
 
 Ruined Season — preserve party identity, reserve once, admit from durable truth, and never mistake a notification for a completed transfer.
+
+
+---
+
+## Additional worker cadence and startup-gate audit — 2026-12-27
+
+### Fixed polling cadence and lease pressure
+
+The v5 `MultiplayerConfig.lua` source has:
+
+- `MatchmakingQueueIds = { "ForgottenValley", "HollowForest" }`
+- `MatchmakingWorkerIntervalSeconds = 5`
+- `MatchmakingWorkerLeaseSeconds = 30`
+
+The Worker constructor defaults to a five-second interval and starts an unjittered loop with `task.wait(self._interval)`. Every Waiting Room server starts a worker. Each worker cycle iterates both configured QueueIds and attempts AcquireWorkerLease for each one.
+
+That means each active Waiting Room server generates approximately 12 lease-acquisition calls per minute per configured map queue, before queue reads, pending-dispatch reads, renewals and claims. With S source servers and Q configured map queues, a first-order request estimate is:
+
+`S × Q × (60 / intervalSeconds)`
+
+For the current v5 interval and two maps this is `24 × S` lease attempts per minute across the two queue keys. This is an estimate based on the source loop, not measured traffic.
+
+There is no randomized initial start delay or bounded poll jitter in the inspected worker. Lobby servers that start together can therefore converge on the same polling cadence. DataStore guidance recommends staggering recurring reads and adding random jitter to retries/polling; the v5 worker should be stress-tested and adjusted before production scale. A dedicated scheduled worker service, smaller worker pool or transient MemoryStore queue may reduce contention, but those are architecture options requiring capacity and operational review—not changes to make without approval.
+
+The v5 worker renews its lease as part of dispatch claiming, and repository methods reject stale fences. Preserve that fence check. Do not treat a local worker loop or local `_running` flag as ownership.
+
+### The v5 source configuration cannot start as published
+
+The audited v5 `src/server/Services/MultiplayerConfig.lua` blob is `8f90bd9d7d3ad535b602fee2a96d95f85773305e`. It intentionally declares:
+
+- `LobbyPlaceId = 0`
+- `MatchPlaceId = 0`
+
+The source comments state these are invalid sentinels until the experience is published. `Config.Validate` rejects PlaceIds less than or equal to zero, and both WaitingRoomBootstrap and MatchPlaceBootstrap call Config.Validate before constructing the runtime. Therefore the green CI build does not demonstrate that the worker bootstrap can start in a live published experience. Actual published PlaceIds and a correctly configured multi-place experience remain startup gates.
+
+This is separate from map readiness. Even after PlaceIds are supplied, v5 is still limited to two queue IDs and its older whole-lobby ticket/role model.
+
+### Test suite scope and missing failure cases
+
+The v5 workflow runs six scripts, but the Worker and Dispatch suites each contain one happy-path test. The inspected Dispatch test invokes one valid notification once, then asserts one backend call. It does not cover a second sequential delivery of the same AttemptId after the local `_inFlight` entry is cleared.
+
+Add these tests to the v2 implementation before promotion:
+
+1. All lobby workers start at the same time: verify bounded jitter prevents synchronized lease acquisition.
+2. Worker lease expires during role selection and before commit: stale worker cannot mutate after lease loss; replacement worker replays the same reservation identity and fair Threat selection.
+3. Worker lease lost between commit, destination binding and outbox claim: replacement worker recovers the same destination, never creates another one.
+4. MessagingService delivers the same dispatch message concurrently and sequentially: exactly one TeleportAsync submission occurs for one AttemptId.
+5. TeleportAsync returns, then duplicate message arrives before any player joins: it does not create a second source-side dispatch.
+6. TeleportInitFailed fires for one player: exact attempt and user outcome becomes durable; remaining party members are not duplicated or silently dropped.
+7. MatchPlace commits the final party arrival, but PartyArrived messages fail all three publication attempts: source-side reconciliation still completes the lobby from the durable completion obligation.
+8. Source lobby server restarts after durable party completion but before LobbyService:CompleteTransfer: a replacement handler can reconcile without the old in-memory service object.
+9. PlaceIds remain zero: both bootstraps fail before exposing queue/arrival remotes or accepting players.
+10. Queue config contains a non-approved map: config validation rejects it; no worker polls or creates a reservation for that map.
+
+---
+
+## Official documentation follow-up — MemoryStore and messaging constraints
+
+The live Roblox Creator Hub pages inspected for this pass clarify several implementation choices:
+
+- MemoryStoreQueue is a temporary, cross-server queue and exposes an invisibility timeout. Roblox's default is 30 seconds; an item not removed before expiry becomes visible to another processor. This is useful for transient queue work but requires stable item IDs and idempotent durable commit.
+- MemoryStoreService is intended for high-throughput, low-latency ephemeral data. Roblox explicitly identifies matchmaking queues as a use case and directs durable cross-session records to DataStores.
+- DataStore best practices recommend UpdateAsync for shared mutable state, ordered retries, exponential backoff with random jitter, and reducing unnecessary polling/hot-key traffic.
+- DataStore per-key limits include 25 MB/minute reads and 4 MB/minute writes; these are byte-throughput limits over a rolling window, not safe request-count targets.
+- MessagingService delivery is best-effort and not guaranteed. The v5 PartyArrived notification cannot be the only source-lobby completion signal.
+- TeleportAsync can initiate a transfer that then fails without throwing; TeleportInitFailed is a required reconciliation input. It does not prove arrival.
+
+References:
+- https://create.roblox.com/docs/cloud-services/memory-stores/queue
+- https://create.roblox.com/docs/cloud-services/memory-stores
+- https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits
+- https://create.roblox.com/docs/reference/engine/classes/MessagingService
+- https://create.roblox.com/docs/projects/teleport
+- https://create.roblox.com/docs/reference/engine/classes/TeleportService
