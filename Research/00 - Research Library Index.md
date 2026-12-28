@@ -113,6 +113,12 @@ For canonical reading order, evidence ownership, current synthesis and supersede
 
 ## 7. Additional dated evidence and research deliverables
 
+## AI-assisted engineering reliability and Roblox Studio MCP
+
+- [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]] — research synthesis of coding-agent failure patterns and a dependency-ordered, evidence-gated implementation workflow for Codex connected to Roblox Studio MCP. Includes tool-order, shared-state, long-horizon, false-completion, two-client, device and visual-verification controls.
+- [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]] — owner-directed passive invite inbox, mutual offer revision agreement, server-owned five-second countdown, cancellation and durable transfer recovery.
+- [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]] — repeatable Developer Product copy inventory, friends-only transfer, role-specific death-loss and receipt/schema migration requirements.
+
 - [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Competitor Shop and Monetization Pattern Audit Batch 2]]
 - [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Competitor Update Cadence and Creator Evidence Refresh]]
 - [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Creator Sample Gap Closure Batch 3]]
