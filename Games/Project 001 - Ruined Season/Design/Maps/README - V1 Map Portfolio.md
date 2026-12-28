@@ -196,3 +196,5 @@ Shared handoffs:
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]] — full optional objectives, environmental storytelling, risk/reward steps and non-blocking InteractionIds for all five maps.
 
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Map Design Completion and Codex Execution Tracker]] — per-map design status, remaining manifest/runtime blockers and ordered Codex gates.
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]] — current Roblox platform evidence translated into map interaction, physics ownership, streaming, networking, accessibility and QA requirements.
