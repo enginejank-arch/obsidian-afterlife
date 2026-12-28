@@ -347,3 +347,30 @@ Source and test matrix: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases,
 - Expand the five map manifests beyond descriptive ability telegraph/counterplay text to include approved effect/action mapping, allowed regions/phases, warning/active/cooldown and cleanup semantics.
 - Require template validation to inspect effect descendants and child classes before RuntimeReady; MapHazardService currently discovers some missing effect assets only when the player invokes an ability.
 - Add a separate Cinderline Ridge `WildfireRegionSet` with FuelLoad, SpreadDelaySeconds and ConnectedRegions on every HazardZones region. Current MatchService calls WildfireSpreadService.Initialize for Cinderline, and that service rejects region data without these fields. Fire propagation is not the same graph as player travel Routes.
+
+
+## P0 — Canonical manifest pipeline and marker parity
+
+Source review: [[Development Intelligence/Deep Research - Five-Map Canonical Manifest Pipeline and Interaction Crosswalk Audit 2026-12-27]].
+
+The current PR stack has three non-equivalent map representations: PR #21 authored YAML; independent hard-coded Studio generator/validator tables; and the PR #35 hand-authored Luau MapManifestCatalog/Compiler. The compiler omits Interactions, ObjectivePoints and ExtractionRegionId. The generated Workspace prototype is therefore not proven to represent the YAML or compiled manifest.
+
+**P0 implementation tasks**
+1. Repair all 15 incorrect ObjectivePoint ObjectiveId/RegionId rows in Rookery, Ashglass and Cinderline.
+2. Add explicit ExtractionRegionId to the canonical typed schema. Correct Forgotten Valley to FV_MOUNTAIN_EVAC_ROUTE and Ashglass to AF_SHIPPING_BAY; replace last-region-index placement in the generator.
+3. Resolve the Rookery RF_RESTORE_PUBLIC_LIGHTS dependency mismatch from canonical design. Latest Ashglass AF_RESTORE_SAFETY_LIGHTS dependency is empty and matches the generator/validator.
+4. Generate both Luau projections and Studio authoring inputs from one normalized manifest parsed from vault YAML. Include source revision, schema version and normalized content hash.
+5. Extend MapManifestCompiler output with typed Interactions, ObjectivePoints and ExtractionRegionId. Fail closed on duplicate/missing IDs, invalid point-to-interaction/objective/region links, optional/required drift and extraction mismatch.
+6. Validate every ServerStorage marker against the immutable compiled manifest. MapLoader must not accept a template merely because the expected folders exist.
+7. Replace the validator's independent hard-coded expected table with assertions against the compiled normalized manifest.
+8. Add CI negative fixtures for corrupt ObjectiveId, InteractionId, RegionId and ExtractionRegionId, plus template parity tests.
+9. Keep static CI, Studio TestService Play/Run, StudioTestService multi-client simulation and physical traversal evidence as separate gates. Do not call a greybox validator result a gameplay or production-ready pass.
+
+**Acceptance evidence**
+- All five manifest files pass schema and full cross-reference validation.
+- Compiled and generated normalized hashes match their source revision.
+- Each non-final objective has the approved server-owned point/interaction binding; final escape uses the separate extraction marker.
+- Each map's extraction marker is in its explicit approved ExtractionRegionId.
+- All server template markers exactly match compiled IDs, regions and approved runtime attributes.
+- 1v1 objective/extraction tests pass in Studio Play/Run, followed by physical traversal, accessibility and device review.
+- No map changes RuntimeReady until the full readiness contract passes.
