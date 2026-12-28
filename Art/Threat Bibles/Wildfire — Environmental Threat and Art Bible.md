@@ -79,3 +79,8 @@ Ridge skyline and smoke-front studies; wind-direction language sheet; perimeter/
 - [ ] Reduced-effects/mobile settings preserve counterplay.
 
 **Boundary:** This is an environmental art brief, not an approved runtime hazard system or proof of generated/imported VFX assets.
+
+
+## Audio event implementation dependency
+
+Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for wind shift, spot ignition, spread, smoke and falling-timber cues. The current effect catalog has no verified FallingTimber effect; Emberfall is not a substitute. Add explicit cause/origin metadata to distinguish controller ignition from deterministic neighbor spread, and avoid repeating full stingers for every propagation. Preserve bounded smoke and at least one readable evacuation path.
