@@ -25,3 +25,6 @@ Track each selected clip through concept, owner approval, rig/authoring, review,
 - [[Production/Ruined Season Model and Animation Production/Codex Start Prompt - Complete Models and Animations via Studio MCP]] — Codex execution directive; inspect the current rig and source contracts before authoring.
 
 No clips, asset IDs, imports or runtime controller are implied by these specifications.
+
+## Research addendum
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]] — rig/animation state-transition verification, marker authority, Studio MCP workflow and source reconciliation.
