@@ -1052,3 +1052,7 @@ The current source architecture and approved authoring contract use a shared Mat
 Adapted `studio/BuildFiveMapVisualPass.lua` to consume either the aggregate prototype set or exactly one R1 map model with `RegionMarkers` in a separate authoring place. The pass writes a deterministic, replaceable `VisualPass_PrototypeOnly` folder; all parts are non-colliding and marked prototype-only. Applied it in Studio Edit mode to all five existing map places and saved the Team Create versions: Hollow Forest v9 (52 generated descendants), Forgotten Valley v9 (46), Rookery Fairgrounds v9 (72), Ashglass Foundry v10 (61), Cinderline Ridge v9 (59). Structural inspection confirmed all five folders and `RuntimeReady=false`.
 
 This improves greybox visual identity for review. It does not supply production art, change gameplay or readiness, prove traversal, or publish the places. Publication remains with the Project Owner.
+
+### Test inventory at current local branch — 2026-12-28
+
+`test.project.json` has 85 registered server Scripts (84 in the selected integration stack plus the new `MultiplayerConfigUniverseIdTest`). The three Rojo projects build and all five map IDs exist in `MapCatalog`, `MapManifestCatalog`, and their YAML manifests with `runtimeReady: false`. The test files were not executed because this checkout has no `.tools/bin/lune` or `.tools/bin/lune-test.luau`; the previous independent 83-suite results are historical and are not a result for this branch. No package installation or network test setup was performed.
