@@ -237,3 +237,10 @@ Ruined Season — Multiplayer Foundation
 Current source signature is LobbyPolicy.CanStart(lobby, readinessPolicy), not CanStart(lobby). The readinessPolicy argument is required and currently accepts only "AllReady"; nil/unknown policy returns ReadinessPolicyRequired. All members must be ready and connected, the roster must meet the minimum and not exceed capacity, and the host must be valid.
 
 MultiplayerConfig currently marks ReadinessPolicyStatus="Provisional". The implementation passes ReadinessPolicy from config, but this is not owner approval. The contract must preserve the provisional status until the owner explicitly approves AllReady or an alternative.
+
+
+## Five-map and lobby/match parity audit — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+The v4 matchmaking branch separates social lobby bounds from match roster bounds and uses the approved two-player floor. However, LobbyService.SetMapSelection and MapVoteService still restrict the map set to ForgottenValley/HollowForest. Five-map lobby support requires a coordinated allowlist/readiness revision in LobbyPolicy, LobbyService, MapVoteService and the MapCatalog consumer; five MapCatalog records alone do not make the other maps selectable.
