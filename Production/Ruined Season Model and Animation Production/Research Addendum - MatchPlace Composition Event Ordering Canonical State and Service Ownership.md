@@ -506,3 +506,11 @@ The MapManifestCompilerTest verifies authoring compilation, fail-closed producti
 6. MatchPlaceBootstrapFaultInjectionTest — force each constructor, Start and store initialization to fail; verify no arrival starts before readiness and all already-created owners are stopped/destroyed exactly once.
 
 Tests must be executed in the target Studio/TestEZ or approved Luau test runner and results stored with commit SHA. Merely adding these files to test.project.json is not execution evidence.
+
+---
+
+## Follow-up research — queue dispatch and MatchPlace client state — 2026-12-27
+
+The next cross-repository pass is documented in [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]]. It traces the separate QueueGroup/UnqueueGroup and manual StartLobby paths, confirms repository worker primitives without a composed worker, distinguishes candidate eligibility from final RoleService assignment, verifies all-five map runtime blocking, and corrects the MatchPlace client mapping inventory.
+
+This addendum is the current companion read before Codex attempts queue-worker composition, MatchPlace runtime wiring or HUD/remote implementation.
