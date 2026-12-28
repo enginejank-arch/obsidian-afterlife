@@ -215,3 +215,5 @@ See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Gen
 The current generator's extraction marker is incorrectly placed in Forgotten Valley and Ashglass Foundry because it uses the last region in the array, and Rookery's heuristic shelter marker is misplaced at Main Gate. The validator checks extraction count but not region identity, checks objective prompt existence but not usability, and omits mandatory resource/shelter folder validation. The route BFS uses attributes, not physical traversal.
 
 These are source-level design/authoring defects. Correct the generator, strengthen static validation, then run it in Studio and physically review routes before accepting any greybox gate.
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]] — objective DAG vs physical objective point mappings, multi-stage interaction schema, and Rookery/Ashglass/Cinderline source defects.
