@@ -188,3 +188,10 @@ See [[2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Recon
 ## Exact remote protocol cross-reference
 
 The client UI/HUD design depends on [[2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]] and the updated [[../API Contracts/Match Client and Remote Protocol - API Contract]]. Use its RequestId/OperationId and status semantics across all screens; do not create screen-specific alternate request identity or success behavior.
+
+
+## Cross-modal presentation, camera and localization research — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]].
+
+Critical audio must have caption/HUD/visual equivalents; the same semantic cue identity drives every presentation channel. Camera shake/FOV impulses, animation transitions and UI tweens must respect reduced motion. Camera ownership and respawn restoration must be centralized. All labels, captions and transaction text must accommodate PreferredTextSize, long translated strings and supported RTL languages. Translator acquisition must not block bootstrap.
