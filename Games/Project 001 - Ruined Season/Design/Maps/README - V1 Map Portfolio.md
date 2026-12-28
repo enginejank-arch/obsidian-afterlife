@@ -179,3 +179,8 @@ All V1 map soundscapes, Threat signatures, regional emitters, ambience states, d
 ## Audio research and prototype audit update
 
 The current audio implementation authority includes verified AudioPlayer/AudioEmitter/AudioListener lifecycle, permission, spatialization, loading and acceptance details. Before implementation, Codex must also read [[Production/Ruined Season Audio Production/Legacy Audio Prototype Audit and Migration Checklist]] and must not copy the legacy vault prototypes unchanged. UI and map audio success cues remain gated by authoritative state; critical information must retain visual/text equivalents.
+
+
+## Audio event contract cross-reference
+
+See [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts and Authority Matrix]] for authoritative sound-trigger semantics. Audio is presentation only and consumes safe, server-authoritative, revisioned outcomes. Never treat a client intent, UI click, local countdown, prompt completion or animation marker as proof of gameplay success. Success cues follow committed domain state; stale revisions and duplicate EventIds/OperationIds are ignored. Critical audio retains visual/text equivalents.
