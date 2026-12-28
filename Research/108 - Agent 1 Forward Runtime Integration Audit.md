@@ -112,3 +112,15 @@ Commit-status lists for #35, #56, #59 and #61 were empty. Empty status is not a 
 ## Execution boundary
 
 GitHub repository operations were available. No Codex agent launcher or Roblox Studio MCP action was exposed in this session. Direct Obsidian application access was not exposed; this record is a proposed GitHub vault-repository update, not a claim of direct app sync. No agent swarm, Studio deployment or runtime verification is claimed.
+
+
+## Follow-up exact ancestry comparisons — 2026-12-28
+
+Additional compare evidence refines the graph above:
+
+- PR #12 (lobby client architecture) is based at `439c7fb2f019e30a091d5f4602d55e4c1e8663e6`; PR #10's current head is `6f631d3f7e237c0cd708a228ef3ba51d862580fc`. GitHub compare reports PR #10 head is 54 commits ahead and 0 behind the PR #12 base. PR #13 is stacked on #12. Therefore #12/#13 are a stale client branch relative to current #10 and need deliberate port/reconciliation, not blind merge. Their shared LobbyService, MapCatalog, MapVoteService, WaitingRoomServer and bootstrap contracts must be checked against party queue actions and server-owned queue state.
+- PR #26 head `504b9989f2fdfae0d75d906f788f72eafaa2e1d4` and PR #46 head `ca01ed6e5611f99b9d2a692c209f85b6ac41da91` are **diverged** (162 commits ahead on the compare side and 1 commit behind). The compare reports overlapping changes in MatchPlaceBootstrap, MapLoader, MapManifestCatalog, MatchBackend, MatchPlaceReadinessGate, MatchResultsRepository, MatchResultsService, MatchRuntimeService, MatchService, MultiplayerConfig, PartyService, PlayerDataService, RewardService, RoleService, WaitingRoomBootstrap and test.project.json, alongside substantial unique services/tests. This is a high-risk merge boundary; choose canonical file owners and reconcile exact APIs/test mappings.
+- PR #33/#34 form a separate manifest identity/compiler branch (`codex/rs-three-map-manifest-authoring` → #33 → #34), not the same ancestry as #35. PR #35 is based on PR #32 and independently ports the production manifest compiler into the active loader stack. Compare both implementations before selecting one.
+- PR #14 is a separate five-map runtime/greybox branch based on main. PR #20, on the #13 lobby branch, records the older `EmbodiedMonster` identifier. Prefer the canonical `EmbodiedHunter` contract established in the later MatchPlace loader reconciliation (#24/#35) only after checking the exact map catalog/manifest consumers.
+
+These comparisons establish ancestry and file overlap, not runtime compatibility or test success.
