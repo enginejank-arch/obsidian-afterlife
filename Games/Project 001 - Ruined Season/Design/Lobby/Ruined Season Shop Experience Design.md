@@ -315,3 +315,18 @@ The source now supports preview-only attachment of an approved Accessory to a lo
 ## Audio event contract cross-reference
 
 See [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts and Authority Matrix]] for authoritative sound-trigger semantics. Audio is presentation only and consumes safe, server-authoritative, revisioned outcomes. Never treat a client intent, UI click, local countdown, prompt completion or animation marker as proof of gameplay success. Success cues follow committed domain state; stale revisions and duplicate EventIds/OperationIds are ignored. Critical audio retains visual/text equivalents.
+
+
+## Salvage and Robux dual-route shop experience — OD-072/OD-073
+
+Every active, fully verified cosmetic listing has two distinct actions: **Buy with Salvage** and **Buy with Robux**. Both acquire one repeatable copy of the same CosmeticId.
+
+- The Robux action opens the Roblox Developer Product prompt and is confirmed only by ProcessReceipt.
+- The Salvage action submits a server purchase intent. Server-side EconomyService resolves the catalog price and atomically debits Salvage while adding one copy.
+- Display current Salvage balance, exact Salvage cost and current player-specific Robux platform price separately.
+- The Salvage price is the approved default Robux reference price ×100; it is not calculated from a player's regional/optimized Robux price.
+- Show available copy quantity and per-copy equipped/reserved/trade/consumed state, not a Boolean Owned flag.
+- Completed purchases are rendered only after the corresponding server transaction commits. Button taps or prompt completion do not imply receipt success.
+- Prestige rewards remain in the profile's bound unlock area and are not listed in the tradeable/death-loss copy catalog.
+
+The canonical economy, quest and progression design is [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]]; the complete new screen contract is [[Design/Client/Ruined Season Progression HUD, Quest Board and Dual-Route Shop UI]].
