@@ -17,6 +17,9 @@
         },
         "RoleServiceTest": {
           "$path": "tests/RoleServiceTest.server.lua"
+        },
+        "MatchBackendPartyRoleEligibilityTest": {
+          "$path": "tests/MatchBackendPartyRoleEligibilityTest.server.lua"
         }
       }
     }
