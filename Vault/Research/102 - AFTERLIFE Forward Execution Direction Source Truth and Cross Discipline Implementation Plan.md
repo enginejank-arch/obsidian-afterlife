@@ -371,3 +371,124 @@ The current lobby mapping is ServerScriptService/Afterlife/WaitingRoomBootstrap.
 The StudioImport guide and manifest are corrected accordingly. The import guide is now a Codex deployment contract, not a manual owner procedure. Codex must verify its live Studio integration, target place IDs, existing hierarchy, deployment result and runtime tests. If the integration is unavailable, Codex must report the blocker and continue repository-side work; it must not claim Studio changes or transfer manual copying responsibility to the owner.
 
 The owner remains the approval authority for unresolved production topology, policy/economy decisions, publishing and other explicitly owner-gated changes. Codex may implement approved design decisions and propose unresolved choices, but must not invent production identifiers or publish without authorization.
+
+
+## 21. Updated implementation evidence — current PR stack reconciliation
+
+**Rechecked:** 2026-12-27, against the active GitHub branch and open draft PR descriptions. PR descriptions are evidence of proposed source changes and author-reported static checks, not proof that tests ran or that changes are merged.
+
+### Latest significant work discovered
+
+- **PR #56 — OD-069 matchmaking continuation:** reports a durable global queue worker, whole-party admission, existing-Forming-match fill, Phase-A MatchRecordRepository porting, TeleportInitFailed attempt correlation, LaunchUnknown handling and per-player retry semantics. It explicitly says dispatch outbox consumption / composite MatchId transfer remains incomplete; production PlaceIds are zero sentinels; all five maps remain RuntimeReady=false; production queue client controls and full MatchPlace gameplay composition remain incomplete. Its 58 test cases are authored/registered but not executed.
+- **PR #54 — objective interaction and inventory:** adds server-observed ProximityPrompt validation and match-local atomic inventory transactions. It explicitly says neither is constructed by MatchPlaceBootstrap; InventoryService requires an approved ItemCatalog and InventoryRules; ResourceService, CraftingService, ShelterService, MovementValidator, individual escape and client feedback remain missing; map markers/templates are absent; no Luau or Studio verification is claimed.
+- **PR #53 — all-five map readiness gate:** requires every catalog map to be runtime-ready before MatchPlace admission. Correct fail-closed behavior, but no maps are made runtime-ready by the gate itself.
+- **PR #50 — MatchPlace P0 composition contract:** defines composition/lifecycle ownership and test requirements; the contract is not the composition root.
+- **PR #51/#52 — MatchRuntime admission/departure fixes:** address roster departure races and disconnect retry idempotency, but depend on the broader stack and have no Studio execution evidence.
+- **PR #32 — party continuity:** contains a material policy conflict. Its description permits a party member to be the sole human Threat Controller. PR #56 says canonical OD-067 requires premade parties to be Survivor-only and OD-070 is absent from the canonical Obsidian owner-decision register. Do not merge or implement the conflicting OD-070 behavior until the owner-decision register resolves it. OD-069 no-player-role-choice remains binding.
+- The active branch has a substantial stack of draft PRs. Do not create another parallel foundation branch or merge child PRs out of dependency order. Reconcile the stack and choose one integration lead.
+
+### Immediate coding implications
+
+1. The queue worker's durable dispatch outbox needs a safe consumer and composite MatchId transfer model only after the explicitly deferred Phase-A migration is reviewed and accepted. Do not invent a new durable key shape.
+2. Complete MatchPlace composition against the P0 contract, with all constructor dependencies explicit, startup ordered, fail-closed readiness, and reverse-order unwind.
+3. Port ObjectiveInteractionAdapter and InventoryService into composition only after ItemCatalog, InventoryRules and MovementValidator contracts are implemented and approved.
+4. Build the missing gameplay service layer: Resource, Crafting, Shelter, Threat, Combat and SurvivorState. Keep all state mutations server-authoritative and transactionally consistent.
+5. Complete individual escape, disconnect outcomes, immutable results, reward obligations, retry/reconciliation and return-to-lobby orchestration as one terminal lifecycle.
+6. Replace provisional map identity-only entries with five authored, versioned, validated runtime manifests and matching server-owned templates. The five-map readiness gate must stay closed until all five pass.
+7. Complete production lobby queue controls and match client UI; then implement match HUD, role-specific interfaces, feedback, accessibility and mobile/controller support.
+8. Execute registered tests, add missing integration/fault-injection tests, run Luau analysis, then validate in Studio and a published staging universe. Static assertions are not runtime proof.
+
+## 22. Roblox platform research delta — security, persistence, queues and audio
+
+Official Creator Hub sources reviewed:
+- Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics
+- Client-server boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary
+- Network ownership and movement validation: https://create.roblox.com/docs/scripting/security/network-ownership
+- DataStore best practices: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- MemoryStore overview: https://create.roblox.com/docs/cloud-services/memory-stores
+- MemoryStore best practices: https://create.roblox.com/docs/cloud-services/memory-stores/best-practices
+- DataStore vs MemoryStore: https://create.roblox.com/docs/cloud-services/data-stores-vs-memory-stores
+- MessagingService API: https://create.roblox.com/docs/reference/engine/classes/MessagingService
+- Audio objects: https://create.roblox.com/docs/audio/objects
+- Server authority model: https://create.roblox.com/docs/projects/server-authority
+
+### New implementation constraints
+
+- Treat every client-originated value as attacker-controlled. Validate type, structure, bounds, permission, phase, ownership, distance, timing and rate on the server.
+- ProximityPrompt activation is an untrusted client-triggered event. Validate server-side enabled/intent state, character state, server-observed distance, line of sight where required, cooldown and rate. A prompt attached to an unanchored client-owned assembly can be moved to bypass naive distance checks; anchor or otherwise server-control interaction anchors and validate movement/ownership assumptions.
+- Character physics/network ownership is a separate trust boundary. A distance check alone is insufficient when client-owned character position can be manipulated. Implement MovementValidator against server-observed movement history, plausible displacement/velocity and teleport exceptions, or explicitly evaluate Roblox server-authority movement for the project's combat requirements. Do not silently assume server authority is enabled.
+- Use DataStore UpdateAsync for concurrency-sensitive durable state. Transform callbacks must be deterministic, bounded and non-yielding. Serialize operations per key, preserve retry order, use bounded exponential backoff with jitter, and reconcile ambiguous write outcomes by durable operation identity.
+- Use MemoryStore for ephemeral high-throughput matchmaking coordination, leases and transient queue state—not player profiles, permanent match results or reward ledgers. Expiration is a safety mechanism, not a substitute for durable recovery.
+- MessagingService delivery is best effort and limited; use it only as a wake-up/notification mechanism. The durable queue repository remains authoritative and workers must poll/reconcile after missed notifications.
+- Roblox's modular Audio API is preferred for new work over legacy Sound/SoundGroup/SoundEffect patterns. Design the sound graph, routing, emitters/listeners, effects, privacy and cleanup explicitly. Keep gameplay authority out of audio and provide visual/text alternatives for critical cues.
+- Evaluate the server-authority model for movement/combat, but do not enable it as a speculative quick fix: compatibility, prediction, physics ownership and latency behavior require a dedicated prototype and tests.
+
+## 23. Maximum-parallel implementation directive for Codex
+
+This is a task allocation plan, not a claim that parallel agents have already run. Codex is the implementation/deployment owner. It should use isolated worktrees/branches and one integration lead, with no concurrent edits to the same canonical files.
+
+### Backward lane — acceptance-first (start immediately)
+
+**B0 — terminal lifecycle and fault model**
+- Own: result schema, terminal states, per-player escape outcome, disconnect policy integration, reward obligations, return ledger, retry/reconciliation and shutdown handoff.
+- Output: acceptance trace, failure matrix, deterministic fault-injection tests and missing-module implementation.
+- Dependencies: approved OD decisions and existing result/reward aggregate contracts.
+- Gate: no duplicate grant, no lost return obligation, no false success on unknown write.
+
+**B1 — map/gameplay acceptance**
+- Own: five map manifests, objective/resource/shelter/extraction crosswalk, one-survivor traversal and threat counterplay acceptance.
+- Output: per-map route graph, objective DAG, authored-marker registry, spawn/safety checks, manifest validator and runtime-ready evidence.
+- Dependencies: canonical five-map identity and authored map briefs; numeric tuning remains owner-gated where not approved.
+- Gate: all five maps satisfy the same required schema and pass structural + physical traversal review.
+
+**B2 — client/player journey**
+- Own: lobby queue recovery/status/cancel, match HUD, role reveal, objective/inventory/crafting feedback, results and requeue screens.
+- Output: client contracts, snapshot/intent schemas, UI state machine, accessibility and input coverage.
+- Dependencies: server contracts from F-lane and approved role/map policies.
+- Gate: every server-authoritative transition has readable pending/success/failure feedback; no client-side authority.
+
+**B3 — security/reliability review**
+- Own: threat model for every remote, prompt, purchase, movement action, persistence mutation and cross-server operation.
+- Output: abuse cases, rate-limit matrix, movement validation design, idempotency/replay tests, datastore/queue fault matrix.
+- Dependencies: current source and B0/B1/F-lane contracts.
+- Gate: no trust boundary depends on client enforcement or best-effort messaging for durable correctness.
+
+### Forward lane — foundations to integrated runtime
+
+**F0 — PR/branch reconciliation**
+- Re-inventory open draft PRs and base/head relationships; identify canonical stack order and overlapping files. Resolve the OD-067/OD-070 conflict through the owner decision register. Do not merge out of order.
+- Output: one dependency graph, integration branch, file ownership map and merge sequence.
+
+**F1 — matchmaking completion**
+- Finish dispatch consumption and composite MatchId transfer only after Phase-A record shape is reviewed and migration is approved. Preserve LaunchUnknown and per-player attempt semantics. Wire queue UI only to authoritative snapshots and server actions.
+- Gate: multi-lobby/multi-server dispatch, partial teleport failure and restart recovery tests.
+
+**F2 — MatchPlace composition**
+- Implement the actual composition root from PR #50 contract. Construct every required provider/service exactly once, inject dependencies explicitly, enforce startup readiness and reverse-order teardown.
+- Gate: structural dependency audit and deterministic composition tests; no mock success for production paths.
+
+**F3 — gameplay services**
+- Implement MovementValidator, ResourceService, CraftingService, ShelterService, ThreatService, CombatService and SurvivorStateService. Integrate ObjectiveInteractionAdapter and InventoryService after their required catalogs/rules exist.
+- Gate: server authority, transaction idempotency, exploit tests and cross-service invariants.
+
+**F4 — map runtime**
+- Author/validate all five maps and connect versioned manifests to server-owned templates. Keep RuntimeReady false until physical assets and all runtime dependencies pass.
+- Gate: all-five readiness test plus Studio traversal/performance checks.
+
+**F5 — client, progression and commerce**
+- Finish production lobby and match clients, progression/quests, cosmetic catalog, shop assets and entitlement/reward recovery. Preserve noncompetitive cosmetics and approved economy direction.
+- Gate: mobile/controller/accessibility review, purchase sandbox and receipt recovery.
+
+**F6 — staging, observability and release**
+- Add operational dashboards/logging, DataStore budget and failure telemetry, matchmaking queue health, rollback/migration controls and release runbooks.
+- Gate: published staging multiplayer test, fault injection, performance budgets, security review and explicit owner release approval.
+
+### Swarm execution rules
+
+- Parallelize B0–B3 and F0–F4 only after file ownership and dependency contracts are recorded. A lane may specify an API before its provider exists, but must not create competing implementations.
+- One integration lead owns MatchPlaceBootstrap, canonical readiness gates, project mappings and merge order.
+- Use separate branches/worktrees for B0, B1, B2, B3, F1, F3, F4 and F5; keep F0/F2 integration-lead owned.
+- Every PR must state exact files owned, upstream base SHA, contract references, test commands actually executed, unexecuted checks and remaining blockers.
+- Never describe authored tests as passing tests. Never describe static review as Luau analysis or Studio verification.
+- No merge to main, production publishing, live commerce enablement or production data migration without explicit release authorization.
+- Continue repository work if Studio MCP is unavailable, but report Studio deployment as blocked; do not hand deployment work to the owner.
