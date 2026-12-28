@@ -376,3 +376,17 @@ New requirements:
 - Map/objective/hazard markers resolve through stable IDs and tolerate Workspace stream-out/in.
 - Client replication audit must exclude hidden Threat state, server logic, secrets and private transaction/profile data.
 - Add R17–R21 to the Codex acceptance checklist; production Observability is separate from Studio test evidence.
+
+
+## Camera, animation, audio, loading and localization addendum — 27 December 2026
+
+Read [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]] with the prior client reliability reports.
+
+New acceptance requirements:
+- CameraController is the sole owner of custom camera mode/effects; reacquire CurrentCamera on respawn/replacement and restore a valid default subject/mode on all exits.
+- Animation tracks are cached per Animator/AnimationId. Animator replication must follow Roblox's server-created Animator rules. Animation markers may trigger presentation, never gameplay authority.
+- Audio cues are emitted from server-confirmed semantic EventId/CueId. Use modern Audio API for new work or document a deliberate legacy exception. No exact hidden Threat distance side channel.
+- Every critical audio cue has an equivalent caption/HUD/visual cue; test mono, muted, reduced motion and low-effects variants.
+- Preload only staged critical assets. Optional previews load on demand, with placeholders/failure fallback.
+- Translator loading is asynchronous/failure-safe. All UI, captions, shop and transaction text must fit Largest PreferredTextSize and long translations.
+- Add R22–R27 to the Codex acceptance gates.
