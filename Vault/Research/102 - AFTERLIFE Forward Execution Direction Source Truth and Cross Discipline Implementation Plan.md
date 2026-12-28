@@ -347,3 +347,18 @@ This is a direction and implementation-control document, not a release certifica
 - Future map placeholder 2: https://create.roblox.com/dashboard/creations/experiences/10796067101/places/140712902552672/configure
 
 **Next required verification:** For each place, inspect its Creator Dashboard status and open it in Studio. Record whether it is published, whether it is the start place, its actual hierarchy and scripts, and whether it contains a map model or runtime systems. Keep the two placeholders out of production routing and map rotation until explicitly commissioned.
+
+
+## 19. Owner-directed GitHub-first implementation and manual Studio import
+
+**Owner direction, 2026-12-27:** implement and organize the game in GitHub first. The owner will manually copy the completed source into Roblox Studio after repository implementation is ready. Rojo is not a required dependency for this workflow.
+
+The owner opened RUINED SEASON (PlaceId 129601452026814) in Roblox Studio and reported that the visible service hierarchy was empty. Screenshots show the default Baseplate/SpawnLocation and standard service roots. This is evidence for the opened place only; it does not establish the contents of the other seven places. GitHub source remains separate from the Studio place until manually imported.
+
+New import-control artifacts:
+- StudioImport/README.md — manual import rules, exact current source-to-service mappings, blockers and release procedure.
+- StudioImport/ImportManifest.json — machine-readable structural reference for the eight owner-confirmed places and the two current runtime mappings. Its status is explicitly not release authorization.
+
+The current lobby mapping is ServerScriptService/Afterlife/WaitingRoomBootstrap.server.lua plus ServerScriptService/Afterlife/Services. The current MatchPlace mapping is ServerScriptService/MatchPlaceBootstrap.server.lua plus ServerScriptService/AfterlifeServices. These are separate runtime destinations and must not be combined into the same place. The actual lobby and MatchPlace IDs remain unresolved; the five named map places must not be assumed to be runtime destinations or map asset containers without owner confirmation.
+
+**Implementation permission:** source implementation and repository changes are now authorized. This supersedes earlier documentation-only execution boundaries for GitHub source work. It does not authorize publishing, production configuration, policy invention, live Studio edits, or human playtesting. Use tests and static checks where feasible; report what was actually executed. Do not mark a gate complete based only on a commit.
