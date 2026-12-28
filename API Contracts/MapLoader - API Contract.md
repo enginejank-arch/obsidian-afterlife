@@ -363,3 +363,12 @@ The five versioned map manifests and SharedCatalog remain design-only. MapVersio
 ## Owner-approved art and material authority — OD-061/OD-062 — 27 December 2026
 
 The map-loading and map-package validation contract uses [[Art/Ruined Season Art Direction Bible]] as the governing Ruined Season visual authority. Reusable material-family and damage-state semantics are defined by [[Shared Systems/Material Surface and Damage-State Standards]]; game-specific palette, material assignments and map surface mappings are defined by [[Art/Ruined Season Material Palette and Damage-State Mapping]]. Pin the applicable art/material mapping revision in the map package manifest alongside MapVersion and objective/catalog versions. This is a documentation authority rule; it does not imply the five map packages or their assets are implemented.
+
+
+## Feature branch source-state reconciliation — 27 December 2026
+
+The implementation branch now contains a MapCatalog-backed five-map registry, MapVersion bundle checks, and explicit `EmbodiedHunter` versus `EnvironmentController` template modes. This is not the same as the default `main` branch, which still has the original two-map allowlist in the inspected source baseline.
+
+The feature branch intentionally keeps every map `RuntimeReady=false` while version fields are `TBD`; MapLoader returns `MapNotRuntimeReady`. The new behavior is a fail-closed implementation gate, not proof that maps load. The branch also has no authority to silently approve version values or production assets.
+
+See [[Development Intelligence/Deep Research - Five-Map Source Branch Reconciliation and Runtime Readiness]] for exact branch comparisons, overlapping-file risks and the integration sequence. Do not merge feature branches or mark this contract implemented until the selected source is reconciled, Studio startup is verified and a full 1v1 map vertical slice passes.
