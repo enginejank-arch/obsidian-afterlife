@@ -366,3 +366,7 @@ The [[Art/Production/2026-12-28 Agent06 Prototype Asset Provenance Register]] re
 ### Material and damage-state alignment
 
 The [[Art/Production/2026-12-28 Agent06 Material and Damage-State Prototype Crosswalk]] maps all five map families and Threat presentation materials to OD-062's approved semantic material/damage-state system. Prototype RGB and Roblox Enum.Material values remain placeholders; no PBR, texture or final damage-state implementation is claimed.
+
+### Agent 07 cross-modal cue alignment
+
+The [[Art/Production/2026-12-28 Agent06 Cross-Modal Visual Equivalents for Agent07 81-Cue Catalog]] records all 81 cue definitions, 21 AbilityId entries and 30 phase-to-cue mappings from Agent 07's draft branch. It maps ambience, embodied hunter, environmental Controller and shared gameplay/match cues to visual equivalents while preserving the authoritative event, recipient, timing and footprint boundaries.
