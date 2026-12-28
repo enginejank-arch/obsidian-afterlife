@@ -345,3 +345,152 @@ Primary sources:
 - [Prompt-to-R15 animation generation announcement](https://devforum.roblox.com/t/studio-beta-generate-r15-animations-from-a-prompt-plus-optional-r6-motion-rebuilder/4977709)
 
 **Status:** This is current platform research. No asset was generated, uploaded, updated or published in Studio during this pass.
+
+## 12. Sixth-pass AssetService failure semantics, generated-content constraints and safe retries
+
+### 12.1 Exact AssetService:CreatePlatformContentAsync contract
+
+The current AssetService reference confirms:
+- AssetService is a non-replicated service.
+- CreatePlatformContentAsync requires the AssetCreateUpdate capability and yields Content pinned to the published version.
+- It accepts an object, Enum.AssetType and optional options dictionary. Valid options include Name, Description, CreatorId, CreatorType, IsPackage for Model and UpdateTarget.
+- The method uses pcall/structured errors. Errors contain a stable Code, detailed Message and sometimes Reason/RetryAfter/Retryable fields. Wrong capability or wrong Luau argument types may fail before the API call with a normal string error.
+- NotAllowed may include Reason = Prompted, Declined, SettingOff or Unavailable. Prompted means Studio just displayed a prompt; reattempt only after a new deliberate user action. Declined/SettingOff/Unavailable are stop conditions.
+- UpdateTarget accepts URI-backed Content or an rbxassetid string. Only the asset ID is used; a version query on that URI is ignored. The target must exist, be editable by the caller and match the requested asset type.
+- A successful call returns version-pinned Content, for example rbxassetid://123&version=1. This can be assigned to a Content property or passed to another API. Preserve the exact returned URI in the asset ledger and release crosswalk.
+
+The API is a creator-tool operation through a context with AssetCreateUpdate, not a game mechanic and not an ordinary runtime client/server feature. Do not put an upload loop in the live AFTERLIFE game to generate catalog assets. Studio MCP generation/upload, a Studio plugin or an approved Open Cloud Luau pipeline is the intended authoring context. Check the current context's available capability and supported operation before any code is authored.
+
+### 12.2 Asset-type matrix correction
+
+Current AssetService API documentation distinguishes new-asset support from UpdateTarget support:
+
+| Asset type | New asset via CreatePlatformContentAsync | UpdateTarget version support |
+|---|---|---|
+| Model | Yes (Instance tree) | Studio only |
+| Plugin | Yes (Instance tree) | Studio only |
+| Animation | Yes (AnimationClip) | Studio only |
+| Mesh | Yes (EditableMesh) | Not yet supported |
+| Image | Yes (EditableImage) | Not yet supported |
+| Audio | Studio only, from AudioTextToSpeech | Not yet supported |
+
+Open Cloud Luau tasks do not currently support UpdateTarget and raise UnsupportedContext. For CI/CD version updates in Open Cloud Luau tasks, current Creator Hub docs still direct creators to CreateAssetVersionAsync. Mesh/Image versioning is scheduled for later platform delivery; do not assume it exists because new Mesh/Image assets can be created.
+
+For the Model/Plugin/Animation rows, UpdateTarget is Studio-only in the current API table. New Audio is Studio-only and the Name option is the only applicable option; audio creation in Open Cloud task context is unsupported. This is not a blanket audio upload solution for Ruined Season sound files.
+
+### 12.3 Nested asset publishing is not an atomic transaction
+
+When an Instance tree is published as a Model:
+- The engine first copies the object and validates nested content paths.
+- It publishes nested EditableImage/EditableMesh/opaque mesh-image content before the root.
+- Nested assets are new assets even when UpdateTarget is used for the root; nested content is not versioned in place.
+- The returned value is only the root model's Content. Do not assume the method returns every child asset ID directly.
+- The original Studio DataModel is not rewritten. The model copy receives new pinned Content references; local original MeshPart/Image instances keep their original EditableMesh/EditableImage/DataModel references.
+- The root may not be uploaded when nested upload fails or Studio's per-minute limit is reached, but any nested assets created before the failure remain in the creator's inventory.
+- A retry publishes all nested content again. Blindly retrying the exact same model can create duplicate child assets.
+- For UpdateTarget, the root keeps its creator/name/description/package setting, while new nested child assets are owned by the target root creator and must be added to the dependency ledger separately.
+
+Studio rate limit behavior:
+- Every nested asset consumes one upload against the per-minute Studio asset-upload limit when it is uploaded. This limit is shared by Studio upload callers in the session; Audio has a lower limit.
+- Opaque texture packs can consume additional uploads for each runtime texture map that must be published as an Image asset.
+- If the limit is reached partway through nested processing, RateLimited includes RetryAfter (when the Studio limit is the cause), the root is not uploaded, and already-created child assets remain.
+- Some side assets for derived data do not count against that nested upload limit, but this does not make the entire model operation unlimited.
+- The latest published Creator Hub sources do not present a single unambiguous numeric per-minute value; older release FAQ text contains conflicting 200/min and 300/min statements. Do not hard-code a numeric rate. Honor RetryAfter when present, batch modestly and observe the actual current session limit.
+
+### 12.4 UploadFailed and structured error retry rules
+
+The AssetService reference describes UploadFailed.Retryable as a best-effort hint:
+- Retryable = true means the failure occurred before the backend could accept that upload.
+- Retryable = false means the backend may have accepted the upload; retry can create a second asset, for example when status checking timed out.
+- Nested upload failures can report Retryable = true because the root wasn't submitted, but child assets created before the failed child/root remain. Repeating the full root request republishes all nested content again.
+- Derived-data generation may be skipped with an Output warning (for example failed/too-large hidden surface removal/texture-derived data) while the root and rest of the assets are uploaded. A "successful" Content result is not enough when required derived data has warnings.
+
+AFTERLIFE retry protocol:
+1. Create a caller-generated AssetPublishOperationId and immutable source snapshot hash before calling the API.
+2. Write an asset operation record before the API invocation: root design key, root asset target (new vs UpdateTarget), expected nested paths/types, owner and target development Creator.
+3. Call once; capture exact returned Content URI or exact structured Code/Message/Reason/RetryAfter/Retryable fields plus complete Studio Output.
+4. If success: enumerate the published root and its actual nested asset references; add a ledger row per dependency and retain every pinned child URI/version.
+5. If RateLimited after nested work: do not immediately replay the root. First reconcile the creator inventory/root/child references for the operation; identify all already-created children; decide whether the partial output is reusable or must be abandoned/marked orphaned before any approved reattempt.
+6. If UploadFailed.Retryable = false, treat the result as uncertain. Inspect asset inventory/operation status first. Do not issue another create call until duplicate risk is reconciled.
+7. If UploadFailed.Retryable = true, still account for earlier successful nested uploads. It is not permission to replay an entire model blindly.
+8. If an essential derived asset was skipped with warning, mark the publish QA as failed even if the root Content exists. Optional side-data may be accepted only after explicit documented review.
+9. Do not depend on an undocumented idempotency key; the public method does not document one. Use operation IDs and post-call reconciliation in the production ledger.
+10. Do not upload the same unmodified root snapshot repeatedly just to refresh permissions or test runtime loading.
+
+### 12.5 Generated assets and edit-time versus runtime
+
+Roblox Assistant documentation warns that it acts directly on the selected Studio DataModel and may insert/edit instances at **edit time**. Codex must say explicitly whether the desired result is:
+- an authored Studio-time change (static Part/Model/material, generated asset, UI layout); or
+- a runtime behavior that requires scripts/services and must work in a running server/client session.
+
+A prompt like "make the lights turn off during blackout" may be misinterpreted as setting a current Studio property once instead of implementing the authoritative runtime transition. Conversely, a prompt asking for a map prop can accidentally cause unnecessary runtime scripts. Require a change classification before every multi-instance Assistant/MCP operation.
+
+### 12.6 Procedural generation and segmentation limits
+
+Current Assistant guide:
+- generate_mesh accepts either text prompt or one hint/reference image in a given request, not both.
+- A selected Part can act as a size/location bounding box for generated mesh.
+- Optional requested maximum triangle count defaults to 10,000 for generated mesh output. This is an Assistant generation default, not the AFTERLIFE approved polycount budget.
+- Procedural model generation limit is 50 models in a rolling 24-hour window. It does not reset at midnight.
+- Assistant's generated-model segmentation plan can use up to eight parts. It previews four images before finalization under the normal preview flow. Supplying a hint image skips that preview stage and generates the final model directly.
+- Separately, /segment_mesh on an imported MeshPart is marked early preview, topology-dependent, and supports up to five part names per run; additional parts require another segmentation run.
+
+Use text-only prompts for the first controlled preview when visual review is important. Keep a procedural generator and its parameter schema separate from the output Model. Assistant puts generated procedural models in a dedicated GeneratedFolder, which is a candidate workspace location, not a production asset library or a Roblox published asset record.
+
+### 12.7 R15 animation generation limitations for AFTERLIFE
+
+Current Studio MCP docs list generate_animation as:
+- Generate an R15 animation from a text prompt.
+- Convert an existing R6 animation to R15 from its asset ID.
+- Select a target rig and request a duration up to 10 seconds.
+
+The feature is still described as Studio Beta in the 5 November 2026 announcement and requires enabling Animation Generation under File > Beta Features. Current beta announcement says:
+- It generates standard R15 animation only; it does not directly target R6, Advanced R15 or arbitrary custom rigs.
+- It supports humanoid rigs only. Tempest/Wildfire are environmental systems and cannot be given an R15 humanoid animation as a substitute for their environmental presentation.
+- Known failure modes include elbows/knees bending incorrectly, stretching on skinned characters and challenge with complex actions such as swimming/sport movements.
+- Save to Roblox publishes the clip as an animation asset. A generated clip or preview is not a published asset ID until this action returns the asset.
+- R6-to-R15 conversion keeps the original R6 animation unchanged, but a conversion does not establish compatibility with AFTERLIFE custom rigs or the block-proportioned characters.
+
+AFTERLIFE generation sequence:
+1. Confirm the actual standard R15 rig used by each intended role. Do not infer rig type from art direction.
+2. Generate one 1–10 second candidate for a supported humanoid rig, with no gameplay marker behavior or invented mechanic.
+3. Inspect poses, joints, contact, body proportions, foot sliding, loop seam, interruption, clipping and accessory compatibility on the actual AFTERLIFE rig.
+4. Refine using key poses/Clip Editor; compare to canonical animation brief and approved state transitions.
+5. Save to Roblox only after review; record actual ID, owner/group, moderation, permission and source revision.
+6. Test two-client replication, Animator ownership and track reuse as separate runtime gates.
+7. Use other authoring or manual rig animation for non-R15/custom/environmental sequences.
+
+### 12.8 New regression tests
+
+- Studio AssetService:CreatePlatformContentAsync rejects missing AssetCreateUpdate capability; no hidden capability bypass is attempted.
+- NotAllowed with Prompted waits for a new explicit user action; Declined/Unavailable/SettingOff are reported and stop.
+- Upload model with several EditableMesh and EditableImage children; verify separate returned/published nested assets, root Content pinned URI and local DataModel references unchanged.
+- Retry a nested-content upload after a child upload failure; verify prior child assets exist and no duplicate retry is issued until the asset operation ledger reconciles.
+- Hit per-minute limit midway through model nested content; RateLimited/RetryAfter is recorded, root is not claimed as uploaded and previous nested assets remain tracked.
+- Cause UploadFailed with Retryable false; verify no automatic retry without inventory/reconciliation.
+- Cause an essential derived-data warning while root upload succeeds; acceptance remains blocked.
+- Update a Model asset through UpdateTarget; verify nested content creates new child assets and the root gets a new version, not in-place child version updates.
+- Attempt Mesh/Image UpdateTarget before platform support exists; fail closed and keep approved prior asset version in use.
+- Attempt UpdateTarget in Open Cloud Luau task; use the documented legacy version API for the currently supported CI/CD workflow, not repeated failed requests.
+- Use update options that are disallowed together (Name/CreatorId/etc. with UpdateTarget; IsPackage on wrong asset type); Codex catches InvalidArgument and corrects the schema instead of changing asset identity.
+- Generate mesh with text prompt, then reference image prompt separately; never send both to one request.
+- Select bounding Part; verify generated output matches exact size/location and doesn't create collision/hitbox assumptions.
+- Generate mesh with 10k default; record it as generation setting, then run separate actual performance/mesh budget review.
+- Test procedural model quota across a rolling 24-hour window, not midnight reset.
+- Verify 8-part generated segmentation and five-part imported mesh segmentation workflows are distinct.
+- Ask Studio Assistant to "make this light turn off at blackout"; assert generated edit-time property isn't mistaken for runtime system implementation without scripts/state owner.
+- Generate R15 animation and test standard R15; reject unsupported custom/Advanced R15/non-humanoid target without conversion design.
+- Save a generated animation to Roblox and confirm cloud asset ID; do not use local preview as AnimationId.
+- Generate R15 clip on Warden/Bellman/Breaker candidate rigs only if exact standard R15 rig matches. Do not use R15 generation to implement Tempest/Wildfire.
+
+## 13. Sixth-pass primary sources
+
+- [AssetService API — CreatePlatformContentAsync](https://create.roblox.com/docs/reference/engine/classes/AssetService)
+- [Luau asset creation APIs full-release announcement, 16 December 2026](https://devforum.roblox.com/t/full-release-luau-asset-creation-apis-for-plugins-mcp-open-cloud/5035325)
+- [Studio MCP tool list](https://create.roblox.com/docs/studio/mcp)
+- [Assistant for Studio — generation and edit-time behavior](https://create.roblox.com/docs/assistant/guide)
+- [Studio Assistant prompt engineering guide](https://create.roblox.com/docs/assistant/prompt-engineering)
+- [Prompt to Animation Studio beta, 5 November 2026](https://devforum.roblox.com/t/studio-beta-generate-r15-animations-from-a-prompt-plus-optional-r6-motion-rebuilder/4977709)
+- [Animation Editor](https://create.roblox.com/docs/animation/editor)
+
+**Status:** Platform research and Codex contract update only. No API call, Studio session, mesh generation, procedural model generation, animation generation, asset upload or publication was performed in this pass.
