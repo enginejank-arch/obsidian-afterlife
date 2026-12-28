@@ -735,7 +735,7 @@ function Repository:BeginReservation(workerId: string, fence: number, reservatio
 			begun = existing.MatchId == reservationInput.MatchId and existing.State ~= "Aborted"
 			return state
 		end
-		if #state.Reservations >= MAX_RESERVATIONS then return state end
+		if countEntries(state.Reservations) >= MAX_RESERVATIONS then return state end
 		local requested, selected = {}, {}
 		for _, groupId in ipairs(reservationInput.GroupIds) do
 			if not validId(groupId) or requested[groupId] then return state end
