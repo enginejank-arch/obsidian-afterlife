@@ -935,3 +935,16 @@ Because the OD-069 worker currently writes dispatch outbox records without a con
 The latest Agent 2 ResultValidator source (PR #66 head `d6897ccff275330d650ea18e6eaf6c3ad864f9c0`) now requires every member of a `Party` group to have `Role == "Survivor"`; solo groups may contain the Threat Controller. Agent 1 imported this latest source. The prior ResultValidator OD-070 conflict is resolved in the current Agent 1 integration branch. PR #32's unsupported OD-070 description claim remains unverified and must not be treated as an owner decision.
 
 A separate disconnect-recovery issue remains open: latest MatchService marks `DisconnectedUserIds[userId]` before calling MatchOutcomeCoordinator.HandleDisconnect. If that coordinator returns `Pending`, later HandlePlayerRemoving calls short-circuit, and no bounded replay is currently visible. Agent 1 requested clarification/fix on PR #66; Agent 2 owns this lifecycle policy. Disconnect recovery is not considered complete until this path is made retryable and tested.
+
+
+### Latest Agent 1 synchronization and composition correction
+
+The Agent 1 integration branch has synchronized the latest Agent 2 PR #66 source at head `d6897ccff275330d650ea18e6eaf6c3ad864f9c0`, including the current MatchService with ObjectiveInteractionAdapter/PhaseRevision, ThreatAbilityRuntime, MapHazardService, effect catalogs, Combat/SurvivorState/Threat services, MatchOutcomeCoordinator, ResultSnapshotBuilder and ResultValidator. The latest ResultValidator explicitly enforces Survivor-only members for Party groups, resolving the previous OD-067 result validation conflict.
+
+GameplayRuntimeFactory was corrected after this source sync: MatchService.InitializeMatch owns the core role, survivor, combat, threat, objective, hazard, wildfire, controller, escape and outcome initialization. GameplayRuntimeFactory now constructs only Inventory, Resource, Crafting, Shelter and TrustedInteraction per-match services, checks core readiness and identity, and unwinds only the auxiliary graph. It no longer constructs duplicate core services. A construction test verifies this boundary.
+
+MatchRuntimeService now destroys GameplayRuntimeService and MatchService after terminal startup failure or shutdown. Cleanup remains retryable if a destroy call fails; a registered test covers the second unwind attempt.
+
+**Test inventory correction:** `test.project.json` now contains **63 registered suites** and every mapped path exists. This is registration and static source verification only; tests have not been executed in Luau/TestEZ or Roblox Studio.
+
+The Agent 2 disconnect recovery question remains open: MatchService marks a user disconnected before HandleDisconnect can return Pending, and no bounded replay is visible. Agent 1 requested clarification on PR #66; Agent 2 owns the outcome policy.
