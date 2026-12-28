@@ -108,7 +108,7 @@ local function normalizeLines(lines: any, definitions: any, allowEmpty: boolean)
 		if definition == nil then return nil, "UnknownItem" end
 		local metadata = line.Metadata
 		if metadata ~= nil and typeof(metadata) ~= "table" then return nil, "InvalidMetadata" end
-		local copied = if metadata == nil then {} else copyValue(metadata)
+		local copied = if metadata == nil then nil else copyValue(metadata)
 		if copied == nil then return nil, "InvalidMetadata" end
 		local metaKey = canonical(copied)
 		if metaKey == nil then return nil, "InvalidMetadata" end
@@ -343,7 +343,8 @@ function InventoryService:ApplyInventoryTransaction(
 		if previous.Fingerprint ~= fingerprint then
 			return "Conflict", safeSnapshot(inventory), "OperationIdPayloadMismatch"
 		end
-		return "AlreadyApplied", copyValue(previous.Snapshot), copyValue(previous.Result)
+		local replayStatus = if previous.Status == "Succeeded" then "AlreadyApplied" else previous.Status
+		return replayStatus, copyValue(previous.Snapshot), copyValue(previous.Result)
 	end
 	if inventory.Revision ~= expectedRevision then
 		return "Conflict", safeSnapshot(inventory), "InventoryRevisionConflict"
@@ -405,7 +406,7 @@ function InventoryService:AddItem(player: any, itemId: string, quantity: number,
 end
 
 function InventoryService:RemoveItem(player: any, itemId: string, quantity: number)
-	return self:_legacyTransaction(player, { { ItemId = itemId, Quantity = quantity, Metadata = {} } }, {}, "InventoryService")
+	return self:_legacyTransaction(player, { { ItemId = itemId, Quantity = quantity } }, {}, "InventoryService")
 end
 
 function InventoryService:UseItem(player: any, uniqueId: string)
