@@ -839,3 +839,8 @@ The latest source audit confirms that MatchPlaceBootstrap still does not constru
 Primary companion: [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]].
 
 **Release verdict:** NOT LAUNCH READY. The new source evidence tightens the missing-composition boundary; it does not promote any readiness gate. No game source code was changed or merged in this vault update.
+
+
+### Map vote source/spec conflict — 27 December 2026
+
+MapVoteService source currently clears selection at vote start, allows the host to start a 5–120 second per-lobby vote, accepts votes from current lobby members, chooses a random map among tied top results, and returns `NoVotes` when no valid vote exists. The selected MapId is committed to LobbyService and later pinned by PartyService to each queue group. OD-067 still marks tie/no-vote policy unresolved; implementation does not equal owner approval. No dedicated MapVoteServiceTest is registered. Track owner decision, code/contract alignment and deterministic tie/no-vote tests before calling map-vote policy release-ready. This per-lobby vote is not global matchmaking cohort selection.
