@@ -643,3 +643,16 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** The objective completes but wildfire still spreads; or an untrusted client can mark a region fireproof.
 **Control:** Server-owned Firebreak/Buildable transaction service atomically validates placement and resource consumption, then owns the region state used by both spread and SpotIgnition checks. Objective progress is downstream of a committed firebreak action when the design requires one.
 **Proof:** Valid placement stops spread and rejects ignition; no-kit/invalid-region/duplicate/concurrent/failure/cleanup cases preserve both inventory and region state.
+
+
+### F54 — Firebreak clearance objective is conflated with deployable barrier
+**Cause:** Codex sees CR_ESTABLISH_FIREBREAK, BUILDABLE_FIREBREAK_BARRIER and FirebreakActive and treats them as one operation.
+**Symptom:** Completing an objective silently places a barrier, consumes a proposed BarrierKit instead of the YAML's Wood + RepairKit, or marks an entire region fireproof without an authored clearance area.
+**Control:** Model FirebreakClearance and FirebreakBarrier separately. The required objective is a cleared-ground/water/tool operation with the YAML costs; the barrier is a separate proposed Buildable/Kit/Recipe unless explicitly merged by owner decision. One authoritative FirebreakRegionState defines which connected spread edges/regions are blocked.
+**Proof:** Required clearance works without barrier-kit substitution; optional barrier placement has its own atomic kit/footprint/cleanup behavior; wildfire ignition and spread query the same committed region state.
+
+### F55 — Water suppression item is valid in the catalog but unobtainable in the map
+**Cause:** Codex resolves ITEM_WATER_CANISTER or ITEM_FIRE_SUPPRESSION_KIT in SharedCatalog and assumes that makes it available to players.
+**Symptom:** SpotFire counterplay says “use water/suppression,” but no Cinderline resource output/refill path grants the required item.
+**Control:** Validate complete acquisition closure: resource node output, deterministic fallback, refill interaction and capacity/cost policy. Current Cinderline nodes do not list the proposed water/suppression items.
+**Proof:** One Survivor can obtain/replenish suppression through the documented map path even when one supply node is unavailable, and the action changes authoritative hazard state without duplication/loss.
