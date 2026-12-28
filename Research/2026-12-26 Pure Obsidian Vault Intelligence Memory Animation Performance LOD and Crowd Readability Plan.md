@@ -163,3 +163,16 @@ Until those decisions are made, this document remains a design and review guide.
 - [ ] Reduced-motion, audio-off, and grayscale checks passed.
 - [ ] Numeric budgets backed by target-device evidence.
 - [ ] Technical owner approves any implementation-specific settings.
+
+## Platform animation runtime correction — 27 December 2026
+
+Add these implementation checks to the existing LOD/performance plan:
+
+- Verify Animator creation and track start context: Animator must be server-created and replicated; non-player/NPC rigs require server-loaded and server-started tracks for replication. Player-character tracks started on the owning client have a different replication path.
+- Do not call LoadAnimation on every state update. It always creates a new track. Cache by animation asset and rig generation, or use GetTrackByAnimationId to find an already loaded track.
+- Load only after the Animator is parented in Workspace.
+- Treat Animator evaluation throttling, track loading delays, LOD, missing markers and stream-out as presentation degradation only. The server's phase/action result remains authoritative.
+- Under load, preserve the Warden telegraph's state/silhouette meaning; reduce secondary motion, distant loop complexity, ambient motion and nonessential particles first.
+- Add profiling captures for NPC/server animation replication, multiple clients observing the same Threat actor, track count over repeated state snapshots, and recovery after respawn/stream-out.
+
+Sources: [Animator](https://create.roblox.com/docs/reference/engine/classes/Animator), [Animation](https://create.roblox.com/docs/reference/engine/classes/Animation), and [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §17.
