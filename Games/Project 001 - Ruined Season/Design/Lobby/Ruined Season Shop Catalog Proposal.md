@@ -8,7 +8,8 @@
 ## 1. Catalog rules
 
 - Stable CosmeticIds are internal content identity; they are not Roblox product IDs.
-- The owner has supplied 114 placeholder Product IDs and instructed that they are intended repeatable Developer Products. Preserve IDs exactly; Creator Hub listing identity/type/experience verification remains mandatory for each row.
+- The owner has supplied 114 placeholder Product IDs and instructed that all are intended repeatable Developer Products. Preserve IDs exactly; verify exact Creator Hub listing identity, product type and experience ownership before implementation.
+- The detailed 114-row product-ID-to-candidate/price mapping is maintained in [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]. The older 18 planning rows below are not a replacement for that row-level SKU crosswalk.
 - Proposed default prices are in [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]. They are not live platform prices or sale approval.
 - Every successful unique Developer Product receipt grants one additional copy unit. Repeat purchase of the same CosmeticId is allowed; there is no AlreadyOwned restriction or arbitrary per-player purchase cap.
 - Survivor outfit and Threat presentation copies use match reservation and authoritative death-loss. Only the equipped/reserved unit is consumed; stored duplicates remain. Emotes and profile banners persist through death.
@@ -30,16 +31,16 @@ These are planning slots, not approved items or final names.
 | RS-COS-THREAT-BREAKER-01 | Threat | Breaker alternate presentation | Breaker | Repeatable Developer Product copy; death-loss on authoritative controller death | Placeholder mapped in SKU crosswalk | Proposed in SKU crosswalk |
 | RS-COS-THREAT-TEMPEST-01 | Threat | Tempest alternate presentation | Tempest | Repeatable Developer Product copy; death-loss on authoritative controller death | Placeholder mapped in SKU crosswalk | Proposed in SKU crosswalk |
 | RS-COS-THREAT-WILDFIRE-01 | Threat | Wildfire alternate presentation | Wildfire | Repeatable Developer Product copy; death-loss on authoritative controller death | Placeholder mapped in SKU crosswalk | Proposed in SKU crosswalk |
-| RS-COS-EMOTE-01 | Emote | Acknowledgement gesture | Lobby | Direct cosmetic entitlement or earned unlock | TBD | TBD |
-| RS-COS-EMOTE-02 | Emote | Quiet salute | Lobby | Direct cosmetic entitlement or earned unlock | TBD | TBD |
-| RS-COS-EMOTE-03 | Emote | Sit / rest gesture | Lobby | Direct cosmetic entitlement or earned unlock | TBD | TBD |
-| RS-COS-EMOTE-04 | Emote | Group signal | Lobby | Direct cosmetic entitlement or earned unlock | TBD | TBD |
-| RS-COS-PROFILE-BANNER-01 | Profile | Junction dispatch banner | Profile | Direct cosmetic entitlement or earned unlock | TBD | TBD |
-| RS-COS-PROFILE-BANNER-02 | Profile | Hollow Forest banner | Profile | Direct cosmetic entitlement or earned unlock | TBD | TBD |
-| RS-COS-PROFILE-BANNER-03 | Profile | Rookery Fairgrounds banner | Profile | Direct cosmetic entitlement or earned unlock | TBD | TBD |
-| RS-COS-PROFILE-BANNER-04 | Profile | Ashglass Foundry banner | Profile | Direct cosmetic entitlement or earned unlock | TBD | TBD |
-| RS-COS-PROFILE-BANNER-05 | Profile | Forgotten Valley banner | Profile | Direct cosmetic entitlement or earned unlock | TBD | TBD |
-| RS-COS-PROFILE-BANNER-06 | Profile | Cinderline Ridge banner | Profile | Direct cosmetic entitlement or earned unlock | TBD | TBD |
+| RS-COS-EMOTE-01 | Emote | Acknowledgement gesture | Lobby | Repeatable Developer Product copy; persists through death | Mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-EMOTE-02 | Emote | Quiet salute | Lobby | Repeatable Developer Product copy; persists through death | Mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-EMOTE-03 | Emote | Sit / rest gesture | Lobby | Repeatable Developer Product copy; persists through death | Mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-EMOTE-04 | Emote | Group signal | Lobby | Repeatable Developer Product copy; persists through death | Mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-PROFILE-BANNER-01 | Profile | Junction dispatch banner | Profile | Repeatable Developer Product copy; persists through death | Mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-PROFILE-BANNER-02 | Profile | Hollow Forest banner | Profile | Repeatable Developer Product copy; persists through death | Mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-PROFILE-BANNER-03 | Profile | Rookery Fairgrounds banner | Profile | Repeatable Developer Product copy; persists through death | Mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-PROFILE-BANNER-04 | Profile | Ashglass Foundry banner | Profile | Repeatable Developer Product copy; persists through death | Mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-PROFILE-BANNER-05 | Profile | Forgotten Valley banner | Profile | Repeatable Developer Product copy; persists through death | Mapped in SKU crosswalk | Proposed in SKU crosswalk |
+| RS-COS-PROFILE-BANNER-06 | Profile | Cinderline Ridge banner | Profile | Repeatable Developer Product copy; persists through death | Mapped in SKU crosswalk | Proposed in SKU crosswalk |
 
 ## 3. Bundles to evaluate
 
@@ -86,7 +87,7 @@ No line in this proposal is an active product listing. The live MonetizationCata
 
 ## Pricing research cross-reference — 27 December 2026
 
-See [[Production/Ruined Season Shop Catalog Expansion/Roblox Monetization Research and Pricing Strategy]] for the current Roblox platform research, proposed Robux price bands, launch assortment, Managed Pricing/Regional Pricing guidance, analytics plan and owner-supplied placeholder reconciliation contract. The proposed bands are not approved prices. Preserve all Product IDs and existing placeholder values until the owner-supplied SKU list is reconciled. Keep the active catalog empty and `CommerceEnabled=false` until the per-SKU release gates are satisfied.
+See [[Production/Ruined Season Shop Catalog Expansion/Roblox Monetization Research and Pricing Strategy]] for the current Roblox platform research, proposed Robux price bands, launch assortment, Managed Pricing/Regional Pricing guidance, analytics plan and owner-supplied placeholder reconciliation contract. The proposed default prices are owner-review recommendations for repeatable copies, not live Creator Hub prices. The crosswalk preserves all 114 Product IDs and source placeholder prices. Creator Hub listing identity/type/experience verification and runtime implementation remain open. Keep the active catalog empty and `CommerceEnabled=false` until the per-SKU and transaction release gates are satisfied.
 
 
 ## Owner SKU inventory and proposed prices
@@ -94,4 +95,4 @@ See [[Production/Ruined Season Shop Catalog Expansion/Roblox Monetization Resear
 - [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]
 - [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]]
 
-The owner-supplied inventory now contains 114 unique placeholder Product IDs, with all 114 source prices equal to 1. The reconciliation matrix preserves the original 100 mappings and prices and adds 14 extension IDs: five IDs provisionally map the remaining retained banners RS-BANNER-021–025, and nine IDs receive draft concept proposals (two Survivor outfits, five Threat presentations and two emotes). The nine additions are not part of the owner-selected 105-candidate pool. Keys 10 and 104 are absent; key 69 was supplied as `##`; key 1 includes the source-name alias `name`. Product type, Creator Hub listing identity and experience ownership remain unverified. Proposed default prices and exact name-to-ID mapping are documented in the reconciliation matrix; no live listing, platform price or commerce setting is active.
+The owner-supplied inventory contains 114 unique Product IDs and all 114 source prices were 1. The crosswalk preserves the original 100 row mappings and prices and adds 14 extension IDs: five IDs map the remaining retained banners RS-BANNER-021–025, while nine IDs have draft concept proposals (two Survivor outfits, five Threat presentations and two emotes). Those nine concepts are not part of the owner-selected 105-candidate pool. Keys 10 and 104 are absent; key 69 was supplied as `##`; key 1 includes source-name alias `name`. All 114 IDs are intended Developer Products per owner direction, but exact Creator Hub listing identity/type/experience remains unverified. The revised one-copy-per-SKU proposed price total is 7,086 Robux, not a sales forecast or live price change. See the crosswalk for exact item names, IDs and proposed prices. No live listing, platform price, game source catalog or commerce setting has been changed.
