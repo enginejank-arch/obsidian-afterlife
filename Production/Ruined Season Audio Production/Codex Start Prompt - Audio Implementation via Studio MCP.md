@@ -54,3 +54,12 @@ Before asset imports, verify legal rights, moderation, creator/group experience 
 Add to Stage 0/1: inspect ListenerLocation, existing listener/output graph, current Asset vs deprecated AssetId use, actual Wire pins, emitter parent types, attenuation on both sides, AudioInteractionGroup, acoustic-simulation flags and local IsReady behavior. Add Studio audio viewport captures and published private-experience permission tests to Stage 5.
 
 Do not treat a successful preload call or a prior IsReady=true as permanent availability. Inspect each ContentProvider fetch status, bound retries, tolerate later unload and fail silent without blocking match flow. Test natural Ended, early Stop, cancellation and Looping separately.
+
+
+## Prototype source audit — mandatory before new AudioDirector work
+
+Read [[Production/Ruined Season Audio Production/Legacy Audio Prototype Audit and Migration Checklist]] and inspect both vault prototypes:
+- Games/Project 001 - Ruined Season/Source Code/prototypes/audio/ThreatAudioDirector.lua
+- Games/Project 001 - Ruined Season/Source Code/prototypes/audio/ObjectiveAudioDirector.lua
+
+Determine whether they are referenced by active game source. They are legacy Sound-based prototypes with placeholder IDs and known design defects. Do not copy them unchanged or create a second competing director. Specifically test/fix: Threat loop-stop delayed callback race; volume slider multiplicative gain; objective progress milestone keyed globally instead of per ObjectiveId; FIFO eviction of critical cues; client-supplied progress used for completion; per-cue rather than per-source cooldown; early-stop cleanup and source-removal cleanup. Replace generic threat states with actual approved per-Threat contracts only after source reconciliation.
