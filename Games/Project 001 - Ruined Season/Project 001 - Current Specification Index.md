@@ -9,6 +9,7 @@
 - [[Games/Project 001 - Ruined Season/README - Project 001]]
 - [[Games/Project 001 - Ruined Season/Design/README - Project 001 Design Index]]
 - [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]] — OD-063 five-map scope, OD-064 minimum 1v1 contract, all five map specs and design-only manifests
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]] — current five-map platform/implementation research
 - [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] — separate post-V1 threat/map concepts, objectives, counterplay and production gates
 - [[01 - Project Overview/README - Project Overview]]
 - [[Games/Project 001 - Ruined Season/Legacy/README - Legacy Source Documents]]
