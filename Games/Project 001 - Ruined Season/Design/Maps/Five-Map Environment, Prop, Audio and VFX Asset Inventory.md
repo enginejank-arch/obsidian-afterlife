@@ -279,3 +279,19 @@ The asset manifest must add the following fields before any gameplay-relevant as
 - `RevisitBehavior`: restore current snapshot / no replay / respawn only on match reset.
 
 No gameplay-critical objective, pickup, damage, route, trap, extraction or hazard result may depend solely on client-owned unanchored physics or Touched. Prefer anchored collision proxies and discrete server-owned transitions. If a dynamic assembly is required, declare the policy and validate its physics/latency behavior. Roblox warns that SetNetworkOwner(nil) may make motion jittery, so do not apply it indiscriminately.
+
+
+## 11. Spawn-plan fields and physical topology metadata
+
+The production asset/marker manifest should explicitly declare:
+- `SpawnMarkerId`, `MapId`, `MapVersion`, `SpawnRole`;
+- `SpawnGroup` (e.g. SurvivorOpening or EmbodiedThreatStart);
+- `SelectionEligibility` and exclusions/compatibility tags;
+- `SpawnPlanRevision` and server-owned deterministic selection policy reference;
+- `OpeningProtectionVolumeId` and allowed first-action region;
+- `PhysicalClearanceClass`, `GroundingRequirement`, character-footprint clearance and camera/egress review status;
+- provenance/approval and test evidence.
+
+The IDs for each map are `HF_SURVIVOR_SPAWN_01..11`, `FV_SURVIVOR_SPAWN_01..11`, `RF_SURVIVOR_SPAWN_01..11`, `AF_SURVIVOR_SPAWN_01..11`, `CR_SURVIVOR_SPAWN_01..11`. The older named A/B IDs remain migration aliases until a versioned approval maps them.
+
+Do not generate spawn positions from one universal ring and call them validated. Prototype offsets are only blockout starting points. Place and review spawn markers individually in actual final topology.
