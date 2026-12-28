@@ -54,3 +54,5 @@ The root Research corpus remains the canonical evidence source. Move only projec
 
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Objective Interaction Point and Stage Registry]] — proposed physical target/stage registry for all maps.
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]] — YAML point/region defects.
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Runtime Projection and Solo Completion Parity Research Delta]] — solo objective enforcement and compiled/template graph parity audit.
