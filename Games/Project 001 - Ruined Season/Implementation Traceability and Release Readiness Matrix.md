@@ -1066,3 +1066,10 @@ A repeated Edit-mode check passed for all five saved prototype passes. Each map 
 ### Current branch build and configuration check — 2026-12-28
 
 On the current local source branch head, Rojo 7.8.1 successfully built `default.project.json`, `match.project.json`, and `test.project.json`. Static consistency checks found all five V1 map IDs in both runtime catalogs, all five YAML manifests present with `runtimeReady: false`, the confirmed UniverseId `10796067101`, and both PlaceID values still at zero fail-closed sentinels. This is not Luau test execution or live-service verification.
+## OD-070 owner-decision reconciliation — 2026-12-28
+
+The earlier warnings in this matrix that OD-070 was absent, unapproved, or superseded by a blanket Survivor-only initial party role rule are historical snapshots and are superseded by the current owner decision record [[Architecture/2026-12-28 Ruined Season Authored V1 Documentation Cross-Reference and Blanket Approval]] and the canonical decision register cited there. The Project Owner approved the clarification that any member of an intact admitted party may be selected by the authoritative RoleService as the match's sole Threat Controller during initial final-roster assignment; every other member of that party is a Survivor in the same match.
+
+Atomic party admission and whole-group fit remain required. This clarification does not enable client role choice and does not change the separately gated Survivor-only Active backfill rule. The current game source implementation and authored regression coverage are recorded in `Design/OD-070-PartyRoleEligibilityReconciliation.md`. Those suites are registered, but this entry does not claim they have executed in Roblox Studio or TestEZ. Current local automated verification is tracked in `QA/CurrentInventory.md` and `QA/ReleaseReadiness.md`.
+
+The source implementation and current integration tests therefore follow OD-070. Preserve the preceding dated entries as history; do not use their former unapproved-decision conclusion as current authority.
