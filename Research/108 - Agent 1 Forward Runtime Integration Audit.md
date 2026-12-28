@@ -257,3 +257,30 @@ Representative concrete failures (not all are necessarily product defects; they 
 ### Immediate integration decision
 
 PR #69 remains the proposed integration spine, not an approved release branch. Do not merge #79, #81, #78, #71 or #66 into it wholesale. Require each workstream to reconcile onto the current #69 head with a small, reviewable handoff and then rerun the complete QA workflow. The canonical vault's main branch remains authoritative; derived Afterlife code is an export implementation surface.
+
+
+## Exact specialist branch ancestry comparison — 2026-12-28
+
+GitHub compare was refreshed using Agent 1 PR #69's current branch as the base:
+
+| PR | Specialist | Compare status | Ahead | Behind |
+|---|---|---:|---:|---:|
+| #79 | Agent 3 | Diverged | 66 | 96 |
+| #81 | Agent 6 | Diverged | 32 | 36 |
+| #78 | Agent 5 | Diverged | 1 | 24 |
+| #71 | Agent 4 | Diverged | 119 | 404 |
+| #66 | Agent 2 | Diverged | 441 | 443 |
+
+The above are commit ancestry counts. They demonstrate that the active branches are not a clean linear eight-agent stack. Shared file overlap and branch divergence require selective porting, explicit contract reconciliation and renewed CI after integration. Do not merge these PRs wholesale.
+
+### QA artifact classification confirmed
+
+The downloaded PR #78 workflow artifact's machine-readable summary confirms:
+- 33 passed.
+- 16 assertion/contract failures.
+- 6 runtime failures.
+- 3 table-freeze/immutability failures.
+- 17 unsupported fake Roblox Instance class blocks.
+- 3 Lune scheduler/yield blocks.
+
+This is 25 failed and 20 blocked, not 45 product defects and not 45 emulator limitations. The failed categories require source/contract triage. The blocked categories require a sound emulator capability or Studio engine evidence. The latest observed QA run is not a release pass.
