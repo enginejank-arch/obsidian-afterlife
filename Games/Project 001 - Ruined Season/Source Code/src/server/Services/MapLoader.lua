@@ -93,6 +93,7 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		or objectiveDefinitions == nil or not objectiveDefinitions:IsA("Folder")
 		or resourceSpawns == nil or not resourceSpawns:IsA("Folder")
 		or shelterZones == nil or not shelterZones:IsA("Folder")
+		or objectiveInteractionMarkers == nil or not objectiveInteractionMarkers:IsA("Folder") or countBaseParts(objectiveInteractionMarkers) < 1
 		or protectedVolumes == nil or not protectedVolumes:IsA("Folder") or countBaseParts(protectedVolumes) < 1
 		or extractionMarkers == nil or not extractionMarkers:IsA("Folder") then
 		return false, nil, "InvalidMapTemplate"
@@ -149,11 +150,16 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	end
 	local loadedProtectedVolumes = clone:FindFirstChild("ProtectedVolumes")
 	local loadedExtractionMarkers = clone:FindFirstChild("ExtractionMarkers")
+	if loadedProtectedVolumes == nil or not loadedProtectedVolumes:IsA("Folder")
+		or loadedExtractionMarkers == nil or not loadedExtractionMarkers:IsA("Folder") then
+		clone:Destroy()
+		return false, nil, "ClonedMapMarkerContextMissing"
+	end
 	local loadedExtractionMarker = findBasePart(loadedExtractionMarkers, manifest.ExtractionMarkerId)
 	local loadedHazardRegions = if hazardRegions ~= nil
 		then clone:FindFirstChild(manifest.HazardRegionFolder or "HazardRegions")
 		else nil
-	if loadedProtectedVolumes == nil or loadedExtractionMarkers == nil or loadedExtractionMarker == nil then
+	if loadedExtractionMarker == nil or (hazardRegions ~= nil and (loadedHazardRegions == nil or not loadedHazardRegions:IsA("Folder"))) then
 		clone:Destroy()
 		return false, nil, "ClonedMapMarkerContextMissing"
 	end
