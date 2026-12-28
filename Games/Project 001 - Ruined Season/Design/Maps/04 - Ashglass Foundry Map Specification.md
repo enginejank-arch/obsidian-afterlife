@@ -93,7 +93,20 @@ AF_EXTRACTION_READY enables AF_EXTRACTION_MARKER_01. Each Survivor's escape is i
 
 Greybox tests must measure attack-lane readability, heavy-attack response windows, cover effectiveness, vertical-route accessibility, objective-region path times, shelter value and whether the Breaker can camp without risk. Exact dimensions, elevation, geometry, spawn coordinates, machine model list, item/recipe quantities, attack cooldowns/ranges/damage, heat exposure, extraction presentation, audio/VFX timing and MapVersion remain TBD.
 
-**Status:** design-only; no map assets or runtime template exist. Existing MapLoader does not recognize AshglassFoundry.
+**Implementation status (updated 2026-12-28):** canonical five-map manifest catalog/compiler and MapLoader template contract are now authored in draft Afterlife PRs #70/#72. This remains design-only and prototype-only: no approved production map template, imported production asset pack, Studio inspection or RuntimeReady status exists.
 
 ## Owning Threat art bible
 [[Art/Threat Bibles/Breaker — Threat and Character Art Bible]] — heavy silhouette, committed attack poses, impact/charge telegraphs, materials, animation, VFX/audio and Roblox production requirements.
+
+
+## Implementation evidence — canonical world references (2026-12-28)
+
+- MapId: CinderlineRidge.
+- Controller mode: EmbodiedHunter; authored start/anchor identity: AF_BREAKER_START_FURNACE.
+- Survivor spawn identities: AshglassFoundry_SURVIVOR_SPAWN_01 through AshglassFoundry_SURVIVOR_SPAWN_11 (exact eleven-name set).
+- ProtectedVolumes identities: AF_SPAWN_PROTECTION_VOLUME, AF_FIRST_OBJECTIVE_PROTECTION_VOLUME.
+- Objective interaction identities: INT_AF_CONTROL_STATION, INT_AF_FURNACE_STABILIZE, INT_AF_CLEAR_SHIPPING, INT_AF_SHIPPING_GATE, INT_AF_SAFETY_LIGHTS, INT_AF_SHIFT_RECORDS.
+- Extraction marker identity: AF_EXTRACTION_MARKER_01.
+- Source catalog MapVersion is GREYBOX-1; this is a prototype source version, not an approved production version.
+
+The interaction compiler projection is source-authored, but RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset until owner approval. Resource/Crafting/Shelter bindings remain subject to shared catalog reconciliation. The generated ProtectedVolumes are prototype-only and do not implement safe-zone effects. No physical model, collision/traversal, streaming, accessibility, playtest or Studio evidence is claimed. RuntimeReady remains false.
