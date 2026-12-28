@@ -136,3 +136,7 @@ Do not treat former-title language, platform snapshots, market estimates, featur
 ## Portfolio-wide synthesis — 27 December 2026
 
 - [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — synthesis linking asymmetry literature, map iteration, accessibility, telemetry/replay and current Ruined Season source/design gaps. Treat project-specific recommendations as hypotheses until tested and approved.
+
+## Second-pass Roblox API and Codex context research — 27 December 2026
+
+[[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] is the current focused addendum for MarketplaceService receipt edge cases, DataStore queue/drop limits, MemoryStore/MessagingService durability boundaries, paid-item policy and managed price-level logic, ProximityPrompt/network ownership security, streaming, ScreenGui safe areas, TextChatService, BindToClose concurrency, Studio MCP tool semantics and Codex progressive disclosure. Use it alongside the existing [[Research/Roblox Studio MCP, Persistence, UI and Performance Implementation Addendum]] and [[Research/Codex Misinterpretation Research and Reliability Protocol - Ruined Season Shop]].
