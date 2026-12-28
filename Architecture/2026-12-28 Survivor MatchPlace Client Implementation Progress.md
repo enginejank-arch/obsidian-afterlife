@@ -8,19 +8,19 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `a756ed220f8b109e3d1ca073f133e03fd6c0e141`  
+Current implementation head: `8c44e26ecdfec724143d3eda5e2f75f4c1b02e0e`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
 ### Client state and presentation
 
 - `src/match/client/MatchClientState.lua`: validates the OD-071 snapshot, notification and response envelope baseline; rejects stale or mismatched identity/revision data; deduplicates notification EventIds; ignores duplicate domain snapshots; exposes opaque safe domain snapshots for later owner-approved presentation.
-- `src/match/client/MatchClientController.client.lua`: responsive map/phase and self-only Survivor condition/health/status HUD, exact remote-folder discovery, preferred-input hints and an accessibility-preferences panel.
+- `src/match/client/MatchClientController.client.lua`: responsive map/phase, self-only Survivor condition/health/status and read-only inventory/carry HUD, exact remote-folder discovery, preferred-input hints and an accessibility-preferences panel.
 - `src/match/client/MatchClientSettings.lua`: local-only session settings for text scale, high contrast, captions, reduced motion, low effects and audio preferences. Settings are not persisted across sessions and are not yet connected to all downstream audio/effect/caption systems.
 
 ### Server transport and self-only providers
 
-- `src/server/Services/SurvivorClientSnapshotProviders.lua`: provides service-owned self-only SurvivorState and Combat projections. Survivor state exposes participation state and revisions only; Combat exposes self health/max health, active status IDs/remaining time, participation state and revisions. Both fail closed on phase-revision mismatch.
+- `src/server/Services/SurvivorClientSnapshotProviders.lua`: provides service-owned self-only SurvivorState and Combat projections plus an optional read-only Inventory projection. Survivor state exposes participation state/revisions; Combat exposes self health/max health/status IDs/remaining time; Inventory exposes ItemId/Quantity/carry weight/revision only. Providers omit UserId, UniqueId, metadata, policy and internal effect IDs, and fail closed on phase-revision mismatch.
 - `CombatService:GetParticipantCombatSnapshot(matchId, player)` validates the invoking player and omits internal UserId, PolicyVersion and SourceEffectId.
 - `SurvivorStateService:ApplyMatchPhase` and `CombatService:ApplyMatchPhase` now reconcile monotonic phase revisions idempotently. Survivor participant state revisions advance with phase changes. Combat effects/new revives are gated to Active/Escalation/FinalObjective, and pending revives are cancelled on non-combat phase transitions. Previously committed effects and cancelled revive request IDs remain idempotent across phase changes.
 
@@ -48,7 +48,7 @@ Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
 - Client never creates remotes or writes role, health, damage, inventory, item count, objective progress, resource yield, placement success, escape, winner, reward, profile, lease or transfer state.
 - Client never sends a mutation intent in this increment.
-- Only explicit service-owned self-only SurvivorState/Combat projections are rendered. All other domain payloads remain opaque until their owners provide safe schemas; no guessed objective, resource, crafting, shelter, hazard, role, extraction, result or reward fields are displayed.
+- Only explicit service-owned self-only SurvivorState/Combat and read-only Inventory projections are rendered. All other domain payloads remain opaque until their owners provide safe schemas; no guessed objective, resource, crafting, shelter, hazard, role, extraction, result or reward fields are displayed.
 - The publisher only accepts registered server-side domain providers. Each provider must return a safe projection; notification projection is domain-owner controlled.
 - MatchIntent and MatchStatusRequest are provisioned but currently have no handlers. They must not be treated as implemented request paths.
 - Ping remains gated on PingService composition/readiness/policy. Generic ItemUse remains disabled pending an approved UseItemCoordinator and effect contract.
@@ -77,8 +77,8 @@ These are design requirements/research findings, not proof that the maps or corr
 
 ## Verification status
 
-- PR #62 is open draft and unmerged. GitHub's mergeability metadata has fluctuated between checks; the latest read reports non-mergeable. It remains a stacked draft and is not merged.
-- GitHub compare at the latest inspected head reports 115 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- PR #62 is open draft and unmerged. GitHub currently reports PR #62 non-mergeable; it remains a stacked draft and is not merged. It remains a stacked draft and is not merged.
+- GitHub compare at the latest inspected head reports 130 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed.
