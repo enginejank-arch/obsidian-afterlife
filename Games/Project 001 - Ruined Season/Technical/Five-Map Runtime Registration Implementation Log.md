@@ -734,3 +734,8 @@ All five maps remain prototype-only and `RuntimeReady=false`; Studio execution a
 ## Implementation wave 10 — denser spawn/marker candidate perimeter
 
 The deterministic perimeter search was increased from 24 samples to 72 evenly spaced samples while keeping the same 32×28-stud ellipse, 8×6×8-stud bounds query and 10-stud minimum center separation. This provides more alternate clear slots for the eleven Survivor spawn points and later semantic markers when landmark or route bounding boxes block sections of the perimeter. Candidate density does not guarantee usable player spawns; Studio execution and avatar review are still mandatory.
+
+
+## Implementation wave 11 — one-time per-region candidate cache
+
+The generator now computes the 72 bounds-clear perimeter candidates once per region, caches that list, and performs subsequent 10-stud spacing selection against the growing set of reserved markers. This prevents the same static greybox bounds queries from being repeated for every semantic marker in a region while keeping deterministic selection and fail-closed exhaustion behavior.
