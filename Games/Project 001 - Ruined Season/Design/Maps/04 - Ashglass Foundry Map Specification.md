@@ -97,3 +97,7 @@ Greybox tests must measure attack-lane readability, heavy-attack response window
 
 ## Owning Threat art bible
 [[Art/Threat Bibles/Breaker — Threat and Character Art Bible]] — heavy silhouette, committed attack poses, impact/charge telegraphs, materials, animation, VFX/audio and Roblox production requirements.
+
+## Codex gameplay implementation handoff
+
+The complete map-specific gameplay loops, mechanics, controller counterplay, HUD/accessibility requirements, shared runtime rules and phased Codex execution prompts are maintained in [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]. This handoff supplements this map's region/objective/ability specification; it does not mark the map runtime-ready.
