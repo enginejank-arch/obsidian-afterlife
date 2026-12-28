@@ -79,3 +79,17 @@ A draft source implementation is under review in the derived GitHub repository:
 The increment adds `MapCatalog.lua` for the OD-063 five-map roster and routes RoleService threat-role resolution, MapVoteService map validation/tallies, and MapLoader's map-ID admission through that registry. The catalog explicitly marks every map `RuntimeReady = false`.
 
 This is only the first source foundation increment. It does not create map geometry/assets, three missing design manifests, threat ability systems, the Disaster Controller interface, the versioned manifest compiler, trusted objective interactions, or MatchPlace composition. MapLoader still has its legacy physical ThreatSpawn template requirement and is not yet compatible with the approved environmental-system controller mode. The upstream P0 profile/results/return/composition dependencies remain open. Static source inspection only; no Luau parser, automated tests, Roblox Studio or live runtime verification was performed. Do not mark any map complete or runtime-ready.
+
+
+---
+
+## Roblox experience binding — 28 December 2026
+
+- **Universe ID:** `10796067101` — supplied by the Project Owner from the Creator Dashboard experience URL.
+- **Canonical configuration:** `src/server/Services/MultiplayerConfig.lua` sets `UniverseId = 10796067101`.
+- **Startup guards:** both `src/server/WaitingRoomBootstrap.server.lua` and `src/match/MatchPlaceBootstrap.server.lua` compare `game.GameId` with the configured Universe ID and fail closed on a mismatch.
+- **Lobby Place ID:** unresolved; `LobbyPlaceId = 0` remains an intentional invalid sentinel.
+- **MatchPlace ID:** unresolved; `MatchPlaceId = 0` remains an intentional invalid sentinel.
+- **Evidence boundary:** this value is owner-supplied and recorded; the guards have only been source-reviewed. No Roblox Studio execution or runtime verification is claimed.
+
+Roblox defines `DataModel.GameId` as the ID of the experience the current place belongs to, while `DataModel.PlaceId` identifies the individual place. See https://create.roblox.com/docs/reference/engine/classes/DataModel.
