@@ -923,3 +923,8 @@ A source audit found ResultValidator still contains an explicit rule/comment per
 ### Verification inventory correction — PR #69 latest source
 
 The Agent 1 integration branch now registers **53 test suites** (up from the earlier 50-suite snapshot). The project JSON parses and every registered test path exists, including the new MatchBackend transfer-attempt, OD-069 queue worker/messaging, and GameplayRuntimeFactory suites. This remains registration/static source validation only; none of the suites have been executed in Luau/TestEZ or Roblox Studio.
+
+
+### Queue safety gate
+
+Because the OD-069 worker currently writes dispatch outbox records without a consumer that can create a validated composite transfer, Agent 1 has not started it in WaitingRoomBootstrap. MatchmakingQueueAdmissionService now requires an explicit DispatchConsumerReady callback; WaitingRoomBootstrap supplies false and new Enqueue attempts fail closed with `MatchmakingDispatchConsumerUnavailable` before source party state or durable queue state is changed. Cancellation of existing queued tickets remains available. A registered regression test verifies this behavior.
