@@ -1056,3 +1056,7 @@ This improves greybox visual identity for review. It does not supply production 
 ### Test inventory at current local branch — 2026-12-28
 
 `test.project.json` has 85 registered server Scripts (84 in the selected integration stack plus the new `MultiplayerConfigUniverseIdTest`). The three Rojo projects build and all five map IDs exist in `MapCatalog`, `MapManifestCatalog`, and their YAML manifests with `runtimeReady: false`. The test files were not executed because this checkout has no `.tools/bin/lune` or `.tools/bin/lune-test.luau`; the previous independent 83-suite results are historical and are not a result for this branch. No package installation or network test setup was performed.
+
+### Repeated Studio structural smoke check — 2026-12-28
+
+A repeated Edit-mode check passed for all five saved prototype passes. Each map retained `RuntimeReady=false`; each child `VisualPass_PrototypeOnly` folder retained `PrototypeOnly=true` and `RuntimeReady=false`; every generated BasePart was non-colliding and prototype-marked. Generated BasePart counts were Hollow Forest 38, Forgotten Valley 25, Rookery Fairgrounds 40, Ashglass Foundry 38, and Cinderline Ridge 38. The check verifies structure and prototype fences only, not traversal, runtime loading, gameplay, or production art quality.
