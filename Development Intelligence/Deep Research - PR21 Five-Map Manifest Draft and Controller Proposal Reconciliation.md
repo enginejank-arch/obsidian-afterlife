@@ -256,13 +256,18 @@ A three-way comparison was performed between the vault-canonical five YAML manif
 | Objective | Vault YAML | PR #21 YAML | PR #21 generator + validator | Result |
 |---|---|---|---|---|
 | RF_RESTORE_PUBLIC_LIGHTS | depends on RF_RESTORE_FAIR_POWER | depends on RF_RESTORE_FAIR_POWER | empty dependencies | Generator and validator both drift from both manifests |
-| AF_RESTORE_SAFETY_LIGHTS | depends on AF_LOCATE_CONTROL_STATION | depends on AF_LOCATE_CONTROL_STATION | empty dependencies | Generator and validator both drift from both manifests |
-| All other parsed objectives | same | same | same | No dependency difference found in this comparison |
+| AF_RESTORE_SAFETY_LIGHTS | depends on AF_LOCATE_CONTROL_STATION | empty dependencies | empty dependencies | PR #21 has removed the vault-canonical dependency; generator/validator match PR #21 but the design authority has diverged |
+| All other parsed objectives | same | same | same | No other dependency difference found in this comparison |
 
-These are optional objectives, so the drift does not directly gate extraction; it does alter their unlock/availability semantics. The validator duplicates the generator's empty values and therefore passes its own expectation while failing to prove conformance to either manifest. Preserve the authored dependency even though the objective is optional.
+The current PR #21 has **one internal generator/validator mismatch**: Rookery Public Lights keeps its dependency in YAML but drops it in both hard-coded tables. Ashglass is different: PR #21 YAML, generator and validator all use an empty dependency, while the vault-canonical manifest retains the dependency on AF_LOCATE_CONTROL_STATION. Resolve both against the canonical map dossier/owner intent. Do not describe Ashglass as a PR #21 generator-versus-YAML mismatch in this snapshot.
 
 ### 10.2 RequiredPlayers remains unresolved in PR #21
 
 Every PR #21 manifest expresses `requiredPlayers: TBD_POSITIVE_INTEGER` for objective records, including all required objectives. The approved V1 minimum match is one Survivor against one human controller, and the vault-canonical required objective definitions use RequiredPlayers=1. PR #21 therefore has not yet encoded the approved solo semantic in its own manifest data.
 
 **Required correction:** every required objective must compile with `RequiredPlayers=1` for V1. Optional objectives should also have an explicit approved contributor rule; do not leave a required objective's player threshold as a positive-integer placeholder. Keep RequiredProgress and other unapproved numeric tuning TBD.
+
+
+### 10.3 Latest-source correction
+
+The current source snapshots are PR #21 head `92efc7b42a6d92a02b9b9416400ab1e131758505` and the vault-canonical YAML blobs fetched on 27 December. The Ashglass status above supersedes earlier pass notes that said PR #21 YAML itself retained the AF_LOCATE_CONTROL_STATION prerequisite. The current PR #21 row is empty; the vault canonical row still carries the prerequisite. This is a cross-authority design change that requires an owner decision, not a self-inconsistent PR #21 generated dependency.
