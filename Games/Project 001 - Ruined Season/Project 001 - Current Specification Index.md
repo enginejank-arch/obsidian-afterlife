@@ -121,3 +121,7 @@ These define the full V1 asset scope and Codex preflight/build order; they do no
 
 ## Queue worker branch reconciliation
 - [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]] — corrects the worker status across divergent branches; compares the v5 worker/dispatch prototype with the newer PartyService/schema-v2 queue; verifies GitHub Actions; identifies party eligibility, attempt idempotency, completion-outbox, MatchPlace runtime and storage scaling gates.
+
+
+## Composite matchmaking queue audit
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Composite Queue Service Cross Server Dispatch Role Assignment Partial Arrival and Map Version Gates]] — audit of the newest party-aware composite worker branch; role assignment omission, wrong-source outbox claim, missing per-player retry, reservation retention, uncertain enqueue rollback, lock validation and map version-bundle gates.
