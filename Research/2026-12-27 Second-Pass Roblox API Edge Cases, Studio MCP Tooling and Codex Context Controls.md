@@ -562,3 +562,167 @@ AFTERLIFE implication: map authoring and runtime contracts must define region/st
 - [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices)
 
 **Status:** This is a source-backed design and test clarification. Current live Studio place settings, source changes and runtime behavior still require independent verification.
+
+## 19. Fourth-pass asset permissions, provenance, mesh collision and runtime loading
+
+### 19.1 Roblox Asset Privacy is narrower than its name suggests
+
+Current Creator Hub documentation clarifies that the Asset Privacy opt-in changes the default privacy state only for newly created **Images, Decals and Meshes**. It does not change the defaults for Audio, Video, Models, MeshParts, Animations or Packages. Those asset types have their own permission defaults/workflows.
+
+Therefore Codex must not implement a blanket instruction such as “enable Asset Privacy and all assets will be restricted.” The asset registry must track permission state per concrete Roblox asset and its dependent assets.
+
+Additional important rules:
+- Asset Privacy is not retroactive. Existing images/decals/meshes created before the setting was enabled retain their prior state.
+- Open Use is irreversible; an asset set to Open Use cannot be changed back to Restricted.
+- A game-level grant to use a Restricted asset is permanent and cannot be revoked.
+- An asset uploaded by a creator is available in that creator's own published games regardless of privacy state, but assets owned by another creator/group need the appropriate grants.
+- A creator/team member's collaborator permission and the target experience's permission are separate. If a collaborator can insert a restricted asset but the actual game is not granted permission, the asset may be absent at runtime and output displays a clickable error.
+- Group permission requires the granting party to have Edit experiences permission in the target group. A group grant lets group members with Edit access use that asset in group-owned games.
+- Granting a game is done against the game's UniverseId. Verify the actual owning experience and universe, not only its display name or a PlaceId. If Waiting Room and MatchPlace are places inside the same universe, verify that exact universe grant covers both; if any production place is in another universe, that separate universe needs an explicit grant.
+- Once a game has permission, anyone with Edit access to the game can copy the asset into another place file within that same game. Treat this as access to the whole experience, not a per-place permission.
+
+**AFTERLIFE release safety:** never grant production-universe access to a Restricted asset as an exploratory test. First use an isolated development universe, then inspect the asset permission page and the game permission page. Production grant is a separately approved, effectively irreversible release action. Do not use Open Use simply to avoid configuring the correct experience permissions.
+
+### 19.2 Full dependency permission and provenance closure
+
+A visible MeshPart can depend on several separate assets:
+- mesh geometry;
+- one or more image/texture assets;
+- SurfaceAppearance PBR maps (color/albedo, normal, roughness, metalness);
+- MaterialVariant or other material data;
+- decals/images attached to geometry;
+- animation assets for a rig;
+- audio assets attached to sounds/audio players;
+- package/model dependencies and any nested assets.
+
+A root model being insertable does not prove every child/dependency is loadable. The release manifest must record the full permission closure: each asset ID, type, owner/group, moderation state, privacy/access mode, target experience grant, dependency/parent relationship and runtime load evidence.
+
+For every third-party Creator Store dependency:
+- record original creator/distributor, exact source asset and asset type;
+- inspect the detail page and embedded scripts before insertion;
+- disable any embedded script unless its behavior is explicitly reviewed and approved;
+- verify the asset's current distribution/permission conditions and any Restricted dependencies;
+- do not republish/distribute a composite containing Restricted dependencies that AFTERLIFE did not create, except for the documented Creator Store audio/video exception;
+- do not assume “free to use in a game” also means “rights to redistribute, modify, or include in a paid model.”
+
+Audio imported by AFTERLIFE must have legal-use rights. Creator Hub requires supported audio file formats, one track/stream, less than 20 MB and seven minutes, sample rate <=48 kHz, and supported mono/stereo/surround channel configurations. Studio transcodes audio before storing it as an asset; an invalid header/frame or failed transcode is a distinct import failure. A successful local import is not proof of moderation, runtime permission or correct two-place playback.
+
+Audio privacy is separate from the Asset Privacy toggle. Private audio can be granted to specific experiences; after moderation, the uploader can grant access for the game to use the asset. Never treat an audio ID as usable merely because it appears in the Sound/AudioPlayer object.
+
+### 19.3 Asset identity and URI discipline
+
+Keep distinct:
+- internal stable design key (e.g. MOD-003, RS animation key, AUD-CUE ID);
+- source project filename and source-control path;
+- Roblox asset ID;
+- asset owner (individual/group);
+- asset type;
+- target universe permission;
+- imported/revision ID or version;
+- presentation reference/path;
+- status and evidence.
+
+Never use a model design ID, animation semantic key, audio cue key or source filename as a Roblox asset ID.
+
+Roblox's `rbxgameasset://` references are limited to the current game; they are not portable to an unrelated game/experience. `rbxassetid://` is the standard asset-ID URI for cross-game references where the asset is legitimately available and permission allows. Codex must not silently convert one URI scheme to another or assume an asset can be loaded in another universe.
+
+If Roblox exposes an asset ID through an imported Studio object, preserve the actual ID and permission record. Do not invent numeric IDs, use asset ID zero, or declare a placeholder as uploaded.
+
+### 19.4 MeshPart properties and runtime code traps
+
+- `MeshPart.MeshId` is not script-writable. Codex must not generate code that assigns `meshPart.MeshId = ...`. The API documents `AssetService:CreateMeshPartAsync(meshContent, options)` for creating a MeshPart using a specified mesh content and fidelity options, and `MeshPart:ApplyMesh()` for applying the mesh from another MeshPart.
+- `CreateMeshPartAsync` yields and can throw. Any use requires a pcall/error path, validated content and permissions, correct execution context, a loading state, and a fallback; do not block a match start indefinitely.
+- Mesh import and asset generation are separate from rigging/skinning. A visual character mesh is not a functioning character rig until its rig, bones/skinning, attachment points and animation compatibility are verified.
+- SurfaceAppearance applies PBR textures without changing geometry. MaterialVariant adds custom physical properties as well as material appearance. If both are present, Studio applies SurfaceAppearance's texture-map settings while the MaterialVariant still contributes other physical settings; avoid accidental duplicate/conflicting texture authority.
+- Treat decorative art meshes and collision proxies as separate systems. Decorative surface detail should not produce invisible walls, snag points, false cover, blocked route openings, or hidden interaction geometry.
+
+### 19.5 Collision fidelity is not visual hitbox fidelity
+
+Roblox CollisionFidelity offers:
+- Box: bounding box, useful for small or non-interactive objects.
+- Hull: convex hull for geometry without important deep cavities.
+- Default: approximate collision supporting concavity for semi-detailed interactions.
+- PreciseConvexDecomposition: highest precision, but still not a 1:1 visual representation; it has the highest performance cost and takes longer to compute.
+- Tunable: adjustable precision/cost through CollisionPrecision.
+
+Creator Hub's performance guidance recommends simple collision for small/non-interactive objects, Box/Hull for small-medium props, and custom invisible collision parts for large/complex objects where practical. Even for objects with no gameplay collision, unnecessary collision geometry consumes memory; disable collision/touch/query as appropriate.
+
+AFTERLIFE mesh contract:
+1. Every production model declares its collision role: None, DecorativeProxy, Traversal, Cover, ObjectiveInteraction, ResourceInteraction, ShelterPlacement, HazardBoundary or other approved typed role.
+2. Critical collision/interaction geometry is a separately reviewed proxy, not inferred from the render mesh silhouette.
+3. Validate walkability, doorway width, stairs, vault/cover, route clearances, shelter entrance, objective access, high-ground routes and extraction corridors with the actual player rig and real collision visualization in Studio.
+4. Threat silhouette and reach must remain visually honest. A cosmetic mesh or LOD cannot change server hitboxes, attack reach, cover, collision or role readability.
+5. Do not select PreciseConvexDecomposition as a blanket “fix clipping” setting. Profile it and compare against custom proxy parts.
+6. Toggle Studio Collision Fidelity visualization and capture mismatches for every critical mesh family; test low-end CPU/physics cost and multi-player simulation.
+7. Decorative pieces that do not participate in gameplay must not block movement or trigger gameplay touch/query interactions.
+
+### 19.6 Render fidelity and low-end readability
+
+Roblox MeshPart RenderFidelity options include Automatic, Precise and Performance. Automatic is the default distance-based LOD behavior:
+- below 250 studs: highest detail;
+- 250–500 studs: medium detail;
+- 500 studs and beyond: lowest detail.
+
+Do not set every mesh to Precise. It can retain detail when it is unnecessary. Do not set every mesh to Performance without checking silhouette loss.
+
+For AFTERLIFE:
+- Warden, Bellman and Breaker silhouettes and their critical action telegraphs must remain distinguishable at the actual engagement/camera distances. Check transitions near LOD boundaries.
+- Tempest/Wildfire hazard boundaries and directional cues must not disappear or become misleading at lower detail.
+- map landmarks must remain distinguishable from the planned player callout views.
+- route openings, cover, shelter entries, interaction affordances and extraction markers must not visually collapse into an ambiguous silhouette.
+- Reduce small surface detail and secondary decoration before reducing the shape/value cues needed for gameplay recognition.
+- Verify render LOD, collision proxy, streaming and effects simultaneously, not as isolated settings.
+
+### 19.7 Asset registry additions — mandatory fields
+
+Every concrete production asset entry should include:
+- StableDesignId and RobloxAssetId (separate).
+- AssetType: Mesh, Image, Decal, Texture, Audio, Animation, Model, Package, Video, Font or other exact type.
+- SourceFilePath, source revision/hash, authored tool, author and creation date.
+- OwnerType (individual/group), OwnerId, source creator/distributor and provenance/license evidence.
+- ModerationState and current status.
+- AssetPrivacyMode where applicable; note that the Asset Privacy opt-in applies to new Images/Decals/Meshes, not every asset type.
+- PermissionMode/Status, target UniverseId(s), collaborator/granting group, permission-page evidence and whether a game-level grant is permanently applied.
+- DependencyAssetIds and dependency permission status (for meshes, textures, SurfaceAppearance maps, decals, model/package children, animation rigs and audio).
+- ImportStatus, TranscodeStatus where applicable, current revision/version, actual Roblox asset ID, source URI scheme and runtime location.
+- Rig/skin compatibility, Animator authority, CollisionFidelity, CollisionPrecision, RenderFidelity and collision proxy reference where relevant.
+- Runtime load test place/universe, client/server context, Output result, device profile, screenshots/video and fallback behavior.
+- Rights review, owner approval, integration approval and release approval as separate fields.
+
+A registry row is not ready for integration if any required dependency has unknown rights, unverified owner, missing experience permission, unresolved moderation, wrong type, absent asset ID, failed load or untested fallback.
+
+### 19.8 New asset pipeline tests
+
+- Restricted image/mesh/texture inserted by a permitted collaborator but no game-level permission; runtime fails and Output diagnostic is captured. Then grant only in isolated test universe and re-test.
+- Asset owned by an individual but used in a group-owned experience; verify exact group/game permissions.
+- Asset privacy toggled after an older asset was created; prove the older image/mesh/decal does not automatically become Restricted.
+- Attempt Open Use then attempt to return to Restricted; record the documented irreversible behavior. Never perform this against a valuable production asset for testing.
+- Confirm a production UniverseId grant is permanent and therefore requires owner approval before performing it.
+- Restricted audio/animation/image/mesh asset loads in its correct target universe, and intentionally fails in an ungranted test universe.
+- Mesh has a restricted dependent SurfaceAppearance texture or decal; root mesh permission alone is insufficient; verify all dependency assets.
+- Two-place Afterlife experience uses the same UniverseId: confirm permissions at experience level. Any separate UniverseId must have its own approved grant.
+- A Creator Store model contains scripts; inspect the scripts and disable them unless reviewed and explicitly required.
+- A Creator Store/composite model contains a Restricted dependency not created by AFTERLIFE; fail asset acquisition/release review rather than silently repackaging.
+- Audio import rejects a corrupt header or invalid transcode; asset remains unregistered as usable and fallback is silent/accessibility-safe.
+- Audio passes import/moderation but is not granted to the target experience; playback failure is caught in Output and fallback remains correct.
+- Warden animation/mesh has permission mismatch in one target universe; no fake placeholder asset ID or local-only success is reported.
+- Render LOD crosses the 250/500-stud Automatic boundaries; all five map silhouettes and critical cues remain legible.
+- Collision fidelity display reveals door/cover/route collision mismatch; custom proxy correction is validated by traversal, not only by the viewport preview.
+- Large mesh with PreciseConvexDecomposition causes CPU/physics regression; compare Box/Hull/custom proxy and record the chosen trade-off.
+- Missing mesh, image, animation or sound dependency at runtime produces a stable fallback; no match is stuck waiting for optional art.
+
+## 20. Fourth-pass primary source references
+
+- [Asset Privacy](https://create.roblox.com/docs/projects/assets/privacy)
+- [Creator Store](https://create.roblox.com/docs/production/creator-store)
+- [Audio assets](https://create.roblox.com/docs/audio/assets)
+- [MeshPart / MeshId](https://create.roblox.com/docs/reference/engine/classes/MeshPart)
+- [AssetService:CreateMeshPartAsync](https://create.roblox.com/docs/reference/engine/classes/AssetService/CreateMeshPartAsync)
+- [Meshes, LOD and CollisionFidelity](https://create.roblox.com/docs/parts/meshes)
+- [CollisionFidelity enum](https://create.roblox.com/docs/reference/engine/enums/CollisionFidelity)
+- [RenderFidelity enum](https://create.roblox.com/docs/reference/engine/enums/RenderFidelity)
+- [Collision handling](https://create.roblox.com/docs/workspace/collisions)
+- [Performance optimization](https://create.roblox.com/docs/performance-optimization/improve)
+- [Custom 3D assets](https://create.roblox.com/docs/art/modeling)
+
+**Status:** Research and design clarification only. No Roblox assets were uploaded, no experience permission was granted, no asset ID was changed, and no collision or render property was altered in Studio.
