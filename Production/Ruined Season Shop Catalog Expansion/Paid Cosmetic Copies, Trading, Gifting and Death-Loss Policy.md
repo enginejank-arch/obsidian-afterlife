@@ -19,30 +19,39 @@ Ruined Season's paid cosmetic catalog uses **repeatable Developer Products that 
 
 Roblox defines Developer Products as items or abilities that can be purchased more than once. Every grant remains subject to durable, idempotent server-side receipt processing. See the official [Developer Products documentation](https://create.roblox.com/docs/production/monetization/developer-products) and [player data and purchasing guidance](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing).
 
-## 2. Item-copy lifecycle
+## 2. Item-copy lifecycle and scalable inventory representation
 
-Use an explicit copy lifecycle rather than a Boolean OwnedCosmetics set:
+Treat cosmetic copies as **fungible inventory units grouped by CosmeticId while Available**. Do not store an ever-growing array/object containing one permanent record per un-equipped copy inside a single player profile.
 
-`Available → MatchReserved/Equipped → Returned`  
-`Available → TransferEscrow → Transferred → Available (new owner)`  
-`MatchReserved/Equipped → Consumed (authoritative death)`
+Lifecycle for a unit:
+- Available stack quantity +1 after a unique purchase receipt;
+- Available → Equipped/MatchReserved when one unit is selected for use;
+- Equipped/MatchReserved → Available on survive/escape/unequip;
+- Equipped/MatchReserved → Consumed on authoritative death;
+- Available quantity → TransferEscrow → destination Available quantity for gifts/trades.
 
-A copy may occupy only one state at a time. A consumed copy cannot be restored, traded, gifted or equipped. An escrowed copy cannot be equipped, spent, gifted again or included in another trade.
+A unit can occupy only one lifecycle state at a time. A consumed unit is terminal. An escrowed quantity cannot be equipped, spent, gifted again or included in another trade.
 
-### Inventory identity
+### Inventory representation
 
-Each copy requires:
-- immutable internal `CopyId`;
-- stable `CosmeticId`;
-- source type and source transaction reference (Developer Product receipt, approved earned grant, or audited legacy migration);
-- current lifecycle state;
-- current owner;
-- catalog/grant version at the time of creation;
-- optional active `MatchId` and reservation/death/transfer operation references.
+Persistent profile should use bounded, compact records:
+- `AvailableCounts[CosmeticId] = non-negative integer` for fungible Available copies;
+- bounded equipped/reserved slots, each carrying a current CopyId/ReservationId, CosmeticId, lifecycle state and MatchId/operation reference;
+- bounded in-flight transfer references/operation state; durable TransferRecord remains owned by the transfer coordinator;
+- receipt/grant idempotency references and profile schema/catalog version.
 
-The UI may aggregate identical available copies into a quantity count. Copy IDs and transaction references are server-private. Clients never submit CopyIds as proof of ownership; the server resolves each requested item against the current authoritative inventory.
+A stable CopyId or unit token is materialized when a fungible stack unit is moved into an individually stateful operation such as equip/match reservation or transfer escrow. The identifier must be deterministic/recoverable from the operation identity or durably recorded before any retry. Returning a unit converts that state back into AvailableCounts and closes its reservation token. Transferring stack quantity uses a TransferId + immutable offer fingerprint + CosmeticId + quantity as the durable operation identity; delivery to the recipient increments their stack exactly once. Never let a UI-generated token become ownership authority.
 
-Do not place an unbounded event log in one player profile. Keep the current inventory compact, receipt and transfer idempotency durable, and historical audit data in appropriately partitioned records. Do not silently cap valid purchases or acknowledge a receipt when the copy was not durably granted.
+The UI displays Available quantity by CosmeticId and separate Equipped/MatchReserved/TransferPending quantities/states. Copy IDs, PurchaseIds and raw operation identities remain server-private. Clients submit CosmeticId and bounded quantity intent only; the server resolves the actual available count and reservation/escrow transaction.
+
+### Storage growth and capacity constraints
+
+- The user-facing product policy has no arbitrary per-player purchase count cap or AlreadyOwned restriction. This does **not** mean Roblox storage has infinite physical capacity.
+- Roblox documents a 4 MiB maximum data value per DataStore key, plus per-key read/write throughput limits. The current PlayerDataService profile must not accumulate an unbounded per-copy list, raw purchase log or unbounded operation history. See [Roblox DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices) and [DataStore error codes and limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits).
+- Use compact aggregate stack counts for Available copies. Keep receipt idempotency and long-lived recovery data in bounded deterministic receipt-ledger partitions/shards if/when a profile key approaches its validated growth/throughput budget. Keep data that must change atomically together in the same key where possible.
+- If a receipt marker and inventory increment cannot be made atomic in one bounded record, design an explicit durable intent/apply/confirm saga with stable PurchaseId, idempotent inventory credit and startup recovery before implementation. Never split writes and assume they are atomic across keys.
+- Define warning thresholds, shard/key rollover, migration, monitoring and recovery before production. Do not pick arbitrary caps or shard sizes without measurement and tests.
+- If a storage/capacity fault prevents safe durable credit, leave the receipt unacknowledged and retry/recover the same PurchaseId. Never return PurchaseGranted while the copy quantity is missing.
 
 ## 3. Death-loss rules
 
@@ -162,15 +171,16 @@ Roblox explicitly documents item duplication from trade races where one player l
 ## 7. Receipt and inventory persistence requirements
 
 - Keep one server-side Developer Product receipt processor for each running server process and place configuration.
-- Every unique PurchaseId creates exactly one new inventory copy and one durable receipt tombstone linking ProductId, ProductKey, CosmeticId, catalog/grant versions, canonical payload fingerprint and CopyId.
+- Every unique PurchaseId durably credits exactly one AvailableCounts[CosmeticId] unit and records a receipt tombstone containing ProductId, ProductKey, CosmeticId, catalog/grant versions, canonical payload fingerprint, grant operation identity and applied result.
 - Same PurchaseId replay returns the original committed outcome; it never increments quantity twice.
 - Concurrent callbacks, cross-server retries, player leave, profile-load delay, DataStore throttling and ambiguous writes must remain retryable and idempotent.
-- Never grant on `PromptProductPurchaseFinished` or any client signal. Never acknowledge PurchaseGranted until both the receipt marker and copy grant are durably committed.
-- Buying a CosmeticId that the player already has is valid and grants another copy. The old AlreadyOwned check must be removed for Developer Product SKUs.
-- No inventory cap may silently discard a paid grant. If storage partition, migration or persistence is unavailable, keep the receipt unacknowledged until the durable copy is recorded.
-- Retain receipt tombstones for the approved support/replay horizon; keep receipt idempotency separate from transfer and death-event idempotency.
+- Never grant on PromptProductPurchaseFinished or any client signal. Never acknowledge PurchaseGranted until both the durable receipt marker and one-unit inventory credit are confirmed according to the chosen same-key atomic transaction or tested intent/apply/confirm protocol.
+- Buying a CosmeticId that the player already has is valid and grants another unit. The old AlreadyOwned check must be removed for Developer Product SKUs.
+- No arbitrary per-player purchase cap may discard a valid paid grant. Because DataStore keys have finite size and throughput, use compact stack counts and a proven bounded/sharded receipt ledger strategy; do not store an unbounded purchase/copy log in the main profile.
+- Retain receipt replay markers according to a documented durable recovery policy. Do not prune a receipt marker while Roblox may retry that receipt or while an unresolved grant operation exists. Keep receipt idempotency separate from transfer and death-event idempotency.
+- Test storage growth, 4 MiB key boundary, key throughput, throttling, rollover/sharding, migrations, and recovery after an ambiguous write.
 
-Roblox's player-data purchasing documentation states that ProcessReceipt must verify PurchaseId, reflect the award in player data, record the PurchaseId and persist before returning PurchaseGranted. [Player data and purchasing systems](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing).
+Roblox's player-data purchasing documentation states that ProcessReceipt must verify PurchaseId, reflect the award in player data, record PurchaseId and persist before returning PurchaseGranted. See [player data and purchasing systems](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing), [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices), and [DataStore limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits).
 
 ## 8. Profile schema and source migration
 
