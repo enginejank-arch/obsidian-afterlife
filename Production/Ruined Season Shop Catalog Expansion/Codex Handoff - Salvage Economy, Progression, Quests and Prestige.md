@@ -106,7 +106,7 @@ Generate a deterministic immutable per-participant reward envelope from the fina
 
 ### Phase 4 — daily/weekly quest service
 
-Implement the exact definitions and values in the quest board document:
+Implement the exact definitions and values in the quest board document. For the 250 / 2,500 XP objectives, Match XP means direct XP credited by finalized match reward envelopes before quest-completion bonus XP; XP from quests or milestone grants does not count toward those thresholds.
 - Daily: one valid match; earn 250 Match XP; accumulate 15 eligible live-match minutes. Each gives 100 Salvage +60 XP; all three add 150 Salvage +100 XP.
 - Weekly: any three of four universal challenges — 8 matches, 2,500 Match XP, 120 eligible match minutes, 12 approved contribution events. Each gives 250 Salvage +150 XP; completion adds 600 Salvage +400 XP; finishing the fourth grants its own reward too.
 - Threat specialist: 10 finalized Threat assignments, persistent across weekly periods; optional, never blocks standard weekly completion.
