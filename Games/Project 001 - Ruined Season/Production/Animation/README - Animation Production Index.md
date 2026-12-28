@@ -18,3 +18,7 @@
 Track each selected clip through concept, owner approval, rig/authoring, review, rights/provenance, import, runtime integration, accessibility/performance validation and release. Record stable identity, owning rig/character, animation priority/state, cancellation/interruption behavior, source file, asset ID, owner, dependencies and acceptance evidence.
 
 **Boundary:** Animation is presentation. It does not own movement, combat, interaction, objective progress, escape, damage, rewards or match outcomes.
+
+## Reusable asset ledger
+
+Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] as the row-level record for each actual Roblox asset and every dependent asset. It separates design IDs from RobloxAssetIds, source files from uploads, moderation from game permission, and development verification from production release. It is a template only; no real assets or permissions are asserted by it.
