@@ -37,7 +37,8 @@ function MapLoader.new(dependencies: any)
 	self._serverStorage = dependencies.ServerStorage
 	self._workspace = dependencies.Workspace
 	self._templateFolderName = dependencies.TemplateFolderName or "RuinedSeasonMaps"
-	self._allowGreybox = dependencies.AllowGreybox == true
+	local runService = dependencies.RunService or game:GetService("RunService")
+	self._allowGreybox = dependencies.AllowGreybox == true or runService:IsStudio()
 	self._loaded = {}
 	self._destroyed = false
 	return self
