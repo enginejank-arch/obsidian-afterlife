@@ -222,3 +222,7 @@ The Studio navigation probe uses default PathfindingService agent parameters. Pr
 - `studio/ValidateFiveMapTraversalPaths.lua`
 
 All three are source artifacts only. Their execution evidence remains pending.
+
+## Cross-agent runtime interaction contract
+
+- Exact active clone/server-only interaction resolver semantics and the ShelterPlace schema are documented in [MapInteractionManifestContract.md](MapInteractionManifestContract.md).
