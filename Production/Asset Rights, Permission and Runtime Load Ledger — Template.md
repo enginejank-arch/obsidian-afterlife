@@ -229,3 +229,22 @@ At the current inspected source snapshot:
 - no asset permission grant is authorized by this template.
 
 Refresh the actual GitHub branch, Studio target and Creator Dashboard records before converting this template into live asset rows.
+
+## 8. Mesh export, rig and animation publishing precision
+
+For a general Mesh asset, record:
+- TriangleCount for each individual mesh. Roblox's generic modeling specification caps an individual general mesh at 20,000 triangles. Avatar body/accessory classes have their own separate budgets; identify the asset class before applying a limit. The 20,000 figure is a platform ceiling, not AFTERLIFE's preferred visual/performance target.
+- GeometryValidation: watertight, no exposed holes/backfaces, non-zero thickness/volume, N-gon review, normals, UV/material state and import warnings.
+- RigTransformValidation where skinned: frozen bone/joint transforms, scale 1/1/1, rotation 0/0/0, root joint at 0/0/0, max four bone/joint influences per vertex, and no Root-joint weights.
+- AssetClass must state GameOnlyModel/MeshPart, InGameAccessory, AvatarMarketplaceBody, AvatarMarketplaceAccessory or another verified class. Do not assume all cosmetic outfits use avatar Marketplace rules.
+
+For Animation assets, record separate editor and cloud states:
+- editor_save_state: not_saved | saved_local_KeyframeSequence | failed
+- cloud_publish_state: not_published | pending | published | rejected
+- creator_field: individual_or_group_owner
+- asset_id: null until cloud Publish succeeds and the returned ID is verified
+- If the target is a group-owned game, Animation Editor publication must select the target group as Creator.
+- Local Save stores work as KeyframeSequence under ServerStorage/AnimSaves; it is not the published animation asset used by production source.
+- One FBX mesh/model export can carry only one animation track. Multiple clips require separate exports and individual asset records.
+
+For Packages, record package owner, version, AutoUpdate state, PackageLink, source package ID, child asset dependencies and whether the local copy has been modified (which disables AutoUpdate). Any package update requires a reviewed child diff and affected-map regression tests.
