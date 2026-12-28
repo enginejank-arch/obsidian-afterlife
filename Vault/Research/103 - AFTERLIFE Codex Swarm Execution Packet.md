@@ -163,3 +163,29 @@ Execution ownership evidence: the connected actions in this session expose GitHu
 3. Implement CraftingService as preview-only BeginCraft followed by one atomic InventoryService input/output transaction; timed crafting remains deferred without explicit reservation/recovery semantics.
 4. Begin backward B2 player-journey acceptance in parallel: inventory the current client UI branch, screen contracts, remote schemas, queue recovery, Match HUD and accessibility, then identify the smallest end-to-end screen slice.
 5. Keep F2 MatchPlace composition and B0 terminal outcome/reward/return invariants as top-level release gates. No map becomes RuntimeReady merely because a manifest or graybox exists.
+
+
+## Execution update — F3 ResourceService implementation (2026-12-27)
+
+Draft PR [#58](https://github.com/enginejank-arch/Afterlife/pull/58) adds `src/server/Services/ResourceService.lua` on child branch `codex/afterlife-resource-service-f3`, stacked on PR #57 (MovementValidator) and PR #54 (InventoryService/ObjectiveInteractionAdapter).
+
+The service implements match/map/version-pinned initialization, approved production-manifest gating, live server-owned node resolution, anchored/queryable marker and generation checks, MovementValidator trust, role/tool/phase policy, range/line-of-sight, injected rate limiting, generation-scoped node claims, stable GUID transaction IDs, client request dedupe, atomic inventory grants, bounded same-operation revision retries, Pending/Unavailable reconciliation, and idempotent ResourceCollected event delivery. Fifteen schema tests are authored, not executed.
+
+Cross-branch review found direct manifest incompatibility:
+- PR #21 YAML `resources.nodes[]` records use `nodeId/itemId/regionId`, with yield and respawn still TBD.
+- PR #34 MapManifestCompiler emits `Regions` plus `Resources[]` as `ResourceId/RegionId/ItemIds`, not node instances or concrete output quantities/range policy.
+- Greybox resource markers are `PrototypeOnly` and use TBD metadata.
+- The compiler emits string MapVersion while PR #54 InventoryService expects integer MapVersion.
+
+ResourceService therefore expects an enriched normalized production manifest; the compiler/adapter still needs to reconcile these IDs and versions and may not fill TBD values. All current maps remain non-runtime-ready. See mirrored Research/105.
+
+Execution status: source and tests were committed/fetched back on GitHub, but no Luau parser/type analysis, test-runner execution, Studio, staging multiplayer or live grant verification occurred. No Codex launcher or Roblox Studio MCP action was exposed in this session; direct GitHub work is not live Studio deployment.
+
+### Re-evaluated next workorder
+
+1. Implement CraftingService as preview-only BeginCraft plus one atomic InventoryService input/output commit using stable operation identity; no timed craft or reservation expiry until specified.
+2. Define ItemCatalog/InventoryRules and starting inventory without inventing capacities, weights, stack limits or grants.
+3. Continue B3 movement trust propagation into shelter, combat and escape when those modules exist.
+4. Continue F2 MatchPlace composition and reconcile PR #54 → #57 → #58 with the wider matchmaking/map branch stack.
+5. Continue B0 terminal result/reward/return acceptance and B2 client player-journey acceptance in independent workstreams.
+6. No map gets RuntimeReady until approved manifests, actual map assets and Studio traversal/acceptance are complete.
