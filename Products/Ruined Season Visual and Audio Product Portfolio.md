@@ -205,3 +205,10 @@ The new research workstream generated additional treatments and promoted the str
 **Priority order:** V-04/V-03/A-01 first (immediate player comprehension and counterplay), then V-01/A-02 (map identity), then A-03/A-04 and V-08 (feedback, social memory and polish). This is an editorial risk-based order, not a measured player preference ranking.
 
 **Status:** specification refinement only. No implementation, experiment, Studio validation or production approval is implied. The current design-only restriction remains in force.
+
+
+## Audio, animation and cross-modal technical acceptance — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]].
+
+The audio portfolio must be implemented against a reviewed Audio API graph; the legacy vault AudioController is not accepted as production code. Each product/asset brief must include CueId, EventId source, audio/visual/caption equivalent, mono/mobile behavior, reduced-motion/low-effects mode, localization keys, asset loading tier, and gameplay-information/privacy classification. Animation markers are sync points for presentation and cannot establish the underlying gameplay effect.
