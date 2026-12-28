@@ -121,6 +121,8 @@ The client never sends SalvagePrice, RobuxPrice, balance, quantity or grant payl
 
 ## 8. Match reward input contract
 
+For quest evaluation, Match XP means direct XP credited by finalized match reward envelopes before any quest-completion XP is applied. Quest XP bonuses and milestone XP do not count toward Match XP quest thresholds.
+
 MatchResultsService finalizes the server-authored result and invokes the pure, versioned RewardPolicy. Its immutable per-participant RewardPlan input contains:
 - MatchId, ResultVersion, FinalizedAtUTC and ValidityState.
 - UserId, assigned role, eligible seconds and active-role seconds from the locked participant roster.
