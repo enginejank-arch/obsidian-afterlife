@@ -410,3 +410,22 @@ The current project source branch head is `697c0fadc99aaa58eaadc7aa050e5cb7668d7
 The requeue coordinator and eight deterministic service-double cases are committed and registered, but WaitingRoomBootstrap does not inject the coordinator. RequeueMatch therefore remains fail-closed as RequeueUnavailable until the MatchResultsRepository store provider and deterministic PartyContinuityPolicy are supplied. There is no client requeue control. The durable queue ticket remains owned by the existing queue admission repository; no separate requeue ledger is invented.
 
 Current source branch: 85 registered deterministic service-double cases across ten server test scripts. Thirty newly authored cases in the result/reward/return/requeue/readiness increment remain unexecuted. The 23 previously reported passing tests remain contract/source evidence only, not live Roblox multiplayer evidence.
+
+
+## OD-069 existing-Forming-match source increment — 27 December 2026
+
+**Source branch:** enginejank-arch/Afterlife/codex/rs-od069-existing-forming-fill  
+**Draft PR:** [#56 — fill existing Forming matches for OD-069](https://github.com/enginejank-arch/Afterlife/pull/56), stacked on party-aware queue admission PR #15 and durable queue foundation PR #10. The earlier standalone main-based PR #55 was closed as superseded to avoid duplicating the advanced queue stack.
+
+**Implemented source slice:**
+- MatchmakingPolicy.SelectExistingFormingMatch chooses an existing compatible Forming reservation before the caller constructs a new roster. Candidate groups are considered by queue age; compatible Forming matches are ordered by creation time and stable MatchId.
+- The policy validates map compatibility, whole-party fit, no duplicate users/groups, Forming state, queue generation, fill deadline, and the reserved solo Threat-candidate slot. It rejects client role-choice/preference/ticket/opt-in/opt-out fields.
+- MatchmakingQueueRepository now supports an initial one-player reservation, OpenFormingReservation, atomic AppendReservationGroups, stable QueueGeneration, worker lease re-fencing, lock replay and acknowledgement while Forming, and deadline-aware commit.
+- A full 12-player roster may commit immediately. A valid underfilled 2–11 player roster may commit only after the original 30-second cohort deadline. Party groups remain indivisible; a Survivor-only party cannot consume the final slot when no solo Threat candidate exists.
+- Research/101 cross-references the current Roblox MemoryStore, DataStore, MessagingService, TeleportService, RemoteEvent and Luau contracts with the existing Q_GLOBAL durable ledger and MatchBackend boundaries.
+
+**Verification truth:** 13 MatchmakingPolicy cases and 10 MatchmakingQueueRepository cases are authored and registered. They have not been executed in Roblox Studio. No Luau parser/type analysis, live DataStore, MessagingService, TeleportService, multi-server, published test-universe or human playtest result is claimed.
+
+**Still not implemented end-to-end:** no worker currently invokes the Forming-match selector/repository methods; MessagingService source-JobId lock/unlock RPC and durable polling/restart recovery are missing; the composite MatchId record repository and MatchBackend V2 subset-roster transfer facade are missing; dispatch outbox is not consumed; production client queue controls and MatchPlace runtime composition remain incomplete. All five map catalog entries remain RuntimeReady=false.
+
+This source increment is a partial implementation of OD-069, not approval to enable public matchmaking or a claim that live queueing is operational. See [[Research/101 - OD-069 Existing Forming Match Fill Roblox Cross-Reference]].
