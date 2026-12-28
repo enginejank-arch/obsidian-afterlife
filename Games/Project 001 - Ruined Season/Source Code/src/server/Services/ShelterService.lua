@@ -146,11 +146,13 @@ function ShelterService:CommitPlacement(player: any, reservationId: string)
 		local structure = self._structures[reservation.StructureId]
 		return "AlreadyApplied", if structure then self:_snapshot(structure) else nil, nil
 	end
-	if reservation.State == "PendingReconciliation" or reservation.State == "CompensationRequired" then
+	if reservation.State == "CompensationRequired" then
 		return "Pending", copy(reservation), reservation.Reason or "PlacementOutcomeUncertain"
 	end
 	if reservation.State == "Rejected" then return "Rejected", copy(reservation), reservation.Reason end
-	if reservation.State ~= "Reserved" then return "Conflict", nil, "ReservationNotActive" end
+	if reservation.State ~= "Reserved" and reservation.State ~= "PendingReconciliation" then
+		return "Conflict", nil, "ReservationNotActive"
+	end
 	local definition = self._definitions[reservation.BuildableId]
 	if self._crafting == nil then return "Unavailable", nil, "CraftingServiceUnavailable" end
 	local tokenItemId = definition.BuildableTokenItemId
