@@ -122,3 +122,13 @@ Before any asset build/import/Studio edit, use [[Production/Codex Reliability an
 - Perform one representative item proof before batch production. Confirm actual asset IDs, moderation, rights, all dependencies, permission, runtime load and fallback before scaling to 114 items.
 - Keep save, playtest, publish and sale approval separate. A Studio save is not published, an uploaded cosmetic is not sale-approved, and CommerceEnabled=false remains the source-code guard until the separate commercial gates close.
 - Roblox's Audio Assets and Open Cloud Assets API pages currently publish conflicting audio import quotas. Verify the exact route/account before planning the audio asset batch.
+
+## Studio AI candidate generation and non-atomic publish controls
+
+For model/mesh/emote/animation assets, use [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §9.
+
+Generate one proof in development before batching. The 10,000 triangle value is only a generate_mesh default; procedural model quota is 50 per rolling 24 hours; segmentation is up to eight parts. Generated assets remain candidates and must be checked against actual map/rig contracts, collision, LOD, accessibility and permissions.
+
+Animation generation is standard R15 humanoid only, up to 10 seconds. Verify rig class and manually inspect the result. No R15 generated motion for environmental Threats. Save to Roblox is the asset publication step; do not register a preview as an AnimationId.
+
+AssetService:CreatePlatformContentAsync publishes a copy and does not update the original Studio DataModel. It can leave partial nested assets if the root upload fails; retry can create duplicates. Record operation ID/source hash, reconcile nested IDs and warnings before any retry.
