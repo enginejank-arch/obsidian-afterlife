@@ -54,9 +54,9 @@ function MatchRecordRepository:_withLobbyQueue(lobbyId: string, callback: (strin
 		if PerformanceDiagnostics.Enabled then
 			PerformanceDiagnostics.Increment("MatchRecordRepository.KeyQueueWaiters")
 			PerformanceDiagnostics.Increment("MatchRecordRepository.KeyQueueDepthObserved", queue.WaiterCount)
-			PerformanceDiagnostics.Measure("MatchRecordRepository.KeyQueueWait", function()
-				waiter.Event:Wait()
-			end)
+			local waitStartedAt = os.clock()
+			waiter.Event:Wait()
+			PerformanceDiagnostics.ObserveDuration("MatchRecordRepository.KeyQueueWait", os.clock() - waitStartedAt)
 		else
 			waiter.Event:Wait()
 		end
