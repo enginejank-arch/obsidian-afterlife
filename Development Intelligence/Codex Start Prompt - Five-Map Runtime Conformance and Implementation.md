@@ -248,3 +248,11 @@ Before generating effect definitions or hazard zones, read the asset hierarchy s
 Every EffectDefinitionId must have a versioned EffectAssetContract declaring required HazardZone descendants, class/count/attribute requirements, anchoring, warning assets and cleanup behavior. The current generator outputs RegionVolume only, but runtime effect handlers require concrete target folders/objects such as HazardWarnings, RootSnareTraps, FalseCallSound, ResonanceNodes, BreakableObstacles, ReinforcedBarriers, WindEffects, FloodSurface, PowerLights, StructuralWarnings, FuelNodes, SmokeEffects and EmberEffects. Validate them before match admission, not when a user first activates the ability.
 
 For Cinderline Ridge, add a distinct WildfireRegionSet with FuelLoad, SpreadDelaySeconds and ConnectedRegions on every hazard region. This fire-spread graph is not the same as the normal traversal route graph. Never infer fire spread edges from route adjacency without approved design.
+
+
+## Gameplay consequence and mitigation ownership
+
+Read the gameplay consequence and firebreak sections of [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]].
+
+- Do not equate particle emitters, sound playback or map attributes with a complete gameplay ability. For each Tempest/Wildfire ability, require a server-owned GameplayConsequenceContract specifying actual movement/physics/route/condition/objective impact, warning, counterplay, safe-route bound, expiry and cleanup. Any direct damage, wind force, water flow, smoke visibility effect, structural damage or falling-object collision requires approved rules; do not invent it.
+- Cinderline SpreadService and DisasterControllerService read FirebreakActive but no writer is present in the inspected runtime/map source. Implement an authoritative firebreak placement/activation domain owner that atomically handles resource/kit consumption and region state. Do not set FirebreakActive from ObjectiveInteractionAdapter progress or client requests.
