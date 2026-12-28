@@ -184,3 +184,12 @@ The current audio implementation authority includes verified AudioPlayer/AudioEm
 ## Audio event contract cross-reference
 
 See [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts and Authority Matrix]] for authoritative sound-trigger semantics. Audio is presentation only and consumes safe, server-authoritative, revisioned outcomes. Never treat a client intent, UI click, local countdown, prompt completion or animation marker as proof of gameplay success. Success cues follow committed domain state; stale revisions and duplicate EventIds/OperationIds are ignored. Critical audio retains visual/text equivalents.
+
+
+## Source implementation and readiness cross-reference — 27 December 2026
+
+The five-map design portfolio remains the content authority. Current source status is tracked separately in [[Development Intelligence/Deep Research - Five-Map Source Branch Reconciliation and Runtime Readiness]] and [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
+
+The default Afterlife `main` branch still reflects the older two-map implementation. Feature branches contain five-map registry/controller-mode/runtime work and a separate greybox authoring pipeline, but they are divergent. The runtime branch's MapCatalog keeps all five maps `RuntimeReady=false` with version values `TBD`; do not interpret source registration or generated metadata as runtime readiness.
+
+Keep the map portfolio's design/runtime/verified-playable distinctions intact. Every map must still pass the solo 1v1 objective path, physical traversal, server-authoritative interaction, controller-mode, extraction, streaming, accessibility and device acceptance gates before it can be called playable.
