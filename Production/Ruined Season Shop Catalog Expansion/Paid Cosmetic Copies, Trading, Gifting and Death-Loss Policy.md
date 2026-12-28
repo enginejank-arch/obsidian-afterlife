@@ -1,0 +1,207 @@
+# Ruined Season — Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy
+
+**Document ID:** RS-MON-COPIES-001  
+**Date:** 2026-12-27  
+**Status:** Owner-directed V1 commerce policy; implementation and release gates remain open  
+**Authority:** OD-070 in the [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]]  
+**Related:** [[Architecture/Ruined Season Shop and Monetization Architecture]], [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Experience Design]], [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]], [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]], [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]]
+
+## 1. Owner-directed commercial model
+
+Ruined Season's paid cosmetic catalog uses **repeatable Developer Products that grant transferable item copies**. These products are not permanent ownership entitlements.
+
+- Every successfully processed Developer Product receipt grants exactly **one new copy** of the mapped CosmeticId.
+- A player may buy the same Developer Product repeatedly without an AlreadyOwned restriction or per-player ownership cap.
+- Purchases add to the player's inventory count. They do not overwrite an existing copy and do not directly equip an item.
+- Each copy is fungible for display/stacking but must be individually identifiable when equipped, reserved, transferred, consumed or audited.
+- The actual Creator Hub product type must be verified for every supplied ID. The owner intends all 114 supplied IDs to be Developer Products. Any Pass, unknown listing, wrong-experience ID or listing mismatch is a hard reconciliation stop for that row.
+- The source placeholder price of 1 Robux is not a live approved price. Recommended default prices are recorded in the linked SKU crosswalk. No live Creator Hub price changes are authorized by this policy.
+
+Roblox defines Developer Products as items or abilities that can be purchased more than once. Every grant remains subject to durable, idempotent server-side receipt processing. See the official [Developer Products documentation](https://create.roblox.com/docs/production/monetization/developer-products) and [player data and purchasing guidance](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing).
+
+## 2. Item-copy lifecycle
+
+Use an explicit copy lifecycle rather than a Boolean OwnedCosmetics set:
+
+`Available → MatchReserved/Equipped → Returned`  
+`Available → TransferEscrow → Transferred → Available (new owner)`  
+`MatchReserved/Equipped → Consumed (authoritative death)`
+
+A copy may occupy only one state at a time. A consumed copy cannot be restored, traded, gifted or equipped. An escrowed copy cannot be equipped, spent, gifted again or included in another trade.
+
+### Inventory identity
+
+Each copy requires:
+- immutable internal `CopyId`;
+- stable `CosmeticId`;
+- source type and source transaction reference (Developer Product receipt, approved earned grant, or audited legacy migration);
+- current lifecycle state;
+- current owner;
+- catalog/grant version at the time of creation;
+- optional active `MatchId` and reservation/death/transfer operation references.
+
+The UI may aggregate identical available copies into a quantity count. Copy IDs and transaction references are server-private. Clients never submit CopyIds as proof of ownership; the server resolves each requested item against the current authoritative inventory.
+
+Do not place an unbounded event log in one player profile. Keep the current inventory compact, receipt and transfer idempotency durable, and historical audit data in appropriately partitioned records. Do not silently cap valid purchases or acknowledge a receipt when the copy was not durably granted.
+
+## 3. Death-loss rules
+
+### 3.1 Survivor outfits
+
+- At match admission, reserve at most one selected Survivor outfit copy for that player's match.
+- If the Survivor is authoritatively declared dead/eliminated, consume exactly that reserved copy once.
+- If the Survivor escapes, survives to a non-death match conclusion, or the match concludes without an authoritative death event, return the reserved copy to Available inventory.
+- All other un-equipped copies remain in inventory.
+- If the player has no available copy, use the always-available default Survivor appearance. Never require a purchase to play Survivor or complete core gameplay.
+
+### 3.2 Threat presentations
+
+- At match admission, reserve at most one selected Threat presentation copy for the player's assigned Threat identity.
+- For Warden, Bellman and Breaker, consume exactly the reserved copy only when the authoritative game state declares that Threat Controller/player dead or eliminated.
+- For Tempest and Wildfire, the copy is an environmental presentation package, not a humanoid skin. Associate it with the assigned human Threat Controller and consume it only when an explicit authoritative controller-death/elimination event exists in the match result contract.
+- Do not infer death merely from Survivors escaping, a match ending, a controller disconnecting, a teleport failure or a server shutdown. If the game has no defined death/elimination event for that Threat role, return the reserved copy pending a later owner-approved rule rather than destroying it on an invented condition.
+- Un-equipped duplicates remain in inventory. The always-available default Threat presentation remains usable without purchase.
+
+### 3.3 Emotes and profile banners
+
+- Emote and profile banner copies are not lost on death.
+- Their inventory copies can be stacked, transferred or gifted under the same paid-item transfer rules.
+- Death does not delete a player's emote or profile banner stock.
+
+### 3.4 Match reservation and recovery
+
+- A reserved Survivor/Threat copy is unavailable for trade, gift, re-equip or another match until the original MatchId is finalized.
+- A definitive death event consumes one reserved copy through an idempotent operation keyed by MatchId + UserId + CopyId + authoritative DeathEventId.
+- A survival/escape conclusion releases the reservation back to inventory.
+- Disconnects and uncertain match outcomes preserve the reservation until match-result recovery resolves it. A disconnect is not automatically a death.
+- Match server retries, duplicate death signals, repeated finalization, or server recovery must never consume more than one copy or duplicate-return a copy.
+- If a death event and a terminal match result are committed separately, use a recoverable match-result/death outbox so the item transition can be replayed after a server failure.
+
+Every purchase, transfer, reservation, return and death consumption must have a stable operation identity and idempotent result.
+
+## 4. Friends, gifting and trading
+
+Paid cosmetic copies may be transferred to Roblox friends in the experience, subject to Roblox policy eligibility and the following V1 limits:
+
+- Both sender and recipient must be online in the same server for V1 transfers.
+- Both users must be Roblox friends at the time the gift/trade is confirmed. Verify friendship server-side; never trust a client-supplied friend claim.
+- Both users must have a successfully retrieved PolicyService result with `IsPaidItemTradingAllowed == true`. Check both participants for every new gift/trade confirmation. If either result is false, missing or unavailable because the API failed, reject the transfer without changing either inventory.
+- Only copies in Available inventory can be transferred. Equipped, match-reserved, escrowed, consumed, retired/recovery-only, or otherwise restricted copies cannot be transferred.
+- A gift is a one-way transfer of one or more available copies. The giver purchases the copy into their own inventory first, then sends that copy to the friend. The recipient does not receive Robux and no platform purchase is made on the recipient's behalf.
+- A trade exchanges explicitly selected copies between the two friends. V1 trading is item-for-item only: no Robux, currency, services, wagers, random outcomes, auction house, public listings or external settlement.
+- Both participants see the exact item names, copy quantities and final offer. Any offer change invalidates both prior confirmations. Both must confirm the same immutable offer version before the server begins commit.
+- The transfer UI must state that a transferred Survivor outfit or Threat presentation remains subject to death-loss when equipped by its new owner.
+- Rate-limit new offers, confirmations and cancellations; maintain a support/audit trail; provide clear refusal reasons and safe cancellation before commit.
+- Third-party sales, real-money trades, off-platform deals and cash-convertible rewards are prohibited. Roblox Community Standards apply.
+
+Roblox's PolicyService reference defines `IsPaidItemTradingAllowed`: when true, a player may trade virtual items purchased with in-experience currency or Robux. Its paid-item trading policy says users for whom the flag is not true must not access paid-item trading. [PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService) · [Paid random items and per-user policy](https://create.roblox.com/docs/production/monetization/paid-random-items).
+
+## 5. Regional/Managed Pricing transfer safeguards
+
+If Managed Pricing or regional Developer Product pricing is enabled for any transferable product:
+
+- Use `MarketplaceService:GetUsersPriceLevelsAsync({senderUserId, recipientUserId})` at transfer time. Do not rely on a stale cached value.
+- For gifts, allow only when sender price level is greater than or equal to recipient price level.
+- For trades, allow only when both price levels are equal.
+- If the call fails, returns a missing value, or cannot establish the comparison, fail closed and do not transfer.
+- Recheck this rule at final confirmation, not just when the offer is opened.
+
+Roblox's official regional pricing guidance explicitly recommends the API to regulate Developer Product transfers and gives these gift/trade comparison examples. The price level ranges from 1 to 1000, and Roblox warns against caching values across sessions. [Regional pricing and transfer protection](https://create.roblox.com/docs/production/monetization/regional-pricing).
+
+If Managed Pricing is not enabled, the experience must still enforce the PolicyService paid-item-trading eligibility gate. Do not enable Managed Pricing automatically as part of this implementation.
+
+## 6. Durable transfer transaction design
+
+A two-profile direct write is not an atomic trade. Do not implement trading as “remove item from A, then add to B” without a durable coordinator and recovery protocol.
+
+Codex must design a transaction state machine with:
+1. Stable unique `TransferId` and immutable offer fingerprint/version.
+2. Validate both current profile leases, both players, friendship, paid-trading policy, price levels (when applicable), inventory ownership, item lifecycle and copy availability.
+3. Reserve all outgoing copies into TransferEscrow using idempotent per-profile operations. No copy is usable while escrowed.
+4. Persist a central durable transfer record with both parties, exact CopyIds/CosmeticIds, offer fingerprint, both reservation outcomes and the commit state.
+5. Commit the transfer only after every reservation is durably confirmed.
+6. Deliver incoming copies to each recipient with idempotent destination operations tied to TransferId and CopyId.
+7. Remove/retire source escrow records only after delivery is durably acknowledged, then mark the transfer Completed.
+8. Recover every intermediate state after disconnect, server shutdown, lease loss, throttling or ambiguous DataStore writes. Never refund a reserved copy to the sender after it has been committed to the recipient.
+9. Expire/cancel offers only before commit; cancellation must release every confirmed reservation exactly once.
+10. Persist a sanitized audit trail and provide a support/reconciliation path for TransferId.
+
+The coordinator must be the sole owner of transfer state. PlayerDataService remains the sole profile mutation owner. Use profile lease fencing and per-user serialized mutation queues in a deterministic lock order to avoid deadlocks. MemoryStore may coordinate live presence/short-lived locks but is not the durable transfer ledger.
+
+Roblox explicitly documents item duplication from trade races where one player leaves and their save fails, and recommends validating all data, transaction-like commits, and rollback/error handling. See [Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary).
+
+## 7. Receipt and inventory persistence requirements
+
+- Keep one server-side Developer Product receipt processor for each running server process and place configuration.
+- Every unique PurchaseId creates exactly one new inventory copy and one durable receipt tombstone linking ProductId, ProductKey, CosmeticId, catalog/grant versions, canonical payload fingerprint and CopyId.
+- Same PurchaseId replay returns the original committed outcome; it never increments quantity twice.
+- Concurrent callbacks, cross-server retries, player leave, profile-load delay, DataStore throttling and ambiguous writes must remain retryable and idempotent.
+- Never grant on `PromptProductPurchaseFinished` or any client signal. Never acknowledge PurchaseGranted until both the receipt marker and copy grant are durably committed.
+- Buying a CosmeticId that the player already has is valid and grants another copy. The old AlreadyOwned check must be removed for Developer Product SKUs.
+- No inventory cap may silently discard a paid grant. If storage partition, migration or persistence is unavailable, keep the receipt unacknowledged until the durable copy is recorded.
+- Retain receipt tombstones for the approved support/replay horizon; keep receipt idempotency separate from transfer and death-event idempotency.
+
+Roblox's player-data purchasing documentation states that ProcessReceipt must verify PurchaseId, reflect the award in player data, record the PurchaseId and persist before returning PurchaseGranted. [Player data and purchasing systems](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing).
+
+## 8. Profile schema and source migration
+
+The current inspected Afterlife shop source uses schema-v2 `OwnedCosmetics[CosmeticId] = true` and `EquippedCosmetics[slot] = CosmeticId`. This Boolean permanent-ownership model cannot represent repeatable copies, transfer escrow or death consumption.
+
+Codex must plan and test a schema-v3 migration that:
+- Replaces the Boolean set with a copy-aware inventory model and explicit equipped/reserved CopyIds.
+- Migrates any existing true Boolean entry idempotently to one auditable legacy copy only after inspecting production use and existing entitlement/receipt records. Never invent purchase provenance.
+- Preserves legacy receipts and any verified permanent platform entitlements in an explicit compatibility/recovery map until a separately approved retirement/migration plan exists.
+- Supports staged rollout, old-server drain, rollback and dual-read/controlled migration where necessary.
+- Preserves current lease token, generation fencing, ordered per-user mutation queue, shutdown drain and PurchaseFingerprint guarantees.
+- Does not change the existing DataStore name/key without a separate migration and rollback plan.
+- Keeps the existing player profile as the durable inventory owner; a new trade coordinator may not become a second profile writer.
+
+No schema migration or game source implementation is authorized by writing this policy alone.
+
+## 9. Player-facing disclosure and fairness
+
+Before a purchase, equip, gift or trade confirmation, clearly show:
+- exact item name and quantity/copy count;
+- one purchase grants one copy;
+- repeated purchase is allowed;
+- whether the copy can be traded/gifted and any eligibility restriction;
+- whether the item is a Survivor outfit or Threat presentation subject to loss on death;
+- the precise death-loss rule: **only the equipped/reserved copy is lost; stored duplicates are not**;
+- whether an emote/banner persists through death;
+- current platform-derived price, never a stale hard-coded price.
+
+Keep free baseline Survivor outfits, default Threat presentations and essential lobby/social functionality available. Do not sell stats, match power, access, extra lives, revives or counterplay. No paid randomized rewards, loot boxes, mystery packs or paid chance mechanics. Never use false scarcity, fake discounts or pressure timers.
+
+## 10. Required copy and transfer telemetry
+
+Use bounded, server-authoritative events with no private receipt or profile payload exposure:
+- CosmeticCopyGranted
+- CosmeticCopyEquipped
+- CosmeticCopyReservedForMatch
+- CosmeticCopyReturned
+- CosmeticCopyConsumedOnDeath
+- CosmeticCopyGiftReserved / GiftCommitted / GiftCancelled
+- CosmeticTradeReserved / TradeCommitted / TradeCancelled
+- CosmeticTransferRecoveryPending / Recovered / Conflict
+- PaidItemTradingPolicyDenied
+- PriceLevelTransferDenied
+
+Record stable operation IDs internally. Public analytics must not expose PurchaseId, CopyId, session lease data, transfer fingerprints, other users' inventory or private purchase histories.
+
+## 11. Implementation order and release gates
+
+1. Reconcile all 114 product IDs as intended Developer Products in the correct Creator Hub experience. Stop on any type/name/experience mismatch.
+2. Implement and test schema-v3 inventory migration with copy IDs, quantities, equipped/reserved state and receipt-to-copy mapping.
+3. Implement repeatable one-copy grants through the single ProcessReceipt owner; remove AlreadyOwned purchase blocking.
+4. Implement match loadout reservation, authoritative death consumption, survival return and crash recovery.
+5. Implement paid-item PolicyService checks and friend-only same-server gifts/trades.
+6. If Managed Pricing is active, implement dynamic player-specific price display and GetUsersPriceLevelsAsync transfer comparisons at final confirmation.
+7. Implement durable TransferId escrow/coordinator/recovery, trade confirmation UX, support tooling and audit events.
+8. Complete purchase, duplicate receipt, concurrency, transfer, disconnect, DataStore fault-injection, death/revive, match-finalization, price-level, policy-denial, mobile and cross-server tests.
+9. Obtain owner review of final default prices, Creator Hub mappings, production assets and operational policy before enabling any product.
+
+Keep `CommerceEnabled = false` and all active product maps empty until every release gate passes and the owner explicitly authorizes commerce activation.
+
+## 12. Current implementation boundary
+
+This document records the owner-directed model and Codex requirements. It does not claim that repeatable item copies, trading, gifting, death-loss, schema-v3 migration, Developer Product IDs, live prices or Roblox policy checks are implemented or runtime-verified. The current shop source remains pass/Boolean-ownership oriented and requires a deliberate architectural migration.
