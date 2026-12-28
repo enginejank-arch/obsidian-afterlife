@@ -391,3 +391,12 @@ The separate PR #40 code-side MapManifestCatalog/MapManifestCompiler projection 
 The production path therefore needs one canonical typed manifest source that includes both Interactions and ObjectivePoints, a lossless compiler projection and strict one-to-one ID/region/dependency validation. See [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]] for the branch/runtime evidence.
 
 **Status remains blocked:** no map is RuntimeReady; no PR #21 YAML or game source was modified by this audit; no validator/compiler/Studio test was executed.
+
+
+## 16. Ability/controller experience and prompt security follow-on
+
+See [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]].
+
+The static ability crosswalk now covers all 21 manifest AbilityIds against the runtime branch's seven MonsterEffectCatalog keys, eight DisasterEffectCatalog keys and two Warden intel aliases. It identifies the missing/ambiguous mappings that prevent controller initialization. The mode-aware loader also leaves EnvironmentController player presentation/staging unresolved: MapLoader skips physical Threat placement and ControllerAnchor is validated/stored but not consumed by the inspected controller/client experience.
+
+The ProximityPrompt server Enabled-state gap applies to both ObjectiveInteractionAdapter and EscapeCoordinator. Both callbacks should verify server Enabled state and exact active-map marker identity; both production point types should be anchored or protected by server-owned movement validation.
