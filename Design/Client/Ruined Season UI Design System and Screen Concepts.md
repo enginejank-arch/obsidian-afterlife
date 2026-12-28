@@ -470,3 +470,18 @@ The executable engineering contract for this design is [[Production/Ruined Seaso
 - [[Production/Ruined Season Audio Production/Ruined Season Complete Audio Design Bible and Event Catalog]] defines the AudioDirector, priority buses, lobby/shop/inventory/exchange/HUD events, captions, volume controls, reduced-effects behavior and acceptance matrix.
 - UI success sounds follow authoritative server confirmation. Purchase, gift, trade, reward and match-transfer requests do not play success cues merely because a client submitted them.
 - Critical audio cues always have visual/text equivalents. Mute, mono, low volume and reduced-effects settings preserve gameplay information.
+
+
+## Platform implementation constraints — research cross-reference
+
+The screen/state design above remains the visual and interaction authority. Codex must also apply the current Roblox platform constraints documented in [[Research/Roblox Studio MCP, Persistence, UI and Performance Implementation Addendum]]:
+
+- Important interactive ScreenGuis must respect Roblox/device safe areas; use CoreUISafeInsets unless a specific screen has a documented reason not to.
+- Use responsive layouts and constraints together. UIScale is not a substitute for size limits, aspect-ratio protection, text-size handling or device testing.
+- Honor GuiService.PreferredTextSize and verify that any UITextSizeConstraint does not defeat the player's chosen text size.
+- Preserve keyboard/gamepad focus. Passive trade invitations never steal focus or force a menu open.
+- Capture and inspect actual viewport screenshots across touch, keyboard/mouse and gamepad layouts, including safe-area and text-size variants.
+- Measure frame-time consistency and network behavior on representative devices. Do not approve UI smoothness from a single desktop screenshot or average FPS alone.
+- Use local client-side interpolation for presentation-only UI/effects where server ownership is unnecessary; authoritative game state and transaction results remain server-owned.
+
+These are implementation/verification constraints, not permission to invent final pixel values, breakpoints, color tokens or motion durations. Numerical design tokens remain subject to the UI system's existing approval boundary.
