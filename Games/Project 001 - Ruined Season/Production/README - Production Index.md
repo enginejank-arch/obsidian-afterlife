@@ -50,3 +50,10 @@ Ruined Season's production records remain project-specific. Development Intellig
 - [[Development Intelligence/Creative Production and Code Index]]
 - [[Development Intelligence/Transferability and Lessons Library]]
 - [[Templates/Game Project Folder Blueprint]]
+
+
+## Shop, economy and progression implementation
+
+- [[Production/Ruined Season Shop Catalog Expansion/README - Shop Catalog Expansion]] — consolidated SKU, pricing, copy economy, trade, death-loss and Codex implementation workstream.
+- [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Salvage Economy, Progression, Quests and Prestige]] — implementation order and acceptance gates.
+- [[Production/Ruined Season Shop Catalog Expansion/Progression, Economy and Quest Balance Simulation and Adversarial Review]] — two-pass numerical and adversarial review.
