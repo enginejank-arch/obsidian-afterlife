@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `8ba014c6435c724d7c893180ca7c4b6090ebb516`  
+Current implementation head: `31ad0d06307df06e2b145632a167fb7f27bf5454`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -78,7 +78,7 @@ These are design requirements/research findings, not proof that the maps or corr
 ## Verification status
 
 - PR #62 is open draft and unmerged. GitHub's mergeability flag has fluctuated between true and false; latest inspection reports false while compare still shows 0 commits behind the declared #37 parent. Recheck after stack reconciliation; this is not test or runtime evidence.
-- GitHub compare at the latest inspected head reports 198 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- GitHub compare at the latest inspected head reports 218 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft; GitHub currently reports it mergeable against its declared #37 parent branch.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed. `test.project.json` parses with 31 unique test entries and no duplicate test paths; all Agent 4 test scripts are registered.
@@ -126,7 +126,7 @@ Latest client integrity additions:
 
 Latest validation checkpoint:
 - Current game branch head: `10dd8dd77fcde17bac34022e2551cd5593e3e8d2`; 176 commits ahead, 0 behind, 19 changed files relative to the #37 parent branch.
-- `test.project.json` parses with 31 unique registered test entries; no duplicate paths; all seven Agent 4 test suites are registered.
+- `test.project.json` parses with 31 unique registered test entries; no duplicate paths; all eight Agent 4 test suites are registered.
 - GitHub combined status has no entries and the pull-request workflow query has no runs for this head. No CI pass is claimed.
 - No Luau execution, Rojo build or Roblox Studio test has been run.
 
@@ -163,3 +163,16 @@ Current Agent 1 P0 blockers surfaced in PR #69:
 - Agent 2 still owns final Threat/outcome coordinator integration.
 
 Agent 4 supplied exact #62 transport/provider constructor and phase fan-out APIs in comments on PRs #65 and #69. The #65 publisher branch still uses an incompatible `AfterlifeRemotes` folder and nested EventType payload; it must be reconciled to OD-071 and #62's generic publisher/provisioner before final composition. No shared Agent 1 branch was modified by Agent 4.
+
+
+## Survivor Objective Board implementation
+
+Agent 4 added `SurvivorObjectiveSnapshotProvider` and a read-only Objective Board:
+- Provider is optional in `SurvivorClientSnapshotProviders.new` when ObjectiveService and RoleService are supplied; it is scoped to one MatchId and subscribes to ObjectiveService.ObjectiveChanged.
+- The board exposes only the invoking Survivor's visible Primary, Secondary, Preparation and FinalEscape objectives. Available/InProgress/Completed are visible; Failed remains visible only if previously visible. Locked and Threat objectives are omitted.
+- Projected fields are ObjectiveId, Name, Description, ObjectiveType, State, CurrentProgress, RequiredProgress and RequiredPlayers, plus active/completed/failed aggregates.
+- Dependencies, ContributorUserIds, timestamps, hidden graph state and EscapeUpdated user identities are never projected.
+- Snapshot DomainRevision starts at zero and increments for visible objective events. The provider returns an empty ineligible snapshot to Threat clients at revision zero.
+- Client screen is read-only, scrollable, supports high contrast/text scale/gamepad/touch, and is shown only during Preparation/Active/Escalation/FinalObjective. Objective interaction mutations remain disabled.
+- Test suite `SurvivorObjectiveSnapshotProviderTest` covers hidden graph filtering, role gating, per-match revision isolation, visible failure retention, escape-event privacy, map fencing and cleanup.
+- Agent 3 review is requested on PR #59. Agent 1 must register DomainType `Objectives`, publish it to admitted Survivors after ObjectiveChanged, and destroy the provider on match cleanup.
