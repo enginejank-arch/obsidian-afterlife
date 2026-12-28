@@ -422,3 +422,14 @@ The five YAML manifests and SharedCatalog remain canonical gameplay/content inpu
 The compiler should generate the Luau projection, Studio authoring input, validator expectations and version/hash lock from one normalized typed IR. Prototype and Production compilation must be distinct; production compilation fails on any required TBD, while successful compilation alone never sets RuntimeReady.
 
 A new loader compatibility gap is recorded: MapCatalog readiness requires all nine version fields, but the inspected five-map MapLoader compares only the template MapVersion. The template and catalog must be matched across the complete bundle before the map can be loaded.
+
+
+## Controller-mode enum alignment
+
+Use one internal code enum throughout the generated IR, MapCatalog, MapLoader, DisasterControllerService and template validator:
+- `EmbodiedHunter` for Warden, Bellman and Breaker.
+- `EnvironmentController` for Tempest and Wildfire.
+
+Normalize the design manifest's `environment-controller` string at compile time. Do not retain `EnvironmentalSystem` as a branch-local alias. EmbodiedHunter requires ThreatSpawn and forbids ControllerAnchor; EnvironmentController requires ControllerAnchor and forbids ThreatSpawn. Only the embodied mode may place a physical threat character.
+
+The greybox-authoring MapLoader does not currently implement this rule, whereas the separate runtime-registration branch does. Reconcile the source before using the loader. See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]].
