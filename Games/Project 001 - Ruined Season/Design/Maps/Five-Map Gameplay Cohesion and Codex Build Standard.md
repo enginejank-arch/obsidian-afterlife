@@ -44,7 +44,7 @@ Do not hard-code a global timer into a map blueprint. A 8–12 minute band is an
 ## 4. Spatial and greybox content standard
 
 Every map's greybox must include:
-- Two or more authored Survivor spawn candidates; one safe candidate is selected server-side.
+- Exactly eleven unique authored Survivor spawn markers per map, supporting the approved maximum of eleven Survivors. All eleven are validated even in 1v1; the active roster receives a unique subset.
 - A physical controller start marker for Warden/Bellman/Breaker, or a controller-only context/anchor for Tempest/Wildfire.
 - Named regions with server-owned IDs, unique landmarks and an adjacency/route graph.
 - A main route and a viable alternate route to required late-game objectives and extraction.
@@ -54,7 +54,7 @@ Every map's greybox must include:
 - Server-owned interaction markers and route/hazard state markers.
 - Streaming-safe region boundaries and low-detail distant silhouettes.
 
-**Initial content-density target (not final numeric balance):** aim for 6–8 named gameplay regions per map, 2+ Survivor spawn candidates, at least one main loop, two extraction approaches, one primary resource cache plus one deterministic fallback for each mandatory input, and at least one safe recovery/shelter option. If the greybox shows a reason to change a target, record the evidence and update the content revision instead of forcing the count.
+**Initial content-density target (not final numeric balance):** aim for 6–8 named gameplay regions per map, exactly 11 unique Survivor spawn markers, at least one main loop, two extraction approaches, one primary resource cache plus one deterministic fallback for each mandatory input, and at least one safe recovery/shelter option. If the greybox shows a reason to change a target, record the evidence and update the content revision instead of forcing the count.
 
 ## 5. Item semantics and transaction contract
 
@@ -208,3 +208,30 @@ For each map, Codex and level design must now record:
 - **Repeated evidence:** record route selection, time exposed at mandatory interactions, ability counterplay outcomes, controller pressure opportunities, safe-route availability and extraction success. Do not rebalance from a single anecdotal run.
 
 Do not copy Dead by Daylight or Texas Chain Saw match population, chase timings, map sizes, objective counts or numerical balance. Ruined Season's 1 Survivor + 1 controller minimum is its own design constraint.
+
+
+## 14. Eleven-spawn distribution and 1v1 assignment rule
+
+Research source: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
+
+The standard V1 roster is one human controller and 1–11 Survivors. Each production map has exactly eleven unique Survivor spawn markers. A spawn marker count check is necessary but not sufficient:
+- every marker must have safe ground, collision clearance, character footprint separation, camera/orientation, protected opening and first-action egress;
+- in a full 11-Survivor match, all eleven are assigned once without overlap or spawn congestion;
+- in a 1v1 match, the single Survivor must not always receive marker `01`;
+- the server creates a deterministic/reproducible per-match spawn plan and selects a unique subset without replacement for the admitted Survivor count;
+- selection is derived from server MatchId/MapVersion seed or other server-owned deterministic plan, never from a client-selected marker;
+- record selected marker IDs and spawn-plan revision in match diagnostics so spawn defects can be reproduced;
+- a reconnect follows the approved participant-recovery policy; do not silently reroll the user's spawn.
+
+The existing generator places the eleven prototype markers in the first region using a fixed offset ring. Their exact geometry must be reviewed and may be redesigned before a production template. The current A/B marker names in older design specs conflict with the numbered IDs in PR #21 manifests; use a versioned migration/alias report before runtime compile.
+
+## 15. Physical topology is separate from graph connectivity
+
+Every map must pass all three graphs:
+1. Objective DAG: logical prerequisites, optional isolation and extraction readiness.
+2. Region adjacency graph: abstract authored route edges.
+3. Physical traversal graph: actual walkable collision/navmesh and human-character movement.
+
+A connected abstract route graph does not prove that a door, stair, ramp, ledge, corridor, water crossing or dynamic gate is traversable. Use Studio Navigation Mesh visualization and pathfinding diagnostics as one signal; then walk the routes with actual Survivor/controller rigs, input modes and collision/hazard states. Pathfinding must not become a production gameplay authority or substitute for human traversal QA.
+
+The complete spawn, route, exposure, chokepoint, reprieve, pathfinding and per-map fairness protocol is in [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
