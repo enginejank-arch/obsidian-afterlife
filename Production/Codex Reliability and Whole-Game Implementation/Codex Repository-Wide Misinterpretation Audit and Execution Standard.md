@@ -639,3 +639,10 @@ Detailed platform reference and regression matrix: [[Research/2026-12-27 Roblox 
 - Procedural model quota is 50 per rolling 24 hours. GeneratedFolder and generator source/output remain separated; generated preview is not production asset.
 - Assistant model segmentation supports up to eight parts; imported mesh segmentation remains early preview, topology-dependent, up to five names per run. Do not alter collision/gameplay semantics during segmentation.
 - generate_animation currently outputs standard humanoid R15 up to 10 seconds or converts R6 to R15. It does not directly support Advanced R15/custom/non-humanoid rigs. Tempest/Wildfire stay environmental systems. Inspect actual rig, key poses, deform, loop/interruption and publish separately.
+
+## 25. Asset version target, Studio TTS and generated-avatar safeguards
+
+- AssetService UpdateTarget identifies an asset by ID; a version query in a version-pinned Content URI is ignored. It does not fork from that historical version. Preserve prior pinned URIs and require owner approval for update operations.
+- CreatePlatformContentAsync Audio is Studio-only AudioTextToSpeech, not generic audio-file upload. Keep the authored sound library on its supported import route; TTS is a separate approved use case.
+- generate_avatar produces an R15 avatar candidate. It does not automatically replace AFTERLIFE's approved block-proportioned rig, role silhouette, attachments, collision and animation contracts.
+- Every generated asset needs exact prompt/tool/version/reference input rights/parameters/output hash/manual edits and candidate review, using [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §10.
