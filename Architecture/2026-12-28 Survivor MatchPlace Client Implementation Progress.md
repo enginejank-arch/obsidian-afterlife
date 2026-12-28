@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `3bb42c67de54b06481bc43f95611cde596692fc7`  
+Current implementation head: `bd5e1c64a5b6f2cfd9d8926185f36c649d345417`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -78,7 +78,7 @@ These are design requirements/research findings, not proof that the maps or corr
 ## Verification status
 
 - PR #62 is open draft and unmerged. GitHub's mergeability flag has fluctuated between true and false; latest inspection reports false while compare still shows 0 commits behind the declared #37 parent. Recheck after stack reconciliation; this is not test or runtime evidence.
-- GitHub compare at the latest inspected head reports 234 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- GitHub compare at the latest inspected head reports 237 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft; GitHub currently reports it mergeable against its declared #37 parent branch.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed. `test.project.json` parses with 31 unique test entries and no duplicate test paths; all Agent 4 test scripts are registered.
@@ -200,3 +200,15 @@ Latest checkpoint:
 - #62 compare: 234 commits ahead, 0 behind its declared #37 parent, 21 changed files.
 - Test project parses with 32 unique entries and no duplicate paths; all eight Agent 4 test suites are registered.
 - Combined status has no entries and the pull-request workflow query returns no runs. No CI pass, Luau execution, Rojo build or Roblox Studio run is claimed.
+
+
+Publisher live-update handoff:
+- SurvivorStateService and CombatService expose no generic Changed BindableEvent in the current stack. Agent 1 must publish SurvivorState/Combat from authoritative successful mutation call sites and after phase fan-out.
+- InventoryService exposes InventoryChanged; ObjectiveService exposes ObjectiveChanged. The provider must be constructed before the ObjectiveChanged publisher listener so its per-match DomainRevision advances before PublishDomain.
+- PublishAll is required after full match admission/reconnect once server-derived context exists. Provisioning remotes alone does not deliver initial state.
+- Agent 1 received this wiring contract in comments on PRs #65 and #69 and in Design/MatchClientProtocolIntegration.md.
+
+Latest #62 checkpoint:
+- Head `bd5e1c64a5b6f2cfd9d8926185f36c649d345417`; compare 237 ahead, 0 behind declared #37 parent; 21 changed files.
+- PR mergeability latest reports false (flag has fluctuated).
+- Test project parses with 32 unique entries, no duplicate paths. Combined status has no entries; no pull-request workflow runs found. No CI, Luau, Rojo or Roblox Studio execution is claimed.
