@@ -2,24 +2,26 @@
 
 **Document ID:** RS-MON-CODEX-001  
 **Date:** 2026-12-27  
-**Status:** Ready for repository reconnaissance and implementation planning; live commerce activation prohibited  
+**Status:** Owner-directed repeatable-copy/trade/death-loss policy and implementation handoff; game-source migration and Studio verification pending  
 **Primary input:** [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]  
-**Related:** [[Production/Ruined Season Shop Catalog Expansion/Roblox Monetization Research and Pricing Strategy]], [[Architecture/Ruined Season Shop and Monetization Architecture]], [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]]
+**Required policy:** [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]]  
+**Trade UX:** [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]]  
+**AI/Studio protocol:** [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]]  
+**Related:** [[Production/Ruined Season Shop Catalog Expansion/Roblox Monetization Research and Pricing Strategy]], [[Architecture/Ruined Season Shop and Monetization Architecture]], [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]], [[Design/Client/Ruined Season UI Design System and Screen Concepts]]
 
 ## Objective
 
-Prepare the actual Afterlife Roblox game repository to support 114 owner-supplied cosmetic SKU placeholder IDs with a deterministic, server-authoritative, auditable catalog and correct dynamic price display. The crosswalk contains 105 existing selected concepts (100 originally mapped SKUs plus five newly mapped retained banners) and nine additional creative concept proposals that have not been owner-selected. Use all mappings as provisional until Creator Hub listing identity and product type are verified. The task is to reconcile and implement safe draft data and code contracts—not to activate commerce or alter Creator Hub prices.
+Prepare the actual Afterlife Roblox game repository to support 114 owner-supplied **repeatable Developer Product IDs** as copy-based cosmetics. Implement one-copy-per-receipt grants, unlimited repeat purchases, copy-aware inventory, match reservation, death-loss, friend gifts/trades, passive invitations, mutual five-second server countdown, clean Shop/Exchange UI and complete HUD/device QA. The crosswalk maps 105 existing selected concepts (100 original mappings plus five retained banners) and nine further concepts that remain Proposed/Unselected. The owner's intended type for all 114 IDs is Developer Product; Creator Hub listing name, actual type and experience ownership still require verification. Do not activate commerce, alter live Creator Hub prices or publish without the separate release approval.
 
 ## Non-negotiable source of truth
 
 - Vault repo: `enginejank-arch/obsidian-afterlife`, branch `production/ruined-season-shop-catalog-expansion`.
 - Game repo: `enginejank-arch/Afterlife`. Inspect the current branch and all open shop PRs before editing. Do not assume `main` is the newest shop implementation.
 - SKU crosswalk: [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]].
-- All 114 source placeholder prices are 1. Proposed default prices for 114 rows are in the crosswalk; the proposed catalog-price sum is 12,936 Robux (not a revenue forecast). Preserve every supplied Product ID exactly.
-- Original keys 15–115 are mapped as before; extension keys 0–9 and 11–14 are assigned provisionally. Keys 10 and 104 are absent. Key 69 was supplied as `##`; key 1 carried the literal source-name alias `name`.
-- The five previously unassigned retained banner concepts now have proposed IDs. Nine further concepts (two Survivor, five Threat, two emotes) are draft extensions, not part of the owner-selected 105-candidate pool and not production/sale approved.
-- The crosswalk's original category mapping and the new creative assignments are provisional and must be verified against Creator Hub and the owner's original source list.
-- 5 banner concepts RS-BANNER-021–025 have no Product IDs and must remain unassigned.
+- All 114 original source placeholder price fields were `1`. The revised proposed default-price sum is **7,086 Robux** across one copy of each mapped SKU; this is a catalogue sum, not a sales forecast. Preserve all Product IDs exactly.
+- Original keys 15–103 and 105–115 remain unchanged. The 14 added keys are 0–9 and 11–14. Keys 10 and 104 are absent; key 69 was supplied as `##`; key 1 carried literal source-name text `name`.
+- Keys 0–4 now provisionally map to retained banners RS-BANNER-021–025. The nine other extension entries (two Survivor, five Threat, two emotes) remain Proposed/Unselected and outside the owner-selected 105-candidate pool.
+- Owner direction is that all 114 supplied IDs are repeatable Developer Products, but every ID must still be verified in the correct Creator Hub experience. A mismatch is a hard stop for that row.
 
 ## Phase 0 — repository and platform reconnaissance
 
@@ -27,14 +29,14 @@ Before changing code:
 1. Inspect active branch, default branch, current working tree, open PRs, latest commits, CI and Rojo project mappings.
 2. Inspect every shop-related module: `MonetizationCatalog`, `MonetizationService`, `ShopService`, `CosmeticCatalog`, `PlayerDataService`, profile schema/session service, shop remotes/controllers, receipt processor and startup wiring.
 3. Reconcile latest source against the vault architecture and prior shop handoff. Record whether the implementation uses Passes or Developer Products.
-4. Verify each of the 114 supplied IDs in the correct Creator Hub experience. Record exact listing name, product type, enabled/sale state and current platform price. Do not assume the numeric IDs are all the same product type.
-5. Stop any row whose Creator Hub listing name/type/experience conflicts with the proposed crosswalk. Do not silently remap it.
+4. Verify each of the 114 supplied IDs in the correct Creator Hub experience. Owner intent is Developer Product for every row. Record exact Creator Hub listing name, actual product type, experience ownership, enabled/sale state, Managed Pricing status and current player price behavior.
+5. If any ID is a Pass, missing, belongs to another experience, has an unexpected listing name or cannot be verified, stop that row and report the mismatch. Do not convert product types, reassign IDs or silently remap names.
 
 Deliver a reconciliation report before data activation.
 
 ## Phase 1 — typed SKU manifest
 
-Create a draft-only manifest for 114 supplied Product IDs. Keep the nine new concept extensions explicitly Proposed/Unselected; they may be represented in a planning manifest, but must not be emitted into the active catalog or receive grants until the owner selects them and assets are accepted. The five added banner IDs map to existing retained candidates RS-BANNER-021–025, not new concepts.
+Create a draft-only manifest for 114 supplied Product IDs. Confirmed rows use DeveloperProduct as the intended product type. Keep the nine new concept extensions explicitly Proposed/Unselected; they may exist in the planning manifest but must not be emitted into the active catalog or receive grants until owner selection and production acceptance. The five added banner IDs map to retained candidates RS-BANNER-021–025.
 
 Create a draft-only manifest with fields equivalent to:
 - immutable internal `SkuKey`
@@ -42,7 +44,7 @@ Create a draft-only manifest with fields equivalent to:
 - candidate ID and category
 - display name
 - Roblox `ProductId` (preserved exact integer)
-- verified product type: `GamePass` or `DeveloperProduct`
+- verified product type: `DeveloperProduct` (owner intent; Creator Hub evidence required)
 - proposed default Robux price (metadata only; never use as runtime display price)
 - exact versioned grant definition
 - catalog version and grant-definition version
@@ -53,15 +55,51 @@ Create a draft-only manifest with fields equivalent to:
 
 Do not merge the internal CosmeticId with the Roblox ProductId. Do not use a ProductId as the catalog's primary identity.
 
-## Phase 2 — entitlement and receipt model
+## Phase 2 — repeatable copy grants and receipt integrity
 
-- Permanent one-time cosmetic ownership should use the existing verified Pass path where the supplied ID is confirmed to be a Game Pass.
-- A verified Developer Product requires the existing single ProcessReceipt owner and deterministic versioned grant. Do not turn a repeatable product into an unbounded permanent entitlement by assumption.
-- Reuse the existing durable PurchaseId idempotency, payload fingerprint, profile lease and ordered-write mechanisms where present.
-- Never grant from a client purchase-finished event.
-- Treat unknown IDs, mismatched ProductIds, wrong product types, duplicate mappings and conflicting grant fingerprints as hard errors requiring reconciliation.
-- Retain historical receipt tombstones and recovery mappings if an item is retired.
-- Do not add premium currency, loot boxes, randomized paid rewards, paid gameplay effects, subscriptions or trading.
+- All confirmed SKUs are repeatable Developer Products. Each unique PurchaseId grants exactly one new CopyId linked to a stable CosmeticId and immutable grant-definition/catalog version.
+- The same CosmeticId can be purchased repeatedly without an AlreadyOwned restriction or player-level ownership cap. Remove the current Pass-era AlreadyOwned purchase blocker.
+- Duplicate PurchaseId replay returns the prior committed outcome and never increments quantity twice. A genuinely new PurchaseId for the same ProductId creates another copy.
+- Keep one ProcessReceipt owner per running server process. Reuse PurchaseFingerprint, durable receipt tombstones, profile lease-token fencing, ordered per-user mutation queues, shutdown drain and existing recovery protections.
+- Do not grant from PromptProductPurchaseFinished or any other client event. Do not acknowledge PurchaseGranted until both the receipt tombstone and copy grant are durably committed.
+- Keep old ProductId/ProductKey/catalog/grant fingerprints available for receipt recovery when products are retired. Unknown IDs, mismatched experience/product type, duplicate IDs or changed payload fingerprints remain hard errors.
+- Do not add premium currency, paid random rewards, loot boxes, paid gameplay effects, subscriptions or paid power.
+
+## Phase 2A — copy-aware profile schema and inventory
+
+- Replace Boolean `OwnedCosmetics[CosmeticId] = true` with a copy-aware model. Each copy has CopyId, CosmeticId, current owner, source transaction/grant, creation catalog/grant version and lifecycle state.
+- Required copy states: Available, Equipped or MatchReserved, TransferEscrow, Consumed, and explicit RecoveryPending where the coordinator cannot yet prove the outcome. A CopyId may have exactly one owner/state at a time.
+- UI may aggregate identical Available copies as a quantity. Equipped/reserved/escrowed/consumed copies remain individually addressable and auditable by the server.
+- Equip by CopyId, not merely by CosmeticId. A specific copy cannot be simultaneously equipped, reserved for a match, escrowed for transfer, consumed or otherwise made available.
+- Plan schema-v2 to schema-v3 migration, legacy ownership interpretation, old-server drain, staged rollout, compatibility reads and rollback. Never invent purchase provenance for old Boolean ownership. Do not discard an existing legacy cosmetic merely because its receipt provenance is unknown.
+- Preserve the existing DataStore name/key, lease tokens, profile-generation fencing, ordered mutation queue, receipt fingerprints and shutdown semantics unless a separately tested migration justifies a different storage strategy.
+- The migration must be rehearsed against copied test profiles and include malformed/partial legacy profiles, duplicate receipt references, unknown CosmeticIds and rollback validation. No live profile rewrite until the migration is independently reviewed.
+
+## Phase 2B — match reservation and death-loss
+
+- At match loadout lock/admission, reserve at most one selected Survivor outfit CopyId and one selected Threat presentation CopyId against MatchId and the player's authoritative role.
+- Only the exact reserved Survivor outfit copy is consumed when the authoritative match result declares that Survivor dead/eliminated. A survive/escape/non-death terminal outcome returns the reserved copy to Available inventory.
+- Only the exact reserved Threat presentation copy is consumed when the authoritative result declares the assigned Threat Controller/player dead or eliminated. Do not infer death from a Survivor escape, round end, disconnect, teleport failure, shutdown or missing result.
+- Tempest and Wildfire are environmental presentation packages, not humanoid skins. Do not invent an environmental-controller death event. If the authoritative result model does not expose a corresponding Threat Controller elimination, return the reserved copy pending a separately defined rule.
+- Un-equipped duplicate copies stay in inventory after a death. Never delete the player's whole stack.
+- Emotes and profile banners are never consumed on death; their copies remain transferable and usable.
+- Consumption and return are idempotent, keyed by MatchId + UserId + CopyId + authoritative DeathEventId or terminal-result operation. Duplicate callbacks, retries and recovery must not double-consume or double-return a copy.
+- Disconnect and uncertain match outcomes preserve the reservation until the match-result recovery path resolves it. Disconnect is not death.
+
+## Phase 2C — friend gifts and item-for-item trades
+
+Follow [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]] and [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]] exactly.
+
+- V1 permits gifts/trades only between Roblox friends who are online in the same Ruined Season Waiting Room server. No cross-server trade, public listing, auction, currency settlement, Robux settlement or off-platform value exchange.
+- Gifts are one-way copy transfers. Trades are item-for-item only. Every outgoing copy must be Available and not Equipped, MatchReserved, escrowed, consumed or otherwise restricted.
+- On the server, call PolicyService:GetPolicyInfoForPlayerAsync for both participants and require `IsPaidItemTradingAllowed == true`. Use pcall and fail closed if either result is false, absent or unavailable.
+- If Managed Pricing is enabled, retrieve fresh price levels for both users at final confirmation via GetUsersPriceLevelsAsync. Gift: sender level >= recipient. Trade: equal levels. Error/missing result fails closed; do not rely on stale cached levels.
+- Use a durable TransferId coordinator with immutable offer fingerprint/revision, per-copy escrow, two-party confirmation, final server validation, idempotent delivery and crash recovery. Two uncoordinated sequential profile writes are not an acceptable trade implementation.
+- Trade invitations never force the recipient's menu open. A non-blocking toast has Accept / Decline / Later. Later/dismiss leaves the request pending in Exchange → Pending.
+- Accepting the invite is not agreeing to the items. It opens a deliberate trade session.
+- Offer edits increment OfferRevision and OfferFingerprint and clear both readiness confirmations. Countdown is permitted only after both players confirm the exact same revision/fingerprint.
+- Then server owns a five-second countdown. Either player can cancel. Any offer edit, disconnect, friendship change, profile lease loss, policy/price-level failure, or copy invalidation cancels/resets the countdown.
+- At zero, final server validation occurs before the durable transfer commit. Timer expiry alone never means Accepted/Completed. Show success only after the TransferRecord is durably Completed. Unknown outcome shows RecoveryPending and reconciles the same TransferId.
 
 ## Phase 3 — dynamic price presentation
 
