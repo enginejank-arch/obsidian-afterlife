@@ -167,3 +167,50 @@ The canonical Obsidian map portfolio and individual map specifications confirm t
 - Re-fetched the changed MapCatalog, MapLoader, DisasterControllerService, MonsterControllerService and authoring contract from the feature branch.
 - Static source assertions confirmed both controller modes, disaster ThreatSpawn exclusion, controller-anchor requirement, conditional monster spawning and matching controller-service validation.
 - No Luau compiler/type checker, automated Luau tests, Roblox Studio execution, publish or deployment was run.
+
+
+## Implementation wave 4 — controller catalog remotes and MatchPlace client controls
+
+**Date:** 2026-12-27  
+**Source branch:** `implementation/five-map-runtime-registration`  
+**Status:** Server/client source and Rojo mapping committed; static checks only. Not device- or Studio-verified.
+
+### Implemented
+
+- Added a role-authorized catalog query RemoteFunction to each controller service:
+  - `AfterlifeMonsterCatalogRequest`
+  - `AfterlifeDisasterCatalogRequest`
+- Catalog responses are derived from the server-initialized match context and contain only the current map/version, controller mode, ability IDs, allowed region IDs, allowed phases and authored timing values. They do not expose Instances or accept client-authored ability definitions.
+- Added `src/match/client/ThreatController.client.lua`, a role-gated control surface that:
+  - appears only for the assigned Threat player;
+  - selects the correct monster/disaster catalog from the server-authored `AfterlifeControllerMode`;
+  - displays server-published abilities and each ability's allowed regions;
+  - sends only AbilityId, an allowed-region selection and an opaque request nonce;
+  - displays the server's Accepted/Rejected response;
+  - uses Activated buttons and selectable controls for mouse/touch/gamepad navigation.
+- RoleService now publishes `AfterlifeControllerMode` and includes the mode in role assignment snapshots. MatchService includes it in match snapshots.
+- Updated `match.project.json` to map the MatchPlace controller client into StarterPlayerScripts.
+
+### Security boundary
+
+The client does not choose cooldowns, warning duration, active duration, target Instances, effect IDs, damage, progress or outcomes. The existing server controller services remain responsible for role, map, phase, allowed-region, cooldown, idempotency and effect validation.
+
+### Remaining blockers
+
+- Client UI is a functional first control surface, not a final HUD or accessibility/device acceptance pass.
+- No Studio execution or touch/gamepad/keyboard device test has been performed.
+- No five authored map templates exist yet, so the server catalogs cannot initialize in a real map until map-authored ability definitions and hazard regions are present.
+- Controller presentation/staging policy, CombatService/SurvivorStateService, damage/elimination, shelter damage, approved RewardPolicy/DisconnectPolicy and PlaceIds remain outstanding.
+- No Luau syntax/type validation, automated Luau test execution, publish or deployment occurred.
+
+### Verification
+
+Static GitHub source assertions passed for:
+- valid `match.project.json` JSON and MatchPlace client mapping;
+- both catalog RemoteFunctions and role-authorized catalog access;
+- role/mode-gated client presentation and Activated control input;
+- intent-only client requests;
+- server result listener cleanup when the UI is replaced or removed;
+- RoleService and MatchService controller-mode propagation.
+
+These checks establish source presence and selected structural invariants only. They do not prove Luau compilation or runtime behavior.
