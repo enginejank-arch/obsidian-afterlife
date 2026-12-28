@@ -654,3 +654,8 @@ This increment adds a source-server queue-admission boundary on top of the exist
 **Not completed by this increment:** global queue worker selection/dispatch, cross-lobby match reservation and transfer, production client queue controls, full MatchPlace runtime composition, durable result/reward/return integration, and party-aware requeue. The current MapCatalog readiness gate remains fail-closed; this increment does not mark any map runtime-ready.
 
 **Source synchronization note:** this is a committed project-repository branch and draft PR, not a merge to `main`. The tracked Obsidian Source Code snapshot has not yet been promoted to this branch's source state; the source/authority discrepancy remains recorded separately. Keep committed, merged, runtime-verified and released states distinct.
+
+
+### Queue invalidation and enqueue-race follow-up — 28 December 2026
+
+The same draft PR #15 now advances to project-repository commit `32033b0b318d4dc09e9501929f74ed13479e33fa`. PartyService publishes explicit party/solo group identity and queue status on invalidation events. MatchmakingQueueAdmissionService tracks admitted tickets, removes durable queue records after unreserved local invalidation, preserves reserved groups for reservation-unlock recovery, and fences the race where invalidation occurs while a durable enqueue is yielding. The admission test suite now contains eleven authored/registered deterministic cases, including invalidation cleanup and the enqueue/invalidation race. These tests remain unexecuted; the 23 earlier passing deterministic tests remain contract/source checks only, not live Roblox evidence.
