@@ -89,3 +89,8 @@ Front/side/rear/three-quarter views; face/mask studies; prop close-ups; grayscal
 ## Audio event implementation dependency
 
 Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for Bellman sound/misdirection events. The current feature-branch MonsterEffectCatalog plays legacy Sound instances directly for FalseCall and ResonancePulse; these paths require a central AudioDirector registry/permission/caption/concurrency migration or documented adapter. The source effect IDs are not yet mapped to the RF_* design abilities. Preserve a verifiable real-versus-lure distinction; never counterfeit trusted objective or system feedback.
+
+
+## Threat runtime profile and audio integration audit
+
+Before implementation, follow [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]]. PR #40's Tolling Bell/Mirror Lure/Ride Reversal/Showtime definitions remain DesignOnly, with AudioProfileIds TBD and no delivered AbilityRuntime or client event bridge. Preserve fair lure disclosure and participant privacy; do not wire the older direct Sound playback prototypes as a parallel source of truth.
