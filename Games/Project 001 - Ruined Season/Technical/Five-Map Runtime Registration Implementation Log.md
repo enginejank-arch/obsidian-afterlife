@@ -1108,3 +1108,23 @@ Cross-agent handoffs were posted to PR #69 (Agent 1) and PR #66 (Agent 2). The a
 MapLoader and MapInteractionManifestResolver now independently compare any approved shelter PlacementBounds.CFrame/Size against the actual active-clone ShelterZones BasePart CFrame/Size and compare the marker StructureLimit attribute against the compiled StructureLimit. An unexpected physical StructureLimit when the manifest has none is rejected. This prevents a version-pinned manifest from authorizing a different physical placement region or limit.
 
 The current five map prototypes have no approved PlacementBounds or StructureLimit, so this path remains a future Production gate. Resolver tests now cover mismatched physical bounds and structure limits. Test source has 19 resolver cases; execution remains pending.
+
+
+## Implementation wave 29 — five-map Obsidian manifest reconciliation
+
+**Date:** 2026-12-28
+
+Re-fetched all five Obsidian map manifests and specifications and reconciled them against the current Afterlife MapManifestCatalog and repository YAML without discarding existing objective, route, fallback or resource-group design detail.
+
+Verified all five:
+- Each map specification now records its correct MapId (the prior appended evidence line incorrectly used CinderlineRidge for all five; corrected).
+- Exactly eleven current Survivor spawn IDs.
+- Exact ResourceNodeIds (7/8/7/7/8); per-node item/region data is present, but ResourceGroupId remains `TBD_OWNER_CROSSWALK`.
+- Exact ShelterZone IDs, RegionIds and CandidateAllowedBuildables (2/3/2/2/2).
+- Exact Hazard IDs, RegionIds and HazardTypes (2/3/2/2/3).
+- Six objective interaction IDs and six objective point IDs per map.
+- Exact Threat ability identities and region lists.
+
+The vault compatibility section now accurately distinguishes implementation from consumption: MapLoader recognizes canonical MapIds and enforces MapVersion/version bundles; ObjectiveInteractionAdapter supports trusted objective interaction; EscapeCoordinator handles individual escapes; MapManifestCompiler exists for the Lua catalog; the authored YAML itself is not directly consumed (`yamlManifestConsumedByCompiler=false`).
+
+All five map manifests remain MapVersion=TBD and RuntimeReady=false. This was a source/document parity correction only; no production values, resource-group mappings, quantities/yields, shelter approvals, hazard tuning or Studio verification were invented.
