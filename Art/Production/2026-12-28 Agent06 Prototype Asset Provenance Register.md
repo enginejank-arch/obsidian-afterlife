@@ -86,3 +86,16 @@ Still required before production promotion:
 7. Optimized production mesh/material/LOD creation, approved budgets, upload/import records and runtime integration.
 
 No asset may advance from PrototypeOnly based on source creation or static checks alone.
+
+## 5. Source blob provenance
+
+The following Git blob SHAs were fetched from both repositories and confirmed identical at the time of this audit:
+
+| File | Git blob SHA |
+|---|---|
+| BuildFiveMapLandmarkPrototype.lua | 1801e390102036f2ef085614476acf40ce4ab1e3 |
+| BuildFiveThreatPresentationPrototype.lua | 7ad4434d14687d45fac7dc9e97283ed826845b00 |
+| ValidateFiveMapVisualPass.lua | 1ba1b3c1d5980e5619468a59af987d95a685331b |
+| Agent06VisualPassValidationContract.md | 60216404bbddc25b1fdbf22e77f9276ac1eedcd1 |
+
+Vault branch: agent06/visual-asset-reconciliation-2026-12-28. Derived Afterlife branch: agent06/five-map-visual-safety-current-2026-12-28. These hashes identify source versions; they do not establish execution or production approval.
