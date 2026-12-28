@@ -217,3 +217,8 @@ Checked 27 December 2026:
 - [ ] Runtime/production evidence collected and owner acceptance recorded.
 
 This is research and proposed contract work only. No game source code, remote instances, tests or Studio runtime were changed or executed.
+
+
+## Companion API contract
+
+The machine-oriented implementation contract is [[../API Contracts/Match Event and Presentation Delivery - API Contract]]. It defines the proposed DomainEvent, MatchNotification and MatchSnapshot schemas, identity separation, commit/outbox behavior, producer/audience matrix, transport rules and acceptance tests. This research report records platform evidence and current source gaps; the API contract is the proposed interface Codex must implement only after approval.
