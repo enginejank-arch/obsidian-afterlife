@@ -56,6 +56,9 @@ local ok, startupError = pcall(function()
 	if not validConfig then
 		error("RUINED_SEASON configuration blocks startup: " .. tostring(configReason))
 	end
+	if game.GameId ~= Config.UniverseId then
+		error("RUINED_SEASON lobby is running in the wrong experience UniverseId")
+	end
 	if game.PlaceId ~= Config.LobbyPlaceId then
 		error("WaitingRoomBootstrap is running in the wrong PlaceId")
 	end
