@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `fb69b20501a8495329847f74bd759dbed09b07cc`  
+Current implementation head: `a756ed220f8b109e3d1ca073f133e03fd6c0e141`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -22,7 +22,7 @@ Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
 - `src/server/Services/SurvivorClientSnapshotProviders.lua`: provides service-owned self-only SurvivorState and Combat projections. Survivor state exposes participation state and revisions only; Combat exposes self health/max health, active status IDs/remaining time, participation state and revisions. Both fail closed on phase-revision mismatch.
 - `CombatService:GetParticipantCombatSnapshot(matchId, player)` validates the invoking player and omits internal UserId, PolicyVersion and SourceEffectId.
-- `SurvivorStateService:ApplyMatchPhase` and `CombatService:ApplyMatchPhase` now reconcile monotonic phase revisions idempotently. Survivor participant state revisions advance with phase changes. Combat effects/revives are gated to Active/Escalation/FinalObjective, and pending revives are cancelled on non-combat phase transitions.
+- `SurvivorStateService:ApplyMatchPhase` and `CombatService:ApplyMatchPhase` now reconcile monotonic phase revisions idempotently. Survivor participant state revisions advance with phase changes. Combat effects/new revives are gated to Active/Escalation/FinalObjective, and pending revives are cancelled on non-combat phase transitions. Previously committed effects and cancelled revive request IDs remain idempotent across phase changes.
 
 ### Server transport foundation
 
@@ -77,12 +77,12 @@ These are design requirements/research findings, not proof that the maps or corr
 
 ## Verification status
 
-- PR #62 is open draft and unmerged. GitHub's latest metadata reports it mergeable to its declared base #37; it remains a stacked draft and is not merged.
-- GitHub compare at the latest inspected head reports 104 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- PR #62 is open draft and unmerged. GitHub's mergeability metadata has fluctuated between checks; the latest read reports non-mergeable. It remains a stacked draft and is not merged.
+- GitHub compare at the latest inspected head reports 115 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed.
-- The remote/publisher modules and self-only Survivor/Combat providers are not yet wired into MatchPlaceBootstrap; live snapshots will not arrive until Agent 1 composes them, adds the currently missing MatchService PhaseRevision, forwards committed phase transitions and registers the providers.
+- The remote/publisher modules and self-only Survivor/Combat providers are not yet wired into MatchPlaceBootstrap; live snapshots will not arrive until Agent 1 composes them, adds the currently missing MatchService PhaseRevision, forwards committed phase transitions in SurvivorState → Combat → Threat order, and registers the providers.
 
 ## Re-evaluated next work order
 
