@@ -2,52 +2,82 @@
 
 **Date:** 2026-12-28  
 **Workstream:** Agent 4 — Survivor Gameplay and Client Experience  
-**Status:** First implementation increment opened as draft PR #62; not merged or runtime-verified.
+**Status:** Client/transport foundation expanded in draft PR #62; runtime integration and Studio verification remain open.
 
 ## Current implementation
 
-Game repository: `enginejank-arch/Afterlife`
-Current implementation head: `651904e3453f90a09bd688bdd671346078f2e965`  
-Branch: `codex/rs-survivor-client-experience`  
+Game repository: `enginejank-arch/Afterlife`  
+Implementation branch: `codex/rs-survivor-client-experience`  
+Current implementation head: `f754934498e57d63fe9f9a9b84f233b1bdb134e8`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
-The increment adds:
+### Client state and presentation
 
-1. `src/match/client/MatchClientState.lua`: a client-side state reducer for the OD-071 snapshot, notification and response envelope baseline.
-2. `src/match/client/MatchClientController.client.lua`: a responsive map/phase status HUD and discovery of server-created MatchSnapshot, MatchNotification and MatchStatusResponse RemoteEvents.
-3. `tests/MatchClientStateTest.server.lua`: contract tests for initial snapshots, stale phase/domain revisions, same-revision phase conflicts, cross-match/protocol drift, map identity mismatch, notification deduplication and response status validation.
-4. Rojo mappings in `match.project.json` and `test.project.json`.
+- `src/match/client/MatchClientState.lua`: validates the OD-071 snapshot, notification and response envelope baseline; rejects stale or mismatched identity/revision data; deduplicates notification EventIds; ignores duplicate domain snapshots; exposes opaque safe domain snapshots for later owner-approved presentation.
+- `src/match/client/MatchClientController.client.lua`: responsive map/phase HUD, exact remote-folder discovery, preferred-input hints and an accessibility-preferences panel.
+- `src/match/client/MatchClientSettings.lua`: local-only session settings for text scale, high contrast, captions, reduced motion, low effects and audio preferences. Settings are not persisted across sessions and are not yet connected to all downstream audio/effect/caption systems.
+
+### Server transport foundation
+
+- `src/server/Services/MatchRemoteProvisioner.lua`: idempotently provisions the five OD-071 RemoteEvents under the protocol document's proposed `ReplicatedStorage/RuinedSeasonRemotes` folder. It validates all existing names/classes before creating missing instances and fails closed on collisions.
+- `src/server/Services/MatchSnapshotPublisher.lua`: creates versioned snapshots from server-derived match context and registered domain providers. Notifications require a domain-owner `ProjectSafeNotification` projection; raw state cannot be forwarded directly.
+- The modules are reusable and mapped into MatchPlace through the existing services folder. They are **not yet composed by MatchPlaceBootstrap**.
+
+### Registered tests
+
+- `tests/MatchClientStateTest.server.lua`: snapshot identity/revision fencing, duplicate snapshots/events, stale notification, map/protocol mismatch, phase conflict and response status validation.
+- `tests/MatchSnapshotPublisherTest.server.lua`: server context, provider registration, safe snapshot projection, notification projection and unavailable domain behavior.
+- `tests/MatchRemoteProvisionerTest.server.lua`: exact remote set, idempotence, class-collision fail-closed behavior and no partial provisioning.
+- `tests/MatchClientSettingsTest.server.lua`: local preference defaults, accepted/rejected values, change notifications and destroyed-state behavior.
+- `match.project.json` and `test.project.json` were updated. Registration is not evidence of test execution.
 
 ## Authority and safety boundaries
 
-- The client never creates RemoteEvents.
-- The client does not write role, health, damage, inventory, item count, objective progress, resource yield, placement success, escape, winner, reward, profile, lease or transfer state.
-- Domain payloads remain opaque. The client currently displays only server-supplied map identity and match phase.
-- No mutation intent is emitted. Domain payload schemas, numerical limits, RequestId encoding/retention, service reason codes and rate limits remain explicit owner coordination gates under OD-071.
-- Ping is not enabled unless PingService is composed, ready and policy-enabled. Generic ItemUse remains disabled pending its approved coordinator and effect contract.
-- This PR does not create the five remotes or a server snapshot publisher, and does not modify MatchPlace server composition.
+- Client never creates remotes or writes role, health, damage, inventory, item count, objective progress, resource yield, placement success, escape, winner, reward, profile, lease or transfer state.
+- Client never sends a mutation intent in this increment.
+- Domain payloads remain opaque. No guessed objective, resource, crafting, shelter, combat or Survivor payload fields are rendered.
+- The publisher only accepts registered server-side domain providers. Each provider must return a safe projection; notification projection is domain-owner controlled.
+- MatchIntent and MatchStatusRequest are provisioned but currently have no handlers. They must not be treated as implemented request paths.
+- Ping remains gated on PingService composition/readiness/policy. Generic ItemUse remains disabled pending an approved UseItemCoordinator and effect contract.
+- No hidden positions, private transfer data, profile/lease tokens or arbitrary participant state may be published.
+- The settings module is local session state only. It does not persist preferences or claim that every setting is already connected to a full caption/audio/effect pipeline.
 
-## Current blockers and coordination
+## Map-specific client research
 
-- PR #37's current MatchPlace bootstrap branch does not yet compose the full gameplay service graph or publish the approved match client channels.
-- The separate #14 runtime branch is not safe to copy wholesale because it is independent of the newer MatchPlace stack and has overlapping runtime files.
-- The server-side owner must confirm the canonical ReplicatedStorage placement for the five remotes and implement the server-owned publisher. Agent 4 requested confirmation in PR #37 comment 8143827646.
-- Agent 4 requested stable domain snapshot names, revision ownership and safe Survivor-visible payload fields from the objective/resource/crafting/shelter owners in PR #59 comment 8143828235.
+The five map/threat experiences require distinct presentation rather than a generic reskin:
+
+- Hollow Forest / Warden: stealth, tracking counterplay and facility restoration; preserve silhouette/telegraph readability against forest/outpost dressing.
+- Rookery Fairgrounds / Bellman: misdirection and sound verification; use real landmark cues and never fake objective markers.
+- Ashglass Foundry / Breaker: visible committed attack lanes, machinery and route restoration; smoke/glow cannot erase interaction or threat telegraphs.
+- Forgotten Valley / Tempest: storm forecasts, power/flood-control mitigation and high-ground evacuation; controller is environmental, not a physical monster.
+- Cinderline Ridge / Wildfire: firebreaks, water systems, smoke and evacuation; fire/smoke cues need reduced-effects and non-color-only equivalents.
+
+These are design requirements/research findings, not proof that the maps or corresponding domain snapshot contracts are runtime-ready.
+
+## Coordination and blockers
+
+- PR #64 (Agent 1 forward runtime integration plan) is documentation-only at its current head. It confirms Agent 1 owns MatchPlace composition and that the service graph, results/return branches and several service schemas remain under reconciliation.
+- Agent 4 posted implementation handoff comments on PRs #37, #59 and #64 asking Agent 1 to compose the remote/publisher modules and asking service owners for stable domain names, revision ownership and safe payload projections.
+- PR #51/#59 both modify MatchRuntimeService; Agent 1's reconciliation plan identifies this as a shared-file conflict. Agent 4 has not edited that service.
+- PR #54/#58 objective/resource transaction boundaries, #59/#60 catalog/recipe/MapVersion differences and #59/#61 shelter/buildable manifest differences remain owner-boundary conflicts. Agent 4 has not altered these services or schemas.
+- Agent 3's PR #63 identifies unresolved physical resource-node to ResourceId mapping and Rookery ITEM_INCIDENT_LEDGER catalog meaning. Do not create resource/crafting UI around unresolved IDs.
 
 ## Verification status
 
-- GitHub reports PR #62 as open draft, based on the exact #37 head SHA.
-- GitHub compare reports 15 commits ahead, 0 behind, with five changed files (the branch includes the #36/#37 parent stack).
-- GitHub combined commit status returned no status entries, and no GitHub Actions workflow runs were returned for the PR head.
-- No Luau test execution, Rojo build, Roblox Studio run, multiplayer session or human playtest has been performed. Test source registration is not evidence of passing tests.
-- PR #62 is reported non-mergeable at creation; it remains stacked on open draft PR #37 and is not ready to merge independently.
+- PR #62 is open draft and currently reported mergeable to its declared base #37. It remains unmerged.
+- GitHub compare at the latest inspected head reports 37 commits ahead, 0 behind, and 11 changed files (including the #36/#37 parent stack).
+- No GitHub status checks or workflow runs have been reported for the latest inspected head.
+- No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
+- The authored and registered contract tests have not been executed. No pass is claimed.
+- The remote/publisher modules are not yet wired into MatchPlaceBootstrap; live snapshots will not arrive until Agent 1 composes them and domain providers are registered.
 
 ## Re-evaluated next work order
 
-1. Obtain server-owner confirmation for remote placement and server snapshot publication; do not alter their composition files without that handoff.
-2. Expand client state tests and run them in the supported Roblox test environment when available.
-3. Add domain HUD panels only after each owning service publishes its versioned, safe snapshot contract.
-4. Add approved interaction intents only after payload schemas, limits, retry semantics and authorization owners are finalized.
-5. Validate responsive layout and input parity on touch, gamepad and keyboard/mouse in Studio.
-6. Reconcile this branch with the final MatchPlace composition and test mappings before promoting the client PR beyond draft.
+1. Agent 1 composes MatchRemoteProvisioner and MatchSnapshotPublisher into the canonical MatchPlace root after confirming lifecycle and dependency ordering.
+2. Domain owners provide versioned safe snapshot and notification projections for Match, Survivor state, Combat, Objectives, Inventory, Resources, Crafting, Shelter, Hazards and Escape.
+3. Build Survivor HUD panels from those exact projections, preserving map-specific Monster/Disaster differences and privacy rules.
+4. Add MatchIntent and MatchStatusRequest handlers only after payload, authorization, retry, idempotency, reason-code and rate-limit contracts are finalized.
+5. Complete touch/gamepad/keyboard interaction, captions, audio, reduced-effects and focus navigation; connect session preferences to actual presentation systems.
+6. Run the full registered test harness, Luau analysis and Rojo builds, then execute 1v1 and 1–11 Survivor Studio scenarios on all five maps.
+7. Reconcile the final source stack and verify all test mappings before promoting PR #62 beyond draft.
