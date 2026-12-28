@@ -1,4 +1,4 @@
-# Ruined Season — Canonical Source Code
+# Ruin Season — Canonical Source Code
 
 **Authority:** canonical executable source-code home for Project 001 inside the Obsidian vault.  
 **Project home:** [[Games/Project 001 - Ruined Season/README - Project 001]]  
@@ -7,6 +7,7 @@
 ## Folder map
 - `src/` — runtime-mapped server implementation.
 - `prototypes/` — experimental modules, not runtime-integrated by default.
+- `studio/` — manual Roblox Studio authoring and validation utilities; never runtime-mapped: [[Games/Project 001 - Ruined Season/Source Code/studio/README]] and [[Games/Project 001 - Ruined Season/Source Code/studio/Agent06VisualPassValidationContract]].
 - `default.project.json` and `match.project.json` — separate LobbyPlace and MatchPlace project mappings, both using Ruined Season identifiers.
 - `prototypes/catalog.json` — prototype lifecycle and provenance catalog.
 - [[Games/Project 001 - Ruined Season/Source Code/README - Imported Source Snapshot]] — original source README, preserved as historical evidence.
@@ -45,32 +46,24 @@ The map loader now prefers `RuinedSeasonMaps` and retains a temporary fallback t
 ## Verification boundary
 The imported and renamed source has been statically inspected. JSON project mappings and prototype catalog are validated. No Luau parser, automated test suite, Roblox Studio session, live place, multiplayer test, publish or runtime verification was run in this migration.
 
-
 ## Current source audit
-
 - [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]] — 21-module pre-change baseline plus subsequent OD-064 and Phase A repository source updates; static-only, not runtime verification.
 - 36 prototype modules remain catalogued as not runtime integrated.
 - Source identifiers, legacy DataStore names and import hashes remain unchanged; no source modification was performed in this audit.
 
-
 ## OD-064 source implementation update — 27 December 2026
-
 The canonical runtime source now supports the approved two-player minimum at the shared configuration and lobby-policy layers. `MultiplayerConfig.MinimumPlayers` and `LobbyPolicy.MIN_PLAYERS/MIN_CAPACITY` are 2; LobbyPolicy derives its limits from MultiplayerConfig. Preferred size 10 and maximum 12 remain provisional only. See [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] and [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]].
 
 This change has not been parsed, tested, run in Roblox Studio or validated in a live experience. The complete match admission path, five-map runtime, MatchPlace composition and P0 persistence/results/rewards/return systems remain incomplete.
 
-
 ## Phase A transfer persistence source update — 27 December 2026
-
 A new runtime module, `src/server/Services/MatchRecordRepository.lua`, has been added. It is injected into MatchBackend by both WaitingRoomBootstrap and MatchPlaceBootstrap. MatchBackend no longer opens the transfer DataStore or performs direct GetAsync/UpdateAsync calls. The existing store name, key prefix and record schema remain unchanged.
 
 Current source inventory: 58 Lua/Luau files total (22 runtime modules and 36 prototypes), plus 3 JSON metadata files. The 57-file original import baseline remains immutable provenance; the repository module is a later canonical addition.
 
 The extraction is partial: MatchBackend still defines transform callbacks, and ordered retry, revision checks, unknown-write recovery and exact teleport-attempt correlation remain open. No tests, Luau parser, Studio or live platform verification was run.
 
-
 ## Five-map runtime foundation — increment 01 (27 December 2026)
-
 A draft source implementation is under review in the derived GitHub repository:
 - Branch: https://github.com/enginejank-arch/Afterlife/tree/feature/ruined-season-five-map-runtime-foundation
 - Draft PR: https://github.com/enginejank-arch/Afterlife/pull/6
@@ -79,3 +72,11 @@ A draft source implementation is under review in the derived GitHub repository:
 The increment adds `MapCatalog.lua` for the OD-063 five-map roster and routes RoleService threat-role resolution, MapVoteService map validation/tallies, and MapLoader's map-ID admission through that registry. The catalog explicitly marks every map `RuntimeReady = false`.
 
 This is only the first source foundation increment. It does not create map geometry/assets, three missing design manifests, threat ability systems, the Disaster Controller interface, the versioned manifest compiler, trusted objective interactions, or MatchPlace composition. MapLoader still has its legacy physical ThreatSpawn template requirement and is not yet compatible with the approved environmental-system controller mode. The upstream P0 profile/results/return/composition dependencies remain open. Static source inspection only; no Luau parser, automated tests, Roblox Studio or live runtime verification was performed. Do not mark any map complete or runtime-ready.
+
+## Agent 06 Studio utility increment — 28 December 2026
+Added canonical manual Studio utilities under `studio/`:
+- `BuildFiveMapLandmarkPrototype.lua` — isolated decorative landmark silhouettes for the five design-only map regions.
+- `ValidateFiveMapVisualPass.lua` — read-only isolation validation for visual and landmark prototype folders.
+- `studio/README.md` — prerequisites and execution boundaries.
+
+These tools are not runtime-mapped and do not replace Agent 03's greybox generator or visual-pass script. The exact dependency and source synchronization handoff is recorded in the Agent 06 production specification and PR review comments. Source has been statically reviewed; Studio execution remains unperformed.
