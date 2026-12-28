@@ -101,3 +101,22 @@ Implement immutable result UI, reward Earned/Saving/Applied/PendingRecovery, ver
 Parallelize only isolated screen groups after shared interfaces and file ownership are fixed. Shared bootstrap, tokens, routing, snapshot store, intent gateway and remotes have one integrator. Each workstream delivers source, tests, screenshots and concise handoff. Integrate and verify before proceeding.
 
 Begin Phase 0 now. Continue through every unblocked phase. Never report an unexecuted test as passing or an unconnected Studio action as complete.
+
+
+## Mandatory research companion and newly discovered constraints
+
+Before implementation, read [[Research/2026-12-27 Ruined Season Roblox UI Client Reliability and Transaction Research]] and apply its R1–R10 gates. This is not optional background reading.
+
+Specific requirements:
+- Verify current Creator Hub API names and client/server execution side. Prefer InputContext/InputAction/InputBinding and PreferredInput for cross-platform actions. Do not use ContextActionService as a new default without documenting why.
+- Implement gamepad focus entry/traversal/restore; safe areas and dynamic topbar insets; responsive portrait/landscape; text constraints; ReducedMotionEnabled and PreferredTextSize.
+- Keep UI trees stable and update changed view-model fields only. No full-screen reconstruction per frame or snapshot; lazy-load long lists/previews; profile on baseline mobile.
+- Treat every client payload as hostile and preserve exact RequestId/OperationId/revision/EventId protocol semantics.
+- One ProcessReceipt owner. Never grant on PromptProductPurchaseFinished. Use durable PurchaseId idempotency with profile lease/fencing and recovery.
+- Check IsPaidItemTradingAllowed server-side for each trade participant and immediately before commit; policy failure denies trade/gift.
+- Trade countdown must use server deadline. At zero the server revalidates both reservations and commits via durable TransferId coordinator. UI completion requires both inventory snapshots to reconcile.
+- Do not implement the trade UI as two independent profile writes. Uncertain result stays escrowed/pending and is recovered.
+- Death-loss is an authoritative reservation transition; disconnect is not death. Never hide a copy before confirmed consumption.
+- Capture tests for input switching, focus recovery, receipt replay/concurrency, same-offer confirmations, countdown cancellation, partial transfer recovery, death/disconnect and mobile performance.
+
+The main game repo's default and MatchPlace Rojo mappings currently expose server source only; confirm current branch and Studio DataModel before creating the client/shared mapping. The empty MonetizationCatalog remains intentionally empty until real Creator Hub IDs and grants are approved.
