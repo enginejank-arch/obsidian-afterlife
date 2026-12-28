@@ -12,6 +12,22 @@
 **AI/Studio protocol:** [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]]  
 **Related:** [[Production/Ruined Season Shop Catalog Expansion/Roblox Monetization Research and Pricing Strategy]], [[Architecture/Ruined Season Shop and Monetization Architecture]], [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]], [[Design/Client/Ruined Season UI Design System and Screen Concepts]]
 
+## Implementation-grade coding contract
+
+The detailed source tree, Luau service ownership, profile schema, mutation APIs, remote payload contracts, trade saga, death-loss state transitions, UI screen/component requirements, telemetry, failure-injection matrix and release gates are specified in [[Production/Ruined Season Shop Catalog Expansion/Implementation Blueprint - Copy Economy Trading and UI]]. Read that blueprint before editing source. It is normative for implementation details; if the live game source conflicts, stop and write a reconciliation decision rather than silently adapting semantics.
+
+The source baseline inspected while authoring the blueprint was commit `e9ec79df57bec5ebbb8c4f5fac9fdc5cd8d31708`; Codex must re-inspect the current default branch, active shop branches and open PRs. That snapshot had schema-v1 Boolean OwnedCosmetics, an empty DeveloperProducts catalog, a single ProcessReceipt owner, and no production InventoryService/ShopService/TradeService/client UI implementation. The snapshot is not proof of current branch state.
+
+Critical implementation constraints:
+- Fix profile lease fencing and serialize per-user writes before enabling repeatable copy grants or transfers.
+- Use AvailableCounts stacks; no per-copy persistent rows for idle copies.
+- Make each receipt grant one copy idempotently by PurchaseId.
+- Cross-profile transfers require a durable TransferJournal saga; two profile DataStore keys are not atomic together.
+- Do not enable trade/gifting unless failure-injection proves either full commit or full abort/recovery without copy duplication/loss.
+- Only an immutable authoritative match result consumes or returns the exact match-reserved death-loss copy; disconnect is not death.
+- All client UI is presentation/input only. The server owns catalog, inventory, offer revisions, countdown deadline and transfer result.
+- No Studio/MCP implementation or test execution is claimed by the vault update.
+
 ## Objective
 
 Prepare the actual Afterlife Roblox game repository to support 114 owner-supplied **repeatable Developer Product IDs** as copy-based cosmetics. Implement one-copy-per-receipt grants, unlimited repeat purchases, copy-aware inventory, match reservation, death-loss, friend gifts/trades, passive invitations, mutual five-second server countdown, clean Shop/Exchange UI and complete HUD/device QA. The crosswalk maps 105 existing selected concepts (100 original mappings plus five retained banners) and nine further concepts that remain Proposed/Unselected. The owner's intended type for all 114 IDs is Developer Product; Creator Hub listing name, actual type and experience ownership still require verification. Do not activate commerce, alter live Creator Hub prices or publish without the separate release approval.
