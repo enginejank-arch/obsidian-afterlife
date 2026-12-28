@@ -13,6 +13,7 @@ Sources:
 - OpenAI Harness engineering: https://openai.com/index/harness-engineering/
 - OpenAI Iterating development workflows with Codex: https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex
 - OpenAI Run long-horizon tasks with Codex: https://developers.openai.com/blog/run-long-horizon-tasks-with-codex
+- OpenAI Rethinking skills and prompts for GPT-6 Astra (2026-09-11): https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
 - Roblox Studio MCP: https://create.roblox.com/docs/studio/mcp
 - Roblox Data Stores: https://create.roblox.com/docs/cloud-services/data-stores
 - Roblox player data and purchasing: https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing
@@ -281,3 +282,20 @@ The detailed platform findings and implementation checklists are maintained in [
 - Verify CoreUISafeInsets, constraints, PreferredTextSize, and keyboard/gamepad focus.
 - Profile consistent frame time and network replication on representative devices; do not invent universal budgets.
 - Use server-side TeleportAsync and destination-side validation.
+
+
+### F26 — Instruction bloat and stale model-specific scaffolding
+**Cause:** Old prompts accumulate every project rule, every linked document and repeated instructions into every task; skill descriptions overlap or contradict; a model is forced to read the full project corpus for a small change.
+**Symptom:** Context is consumed before implementation, relevant requirements are diluted, the agent selects irrelevant workflows, or a routine edit becomes unnecessarily tentative/slow.
+**Control:** Use progressive disclosure. Keep root instructions short and durable; make them a router to focused system docs. Read only the documents needed for the active phase. Require all relevant item/family docs when producing that item, not for unrelated work. Review old instructions after model/tooling changes and remove duplicates or stale rules. Preserve hard invariants and explicit safety boundaries.
+**Proof:** Task plan names the specific references used and why; no unrelated docs are bulk-loaded; the final diff is checked against the relevant invariants. For long-horizon work, define completion and continuation boundaries so the agent does not stop after the first partial implementation.
+
+## 11. Updated Codex context strategy
+
+- **Always loaded:** short repository instructions, project goal/non-goals, source-of-truth map, safety invariants, and current phase pointer.
+- **Phase loaded:** the specific architecture, schema, UI, map, asset-family, or release documents needed for the active work.
+- **Item loaded:** only the canonical candidate record, matching family brief, matching production pack, and relevant acceptance criteria for that item/batch.
+- **Verification loaded:** relevant tests, scenario matrix, evidence checklist, and current phase diff.
+- Do not require all 105 candidate briefs for a DataStore bug fix, or all persistence documents for a banner illustration task.
+- Do not shorten or omit hard requirements merely to save context; link to the authoritative source and load it when the task touches that domain.
+- Audit AGENTS.md and prompt files periodically for duplicated, contradictory, stale or model-specific instructions.
