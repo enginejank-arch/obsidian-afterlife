@@ -335,3 +335,8 @@ Store, KeyBuilder, SchemaVersion, ClaimLeaseSeconds and ReturnFailurePolicy are 
 The repository is not wired into MatchService, MatchPlaceBootstrap, MatchResultsService, RewardService or ReturnToHubCoordinator. The MatchPlace readiness gate now requires MatchResultsStoreProvider and ReturnFailurePolicy and remains closed because other modules and all map readiness are still missing.
 
 The Obsidian Source Code snapshot has not been promoted to this branch. The existing vault/source authority discrepancy remains unresolved; this record documents project-repository implementation state without claiming the vault's canonical code snapshot is synchronized.
+
+
+## Combined branch verification snapshot — 28 December 2026
+
+The implementation stack is PR #15 (party queue admission) → PR #17 (MatchPlace readiness) → PR #18 (durable result aggregate). All are open draft PRs and GitHub currently reports them clean/mergeable; none is merged to `main`. The stack registers 55 cases across six server test scripts, including 39 newly authored cases across the three increments. The new cases are not executed. The 23 previously reported passing tests remain deterministic service-double contract/source checks only, not live Roblox evidence.
