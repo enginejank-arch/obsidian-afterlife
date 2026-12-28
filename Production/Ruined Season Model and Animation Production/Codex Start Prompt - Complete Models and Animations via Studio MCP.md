@@ -120,3 +120,7 @@ Do not claim "all models and animations complete" unless every required asset ha
 ## First task
 
 Execute Phase 0 only. Return the full AssetGapRegister and dependency DAG before authoring or overwriting anything. After the register is reviewed, proceed with the first vertical slice: Survivor rig + Warden rig + Hollow Forest core landmarks + Survivor locomotion + Warden threat anticipation/recovery. This slice establishes the shared conventions for all remaining work.
+
+
+## Mandatory preflight update
+Read [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]] before any Studio mutation. The first deliverable is a read-only AssetGapRegister reconciled against the live Studio tree and the actual `enginejank-arch/Afterlife` source repository. Confirm place identity, branch, Rojo mapping, rig fingerprints and MCP capabilities. Generate one representative proof per asset class before batching. Never equate tool success, a generated candidate, import or source presence with acceptance. Follow the addendum's exact stop conditions, validation evidence and rollback requirements.
