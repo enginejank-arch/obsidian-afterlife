@@ -84,3 +84,8 @@ Front/side/rear/three-quarter views; face/mask studies; prop close-ups; grayscal
 - [ ] Cosmetics preserve identity, fairness and counterplay.
 
 **Boundary:** This is a written production brief, not an approved final character design or proof of an existing model.
+
+
+## Audio event implementation dependency
+
+Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for Bellman sound/misdirection events. The current feature-branch MonsterEffectCatalog plays legacy Sound instances directly for FalseCall and ResonancePulse; these paths require a central AudioDirector registry/permission/caption/concurrency migration or documented adapter. The source effect IDs are not yet mapped to the RF_* design abilities. Preserve a verifiable real-versus-lure distinction; never counterfeit trusted objective or system feedback.
