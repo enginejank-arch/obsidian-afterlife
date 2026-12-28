@@ -246,3 +246,9 @@ Asset Privacy only changes default access for newly created Images, Decals and M
 Inspect every Creator Store model's embedded scripts and dependencies. Disable unreviewed scripts. Verify third-party rights and reject unauthorized Restricted dependencies. For meshes, keep render geometry separate from collision proxies, inspect CollisionFidelity in Studio, test with the actual rig, and profile before choosing PreciseConvexDecomposition. MeshPart.MeshId is not writable from scripts; use an imported Studio asset or documented AssetService path with error/fallback handling.
 
 A file, generated preview, import, asset ID, moderated asset, permission grant, runtime integration and production acceptance are different states. Do not claim one from another. Missing/denied assets must fall back cleanly and never be presented as uploaded or ready.
+
+## Image dependency, UI export and asset permission check
+
+A banner's source artwork and Roblox Image asset are separate records. Register the editable source path/hash, exported dimensions/crop variants, actual Roblox image asset ID, owner, moderation, privacy/access and exact target UniverseId permission. Asset Privacy affects default access only for newly created Images/Decals/Meshes; it is not retroactive. Restricted child images or texture assets need permission for the target experience. Test in an isolated development universe before any production grant, because Restricted game permission is permanent.
+
+The banner must fail back to a neutral placeholder if the image is missing/denied. Do not embed critical instructions, gameplay cues or text-only information in the image. No source export or local preview is an uploaded/published runtime image.
