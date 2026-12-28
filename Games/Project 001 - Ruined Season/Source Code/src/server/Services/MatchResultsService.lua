@@ -12,10 +12,15 @@ function Service.new(d: any)
 	assert(typeof(d.ValidateCandidate) == "function", "ResultValidatorRequired")
 	assert(d.RewardPolicy ~= nil and typeof(d.RewardPolicy.BuildRewardPlan) == "function", "RewardPolicyRequired")
 	assert(typeof(d.OperationIdFactory) == "function", "OperationIdFactoryRequired")
+	local rewardInbox = d.RewardInboxRepository
+	if rewardInbox ~= nil then
+		assert(typeof(rewardInbox.PublishPlan) == "function", "RewardInboxPublishPlanRequired")
+	end
 	return setmetatable({
 		_repository = d.Repository, _buildCandidate = d.BuildCandidate,
 		_validateCandidate = d.ValidateCandidate, _rewardPolicy = d.RewardPolicy,
-		_operationIdFactory = d.OperationIdFactory, _pendingByMatch = {}, _destroyed = false,
+		_operationIdFactory = d.OperationIdFactory, _rewardInbox = rewardInbox,
+		_pendingByMatch = {}, _destroyed = false,
 	}, Service)
 end
 
@@ -47,7 +52,20 @@ function Service:FinalizeMatch(matchRecord: any, outcome: string, terminalSnapsh
 		pending = { Candidate = candidate, RewardPlan = plan, OperationId = opId }
 		self._pendingByMatch[matchId] = pending
 	end
-	local status, aggregate, reason = self._repository:FinalizeResult(pending.Candidate, pending.RewardPlan, pending.OperationId, 0)
+	if self._rewardInbox ~= nil then
+		-- Publish only discovery references before result finalization. The inbox never
+		-- grants by itself: RewardService re-reads this immutable plan and ledger first.
+		local inboxStatus, _, inboxReason = self._rewardInbox:PublishPlan(matchId, pending.RewardPlan)
+		if inboxStatus ~= "Published" then
+			if inboxStatus == "Pending" or inboxStatus == "Unavailable" then
+				return "Pending", nil, inboxReason or "RewardInboxPublicationPending"
+			end
+			return "Conflict", nil, inboxReason or "RewardInboxPublicationConflict"
+		end
+	end
+	local status, aggregate, reason = self._repository:FinalizeResult(
+		pending.Candidate, pending.RewardPlan, pending.OperationId, 0
+	)
 	if status == "Finalized" or status == "AlreadyFinalized" then return status, aggregate, nil end
 	if status == "Pending" or status == "Unavailable" then
 		local readStatus, current, readReason = self._repository:GetResult(matchId)
