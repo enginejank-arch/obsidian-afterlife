@@ -169,3 +169,7 @@ The shared social hub's player experience, environment and five-destination pres
 - Matchmaking targets 12 participants over an approximately 30-second fill window; a valid full roster starts immediately, and a valid underfilled roster of at least 2 may start at expiry.
 - Whole queued groups remain indivisible under OD-065. Approved parties of 2 or 3 remain intact Survivor groups under OD-067. Post-match continuation is opt-in under OD-068.
 - The V1 lobby has exactly these five destination pairings. Additional threats/maps are tracked separately in [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] and are not V1 destinations or runtime-ready content.
+
+
+## Five-map runtime and streaming research
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Runtime Contracts Streaming and Navigation]] — reconciles the five approved MapIds against actual source allowlists; defines shared MapManifest, streaming, pathfinding, collision, interaction and five-map acceptance requirements. Read before map authoring or loader integration.
