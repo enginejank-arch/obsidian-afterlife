@@ -2,6 +2,8 @@
 -- RUINED_SEASON | MapLoader
 -- Clones server-authored map templates into the match server.
 
+local PerformanceDiagnostics = require(script.Parent:WaitForChild("PerformanceDiagnostics"))
+
 local MapLoader = {}
 MapLoader.__index = MapLoader
 
@@ -76,19 +78,40 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		return false, nil, "InvalidMapTemplate"
 	end
 
-	local clone = template:Clone()
+	local clone
+	if PerformanceDiagnostics.Enabled then
+		clone = PerformanceDiagnostics.Measure("MapLoader.CloneTemplate", function()
+			return template:Clone()
+		end)
+	else
+		clone = template:Clone()
+	end
 	clone.Name = "RUINED_SEASON_ACTIVE_MAP_" .. suffix
-	for _, serverOnlyName in ipairs({
+	local function stripServerOnlyFolders()
+		for _, serverOnlyName in ipairs({
 		"SurvivorSpawns",
 		"ThreatSpawn",
 		"ObjectiveDefinitions",
 		"ResourceSpawns",
 		"ShelterZones",
 	}) do
-		local serverOnlyChild = clone:FindFirstChild(serverOnlyName)
-		if serverOnlyChild ~= nil then serverOnlyChild:Destroy() end
+			local serverOnlyChild = clone:FindFirstChild(serverOnlyName)
+			if serverOnlyChild ~= nil then serverOnlyChild:Destroy() end
+		end
 	end
-	clone.Parent = self._workspace
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Measure("MapLoader.StripServerOnlyFolders", stripServerOnlyFolders)
+	else
+		stripServerOnlyFolders()
+	end
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Measure("MapLoader.PublishToWorkspace", function()
+			clone.Parent = self._workspace
+		end)
+	else
+		clone.Parent = self._workspace
+	end
+	PerformanceDiagnostics.Increment("MapLoader.MapsCloned")
 	self._loaded[matchId] = clone
 	return true, {
 		MatchId = matchId,
@@ -122,7 +145,16 @@ function MapLoader:DestroyMap(matchId: string)
 	local map = self._loaded[matchId]
 	if map == nil then return true, nil end
 	self._loaded[matchId] = nil
-	if map.Parent ~= nil then map:Destroy() end
+	if map.Parent ~= nil then
+		if PerformanceDiagnostics.Enabled then
+			PerformanceDiagnostics.Measure("MapLoader.DestroyMap", function()
+				map:Destroy()
+			end)
+		else
+			map:Destroy()
+		end
+	end
+	PerformanceDiagnostics.Increment("MapLoader.MapsDestroyed")
 	return true, nil
 end
 
