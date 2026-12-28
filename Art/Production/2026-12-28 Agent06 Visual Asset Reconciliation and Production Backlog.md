@@ -362,3 +362,7 @@ The prototype-to-catalog crosswalk is recorded in [[Art/Production/2026-12-28 Ag
 ### Prototype asset provenance
 
 The [[Art/Production/2026-12-28 Agent06 Prototype Asset Provenance Register]] records all 22 ModelIds, source files, tool/date/version, dependencies, rights boundary, 72 landmark Parts and 40 Threat presentation Parts. No binary deliverable, Roblox upload or runtime consumer exists; all entries remain Proposed / PrototypeOnly.
+
+### Material and damage-state alignment
+
+The [[Art/Production/2026-12-28 Agent06 Material and Damage-State Prototype Crosswalk]] maps all five map families and Threat presentation materials to OD-062's approved semantic material/damage-state system. Prototype RGB and Roblox Enum.Material values remain placeholders; no PBR, texture or final damage-state implementation is claimed.
