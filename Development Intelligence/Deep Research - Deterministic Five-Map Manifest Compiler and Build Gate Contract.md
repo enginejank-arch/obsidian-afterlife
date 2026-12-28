@@ -579,3 +579,10 @@ These do **not** complete the canonical pipeline or runtime:
 - Cinderline WildfireSpreadService requires FuelLoad, SpreadDelaySeconds and ConnectedRegions on every hazard region; these are not fully represented in MapManifestCatalog/compiler output or applied to the region instances.
 
 Do not say the newer loader still checks MapVersion only: that defect belongs to the earlier branches. For PR #35/40, full bundle comparison is present. It remains an unmerged candidate and has no Studio test execution evidence in this audit.
+
+
+## 23. Extraction marker region and builder ordering defect
+
+The PR #21 greybox generator places all extraction markers in the last entry of the map's ordered Regions array rather than the explicit YAML `extraction.regionId`. This happens to coincide for HollowForest, RookeryFairgrounds and CinderlineRidge, but not ForgottenValley. PR #21's Ashglass YAML and generator both use AF_BREAK_ROOM_SHELTER, while the canonical Ashglass dossier and vault manifest identify AF_SHIPPING_BAY as the extraction approach.
+
+Add `ExtractionRegionId` to the canonical typed IR and required template point crosswalk. Generator and validator must consume it; ordered region position is never a semantic selector. Validate exact marker ID, region ID, world instance and relation to the FinalEscape readiness objective. A positive count of one extraction part is not sufficient.
