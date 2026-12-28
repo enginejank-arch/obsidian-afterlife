@@ -522,3 +522,17 @@ This master document governs Codex process reliability and whole-game coverage. 
 
 ### Current GitHub branch/PR snapshot
 See [[Production/Codex Reliability and Whole-Game Implementation/GitHub Source and Open PR Reconciliation Snapshot 2026-12-27]] for the exact main SHA, 36 open draft PR inventory, overlap clusters and branch integration procedure. Refresh this snapshot before Codex starts; it is time-bound.
+
+## 14. Second-pass platform and Codex context corrections
+
+The detailed primary-source delta is maintained in [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]]. Key corrections now required in every relevant workstream:
+
+- Receipt handling supports both legacy ProcessReceipt and newer BindReceiptHandler. They have different return enums; filtered bound handlers take precedence over catch-all handlers and may fall through to ProcessReceipt. Choose one documented grant owner per ProductId; do not accidentally double-register.
+- ProcessReceipt has no simple timed retry guarantee, pending callbacks are non-deterministically ordered, and a receipt may be processed on two servers concurrently. The PurchaseId grant and tombstone must be fenced/idempotent; writes for a user must preserve order.
+- DataStore throttling queues cap at 30 pending requests; a queue overflow can drop requests. A per-key entry is limited to 4 MiB, UpdateAsync consumes read and write budgets, and a failed response can hide a committed backend write. Retain operation fingerprints and bounded ordered retries.
+- MemoryStore and MessagingService are ephemeral/best-effort coordination surfaces, never durable ownership or recovery authorities.
+- ProximityPrompt, ClickDetector, Touched and client-owned physics are untrusted signals. Validate server position, LOS, state, target, duration, cooldown and physics outcome.
+- Player-to-player conversation under 60 seconds must use TextChatService. Keep trading on fixed status/actions and do not add custom rapid free-text chat.
+- Roblox permits multiple BindToClose registrations but invokes them in parallel under a 30-second shutdown ceiling. One Afterlife ShutdownCoordinator remains a project-level ordering requirement.
+- Studio MCP search tools are bounded (script_search up to 10; script_grep up to 50); treat capped results as incomplete. save_place does not publish; studio_id can change after close/reopen.
+- Apply progressive disclosure. The whole-game source audit is broad, but ordinary tasks load only the domain contracts they touch. The updated start prompts and [[Production/Codex Reliability and Whole-Game Implementation/AGENTS.md Starter Draft — AFTERLIFE]] are the concise router; this 46 KB standard is reference material, not a mandatory context dump for every edit.
