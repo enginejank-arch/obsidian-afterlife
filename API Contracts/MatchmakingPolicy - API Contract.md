@@ -82,7 +82,7 @@ Success returns `true, result, nil`, where result contains:
 | `SelectedGroups` | Complete selected group snapshots |
 | `Roster` | Flattened player roster preserving GroupId and JoinOrder |
 | `RosterSize` | Total selected participants |
-| `DeferredGroups` | Complete same-map group snapshots not selected because of capacity/packing |
+| `DeferredGroupIds` | Same-map groups not selected because of capacity/packing |
 | `Launch` | True only for a full 12-player roster or an expired-window valid roster of at least 2 |
 | `LaunchMode` | `Full`, `Underfilled`, `Waiting`, `InsufficientPlayers` or reserved `NoEligibleController` diagnostic |
 
