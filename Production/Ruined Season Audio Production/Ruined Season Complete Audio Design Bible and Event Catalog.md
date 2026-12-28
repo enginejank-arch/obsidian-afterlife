@@ -374,3 +374,8 @@ The audio system must consume [[Audio Gameplay Event Contracts and Authority Mat
 The Match Client and Remote Protocol uses RequestId, server-generated OperationId, Status and revisioned snapshots. Only committed Succeeded outcomes (or deduplicated AlreadyApplied reconciliation) may trigger success cues. The map manifest defines MapVersion, ObjectiveGraphVersion, AudioProfileId and stable RegionIds. Objective milestones are keyed by ObjectiveId. The 1v1 match baseline requires every required objective to be solo-completable.
 
 Trade countdown audio is server-owned: both parties ready, exact offer revision locked, server countdown active; any invalidation cancels countdown and loop. Purchase success audio waits for server receipt processing and durable grant. Match-item loss on death must not be conflated with permanent account entitlement revocation.
+
+
+## Five-map source reconciliation cross-reference
+
+See [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] before implementing map-specific audio. It records the verified distinction between the game's two-map default-branch MapLoader and the separate five-map implementation branch, the MapCatalog RuntimeReady/version blockers, exact objective/hazard internal event contracts, and unresolved AbilityId-to-EffectDefinitionId mappings. Do not infer runtime readiness from registry entries or a feature-branch static source review.
