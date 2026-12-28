@@ -80,7 +80,7 @@ Creation rejects duplicate groups/users, mixed MapIds, invalid Party sizes, inco
 
 **This contract requires a new group-scoped adapter; PR #93's current lobby-scoped coordinator is not directly compatible.**
 
-## 8. Implementation evidence — PR #120
+## 8. Implementation evidence — PR #121
 
 - CompositeMatchTransfer schema now persists one M_<MatchId> aggregate with ReservationId and exact PartyService group-lock identity: GroupId, GroupKind, GroupGeneration, RoleEligibility, LobbyId, MapId, expected/locked lobby and group revisions, StartToken, source JobId/PlaceId, exact UserIds and Members.
 - Multiple queue groups from the same social LobbyId are explicitly supported; LobbyId is not a unique key within a composite match.
@@ -91,8 +91,16 @@ Creation rejects duplicate groups/users, mixed MapIds, invalid Party sizes, inco
 - MatchArrivalService accepts both V1 lobby transfers and V2 composite transfers; V2 admission checks MatchId, GroupId, exact player attempt, source PlaceId/GameId and reserved-server identity.
 - Registered tests cover same-lobby multiple parties, exact group lock/attempt state, LaunchUnknown/arrival, full roster completion, invalid group/role/lock data, L_/M_ namespace isolation and no lobby-wide state transition.
 
-**Evidence limitation:** Source changes and TestService cases are authored. Luau parser/analyzer, TestService, DataStore concurrency, TeleportAsync, reserved-server and multiplayer Studio execution are unavailable in this environment. MatchPlace gameplay composition and the MatchmakingQueueService worker remain separate blockers.
+**Evidence limitation:** Source changes and TestService cases are authored. Luau parser/analyzer, TestService, DataStore concurrency, TeleportAsync, reserved-server and multiplayer Studio execution are unavailable in this environment. MatchPlace gameplay composition remains a blocker; the queue worker is implemented in PR #125 and wired into WaitingRoomBootstrap in PR #126, but has not been runtime-verified.
 
 ## 9. Roblox reserved-server API constraint
 
 The implementation uses the current Creator Hub flow: generate one server-side GUID with HttpService:GenerateGUID(false), persist it as the composite ReservedServerId, set TeleportOptions.ReservedServerId and call TeleportService:TeleportAsync(). Reuse that same ReservedServerId for every source-group dispatch to the composite match. Do not introduce deprecated ReserveServerAsync, ReservedServerAccessCode, ShouldReserveServer or TeleportToPrivateServer APIs. TeleportInitFailed provides the retry TeleportOptions; use its TeleportData only to correlate the failed attempt, then reconcile the durable M_<MatchId> state before any retry. Studio Test and Team Test have identifier limitations; see the [Roblox Teleport API verification note](../Research/Roblox%20TeleportOptions%20ReservedServerId%20and%20TeleportAsync%20API%20Verification.md).
+
+## 10. Claim recovery and worker integration — PR #125
+
+- MatchBackend prepared response exposes RecordRevision for Q_GLOBAL commit.
+- ReconcileCompositeTransfer converts a stale durable Claimed group to LaunchUnknown after a 30-second operational claim-recovery threshold. This is not a gameplay timer and does not trigger a second TeleportAsync call.
+- Dispatch outbox snapshots include exact expected/locked lobby and group revisions, group kind/generation, role eligibility, source JobId/PlaceId, UserIds and Ready-verified Members.
+- MatchmakingQueueService renews the worker lease at a bounded interval, processes per-MapId allocation, group lock acknowledgements, composite preparation/commit, unlock outbox, dispatch outbox and committed-record reconciliation.
+- Tests are authored and registered; no runtime execution is claimed.

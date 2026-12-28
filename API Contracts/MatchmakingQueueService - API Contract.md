@@ -136,9 +136,18 @@ MatchmakingAllocator is the outer cross-match planner. MatchmakingPolicy is the 
 - [x] Pure MatchmakingAllocator authored on PR #93.
 - [x] Per-match MatchmakingPolicy authored on PR #102/#109/#115.
 - [x] Composite transfer V2 primitives authored on PR #93.
-- [x] Durable FormingMatch create/append/remove, revision fencing, cancellation and ready-reservation repository primitives (PRs #119/#122); queue worker orchestration remains pending.
-- [x] PartyService group-scoped CompositeMatchTransfer/MatchCoordinator adapter and M_<MatchId> repository namespace (PR #120); runtime verification pending.
-- [ ] MatchmakingQueueService worker and WaitingRoomBootstrap wiring.
-- [ ] Cross-server and Roblox Studio verification.
+- [x] Durable FormingMatch create/append/remove, revision fencing, cancellation and ready-reservation repository primitives (PRs #119/#123).
+- [x] PartyService group-scoped CompositeMatchTransfer/MatchCoordinator adapter and M_<MatchId> repository namespace (PR #121).
+- [x] MatchmakingQueueService worker module: per-MapId allocation, existing-Forming-first fill, queue/unqueue, worker fencing, group lock/unlock, composite preparation/commit, dispatch outbox and recovery (PR #125).
+- [x] WaitingRoomServer QueueGroup/UnqueueGroup remote actions, rate limits, and WaitingRoomBootstrap composition/startup wiring (PR #126).
+- [ ] Lobby client queue controls and queue-status presentation.
+- [ ] Cross-server MessagingService, DataStore concurrency, TeleportAsync and Roblox Studio/multiplayer verification.
 
-**This is a proposed v2 integration contract, not evidence that the queue is operational.**
+**The server-side queue path is implemented in draft PRs #119/#121/#123/#125/#126; it is not launch-verified or merged.**
+
+## 11. Server adapter implementation — PR #126
+
+- WaitingRoomServer accepts only the action name for QueueGroup/UnqueueGroup; the client cannot supply GroupId, MapId, SourceJobId, revisions or player membership.
+- QueueGroup/UnqueueGroup are rate-limited through MultiplayerConfig and call the server-owned MatchmakingQueueService.
+- WaitingRoomBootstrap creates one Q_GLOBAL repository and one queue worker per LobbyPlace server, shares the same source JobId across PartyService/MatchBackend/MatchCoordinator/QueueService, subscribes MessagingService before opening the remote adapter, and destroys services in reverse dependency order.
+- StartLobby remains rejected with PartyQueueRequired; a 1–24 player social lobby is not itself a match roster.

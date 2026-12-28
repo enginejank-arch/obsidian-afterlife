@@ -92,7 +92,7 @@ The following Q_GLOBAL repository primitives are implemented in draft PR #119:
 
 **Evidence limitation:** These are source-level changes and authored tests. Luau parsing/type checking, TestService execution, concurrent DataStore UpdateAsync behavior and Roblox Studio/multiserver verification have not been run in the available environment. The MatchmakingQueueService worker and group-scoped composite transfer adapter remain unimplemented.
 
-## 9. Cancellation and lock-readiness implementation — PR #122
+## 9. Cancellation and lock-readiness implementation — PR #123
 
 - RemoveGroupFromFormingMatch removes one complete group only while State=Forming and only at the caller's expected revision; operation IDs make retries idempotent.
 - CohortStartedAt is recomputed from the remaining groups after removal. Removing the last group marks the record Cancelled, which is excluded from allocation and retained only for bounded terminal cleanup.
@@ -101,3 +101,11 @@ The following Q_GLOBAL repository primitives are implemented in draft PR #119:
 - Regression suite FormingMatchQueueMutationTest covers age recomputation, idempotent removal, cancellation of empty matches and all-source-lock readiness.
 
 **Evidence limitation:** Test cases are authored and registered, not executed in Roblox Studio. Cross-server MessagingService and DataStore concurrency still require integration testing.
+
+## 10. Queue worker integration — PR #125
+
+- MatchmakingAllocator is invoked separately per MapId; it fills existing Forming matches before creating new ones.
+- MatchmakingQueueService persists one group per PartyService queue ticket, evaluates the approved 12-player/30-second policy, locks exact source groups, prepares one M_<MatchId> reserved-server record and commits one dispatch outbox item per source group.
+- Dispatch outbox items carry complete trusted group-lock snapshots; the source server claims and dispatches only its own local group.
+- MessagingService is only a wake-up mechanism; Q_GLOBAL polling and outboxes recover missed messages.
+- PR #126 wires QueueGroup/UnqueueGroup remotes and starts the worker in WaitingRoomBootstrap.
