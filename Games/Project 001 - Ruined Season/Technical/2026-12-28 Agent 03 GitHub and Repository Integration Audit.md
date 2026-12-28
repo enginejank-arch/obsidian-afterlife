@@ -184,9 +184,18 @@ Latest observed checks:
 - Luau parser and bytecode compilation: passed.
 - Rojo builds for all three projects: passed.
 - Advisory static diagnostics: completed.
-- Lune script execution: failed.
+- Lune script execution: failed; 35/79 passed, 22 failed and 22 blocked.
 
-The QA branch's release-readiness report records a NO-GO assessment. Its earlier 76-suite run had 30 passing and 46 non-passing scripts: 17 unsupported fake Roblox Instance classes, 3 scheduler/yield emulation limitations, 2 source parse failures, 3 table-freeze/immutability failures and 21 other assertion/runtime failures. The current PR head still has a failed Lune gate; the detailed per-script result for the latest head was not available in the inspected response.
+The QA branch's release-readiness report records a NO-GO assessment. The latest run for the current PR #78 head is workflow run 52277087585, job 161667889660. Its artifact afterlife-qa-lune-tests records **35/79 passed, 22 failed and 22 blocked**. Classification is exact:
+- 2 failed table-freeze/immutability tests;
+- 13 failed assertion/contract tests;
+- 7 failed runtime tests;
+- 18 blocked by unsupported fake Roblox Instance classes;
+- 4 blocked by Lune scheduler emulation.
+
+The failed suites include CombatServiceTest, GameplayCatalogTest, GameplayRuntimeFactoryTest, GameplayRuntimeServiceTest, MapInteractionManifestResolverTest, MapLoaderFiveMapTemplateContractTest, MapLoaderRuntimeReadinessTest, MapResourceDefinitionCompilerTest, MatchBackendTransferAttemptTest, MatchOutcomeCoordinatorTest, MatchResultsRewardIntegrationTest, MatchResultsServiceTest, RewardServiceTest, ThreatAbilityAllRoutesTest, ThreatAbilityRuntimeTest, MatchResultSnapshotBuilderTest, MatchSnapshotPublisherTest, RoleServiceAssignmentCoverageTest, SurvivorStateServiceTest, ThreatFiveMapOrchestrationTest and ThreatServiceTest. The blocked suites include engine-dependent map hazard, remote provisioner, match lifecycle, party snapshot, return lifecycle, client publication, shelter/objective and Threat movement/effect tests.
+
+The earlier Agent 01 audit records 33/78 for a prior run. That result is superseded by the latest 35/79 artifact. The current latest artifact and job log are available at https://github.com/enginejank-arch/Afterlife/actions/runs/52277087585.
 
 No TestEZ, Roblox Studio, device, multiplayer, live-service, publish or deployment verification is established by the CI evidence.
 
