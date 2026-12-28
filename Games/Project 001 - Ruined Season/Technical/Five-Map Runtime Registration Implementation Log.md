@@ -245,3 +245,14 @@ The source branch now makes ObjectiveInteractionAdapter fail closed when:
 Initialization now disconnects any already-created prompt connections when validation fails, avoiding partial adapter registration leaks. Definitions marked `IsFinalEscape=true` are classified as final escape even if their ObjectiveType is a non-final category, keeping them on the dedicated EscapeCoordinator path.
 
 This hardening prevents a map from entering a match with a required objective that has no trusted interaction point. It is source-only and remains untested in Roblox Studio.
+
+
+## Implementation wave 7 — catalog version bundle and runtime-ready gate
+
+- Added the version-bundle fields expected by the broader map-content contract to every V1 catalog entry: MapVersion, ContentRevision, ObjectiveGraphVersion, ItemCatalogVersion, ResourceNodeSetVersion, RecipeCatalogVersion, ShelterRegionSetVersion, ThreatAbilityCatalogVersion and AccessibilityProfileVersion.
+- Every entry remains explicitly `RuntimeReady=false` and `ManifestStatus=DesignOnly`; all unresolved version values remain `TBD`.
+- Added the shared MapCatalog readiness/version APIs (`IsRuntimeReady`, `IsVersionBundleReady`, `GetVersionBundle`, `GetAll`, `GetIds`) so the match branch can be reconciled with the newer matchmaking/map-readiness work without discarding that contract.
+- MatchService now rejects any map that is not catalog-runtime-ready before map loading. All five pairings therefore remain deliberately blocked from live match start.
+- MapLoader compares the authored template MapVersion against the canonical catalog MapVersion. Loaded map context and match snapshots carry the version bundle.
+
+This closes a fail-open gap where a map could be admitted merely because its ID was recognized. Identity is not readiness. No map has been marked RuntimeReady, and no version/TBD values were fabricated.
