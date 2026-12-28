@@ -8,6 +8,7 @@ MatchBackend.__index = MatchBackend
 
 local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
 local CompositeMatchTransfer = require(script.Parent:WaitForChild("CompositeMatchTransfer"))
+local COMPOSITE_LAUNCH_CLAIM_RECOVERY_SECONDS = 30 -- operational recovery lease; not a gameplay timer.
 
 local function isInteger(value: any): boolean
 	return typeof(value) == "number"
@@ -122,7 +123,7 @@ local function compositePrepared(record: any): any
 	end
 	return {
 		Version = 2, MatchId = record.MatchId, AllocationId = record.AllocationId,
-		ReservationId = record.ReservationId, PlaceId = record.PlaceId,
+		ReservationId = record.ReservationId, RecordRevision = record.RecordRevision, PlaceId = record.PlaceId,
 		ReservedServerId = record.ReservedServerId, MapId = record.MapId,
 		RosterUserIds = copyArray(record.RosterUserIds), Roster = copyRoster(record.Roster),
 		Groups = groups,
@@ -472,6 +473,24 @@ function MatchBackend:ReconcileCompositeTransfer(matchId: string)
 	if record == nil then return "Pending", nil, reason or "RecordUnavailable" end
 	local valid, validationReason = CompositeMatchTransfer.Validate(record, matchId)
 	if not valid then return "Pending", nil, validationReason or "MalformedCompositeRecord" end
+	-- A process can die after the durable claim but before it records the
+	-- TeleportAsync outcome. Convert an expired Claimed state to LaunchUnknown;
+	-- never issue a second teleport based on a timeout alone.
+	local now = self:_now()
+	local changed = false
+	for _, group in ipairs(record.Groups) do
+		if group.State == "Claimed" and typeof(group.UpdatedAt) == "number"
+			and now - group.UpdatedAt >= COMPOSITE_LAUNCH_CLAIM_RECOVERY_SECONDS then
+			self:MarkCompositeLaunchUnknown(matchId, group.GroupId, group.LaunchAttemptId)
+			changed = true
+		end
+	end
+	if changed then
+		record, reason = self:_readMatch(matchId)
+		if record == nil then return "Pending", nil, reason or "RecordUnavailable" end
+		valid, validationReason = CompositeMatchTransfer.Validate(record, matchId)
+		if not valid then return "Pending", nil, validationReason or "MalformedCompositeRecord" end
+	end
 	local groups = {}
 	for _, group in ipairs(record.Groups) do
 		table.insert(groups, {
