@@ -928,3 +928,10 @@ The Agent 1 integration branch now registers **53 test suites** (up from the ear
 ### Queue safety gate
 
 Because the OD-069 worker currently writes dispatch outbox records without a consumer that can create a validated composite transfer, Agent 1 has not started it in WaitingRoomBootstrap. MatchmakingQueueAdmissionService now requires an explicit DispatchConsumerReady callback; WaitingRoomBootstrap supplies false and new Enqueue attempts fail closed with `MatchmakingDispatchConsumerUnavailable` before source party state or durable queue state is changed. Cancellation of existing queued tickets remains available. A registered regression test verifies this behavior.
+
+
+### Agent 2 latest source reconciliation — OD-067 and disconnect recovery
+
+The latest Agent 2 ResultValidator source (PR #66 head `d6897ccff275330d650ea18e6eaf6c3ad864f9c0`) now requires every member of a `Party` group to have `Role == "Survivor"`; solo groups may contain the Threat Controller. Agent 1 imported this latest source. The prior ResultValidator OD-070 conflict is resolved in the current Agent 1 integration branch. PR #32's unsupported OD-070 description claim remains unverified and must not be treated as an owner decision.
+
+A separate disconnect-recovery issue remains open: latest MatchService marks `DisconnectedUserIds[userId]` before calling MatchOutcomeCoordinator.HandleDisconnect. If that coordinator returns `Pending`, later HandlePlayerRemoving calls short-circuit, and no bounded replay is currently visible. Agent 1 requested clarification/fix on PR #66; Agent 2 owns this lifecycle policy. Disconnect recovery is not considered complete until this path is made retryable and tested.
