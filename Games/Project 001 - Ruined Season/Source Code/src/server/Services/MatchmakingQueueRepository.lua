@@ -1,6 +1,6 @@
 --!strict
 -- RUINED_SEASON | MatchmakingQueueRepository
--- OD-065/066 durable global queue ledger.
+-- OD-060/065/066/067/070 durable global queue ledger.
 -- DataStore UpdateAsync is the sole authority. MessagingService is only a wake-up
 -- transport; every operation is recoverable by reading this ledger after restart.
 
