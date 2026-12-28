@@ -291,3 +291,12 @@ New cross-branch verification is captured in [[Development Intelligence/Deep Res
 - YAML uses `environment-controller`; the compiler must normalize this explicitly to the chosen internal enum. Use `EnvironmentController` for consistency with the mode-aware runtime services and contract.
 
 Do not treat PR mergeable=true as runtime integration evidence. Choose one integration base, resolve the six overlapping files, and preserve the rule that exactly three maps use ThreatSpawn and two use ControllerAnchor.
+
+
+## Follow-on ability asset and WildfireRegionSet reconciliation
+
+See [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]].
+
+All five YAML map manifests currently omit EffectDefinitionId, AllowedRegionIds, CooldownSeconds, WarningSeconds, ActiveSeconds and the effect handler's required target hierarchy. They specify presentation intent (telegraph/counterplay/hardLimit) but do not yet satisfy the controller service input schema.
+
+Cinderline has an additional deterministic initialization blocker: WildfireSpreadService requires FuelLoad, SpreadDelaySeconds and ConnectedRegions on every HazardZones child. The current greybox generator emits only RegionId/PrototypeOnly for those containers. MatchService invokes WildfireSpreadService.Initialize during Cinderline match initialization; generated hazard-zone folders without the required attributes fail with InvalidWildfireRegion. A separate versioned WildfireRegionSet is required; do not infer its adjacency from normal traversal routes.
