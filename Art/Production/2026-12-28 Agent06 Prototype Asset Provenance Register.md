@@ -74,7 +74,7 @@ Static source checks confirmed:
 - all output folders/models/parts are marked PrototypeOnly and RuntimeReady remains false;
 - all 22 ModelId values are present in the canonical 3D Model Asset Catalog;
 - the validator covers all three prototype folders and includes classifier self-tests;
-- 117 extracted part-name tokens produce no gameplay-marker false positives, including the permitted CampgroundShelterSign descriptive sign.
+- 132 extracted part-name tokens produce no gameplay-marker false positives, including the permitted CampgroundShelterSign descriptive sign.
 
 Still required before production promotion:
 1. Owner/catalog-owner review of all proposed ModelIds and final concepts.
