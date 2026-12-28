@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `37a1fa938f908d35f53d88d73c0ddd577cfd75a8`  
+Current implementation head: `b132e9a895a16be9a9dd0c2fc19acd665fa9c7d3`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -78,7 +78,7 @@ These are design requirements/research findings, not proof that the maps or corr
 ## Verification status
 
 - PR #62 is open draft and unmerged. GitHub's mergeability flag has fluctuated between true and false; latest inspection reports false while compare still shows 0 commits behind the declared #37 parent. Recheck after stack reconciliation; this is not test or runtime evidence.
-- GitHub compare at the latest inspected head reports 243 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- GitHub compare at the latest inspected head reports 263 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft; GitHub currently reports it mergeable against its declared #37 parent branch.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed. `test.project.json` parses with 31 unique test entries and no duplicate test paths; all Agent 4 test scripts are registered.
@@ -126,7 +126,7 @@ Latest client integrity additions:
 
 Latest validation checkpoint:
 - Current game branch head: `10dd8dd77fcde17bac34022e2551cd5593e3e8d2`; 176 commits ahead, 0 behind, 19 changed files relative to the #37 parent branch.
-- `test.project.json` parses with 31 unique registered test entries; no duplicate paths; all nine Agent 4 test suites are registered.
+- `test.project.json` parses with 31 unique registered test entries; no duplicate paths; all ten Agent 4 test suites are registered.
 - GitHub combined status has no entries and the pull-request workflow query has no runs for this head. No CI pass is claimed.
 - No Luau execution, Rojo build or Roblox Studio test has been run.
 
@@ -179,7 +179,7 @@ Agent 4 added `SurvivorObjectiveSnapshotProvider` and a read-only Objective Boar
 
 
 Latest objective-board validation checkpoint:
-- Current #62 head: `54d0148ccacfc38f5fb5675fbaa14c4a565deb15`; compare is 223 commits ahead, 0 behind the declared #37 parent, 23 changed files.
+- Current #62 head: `54d0148ccacfc38f5fb5675fbaa14c4a565deb15`; compare is 223 commits ahead, 0 behind the declared #37 parent, 26 changed files.
 - Test project JSON parses with 32 unique registered test entries, no duplicate paths; the Objective provider suite is registered.
 - GitHub combined status contains no entries and the pull-request workflow query returns no runs. No CI pass is claimed.
 - No Luau execution, Rojo build or Roblox Studio run has occurred.
@@ -226,10 +226,32 @@ Agent 4 added `SurvivorClientPublicationBridge` to reduce Agent 1's live update 
 
 Latest #62 checkpoint:
 - Head `37a1fa938f908d35f53d88d73c0ddd577cfd75a8`; compare 243 ahead, 0 behind declared #37 parent; 23 changed files.
-- PR mergeability latest reports false. Test project parses with 33 unique entries, no duplicate paths; all nine Agent 4 suites are registered.
+- PR mergeability latest reports true. Test project parses with 33 unique entries, no duplicate paths; all nine Agent 4 suites are registered.
 - Combined status has no entries and no pull-request workflow runs found. No CI, Luau, Rojo or Roblox Studio execution is claimed.
 
 
 Obsidian documentation synchronization:
 - OD-071 and this Agent 4 progress record are carried on current-main draft PR #132: https://github.com/enginejank-arch/obsidian-afterlife/pull/132
 - Earlier behind-main PR #129 was closed as superseded; no owner decision or progress record was dropped.
+
+
+## Self-owned Shelter Board candidate
+
+Agent 4 added `SurvivorShelterSnapshotProvider` and a read-only MY SHELTERS screen:
+- Server-side provider queries map shelter regions through injected `GetShelterRegionIds(player, matchContext)`, then calls `ShelterService:GetStructuresInRegion(regionId)`.
+- Only structures with `OwnerUserId == player.UserId` and matching MatchId are projected.
+- Client receives BuildableId, RegionId, Health, MaximumHealth, State and per-structure Revision only. OwnerUserId, StructureId, Transform, CreatedAt, DefinitionVersion and Instance are omitted.
+- Per-owner DomainRevision advances only on PlacementCommitted, StructureDamaged and StructureRepaired. PlacementReserved is ignored.
+- SurvivorClientPublicationBridge optionally subscribes to the match-scoped ShelterService.StructureChanged event and publishes Shelters to admitted players in the match.
+- Candidate is read-only; no placement/repair mutation is enabled. Agent 3 review is pending on PR #61, including canonical ShelterZones region-ID source and MapVersion type reconciliation.
+- Added SurvivorShelterSnapshotProviderTest and composition/publication coverage; ten Agent 4 suites are registered.
+
+## Static CI verification
+
+- Added `.github/workflows/luau-validation.yml`, pinned to official Luau CLI 0.751 with a SHA-256-verified Linux archive.
+- Current head passed GitHub Actions run #2 (`52266615921`): 105 Luau files compiled; `match.project.json` and `test.project.json` parsed; 34 unique registered test paths were verified present.
+- This is static syntax/project validation only. It does not execute Roblox server tests or replace Rojo build, Studio, multiplayer or human playtesting.
+
+Latest #62 checkpoint:
+- Head `b132e9a895a16be9a9dd0c2fc19acd665fa9c7d3`; compare 263 ahead, 0 behind declared #37 parent; 26 changed files.
+- PR mergeability latest reports true. Combined status contains no separate status entries; the Luau validation workflow completed successfully.
