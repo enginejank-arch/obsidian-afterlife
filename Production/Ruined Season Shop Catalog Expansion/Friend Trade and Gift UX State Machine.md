@@ -267,3 +267,12 @@ The executable engineering contract for this design is [[Production/Ruined Seaso
 - Preserve the approved transfer rule: gift sender price level >= recipient; item-for-item trade requires equal levels. Missing/invalid results block transfer.
 - Trade invitation, Accept/Decline/Later and fixed status toasts are action UI, not chat. Do not add a fast free-text trade message/DM feature using ordinary remotes. Any genuine player-to-player conversation must use TextChatService and its privacy, filtering and abuse-reporting behavior.
 - See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] for platform details and test cases.
+
+
+## Currency separation — OD-072
+
+The Exchange transfers cosmetic CopyIds only. Salvage is a non-premium earned wallet and is never included in a trade offer, gift, escrow, transfer settlement or side payment. The UI must not expose a currency amount field or allow players to send Salvage to one another. Robux is never part of a trade offer.
+
+A cosmetic acquired with Salvage is otherwise the same transferable cosmetic copy as one acquired with a Developer Product receipt, subject to the same PolicyService, Managed Pricing, same-server friendship, copy reservation and durable TransferId rules. Record the acquisition route for audit/analytics, but do not use it to give a different trade entitlement.
+
+Prestige/career rewards are account-bound unlocks, not CopyIds. They never appear in Exchange inventory, are not giftable/tradeable and cannot be consumed by the death-loss system.
