@@ -554,3 +554,15 @@ The new performance and future policy details are maintained in [[Research/2026-
 - Prioritize first-60-second asset delivery. Defer noncritical friend/shop/social enrichment until the lobby is responsive, without weakening required profile/policy checks.
 - Stress-test AutomaticSize, layout constraints, large text and empty/maximum UI states across phone, tablet, desktop and gamepad.
 - World pings remain non-chat. Any preset phrases must be reviewed against Roblox Quick Words requirements; any genuine player conversation uses TextChatService/platform-integrated chat. Re-check May 2027 requirements before release.
+
+## 17. Third-pass cross-place, queue and animation engine controls
+
+Detailed source and regression cases: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §17.
+
+- TeleportInitFailed fires once per failed player in a group and includes a retry-ready fifth TeleportOptions argument. Separate synchronous TeleportAsync pcall errors from asynchronous failures; correlate exact per-player attempt identity and preserve the retry route.
+- Retry only definitively failed players with no ArrivalVerified fact. Preserve MatchId, TransferId and ReservedServerId; assign a new PlayerTransferAttemptId. Never relaunch the entire group because one member failed.
+- TeleportData is client-visible and unencrypted. It carries non-secret hints only; durable MatchRecord/TransferRecord authorizes destination admission.
+- Distinguish ReservedServerId, PrivateServerId, JobId, ReservedServerAccessCode and VipServerId. Studio Test/Team Test do not reproduce all production reserved-server identity values.
+- If MemoryStoreQueue is used for matchmaking, read is an invisibility lease, not deletion. Items may reappear after timeout or disappear on expiry. Process by QueueEntryId + QueueGeneration, reconcile the canonical queue record and make duplicate workers harmless.
+- Animator must be server-created and replicated. Non-player Threat rigs require server-started tracks. LoadAnimation always creates a new track; cache/reuse or use GetTrackByAnimationId. Load after Animator is in Workspace. Markers are presentation-only.
+- Workspace streaming settings are inspected/configured in Studio, not Luau. Atomic only guarantees initial descendant arrival; dynamic later-added descendants need explicit handling. Test PauseOutsideLoadedArea/GameplayPaused with actual map traversal and UI.
