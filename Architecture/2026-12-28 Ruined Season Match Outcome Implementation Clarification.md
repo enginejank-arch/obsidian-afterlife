@@ -64,3 +64,21 @@ RewardPolicy must receive an explicitly approved definition of role/outcome bonu
 Source modules and regression test files are present on the Agent 2 draft branch. Tests have been authored and registered but have **not** been executed in this pass. No Luau parser/type check, Rojo build, Roblox Studio, multiplayer, DataStore, TeleportService, publish or deployment pass is claimed.
 
 All five maps remain gated by their actual authored templates, approved version bundles, effect regions, approved tuning and Studio verification. Keep every map RuntimeReady=false until its full checklist is evidenced.
+
+## Disconnect recovery implementation update — 28 December 2026
+
+The current Agent 2 draft branch now contains a replayable disconnect transition rather than a duplicate-event short-circuit.
+
+- MatchService retains one pending request per disconnected participant until the canonical outcome coordinator and SurvivorStateService accept the pending transition.
+- The request preserves its server-generated DisconnectId, occurrence timestamp, pinned policy revision and grace deadline across retries.
+- The duplicate-disconnect marker is only committed after canonical state acceptance.
+- Bounded per-match recovery processes pending participant transitions, Threat pause propagation, unscheduled expiry timers and pending grace-expiry terminalization.
+- Scheduler exhaustion leaves state visible and preserves an explicit `RetryPendingDisconnects()` recovery entry point. No fixed polling loop, hidden retry ceiling or fabricated grace duration is added.
+- Early grace-timer delivery is re-armed with the original DisconnectId and deadline; it is not treated as terminal completion.
+- A successful grace-expiry policy decision commits the exact participant terminal transition before MatchService reevaluates or resolves the team outcome.
+
+The injected scheduler contract is `ScheduleDisconnectRecoveryRetry(key, attempt, callback)`, using the existing bounded retry configuration. Agent 1 must provide it through the per-match MatchService composition root. The MatchPlace lifecycle owner is unchanged.
+
+This is implementation work against OD-021/022/023 semantics, not approval of the candidate DisconnectPolicy or a numeric grace interval. The production provider must continue rejecting `RS_DISCONNECT_CANDIDATE_V1`.
+
+The Agent 2 branch now registers 51 server test suites, including pending-disconnect retry, scheduler exhaustion/manual recovery, grace-expiry retry and early-timer re-arm. Tests are authored and registered only; no execution has been verified.
