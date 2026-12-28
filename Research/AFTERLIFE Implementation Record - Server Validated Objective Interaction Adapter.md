@@ -61,7 +61,7 @@ The implementation follows and narrows the existing project contract:
 - [Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary): validate all client-triggered actions on the server; verify context, permissions, values, and instance structure; ProximityPrompt is not a trust boundary.
 - [Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote): RemoteEvents are communication primitives, not authorization; server must remain authoritative.
 - [Server authority model](https://create.roblox.com/docs/projects/server-authority): server is the source of truth for gameplay state.
-- [Luau documentation](https://create.roblox.com/docs/luau): strict typing and runtime type checks are appropriate for critical boundaries.
+- [Luau documentation](https://create.roblox.com/docs/luau): strict typing and runtime type checks are appropriate for critical boundaries.\n- [Network ownership, movement validation, and physics](https://create.roblox.com/docs/scripting/security/network-ownership): client network ownership can allow a player to manipulate character physics/position; the adapter's position checks must be paired with a movement-integrity policy.
 
 ## 5. Integration and verification status
 
@@ -76,7 +76,7 @@ The implementation follows and narrows the existing project contract:
 | Required-item interactions | Blocked | InventoryService transaction module not implemented |
 | Individual escape | Not implemented | Requires EscapeCoordinator and SurvivorStateService |
 | Luau typecheck / runtime tests | Not run | No Roblox Studio MCP session was available in this implementation pass |
-| Studio multiplayer verification | Not run | Requires the connected Roblox Studio workflow and authored map assets |
+| Movement-integrity validation | Missing | Character network ownership means server-observed position is not automatically cheat-proof; define and implement movement validation or approved server authority before release |\n| Studio multiplayer verification | Not run | Requires the connected Roblox Studio workflow and authored map assets |
 
 Do not describe this module as an integrated feature or playable gameplay loop yet. It is the first source implementation slice and a dependency for later map interaction work.
 
@@ -93,4 +93,4 @@ Do not describe this module as an integrated feature or playable gameplay loop y
 
 ## 7. Evidence boundary
 
-This record is an implementation delta, not a claim of completion. The GitHub feature-branch write confirms source synchronization only. It does not prove successful Luau compilation, Roblox runtime behavior, Studio place connectivity, asset availability, or game readiness.
+This record is an implementation delta, not a claim of completion. The GitHub feature-branch write confirms source synchronization only. It does not prove successful Luau compilation, Roblox runtime behavior, Studio place connectivity, asset availability, or game readiness. Roblox Studio's built-in MCP server runs locally and exposes place inspection, script editing, Luau execution and playtesting; the current ChatGPT Android session does not expose a Roblox Studio connector. Roblox documents quick-connect support for the ChatGPT desktop app and Codex CLI, not the mobile app. See [Roblox Studio MCP setup](https://create.roblox.com/docs/studio/mcp).
