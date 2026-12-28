@@ -1,0 +1,81 @@
+# Ruined Season — Party-Group Composite Transfer Contract
+
+**Version:** 2.0 (proposed integration contract)  
+**Status:** Adapter required; PR #93 composite primitives are not directly PartyService-compatible  
+**Implementation issue:** Obsidian #95 / #96
+
+## 1. Required distinction
+
+A social lobby is a persistent staging area with 1–24 members. A queue group is either one solo player or one intact 2–3-member party. Multiple queue groups may exist in the same social lobby and may be dispatched to different matches independently.
+
+Therefore:
+- Group reservation/dispatch must not set the entire LobbyService snapshot to Transferring.
+- One party's dispatch must not complete or close the social lobby.
+- Unrelated parties and lobby members must remain in the lobby.
+- Matchmaking/transfer must use PartyService group identity and lock revisions.
+
+## 2. Trusted source-group lock snapshot
+
+The source server constructs a server-only snapshot by combining the Q_GLOBAL lock request with PartyService.LockQueueGroup's returned lock:
+
+- GroupId, GroupKind, GroupGeneration
+- LobbyId, MapId
+- SourcePlaceId, SourceJobId
+- ReservationId, MatchId
+- ExpectedLobbyRevision, LockedLobbyRevision
+- ExpectedGroupRevision, LockedGroupRevision
+- Group StartToken
+- Exact locked Members: UserId, JoinOrder, JoinedAt, Ready
+- Group/lock operation identity and queue fence
+
+PartyService is authoritative for the lock; Q_GLOBAL is authoritative for reservation/outbox. The source server must verify SourceJobId == game.JobId and SourcePlaceId == game.PlaceId.
+
+## 3. Composite M_<MatchId> record
+
+One durable M_<MatchId> record contains:
+- MatchId, AllocationId, MapId, PlaceId, ReservedServerId
+- MaximumPlayers = 12
+- Match state and schema revision
+- All selected groups with source identity, group generation/revisions, lobby revisions, StartToken, exact members and per-group dispatch state
+- Per-player transfer attempt IDs and arrival/failure state
+
+Creation rejects duplicate groups/users, mixed MapIds, invalid Party sizes, incomplete locks and rosters outside 2–12.
+
+## 4. Source-group dispatch
+
+- MatchCoordinator receives the trusted locked group snapshot, not a lobby-wide start token.
+- MatchBackend validates the group against M_<MatchId>, including GroupId, LobbyId, MapId, SourceJobId/PlaceId, StartToken, locked revisions, generation and exact member list.
+- MatchBackend teleports only currently connected Players belonging to that group and sets MatchId, GroupId and per-player attempt IDs in TeleportData.
+- The source server never teleports Players from another JobId.
+- Durable group claim is written before TeleportAsync.
+- An uncertain TeleportAsync result becomes LaunchUnknown; never blindly launch the same group again.
+- The source social lobby remains Open. Do not call LobbyService.MarkTransferring or _completeLobby for a group-level dispatch.
+- Group unlock/requeue on abort is performed by the queue worker through PartyService.ReleaseQueueGroup and Q_GLOBAL unlock acknowledgements, not by completing the entire lobby.
+
+## 5. MatchPlace arrival
+
+- MatchArrivalService reads M_<MatchId> through MatchRecordRepository.
+- It validates MatchId, GroupId, user id, per-player transfer attempt, source PlaceId and ReservedServerId.
+- It records arrival idempotently.
+- A player cannot be admitted by TeleportData alone.
+- MatchPlace runtime admission remains closed until the full committed roster, profiles, exact MapId, map runtime and role/controller definitions are ready.
+- RoleService assigns exactly one human Threat from the complete roster; PartyId does not restrict eligibility.
+
+## 6. Compatibility
+
+- Preserve existing V1 L_<LobbyId> reads/writes and single-lobby transfer behavior while new V2 records use M_<MatchId>.
+- MatchRecordRepository remains the sole writer for both record families.
+- Do not create parallel transfer repositories or dual writers.
+- Migration/recovery must recognize old V1 records and new V2 records without interpreting one as the other.
+
+## 7. Verification
+
+- Two parties in one social lobby dispatched to different matches; lobby remains Open.
+- One group lock/dispatch does not alter unrelated party revisions or membership.
+- Exact source JobId/PlaceId enforcement.
+- Duplicate dispatch, LaunchUnknown, partial teleport and late arrival.
+- Duplicate/unauthorized transfer attempts rejected.
+- Composite full roster arrival and result finalization.
+- V1 L_<LobbyId> regression tests remain green.
+
+**This contract requires a new group-scoped adapter; PR #93's current lobby-scoped coordinator is not directly compatible.**
