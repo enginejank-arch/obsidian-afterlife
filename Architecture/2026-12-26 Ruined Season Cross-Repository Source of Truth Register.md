@@ -340,3 +340,21 @@ The Obsidian Source Code snapshot has not been promoted to this branch. The exis
 ## Combined branch verification snapshot — 28 December 2026
 
 The implementation stack is PR #15 (party queue admission) → PR #17 (MatchPlace readiness) → PR #18 (durable result aggregate). All are open draft PRs and GitHub currently reports them clean/mergeable; none is merged to `main`. The stack registers 55 cases across six server test scripts, including 39 newly authored cases across the three increments. The new cases are not executed. The 23 previously reported passing tests remain deterministic service-double contract/source checks only, not live Roblox evidence.
+
+
+## Durable result/reward/return integration source update — 28 December 2026
+
+The project implementation repository `enginejank-arch/Afterlife` now has branch `codex/rs-results-reward-integration`, commit `222ffc08d7b62d95f4261060444c96dad5b7388a`, with draft stacked PR [#19](https://github.com/enginejank-arch/Afterlife/pull/19) based on PR #18.
+
+Source additions/changes:
+- `MatchResultsService.lua`: injected candidate builder, validator, RewardPolicy and operation identity; immutable Result + RewardPlan finalization and uncertain-write verification through MatchResultsRepository.
+- `MatchService.lua`: requires MatchResultsService and ReturnToHubCoordinator; enters Results only after durable Result + complete RewardPlan; enters Returning only after durable per-player return obligations; cleanup waits for verified completion of every participant's return. Result retry scheduling is injected; conflicting/invalid finalization is not blindly retried.
+- `RewardService.lua`: delivers only persisted GrantDeliveryLedger envelopes, claims before profile application, marks Applied after profile confirmation, and uses an injected retry scheduler.
+- `PlayerDataService.lua`: adds lease-bound `ApplyDurableRewardGrant(player, envelope)`, persisting GrantId + payload fingerprint with the profile delta.
+- `ReturnToHubCoordinator.lua`: per-player ReturnLedger orchestration, injected destination policy and transfer backend, attempt reconciliation and verified-arrival handoff. It never calls TeleportService directly.
+
+Fourteen deterministic service-double cases are authored/registered, not executed. The 23 previously reported passing tests remain deterministic contract/source checks only, not live Roblox multiplayer evidence. No live DataStore, Studio, TeleportService, MessagingService or multiplayer verification is claimed.
+
+**Not complete / explicit gates:** MatchPlaceBootstrap does not yet construct or wire these services. ResultBuilder, ResultValidator, RewardPolicy, result/operation versioning and retry scheduler remain required injected dependencies. StoreProvider, exact DataStore name/scope/key/schema, claim lease and ReturnFailurePolicy remain unresolved. ReturnTransferBackend and ReturnArrivalService are not implemented. Destination policy, original-lobby/private-party continuity, fallback, retry/grace and retention decisions remain owner gates. The five maps remain not runtime-ready and MatchPlace must remain fail-closed.
+
+The project-repository implementation branch is not merged to `main`. The Obsidian Source Code snapshot has not been synchronized to this branch. The earlier conflict between vault-canonical-code wording and the semantic authority register remains unresolved; this addendum records the committed implementation facts without claiming source-snapshot synchronization.
