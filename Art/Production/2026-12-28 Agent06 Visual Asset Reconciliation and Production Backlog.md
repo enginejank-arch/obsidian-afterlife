@@ -358,3 +358,7 @@ The current canonical index records 99 Markdown files under Generated Asset Pack
 ### Model catalog identity reconciliation
 
 The prototype-to-catalog crosswalk is recorded in [[Art/Production/2026-12-28 Agent06 Landmark and Threat Prototype to Model Catalog Crosswalk]]. The Forgotten Valley floodgate prototype now uses the existing design ID VAL_Landmark_FloodGate and maps to generated brief ENV3D-FV-001; OBJ_VAL_FloodGateControl remains a separate objective prop. Rookery, Ashglass and Cinderline landmark IDs, plus additional Forest/Valley/Threat IDs, are explicitly proposed and remain unapproved pending catalog-owner review.
+
+### Prototype asset provenance
+
+The [[Art/Production/2026-12-28 Agent06 Prototype Asset Provenance Register]] records all 22 ModelIds, source files, tool/date/version, dependencies, rights boundary, 72 landmark Parts and 40 Threat presentation Parts. No binary deliverable, Roblox upload or runtime consumer exists; all entries remain Proposed / PrototypeOnly.
