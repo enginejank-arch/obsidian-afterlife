@@ -485,3 +485,8 @@ The screen/state design above remains the visual and interaction authority. Code
 - Use local client-side interpolation for presentation-only UI/effects where server ownership is unnecessary; authoritative game state and transaction results remain server-owned.
 
 These are implementation/verification constraints, not permission to invent final pixel values, breakpoints, color tokens or motion durations. Numerical design tokens remain subject to the UI system's existing approval boundary.
+
+
+## Audio research and prototype audit update
+
+The current audio implementation authority includes verified AudioPlayer/AudioEmitter/AudioListener lifecycle, permission, spatialization, loading and acceptance details. Before implementation, Codex must also read [[Production/Ruined Season Audio Production/Legacy Audio Prototype Audit and Migration Checklist]] and must not copy the legacy vault prototypes unchanged. UI and map audio success cues remain gated by authoritative state; critical information must retain visual/text equivalents.
