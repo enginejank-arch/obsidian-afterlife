@@ -8,16 +8,17 @@
 
 ## Objective
 
-Prepare the actual Afterlife Roblox game repository to support the 100 owner-supplied cosmetic SKU placeholders with a deterministic, server-authoritative, auditable catalog and correct dynamic price display. Use the crosswalk as a proposed mapping, not as proof of Creator Hub listing identity. The task is to reconcile and implement safe draft data and code contracts—not to activate commerce or alter Creator Hub prices.
+Prepare the actual Afterlife Roblox game repository to support 114 owner-supplied cosmetic SKU placeholder IDs with a deterministic, server-authoritative, auditable catalog and correct dynamic price display. The crosswalk contains 105 existing selected concepts (100 originally mapped SKUs plus five newly mapped retained banners) and nine additional creative concept proposals that have not been owner-selected. Use all mappings as provisional until Creator Hub listing identity and product type are verified. The task is to reconcile and implement safe draft data and code contracts—not to activate commerce or alter Creator Hub prices.
 
 ## Non-negotiable source of truth
 
 - Vault repo: `enginejank-arch/obsidian-afterlife`, branch `production/ruined-season-shop-catalog-expansion`.
 - Game repo: `enginejank-arch/Afterlife`. Inspect the current branch and all open shop PRs before editing. Do not assume `main` is the newest shop implementation.
 - SKU crosswalk: [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]].
-- Original placeholder prices are all 1. Proposed default prices are in the crosswalk. Preserve every supplied Product ID exactly.
-- Placeholder keys are not proven Creator Hub product names. Key 69 was supplied as `##`; key 104 is absent.
-- The crosswalk's category block mapping is provisional and must be checked against Creator Hub and any original source list.
+- All 114 source placeholder prices are 1. Proposed default prices for 114 rows are in the crosswalk; the proposed catalog-price sum is 12,936 Robux (not a revenue forecast). Preserve every supplied Product ID exactly.
+- Original keys 15–115 are mapped as before; extension keys 0–9 and 11–14 are assigned provisionally. Keys 10 and 104 are absent. Key 69 was supplied as `##`; key 1 carried the literal source-name alias `name`.
+- The five previously unassigned retained banner concepts now have proposed IDs. Nine further concepts (two Survivor, five Threat, two emotes) are draft extensions, not part of the owner-selected 105-candidate pool and not production/sale approved.
+- The crosswalk's original category mapping and the new creative assignments are provisional and must be verified against Creator Hub and the owner's original source list.
 - 5 banner concepts RS-BANNER-021–025 have no Product IDs and must remain unassigned.
 
 ## Phase 0 — repository and platform reconnaissance
@@ -26,12 +27,14 @@ Before changing code:
 1. Inspect active branch, default branch, current working tree, open PRs, latest commits, CI and Rojo project mappings.
 2. Inspect every shop-related module: `MonetizationCatalog`, `MonetizationService`, `ShopService`, `CosmeticCatalog`, `PlayerDataService`, profile schema/session service, shop remotes/controllers, receipt processor and startup wiring.
 3. Reconcile latest source against the vault architecture and prior shop handoff. Record whether the implementation uses Passes or Developer Products.
-4. Verify each of the 100 supplied IDs in the correct Creator Hub experience. Record exact listing name, product type, enabled/sale state and current platform price. Do not assume the numeric IDs are all the same product type.
+4. Verify each of the 114 supplied IDs in the correct Creator Hub experience. Record exact listing name, product type, enabled/sale state and current platform price. Do not assume the numeric IDs are all the same product type.
 5. Stop any row whose Creator Hub listing name/type/experience conflicts with the proposed crosswalk. Do not silently remap it.
 
 Deliver a reconciliation report before data activation.
 
 ## Phase 1 — typed SKU manifest
+
+Create a draft-only manifest for 114 supplied Product IDs. Keep the nine new concept extensions explicitly Proposed/Unselected; they may be represented in a planning manifest, but must not be emitted into the active catalog or receive grants until the owner selects them and assets are accepted. The five added banner IDs map to existing retained candidates RS-BANNER-021–025, not new concepts.
 
 Create a draft-only manifest with fields equivalent to:
 - immutable internal `SkuKey`
@@ -99,10 +102,29 @@ Required tests:
 
 Run the repo's actual formatter, linter, type/static checks and tests discovered in Phase 0. Then execute Roblox Studio runtime and purchase-sandbox verification if the environment supports it. Clearly mark any unavailable verification as NOT RUN.
 
+
+## Extension concept notes for Codex (draft only)
+
+These nine additions are pricing/catalog proposals, not owner-selected candidates or asset-production authorizations:
+
+| Draft ID | Display name | Proposed default price | Build/validation direction |
+|---|---|---:|---|
+| RS-SURV-031 | Signal-Bearer Jacket | 149 R$ | Weathered charcoal field shell, restrained muted-orange signal tabs and reinforced seams; no increased visibility or detection effect. |
+| RS-SURV-032 | Firebreak Crew Layer | 149 R$ | Ash-grey canvas work layer, repaired cuffs and restrained ember-thread detail; no heat/fire resistance or movement effect. |
+| RS-THRT-026 | Mosswater Reliquary (Warden) | 199 R$ | Moss-grey and wet-stone material pass; preserve Warden silhouette, face/hand readability and all tracking/counterplay rules. |
+| RS-THRT-027 | The Closed Pavilion (Bellman) | 229 R$ | Faded dark-velvet and aged-brass presentation; preserve one signature tolling prop and identical lure/audio cues. |
+| RS-THRT-028 | Quenchline Iron (Breaker) | 199 R$ | Cooled steel, water-stained soot and restrained oxide; do not change mass, apparent reach, defensive tells or attack readability. |
+| RS-THRT-029 | Floodplain Static (Tempest) | 179 R$ | Storm-slate cloud layers and bounded localized utility flicker; keep hazard bounds, forecasts, route landmarks and warning states identical. |
+| RS-THRT-030 | Blackwind Afterglow (Wildfire) | 179 R$ | Wind-shaped ember and smoke presentation; preserve authoritative fireline, warning windows, visibility and safe-route readability. |
+| RS-EMOTE-026 | Hold the Line | 69 R$ | Brief planted stance and open-palm gesture; must not communicate a real gameplay command or alter movement/collision. |
+| RS-EMOTE-027 | Radio Check | 59 R$ | Short shoulder-radio mime and return to idle; no audio, range, ping or team-information advantage. |
+
+Treat every one of these rows as Draft / Proposed / Unselected until the owner makes a separate selection decision. Do not generate grant definitions from names alone.
+
 ## Phase 6 — owner approval and release gate
 
 Keep `CommerceEnabled = false`, all active product maps empty, and draft listings hidden until:
-- all 100 ID/product-type/listing mappings are verified;
+- all 114 ID/product-type/listing mappings are verified;
 - the category allocation and key 69 mapping are confirmed;
 - all assets, provenance, CosmeticIds and grants are production accepted;
 - prices are explicitly owner-approved;
@@ -115,7 +137,7 @@ Codex must not edit live Creator Hub prices or enable commerce. Those are separa
 
 Return:
 1. branch and commit inspected;
-2. 100-row Creator Hub verification matrix;
+2. 114-row Creator Hub verification matrix;
 3. unresolved/conflicting/missing rows;
 4. exact files changed and why;
 5. catalog/grant schema and migration details;
