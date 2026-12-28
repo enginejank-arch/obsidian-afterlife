@@ -4,6 +4,8 @@
 -- Design-only maps remain unavailable to production until their manifests,
 -- content catalogs, assets and runtime verification are approved.
 
+local MapManifestCatalog = require(script.Parent:WaitForChild("MapManifestCatalog"))
+
 local MapCatalog = {}
 
 local DEFINITIONS = {
@@ -79,7 +81,26 @@ end
 
 function MapCatalog.IsRuntimeReady(mapId: string): boolean
 	local definition = DEFINITIONS[mapId]
-	return definition ~= nil and definition.RuntimeReady == true
+	local manifest = MapManifestCatalog.Get(mapId)
+	if definition == nil or definition.RuntimeReady ~= true or manifest == nil or manifest.Status ~= "Approved" then
+		return false
+	end
+	for _, versionKey in ipairs({
+		"MapVersion",
+		"ContentRevision",
+		"ObjectiveGraphVersion",
+		"ItemCatalogVersion",
+		"ResourceNodeSetVersion",
+		"RecipeCatalogVersion",
+		"ShelterRegionSetVersion",
+		"ThreatAbilityCatalogVersion",
+		"MatchConfigVersion",
+	}) do
+		if typeof(manifest[versionKey]) ~= "string" or manifest[versionKey] == "" then
+			return false
+		end
+	end
+	return true
 end
 
 function MapCatalog.IsSelectable(mapId: string, allowGreybox: boolean?): boolean
