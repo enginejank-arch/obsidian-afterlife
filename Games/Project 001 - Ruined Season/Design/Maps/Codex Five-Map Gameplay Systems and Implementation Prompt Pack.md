@@ -812,3 +812,20 @@ Read [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Objective Interact
 Keep physical InteractionPointId separate from InteractionId, ObjectiveId, RegionId, TargetMarkerId and StageId. One station may host multiple sequential server interactions; the server chooses the only valid next stage from committed state. Do not use one giant prompt to advance multiple stages or permit client progress/stage selection.
 
 The point/stage registry is the proposed authoring crosswalk for the current YAML defects. Codex must resolve all approval-required point regions before compiling.
+
+
+## 25. Compiled objective graph vs runtime template — critical parity gate
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Runtime Projection and Solo Completion Parity Research Delta]].
+
+The compiler validates `RequiredPlayers == 1` on its typed Luau projection, but the inspected MapLoader retains the compiled Manifest and the raw ObjectiveDefinitions folder independently. The inspected ObjectiveService then calls GetTemplate(mapId) and reads RequiredPlayers/RequiredProgress/Dependencies from that template folder; it does not consume the compiled Manifest.Objectives or compare the two sources.
+
+Before implementing objective interactions or enabling any map:
+- make the loaded per-MatchId compiled manifest the one runtime objective source, or implement exact MapLoader template-vs-manifest objective parity and fail closed;
+- have ObjectiveService initialize from the version-pinned loaded MapData/compiled graph, not a fresh unpinned template lookup;
+- reject missing/extra objective definitions and mismatched RequiredPlayers, RequiredProgress, Dependencies, ObjectiveType, FinalEscape and names;
+- set RequiredPlayers=1 in canonical authored YAML for the fixed V1 rule;
+- do not promote Luau RequiredProgress=1 placeholders into live tuning;
+- add per-objective progress rule/stage definitions and prove one Survivor can complete each graph.
+
+A passing MapManifestCompiler test alone does not prove the graph used in a match is the graph it validated.
