@@ -283,3 +283,10 @@ Before any runtime-ready gate:
 The current code has two adapters but only the prompt-bound ObjectiveInteractionAdapter is wired into MatchService. TrustedInteractionAdapter is not wired; its manifest.Interactions compiler field and injected AllowRequest/GetMatchContext policies are absent/unproven. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]].
 
 The current ObjectiveService is a scalar progress counter with no ordered stage owner. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]]. Implement one canonical interaction gateway and server-owned StageState before enabling any multi-stage prompts.
+
+
+## 25. Interaction adapter integration remains a production gate
+
+See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]].
+
+The current game repository has two adapter modules; MatchService still wires the legacy prompt-based ObjectiveInteractionAdapter. TrustedInteractionAdapter is present, but its manifest.Interactions field and injected AllowRequest/GetMatchContext dependencies are not yet integrated. The compiler branch omits Interactions. ReadinessGate checks ModuleScript presence, not runtime wiring. Do not enable prompts until one canonical server interaction path, policy and stage enforcement are active and tested.
