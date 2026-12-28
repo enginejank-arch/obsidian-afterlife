@@ -535,3 +535,27 @@ See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest C
 **Symptom:** Incorrect controller spawn rules, marker schemas or template bundle mismatches remain undetected.
 **Control:** Keep fail-closed test and add injected/fake catalog positive fixtures for EmbodiedHunter and EnvironmentController, full version-bundle mismatch tests and marker/controller adapter tests.
 **Proof:** Tests reach the template-validation and placement branches with valid approved fixtures, plus reject each corrupted field separately.
+
+### F43 — Group teleport callback treated as one aggregate failure
+**Cause:** Agent assumes one TeleportInitFailed event represents the full group or ignores the retry-ready fifth TeleportOptions parameter.  
+**Symptom:** Successful arrivals are retried, one failed player is lost, or retries silently route to a different server.  
+**Control:** Handle one event per failed Player; distinguish synchronous pcall failure from asynchronous event failure; correlate exact per-player attempt and inspect the provided retry options. Retry only the failed player under approved policy, preserving match/transfer/reserved-server identity.  
+**Proof:** Partial group arrival test with one player failing, event-supplied retry options, and no duplicate/replacement match.
+
+### F44 — Studio reserved-server identity mistaken for production behavior
+**Cause:** Codex uses JobId or PrivateServerId presence as its sole environment check in Studio Test/Team Test.  
+**Symptom:** A Studio-only private-server value is mistaken for a real production reservation or the wrong ID is reused for additional players.  
+**Control:** Distinguish ReservedServerId, destination PrivateServerId, JobId, ReservedServerAccessCode and VipServerId. Explicitly account for Test/Team Test differences; production routing needs a separate verification environment.  
+**Proof:** Test and Team Test behavior table plus non-production published integration evidence.
+
+### F45 — MemoryStoreQueue assumed to process exactly once
+**Cause:** Agent treats ReadAsync as destructive dequeue or assumes RemoveAsync always succeeds.  
+**Symptom:** Duplicate queue processing creates two cohort memberships or an expired item silently loses a player.  
+**Control:** MemoryStoreQueue items are invisible during a bounded visibility timeout, must be explicitly removed, can reappear after failure, and can expire. Process idempotently by QueueEntryId + QueueGeneration and reconcile against authoritative queue membership.  
+**Proof:** Duplicate worker, failed removal, invisibility timeout and item-expiry scenarios.
+
+### F46 — NPC animations do not replicate or create duplicate tracks
+**Cause:** Animator is created locally, NPC tracks are played only on a client, or LoadAnimation is called for every state update.  
+**Symptom:** Other clients see a frozen Threat, track counts grow, or old rig connections affect respawns.  
+**Control:** Server-create and replicate Animator; load/start non-player rig tracks on server; cache/reuse tracks; load after Workspace parenting; clean up by rig generation. Markers remain presentation-only.  
+**Proof:** Two-client NPC replication, repeated state update, marker omission/duplication and rig lifecycle tests.
