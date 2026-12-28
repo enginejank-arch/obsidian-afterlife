@@ -63,7 +63,7 @@ The 72 Part count is source-authored geometry count, not an optimized part budge
 | Forgotten Valley | Tempest | ENV_Tempest_FieldPresentation | Environmental storm-front study | Proposed |
 | Cinderline Ridge | Wildfire | ENV_Wildfire_FieldPresentation | Environmental fire-front/smoke study | Proposed |
 
-The 40 Part count is source-authored geometry count: 8 Warden, 8 Bellman, 10 Breaker, 7 Tempest and 7 Wildfire. No Humanoid, Animator, animation controller, hitbox, ability, damage volume, hazard boundary, sound, prompt or gameplay state is created. Tempest and Wildfire remain environmental Controllers, not creatures.
+The 40 Part count is source-authored geometry count: 8 Warden, 10 Bellman, 10 Breaker, 7 Tempest and 7 Wildfire. No Humanoid, Animator, animation controller, hitbox, ability, damage volume, hazard boundary, sound, prompt or gameplay state is created. Tempest and Wildfire remain environmental Controllers, not creatures.
 
 ## 4. Validation and acceptance
 
@@ -94,7 +94,7 @@ The following Git blob SHAs were fetched from both repositories and confirmed id
 | File | Git blob SHA |
 |---|---|
 | BuildFiveMapLandmarkPrototype.lua | 21ae1a1c1a8bd8ddd21a2e88ff344b9fb94d2752 |
-| BuildFiveThreatPresentationPrototype.lua | cf522d68f4516f70db19e334e37b6e0d027492ee |
+| BuildFiveThreatPresentationPrototype.lua | e794c808d8a013255fd74cc2203624ddea1cfd7b |
 | ValidateFiveMapVisualPass.lua | e9f11572d72694f76973dce0c8bb99d1032b3cf3 |
 | Agent06VisualPassValidationContract.md | 7e0c7c3d3c3fab50f726f5f9f803de1590894f30 |
 
