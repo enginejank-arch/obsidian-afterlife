@@ -679,3 +679,20 @@ The validator's fail-closed report was expanded to list the remaining production
 The current Studio validator now reports explicit blockers for production model/texture/audio import, objective/resource/shelter/hazard runtime bindings, Threat/EnvironmentController execution, solo completion, eleven-Survivor/full-roster traversal and Studio/human multiplayer evidence. Passing its semantic checks would still not certify RuntimeReady.
 
 No inherited PR was merged. No production environment, imported binary asset, Studio execution, solo pass, eleven-Survivor pass or human multiplayer evidence is verified. All five maps remain mandatory and fail-closed.
+
+
+### Consolidated static source cross-check
+
+A fresh source-only cross-check compared all five YAML manifests with MapManifestCatalog, MapLoader, BuildFiveMapGreyboxes and ValidateFiveMapGreyboxes.
+
+| Map | Survivor spawns | Resource nodes | Shelter zones | Objective interactions | Route graph |
+|---|---:|---:|---:|---:|---|
+| Hollow Forest | 11/11 | 7/7 | 2/2 | 6/6 | 7 regions / 8 links, connected |
+| Forgotten Valley | 11/11 | 8/8 | 3/3 | 6/6 | 7 regions / 8 links, connected |
+| Rookery Fairgrounds | 11/11 | 7/7 | 2/2 | 6/6 | 8 regions / 10 links, connected |
+| Ashglass Foundry | 11/11 | 7/7 | 2/2 | 6/6 | 8 regions / 10 links, connected |
+| Cinderline Ridge | 11/11 | 8/8 | 2/2 | 6/6 | 8 regions / 10 links, connected |
+
+All listed IDs match exactly between YAML, generator and validator; Survivor spawn IDs also match the runtime catalog. Extraction region/required-objective pairs match across YAML, generator and validator. MapLoader uses the canonical AfterlifeMaps folder and checks compiled spawn candidate names.
+
+The source report was updated in commit `3ecdc05acc46c9bda199abe7eefc780d3b2dc5ae`. This is not executed test evidence. Studio traversal/collision, hazard behavior, objective playability, solo completion, eleven-Survivor/full-roster matches and human playtesting remain outstanding.
