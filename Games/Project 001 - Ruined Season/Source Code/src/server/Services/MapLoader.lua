@@ -67,6 +67,12 @@ function MapLoader:_resolveTemplate(mapId: string)
 	if template == nil or not template:IsA("Model") then
 		return nil, nil, "MapTemplateMissing"
 	end
+	if template:GetAttribute("GreyboxOnly") == true and not self._allowGreybox then
+		return nil, nil, "GreyboxTemplateNotProduction"
+	end
+	if definition.RuntimeReady == true and template:GetAttribute("ProductionArtApproved") ~= true and not self._allowGreybox then
+		return nil, nil, "ProductionTemplateNotApproved"
+	end
 	return template, definition, nil
 end
 
