@@ -382,7 +382,7 @@ The historical GDD and old multiplayer architecture remain preserved as evidence
 - Canonical vault `main`: `84e16e41624750dc9442e9523af37dbfa50cef2c`. The main owner-decision register still contains OD-001–OD-069; OD-070–OD-072 remain unsynchronized into main.
 - Game source `main`: `0016b9f2b93fc057196e621238bb911416a5853a`.
 - This Agent 02 canon branch: `agent02/canon-reconstruction-od001-072-2026-12-28` @ `2542cb50bd7f300c78085fdf9536e85a2cb8246d`; PR #141 remains open, draft, unmerged and mergeable at the latest inspected snapshot.
-- Agent 01 PR #69: open, draft, unmerged; head advanced to `7ca7f34b210fbbaff130ae67999c3a6569aeac9d`, base `codex/afterlife-policy-results-port-v1` @ `ea807782fce530dc68b07cc237c0fe8fe1e78ea6`. GitHub currently reports mergeable against that declared base. This does not mean it is integrated into main or runtime-ready.
+- Agent 01 PR #69: open, draft, unmerged; head advanced to `f6c7d6d6051048f984cbdfa2e2ea3cf70debe5be`, base `codex/afterlife-policy-results-port-v1` @ `ea807782fce530dc68b07cc237c0fe8fe1e78ea6`. GitHub currently reports mergeable against that declared base. This does not mean it is integrated into main or runtime-ready.
 - Agent 02 source PR #66: open, draft, unmerged; head `042d9e7b014898b72868d262798f80e689df322d`, base `codex/rs-policy-results-stack-on-threat-orchestrator` @ `ca01ed6e5611f99b9d2a692c209f85b6ac41da91`. GitHub currently reports mergeable against its declared base.
 - Agent 03 vault PR #145, Agent 05 vault PR #143 and #147 are open draft documentation handoffs based on vault main @ `84e16e41624750dc9442e9523af37dbfa50cef2c`. They are useful evidence and coordination inputs, not merged canon.
 
@@ -398,7 +398,7 @@ The later integrated workflow run **52278323908** executed on Agent 01 commit `1
 - Advisory lint/format/type diagnostics: completed successfully as advisory jobs.
 - Lune sandbox: **36/79 passed, 20 failed, 23 blocked**; the job failed.
 
-The 23 blocked suites are emulator limitations, not passes. The 20 failed suites are real non-passes requiring triage; they must not be relabeled as emulator blocks without evidence. This run is older than the currently observed Agent 01 PR #69 head `7ca7f34b210fbbaff130ae67999c3a6569aeac9d`. No current-head QA pass is established.
+The 23 blocked suites are emulator limitations, not passes. The 20 failed suites are real non-passes requiring triage; they must not be relabeled as emulator blocks without evidence. This run is older than the currently observed Agent 01 PR #69 head `f6c7d6d6051048f984cbdfa2e2ea3cf70debe5be`. No current-head QA pass is established.
 
 **Release determination remains NO-GO.** No TestEZ/Roblox Studio, device, multi-client, 1v1/five-map, 12-player, 24-lobby, live DataStore/MessagingService/TeleportService, receipt, performance, publishing or deployment evidence is established by these workflow jobs.
 
@@ -458,3 +458,8 @@ This does not mean the shop is ready. The known 18 entries remain planning slots
 ### 12.8 Supersession note
 
 This section supersedes earlier statements in this document that described PR #78 as open/draft or reported the earlier 33/78 and 35/79 QA snapshots as the latest integrated result. The authoritative QA snapshot in this section is run 52278323908 on commit `1ffcb5c`, with 36/79 passed, 20 failed and 23 blocked. It does **not** supersede the source branch's newer head SHA; no current-head QA run is established.
+
+
+### 12.9 Head refresh — 28 December 2026, 10:54 UTC
+
+A final live re-fetch after the preceding audit shows Agent 01 PR #69 has advanced again to head `f6c7d6d6051048f984cbdfa2e2ea3cf70debe5be`. GitHub reports it mergeable against its declared integration base, but it remains open, draft and unmerged. The latest inspected MatchPlace bootstrap blob is unchanged: the seven required runtime references are still nil and passed to the startup coordinator. QA run #52278323908 remains attached to older commit `1ffcb5ca5a2ea6a6f9d6ef055357a922671bb17a`; no run for `f6c7d6d` was found in this pass. Therefore the latest Agent 01 head remains unverified by that QA run.
