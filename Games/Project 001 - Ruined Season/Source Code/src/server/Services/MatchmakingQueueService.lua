@@ -455,7 +455,7 @@ function QueueService:_handleLockGroup(message: any)
 	if not acknowledged then
 		local state = self._queueRepository:Read()
 		local lease = state and state.WorkerLease
-		if lease == nil or lease.OwnerId ~= message.WorkerId or lease.Fence ~= message.Fence then
+		if lease == nil or lease.OwnerId ~= message.WorkerId or lease.Fence ~= message.Fence or lease.LeaseUntil <= self._clock() then
 			return false -- a new leader will replay the idempotent lock request
 		end
 		self:_publish(LOCK_FAILURE_TOPIC, {
@@ -650,8 +650,12 @@ function QueueService:_handleDispatch(message: any)
 		local state = self._queueRepository:Read()
 		local existing = state and findOutbox(state, message.OutboxId) or nil
 		if existing ~= nil and existing.State == "Completed" then return true end
-		if existing == nil or existing.State ~= "Dispatching"
-			or existing.AttemptId ~= message.AttemptId or existing.WorkerFence ~= message.Fence then
+		local lease = state and state.WorkerLease
+		if lease == nil or lease.OwnerId ~= message.WorkerId or lease.Fence ~= message.Fence
+			or lease.LeaseUntil <= self._clock()
+			or existing == nil or existing.State ~= "Dispatching"
+			or existing.AttemptId ~= message.AttemptId or existing.WorkerFence ~= message.Fence
+			or (existing.LeaseUntil or 0) <= self._clock() then
 			return false
 		end
 		item = existing
