@@ -137,3 +137,7 @@ The edge-case research now includes cross-place teleport retry, reserved-server 
 ## Fourth-pass asset rights and geometry updates — 27 December 2026
 
 Current asset work must now pass [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19: per-asset ownership/rights, moderation, full dependency permissions, exact UniverseId grants, and model collision/render verification. Asset Privacy does not cover all asset types, and Restricted production-game permission grants are permanent. See the updated Art model catalog, animation registry, audio design bible and five-map 1v1 validation plan.
+
+## Reusable asset rights ledger — 27 December 2026
+
+Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] for every actual mesh, image, decal, animation, audio, model/package and dependent asset. It tracks provenance, moderation, exact UniverseId permission, Studio runtime verification, collision/LOD and explicit approval. The template is blank and does not imply assets have been created or permissioned.
