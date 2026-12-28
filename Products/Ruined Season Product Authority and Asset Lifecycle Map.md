@@ -109,3 +109,10 @@ The current root Git tree confirms 54 canonical written pack documents plus the 
 | Objective/resource/shelter/hazard/Threat marker identities | Stable design references | Authored in source; physical Studio inspection pending | No |
 
 All generated world geometry is provisional primitive blockout. The installer is guarded to preserve existing non-greybox map templates and explicitly leaves PrototypeOnly=true, RuntimeReady=false, ManifestStatus=DesignOnly and MapVersion=TBD. No asset rights/provenance, imported asset IDs, final art approval, physical Studio execution or runtime promotion is claimed. The per-map evidence ledger is [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]].
+
+
+## Five-map Obsidian manifest reconciliation — 2026-12-28
+
+The five Obsidian map manifest documents were synchronized against the current canonical source register while preserving their original design-route, objective, fallback and resource-group material. They now contain the exact 11 Survivor spawn IDs, resource node IDs and per-node item/region candidates, canonical shelter-zone candidate allowlists, hazard IDs/types/regions, six objective interaction identities and six objective point identities per map. ResourceGroupId remains `TBD_OWNER_CROSSWALK`; no item quantity/yield/respawn, shelter permission/bounds/limit or hazard numeric tuning is approved.
+
+The five map specification evidence blocks now use the correct MapId for each document. These remain design documents, not imported or runtime-ready assets. MapVersion=TBD and RuntimeReady=false.
