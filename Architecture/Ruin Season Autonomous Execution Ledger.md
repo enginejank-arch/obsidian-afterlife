@@ -74,6 +74,10 @@ The canonical owner register explicitly approves OD-070 (28 December 2026): any 
 
 The older matrix sentence claiming a dedicated `Design/OD-070-PartyRoleEligibilityReconciliation.md` and regression coverage is stale: that file does not exist in the canonical vault. The canonical `Source Code/test.project.json` registers 12 test paths, but only `tests/MatchmakingQueueServiceTest.server.lua` exists in the canonical source folder (11 registered paths are absent, including `RoleServiceTest.server.lua` and `MatchBackendPartyRoleEligibilityTest.server.lua`). No source test was executed. The derived checkout has different tests, but they are not canonical or current verification evidence.
 
+### Derived branch identity correction — 2026-12-28
+
+A second explicit Git-root check corrected the earlier local-branch observation above. `D:\Downloads\ruined season\ruined season` is on `codex/ruin-season-integration-20261228` at `d8f6c2676ca036e63e78f22e14381b6494f0cebd`, tracking `origin/agent01/map-manifest-compiler-port-2026-12-28` and 141 local commits ahead; local `main` is separately at `3b3b3a2d` tracking `origin/main`. Tracked source is clean and `.obsidian/` is untracked. The prior statement that the derived checkout itself was on `main` at `3a6a7ddd...` is superseded. Remote refs still could not be refreshed in this environment, so “ahead” is relative to the local cached remote-tracking ref, not a current GitHub comparison. Current vault checkout is `main` at `4affe44250179376d1c74b861637161259c0dd42` following its local sync commit. No source code changed in either checkout.
+
 ### Next exact action
 
 Use the source traceability matrix and MatchPlace contract to stage a canonical import plan for the incompatible seven-module core and its 54 missing factory dependencies. The derived coordinator omission is a contained candidate correction, but it must be made in the selected integration lineage and accompanied by a canonical equivalent only after that lineage is reconciled. Preserve provenance and keep PlaceId sentinels and map `RuntimeReady=false` gates intact. Recheck remote heads/PR/CI when GitHub access is restored.
