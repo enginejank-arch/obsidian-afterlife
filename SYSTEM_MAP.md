@@ -63,12 +63,14 @@ The canonical source has two substantial, overlapping draft stacks. Treat them a
 - Adds pure `MatchmakingAllocator` for existing Forming-match fill, best-fit placement and deterministic first-fit-decreasing packing of whole groups.
 - Adds `CompositeMatchTransfer` V2 with additive `M_<MatchId>` records while preserving legacy `L_<LobbyId>` V1 records.
 - Adds composite methods to MatchBackend, MatchCoordinator and MatchArrivalService, plus MatchRecordRepository `ReadMatch/UpdateMatch`.
+- **Not directly compatible with PartyService groups:** current `BeginCompositeTransfer` calls LobbyService `ValidateStartToken`/`MarkTransferring`; `LaunchCompositeGroup` requires a lobby snapshot in `Transferring`; `_completeLobby` completes the entire lobby. PartyService locks one group while leaving the social lobby Open. A group-scoped V2 adapter is required.
 - Its current LobbyService QueueLobby/UnqueueLobby model treats a whole social lobby as one queued group. This is not sufficient for OD-067's independent 2–3-member PartyService groups.
 
 ### PR #102 — parties, durable queue primitives and five-map/shop source sync
 - Adds PartyService solo/party group snapshots, queue/lock/release APIs, MatchmakingQueueRepository Q_GLOBAL durable ledger, worker lease/fencing, two-phase reservation and per-group dispatch-outbox primitives, plus MatchmakingPolicy.
 - Adds MapCatalog/five-map identity, role mapping, map voting/loader and store source integration.
 - Does not yet compose/start MatchmakingQueueService, allocator or MessagingService worker in WaitingRoomBootstrap.
+- Q_GLOBAL has no durable FormingMatch index or atomic append-to-existing-match transaction. `BeginReservation` reserves selected queued groups but does not commit an ExistingMatchAssignment from the allocator.
 - Its MatchBackend, MatchRecordRepository, MatchCoordinator and MatchArrivalService remain on the V1 single-lobby transfer path; CompositeMatchTransfer V2 is not integrated.
 
 ### Shared-file conflict
@@ -79,11 +81,12 @@ PR #93 and #102 both edit LobbyPolicy, LobbyService, MatchBackend, MultiplayerCo
 
 1. PartyService produces trusted solo/2–3-member group snapshots with exact revisions and MapId.
 2. MatchmakingQueueRepository persists Q_GLOBAL queue, reservation, outbox and fencing state.
-3. MatchmakingAllocator performs cross-match allocation, filling compatible existing Forming matches first and packing whole groups.
-4. MatchmakingPolicy validates one exact MapId roster, 2–12 total, preferred 12, approximately 30-second fill and valid underfilled expiry.
-5. MatchmakingQueueService owns polling/wakeup, source-server lock acknowledgements, atomic commit/abort, dispatch claims, retries and restart reconciliation.
-6. MatchBackend + MatchRecordRepository provide the sole V2 composite transfer writer, with M_<MatchId> additive to V1 L_<LobbyId>.
-7. Each source server calls MatchCoordinator composite transfer only for its own group; MatchArrivalService validates exact durable composite membership.
-8. MatchPlaceBootstrap starts the gameplay runtime only after the full committed roster, profiles and exact map/controller/objective readiness are ready.
+3. Add a durable FormingMatch index and atomic append-to-existing-match transaction; the current queue repository does not yet support the allocator's ExistingMatchAssignments.
+4. MatchmakingAllocator performs cross-match allocation, filling compatible existing Forming matches first and packing whole groups.
+5. MatchmakingPolicy validates one exact MapId roster, 2–12 total, preferred 12, approximately 30-second fill and valid underfilled expiry.
+6. MatchmakingQueueService owns polling/wakeup, source-server group-lock acknowledgements, atomic commit/abort, dispatch claims, retries and restart reconciliation.
+7. Adapt MatchBackend + MatchRecordRepository to provide the sole V2 composite transfer writer, with M_<MatchId> additive to V1 L_<LobbyId>; validate a PartyService group lock, not a lobby-wide Transferring state.
+8. Each source server dispatches only its own locked group; it must not transition or complete the whole social lobby. MatchArrivalService validates exact durable composite membership.
+9. MatchPlaceBootstrap starts the gameplay runtime only after the full committed roster, profiles and exact map/controller/objective readiness are ready.
 
 The allocator/policy split above must be made explicit in API contracts before implementation. MessagingService is wake-up only; durable queue/outbox and transfer records remain authoritative.
