@@ -1,5 +1,5 @@
 --!strict
--- RUIN SEASON | Agent 06 five-map Threat presentation silhouette studies
+-- RUINED SEASON | Agent 06 five-map Threat presentation silhouette studies
 -- Manual Roblox Studio Command Bar utility. Static, decorative concept proxies only.
 -- No Humanoid, scripts, prompts, sounds, hitboxes, hazard bounds or gameplay state.
 -- Re-running replaces only ThreatPresentation_PrototypeOnly in the five greyboxes.
