@@ -228,3 +228,15 @@ The five approved V1 pairings divide into exactly three embodied hunters and two
 - `EnvironmentController`: ControllerAnchor only; no ThreatSpawn and no physical monster Threat placement.
 
 The YAML manifest value `environment-controller` maps explicitly to the internal `EnvironmentController` enum. The greybox-authoring MapLoader currently violates this split by requiring ThreatSpawn for all five maps. See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]] before accepting branch integration or Studio authoring output.
+
+
+## Manifest/compiler point integrity and branch-stack correction
+
+The PR #21 YAML/greybox branch is not automatically integrated with the newer PR #35/40 compiler/ThreatService branch. Both are draft and their branch heads are divergent. The PR #40 code-side MapManifestCatalog/MapManifestCompiler currently omits the YAML Interactions and ObjectivePoints collections, so the compiler cannot currently enforce the point-to-objective/region crosswalk even after YAML rows are corrected.
+
+See:
+- [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]]
+- [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]
+- [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]]
+
+Treat Rookery, Ashglass and Cinderline PR #21 objective-point mappings as blocked until corrected and validated by one canonical compiler input/output. The Studio greybox validator validates generated prototype models against hard-coded expectations, not the YAML itself. A successful prototype validator result cannot approve YAML manifest conformance or runtime readiness.
