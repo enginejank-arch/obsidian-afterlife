@@ -9,7 +9,7 @@
 
 1. Added `MapCatalog.lua` as the shared registry for HollowForest/Warden, RookeryFairgrounds/Bellman, AshglassFoundry/Breaker, ForgottenValley/Tempest and CinderlineRidge/Wildfire.
 2. Added `MapManifestCatalog.lua` as a deliberately limited projection input for Studio greybox generation. It preserves the five authored objective DAGs and stable marker IDs but does not claim to compile the YAML manifests.
-3. Routed LobbyPolicy, LobbyService, MapVoteService, RoleService, MatchService, ObjectiveService and MatchBackend through the shared map registry.
+3. Routed LobbyPolicy, LobbyService, MapVoteService, RoleService, MatchService, ObjectiveService and MatchBackend through the shared map registry. LobbyService and MatchBackend enforce the production selection gate.
 4. Replaced two-map vote tallies with catalog-driven tallies and deterministic sorted tie candidates.
 5. Added VoteId generation and expected-VoteId checking to MapVoteService. WaitingRoomServer passes the captured VoteId to its delayed finalizer, preventing an old timer from finalizing a newer vote for the same lobby.
 6. Reworked MapLoader to validate embodied monster spawn markers separately from environmental controller anchors. It returns ControllerMode, ThreatRole, ThreatSpawn and ControllerAnchor in MapContext.
