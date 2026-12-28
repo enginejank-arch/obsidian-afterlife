@@ -90,3 +90,22 @@ All 54 indexed pack notes were fetched for a document-header/lifecycle sweep. Th
 ## Asset subtree inventory revalidation — 2026-12-26
 
 The current root Git tree confirms 54 canonical written pack documents plus the index, 40 verified former AFTERLIFE-path compatibility stubs, 13 animation-prototype pack notes and 38 linked SVG concept-source studies. All 38 SVGs are referenced exactly once; no missing or orphan SVG references were found. No other binary asset formats are tracked under Generated Asset Packs. These SVGs are not rigged/imported Roblox clips and no asset has been promoted to runtime production. Per-file rights/provenance, technical acceptance and owner approval remain open. See [[Products/Generated Asset Packs/README - Generated Asset Packs]] for the file-level classification.
+
+
+## Ruined Season five-map source and prototype asset lifecycle — 2026-12-28
+
+**Canonical map source set:** HollowForest, ForgottenValley, RookeryFairgrounds, AshglassFoundry, CinderlineRidge.
+
+| Artifact | Classification | Lifecycle status | Production eligibility |
+|---|---|---|---|
+| `studio/BuildFiveMapGreyboxes.lua` | Procedural greybox source | Authored; Studio execution pending | No |
+| `studio/BuildFiveMapVisualPass.lua` | Asset-free prototype dressing source | Authored; Studio execution pending | No |
+| `studio/ValidateFiveMapGreyboxes.lua` | Studio validation source | Authored; execution pending | No |
+| `studio/InstallFiveMapGreyboxesAsTemplates.lua` | Guarded ServerStorage prototype installer | Authored; execution pending | No |
+| `studio/ValidateFiveMapTemplateRegistration.lua` | ServerStorage registration validator | Authored; execution pending | No |
+| `studio/ValidateFiveMapTraversalPaths.lua` | Default-agent navigation baseline | Authored; execution pending | No |
+| Five map ServerStorage models | Physical prototype templates | Not verified/installed in this session | No |
+| Imported production meshes, textures, audio and licensed art | Production asset class | No binary production assets found in the repository tree | No |
+| Objective/resource/shelter/hazard/Threat marker identities | Stable design references | Authored in source; physical Studio inspection pending | No |
+
+All generated world geometry is provisional primitive blockout. The installer is guarded to preserve existing non-greybox map templates and explicitly leaves PrototypeOnly=true, RuntimeReady=false, ManifestStatus=DesignOnly and MapVersion=TBD. No asset rights/provenance, imported asset IDs, final art approval, physical Studio execution or runtime promotion is claimed. The per-map evidence ledger is [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]].
