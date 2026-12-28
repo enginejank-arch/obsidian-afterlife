@@ -348,3 +348,10 @@ The per-map source/content gaps are recorded in [Five-Map Runtime Content Defici
 MapLoader now validates the exact compiled manifest Regions set against the physical HazardZones hierarchy. Every region must resolve to one uniquely named child folder whose RegionId attribute matches and which contains an anchored, positive-size RegionVolume BasePart. This rejects missing, duplicate, unexpected and unbounded region references before the template is admitted.
 
 This is spatial reference validation only. It does not imply HazardWarnings/HazardEffects exist or that disaster/wildfire effects can run. Production hazard readiness still requires approved effect definition IDs/versions, runtime effect implementation and wildfire connectivity/tuning where applicable.
+
+
+## Threat ability identity validation — 2026-12-28
+
+MapLoader now validates that the server-only ThreatAbilityDefinitions folder contains exactly one Configuration for every compiled manifest ThreatAbilities entry. Name must equal the AbilityId attribute; missing, duplicate and unexpected ability identities reject the template.
+
+This does not imply target eligibility or effect implementation. AllowedRegionIds, approved per-map ability profiles, telegraph/effect definition IDs and numeric ability tuning remain Agent 2/catalog-owner requirements.
