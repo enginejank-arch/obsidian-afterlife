@@ -227,3 +227,10 @@ This is a research and Codex planning update. It does not claim source implement
 See [[Research/2026-12-27 Ruined Season Client Protocol Rendering Streaming and Observability Research]].
 
 The Studio QA matrix now includes network simulation (50–150 ms each direction), stale collection-response races, yielding remote timeout/recovery, stable UI tree/focus preservation, Workspace stream-out/in, replication confidentiality and privacy-safe live-session Observability. These are additional to R11–R16; see R17–R21 in the follow-on report.
+
+
+## Presentation-system test follow-on — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]].
+
+Add test cases for camera replacement/respawn restoration, reduced-motion camera behavior, Animator replication on player and NPC rigs, repeated track-load detection, marker cancellation on interruption, overlapping critical audio duck leases, voice-pool limits, missing/private audio assets, muted/mono caption parity, slow/failed preload, translator failure and Largest PreferredTextSize/long-string layout.
