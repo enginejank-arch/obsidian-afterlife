@@ -115,7 +115,7 @@ Map dimensions, coordinates, lighting/fog settings, spawn count, resource counts
 
 ## Implementation evidence — canonical world references (2026-12-28)
 
-- MapId: CinderlineRidge.
+- MapId: HollowForest.
 - Controller mode: EmbodiedHunter; authored start/anchor identity: HF_WARDEN_START_DEN.
 - Survivor spawn identities: HollowForest_SURVIVOR_SPAWN_01 through HollowForest_SURVIVOR_SPAWN_11 (exact eleven-name set).
 - ProtectedVolumes identities: HF_SPAWN_PROTECTION_VOLUME, HF_FIRST_OBJECTIVE_PROTECTION_VOLUME.
