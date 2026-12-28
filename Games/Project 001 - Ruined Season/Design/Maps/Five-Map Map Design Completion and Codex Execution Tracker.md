@@ -202,3 +202,19 @@ Do not resolve by automatic rename. Require a versioned field-level parity gener
 ## 11. Greybox generator blockers added by static audit
 
 Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]]. Confirmed source defects: Forgotten Valley extraction marker is placed in Underground Shelter instead of Mountain Evac Route; Ashglass extraction marker is placed in Break Room Shelter instead of Shipping Bay; Rookery's shelter fallback is placed at Main Gate rather than First Aid Pavilion; opening-protection volumes do not implement gameplay protection. The current flat geometry/straight route strips are a topology prototype only. These must be corrected and then inspected in Studio before any geometry gate advances.
+
+
+## 12. Greybox validator coverage gate
+
+[[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]] now records the current validator's actual coverage and gaps.
+
+Required validator updates:
+- compare the exact eleven spawn ID set to the compiled manifest candidate set and the actual template marker set;
+- validate explicit extractionRegionId against the final objective's ObjectiveRegionId;
+- validate explicit per-map shelterRegionIds (including Rookery First Aid Pavilion);
+- require ResourceSpawns and ShelterZones folders and validate region/type/marker references;
+- report disabled placeholder ProximityPrompts as "not implemented", not usable objectives;
+- validate hazard/protected/objective/spawn/extraction marker overlaps and route geometry connections as static preflight;
+- retain mandatory navmesh and actual-character traversal review.
+
+A structural validator PASS must never be represented as a physical geometry, gameplay, accessibility, performance or runtime PASS.
