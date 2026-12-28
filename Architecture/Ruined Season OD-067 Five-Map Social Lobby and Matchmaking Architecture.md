@@ -398,3 +398,19 @@ The current project source branch head is `697c0fadc99aaa58eaadc7aa050e5cb7668d7
 The requeue coordinator and eight deterministic service-double cases are committed and registered, but WaitingRoomBootstrap does not inject the coordinator. RequeueMatch therefore remains fail-closed as RequeueUnavailable until the MatchResultsRepository store provider and deterministic PartyContinuityPolicy are supplied. There is no client requeue control. The durable queue ticket remains owned by the existing queue admission repository; no separate requeue ledger is invented.
 
 Current source branch: 85 registered deterministic service-double cases across ten server test scripts. Thirty newly authored cases in the result/reward/return/requeue/readiness increment remain unexecuted. The 23 previously reported passing tests remain contract/source evidence only, not live Roblox multiplayer evidence.
+
+## MemoryStore queue delivery semantics — implementation guardrail
+
+The canonical lobby/queue records and QueueGeneration remain the authority. If the chosen implementation uses Roblox MemoryStoreQueue as a cross-server work queue, apply the following platform behavior:
+
+- ReadAsync does not delete returned items. It makes them invisible for the queue's invisibility timeout (30 seconds by default) and returns an identifier for RemoveAsync.
+- If processing or RemoveAsync fails, the item can become visible and be processed again after the invisibility timeout. Duplicate processing is expected, not an exceptional impossibility.
+- Queue items expire and disappear when their configured expiration elapses. MemoryStore queue data is ephemeral and quota-limited.
+- ReadAsync waiting polls in two-second intervals; empty queue reads consume request units. Avoid tight empty polling loops.
+- RemoveAsync only after the authoritative queue/cohort transition has committed. A failure to remove must be harmless because the same item may be processed again.
+
+Required queue item envelope if MemoryStoreQueue is used: QueueEntryId, QueueGeneration, PlayerId or PartyId, eligibility/config version, and non-authoritative expiry/priority hints. Before a cohort can lock or reserve a match, re-read/validate the authoritative lobby membership, queue generation, party revision, role eligibility and capacity. Duplicate QueueEntryId/QueueGeneration must never add a participant twice or create a second match attempt. If a queue entry expires or disappears, current eligible membership must remain discoverable through the canonical queue service/reconciliation path.
+
+MemoryStoreQueue is an optional implementation detail, not an approved mandate to replace the existing queue architecture. Do not select or refactor the storage primitive without comparing current source, owner-approved boundaries and failure evidence.
+
+Source: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §17; Roblox [MemoryStoreQueue API](https://create.roblox.com/docs/reference/engine/classes/MemoryStoreQueue).
