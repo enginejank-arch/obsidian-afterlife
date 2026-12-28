@@ -631,3 +631,26 @@ PR #13 and its implementation status document now report eleven snapshot-store t
 ## Shop bridge client contract test — 27 December 2026
 
 Added `tests/ShopBridgeTest.client.lua` and registered it in `test.project.json`. In an isolated test PlayerGui it creates the exact `AfterlifeShop.OpenShopRequest` BindableEvent contract, invokes ShopBridge, asserts the event fired, and asserts no duplicate AfterlifeShop panel was created. The test is source-authored and registered but not executed. It does not replace runtime verification with the actual ShopController.
+
+
+## Party-scoped queue admission implementation increment — 28 December 2026
+
+**Project source repository:** `enginejank-arch/Afterlife`  
+**Branch:** `codex/rs-party-queue-admission`  
+**Commit:** `05ff8c6131237c7cc63e44016f90e2f54e298f1d`  
+**Draft stacked PR:** [#15](https://github.com/enginejank-arch/Afterlife/pull/15), based on OD-065/OD-067 integration branch `codex/rs-od065-queue-shop-integration-v3`.
+
+This increment adds a source-server queue-admission boundary on top of the existing PartyService / durable group queue foundation:
+
+- Adds MatchmakingQueueAdmissionService to persist intact party/solo group tickets through MatchmakingQueueRepository.
+- Exposes strict, rate-limited WaitingRoomServer actions `QueueGroup` and `UnqueueGroup`.
+- Preserves the approved 2–3 member Survivor-party unit; solo tickets remain the only `ControllerOrSurvivor` candidates.
+- Preserves the original queue-admission LobbyRevision so unrelated lobby changes do not invalidate durable cancellation.
+- Keeps uncertain durable writes pending and avoids unsafe source-state rollback while a group may be reserved.
+- Adds eight deterministic service-double tests to `test.project.json`.
+
+**Verification status:** the eight new tests are authored and registered but not executed. The previously reported 23 passing tests use deterministic service doubles and establish contract/source behavior only; they do not establish live Roblox multiplayer operation. No Luau analyzer, Roblox Studio, live DataStore/MessagingService/TeleportService, cross-server queue dispatch, multi-client, or player-count verification is claimed.
+
+**Not completed by this increment:** global queue worker selection/dispatch, cross-lobby match reservation and transfer, production client queue controls, full MatchPlace runtime composition, durable result/reward/return integration, and party-aware requeue. The current MapCatalog readiness gate remains fail-closed; this increment does not mark any map runtime-ready.
+
+**Source synchronization note:** this is a committed project-repository branch and draft PR, not a merge to `main`. The tracked Obsidian Source Code snapshot has not yet been promoted to this branch's source state; the source/authority discrepancy remains recorded separately. Keep committed, merged, runtime-verified and released states distinct.
