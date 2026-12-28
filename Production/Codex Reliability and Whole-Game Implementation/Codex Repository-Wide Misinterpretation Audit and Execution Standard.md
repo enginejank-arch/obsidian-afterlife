@@ -581,3 +581,18 @@ See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling 
 - Render mesh and collision proxy are separate. CollisionFidelity Precise is not a 1:1 visual match and has highest cost; test custom proxies and actual traversal, not only appearance.
 - Verify far LOD maintains map landmarks, Threat silhouettes and hazard warnings. No critical cue may vanish at automatic LOD transitions.
 - Every missing/denied asset has a safe fallback and must never block match readiness.
+
+## 19. Asset rights, permission closure and mesh geometry controls
+
+The detailed platform research and release tests are in [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19. Apply these controls to map geometry, rigs, animations, audio, UI images, models, VFX and cosmetics:
+
+- Asset lifecycle is not one boolean. Separate authored source, imported Roblox asset, uploaded ID, moderation, ownership/rights, asset privacy, game permission, runtime load, integrated and released.
+- Asset Privacy changes defaults only for newly created Images/Decals/Meshes. It is not retroactive and does not configure Audio, Animations, Models, MeshParts, Packages or Videos; those have their own permission workflows.
+- A Restricted asset needs explicit permission for the target experience before it loads. Contributor Studio insertion access is not a game permission. Record asset owner, source/rights, exact asset type, all child dependency IDs, moderation state, permission mode and target UniverseId.
+- A game-level permission grant for a Restricted asset is permanent and cannot be revoked. Never grant production UniverseId during exploratory testing; validate in isolated development universe and require separate owner approval for production grant.
+- Audit full dependency closure: mesh + texture/PBR images + decals + package children + animation rig assets + audio assets. A root model permission does not prove child dependencies load.
+- Inspect all Creator Store embedded scripts; disable any unreviewed script and reject unauthorized Restricted third-party dependencies.
+- MeshPart.MeshId is not script-writable. Use imported Studio MeshParts or documented AssetService CreateMeshPartAsync/ApplyMesh path with yield/error/fallback handling.
+- Render mesh is not physical collision truth. CollisionFidelity PreciseConvexDecomposition is not exact and has highest cost; use Studio collision visualization, player-rig traversal and custom collision proxies where validated.
+- Verify RenderFidelity/LOD boundaries preserve landmarks, Threat silhouettes, objective/route affordances and environmental hazard warnings.
+- Every absent/denied/removed asset resolves to safe fallback and cannot block matchmaking or match readiness.
