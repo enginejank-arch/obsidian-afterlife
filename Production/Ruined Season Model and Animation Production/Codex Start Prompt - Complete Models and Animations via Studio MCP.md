@@ -154,3 +154,7 @@ Stop and report blockers before map authoring if any of these remain unresolved:
 - ThreatService lacks its concrete AbilityRuntime or ability tuning remains DesignOnly.
 
 The five maps remain fail-closed until manifests, templates, asset/version bundles, numeric tuning and runtime verification are approved. Never replace TBD fields with fabricated values to satisfy a gate. Record branch SHA, source owner, test execution evidence and Studio result for every claim.
+
+## Mandatory MatchPlace composition and canonical state preflight
+
+Before creating MatchPlace gameplay integrations, read [[Production/Ruined Season Model and Animation Production/Research Addendum - MatchPlace Composition Event Ordering Canonical State and Service Ownership]]. It documents conflicts in the current draft source between legacy MatchService counters and the canonical SurvivorStateService, competing Monster/Disaster versus ThreatService orchestrators, manifest/compiler versus ObjectiveService objective types, and missing MatchRuntimeService composition. It also defines required listener-before-arrival startup order, failure-injection tests and shutdown ownership. Do not implement another parallel authority or mark a system complete while these conflicts remain unresolved.
