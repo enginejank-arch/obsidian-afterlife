@@ -170,7 +170,8 @@ Roblox documents item duplication from trade races where one player leaves and t
 
 ## 7. Receipt and inventory persistence requirements
 
-- Keep one server-side Developer Product receipt processor for each running server process and place configuration.
+- Keep one central authoritative Developer Product receipt-processing architecture per running server process and place configuration. The current source uses the legacy MarketplaceService.ProcessReceipt callback. Current Creator Hub also documents MarketplaceService:BindReceiptHandler() for Enum.ReceiptType.DeveloperProduct; Codex must inspect engine support and deliberately choose the path. If using BindReceiptHandler, account for filtered-handler precedence, catch-all fallback and the distinct Enum.ReceiptDecision return type. Never allow overlapping grant owners for the same ProductId.
+- ProcessReceipt has no simple time-based retry guarantee; pending receipts can be redelivered on another purchase or rejoin, multiple receipts can arrive out of order, and the same PurchaseId can run concurrently on two servers. The fenced profile transaction and PurchaseId tombstone must prevent duplicate copy grants.
 - Every unique PurchaseId durably increments AvailableCounts[CosmeticId] by exactly one and records a receipt tombstone containing ProductId, ProductKey, CosmeticId, catalog/grant versions, canonical payload fingerprint, grant operation identity and applied result.
 - Same PurchaseId replay returns the original committed outcome; it never increments quantity twice.
 - Concurrent callbacks, cross-server retries, player leave, profile-load delay, DataStore throttling and ambiguous writes must remain retryable and idempotent.
