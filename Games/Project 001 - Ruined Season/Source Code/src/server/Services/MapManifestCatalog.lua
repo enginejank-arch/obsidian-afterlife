@@ -20,6 +20,7 @@ end
 
 local MANIFESTS = {
 	HollowForest = table.freeze({
+		Status = "DesignOnly",
 		SurvivorSpawnCandidates = table.freeze({"HF_SURVIVOR_SPAWN_EDGE_A", "HF_SURVIVOR_SPAWN_EDGE_B"}),
 		ProtectedVolumes = table.freeze({"HF_SPAWN_PROTECTION_VOLUME", "HF_FIRST_OBJECTIVE_PROTECTION_VOLUME"}),
 		ExtractionMarkerId = "HF_EXTRACTION_MARKER_01",
@@ -33,6 +34,7 @@ local MANIFESTS = {
 		}),
 	}),
 	ForgottenValley = table.freeze({
+		Status = "DesignOnly",
 		SurvivorSpawnCandidates = table.freeze({"FV_SURVIVOR_SPAWN_TOWN_A", "FV_SURVIVOR_SPAWN_TOWN_B"}),
 		ProtectedVolumes = table.freeze({"FV_SPAWN_PROTECTION_VOLUME", "FV_FIRST_OBJECTIVE_PROTECTION_VOLUME"}),
 		ExtractionMarkerId = "FV_EXTRACTION_MARKER_01",
@@ -47,6 +49,7 @@ local MANIFESTS = {
 		}),
 	}),
 	RookeryFairgrounds = table.freeze({
+		Status = "DesignOnly",
 		SurvivorSpawnCandidates = table.freeze({"RF_SURVIVOR_SPAWN_GATE_A", "RF_SURVIVOR_SPAWN_GATE_B"}),
 		ProtectedVolumes = table.freeze({"RF_SPAWN_PROTECTION_VOLUME", "RF_FIRST_OBJECTIVE_PROTECTION_VOLUME"}),
 		ExtractionMarkerId = "RF_EXTRACTION_MARKER_01",
@@ -60,6 +63,7 @@ local MANIFESTS = {
 		}),
 	}),
 	AshglassFoundry = table.freeze({
+		Status = "DesignOnly",
 		SurvivorSpawnCandidates = table.freeze({"AF_SURVIVOR_SPAWN_RECEIVING_A", "AF_SURVIVOR_SPAWN_RECEIVING_B"}),
 		ProtectedVolumes = table.freeze({"AF_SPAWN_PROTECTION_VOLUME", "AF_FIRST_OBJECTIVE_PROTECTION_VOLUME"}),
 		ExtractionMarkerId = "AF_EXTRACTION_MARKER_01",
@@ -73,6 +77,7 @@ local MANIFESTS = {
 		}),
 	}),
 	CinderlineRidge = table.freeze({
+		Status = "DesignOnly",
 		SurvivorSpawnCandidates = table.freeze({"CR_SURVIVOR_SPAWN_RANGER_A", "CR_SURVIVOR_SPAWN_RANGER_B"}),
 		ProtectedVolumes = table.freeze({"CR_SPAWN_PROTECTION_VOLUME", "CR_FIRST_OBJECTIVE_PROTECTION_VOLUME"}),
 		ExtractionMarkerId = "CR_EXTRACTION_MARKER_01",
