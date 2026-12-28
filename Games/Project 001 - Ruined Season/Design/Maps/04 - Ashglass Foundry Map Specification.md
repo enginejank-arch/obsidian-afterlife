@@ -107,6 +107,6 @@ Greybox tests must measure attack-lane readability, heavy-attack response window
 - ProtectedVolumes identities: AF_SPAWN_PROTECTION_VOLUME, AF_FIRST_OBJECTIVE_PROTECTION_VOLUME.
 - Objective interaction identities: INT_AF_CONTROL_STATION, INT_AF_FURNACE_STABILIZE, INT_AF_CLEAR_SHIPPING, INT_AF_SHIPPING_GATE, INT_AF_SAFETY_LIGHTS, INT_AF_SHIFT_RECORDS.
 - Extraction marker identity: AF_EXTRACTION_MARKER_01.
-- Source catalog MapVersion is GREYBOX-1; this is a prototype source version, not an approved production version.
+- MapVersion remains TBD and must match MapCatalog; no production version is approved.
 
 The interaction compiler projection is source-authored, but RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset until owner approval. Resource/Crafting/Shelter bindings remain subject to shared catalog reconciliation. The generated ProtectedVolumes are prototype-only and do not implement safe-zone effects. No physical model, collision/traversal, streaming, accessibility, playtest or Studio evidence is claimed. RuntimeReady remains false.
