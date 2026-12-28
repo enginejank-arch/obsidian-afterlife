@@ -79,3 +79,4 @@ Ridge skyline and smoke-front studies; wind-direction language sheet; perimeter/
 - [ ] Reduced-effects/mobile settings preserve counterplay.
 
 **Boundary:** This is an environmental art brief, not an approved runtime hazard system or proof of generated/imported VFX assets.
+undefined
