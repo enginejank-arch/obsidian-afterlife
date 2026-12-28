@@ -194,3 +194,8 @@ This closes wiki-link resolution for the Research domain only. It does not estab
 - Added [[Research/101 - OD-069 Existing Forming Match Fill Roblox Cross-Reference]] as a new substantive project-specific research record.
 - This note post-dates the 2026-12-26 path inventory and wiki-link integrity snapshot above. The historical counts in that snapshot are retained as dated audit evidence; they are not silently rewritten to imply that the new file was included in the earlier scan.
 - The new note is indexed here and in [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]].
+
+
+## Ruined Season client presentation runtime audit — 2026-12-28
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-28 Agent 4 Client Experience Audit and Completion]] — source-backed Agent 4 continuation covering Survivor HUD restoration, domain publication integration, Threat presentation, Roblox accessibility preferences, device input and remaining service-owner gates.
