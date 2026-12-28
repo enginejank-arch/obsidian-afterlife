@@ -274,3 +274,10 @@ The same audit identifies a generator extraction placement bug: the generated ma
 Before integrating five-map content into runtime, follow [[Development Intelligence/Deep Research - Five-Map Branch Stack Reconciliation and MatchPlace Runtime Composition Audit 2026-12-27]]. PR #40 is the candidate runtime base because it descends from PR #24's loader contract and the subsequent MatchPlace service lineage. PR #21's authoring branch is divergent; port its map YAML, SharedCatalog and Studio tooling selectively after repairing the data and making the canonical manifest pipeline real. PR #34's compiler code already exists byte-for-byte in the PR #35/#40 lineage.
 
 The current PR #40 bootstrap still does not compose MatchService or MatchRuntimeService, eight readiness modules are missing, ThreatService lacks AbilityRuntime and is not connected to MatchService, and the two interaction adapter paths need one canonical owner. All maps remain DesignOnly / RuntimeReady=false.
+
+
+## Latest source integration boundary — PR #35 / PR #40
+
+The newer source line contains a more complete candidate MapLoader than the older greybox-authoring branch: it validates the full nine-field catalog bundle, eleven unique Survivor starts and the EmbodiedHunter/EnvironmentController spawn split. It also contains authored template-contract tests. These are candidate source improvements, not merged or Studio-verified release evidence.
+
+The newer compiler still consumes a hand-maintained Luau MapManifestCatalog rather than the YAML manifests and omits Interactions, ObjectivePoints and ExtractionRegionId. PR #40's ThreatService is not yet connected to MatchService/MatchPlaceBootstrap through a concrete AbilityRuntime. See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]]. All five maps remain design-only and RuntimeReady=false.
