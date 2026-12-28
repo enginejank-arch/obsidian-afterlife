@@ -319,3 +319,14 @@ Static local 3D previews are supported through Models in `ReplicatedStorage.Shop
 The current Afterlife client also supports local Survivor-compatible Accessory try-on. It operates on a sanitized clone of the local avatar, requires a matching named Attachment, calls `Humanoid:AddAccessory()`, verifies an Accessory Weld, and attempts `Humanoid:BuildRigFromAttachments()` on the clone if the client-side weld is missing. A failed attachment falls back safely. This is a preview-only local clone and never changes the live avatar, inventory, profile or match state.
 
 This does not provide full outfit replacement, Threat rig try-on, or emote animation preview. No preview Models or Accessories are approved/supplied. The canonical asset and QA contract is [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]].
+
+
+## Pricing research and Managed Pricing cross-reference — 27 December 2026
+
+The current pricing research and provisional Ruined Season price architecture are maintained in [[Production/Ruined Season Shop Catalog Expansion/Roblox Monetization Research and Pricing Strategy]]. That document supplements this architecture with current Roblox Managed Pricing, price optimization, regional pricing, analytics and SKU reconciliation guidance. It does not override the server-authoritative grant, receipt-recovery or owner-approval requirements in this architecture.
+
+- Keep platform prices dynamic and player-specific; the client must not hard-code Robux amounts.
+- Verify Pass vs Developer Product type for every owner-supplied ID before mapping it to a grant.
+- Use Managed Pricing only after Creator Hub eligibility, dynamic-price validation and owner review.
+- Do not activate any product, alter any Product ID, or enable commerce from a price recommendation alone.
+- Retain `CommerceEnabled = false` and empty active product maps until the exact SKU packet, transaction tests and owner approval are complete.
