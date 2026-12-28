@@ -182,3 +182,20 @@ R28–R34 are binding:
 - R34: trace every critical EventId/CueId through HUD, caption, audio, animation, VFX and accessibility variants with test evidence.
 
 Do not create a generic client-writable event bus. Clients submit intents; server domain services publish facts. Preserve existing LobbyRequest/LobbyNotification compatibility until a separately approved migration. No production MatchNotification subscriber exists in the reviewed main branch.
+
+
+## Additional mandatory research: MatchPlace lifecycle and branch integration
+
+Read [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]] before integrating UI/HUD with MatchPlace services.
+
+R35–R42 are binding:
+- R35: distinguish RosterCompleted, PlayerAdmitted, ProfileLoaded, map/controller readiness and Active; generation-fence pre-start departures and every async initializer; persist the approved abort/return outcome rather than Kick-only recovery.
+- R36: keep social lobby 1–24 and match roster 2–12 separate, and make all five MapIds consistent across the complete lobby-to-match path.
+- R37: production maps require approved non-TBD manifest/version bundles, ServerStorage templates and solo traversal/device/streaming evidence. Workspace greyboxes remain prototypes.
+- R38: PhaseRevision is explicit; phase signals cannot carry reward/shutdown recovery; timers are server-authoritative.
+- R39: SurvivorStateService owns participant state; ExtractionReady is separate from per-player escape; downed/revive/disconnect/reconnect and victory policy are server contracts.
+- R40: role-history selection must have a defined assignment-versus-Active commit point and idempotent pre-start abort reconciliation.
+- R41: persist Result + RewardPlan + GrantDeliveryLedger + ReturnLedger before asynchronous grants; per-player returns remain independent.
+- R42: one ShutdownCoordinator owns bounded shutdown and disconnect policy idempotency is committed only after a valid decision.
+
+Do not merge or cherry-pick PR #14, PR #17/#18/#19, PR #21/#33/#34/#35, PR #26/#27/#28, PR #40/#46 and PR #52 as independent feature files. First choose a current integration base, reconcile parent stacks and conflicting source signatures, then test one joined branch.
