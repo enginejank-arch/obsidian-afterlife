@@ -362,3 +362,12 @@ New import-control artifacts:
 The current lobby mapping is ServerScriptService/Afterlife/WaitingRoomBootstrap.server.lua plus ServerScriptService/Afterlife/Services. The current MatchPlace mapping is ServerScriptService/MatchPlaceBootstrap.server.lua plus ServerScriptService/AfterlifeServices. These are separate runtime destinations and must not be combined into the same place. The actual lobby and MatchPlace IDs remain unresolved; the five named map places must not be assumed to be runtime destinations or map asset containers without owner confirmation.
 
 **Implementation permission:** source implementation and repository changes are now authorized. This supersedes earlier documentation-only execution boundaries for GitHub source work. It does not authorize publishing, production configuration, policy invention, live Studio edits, or human playtesting. Use tests and static checks where feasible; report what was actually executed. Do not mark a gate complete based only on a commit.
+
+
+## 20. Owner correction — Codex owns Studio deployment
+
+**Owner clarification, 2026-12-27:** the owner will not manually copy code into Roblox Studio. Codex is responsible for both repository implementation and Studio deployment/configuration through a working Roblox Studio MCP/integration. The intended end state is a complete implementation deployed and verified in the appropriate Studio places, not merely a finished GitHub repository.
+
+The StudioImport guide and manifest are corrected accordingly. The import guide is now a Codex deployment contract, not a manual owner procedure. Codex must verify its live Studio integration, target place IDs, existing hierarchy, deployment result and runtime tests. If the integration is unavailable, Codex must report the blocker and continue repository-side work; it must not claim Studio changes or transfer manual copying responsibility to the owner.
+
+The owner remains the approval authority for unresolved production topology, policy/economy decisions, publishing and other explicitly owner-gated changes. Codex may implement approved design decisions and propose unresolved choices, but must not invent production identifiers or publish without authorization.
