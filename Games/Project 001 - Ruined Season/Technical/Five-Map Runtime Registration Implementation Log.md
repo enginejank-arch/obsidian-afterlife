@@ -986,7 +986,7 @@ Combined with MapLoader's exact HazardZones/RegionVolume check, the spatial regi
 
 MapLoader now requires the server-only ThreatAbilityDefinitions folder to contain exactly one Configuration per compiled manifest ThreatAbilities ID. Each Configuration must have Name=AbilityId; missing, duplicate and unexpected IDs reject the map template.
 
-The procedural generator already creates one Configuration per map ability ID. The MapLoader contract suite now contains 31 cases, including four Threat ability identity failures. This identity check gives Agent 2 a deterministic map-to-ability reference boundary.
+The procedural generator already creates one Configuration per map ability ID. The MapLoader contract suite now contains 27 cases, including four Threat ability identity failures. This identity check gives Agent 2 a deterministic map-to-ability reference boundary.
 
 Target-region eligibility, approved AllowedRegionIds, ability profile versions, resource/cooldown policy, telegraph/effect definitions and numeric tuning remain unapproved and are not inferred from these identity markers.
 
