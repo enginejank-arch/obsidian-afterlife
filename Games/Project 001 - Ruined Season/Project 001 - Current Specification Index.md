@@ -105,3 +105,6 @@ These define the full V1 asset scope and Codex preflight/build order; they do no
 
 ## Production research and Codex reliability
 - [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]] — latest Studio MCP tool capabilities, implementation risk controls, cross-repository facts and mandatory Codex execution protocol.
+
+## Five-map runtime and streaming research
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Runtime Contracts Streaming and Navigation]] — reconciles the five approved MapIds against actual source allowlists; defines shared MapManifest, streaming, pathfinding, collision, interaction and five-map acceptance requirements. Read before map authoring or loader integration.
