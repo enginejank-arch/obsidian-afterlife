@@ -53,12 +53,13 @@ Three different template-folder names appear across the inspected artifacts:
 | Artifact | Folder name |
 |---|---|
 | `MapLoader.lua` on `implementation/five-map-greybox-authoring` | `ServerStorage/RuinedSeasonMaps` default |
+| `MapLoader.lua` on `implementation/five-map-runtime-registration` | `ServerStorage/AfterlifeMaps` default |
 | First two YAML manifests' `expectedTemplateFolder` | `RuinedSeasonMaps` |
 | `Design/MapTemplateAuthoringContract.md` hierarchy | `ServerStorage/AfterlifeMaps` |
 | Greybox generator's final warning | Says not to copy into `ServerStorage/AfterlifeMaps` |
 | Greybox generator output | `Workspace/AfterlifeGreyboxMaps` |
 
-The runtime-registration branch previously inspected used a different MapLoader default (`AfterlifeMaps`). Therefore the folder expectation is branch-dependent and internally inconsistent across the greybox authoring branch's code and handoff docs.
+The folder expectation is branch-dependent and internally inconsistent across the source branches and handoff docs. The first two YAML manifests specify `RuinedSeasonMaps`; the three newer map manifests omit the expected folder field. The two source branches do not share the same MapLoader default.
 
 **Required correction:** choose one canonical production folder name, expose it through one configuration/schema constant, and make MapLoader, both manifests, authoring contract, generator instructions and tests agree. Do not manually move generated prototypes into either production folder; they are intentionally non-loadable.
 
