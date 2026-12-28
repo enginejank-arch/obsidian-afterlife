@@ -2,7 +2,7 @@
 
 **Document ID:** RS-SHOP-CATALOG-001  
 **Date:** 2026-12-27  
-**Status:** Proposed item-family and SKU planning inventory; no item or price approved for sale  
+**Status:** Owner-mandated complete V1 launch catalog; individual SKU, asset, price and commerce approvals remain open  
 **Authority:** Obsidian vault is canonical. Related: [[Architecture/Ruined Season Shop and Monetization Architecture]], [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Experience Design]].
 
 ## 1. Catalog rules
@@ -12,6 +12,20 @@
 - Prices remain TBD until asset scope, price research, platform configuration and owner approval.
 - Each sellable SKU needs final asset, rights/provenance, role/context compatibility, exact grant contents, entitlement model, localization, icon/thumbnail, support policy and QA evidence.
 - V1 is deterministic cosmetic commerce only. No premium currency, paid random items, loot boxes, paid power, paid consumables, subscriptions or trading.
+
+## Owner launch requirement — 27 December 2026
+
+The owner has made the **complete V1 launch catalog mandatory for release**. This is a launch acceptance gate, not a recommendation.
+
+- The complete approved V1 launch assortment must be present, production-finished and correctly configured before release.
+- Every entry designated as launch content must have a stable CosmeticId, final approved item/asset, rights and provenance record, role/context compatibility, exact grant/entitlement definition, acquisition path, localization, icon/thumbnail, support handling and QA evidence.
+- Every item must be obtainable through its intended path. Purchase paths must complete platform confirmation, server validation, durable idempotent grant, ownership refresh and equip/unequip without granting on an unverified client callback.
+- Earnable entries must have an approved deterministic unlock condition and must not depend on paid power or required match progression.
+- No Draft, placeholder, unavailable, misleading or unconfigured entry may be exposed as launch content.
+- Future post-launch catalog expansion is not a V1 launch dependency.
+- The current planning rows remain proposals until their item, asset, grant, acquisition and commercial fields are resolved. Do not invent Creator Hub IDs, prices, grant payloads or commercial terms. Any reduction or replacement of the owner-mandated launch assortment requires explicit owner approval.
+- The store/catalog implementation agent retains ownership of catalog items, pricing/configuration, purchase logic and entitlement delivery. Lobby/storefront integration consumes the agent's published interfaces and does not duplicate that implementation.
+- The shop and purchase pipeline must be implementation-complete for launch. Live commerce must remain fail-closed until real Creator Hub product/pass IDs, approved prices and exact grant definitions are configured and validated.
 
 ## 2. Proposed launch assortment
 
