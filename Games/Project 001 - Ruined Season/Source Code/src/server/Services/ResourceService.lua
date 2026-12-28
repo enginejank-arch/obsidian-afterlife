@@ -5,7 +5,8 @@
 local ResourceService = {}
 ResourceService.__index = ResourceService
 
-local MAX_REQUEST_ID = 96
+local MAX_REQUEST_ID = 40
+local MAX_NODE_ID = 48
 
 local function isPositiveInteger(value: any): boolean
 	return typeof(value) == "number" and value == value
@@ -20,8 +21,13 @@ local function copy(value: any): any
 	return result
 end
 
-local function validId(value: any): boolean
+local function validRequestId(value: any): boolean
 	return typeof(value) == "string" and #value > 0 and #value <= MAX_REQUEST_ID
+		and string.match(value, "^[%w_%-:%.]+$") ~= nil
+end
+
+local function validNodeId(value: any): boolean
+	return typeof(value) == "string" and #value > 0 and #value <= MAX_NODE_ID
 		and string.match(value, "^[%w_%-:%.]+$") ~= nil
 end
 
@@ -63,7 +69,7 @@ function ResourceService:Initialize(matchContext: any, mapContext: any, definiti
 	end
 	if not activeFolder:IsA("Folder") then return false, nil, "ResourceNodesFolderInvalid" end
 	for _, definition in ipairs(definitions) do
-		if typeof(definition) ~= "table" or not validId(definition.NodeInstanceId)
+		if typeof(definition) ~= "table" or not validNodeId(definition.NodeInstanceId)
 			or typeof(definition.ItemId) ~= "string" or not isPositiveInteger(definition.Quantity)
 			or typeof(definition.Instance) ~= "Instance"
 			or not definition.Instance:IsA("BasePart")
@@ -118,7 +124,7 @@ end
 function ResourceService:CollectResource(player: any, nodeInstanceId: string, clientRequestId: string)
 	if not self._initialized or self._destroyed then return "Unavailable", nil, "ServiceUnavailable" end
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players
-		or not validId(nodeInstanceId) or not validId(clientRequestId) then
+		or not validNodeId(nodeInstanceId) or not validRequestId(clientRequestId) then
 		return "Rejected", nil, "InvalidCollectionRequest"
 	end
 	local requestKey = tostring(player.UserId) .. "|" .. clientRequestId
@@ -144,7 +150,7 @@ function ResourceService:CollectResource(player: any, nodeInstanceId: string, cl
 	node.State = "Claimed"
 	node.Revision += 1
 	local generation = node.Generation
-	local operationId = self._matchId .. ":resource:" .. node.NodeInstanceId .. ":"
+	local operationId = self._matchId .. ":r:" .. node.NodeInstanceId .. ":"
 		.. tostring(generation) .. ":" .. tostring(player.UserId)
 	local outputs = { { ItemId = node.ItemId, Quantity = node.Quantity } }
 	local relatedContext = { ResourceNodeId = node.NodeInstanceId, CollectionGeneration = generation }

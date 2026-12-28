@@ -5,8 +5,9 @@
 local TrustedInteractionAdapter = {}
 TrustedInteractionAdapter.__index = TrustedInteractionAdapter
 
-local MAX_REQUEST_ID = 96
+local MAX_REQUEST_ID = 40
 local MAX_TARGET_ID = 128
+local MAX_ENTITY_ID = 128
 local MAX_OPERATIONS = 512
 
 local function copy(value: any): any
@@ -195,7 +196,7 @@ function TrustedInteractionAdapter:HandleInteraction(player: any, requestEnvelop
 	local lastAt = playerState[definition.InteractionId] or 0
 	if now - lastAt < cooldown then return "Rejected", nil, "InteractionCoolingDown" end
 
-	local operationId = self._context.MatchId .. ":interaction:" .. tostring(player.UserId) .. ":" .. requestEnvelope.RequestId
+	local operationId = self._context.MatchId .. ":i:" .. tostring(player.UserId) .. ":" .. requestEnvelope.RequestId
 	local status, result, reason
 	if definition.IntentType == "Objective" then
 		local objective = self._services.Objective
@@ -220,7 +221,7 @@ function TrustedInteractionAdapter:HandleInteraction(player: any, requestEnvelop
 	elseif definition.IntentType == "ShelterCommit" then
 		local shelter = self._services.Shelter
 		if shelter == nil then return "Unavailable", nil, "ShelterServiceUnavailable" end
-		if not validToken(requestEnvelope.ReservationId, MAX_REQUEST_ID) then return "Rejected", nil, "InvalidReservationId" end
+		if not validToken(requestEnvelope.ReservationId, MAX_ENTITY_ID) then return "Rejected", nil, "InvalidReservationId" end
 		status, result, reason = shelter:CommitPlacement(player, requestEnvelope.ReservationId)
 	elseif definition.IntentType == "ShelterRepair" then
 		local shelter = self._services.Shelter

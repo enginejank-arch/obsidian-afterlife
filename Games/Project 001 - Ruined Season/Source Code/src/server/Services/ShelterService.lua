@@ -23,7 +23,7 @@ function ShelterService.new(dependencies: any)
 	assert(typeof(dependencies.ValidatePlayer) == "function", "ValidatePlayerRequired")
 	assert(typeof(dependencies.ValidatePlacement) == "function", "ValidatePlacementRequired")
 	assert(typeof(dependencies.SpawnStructure) == "function", "SpawnStructureRequired")
-	assert(typeof(dependencies.MatchId) == "string" and dependencies.MatchId ~= "", "MatchIdRequired")
+	assert(typeof(dependencies.MatchId) == "string" and #dependencies.MatchId <= 48 and dependencies.MatchId ~= "", "MatchIdRequired")
 	local self = setmetatable({}, ShelterService)
 	self._players = dependencies.Players
 	self._inventory = dependencies.InventoryService
@@ -98,7 +98,7 @@ function ShelterService:ReservePlacement(player: any, buildableId: string, place
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
 		return "Rejected", nil, "InvalidPlayer"
 	end
-	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 90 then
+	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 40 then
 		return "Rejected", nil, "InvalidRequestId"
 	end
 	local requestKey = tostring(player.UserId) .. "|" .. requestId
@@ -109,7 +109,7 @@ function ShelterService:ReservePlacement(player: any, buildableId: string, place
 	end
 	local allowed, validated, reason = self:CanPlace(player, buildableId, placementRequest)
 	if not allowed then return "Rejected", nil, reason end
-	local reservationId = self._matchId .. ":placement:" .. tostring(player.UserId) .. ":" .. requestId
+	local reservationId = self._matchId .. ":p:" .. tostring(player.UserId) .. ":" .. requestId
 	local reservation = {
 		ReservationId = reservationId, RequestId = requestId, BuildableId = buildableId,
 		OwnerUserId = player.UserId, Placement = validated, State = "Reserved",
@@ -161,7 +161,7 @@ function ShelterService:CommitPlacement(player: any, reservationId: string)
 	-- Shelter consumes that token before spawning; it never edits inventory internals.
 	local snapshot, snapshotReason = self._inventory:GetInventorySnapshot(player)
 	if snapshot == nil then reservation.State = "PendingReconciliation" return "Unavailable", copy(reservation), snapshotReason end
-	local operationId = self._matchId .. ":shelter-token:" .. reservation.ReservationId
+	local operationId = self._matchId .. ":st:" .. tostring(player.UserId) .. ":" .. reservation.RequestId
 	local consumeStatus, newSnapshot, consumeResult = self._inventory:ApplyInventoryTransaction(
 		player, operationId, snapshot.Revision,
 		{ { ItemId = tokenItemId, Quantity = 1 } }, {},
@@ -185,7 +185,7 @@ function ShelterService:CommitPlacement(player: any, reservationId: string)
 		reservation.State = "CompensationRequired"
 		return "Pending", copy(reservation), "StructureSpawnerUnavailable"
 	end
-	local structureId = self._matchId .. ":structure:" .. reservation.ReservationId
+	local structureId = self._matchId .. ":s:" .. tostring(player.UserId) .. ":" .. reservation.RequestId
 	local ok, instanceOrReason = pcall(self._spawnStructure, definition, reservation.Placement, structureId, self._context)
 	if not ok or typeof(instanceOrReason) ~= "Instance" or not instanceOrReason:IsDescendantOf(self._context.Model) then
 		reservation.State = "CompensationRequired"
@@ -264,7 +264,7 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
 		return "Rejected", nil, "InvalidPlayer"
 	end
-	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 89 then
+	if typeof(requestId) ~= "string" or #requestId == 0 or #requestId > 40 then
 		return "Rejected", nil, "InvalidRequestId"
 	end
 	local repairKey = tostring(player.UserId) .. "|" .. structureId .. "|" .. requestId
@@ -313,7 +313,7 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 	if status ~= "Succeeded" and status ~= "AlreadyApplied" then return status, self:_snapshot(structure), reason end
 	local inventorySnapshot, inventoryReason = self._inventory:GetInventorySnapshot(player)
 	if inventorySnapshot == nil then return "Pending", self:_snapshot(structure), inventoryReason end
-	local consumeId = self._matchId .. ":repair-token:" .. structureId .. ":" .. requestId
+	local consumeId = self._matchId .. ":h:" .. tostring(player.UserId) .. ":" .. requestId
 	local consumeStatus, consumeSnapshot, consumeResult = self._inventory:ApplyInventoryTransaction(
 		player, consumeId, inventorySnapshot.Revision,
 		{ { ItemId = definition.RepairTokenItemId, Quantity = 1 } }, {},

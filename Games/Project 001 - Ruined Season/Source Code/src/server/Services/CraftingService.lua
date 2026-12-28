@@ -6,7 +6,7 @@
 local CraftingService = {}
 CraftingService.__index = CraftingService
 
-local MAX_REQUEST_ID = 96
+local MAX_REQUEST_ID = 40
 local MAX_OPERATIONS = 512
 
 local function isInteger(value: any): boolean
@@ -56,7 +56,7 @@ function CraftingService.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
 	assert(dependencies.Players ~= nil, "PlayersRequired")
 	assert(dependencies.InventoryService ~= nil, "InventoryServiceRequired")
-	assert(typeof(dependencies.MatchId) == "string" and dependencies.MatchId ~= "", "MatchIdRequired")
+	assert(typeof(dependencies.MatchId) == "string" and #dependencies.MatchId <= 48 and dependencies.MatchId ~= "", "MatchIdRequired")
 	assert(typeof(dependencies.ValidatePlayer) == "function", "ValidatePlayerRequired")
 	assert(typeof(dependencies.GetPhase) == "function", "GetPhaseRequired")
 	assert(typeof(dependencies.Clock or os.time) == "function", "InvalidClock")

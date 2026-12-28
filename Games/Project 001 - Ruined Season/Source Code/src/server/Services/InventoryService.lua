@@ -149,7 +149,7 @@ function InventoryService.new(dependencies: any)
 	assert(typeof(dependencies.Config) == "table", "ConfigRequired")
 	assert(typeof(dependencies.ItemDefinitions) == "table", "ItemDefinitionsRequired")
 	assert(typeof(dependencies.IsEligible) == "function", "InventoryEligibilityRequired")
-	assert(typeof(dependencies.MatchId) == "string" and dependencies.MatchId ~= "", "MatchIdRequired")
+	assert(typeof(dependencies.MatchId) == "string" and #dependencies.MatchId <= 48 and dependencies.MatchId ~= "", "MatchIdRequired")
 	local config = dependencies.Config
 	local maxWeight = config.MaxWeight
 	local maxRecords = config.MaxOperationRecords or 512
