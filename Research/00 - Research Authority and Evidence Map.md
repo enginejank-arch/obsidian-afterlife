@@ -148,3 +148,7 @@ Do not treat former-title language, platform snapshots, market estimates, featur
 ## Fourth-pass asset permission and geometry research — 27 December 2026
 
 [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19 records current Creator Hub rules for Asset Privacy, Restricted asset game permissions, irreversible UniverseId grants, asset dependency closure, private audio, Creator Store embedded scripts, URI/asset identity, MeshPart.MeshId write restrictions, CollisionFidelity, RenderFidelity and production asset acceptance. Cross-referenced into the P2 production reconciliation, 3D model catalog, animation registry, audio design bible, audio authority matrix, map portfolio and five-map 1v1 validation plan. Use this as a release gate; do not grant access to a production UniverseId during exploratory Studio work.
+
+## Asset permission ledger template — 27 December 2026
+
+[[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] is the reusable per-asset and dependency-level handoff for art, maps, models, animation, audio, VFX, UI and cosmetics. It distinguishes design keys/actual Roblox IDs, source rights, moderation, Asset Privacy, collaborator/game permissions, target UniverseId, development runtime verification, permanent production permission grants and owner release approval. It is a blank template, not a current asset inventory.
