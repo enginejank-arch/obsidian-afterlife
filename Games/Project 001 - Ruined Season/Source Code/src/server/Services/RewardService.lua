@@ -136,11 +136,12 @@ function RewardService:_releaseAndSchedule(matchId: string, grantId: string, cla
 	return true, nil, updated
 end
 
-function RewardService:_syncAppliedInboxEntries(aggregate: any)
+function RewardService:_syncAppliedInboxEntries(aggregate: any): boolean
 	if self._inbox == nil or typeof(aggregate) ~= "table" then return true end
 	local grants = aggregate.RewardPlan and aggregate.RewardPlan.Grants
 	local ledger = aggregate.GrantDeliveryLedger
 	if typeof(grants) ~= "table" or typeof(ledger) ~= "table" then return false end
+	local allSynced = true
 	for _, grant in ipairs(grants) do
 		local entry = ledger[grant.GrantId]
 		if typeof(entry) == "table" and nonEmpty(grant.PayloadFingerprint) then
@@ -161,14 +162,17 @@ function RewardService:_syncAppliedInboxEntries(aggregate: any)
 			end
 			-- The match aggregate remains authoritative. A failed inbox acknowledgement
 			-- is retried on the player's next profile load and never re-grants currency.
-			if ok == false or (status ~= nil and status ~= "Applied" and status ~= "AlreadyApplied"
-				and status ~= "Conflict") then
+			local accepted = ok == true and (
+				status == "Applied" or status == "AlreadyApplied" or status == "Conflict"
+			)
+			if (entry.State == "Applied" or entry.State == "Conflict") and not accepted then
+				allSynced = false
 				self._lastFailure[aggregate.Result.MatchId .. ":" .. grant.GrantId] =
 					"RewardInboxAcknowledgementPending"
 			end
 		end
 	end
-	return true
+	return allSynced
 end
 
 function RewardService:_deliverGrant(matchId: string, grant: any, aggregate: any)
@@ -306,16 +310,17 @@ function RewardService:DeliverPending(matchId: string)
 			return "Conflict", nil, "RewardAggregateContractInvalid"
 		end
 
-		local appliedCount, pendingCount, conflictCount = 0, 0, 0
+		local appliedCount, pendingCount, conflictCount, inboxPendingCount = 0, 0, 0, 0
 		local currentAggregate = aggregate
 		for _, grant in ipairs(grants) do
 			local grantStatus, updated, grantReason = self:_deliverGrant(matchId, grant, currentAggregate)
 			if typeof(updated) == "table" then currentAggregate = updated end
 			if grantStatus == "Applied" then
 				appliedCount += 1
-				self:_syncAppliedInboxEntries(currentAggregate)
+				if not self:_syncAppliedInboxEntries(currentAggregate) then inboxPendingCount += 1 end
 			elseif grantStatus == "Conflict" then
 				conflictCount += 1
+				if not self:_syncAppliedInboxEntries(currentAggregate) then inboxPendingCount += 1 end
 			else
 				pendingCount += 1
 			end
@@ -326,11 +331,12 @@ function RewardService:DeliverPending(matchId: string)
 			Total = #grants,
 			Applied = appliedCount,
 			Pending = pendingCount,
+			InboxPending = inboxPendingCount,
 			Conflicts = conflictCount,
 			RecordRevision = currentAggregate.RecordRevision,
 		}
 		if conflictCount > 0 then return "RecoveryRequired", result, "RewardGrantConflict" end
-		if pendingCount > 0 then return "Pending", result, "RewardDeliveryPending" end
+		if pendingCount > 0 or inboxPendingCount > 0 then return "Pending", result, "RewardDeliveryPending" end
 		return "Complete", result, nil
 	end)
 	self._delivering[matchId] = nil
@@ -396,11 +402,10 @@ function RewardService:OnProfileLoaded(player: any)
 						local ledger = aggregate.GrantDeliveryLedger
 						local ledgerEntry = typeof(ledger) == "table" and ledger[grant.GrantId] or nil
 						if typeof(ledgerEntry) == "table" and ledgerEntry.State == "Applied" then
-							local status = self._inbox:MarkApplied(
-								player.UserId, grant.GrantId, grant.PayloadFingerprint,
-								ledgerEntry.ProfileRevision or 0
-							)
-							if status ~= "Applied" and status ~= "AlreadyApplied" then inboxPending += 1 end
+							if not self:_syncAppliedInboxEntries(aggregate) then inboxPending += 1 end
+						elseif typeof(ledgerEntry) == "table" and ledgerEntry.State == "Conflict" then
+							if not self:_syncAppliedInboxEntries(aggregate) then inboxPending += 1 end
+							inboxConflicts += 1
 						elseif ledgerEntry == nil then
 							self._inbox:MarkConflict(player.UserId, grant.GrantId,
 								inboxEntry.PayloadFingerprint, "ImmutableGrantLedgerEntryMissing")
