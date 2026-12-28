@@ -147,3 +147,10 @@ No binary assets, source code, tests or uploads were created.
 See [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]].
 
 Extend the cross-modal asset contract with a shared CueId/EventId, audience/visibility class, authoritative source event, localization key, caption/visual equivalent, audio graph/asset, animation marker/track, VFX, expiry/cancel policy and reduced-motion/low-effects alternative. Keep gameplay authority on the server. Asset loading is staged: critical first-spawn/UI assets only, optional shop/profile previews on demand, explicit failed-asset fallback and no blocking of client input.
+
+
+## EventId-to-CueId source contract — 27 December 2026
+
+See [[../API Contracts/Match Event and Presentation Delivery - API Contract]] and [[../Research/2026-12-27 Ruined Season Gameplay-to-Presentation Event Contract Deep Research]].
+
+The matrix now depends on a formal three-layer boundary: committed server-only DomainEvent; safe per-recipient MatchNotification projection; persistent MatchSnapshot. Bind one EventId to one committed occurrence and one or more role-filtered CueIds. Include MatchId, MapVersion, PhaseRevision and aggregate DomainRevision where applicable. Each CueId resolves to existing HUD/caption/audio/animation/VFX registries and reduced-effects treatment; do not invent new CueIds in the event contract. Required cross-domain consumers use idempotent outbox delivery; transient client cues are not durable outbox entries.
