@@ -4,7 +4,7 @@
 **Document ID:** RS-SHOP-DESIGN-001  
 **Version:** 1.0  
 **Date:** 2026-12-27  
-**Status:** Proposed V1 design baseline; owner approval and product-definition gates required  
+**Status:** OD-070/OD-071 owner-directed copy, transfer and UI policy incorporated; implementation and production approval remain open  
 **Authority:** Obsidian vault is canonical. Subordinate to the V1 GDD, OD-067, the Lobby Design Document, the Monetization and Shop Architecture, and the Ruined Season Art Direction Bible.  
 **Related:** [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Five-Map Social Lobby Design Document]], [[Architecture/Ruined Season Shop and Monetization Architecture]], [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Catalog Proposal]]
 
@@ -99,17 +99,24 @@ The V1 shop should focus on identity and expression.
 - If the player owns part of a bundle, show the exact remaining contents and the platform-supported price behavior; do not promise automatic prorating unless verified.
 - No randomized bundle contents or mystery boxes in V1.
 
-## 5. V1 commercial guardrails
+## 5. V1 commercial guardrails — OD-070 copy model
 
-**V1 recommendation:** direct, deterministic cosmetic purchases; no premium currency; no paid randomized rewards; no consumable power; no subscription; no paid gameplay advantage.
+Paid cosmetics are **repeatable Developer Product copies**, not permanent entitlements. All 114 supplied product IDs are owner-intended Developer Products pending Creator Hub verification.
 
-- The current project has a profile Currency field, but its earning/spending rules and RewardPolicy are not finalized. Do not expose a spendable soft-currency shop until that economy is approved and implemented.
-- Permanent one-time cosmetic ownership should use a platform-supported permanent entitlement model; Roblox passes are a candidate. Exact mapping is defined in the architecture document and must be reconciled with the final product catalog.
-- Repeatable Developer Products are reserved for a later approved use case. Do not sell a repeatable SKU for a permanent cosmetic if it can create duplicate purchases.
-- Roblox paid-random-item systems are excluded from V1. Every sold item has a known, deterministic outcome.
-- All gameplay-critical systems, map access, roles, essential tools, counterplay, progression access and core social features remain available without purchase.
-- No fake scarcity, fake sale timers, dark patterns, misleading discounts, pay-to-win, pay-to-avoid-friction, or intentional grind tuning to force spending.
-- Refund, revocation, moderation and support policy must be written before live commerce.
+- One successful, unique Developer Product receipt grants one new copy.
+- Players may buy the same CosmeticId repeatedly. Do not show AlreadyOwned or block a new purchase merely because a copy is already in inventory.
+- Inventory tracks individual CopyIds and lifecycle state; UI may group Available identical copies into a visible quantity.
+- Survivor outfits and Threat presentations use one equipped/reserved copy at a time. That copy is consumed only on authoritative death/elimination. Survive/escape returns it; stored duplicates remain.
+- Emote and profile banner copies are not consumed on death.
+- Players may gift/trade available copies with Roblox friends, subject to both users' paid-item-trading policy and applicable regional/Managed Pricing checks.
+- V1 gifts/trades are online, same Waiting Room server, friends-only, one-way gift or item-for-item trade. No currency/Robux settlement, auction listings, third-party sales or off-platform exchange.
+- All gameplay-critical systems, maps, roles, essential tools, counterplay, progression access and core social features remain available without purchase.
+- No paid random rewards, loot boxes, premium currency, paid power, subscriptions, pay-to-win, fake discounts or false scarcity.
+- Default free Survivor outfits and Threat presentations remain available, ensuring every player can participate without buying replacement stock.
+- Display the current player-specific price from Roblox, not a hard-coded global price. Proposed defaults in the SKU crosswalk are not the transaction price unless Creator Hub independently confirms them.
+- Refund, revocation, moderation and support policy must be implemented before live commerce.
+
+
 
 ## 6. Preview, try-on and loadout behavior
 
@@ -122,17 +129,39 @@ The V1 shop should focus on identity and expression.
 - Retired items remain visible in the player's owned inventory and remain usable unless a documented moderation/legal reason requires revocation.
 - An item that is unavailable for purchase must not be represented as purchasable.
 
-## 7. Relationship to inventory and profile
+## 7. Relationship to inventory, copy lifecycle and transfers
 
-The shop is a catalog and purchase surface; it is not the inventory authority.
+The Shop is a catalogue/purchase surface; PlayerDataService remains the durable profile and copy-inventory authority. A transfer coordinator may own the TransferId state machine, but it must mutate profile inventory only through PlayerDataService's fenced, ordered mutation APIs.
 
-- PlayerDataService remains the durable profile/economy owner.
-- Owned cosmetics are represented by stable CosmeticIds, not display names.
-- Equipped cosmetics are separate from owned cosmetics.
-- The server validates ownership and compatibility on equip.
-- Clients receive safe public catalog data and the player's own safe ownership/equip state only.
-- Do not expose receipt IDs, private purchase history, profile payloads, session tokens or other users' purchase data.
-- Purchases and earned unlocks use distinct transaction identities and audit paths.
+### 7.1 Copy inventory
+- CosmeticId is the content identity; CopyId is the individual transferable copy identity.
+- A copy records CosmeticId, owner, grant/source reference, grant/catalog version and lifecycle state.
+- States: Available, Equipped/MatchReserved, TransferEscrow, Consumed, RecoveryPending.
+- Available copies can be counted together in the UI. Equipped/reserved/escrowed/consumed copies remain individually represented by the server.
+- Equip, match reserve, trade/gift and death-loss reference a concrete CopyId. No copy can occupy two states simultaneously.
+- Clients never submit trusted CopyIds as proof of ownership. They submit bounded CosmeticId/quantity intent; the server resolves and validates copies.
+
+### 7.2 Match death-loss
+- One selected Survivor outfit copy is reserved at match loadout lock; authoritative death consumes exactly that copy.
+- One selected Threat presentation copy is reserved for the assigned Threat Controller; authoritative controller death/elimination consumes exactly that copy.
+- Survival/escape returns the reserved copy. Disconnect and uncertain match results are not death.
+- Tempest/Wildfire are environmental presentation systems. Do not invent a death trigger if the match result contract does not expose an authoritative Threat Controller elimination.
+- Stored duplicates remain; emotes and banners persist through death.
+- Copy consumption/return is idempotent and recovered against MatchId + UserId + CopyId + authoritative event/result identity.
+
+### 7.3 Gifts and trades
+- Same-server, online Roblox friends only for V1.
+- PolicyService must return IsPaidItemTradingAllowed true for both participants. Fail closed on false or failed lookup.
+- If Managed Pricing is enabled, use fresh GetUsersPriceLevelsAsync results at final confirmation: gift sender level >= recipient; trade levels equal.
+- Only Available copies can be transferred. Gifts are one-way; trades are item-for-item. No currency, Robux or external settlement.
+- Trade uses durable TransferId, immutable offer fingerprint and revision, escrow, two-party confirm, commit decision, idempotent delivery and crash recovery. Do not use two uncoordinated profile writes.
+- Trade invite arrival never opens a menu or steals focus. Recipient gets Accept / Decline / Later toast; Later/dismiss leaves it in Exchange → Pending.
+- Accepting is a voluntary player action and opens the negotiation panel; accepting the invitation does not accept any offer.
+- Both players confirm the exact same offer revision/fingerprint before the server starts a five-second countdown. Either can cancel; any offer edit, disconnect, policy/friendship/price-level/lease/copy change cancels or resets.
+- The server revalidates at countdown end and commits through the transfer coordinator. Timer completion alone is not success. UI shows Completed only after durable completion.
+- Exchange is a Waiting Room-only feature, never a forced active-match popup.
+
+
 
 ## 8. Lobby shop presentation and atmosphere
 
@@ -190,6 +219,16 @@ Use the existing approved MonetizationLifecycle event family where compatible:
 - CosmeticEquipped / CosmeticUnequipped.
 
 Events must be server-authoritative where transactional. Analytics is not the ownership ledger. Do not log private receipt payloads, profile contents or secrets.
+
+### Shop and Exchange UI quality requirements
+- Reuse [[Design/Client/Ruined Season UI Design System and Screen Concepts]] for palette, typography, semantic status and restrained motion.
+- Provide clean, consistent screens for Shop categories, item detail/preview, inventory quantities, equipped/reserved/consumed status, Exchange Pending invites, trade offer review, dual-ready state, countdown, completion, cancellation and recovery.
+- Passive invite toast never forces a menu, captures focus, blocks gameplay or obscures essential HUD.
+- The Exchange entry has a server-backed pending badge; dismissing a toast is not declining the invite.
+- The five-second countdown uses a shared server deadline for display. Client timers never commit a transfer.
+- Touch layouts use separated thumb-reachable controls and safe-area padding. Gamepad uses deterministic focus order and visible focus. Keyboard/mouse has full parity. PreferredInput switches do not lose current selection or focus.
+- No hover-only information, color-only statuses, tiny touch targets, text clipping, looping decorative motion, or overlays on critical gameplay controls.
+- Test phone/tablet/desktop aspect ratios, text scaling, reduced motion, low graphics and 24-player Waiting Room occupancy. Capture screenshots for static states and short video for timed transitions.
 
 ## 12. Acceptance criteria
 
