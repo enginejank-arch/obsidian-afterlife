@@ -47,6 +47,12 @@
         },
         "RetrySchedulersTest": {
           "$path": "tests/RetrySchedulersTest.server.lua"
+        },
+        "RewardInboxRepositoryTest": {
+          "$path": "tests/RewardInboxRepositoryTest.server.lua"
+        },
+        "RewardInboxDeliveryTest": {
+          "$path": "tests/RewardInboxDeliveryTest.server.lua"
         }
       }
     }
