@@ -392,3 +392,16 @@ A separate implementation exists on `codex/rs-durable-matchmaking-queue-v5` and 
 Therefore the correct implementation finding is **worker implementation exists on a stale incompatible branch; the latest party-aware queue line still needs a worker/dispatch implementation written against schema v2**. Do not cherry-pick v5 wholesale or regress shop bootstrap, party eligibility, map versioning or newer MatchPlace contracts.
 
 The v5 branch also reveals additional reliability gaps: same-AttemptId duplicate notifications can reach TeleportAsync again after the process-local in-flight guard clears, and the durable party-arrival record can complete before its best-effort PartyArrived source notification is processed. See the companion addendum for exact source SHAs, sequence, CI logs, official platform references and proposed v2 worker architecture.
+
+
+---
+
+## Newer OD-067 composite worker found; promotion blocked by role/dispatch/retry/retention defects — 27 December 2026
+
+A newer branch, `codex/rs-od067-composite-matchmaking-worker-v1`, now composes the party-aware schema-v2 MatchmakingQueueService and MatchPlace gameplay consumer. The correct source status is no longer “newer queue line lacks worker”; it is “composite worker exists on a newer unaudited branch, but contains P0 defects and has no Actions run.”
+
+The latest source cross-check proves that RoleService only returns assignments for ControllerOrSurvivor candidates, accidentally omitting every SurvivorOnly Party member from spawning and ObjectiveService. It also proves the global Dispatch topic lets any Lobby server claim an outbox lease before the code validates that server's SourceJobId. TeleportInitFailed is recorded per user but the composite branch has no retry consumer; dispatched reservations are also compaction-terminal after 24 hours despite partial/unknown composite transfers being unresolved.
+
+Other gates: uncertain EnqueueGroup failures immediately roll back PartyService state; source group dispatch does not revalidate exact current PartyService reservation/token/generation; the frozen VersionBundle is recorded but is not fully checked by MatchService/MapLoader.
+
+Do not merge or call this queue complete. Full details and correction order: [[Production/Ruined Season Model and Animation Production/Research Addendum - Composite Queue Service Cross Server Dispatch Role Assignment Partial Arrival and Map Version Gates]].
