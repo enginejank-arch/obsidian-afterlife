@@ -172,6 +172,87 @@ Create broken-wall ends, light shafts, ground-material transitions, fallen-tree 
 **Priority:** B1 | **Visual anchors:** V18, V06  
 Create a common outline anchor, world-space icon holder, availability pulse and state badge holder. These are presentation attachments to server-approved interactables, not independent interactable objects. Reduced-motion and high-contrast variants must convey equivalent information.
 
+## Wave C — additional V1 map and Threat presentation families (Agent 06 proposal, 28 December 2026)
+
+**Status:** Proposed catalog extensions only. These records formalize the visual families explored in the Agent 06 Studio greybox studies; they are not owner-approved production requirements or final model briefs.
+
+### MOD-010 — Rookery Fairgrounds landmark and attraction kit
+
+**Priority:** A1 | **MapScope:** RookeryFairgrounds  
+**Purpose:** Give the abandoned midway a recognizable skyline and a consistent attraction/maintenance visual grammar.
+
+**Model set**
+- RF_Landmark_LastShowGate — paired gate piers, marquee beam and ticket crown.
+- RF_Landmark_MirrorPavilion — broken mirror facade, timber frame and torn canopy.
+- RF_Landmark_CarouselCrown — central mast, upper crown and outer rim.
+- RF_Dressing_TicketBooth — modular ticket booth shell and canopy.
+- RF_Dressing_QueueRail — modular queue/ride perimeter framing.
+- RF_Dressing_RideControlCabinet — weathered local control housing.
+
+**Materials and shape language:** faded burgundy timber, stained canvas, dull brass, cloudy mirror glass and corroded steel. Large, quiet masses; sparse bulbs; no neon carnival saturation or noisy blinking. Keep the Bellman silhouette distinct from marquee posts, ride poles and canvas.
+
+**Boundary:** Attraction machinery is dressing unless a separate gameplay contract defines an interaction. No ride movement, collision, objective, hazard or interaction behavior is implied.
+
+### MOD-011 — Ashglass Foundry industrial landmark and machinery kit
+
+**Priority:** A1 | **MapScope:** AshglassFoundry  
+**Purpose:** Establish a coherent foundry skyline through furnace, casting and cooling infrastructure.
+
+**Model set**
+- AF_Landmark_FurnaceStack — furnace body, hot-face mass, exhaust stack and cap.
+- AF_Landmark_CastingGantry — paired gantry supports, crossbeam and hoist block.
+- AF_Landmark_CoolingTower — cooling mass, collar and pipe rack.
+- AF_Dressing_RefractoryPanel — modular heat-resistant wall/furnace dressing.
+- AF_Dressing_ValveHousing — weathered valve and pipe support family.
+- AF_Dressing_SlagBin — foundry debris/handling prop.
+
+**Materials and shape language:** soot-dark steel, refractory brick, heat-stained concrete and restrained furnace amber. Keep hot-face cues localized. The Breaker remains a heavy physical silhouette and must not become a walking furnace or merge with gantry supports.
+
+**Boundary:** Furnace openings and machinery dressing do not define damage, heat, hazard radius, active timing or safe zones. Gameplay systems own all such states.
+
+### MOD-012 — Cinderline Ridge ranger and fire-response landmark kit
+
+**Priority:** A1 | **MapScope:** CinderlineRidge  
+**Purpose:** Make ranger infrastructure, water supply, lookout and firebreak identity readable across the ridgeline.
+
+**Model set**
+- CR_Landmark_RangerStation — ranger station mass, roof plate and radio mast.
+- CR_Landmark_WaterTank — elevated water-storage mass, roof and feed pipe.
+- CR_Landmark_FireLookout — four-leg tower, cabin and roof cap.
+- CR_Landmark_Firebreak — spaced posts and crossbeam.
+- CR_Dressing_HoseReel — hose storage and coupling presentation.
+- CR_Dressing_EvacuationBoard — large, legible evacuation notice.
+- CR_Dressing_ScorchedVegetation — modular burn-state vegetation cluster.
+
+**Materials and shape language:** charred wood, ash-grey rock, weathered ranger timber, galvanized water infrastructure and restrained safety-orange accents. Burn gradients follow plausible exposure/wind direction; avoid uniform orange wash.
+
+**Boundary:** Firebreak posts, evacuation boards and water infrastructure are visual landmarks, not safe-zone, route-blocking or suppression mechanics. The Wildfire Controller remains an environmental system.
+
+### MOD-013 — Bellman, Breaker and environmental Controller presentation kit
+
+**Priority:** A1 | **MapScope:** RookeryFairgrounds, AshglassFoundry, ForgottenValley, CinderlineRidge  
+**Purpose:** Extend the existing MOD-003 Warden presentation model into the complete five-Threat roster without conflating embodied hunters and environmental Controllers.
+
+**Model set**
+- CHR_Bellman_BaseSilhouette — narrow upright embodied-hunter base study.
+- CHR_Bellman_UpperProfileVariant — upper-body/prop silhouette study.
+- CHR_Bellman_TollingPropPresentation — nonfunctional side-prop visual study.
+- CHR_Breaker_BaseSilhouette — broad, top-heavy embodied-hunter base study.
+- CHR_Breaker_LoadedPose — committed weight-shift presentation study.
+- CHR_Breaker_RecoveryPose — recovery silhouette study.
+- ENV_Tempest_FieldPresentation — layered storm-front environmental study.
+- ENV_Tempest_WindVector — direction cue presentation.
+- ENV_Tempest_Waterline — persistent water-state visual.
+- ENV_Tempest_RainCurtain — bounded rain-density presentation.
+- ENV_Wildfire_FieldPresentation — advancing environmental-front study.
+- ENV_Wildfire_FrontEdge — directional spread cue.
+- ENV_Wildfire_SmokeLayer — layered smoke/visibility presentation.
+- ENV_Wildfire_WindVector — direction cue presentation.
+
+**Identity boundary:** Warden, Bellman and Breaker are embodied hunters. Tempest and Wildfire are environmental Controllers and must never receive humanoid creature rigs. No model in this package defines hitboxes, reach, movement speed, detection, attack timing, vulnerability, damage, hazard radius, wind force, safe areas or counterplay.
+
+**Fairness/accessibility:** Every critical tell requires shape/motion/value communication, grayscale readability, reduced-effects support and audio/caption equivalence where applicable. Agent 05 owns gameplay state and telegraph timing; Agent 07 owns semantic audio/caption identity; Agent 06 owns visual representation only.
+
 ## Shared Roblox model hierarchy convention
 
 Use this logical hierarchy for each authored model; exact instances are implementation-stage decisions:
@@ -190,7 +271,7 @@ Do not add scripts, remote events, gameplay authority, costs, placement permissi
 Each eventual catalog record should include:
 - ModelId — stable ID from this document.
 - SchemaVersion — explicit version.
-- MapScope — Shared, ForgottenValley or HollowForest.
+- MapScope — Shared, HollowForest, RookeryFairgrounds, AshglassFoundry, ForgottenValley or CinderlineRidge.
 - GameplayRole — Landmark, Dressing, ThreatPresentation, Shelter, ResourceNode, Pickup, ObjectiveProp or Buildable.
 - PresentationKey — server-owned key resolved by the client; never an arbitrary client-provided asset path.
 - CollisionProfile — named profile or None; detailed geometry remains separate.
