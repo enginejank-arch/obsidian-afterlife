@@ -17,7 +17,7 @@ Latest live inventory (refreshed 2026-12-28 during active branch updates):
 | enginejank-arch/Afterlife | main | 104 | 67 | 67 | 207 |
 | enginejank-arch/obsidian-afterlife | main | 178 | 42 | 42 | 1,098 |
 
-All open PRs returned in the latest inventory are drafts. The game repository has 37 branches without an open PR head; the vault repository has 136. These branches are not automatically abandoned and must be reviewed by history and unique contribution before any cleanup.
+All open PRs returned in the latest inventory are drafts. The game repository has 37 branches without an open PR head; the vault repository has 136 (these counts include each main branch). These branches are not automatically abandoned and must be reviewed by history and unique contribution before any cleanup.
 
 The complete 282-row branch/head-SHA/open-PR mapping is recorded in [[Games/Project 001 - Ruined Season/Technical/2026-12-28 Agent 03 Branch and PR Inventory.csv]].
 
