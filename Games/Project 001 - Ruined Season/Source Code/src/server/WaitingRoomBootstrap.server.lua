@@ -64,6 +64,7 @@ local ok, startupError = pcall(function()
 	lobbyService = LobbyServiceModule.new({
 		Players = Players,
 		HttpService = HttpService,
+		AllowGreybox = RunService:IsStudio(),
 		Clock = os.clock,
 		WallClock = os.time,
 		InviteTtlSeconds = Config.InviteTtlSeconds,
