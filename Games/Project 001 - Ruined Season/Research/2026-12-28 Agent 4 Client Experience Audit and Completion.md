@@ -153,3 +153,8 @@ The imported ThreatController now consumes the same session-only MatchClientSett
 Two Agent 2 contracts remain open and were raised on PR #66:
 - Current Threat ability snapshots include Resource, Cooldowns, PendingOperations and IsPaused, but no ongoing self-only movement state. The HUD can show movement effect results, not current movement state between effects. A safe server projection is needed if that state should be visible.
 - ThreatController disables abilities unless Phase == Active, but the current ThreatService/ThreatAbilityRuntime snapshot does not expose an allowed-phase set or CanActivate projection. Agent 2 must confirm whether this is intentionally Active-only or whether Escalation/FinalObjective are supported. Agent 4 will not invent a field or override server policy.
+
+
+## Threat accessibility and movement-result validation — 2026-12-28
+
+After shared settings, Threat HUD input/accessibility changes and server-confirmed movement-result presentation were added, GitHub Actions run [#147](https://github.com/enginejank-arch/Afterlife/actions/runs/52271574767) passed: all three Rojo projects built, 107 Luau files compiled, and 35 unique test paths validated. The workflow does not execute Roblox tests or verify actual controller/touch behavior.
