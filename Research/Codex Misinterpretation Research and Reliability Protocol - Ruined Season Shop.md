@@ -863,3 +863,28 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 
 
 **F80 precision update:** PR #54's InventoryService transaction is internally atomic for inventory only; ObjectiveService progress is independently owned. Merely calling the inventory transaction and ObjectiveService.UpdateProgress in sequence does not create a cross-domain atomic commit. Require one coordinator with shared OperationId and prepare/commit ownership or a documented durable saga/reconciliation mechanism, including interruption and compensation. PR #54 does not add an integration test for that cross-domain transaction.
+
+
+### F81 — Transaction service port is mistaken for a composed gameplay adapter
+**Cause:** Codex sees PR #25 Inventory/Resource/Crafting/Shelter/TrustedInteraction modules and assumes live match interactions use them.
+**Symptom:** MatchService/MatchPlaceBootstrap still use legacy ObjectiveInteractionAdapter; compiled manifest has no Interactions; item requirements/fallbacks remain unenforced.
+**Control:** Verify exact MatchService constructor dependencies, adapter initialization, target registry, inventory/resource/crafting/shelter domain owners and bootstrap startup. The PR #24–27 stack does not change MatchPlaceBootstrap. Required-item objective progress needs a separate coordinated transaction.
+**Proof:** One match invokes the compiled trusted interaction, resource/craft/shelter and item transaction path through actual service instances; all operations clean up with match destruction.
+
+### F82 — MatchRuntimeService admission fixes are mistaken for a running MatchPlace
+**Cause:** Codex sees PR #46/#51 MatchRuntimeService and retry scheduler and assumes players are admitted through them.
+**Symptom:** PlayerRemoving race and retry behavior are implemented in source, but MatchPlaceBootstrap does not construct or start MatchRuntimeService.
+**Control:** Treat service logic, composition and Studio execution as separate gates. PR #51's tests do not close the bootstrap dependency graph.
+**Proof:** One integrated bootstrap starts all consumers before MatchArrivalService admission; departure during InitializeMatch is reconciled before StartMatch in a live test.
+
+### F83 — Threat disconnect retry fix is assumed tested because source is corrected
+**Cause:** Codex sees PR #52's idempotency marker reordered after policy validation.
+**Symptom:** Transient policy errors, invalid outcomes or duplicate PlayerRemoving calls remain untested; the fix can regress without a targeted test.
+**Control:** Add tests for policy throw, nil/invalid outcome, transient retry success, duplicate event, phase resolution and cleanup. PR #52 changes MatchService only and adds no test file.
+**Proof:** Exact branch test run demonstrates retry is possible after failure and disconnect resolution commits once.
+
+### F84 — Identity parity test is mistaken for manifest parity
+**Cause:** Codex sees PR #33 MapManifestCatalogIdentityTest and reports all five manifests aligned.
+**Symptom:** Only MapId/Pillar/SurvivalPillar/ThreatArchetypeId/ControllerMode match; objective/interaction/extraction/catalog fields remain stale or absent.
+**Control:** Label identity parity narrowly. Add full field-level YAML/compiled IR/template/point/asset crosswalk tests.
+**Proof:** A valid-but-wrong ObjectiveId, RegionId, ExtractionRegionId or ability mapping fails the full manifest conformance check.
