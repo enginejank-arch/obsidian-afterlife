@@ -1,5 +1,5 @@
 --!strict
--- Pure matchmaking policy tests for OD-060/065/066/067.
+-- Pure matchmaking policy tests for OD-060/065/066/067/070.
 local ServerScriptService = game:GetService("ServerScriptService")
 local Policy = require(ServerScriptService:WaitForChild("RuinedSeasonServices"):WaitForChild("MatchmakingPolicy"))
 
@@ -25,7 +25,7 @@ local function group(id: string, mapId: string, queuedAt: number, firstUserId: n
 		GroupKind = kind,
 		GroupGeneration = 1,
 		GroupRevision = 2,
-		RoleEligibility = if kind == "Solo" then "ControllerOrSurvivor" else "SurvivorOnly",
+		RoleEligibility = "ControllerOrSurvivor",
 		LobbyId = "LOBBY_SHARED",
 		LobbyRevision = 8,
 		MapId = mapId,
@@ -36,7 +36,7 @@ local function group(id: string, mapId: string, queuedAt: number, firstUserId: n
 	}
 end
 
-run("full 12-player roster launches immediately with intact parties and a solo Controller candidate", function()
+run("full 12-player roster launches immediately with intact parties and party Threat eligibility", function()
 	local groups = {
 		group("PARTY_A", "HollowForest", 1000, 100, 3),
 		group("PARTY_B", "HollowForest", 1001, 200, 3),
@@ -99,7 +99,7 @@ run("best-fit packing maximizes capacity and uses queue-age tie-breaks", functio
 	expect(result.SelectedGroups[5].GroupId, "SOLO_A", "solo Controller candidate retained")
 end)
 
-run("a full Survivor-only party roster cannot launch without an eligible Controller", function()
+run("four intact parties can form a full 12-player roster and party members remain Threat-eligible", function()
 	local groups = {
 		group("PARTY_A", "HollowForest", 7000, 1500, 3),
 		group("PARTY_B", "HollowForest", 7001, 1600, 3),
@@ -108,9 +108,25 @@ run("a full Survivor-only party roster cannot launch without an eligible Control
 	}
 	local ok, result = Policy.BuildRoster(groups, "HollowForest", 7030, Config)
 	expect(ok, true, "policy result")
-	expect(result.RosterSize, 0, "no eligible roster")
-	expect(result.Launch, false, "must not launch")
-	expect(result.LaunchMode, "NoEligibleController", "controller eligibility gate")
+	expect(result.RosterSize, 12, "roster size")
+	expect(result.Launch, true, "party-only full launch")
+	expect(result.LaunchMode, "Full", "launch mode")
+	expect(#result.SelectedGroups, 4, "all intact parties selected")
+	for _, member in ipairs(result.Roster) do
+		expect(member.RoleEligibility, "ControllerOrSurvivor", "party member role eligibility")
+	end
+end)
+
+run("legacy SurvivorOnly party queue snapshots normalize to Threat-eligible", function()
+	local legacyParty = group("PARTY_LEGACY", "ForgottenValley", 7500, 1850, 2)
+	legacyParty.RoleEligibility = "SurvivorOnly"
+	local ok, result = Policy.BuildRoster({ legacyParty }, "ForgottenValley", 7530, Config)
+	expect(ok, true, "policy result")
+	expect(result.RosterSize, 2, "roster size")
+	expect(result.Launch, true, "valid 1+1 party launch")
+	expect(result.LaunchMode, "Underfilled", "underfilled mode")
+	expect(result.SelectedGroups[1].RoleEligibility, "ControllerOrSurvivor", "normalized selected group")
+	expect(result.Roster[1].RoleEligibility, "ControllerOrSurvivor", "normalized member metadata")
 end)
 
 run("unknown map identities are rejected", function()
@@ -127,4 +143,4 @@ run("duplicate users across separate party groups are rejected", function()
 	expect(reason, "DuplicateQueuedUser", "duplicate user reason")
 end)
 
-print(string.format("MatchmakingPolicy self-test: %d/8 passed", passed))
+print(string.format("MatchmakingPolicy self-test: %d/9 passed", passed))

@@ -130,7 +130,6 @@ function MatchService:InitializeMatch(matchRecord: any)
 
 	local players = {}
 	local waitingSince = {}
-	local roleEligibilityByUserId = {}
 	local seen = {}
 	local groups = {}
 	local controllerCandidateCount = 0
@@ -143,10 +142,11 @@ function MatchService:InitializeMatch(matchRecord: any)
 			or (entry.RoleEligibility ~= "SurvivorOnly" and entry.RoleEligibility ~= "ControllerOrSurvivor") then
 			return false, nil, "InvalidRoster"
 		end
-		if (entry.GroupKind == "Party" and entry.RoleEligibility ~= "SurvivorOnly")
-			or (entry.GroupKind == "Solo" and entry.RoleEligibility ~= "ControllerOrSurvivor") then
+		if entry.GroupKind == "Solo" and entry.RoleEligibility ~= "ControllerOrSurvivor" then
 			return false, nil, "InvalidRoleEligibility"
 		end
+		-- Legacy Party SurvivorOnly is accepted as transfer metadata, but never
+		-- excludes that member from initial role assignment (OD-070).
 		local group = groups[entry.GroupId]
 		if group == nil then
 			group = {
@@ -163,8 +163,8 @@ function MatchService:InitializeMatch(matchRecord: any)
 		end
 		group.MemberCount += 1
 		seen[entry.UserId] = true
-		roleEligibilityByUserId[entry.UserId] = entry.RoleEligibility
-		if entry.RoleEligibility == "ControllerOrSurvivor" then controllerCandidateCount += 1 end
+		-- Every admitted roster member is Threat-eligible for initial role selection.
+		controllerCandidateCount += 1
 		local player = self._players:GetPlayerByUserId(entry.UserId)
 		if player == nil or player.Parent ~= self._players then
 			return false, nil, "RosterIncomplete"
@@ -203,8 +203,7 @@ function MatchService:InitializeMatch(matchRecord: any)
 		players,
 		matchRecord.MapId,
 		matchRecord.MatchId,
-		waitingSince,
-		roleEligibilityByUserId
+		waitingSince
 	)
 	if not rolesAssigned then
 		if typeof(self._objectives.ClearObjectives) == "function" then
