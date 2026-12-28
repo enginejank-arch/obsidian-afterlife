@@ -111,3 +111,8 @@ Map dimensions, coordinates, lighting/fog settings, spawn count, resource counts
 
 ## Owning Threat art bible
 [[Art/Threat Bibles/Warden — Threat and Character Art Bible]] — silhouette, anatomy, trace-reading poses, attack tells, materials, animation, VFX/audio and Roblox production requirements.
+
+
+## Audio implementation cross-reference
+
+Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for the HF region beds, required ObjectiveId completion cues and Warden ability event rules. The feature-branch source treats WARDEN_SCENT_TRACE and WARDEN_ECHO_HOWL as Intel-only; the design manifest uses HF_SCENT_TRACE/HF_ECHO_HOWL and calls for directional audio/visual tells. Pounce, Root Snare and Shadow Step also need explicit AbilityId-to-EffectDefinitionId bindings. Do not create Survivor directional cues or trap-hit sounds from local callbacks without the approved server event and audience policy.
