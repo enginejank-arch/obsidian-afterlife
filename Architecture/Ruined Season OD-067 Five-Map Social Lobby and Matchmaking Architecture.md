@@ -415,3 +415,14 @@ The queue repository uses a single DataStore key (`Q_GLOBAL`) for its mutable gl
 The current source directory contains only isolated queue policy/admission/repository tests. They do not execute a worker-to-transfer path. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]] for source SHAs, worker lifecycle, platform citations and required integration suites.
 
 No queue worker, dispatch adapter, map assets, client UI or live test was created by this audit.
+
+
+---
+
+## Map-vote implementation versus owner-decision reconciliation — 2026-12-27
+
+A source audit of MapVoteService found the current lobby code implements a per-lobby vote with a 5–120 second duration, host-only start, current-lobby-member vote eligibility, a random tie-break among equally ranked maps and a `NoVotes` failure that leaves MapId unset. WaitingRoomServer schedules FinalizeVote through task.delay; the selected MapId is committed to LobbyService and later captured by PartyService when it creates the queue group ticket.
+
+The architecture's tie-break and no-vote behaviors remain listed as unresolved owner decisions. Therefore, source behavior and product authority are not aligned. Confirm whether random tie resolution and no-vote rejection are the intended V1 policy before treating this as approved behavior. Add a dedicated MapVoteServiceTest; the reviewed test.project.json inventory has no such suite.
+
+This vote is per social lobby. It does not supply a cross-lobby global matchmaking vote or cohort map preference. Global queue selection and dispatch remain missing. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]] for exact source references.
