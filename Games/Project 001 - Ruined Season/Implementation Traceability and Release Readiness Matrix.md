@@ -1101,3 +1101,9 @@ Started two original Studio avatar-generation jobs under the approved threat pre
 ## Current post-repair QA snapshot — 2026-12-28
 
 At source head `c139473d`, project registration (84/84), shop artwork (18 IDs/36 SVGs), all three Rojo builds, and Luau syntax (231 files) passed. The full Lune run remains 42 passed, 25 failed, 17 blocked. Full Selene has 3 server-source errors and 1,190 warnings; `src/client` has 0 errors/48 warnings after the ShopController preview ImageLabel repair. The current source QA report lists each failed suite and observed result. The two Studio avatar jobs remain pending. No production map, live client UI, multi-client, external service, publish, or deployment verification is claimed.
+
+## Waiting Room and latest QA update — 2026-12-28
+
+Source now includes an active Waiting Room client controller at `src/client/WaitingRoomController.client.lua`, using the existing `LobbyRequest` / `LobbyNotification` contract for public lobby browse/join, party create/invite/accept, readiness, map vote, queue and dispatch state. It is included in the default Rojo mapping. This is client source evidence; actual lobby service composition and multi-client interaction/teleport behavior remain unverified in Studio.
+
+At the later shared source head `244ca1fd`, syntax passed for 233 Luau files, project registration passed 84/84, shop art passed (18 IDs/36 SVGs), and all three Rojo builds passed using pinned local tools. The latest full Lune run was 43 passed, 24 failed, 17 blocked, with 15 unsupported fake instance classes and 2 scheduler/yield emulation blockers. This supersedes the earlier 42/25/17 total for this later snapshot but does not clear the test gate. Selene on the new Waiting Room controller reported 0 errors/51 warnings. Refer to source `QA/ReleaseReadiness.md` and the newest `.artifacts/qa/lune-test-results.json` for current detail. Release remains NO-GO.
