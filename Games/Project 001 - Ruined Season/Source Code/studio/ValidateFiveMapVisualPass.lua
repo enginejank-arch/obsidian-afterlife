@@ -29,7 +29,8 @@ local function containsForbiddenName(name: string): boolean
     }
     local gameplayIdentifiers = {
         "MARKER", "VOLUME", "ZONE", "TRIGGER", "ANCHOR", "NODE",
-        "TARGET", "POINT", "PICKUP", "SPAWN", "INTERACTABLE",
+        "TARGET", "POINT", "PICKUP", "SPAWN", "INTERACTABLE", "INTERACTION",
+        "PROMPT", "BOUNDARY", "ROUTE", "EXIT", "CHECKPOINT", "GATE",
     }
     for _, token in ipairs(semanticTokens) do
         if upper == token then
