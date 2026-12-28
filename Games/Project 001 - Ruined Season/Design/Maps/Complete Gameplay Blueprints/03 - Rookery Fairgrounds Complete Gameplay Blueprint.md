@@ -173,3 +173,15 @@ See [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, 
 ## Optional activities and lore
 
 The complete non-blocking optional task steps, risk/reward, failure behavior and InteractionIds are defined in [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]]. Every optional task remains outside the extraction dependency graph.
+
+
+## 12. Platform research integration — sound lures, attraction physics and prompt security
+
+- Lure activation/expiry and its registered source are server-owned state. Transient chime, pulse, reflection shimmer and particle presentation may be dropped/replayed from current state, but must never become the authoritative lure truth.
+- Never send a lure target Instance/path to a client and assume it is streamed. Use stable lure/InteractionIds and current state revision.
+- Ride Reversal and carousel/gate mechanisms must use anchored or explicitly server-owned state transitions. Do not let client-owned unanchored assemblies change the walkable route.
+- The Perimeter Gate winch and emergency release are protected server interactions; proximity prompt state is not authorization.
+- A Mirror Lure may misdirect sensory attention, not trusted UI, objective/route state, identity or server warnings.
+- Test route collision before/during/after Ride Reversal, including when its visible model streams out and back in.
+
+Research authority: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]].
