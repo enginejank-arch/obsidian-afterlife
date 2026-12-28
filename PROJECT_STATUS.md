@@ -34,7 +34,7 @@ Critical current findings:
 - Canonical #99 and #102 are dirty, overlap shared map/matchmaking source and use stale bases. #101 is stacked on #99.
 - Canonical #103 is clean against the inspected current main SHA. #104 is clean but stale-base.
 - Derived Afterlife PRs #5–#28 are open drafts. Their declared parent stacks must be preserved; #28 is stacked on #27 and wires centralized shutdown ownership.
-- Harness PR [#106](https://github.com/enginejank-arch/obsidian-afterlife/pull/106) is clean and its structural validation workflow passed.
+- Harness PR [#106](https://github.com/enginejank-arch/obsidian-afterlife/pull/106) is clean; initial structural CI passed and the expanded workflow is rerunning after inventory/skill additions.
 - Decision PR #107 is open; no merge or runtime behavior change has occurred.
 
 ## Verification ledger

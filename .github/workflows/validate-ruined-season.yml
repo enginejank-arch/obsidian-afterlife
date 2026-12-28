@@ -18,6 +18,9 @@ on:
       - "Architecture/**"
       - "API Contracts/**"
       - "Games/Project 001 - Ruined Season/**"
+      - "Architecture/**"
+      - "API Contracts/**"
+      - "Games/Project 001 - Ruined Season/**"
       - ".github/workflows/validate-ruined-season.yml"
   push:
     branches:
