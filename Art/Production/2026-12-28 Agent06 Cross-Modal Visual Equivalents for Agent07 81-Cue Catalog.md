@@ -63,7 +63,7 @@ These are non-critical atmospheric treatments. They must not be mistaken for war
 | Threat.Warden.Ability.RootSnare.Warning | Disturbed ground contour and a non-color warning mark, only where the authoritative warning state exists. | Do not outline a trigger volume or reveal hidden trap coordinates unless explicitly authorized. |
 | Threat.Warden.Ability.EchoHowl | Listening/attention pose plus a short-lived sector cue and restrained forest resonance, without exposing exact location. | Do not use the effect to triangulate the Warden. |
 | Threat.Warden.Ability.ShadowStep.Entry | Controlled concealment transition with stable edge/value fallback. | Do not erase the Warden's silhouette earlier or longer than the gameplay state permits. |
-| Threat.Warden.Ability.ShadowStep.Exit | Distinct reappearance/onset contour aligned to the authoritative exit telegraph. | No guessed emergence point or timing. |
+| Threat.Warden.Ability.ShadowStep.Exit | Distinct reappearance/onset contour only if the ability is confirmed and its authoritative exit telegraph is defined. | ShadowStep is present in Agent 07's ability map but absent from the current Warden Art Bible ability table; treat it as an unconfirmed extension. No concealment/reappearance visual should be implemented until Agent 05 and the owner confirm scope, audience and visibility semantics. No guessed emergence point or timing. |
 
 ### Bellman — Rookery Fairgrounds
 
