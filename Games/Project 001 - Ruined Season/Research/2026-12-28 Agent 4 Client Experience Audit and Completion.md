@@ -21,7 +21,7 @@ The client remains a read-only presentation consumer unless a specific owner-app
 - Validated MatchStatusResponse values are surfaced as status text; no success is inferred.
 - Snapshot DomainRevision now accepts non-negative integer values, including revision zero for initial empty Inventory. Notifications remain positive-revision only.
 - Unknown match phases are rejected; known phases are Lobby, Preparation, Active, Escalation, FinalObjective, Results, Returning and Closed.
-- MatchSnapshotPublisher now uses `ReplicatedStorage/RuinedSeasonRemotes`, matching the existing MatchRemoteProvisioner and rich client contract.
+- MatchRemoteProvisioner.GetOrCreate creates `ReplicatedStorage/RuinedSeasonRemotes`; the current generic MatchSnapshotPublisher accepts injected remotes and does not create its own folder.
 - Captions are no longer exposed as an inert toggle; the settings surface explicitly says captions are unavailable until an approved cue provider is connected.
 - Session text scale combines with Roblox PreferredTextSize; major panel transparency follows PreferredTransparency; reduced motion honors the Roblox preference; low-effects/reduced-motion suppress role-reveal animation.
 - MicroGamepad receives a distinct input hint.
@@ -114,7 +114,7 @@ No Studio, device, multiplayer or deployment success is claimed. GitHub vault re
 
 A full tree comparison found that PR #65's head omitted 14 files present on PR #62's head, despite the branch relationship label: MatchClientSettings, MatchRemoteProvisioner, SurvivorClientPublicationBridge, SurvivorClientSnapshotProviders, SurvivorObjectiveSnapshotProvider, SurvivorShelterSnapshotProvider, two design contracts and six associated tests. These files are restored on the Agent 4 continuation branch. The test project now registers 35 unique tests (29 previously retained plus the six omitted client/provider tests) and maps MatchClientSettings into ReplicatedStorage.
 
-The restored SurvivorClientPublicationBridge expects Publisher.PublishAll(player) and Publisher.PublishDomain(player, domainType), but current MatchSnapshotPublisher exposes PublishAll() and PublishPlayer(player) and has no PublishDomain method. Agent 1 was notified on PR #69. This is a blocking server/client interface reconciliation; Agent 4 did not create a competing publication protocol.
+The initial PR #65 publisher API did not match SurvivorClientPublicationBridge. The latest PR #69 publisher now exposes RegisterDomain, PublishDomain(player, domainType) and PublishAll(player), and PR #71 imports that API. PR #71 also adds Phase and ServerTimestamp to notification envelopes, which MatchClientState requires. Composition/provider registration remains blocked.
 
 
 ## Latest static validation — 2026-12-28
@@ -124,7 +124,7 @@ GitHub Actions run [#53](https://github.com/enginejank-arch/Afterlife/actions/ru
 
 ## MatchPlace composition blockers confirmed against PR #69 — 2026-12-28
 
-- PR #69's MatchPlaceBootstrap constructs MatchSnapshotPublisher but does not construct SurvivorClientSnapshotProviders or SurvivorClientPublicationBridge. The bridge cannot be composed until Agent 1 resolves the Publisher.PublishAll(player)/PublishDomain(player, domainType) versus PublishAll()/PublishPlayer(player) mismatch.
+- PR #69's MatchPlaceBootstrap still does not construct SurvivorClientSnapshotProviders or SurvivorClientPublicationBridge, and no RegisterDomain calls are present. The latest publisher API matches the bridge, but PublishAll returns NoDomainsRegistered until trusted providers are registered.
 - PR #69's ThreatController source is `src/client/ThreatController.client.lua`, while `match.project.json` maps only `src/match/client` into MatchPlace StarterPlayerScripts. The Threat controller is therefore not included in the MatchPlace Rojo project unless an explicit mapping is added or the source is relocated. Its top-level Monster/Disaster remotes also require MatchPlace provisioning.
 - Agent 1 was notified on PR #69. No alternate publisher or Threat remote protocol was invented by Agent 4.
 
@@ -138,7 +138,7 @@ After restoring the six omitted PR #62 tests and adding partial-domain/terminal-
 
 Imported the current Agent 2 `src/client/ThreatController.client.lua` source byte-for-byte (source SHA `c1b6c11c53b75e7b764385e3eda526f29ac1e0ce`) and added an explicit `RuinSeasonThreatController` mapping in `match.project.json` under MatchPlace StarterPlayerScripts. The current MonsterControllerService and DisasterControllerService snapshot handlers gate the invoking Player, match context, ThreatUserId and RoleService:IsThreat before returning Threat-only ability snapshots; those services provision their top-level ReplicatedStorage remotes.
 
-This closes the Rojo source-mapping omission on Agent 4 PR #71, not runtime composition verification. Agent 1's PR #69 branch still needs to port the script and mapping. The Survivor domain bridge/provider publisher API mismatch and lack of bridge composition in MatchPlaceBootstrap remain open.
+This closes the Rojo source-mapping omission on Agent 4 PR #71, not runtime composition verification. Agent 1's PR #69 branch still needs to port the ThreatController mapping and compose the Survivor provider/bridge set using the compatible publisher API.
 
 
 ## Threat HUD static validation — 2026-12-28
@@ -165,3 +165,20 @@ After shared settings, Threat HUD input/accessibility changes and server-confirm
 Target selection now temporarily suppresses the Survivor HUD while the Threat target overlay is active, preventing overlapping client panels from intercepting touch/mouse world selection. The Threat HUD shows a dedicated prompt and 44px cancel control; touch can cancel by tapping the target button/cancel control, keyboard can cancel with Escape, and gamepad can cancel with ButtonB. Gamepad/keyboard center-ray targeting bypasses UI hit-testing while touch/mouse rejects any visible GUI hit. Target raycast failure is reported in the visible prompt. This remains client-side aim feedback; server validation remains authoritative.
 
 GitHub Actions run [#176](https://github.com/enginejank-arch/Afterlife/actions/runs/52271963469) passed on the latest code head: three Rojo builds, 107 Luau files compiled and 35 registered test paths validated. No runtime input/device behavior is claimed.
+
+
+## Latest Agent 1 publisher and MatchPlace composition review — 2026-12-28
+
+The current PR #69 MatchSnapshotPublisher API now matches the restored SurvivorClientPublicationBridge: RegisterDomain, PublishDomain(player, domainType), PublishAll(player). PR #71 imports this implementation and adds Phase plus ServerTimestamp to notification envelopes; MatchClientState requires both and the publisher test asserts them. MatchRemoteProvisioner.GetOrCreate creates the canonical RuinedSeasonRemotes folder and channels; the composition root must inject those remotes.
+
+Remaining PR #69 gates confirmed from source and raised to Agent 1:
+- MatchPlaceBootstrap declares MatchSnapshotPublisher and other RequiredServiceNames as nil and does not construct them; MatchPlaceStartupCoordinator rejects nil services before admission.
+- MatchRemoteProvisioner is not called/injected. No SurvivorClientSnapshotProviders or SurvivorClientPublicationBridge is constructed/started, and no RegisterDomain calls exist. PublishAll therefore returns NoDomainsRegistered.
+- No self-only Match domain provider is registered. The client role reveal requires recipient-only Match.Payload.OwnRole; a global MatchService snapshot is not a safe substitute.
+- PR #69 MatchSnapshotPublisher notification envelopes still lack Phase and ServerTimestamp; PR #71 fixes and tests this contract.
+- MatchService still calls ObjectiveService:SetRoster with three arguments, while Agent 2's current PR #66 requires the fourth pinned baseContext argument.
+- PR #69 match.project.json still lacks the ThreatController mapping now included in PR #71.
+
+MatchClientState now mirrors MatchService's ALLOWED_TRANSITIONS graph. It rejects impossible/backward transitions and revision conflicts, while permitting forward skips only when a legal graph path exists and the PhaseRevision delta covers the minimum path length. Tests cover legal Active-to-FinalObjective skipping, invalid rollback, and terminal notification handling.
+
+Latest static validation: GitHub Actions run [#221](https://github.com/enginejank-arch/Afterlife/actions/runs/52273085184) passed all three Rojo builds, compiled 107 Luau files and validated 35 registered test paths. The workflow does not execute Roblox TestEZ or verify Studio/device/multiplayer/live-service behavior.
