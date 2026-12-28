@@ -332,3 +332,91 @@ AFTERLIFE rules:
 - A Script with the same code is moved between ServerScriptService, Workspace and a client container with different RunContext; Codex proves the actual runtime side and dependencies before accepting it.
 
 Primary sources: [PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService), [DataStore versioning/listing/caching](https://create.roblox.com/docs/cloud-services/data-stores/versioning-listing-and-caching), [Roblox attributes and replication order](https://create.roblox.com/docs/scripting/attributes), and [Script types and locations](https://create.roblox.com/docs/scripting/locations).
+
+## 16. Smoothness, asset loading, profiler evidence and 2027 chat changes
+
+### 16.1 Smoothness is frame-time consistency, not a single FPS number
+
+Roblox MicroProfiler guidance explicitly warns that a high average FPS can hide severe frame-time spikes. For reference:
+- 60 FPS budget is approximately 16.67 ms per frame.
+- 30 FPS budget is approximately 33.33 ms per frame.
+- 120 FPS budget is approximately 8.33 ms per frame.
+
+A game where most frames are fast but one frame periodically stalls for hundreds of milliseconds feels visibly worse than a game with consistent frame times. MicroProfiler's timeline distinguishes script/physics/animation worker work from main render and GPU/visual complexity. Script Profiler can record Client or Server script CPU time. AFTERLIFE acceptance must therefore record frame-time distributions/spikes and server heartbeat, not just average FPS from one screenshot.
+
+Ruined Season profiling scenarios must include:
+- 8–12 player target concurrency, full lobby, role reveal, match transitions and all active map effects;
+- 5-map streaming boundaries, threat telegraphs, fire/flood/lighting states, objective updates, ragdolls/physics and multiple character animations;
+- phone-class CPU/GPU and low memory, not only desktop;
+- UI opening/closing, scrolling item grids and high text-scale states;
+- high-latency multiplayer and player departure/rejoin.
+
+Use MicroProfiler for frame spikes and Script Profiler in both Client and Server contexts to locate expensive Luau calls. Add debug.profilebegin/profileend labels around known expensive subsystems where the timeline needs project-specific attribution. Do not optimize by disabling essential counterplay information or reducing warning readability.
+
+### 16.2 Asset preload strategy
+
+Roblox streams Workspace objects, meshes, textures and sounds during runtime. ContentProvider:PreloadAsync can preload selected assets, but Creator Hub explicitly recommends preloading only essential assets rather than the entire Workspace. Useful candidates are the loading-screen assets, common UI, and assets required in the starting area. Preloading the entire five-map project can increase loading time/memory and defeat streaming.
+
+AFTERLIFE preload tiers:
+- Tier 0 — boot-critical: logo/loading UI, minimal UI fonts/icons and loading-screen audio.
+- Tier 1 — first-play critical: lobby environment, selected role-reveal assets, default survivor/threat rigs and initial map region.
+- Tier 2 — nearby gameplay: only when the server has selected the map/role or the client approaches a relevant region.
+- Tier 3 — distant/rare cosmetics and later encounter assets: streamed or loaded on demand.
+
+The loading screen must have a maximum wait/fallback and never trap a player forever because an optional asset fails. Use ContentProvider callback/status logging; distinguish failed asset IDs from still-loading assets. Do not preload all candidates or all unused maps on every join.
+
+### 16.3 Join API budget and asynchronous readiness
+
+Roblox's Creator Analytics performance guidance identifies the first 60 seconds after join as a critical asset-loading window. Ideally asset delivery is the most-called API; a different service such as inventory, friends or users dominating this window may indicate expensive noncritical calls delaying startup.
+
+AFTERLIFE should:
+- keep the minimum actions blocking join to secure identity/profile readiness and lobby admission;
+- defer noncritical friend discovery, full shop catalog details, social panels and optional analytics enrichment until after the lobby is responsive;
+- batch required price-level lookups where API design permits and avoid repeated duplicate PolicyService calls;
+- load the active map/role asset set only after selection, not all five full maps;
+- show explicit Loading/Ready/Unavailable states rather than waiting for all optional content.
+
+Do not weaken the purchase or trade policy gate to make loading faster. Separate required policy/profile readiness from optional presentation data.
+
+### 16.4 Responsive UI layout traps
+
+Roblox AutomaticSize expands GuiObjects to fit descendants, and UISizeConstraint can override a layout's sizing behavior. A UI may look correct at one text scale but overflow, clip or oscillate when text scale/localization changes. Codex must inspect interactions among AutomaticSize, UIListLayout/UIGridLayout, AutomaticCanvasSize, UISizeConstraint, AnchorPoint and scrolling.
+
+Required UI stress tests:
+- longest item names and descriptions;
+- 200% user text scale where supported by current device preferences;
+- empty, one-item and 100+ item inventory/shop views;
+- dynamic player display names;
+- trade offers with maximum allowed line count and quantity widths;
+- phone portrait, landscape, tablet, desktop ultrawide and console focus navigation.
+
+Use bounds and intentional wrapping. No unbounded AutomaticSize parent chain or layout feedback loop. Check real safe areas with CoreUISafeInsets.
+
+### 16.5 May 2027 platform-integrated chat and Quick Words readiness
+
+As of 27 December 2026, Roblox's current Chat System Guidelines state that starting in May 2027 platform-integrated chat will be required for all games; they also state that preset phrases players use, especially phrases appearing in chat, must go through Quick Words by May 2027.
+
+This is a future-dated platform dependency, not an already-effective requirement on 27 December 2026. It is nevertheless relevant because AFTERLIFE is being prepared for a later release.
+
+AFTERLIFE decisions:
+- World-space ping markers, objective icons and non-text tactical indicators remain separate from chat.
+- Do not build custom preset chat or radio phrase lists that would need rework. If the design later includes preset phrases, use the Roblox Quick Words system and current guidelines.
+- If player-to-player communication is added, integrate platform-integrated chat/TextChatService and observe privacy, direct-chat permissions, age rules and moderation.
+- The player-facing passive trade invite is a one-way system status/action surface, not a conversation feature; do not add free-text response fields.
+- Re-check the May 2027 implementation guide at launch because platform settings/API may change before release.
+
+### 16.6 Server Authority model watchlist
+
+Roblox currently labels its Server Authority model as beta. It could be relevant to future high-integrity character physics, prediction, rollback and animation synchronization, but it is a substantial netcode architecture choice. Do not retrofit it into AFTERLIFE as an incidental optimization or mix it with the existing client/server authority model without a separately scoped technical spike.
+
+Any future evaluation must:
+- check current beta/availability and place eligibility;
+- measure the actual latency/physics problem first;
+- identify which character/physics/animation state would become predicted;
+- define rollback-safe state mutation and event markers;
+- test mobile performance, teleports, respawns, server authority fallback and existing combat/Threat interactions;
+- compare against the existing server-authoritative domain services and network-ownership validation.
+
+The safe current baseline remains: server-owned gameplay decisions, validated client input, carefully bounded client prediction for presentation/responsiveness, and no client-reported hit/objective/transaction outcomes.
+
+Primary sources: [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler), [Script Profiler](https://create.roblox.com/docs/studio/optimization/scriptprofiler), [ContentProvider](https://create.roblox.com/docs/reference/engine/classes/ContentProvider), [Creator Analytics performance](https://create.roblox.com/docs/production/analytics/performance), [AutomaticSize](https://create.roblox.com/docs/reference/engine/enums/AutomaticSize), [Chat system guidelines](https://create.roblox.com/docs/chat/guidelines), [Quick Words](https://create.roblox.com/docs/chat/quick-words), [Platform-integrated chat](https://create.roblox.com/docs/chat/platform-integrated-chat), and [Server authority model](https://create.roblox.com/docs/projects/server-authority).
