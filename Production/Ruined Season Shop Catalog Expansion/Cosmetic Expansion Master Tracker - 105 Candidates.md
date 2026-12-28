@@ -3,7 +3,7 @@
 **Document ID:** RS-SHOP-COS-EXP-MASTER-001  
 **Date:** 2026-12-27  
 **Branch:** `production/ruined-season-shop-catalog-expansion`  
-**Status:** Candidate-pool expansion complete; owner selection and production handoffs pending by category  
+**Status:** Owner selection complete — KEEP 105/105 for final-shop curation; production and sale approvals remain pending  
 **Target:** 105 candidate concepts across four cosmetic families  
 **Commerce:** Disabled. No approved sale items, prices, Roblox Product IDs or grant definitions.
 
@@ -13,20 +13,20 @@
 |---|---:|---|---|
 | Survivor outfits | 30 | [[Production/Ruined Season Shop Catalog Expansion/Survivor Outfit Expansion - 30 Candidate Selection Pool]] | KEEP 30; retained for final-shop curation |
 | Threat cosmetics | 25 | [[Production/Ruined Season Shop Catalog Expansion/Threat Cosmetic Expansion - 25 Candidate Selection Pool]] | KEEP 25; retained for final-shop curation |
-| Emotes | 25 | [[Production/Ruined Season Shop Catalog Expansion/Emote Expansion - 25 Candidate Selection Pool]] | UNDECIDED 25; owner review required |
-| Profile banners | 25 | [[Production/Ruined Season Shop Catalog Expansion/Profile Banner Expansion - 25 Candidate Selection Pool]] | UNDECIDED 25; owner review required |
-| **Total** | **105** | | **55 KEEP; 50 awaiting owner review** |
+| Emotes | 25 | [[Production/Ruined Season Shop Catalog Expansion/Emote Expansion - 25 Candidate Selection Pool]] | KEEP 25; retained for final-shop curation |
+| Profile banners | 25 | [[Production/Ruined Season Shop Catalog Expansion/Profile Banner Expansion - 25 Candidate Selection Pool]] | KEEP 25; retained for final-shop curation |
+| **Total** | **105** | | **105 KEEP; 0 awaiting owner review** |
 
 ## 2. Candidate-pool status
 
-The four candidate pools now total 105 concepts, expanding the original 18-slot planning assortment to a roughly fivefold concept pool. This is a concept-selection inventory, not a 105-item launch catalog.
+The four candidate pools now total 105 concepts, expanding the original 18-slot planning assortment to a roughly fivefold concept pool. The owner has selected KEEP for all 105. This is a concept-selection inventory, not a 105-item launch catalog.
 
 - Survivor outfits: 30 retained for final-shop curation.
 - Threat cosmetics: 25 retained for final-shop curation.
-- Emotes: 25 new concepts entered as UNDECIDED.
-- Profile banners: 25 new concepts entered as UNDECIDED.
+- Emotes: 25 new concepts — KEEP 25.
+- Profile banners: 25 new concepts — KEEP 25.
 
-No KEEP decision is inferred for emotes or banners. Record the owner's explicit KEEP / REVISE / REMOVE decision against each stable candidate ID before creating detailed production handoffs.
+**Owner decision update (2026-12-27):** KEEP all 25 emote candidates (RS-EMOTE-001–025) and all 25 profile banner candidates (RS-BANNER-001–025). All 105 concepts are retained for final-shop curation and detailed design. KEEP does not authorize final asset production acceptance or sale.
 
 ## 3. Production handoffs already created
 
@@ -40,14 +40,12 @@ These are design and execution instructions, not proof that 55 final assets have
 
 ## 4. Next sequence
 
-1. Obtain owner decisions for all 25 emote candidates and all 25 profile banner candidates.
-2. Resolve every REVISE decision into an explicitly mapped revised concept; exclude REMOVE candidates.
-3. Produce detailed design briefs for the retained emotes and banners.
-4. Produce candidate-specific Codex asset-build prompts and acceptance checklists.
-5. Execute in the actual Ruined Season development/asset workspace after Phase 0 repository, rig, animation, UI and export-pipeline reconnaissance.
-6. Capture editable sources, previews, manifests, provenance and QA evidence.
-7. Obtain owner visual approval, then production acceptance as separate gates.
-8. Keep sale approval separate from production acceptance.
+1. Produce detailed design briefs for all 25 retained emotes and all 25 retained profile banners.
+2. Produce candidate-specific Codex asset-build prompts and acceptance checklists.
+3. Execute in the actual Ruined Season development/asset workspace after Phase 0 repository, rig, animation, UI and export-pipeline reconnaissance.
+4. Capture editable sources, previews, manifests, provenance and QA evidence.
+5. Obtain owner visual approval, then production acceptance as separate gates.
+6. Keep sale approval separate from production acceptance.
 
 ## 5. Cross-category quality and commerce gates
 
