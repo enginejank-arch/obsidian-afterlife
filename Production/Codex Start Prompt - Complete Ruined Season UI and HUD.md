@@ -199,3 +199,27 @@ R35–R42 are binding:
 - R42: one ShutdownCoordinator owns bounded shutdown and disconnect policy idempotency is committed only after a valid decision.
 
 Do not merge or cherry-pick PR #14, PR #17/#18/#19, PR #21/#33/#34/#35, PR #26/#27/#28, PR #40/#46 and PR #52 as independent feature files. First choose a current integration base, reconcile parent stacks and conflicting source signatures, then test one joined branch.
+
+
+## Mandatory persistence and cross-place transfer guardrails
+
+Before wiring any UI action to profile, reward, purchase, teleport, result or return behavior, read:
+- [[Research/2026-12-27 Ruined Season Profile Lease Fencing Transfer Attempt Correlation and Cross-Repository Drift Audit]]
+- [[API Contracts/PlayerDataService - API Contract]]
+- [[API Contracts/PlayerProfileSessionService - API Contract]]
+- [[API Contracts/MatchBackend - API Contract]]
+- [[API Contracts/MatchRecordRepository - API Contract]]
+- [[API Contracts/MatchArrivalService - API Contract]]
+
+Codex must not treat JobId as a lease token; release or renew a lock by JobId alone; publish an old cache snapshot; clear a newer _loading marker from an old Player instance; retry a profile key outside its per-UserId FIFO; treat a failed DataStore response as proof of non-commit; accept duplicate reward IDs without payload fingerprints; correlate TeleportInitFailed by UserId alone; ignore its TeleportOptions argument; place secure state in TeleportData; mark aggregate transfer FailedAll/NotLaunched without a durable reconciliation barrier; or reissue a full group teleport after LaunchUnknown.
+
+The source-of-truth rule is explicit: the Afterlife vault branch is canonical. External enginejank-arch/Afterlife main is a derived export and currently has later candidate return modules not yet imported into the vault. Do not synchronize or merge external files automatically. First reconcile exact constructors, contract tuples, repository ownership, bootstraps, tests and shutdown ownership.
+
+Implementation acceptance must separately demonstrate:
+1. static source diff and data/schema compatibility;
+2. automated deterministic tests for stale lease, same-server rejoin, retry order, duplicate fingerprint and launch/arrival races;
+3. fault-injection tests for ambiguous DataStore/TeleportAsync outcomes and retry exhaustion;
+4. Roblox Studio Test/Team Test for lobby→reserved MatchPlace→return place;
+5. live cross-place DataStore/TeleportService verification and multiplayer acceptance.
+
+A source file, design contract or test file is not evidence that the corresponding test was executed. Keep Designed, Implemented, Parsed, Test-Executed, Studio-Verified, Live-Verified and Accepted as separate statuses.
