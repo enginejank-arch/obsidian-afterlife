@@ -191,3 +191,20 @@ Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Str
 - Performance claims require MicroProfiler and memory evidence from representative low-end devices.
 
 Do not mark these requirements as runtime implemented until source, Studio behavior and test evidence exist.
+
+
+## 14. 1v1 map-fairness and readable-topology research integration
+
+Developer interviews from asymmetric-horror projects describe how open rooms, choke-point hallways, hiding cover, sightlines and reprieve locations shape the moment-to-moment experience. Those games use different player counts; their numeric layouts and ratios are not Ruined Season rules. Use their testimony as qualitative design input only. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]].
+
+For each map, Codex and level design must now record:
+- **Landmark touchstones:** distinct visual anchors at region transitions and at least one long-range silhouette relationship. A map board alone is insufficient.
+- **Sightline bands:** record where the controller can see long distances, where cover interrupts vision and where the Survivor can safely reorient. Do not solve every map with identical fog.
+- **Open/exposed vs constrained/covered spaces:** alternate these intentionally so tasks create pressure but do not become guaranteed hits.
+- **Chokepoint purpose:** a chokepoint can create a decision or pressure window, but must not become the sole unavoidable route to a required objective or escape.
+- **Reprieve spaces:** give the Survivor short opportunities to inspect, plan or break immediate pressure. They are not permanent invulnerability zones and must preserve controller agency.
+- **Route choice quality:** each alternate route has a deliberate tradeoff in exposure, traversal, resources, information or hazard susceptibility. Avoid a strictly dominant route unless it is explicitly temporary.
+- **Spawn-pair fairness:** test every valid Survivor spawn candidate against every legal embodied-controller start/initial pressure position. For disaster controllers, test command selection against every valid spawn and first-action protection envelope.
+- **Repeated evidence:** record route selection, time exposed at mandatory interactions, ability counterplay outcomes, controller pressure opportunities, safe-route availability and extraction success. Do not rebalance from a single anecdotal run.
+
+Do not copy Dead by Daylight or Texas Chain Saw match population, chase timings, map sizes, objective counts or numerical balance. Ruined Season's 1 Survivor + 1 controller minimum is its own design constraint.
