@@ -230,7 +230,19 @@ The UI must not need a unique widget implementation per map. Use shared componen
 ## 9. Asset state and implementation handoff
 
 Codex should produce a per-map asset manifest with columns:
-`AssetKey`, `MapId`, `Category`, `SourcePath`, `StateVariants`, `CollisionClass`, `GameplayOwner`, `StreamingGroup`, `LODPolicy`, `Provenance`, `ApprovalState`, `RobloxAssetId`.
+`AssetKey`, `MapId`, `Category`, `SourcePath`, `StateVariants`, `CollisionClass`, `CollisionAuthority`, `PhysicsOwnershipPolicy`, `StateAuthority`, `InteractionAnchorKey`, `StreamingPolicy`, `ReplicationClass`, `RevisitBehavior`, `GameplayOwner`, `StreamingGroup`, `LODPolicy`, `Provenance`, `ApprovalState`, `RobloxAssetId`.
+
+**Required values and meanings**
+- `CollisionAuthority`: `ServerGameplayProxy`, `ServerWorldCollision`, `ClientPresentationOnly` or `None`.
+- `PhysicsOwnershipPolicy`: `AnchoredServer`, `ServerNetworkOwned`, `AutomaticNonCritical` or `ClientCosmeticOnly`.
+- `StateAuthority`: owning service plus stable state ID.
+- `InteractionAnchorKey`: server marker key associated with the interaction; omit only for purely decorative assets.
+- `StreamingPolicy`: Roblox model streaming mode and rationale. Persistent/PersistentPerPlayer requires explicit justification; never use as a map-wide interaction workaround.
+- `ReplicationClass`: `CriticalState`, `NearbyPresentation`, `EphemeralEffect` or `ServerOnly`.
+- `RevisitBehavior`: current snapshot restore, no replay, or respawn only on match reset.
+
+The collision/physics/replication fields are required for gameplay-relevant moving props and hazard proxies, not just decorative set dressing. Reference [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]].
+
 
 Before any asset enters a gameplay template:
 1. Scan for embedded scripts and unexpected descendants.
