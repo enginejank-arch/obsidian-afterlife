@@ -272,3 +272,100 @@ These are unresolved design or implementation details, not invitations for agent
 - 2026-12-28 — Initial full-corpus reconstruction from vault main, source main, legacy overview, decision register, subject crosswalk, implementation traceability, and current agent PR descriptions.
 - 2026-12-28 — OD-070 and OD-071 recovered from owner-approval evidence in open vault PRs; main synchronization explicitly marked pending.
 - 2026-12-28 — OD-072 records the latest explicit owner title instruction, Ruin Season.
+
+
+## 11. Deep design reconstruction — five V1 map identities and legacy mechanics
+
+This section captures the detail that must survive future summaries. It does not convert proposed map details, ability kits or numeric parameters into owner-approved content.
+
+### 11.1 Hollow Forest — Warden
+
+**Pillar:** Monster survival. **Design identity:** stealth, sensory uncertainty, route discipline and committed pursuit. The Survivor enters a moonlit research forest, discovers access to an abandoned facility, restores its systems and prepares an extraction route while the Warden reads traces of activity.
+
+**Regions:** forest edge, deep woodland, facility exterior/interior, optional underground facility, shelter clearings and extraction corridor. Required regions form a loop, not a dead-end corridor; the extraction corridor needs a second approach or bypass. Optional underground exploration cannot gate completion.
+
+**Required objective chain:** discover facility access → restore facility systems → prepare extraction equipment/route → activate extraction → extraction readiness. Individual escape is separately committed per Survivor. Optional research recovery and safe-route improvement do not gate escape.
+
+**Warden candidate kit:** Scent Trace (coarse temporary trail sector), Pounce (committed gap-close with punishable miss recovery), Root Snare (discoverable/disarmable route trap), Echo Howl (rough recent-activity sector, not exact position), Shadow Step (brief reposition with entry/exit cues). No wallhack, exact persistent tracking or unavoidable spawn attack. AI is not a V1 replacement controller.
+
+### 11.2 Forgotten Valley — Tempest
+
+**Pillar:** Disaster survival. **Design identity:** storm, flood, power and structural pressure. Tempest is a server-authoritative environmental command controller, not a melee monster/avatar. A server-owned ControllerAnchor/command context is required; the old MapLoader ThreatSpawn expectation is a known architecture mismatch.
+
+**Regions:** residential district, civic/emergency district, utility district, flood corridor, mountain evacuation route, high-ground shelter zones and optional underground shelter. Flood pressure must preserve at least one viable route and shelter.
+
+**Required objective graph:** restore power → restore communications; independently clear/repair evacuation route; stage evacuation after communications and route are ready; extraction readiness. One Survivor can complete the branches sequentially. Each player escapes individually.
+
+**Tempest candidate kit:** Pressure Front (bounded storm region), Flash Flood (temporary low-route hazard), Grid Blackout (temporary electrical interruption), Structural Shock (localized collapse/debris). Each needs a warning, response window, recovery/expiry and hard limits. It cannot create unavoidable global damage or remove every route.
+
+### 11.3 Rookery Fairgrounds — Bellman
+
+**Pillar:** Monster survival. **Design identity:** cue verification, sound/mirror misdirection and predictive hunting. The Survivor restores a rescue signal and opens a perimeter exit while distinguishing real danger from deliberate misdirection.
+
+**Regions:** main gate, midway, mirror pavilion, carousel/grandstand, service yard, maintenance tunnel, first-aid pavilion and perimeter gate. Mirror Pavilion must never be the only path to a mandatory interaction; perimeter access must survive optional attraction failure.
+
+**Required objective chain:** find maintenance access → restore essential fairground power → release perimeter gate → activate rescue signal → extraction readiness. One Survivor can complete the chain. Individual escape is separate.
+
+**Bellman candidate kit:** Tolling Bell (temporary broad pressure sector), Mirror Lure (one bounded false cue with a verifiable signature), Ride Reversal (one route segment detour), Showtime (committed short-range attack with visible approach and recovery). False cues may not impersonate trusted objective UI, system messages or player UI.
+
+### 11.4 Ashglass Foundry — Breaker
+
+**Pillar:** Monster survival. **Design identity:** commitment, timing and spatial discipline. Breaker is a physically imposing hunter whose heavy attacks punish predictable routes. Ambient machinery hazards remain static or locally authored map hazards; this is not a second player-directed disaster mode.
+
+**Regions:** receiving yard, furnace hall, casting floor, pump/cooling plant, maintenance tunnel, control loft, shipping bay and break-room shelter. No mandatory precision-jump or character-specific traversal gate.
+
+**Required objective graph:** locate control station → stabilize furnace; independently clear/open shipping route; release shipping gate after both branches; extraction readiness. One Survivor completes the branches sequentially.
+
+**Breaker candidate kit:** Grounding Blow (bounded heavy impact), Ripper Charge (committed line-of-sight rush), Forge Lock (temporary lock of one route segment with an alternate route), Tempered Hide (brief defensive state with explicit cost/cue/expiry). Ambient steam/heat must not stack into unavoidable damage with attacks.
+
+### 11.5 Cinderline Ridge — Wildfire
+
+**Pillar:** Disaster survival. **Design identity:** wind-driven fireline, spot ignition, smoke and vegetation fuel. Wildfire is an environmental controller, not a creature. It is distinct from Tempest's storm/flood/town infrastructure grammar.
+
+**Regions:** ranger station, water tank/creek, north firebreak, quarry, ridge road, lookout, campground shelter and evacuation staging. At least two complete evacuation routes must remain viable; fire/smoke cannot close both or erase all navigation information.
+
+**Required objective graph:** restore water/suppression pump → establish firebreak and clear ridge route; signal evacuation after both branches; extraction readiness. One Survivor can complete the chain sequentially.
+
+**Wildfire candidate kit:** Wind Shift (bounded fire/smoke direction), Spot Fire (localized eligible ignition), Smoke Surge (bounded visibility pressure), Falling Timber (marked eligible tree/limb fall). Fire spread must be bounded and deterministic enough for counterplay; no procedural propagation that can soft-lock the objective graph.
+
+### 11.6 Shared map and objective invariants
+
+- All required objectives are designed for one Survivor and must be sequentially completable.
+- Optional objectives do not gate the mandatory extraction chain or provide the only source of a mandatory resource.
+- Objective readiness is not the same as individual escape. Escape is a per-player server-authoritative transition.
+- Every ability/hazard needs a readable tell, anticipation, active effect, response window, recovery/expiry and cleanup.
+- No map may permanently deny every mandatory route, objective or extraction path.
+- No voice-chat dependency; critical cues need audio-independent equivalents.
+- Candidate resource/buildable/item identifiers must use separate ItemId, KitItemId, BuildableId and RecipeId namespaces.
+- All numerical values, map dimensions, spawn coordinates, resource quantities, recipe costs, cooldowns, damage, ranges, durations, MapVersion and asset IDs remain TBD unless separately approved and evidenced.
+- Current map specifications explicitly say design-only/not runtime-ready. Their detail is proposed content, not proof of authored Roblox geometry or playable maps.
+
+### 11.7 Lobby and social staging
+
+The five-map social lobby document proposes **The Junction** as a practical emergency coordination and evacuation interchange, not a sixth playable map or a portal dimension. The working name is not a locked lore proper noun. Its proposed player loop is arrive → orient → gather/form a party → browse/select a destination and queue → return with supported party continuity. The five destination bays are equally legible; queue, party and accessibility functions must be reachable through persistent UI, so walking to a physical console is optional. The design favors readable, lightweight social staging over a theme-park plaza. The 1–24 social-lobby contract is approved; the exact environment, dimensions and final visual lock remain design/production work.
+
+### 11.8 Legacy mechanic disposition
+
+| Legacy item | Current treatment |
+|---|---|
+| Initial 5–9 player count | HISTORICAL / SUPERSEDED by OD-060's 2–12 match rule |
+| Later 8–12 player proposal and 10-player target | HISTORICAL / SUPERSEDED by OD-060's fixed 12 maximum and approximately 30-second fill behavior |
+| AI threat fallback | OD-026 defers AI replacement from V1 unless owner explicitly adds it |
+| One-or-more disaster controllers | SUPERSEDED by OD-060: exactly one human Threat Controller |
+| Global shared Blackout on both initial maps | LEGACY PROPOSAL; not established as a shared V1 system. Forgotten Valley's Grid Blackout is a map-specific candidate ability and does not revive the global shared-event rule |
+| Day/night cycle and Morning/Evening rhythm | Appears in legacy GDD and proposed MatchService contract; not established as an owner-approved V1 requirement. Treat as PROPOSED/UNVERIFIED until current map specifications and owner decisions explicitly adopt it |
+| Persistent personal housing | Separate from match-local shelter; OD-027 defers it from match-local V1 scope unless separately approved |
+| Downed/revive | OD-024 was revised by OD-042: V1 downed/revive is included, but full lifecycle/state-machine design and verification remain required |
+| Trading/gifting | Not a current approved requirement; ownership-transfer and exploit boundaries remain a separate future decision |
+| Freeform pings/voice dependency | OD-041 favors fixed, filtered, voice-independent preset pings |
+| Paid gameplay power / randomized paid items | Excluded by OD-046/047 |
+
+The historical GDD and old multiplayer architecture remain preserved as evidence of design evolution. They must not be treated as current requirements where later owner decisions or current subject specifications conflict.
+
+### 11.9 Canonical evidence consulted in this deep pass
+
+- Legacy: Initial Game Design Specification v1.0; Asymmetric Multiplayer Mechanics and Technical Architecture v1.0; Project 001 Early Project Overview.
+- Current design: Experience Loop, Match Rhythm and Replayability Proposal; Five-Map Social Lobby Design Document; V1 Map Portfolio; all five map specifications; Extra Threat & Map Expansion Register.
+- Current technical: MatchService API Contract; Threat Ability Catalog and Counterplay Handoff; Shop and Monetization Architecture; owner decision register; architecture authority/conflict register; implementation traceability.
+- Source/agent evidence: Afterlife main tree and source files; PRs #66, #69, #71, #73, #78, #79, #80 and #81; vault PRs #107, #109 and #132; issues #95 and #105.
+
