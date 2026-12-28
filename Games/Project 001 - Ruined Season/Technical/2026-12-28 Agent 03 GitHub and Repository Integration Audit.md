@@ -238,7 +238,9 @@ The latest open draft PR graph now includes parallel agent deliverables:
 | Obsidian #145 | Agent 03 | 36 ahead / 1 behind main; 4 files | This repository audit, 287-row branch inventory and 14-item blocker register. Draft, not merged. |
 | Obsidian #146 | Agent 08 | 38 ahead / 1 behind main; 24 files | Performance diagnostics, objective/lobby indexing and operational instrumentation. Tests authored, not executed; no measured performance baseline. Queue service remains unintegrated. |
 | Obsidian #147 | Agent 05 | 1 ahead / 1 behind main; 1 file | Five-map objective parity and runtime gameplay contract. Explicitly a handoff proposal, not canon amendment or test authorization. |
-| Afterlife #92 | Agent 08 QA | 7 ahead / 54 behind current PR #69; 6 files | OD-070 focused test/document changes. The run tested older source head c349b3c; rebase and rerun against current PR #69. |
+| Afterlife #92 | Agent 08 QA | 7 ahead / 54 behind current PR #69; 6 files | Earlier OD-070 focused test/document changes; superseded by newer PR #94 test update. |
+| Afterlife #93 | Agent 08 QA | 1 ahead / 30 behind current PR #69; 32 files | Vendored Apache-2.0 Lune compatibility runner; 84 tests, 44 passed, 38 failed, 2 blocked. More tests execute, but full gate remains NO-GO. |
+| Afterlife #94 | Agent 08 QA | 5 ahead / 26 behind current PR #69; 5 files | Adds explicit OD-070 two-player party result validation; latest run 52281388900: 39/83 passed, 26 failed, 18 blocked. Rebase and rerun. |
 
 The Agent 02 PR #141 register records 72 approved decisions and zero known rejected decisions. Agent 01's Research/108 file in PR #142 still says OD-070 is unsupported, but its latest content is timestamped 10:43 and predates the later PR #69 source reconciliation and PR #141. Treat the stale audit paragraph as a documentation update task, not a current policy veto.
 
