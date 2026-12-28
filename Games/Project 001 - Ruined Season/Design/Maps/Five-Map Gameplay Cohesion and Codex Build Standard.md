@@ -306,3 +306,10 @@ Do not assume compiler solo checks protect runtime. Use the MatchId-pinned compi
 ## 18. Multi-stage objective execution
 
 Every required multi-stage objective has an ordered server stage sequence. The current ObjectiveService progress counter does not enforce order; the legacy prompt adapter can add ProgressAmount directly for any active objective point. Production must include an ExpectedStageId/StageOrder owner, atomic item + stage commit, retry idempotency and a sanitized state snapshot. Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]].
+
+
+## 14. Interaction adapter branch status
+
+See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]].
+
+Both ObjectiveInteractionAdapter and TrustedInteractionAdapter source modules exist in the transaction-port and compiler-integration branches. MatchService is wired to the older ObjectiveInteractionAdapter, not TrustedInteractionAdapter. The compiler branch still lacks Interactions output; the readiness gate only checks the module names. The Trusted adapter's policy and context callbacks are not supplied in the inspected composition. No client gateway is implemented. This is an outstanding integration blocker, not a solved boundary.
