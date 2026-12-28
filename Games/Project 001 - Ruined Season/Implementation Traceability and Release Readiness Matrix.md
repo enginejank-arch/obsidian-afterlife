@@ -867,3 +867,21 @@ The target remains implementation against schema v2: whole-group source locks an
 The separate v5 prototype config sets a five-second worker interval and 30-second lease, and every Waiting Room server starts a worker that scans two map queues. There is no randomized initial delay/poll jitter in the inspected worker. Approximate lease-acquisition attempts are `S × Q × 60/I` per minute, where S is active source servers, Q is configured queue IDs and I is the polling interval in seconds; current v5 settings yield `24 × S` across two queue keys. This is not a benchmark; test request budgets and synchronized polling under realistic lobby counts.
 
 The v5 config also sets LobbyPlaceId=0 and MatchPlaceId=0 and Config.Validate rejects these values before either bootstrap starts. CI build/test success therefore does not establish operational startup. Published PlaceIds and actual multi-place configuration remain required. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]].
+
+
+## OD-067 composite QueueService candidate — P0/P1 static audit — 27 December 2026
+
+A newer branch `codex/rs-od067-composite-matchmaking-worker-v1` contains the party-aware MatchmakingQueueService, schema-v2 repository, composite MatchBackend transfer and full MatchPlace bootstrap. Do not retain the older global status “worker missing.” The current accurate status is “composite worker exists on an unverified development branch; not merge/release ready.”
+
+P0:
+- RoleService chooses Threat only from ControllerOrSurvivor solo candidates, but mistakenly creates assignments only for those candidate IDs. SurvivorOnly Party members receive no Survivor assignment, are not spawned, and are omitted from objective roster; MatchService fails full-roster role count.
+- Every Lobby server subscribes to the global dispatch topic and claims the outbox before checking SourceJobId/PlaceId. A wrong server can take the 30-second lease.
+- Composite per-player TeleportInitFailed outcomes are recorded but no retry method processes InitFailed; partial arrival can strand the match indefinitely.
+- Dispatched reservations are active for dedupe but treated as terminal for 24-hour compaction, so unresolved partial/unknown transfer state may be deleted.
+
+P1:
+- QueueGroup immediately rolls PartyService state back on any EnqueueGroup false, including an unknown DataStore outcome.
+- MatchCoordinator validates lobby revision/membership but not the exact current PartyService reservation/token/generation/locked group immediately before teleport.
+- Composite VersionBundle is recorded but not enforced in MatchService/MapLoader against catalog and template revisions.
+
+The branch has no Actions run or associated PR found, no Studio run and no live multi-server evidence. All five maps remain RuntimeReady=false; version fields are TBD; PlaceIds remain zero sentinels and Config.Validate rejects startup. Detailed source proof/tests: [[Production/Ruined Season Model and Animation Production/Research Addendum - Composite Queue Service Cross Server Dispatch Role Assignment Partial Arrival and Map Version Gates]].
