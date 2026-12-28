@@ -729,3 +729,16 @@ PR #24 and PR #35 have mode-aware ControllerAnchor/ThreatSpawn logic and eleven-
 The PR #34/#35 compiler compiles typed Luau `MapManifestCatalog` data; it is not a raw YAML parser. Ensure Obsidian YAML and code-side projection have a versioned source-generation/parity test so they cannot silently diverge.
 
 The Disaster Controller Strategic Command Deck is currently a proposal. Implement bounded map camera, region board, ability console, controller-private payload and safe teardown before claiming Tempest/Wildfire player experience complete.
+
+
+# 16. Pathfinding, physical traversal and real-device validation — mandatory
+
+Before declaring any map greybox complete, Codex MUST:
+1. use Studio Navigation Mesh and Pathfinding Modifier visualizations with a Survivor-sized agent profile;
+2. keep abstract route graph, navigation mesh reachability and human physical traversal as separate evidence layers;
+3. remember PathfindingService defaults to shortest path; PathfindingModifier costs are diagnostic/future-AI inputs, not human route-balance authority;
+4. validate dynamic blockage and path recovery (Path.Blocked) where AI movement exists, and separately verify player movement through each route state;
+5. test region stream-out/revisit because streaming can change client-side path availability;
+6. use physical low-end mobile hardware for final performance sign-off, including frame time, memory, load, input/latency and sustained-session thermal effects.
+
+Reference: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
