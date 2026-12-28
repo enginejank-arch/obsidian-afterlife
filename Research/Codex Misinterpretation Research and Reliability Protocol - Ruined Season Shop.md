@@ -821,3 +821,22 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** Forgotten Valley's extraction marker is placed in FV_UNDERGROUND_SHELTER instead of FV_MOUNTAIN_EVAC_ROUTE. Ashglass PR #21 manifest/builder use AF_BREAK_ROOM_SHELTER while the canonical dossier specifies AF_SHIPPING_BAY.
 **Control:** Compile explicit ExtractionRegionId from the canonical map authority. The generator uses only that field; validator checks marker ID/region/world instance/readiness objective tuple. Ordered arrays are not semantic data.
 **Proof:** Mutating ExtractionRegionId to another valid region or reordering the Regions array does not change generated placement; invalid manifest region fails compilation.
+
+
+### F75 — Readiness gate checks ModuleScript presence but is treated as composition proof
+**Cause:** Codex sees MatchPlaceReadinessGate enumerate required module names and assumes those services are constructed, initialized and started.
+**Symptom:** MatchPlaceBootstrap passes module presence checks but still only constructs backend/profile/monetization/arrival/shutdown services; MatchService/MatchRuntimeService/MapLoader/ObjectiveService/ThreatService/AbilityRuntime are not part of the active composition.
+**Control:** Verify actual constructor calls, dependency injection, per-match Initialize, Start/request-event bindings and reverse cleanup from the selected bootstrap. Gate module presence is a precondition, not a wiring test.
+**Proof:** An integration test traces actual service instances from bootstrap to one live match and confirms initialization, request flow and shutdown; source-only FindFirstChild checks are insufficient.
+
+### F76 — TrustedInteractionAdapter membership/distance checks are mistaken for immovable target authority
+**Cause:** Codex assumes that requiring a target instance beneath the active map model and checking server-observed range prevents target manipulation.
+**Symptom:** A client-owned unanchored target part may be moved near a player, affecting range/LOS-based interaction validation.
+**Control:** Require fixed ObjectivePoint/ExtractionPoint/TrustedInteraction targets to be anchored, or use an explicit server network-ownership and movement-validation policy. The newer TrustedInteractionAdapter has stronger request, role/phase, active-map, distance, LOS, rate-limit and idempotency checks; preserve these while adding target physics integrity and the missing manifest point crosswalk.
+**Proof:** Client cannot move an unanchored interaction target into range; server rejects the request or production template validation blocks the target before match admission.
+
+### F77 — ProximityPrompt security findings are incorrectly applied to a non-prompt request adapter
+**Cause:** Codex treats TrustedInteractionAdapter as a ProximityPrompt.Triggered callback and adds a prompt.Enabled check to a path that has no prompt instance.
+**Symptom:** Wrong security patch or false claim that the legacy ProximityPrompt callbacks have been secured by the new request adapter.
+**Control:** Keep the paths distinct. TrustedInteractionAdapter validates its request envelope/TargetStableId and active map instance. ObjectiveInteractionAdapter and EscapeCoordinator are the older ProximityPrompt paths; their callbacks need server-side prompt.Enabled validation plus independent match/role/phase/distance/LOS checks.
+**Proof:** Tests separately exercise request-envelope attacks and prompt-trigger attacks; neither test suite is used as a substitute for the other.
