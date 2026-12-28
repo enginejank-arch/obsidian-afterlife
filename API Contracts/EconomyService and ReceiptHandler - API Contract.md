@@ -224,3 +224,15 @@ Same PurchaseId/same fingerprint returns AlreadyApplied. Same PurchaseId with ch
 Use exactly one receipt registration model per server process. ProcessReceipt and BindReceiptHandler must not create duplicate grant paths for the same ProductId. The catalog remains empty until real Creator Hub IDs and approved grant definitions exist.
 
 See [[../Architecture/2026-12-26 P0-K Canonical Profile Lease Mutation Reward and Shutdown Lifecycle]] for the current proposed profile/receipt/lease boundary.
+
+
+## Salvage purchase route and progression integration — OD-072/OD-073
+
+This contract continues to govern the Robux Developer Product receipt boundary. The in-experience Salvage route is deliberately separate and is specified by [[API Contracts/ProgressionService, QuestService and EconomyService - API Contract]].
+
+- MarketplaceService receipts are used only for Robux Developer Product purchases.
+- Salvage purchase requests are not receipts and must not enter ProcessReceipt or any MarketplaceService prompt.
+- EconomyService resolves CosmeticId, CatalogVersion and SalvagePrice from the server-owned catalog. The client sends no price, quantity, balance or grant payload.
+- One PlayerDataService transaction validates funds, debits Salvage, adds one available copy and stores idempotency metadata. A failure or unknown outcome must not create a debit-only state.
+- Both acquisition routes increment the same copy inventory. Repeat purchases remain allowed; the grant amount is exactly one for each successful unique transaction.
+- The XP/quest/prestige service contract is separate; this document does not become a second profile writer.
