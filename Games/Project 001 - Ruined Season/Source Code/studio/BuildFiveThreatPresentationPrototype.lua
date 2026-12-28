@@ -14,6 +14,13 @@ local palette={
  steel=Color3.fromRGB(81,91,93),ember=Color3.fromRGB(145,76,48),smoke=Color3.fromRGB(94,101,101),
  storm=Color3.fromRGB(58,72,82),rain=Color3.fromRGB(94,122,132),water=Color3.fromRGB(77,111,119),
 }
+local MODEL_IDS = {
+ Warden="CHR_Warden_BaseSilhouette",
+ Bellman="CHR_Bellman_BaseSilhouette",
+ Breaker="CHR_Breaker_BaseSilhouette",
+ Tempest="ENV_Tempest_FieldPresentation",
+ Wildfire="ENV_Wildfire_FieldPresentation",
+}
 local function folder(parent:Instance,name:string):Folder
  local f=Instance.new("Folder"); f.Name=name; f.Parent=parent; return f
 end
@@ -27,7 +34,7 @@ local function part(parent:Instance,name:string,center:Vector3,size:Vector3,colo
  p:SetAttribute("PrototypeOnly",true); p.Parent=parent; return p
 end
 local function figure(parent:Instance,center:Vector3,kind:string)
- local model=Instance.new("Model"); model.Name=kind.."SilhouetteStudy"; model:SetAttribute("PrototypeOnly",true)
+ local model=Instance.new("Model"); model.Name=kind.."SilhouetteStudy"; model:SetAttribute("ModelId",MODEL_IDS[kind]); model:SetAttribute("PrototypeOnly",true)
  model:SetAttribute("RuntimeReady",false); model.Parent=parent
  local function add(n:string,o:Vector3,s:Vector3,c:Color3,rot:Vector3?)
   part(model,n,center+o,s,c,Enum.Material.SmoothPlastic,rot)
@@ -69,7 +76,7 @@ local function figure(parent:Instance,center:Vector3,kind:string)
 end
 local function environmentalStudy(parent:Instance,center:Vector3,kind:string)
  local model=Instance.new("Model"); model.Name=kind.."FieldStudy"
- model:SetAttribute("PrototypeOnly",true); model:SetAttribute("RuntimeReady",false); model.Parent=parent
+ model:SetAttribute("ModelId",MODEL_IDS[kind]); model:SetAttribute("PrototypeOnly",true); model:SetAttribute("RuntimeReady",false); model.Parent=parent
  if kind=="Tempest" then
   -- Abstract storm-front layers; not a live hazard boundary or safe-zone indicator.
   part(model,"CloudLayerUpper",center+Vector3.new(0,34,-8),Vector3.new(46,7,18),palette.storm,Enum.Material.SmoothPlastic,nil,0.12)
