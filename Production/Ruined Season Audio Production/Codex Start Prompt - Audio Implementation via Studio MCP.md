@@ -92,3 +92,15 @@ Treat ThreatService EffectCommitted as commit-start / uncertain, not success. Em
 Block audio/interaction work on any manifest ObjectivePoint whose ObjectiveId or region differs from its matching InteractionDefinition and canonical objective region. PR21 has repeated wrong point mappings in Rookery, Ashglass and Cinderline; see the defect register and require a failing compiler test until repaired.
 
 Never connect audio by point name, UI label, string substring or guessed effect owner. Resolve a canonical compiled map manifest, exact ObjectiveId, exact AbilityId, approved owner, EventId/Revision and approved AudioKey before playback.
+
+### Asset permissions and rights preflight — mandatory before Studio import
+
+Before importing or wiring any non-placeholder audio asset:
+- Record the exact file source, rights/license evidence, actual AudioId, owner, moderation state and target UniverseId.
+- Confirm private audio asset permission for the target experience; Asset Privacy's Images/Decals/Meshes opt-in does not configure audio permissions.
+- Validate Roblox audio upload/transcode constraints and inspect Studio Output for permission errors.
+- Verify both Waiting Room and MatchPlace playback when they are part of the same experience; if any place belongs to another UniverseId, verify its separate access grant.
+- First test in an isolated development universe. Production game permission is permanent for Restricted assets and must be explicitly owner-approved.
+- Never replace rbxassetid://0 placeholders with invented IDs or mark a cue playable because a Sound instance exists.
+
+See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19 and [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts and Authority Matrix]].
