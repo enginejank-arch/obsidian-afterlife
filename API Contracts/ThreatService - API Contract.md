@@ -261,3 +261,10 @@ GetAbilityRequestStatus(matchId, abilityRequestId) -> status, originalAbilityRes
 Shared statuses: Succeeded, AlreadyApplied, Rejected, Conflict, Pending, Unavailable. ClientAimHint is a hint only; server resolves target/region/range/LOS. Pending/Unavailable preserves ability resource reservation and reconciles the same EffectId. A duplicate effect cannot charge or apply twice.
 
 ThreatService routes character effects to CombatService, environmental effects to MapHazardService and structure effects to ShelterService. It does not mutate those domains directly. See [[../Architecture/2026-12-26 P1 Threat Combat Survivor State and Escape Exact Contract Reconciliation]].
+
+
+## Event and presentation projection contract — proposed follow-on
+
+See [[Match Event and Presentation Delivery - API Contract]] and [[../Research/2026-12-27 Ruined Season Gameplay-to-Presentation Event Contract Deep Research]].
+
+ThreatService owns ability lifecycle facts and emits immutable server events only after the corresponding lifecycle transition commits. Keep AbilityRequestId, EffectId, EventId and CueId separate. Telegraph start is not effect application; the final EffectApplied event is produced by CombatService, MapHazardService or ShelterService after that owner commits. Build distinct safe projections for Threat and Survivors; never serialize full threat state or hidden targets to survivors. Client animation/audio markers are not effect authority.
