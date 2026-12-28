@@ -189,3 +189,21 @@ Execution status: source and tests were committed/fetched back on GitHub, but no
 4. Continue F2 MatchPlace composition and reconcile PR #54 → #57 → #58 with the wider matchmaking/map branch stack.
 5. Continue B0 terminal result/reward/return acceptance and B2 client player-journey acceptance in independent workstreams.
 6. No map gets RuntimeReady until approved manifests, actual map assets and Studio traversal/acceptance are complete.
+
+
+## Execution update — F3 CraftingService implementation and parallel branch coordination (2026-12-27)
+
+Draft PR [#60](https://github.com/enginejank-arch/Afterlife/pull/60) adds `InventoryService:PreviewInventoryTransaction` and `CraftingService`, stacked on PR #58 → #57 → #54. BeginCraft is read-only, CommitCraft is one stable-ID atomic input/output inventory transaction, CancelCraft is pre-commit only, and event delivery is idempotent. Eighteen recipe/schema/state-classifier tests are authored, not registered or executed.
+
+A source review fixed three issues before PR creation: Ready status queries no longer probe inventory NotFound (and thus cannot accidentally start crafting); BeginCraft rechecks duplicate client request identity and request-capacity after potentially yielding policy/preview work; Initialize explicitly unpacks the GetReadiness tuple and fails/clears provisional readiness correctly.
+
+Open PR #59 is a concurrent branch from the separate MatchPlace composition stack. It adds GameplayCatalog, MapResourceDefinitionCompiler, ResourceId/RegionId propagation and MatchPlace/MatchRuntime fixes. The recipe compiler output is dictionary-shaped and currently lacks CraftingService's explicit AllowedRoles, StationType and operation schema tuple; MapVersion is string versus integer on this branch. GameplayCatalog remains OwnerReviewRequired/RuntimeReady=false. PR #59 also carries a different ResourceService/ObjectiveInteractionAdapter contract. Do not merge competing service files directly; create one integration branch to reconcile APIs, migration/version types, server movement trust, maps and dependency order.
+
+### Re-evaluated next workorder
+
+1. Implement ShelterService against Research/69 using read-only CanPlace, server-owned placement evaluation/reservation, stable PlacementRequestId and one BuildableKit input transaction. Structure creation must be idempotent; if kit consumption is committed and structure creation definitely fails, create a linked compensation obligation, never an inline rollback. Never compensate while either outcome is uncertain.
+2. Continue B3 trust propagation into shelter placement, repair, combat and individual escape.
+3. Reconcile the two ResourceService designs with MapResourceDefinitionCompiler, preserving transaction uncertainty and movement trust. Resolve string/integer MapVersion through explicit schema migration.
+4. Build the final MatchPlace composition root only after dependencies, item/recipe catalog and map manifests share one canonical contract.
+5. Continue B0 outcome/reward/return fault-injection and B2 client journey acceptance in parallel.
+6. No RuntimeReady map, production catalog, Studio deployment or production merge is asserted.
