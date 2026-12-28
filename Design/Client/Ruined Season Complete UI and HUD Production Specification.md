@@ -390,3 +390,10 @@ New acceptance requirements:
 - Preload only staged critical assets. Optional previews load on demand, with placeholders/failure fallback.
 - Translator loading is asynchronous/failure-safe. All UI, captions, shop and transaction text must fit Largest PreferredTextSize and long translations.
 - Add R22–R27 to the Codex acceptance gates.
+
+
+## Authoritative event delivery and UI reconciliation — 27 December 2026
+
+See [[../../API Contracts/Match Event and Presentation Delivery - API Contract]] and [[../../Research/2026-12-27 Ruined Season Gameplay-to-Presentation Event Contract Deep Research]].
+
+MatchSnapshot is persistent screen state; MatchNotification is transient presentation only. Each notification is EventId-deduplicated and fenced by MatchId, MapVersion, PhaseRevision and DomainRevision. The UI reducer must be non-yielding and ordered. Cues wait for their required snapshot revision or are discarded if stale/expired. On reconnect, rehydrate from safe snapshots and outstanding OperationId status, never from old one-shot cue replay. Recipient projection is server-side and audience-specific.
