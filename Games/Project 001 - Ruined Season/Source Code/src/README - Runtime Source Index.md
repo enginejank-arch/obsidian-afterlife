@@ -19,8 +19,11 @@
 |---|---|
 | LobbyPolicy.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | LobbyService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
-| MapLoader.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
-| MapVoteService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| MapCatalog.lua | Canonical five-map identity, controller mode and production-readiness registry. |
+| MapManifestCatalog.lua | Minimal Studio greybox projection inputs; not a production manifest compiler. |
+| MapGreyboxFactory.lua | Generates five server-authored Studio greybox templates; not final art or runtime-ready content. |
+| MapLoader.lua | Catalog-driven map loading with embodied-hunter and environmental-controller marker validation; greybox gated to Studio. |
+| MapVoteService.lua | Catalog-driven map voting, dynamic tallies and VoteId-fenced finalization. |
 | MatchArrivalService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MatchBackend.lua | Public transfer facade; delegates durable reads/writes to MatchRecordRepository. |
 | MatchRecordRepository.lua | Private DataStore writer for legacy transfer records; Phase A adapter only. |
