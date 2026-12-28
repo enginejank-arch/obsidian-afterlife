@@ -91,7 +91,7 @@ These are non-critical atmospheric treatments. They must not be mistaken for war
 | Threat.Breaker.Ability.RipperCharge.Windup | Low forward charge posture and shoulder-leading contour. | No path arrow or target marker unless approved. |
 | Threat.Breaker.Ability.RipperCharge.Impact | Confirmed collision/contact accent. | No hit claim before the event. |
 | Threat.Breaker.Ability.ForgeLock.Warning | Clamp/lock icon and existing route-status presentation. | Do not draw a new blocked area or alternate route. |
-| Threat.Breaker.Ability.TemperedHide.Activated | Restrained armor/material-density change with a shape/value shift. | No glow-only signal and no implied damage reduction beyond the ability's authoritative state. |
+| Threat.Breaker.Ability.TemperedHide.Activated | More closed, braced defensive posture and a clearly readable slower-state label/pose shift. | No glow-only signal, armor plate or implied damage reduction unless the approved ability presentation explicitly requires it. |
 
 ## 5. Environmental Controller equivalents — 19 cues
 
