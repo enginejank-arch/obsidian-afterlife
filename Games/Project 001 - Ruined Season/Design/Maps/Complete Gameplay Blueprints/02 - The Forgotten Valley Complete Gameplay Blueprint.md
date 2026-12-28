@@ -199,3 +199,8 @@ Research authority: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five
 
 
 **Disaster Controller player experience:** [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Disaster Controller Command Deck UI and Network Contract]] — bounded strategic camera, region/ability console, client/server protocol, snapshot recovery, accessibility and fairness tests.
+
+
+## 14. Current greybox generator defect — extraction marker placement
+
+The current generator moves the ExtractionPoints child to the last region in the `regions` array. For Forgotten Valley that is `FV_UNDERGROUND_SHELTER`, while the final objective and approved evacuation approach are in `FV_MOUNTAIN_EVAC_ROUTE`. This is a confirmed source-level placement defect. The generator must use an explicit `extractionRegionId = FV_MOUNTAIN_EVAC_ROUTE` and validate it against the `FV_FINAL_EVAC` objective region. Do not review or publish the generated marker in the underground shelter as intended extraction. The flat region tiles and straight route strips also do not yet validate the valley's elevation/high-ground topology, flood channel, drainage or alternate evacuation. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]].
