@@ -206,3 +206,14 @@ These developer accounts do not reveal a universal correct player count. They sh
 4. Do not borrow competitor player counts as a default.
 5. Separate controller experience quality from win-rate balancing; both roles need a meaningful match even when their outcome is a loss.
 
+
+
+## Draft source update — 27 December 2026
+
+The current draft source audit corrects several claims made by this earlier scope expansion:
+- MapCatalog already contains the five canonical MapIds.
+- PR #24/#35 contain mode-aware ThreatSpawn/ControllerAnchor logic and eleven spawn markers.
+- PR #34/#35 contain a fail-closed typed Luau manifest compiler.
+- The PR #35 ObjectiveService already records per-user escape operations; PR #36 adds a canonical SurvivorStateService.
+
+These are draft branches, not a merged or verified runtime. All five maps remain design-only/not runtime-ready; the full MatchPlace composition and Studio evidence remain outstanding. See [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]].
