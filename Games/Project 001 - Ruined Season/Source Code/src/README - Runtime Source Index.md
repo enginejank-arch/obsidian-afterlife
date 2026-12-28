@@ -33,7 +33,8 @@
 | MonetizationCatalog.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MonetizationService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MultiplayerConfig.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
-| ObjectiveService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| ObjectiveService.lua | Server-owned objective DAG, progress and readiness state; ExtractionReady is distinct from individual escape. |
+| ObjectiveInteractionService.lua | Studio-only ProximityPrompt adapter with server role, phase, range, line-of-sight and nonce validation. Not production-ready. |
 | PlayerDataService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | PlayerProfileSessionService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | RewardService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
