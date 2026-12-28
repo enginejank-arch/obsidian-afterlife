@@ -255,3 +255,7 @@ Store internal IDs safely for support. Public analytics must not contain receipt
 ## 12. Source status
 
 This document is the Codex implementation contract. It does not claim that the trade coordinator, inbox, toast, five-second countdown, policy checks, copy inventory or Roblox Studio integration has been implemented or tested. Keep commerce disabled until the release gates are proven.
+
+## Implementation blueprint cross-reference
+
+The executable engineering contract for this design is [[Production/Ruined Season Shop Catalog Expansion/Implementation Blueprint - Copy Economy Trading and UI]]. It defines Luau module ownership, server remote contracts, persistence semantics, cross-profile transfer recovery, match reservation/death-loss operations, client screen states, accessibility requirements and mandatory Studio/test acceptance gates. This document remains the product/design authority; the implementation blueprint supplies the coding contract.
