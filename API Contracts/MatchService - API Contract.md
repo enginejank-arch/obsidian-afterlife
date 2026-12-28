@@ -2,8 +2,8 @@ Ruined Season — MatchService API Contract
 
 Module: MatchService.lua
 System: Multiplayer Foundation
-Version: 1.1
-Status: Proposed contract — aligned with MatchPlace arrival and bootstrap design; implementation pending
+Version: 1.2
+Status: OD-060/OD-070 role composition and party-independent role assignment recorded; integration and verification pending
 Depends on: MultiplayerConfig.lua, RoleService.lua, MapLoader.lua
 
 ---
@@ -172,10 +172,10 @@ Requirements:
 
 1. Validate match data and durable transfer-completion confirmation.
 2. Validate that every roster Player is connected and was admitted by MatchArrivalService.
-3. Validate roster size is at least 2 (one Survivor + one human-controlled Threat Controller) and does not exceed the configured provisional technical ceiling; final maximum remains TBD.
+3. Validate roster size is 2–12, with exactly one human Threat Controller and 1–11 Survivors (OD-060).
 4. Validate unique UserIds.
 5. Validate the map identifier.
-6. Call RoleService:AssignRoles(players, mapId, matchId).
+6. Call RoleService:AssignRoles(players, mapId, matchId). The complete final roster is the candidate set; party/group identity and legacy SurvivorOnly party metadata do not exclude a member from Threat selection (OD-070).
 7. Validate the returned assignments contain exactly one map-appropriate threat and all remaining players as survivors.
 8. Reject initialization if RoleService returns an incomplete, duplicate or conflicting assignment.
 9. Initialize match state and timers.
@@ -587,3 +587,12 @@ MatchPlaceBootstrap must construct and subscribe the profile-session, reward-dis
 ## OD policy crosswalk — approved match outcome and result boundary — 27 December 2026
 
 OD-013–OD-014 and OD-020–OD-023/OD-042 approve the match outcome boundaries: individual Survivor escape is separately recorded; team victory is evaluated from the canonical participant snapshot under an explicit team rule; disconnect does not automatically imply escape or elimination; Survivor rejoin requires fresh server-verified admission and a valid lease; Threat Controller disconnect follows grace then explicit forfeit without automatic AI replacement; and downed/revive is in V1 with a server-authoritative lifecycle. Result + complete RewardPlan + per-player return obligations are durably owned by MatchResultsRepository; return can proceed without waiting for every grant to apply. Exact phase/API tuple and downed/revive mechanics remain contract/design work.
+
+
+---
+
+## OD-070 party role eligibility integration — approved requirement
+
+MatchService validates atomic group metadata and the complete roster, but it must not translate PartyId/GroupId into a Threat eligibility restriction. Any admitted party member may be selected as the sole human Threat Controller after the full roster is locked. The remaining members are Survivors in the same match. Legacy Party RoleEligibility=SurvivorOnly is accepted only as compatibility metadata and is not passed to RoleService as a candidate filter. Solo and party groups both contribute Threat-eligible members during initial match formation. Survivor-only active-match backfill remains governed by OD-067.
+
+MatchService must enforce OD-060's 2–12 roster, exactly one Threat Controller and 1–11 Survivors. Map-specific controller role resolution comes from the canonical five-map MapCatalog. No map is RuntimeReady solely because the role mapping exists.

@@ -2,8 +2,8 @@ Ruined Season — RoleService API Contract
 
 Module: RoleService.lua
 System: Multiplayer Foundation
-Version: 1.0
-Status: Proposed contract — implementation pending
+Version: 1.1
+Status: OD-060/OD-070 role composition and five-map mapping recorded; integration and verification pending
 Depends on: MultiplayerConfig.lua, RoleHistoryStore.lua
 
 ---
@@ -49,13 +49,10 @@ All remaining eligible players.
 Expected match composition:
 
 Match size| Threats| Survivors
-8| 1| 7
-9| 1| 8
-10| 1| 9
-11| 1| 10
+2| 1| 1
 12| 1| 11
 
-The service must reject invalid match sizes.
+The authoritative range is 2–12 total players. Exactly one human Threat Controller and 1–11 Survivors are required by OD-060. The service must reject invalid match sizes.
 
 ---
 
@@ -136,11 +133,12 @@ Requirements:
 1. Validate the player collection.
 2. Validate unique UserIds.
 3. Validate that every player is eligible and connected.
-4. Validate the match size is between 8 and 12.
+4. Validate the match size is between 2 and 12.
 5. Validate the map identifier.
 6. Select exactly one threat.
 7. Assign every remaining player as a survivor.
-8. Validate the final assignments.
+8. GroupId/PartyId is allocation metadata only. The complete final roster is the Threat-selection candidate set; a party member may be selected as Threat while the other party members are Survivors in the same match.
+9. Validate the final assignments.
 9. Commit the assignments atomically.
 10. Record the assignment history.
 
@@ -193,19 +191,17 @@ Current source requires HistoryStore to select the threat role. If persistent fa
 
 The assigned threat role must correspond to the selected map.
 
-Forgotten Valley
+RoleService obtains the controller role from the canonical MapCatalog.GetThreatRole(mapId); the selected map's ThreatArchetypeId remains the authoritative archetype identity:
 
-Threat role:
+| MapId | ThreatArchetypeId | RoleService ThreatRole |
+|---|---|---|
+| HollowForest | Warden | Warden |
+| ForgottenValley | Tempest | DisasterController |
+| RookeryFairgrounds | Bellman | Bellman |
+| AshglassFoundry | Breaker | Breaker |
+| CinderlineRidge | Wildfire | DisasterController |
 
-"DisasterController"
-
-Hollow Forest
-
-Threat role:
-
-"Warden"
-
-The service must reject unsupported map identifiers.
+The service must reject unsupported map identifiers. It must not maintain a duplicate partial map-to-role table.
 
 Map-specific abilities belong to their respective gameplay services, not RoleService.
 
@@ -307,11 +303,9 @@ Internal errors must not be exposed directly to clients.
 
 Test at minimum:
 
-- Eight-player assignment.
-- Ten-player assignment.
-- Twelve-player assignment.
-- Seven-player rejection.
-- Thirteen-player rejection.
+- Two-player (1 Threat + 1 Survivor) assignment.
+- Twelve-player (1 Threat + 11 Survivors) assignment.
+- One-player and thirteen-player rejection.
 - Exactly one threat.
 - Correct survivor count.
 - Duplicate UserId rejection.
@@ -362,3 +356,15 @@ Ruined Season — Multiplayer Foundation
 Current source RoleService.new requires dependencies.HistoryStore and delegates fairness to the separate RoleHistoryStore. It does not use PlayerDataService for role history. RoleHistoryStore owns AFTERLIFE_RoleHistory_v1 with per-user U_<UserId> and per-match M_<MatchId> records.
 
 RoleService and RoleHistoryStore are separate from PlayerDataService's profile/receipt/reward ownership. Do not fold role fairness history into PlayerDataService unless an explicit schema migration and owner approval are recorded. See [[RoleHistoryStore - API Contract]] and [[../Architecture/2026-12-26 P0-B Role History Persistence Ownership Reconciliation]].
+
+
+---
+
+## OD-070 party-independent role eligibility and five-map alignment — approved requirement
+
+- RoleService receives the complete authoritative final roster. It does not accept PartyId/GroupId or a per-player SurvivorOnly exclusion map.
+- Every roster member is a Threat candidate, including every member of an admitted party. Fairness/history policy selects exactly one; every other participant is a Survivor.
+- Atomic party admission remains owned by matchmaking. This role rule does not split a party across matches or permit partial-group admission.
+- The Threat controller role is obtained from the canonical MapCatalog for all five approved map/threat pairings. Disaster maps use the DisasterController role type while MapCatalog retains the exact Tempest/Wildfire archetype identity.
+- Legacy queued Party records marked SurvivorOnly may be accepted as compatibility metadata, but must be normalized for initial role assignment. Active-match backfill remains Survivor-only under OD-067.
+- The five map pairings and this role policy do not mark any map RuntimeReady or certify Studio/multiplayer behavior.
