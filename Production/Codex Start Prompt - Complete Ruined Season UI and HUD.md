@@ -120,3 +120,20 @@ Specific requirements:
 - Capture tests for input switching, focus recovery, receipt replay/concurrency, same-offer confirmations, countdown cancellation, partial transfer recovery, death/disconnect and mobile performance.
 
 The main game repo's default and MatchPlace Rojo mappings currently expose server source only; confirm current branch and Studio DataModel before creating the client/shared mapping. The empty MonetizationCatalog remains intentionally empty until real Creator Hub IDs and grants are approved.
+
+
+## Additional mandatory research: Studio automation and persistence
+
+Read [[Research/2026-12-27 Ruined Season Studio Automation Persistence and Adversarial QA Research]] before creating or changing source.
+
+R11–R16 are binding:
+- R11: TestService suites and StudioTestService two-client/disconnect tests with build evidence.
+- R12: Device simulator + VirtualInput coverage, with separate physical-device QA.
+- R13: unknown DataStore outcome reconciliation by stable mutation ID; ordered per-profile retries.
+- R14: prove MemoryStore expiry cannot lose or duplicate durable inventory/trade value.
+- R15: adversarial interaction tests for forged remotes/targets, out-of-range prompts, repeated touch events, network-owned physics and spam.
+- R16: audit Actor/Parallel Luau use; never split profile, receipt, trade or match-state authority across Actors.
+
+Do not call a failed DataStore response a rollback. Backend writes can have unknown outcomes. Keep the operation pending, read/reconcile authoritative state by operation ID and only then decide whether a retry or compensation is safe. Per-profile mutation order must be preserved.
+
+Use StudioTestService for deterministic multi-client flows and disconnect injection. TestService is Studio playtest-only, not a live production monitor. Device simulation is not physical-device evidence.
