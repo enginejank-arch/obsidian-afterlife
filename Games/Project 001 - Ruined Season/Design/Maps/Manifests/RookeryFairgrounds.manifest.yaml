@@ -183,12 +183,20 @@ shelterZones:
   - zoneId: RF_SHELTER_MAIN
     regionId: RF_FIRST_AID_PAVILION
     candidateAllowedBuildables: [KIT_CROWD_BARRIER, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER]
+    candidateBuildableCatalogStatus: UnresolvedCandidateIds
+    candidateBuildableCatalogComplete: false
+    unresolvedCandidateBuildables: [KIT_CROWD_BARRIER, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER]
+    gameplayCatalogStatus: OwnerReviewRequired
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
   - zoneId: RF_SHELTER_SERVICE
     regionId: RF_SERVICE_YARD
     candidateAllowedBuildables: [KIT_CROWD_BARRIER, KIT_EMERGENCY_LIGHT]
+    candidateBuildableCatalogStatus: UnresolvedCandidateIds
+    candidateBuildableCatalogComplete: false
+    unresolvedCandidateBuildables: [KIT_CROWD_BARRIER, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER]
+    gameplayCatalogStatus: OwnerReviewRequired
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
