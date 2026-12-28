@@ -10,7 +10,7 @@
 
 - `InventoryService.lua`: match-scoped authoritative inventory, server-owned item definitions, stack/weight validation, revisioned all-or-nothing transaction candidate, namespaced operation ledger, payload-mismatch conflict detection, replay result retrieval and safe snapshots.
 - `ResourceService.lua`: map-version-scoped resource node state, generation-bound collection operation identity, node claim before inventory grant, exactly-once depletion after confirmed grant, and retained claim for uncertain outcomes.
-- `CraftingService.lua`: versioned server recipe catalog, phase/player/station validation hooks, one inventory transaction per craft, request replay protection and status reconciliation.
+- `CraftingService.lua`: versioned server recipe catalog, phase/player/station validation hooks, a non-consuming `BeginCraft` Ready preview followed by one atomic `CommitCraft` transaction, request replay protection and status reconciliation.
 - `ShelterService.lua`: server-owned placement reservations and structure state, injected geometry/spawn adapters, crafting-token handoff, registered damage-source boundary, repair recipe handoff and match-scoped cleanup.
 - `TrustedInteractionAdapter.lua`: client request-envelope validation, server registry resolution, player admission/phase/role/range/LOS/cooldown checks, server-generated operation IDs and domain routing. Clients do not supply authoritative Instances, progress, quantities, roles, costs or outcomes.
 
@@ -45,7 +45,7 @@ The current MatchPlace composition work is tracked separately. Before these modu
 - Crafting is synchronous and atomic. Timed crafting, cancellation after reservation and asynchronous station capacity need an approved reservation protocol.
 - Shelter placement requires a server geometry validator and structure spawner. An uncertain spawn remains CompensationRequired/Pending; operator/runtime reconciliation is still required.
 - Repair currently uses a craft recipe then restores health to the definition cap; per-repair partial health values are intentionally not guessed.
-- The trusted adapter's interaction registry must be created by trusted server manifest code. The current source does not create remotes or a client UI.
+- The trusted adapter's interaction registry must be created by trusted server manifest code after ResourceService has cloned resource nodes into the active map. The current source does not create remotes or a client UI.
 - No production Item/Recipe/Buildable/Resource/Interaction catalogs are included. Numeric balance remains TBD under owner decisions.
 - No automated tests, Luau parser/type checker, Roblox Studio run, live multi-server test or playtest has been executed in this tranche.
 
