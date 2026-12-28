@@ -263,3 +263,21 @@ Consequences:
 **Audio dependency:** The audio adapter must consume the committed ObjectiveService outcome for the exact compiled ObjectiveId, and the source marker/interaction should be traceable to that same compiled record. Never infer the ObjectiveId from marker name, display text or local prompt. A wrong point mapping must block map readiness; do not compensate with marker-specific sound code.
 
 This compiler schema omission was verified by static source inspection of the PR #40 head. It is a cross-branch integration gap, not proof that PR #21 or PR #35 source has been merged or runtime-executed.
+
+
+## 3.7 Greybox validator coverage gap — a green prototype check does not validate YAML
+
+The PR #21 Studio validator was also inspected. It starts from Workspace.AfterlifeGreyboxMaps, uses its own hard-coded expected map regions/objectives/dependencies/abilities, and validates the generated prototype's ObjectivePoints children and their ObjectiveId/ObjectiveRegionId attributes. It does not load or parse the five PR21 YAML manifest files, nor compare YAML ObjectivePoints to YAML Interactions.
+
+Therefore, a passing ValidateFiveMapGreyboxes.lua run would only establish that the generated prototype matches the validator's own expected table. It would not detect the repeated wrong ObjectiveIds/regions in the YAML ObjectivePoints tables described above.
+
+A second parity example: the validator's hard-coded Rookery expectation for RF_RESTORE_PUBLIC_LIGHTS has no dependency, while the PR21 Rookery YAML declares dependencies: [RF_RESTORE_FAIR_POWER]. The validator and YAML therefore do not describe the same objective graph. Resolve this mismatch against the canonical map spec/owner intent and make both inputs compile from one canonical objective graph.
+
+**Required validation architecture:**
+- One canonical objective/interaction/region source feeds both Studio generation and production manifest compilation.
+- The Studio validator validates generated geometry against that compiled manifest, not an independent duplicated expected table.
+- A separate static YAML/schema validator loads all five actual YAML manifests and checks all point/objective/interaction/region/dependency links.
+- The test suite includes a deliberately corrupted manifest and proves compilation/validation fails when a point's ObjectiveId or RegionId is changed while the greybox remains unchanged.
+- CI must report YAML schema validation, compiler validation, generated prototype structure validation and physical Studio review as separate evidence classes.
+
+A green greybox validation must not be used as evidence that the YAML files or runtime compiled manifest are correct.
