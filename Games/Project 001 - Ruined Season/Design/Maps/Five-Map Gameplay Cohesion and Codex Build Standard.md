@@ -294,3 +294,10 @@ Require a schema distinction between physical InteractionPointId and discrete In
 
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Objective Interaction Point and Stage Registry]] — proposed InteractionPointId/InteractionId/ObjectiveId/RegionId/StageId crosswalk across all five maps.
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]] — confirmed YAML point ownership/region defects and unresolved point sublocations.
+
+
+## 23. Runtime objective source parity — mandatory integration gate
+
+The PR #35 source audit shows that MapManifestCompiler validates the typed Luau objective graph with RequiredPlayers=1, but ObjectiveService independently constructs its active graph from template ObjectiveDefinitions attributes. The MapLoader does not compare the exact graph/attribute set in the inspected branch. Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Runtime Projection and Solo Completion Parity Research Delta]].
+
+Do not assume compiler solo checks protect runtime. Use the MatchId-pinned compiled graph as ObjectiveService input or fail closed on a complete objective/template parity check. Verify one Survivor can finish every required objective in a real integration test.
