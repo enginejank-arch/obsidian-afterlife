@@ -274,3 +274,7 @@ The current source audit now includes the full comparison in [[Games/Project 001
 
 Newly confirmed: the divergence includes resource grouping, resource IDs, item lists, shelter-zone counts/regions and map-specific buildable allowlists, in addition to the 11-spawn and item type mismatch. The Studio generator's hard-coded objectiveRegions table also differs from the game YAML objectivePoints in Rookery/Ashglass/Cinderline. Treat these as separate source projections and require full semantic parity before production compile.
 undefined
+
+## 12. Objective graph source-of-truth gap — 27 December 2026
+
+New research [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Runtime Projection and Solo Completion Parity Research Delta]] finds the draft compiler checks RequiredPlayers=1, but the runtime ObjectiveService still reads template ObjectiveDefinitions independently. MapLoader stores compiled Manifest plus raw template definition folder without proving exact graph parity. The production integration must bind ObjectiveService to the compiled per-match graph or compare all objective attributes/IDs exactly before use. The YAML's RequiredPlayers is still TBD while the Luau projection hardcodes 1; RequiredProgress=1 is only a greybox placeholder and cannot become production tuning.
