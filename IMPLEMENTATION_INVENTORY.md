@@ -33,6 +33,13 @@
 - #104 is clean but its base SHA predates current main.
 - #106's expanded structural workflow completed successfully. #107 is the owner decision record; #108 reconciles the party contract stack; #109 implements the source behavior on top of #102. Keep both child PRs stacked on their declared parents.
 
+## Older open derived slices requiring reconciliation
+
+| PR | Branch | Base | Files | State | Disposition |
+|---|---|---|---:|---|---|
+| [#1](https://github.com/enginejank-arch/Afterlife/pull/1) | `feature/client-lobby-ui-v1` | main at `abf5cd8` | 2 | Open; mergeability unknown | First client lobby slice; overlaps #13's `AfterlifeClient.client.lua`; treat as historical/prototype and compare only if unique behavior is still needed |
+| [#6](https://github.com/enginejank-arch/Afterlife/pull/6) | `feature/ruined-season-five-map-runtime-foundation` | main at `c3ead1c` | 4 | Open; mergeability unknown | Early five-map registry; overlaps #14 on MapCatalog/MapLoader/RoleService and #13 on MapVoteService; do not merge independently |
+
 ## Derived executable repository PRs
 
 These branches contain implementation work, not a higher-authority specification. Their patches must be reconciled back into the canonical vault source.
@@ -59,6 +66,9 @@ These branches contain implementation work, not a higher-authority specification
 | [#26](https://github.com/enginejank-arch/Afterlife/pull/26) | `codex/rs-matchplace-results-return-port` | #25 | 20 | Clean | Results/rewards/return/requeue integration |
 | [#27](https://github.com/enginejank-arch/Afterlife/pull/27) | `codex/rs-matchplace-shutdown-coordinator` | #26 | 4 | Clean | Single-owner shutdown coordinator |
 | [#28](https://github.com/enginejank-arch/Afterlife/pull/28) | `codex/rs-centralized-shutdown-wiring` | #27 | 5 | Clean | Wires shutdown coordinator into both bootstraps |
+| [#29](https://github.com/enginejank-arch/Afterlife/pull/29) | `codex/rs-profile-shutdown-failure-propagation` | #28 | 9 | Clean | Preserves unresolved profile mutation queues/lease-release failures; one profile lease release owner |
+| [#30](https://github.com/enginejank-arch/Afterlife/pull/30) | `codex/rs-result-builder-validator` | #29 | 6 | Clean | Adds immutable ResultBuilder/ResultValidator; corrects readiness dependency to PartyContinuityPolicy |
+| [#31](https://github.com/enginejank-arch/Afterlife/pull/31) | `codex/rs-return-destination-policy` | #30 | 4 | Clean | Adds deterministic allowlisted ReturnDestinationPolicy using configured LobbyPlaceId |
 
 ### Derived branch-stack map
 
@@ -70,10 +80,10 @@ Store / queue:
 #14 (separate map runtime branch)
 
 MatchPlace:
-#17 → #24 → #25 → #26 → #27 → #28
+#17 → #24 → #25 → #26 → #27 → #28 → #29 → #30 → #31
 ```
 
-All listed derived PRs are open drafts at the inspected snapshot. "Clean" means GitHub reported no merge conflict against the declared base; it does not mean the PR is safe to merge without respecting its parent stack.
+All listed derived PRs are open drafts at the inspected snapshot. #1 and #6 are older overlapping slices; #5–#31 form the active implementation chains. "Clean" means GitHub reported no merge conflict against the declared base; it does not mean the PR is safe to merge without respecting its parent stack.
 
 ## Ownership and integration rules
 

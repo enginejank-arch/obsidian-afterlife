@@ -13,7 +13,7 @@
 - MatchPlaceBootstrap currently constructs transfer/admission, profile and monetization services, then starts arrival. It does not compose the complete MatchRuntimeService/MatchService/RoleService/MapLoader/ObjectiveService gameplay graph.
 - Issue #95 describes missing operational cross-server queue worker, Forming-match fill, composite record/dispatch integration and restart/recovery tests.
 - Issue #96 requires MatchPlace composition and explicitly states that party membership must not prevent a member being selected as Threat.
-- Issue #105 is the integrated V1 release gate: five production maps, exact lobby routing, gameplay transactions, results/returns and complete shop.
+- Issue #105 is the integrated V1 release gate: five production maps, exact lobby routing, gameplay transactions, results/returns and complete shop. Its latest derived Afterlife stack reports 28/40 MatchPlace structural modules present; 12 remain missing (see below).
 - The designated store agent retains ownership of catalog, SKU, pricing, purchase and entitlement implementation.
 
 ## Owner decision reconciliation
@@ -36,6 +36,29 @@ Critical current findings:
 - Derived Afterlife PRs #5–#28 are open drafts. Their declared parent stacks must be preserved; #28 is stacked on #27 and wires centralized shutdown ownership.
 - Harness PR [#106](https://github.com/enginejank-arch/obsidian-afterlife/pull/106) is clean; GitHub Actions passes the expanded structural workflow: patch hygiene, Python syntax compilation, harness presence, Rojo JSON mapping/source presence and five-map identity validation.
 - Decision PR #107 is open; contract PR #108 and runtime PR #109 are open children of their existing parent stacks. No PR has been merged and no live runtime behavior has changed.
+
+## MatchPlace structural readiness (derived Afterlife stack)
+
+The latest derived chain is `#17 → #24 → #25 → #26 → #27 → #28 → #29 → #30 → #31`. Issue #105 reports 28/40 required structural modules present on this draft stack. The 12 still absent are:
+
+- ThreatService
+- CombatService
+- SurvivorStateService
+- RewardPolicy
+- ResultRetryScheduler
+- RewardRetryScheduler
+- ReturnRetryScheduler
+- PartyContinuityPolicy
+- ReturnFailurePolicy
+- DisconnectPolicy
+- SurvivorVictoryPolicy
+- MatchResultsStoreProvider
+
+PR #30 adds ResultBuilder/ResultValidator and corrects the readiness-gate dependency name to PartyContinuityPolicy (the actual RequeueCoordinator constructor dependency). PR #31 adds ReturnDestinationPolicy; it is no longer a missing module. The earlier ReturnContinuityPolicy/ReturnDestinationPolicy wording in historical status text must not override the current source contract.
+
+PR #29 fixes a critical shutdown false-success path in PlayerDataService: unresolved mutation queues and failed profile lease releases remain pending and are reported as incomplete; PlayerDataService is the single release owner. PR #30 adds immutable result building/validation without inventing winner or reward policy. PR #31 adds deterministic, allowlisted LobbyPlace return destination selection using existing configured place IDs.
+
+**Critical remaining blocker:** MatchPlaceBootstrap still only starts the arrival handshake. It does not invoke MatchPlaceReadinessGate or compose/start MatchRuntimeService. The 28/40 count is structural presence on a draft derived branch, not runtime composition or launch readiness.
 
 ## Verification ledger
 
