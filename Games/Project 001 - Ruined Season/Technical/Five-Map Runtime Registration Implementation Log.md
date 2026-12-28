@@ -918,3 +918,39 @@ The MapCatalog and generated greybox template use MapVersion=TBD. The Lua MapMan
 
 ### Verification boundary
 No Luau/TestEZ suite was executed. No Roblox Studio integration was available in the connected tool inventory, so the generator and validator were not run. No physical map geometry, asset import, streaming, collision/traversal, accessibility, 1v1 or multiplayer verification is claimed. All five maps remain DesignOnly, MapVersion=TBD, RuntimeReady=false.
+
+
+## Implementation wave 19 — stable resource node identity and fail-closed world definitions
+
+**Date:** 2026-12-28  
+**Source handoff:** Afterlife draft PR #79  
+**Status:** Source contracts advanced; resources/crafting/shelter/hazard runtime still blocked.
+
+### Resource identity implementation
+- Added exact ResourceNodeIds arrays to all five MapManifestCatalog entries and all five YAML manifests.
+- Greybox ResourceSpawns now set NodeInstanceId equal to ManifestNodeId and mark NodeIdentityStatus=CanonicalDesignIdentityOnly. ResourceId and Quantity remain absent.
+- MapManifestCompiler emits ResourceNodeIds and validates the map manifest version.
+- MapLoader rejects a template unless ResourceSpawns contains the exact canonical NodeInstanceId set.
+- Studio validator checks NodeInstanceId, ManifestNodeId and identity-only status.
+- MapResourceDefinitionCompiler now rejects NodeInstanceIds outside the map register and rejects physical RegionId values that differ from the selected ResourceId group's RegionId.
+- MapResourceDefinitionCompiler tests use MapVersion=TBD and canonical HF_NODE_WOOD_01 identity; tests cover unknown node IDs and region mismatch.
+
+### Typed interaction compilation
+MapManifestCompiler now preserves and validates the supported intent schemas: Objective, Resource, Craft, CraftBegin, CraftCommit, ShelterPlace, ShelterCommit and ShelterRepair. Objective coverage remains six interactions per map; no Resource/Crafting/Shelter interaction records are invented. Compiler tests cover ResourceNodeId equality, RecipeId/StationContext requirements and ShelterPlace BuildableId requirements. Resolver tests cover CraftBegin and ShelterPlace stable marker resolution and missing required fields.
+
+### Production fail-closed rules
+- Resource groups compile as PrototypeOnly in Authoring and require ResourceDefinitionStatus=Approved for Production.
+- Hazard records preserve HazardId/RegionId/HazardType but do not pass through unapproved FuelLoad/FloodEligible/FirebreakActive values. Production requires EffectDefinitionId, EffectDefinitionVersion and RuntimeEffectImplemented=true.
+- Shelter zones compile as PrototypeOnly until AllowedBuildables and PlacementValidationImplemented=true; Production rejects missing zone definitions.
+- MapVersion is TBD across MapCatalog, MapManifestCatalog, YAML and generated templates; mismatches fail even in Authoring.
+
+### Newly documented cross-map blockers
+- Resource node-to-ResourceId/RegionId mapping is inconsistent in multiple maps; Rookery's ITEM_INCIDENT_LEDGER lacks a catalog candidate.
+- CraftingStations identities and station/recipe compatibility are absent.
+- Shelter buildable allowlists exceed or mismatch GameplayCatalog; Rookery, Ashglass and Cinderline have no approved buildable candidates.
+- Hazard effect folders and wildfire per-region FuelLoad/SpreadDelaySeconds/ConnectedRegions are absent.
+- Threat ability target-region profiles and telegraph/effect definitions are unapproved.
+- Visual pass has no Lighting/Atmosphere/Sky profile.
+- No Studio generation, physical traversal/collision inspection or playtest evidence exists.
+
+The full map-by-map ledger is [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]]. All maps remain DesignOnly, MapVersion=TBD and RuntimeReady=false.
