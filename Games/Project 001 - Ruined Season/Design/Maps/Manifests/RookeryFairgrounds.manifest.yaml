@@ -147,6 +147,106 @@ shelterZones:
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
+interactions:
+  - interactionId: INT_RF_MAINTENANCE_ACCESS
+    actionType: Interact
+    objectiveId: RF_FIND_MAINTENANCE_ACCESS
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_RF_POWER_CONTROL
+    actionType: Repair
+    objectiveId: RF_RESTORE_FAIR_POWER
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_RF_PERIMETER_RELEASE
+    actionType: Interact
+    objectiveId: RF_RELEASE_PERIMETER_GATE
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_RF_RESCUE_SIGNAL
+    actionType: Deliver
+    objectiveId: RF_ACTIVATE_RESCUE_SIGNAL
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [FinalObjective]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_RF_INCIDENT_LEDGER
+    actionType: Interact
+    objectiveId: RF_RECOVER_INCIDENT_LEDGER
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_RF_PUBLIC_LIGHTS
+    actionType: Repair
+    objectiveId: RF_RESTORE_PUBLIC_LIGHTS
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+
+objectivePoints:
+  - pointId: INT_RF_MAINTENANCE_ACCESS
+    objectiveId: RF_FIND_MAINTENANCE_ACCESS
+    regionId: RF_MAINTENANCE_TUNNEL
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_RF_POWER_CONTROL
+    objectiveId: RF_RESTORE_FAIR_POWER
+    regionId: RF_SERVICE_YARD
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_RF_PERIMETER_RELEASE
+    objectiveId: RF_RELEASE_PERIMETER_GATE
+    regionId: RF_PERIMETER_GATE
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_RF_RESCUE_SIGNAL
+    objectiveId: RF_ACTIVATE_RESCUE_SIGNAL
+    regionId: RF_PERIMETER_GATE
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_RF_INCIDENT_LEDGER
+    objectiveId: RF_RECOVER_INCIDENT_LEDGER
+    regionId: RF_FIRST_AID_PAVILION
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_RF_PUBLIC_LIGHTS
+    objectiveId: RF_RESTORE_PUBLIC_LIGHTS
+    regionId: RF_MIDWAY
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+
 extraction:
   markerId: RF_EXTRACTION_MARKER_01
   regionId: RF_PERIMETER_GATE
