@@ -97,3 +97,8 @@ Greybox tests must measure attack-lane readability, heavy-attack response window
 
 ## Owning Threat art bible
 [[Art/Threat Bibles/Breaker — Threat and Character Art Bible]] — heavy silhouette, committed attack poses, impact/charge telegraphs, materials, animation, VFX/audio and Roblox production requirements.
+
+
+## Audio implementation cross-reference
+
+Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for AF region beds, objective cues and Breaker wind-up/impact/recovery signatures. The inspected feature-branch MonsterEffectCatalog has BREAKER_BREACH_CHARGE and BREAKER_SHATTER_GRIP, which alter registered barriers/obstacles; these are not verified implementations of AF_GROUNDING_BLOW, AF_RIPPER_CHARGE, AF_FORGE_LOCK or AF_TEMPERED_HIDE. Do not assign sound cues by semantic guess.
