@@ -184,12 +184,20 @@ shelterZones:
   - zoneId: AF_SHELTER_BREAKROOM
     regionId: AF_BREAK_ROOM_SHELTER
     candidateAllowedBuildables: [KIT_COOLANT_LINE, KIT_WORKLIGHT, KIT_REINFORCED_SHELTER]
+    candidateBuildableCatalogStatus: UnresolvedCandidateIds
+    candidateBuildableCatalogComplete: false
+    unresolvedCandidateBuildables: [KIT_COOLANT_LINE, KIT_WORKLIGHT, KIT_REINFORCED_SHELTER]
+    gameplayCatalogStatus: OwnerReviewRequired
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
   - zoneId: AF_SHELTER_CONTROL
     regionId: AF_CONTROL_LOFT
     candidateAllowedBuildables: [KIT_FIRE_SUPPRESSION, KIT_WORKLIGHT]
+    candidateBuildableCatalogStatus: UnresolvedCandidateIds
+    candidateBuildableCatalogComplete: false
+    unresolvedCandidateBuildables: [KIT_COOLANT_LINE, KIT_WORKLIGHT, KIT_REINFORCED_SHELTER]
+    gameplayCatalogStatus: OwnerReviewRequired
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
