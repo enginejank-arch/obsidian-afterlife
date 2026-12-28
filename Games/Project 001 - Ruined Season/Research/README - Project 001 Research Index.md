@@ -59,3 +59,10 @@ The root Research corpus remains the canonical evidence source. Move only projec
 
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]] — current adapter wiring, policy and manifest integration gaps.
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]] — staged objective completion semantics and source/runtime tests.
+
+
+## 12. Current Threat ability source architecture — 27 December 2026
+
+See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Threat Ability Phase, Effect Routing and Counterplay Parity Research Delta]].
+
+The 21 IDs have parity, but PR #40 contains generic ThreatService, MonsterControllerService and DisasterControllerService. They need one canonical ownership/phase/effect plan. The generic catalog's default ActivationPhaseAllowlist is Active-only unless explicitly overridden, while the MatchService supports later phases. Structural Shock/Falling Timber route to Shelter, which needs explicit coordination with MapHazard route/debris state. AbilityRuntime/effect wiring and all numeric tuning are outstanding.
