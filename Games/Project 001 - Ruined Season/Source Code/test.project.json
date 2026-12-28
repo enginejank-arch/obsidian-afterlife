@@ -29,6 +29,12 @@
         },
         "FormingMatchQueueIndexTest": {
           "$path": "tests/FormingMatchQueueIndexTest.server.lua"
+        },
+        "CompositeMatchTransferTest": {
+          "$path": "tests/CompositeMatchTransferTest.server.lua"
+        },
+        "MatchRecordRepositoryCompositeTest": {
+          "$path": "tests/MatchRecordRepositoryCompositeTest.server.lua"
         }
       }
     }
