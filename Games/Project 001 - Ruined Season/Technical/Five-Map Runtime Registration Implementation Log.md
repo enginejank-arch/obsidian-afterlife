@@ -376,3 +376,29 @@ Latest GitHub state:
 - PR #14 contains the server-side controller/effect/objective/match runtime integration. It remains untested in Roblox Studio.
 
 The two PRs are intentionally separate: PR #16 is stacked on the matchmaking/shop line for safe authoring workflow integration; PR #14 remains a standalone runtime integration branch awaiting a deliberate multi-branch reconciliation. Neither is production completion.
+
+
+## Final source audit — implementation wave 16
+
+**Checked:** 2026-12-28  
+**Authoring branch:** `implementation/five-map-greybox-authoring`  
+**Draft PR:** [#16](https://github.com/enginejank-arch/Afterlife/pull/16)  
+**Head:** `01930339c25ceb065c74e8f9c4bc3eceb51b83c3`
+
+All 15 selected source assertions passed:
+- five map definitions;
+- all 38 region IDs;
+- all 35 objective IDs;
+- all 21 threat ability IDs;
+- connected route metadata graphs for all maps (7/7/8/8/8 nodes);
+- exact objective dependency strings for all five graphs;
+- all landmark kinds implemented and each region mapped to its own named floor/landmark/hazard volume;
+- opening review volumes and all four boundary walls;
+- complete all-TBD version bundle;
+- MapLoader readiness/prototype rejection;
+- readiness regression test source and test-project mapping;
+- valid runtime/test Rojo JSON and Studio tooling excluded from runtime projects.
+
+GitHub compare confirms PR #16 is 28 commits ahead / 0 behind its PR #10 base head; GitHub reports the draft PR mergeable. PR #14 remains a separate draft runtime branch and is still diverged from the PR #10 and PR #13 lines.
+
+**Important:** These are source/static checks. The generator, semantic validator and regression test have not been executed in Roblox Studio. No generated map has been physically inspected or traversed; no Luau compilation, multiplayer/device test, publish or deployment is claimed.
