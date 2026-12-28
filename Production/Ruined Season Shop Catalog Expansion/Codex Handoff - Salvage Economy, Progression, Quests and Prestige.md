@@ -153,7 +153,7 @@ Prestige is an optional user-initiated lobby action when CurrentLevel >= 100:
 
 Build against [[Design/Client/Ruined Season UI Design System and Screen Concepts]] and the new Progression/Quest section:
 - Compact Salvage balance and career progression in lobby navigation.
-- Player lobby nameplate: display name, Prestige badge and CurrentLevel; CareerLevel shown on the player profile and optional compact lobby detail.
+- Player lobby nameplate: display name, Prestige badge/PrestigeCount and CareerLevel as the visible permanent flex value. Show CurrentLevel and XP in the player's own progression panel; do not make CareerLevel optional or profile-only.
 - Profile: CareerLevel, PrestigeCount, CurrentLevel, XP progress, unlocked milestone presentation and selected title/frame.
 - Quest Board: Daily / Weekly / Long Contracts tabs, precise progress, reward amount and reset time.
 - Shop: separate Buy with Salvage and Buy with Robux actions; visible wallet, current inventory quantity and clear confirmation state.
