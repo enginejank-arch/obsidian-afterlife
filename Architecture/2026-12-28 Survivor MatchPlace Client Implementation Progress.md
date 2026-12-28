@@ -149,3 +149,17 @@ Role reveal screen addition:
 - First self-role snapshot opens a server-authoritative role/map reveal card; it never offers role selection.
 - The card auto-dismisses and supports a 44px Continue action plus keyboard/gamepad dismissal.
 - Reduced Motion disables its entrance tween; high-contrast and text-scale settings affect the card.
+
+
+## Cross-agent integration checkpoint — 2026-12-28
+
+Agent 1 has opened draft PR #69 (GameplayRuntimeFactory) as a child of the #67 lifecycle stack. It constructs a per-match gameplay service graph and validates five-map readiness, but does not yet wire the factory or core MatchService/results/reward/return/publisher graph into MatchPlaceBootstrap.
+
+Current Agent 1 P0 blockers surfaced in PR #69:
+- MatchRecord/MatchBackend/TeleportData do not yet durably carry MapVersion, MapVersionBundle, RosterRevision and per-player transfer-attempt identity; the factory intentionally rejects incomplete records.
+- ReturnToHubCoordinator requires missing ReturnTransferBackend.ReconcileReturnAttempt; ReturnArrivalService requires missing ReturnDestinationPolicy.ValidateArrival; the retry callback signature between ReturnArrivalService and ReturnRetryScheduler is incompatible.
+- GameplayCatalog and ThreatAbilityCatalog remain DesignOnly; exact map versions, production PlaceIds and external store/policy configuration remain unresolved.
+- Agent 3 physical map authoring still needs exact ProtectedVolumes and stable interaction marker/instance mappings.
+- Agent 2 still owns final Threat/outcome coordinator integration.
+
+Agent 4 supplied exact #62 transport/provider constructor and phase fan-out APIs in comments on PRs #65 and #69. The #65 publisher branch still uses an incompatible `AfterlifeRemotes` folder and nested EventType payload; it must be reconciled to OD-071 and #62's generic publisher/provisioner before final composition. No shared Agent 1 branch was modified by Agent 4.
