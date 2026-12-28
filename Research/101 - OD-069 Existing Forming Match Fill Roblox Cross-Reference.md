@@ -92,7 +92,13 @@ The shared MapCatalog contains the five approved V1 identities, but all five ent
 - Design/MatchmakingImplementationStatus.md and README.md
   - synchronized with the source implementation boundary.
 
-## 5. Remaining blockers before public matchmaking
+## 5. Cross-branch owner-authority conflict requiring reconciliation
+
+Open source PR #32 (branch codex/rs-party-continuity-snapshot) claims an OD-070 approval under which party membership does not disqualify a player from being selected as Threat. It explicitly differs from canonical OD-067, which defines premade parties as Survivor-only groups. A search of the canonical Obsidian approval register and vault decision corpus returns no OD-070 entry; the current canonical register contains OD-001 through OD-069 only.
+
+This implementation branch intentionally follows the canonical owner register: party groups are SurvivorOnly, solo participants are ControllerOrSurvivor, and no player may choose/request/ticket either role. Do not merge PR #32's OD-070 role-eligibility change into this queue branch unless the Project Owner records OD-070 in the canonical approval register or explicitly resolves the conflict. The OD-069 no-player-role-choice rule remains binding either way.
+
+## 6. Remaining blockers before public matchmaking
 
 1. Implement and compose a durable MatchmakingQueueWorker that invokes the policy selector and repository lifecycle.
 2. Compose the source MessagingService adapter, then add worker publication, durable polling, missed-message replay and restart recovery.
@@ -102,7 +108,7 @@ The shared MapCatalog contains the five approved V1 identities, but all five ent
 6. Complete MatchPlace composition and verify RoleService, map runtime, objectives, rewards and arrival readiness.
 7. Execute Luau parsing/type analysis, registered Studio contract tests, multi-server race/restart/fault injection, TeleportService tests in a published test universe, and human playtests only after prior readiness gates.
 
-## 6. Official Roblox Creator Hub references
+## 7. Official Roblox Creator Hub references
 
 - Memory Stores: https://create.roblox.com/docs/cloud-services/memory-stores
 - Memory Store Queue: https://create.roblox.com/docs/cloud-services/memory-stores/queue
@@ -116,7 +122,7 @@ The shared MapCatalog contains the five approved V1 identities, but all five ent
 - Remote events and callbacks: https://create.roblox.com/docs/scripting/events/remote
 - Luau type checking: https://create.roblox.com/docs/luau/type-checking
 
-## 7. Verification truth
+## 8. Verification truth
 
 - [x] OD-069 policy and repository code authored.
 - [x] Forming-match policy tests authored (13 cases).
