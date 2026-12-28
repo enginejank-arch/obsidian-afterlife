@@ -76,3 +76,18 @@ No client-supplied field is authoritative.
 - M_<MatchId> reconciliation and outbox idempotency.
 
 **No implementation or runtime verification is implied by this contract.**
+
+## 8. Implementation evidence — PR #119
+
+The following Q_GLOBAL repository primitives are implemented in draft PR #119:
+- Additive FormingMatches field with backward-compatible reads of existing schema-version-2 state that predates the field.
+- GetFormingMatches, CreateFormingMatch and AppendGroupsToFormingMatch.
+- Create/append operations are idempotent by operation identity and exact group-id payload.
+- Append is guarded by expected FormingMatch revision, exact MapId, whole-group membership, unique users/groups and the 12-player cap; CohortStartedAt and every QueuedAt are preserved.
+- BeginFormingMatchReservation moves a valid 2–12 roster into the existing lock/commit/abort pipeline.
+- CommitFormingMatchReservation requires a composite-record revision and ReservedServerId before producing per-source-group dispatch outbox items.
+- Abort transitions to Aborting and does not requeue until every source unlock is acknowledged; original queue age is preserved.
+- Reservation count enforcement now counts dictionary entries rather than relying on the length operator.
+- Regression suite FormingMatchQueueIndexTest is registered in test.project.json.
+
+**Evidence limitation:** These are source-level changes and authored tests. Luau parsing/type checking, TestService execution, concurrent DataStore UpdateAsync behavior and Roblox Studio/multiserver verification have not been run in the available environment. The MatchmakingQueueService worker and group-scoped composite transfer adapter remain unimplemented.
