@@ -28,3 +28,5 @@
 
 ## Ownership warning
 The table is a navigation aid, not an approval map. See [[API Contracts/README - API Contracts]], [[Architecture/README - Architecture]] and [[Development Intelligence/Deep Research - Ruined Season Project Audit]] for contracts, gaps and current design status.
+
+| PerformanceDiagnostics.lua | Disabled-by-default timing samples, MicroProfiler labels, counters and DataStore budget snapshots |
