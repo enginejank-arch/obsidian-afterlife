@@ -14,7 +14,7 @@ local palette={
  steel=Color3.fromRGB(81,91,93),ember=Color3.fromRGB(145,76,48),smoke=Color3.fromRGB(94,101,101),
  storm=Color3.fromRGB(58,72,82),rain=Color3.fromRGB(94,122,132),water=Color3.fromRGB(77,111,119),
 }
-local MODEL_IDS = {
+local MODEL_IDS: {[string]: string} = {
  Warden="CHR_Warden_BaseSilhouette",
  Bellman="CHR_Bellman_BaseSilhouette",
  Breaker="CHR_Breaker_BaseSilhouette",
