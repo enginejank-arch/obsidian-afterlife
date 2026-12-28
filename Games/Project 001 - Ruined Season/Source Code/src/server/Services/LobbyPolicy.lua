@@ -3,6 +3,7 @@
 -- Pure validation rules for the authoritative Waiting Room lobby service.
 
 local Config = require(script.Parent.MultiplayerConfig)
+local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
 
 local LobbyPolicy = {}
 
@@ -87,7 +88,7 @@ function LobbyPolicy.ValidateLobby(lobby: any): (boolean, string?)
 	if not LobbyPolicy.STATES[lobby.State] then
 		return false, "InvalidLobbyState"
 	end
-	if lobby.MapId ~= nil and lobby.MapId ~= "ForgottenValley" and lobby.MapId ~= "HollowForest" then
+	if lobby.MapId ~= nil and not MapCatalog.IsKnown(lobby.MapId) then
 		return false, "InvalidMapId"
 	end
 	if not isInteger(lobby.Revision) or lobby.Revision < 1 then
