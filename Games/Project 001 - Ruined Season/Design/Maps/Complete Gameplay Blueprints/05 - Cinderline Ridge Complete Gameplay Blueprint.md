@@ -206,3 +206,8 @@ Research authority: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five
 
 
 **Disaster Controller player experience:** [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Disaster Controller Command Deck UI and Network Contract]] — bounded strategic camera, region/ability console, client/server protocol, snapshot recovery, accessibility and fairness tests.
+
+
+## 14. Current greybox generator geometry — review boundary
+
+The current prototype uses flat region tiles and straight center-to-center strips. It does not yet prove the ridge's elevation, switchback grade, creek crossings, quarry bypass, firebreak continuity, lookout access or dual approach to Evac Staging. Replace the flat prototype with physical elevation and fuel/low-fuel corridor geometry before fireline or route fairness review. All eleven spawn ring positions currently sit inside the Ranger Station region and are prototype offsets, not a final distribution. Validate the ControllerAnchor opening view, route from each spawn to water pump, and quarry/ridge approaches. The current opening-protection marker has `GameplayProtectionImplemented=false` and does not exclude hazards. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]].
