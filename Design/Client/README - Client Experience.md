@@ -56,3 +56,7 @@ The following ten direct-child files are compatibility stubs, not additional act
 | `AFTERLIFE UI Design System and Screen Concepts` | [[Design/Client/Ruined Season UI Design System and Screen Concepts]] |
 
 Do not delete these aliases until inbound links, embeds, external references and live-vault dependencies are checked. Edit the Ruined Season destination records, not the stubs.
+
+
+## Implementation/source reconciliation
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]] — corrects the source inventory: limited Lobby client code exists, but the MatchPlace client mapping, match remotes and 17-screen client implementation are still absent. Includes queue-to-MatchPlace state and integration test requirements.
