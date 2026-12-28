@@ -125,3 +125,7 @@ The owner-selected root-level vault representation remains the current canonical
 
 - [[Production/Codex Reliability and Whole-Game Implementation/Codex Repository-Wide Misinterpretation Audit and Execution Standard]] — repository/branch reconciliation, agent failure taxonomy, Roblox-specific hazards, system ownership, whole-game coverage and verification protocol.
 - [[Production/Codex Reliability and Whole-Game Implementation/Codex Start Prompt — AFTERLIFE Whole-Game Source Reconciliation and Implementation]] — paste-ready Codex instructions; source truth packet is mandatory before code generation.
+
+## Second-pass Codex and Roblox implementation research — 27 December 2026
+
+The current implementation-edge-case delta is [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]]. The concise Codex instructions are [[Production/Codex Reliability and Whole-Game Implementation/AGENTS.md Starter Draft — AFTERLIFE]]. The whole-game and copy/trade start prompts now use task-scoped progressive disclosure instead of requiring every long research and item brief to be loaded for every edit.
