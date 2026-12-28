@@ -244,6 +244,10 @@ The Agent 01 forward-audit branch is a useful research source but its older inve
 
 Agent 08's PerformanceDiagnostics is disabled by default and bounded. The branch's PerformanceBaseline explicitly states that no server frame time, client FPS, memory, clone duration, network throughput, DataStore latency or live concurrency target has been measured. The branch is a useful implementation candidate, not performance certification. The same branch also contains a 767-line MatchmakingQueueService copied from the party-group queue family, but WaitingRoomBootstrap does not require, construct or start it; it instead constructs MatchCoordinator and passes that directly to WaitingRoomServer. The branch tree does not contain MatchmakingQueueRepository, MatchmakingAllocator or CompositeMatchTransfer. Treat that queue service as unintegrated/dead code until its full dependency graph is supplied and wired.
 
+### Unlinked QA tooling branch
+
+The Afterlife branch agent01/qa-tooling-on-current-runtime-integration-2026-12-28 is an unlinked earlier QA/runtime snapshot: 798 ahead / 11 behind main, 233 changed files, and 92 commits behind the current Agent 01 PR #69 head. It contains the Luau/QA workflows, test runner and runtime research that are now present in the current Agent 01 branch. It is not a separate current integration target. The PR #78 QA branch is also stale against the current Agent 01 head; its failed Lune artifact remains valid evidence for that branch snapshot, not a pass/fail result for the current head.
+
 ### Historical map branch family
 
 The Afterlife repository has multiple unlinked Agent 03 map branches:
