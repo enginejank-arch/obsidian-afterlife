@@ -6,7 +6,7 @@
 | Module | Primary responsibility |
 |---|---|
 | LobbyPolicy.lua | Lobby capacity, privacy, settings and start validation |
-| LobbyService.lua | In-memory lobby membership, invitations, readiness and state transitions |
+| LobbyService.lua | In-memory lobby membership, invitations, readiness, state transitions and indexed public-lobby discovery |
 | MapLoader.lua | Server-owned map template loading and cleanup |
 | MapVoteService.lua | Server-authoritative map votes and tie resolution |
 | MatchArrivalService.lua | Admission against durable transfer records and reserved-server identity |
@@ -21,6 +21,7 @@
 | ObjectiveService.lua | Server-owned objective graph and progress state |
 | PlayerDataService.lua | Persistent profile, session lock, reward and purchase mutation |
 | PlayerProfileSessionService.lua | Player profile load/release lifecycle |
+| PerformanceDiagnostics.lua | Disabled-by-default bounded timings, MicroProfiler scopes, counters and DataStore budget snapshots |
 | RewardService.lua | Match reward orchestration using injected RewardPolicy |
 | RoleHistoryStore.lua | Persistent per-user role history and idempotent selection |
 | RoleService.lua | Fair threat assignment and role snapshots |
@@ -28,5 +29,3 @@
 
 ## Ownership warning
 The table is a navigation aid, not an approval map. See [[API Contracts/README - API Contracts]], [[Architecture/README - Architecture]] and [[Development Intelligence/Deep Research - Ruined Season Project Audit]] for contracts, gaps and current design status.
-
-| PerformanceDiagnostics.lua | Disabled-by-default timing samples, MicroProfiler labels, counters and DataStore budget snapshots |
