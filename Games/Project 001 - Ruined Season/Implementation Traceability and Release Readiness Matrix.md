@@ -689,3 +689,14 @@ No storage or policy defaults are invented. The constructor requires injected St
 Twenty-one deterministic service-double tests are authored/registered but not executed. The 23 earlier passing tests remain contract/source checks only. No live DataStore, Studio, MessagingService, TeleportService or multiplayer verification is claimed.
 
 **Integration remains incomplete:** MatchResultsRepository is not yet wired to MatchService, MatchPlaceBootstrap, MatchResultsService, RewardService or ReturnToHubCoordinator. RewardPolicy, MatchResultsService, StoreProvider, ReturnFailurePolicy, return transport/arrival, ShutdownCoordinator and several gameplay services remain required. The MatchPlace gate remains closed; no runtime-ready maps are currently registered. Exact schema/key, reward policy, destination/fallback, retry/grace and retention remain owner gates.
+
+
+## Stacked implementation verification snapshot — 28 December 2026
+
+The current source work is split into three clean, open draft PRs:
+
+- PR #15 — party-scoped queue admission, based on `codex/rs-od065-queue-shop-integration-v3`.
+- PR #17 — MatchPlace fail-closed readiness and map gating, based on PR #15.
+- PR #18 — MatchResultsRepository aggregate, based on PR #17.
+
+GitHub reports all three PRs as mergeable/clean; none is merged to `main`. The combined branch currently registers 55 test cases across six server test scripts. The incremental PRs add 39 cases (11 queue-admission, 7 MatchPlace/map-readiness, 21 result-repository); these new cases have not been executed. The owner's 23 previously passing tests are deterministic service-double contract/source evidence only, not live Roblox multiplayer evidence. No live Studio/DataStore/MessagingService/TeleportService or multiplayer verification is claimed.
