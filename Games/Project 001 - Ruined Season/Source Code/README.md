@@ -48,6 +48,8 @@ The imported and renamed source has been statically inspected. JSON project mapp
 
 ## Current source audit
 
+- [[Architecture/Ruin Season Autonomous Execution Ledger]] — current V1 implementation checkpoint, active integration blockers, and verification evidence.
+
 - [[Architecture/Ruined Season Runtime Source Static Audit 2026-12-27]] — 21-module pre-change baseline plus subsequent OD-064 and Phase A repository source updates; static-only, not runtime verification.
 - 36 prototype modules remain catalogued as not runtime integrated.
 - Source identifiers, legacy DataStore names and import hashes remain unchanged; no source modification was performed in this audit.
