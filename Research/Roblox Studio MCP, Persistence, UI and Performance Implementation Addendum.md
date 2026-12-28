@@ -312,6 +312,7 @@ After each phase:
 - OpenAI Codex prompting guide: https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide
 - OpenAI Codex long-horizon tasks: https://developers.openai.com/blog/run-long-horizon-tasks-with-codex
 - OpenAI Codex workflow iteration: https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex
+- OpenAI Rethinking skills and prompts for GPT-6 Astra (2026-09-11): https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
 
 ## 11. Cross-references
 
@@ -324,3 +325,20 @@ After each phase:
 - [[Friend Trade and Gift UX State Machine]]
 - [[AFTERLIFE Project Audit Current State and Decision Backlog]]
 - [[AFTERLIFE V1 Completion Architecture Monetization and Release Gates]]
+
+
+## 12. Codex context-loading strategy
+
+Current OpenAI guidance emphasizes short, task-specific skill descriptions, progressive disclosure, and keeping AGENTS.md current. Avoid forcing a complete project-document read before every edit.
+
+For Ruined Season:
+- Keep root instructions concise and durable.
+- Use the Codex start prompt as a router, not as a command to load every brief at once.
+- For shop reconciliation, load the SKU crosswalk, item bible, and relevant catalog rules.
+- For UI work, load the UI system and the platform UI constraints.
+- For a candidate asset, load only that candidate and its matching family production brief.
+- For persistence/trading, load the copy policy, trade state machine, and persistence/remote protocol sections.
+- For map work, load the selected map, its Threat/environment contract, objective schema, and map acceptance tests.
+- Preserve cross-cutting safety invariants wherever applicable; progressive disclosure is not permission to ignore relevant requirements.
+
+Source: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
