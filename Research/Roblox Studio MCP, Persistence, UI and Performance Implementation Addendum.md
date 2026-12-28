@@ -323,8 +323,8 @@ After each phase:
 - [[Ruined Season Shop and Monetization Architecture]]
 - [[Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]]
 - [[Friend Trade and Gift UX State Machine]]
-- [[AFTERLIFE Project Audit Current State and Decision Backlog]]
-- [[AFTERLIFE V1 Completion Architecture Monetization and Release Gates]]
+- [AFTERLIFE Project Audit Current State and Decision Backlog](https://github.com/enginejank-arch/Afterlife/blob/e9ec79df57bec5ebbb8c4f5fac9fdc5cd8d31708/Research/34%20-%20AFTERLIFE%20Project%20Audit%20Current%20State%20and%20Decision%20Backlog.md)
+- [AFTERLIFE V1 Completion Architecture, Monetization and Release Gates](https://github.com/enginejank-arch/Afterlife/blob/e9ec79df57bec5ebbb8c4f5fac9fdc5cd8d31708/Research/48%20-%20AFTERLIFE%20V1%20Completion%20Architecture%20Monetization%20and%20Release%20Gates.md)
 
 
 ## 12. Codex context-loading strategy
