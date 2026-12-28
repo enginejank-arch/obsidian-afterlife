@@ -2,7 +2,10 @@
 -- Validates disabled pass-through, bounded timing samples, counters and error propagation.
 local ServerScriptService = game:GetService("ServerScriptService")
 local Services = ServerScriptService:WaitForChild("RuinedSeasonServices")
-local Diagnostics = require(Services:WaitForChild("PerformanceDiagnostics"))
+local diagnosticModule = Services:WaitForChild("PerformanceDiagnostics"):Clone()
+diagnosticModule.Name = "PerformanceDiagnostics_IsolatedTest"
+diagnosticModule.Parent = ServerScriptService
+local Diagnostics = require(diagnosticModule)
 
 local previousEnabled = Diagnostics.Enabled
 Diagnostics.Reset()
@@ -52,4 +55,5 @@ assert(budgets.Budgets.StandardRead == 17, "DataStore budget adapter must query 
 
 Diagnostics.Reset()
 Diagnostics.Enabled = previousEnabled
+diagnosticModule:Destroy()
 print("PerformanceDiagnosticsTest: disabled path, multi-return, error propagation, bounded samples, counters and budget adapter passed")
