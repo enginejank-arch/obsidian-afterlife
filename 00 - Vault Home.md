@@ -145,3 +145,7 @@ Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]]
 ## Fifth-pass mesh and animation publishing safeguards — 27 December 2026
 
 The asset pipeline now distinguishes general Mesh limits from avatar-specific limits, local Animation Editor saves from cloud-published animation IDs, one-track-per-FBX export, package AutoUpdate/version drift and asset archive dependency closure. Start at [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §21 and use the [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] for every actual asset.
+
+## Sixth-pass Studio MCP and GitHub delivery workflow — 27 December 2026
+
+Start with [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] and the operational [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]]. The current AFTERLIFE mapping baseline and proposed partially managed source split are documented in [[Production/Codex Reliability and Whole-Game Implementation/GitHub Source and Open PR Reconciliation Snapshot 2026-12-27]]. The Studio MCP connection remains unverified until a live read-only Codex call is observed.
