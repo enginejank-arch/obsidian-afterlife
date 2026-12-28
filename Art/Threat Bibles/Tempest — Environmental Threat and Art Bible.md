@@ -73,3 +73,4 @@ Skyline storm-front studies; cloud/front silhouette variants; wind-direction fla
 - [ ] Low-effects/mobile settings preserve counterplay.
 
 **Boundary:** This is an environmental art brief, not an approved runtime hazard system or proof of generated/imported VFX assets.
+undefined
