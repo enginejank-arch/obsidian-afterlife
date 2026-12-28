@@ -32,3 +32,21 @@ Both map drafts pin candidate objective IDs/dependencies, regions, resources, sh
 ## Catalog identifier and runtime schema reconciliation — 26 December 2026
 
 See [[2026-12-26 P1 Map Catalog Source Alignment and Authoring Crosswalk]] for source Research/91 findings. Candidate catalog IDs require a strict separation between ItemId, KitItemId, BuildableId and RecipeId. ITEM_RESEARCH_SAMPLE/ITEM_NOISE_DECOY lack complete item definitions; KIT_NOISE_DECOY/KIT_FACILITY_COMPONENT have category ambiguity. ResourceService, CraftingService and ShelterService require richer definition fields than the current YAML projections. No IDs are renamed and no numeric values are invented here.
+
+
+## 2026-12-28 implementation reconciliation — identities are not approved definitions
+
+Agent 3 has now registered exact ResourceNodeIds for all five maps and authored matching NodeInstanceId attributes in the greybox generator. These are design identities only. ResourceId and Quantity remain unset. MapResourceDefinitionCompiler now requires NodeInstanceId membership in the canonical map set and checks that the physical node RegionId matches the selected ResourceId group's RegionId.
+
+The map-by-map crosswalk exposed unresolved differences between the generator's node RegionIds/items and the current Resources group definitions. Examples:
+- HollowForest: HF_NODE_SCRAP_01 is in HF_FACILITY_EXTERIOR while HF_DECOY_MATERIAL_CACHE is in HF_DEEP_WOODLAND; HF_NODE_METAL_01 and HF_NODE_RESEARCH_01 have no matching ResourceId group.
+- ForgottenValley: FV_NODE_FOOD_01 is in FV_CIVIC_EMERGENCY_DISTRICT while FV_RESIDENTIAL_SUPPLIES is in FV_RESIDENTIAL_DISTRICT; FV_NODE_SCRAP_01 is in the residential district while its group is the flood corridor.
+- RookeryFairgrounds: RF_NODE_LEDGER_01 has ITEM_INCIDENT_LEDGER with no ResourceId group or GameplayCatalog item candidate; the scrap and electrical node regions do not match their catalog groups.
+- AshglassFoundry: the electrical and fuel node regions do not match AF_FURNACE_COMPONENT_CACHE; the metal node does not match either relevant group.
+- CinderlineRidge: food, metal and scrap node regions do not match their resource group regions.
+
+No ResourceId or region is silently reassigned. These discrepancies require map/content owner review before ResourceService initialization.
+
+Crafting remains unapproved: no map-authored CraftingStations folder or station identities exist, and no station-tag/recipe compatibility is approved. Shelter zone IDs exist, but the generator's allowed buildable IDs do not fully match GameplayCatalog candidates; Rookery, Ashglass and Cinderline have no approved buildable candidates. Structure health, repair amount, placement bounds/limits and repair distance remain unapproved.
+
+GameplayCatalog remains Draft / RuntimeReady=false / NumericTuningApproved=false. Resource yields, quantities, recipes, craft durations, structure health, repair amounts, placement limits and repair distances remain unset. The five-map deficiency ledger is [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]].
