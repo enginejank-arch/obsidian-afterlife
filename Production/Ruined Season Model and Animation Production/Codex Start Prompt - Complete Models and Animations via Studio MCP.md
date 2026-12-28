@@ -137,3 +137,7 @@ Before any tool call that touches Studio:
 7. For each generated asset, record the MCP operation result separately from import success, integration success, runtime verification and owner acceptance.
 
 Follow the full controls in [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]]. In particular, create the AssetGapRegister first, prove each distinct rig/asset class with a small representative batch, and stop when source authority, permissions, rig compatibility, route safety or acceptance criteria are unresolved.
+
+
+## Five-map runtime and streaming research
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Runtime Contracts Streaming and Navigation]] — reconciles the five approved MapIds against actual source allowlists; defines shared MapManifest, streaming, pathfinding, collision, interaction and five-map acceptance requirements. Read before map authoring or loader integration.
