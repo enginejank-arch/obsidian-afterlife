@@ -116,3 +116,11 @@ Before any Studio mutation, follow [[Production/Codex Reliability and Whole-Game
 - The actual AudioId, owner, rights, moderation, target UniverseId permission and client playback must pass before a cue can be marked usable.
 
 No asset batch or production upload is authorized by this prompt update.
+
+## AudioTextToSpeech restriction — not a generic sound-library uploader
+
+The new AssetService Studio audio creation path only supports AudioTextToSpeech in Studio. It is not the normal importer for authored WAV/OGG/MP3/FLAC sound assets, is unsupported in Open Cloud Luau tasks and has a lower limit. Do not convert the Ruined Season sound library to TTS or assume the API can upload original recordings.
+
+Continue to use a verified supported Studio/Creator Dashboard audio import path or licensed Creator Store audio. Record source file, actual AudioId, owner, rights, moderation, target experience permission and playback evidence. Generated TTS requires a separate owner-approved use case and must not replace designed creature/Threat Foley, hazard warnings, map ambience or music.
+
+See [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12.
