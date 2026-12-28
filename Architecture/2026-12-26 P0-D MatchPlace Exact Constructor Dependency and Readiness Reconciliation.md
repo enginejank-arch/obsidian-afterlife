@@ -307,3 +307,12 @@ The following lifecycle principles are owner-approved and supersede the earlier 
 - **OD-018/OD-019:** ShutdownCoordinator is the single shutdown owner, with bounded/configurable drain budgets and unresolved work preserved.
 
 Still open are exact required/optional service lists per map, concrete policy interfaces/version governance, constructor signatures, exact pre-Active reconnect/grace parameters, receipt surfaces per place and numeric operational budgets. These are contract/parameter reconciliation items, not grounds to reverse the approved policy boundaries. No source implementation or verification is implied.
+
+
+## Five-map / lifecycle branch stack re-audit — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+The broad PR #14 draft now constructs the basic MatchPlace gameplay graph and starts MatchRuntimeService before MatchArrivalService. This is a useful partial composition, but it is not the complete target graph: the old runtime still misses pre-start loss/abort-return, and the PR #14 branch does not compose MatchResultsRepository/MatchResultsService/ReturnToHubCoordinator/ShutdownCoordinator. It retains legacy RewardService and requires RewardPolicy/DisconnectPolicy modules not supplied by that patch. All five maps remain RuntimeReady=false.
+
+The separate matchmaking-v4 branch improves the lobby 1–24 / match 2–12 bounds and adds pre-start roster invalidation, but LobbyService/MapVoteService still support only two maps, and the new RosterInvalidated event has no durable abort/return consumer. PR #18/#19 and PR #27/#28 are separate draft stacks. No one branch currently proves the full integrated lifecycle.
