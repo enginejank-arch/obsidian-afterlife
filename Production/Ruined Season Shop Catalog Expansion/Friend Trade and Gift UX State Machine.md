@@ -255,3 +255,10 @@ Store internal IDs safely for support. Public analytics must not contain receipt
 ## 12. Source status
 
 This document is the Codex implementation contract. It does not claim that the trade coordinator, inbox, toast, five-second countdown, policy checks, copy inventory or Roblox Studio integration has been implemented or tested. Keep commerce disabled until the release gates are proven.
+
+
+## Studio automation and persistence recovery addendum — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Studio Automation Persistence and Adversarial QA Research]].
+
+Add multi-client automated cases for passive invite/Later, stale and duplicate invite requests, both confirmations on one immutable offer revision, countdown invalidation, cancel, disconnect/rejoin, policy failure, uncertain commit and recovery by TransferId. TestService and StudioTestService provide Studio-only test automation; retain physical-device and live operational monitoring as separate evidence. MemoryStore may accelerate transient routing but cannot own durable invitation, inventory or transfer completion. DataStore unknown outcomes remain RecoveryPending until ledger/profile reconciliation.
